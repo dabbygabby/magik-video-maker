@@ -1,0 +1,24 @@
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.egg-info/
+*.pyc
+
+# node / hyperframes
+node_modules/
+.hyperframes/
+renders/
+
+# media + job outputs (keep the folders, not the contents)
+input/*
+!input/.gitkeep
+work/*
+!work/.gitkeep
+out/*
+!out/.gitkeep
+
+.DS_Store
+.pytest_cache/

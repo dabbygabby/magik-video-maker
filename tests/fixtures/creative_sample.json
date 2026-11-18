@@ -1,0 +1,42 @@
+{
+ "settings": [
+  {
+   "id": "dream_forest",
+   "css": ".set-dream_forest .sky{position:absolute;inset:0;background:linear-gradient(#1e140d,#3a2418)} .set-dream_forest .floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:#120b07} .set-dream_forest .trunk{position:absolute;top:0;bottom:30%;width:90px;background:#0d0806}",
+   "html": "<div class=\"sky\"></div><div class=\"trunk\" style=\"left:12%\"></div><div class=\"trunk\" style=\"left:38%;width:60px\"></div><div class=\"trunk\" style=\"left:80%;width:110px\"></div><div class=\"floor\"></div><svg width=\"100%\" height=\"100%\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" style=\"position:absolute;inset:0\"><defs><radialGradient id=\"glow\"><stop offset=\"0\" stop-color=\"#d08a4a\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#d08a4a\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"30\" cy=\"35\" r=\"30\" fill=\"url(#glow)\"/></svg>"
+  },
+  {
+   "id": "forest_edge_path",
+   "css": ".set-forest_edge_path .sky{position:absolute;inset:0;background:linear-gradient(#6b4a2e,#1e140d)} .set-forest_edge_path .floor{position:absolute;left:0;right:0;bottom:0;height:28%;background:#120b07} .set-forest_edge_path .trunk{position:absolute;top:0;bottom:30%;width:90px;background:#0d0806}",
+   "html": "<div class=\"sky\"></div><div class=\"trunk\" style=\"left:12%\"></div><div class=\"trunk\" style=\"left:38%;width:60px\"></div><div class=\"trunk\" style=\"left:80%;width:110px\"></div><div class=\"floor\"></div><svg width=\"100%\" height=\"100%\" viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" style=\"position:absolute;inset:0\"><defs><radialGradient id=\"glow\"><stop offset=\"0\" stop-color=\"#d08a4a\" stop-opacity=\".5\"/><stop offset=\"1\" stop-color=\"#d08a4a\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"30\" cy=\"35\" r=\"30\" fill=\"url(#glow)\"/></svg>"
+  }
+ ],
+ "shots": [
+  {
+   "id": "s1",
+   "props": "<div class=\"beam\" style=\"position:absolute;left:60%;top:30%;width:240px;height:700px;background:linear-gradient(#7fa8b8,transparent);opacity:0;border-radius:50%\"></div>",
+   "fg": "<div class=\"leaf\" style=\"position:absolute;left:0;top:0;width:260px;height:120px;background:#0d0806;border-radius:0 0 80% 0\"></div>",
+   "js": "tl.fromTo(k.el(\".beam\"), {opacity: 0}, {opacity: 0.35, duration: 0.6, ease: \"power2.out\"}, k.start + 0.5);\ntl.fromTo(k.el(\".leaf\"), {x: 0}, {x: 20, duration: 3, ease: \"sine.inOut\"}, k.start);"
+  },
+  {
+   "id": "s2",
+   "props": "",
+   "fg": "",
+   "js": "tl.fromTo(k.el(\".trunk\"), {y: 0}, {y: 8, duration: 4, ease: \"sine.inOut\", yoyo: true, repeat: Math.max(0, Math.floor(k.dur / 4) - 1)}, k.start);"
+  },
+  {
+   "id": "s3",
+   "props": "",
+   "fg": "",
+   "js": "k.act(\"tall_figure\", \"head_tilt_right\", k.start + 5, 2);"
+  },
+  {
+   "id": "s4",
+   "props": "<div class=\"lamp\" style=\"position:absolute;left:10%;top:20%;width:140px;height:140px;border-radius:50%;background:#d08a4a;opacity:.35\"></div>",
+   "fg": "",
+   "js": "tl.fromTo(k.el(\".lamp\"), {scale: 1}, {scale: 1.2, duration: 2, ease: \"sine.inOut\", yoyo: true, repeat: 1}, k.start);"
+  }
+ ],
+ "css": ".set-dream_forest .trunk { opacity: .9 }",
+ "notes": "fixture"
+}

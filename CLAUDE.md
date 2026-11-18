@@ -1,0 +1,281 @@
+# ReelGen — Proof of Concept Spec
+
+> This file is the reference spec for this project. Claude: read it fully before writing any code,
+> build in the milestone order at the bottom, and keep this file updated if a decision changes.
+
+## 1. Goal
+
+A command-line tool that takes **one of my YouTube videos + its transcript** and produces a
+**30-second vertical animated reel** where:
+
+- the **audio is my original voiceover**, cut from the video (the video picture is never used),
+- the **visuals are 2D flat-vector animation built from SVG/HTML/CSS/JS** — NOT generative video models,
+- **Claude invents the characters, settings and staging** from what the story is about,
+- captions appear word-synced, big and bold, Instagram/YouTube-Shorts style.
+
+Visual reference: a dark, warm, sepia-toned "storytelling" reel — simple round-headed characters
+(flat shapes, a few facial details like eyebrows, moustache, wrinkles), a dark wooden-door / room
+background, floating dust particles, a hand sliding into frame, a small part label at top
+("PART 1"), and large white captions with a dark shadow over the lower-middle of the frame.
+
+This is a **proof of concept**: one 30s clip, end-to-end, from one command. No web UI, no batch
+mode, no Remotion template gallery. Get it working, then we scale.
+
+## 2. The command
+
+```bash
+# I pick the segment myself
+reelgen make --video input/myvideo.mp4 --transcript input/myvideo.srt --start 00:04:12 --duration 30
+
+# Claude picks the best 30s segment from the transcript
+reelgen make --video input/myvideo.mp4 --transcript input/myvideo.srt --auto
+
+# Resume / redo from a stage (every stage caches its output)
+reelgen make ... --job <job_id> --from-stage plan
+```
+
+Output: `out/<job_id>.mp4` plus a `work/<job_id>/` folder holding every intermediate file.
+
+Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with start/duration/text).
+
+## 3. Tech choices
+
+| Concern | Choice | Notes |
+|---|---|---|
+| Orchestrator / CLI | **Python 3.11+** (`typer` or `argparse`) | Runs stages, shells out to ffmpeg + renderer |
+| LLM calls inside the CLI | **Anthropic Python SDK**, key from `ANTHROPIC_API_KEY` | Model name in `config.yaml`, default `claude-sonnet-5-5`; allow `claude-opus-5-5` for the code-writing stage |
+| Audio cut / mux | **ffmpeg** | |
+| Word timestamps | **ElevenLabs Scribe** (`scribe_v2`, key from `ELEVENLABS_API_KEY`); local **faster-whisper** kept as `words_engine: whisper` | Narration is Hindi / Hinglish. Decided 2026-11-18: on the real video, whisper large-v3 + VAD missed the 8 s cold open (dialogue under music) and took 4.6 min on CPU; Scribe got every word in ~14 s |
+| Lip sync (POC) | **Audio loudness envelope** → 3 mouth states | Rhubarb Lip Sync is a later upgrade |
+| Renderer | **HyperFrames** (HeyGen, Apache-2.0): HTML + GSAP → deterministic MP4 | Install its agent skills: `npx skills add heygen-com/hyperframes` and `npx skills add greensock/gsap-skills`. Needs Node ≥ 22 + FFmpeg. |
+| Fallback renderer | Remotion (React) | Only if HyperFrames blocks us. Keep renderer code behind one module (`render.py`) so it's swappable. |
+
+**Claude: do not guess the HyperFrames API or CLI flags.** Read the installed skills and the repo
+README (`github.com/heygen-com/hyperframes`) first, and write down what you learn in
+`docs/hyperframes-notes.md`.
+
+## 4. Folder layout
+
+```
+reelgen/
+  CLAUDE.md                 # this file
+  config.yaml               # models, fps, resolution, style knobs
+  reelgen/                  # python package
+    cli.py
+    stages/
+      s1_select.py
+      s2_audio.py
+      s3_words.py
+      s4_bible.py
+      s5_plan.py
+      s6_compose.py
+      s7_qa.py
+      s8_render.py
+    llm.py                  # thin Anthropic wrapper: retries, JSON-mode parsing, logging prompts/responses
+    render.py               # renderer adapter (HyperFrames now, Remotion later)
+  prompts/                  # one .md prompt per LLM stage, versioned, NOT inlined in python
+  assets/
+    fonts/                  # local font files (no network fonts at render time)
+    textures/               # optional grain/paper textures
+  input/                    # my videos + transcripts (gitignored)
+  work/<job_id>/            # per-job intermediates
+  out/                      # final mp4s
+  docs/
+```
+
+## 5. Pipeline stages
+
+Every stage reads the previous stage's files from `work/<job_id>/`, writes its own, and is skipped if
+its output already exists (unless `--from-stage` says otherwise). Log every LLM prompt and response to
+`work/<job_id>/llm/` for debugging.
+
+### S1 — Select segment → `select.json`
+- If `--start` is given: just record start/end.
+- If `--auto`: send the timestamped transcript to Claude. Ask for the single best **~30s (26–34s)**
+  self-contained moment: strong opening line (hook), clear mini-arc, ends on a beat (cliffhanger is fine,
+  it's "Part 1"). Must start and end on sentence boundaries.
+```json
+{"start": 252.3, "end": 282.1, "title": "7 Dibbe", "part_label": "PART 1",
+ "hook": "Papa hans diye...", "reason": "..."}
+```
+> Built in M6: YouTube caption cues split mid-sentence, so S1 re-splits the transcript into real sentences
+> (`transcript.sentences`, times interpolated by character) and Claude picks sentence numbers, not times. The
+> cut points are then snapped to real pauses in the audio with `silencedetect`, trying -32 → -28 → -24 dB
+> (narration over a music bed has no pauses at -32 dB).
+
+### S2 — Extract audio → `audio.wav`, `envelope.json`
+```bash
+ffmpeg -ss <start> -to <end> -i <video> -vn -ac 1 -ar 48000 -af "loudnorm" work/<job>/audio.wav
+```
+- Add ~0.15s of fade-in and fade-out.
+- Compute a loudness (RMS) value **per video frame** (30fps), normalised 0–1 and smoothed → `envelope.json`.
+  This drives the mouths.
+
+### S3 — Word timestamps → `words.json`
+- Send `audio.wav` to ElevenLabs Scribe (`timestamps_granularity=word`, `language_code=hi`); raw result cached
+  in `words_raw.json`. (`words_engine: whisper` runs faster-whisper locally instead, with VAD on: without
+  VAD, large-v3 dropped half of a 30 s window.)
+- Clean-up: fold stutter fragments into the next word, move each phrase's first word to the voice onset in
+  the envelope (speech-to-text starts them 0.25–0.6 s early), keep real repeats ("baar baar").
+- Use the original transcript text as the reference for spelling. Whisper may output Devanagari;
+  config option `caption_script: roman | devanagari` (default **roman / Hinglish**, like
+  "Papa hans diye..."). Transliterate via Claude if needed, keeping the timings.
+```json
+{"words": [{"w": "Papa", "start": 0.42, "end": 0.71}, ...],
+ "sentences": [{"text": "Papa hans diye...", "start": 0.42, "end": 1.9}]}
+```
+
+### S4 — Story bible → `bible.json` + `characters/*.svg`
+One Claude call with the **full** transcript (not just the 30s), so the characters fit the whole
+story and stay the same in Part 2, 3, ...
+- Characters (2–4 maximum): id, name, role, age, look, palette (hex), personality → acting notes.
+- **Each character is a layered SVG** with named groups, so code can animate the parts:
+  `#body`, `#head`, `#eyes` (with `#eye-l` and `#eye-r`, blink-able), `#brows`, `#mouth-closed`,
+  `#mouth-half`, `#mouth-open`, `#arm-l`, `#arm-r` (pivot at the shoulder), plus optional accessories
+  (`#moustache`, `#glasses`, `#bindi`, ...).
+- Settings (2–3): id, description, palette, the layers it is built from (background, midground,
+  foreground props).
+- Global style block: see §6.
+- **Validate:** each SVG parses, has the required group ids, and fits a 1080×1920 canvas at the
+  intended scale. Render one PNG of each character to `characters/preview_<id>.png` and show it in the log.
+- Later parts of the same story **reuse** an existing bible (`--bible path/to/bible.json`).
+
+### S5 — Scene plan → `plan.json`
+Claude takes `words.json` + `bible.json` + `select.json` and directs the clip as **4–8 shots**, with
+shot boundaries snapped to word or sentence boundaries.
+```json
+{"fps": 30, "duration": 29.8,
+ "shots": [
+  {"id": "s1", "start": 0.0, "end": 3.2, "setting": "dark_room",
+   "camera": {"type": "slow_push_in", "from": 1.0, "to": 1.08},
+   "characters": [{"id": "papa", "x": 0.35, "y": 0.62, "scale": 1.0, "facing": "right",
+                   "acting": [{"t": 0.4, "do": "brows_raise"}, {"t": 1.2, "do": "eyes_wide"}],
+                   "speaking": false}],
+   "props": [{"id": "hand_from_right", "enter_t": 1.8, "motion": "slide_in"}],
+   "fx": ["dust_particles", "vignette"],
+   "transition_out": "cut"}
+ ],
+ "captions": [{"text": "Papa hans diye...", "start": 0.42, "end": 1.9, "emphasis": ["hans"]}]}
+```
+Directing rules for the prompt:
+- Narration is third-person storytelling. A character's mouth moves **only** when the narration is
+  directly quoting that character (`speaking: true`); the rest of the time, characters act (blink,
+  look around, react, gesture).
+- Every shot has **some motion at all times**: idle breathing (body scale 1.0↔1.01), blinks every
+  2–5s, a slow camera drift, and particles. No shot should ever be a frozen frame.
+- Cut on emotion beats. Use a close-up for reactions and a wide shot to set up the scene.
+- Captions in chunks of 1–4 words. Emphasise the punch word (shown slightly bigger or in an accent colour).
+
+### S6 — Compose → `composition/` (HyperFrames project)
+Claude **writes the actual HTML/CSS/GSAP code** for the clip from `plan.json` + `bible.json`,
+embedding the character SVGs inline. This is the creative step, so it's not templated, but it must
+follow these hard rules:
+
+> Decided 2026-11-18 (M4): the composition is split into a deterministic **shell** (`reelgen/composer.py` +
+> `assets/kit/kit.js`: characters inlined from the bible's SVGs, captions, mouth sync, blinks, breathing,
+> camera defaults, transitions, dust/grain/vignette, label, audio) and a **creative layer** that Opus writes
+> (settings art, props, foreground, per-shot GSAP choreography through a small `k` helper). Characters and
+> captions can't drift and Opus never re-types SVGs. The contract is `docs/compose-kit.md`. Static checks +
+> HyperFrames `check` errors are fed back to the model for up to `compose_fix_rounds` fix passes.
+> The creative layer is written by small parallel calls (one per setting, then one per shot, at
+> `compose_effort: medium`) and fixes re-ask only the broken part: a single call for the whole clip at effort
+> `high` spent its entire 64k-token budget thinking (612 s) and never finished.
+- 1080×1920, 30fps, duration = audio length. Audio track = `audio.wav`.
+- **Deterministic and seekable:** every animation lives on a GSAP timeline that the renderer controls.
+  No `setTimeout`/`setInterval`, no real-time clock, no unseeded `Math.random` (use a seeded PRNG
+  for particles), no network requests, no web fonts from a CDN; only fonts in `assets/fonts/`.
+- Mouths: for each frame where a character has `speaking: true`, choose
+  closed (<0.15) / half (<0.45) / open from `envelope.json`. Embed the envelope as a JS array.
+- Captions: driven by `captions` from the plan. Bold sans font (e.g. Poppins ExtraBold, or Noto Sans
+  Devanagari when the script is Devanagari), white, with a soft dark shadow/stroke, centred,
+  sitting at roughly 55–62% of the frame height, a quick pop-in (scale 0.9→1, 120ms).
+- Part label ("सात डिब्बे · PART 1" style) small and low-opacity at the top.
+- Keep it in one `index.html` (+ inline CSS/JS) unless HyperFrames requires otherwise.
+- Use the HyperFrames lint/validate command if one exists; fix every error before going on.
+
+### S7 — Visual QA loop → `qa/`
+- Render still frames at ~6 timestamps (the middle of each shot, plus the first and last frame) to `qa/*.png`.
+- Send the frames + plan to Claude (vision) with a checklist: characters fully in frame and not
+  clipped, nothing overlapping the captions, captions readable and inside the safe zone (top 8% and
+  bottom 15% kept clear for platform UI), the right characters in the right shot, nothing broken or
+  missing (unrendered SVG, black frame).
+- Claude returns either `{"pass": true}` or a list of fixes → apply the fixes to the composition → re-check.
+  **Max 3 rounds**, then continue and log the remaining issues. (Default lowered to **1 fix round** via
+  `qa_max_rounds` on 2026-11-18: a fresh `--auto` run with 3 rounds took 12 min 48 s, QA alone 280 s, and
+  rounds 2–3 were mostly polish.)
+
+> Decided 2026-11-18 (M5), from two real QA runs on lucknow-p1:
+> - Geometry is **measured on the rendered page** (headless Chrome seeks the timeline and reads each head's
+>   box), not computed from plan.json: a choreography "fix" moved an actor 560 px and the plan math never saw it.
+>   The reviewer gets these measurements (so it stops calling faint characters "missing") and the head-safe
+>   rule with each character's allowed `y` range (so it stops proposing moves the validator rejects).
+> - Characters move only through the plan; `part_problems` rejects actor x/y tweens over ±120 px.
+> - Fixes are cheapest-first: `move_character` / `adjust_camera` edit the plan; `redo_shot` / `redo_setting`
+>   re-ask just that part. Redos can regress other things, so the final composition keeps **the best version of
+>   each shot** across rounds (fewest majors per the reviewer, original wins ties), then one final review.
+> - A new QA run always starts from the pre-QA baseline (`qa/plan_before_qa.json`), never on top of old edits.
+
+### S8 — Render → `out/<job_id>.mp4`
+- HyperFrames render → H.264, yuv420p, 1080×1920, 30fps, AAC audio. Fast preset for the POC.
+- Verify with ffprobe: duration is within 0.1s of the audio, and the file has both a video and an audio stream.
+- Print a summary: job id, segment, characters invented, shot count, render time, output path.
+
+## 6. House style (goes into the bible and every prompt)
+
+- **Look:** flat 2D vector, soft shapes, minimal outlines, subtle paper/grain texture, warm low-key
+  lighting (dark browns, ambers, muted reds, off-white clothing), vignette.
+- **Characters:** Indian everyday people (family, neighbours, shopkeepers), simple geometric
+  construction (round or oval heads, a few lines for wrinkles), expressive eyebrows, big simple eyes.
+  Charming, not realistic.
+- **Motion:** gentle and storybook-like. Eases: `power2.inOut` for the camera, `back.out(1.4)` for
+  props entering. Nothing jittery.
+- **Mood follows the story:** a tense story gets darker with slower pushes; a funny one gets brighter
+  with snappier cuts.
+- **Never** draw real people, celebrities, logos or copyrighted characters.
+
+## 7. config.yaml (starting values)
+
+```yaml
+model_default: claude-sonnet-5-5
+model_compose: claude-opus-5-5
+fps: 30
+width: 1080
+height: 1920
+target_duration: 30
+caption_script: roman      # roman | devanagari
+words_engine: elevenlabs   # elevenlabs (Scribe) | whisper (local faster-whisper)
+whisper_model: large-v3    # only used when words_engine: whisper
+qa_max_rounds: 1           # was 3; one fix round keeps a fresh run near ~10 min (decided 2026-11-18)
+render_preset: fast
+```
+
+## 8. Acceptance criteria for the POC
+
+1. One command produces a playable `out/<job>.mp4`: 1080×1920, 30fps, 26–34s, with my voice.
+2. At least 2 invented characters that look the same in every shot they appear in.
+3. 4–8 shots with at least 2 different camera framings, and some motion in every frame.
+4. Captions within ~150ms of the spoken words, never clipped, readable on a phone.
+5. Mouths move only while a character is being quoted, and they follow the voice.
+6. Re-running with `--from-stage compose` regenerates the visuals without redoing the audio or whisper.
+7. Total runtime is under ~10 minutes on my machine (not counting the first-time model downloads).
+
+## 9. Build order (milestones)
+
+Claude: finish and **show me** each milestone before starting the next.
+
+- **M0 — Environment check:** `reelgen doctor` checks ffmpeg, Node ≥ 22, Python, faster-whisper,
+  the HyperFrames CLI, `ANTHROPIC_API_KEY`, and the fonts. Install the HyperFrames + GSAP skills.
+  Write `docs/hyperframes-notes.md`.
+- **M1 — Audio path:** S1 (manual `--start` only), S2, S3. Print the words with their timings.
+- **M2 — Hello render:** a hand-written HyperFrames composition (one rectangle character, captions
+  from `words.json`, audio) renders to MP4. This proves the renderer, audio sync and captions before
+  any AI-generated visuals are involved.
+- **M3 — Bible:** S4 with character preview PNGs. I review the look here.
+- **M4 — Plan + compose:** S5 + S6 → the first fully generated clip.
+- **M5 — QA loop:** S7.
+- **M6 — Auto-select + polish:** `--auto` in S1, the summary output, error messages.
+
+## 10. Out of scope for the POC (later)
+
+Batch mode across my whole library · Part 2/3 continuity runs · Rhubarb lip sync · background music
+and SFX · a reusable character library across stories · uploading/scheduling · web UI.

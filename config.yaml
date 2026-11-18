@@ -1,0 +1,39 @@
+model_default: claude-sonnet-5-5
+model_compose: claude-opus-5-5
+model_bible: claude-opus-5-5     # S4 designs characters and draws their SVGs
+fps: 30
+width: 1080
+height: 1920
+target_duration: 30
+select_min: 26            # S1 --auto: allowed clip length (s)
+select_max: 34
+caption_script: roman      # roman | devanagari
+whisper_model: large-v3    # use "small" while iterating if slow
+qa_max_rounds: 1          # fix rounds after the first review (was 3; cut to fit the ~10 min target, decided 2026-11-18)
+model_qa: claude-sonnet-5-5   # S7 visual review (vision)
+qa_render_rounds: true      # S7: keep a draft MP4 of every reviewed round (out/<job>_qa<n>.mp4)
+render_preset: fast
+
+# renderer
+hyperframes_cli_version: "0.9.65"   # pinned so renders are reproducible
+hyperframes_telemetry: false        # sets HYPERFRAMES_NO_TELEMETRY=1 on every HyperFrames call
+
+# local fonts (no network fonts at render time)
+fonts:
+  caption_roman: assets/fonts/Poppins-ExtraBold.ttf
+  caption_devanagari: assets/fonts/NotoSansDevanagari.ttf   # variable font, weights 100-900
+
+# S3 word timestamps
+words_engine: elevenlabs       # elevenlabs (Scribe, needs ELEVENLABS_API_KEY) | whisper (local)
+scribe_model: scribe_v2
+# local whisper settings (words_engine: whisper; runs on CPU on Apple Silicon)
+whisper_language: hi
+whisper_device: cpu
+whisper_compute_type: int8
+whisper_initial_prompt: true   # feed the transcript text for this window as a spelling hint
+whisper_vad: true              # split on silences; without it large-v3 dropped half of a 30 s window
+
+# LLM calls
+llm_fallbacks: default         # server-side refusal fallback ("default" | none)
+compose_effort: medium         # S6: reasoning effort per part call
+compose_fix_rounds: 2         # S6: max model fix rounds after HyperFrames check errors
