@@ -888,7 +888,7 @@ def llm_cost(llm_dir: Path, since: float, names=("s4_rig_upgrade", "s4_view_svg"
             rec = json.loads(p.read_text())
         except (OSError, ValueError):
             continue
-        if rec.get("name") not in names or not rec.get("usage"):
+        if rec.get("name") not in names or not rec.get("usage") or rec.get("backend") == "claude_code":
             continue
         u = rec["usage"]
         pr = _price(rec.get("served_by") or rec.get("model") or "")

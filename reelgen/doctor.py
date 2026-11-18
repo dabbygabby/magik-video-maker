@@ -142,6 +142,9 @@ def check_api_key(cfg: dict, online: bool) -> list[dict]:
     load_env()
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
+        from reelgen.llm import backends
+        if "claude_code" in backends(cfg):
+            return [rec("ANTHROPIC_API_KEY", "warn", "not set; LLM calls run in Claude sessions only (no API fallback)")]
         return [rec("ANTHROPIC_API_KEY", "fail", "not set", "add ANTHROPIC_API_KEY=... to .env (copy .env.example)")]
     shown = f"set (sk-ant-…{key[-4:]})"
     if not online:
@@ -154,6 +157,24 @@ def check_api_key(cfg: dict, online: bool) -> list[dict]:
     except Exception as e:
         return [rec("ANTHROPIC_API_KEY", "fail", f"{shown}; online check failed: {e}", "verify key and model names in config.yaml")]
     return [rec("ANTHROPIC_API_KEY", "ok", shown + "; models verified")]
+
+
+def check_claude_session(cfg: dict) -> list[dict]:
+    """The Claude Code session backend: the claude CLI plus a long-lived token (presence only; no call)."""
+    import shutil
+    from reelgen.llm import _dotenv_token, backends
+    load_env()
+    order = backends(cfg)
+    exe = shutil.which(cfg.get("claude_cli", "claude"))
+    tok = _dotenv_token() or os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")
+    detail = f"backends: {' → '.join(order) or 'none'}"
+    if not exe:
+        return [rec("Claude session", "warn", detail + "; claude CLI not found",
+                    "npm i -g @anthropic-ai/claude-code (only needed for llm_backend auto/claude_code)")]
+    if not tok:
+        return [rec("Claude session", "warn", detail + "; no CLAUDE_CODE_OAUTH_TOKEN",
+                    "run `claude setup-token` and add CLAUDE_CODE_OAUTH_TOKEN=... to .env to use your subscription")]
+    return [rec("Claude session", "ok", detail + " (token set; presence only)")]
 
 
 def check_elevenlabs(cfg: dict, online: bool) -> list[dict]:
@@ -231,6 +252,7 @@ def run_doctor(online: bool = False, as_json: bool = False) -> int:
             ("HyperFrames CLI", check_hf_cli, (cfg,)),
             ("HyperFrames renderer deps", check_hf_deps, (cfg,)),
             ("ANTHROPIC_API_KEY", check_api_key, (cfg, online)),
+            ("Claude session", check_claude_session, (cfg,)),
             ("ELEVENLABS_API_KEY", check_elevenlabs, (cfg, online)),
             ("Fonts", check_fonts, (cfg,)),
             ("HyperFrames notes", check_notes, ()),

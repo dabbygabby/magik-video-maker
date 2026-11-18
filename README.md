@@ -41,6 +41,17 @@ Check the environment:
 .venv/bin/reelgen doctor
 ```
 
+**Use your Claude subscription instead of (or before) the API key** (optional): create a long-lived token and add it to `.env`. Every LLM call then runs in a headless Claude Code session (`claude -p`, tools and project settings off) on your subscription, and falls back to `ANTHROPIC_API_KEY` if a session fails (for example a usage limit). Needs the `claude` CLI (`npm i -g @anthropic-ai/claude-code`). `config.yaml: llm_backend` picks `auto` (default), `claude_code` or `api`; session calls show up as "(Claude session)" in the cost summary and are not counted as API spend.
+
+```bash
+claude setup-token
+```
+
+```bash
+# .env
+CLAUDE_CODE_OAUTH_TOKEN=...
+```
+
 Optionally verify the keys over the network:
 
 ```bash

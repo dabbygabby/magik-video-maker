@@ -54,6 +54,10 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > voice "Bunty" (`ibbx9zDYGvLgtYzRbqqG`), one TTS call per scene (`voice_take: scene`) for natural flow, `voice_tempo` 1.1;
 > scripts go `reelgen script` → `reelgen hooks` (Reels hook + CTA cards) → `reelgen polish` (spoken-storytelling wording).
 
+> Decided 2026-11-18: LLM calls can run in a headless Claude Code session (`claude -p`, stream-json in/out,
+> `--json-schema`, tools/settings/CLAUDE.md off) on the long-lived subscription token (`CLAUDE_CODE_OAUTH_TOKEN` from
+> `claude setup-token`), falling back to `ANTHROPIC_API_KEY` (`llm_backend: auto | claude_code | api`).
+
 **Claude: do not guess the HyperFrames API or CLI flags.** Read the installed skills and the repo
 README (`github.com/heygen-com/hyperframes`) first, and write down what you learn in
 `docs/hyperframes-notes.md`.

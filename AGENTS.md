@@ -36,6 +36,7 @@ Guide for coding agents (Claude Code, Codex, Cursor) working in this repo. Human
 | CLI commands / flags / summary output | `reelgen/cli.py`, `reelgen/pipeline.py` |
 | Models, durations, voice pacing, QA rounds, fonts | `config.yaml` (keys documented inline) |
 | Any LLM instruction (script, bible, plan, compose, QA, sound pick) | `prompts/<name>.md` |
+| How Claude is called (API key vs a headless Claude Code session on the subscription token, fallback order) | `reelgen/llm.py` (`backends`, `_call_cc`, `_call_api`), `llm_backend` / `claude_cli*` in `config.yaml` |
 | Script adaptation (word counts, schema) | `reelgen/scriptgen.py`, `prompts/s0_script.md`, `script_words_*` in `config.yaml` |
 | Reels hooks, hook card, CTA line/card (`reelgen hooks`) | `reelgen/scriptgen.py` (`punch_up`), `prompts/s0_hooks.md`; cards: `plan_cards` in `s5_plan.py`, `_cards_html` + CSS in `composer.py`, the cards block in `kit.js` |
 | Voice / TTS / timing of lines (scene takes, tempo, voice id) | `reelgen/voice.py`, `reelgen/stages/series_audio.py`, `voice_*`/`narrator_voice_id` in `config.yaml` |

@@ -41,6 +41,8 @@ def run_cost(job: Job, since: float) -> dict[str, Any]:
             if not usage:
                 continue
             model = rec.get("served_by") or rec.get("model") or "unknown"
+            if rec.get("backend") == "claude_code":
+                model += " (Claude session)"    # subscription usage, not API billing
             m = models.setdefault(model, dict(calls=0, input=0, output=0, cache_read=0, cache_write=0))
             m["calls"] += 1
             m["input"] += int(usage.get("input_tokens") or 0)
@@ -49,6 +51,9 @@ def run_cost(job: Job, since: float) -> dict[str, Any]:
             m["cache_write"] += int(usage.get("cache_creation_input_tokens") or 0)
     total, unknown = 0.0, False
     for model, m in models.items():
+        if model.endswith(" (Claude session)"):
+            m["cost"] = 0.0
+            continue
         pr = _price(model)
         if pr is None:
             m["cost"], unknown = None, True

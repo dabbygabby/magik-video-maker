@@ -1,5 +1,13 @@
-"""Thin Anthropic wrapper shared by all LLM stages: prompt templates, JSON schema output,
-validation retries, refusal fallback, and a log file per attempt."""
+"""Thin Claude wrapper shared by all LLM stages: prompt templates, JSON schema output, validation retries, refusal
+fallback, and a log file per attempt.
+
+Two backends (config `llm_backend`):
+- `api`: the Anthropic Messages API with ANTHROPIC_API_KEY (billed per token).
+- `claude_code`: a headless Claude Code session (`claude -p`) authenticated with the long-lived subscription token
+  from `claude setup-token` (CLAUDE_CODE_OAUTH_TOKEN), or the CLI's own login. The prompt, images and JSON schema go
+  in through stream-json; tools, settings, hooks and CLAUDE.md are off, so the model sees exactly our prompt.
+- `auto` (default): a Claude Code session first, the API when a session call fails (a usage limit, the CLI missing).
+"""
 from __future__ import annotations
 
 import base64
@@ -7,6 +15,9 @@ import inspect
 import json
 import os
 import re
+import shutil
+import subprocess
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -22,6 +33,10 @@ _LOG_LOCK = threading.Lock()
 _VAR = re.compile(r"\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}")
 
 RETRY_ECHO_MAX = 60000   # chars of a rejected answer echoed back on the retry
+CC_SYSTEM = ("You are a careful expert assistant inside an automated video pipeline. Follow the instructions in the "
+             "user message exactly and answer with the requested output only.")
+CC_TIMEOUT = 1800        # seconds for one Claude Code session call (big compose parts think for minutes)
+_CC_DOWN: dict = {}      # process-wide: once the subscription hits a usage limit, stop trying sessions
 
 
 class LLMError(StageError):
@@ -31,11 +46,13 @@ class LLMError(StageError):
 class LLM:
     def __init__(self, cfg: dict, log_dir: Path):
         load_env()
-        if not os.environ.get("ANTHROPIC_API_KEY"):
-            raise LLMError("ANTHROPIC_API_KEY is not set (add it to .env)")
         self.cfg = cfg
         self.log_dir = Path(log_dir)
-        self.client = anthropic.Anthropic(max_retries=4)
+        self.backends = backends(cfg)
+        if not self.backends:
+            raise LLMError("no Claude backend available: set ANTHROPIC_API_KEY, or CLAUDE_CODE_OAUTH_TOKEN (from "
+                           "`claude setup-token`) with the claude CLI installed, in .env")
+        self.client = anthropic.Anthropic(max_retries=4) if os.environ.get("ANTHROPIC_API_KEY") else None
 
     # ---- prompts -----------------------------------------------------------
     def render_prompt(self, name: str, variables: dict) -> str:
@@ -69,7 +86,23 @@ class LLM:
                 break
 
     # ---- request -----------------------------------------------------------
-    def _call(self, model, effort, schema, max_tokens, system, content):
+    def _call_api(self, model, effort, schema, max_tokens, system, content):
+        if self.client is None:
+            raise LLMError("ANTHROPIC_API_KEY is not set (add it to .env)")
+        try:
+            return self._call_api_raw(model, effort, schema, max_tokens, system, content)
+        except anthropic.AuthenticationError:
+            raise LLMError("ANTHROPIC_API_KEY was rejected")
+        except anthropic.NotFoundError:
+            raise LLMError(f"model {model} not found")
+        except anthropic.RateLimitError:
+            raise LLMError("rate limited by the Anthropic API — try again shortly")
+        except anthropic.APIStatusError as e:
+            raise LLMError(f"Anthropic API error {e.status_code}: {getattr(e, 'message', e)}")
+        except anthropic.APIConnectionError:
+            raise LLMError("can't reach the Anthropic API")
+
+    def _call_api_raw(self, model, effort, schema, max_tokens, system, content):
         kwargs: dict[str, Any] = dict(
             model=model, max_tokens=max_tokens,
             messages=[{"role": "user", "content": content}],
@@ -93,7 +126,85 @@ class LLM:
         else:
             stream_fn = self.client.messages.stream
         with stream_fn(**kwargs) as stream:
-            return stream.get_final_message()
+            msg = stream.get_final_message()
+        usage = None
+        try:
+            usage = msg.usage.model_dump()
+        except Exception:
+            pass
+        return {"text": "".join(b.text for b in msg.content if b.type == "text"), "stop_reason": msg.stop_reason,
+                "stop_details": getattr(msg, "stop_details", None), "usage": usage,
+                "served_by": getattr(msg, "model", None), "request_id": getattr(msg, "_request_id", None)}
+
+    def _call_cc(self, model, effort, schema, max_tokens, system, content):
+        """One headless Claude Code session call (see the module docstring). Raises LLMError on any failure."""
+        exe = shutil.which(self.cfg.get("claude_cli", "claude"))
+        if not exe:
+            raise LLMError("the claude CLI is not installed (npm i -g @anthropic-ai/claude-code)")
+        args = [exe, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
+                "--model", model, "--tools", "", "--system-prompt", system or CC_SYSTEM,
+                "--no-session-persistence", "--setting-sources", ""]
+        if effort:
+            args += ["--effort", effort]
+        if schema:
+            args += ["--json-schema", json.dumps(schema)]
+        env = dict(os.environ)
+        env.pop("ANTHROPIC_API_KEY", None)          # the session must run on the subscription token, not the API key
+        tok = _dotenv_token()
+        if tok:                                     # .env wins over a token inherited from a parent Claude app
+            env["CLAUDE_CODE_OAUTH_TOKEN"] = tok
+        line = json.dumps({"type": "user", "message": {"role": "user", "content": content}})
+        with tempfile.TemporaryDirectory(prefix="reelgen-cc-") as cwd:   # empty dir: no project CLAUDE.md
+            try:
+                p = subprocess.run(args, input=line + "\n", capture_output=True, text=True, cwd=cwd, env=env,
+                                   timeout=float(self.cfg.get("claude_cli_timeout", CC_TIMEOUT)))
+            except subprocess.TimeoutExpired:
+                raise LLMError("the Claude Code session timed out")
+        result = None
+        for ln in (p.stdout or "").splitlines():
+            try:
+                ev = json.loads(ln)
+            except ValueError:
+                continue
+            if ev.get("type") == "result":
+                result = ev
+        if result is None:
+            tail = (p.stderr or p.stdout or "").strip()[-300:]
+            raise LLMError(f"the Claude Code session failed (exit {p.returncode}): {tail}")
+        if result.get("is_error") or result.get("subtype") != "success":
+            msg = str(result.get("result") or result.get("subtype") or "error")[:300]
+            if re.search(r"usage limit|rate limit|limit reached|quota|overloaded", msg, re.I):
+                _CC_DOWN["reason"] = msg
+            raise LLMError(f"the Claude Code session returned an error: {msg}")
+        if schema and result.get("structured_output") is not None:
+            text = json.dumps(result["structured_output"], ensure_ascii=False)
+        else:
+            text = str(result.get("result") or "")
+        mu = result.get("modelUsage") or {}
+        return {"text": text, "stop_reason": "end_turn", "stop_details": None, "usage": result.get("usage"),
+                "served_by": next(iter(mu), model), "request_id": result.get("session_id"),
+                "list_cost_usd": result.get("total_cost_usd")}
+
+    def _call(self, model, effort, schema, max_tokens, system, content, rec):
+        """Try the configured backends in order; record which one answered in rec["backend"]."""
+        errors = []
+        for b in self.backends:
+            if b == "claude_code" and _CC_DOWN:
+                errors.append(f"claude_code skipped: {_CC_DOWN['reason'][:120]}")
+                continue
+            try:
+                out = (self._call_cc if b == "claude_code" else self._call_api)(
+                    model, effort, schema, max_tokens, system, content)
+                rec["backend"] = b
+                if errors:
+                    rec["backend_errors"] = errors
+                return out
+            except LLMError as e:
+                errors.append(f"{b}: {e}")
+                if b == self.backends[-1]:
+                    rec["backend_errors"] = errors
+                    raise
+        raise LLMError("; ".join(errors) or "no Claude backend available")
 
     def ask(self, name: str, variables: dict, *, schema: dict | None = None, model: str | None = None,
             effort: str | None = None, max_tokens: int = 16000, images: list[Path] | None = None,
@@ -120,44 +231,27 @@ class LLM:
                 stop_reason=None, usage=None, request_id=None, seconds=None, error=None)
             content = [*image_blocks, {"type": "text", "text": prompt}]
             try:
-                msg = self._call(model, effort, schema, max_tokens, system, content)
-            except anthropic.AuthenticationError as e:
-                err = LLMError("ANTHROPIC_API_KEY was rejected")
-            except anthropic.NotFoundError as e:
-                err = LLMError(f"model {model} not found")
-            except anthropic.RateLimitError as e:
-                err = LLMError("rate limited by the Anthropic API — try again shortly")
-            except anthropic.APIStatusError as e:
-                err = LLMError(f"Anthropic API error {e.status_code}: {getattr(e, 'message', e)}")
-            except anthropic.APIConnectionError as e:
-                err = LLMError("can't reach the Anthropic API")
-            else:
-                err = None
-            if err is not None:
+                msg = self._call(model, effort, schema, max_tokens, system, content, rec)
+            except LLMError as err:
                 rec.update(seconds=round(time.time() - t0, 2), error=str(err))
                 self._log(name, **rec)
-                raise err
+                raise
 
-            text = "".join(b.text for b in msg.content if b.type == "text")
-            usage = None
-            try:
-                usage = msg.usage.model_dump()
-            except Exception:
-                pass
-            rec.update(served_by=getattr(msg, "model", None), response_text=text,
-                       stop_reason=msg.stop_reason, usage=usage,
-                       request_id=getattr(msg, "_request_id", None),
-                       seconds=round(time.time() - t0, 2))
+            text = msg["text"]
+            rec.update(served_by=msg["served_by"], response_text=text, stop_reason=msg["stop_reason"],
+                       usage=msg["usage"], request_id=msg["request_id"], seconds=round(time.time() - t0, 2))
+            if msg.get("list_cost_usd") is not None:
+                rec["list_cost_usd"] = msg["list_cost_usd"]
 
-            if msg.stop_reason == "refusal":
-                sd = getattr(msg, "stop_details", None)
+            if msg["stop_reason"] == "refusal":
+                sd = msg.get("stop_details")
                 category = getattr(sd, "category", None) or (sd.get("category") if isinstance(sd, dict) else None) or "unknown"
                 expl = getattr(sd, "explanation", None) or (sd.get("explanation") if isinstance(sd, dict) else None) or ""
                 e = LLMError(f"the model declined ({category}): {expl}")
                 rec["error"] = str(e)
                 self._log(name, **rec)
                 raise e
-            if msg.stop_reason == "max_tokens":
+            if msg["stop_reason"] == "max_tokens":
                 e = LLMError(f"response hit max_tokens ({max_tokens}) before finishing; raise max_tokens or shorten the input")
                 rec["error"] = str(e)
                 self._log(name, **rec)
@@ -183,3 +277,25 @@ class LLM:
             self._log(name, **rec)
             return data
         raise LLMError(f"{name}: model output failed validation after {retries + 1} attempts: {last_err}")
+
+
+def _dotenv_token() -> str | None:
+    try:
+        from dotenv import dotenv_values
+        return dotenv_values(ROOT / ".env").get("CLAUDE_CODE_OAUTH_TOKEN") or None
+    except Exception:  # noqa: BLE001 - no .env / no python-dotenv: use the environment as is
+        return None
+
+
+def backends(cfg: dict) -> list[str]:
+    """The backends to try, in order, from config `llm_backend` (auto | claude_code | api) and what is available."""
+    load_env()
+    mode = str(cfg.get("llm_backend", "auto")).lower()
+    has_api = bool(os.environ.get("ANTHROPIC_API_KEY"))
+    has_cc = bool(shutil.which(cfg.get("claude_cli", "claude"))) and (
+        bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or _dotenv_token()) or mode == "claude_code")
+    if mode == "api":
+        return ["api"] if has_api else []
+    if mode == "claude_code":
+        return ["claude_code"] + (["api"] if has_api and cfg.get("llm_api_fallback", True) else [])
+    return (["claude_code"] if has_cc else []) + (["api"] if has_api else [])

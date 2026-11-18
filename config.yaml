@@ -38,6 +38,10 @@ whisper_initial_prompt: true   # feed the transcript text for this window as a s
 whisper_vad: true              # split on silences; without it large-v3 dropped half of a 30 s window
 
 # LLM calls
+llm_backend: auto              # auto: a Claude Code session (CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`) first,
+                               #   the API key when a session fails | claude_code | api
+claude_cli: claude             # the Claude Code CLI used for session calls
+claude_cli_timeout: 1800       # seconds per session call
 llm_fallbacks: default         # server-side refusal fallback ("default" | none)
 compose_effort: medium         # S6: reasoning effort per part call
 compose_fix_rounds: 2         # S6: max model fix rounds after HyperFrames check errors

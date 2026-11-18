@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 import reelgen.llm as llm_mod
@@ -94,6 +96,8 @@ def test_render_prompt(tmp_path, monkeypatch):
 def test_no_key(monkeypatch, tmp_path):
     monkeypatch.setattr(llm_mod, "load_env", lambda: None)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("CLAUDE_CODE_OAUTH_TOKEN", raising=False)
+    monkeypatch.setattr(llm_mod, "_dotenv_token", lambda: None)
     with pytest.raises(LLMError):
         LLM({}, tmp_path)
 
@@ -252,3 +256,38 @@ def test_respell_failed_batch_with_needs_raises(monkeypatch, tmp_path):
     b = s3.split_batches(ws0, 100)
     with pytest.raises(StageError, match="batch 2/"):
         _run_respell(monkeypatch, tmp_path, 250, True, fail=[ws0[b[1][0]]["w"]])
+
+
+
+def test_backend_order(monkeypatch):
+    monkeypatch.setattr(llm_mod, "load_env", lambda: None)
+    monkeypatch.setattr(llm_mod, "_dotenv_token", lambda: None)
+    monkeypatch.setattr(llm_mod.shutil, "which", lambda name: "/usr/bin/claude")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "t")
+    assert llm_mod.backends({}) == ["claude_code", "api"]
+    assert llm_mod.backends({"llm_backend": "api"}) == ["api"]
+    monkeypatch.delenv("CLAUDE_CODE_OAUTH_TOKEN")
+    assert llm_mod.backends({}) == ["api"]                       # auto uses a session only with a token
+    assert llm_mod.backends({"llm_backend": "claude_code"}) == ["claude_code", "api"]
+
+
+def test_session_failure_falls_back_to_the_api(monkeypatch, tmp_path):
+    monkeypatch.setattr(llm_mod, "load_env", lambda: None)
+    monkeypatch.setattr(llm_mod, "_dotenv_token", lambda: "t")
+    monkeypatch.setattr(llm_mod.shutil, "which", lambda name: "/usr/bin/claude")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    L = LLM({"model_default": "m"}, tmp_path)
+
+    def cc(*a):
+        raise LLMError("usage limit reached")
+    monkeypatch.setattr(L, "_call_cc", cc)
+    monkeypatch.setattr(L, "_call_api", lambda *a: {"text": "hi", "stop_reason": "end_turn", "usage": None,
+                                                     "served_by": "m", "request_id": None})
+    (tmp_path / "p").mkdir()
+    monkeypatch.setattr(llm_mod, "ROOT", tmp_path / "p")
+    (tmp_path / "p" / "prompts").mkdir()
+    (tmp_path / "p" / "prompts" / "t.md").write_text("hello")
+    assert L.ask("t", {}) == "hi"
+    log = json.loads(next((tmp_path).glob("*_t.json")).read_text())
+    assert log["backend"] == "api" and "usage limit" in log["backend_errors"][0]
