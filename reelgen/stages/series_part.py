@@ -45,6 +45,8 @@ def run(job: Job, cfg: dict) -> None:
     script = json.loads(sp.read_text())
     part = pick_part(script, int(part_no), job.extra.get("scenes"))
     part["story"] = story
+    if script.get("voice_id"):          # a story can be narrated by a different voice than config's narrator
+        part["voice_id"] = script["voice_id"]
     part["series_title"] = script.get("title", story)
     job.write_json("part.json", part)
     job.write_json("select.json", {

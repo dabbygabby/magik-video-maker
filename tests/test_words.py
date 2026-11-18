@@ -348,3 +348,30 @@ def test_blocked_patterns():
                 "OAuth token has expired. Please run /login", "Invalid API key · Please run /login"):
         assert llm_mod._BLOCKED.search(msg), msg
     assert not llm_mod._BLOCKED.search("Overloaded")
+
+
+def test_session_limit_message_is_recognised():
+    assert llm_mod._BLOCKED.search("You've hit your session limit · resets 1am (Asia/Calcutta)")
+    assert llm_mod._BLOCKED.search("You've hit your weekly limit · resets Mon 5pm")
+
+
+def test_token_only_retries_the_same_token_after_a_reset(monkeypatch, tmp_path):
+    monkeypatch.setattr(llm_mod, "load_env", lambda: None)
+    monkeypatch.setattr(llm_mod.shutil, "which", lambda name: "/usr/bin/claude")
+    monkeypatch.setenv("REELGEN_LLM_MODE", "token_only")
+    monkeypatch.setattr(llm_mod, "WAIT_FILE", tmp_path / "WAITING.txt")
+    monkeypatch.setattr(llm_mod, "_dotenv_token", lambda: "same")
+    llm_mod._CC_DOWN.clear()
+    L = LLM({"model_default": "m", "claude_token_wait": 100, "claude_token_retry": 0}, tmp_path)
+    state = {"n": 0}
+
+    def cc(*a):
+        state["n"] += 1
+        if state["n"] == 1:                       # limit hit, then the user resets it: same token works on the retry
+            llm_mod._CC_DOWN.update(reason="You've hit your session limit", token="same")
+            raise llm_mod.SessionBlocked("You've hit your session limit")
+        return {"text": "ok", "stop_reason": "end_turn", "usage": None, "served_by": "m", "request_id": None}
+    monkeypatch.setattr(L, "_call_cc", cc)
+    monkeypatch.setattr(llm_mod.time, "sleep", lambda s: None)
+    out = L._call("m", None, None, 100, None, [{"type": "text", "text": "x"}], {})
+    assert out["text"] == "ok" and state["n"] == 2 and not (tmp_path / "WAITING.txt").exists() and not llm_mod._CC_DOWN

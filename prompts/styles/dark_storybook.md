@@ -11,5 +11,18 @@
 - The **caption band** (viewBox y 1248–1464) must be **dark and plain**: darkest ground colours only, no sky, horizon,
   glow or bright path across it. Let the ground darken towards the bottom.
 - At least four depth values (sky, far, mid, ground) with atmospheric perspective (farther = lighter and less saturated).
-- **Living details:** 4–8 small things that move, each in its own `<g data-motion="…">` inside the layer it belongs to
-  (see "Living props" below): a flickering lamp or window, drifting mist, swaying grass or branches, a slow cloud.
+- **Living details (4–8, subtle):** small things that move, each its own `<g data-motion="…" data-pivot="x y">` inside the
+  layer it belongs to: `flicker` (a lantern flame, a lit window, a phone screen), `drift` (mist banks, a slow cloud across
+  the moon, a bat far away; `data-amp` in px), `sway` (grass, a hanging branch, a cloth on a line; pivot = the attachment
+  point), `blink` (a firefly, a distant light), `rise` (smoke from a chulha, breath in cold air), `pulse` (a dim glow).
+  Keep them slow and quiet (long `data-period`); horror needs stillness with a little life, never busy motion.
+
+## Motion
+- **Restraint: horror lives in atmosphere, not in graphics.** Light, shadow, fog, a slow push, a held silence and the
+  characters' acting carry the shot. Use the motion helpers sparingly: at most **one** story graphic in a shot, and only
+  when the line names a concrete thing worth showing (a name being called, a phone, a date, a number); never a pile of
+  cards, pop-ups, price tags or counters.
+- At most one handwritten annotation per scene, faint (low opacity, chalk-like, `class="hand"`), only for an eerie
+  detail ("wahi ped", "naam"). No stickers, no bouncy `pop`/`slam` except one `slam` for a real scare in a scene.
+- Prefer slow fades, drifts and reveals (`fly` with a long duration, `drawOn` of a crack or a shadow line) over snappy
+  entrances. Empty frames are allowed: dread needs space.

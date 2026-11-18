@@ -398,7 +398,7 @@ def _synthesize_takes(job: Job, cfg: dict, lines: list[dict], voice_id: str, vdi
 # ---------------------------------------------------------------- main entry
 def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
     lines = flatten_lines(part)
-    voice_id = cfg.get("narrator_voice_id")
+    voice_id = part.get("voice_id") or cfg.get("narrator_voice_id")
     if not voice_id:
         raise StageError("config.yaml has no narrator_voice_id")
     vdir = job.path("voice")

@@ -37,3 +37,8 @@
   `data-amp` (degrees for spin/sway, pixels for bob/drift/rise) and `data-period` (seconds per cycle). Keep each living
   group small and self-contained (its own shapes only) so it can move without tearing the drawing.
 - Contact shadows under furniture and objects; atmospheric depth by lightening and desaturating far layers.
+
+## Motion
+- **Lively but readable:** each new phrase can add one element (a sticker card, an icon, a number, a label) and keep it;
+  at most 4 such elements on screen in a shot, and fewer when the characters are acting something out. A clear empty
+  area around faces and the caption card; when in doubt, leave it out.

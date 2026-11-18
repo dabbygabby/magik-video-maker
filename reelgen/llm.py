@@ -214,6 +214,8 @@ class LLM:
                 try:
                     out = (self._call_cc if b == "claude_code" else self._call_api)(
                         model, effort, schema, max_tokens, system, content)
+                    if b == "claude_code" and (_CC_DOWN or WAIT_FILE.exists()):
+                        _resumed("Claude is available again")
                     rec["backend"] = b
                     if errors:
                         rec["backend_errors"] = errors
@@ -308,7 +310,8 @@ class LLM:
         raise LLMError(f"{name}: model output failed validation after {retries + 1} attempts: {last_err}")
 
 
-_BLOCKED = re.compile(r"usage limit|limit reached|hit your limit|out of (?:extra )?usage|quota|resets? (?:at|in)|"
+_BLOCKED = re.compile(r"usage limit|session limit|weekly limit|limit reached|hit your (?:\w+ )?limit|"
+                      r"out of (?:extra )?usage|quota|resets? (?:at |in )?\d|"
                       r"oauth|invalid (?:api key|token)|token (?:has )?expired|not logged in|please run /login|"
                       r"authentication|unauthori[sz]ed|\b401\b|\b403\b", re.I)
 WAIT_FILE = ROOT / "work" / "CLAUDE_TOKEN_WAITING.txt"
@@ -321,26 +324,35 @@ def wait_for_new_token(cfg: dict, reason: str, poll: float = 15.0) -> None:
     resume together), or give up after `claude_token_wait` seconds."""
     old = _CC_DOWN.get("token") or _dotenv_token()
     limit = float(cfg.get("claude_token_wait", 6 * 3600))
+    retry = float(cfg.get("claude_token_retry", 600))     # also retry the SAME token this often (a reset limit)
+    since = _CC_DOWN.setdefault("since", time.time())
     with _WAIT_LOCK:
         if not WAIT_FILE.exists() and _dotenv_token() == old:
             msg = (f"⏸ Claude subscription limit reached or token rejected: {reason[:200]}\n"
-                   f"  Waiting for a new CLAUDE_CODE_OAUTH_TOKEN in .env (checked every {poll:.0f} s; the run "
-                   f"continues by itself when it changes; gives up after {limit / 3600:.1f} h).")
+                   f"  Waiting for a new CLAUDE_CODE_OAUTH_TOKEN in .env (checked every {poll:.0f} s) and retrying the "
+                   f"current token every {retry / 60:.0f} min (a reset limit); the run continues by itself; gives up "
+                   f"after {limit / 3600:.1f} h.")
             print(msg, flush=True)
             WAIT_FILE.parent.mkdir(parents=True, exist_ok=True)
             WAIT_FILE.write_text(time.strftime("%Y-%m-%d %H:%M:%S ") + msg + "\n")
     t0 = time.time()
-    while time.time() - t0 < limit:
+    while time.time() - since < limit:
         tok = _dotenv_token()
         if tok and tok != old:
-            with _WAIT_LOCK:
-                if WAIT_FILE.exists():
-                    WAIT_FILE.unlink(missing_ok=True)
-                    print("▶ new Claude token found in .env; continuing", flush=True)
-            _CC_DOWN.clear()
+            _resumed("new Claude token found in .env")
             return
+        if time.time() - t0 >= retry:
+            return                                    # let the caller try the same token again (the limit may have reset)
         time.sleep(poll)
     raise LLMError(f"gave up waiting for a new CLAUDE_CODE_OAUTH_TOKEN after {limit / 3600:.1f} h ({reason[:120]})")
+
+
+def _resumed(why: str) -> None:
+    with _WAIT_LOCK:
+        if WAIT_FILE.exists():
+            WAIT_FILE.unlink(missing_ok=True)
+            print(f"▶ {why}; continuing", flush=True)
+    _CC_DOWN.clear()
 
 
 def _dotenv_token() -> str | None:

@@ -180,7 +180,9 @@ def run(job: Job, cfg: dict) -> None:
     bsets = {s["id"]: s for s in bible["settings"]}
     bprops = bible.get("props") or {}
     caps = [{"text": c["text"], "start": c["start"], "end": c["end"]} for c in plan.get("captions", [])]
-    base = {"kit": kit, "story": bible["story"], "style": bible["style"]}
+    from reelgen import styles
+    base = {"kit": kit, "story": bible["story"], "style": bible["style"],
+            "motion_rules": styles.section(styles.direction(bible), "Motion")}
 
     def neighbour(s):
         return {"id": s["id"], "framing": s.get("framing"), "beat": s.get("beat")} if s else None

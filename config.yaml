@@ -43,6 +43,7 @@ llm_backend: auto              # auto: a Claude Code session (CLAUDE_CODE_OAUTH_
 claude_cli: claude             # the Claude Code CLI used for session calls
 claude_cli_timeout: 1800       # seconds per session call
 claude_token_wait: 21600       # token_only: how long a run waits for a new token in .env after a limit (s)
+claude_token_retry: 600        # token_only: while waiting, retry the current token this often (s), in case the limit reset
 llm_fallbacks: default         # server-side refusal fallback ("default" | none)
 compose_effort: medium         # S6: reasoning effort per part call
 compose_fix_rounds: 2         # S6: max model fix rounds after HyperFrames check errors
