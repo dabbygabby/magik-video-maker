@@ -19,7 +19,26 @@ STAGE_MODULES = {
     "qa": "reelgen.stages.s7_qa",
     "render": "reelgen.stages.s8_render",
 }  # the runner skips stages that aren't built
+SERIES_STAGE_MODULES = {
+    **STAGE_MODULES,
+    "select": "reelgen.stages.series_part",
+    "audio": "reelgen.stages.series_audio",
+    "words": "reelgen.stages.series_words",   # no-op: the audio stage writes words.json
+}
 MILESTONE: dict[str, str] = {}
+
+
+def stage_module(job: Job, name: str):
+    """The module that runs stage `name` for this job: series jobs (job.extra["story"]) use the script-mode
+    stages, every other job the normal ones. Imported lazily so a missing module only fails the stage that
+    needs it."""
+    table = SERIES_STAGE_MODULES if job.extra.get("story") else STAGE_MODULES
+    try:
+        return importlib.import_module(table[name])
+    except ModuleNotFoundError as e:
+        if e.name and table[name].startswith(e.name):
+            raise StageError(f"stage {name}: module {table[name]} is not installed yet") from e
+        raise
 
 
 def friendly(exc: BaseException, stage: str) -> str:
@@ -60,7 +79,7 @@ def plan_run(job: Job, from_stage: str | None = None, modules: dict | None = Non
     for idx, name in enumerate(STAGES):
         if name not in implemented:
             continue
-        mod = modules[name] if modules is not None else importlib.import_module(STAGE_MODULES[name])
+        mod = modules[name] if modules is not None else stage_module(job, name)
         if out or (from_idx is not None and idx >= from_idx) or not all(job.path(o).exists() for o in mod.OUTPUTS):
             out.append(name)
     return out
@@ -104,7 +123,7 @@ def run_pipeline(job: Job, cfg: dict, from_stage: str | None = None, console=Non
     for idx, name in enumerate(STAGES):
         if name not in implemented:
             continue
-        mod = modules[name] if modules is not None else importlib.import_module(STAGE_MODULES[name])
+        mod = modules[name] if modules is not None else stage_module(job, name)
         forced = ran_any or (from_idx is not None and idx >= from_idx)
         if forced:
             for out in mod.OUTPUTS:

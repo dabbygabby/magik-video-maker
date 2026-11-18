@@ -1,0 +1,322 @@
+{
+ "fps": 30,
+ "duration": 26.0,
+ "part_label": "PART 1",
+ "title": "Kit v2",
+ "shots": [
+  {
+   "id": "s1",
+   "scene": "intro",
+   "start": 0.0,
+   "end": 3.0,
+   "setting": "pasture",
+   "angle": "wide",
+   "camera": {
+    "type": "push_in",
+    "from": 1.0,
+    "to": 1.06
+   },
+   "characters": [
+    {
+     "id": "hero",
+     "x": 0.35,
+     "y": 0.8,
+     "scale": 1.0,
+     "facing": "right",
+     "view": "front",
+     "actions": [],
+     "acting": [],
+     "speaking": [
+      {
+       "start": 0.4,
+       "end": 2.6
+      }
+     ]
+    }
+   ],
+   "props": [
+    {
+     "id": "phone",
+     "held_by": "hero",
+     "hand": "r",
+     "scale": 0.9,
+     "enter_t": 0
+    },
+    {
+     "id": "cow",
+     "x": 0.74,
+     "y": 0.74,
+     "scale": 0.9,
+     "facing": "left",
+     "enter_t": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "scene": "walk",
+   "start": 3.0,
+   "end": 7.0,
+   "setting": "pasture",
+   "angle": "reverse",
+   "transition_in": "cross_dissolve",
+   "camera": {
+    "type": "drift"
+   },
+   "characters": [
+    {
+     "id": "hero",
+     "x": 0.25,
+     "y": 0.8,
+     "scale": 1.0,
+     "facing": "right",
+     "view": "front",
+     "actions": [
+      {
+       "do": "walk_to",
+       "x": 0.6,
+       "y": 0.8,
+       "t": 3.6,
+       "dur": 2.0
+      }
+     ],
+     "acting": [],
+     "speaking": []
+    }
+   ],
+   "props": [
+    {
+     "id": "phone",
+     "held_by": "hero",
+     "hand": "r",
+     "scale": 0.9,
+     "enter_t": 0
+    },
+    {
+     "id": "cow",
+     "x": 0.8,
+     "y": 0.72,
+     "scale": 0.9,
+     "facing": "left",
+     "enter_t": 0.0
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "scene": "walk",
+   "start": 7.0,
+   "end": 10.5,
+   "setting": "pasture",
+   "angle": "reverse",
+   "transition_in": "continuous",
+   "camera": {
+    "type": "pull_out",
+    "from": 1.15,
+    "to": 1.0,
+    "focus_x": 0.6,
+    "focus_y": 0.55
+   },
+   "characters": [
+    {
+     "id": "hero",
+     "x": 0.6,
+     "y": 0.8,
+     "scale": 1.0,
+     "facing": "right",
+     "view": "front",
+     "actions": [
+      {
+       "do": "turn",
+       "view": "three_quarter",
+       "facing": "left",
+       "t": 8.0
+      }
+     ],
+     "acting": [],
+     "speaking": []
+    }
+   ],
+   "props": []
+  },
+  {
+   "id": "s4",
+   "scene": "walk",
+   "start": 10.5,
+   "end": 14.0,
+   "setting": "pasture",
+   "angle": "reverse",
+   "transition_in": "continuous",
+   "camera": {
+    "type": "push_in",
+    "from": 1.0,
+    "to": 1.1,
+    "focus_x": 0.6,
+    "focus_y": 0.4
+   },
+   "characters": [
+    {
+     "id": "hero",
+     "x": 0.6,
+     "y": 0.8,
+     "scale": 1.0,
+     "facing": "left",
+     "view": "three_quarter",
+     "actions": [
+      {
+       "do": "pose_to",
+       "pose": "kneeling",
+       "t": 11.2
+      },
+      {
+       "do": "arm_raise_r",
+       "t": 12.4,
+       "dur": 1.0
+      }
+     ],
+     "acting": [],
+     "speaking": []
+    }
+   ],
+   "props": []
+  },
+  {
+   "id": "s5",
+   "scene": "night",
+   "start": 14.0,
+   "end": 18.0,
+   "setting": "pasture",
+   "angle": "wide",
+   "transition_in": "whip_pan",
+   "camera": {
+    "type": "static"
+   },
+   "characters": [
+    {
+     "id": "hero",
+     "x": 0.5,
+     "y": 0.8,
+     "scale": 1.0,
+     "facing": "right",
+     "view": "front",
+     "actions": [],
+     "acting": [],
+     "speaking": []
+    }
+   ],
+   "props": [
+    {
+     "id": "phone",
+     "held_by": "hero",
+     "hand": "r",
+     "scale": 0.9,
+     "enter_t": 0
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "scene": "zoom",
+   "start": 18.0,
+   "end": 20.5,
+   "setting": "pasture",
+   "angle": "reverse",
+   "transition_in": "zoom_through",
+   "camera": {
+    "type": "push_in",
+    "focus_x": 0.5,
+    "focus_y": 0.5
+   },
+   "characters": [
+    {
+     "id": "hero",
+     "x": 0.5,
+     "y": 0.8,
+     "scale": 1.0,
+     "facing": "right",
+     "view": "front",
+     "actions": [],
+     "acting": [],
+     "speaking": []
+    }
+   ],
+   "props": []
+  },
+  {
+   "id": "s7",
+   "scene": "flash",
+   "start": 20.5,
+   "end": 23.0,
+   "setting": "pasture",
+   "angle": "wide",
+   "transition_in": "flash",
+   "camera": {
+    "type": "static"
+   },
+   "characters": [
+    {
+     "id": "hero",
+     "x": 0.4,
+     "y": 0.8,
+     "scale": 1.0,
+     "facing": "right",
+     "view": "front",
+     "actions": [],
+     "acting": [],
+     "speaking": []
+    }
+   ],
+   "props": []
+  },
+  {
+   "id": "s8",
+   "scene": "dip",
+   "start": 23.0,
+   "end": 26.0,
+   "setting": "pasture",
+   "angle": "reverse",
+   "transition_in": "dip_to_black",
+   "camera": {
+    "type": "drift"
+   },
+   "characters": [
+    {
+     "id": "hero",
+     "x": 0.6,
+     "y": 0.8,
+     "scale": 1.0,
+     "facing": "right",
+     "view": "front",
+     "actions": [],
+     "acting": [],
+     "speaking": []
+    }
+   ],
+   "props": []
+  }
+ ],
+ "captions": [
+  {
+   "id": "cap-0",
+   "text": "Kaun hai?",
+   "start": 0.5,
+   "end": 1.6,
+   "words": [
+    "Kaun",
+    "hai?"
+   ],
+   "emphasis": "Kaun"
+  },
+  {
+   "id": "cap-1",
+   "text": "Saamne aa",
+   "start": 4.0,
+   "end": 5.2,
+   "words": [
+    "Saamne",
+    "aa"
+   ],
+   "emphasis": "aa"
+  }
+ ]
+}

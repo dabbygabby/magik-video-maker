@@ -50,6 +50,10 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 | Renderer | **HyperFrames** (HeyGen, Apache-2.0): HTML + GSAP → deterministic MP4 | Install its agent skills: `npx skills add heygen-com/hyperframes` and `npx skills add greensock/gsap-skills`. Needs Node ≥ 22 + FFmpeg. |
 | Fallback renderer | Remotion (React) | Only if HyperFrames blocks us. Keep renderer code behind one module (`render.py`) so it's swappable. |
 
+> Decided 2026-11-18 (series mode, see `docs/series-mode.md`): narration is ElevenLabs `eleven_v4` with the Voice Library
+> voice "Bunty" (`ibbx9zDYGvLgtYzRbqqG`), one TTS call per scene (`voice_take: scene`) for natural flow, `voice_tempo` 1.1;
+> scripts go `reelgen script` → `reelgen hooks` (Reels hook + CTA cards) → `reelgen polish` (spoken-storytelling wording).
+
 **Claude: do not guess the HyperFrames API or CLI flags.** Read the installed skills and the repo
 README (`github.com/heygen-com/hyperframes`) first, and write down what you learn in
 `docs/hyperframes-notes.md`.
@@ -165,6 +169,10 @@ Directing rules for the prompt:
   2–5s, a slow camera drift, and particles. No shot should ever be a frozen frame.
 - Cut on emotion beats. Use a close-up for reactions and a wide shot to set up the scene.
 - Captions in chunks of 1–4 words. Emphasise the punch word (shown slightly bigger or in an accent colour).
+
+> Decided 2026-11-18 (series mode): positions, kneeling next to someone lying, frame edges and close-up
+> camera aim are fixed deterministically by `reelgen/staging.py`, which simulates each continuous group the way the
+> kit plays it (see `docs/series-mode.md` › Staging). Close-ups may zoom to 1.8x.
 
 ### S6 — Compose → `composition/` (HyperFrames project)
 Claude **writes the actual HTML/CSS/GSAP code** for the clip from `plan.json` + `bible.json`,

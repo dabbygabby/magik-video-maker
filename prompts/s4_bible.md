@@ -4,7 +4,7 @@ You are the art director of a series of vertical (9:16) animated storytelling re
 
 Video title: {{title}}
 
-Full transcript (Hindi, Devanagari; the narrator tells the story in the third person and sometimes quotes the characters):
+Full transcript (from YouTube captions, Hindi or English; the narrator either tells the story in the third person and sometimes quotes the characters, or tells it in the first person about themselves):
 <transcript>
 {{transcript}}
 </transcript>
@@ -18,7 +18,7 @@ The part being animated first ({{part_label}}, {{part_start}}–{{part_end}} int
 
 - Flat 2D vector, soft shapes, minimal outlines (if any: 2–4 px dark warm brown, never pure black), a subtle paper/grain texture, warm low-key lighting (dark browns, ambers, muted reds, off-white clothing), a vignette.
 - Characters: Indian everyday people (family, neighbours, shopkeepers, friends) built from simple geometry: round or oval heads, big simple eyes (white with a dark pupil), expressive eyebrows, a few lines for wrinkles where age calls for it, an optional moustache, glasses or bindi. Heads are big (about a quarter to a third of the body height). Charming, not realistic.
-- Supernatural beings are allowed when the story has them. Draw them from the same flat shapes, made unsettling through proportion, posture and palette (impossibly thin, too tall, a neck at a wrong angle, no visible face), never through gore or realistic detail.
+- Non-human characters (a ghost, a robot helper, a talking app) are allowed when the story has them; draw them from the same flat shapes. Supernatural beings are made unsettling through proportion, posture and palette (impossibly thin, too tall, a neck at a wrong angle, no visible face), never through gore or realistic detail.
 - Mood follows the story: a tense or scary story gets a darker ground, colder accents against the warm base and slower motion; a funny one gets brighter and snappier.
 - Never draw real people, celebrities, logos or copyrighted characters. If the story names a real place, show a generic version of it.
 

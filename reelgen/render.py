@@ -70,8 +70,23 @@ def lint(cfg: dict, project: Path) -> dict:
     return _run_json(cfg, "lint", "lint", str(project), "--json", timeout=120)
 
 
-def check(cfg: dict, project: Path, *extra: str) -> dict:
-    return _run_json(cfg, "check", "check", str(project), "--json", *extra, timeout=300)
+def scaled_timeout(default: float, duration: float | None, k: float) -> float:
+    """max(default, duration * k): long compositions get proportionally more time."""
+    return max(default, float(duration or 0) * k)
+
+
+def check(cfg: dict, project: Path, *extra: str, timeout: float | None = None) -> dict:
+    return _run_json(cfg, "check", "check", str(project), "--json", *extra, timeout=timeout or 300)
+
+
+# Layout codes that are only warnings for the creative layer's motion-design text (stacked counters, deliberate
+# collage overlaps): the S7 vision review judges what is actually readable. Captions, the label and the Reels cards
+# stay strict.
+SOFT_LAYOUT = {"content_overlap", "text_occluded"}
+
+
+def _reel_text(selector: str) -> bool:
+    return any(s in selector for s in ("#captions", ".cap", "#label", "card-", ".slot"))
 
 
 def findings(report: dict) -> tuple[list[dict], list[dict]]:
@@ -99,6 +114,8 @@ def findings(report: dict) -> tuple[list[dict], list[dict]]:
             continue
         seen.add(key)
         sev = item.get("severity")
+        if sev == "error" and item["code"] in SOFT_LAYOUT and not _reel_text(item.get("selector") or ""):
+            sev = "warning"
         if sev == "error":
             errors.append(item)
         elif sev == "warning":
@@ -106,19 +123,20 @@ def findings(report: dict) -> tuple[list[dict], list[dict]]:
     return errors, warnings
 
 
-def snapshot(cfg: dict, project: Path, times: list[float], out_dir: Path) -> list[Path]:
+def snapshot(cfg: dict, project: Path, times: list[float], out_dir: Path, timeout: float | None = None) -> list[Path]:
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     at = ",".join(f"{t:.3f}".rstrip("0").rstrip(".") for t in times)
     data = _run_json(cfg, "snapshot", "snapshot", str(project), "--at", at, "--no-end",
-                     "--output", str(out_dir), "--json", timeout=300)
+                     "--output", str(out_dir), "--json", timeout=timeout or 300)
     paths = [Path(f["path"]) for f in data.get("frames", []) if f.get("path")]
     if not paths or not all(p.exists() for p in paths):
         raise StageError("hyperframes snapshot produced no frames")
     return paths
 
 
-def render(cfg: dict, project: Path, out: Path, quality: str | None = None) -> dict:
+def render(cfg: dict, project: Path, out: Path, quality: str | None = None, timeout: float | None = None) -> dict:
+    timeout = timeout or 900
     quality = quality or QUALITY.get(cfg.get("render_preset", "fast"), "draft")
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -126,9 +144,9 @@ def render(cfg: dict, project: Path, out: Path, quality: str | None = None) -> d
     t0 = time.monotonic()
     try:
         p = run_hyperframes(cfg, "render", str(project), "--output", str(out), "--quality", quality,
-                            "--fps", str(cfg["fps"]), "--json", "--quiet", cwd=ROOT, timeout=900)
+                            "--fps", str(cfg["fps"]), "--json", "--quiet", cwd=ROOT, timeout=timeout)
     except subprocess.TimeoutExpired as e:
-        raise StageError("hyperframes render timed out after 900s") from e
+        raise StageError(f"hyperframes render timed out after {timeout:.0f}s") from e
     seconds = time.monotonic() - t0
     summary = _parse_json(p.stdout)
     if p.returncode != 0:

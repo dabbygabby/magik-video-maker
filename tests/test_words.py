@@ -163,3 +163,92 @@ def test_snap_to_voice_ignores_short_internal_dips():
     env = [0.6] * 10 + [0.05] * 2 + [0.6] * 10   # a 2-frame plosive closure
     ws = [{"w": "chitthi", "start": 0.0, "end": 0.7}]
     assert snap_to_voice(ws, env, 30)[0]["start"] == 0.0
+
+
+import types
+from concurrent.futures import ThreadPoolExecutor  # noqa: F401
+from reelgen.job import StageError
+from reelgen.stages import s3_words as s3
+
+
+def _words(n, end_every=None):
+    return [{"w": f"w{i}" + ("." if end_every and (i + 1) % end_every == 0 else ""),
+             "start": float(i), "end": i + 0.5} for i in range(n)]
+
+
+def test_split_batches_sizes_and_sentence_breaks():
+    ws = _words(300)
+    b = s3.split_batches(ws, 120)
+    assert [len(x) for x in b] == [120, 120, 60]
+    assert sum(b, []) == list(range(300))
+    ws = _words(300, end_every=50)  # sentence ends at 50, 100, 150...
+    b = s3.split_batches(ws, 120)
+    assert [len(x) for x in b] == [100, 100, 100] or all(len(x) <= 120 for x in b)
+    assert all(ws[x[-1]]["w"].endswith(".") for x in b[:-1])
+    assert sum(b, []) == list(range(300))
+
+
+def test_batch_reference_window():
+    ws = _words(30)  # word times 0..29.5
+    segs = [{"start": 100 + s, "end": 110 + s, "text": f"seg{s}"} for s in range(0, 100, 10)]
+    # words 10..19 -> absolute 110..119.5, padded 108..121.5 -> segs at 100-110, 110-120, 120-130
+    assert s3.batch_reference(segs, 100.0, ws, list(range(10, 20))) == "seg0 seg10 seg20"
+    assert s3.batch_reference(segs, 100.0, ws, list(range(10, 20)), pad=0) == "seg10"
+
+
+class _StubLLM:
+    fail = set()
+    calls = []
+
+    def __init__(self, cfg, d):
+        pass
+
+    def ask(self, name, vars_, *, schema, validate, **kw):
+        type(self).calls.append(vars_)
+        first = vars_["words"][0]["w"]
+        if first in type(self).fail:
+            raise LLMError("boom")
+        d = {"words": [{"i": x["i"], "w": x["w"].upper()} for x in vars_["words"]]}
+        validate(d)
+        return d
+
+
+def _run_respell(monkeypatch, tmp_path, n, needs, fail=()):
+    monkeypatch.setattr(s3, "LLM", _StubLLM)
+    _StubLLM.fail, _StubLLM.calls = set(fail), []
+    ws = _words(n, end_every=40)
+    job = types.SimpleNamespace(llm_dir=tmp_path)
+    segs = [{"start": 100.0, "end": 100.0 + n + 5, "text": "ref"}]
+    out = s3._respell(job, {"translit_batch_words": 100}, ws, segs, 100.0, "ref", "roman", True, needs,
+                      s3.Console(quiet=True))
+    return ws, out
+
+
+def test_respell_single_call_when_small(monkeypatch, tmp_path):
+    ws, ran = _run_respell(monkeypatch, tmp_path, 100, False)
+    assert ran and len(_StubLLM.calls) == 1 and ws[0]["w"] == "W0" and ws[-1]["w"].startswith("W99")
+
+
+def test_respell_batches_map_back_in_order(monkeypatch, tmp_path):
+    ws, ran = _run_respell(monkeypatch, tmp_path, 250, False)
+    assert ran and len(_StubLLM.calls) >= 3
+    assert all(c["count"] <= 100 and c["words"][0]["i"] == 0 for c in _StubLLM.calls)
+    assert [w["w"] for w in ws] == [f"W{i}" + ("." if (i + 1) % 40 == 0 else "") for i in range(250)]
+
+
+def test_respell_failed_batch_keeps_original(monkeypatch, tmp_path):
+    first_of_second = None
+    ws0 = _words(250, end_every=40)
+    b = s3.split_batches(ws0, 100)
+    first_of_second = ws0[b[1][0]]["w"]
+    ws, ran = _run_respell(monkeypatch, tmp_path, 250, False, fail=[first_of_second])
+    assert ran
+    assert ws[b[1][0]]["w"] == first_of_second  # untouched
+    assert ws[0]["w"] == "W0" and ws[b[2][0]]["w"].startswith("W")
+
+
+def test_respell_failed_batch_with_needs_raises(monkeypatch, tmp_path):
+    ws0 = _words(250, end_every=40)
+    b = s3.split_batches(ws0, 100)
+    with pytest.raises(StageError, match="batch 2/"):
+        _run_respell(monkeypatch, tmp_path, 250, True, fail=[ws0[b[1][0]]["w"]])

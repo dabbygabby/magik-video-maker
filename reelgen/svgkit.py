@@ -53,8 +53,10 @@ def _pivot(el):
     return (float(m.group(1)), float(m.group(2))) if m else None
 
 
-def validate_svg(text: str) -> list[str]:
-    """Return a list of problems ([] = valid)."""
+def validate_svg(text: str, viewbox: tuple = (600, 900)) -> list[str]:
+    """Return a list of problems ([] = valid). `viewbox` is the expected (width, height)."""
+    vbox = (0.0, 0.0, float(viewbox[0]), float(viewbox[1]))
+    vbs = f"0 0 {vbox[2]:g} {vbox[3]:g}"
     probs: list[str] = []
     size = len(text.encode("utf-8"))
     if size > MAX_BYTES:
@@ -71,8 +73,8 @@ def validate_svg(text: str) -> list[str]:
         vbn = tuple(float(v) for v in vb)
     except ValueError:
         vbn = None
-    if vbn != VIEWBOX:
-        probs.append(f'root viewBox must be exactly "0 0 600 900"; got "{root.get("viewBox")}"')
+    if vbn != vbox:
+        probs.append(f'root viewBox must be exactly "{vbs}"; got "{root.get("viewBox")}"')
     for a in ("width", "height"):
         if a in root.attrib:
             probs.append(f"root <svg> must not have a {a} attribute (remove {a}=\"{root.get(a)}\")")
@@ -157,8 +159,8 @@ def validate_svg(text: str) -> list[str]:
         xy = _pivot(found[p])
         if xy is None:
             probs.append(f'#{p} needs data-pivot="x y" with two numbers (got {found[p].get("data-pivot")!r})')
-        elif not (VIEWBOX[0] <= xy[0] <= VIEWBOX[2] and VIEWBOX[1] <= xy[1] <= VIEWBOX[3]):
-            probs.append(f'#{p} data-pivot "{found[p].get("data-pivot")}" is outside the 0 0 600 900 viewBox')
+        elif not (vbox[0] <= xy[0] <= vbox[2] and vbox[1] <= xy[1] <= vbox[3]):
+            probs.append(f'#{p} data-pivot "{found[p].get("data-pivot")}" is outside the {vbs} viewBox')
     return probs
 
 
@@ -201,3 +203,267 @@ def inline_svg(text: str, prefix: str, **attrs) -> str:
         tag = pat.sub("", tag)
         tag = re.sub(r"\s*(/?)>$", lambda mm: f' {name}="{val}"{mm.group(1)}>', tag)
     return text[:m.start()] + tag + text[m.end():]
+
+
+# ================================================================== design kit v2 (rigs, props, set angles)
+MAX_PROP_BYTES = 32_000
+MAX_SET_BYTES = 40_000
+SET_VIEWBOX = (1296, 2304)
+SET_BACK_GROUPS = ("sky", "far", "mid", "ground")
+SET_FG_GROUPS = ("fg-left", "fg-right")
+SET_GROUPS = SET_BACK_GROUPS + SET_FG_GROUPS
+PROP_ANCHOR_ATTRS = {"grip": "data-grip", "beam": "data-beam", "flame": "data-flame"}
+_PAIR = rf"\s*({_NUM})[\s,]+({_NUM})\s*"
+
+
+def parse_xy(value) -> tuple | None:
+    """'x y' / 'x,y' -> (float, float) or None."""
+    m = re.fullmatch(_PAIR, value or "")
+    return (float(m.group(1)), float(m.group(2))) if m else None
+
+
+def _generic_problems(text: str, viewbox: tuple, max_bytes: int):
+    """Shared structural checks (size, XML, root, viewBox, ids, allowed elements/attributes, url refs).
+    Returns (problems, root_or_None, ids)."""
+    vbox = (0.0, 0.0, float(viewbox[0]), float(viewbox[1]))
+    vbs = f"0 0 {vbox[2]:g} {vbox[3]:g}"
+    probs: list[str] = []
+    size = len(text.encode("utf-8"))
+    if size > max_bytes:
+        probs.append(f"SVG is {size} bytes; the limit is {max_bytes}. Simplify paths and drop detail.")
+    try:
+        root = _parse(text)
+    except ET.ParseError as e:
+        return probs + [f"SVG is not well-formed XML: {e}"], None, {}
+    if root.tag != f"{{{SVG_NS}}}svg":
+        probs.append(f"root element must be <svg xmlns=\"{SVG_NS}\">; got <{_local(root.tag)}> (tag {root.tag})")
+    try:
+        vbn = tuple(float(v) for v in re.split(r"[\s,]+", (root.get("viewBox") or "").strip()))
+    except ValueError:
+        vbn = None
+    if vbn != vbox:
+        probs.append(f'root viewBox must be exactly "{vbs}"; got "{root.get("viewBox")}"')
+    for a in ("width", "height"):
+        if a in root.attrib:
+            probs.append(f"root <svg> must not have a {a} attribute (remove {a}=\"{root.get(a)}\")")
+    ids: dict[str, list] = {}
+    for el in root.iter():
+        i = el.get("id")
+        if i is not None:
+            ids.setdefault(i, []).append(el)
+    for i, els in ids.items():
+        if len(els) > 1:
+            probs.append(f'id "{i}" is used {len(els)} times; ids must be unique')
+    seen: set[str] = set()
+    for el in root.iter():
+        t = _local(el.tag)
+        if (not isinstance(el.tag, str)) or t not in ALLOWED_TAGS or (
+                el.tag.startswith("{") and not el.tag.startswith(f"{{{SVG_NS}}}")):
+            if t not in seen:
+                probs.append(f"element <{t}> is not allowed (allowed: {', '.join(sorted(ALLOWED_TAGS))})")
+            seen.add(t)
+        for k, v in el.attrib.items():
+            ln = _local(k)
+            if ln in ("class", "style"):
+                probs.append(f'<{t}> has a {ln} attribute; {ln} is not allowed, use presentation attributes like fill=""')
+            elif ln.lower().startswith("on"):
+                probs.append(f"<{t}> has an event-handler attribute {ln}; not allowed")
+            elif ln == "href":
+                probs.append(f'<{t}> has {ln}; references other than url(#id) are not allowed')
+            if "url(" in v:
+                for m in re.finditer(r"url\(\s*([^)]*)\)", v):
+                    arg = m.group(1).strip().strip("'\"")
+                    if not arg.startswith("#"):
+                        probs.append(f'<{t}> {ln} uses url({arg[:40]}); only url(#id) is allowed')
+                    elif arg[1:] not in ids:
+                        probs.append(f'<{t}> {ln} uses url({arg}) but no element has id="{arg[1:]}"')
+    return probs, root, ids
+
+
+def _group_problems(root, ids: dict, name: str) -> tuple[list[str], object | None]:
+    els = ids.get(name, [])
+    if not els:
+        return [f'missing required group id="{name}"'], None
+    if len(els) > 1:
+        return [], None  # duplicate already reported
+    el = els[0]
+    if _local(el.tag) != "g":
+        return [f"#{name} must be a <g>, not <{_local(el.tag)}>"], None
+    if not any(_local(d.tag) in SHAPES for d in el.iter()):
+        return [f"#{name} contains no drawn shape; it must have visible content"], el
+    return [], el
+
+
+def rig_anchors(text: str) -> dict:
+    """{"legs": {"l": [x, y], "r": [x, y]}, "hands": {"l": [x, y], "r": [x, y]}} from data-pivot (legs) and
+    data-hand (arms); sides that are missing/unparseable are left out."""
+    root = _parse(text)
+    out: dict = {"legs": {}, "hands": {}}
+    for el in root.iter():
+        i = el.get("id")
+        if i in ("leg-l", "leg-r"):
+            xy = _pivot(el)
+            if xy:
+                out["legs"][i[-1]] = [xy[0], xy[1]]
+        elif i in ("arm-l", "arm-r"):
+            xy = parse_xy(el.get("data-hand"))
+            if xy:
+                out["hands"][i[-1]] = [xy[0], xy[1]]
+    return out
+
+
+def validate_rig_extras(text: str, viewbox: tuple = (600, 900)) -> list[str]:
+    """Rig v2 additions on top of validate_svg: #leg-l / #leg-r inside #body with a hip data-pivot, and
+    data-hand="x y" (inside the viewBox) on both arms."""
+    try:
+        root = _parse(text)
+    except ET.ParseError as e:
+        return [f"SVG is not well-formed XML: {e}"]
+    vw, vh = float(viewbox[0]), float(viewbox[1])
+    ids: dict[str, list] = {}
+    for el in root.iter():
+        if el.get("id") is not None:
+            ids.setdefault(el.get("id"), []).append(el)
+    parents = _parents(root)
+    probs: list[str] = []
+    for leg in ("leg-l", "leg-r"):
+        gp, el = _group_problems(root, ids, leg)
+        probs += gp
+        if el is None:
+            continue
+        if not _is_within(el, "body", parents):
+            probs.append(f"#{leg} must be a descendant of #body")
+        xy = _pivot(el)
+        if xy is None:
+            probs.append(f'#{leg} needs data-pivot="x y" at the hip (got {el.get("data-pivot")!r})')
+        elif not (0 <= xy[0] <= vw and 0 <= xy[1] <= vh):
+            probs.append(f'#{leg} data-pivot "{el.get("data-pivot")}" is outside the viewBox')
+    for arm in ("arm-l", "arm-r"):
+        els = ids.get(arm, [])
+        if len(els) != 1:
+            continue  # validate_svg reports missing/duplicate arms
+        xy = parse_xy(els[0].get("data-hand"))
+        if xy is None:
+            probs.append(f'#{arm} needs data-hand="x y" (the palm centre; got {els[0].get("data-hand")!r})')
+        elif not (0 <= xy[0] <= vw and 0 <= xy[1] <= vh):
+            probs.append(f'#{arm} data-hand "{els[0].get("data-hand")}" is outside the viewBox')
+    return probs
+
+
+def prop_anchors(text: str) -> dict:
+    """Anchors on the root <svg>: {"grip": [x, y], "beam": [x, y], "flame": [x, y]} (only those present and valid)."""
+    root = _parse(text)
+    out = {}
+    for key, attr in PROP_ANCHOR_ATTRS.items():
+        xy = parse_xy(root.get(attr))
+        if xy:
+            out[key] = [xy[0], xy[1]]
+    return out
+
+
+def prop_groups_info(text: str, groups) -> dict:
+    """{gid: {"pivot": [x, y] | None}} for the named groups."""
+    root = _parse(text)
+    out = {}
+    for el in root.iter():
+        if el.get("id") in groups:
+            xy = _pivot(el)
+            out[el.get("id")] = {"pivot": [xy[0], xy[1]] if xy else None}
+    return out
+
+
+def validate_prop_svg(text: str, viewbox: tuple, groups, anchors=()) -> list[str]:
+    """Props: structural checks + the named groups (a dict {id: needs_pivot} or a list of ids; groups that
+    rotate need a data-pivot inside the viewBox) + root anchors (names from PROP_ANCHOR_ATTRS, each a valid
+    "x y" attribute inside the viewBox)."""
+    probs, root, ids = _generic_problems(text, viewbox, MAX_PROP_BYTES)
+    if root is None:
+        return probs
+    vw, vh = float(viewbox[0]), float(viewbox[1])
+    need = groups if isinstance(groups, dict) else {g: False for g in groups}
+    for g, needs_pivot in need.items():
+        gp, el = _group_problems(root, ids, g)
+        probs += gp
+        if el is not None and needs_pivot:
+            xy = _pivot(el)
+            if xy is None:
+                probs.append(f'#{g} needs data-pivot="x y" with two numbers (got {el.get("data-pivot")!r})')
+            elif not (0 <= xy[0] <= vw and 0 <= xy[1] <= vh):
+                probs.append(f'#{g} data-pivot "{el.get("data-pivot")}" is outside the viewBox')
+    for a in anchors:
+        attr = PROP_ANCHOR_ATTRS[a]
+        xy = parse_xy(root.get(attr))
+        if xy is None:
+            probs.append(f'root <svg> needs {attr}="x y" (got {root.get(attr)!r})')
+        elif not (0 <= xy[0] <= vw and 0 <= xy[1] <= vh):
+            probs.append(f'{attr} "{root.get(attr)}" is outside the viewBox')
+    return probs
+
+
+def set_ground_y(text: str) -> float | None:
+    try:
+        root = _parse(text)
+    except ET.ParseError:
+        return None
+    for el in root.iter():
+        if el.get("id") == "ground":
+            try:
+                return float(el.get("data-ground-y"))
+            except (TypeError, ValueError):
+                return None
+    return None
+
+
+def validate_set_svg(text: str, viewbox: tuple = SET_VIEWBOX) -> list[str]:
+    """Set angles: structure + exactly the six layer groups (back to front: sky, far, mid, ground, fg-left,
+    fg-right) as the only drawn children of the root + data-ground-y on #ground."""
+    probs, root, ids = _generic_problems(text, viewbox, MAX_SET_BYTES)
+    if root is None:
+        return probs
+    for g in SET_GROUPS:
+        gp, _ = _group_problems(root, ids, g)
+        if g in SET_FG_GROUPS:  # foreground groups may be empty
+            gp = [p for p in gp if "no drawn shape" not in p]
+        probs += gp
+    order = []
+    for ch in list(root):
+        t = _local(ch.tag)
+        if t == "defs":
+            continue
+        cid = ch.get("id")
+        if t == "g" and cid in SET_GROUPS:
+            order.append(cid)
+        else:
+            probs.append(f"<{t}{' id=' + repr(cid) if cid else ''}> sits outside the six layer groups; "
+                         f"every drawn element must be inside #{', #'.join(SET_GROUPS)}")
+    if order and order != [g for g in SET_GROUPS if g in order]:
+        probs.append(f"layer groups must be in back-to-front order {', '.join(SET_GROUPS)}; got {', '.join(order)}")
+    for g in SET_GROUPS:
+        if g in ids and len(ids[g]) == 1 and ids[g][0] not in list(root):
+            probs.append(f"#{g} must be a direct child of the root <svg>")
+    gy = None
+    if ids.get("ground") and len(ids["ground"]) == 1:
+        try:
+            gy = float(ids["ground"][0].get("data-ground-y"))
+        except (TypeError, ValueError):
+            probs.append(f'#ground needs data-ground-y="<number>" (got {ids["ground"][0].get("data-ground-y")!r})')
+        else:
+            if not (0.4 * viewbox[1] <= gy <= viewbox[1]):
+                probs.append(f"data-ground-y {gy:g} is outside the plausible range for the {viewbox[1]:g}px-tall canvas")
+    return probs
+
+
+def fg_confinement_problems(bboxes: dict, width: float = 1296, frac: float = 0.18, tol: float = 2.0) -> list[str]:
+    """#fg-left must lie in x <= frac*width, #fg-right in x >= (1-frac)*width. bboxes: {"fg-left": [x, y, w, h] | None, ...}
+    in viewBox units (None / zero size = empty group, fine)."""
+    probs = []
+    lim = frac * width
+    bb = bboxes.get("fg-left")
+    if bb and bb[2] > 0 and bb[0] + bb[2] > lim + tol:
+        probs.append(f"#fg-left reaches x={bb[0] + bb[2]:.0f}; it must stay within the outer {frac * 100:.0f}% "
+                     f"(x < {lim:.0f}). Shrink it or move it to the edge")
+    bb = bboxes.get("fg-right")
+    if bb and bb[2] > 0 and bb[0] < width - lim - tol:
+        probs.append(f"#fg-right starts at x={bb[0]:.0f}; it must stay within the outer {frac * 100:.0f}% "
+                     f"(x > {width - lim:.0f}). Shrink it or move it to the edge")
+    return probs

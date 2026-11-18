@@ -23,7 +23,7 @@ from reelgen.job import OUT, Job, StageError, rel
 from reelgen.llm import LLM
 from reelgen.stages import s6_compose
 from reelgen.stages.s5_plan import (CAPTION_BAND, HEAD_BOTTOM_MAX, HEAD_TOP_MIN, _head_bbox, build_ctx,
-                                    validate_plan)
+                                    head_key, pose_entry, pose_geometry, validate_plan)
 
 NAME = "qa"
 OUTPUTS = ["qa/qa.json"]
@@ -125,21 +125,27 @@ def project_box(box: list[float], st: dict) -> list[float]:
     return [f(x0, st["ox"], st["tx"]), f(y0, st["oy"], st["ty"]), f(x1, st["ox"], st["tx"]), f(y1, st["oy"], st["ty"])]
 
 
-def view_box_to_frame(vb: list[float], char: dict) -> list[float]:
-    """A [x, y, w, h] box in the character's 600x900 viewBox -> [x0, y0, x1, y1] frame px (no camera)."""
+def view_box_to_frame(vb: list[float], char: dict, ground: tuple[float, float] | list[float] = (300, 880)) -> list[float]:
+    """A [x, y, w, h] box in the character's pose viewBox (standing: 600x900, ground point 300,880) ->
+    [x0, y0, x1, y1] frame px (no camera). The ground point sits at the plan's x,y; a left-facing character is
+    mirrored about it (as the composer does)."""
     sc = float(char["scale"])
-    left, top = char["x"] * W - 300 * sc, char["y"] * H - 880 * sc
+    gx, gy = float(ground[0]), float(ground[1])
+    left, top = char["x"] * W - gx * sc, char["y"] * H - gy * sc
     vx, vy, vw, vh = vb
     if char.get("facing") == "left":
-        vx = 600 - vx - vw
+        vx = 2 * gx - vx - vw
     return [left + vx * sc, top + vy * sc, left + (vx + vw) * sc, top + (vy + vh) * sc]
 
 
 def char_boxes(char: dict, bible_char: dict | None, head_bbox: list[float] | None, st: dict) -> dict:
-    hb = head_bbox or _head_bbox(bible_char)
-    body = ((bible_char or {}).get("rig") or {}).get("bbox") or [100, 100, 400, 790]
-    return {"head": project_box(view_box_to_frame(hb, char), st),
-            "body": project_box(view_box_to_frame(body, char), st)}
+    pose = char.get("pose") or "standing"
+    hb = head_bbox or _head_bbox(bible_char, pose)
+    body = (pose_entry(bible_char, pose).get("rig") or {}).get("bbox") \
+        or ((bible_char or {}).get("rig") or {}).get("bbox") or [100, 100, 400, 790]
+    ground = pose_geometry(bible_char, pose)[1]
+    return {"head": project_box(view_box_to_frame(hb, char, ground), st),
+            "body": project_box(view_box_to_frame(body, char, ground), st)}
 
 
 def head_flags(head: list[float]) -> list[str]:
@@ -275,7 +281,7 @@ def compute_auto(plan: dict, bible: dict, heads: dict, times: list[float], lumas
                 bx = {"head": _xywh_to_box(m["head"]), "body": _xywh_to_box(m["body"])}
                 src, opacity = "measured", m.get("opacity")
             else:
-                bx = char_boxes(c, bchars.get(c["id"]), heads.get(c["id"]), st)
+                bx = char_boxes(c, bchars.get(c["id"]), heads.get(head_key(c["id"], c.get("pose") or "standing")), st)
                 src, opacity = "plan", None
             info["characters"].append({"id": c["id"], "head": [round(v) for v in bx["head"]],
                                        "body": [round(v) for v in bx["body"]], "source": src,
@@ -293,11 +299,13 @@ def compute_auto(plan: dict, bible: dict, heads: dict, times: list[float], lumas
     return {"frames": frames, "flags": flags}
 
 
-def allowed_y(bible_char: dict | None, head_bbox: list[float] | None, scale: float) -> tuple[float, float]:
-    """The range of the plan `y` (feet, fraction of the frame) that keeps the head in HEAD_TOP_MIN-HEAD_BOTTOM_MAX
-    at this scale, ignoring the camera zoom (same maths as s5_plan.validate_plan)."""
-    hb = head_bbox or _head_bbox(bible_char)
-    up_top, up_bot = (880 - hb[1]) * scale, (880 - hb[1] - hb[3]) * scale
+def allowed_y(bible_char: dict | None, head_bbox: list[float] | None, scale: float,
+              pose: str = "standing") -> tuple[float, float]:
+    """The range of the plan `y` (the pose's ground point, fraction of the frame) that keeps the head in
+    HEAD_TOP_MIN-HEAD_BOTTOM_MAX at this scale, ignoring the camera zoom (same maths as s5_plan.validate_plan)."""
+    hb = head_bbox or _head_bbox(bible_char, pose)
+    gy = pose_geometry(bible_char, pose)[1][1]
+    up_top, up_bot = (gy - hb[1]) * scale, (gy - hb[1] - hb[3]) * scale
     return (HEAD_TOP_MIN + up_top) / H, (HEAD_BOTTOM_MAX - 40 + up_bot) / H
 
 
@@ -321,8 +329,11 @@ def measured_lines(plan: dict, bible: dict, heads: dict, times: list[float], mea
                     f"body x {bx:.0f}-{bx + bw:.0f}, y {by:.0f}-{by + bh:.0f}")
             pc = plan_chars.get(cid)
             if pc:
-                lo, hi = allowed_y(bchars.get(cid), heads.get(cid), float(pc["scale"]))
+                pose = pc.get("pose") or "standing"
+                lo, hi = allowed_y(bchars.get(cid), heads.get(head_key(cid, pose)), float(pc["scale"]), pose)
                 text += f"; allowed y for a move at scale {float(pc['scale']):.2f}: {lo:.2f}-{hi:.2f}"
+                if pose != "standing":
+                    text += f" (pose {pose}; y is its ground point)"
             op = m.get("opacity")
             if op is not None and op < 0.99:
                 text += f"; opacity {op:.2f}"
@@ -395,9 +406,11 @@ def _entry(issue: dict, **extra) -> dict:
             "action": (issue.get("fix") or {}).get("action"), **extra}
 
 
-def apply_plan_fixes(plan: dict, issues: list[dict], validate) -> tuple[dict, list[dict], list[dict]]:
+def apply_plan_fixes(plan: dict, issues: list[dict], validate, restage=None) -> tuple[dict, list[dict], list[dict]]:
     """Apply move_character / adjust_camera fixes (major or minor) to a copy of the plan.
-    A fix that makes validate_plan report something new is skipped with the validator's message."""
+    A fix that makes validate_plan report something new is skipped with the validator's message. `restage`
+    (series mode) re-runs reelgen.staging on the edited shots before validating, so a QA edit can never bypass it
+    (Part 1: a QA move put Kavita under the frame's bottom edge and the beam lit nothing)."""
     plan = copy.deepcopy(plan)
     applied, skipped = [], []
     baseline = _validate_errors(validate, plan)
@@ -431,6 +444,8 @@ def apply_plan_fixes(plan: dict, issues: list[dict], validate) -> tuple[dict, li
         if not changed:
             skipped.append(_entry(issue, reason="the fix gave no values"))
             continue
+        if restage is not None:
+            trial["shots"] = restage(trial["shots"])
         errs = _validate_errors(validate, trial)
         new = errs - baseline
         if new:
@@ -502,7 +517,7 @@ def redo_parts(llm, cfg: dict, kit: str, creative: dict, groups: dict[str, list[
             return key, None, str(e)
 
     keys = list(groups)
-    with ThreadPoolExecutor(max_workers=min(8, len(keys))) as ex:
+    with ThreadPoolExecutor(max_workers=max(1, min(int(cfg.get("compose_workers", 8)), len(keys)))) as ex:
         results = list(ex.map(one, keys))
     done, failed = [], []
     for key, data, err in results:
@@ -564,7 +579,7 @@ def snapshot_round(n: int, plan: dict, creative: dict, issues: list[dict], flags
         part = parts.get(sid) or {}
         shots[sid] = {
             "plan": copy.deepcopy(sh),
-            "creative": {"id": sid, "props": part.get("props", ""), "fg": part.get("fg", ""), "js": part.get("js", "")},
+            "creative": {"id": sid, **{k: part.get(k, "") for k in ("props", "fg", "fx", "js")}},
             "majors": sum(1 for i in issues if i.get("shot") == sid and i.get("severity") == "major")
                       + sum(1 for f in flags if f.get("shot") == sid),
             "minors": sum(1 for i in issues if i.get("shot") == sid and i.get("severity") != "major"),
@@ -673,6 +688,70 @@ def build_mix(snaps: list[dict], best: dict[str, int], versions: dict[str, str])
     return plan, creative
 
 
+def batch_ranges(n: int, size: int) -> list[tuple[int, int]]:
+    """Split n frames (in shot order) into consecutive, evenly sized batches of at most `size`. The first frame
+    lands in the first batch and the last frame in the last one. Returns [(start, stop), ...] (0-based)."""
+    size = max(1, int(size))
+    if n <= size:
+        return [(0, n)]
+    k = math.ceil(n / size)
+    base, extra = divmod(n, k)
+    out, a = [], 0
+    for i in range(k):
+        b = a + base + (1 if i < extra else 0)
+        out.append((a, b))
+        a = b
+    return out
+
+
+def batch_shots(plan: dict, times: list[float]) -> list[dict]:
+    """shots_brief restricted to the shots the given frame times show, plus one shot before and after."""
+    ids = [s["id"] for s in plan["shots"]]
+    shown = {shot_at(plan, t)["id"] for t in times}
+    idx = [i for i, sid in enumerate(ids) if sid in shown]
+    lo, hi = max(0, min(idx) - 1), min(len(ids) - 1, max(idx) + 1)
+    keep = set(ids[lo:hi + 1])
+    return [b for b in shots_brief(plan) if b["id"] in keep]
+
+
+def _review_batched(job, cfg, llm, model, plan, bible, heads, times, smalls, measured, auto, dirname) -> dict:
+    """The vision review of all frames. Up to qa_batch_frames frames: one call. More: parallel calls over
+    consecutive batches, each with its own images (numbered 1..k) and texts; the issues are mapped back to the
+    global frame numbers and merged into one review."""
+    size = int(cfg.get("qa_batch_frames", 10))
+    ranges = batch_ranges(len(times), size)
+    if len(ranges) == 1:
+        return llm.ask(
+            "s7_qa",
+            {"frames": frame_descriptions(plan, times), "shots": shots_brief(plan),
+             "measured": measured_lines(plan, bible, heads, times, measured),
+             "auto_findings": auto_lines(auto["flags"])},
+            images=smalls, schema=QA_SCHEMA, model=model, effort="medium", max_tokens=16000, retries=1)
+
+    def one(r):
+        a, b = r
+        bt = times[a:b]
+        flags = [dict(f, frame=f["frame"] - a) for f in auto["flags"] if a < f["frame"] <= b]
+        return llm.ask(
+            "s7_qa",
+            {"frames": frame_descriptions(plan, bt), "shots": batch_shots(plan, bt),
+             "measured": measured_lines(plan, bible, heads, bt, measured[a:b] if measured else None),
+             "auto_findings": auto_lines(flags)},
+            images=smalls[a:b], schema=QA_SCHEMA, model=model, effort="medium", max_tokens=16000, retries=1)
+
+    with ThreadPoolExecutor(max_workers=max(1, min(int(cfg.get("qa_workers", 4)), len(ranges)))) as ex:
+        reviews = list(ex.map(one, ranges))
+    issues, summaries = [], []
+    for i, ((a, _b), rv) in enumerate(zip(ranges, reviews), 1):
+        job.write_json(f"qa/{dirname}/review_batch_{i}.json", rv)
+        for it in rv.get("issues", []):
+            issues.append(dict(it, frame=int(it.get("frame", 0)) + a))
+        if rv.get("summary"):
+            summaries.append(rv["summary"])
+    return {"pass": all(rv.get("pass", False) for rv in reviews), "summary": " ".join(summaries),
+            "issues": issues}
+
+
 def _review_frames(job, cfg, llm, model, say, plan, bible, heads, project, dirname, video_name, rec, label):
     """Snapshot the composition, measure it, run the automatic checks and the vision review (a draft video is
     rendered alongside). Fills rec's frames / sheet / auto / video and writes qa/<dirname>/*."""
@@ -682,7 +761,8 @@ def _review_frames(job, cfg, llm, model, say, plan, bible, heads, project, dirna
     if round_dir.exists():
         shutil.rmtree(round_dir)
     times = frame_times(plan, fps)
-    frames = render.snapshot(cfg, project, times, round_dir)
+    snap_to = render.scaled_timeout(300, plan["duration"], 2)
+    frames = render.snapshot(cfg, project, times, round_dir, timeout=snap_to)
     smalls, sheet = downscale_and_sheet(frames, round_dir)
     rec.update(frames=len(frames), sheet=rel(sheet))
 
@@ -699,7 +779,7 @@ def _review_frames(job, cfg, llm, model, say, plan, bible, heads, project, dirna
     # automatic findings (incl. the background behind the captions, measured with captions hidden)
     nocap = _caption_free_copy(project, round_dir / "_nocap")
     try:
-        nocap_frames = render.snapshot(cfg, nocap, times, round_dir / "nocap")
+        nocap_frames = render.snapshot(cfg, nocap, times, round_dir / "nocap", timeout=snap_to)
         bands = [band_luma(p) for p in nocap_frames]
     finally:
         shutil.rmtree(nocap, ignore_errors=True)
@@ -713,7 +793,8 @@ def _review_frames(job, cfg, llm, model, say, plan, bible, heads, project, dirna
     if cfg.get("qa_render_rounds", True):
         def _video(out=video_out, holder=rec):
             try:
-                render.render(cfg, project, out, quality="draft")
+                render.render(cfg, project, out, quality="draft",
+                              timeout=render.scaled_timeout(900, plan["duration"], 10))
                 holder["video"] = rel(out)
             except Exception as e:  # noqa: BLE001 - the video is a convenience
                 holder["video_error"] = str(e)
@@ -721,12 +802,8 @@ def _review_frames(job, cfg, llm, model, say, plan, bible, heads, project, dirna
         render_thread.start()
 
     try:
-        review = llm.ask(
-            "s7_qa",
-            {"frames": frame_descriptions(plan, times), "shots": shots_brief(plan),
-             "measured": measured_lines(plan, bible, heads, times, measured),
-             "auto_findings": auto_lines(auto["flags"])},
-            images=smalls, schema=QA_SCHEMA, model=model, effort="medium", max_tokens=16000, retries=1)
+        review = _review_batched(job, cfg, llm, model, plan, bible, heads, times, smalls, measured, auto,
+                                 dirname)
     finally:
         if render_thread is not None:
             render_thread.join()
@@ -747,7 +824,7 @@ def _keep_best(job, cfg, llm, model, say, snaps, rounds, bible, heads, project):
         return best, None
     t0 = time.time()
     assemble(job, cfg, plan, bible, creative, project)
-    errors, _warn = render.findings(render.check(cfg, project))
+    errors, _warn = render.findings(render.check(cfg, project, timeout=render.scaled_timeout(300, plan["duration"], 4)))
     fallback = None
     if errors:
         fallback = min(snaps, key=lambda sn: (sum(v["majors"] for v in sn["shots"].values()), sn["round"]))
@@ -804,6 +881,24 @@ def run(job: Job, cfg: dict) -> None:
     ctx = build_ctx(job, cfg, bible, words, envelope)
     heads = ctx.get("heads") or {}
     validate = lambda p: validate_plan(p, ctx)  # noqa: E731
+    restage = None
+    if plan.get("mode") == "series":
+        from reelgen import staging
+        from reelgen.stages.s5_plan import series_ctx, series_lines, staging_geo
+        sctx = series_ctx(job, cfg, bible, job.read_json("words.json"), envelope, job.read_json("part.json"),
+                          series_lines(job))
+        geo = staging_geo(sctx)
+        restage = lambda shots: staging.stage(shots, geo)  # noqa: E731
+
+        def validate(p):                                    # noqa: F811 - series plans: staging is the judge
+            errs = []
+            try:
+                validate_plan(p, sctx)
+            except ValueError as e:
+                errs.append(str(e))
+            errs += [x for g in staging.groups_of(p["shots"]) for x in staging.problems(g, geo)]
+            if errs:
+                raise ValueError("\n".join(errs))
     fps = float(cfg.get("fps", 30))
     max_rounds = int(cfg.get("qa_max_rounds", 3))
     model = cfg.get("model_qa", cfg["model_default"])
@@ -821,7 +916,7 @@ def run(job: Job, cfg: dict) -> None:
         rec: dict = {"round": n, "auto": [], "issues": [], "applied": [], "skipped": [], "sheet": None,
                      "video": None, "frames": 0}
         assemble(job, cfg, plan, bible, creative, project)
-        errors, _warn = render.findings(render.check(cfg, project))
+        errors, _warn = render.findings(render.check(cfg, project, timeout=render.scaled_timeout(300, plan["duration"], 4)))
         if errors:
             lines = [f"[{e.get('code', '')}] {e.get('selector', '')}: {e.get('message', '')}" for e in errors[:10]]
             if prev_state is None:
@@ -858,7 +953,7 @@ def run(job: Job, cfg: dict) -> None:
 
         # fixes
         old_plan, old_creative = copy.deepcopy(plan), copy.deepcopy(creative)
-        plan, applied, skipped = apply_plan_fixes(plan, issues, validate)
+        plan, applied, skipped = apply_plan_fixes(plan, issues, validate, restage)
         groups = group_redos(plan, issues)
         creative_file: Path | None = None
         if groups:

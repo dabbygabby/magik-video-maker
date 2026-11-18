@@ -147,6 +147,14 @@ def detect_silences(video: Path, center: float, rng: float = SNAP_RANGE) -> list
 
 # ---- run ------------------------------------------------------------------------------
 
+def select_window(cfg: dict, target: float) -> tuple[float, float]:
+    """Allowed clip length for an auto pick: the configured min/max at the default target,
+    otherwise +/-10 % of the target (162-198 s for 180)."""
+    if abs(target - float(cfg.get("target_duration", 30))) < 1e-9:
+        return float(cfg.get("select_min", 26)), float(cfg.get("select_max", 34))
+    return float(round(0.9 * target)), float(round(1.1 * target))
+
+
 def _clean_title(stem: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[_\-]+", " ", stem)).strip()
 
@@ -154,8 +162,9 @@ def _clean_title(stem: str) -> str:
 def _run_auto(job: Job, cfg: dict, segs: list[dict]) -> dict:
     from reelgen.llm import LLM
 
-    min_dur = float(cfg.get("select_min", 26))
-    max_dur = float(cfg.get("select_max", 34))
+    target = float(job.duration)
+    min_dur, max_dur = select_window(cfg, target)
+    long = target > float(cfg.get("target_duration", 30))
     sents = sentences(segs)
     if not sents:
         raise StageError("the transcript has no sentences to choose from")
@@ -164,11 +173,11 @@ def _run_auto(job: Job, cfg: dict, segs: list[dict]) -> dict:
         "sentences": format_sentences(sents),
         "min_dur": f"{min_dur:g}",
         "max_dur": f"{max_dur:g}",
-        "target": f"{cfg.get('target_duration', 30)}",
+        "target": f"{target:g}",
     }
     pick = LLM(cfg, job.llm_dir).ask(
         "s1_select", vars_, schema=SCHEMA, model=cfg["model_default"], effort="medium",
-        max_tokens=8000, validate=make_validator(sents, min_dur, max_dur), retries=2)
+        max_tokens=16000 if long else 8000, validate=make_validator(sents, min_dur, max_dur), retries=2)
     a, b = pick["start_sentence"], pick["end_sentence"]
     est_start, est_end = sents[a]["start"], sents[b]["end"]
 

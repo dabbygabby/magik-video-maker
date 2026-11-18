@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600">
+  <ellipse cx="450" cy="560" rx="380" ry="16" fill="#000000" opacity="0.28"/>
+  <g id="body" data-pivot="450 560">
+    <path d="M300 470 Q450 400 780 450 L790 560 L300 560 Z" fill="#c9893f"/>
+    <path d="M700 520 L860 530 L860 560 L700 560 Z" fill="#efe6d6"/>
+    <g id="arm-l" data-pivot="330 480">
+      <rect x="300" y="470" width="200" height="50" rx="25" fill="#b57a45"/>
+      <circle cx="500" cy="495" r="28" fill="#c4835a"/>
+    </g>
+    <g id="arm-r" data-pivot="360 440">
+      <rect x="330" y="415" width="190" height="46" rx="23" fill="#a66d2c"/>
+      <circle cx="520" cy="438" r="26" fill="#c4835a"/>
+    </g>
+    <g id="head" data-pivot="310 450">
+      <ellipse cx="200" cy="420" rx="115" ry="125" fill="#b57a50"/>
+      <path d="M110 380 Q130 290 215 300 Q290 310 305 380 Q250 340 200 345 Q150 345 110 380 Z" fill="#e8e1d6"/>
+      <g id="brows" fill="none" stroke="#3a2416" stroke-width="9" stroke-linecap="round">
+        <path d="M120 395 Q145 380 170 392"/>
+        <path d="M205 392 Q235 380 262 395"/>
+      </g>
+      <g id="eyes">
+        <g id="eye-l"><ellipse cx="150" cy="425" rx="20" ry="24" fill="#fbf3e4"/><circle cx="152" cy="428" r="11" fill="#2a1a10"/></g>
+        <g id="eye-r"><ellipse cx="238" cy="425" rx="20" ry="24" fill="#fbf3e4"/><circle cx="236" cy="428" r="11" fill="#2a1a10"/></g>
+      </g>
+      <g id="mouth-closed"><path d="M150 495 Q195 508 240 495" stroke="#3a2416" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+      <g id="mouth-half" opacity="0"><ellipse cx="195" cy="497" rx="26" ry="11" fill="#5a1d17"/></g>
+      <g id="mouth-open" opacity="0"><ellipse cx="195" cy="500" rx="30" ry="24" fill="#4a140f"/></g>
+    </g>
+  </g>
+</svg>

@@ -11,6 +11,9 @@ caption_script: roman      # roman | devanagari
 whisper_model: large-v3    # use "small" while iterating if slow
 qa_max_rounds: 1          # fix rounds after the first review (was 3; cut to fit the ~10 min target, decided 2026-11-18)
 model_qa: claude-sonnet-5-5   # S7 visual review (vision)
+qa_batch_frames: 10         # S7: max frames per vision call; more frames are reviewed in parallel batches
+qa_workers: 4               # S7: parallel review batches
+compose_workers: 12         # S6: parallel part calls
 qa_render_rounds: true      # S7: keep a draft MP4 of every reviewed round (out/<job>_qa<n>.mp4)
 render_preset: fast
 
@@ -20,7 +23,8 @@ hyperframes_telemetry: false        # sets HYPERFRAMES_NO_TELEMETRY=1 on every H
 
 # local fonts (no network fonts at render time)
 fonts:
-  caption_roman: assets/fonts/Poppins-ExtraBold.ttf
+  caption_roman: assets/fonts/BricolageGrotesque.ttf    # variable (wght 200-800); was Poppins-ExtraBold (bang-motion: no Poppins for display)
+  hand: assets/fonts/Caveat.ttf                         # handwritten annotations in the creative layer (.hand / ReelHand)
   caption_devanagari: assets/fonts/NotoSansDevanagari.ttf   # variable font, weights 100-900
 
 # S3 word timestamps
@@ -37,3 +41,27 @@ whisper_vad: true              # split on silences; without it large-v3 dropped 
 llm_fallbacks: default         # server-side refusal fallback ("default" | none)
 compose_effort: medium         # S6: reasoning effort per part call
 compose_fix_rounds: 2         # S6: max model fix rounds after HyperFrames check errors
+
+# S5 long-form (episodes longer than plan_act_max s are planned act by act)
+plan_act_target: 30
+plan_act_min: 20
+plan_act_max: 40
+plan_workers: 6
+shot_min: 1.2             # S5: shortest / longest shot (s); shots per clip = ceil(dur/shot_max)..min(16, floor(dur/shot_min))
+shot_max: 4.0
+plan_effort: medium            # S5: high made Haiku think ~20-25k tokens per act (one act hit the cap)
+
+# script-first mode (adapted script + cloned narrator voice)
+narrator_voice_id: ibbx9zDYGvLgtYzRbqqG   # "Bunty" (ElevenLabs Voice Library, hi-IN Hinglish); was the creator's clone 2AGxQUV6OOIXdIgjYqjB
+# series-mode voice pacing (the clone reads ~2.2 words/s at speed 1.0; Part 1 came out 86 s for a ~60 s target)
+voice_speed: 1.0
+tts_model: eleven_v4          # most expressive; ignores voice_speed, so pace comes from voice_tempo
+voice_tempo: 1.1              # post-TTS speed-up (ffmpeg atempo, pitch kept); 1.0 = as spoken (1.3 sounded rushed)
+voice_take: scene             # scene = one TTS call per scene (natural flow); line = one call per line (old)
+voice_line_gap: 0.15
+voice_scene_gap: 0.45
+voice_sudden_extra: 0.25
+voice_lead_in: 0.2
+voice_tail: 0.6
+script_words_min: 120          # calibrated to the cloned voice's pace (~2.5 words/s at speed 1.15)
+script_words_max: 145

@@ -49,16 +49,32 @@ def make(
     bible: Optional[Path] = typer.Option(None, "--bible", help="Reuse an existing bible.json."),
     verbose: bool = typer.Option(False, "--verbose", help="Print the full traceback when a stage fails."),
     show_words: bool = typer.Option(False, "--show-words", help="Also print the per-word timing table."),
+    model: Optional[str] = typer.Option(
+        None, "--model", help="One model for every LLM call of this job: haiku | sonnet | opus | <model id> | "
+                              "default (back to config.yaml). Remembered for resumed runs."),
+    story: Optional[str] = typer.Option(None, "--story", help="Series mode: story id (work/<story>/script.json)."),
+    part: Optional[int] = typer.Option(None, "--part", help="Series mode: which part of the script (1, 2, 3)."),
+    scenes: Optional[str] = typer.Option(None, "--scenes", help="Series mode: only these scene ids, comma-separated "
+                                                                "(a slice, e.g. p1s4,p1s5)."),
 ) -> None:
-    """Make a reel from a video + transcript."""
+    """Make a reel from a video + transcript (or, with --story/--part, from an approved series script)."""
     load_env()
     cfg = load_config()
     console = Console()
     t_start = time.time()
     try:
-        j, from_stage = _prepare_job(video, transcript, start, duration, auto, job, from_stage, bible, console)
+        j, from_stage = _prepare_job(video, transcript, start, duration, auto, job, from_stage, bible, console,
+                                     story=story, part=part, scenes=scenes)
         if from_stage is not None and from_stage not in STAGES:
             raise StageError(f"unknown stage {from_stage!r}; valid stages: {', '.join(STAGES)}")
+        if model is not None:
+            if model == "default":
+                j.extra.pop("model", None)
+            else:
+                j.extra["model"] = resolve_model(model)
+        if j.extra.get("model"):
+            cfg = apply_model_override(cfg, j.extra["model"])
+            console.print(f"models: every LLM call uses [bold]{j.extra['model']}[/bold] for this job")
         j.save()
         console.print(f"job [bold]{j.id}[/bold] → work/{j.id}/")
         problems = preflight(j, cfg, plan_run(j, from_stage))
@@ -102,21 +118,42 @@ def preflight(job: Job, cfg: dict, stages: list[str]) -> list[str]:
     """Problems (each with its fix) that would make a stage in `stages` fail; checked before anything runs."""
     run = set(stages)
     out: list[str] = []
-    needs_llm = (("select" in run and job.auto) or bool(run & {"words", "plan", "compose", "qa"})
-                 or ("bible" in run and not job.bible))
+    series = bool(job.extra.get("story"))
+    if series:
+        needs_llm = bool(run & {"plan", "compose", "qa"}) or ("bible" in run and not job.bible)
+    else:
+        needs_llm = (("select" in run and job.auto) or bool(run & {"words", "plan", "compose", "qa"})
+                     or ("bible" in run and not job.bible))
     if needs_llm and not os.environ.get("ANTHROPIC_API_KEY", "").strip():
         out.append("ANTHROPIC_API_KEY is not set; add ANTHROPIC_API_KEY=... to .env")
-    if "words" in run and cfg.get("words_engine") == "elevenlabs" and not os.environ.get("ELEVENLABS_API_KEY", "").strip():
-        out.append("ELEVENLABS_API_KEY is not set; add ELEVENLABS_API_KEY=... to .env, or set words_engine: whisper in config.yaml")
+    if series:
+        if "audio" in run:
+            for key in ("ELEVENLABS_API_KEY", "FREESOUND_API_KEY"):
+                if not os.environ.get(key, "").strip():
+                    out.append(f"{key} is not set; add {key}=... to .env (the audio stage needs it)")
+        if "select" in run:
+            from reelgen.job import WORK
+            sp = WORK / job.extra["story"] / "script.json"
+            if not sp.exists():
+                out.append(f"script not found: {rel(sp)}; write it first with: reelgen script --story "
+                           f"{job.extra['story']} --transcript ... --bible ...")
+        if "bible" in run and not job.bible:
+            out.append("series jobs reuse a story bible; pass --bible work/<bible job>/bible.json")
+        tools_stages = {"audio", "render"}
+    else:
+        if "words" in run and cfg.get("words_engine") == "elevenlabs" and not os.environ.get("ELEVENLABS_API_KEY", "").strip():
+            out.append("ELEVENLABS_API_KEY is not set; add ELEVENLABS_API_KEY=... to .env, or set words_engine: whisper in config.yaml")
+        tools_stages = {"select", "audio", "render"}
     for tool in ("ffmpeg", "ffprobe"):
-        if run & {"select", "audio", "render"} and shutil.which(tool) is None:
+        if run & tools_stages and shutil.which(tool) is None:
             out.append(f"{tool} not found on PATH; install with: brew install ffmpeg")
-    if run & {"select", "audio"}:
-        if not job.video or not job.video_path.exists():
-            out.append(f"video not found: {job.video or '(none)'}; pass --video <file>")
-    if run & {"select", "words"}:
-        if not job.transcript or not job.transcript_path.exists():
-            out.append(f"transcript not found: {job.transcript or '(none)'}; pass --transcript <file>")
+    if not series:
+        if run & {"select", "audio"}:
+            if not job.video or not job.video_path.exists():
+                out.append(f"video not found: {job.video or '(none)'}; pass --video <file>")
+        if run & {"select", "words"}:
+            if not job.transcript or not job.transcript_path.exists():
+                out.append(f"transcript not found: {job.transcript or '(none)'}; pass --transcript <file>")
     if run & {"compose", "qa", "render"} and not Path(render_mod.LAUNCHER).exists():
         out.append(f"HyperFrames launcher missing: {render_mod.LAUNCHER}; install the skills with: "
                    "npx skills add heygen-com/hyperframes --agent claude-code -y --copy")
@@ -142,13 +179,33 @@ def _fmt_t(sec: float) -> str:
     return f"{int(sec // 60):02d}:{int(sec % 60):02d}"
 
 
+def _clip_duration(j: Job, sel: dict) -> float | None:
+    """Clip length: select.json's duration or end-start when known, else the audio's (envelope.json)."""
+    if sel.get("duration"):
+        return float(sel["duration"])
+    if sel.get("end") is not None and sel.get("start") is not None:
+        return float(sel["end"]) - float(sel["start"])
+    p = j.path("envelope.json")
+    if p.exists():
+        try:
+            return float(json.loads(p.read_text()).get("duration") or 0) or None
+        except (ValueError, TypeError):
+            return None
+    return None
+
+
 def _summary_panel(j: Job, results, wall: float, since: float) -> Panel:
     t = Table.grid(padding=(0, 2))
     t.add_column(style="bold")
     t.add_column()
     t.add_row("job", j.id)
     sel = json.loads(j.path("select.json").read_text()) if j.path("select.json").exists() else {}
-    if sel:
+    if sel and sel.get("mode") == "series":
+        dur = _clip_duration(j, sel)
+        t.add_row("segment", f"{sel.get('title', '')} · {sel.get('part_label', '')}"
+                  + (f" ({dur:.1f}s)" if dur else "") + ", series"
+                  + (f"\nscenes: {', '.join(j.extra['scenes'])}" if j.extra.get("scenes") else ""))
+    elif sel:
         seg = f"{_fmt_t(sel['start'])}–{_fmt_t(sel['end'])} ({sel['end'] - sel['start']:.1f}s), {sel.get('mode', 'manual')}"
         if sel.get("mode") == "auto" and sel.get("hook"):
             seg += f"\nhook: {sel['hook']}"
@@ -183,6 +240,122 @@ def _summary_panel(j: Job, results, wall: float, since: float) -> Panel:
         t.add_row("output", f"{r['output']} ({size / 1e6:.1f} MB)")
         t.add_row("open", f"open {r['output']}")
     return Panel(t, title="Summary", border_style="green", expand=False)
+
+
+@app.command()
+def poses(
+    bible: Path = typer.Option(..., "--bible", help="bible.json to add pose drawings to."),
+    character: Optional[list[str]] = typer.Option(None, "--character", help="Only this character id (repeatable)."),
+    pose: Optional[list[str]] = typer.Option(None, "--pose", help="Only this pose: sitting | kneeling | lying (repeatable)."),
+    force: bool = typer.Option(False, "--force", help="Redraw poses that already exist."),
+    model: Optional[str] = typer.Option(None, "--model", help="haiku | sonnet | opus | <model id> (default: model_bible)."),
+) -> None:
+    """Draw sitting / kneeling / lying versions of each character and render a pose sheet per character."""
+    load_env()
+    cfg = load_config()
+    console = Console()
+    try:
+        from reelgen.poses import DEFAULT_POSES, ensure_poses
+
+        if model:
+            cfg = apply_model_override(cfg, resolve_model(model))
+        if not bible.exists():
+            raise StageError(f"bible not found: {bible}")
+        try:
+            res = ensure_poses(bible, cfg, poses=tuple(pose) if pose else DEFAULT_POSES,
+                               characters=list(character) if character else None, force=force)
+        except ValueError as e:
+            raise StageError(str(e)) from e
+        for cid, path in res["sheets"].items():
+            console.print(f"pose sheet {cid}: {path}", highlight=False)
+        if res["failed"]:
+            console.print(f"[red]{len(res['failed'])} pose(s) failed[/red]")
+            raise typer.Exit(1)
+    except KeyboardInterrupt:
+        console.print("\n[yellow]interrupted[/yellow]")
+        raise typer.Exit(130)
+    except StageError as e:
+        console.print(f"[red]error:[/red] {e}", highlight=False, markup=True)
+        raise typer.Exit(1)
+
+
+@app.command()
+def script(
+    transcript: Path = typer.Option(..., "--transcript", help="The full story's transcript (.srt/.vtt/.json)."),
+    bible: Path = typer.Option(..., "--bible", help="bible.json whose characters the script should use."),
+    story: str = typer.Option(..., "--story", help="Story id: output goes to work/<story>/script.json + script.md."),
+    model: Optional[str] = typer.Option(None, "--model", help="haiku | sonnet | opus | <model id> (default: model_script/model_compose)."),
+) -> None:
+    """Script-first mode: adapt the whole story into a 3-part series script (easy Hinglish + storyboard)."""
+    load_env()
+    cfg = load_config()
+    console = Console()
+    try:
+        from reelgen.scriptgen import make_script, part_words
+        if model:
+            cfg = apply_model_override(cfg, resolve_model(model))
+        for p in (transcript, bible):
+            if not p.exists():
+                raise StageError(f"not found: {p}")
+        t0 = time.time()
+        out = make_script(transcript, bible, story, cfg)
+        data = __import__("json").loads(out.read_text())
+        for p in data["parts"]:
+            console.print(f"Part {p['part']}: {p['title']} · {len(p['scenes'])} scenes · {part_words(p)} words",
+                          highlight=False)
+        console.print(f"script: {out}  (readable: {out.with_name('script.md')})  {time.time() - t0:.0f}s",
+                      highlight=False)
+    except StageError as e:
+        console.print(f"[red]error:[/red] {e}", highlight=False, markup=True)
+        raise typer.Exit(1)
+
+
+@app.command()
+def hooks(
+    story: str = typer.Option(..., "--story", help="Story id (work/<story>/script.json)."),
+    bible: Path = typer.Option(..., "--bible", help="The story's bible.json."),
+    model: Optional[str] = typer.Option(None, "--model", help="haiku | sonnet | opus | <model id> (default: model_script)."),
+) -> None:
+    """Punch up an approved series script for Reels: a scroll-stopping opening + an on-screen hook card, and a CTA
+    line + card at the end of each part. Re-running redoes it from the original script."""
+    load_env()
+    cfg = load_config()
+    console = Console()
+    try:
+        from reelgen.scriptgen import punch_up
+        if model:
+            cfg = apply_model_override(cfg, resolve_model(model))
+        out = punch_up(story, bible, cfg)
+        data = __import__("json").loads(out.read_text())
+        for p in data["parts"]:
+            console.print(f"Part {p['part']}: hook card \"{p['hook_text']}\" · opens \"{p['scenes'][0]['lines'][0]['hinglish']}\" "
+                          f"· CTA card \"{p['cta_text']}\"", highlight=False)
+        console.print(f"script: {out}", highlight=False)
+    except StageError as e:
+        console.print(f"[red]error:[/red] {e}", highlight=False, markup=True)
+        raise typer.Exit(1)
+
+
+@app.command()
+def polish(
+    story: str = typer.Option(..., "--story", help="Story id (work/<story>/script.json)."),
+    bible: Path = typer.Option(..., "--bible", help="The story's bible.json."),
+    model: Optional[str] = typer.Option(None, "--model", help="haiku | sonnet | opus | <model id> (default: model_script)."),
+) -> None:
+    """Rewrite every line's wording for natural spoken storytelling (same scenes, lines and pictures). Run after
+    `reelgen hooks`; re-running starts again from the version before the first polish."""
+    load_env()
+    cfg = load_config()
+    console = Console()
+    try:
+        from reelgen.scriptgen import polish_flow
+        if model:
+            cfg = apply_model_override(cfg, resolve_model(model))
+        out = polish_flow(story, bible, cfg)
+        console.print(f"script: {out}  (readable: {out.with_name('script.md')})", highlight=False)
+    except StageError as e:
+        console.print(f"[red]error:[/red] {e}", highlight=False, markup=True)
+        raise typer.Exit(1)
 
 
 @app.command()
@@ -273,7 +446,59 @@ def _parse_start(start: str) -> float:
         raise StageError(str(e)) from e
 
 
-def _prepare_job(video, transcript, start, duration, auto, job_id, from_stage, bible, console):
+def auto_job_id(stem: str, target: float, default_target: float = 30) -> str:
+    """-auto for the default target, -auto<N>s otherwise, so long jobs never collide with the 30 s one."""
+    return f"{stem}-auto" if target == default_target else f"{stem}-auto{int(target)}s"
+
+
+MODEL_ALIASES = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5"}
+MODEL_KEYS = ("model_default", "model_compose", "model_plan", "model_qa", "model_bible")
+
+
+def resolve_model(name: str) -> str:
+    return MODEL_ALIASES.get(name.strip().lower(), name.strip())
+
+
+def apply_model_override(cfg: dict, model: str) -> dict:
+    """Copy of cfg with every model_* key pointing at one model (e.g. a cheap all-Haiku run)."""
+    out = dict(cfg)
+    for k in MODEL_KEYS:
+        out[k] = model
+    return out
+
+
+def series_job_id(story: str, part: int, scenes: list[str] | None) -> str:
+    return f"{story}-p{part}" + (f"-{'-'.join(scenes)}" if scenes else "")
+
+
+def _prepare_series_job(job_id, from_stage, bible, console, story, part, scenes):
+    if part is None:
+        raise StageError("series mode needs --part <n> together with --story")
+    scene_list = [x.strip() for x in scenes.split(",") if x.strip()] if scenes else None
+    extra = {"story": story, "part": int(part), "scenes": scene_list}
+    jid = job_id or series_job_id(story, int(part), scene_list)
+    if Job.exists(jid):
+        j = Job.load(jid)
+        changed = False
+        old = {k: j.extra.get(k) for k in extra}
+        if old != extra:
+            j.extra.update(extra)
+            changed = True
+        if bible is not None and rel(bible) != j.bible:
+            j.bible, changed = rel(bible), True
+        if changed:
+            console.print(f"[yellow]note:[/yellow] job {j.id} parameters changed; redoing from select")
+            from_stage = from_stage or "select"
+        return j, from_stage
+    return Job(id=jid, bible=rel(bible) if bible else None, extra=extra), from_stage
+
+
+def _prepare_job(video, transcript, start, duration, auto, job_id, from_stage, bible, console,
+                 *, story=None, part=None, scenes=None):
+    if story:
+        return _prepare_series_job(job_id, from_stage, bible, console, story, part, scenes)
+    if part is not None or scenes:
+        raise StageError("--part and --scenes need --story")
     if job_id and Job.exists(job_id):
         j = Job.load(job_id)
         changed = False
@@ -304,7 +529,10 @@ def _prepare_job(video, transcript, start, duration, auto, job_id, from_stage, b
     s = _parse_start(start) if start is not None else None
     dur = duration if duration is not None else 30.0
     stem = slug(Path(video).stem)
-    default_id = f"{stem}-auto" if auto else f"{stem}-{int(s)}s"
+    if auto:
+        default_id = auto_job_id(stem, dur, load_config().get("target_duration", 30))
+    else:
+        default_id = f"{stem}-{int(s)}s"
     jid = job_id or default_id
     new = Job(id=jid, video=rel(video), transcript=rel(transcript), start=s, duration=dur,
               auto=auto, bible=rel(bible) if bible else None)

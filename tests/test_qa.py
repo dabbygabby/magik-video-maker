@@ -278,7 +278,7 @@ def env(monkeypatch, tmp_path):
     job.write_json("words.json", {"words": [{"w": "hi", "start": 0.5, "end": 1.0}]})
     job.write_json("creative_r0.json", {"settings": [{"id": "room", "css": "", "html": ""}], "shots": [], "css": ""})
     s = types.SimpleNamespace(reviews=[], asks=[], assembled=[], videos=[], validate_ok=True, check=[], samples=[],
-                            measure_error=False)
+                            measure_error=False, timeouts=[])
 
     class FakeLLM:
         def __init__(self, cfg, log_dir):
@@ -295,7 +295,8 @@ def env(monkeypatch, tmp_path):
         s.assembled.append(copy.deepcopy(plan))
         return out
 
-    def snapshot(cfg, project, times, out):
+    def snapshot(cfg, project, times, out, timeout=None):
+        s.timeouts.append(("snapshot", timeout))
         out.mkdir(parents=True, exist_ok=True)
         ps = []
         for i, _ in enumerate(times):
@@ -304,10 +305,12 @@ def env(monkeypatch, tmp_path):
             ps.append(p)
         return ps
 
-    def check(cfg, project):
+    def check(cfg, project, timeout=None):
+        s.timeouts.append(("check", timeout))
         return s.check.pop(0) if s.check else {}
 
-    def rnd(cfg, project, out, quality=None):
+    def rnd(cfg, project, out, quality=None, timeout=None):
+        s.timeouts.append(("render", timeout))
         s.videos.append((out.name, quality))
         return {}
 
@@ -633,3 +636,143 @@ def test_frame_descriptions_flag_props_not_yet_entered():
                                        "props": [{"id": "beam", "enter_t": 1.8}, {"id": "wall", "enter_t": 0}]}]}
     txt = frame_descriptions(plan, [0.0])
     assert "props on screen by now: wall" in txt and "beam (enters at 1.80 s)" in txt
+
+
+# ---------------------------------------------------------------- batching and long episodes
+def longplan(n=40, per=4.5):
+    shots = [mkshot(i + 1, i * per, (i + 1) * per) for i in range(n)]
+    return {"fps": 30, "duration": n * per, "captions": [], "shots": shots}
+
+
+def test_batch_ranges_split_evenly_in_order():
+    assert s7_qa.batch_ranges(6, 10) == [(0, 6)]
+    assert s7_qa.batch_ranges(10, 10) == [(0, 10)]
+    r = s7_qa.batch_ranges(42, 10)
+    assert len(r) == 5 and r[0][0] == 0 and r[-1][1] == 42
+    assert all(b - a <= 10 for a, b in r) and all(r[i][1] == r[i + 1][0] for i in range(4))
+    assert s7_qa.batch_ranges(11, 10) == [(0, 6), (6, 11)]
+
+
+def test_batch_shots_context_one_either_side():
+    plan = longplan()
+    times = s7_qa.frame_times(plan, 30)
+    assert len(times) == 42
+    a, b = s7_qa.batch_ranges(42, 10)[1]
+    ids = [x["id"] for x in s7_qa.batch_shots(plan, times[a:b])]
+    shown = {s7_qa.shot_at(plan, t)["id"] for t in times[a:b]}
+    assert shown <= set(ids) and len(ids) == len(shown) + 2
+    first = [x["id"] for x in s7_qa.batch_shots(plan, times[:1])]
+    assert first == ["s1", "s2"]
+
+
+def test_long_review_is_batched_in_parallel_and_merged(env):
+    job, s = env
+    job.write_json("plan.json", longplan())
+    cfg = dict(CFG, qa_batch_frames=10, qa_workers=4)
+
+    import threading
+    lock = threading.Lock()
+
+    def ask(name, variables, **kw):
+        with lock:
+            s.asks.append((name, variables, kw))
+        n = len(kw["images"])
+        # report one minor issue at local frame 2 of every batch, tagged with the batch's first shot
+        first = variables["frames"].splitlines()[0]
+        return {"pass": False, "summary": f"batch of {n}",
+                "issues": [issue("s1", "minor", "none", frame=2)]} if "t=0.00" in first else \
+               {"pass": True, "summary": f"batch of {n}", "issues": [issue("s9", "minor", "none", frame=1)]}
+
+    s7_qa.LLM.ask = lambda self, name, variables, **kw: ask(name, variables, **kw)
+    cfg["qa_max_rounds"] = 0
+    s7_qa.run(job, cfg)
+    sizes = sorted(len(a[2]["images"]) for a in s.asks)
+    assert len(s.asks) == 5 and max(sizes) <= 10 and sum(sizes) == 42
+    for _n, v, kw in s.asks:
+        k = len(kw["images"])
+        assert v["frames"].count("Image ") == k and f"Image {k}:" in v["frames"] and f"Image {k + 1}:" not in v["frames"]
+    rv = job.read_json("qa/round_0/review.json")
+    assert rv["pass"] is False and len(rv["issues"]) == 5
+    frames = sorted(i["frame"] for i in rv["issues"])
+    ranges = s7_qa.batch_ranges(42, 10)
+    assert 2 in frames and all(1 + a in frames for a, _ in ranges[1:])
+    assert all(job.path(f"qa/round_0/review_batch_{i}.json").exists() for i in range(1, 6))
+    assert not job.path("qa/round_0/review_batch_6.json").exists()
+
+
+def test_short_review_is_one_call_without_batch_files(env):
+    job, s = env
+    s7_qa.run(job, dict(CFG, qa_batch_frames=10))
+    assert len(s.asks) == 1 and len(s.asks[0][2]["images"]) == 6
+    assert not job.path("qa/round_0/review_batch_1.json").exists()
+    assert job.path("qa/round_0/review.json").exists()
+
+
+def test_timeouts_scale_with_duration(env):
+    job, s = env
+    job.write_json("plan.json", longplan())          # 180 s
+    s7_qa.run(job, dict(CFG, qa_max_rounds=0, qa_batch_frames=10))
+    t = dict((k, v) for k, v in s.timeouts)
+    assert t["check"] == 720 and t["snapshot"] == 360 and t["render"] == 1800
+
+
+def test_timeouts_keep_defaults_for_short_jobs(env):
+    job, s = env
+    s7_qa.run(job, dict(CFG, qa_max_rounds=0))
+    t = dict((k, v) for k, v in s.timeouts)
+    assert t["check"] == 300 and t["snapshot"] == 300 and t["render"] == 900
+
+
+# ---------------------------------------------------------------- poses
+LYING = {"svg": "characters/a_lying.svg", "viewbox": [900, 600], "ground": [450, 560],
+         "rig": {"head_bbox": [85, 295, 230, 250], "bbox": [85, 295, 700, 270]}}
+
+
+def _posed_bible():
+    b = copy.deepcopy(BIBLE)
+    b["characters"][0]["poses"] = {"lying": LYING}
+    return b
+
+
+def test_allowed_y_per_pose():
+    a = _posed_bible()["characters"][0]
+    lo, hi = s7_qa.allowed_y(a, None, 1.0, "lying")
+    # ground y 560, head 295-545: up_top 265, up_bot 15
+    assert lo == pytest.approx((260 + 265) / 1920) and hi == pytest.approx((950 + 15) / 1920)
+    lo_s, hi_s = s7_qa.allowed_y(a, None, 1.0)
+    assert lo_s == pytest.approx((260 + 760) / 1920) and hi_s == pytest.approx((950 + 560) / 1920)
+    assert s7_qa.allowed_y(a, [0, 0, 100, 100], 1.0, "lying")[0] == pytest.approx((260 + 560) / 1920)  # explicit box wins
+
+
+def test_char_boxes_use_the_pose_viewbox_and_ground():
+    a = _posed_bible()["characters"][0]
+    ch = {"id": "a", "x": 0.5, "y": 0.5, "scale": 1.0, "facing": "right", "pose": "lying"}
+    st = {"scale": 1.0, "ox": 540, "oy": 960, "tx": 0, "ty": 0}
+    bx = s7_qa.char_boxes(ch, a, None, st)
+    # left = 540 - 450 = 90, top = 960 - 560 = 400
+    assert bx["head"] == [90 + 85, 400 + 295, 90 + 85 + 230, 400 + 295 + 250]
+    assert bx["body"] == [175, 695, 875, 965]
+    left = s7_qa.char_boxes({**ch, "facing": "left"}, a, None, st)["head"]   # mirrored about the ground x
+    assert left[0] == pytest.approx(90 + (2 * 450 - 85 - 230)) and left[2] == pytest.approx(90 + (2 * 450 - 85))
+    std = s7_qa.char_boxes({**ch, "pose": "standing"}, a, [200, 120, 200, 200], st)["head"]
+    assert std == [540 - 300 + 200, 960 - 880 + 120, 540 - 300 + 400, 960 - 880 + 320]
+
+
+def test_measured_lines_allowed_y_uses_shot_pose():
+    plan = mkplan()
+    plan["shots"][1]["characters"][0].update(pose="lying", scale=1.0)
+    measured = [{"chars": {"a": _m((400, 100, 200, 100))}}] * 3
+    bible = _posed_bible()
+    line = s7_qa.measured_lines(plan, bible, {"a:lying": [85, 295, 230, 250]}, [0.0, 1.0, 3.0], measured).splitlines()[2]
+    lo, hi = s7_qa.allowed_y(bible["characters"][0], [85, 295, 230, 250], 1.0, "lying")
+    assert f"{lo:.2f}-{hi:.2f}" in line and "pose lying" in line
+    std_line = s7_qa.measured_lines(plan, bible, {}, [0.0, 1.0, 3.0], measured).splitlines()[0]
+    assert "pose" not in std_line
+
+
+def test_snapshot_round_keeps_every_creative_part():
+    from reelgen.stages import s7_qa
+    plan = {"shots": [{"id": "a"}]}
+    creative = {"shots": [{"id": "a", "props": "P", "fg": "G", "fx": "X", "js": "J"}]}
+    snap = s7_qa.snapshot_round(0, plan, creative, [], [])
+    assert snap["shots"]["a"]["creative"] == {"id": "a", "props": "P", "fg": "G", "fx": "X", "js": "J"}

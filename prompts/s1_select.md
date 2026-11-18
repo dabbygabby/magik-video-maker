@@ -1,4 +1,4 @@
-You are choosing the best moment of a YouTube narration to turn into a ~30-second vertical animated reel (Instagram Reels / YouTube Shorts). The reel uses the creator's own voice for exactly that stretch, so the cut must sound clean and complete on its own.
+You are choosing the best stretch of a YouTube narration to turn into a vertical animated video of about {{target}} seconds (Instagram Reels / YouTube Shorts). The video uses the creator's own voice for exactly that stretch, so the cut must sound clean and complete on its own.
 
 Video title: {{title}}
 

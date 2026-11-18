@@ -192,3 +192,26 @@ def test_reuse_makes_no_llm_calls(env):
         assert (other.dir / "characters" / "papa.svg").exists()
     finally:
         shutil.rmtree(other.dir, ignore_errors=True)
+
+
+def test_reuse_copies_pose_files(env):
+    s4.run(env, CFG)
+    old = env.dir
+    (old / "characters" / "papa_lying.svg").write_text("<svg>lying ok</svg>")
+    (old / "characters" / "poses_papa.png").write_bytes(b"png")
+    b = env.read_json("bible.json")
+    b["characters"][0]["poses"] = {"standing": {"svg": "characters/papa.svg"}, "lying": {"svg": "characters/papa_lying.svg"}}
+    b["previews"]["poses_papa"] = "characters/poses_papa.png"
+    env.write_json("bible.json", b)
+    other = Job(id="pytest-bible-3", video="v.mp4", transcript="t.srt", bible=str(old / "bible.json"))
+    shutil.rmtree(other.dir, ignore_errors=True)
+    other.dir.mkdir(parents=True)
+    try:
+        s4.run(other, CFG)
+        assert (other.dir / "characters" / "papa_lying.svg").read_text() == "<svg>lying ok</svg>"
+        nb = other.read_json("bible.json")
+        assert nb["characters"][0]["poses"]["lying"]["svg"] == "characters/papa_lying.svg"
+        assert nb["previews"]["poses_papa"] == "characters/poses_papa.png"
+        assert (other.dir / "characters" / "poses_papa.png").exists()
+    finally:
+        shutil.rmtree(other.dir, ignore_errors=True)

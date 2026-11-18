@@ -147,3 +147,19 @@ def test_run_auto_stubbed(tmp_path, monkeypatch, capsys):
     assert d["snap"]["start"]["snapped"] and d["segments"]
     assert (tmp_path / "stub" / "transcript.json").exists()
     assert "auto: #1–#8" in capsys.readouterr().out
+
+
+def test_select_window():
+    assert s1.select_window({"target_duration": 30, "select_min": 26, "select_max": 34}, 30) == (26, 34)
+    assert s1.select_window({"target_duration": 30}, 180) == (162, 198)
+
+
+def test_validator_uses_derived_window():
+    lo, hi = s1.select_window({"target_duration": 30}, 180)
+    sents = [{"i": i, "start": i * 10.0, "end": i * 10.0 + 9.0, "text": "x"} for i in range(40)]
+    v = s1.make_validator(sents, lo, hi)
+    v({"start_sentence": 0, "end_sentence": 17})  # 179 s
+    with pytest.raises(ValueError, match="minimum 162 s"):
+        v({"start_sentence": 0, "end_sentence": 10})
+    with pytest.raises(ValueError, match="maximum 198 s"):
+        v({"start_sentence": 0, "end_sentence": 20})

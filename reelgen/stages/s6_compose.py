@@ -2,11 +2,13 @@
 assembled with the deterministic kit shell (reelgen.composer) and checked with HyperFrames."""
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
 import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 from rich.console import Console
 
@@ -27,23 +29,44 @@ def _obj(props: dict) -> dict:
 _S = {"type": "string"}
 
 SETTING_SCHEMA = _obj({"css": _S, "html": _S, "notes": _S})
-SHOT_SCHEMA = _obj({"props": _S, "fg": _S, "js": _S, "css": _S, "notes": _S})
+SHOT_SCHEMA = _obj({"props": _S, "fg": _S, "fx": _S, "js": _S, "css": _S, "notes": _S})
 # kept for reference: the combined creative layer that composer.assemble consumes
 CREATIVE_SCHEMA = _obj({
     "settings": {"type": "array", "items": _obj({"id": _S, "css": _S, "html": _S})},
-    "shots": {"type": "array", "items": _obj({"id": _S, "props": _S, "fg": _S, "js": _S})},
+    "shots": {"type": "array", "items": _obj({"id": _S, "props": _S, "fg": _S, "fx": _S, "js": _S})},
     "css": _S,
     "notes": _S,
 })
 
 _CHAR_KEYS = ("id", "name", "role", "look", "outfit", "accessories", "palette",
               "acting_notes", "gestures", "scale")
-_SHOT_KEYS = ("props", "fg", "js", "css", "notes")
+_SHOT_KEYS = ("props", "fg", "fx", "js", "css", "notes")
+_PROP_KEYS = ("name", "description", "parts", "grip", "beam_origin", "flame")
+
+
+# console errors raised by kit.js itself while building the plan's actions (not by a creative part's code)
+KIT_ERROR = re.compile(r"unknown acting action|\swalk_to: |\sacting [a-z_]+: ")
+
+
+def part_cache_key(cfg: dict, prompt: str) -> str:
+    return hashlib.sha1("\n".join([cfg["model_compose"], str(cfg.get("compose_effort", "medium")),
+                                    prompt]).encode()).hexdigest()
 
 
 def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kind: str,
-              part_id: str, part_problems) -> tuple[dict, dict]:
-    """One part call. Returns (data, {"seconds", "attempts"})."""
+              part_id: str, part_problems, cache_dir: Path | None = None) -> tuple[dict, dict]:
+    """One part call. Returns (data, {"seconds", "attempts"}). With `cache_dir`, a part already answered for
+    the exact same prompt in an unfinished compose run is reused (see run: crash-resume only)."""
+    cfile = key = None
+    if cache_dir is not None:
+        key = part_cache_key(cfg, llm.render_prompt(name, variables))
+        cfile = cache_dir / f"{kind}_{re.sub(r'[^A-Za-z0-9_.-]', '_', part_id)}.json"
+        try:
+            hit = json.loads(cfile.read_text())
+        except (OSError, ValueError):
+            hit = None
+        if hit and hit.get("key") == key and not part_problems(kind, part_id, hit["data"]):
+            return hit["data"], {"seconds": 0, "attempts": 0, "cached": True}
     attempts = [0]
 
     def validate(d):
@@ -56,18 +79,20 @@ def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kin
     data = llm.ask(name, variables, schema=schema, model=cfg["model_compose"],
                    effort=cfg.get("compose_effort", "medium"), max_tokens=64000,
                    validate=validate, retries=1)
+    if cfile is not None:
+        cfile.write_text(json.dumps({"key": key, "data": data}, ensure_ascii=False))
     return data, {"seconds": round(time.time() - t0, 1), "attempts": max(attempts[0], 1)}
 
 
-def _parallel(jobs: list, fn, say, label) -> list:
+def _parallel(jobs: list, fn, say, label, workers: int = 8) -> list:
     """Run fn(job) in threads; print a line per finished call; re-raise the first failure."""
     if not jobs:
         return []
     def one(j):
         res = fn(j)
-        say(f"✓ {label(j)} {res[1]['seconds']:.0f} s")
+        say(f"✓ {label(j)} " + ("cached (unfinished run)" if res[1].get("cached") else f"{res[1]['seconds']:.0f} s"))
         return res
-    with ThreadPoolExecutor(max_workers=min(8, len(jobs))) as ex:
+    with ThreadPoolExecutor(max_workers=max(1, min(workers, len(jobs)))) as ex:
         return list(ex.map(one, jobs))
 
 
@@ -86,7 +111,7 @@ def _brief(items: list[dict], n: int = 30) -> list[dict]:
 
 
 def _keep_iteration(job: Job, cfg: dict, project, rnd: int, times: list[float],
-                    errors: list[dict], warnings: list[dict]) -> None:
+                    errors: list[dict], warnings: list[dict], dur: float = 0.0) -> None:
     """Keep each round's check result and shot-midpoint stills in iterations/r<n>/, because assemble()
     wipes composition/ every round. Stills are best-effort: a broken round may not snapshot."""
     out = job.path(f"iterations/r{rnd}")
@@ -96,7 +121,7 @@ def _keep_iteration(job: Job, cfg: dict, project, rnd: int, times: list[float],
     (out / "check.json").write_text(json.dumps(
         {"round": rnd, "errors": _brief(errors), "warnings": _brief(warnings)}, ensure_ascii=False, indent=2))
     try:
-        render.snapshot(cfg, project, times, out)
+        render.snapshot(cfg, project, times, out, timeout=render.scaled_timeout(300, dur, 2))
     except StageError as e:
         (out / "snapshot_error.txt").write_text(str(e))
 
@@ -125,7 +150,7 @@ def _error_parts(errors: list[dict], shot_ids: list[str], set_ids: list[str]) ->
 
 
 def _combine(settings: dict, shots: dict, plan: dict) -> dict:
-    sh = [{"id": s["id"], **{k: shots[s["id"]].get(k, "") for k in ("props", "fg", "js")}}
+    sh = [{"id": s["id"], **{k: shots[s["id"]].get(k, "") for k in ("props", "fg", "fx", "js")}}
           for s in plan["shots"]]
     css = "\n".join(shots[s["id"]].get("css", "") or "" for s in plan["shots"]).strip()
     notes = " | ".join([f"setting {k}: {v.get('notes', '')}" for k, v in settings.items()]
@@ -145,6 +170,7 @@ def run(job: Job, cfg: dict) -> None:
     kit = (ROOT / "docs" / "compose-kit.md").read_text()
 
     shots_plan = plan["shots"]
+    workers = max(1, int(cfg.get("compose_workers", 8)))
     shot_ids = [s["id"] for s in shots_plan]
     used_sets = []
     for s in shots_plan:
@@ -152,6 +178,7 @@ def run(job: Job, cfg: dict) -> None:
             used_sets.append(s.get("setting"))
     bchars = {c["id"]: c for c in bible["characters"]}
     bsets = {s["id"]: s for s in bible["settings"]}
+    bprops = bible.get("props") or {}
     caps = [{"text": c["text"], "start": c["start"], "end": c["end"]} for c in plan.get("captions", [])]
     base = {"kit": kit, "story": bible["story"], "style": bible["style"]}
 
@@ -162,8 +189,28 @@ def run(job: Job, cfg: dict) -> None:
     parts: dict[str, dict] = {}
     settings: dict[str, dict] = {}
     shots: dict[str, dict] = {}
+    # Crash-resume: the first-pass setting/shot parts are cached by prompt while compose runs. A compose that
+    # finished marks the cache complete, and the next run starts clean, so `--from-stage compose` still
+    # regenerates the visuals; only a run that died part-way (render error, missing file...) reuses them.
+    cache_dir = job.path("compose_parts")
+    if (cache_dir / "_complete").exists():
+        shutil.rmtree(cache_dir)
+    cache_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. settings, in parallel
+    # 1. settings, in parallel. A setting whose used angles all exist in the bible is drawn by the kit from the
+    # angle SVGs (kit v2), so the model is not asked for its art.
+    def drawn_by_angles(sid):
+        angles = (bsets.get(sid) or {}).get("angles") or {}
+        used = [s for s in shots_plan if s.get("setting") == sid]
+        return bool(used) and all(s.get("angle") in angles for s in used)
+
+    def continues(i):
+        """Id of the shot this one is merged into (a `continuous` shot with the same setting and angle), else None."""
+        if i == 0 or shots_plan[i].get("transition_in") != "continuous":
+            return None
+        a, b = shots_plan[i - 1], shots_plan[i]
+        return a["id"] if (a.get("setting") == b.get("setting") and a.get("angle") == b.get("angle")) else None
+
     def ask_setting(sid):
         used = [s for s in shots_plan if s.get("setting") == sid]
         v = dict(base, setting=bsets.get(sid, {"id": sid}), setting_id=sid, shots=[
@@ -171,10 +218,16 @@ def run(job: Job, cfg: dict) -> None:
              "camera": s.get("camera"), "beat": s.get("beat"),
              "props": [p.get("description") or p.get("id") for p in s.get("props", [])],
              "fx": s.get("fx", [])} for s in used])
-        return _ask_part(llm, "s6_setting", v, SETTING_SCHEMA, cfg, "setting", sid, part_problems)
+        return _ask_part(llm, "s6_setting", v, SETTING_SCHEMA, cfg, "setting", sid, part_problems, cache_dir)
 
-    for sid, (data, meta) in zip(used_sets, _parallel(
-            used_sets, ask_setting, say, lambda sid: f"setting {sid}")):
+    skipped = [sid for sid in used_sets if drawn_by_angles(sid)]
+    for sid in skipped:
+        settings[sid] = {"css": "", "html": "", "notes": "drawn from the bible's set angles"}
+        parts[f"setting {sid}"] = {"seconds": 0, "attempts": 0, "skipped": True}
+        say(f"setting {sid}: drawn from set angles, no model call")
+    asked = [sid for sid in used_sets if sid not in skipped]
+    for sid, (data, meta) in zip(asked, _parallel(
+            asked, ask_setting, say, lambda sid: f"setting {sid}", workers)):
         settings[sid] = data
         parts[f"setting {sid}"] = meta
 
@@ -184,16 +237,21 @@ def run(job: Job, cfg: dict) -> None:
         ids = [c["id"] for c in s.get("characters", [])]
         v = dict(base,
                  characters=[{k: bchars[c].get(k) for k in _CHAR_KEYS} for c in ids if c in bchars],
-                 setting_html=settings[s.get("setting")].get("html", ""),
+                 setting_html=settings[s.get("setting")].get("html", "")
+                 or "(drawn by the kit from the set angle; you do not draw it)",
+                 angle=s.get("angle") or "none",
+                 props_library=json.dumps({p["id"]: {k: bprops[p["id"]].get(k) for k in _PROP_KEYS if bprops[p["id"]].get(k) is not None}
+                                           for p in s.get("props", []) if p.get("id") in bprops}, ensure_ascii=False),
+                 continues=continues(i) or "no",
                  shot=s,
                  neighbours={"previous": neighbour(shots_plan[i - 1] if i > 0 else None),
                              "next": neighbour(shots_plan[i + 1] if i + 1 < len(shots_plan) else None)},
                  captions=[c for c in caps if c["start"] < s["end"] and c["end"] > s["start"]],
                  start=s["start"], end=s["end"], dur=f"{s['end'] - s['start']:.2f}", shot_id=s["id"])
-        return _ask_part(llm, "s6_shot", v, SHOT_SCHEMA, cfg, "shot", s["id"], part_problems)
+        return _ask_part(llm, "s6_shot", v, SHOT_SCHEMA, cfg, "shot", s["id"], part_problems, cache_dir)
 
     idx = list(range(len(shots_plan)))
-    for i, (data, meta) in zip(idx, _parallel(idx, ask_shot, say, lambda i: f"shot {shot_ids[i]}")):
+    for i, (data, meta) in zip(idx, _parallel(idx, ask_shot, say, lambda i: f"shot {shot_ids[i]}", workers)):
         shots[shot_ids[i]] = data
         parts[f"shot {shot_ids[i]}"] = meta
 
@@ -206,18 +264,25 @@ def run(job: Job, cfg: dict) -> None:
     errors: list[dict] = []
     warnings: list[dict] = []
     times = [round((s["start"] + s["end"]) / 2, 3) for s in shots_plan]
+    dur = float(plan.get("duration") or 0)
     for rnd in range(max_rounds + 1):
         rounds = rnd
         assemble(job, cfg, plan, bible, creative, project)
-        report = render.check(cfg, project)
+        report = render.check(cfg, project, timeout=render.scaled_timeout(300, dur, 4))
         errors, warnings = render.findings(report)
-        _keep_iteration(job, cfg, project, rnd, times, errors, warnings)
+        _keep_iteration(job, cfg, project, rnd, times, errors, warnings, dur)
         if not errors:
             break
         say(f"[yellow]compose round {rnd}: {len(errors)} errors[/yellow]")
+        kit_errs = [e for e in errors if KIT_ERROR.search(e.get("message") or "")]
+        if kit_errs:
+            # the shell (kit.js / composer) failed on the plan: no model can fix that by rewriting its part
+            raise StageError("the kit failed on the plan (a code or plan bug, so no fix round was spent):\n"
+                             + "\n".join(_problem_lines(kit_errs)))
         if rnd == max_rounds:
             break
         by, glob = _error_parts(errors, shot_ids, list(settings))
+        by = {k: v for k, v in by.items() if not (k.startswith("setting ") and k[8:] in skipped)}
         if not by:
             by = {f"shot {sid}": [] for sid in shot_ids}  # all errors global: every shot
         for k in by:
@@ -232,7 +297,7 @@ def run(job: Job, cfg: dict) -> None:
             return (key, data), meta
 
         keys = list(by)
-        for (key, data), meta in _parallel(keys, fix, say, lambda k: f"fix {k}"):
+        for (key, data), meta in _parallel(keys, fix, say, lambda k: f"fix {k}", workers):
             kind, pid = key.split(" ", 1)
             (settings if kind == "setting" else shots)[pid] = data
             m = parts.setdefault(key, {"seconds": 0, "attempts": 0})
@@ -246,7 +311,7 @@ def run(job: Job, cfg: dict) -> None:
         raise StageError(f"composition still has {len(errors)} errors after {rounds} fix round(s) "
                          f"(left in {rel(project)}):\n- " + "\n- ".join(lines[:20]))
 
-    snaps = render.snapshot(cfg, project, times, project / "qa")
+    snaps = render.snapshot(cfg, project, times, project / "qa", timeout=render.scaled_timeout(300, dur, 2))
     for p in snaps:
         say(f"snapshot {rel(p)}")
 
@@ -260,4 +325,5 @@ def run(job: Job, cfg: dict) -> None:
         "snapshots": [str(p.relative_to(job.dir)) if p.is_relative_to(job.dir) else str(p) for p in snaps],
         "notes": creative.get("notes", ""),
     })
+    (cache_dir / "_complete").write_text("")
     say(f"compose: {rounds} fix round(s), {len(errors)} errors, {len(warnings)} warnings")

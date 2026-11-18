@@ -40,6 +40,9 @@ def stub(monkeypatch):
     s = types.SimpleNamespace(asks=[], check_results=[], assembled=0, kept=[], creatives=[], lock=threading.Lock())
 
     class FakeLLM:
+        def render_prompt(self, name, variables):
+            return name + repr(sorted(variables.items(), key=lambda kv: kv[0]))[:2000]
+
         def __init__(self, cfg, log_dir):
             pass
 
@@ -63,9 +66,9 @@ def stub(monkeypatch):
     mod.static_problems = lambda c, p: []
     monkeypatch.setitem(sys.modules, "reelgen.composer", mod)
     monkeypatch.setattr(s6_compose, "LLM", FakeLLM)
-    monkeypatch.setattr(s6_compose.render, "check", lambda cfg, project: s.check_results.pop(0))
+    monkeypatch.setattr(s6_compose.render, "check", lambda cfg, project, timeout=None: s.check_results.pop(0))
     monkeypatch.setattr(s6_compose.render, "snapshot",
-                        lambda cfg, project, times, out: [out / f"f{i}.png" for i in range(len(times))])
+                        lambda cfg, project, times, out, timeout=None: [out / f"f{i}.png" for i in range(len(times))])
     real_keep = s6_compose._keep_iteration
 
     def keep(job, cfg, project, rnd, *a):
@@ -174,13 +177,13 @@ def test_schema_closed():
     for sch in (s6_compose.CREATIVE_SCHEMA, s6_compose.SETTING_SCHEMA, s6_compose.SHOT_SCHEMA):
         _closed(sch)
     assert set(s6_compose.SETTING_SCHEMA["properties"]) == {"css", "html", "notes"}
-    assert set(s6_compose.SHOT_SCHEMA["properties"]) == {"props", "fg", "js", "css", "notes"}
+    assert set(s6_compose.SHOT_SCHEMA["properties"]) == {"props", "fg", "fx", "js", "css", "notes"}
 
 
 def test_render_stage(job, monkeypatch, capsys):
     out = WORK / "pytest-compose" / "x.mp4"
     monkeypatch.setattr(s8_render.render, "render",
-                        lambda cfg, proj, o: {"path": out, "seconds": 12.0, "summary": {}})
+                        lambda cfg, proj, o, timeout=None: {"path": out, "seconds": 12.0, "summary": {}})
     monkeypatch.setattr(s8_render.render, "verify_output", lambda p, d, cfg: {"duration": d})
     s8_render.run(job, {})
     r = job.read_json("render.json")
@@ -201,3 +204,90 @@ def test_pipeline_gap(job):
     res = run_pipeline(job, {}, modules=mods)
     assert ran == ["compose", "render"]
     assert [n for n, _, _ in res] == ["compose", "render"]
+
+
+def test_part_calls_use_configured_workers(job, stub, monkeypatch):
+    seen = []
+    real = s6_compose.ThreadPoolExecutor
+
+    def spy(max_workers=None, **kw):
+        seen.append(max_workers)
+        return real(max_workers=max_workers, **kw)
+
+    monkeypatch.setattr(s6_compose, "ThreadPoolExecutor", spy)
+    stub.check_results = [OK]
+    s6_compose.run(job, {**CFG, "compose_workers": 1})
+    assert seen and set(seen) == {1}
+    seen.clear()
+    stub.check_results = [OK]
+    s6_compose.run(job, {**CFG, "compose_workers": 8})
+    assert set(seen) == {1, 2}          # min(8, n): one setting, two shots
+
+
+# ---------------------------------------------------------------- kit v2: set angles skip the setting call
+def _v2_job(job, plan_shots, bible_settings, props=None):
+    plan = dict(PLAN, shots=plan_shots)
+    job.write_json("plan.json", plan)
+    bible = dict(BIBLE, settings=bible_settings, props=props or {})
+    job.write_json("bible.json", bible)
+
+
+ANG = {"wide": {"svg": "a.svg", "viewbox": [1296, 2304]}, "reverse": {"svg": "b.svg", "viewbox": [1296, 2304]}}
+
+
+def test_setting_call_skipped_when_all_used_angles_exist(job, stub):
+    _v2_job(job, [
+        {"id": "s1", "start": 0.0, "end": 4.0, "setting": "forest", "angle": "wide", "characters": [{"id": "mohit"}],
+         "props": [{"id": "cow"}]},
+        {"id": "s2", "start": 4.0, "end": 10.0, "setting": "forest", "angle": "reverse", "transition_in": "continuous",
+         "characters": [{"id": "mohit"}]}],
+        [{"id": "forest", "name": "Forest", "angles": ANG}, {"id": "unused", "name": "U"}],
+        props={"cow": {"svg": "cow.svg", "name": "Cow", "parts": ["tail", "head"], "secret": "x"}})
+    stub.check_results = [OK]
+    s6_compose.run(job, CFG)
+    assert _names(stub) == ["s6_shot", "s6_shot"]                       # no s6_setting
+    calls = {a[1]["shot_id"]: a[1] for a in stub.asks}
+    assert "drawn by the kit" in calls["s1"]["setting_html"] and calls["s1"]["angle"] == "wide"
+    assert json.loads(calls["s1"]["props_library"]) == {"cow": {"name": "Cow", "parts": ["tail", "head"]}}
+    assert calls["s1"]["continues"] == "no"
+    # s2 has the same setting but another angle: a cut, not a continuation (the composer groups by setting AND angle)
+    assert calls["s2"]["continues"] == "no" and calls["s2"]["props_library"] == "{}"
+    # the composer still gets a (blank) entry for the setting, so the static checks are satisfied
+    assert stub.creatives[0]["settings"] == [{"id": "forest", "css": "", "html": ""}]
+    c = job.read_json("compose.json")
+    assert c["parts"]["setting forest"] == {"seconds": 0, "attempts": 0, "skipped": True}
+
+
+def test_setting_call_kept_when_an_angle_is_missing(job, stub):
+    _v2_job(job, [
+        {"id": "s1", "start": 0.0, "end": 4.0, "setting": "forest", "angle": "wide", "characters": [{"id": "mohit"}]},
+        {"id": "s2", "start": 4.0, "end": 10.0, "setting": "forest", "angle": "nope", "characters": [{"id": "mohit"}]}],
+        [{"id": "forest", "name": "Forest", "angles": ANG}])
+    stub.check_results = [OK]
+    s6_compose.run(job, CFG)
+    assert _names(stub) == ["s6_setting", "s6_shot", "s6_shot"]
+
+
+def test_mixed_settings_only_angle_ones_are_skipped_and_continuation_is_flagged(job, stub):
+    _v2_job(job, [
+        {"id": "s1", "start": 0.0, "end": 4.0, "setting": "forest", "angle": "wide", "characters": [{"id": "mohit"}]},
+        {"id": "s2", "start": 4.0, "end": 7.0, "setting": "forest", "angle": "wide", "transition_in": "continuous",
+         "characters": [{"id": "mohit"}]},
+        {"id": "s3", "start": 7.0, "end": 10.0, "setting": "hut", "characters": [{"id": "mohit"}]}],
+        [{"id": "forest", "name": "Forest", "angles": ANG}, {"id": "hut", "name": "Hut"}])
+    stub.check_results = [OK]
+    s6_compose.run(job, CFG)
+    assert _names(stub) == ["s6_setting", "s6_shot", "s6_shot", "s6_shot"]
+    assert [a[1]["setting_id"] for a in stub.asks if a[0] == "s6_setting"] == ["hut"]
+    calls = {a[1]["shot_id"]: a[1] for a in stub.asks if a[0] == "s6_shot"}
+    assert calls["s2"]["continues"] == "s1" and calls["s3"]["angle"] == "none"
+    assert calls["s3"]["setting_html"] == "<svg/>"
+
+
+def test_error_on_skipped_setting_goes_to_shots_not_the_setting(job, stub):
+    _v2_job(job, [{"id": "s1", "start": 0.0, "end": 10.0, "setting": "forest", "angle": "wide", "characters": [{"id": "mohit"}]}],
+            [{"id": "forest", "name": "Forest", "angles": ANG}])
+    stub.check_results = [_err(".set-forest .x"), OK]
+    s6_compose.run(job, CFG)
+    fixes = [a for a in stub.asks if a[0] == "s6_fix_part"]
+    assert [f[1]["part"] for f in fixes] == ["shot s1"]

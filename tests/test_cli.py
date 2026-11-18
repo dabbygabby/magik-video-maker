@@ -198,3 +198,32 @@ def test_make_help():
     r = CliRunner().invoke(app, ["make", "--help"])
     assert r.exit_code == 0
     assert "--verbose" in r.output and "--show-words" in r.output
+
+
+def _auto_job(tmp_path, stem, duration):
+    v, t = tmp_path / f"{stem}.mp4", tmp_path / f"{stem}.srt"
+    v.write_bytes(b"x")
+    t.write_text("1\n00:00:00,000 --> 00:00:01,000\nhi\n")
+    j, _ = cli._prepare_job(v, t, None, duration, True, None, None, None, Console(file=io.StringIO()))
+    return j
+
+
+def test_auto_duration_sets_job_and_id(tmp_path):
+    j = _auto_job(tmp_path, "pyt-longvid", 180.0)
+    assert j.duration == 180.0 and j.auto and j.id == "pyt-longvid-auto180s"
+
+
+def test_auto_default_unchanged(tmp_path):
+    j = _auto_job(tmp_path, "pyt-longvid", None)
+    assert j.duration == 30.0 and j.id == "pyt-longvid-auto"
+
+
+# ---- --model override (orchestrator) ------------------------------------------------------------
+def test_model_override_sets_every_model_key():
+    from reelgen.cli import apply_model_override, resolve_model, MODEL_KEYS
+    assert resolve_model("haiku") == "claude-haiku-5-5" and resolve_model("Opus") == "claude-opus-5-5"
+    assert resolve_model("claude-sonnet-5-5") == "claude-sonnet-5-5"
+    cfg = {"model_default": "a", "model_compose": "b", "fps": 30}
+    out = apply_model_override(cfg, "claude-haiku-5-5")
+    assert all(out[k] == "claude-haiku-5-5" for k in MODEL_KEYS) and out["fps"] == 30
+    assert cfg["model_compose"] == "b"  # input not mutated

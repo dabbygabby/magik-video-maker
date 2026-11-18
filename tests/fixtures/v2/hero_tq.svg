@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#d9a066"/>
+      <stop offset="1" stop-color="#b57a45"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="300" cy="880" rx="150" ry="14" fill="#000000" opacity="0.28"/>
+  <g id="body" data-pivot="300 880">
+    <g id="leg-l" data-pivot="271 640">
+      <path d="M250 640 L250 860 Q250 880 270 880 L292 880 L292 640 Z" fill="#efe6d6"/>
+      <ellipse cx="262" cy="880" rx="34" ry="14" fill="#6b4630"/>
+    </g>
+    <g id="leg-r" data-pivot="329 640">
+      <path d="M308 640 L308 860 Q308 880 328 880 L350 880 L350 640 Z" fill="#efe6d6"/>
+      <ellipse cx="338" cy="880" rx="34" ry="14" fill="#6b4630"/>
+    </g>
+    <path d="M225 345 Q310 310 385 345 L400 660 Q310 690 215 660 Z" fill="#b9772f"/>
+    <path d="M300 335 L300 660" stroke="#a66d2c" stroke-width="4" fill="none"/>
+    <circle cx="300" cy="420" r="5" fill="#f3e6d0"/>
+    <circle cx="300" cy="480" r="5" fill="#f3e6d0"/>
+    <circle cx="300" cy="540" r="5" fill="#f3e6d0"/>
+    <g id="arm-l" data-pivot="215 365" data-hand="213 655">
+      <rect x="185" y="340" width="56" height="300" rx="28" fill="#c9893f"/>
+      <circle cx="213" cy="655" r="30" fill="#c4835a"/>
+    </g>
+    <g id="arm-r" data-pivot="385 365" data-hand="387 655">
+      <rect x="359" y="340" width="56" height="300" rx="28" fill="#c9893f"/>
+      <circle cx="387" cy="655" r="30" fill="#c4835a"/>
+    </g>
+    <g id="head" data-pivot="300 335">
+      <rect x="276" y="290" width="48" height="60" rx="16" fill="#b57a50"/>
+      <circle cx="187" cy="215" r="24" fill="#c4835a"/>
+      <circle cx="413" cy="215" r="24" fill="#c4835a"/>
+      <ellipse cx="300" cy="205" rx="118" ry="130" fill="url(#glow)"/>
+      <path d="M185 190 Q190 85 300 80 Q410 85 415 190 Q380 130 300 125 Q220 130 185 190 Z" fill="#e8e1d6"/>
+      <path d="M230 128 Q300 100 370 128" stroke="#cfc6b8" stroke-width="5" fill="none"/>
+      <g id="brows" fill="none" stroke="#3a2416" stroke-width="9" stroke-linecap="round">
+        <path d="M232 170 Q262 152 282 168"/>
+        <path d="M318 168 Q338 152 368 170"/>
+      </g>
+      <g id="eyes">
+        <g id="eye-l">
+          <ellipse cx="290" cy="205" rx="22" ry="26" fill="#fbf3e4"/>
+          <circle cx="296" cy="208" r="12" fill="#2a1a10"/>
+        </g>
+        <g id="eye-r">
+          <ellipse cx="372" cy="205" rx="22" ry="26" fill="#fbf3e4"/>
+          <circle cx="376" cy="208" r="12" fill="#2a1a10"/>
+        </g>
+      </g>
+      <path d="M296 225 Q290 250 300 258 Q312 258 306 232" fill="#b57a50"/>
+      <path d="M215 250 Q230 262 245 252" stroke="#8c5a38" stroke-width="3" fill="none"/>
+      <g id="mouth-closed">
+        <path d="M268 288 Q300 298 332 288" stroke="#3a2416" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </g>
+      <g id="mouth-half" opacity="0">
+        <ellipse cx="300" cy="290" rx="26" ry="11" fill="#5a1d17"/>
+      </g>
+      <g id="mouth-open" opacity="0">
+        <ellipse cx="300" cy="294" rx="30" ry="24" fill="#4a140f"/>
+        <ellipse cx="300" cy="306" rx="18" ry="8" fill="#a8453b"/>
+      </g>
+      <ellipse cx="250" cy="250" rx="26" ry="16" fill="#d0907a" opacity="0.7"/>
+      <g id="moustache">
+        <path d="M236 270 Q270 252 300 268 Q330 252 364 270 Q330 282 300 274 Q270 282 236 270 Z" fill="#e8e1d6"/>
+      </g>
+    </g>
+  </g>
+</svg>

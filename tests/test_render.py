@@ -109,3 +109,37 @@ window.__timelines["main"] = tl;
     res = render.render(cfg, proj, tmp_path / "out.mp4", quality="draft")
     m = render.verify_output(res["path"], 2.0, cfg)
     print(f"render {res['seconds']:.1f}s", m)
+
+
+def test_timeouts_passed_through(monkeypatch, tmp_path):
+    seen = []
+
+    def fake(cfg, *args, cwd=None, timeout=240):
+        seen.append((args[0], timeout))
+        out = tmp_path / "o.mp4"
+        out.write_bytes(b"x")
+        frames = [{"path": str(tmp_path / "f.png")}]
+        (tmp_path / "f.png").write_bytes(b"x")
+        return subprocess.CompletedProcess(args, 0, stdout='{"frames": %s}' % __import__("json").dumps(frames),
+                                           stderr="")
+
+    monkeypatch.setattr(render, "run_hyperframes", fake)
+    render.check(CFG, tmp_path)
+    render.check(CFG, tmp_path, timeout=720)
+    render.snapshot(CFG, tmp_path, [1.0], tmp_path / "s")
+    render.snapshot(CFG, tmp_path, [1.0], tmp_path / "s", timeout=360)
+    render.render(CFG, tmp_path, tmp_path / "o.mp4")
+    render.render(CFG, tmp_path, tmp_path / "o.mp4", timeout=1800)
+    assert seen == [("check", 300), ("check", 720), ("snapshot", 300), ("snapshot", 360),
+                    ("render", 900), ("render", 1800)]
+    assert render.scaled_timeout(300, 180, 4) == 720 and render.scaled_timeout(300, 30, 4) == 300
+
+
+def test_creative_text_overlap_is_a_warning_but_captions_stay_strict():
+    from reelgen import render
+    rep = {"layout": {"findings": [
+        {"code": "content_overlap", "severity": "error", "message": "m", "selector": "div.p1s3a-head", "time": 1},
+        {"code": "text_occluded", "severity": "error", "message": "m", "selector": "#captions .cap", "time": 2},
+        {"code": "missing_asset", "severity": "error", "message": "m", "selector": "div.x", "time": 3}]}}
+    errs, warns = render.findings(rep)
+    assert [e["code"] for e in errs] == ["text_occluded", "missing_asset"] and [w["code"] for w in warns] == ["content_overlap"]

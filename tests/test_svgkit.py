@@ -141,3 +141,54 @@ def test_render_measure_and_previews(tmp_path):
         head = p.read_bytes()[:24]
         assert head[:8] == b"\x89PNG\r\n\x1a\n"
         assert struct.unpack(">II", head[16:24]) == (1080, 1920)
+
+
+LYING = SVG.replace('viewBox="0 0 600 900"', 'viewBox="0 0 900 600"').replace(
+    'data-pivot="300 880"', 'data-pivot="450 560"')
+
+
+def test_validate_custom_viewbox():
+    assert validate_svg(LYING, viewbox=(900, 600)) == []
+    # a 900x600 drawing is rejected by the default 600x900 check, and vice versa
+    assert has(problems(LYING), "viewBox", "0 0 600 900")
+    assert has(validate_svg(SVG, viewbox=(900, 600)), "viewBox", "0 0 900 600")
+    assert has(validate_svg(LYING.replace('viewBox="0 0 900 600"', 'viewBox="0 0 900 700"'), viewbox=(900, 600)), "viewBox")
+    # pivot inside 600x900 but outside 900x600
+    bad = LYING.replace('data-pivot="215 365"', 'data-pivot="215 700"')
+    assert has(validate_svg(bad, viewbox=(900, 600)), "arm-l", "outside", "0 0 900 600")
+
+
+def test_geometry_min_fill_per_dimension():
+    from reelgen.preview import geometry_problems
+
+    parts = {p: [10, 10, 20, 20] for p in svgkit.REQUIRED_PARTS}
+    parts["head"] = [10, 5, 20, 20]
+    m = {"bbox": [100, 100, 600, 300], "parts": parts, "pivots": {}}
+    # wide figure on a 900x600 canvas: 600 px wide is 0.667 >= 0.65
+    assert geometry_problems(m, viewbox=(900, 600), min_fill=("w", 0.65)) == []
+    probs = geometry_problems(m, viewbox=(900, 600), min_fill=("w", 0.70))
+    assert has(probs, "wide", "630")
+    # the default (standing) check is on height: 300 < 630
+    assert has(geometry_problems({**m, "bbox": [10, 10, 100, 300]}), "tall", "630")
+    # outside the given viewBox (not the default one)
+    out = geometry_problems({**m, "bbox": [500, 100, 600, 300]}, viewbox=(900, 600), min_fill=("w", 0.5))
+    assert has(out, "outside", "900x600")
+    assert geometry_problems({**m, "bbox": [500, 100, 600, 300]}, viewbox=(1200, 600), min_fill=("w", 0.5)) == []
+
+
+def test_measure_svgs_sizes_each_svg_to_its_viewbox(monkeypatch):
+    from reelgen import preview
+
+    seen = {}
+
+    def fake(cfg, page, **kw):
+        seen["html"] = page.read_text()
+        return '<pre id="out">{"a": {"bbox": [0,0,1,1], "parts": {}}, "b": {"bbox": [0,0,1,1], "parts": {}}}</pre>'
+
+    monkeypatch.setattr(preview, "_run_chrome", fake)
+    preview.measure_svgs({}, {"a": SVG, "b": LYING}, {"b": (900, 600)})
+    h = seen["html"]
+    tag_a = re.search(r'<svg[^>]*data-char="a"[^>]*>', h).group(0)
+    tag_b = re.search(r'<svg[^>]*data-char="b"[^>]*>', h).group(0)
+    assert 'width="600"' in tag_a and 'height="900"' in tag_a
+    assert 'width="900"' in tag_b and 'height="600"' in tag_b

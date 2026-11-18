@@ -140,7 +140,11 @@ def _finish(job: Job, cfg: dict, bible: dict, svgs: dict, say) -> None:
 
     chars_dir = job.dir / "characters"
     previews = render_previews(cfg, bible, svgs, chars_dir)
+    kept = {k: v for k, v in (bible.get("previews") or {}).items() if k.startswith("poses_")}
     bible["previews"] = {k: rel_in_job(job, Path(v)) for k, v in previews.items()}
+    for k, v in kept.items():
+        if (job.dir / v).exists():
+            bible["previews"][k] = v
     for k, v in bible["previews"].items():
         say(f"preview {k}: {v}")
 
@@ -152,6 +156,20 @@ def rel_in_job(job: Job, p: Path) -> str:
         return str(p)
 
 
+def _svg_refs(node) -> list[str]:
+    """Every job-relative `.svg` path stored in a bible (views, poses, props, set angles)."""
+    out = []
+    if isinstance(node, dict):
+        for v in node.values():
+            out += _svg_refs(v)
+    elif isinstance(node, list):
+        for v in node:
+            out += _svg_refs(v)
+    elif isinstance(node, str) and node.endswith(".svg") and "<" not in node and not node.startswith("/"):
+        out.append(node)
+    return out
+
+
 def _reuse(job: Job, cfg: dict, say) -> None:
     from reelgen.svgkit import validate_svg
 
@@ -161,6 +179,8 @@ def _reuse(job: Job, cfg: dict, say) -> None:
     import json
     bible = json.loads(src.read_text())
     cdir = job.dir / "characters"
+    for f in (src.parent / "characters").glob("poses_*.png"):
+        shutil.copyfile(f, cdir / f.name)
     svgs = {}
     for c in bible.get("characters", []):
         f = src.parent / "characters" / f"{c['id']}.svg"
@@ -172,6 +192,22 @@ def _reuse(job: Job, cfg: dict, say) -> None:
             raise StageError(f"reused SVG {c['id']} is invalid: " + "; ".join(probs))
         shutil.copyfile(f, cdir / f"{c['id']}.svg")
         svgs[c["id"]] = text
+        for pose in (c.get("poses") or {}):
+            if pose == "standing":
+                continue
+            pf = src.parent / "characters" / f"{c['id']}_{pose}.svg"
+            if pf.exists():
+                shutil.copyfile(pf, cdir / pf.name)
+            else:
+                raise StageError(f"reused bible is missing pose drawing {pf}")
+    # design kit v2 files (three-quarter views, rig-upgraded drawings, props, set angles) are referenced by
+    # job-relative paths, so the whole asset folders come along
+    for sub in ("characters", "props", "sets"):
+        if (src.parent / sub).is_dir():
+            shutil.copytree(src.parent / sub, job.dir / sub, dirs_exist_ok=True)
+    missing = [r for r in _svg_refs(bible) if not (job.dir / r).exists()]
+    if missing:
+        raise StageError("reused bible points at missing drawings: " + ", ".join(sorted(set(missing))))
     _finish(job, cfg, bible, svgs, say)
     bible["reused_from"] = rel(src)
     job.write_json("bible.json", bible)

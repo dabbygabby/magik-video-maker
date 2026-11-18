@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   var W = 1080, H = 1920;
+  var CONT_MOVE = 0.5;
 
   function hash(str) {
     var h = 2166136261 >>> 0;
@@ -28,12 +29,19 @@
 
   function num(v, d) { return typeof v === "number" && isFinite(v) ? v : d; }
   function $(id) { return document.getElementById(id); }
+
+  // A part's pivot [x, y] in the viewBox of the pose the character has in this shot. REEL.pivots is
+  // {shotId: {charId: {part: [x, y]}}}; the old shape {charId: {part: [x, y]}} is still read.
+  function pivotOf(REEL, sid, cid, p) {
+    var P = REEL.pivots || {};
+    var a = (P[sid] && P[sid][cid]) || P[cid];
+    return a && a[p];
+  }
   function r3(v) { return Math.round(v * 1000) / 1000; }
 
   // ------------------------------------------------------------------ camera
-  function camera(tl, shot) {
-    var cam = $(shot.id + "-cam");
-    if (!cam) return;
+  // The a -> b state of one shot's camera move (plan.camera), plus its focus point.
+  function camState(shot) {
     var c = shot.camera || {};
     var type = c.type || "static";
     var dur = shot.end - shot.start;
@@ -52,14 +60,14 @@
     } else if (type === "pan_left" || type === "pan_right") {
       s = Math.max(hi, 1.1);
       amt = (s - 1) * W / 2 * 0.8;
-      origin = "50% 50%";
+      origin = "50% 50%"; fx = fy = 0.5;
       a.scale = b.scale = s;
       a.x = type === "pan_left" ? -amt : amt;
       b.x = -a.x;
     } else if (type === "tilt_up" || type === "tilt_down") {
       s = Math.max(hi, 1.1);
       amt = (s - 1) * H / 2 * 0.8;
-      origin = "50% 50%";
+      origin = "50% 50%"; fx = fy = 0.5;
       a.scale = b.scale = s;
       a.y = type === "tilt_up" ? -amt : amt;
       b.y = -a.y;
@@ -71,18 +79,70 @@
       a.scale = from; b.scale = from * 1.01;
       a.x = -4; b.x = 4;
     }
-    a.transformOrigin = origin; b.transformOrigin = origin;
-    b.duration = dur; b.ease = "power2.inOut";
+    return { a: a, b: b, origin: origin, fx: fx, fy: fy, dur: dur };
+  }
+
+  function camera(tl, shot) {
+    var cam = $(shot.id + "-cam");
+    if (!cam) return;
+    var st = camState(shot), a = st.a, b = st.b;
+    a.transformOrigin = st.origin; b.transformOrigin = st.origin;
+    b.duration = st.dur; b.ease = "power2.inOut";
     tl.fromTo(cam, a, b, shot.start);
   }
 
+  // Scale about the focus point == scale about the centre plus a translate (linear in the scale), so shots with
+  // different focus points can share one camera element and be tweened into each other.
+  function centred(st) {
+    function conv(p) {
+      return { scale: p.scale, x: r3(p.x + (1 - p.scale) * (st.fx * W - W / 2)), y: r3(p.y + (1 - p.scale) * (st.fy * H - H / 2)) };
+    }
+    return { a: conv(st.a), b: conv(st.b) };
+  }
+  function withTo(o, extra) {
+    var r = { transformOrigin: "50% 50%" }, k;
+    for (k in o) r[k] = o[k];
+    for (k in extra) r[k] = extra[k];
+    return r;
+  }
+
+  // One camera for a host shot and the `continuous` shots merged into it: the host's own move, then at each
+  // boundary an eased 0.5 s move to the next shot's framing, then that shot's own drift for the rest.
+  function cameraGroup(tl, host, members) {
+    var cam = $(host + "-cam");
+    if (!cam) return;
+    var prev = null;
+    members.forEach(function (shot, i) {
+      var st = centred(camState(shot)), dur = shot.end - shot.start;
+      if (i === 0) {
+        tl.fromTo(cam, withTo(st.a, {}), withTo(st.b, { duration: dur, ease: "power2.inOut" }), shot.start);
+        prev = st.b;
+        return;
+      }
+      var has = !!shot.camera;
+      var target = has ? st.a : prev;
+      var end = has ? st.b : { scale: r3(prev.scale * 1.01), x: r3(prev.x + 6), y: prev.y };
+      var move = Math.min(CONT_MOVE, dur), rest = dur - move;
+      tl.fromTo(cam, withTo(prev, {}), withTo(target, { duration: move, ease: "power2.inOut", immediateRender: false }), shot.start);
+      if (rest > 0.05) {
+        tl.fromTo(cam, withTo(target, {}), withTo(end, { duration: r3(rest), ease: "power2.inOut", immediateRender: false }), r3(shot.start + move));
+        prev = end;
+      } else {
+        prev = target;
+      }
+    });
+  }
+
   // ------------------------------------------------------------------ transitions
-  function transitions(tl, shots) {
+  // Legacy (plans without transition_in): the outgoing shot's transition_out, no overlap.
+  function legacyTransitions(tl, shots, REEL) {
     shots.forEach(function (shot, i) {
-      var tr = shot.transition_out || "cut";
       var next = shots[i + 1];
+      if (next && (next.transition_in || (REEL.hosts && REEL.hosts[next.id]))) return;
+      var tr = shot.transition_out || "cut";
+      var sid = domOf(REEL, shot.id);
       if (tr === "fade") {
-        var cur = $(shot.id + "-in");
+        var cur = $(sid + "-in");
         if (cur) tl.fromTo(cur, { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "none", immediateRender: false }, r3(shot.end - 0.3));
         var nin = next && $(next.id + "-in");
         if (nin) tl.fromTo(nin, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none", immediateRender: false }, next.start);
@@ -93,23 +153,88 @@
     });
   }
 
+  // v2: transitions with real overlap. The incoming shot B starts at T; the outgoing shot A's clip was extended
+  // by the overlap, so both are on screen during [T, T + dur]. B is later in the DOM, so it paints on top.
+  function overlapTransitions(tl, REEL, membersOf) {
+    var BLUR = "blur(22px)", NOBLUR = "blur(0px)";
+    Object.keys(REEL.trans || {}).forEach(function (hid) {
+      var tr = REEL.trans[hid], T = tr.t, d = tr.dur, type = tr.type;
+      var A = $(tr.from + "-in"), B = $(hid + "-in");
+      var last = (membersOf[tr.from] || [])[(membersOf[tr.from] || []).length - 1] || {};
+      if (type === "cross_dissolve") {
+        if (B) tl.fromTo(B, { opacity: 0 }, { opacity: 1, duration: d, ease: "none", immediateRender: false }, T);
+      } else if (type === "whip_pan") {
+        // Both slide the same way with the same ease, so they stay glued; blur peaks mid-way (a motion-blur smear).
+        if (A) tl.fromTo(A, { x: 0, filter: NOBLUR }, { x: -W, filter: BLUR, duration: d, ease: "power2.inOut", immediateRender: false }, T);
+        if (B) tl.fromTo(B, { x: W, filter: BLUR }, { x: 0, filter: NOBLUR, duration: d, ease: "power2.inOut", immediateRender: false }, T);
+      } else if (type === "zoom_through") {
+        var c = last.camera || {};
+        var org = (num(c.focus_x, 0.5) * 100) + "% " + (num(c.focus_y, 0.5) * 100) + "%";
+        if (A) tl.fromTo(A, { scale: 1, transformOrigin: org }, { scale: 1.7, transformOrigin: org, duration: d, ease: "power2.in", immediateRender: false }, T);
+        if (B) {
+          tl.fromTo(B, { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, transformOrigin: "50% 50%", duration: d, ease: "power2.out", immediateRender: false }, T);
+          tl.fromTo(B, { opacity: 0 }, { opacity: 1, duration: r3(d * 0.7), ease: "power1.in", immediateRender: false }, T);
+        }
+      } else if (type === "flash") {
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "power1.in", immediateRender: false }, r3(T - 0.05));
+        tl.fromTo("#flash", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.out", immediateRender: false }, T);
+      } else if (type === "dip_to_black") {
+        var h = r3(d / 2);
+        tl.fromTo("#dip", { opacity: 0 }, { opacity: 1, duration: h, ease: "power1.in", immediateRender: false }, r3(T - h));
+        tl.fromTo("#dip", { opacity: 1 }, { opacity: 0, duration: h, ease: "power1.out", immediateRender: false }, T);
+      }
+      // cut, match_cut: nothing to animate (match_cut: the plan keeps the matched object at the same x, y, scale)
+    });
+  }
+
+  // ------------------------------------------------------------------ actors, variants, props
+  function domOf(REEL, sid) { return (REEL.hosts && REEL.hosts[sid]) || sid; }
+  function actorInfo(REEL, host, cid) {
+    return (REEL.actors && REEL.actors[host] && REEL.actors[host][cid]) || null;
+  }
+  // Which drawing (view / facing / pose) the actor shows at time t: the last swap event at or before t.
+  function variantIdx(info, t) {
+    var idx = 0;
+    if (info) (info.events || []).forEach(function (e) { if (e.t <= t + 1e-6) idx = e.to; });
+    return idx;
+  }
+  function prefixOf(host, cid, info, idx) {
+    return info && info.variants[idx] ? info.variants[idx].id : host + "-" + cid;
+  }
+  function allPrefixes(host, cid, info) {
+    return info ? info.variants.map(function (v) { return v.id; }) : [host + "-" + cid];
+  }
+  function propPrefix(host, inst, idx) { return host + "-prop-" + inst + (idx ? "-v" + idx : ""); }
+  function merge(a, b) {
+    var o = {}, k;
+    for (k in a) o[k] = a[k];
+    for (k in b) o[k] = b[k];
+    return o;
+  }
+  function stateActions(a) { var n = a["do"] || a.kind || a.action || a.type; return n === "turn" || n === "pose_to"; }
+  function actionsOf(ch) {
+    return (ch.actions || []).concat(ch.acting || []).map(function (a) {
+      return a["do"] ? a : merge(a, { "do": a.kind || a.action || a.type });
+    });
+  }
+
   // ------------------------------------------------------------------ acting
   function makeAct(tl, shot, REEL, rand) {
+    var host = domOf(REEL, shot.id);
     function charOf(cid) {
       var cs = shot.characters || [];
       for (var i = 0; i < cs.length; i++) if (cs[i].id === cid) return cs[i];
       return {};
     }
-    function part(cid, p) { return $(shot.id + "-" + cid + "-" + p); }
-    function pivot(cid, p) {
-      var pv = REEL.pivots && REEL.pivots[cid] && REEL.pivots[cid][p];
-      return pv ? pv[0] + " " + pv[1] : "300 450";
+    function info(cid) { return actorInfo(REEL, host, cid); }
+    function part(cid, p, t) {
+      var inf = info(cid);
+      return $(prefixOf(host, cid, inf, variantIdx(inf, num(t, shot.start))) + "-" + p);
     }
-    function merge(a, b) {
-      var o = {}, k;
-      for (k in a) o[k] = a[k];
-      for (k in b) o[k] = b[k];
-      return o;
+    function pivot(cid, p, t) {
+      var inf = info(cid), v = inf && inf.variants[variantIdx(inf, num(t, shot.start))];
+      var pv = (v && v.pivots && v.pivots[p]) || pivotOf(REEL, shot.id, cid, p);
+      return pv ? pv[0] + " " + pv[1] : "300 450";
     }
     // fromTo rest -> peak, hold, then peak -> rest. Explicit rest values keep seeks exact.
     function pulse(el, rest, peak, t, dur, origin, inD, outD) {
@@ -130,15 +255,16 @@
       });
     }
 
-    return function act(cid, action, t, dur) {
+    var act = function (cid, action, t, dur) {
       dur = num(dur, 0.8);
-      var ch = charOf(cid);
-      var flipped = ch.facing === "left";
+      var ch = charOf(cid), inf = info(cid);
+      var v = inf && inf.variants[variantIdx(inf, t)];
+      var flipped = (v ? v.facing : ch.facing) === "left";
       var dirF = flipped ? -1 : 1;              // facing direction on screen
       var sc = num(ch.scale, 1);
-      var actor = $(shot.id + "-" + cid);
-      var P = function (p) { return part(cid, p); };
-      var svgO = function (p) { return { svgOrigin: pivot(cid, p) }; };
+      var actor = $(host + "-" + cid);
+      var P = function (p) { return part(cid, p, t); };
+      var svgO = function (p) { return { svgOrigin: pivot(cid, p, t) }; };
       var mid = { transformOrigin: "50% 50%" };
       var feet = { transformOrigin: "50% 100%" };
       switch (action) {
@@ -189,73 +315,396 @@
           if (actor) tl.to(actor, { x: "+=" + r3(40 * sc * dirF), duration: 0.5, ease: "power2.inOut" }, t);
           break;
         case "freeze": break; // handled at build time: idle breathing stops at t
+        case "walk_to": case "turn": case "pose_to": break; // handled at build time (kit v2 actions)
         default:
           console.error("shot " + shot.id + ": unknown acting action '" + action + "'");
       }
     };
+    act.part = part;
+    act.pivot = pivot;
+    return act;
+  }
+
+  // walk_to {x, y, t, dur}: translate the actor's ground point to (x, y) (plan fractions), legs swinging +-18 degrees
+  // around their hip pivots at ~2 steps/s in alternation, a 6 px body bob per step, eased at both ends.
+  var STEP = 0.5, LEG = 18, BOB = 6;
+  function walkTo(tl, REEL, host, cid, a, state) {
+    var actor = $(host + "-" + cid);
+    if (!actor) return;
+    var inf = actorInfo(REEL, host, cid);
+    var s0 = inf ? inf.start : [0.5, 0.8];
+    var t = num(a.t, 0), dur = Math.max(0.2, num(a.dur, 1.5));
+    var nx = r3((num(a.x, s0[0] + state.x / W) - s0[0]) * W), ny = r3((num(a.y, s0[1] + state.y / H) - s0[1]) * H);
+    tl.fromTo(actor, { x: state.x, y: state.y }, { x: nx, y: ny, duration: dur, ease: "power1.inOut", immediateRender: false }, t);
+    state.x = nx; state.y = ny;
+
+    var pre = prefixOf(host, cid, inf, variantIdx(inf, t));
+    var v = inf && inf.variants[variantIdx(inf, t)];
+    var legs = [["leg-l", 1], ["leg-r", -1]].map(function (d) {
+      var pv = v && v.pivots && v.pivots[d[0]];
+      return { el: $(pre + "-" + d[0]), sign: d[1], o: pv ? pv[0] + " " + pv[1] : null };
+    });
+    var body = $(pre + "-body");
+    var steps = Math.max(1, Math.round(dur / STEP)), sd = dur / steps;
+    for (var i = 0; i < steps; i++) {
+      var t0 = r3(t + i * sd), last = i === steps - 1;
+      legs.forEach(function (lg, li) {
+        if (!lg.el || !lg.o) return;
+        var ang = last ? 0 : (i % 2 === 0 ? LEG : -LEG) * lg.sign;
+        var prev = i === 0 ? 0 : (((i - 1) % 2 === 0 ? LEG : -LEG) * lg.sign);
+        tl.fromTo(lg.el, { rotation: prev, svgOrigin: lg.o }, { rotation: ang, svgOrigin: lg.o, duration: r3(sd), ease: "sine.inOut", immediateRender: false }, t0);
+      });
+      if (body) {
+        tl.fromTo(body, { y: 0 }, { y: -BOB, duration: r3(sd / 2), ease: "sine.out", immediateRender: false }, t0);
+        tl.fromTo(body, { y: -BOB }, { y: 0, duration: r3(sd / 2), ease: "sine.in", immediateRender: false }, r3(t0 + sd / 2));
+      }
+    }
+  }
+
+  // turn / pose_to: the composer pre-rendered every drawing the actor uses as sibling .var elements; swap them
+  // with a short squash (0.12 s for a turn, 0.15 s for a pose change).
+  function swapVariants(tl, info) {
+    (info.events || []).forEach(function (ev) {
+      var vf = info.variants[ev.from], vt = info.variants[ev.to];
+      var ef = $(vf.id + "-var"), et = $(vt.id + "-var");
+      if (!ef || !et) return;
+      // squash the old drawing, swap on one frame, unsquash the new one: a cross-fade showed both drawings
+      // half-transparent at once (a ghosted double) for a few frames
+      var pose = ev.kind === "pose_to", h = (pose ? 0.16 : 0.12) / 2;
+      var sq = pose ? { scaleY: 0.92 } : { scaleX: 0.86 };
+      tl.fromTo(ef, { scaleX: 1, scaleY: 1, transformOrigin: vf.origin },
+        merge({ transformOrigin: vf.origin, duration: h, ease: "power1.in", immediateRender: false }, sq), ev.t);
+      tl.set(ef, { opacity: 0 }, r3(ev.t + h));
+      tl.set(et, { opacity: 1 }, r3(ev.t + h));
+      tl.fromTo(et, merge({ transformOrigin: vt.origin }, sq),
+        { scaleX: 1, scaleY: 1, transformOrigin: vt.origin, duration: h, ease: "power1.out", immediateRender: false }, r3(ev.t + h));
+    });
+  }
+
+  // Library props appear at enter_t (when later than the group start) with their motion.
+  function propEnters(tl, REEL, host, hostStart) {
+    var P = (REEL.props && REEL.props[host]) || {};
+    Object.keys(P).forEach(function (inst) {
+      var p = P[inst], t = p.enter_t;
+      if (!(t > hostStart + 0.05)) return;
+      var els = [];
+      if (p.held_by) {
+        var inf = actorInfo(REEL, host, p.held_by), n = inf ? inf.variants.length : 1;
+        for (var i = 0; i < n; i++) els.push($(propPrefix(host, inst, i)));
+      } else {
+        els.push($(propPrefix(host, inst, 0)));
+      }
+      els.forEach(function (el) {
+        if (!el) return;
+        var from = { opacity: 0 }, to = { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false };
+        if (!p.held_by) {
+          if (p.motion === "slide_in") { from.x = 120; to.x = 0; to.ease = "back.out(1.4)"; to.duration = 0.5; }
+          else if (p.motion === "pop") { from.scale = 0.6; to.scale = 1; from.transformOrigin = to.transformOrigin = "50% 100%"; to.ease = "back.out(1.4)"; to.duration = 0.4; }
+        }
+        tl.fromTo(el, from, to, t);
+      });
+    });
+  }
+
+  // ------------------------------------------------------------------ kit light: aimed beams and darken
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var warned = {};
+  function warnOnce(key, msg) {
+    if (warned[key]) return;
+    warned[key] = true;
+    try { console.warn(msg); } catch (e) { /* ignore */ }
+  }
+  function svgEl(name, attrs) {
+    var el = document.createElementNS(SVGNS, name);
+    for (var a in attrs) el.setAttribute(a, attrs[a]);
+    return el;
+  }
+  function lightSvg(fx) {
+    var svg = svgEl("svg", { "class": "kit-light", viewBox: "0 0 1080 1920", width: "1080", height: "1920" });
+    svg.style.cssText = "position:absolute;left:0;top:0;overflow:visible;pointer-events:none;opacity:0;mix-blend-mode:screen";
+    fx.appendChild(svg);
+    return svg;
+  }
+  // Centre of an element in the host's cam-local frame coordinates (current rects, no seeking).
+  function camCentre(el, probe) {
+    var mr = el.getBoundingClientRect(), pr = probe.getBoundingClientRect();
+    var sc = pr.width / 100 || 1;
+    return { x: (mr.left + mr.width / 2 - pr.left) / sc, y: (mr.top + mr.height / 2 - pr.top) / sc };
+  }
+  function headCentre(REEL, host, cid, t, probe) {
+    var info = actorInfo(REEL, host, cid);
+    var el = $(prefixOf(host, cid, info, variantIdx(info, t)) + "-head");
+    return el && probe ? camCentre(el, probe) : null;
+  }
+  function stop(off, color, op) { return svgEl("stop", { offset: off, "stop-color": color, "stop-opacity": op }); }
+
+  function kitBeams(tl, REEL, host, hostEl) {
+    var P = (REEL.props && REEL.props[host]) || {};
+    Object.keys(P).forEach(function (inst) {
+      var p = P[inst];
+      if (!(p.held_by && p.aim && p.beam)) return;
+      var fx = hostEl.querySelector(".fx"), probe = $(host + "-probe");
+      if (!fx || !probe) return;
+      var uid = "kl-" + host + "-" + inst;
+      var svg = lightSvg(fx);
+      var defs = svgEl("defs", {});
+      var lg = svgEl("linearGradient", { id: uid + "-g", gradientUnits: "userSpaceOnUse", x1: 0, y1: 0, x2: 0, y2: 1 });
+      lg.appendChild(stop(0, "#e8f3f8", 0.55)); lg.appendChild(stop(0.55, "#9cc3d3", 0.22)); lg.appendChild(stop(1, "#9cc3d3", 0));
+      var rg = svgEl("radialGradient", { id: uid + "-o" });
+      rg.appendChild(stop(0, "#ffffff", 0.95)); rg.appendChild(stop(1, "#ffffff", 0));
+      var pg = svgEl("radialGradient", { id: uid + "-p" });
+      pg.appendChild(stop(0, "#e8f3f8", 0.8)); pg.appendChild(stop(1, "#9cc3d3", 0));
+      defs.appendChild(lg); defs.appendChild(rg); defs.appendChild(pg);
+      svg.appendChild(defs);
+      var cone = svgEl("polygon", { points: "0,0 0,0 0,0 0,0", fill: "url(#" + uid + "-g)" });
+      var glow = svgEl("circle", { r: 16, cx: 0, cy: 0, fill: "url(#" + uid + "-o)" });
+      var pool = svgEl("ellipse", { rx: 0, ry: 0, cx: 0, cy: 0, fill: "url(#" + uid + "-p)", opacity: 0.35 });
+      svg.appendChild(cone); svg.appendChild(glow); svg.appendChild(pool);
+
+      var holder = actorInfo(REEL, host, p.held_by);
+      var t0 = Math.max(num(p.enter_t, 0), num(p.start, 0)), end = num(p.end, t0 + 0.1);
+      if (!(end > t0)) return;
+      var dummy = { p: 0 };
+      function draw() {
+        var t = tl.time();
+        var m = $(propPrefix(host, inst, variantIdx(holder, t)) + "-anchor-beam");
+        var o = m && probe ? camCentre(m, probe) : null;
+        var h = headCentre(REEL, host, p.aim, t, probe);
+        if (!o || !h) {
+          svg.style.visibility = "hidden";
+          warnOnce("beam-" + uid, "kit beam " + inst + ": missing beam anchor or head of " + p.aim);
+          return;
+        }
+        svg.style.visibility = "visible";
+        var dx = h.x - o.x, dy = h.y - o.y, dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        var ux = dx / dist, uy = dy / dist, nx = -uy, ny = ux;
+        var hw = Math.max(40, Math.min(140, 0.16 * dist));
+        var hwF = 3 + (hw - 3) * 1.12, fx2 = o.x + dx * 1.12, fy2 = o.y + dy * 1.12;
+        cone.setAttribute("points", r3(o.x + nx * 3) + "," + r3(o.y + ny * 3) + " " + r3(fx2 + nx * hwF) + "," + r3(fy2 + ny * hwF) + " " +
+          r3(fx2 - nx * hwF) + "," + r3(fy2 - ny * hwF) + " " + r3(o.x - nx * 3) + "," + r3(o.y - ny * 3));
+        lg.setAttribute("x1", r3(o.x)); lg.setAttribute("y1", r3(o.y)); lg.setAttribute("x2", r3(h.x)); lg.setAttribute("y2", r3(h.y));
+        glow.setAttribute("cx", r3(o.x)); glow.setAttribute("cy", r3(o.y));
+        pool.setAttribute("cx", r3(h.x)); pool.setAttribute("cy", r3(h.y));
+        pool.setAttribute("rx", r3(0.9 * hw)); pool.setAttribute("ry", r3(0.35 * hw));
+      }
+      tl.fromTo(svg, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none", immediateRender: false }, t0);
+      tl.set(svg, { opacity: 0 }, end);
+      tl.fromTo(dummy, { p: 0 }, { p: 1, duration: end - t0, ease: "none", immediateRender: false, onStart: draw, onUpdate: draw }, t0);
+    });
+  }
+
+  function kitDarken(tl, REEL, host, members, hostEl) {
+    if (!members.some(function (m) { return (m.fx || []).indexOf("darken") >= 0; })) return;
+    var fx = hostEl.querySelector(".fx"), probe = $(host + "-probe");
+    if (!fx) return;
+    var uid = "kd-" + host;
+    var svg = svgEl("svg", { "class": "kit-darken", viewBox: "0 0 1080 1920", width: "1080", height: "1920" });
+    svg.style.cssText = "position:absolute;left:0;top:0;overflow:visible;pointer-events:none;opacity:0";
+    var defs = svgEl("defs", {});
+    var rg = svgEl("radialGradient", { id: uid + "-g", gradientUnits: "userSpaceOnUse", cx: 540, cy: 820, r: 620 });
+    rg.appendChild(stop(0, "rgb(8,5,3)", 0)); rg.appendChild(stop(0.45, "rgb(8,5,3)", 0.18)); rg.appendChild(stop(1, "rgb(8,5,3)", 0.62));
+    defs.appendChild(rg); svg.appendChild(defs);
+    svg.appendChild(svgEl("rect", { x: -162, y: -288, width: 1404, height: 2496, fill: "url(#" + uid + "-g)" }));
+    fx.insertBefore(svg, fx.firstChild);
+
+    function centre() {
+      var t = tl.time(), cur = null;
+      members.forEach(function (m) { if (t >= m.start - 1e-6 && t < m.end - 1e-6) cur = m; });
+      var sx = 0, sy = 0, n = 0;
+      if (cur && probe) (cur.characters || []).forEach(function (c) {
+        var h = headCentre(REEL, host, c.id, t, probe);
+        if (h) { sx += h.x; sy += h.y; n++; }
+      });
+      var cx = n ? sx / n : 540, cy = n ? sy / n : 820;
+      rg.setAttribute("cx", r3(cx)); rg.setAttribute("cy", r3(cy));
+    }
+    // runs of consecutive darken shots
+    var i = 0;
+    while (i < members.length) {
+      if ((members[i].fx || []).indexOf("darken") < 0) { i++; continue; }
+      var j = i;
+      while (j + 1 < members.length && (members[j + 1].fx || []).indexOf("darken") >= 0) j++;
+      var a = members[i].start, b = members[j].end, outs = j + 1 < members.length;
+      tl.fromTo(svg, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out", immediateRender: false }, a);
+      if (outs) tl.to(svg, { opacity: 0, duration: 0.3, ease: "power1.in", immediateRender: false }, b);
+      var dummy = { p: 0 };
+      tl.fromTo(dummy, { p: 0 }, { p: 1, duration: b - a + (outs ? 0.3 : 0), ease: "none", immediateRender: false, onStart: centre, onUpdate: centre }, a);
+      i = j + 1;
+    }
   }
 
   // ------------------------------------------------------------------ build
   function build(tl, REEL, SHOTS) {
     SHOTS = SHOTS || {};
     var plan = REEL.plan, D = plan.duration, shots = plan.shots || [];
-
+    var byId = {}, membersOf = {};
     shots.forEach(function (shot) {
-      camera(tl, shot);
+      byId[shot.id] = shot;
+      var h = domOf(REEL, shot.id);
+      (membersOf[h] = membersOf[h] || []).push(shot);
     });
-    transitions(tl, shots);
 
-    var acts = {}, rands = {};
     shots.forEach(function (shot) {
+      if (domOf(REEL, shot.id) !== shot.id) return;       // continuous shots share their host's camera
+      if (membersOf[shot.id].length > 1) cameraGroup(tl, shot.id, membersOf[shot.id]);
+      else camera(tl, shot);
+    });
+    legacyTransitions(tl, shots, REEL);
+    overlapTransitions(tl, REEL, membersOf);
+
+    // depth: the painted set's layers drift at different speeds over a DOM group (far slow one way, foreground
+    // faster the other), so every camera move reads with parallax and no background is ever static
+    var DRIFT = { "bg-sky": -10, "bg-far": -16, "bg-mid": -6, "fr-fg-left": 26, "fr-fg-right": 26 };
+    shots.forEach(function (shot) {
+      var host = domOf(REEL, shot.id);
+      if (host !== shot.id) return;
+      var ms = membersOf[host], a = ms[0].start, b = ms[ms.length - 1].end, dir = (hash(host) % 2) ? 1 : -1;
+      Object.keys(DRIFT).forEach(function (layer) {
+        var el = $(host + "-" + layer);
+        if (!el) return;
+        var d = DRIFT[layer] * dir;
+        tl.fromTo(el, { x: -d }, { x: d, duration: r3(b - a), ease: "sine.inOut", immediateRender: false }, a);
+      });
+    });
+
+    var acts = {}, rands = {}, seen = {}, walks = {};
+    shots.forEach(function (shot) {
+      var host = domOf(REEL, shot.id), isHost = host === shot.id;
       var rand = mulberry32(hash(shot.id));
       rands[shot.id] = rand;
       var act = makeAct(tl, shot, REEL, rand);
       acts[shot.id] = act;
+      var groupEnd = membersOf[host][membersOf[host].length - 1].end;
       (shot.characters || []).forEach(function (ch) {
-        var cid = ch.id, pre = shot.id + "-" + cid;
-        var pv = REEL.pivots && REEL.pivots[cid] && REEL.pivots[cid].body;
-        var bodyO = pv ? pv[0] + " " + pv[1] : "300 880";
+        var cid = ch.id, key = host + "/" + cid, info = actorInfo(REEL, host, cid);
+        var prefixes = allPrefixes(host, cid, info);
+        var actions = actionsOf(ch);
+        var first = !seen[key];
+        seen[key] = true;
 
-        // breathing, stopped by a freeze action
-        var limit = shot.end;
-        (ch.acting || []).forEach(function (a) {
-          if (a["do"] === "freeze" && a.t < limit) limit = Math.max(shot.start, a.t);
-        });
-        var body = $(pre + "-body");
-        var span = limit - shot.start;
-        if (body && span >= 1.6) {
-          tl.fromTo(body, { scaleY: 1 }, {
-            scaleY: 1.012, svgOrigin: bodyO, duration: 1.6, ease: "sine.inOut", yoyo: true,
-            repeat: Math.max(0, Math.floor(span / 1.6) - 1), immediateRender: false
-          }, shot.start);
+        if (first) {
+          // an actor that only joins at a continuous shot fades in at that shot's start
+          if (!isHost) {
+            var actorEl = $(host + "-" + cid);
+            if (actorEl) tl.fromTo(actorEl, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, shot.start);
+          }
+          if (info) swapVariants(tl, info);
+
+          // breathing, stopped by a freeze action (of any shot of the group)
+          var limit = groupEnd;
+          membersOf[host].forEach(function (m) {
+            (m.characters || []).forEach(function (c2) {
+              if (c2.id !== cid) return;
+              actionsOf(c2).forEach(function (a) {
+                if (a["do"] === "freeze" && a.t < limit) limit = Math.max(shot.start, a.t);
+              });
+            });
+          });
+          var span = limit - shot.start;
+          var pv = pivotOf(REEL, shot.id, cid, "body");
+          var bodyO = pv ? pv[0] + " " + pv[1] : "300 880";
+          prefixes.forEach(function (pre, vi) {
+            var body = $(pre + "-body");
+            var vpv = info && info.variants[vi].pivots && info.variants[vi].pivots.body;
+            if (body && span >= 1.6) {
+              tl.fromTo(body, { scaleY: 1 }, {
+                scaleY: 1.012, svgOrigin: vpv ? vpv[0] + " " + vpv[1] : bodyO, duration: 1.6, ease: "sine.inOut", yoyo: true,
+                repeat: Math.max(0, Math.floor(span / 1.6) - 1), immediateRender: false
+              }, shot.start);
+            }
+          });
         }
 
-        // blinks
+        // idle life (bang cartoon-stage rig idle): the head sways ~±1.5° over ~2.3 s about the neck and the arms
+        // ~±1.2° over ~1.9 s about the shoulders, offset per character; skipped for a part the plan acts with
+        if (first) {
+          var acted = {};
+          membersOf[host].forEach(function (m) {
+            (m.characters || []).forEach(function (c2) {
+              if (c2.id !== cid) return;
+              (c2.acting || []).concat(actionsOf(c2)).forEach(function (a) {
+                var kd = String(a["do"] || a.kind || "");
+                if (/head|nod/.test(kd)) acted.head = true;
+                if (/arm|point|wave/.test(kd)) acted.arms = true;
+              });
+            });
+            (m.props || []).forEach(function (pp) { if (pp.held_by === cid) acted.arms = true; });
+          });
+          var idleSpan = groupEnd - shot.start, ph = (hash(cid) % 7) / 10;
+          prefixes.forEach(function (pre, vi) {
+            var pvs = (info && info.variants[vi] && info.variants[vi].pivots) || {};
+            var parts = [];
+            if (!acted.head) parts.push(["head", 1.5, 2.3]);
+            if (!acted.arms) parts.push(["arm-l", 1.2, 1.9], ["arm-r", -1.2, 2.1]);
+            parts.forEach(function (pt) {
+              var el = $(pre + "-" + pt[0]), pv = pvs[pt[0]] || pivotOf(REEL, shot.id, cid, pt[0]);
+              if (!el || !pv || idleSpan < pt[2] * 1.5) return;
+              var o = pv[0] + " " + pv[1], reps = Math.max(1, Math.floor(idleSpan / pt[2]) - 1);
+              tl.fromTo(el, { rotation: 0, svgOrigin: o }, {
+                rotation: pt[1], svgOrigin: o, duration: pt[2], ease: "sine.inOut", yoyo: true, repeat: reps, immediateRender: false
+              }, r3(shot.start + ph));
+            });
+          });
+        }
+
+        // blinks (every drawing of the actor; only the visible one shows)
         var bl = (REEL.blinks && REEL.blinks[shot.id] && REEL.blinks[shot.id][cid]) || [];
-        ["eye-l", "eye-r"].forEach(function (side) {
-          var el = $(pre + "-" + side);
-          if (!el) return;
-          bl.forEach(function (t) {
-            tl.fromTo(el, { scaleY: 1 }, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.06, ease: "power1.in", immediateRender: false }, t);
-            tl.to(el, { scaleY: 1, duration: 0.06, ease: "power1.out" }, r3(t + 0.06));
+        prefixes.forEach(function (pre) {
+          ["eye-l", "eye-r"].forEach(function (side) {
+            var el = $(pre + "-" + side);
+            if (!el) return;
+            bl.forEach(function (t) {
+              tl.fromTo(el, { scaleY: 1 }, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.06, ease: "power1.in", immediateRender: false }, t);
+              tl.to(el, { scaleY: 1, duration: 0.06, ease: "power1.out" }, r3(t + 0.06));
+            });
           });
         });
 
         // mouths (closed unless the plan says this character is being quoted)
         var names = ["mouth-closed", "mouth-half", "mouth-open"];
-        var els = names.map(function (n) { return $(pre + "-" + n); });
         var mk = (REEL.mouths && REEL.mouths[shot.id] && REEL.mouths[shot.id][cid]) || [[shot.start, 0]];
-        mk.forEach(function (key) {
-          els.forEach(function (el, i) {
-            if (el) tl.set(el, { opacity: i === key[1] ? 1 : 0 }, key[0]);
+        prefixes.forEach(function (pre) {
+          var els = names.map(function (n) { return $(pre + "-" + n); });
+          mk.forEach(function (key2) {
+            els.forEach(function (el, i) {
+              if (el) tl.set(el, { opacity: i === key2[1] ? 1 : 0 }, key2[0]);
+            });
           });
         });
 
+        // walking
+        var ws = walks[key] = walks[key] || { x: 0, y: 0 };
+        actions.filter(function (a) { return a["do"] === "walk_to"; })
+          .sort(function (a, b) { return a.t - b.t; })
+          .forEach(function (a) {
+            try { walkTo(tl, REEL, host, cid, a, ws); }
+            catch (e) { console.error("shot " + shot.id + " walk_to: " + e.message); }
+          });
+
         // plan acting
-        (ch.acting || []).forEach(function (a) {
+        actions.forEach(function (a) {
+          if (stateActions(a) || a["do"] === "walk_to") return;
           try { act(cid, a["do"], a.t, a.dur); }
           catch (e) { console.error("shot " + shot.id + " acting " + a["do"] + ": " + e.message); }
         });
+      });
+    });
+
+    // kit light: darken (bottom of .fx), then beams (top)
+    Object.keys(membersOf).forEach(function (host) {
+      var hostEl = $(host);
+      if (!hostEl) return;
+      try { kitDarken(tl, REEL, host, membersOf[host], hostEl); kitBeams(tl, REEL, host, hostEl); }
+      catch (e) { console.warn("kit light " + host + ": " + e.message); }
+    });
+    // library props entering
+    Object.keys(membersOf).forEach(function (host) { propEnters(tl, REEL, host, byId[host].start); });
+    // creative wrappers of continuous shots appear when their shot starts
+    shots.forEach(function (shot) {
+      if (domOf(REEL, shot.id) === shot.id) return;
+      [shot.id, shot.id + "-fgw", shot.id + "-fxw"].forEach(function (id) {
+        var el = $(id);
+        if (el) tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, shot.start);
       });
     });
 
@@ -272,35 +721,95 @@
       var slot = $(c.id), sp = $(c.id + "-t");
       if (!slot || !sp) return;
       tl.set(slot, { visibility: "visible" }, c.start);
-      tl.fromTo(sp, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(1.6)", immediateRender: false }, c.start);
+      // bang-motion kinetic words: each word rises (yPercent 60 -> 0, scaleY 1.3 -> 1) on a short stagger, then the
+      // punch word's pill sweeps in behind it; chunks are short, so the whole entrance fits in ~0.35 s
+      var ws = sp.querySelectorAll(".w"), n = ws.length || 1, dur = c.end - c.start;
+      var st = Math.min(0.06, Math.max(0, (Math.min(0.35, dur * 0.4) - 0.2) / n));
+      if (ws.length) {
+        tl.fromTo(sp, { opacity: 1 }, { opacity: 1, duration: 0.01, immediateRender: false }, c.start);
+        tl.fromTo(ws, { opacity: 0, yPercent: 60, scaleY: 1.3 }, {
+          opacity: 1, yPercent: 0, scaleY: 1, duration: 0.2, ease: "power3.out", stagger: st, immediateRender: false
+        }, c.start);
+        var pills = sp.querySelectorAll(".em > i");
+        if (pills.length) {
+          tl.fromTo(pills, { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power3.out", immediateRender: false },
+                    r3(Math.min(c.start + 0.2 + st * n, c.end - 0.15)));
+        }
+      } else {
+        tl.fromTo(sp, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(1.6)", immediateRender: false }, c.start);
+      }
       tl.to(sp, { opacity: 0, duration: 0.1, ease: "power2.in" }, r3(c.end - 0.1));
       tl.set(slot, { visibility: "hidden" }, c.end);
+    });
+
+    // Reels cards: the hook card is on screen from frame 0 (it is the cover frame) and settles; the CTA pops in and
+    // pulses until the end. The part label steps aside while a card shows.
+    var label = $("label");
+    (plan.cards || []).forEach(function (c) {
+      var el = $("card-" + c.kind), inner = el && el.firstElementChild;
+      if (!el || !inner) return;
+      var a = num(c.start, 0), b = Math.min(num(c.end, D), D);
+      if (c.kind === "hook") {
+        tl.set(el, { opacity: 1 }, 0);
+        tl.fromTo(inner, { scale: 1.08, rotation: -3 }, { scale: 1, rotation: -2, duration: 0.45, ease: "back.out(1.7)" }, 0);
+        if (label) tl.set(label, { opacity: 0 }, 0);   // the hook card titles the reel; the label would compete with the graphics up top
+        tl.to(el, { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, r3(b - 0.25));
+      } else {
+        tl.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, a);
+        tl.fromTo(inner, { scale: 0.7 }, { scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, a);
+        var beats = Math.max(0, Math.floor((b - a - 0.6) / 0.9));
+        if (beats > 0) tl.to(inner, { scale: 1.07, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: beats * 2 - 1 }, r3(a + 0.45));
+        if (label) tl.to(label, { opacity: 0, duration: 0.2 }, a);
+      }
     });
 
     // creative layer
     shots.forEach(function (shot) {
       var fn = SHOTS[shot.id];
       if (typeof fn !== "function") return;
-      var sid = shot.id, root = $(sid);
+      var sid = shot.id, host = domOf(REEL, sid), root = $(host);
+      var act = acts[sid];
       var k = {
-        id: sid, start: shot.start, end: shot.end, dur: r3(shot.end - shot.start),
+        id: sid, host: host, start: shot.start, end: shot.end, dur: r3(shot.end - shot.start),
         el: function (sel) { return root.querySelector(sel); },
         all: function (sel) { return root.querySelectorAll(sel); },
-        cam: $(sid + "-cam"),
+        cam: $(host + "-cam"),
         set: root.querySelector(".set"),
         props: root.querySelector(".props"),
         fg: root.querySelector(".fg"),
-        actor: function (cid) { return $(sid + "-" + cid); },
-        part: function (cid, p) { return $(sid + "-" + cid + "-" + p); },
-        pivot: function (cid, p) {
-          var pv = REEL.pivots && REEL.pivots[cid] && REEL.pivots[cid][p];
-          return pv ? pv[0] + " " + pv[1] : "300 450";
+        fx: root.querySelector(".fx"),
+        actor: function (cid) { return $(host + "-" + cid); },
+        // a library prop instance (its wrapper div, or the <g> inside the holder's arm)
+        prop: function (inst) { return $(propPrefix(host, inst, 0)); },
+        // a character group, or a named group of a library prop (k.part("cow", "tail")); t picks the visible drawing
+        part: function (cid, p, t) {
+          return act.part(cid, p, t) || $(propPrefix(host, cid, 0) + "-" + p);
         },
-        act: acts[sid],
+        pivot: function (cid, p, t) {
+          var pp = REEL.props && REEL.props[host] && REEL.props[host][cid];
+          if (pp && pp.pivots && pp.pivots[p]) return pp.pivots[p][0] + " " + pp.pivots[p][1];
+          return act.pivot(cid, p, t);
+        },
+        anchor: function (inst, name, t) {
+          t = num(t, shot.start);
+          var pp = REEL.props && REEL.props[host] && REEL.props[host][inst];
+          var inf = pp && pp.held_by ? actorInfo(REEL, host, pp.held_by) : null;
+          var marker = $(propPrefix(host, inst, variantIdx(inf, t)) + "-anchor-" + name);
+          var probe = $(host + "-probe");
+          if (!marker || !probe) return null;
+          var cur = tl.time();
+          tl.time(t, true);
+          var mr = marker.getBoundingClientRect(), pr = probe.getBoundingClientRect();
+          tl.time(cur, true);
+          var sc = pr.width / 100 || 1;
+          return { x: r3((mr.left + mr.width / 2 - pr.left) / sc), y: r3((mr.top + mr.height / 2 - pr.top) / sc) };
+        },
+        act: act,
         rand: rands[sid],
         W: W, H: H,
         palette: REEL.palette
       };
+      k.m = window.kitMotion ? window.kitMotion(tl, k) : {};
       try { fn(tl, k); }
       catch (e) { console.error("shot " + sid + ": " + e.message); }
     });

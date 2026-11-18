@@ -21,6 +21,8 @@ BETA_FALLBACK = "server-side-fallback-2026-07-01"
 _LOG_LOCK = threading.Lock()
 _VAR = re.compile(r"\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}")
 
+RETRY_ECHO_MAX = 60000   # chars of a rejected answer echoed back on the retry
+
 
 class LLMError(StageError):
     pass
@@ -172,7 +174,11 @@ class LLM:
                 last_err = str(ex) or ex.__class__.__name__
                 rec["error"] = last_err
                 self._log(name, **rec)
-                prompt = base_prompt + f"\n\nYour previous answer was rejected: {last_err}. Return the corrected output."
+                # Show the model its own answer, so a retry fixes the listed problems instead of starting over
+                # (a from-scratch retry of a 5k-token plan fixed one problem and made eight new ones).
+                prev = f"\n\nYour previous answer:\n{text}" if len(text) <= RETRY_ECHO_MAX else ""
+                prompt = (base_prompt + prev + f"\n\nIt was rejected: {last_err}\nReturn the full corrected "
+                          "output, changing only what these problems need.")
                 continue
             self._log(name, **rec)
             return data

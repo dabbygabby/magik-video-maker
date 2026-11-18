@@ -1,0 +1,497 @@
+"""Series mode sound: Freesound ambience + SFX (CC0 / CC-BY only) and the final mix.
+
+See docs/series-mode.md ("Sound"). Network access is isolated in `_search` and `_download` for tests.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import re
+import subprocess
+import urllib.error
+import urllib.parse
+import urllib.request
+import wave
+from pathlib import Path
+
+from reelgen import media
+from reelgen.config import load_env
+from reelgen.job import Job, StageError
+from reelgen.voice import SR, loudnorm_wav
+
+SEARCH_URL = "https://freesound.org/apiv2/search/text/"
+FIELDS = "id,name,username,license,duration,previews,avg_rating,num_downloads,tags,description"
+
+VOICE_LUFS = -16.0
+AMBIENCE_DB = -20.0
+SFX_DB = -8.0
+DUCK_DB = 4.0
+DUCK_RAMP = 0.15
+CROSSFADE = 0.6
+EDGE_FADE = 0.5
+SFX_MAX = 6.0
+AMB_MAX = 300.0
+STOP = {"a", "an", "the", "in", "of", "on", "at", "to", "very", "light", "lightly", "faint", "slight",
+        "and", "with", "some", "getting", "while", "from", "into"}
+
+
+# ---------------------------------------------------------------- licenses
+def license_kind(lic: str | None) -> str | None:
+    """'cc0' | 'by' | None (anything else: NonCommercial, ShareAlike, NoDerivs, Sampling+, unknown)."""
+    s = (lic or "").strip().lower()
+    if s == "creative commons 0" or "/publicdomain/zero/" in s:
+        return "cc0"
+    if s == "attribution" or re.search(r"/licenses/by/\d", s):
+        return "by"
+    return None
+
+
+def license_label(lic: str | None) -> str:
+    kind = license_kind(lic)
+    if kind == "cc0":
+        return "CC0"
+    if kind == "by":
+        m = re.search(r"/licenses/by/(\d(?:\.\d)?)", lic or "")
+        return f"CC BY {m.group(1)}" if m else "CC BY"
+    return str(lic)
+
+
+# ---------------------------------------------------------------- queries / choice
+def query_variants(text: str, max_variants: int = 8) -> list[str]:
+    """The description first, then progressively fewer words (stop words dropped, then trailing words)."""
+    words = re.findall(r"[A-Za-z0-9']+", text)
+    out: list[str] = []
+
+    def add(ws: list[str]) -> None:
+        q = " ".join(ws).strip()
+        if q and q.lower() not in [o.lower() for o in out]:
+            out.append(q)
+
+    add(words)
+    # a leading comma clause is usually the main sound: "night forest crickets, very light wind"
+    clause = re.findall(r"[A-Za-z0-9']+", text.split(",")[0])
+    add(clause)
+    add([w for w in words if w.lower() not in STOP])
+    core = [w for w in clause if w.lower() not in STOP] or clause
+    for n in range(len(core) - 1, 2, -1):
+        add(core[:n])
+    if len(core) > 2:
+        add(core[:2])
+    for n in (3, 2):  # the head noun is usually last: "dry twig snapping" -> "twig snapping"
+        if len(core) > n:
+            add(core[-n:])
+    add(core[:1])
+    return out[:max_variants]
+
+
+def search_filter(min_dur: float, max_dur: float) -> str:
+    return (f'duration:[{min_dur:g} TO {max_dur:g}] '
+            'license:("Creative Commons 0" OR "Attribution")')
+
+
+def name_matches(name: str, query: str) -> bool:
+    """The sound's title starts a word with the first 4 letters of at least one (non-stop) query word."""
+    n = (name or "").lower()
+    ws = [w for w in re.findall(r"[a-z0-9]+", query.lower()) if w not in STOP]
+    def hit(w: str) -> bool:
+        pat = re.escape(w) + r"s?(?![a-z0-9])" if len(w) <= 4 else re.escape(w[:4])
+        return bool(re.search(r"(?<![a-z0-9])" + pat, n))
+    return not ws or any(hit(w) for w in ws)
+
+
+def filter_candidates(results: list[dict], min_dur: float, max_dur: float, query: str | None = None) -> list[dict]:
+    out = []
+    for r in results or []:
+        if query and not name_matches(r.get("name", ""), query):
+            continue
+        if license_kind(r.get("license")) is None:
+            continue
+        d = r.get("duration")
+        if d is None or not (min_dur <= float(d) <= max_dur):
+            continue
+        if not ((r.get("previews") or {}).get("preview-hq-mp3")):
+            continue
+        out.append(r)
+    return out
+
+
+def choose(cands: list[dict], used: set[int] | None = None) -> dict | None:
+    """Best candidate: rating and popularity, mildly favouring the API's own ranking and unused sounds."""
+    used = used or set()
+    best, best_s = None, -1e9
+    for rank, r in enumerate(cands):
+        s = float(r.get("avg_rating") or 0) + math.log10(1 + float(r.get("num_downloads") or 0)) - 0.4 * rank
+        if r.get("id") in used:
+            s -= 3.0
+        if s > best_s:
+            best, best_s = r, s
+    return best
+
+
+# ---------------------------------------------------------------- network
+def _token() -> str:
+    load_env()
+    key = os.environ.get("FREESOUND_API_KEY")
+    if not key:
+        raise StageError("FREESOUND_API_KEY is not set (add it to .env)")
+    return key
+
+
+def _search(query: str, filt: str, page_size: int = 15) -> list[dict]:
+    qs = urllib.parse.urlencode({"query": query, "filter": filt, "fields": FIELDS, "sort": "score",
+                                 "page_size": page_size})
+    req = urllib.request.Request(f"{SEARCH_URL}?{qs}", headers={"Authorization": f"Token {_token()}"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.loads(r.read()).get("results", [])
+    except urllib.error.HTTPError as e:
+        hint = " (check FREESOUND_API_KEY)" if e.code in (401, 403) else ""
+        raise StageError(f"Freesound search failed: HTTP {e.code}{hint}") from e
+    except urllib.error.URLError as e:
+        raise StageError(f"can't reach Freesound: {e.reason}") from e
+
+
+def _download(url: str, dest: Path) -> None:
+    req = urllib.request.Request(url, headers={"Authorization": f"Token {_token()}"})
+    tmp = dest.with_suffix(".part")
+    try:
+        with urllib.request.urlopen(req, timeout=120) as r:
+            tmp.write_bytes(r.read())
+        os.replace(tmp, dest)
+    except urllib.error.URLError as e:
+        raise StageError(f"Freesound download failed: {e}") from e
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+# Voice-type effects are never fetched: the cloned narration already speaks every whisper, call and breath, and on
+# lucknow-series-p1 these queries returned a gunshot, a "woman war call" and an evil laugh.
+VOICE_WORDS = {"whisper", "whispers", "whispering", "voice", "voices", "calling", "call", "calls", "shout", "shouting",
+               "scream", "screaming", "laugh", "laughing", "breath", "breathing", "breathy", "speaking", "talking",
+               "moan", "moaning", "murmuring", "murmur", "name"}
+
+
+def is_voice_like(desc: str) -> bool:
+    return bool(set(re.findall(r"[a-z]+", (desc or "").lower())) & VOICE_WORDS)
+
+
+def candidates_for(variants: list[str], min_dur: float, max_dur: float, used: set[int], limit: int = 12) -> list[dict]:
+    """Up to `limit` licence/duration-valid candidates across the query variants (no name filter: the judge reads
+    names, tags and descriptions instead)."""
+    seen, out = set(), []
+    for q in variants:
+        for r in filter_candidates(_search(q, search_filter(min_dur, max_dur)), min_dur, max_dur, None):
+            if r["id"] in seen or r["id"] in used:
+                continue
+            seen.add(r["id"])
+            out.append(dict(r, _query=q))
+            if len(out) >= limit:
+                return out
+    return out
+
+
+def judge(cfg: dict, job, needs: list[dict]) -> dict:
+    """One cheap model call picks the best candidate (or none) for every need. Returns {key: candidate or None}."""
+    from reelgen.llm import LLM
+    if not needs:
+        return {}
+    lines = []
+    for n in needs:
+        lines.append(f"[{n['key']}] {n['role']} for scene {n['scene']}: {n['desc']}")
+        for c in n["cands"]:
+            tags = ", ".join((c.get("tags") or [])[:10])
+            desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c.get("description") or ""))[:160]
+            lines.append(f"    id {c['id']}: \"{c['name']}\" ({float(c['duration']):.1f}s) tags: {tags} | {desc}")
+        if not n["cands"]:
+            lines.append("    (no candidates)")
+    schema = {"type": "object", "additionalProperties": False, "required": ["picks"], "properties": {
+        "picks": {"type": "array", "items": {"type": "object", "additionalProperties": False,
+                  "required": ["key", "id", "reason"],
+                  "properties": {"key": {"type": "string"}, "id": {"type": "integer"}, "reason": {"type": "string"}}}}}}
+    res = LLM(cfg, job.llm_dir).ask("s_sound_pick", {"needs": "\n".join(lines)}, schema=schema,
+                                    model=cfg.get("model_sound", cfg["model_default"]), effort="low", max_tokens=8000)
+    by_id = {n["key"]: {c["id"]: c for c in n["cands"]} for n in needs}
+    out = {}
+    for p in res["picks"]:
+        out[p["key"]] = by_id.get(p["key"], {}).get(p["id"]) if p["id"] else None
+    return out
+
+
+# ---------------------------------------------------------------- scene windows
+def scene_windows(lines: list[dict]) -> list[dict]:
+    """[{scene, start, end}] in order, from lines.json."""
+    order: dict[str, dict] = {}
+    for ln in lines:
+        w = order.setdefault(ln["scene"], {"scene": ln["scene"], "start": ln["start"], "end": ln["end"]})
+        w["start"] = min(w["start"], ln["start"])
+        w["end"] = max(w["end"], ln["end"])
+    return list(order.values())
+
+
+def ambience_windows(scenes: list[dict], total: float, crossfade: float = CROSSFADE,
+                     edge_fade: float = EDGE_FADE) -> list[dict]:
+    """One window per scene: boundaries sit in the middle of the pause between scenes, each side extended by
+    half a crossfade so neighbours overlap; the clip edges get a plain fade."""
+    out = []
+    for k, sc in enumerate(scenes):
+        if k == 0:
+            a, fi = 0.0, edge_fade
+        else:
+            a = (scenes[k - 1]["end"] + sc["start"]) / 2 - crossfade / 2
+            fi = crossfade
+        if k == len(scenes) - 1:
+            b, fo = total, edge_fade
+        else:
+            b = (sc["end"] + scenes[k + 1]["start"]) / 2 + crossfade / 2
+            fo = crossfade
+        out.append({"scene": sc["scene"], "start": round(max(0.0, a), 3), "end": round(min(total, b), 3),
+                    "fade_in": fi, "fade_out": fo})
+    return out
+
+
+
+def cover_ambience_gaps(windows: list[dict], have: set[str]) -> dict[str, dict]:
+    """Windows by scene, where a scene whose ambience search found nothing is covered by its neighbour's bed:
+    the previous scene's keeps running through it (else the next scene's starts early), so no stretch of the
+    clip drops to bare voice and the borrowed bed doesn't restart."""
+    out = {w["scene"]: dict(w) for w in windows}
+    order = [w["scene"] for w in windows]
+    if not have:
+        return out
+    for k, sc in enumerate(order):
+        if sc in have:
+            continue
+        prev = next((order[j] for j in range(k - 1, -1, -1) if order[j] in have), None)
+        if prev is not None:
+            if out[sc]["end"] > out[prev]["end"]:
+                out[prev]["end"], out[prev]["fade_out"] = out[sc]["end"], out[sc]["fade_out"]
+        else:
+            nxt = next(order[j] for j in range(k + 1, len(order)) if order[j] in have)
+            if out[sc]["start"] < out[nxt]["start"]:
+                out[nxt]["start"], out[nxt]["fade_in"] = out[sc]["start"], out[sc]["fade_in"]
+    return out
+
+# ---------------------------------------------------------------- fetch
+def _find(cfg_filter: str, variants: list[str], min_dur: float, max_dur: float, used: set[int]):
+    for q in variants:
+        res = _search(q, cfg_filter)
+        pick = choose(filter_candidates(res, min_dur, max_dur, q), used)
+        if pick:
+            return pick, q
+    return None, None
+
+
+def _record(role, scene, line, query, pick, rel_file, start, end, gain_db) -> dict:
+    return {"role": role, "scene": scene, "line": line, "query": query, "freesound_id": pick["id"],
+            "name": pick["name"], "username": pick["username"], "license": license_label(pick["license"]),
+            "license_url": pick["license"], "url": f"https://freesound.org/s/{pick['id']}/", "file": rel_file,
+            "duration": round(float(pick["duration"]), 3), "start": round(start, 3), "end": round(end, 3),
+            "gain_db": gain_db}
+
+
+def credits_text(sounds: list[dict]) -> str:
+    seen, lines = set(), []
+    for s in sounds:
+        if license_kind(s.get("license_url") or s.get("license")) == "cc0" or s.get("license") == "CC0":
+            continue
+        if s["freesound_id"] in seen:
+            continue
+        seen.add(s["freesound_id"])
+        lines.append(f'"{s["name"]}" by {s["username"]} (freesound.org/s/{s["freesound_id"]}) — {s["license"]}')
+    return "\n".join(lines) + "\n" if lines else "No attribution required (all sounds are CC0).\n"
+
+
+def fetch_sounds(job: Job, cfg: dict, part: dict, lines: list[dict]) -> list[dict]:
+    sdir = job.path("sound")
+    sdir.mkdir(parents=True, exist_ok=True)
+    by_line = {(ln["scene"], ln["i"]): ln for ln in lines}
+    wins = {w["scene"]: w for w in scene_windows(lines)}
+    used: set[int] = set()
+    sounds: list[dict] = []
+    misses: list[dict] = []
+
+    def fetch(pick: dict) -> str:
+        dest = sdir / f"{pick['id']}.mp3"
+        if not (dest.exists() and dest.stat().st_size > 0):
+            _download(pick["previews"]["preview-hq-mp3"], dest)
+        return f"sound/{dest.name}"
+
+    needs: list[dict] = []
+    for sc in part.get("scenes", []):
+        w = wins.get(sc["id"])
+        if not w:
+            continue
+        amb = (sc.get("ambience") or "").strip()
+        if amb:
+            lo = min(w["end"] - w["start"], 20.0)
+            needs.append({"key": f"{sc['id']}:amb", "role": "ambience", "scene": sc["id"], "line": None,
+                          "desc": amb, "min": lo, "max": AMB_MAX, "start": w["start"], "end": w["end"]})
+        for fx in sc.get("sfx") or []:
+            ln = by_line.get((sc["id"], fx["line"]))
+            if ln is None or not fx.get("sound"):
+                misses.append({"role": "sfx", "scene": sc["id"], "line": fx.get("line"), "query": fx.get("sound"),
+                               "why": "no such line"})
+                continue
+            if is_voice_like(fx["sound"]):
+                misses.append({"role": "sfx", "scene": sc["id"], "line": fx["line"], "query": fx["sound"],
+                               "why": "voice-like: the narration carries it"})
+                continue
+            needs.append({"key": f"{sc['id']}:{fx['line']}", "role": "sfx", "scene": sc["id"], "line": fx["line"],
+                          "desc": fx["sound"], "min": 0.2, "max": SFX_MAX, "start": ln["start"], "end": None})
+
+    for n in needs:
+        n["cands"] = candidates_for(query_variants(n["desc"]), n["min"], n["max"], set())
+    picks = judge(cfg, job, needs)
+    for n in needs:
+        pick = picks.get(n["key"])
+        if pick is None or pick["id"] in used:
+            misses.append({"role": n["role"], "scene": n["scene"], "line": n["line"], "query": n["desc"],
+                           "why": "no candidate fitted" if pick is None else "duplicate"})
+            continue
+        used.add(pick["id"])
+        end_t = n["end"] if n["role"] == "ambience" else n["start"] + min(float(pick["duration"]), SFX_MAX)
+        sounds.append(_record(n["role"], n["scene"], n["line"], pick.get("_query", n["desc"]), pick, fetch(pick),
+                              n["start"], end_t, AMBIENCE_DB if n["role"] == "ambience" else SFX_DB))
+
+    job.write_json("sound.json", sounds)
+    job.path("credits.txt").write_text(credits_text(sounds))
+    job.write_json("sound_misses.json", misses)
+    return sounds
+
+
+# ---------------------------------------------------------------- mix: pure builders
+def merge_speech(lines: list[dict], gap: float = 0.5) -> list[tuple[float, float]]:
+    wins: list[list[float]] = []
+    for ln in sorted(lines, key=lambda x: x["start"]):
+        if wins and ln["start"] - wins[-1][1] < gap:
+            wins[-1][1] = max(wins[-1][1], ln["end"])
+        else:
+            wins.append([ln["start"], ln["end"]])
+    return [(a, b) for a, b in wins]
+
+
+def duck_expr(windows: list[tuple[float, float]], depth_db: float = DUCK_DB, ramp: float = DUCK_RAMP) -> str:
+    """ffmpeg `volume` expression (eval=frame): 1 outside speech, 10^(-depth/20) inside, linear ramps."""
+    if not windows:
+        return "1"
+    terms = [f"clip(min((t-{a - ramp:.3f})/{ramp},({b + ramp:.3f}-t)/{ramp}),0,1)" for a, b in windows]
+    e = terms[-1]
+    for t in reversed(terms[:-1]):
+        e = f"max({t},{e})"
+    depth = 1 - 10 ** (-depth_db / 20)
+    return f"1-{depth:.4f}*{e}"
+
+
+def build_mix(total_samples: int, voice: str, ambs: list[dict], sfxs: list[dict],
+              speech: list[tuple[float, float]], duck_db: float = DUCK_DB, sr: int = SR) -> tuple[list[str], str]:
+    """(input args, filter_complex) producing [out]. Each stream is padded/trimmed to total_samples.
+    ambs: {file,start,end,fade_in,fade_out,applied_db}; sfxs: {file,start,dur,applied_db}."""
+    args = ["-i", voice]
+    parts: list[str] = []
+    fin = f"apad=whole_len={total_samples},atrim=end_sample={total_samples}"
+    mono = f"aformat=sample_rates={sr}:channel_layouts=mono"
+    parts.append(f"[0:a]{mono},{fin}[v]")
+    idx = 1
+    amb_labels, mix_labels = [], ["[v]"]
+    for a in ambs:
+        args += ["-stream_loop", "-1", "-i", a["file"]]
+        L = max(0.1, a["end"] - a["start"])
+        chain = [mono, f"atrim=0:{L:.3f}", "asetpts=PTS-STARTPTS"]
+        if a["fade_in"] > 0:
+            chain.append(f"afade=t=in:st=0:d={a['fade_in']:.3f}")
+        if a["fade_out"] > 0:
+            chain.append(f"afade=t=out:st={max(0.0, L - a['fade_out']):.3f}:d={a['fade_out']:.3f}")
+        chain += [f"volume={a['applied_db']:.2f}dB", f"adelay={round(a['start'] * 1000)}:all=1", fin]
+        parts.append(f"[{idx}:a]{','.join(chain)}[a{idx}]")
+        amb_labels.append(f"[a{idx}]")
+        idx += 1
+    if amb_labels:
+        if len(amb_labels) > 1:
+            parts.append(f"{''.join(amb_labels)}amix=inputs={len(amb_labels)}:normalize=0:duration=longest[ambsum]")
+        else:
+            parts.append(f"{amb_labels[0]}anull[ambsum]")
+        parts.append(f"[ambsum]volume='{duck_expr(speech, duck_db)}':eval=frame[amb]")
+        mix_labels.append("[amb]")
+    for s in sfxs:
+        args += ["-i", s["file"]]
+        d = max(0.1, min(float(s["dur"]), SFX_MAX))
+        chain = [mono, f"atrim=0:{d:.3f}", "asetpts=PTS-STARTPTS", f"afade=t=out:st={max(0.0, d - 0.25):.3f}:d=0.25",
+                 f"volume={s['applied_db']:.2f}dB", "alimiter=limit=0.7:level=disabled",
+                 f"adelay={round(s['start'] * 1000)}:all=1", fin]
+        parts.append(f"[{idx}:a]{','.join(chain)}[s{idx}]")
+        mix_labels.append(f"[s{idx}]")
+        idx += 1
+    parts.append(f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:normalize=0:duration=longest[out]"
+                 if len(mix_labels) > 1 else f"{mix_labels[0]}anull[out]")
+    return args, ";".join(parts)
+
+
+# ---------------------------------------------------------------- mix: run
+def parse_ebur128(stderr: str) -> tuple[float | None, float | None]:
+    """(integrated LUFS, sample peak dBFS) from the ebur128 summary block."""
+    tail = stderr.rsplit("Summary:", 1)[-1]
+    i = re.search(r"\bI:\s+(-?[\d.]+|-inf)\s+LUFS", tail)
+    p = re.search(r"Peak:\s+(-?[\d.]+|-inf)\s+dBFS", tail)
+    f = lambda m: (float(m.group(1)) if m and m.group(1) != "-inf" else None)  # noqa: E731
+    return f(i), f(p)
+
+
+def measure(path: Path) -> tuple[float | None, float | None]:
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-nostats", "-i", str(path), "-af",
+                        "ebur128=peak=sample", "-f", "null", "-"], capture_output=True, text=True)
+    return parse_ebur128(p.stderr or "")
+
+
+def applied_gain(target_rel_db: float, lufs: float | None, peak: float | None, sfx: bool = False) -> float:
+    """dB to apply so the sound sits `target_rel_db` relative to the voice loudness (peak-safe for SFX)."""
+    src = lufs if lufs is not None and lufs > -60 else -23.0
+    g = VOICE_LUFS + target_rel_db - src
+    if sfx and peak is not None:
+        g = min(g, -3.0 - peak)
+    return max(-40.0, min(40.0, g))
+
+
+def mix(job: Job, cfg: dict, part: dict, lines: list[dict], sounds: list[dict]) -> Path:
+    voice = job.path("audio_voice.wav")
+    if not voice.exists():
+        raise StageError("missing audio_voice.wav (voice step first)")
+    total_n = _wav_nframes(voice)
+    total = total_n / SR
+    scenes = scene_windows(lines)
+    awins = cover_ambience_gaps(ambience_windows(scenes, total),
+                                {s["scene"] for s in sounds if s["role"] == "ambience"})
+
+    ambs, sfxs = [], []
+    for s in sounds:
+        f = job.path(s["file"])
+        lufs, peak = measure(f)
+        if s["role"] == "ambience":
+            w = awins.get(s["scene"], {"start": s["start"], "end": s["end"], "fade_in": EDGE_FADE, "fade_out": EDGE_FADE})
+            ambs.append({"file": str(f), "start": w["start"], "end": w["end"], "fade_in": w["fade_in"],
+                         "fade_out": w["fade_out"], "applied_db": applied_gain(s["gain_db"], lufs, peak),
+                         "scene": s["scene"], "freesound_id": s["freesound_id"]})
+        else:
+            sfxs.append({"file": str(f), "start": s["start"], "dur": s["end"] - s["start"],
+                         "applied_db": applied_gain(s["gain_db"], lufs, peak, sfx=True),
+                         "scene": s["scene"], "line": s["line"], "freesound_id": s["freesound_id"]})
+    speech = merge_speech(lines)
+    args, fc = build_mix(total_n, str(voice), ambs, sfxs, speech)
+    raw = job.path(".mix_raw.wav")
+    try:
+        media.run(["ffmpeg", "-hide_banner", "-nostdin", "-y", *args, "-filter_complex", fc, "-map", "[out]",
+                   "-ac", "1", "-ar", str(SR), "-c:a", "pcm_f32le", str(raw)], timeout=900)
+        final = job.path("audio.wav")
+        loudnorm_wav(raw, final, total_n)
+    finally:
+        raw.unlink(missing_ok=True)
+    job.write_json("mix_plan.json", {
+        "duration": round(total, 3), "voice_lufs": VOICE_LUFS, "duck_db": DUCK_DB,
+        "speech_windows": [[round(a, 3), round(b, 3)] for a, b in speech],
+        "ambience": ambs, "sfx": sfxs, "filter_complex": fc})
+    return final
+
+
+def _wav_nframes(path: Path) -> int:
+    with wave.open(str(path), "rb") as w:
+        return w.getnframes()

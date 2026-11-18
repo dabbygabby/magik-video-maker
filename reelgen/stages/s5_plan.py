@@ -1,16 +1,22 @@
-"""S5: scene plan. Claude directs the clip as 4-8 shots; shot boundaries snap to word starts."""
+"""S5: scene plan. Claude directs the clip as a fast shot list (shot_min-shot_max s each, with character poses);
+shot boundaries snap to word starts."""
 from __future__ import annotations
 
 import copy
+import inspect
+import json
+import math
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from rich.console import Console
 from rich.table import Table
 
 from reelgen.captions import group_captions
-from reelgen.job import Job
+from reelgen.job import Job, StageError
 from reelgen.llm import LLM
+from reelgen import staging
 
 NAME = "plan"
 OUTPUTS = ["plan.json"]
@@ -44,6 +50,9 @@ ACTION_HELP = {
 }
 CAMERA_TYPES = ["static", "push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "drift"]
 FRAMINGS = ["wide", "medium", "close_up"]
+POSES = ["standing", "sitting", "kneeling", "lying"]
+SHOT_MIN, SHOT_MAX, MAX_SHOTS = 1.2, 4.0, 16
+ZOOM_MIN, ZOOM_MAX = 1.0, 1.35
 TRANSITIONS = ["cut", "fade", "dip_to_black"]
 FX = ["dust", "fog", "flicker", "darken"]
 CAPTION_BAND = (1040, 1220)  # px
@@ -70,7 +79,7 @@ PLAN_SCHEMA = _obj({
         "id": _S, "start": _N, "end": _N, "setting": _S, "framing": _enum(FRAMINGS),
         "camera": _obj({"type": _enum(CAMERA_TYPES), "from": _N, "to": _N, "focus_x": _N, "focus_y": _N}),
         "characters": _arr(_obj({
-            "id": _S, "x": _N, "y": _N, "scale": _N, "facing": _enum(["left", "right"]),
+            "id": _S, "pose": _enum(POSES), "x": _N, "y": _N, "scale": _N, "facing": _enum(["left", "right"]),
             "acting": _arr(_obj({"t": _N, "do": _enum(ACTIONS), "dur": _N})),
             "speaking": _arr(_obj({"start": _N, "end": _N})),
         })),
@@ -92,36 +101,52 @@ def cut_points(words: list[dict]) -> list[float]:
     return [0.0] + [float(w["start"]) for w in words]
 
 
-def snap_shots(shots: list[dict], words: list[dict], duration: float, tol: float = 0.6) -> list[dict]:
+def snap_shots_window(shots: list[dict], words: list[dict], a0: float, a1: float, tol: float = 0.6) -> list[dict]:
+    """Snap interior shot boundaries to word starts inside [a0, a1]; first start is a0, last end is a1."""
     out = sorted(copy.deepcopy(shots), key=lambda s: s["start"])
     if not out:
         return out
-    cuts = cut_points(words)
-    bounds = [0.0]
+    cuts = [a0] + [float(w["start"]) for w in words if a0 <= float(w["start"]) <= a1]
+    bounds = [a0]
     for s in out[1:]:
         b = float(s["start"])
         near = min(cuts, key=lambda c: abs(c - b))
         bounds.append(near if abs(near - b) <= tol else b)
-    bounds.append(float(duration))
+    bounds.append(float(a1))
     for i, s in enumerate(out):
         s["start"] = round(bounds[i], 3)
         s["end"] = round(bounds[i + 1], 3)
     return out
 
 
+def snap_shots(shots: list[dict], words: list[dict], duration: float, tol: float = 0.6) -> list[dict]:
+    return snap_shots_window(shots, words, 0.0, float(duration), tol)
+
+
 def _clamp(v: float, lo: float, hi: float) -> float:
     return round(min(max(v, lo), hi), 3)
 
 
+def shot_range(dur: float, shot_min: float = SHOT_MIN, shot_max: float = SHOT_MAX) -> tuple[int, int]:
+    """How many shots a span of `dur` seconds takes when each lasts shot_min-shot_max s (at most MAX_SHOTS)."""
+    hi = max(1, min(MAX_SHOTS, int(math.floor(dur / shot_min + 1e-9))))
+    lo = min(max(1, int(math.ceil(dur / shot_max - 1e-9))), hi)
+    return lo, hi
+
+
 def repair_shots(shots: list[dict]) -> list[dict]:
     """Clamp harmless near-misses (times just outside the snapped window, long durations, camera values)
-    instead of burning a model retry on them. Structural problems are left for validate_plan."""
+    instead of burning a model retry on them; a `static` camera becomes a gentle drift. Shot times are never
+    touched, so a repair cannot create a shot shorter than shot_min. Structural problems are left for
+    validate_plan."""
     out = copy.deepcopy(shots)
     for s in out:
         a, b = s["start"], s["end"]
         cam = s["camera"]
         for k in ("from", "to"):
-            cam[k] = _clamp(cam[k], 1.0, 1.3)
+            cam[k] = _clamp(cam[k], ZOOM_MIN, ZOOM_MAX)
+        if cam.get("type") == "static":
+            cam.update(type="drift", **{"from": 1.0, "to": 1.04})
         for k in ("focus_x", "focus_y"):
             cam[k] = _clamp(cam[k], 0.0, 1.0)
         for c in s["characters"]:
@@ -131,6 +156,8 @@ def repair_shots(shots: list[dict]) -> list[dict]:
             for sp in c["speaking"]:
                 sp["start"] = _clamp(sp["start"], a, b)
                 sp["end"] = _clamp(sp["end"], a, b)
+            # an interval lying outside the shot clamps to nothing: drop it rather than fail validation
+            c["speaking"] = [sp for sp in c["speaking"] if sp["end"] - sp["start"] >= 0.05]
         for p in s["props"]:
             p["enter_t"] = _clamp(p["enter_t"], a, b)
     return out
@@ -139,9 +166,62 @@ def repair_shots(shots: list[dict]) -> list[dict]:
 HEAD_TOP_MIN, HEAD_BOTTOM_MAX = 260, 990
 
 
-def _head_bbox(bible_char: dict | None) -> list[float]:
-    """Head box [x, y, w, h] in the character's 600x900 viewBox: measured if available, else estimated
-    from the neck pivot."""
+def pose_names(bible_char: dict | None) -> list[str]:
+    """Poses a character has: standing always, then the bible's `poses` keys in canonical order."""
+    have = (bible_char or {}).get("poses") or {}
+    return ["standing"] + [p for p in POSES if p != "standing" and p in have]
+
+
+def pose_entry(bible_char: dict | None, pose: str = "standing") -> dict:
+    """The bible's `poses[pose]` entry ({} for standing unless the bible lists one, or an unknown pose)."""
+    return (((bible_char or {}).get("poses") or {}).get(pose)) or {}
+
+
+def view_entry(bible_char: dict | None, view: str | None) -> dict:
+    """The bible's `views[view]` drawing entry for a turned view ({} for front/unknown, i.e. use the standing
+    drawing). The design kit adds `views.three_quarter` = {svg, viewbox, ground, rig}."""
+    if not view or view == "front":
+        return {}
+    return (((bible_char or {}).get("views") or {}).get(view)) or {}
+
+
+def view_names(bible_char: dict | None) -> list[str]:
+    """Views a character can be drawn in: front always, then the bible's `views` keys other than front."""
+    return ["front"] + [v for v in ((bible_char or {}).get("views") or {}) if v != "front"]
+
+
+def pose_geometry(bible_char: dict | None, pose: str = "standing",
+                  view: str | None = None) -> tuple[tuple[float, float], tuple[float, float]]:
+    """((viewBox w, h), (ground x, y)) of a character's pose; standing is 600x900 with the ground point 300,880.
+    A turned `view` (standing only) uses views[view]'s own viewbox/ground when the bible has them."""
+    e = view_entry(bible_char, view) if pose == "standing" else {}
+    e = e or pose_entry(bible_char, pose)
+    vb = e.get("viewbox") or [600, 900]
+    gr = e.get("ground") or [300, 880]
+    return (float(vb[0]), float(vb[1])), (float(gr[0]), float(gr[1]))
+
+
+def head_key(cid: str, pose: str = "standing", view: str | None = None) -> str:
+    """Key of a head box in ctx["heads"]: the character id for standing, "id:pose" for the other poses,
+    "id@view" for a turned standing view."""
+    if pose == "standing" and view and view != "front":
+        return f"{cid}@{view}"
+    return cid if pose == "standing" else f"{cid}:{pose}"
+
+
+def _head_bbox(bible_char: dict | None, pose: str = "standing", view: str | None = None) -> list[float]:
+    """Head box [x, y, w, h] in the pose's viewBox: measured if available, else (standing) estimated from the
+    neck pivot. A pose without its own box falls back to the standing one; so does a view without one."""
+    if pose == "standing" and view and view != "front":
+        try:
+            return list(view_entry(bible_char, view)["rig"]["head_bbox"])
+        except (KeyError, TypeError):
+            pass
+    if pose != "standing":
+        try:
+            return list(pose_entry(bible_char, pose)["rig"]["head_bbox"])
+        except (KeyError, TypeError):
+            pass
     try:
         return list((bible_char.get("rig") or {})["head_bbox"])
     except (KeyError, TypeError, AttributeError):
@@ -154,18 +234,43 @@ def _head_bbox(bible_char: dict | None) -> list[float]:
     return [200.0, neck - 230.0, 200.0, 230.0]
 
 
-def head_span(char_plan: dict, head_bbox: list[float], camera: dict | None = None) -> tuple[float, float]:
+def head_span(char_plan: dict, head_bbox: list[float], camera: dict | None = None,
+              ground: tuple[float, float] | list[float] = (300, 880)) -> tuple[float, float]:
     """Top and bottom of the head in frame px, including how the camera zoom (about focus_y) moves them.
-    Feet sit at y=880 in the character viewBox. (Measured on lucknow-p1: a head centred at 945 px passed the
-    old face-centre check but a 1.15x push-in put it on the first caption line.)"""
+    `ground` is the pose's ground point in its viewBox (feet at y=880 for standing; the plan's y puts that point
+    on screen). (Measured on lucknow-p1: a head centred at 945 px passed the old face-centre check but a 1.15x
+    push-in put it on the first caption line.)"""
+    gy = float(ground[1])
     y_feet, sc = char_plan["y"] * 1920, char_plan["scale"]
-    top0 = y_feet - (880 - head_bbox[1]) * sc
-    bot0 = y_feet - (880 - head_bbox[1] - head_bbox[3]) * sc
+    top0 = y_feet - (gy - head_bbox[1]) * sc
+    bot0 = y_feet - (gy - head_bbox[1] - head_bbox[3]) * sc
     zooms, fy = [1.0], 0.5 * 1920
     if camera:
         zooms = [float(camera.get("from", 1.0)), float(camera.get("to", 1.0))]
         fy = float(camera.get("focus_y", 0.5)) * 1920
     return (min(fy + (top0 - fy) * z for z in zooms), max(fy + (bot0 - fy) * z for z in zooms))
+
+
+HEAD_SIDE_MARGIN = 16.0
+
+
+def head_span_x(char_plan: dict, head_bbox: list[float], camera: dict | None = None,
+                ground: tuple[float, float] | list[float] = (300, 880)) -> tuple[float, float]:
+    """Left and right of the head in frame px, including the camera zoom about focus_x and a left-facing flip
+    (mirrored about the ground point). A lying close-up put Kavita's head past the frame edge in 18 frames of
+    lucknow-3min-v2's first QA round; head_span only checked top/bottom."""
+    gx = float(ground[0])
+    x_feet, sc = char_plan["x"] * 1080, char_plan["scale"]
+    if char_plan.get("facing") == "left":
+        left0 = x_feet - (head_bbox[0] + head_bbox[2] - gx) * sc
+    else:
+        left0 = x_feet - (gx - head_bbox[0]) * sc
+    right0 = left0 + head_bbox[2] * sc
+    zooms, fx = [1.0], 0.5 * 1080
+    if camera:
+        zooms = [float(camera.get("from", 1.0)), float(camera.get("to", 1.0))]
+        fx = float(camera.get("focus_x", 0.5)) * 1080
+    return (min(fx + (left0 - fx) * z for z in zooms), max(fx + (right0 - fx) * z for z in zooms))
 
 
 def face_y(char_plan: dict, bible_char: dict | None) -> float:
@@ -181,6 +286,11 @@ def _norm(w: str) -> str:
     return re.sub(r"[^\w]+", "", w, flags=re.UNICODE).casefold()
 
 
+def _cast(shot: dict) -> set:
+    """Who is in a shot, with poses: {(character id, pose)}."""
+    return {(c.get("id"), c.get("pose") or "standing") for c in shot.get("characters", [])}
+
+
 def validate_plan(data: dict, ctx: dict) -> None:
     errs: list[str] = []
     shots = data.get("shots") or []
@@ -188,9 +298,14 @@ def validate_plan(data: dict, ctx: dict) -> None:
     words = ctx["words"]
     mids = [(w["start"] + w["end"]) / 2 for w in words]
     lo, hi = CAPTION_BAND
+    w0, w1 = ctx.get("window") or (0.0, duration)
+    smin, smax = float(ctx.get("shot_min", SHOT_MIN)), float(ctx.get("shot_max", SHOT_MAX))
+    lo_n, hi_n = shot_range(w1 - w0, smin, smax)
+    min_shots, max_shots = ctx.get("min_shots", lo_n), ctx.get("max_shots", hi_n)
 
-    if not 4 <= len(shots) <= 8:
-        errs.append(f"Use 4-8 shots (you gave {len(shots)}).")
+    if not min_shots <= len(shots) <= max_shots:
+        errs.append(f"Use {min_shots}-{max_shots} shots (you gave {len(shots)}); each shot lasts "
+                    f"{smin:g}-{smax:g} s.")
     seen: set = set()
     framings = set()
     for s in shots:
@@ -199,16 +314,25 @@ def validate_plan(data: dict, ctx: dict) -> None:
             errs.append(f"{sid}: duplicate shot id. Give every shot a unique id.")
         seen.add(sid)
         a, b = s["start"], s["end"]
-        if b - a < 1.5:
+        if a < w0 - 0.001 or b > w1 + 0.001:
+            errs.append(f"{sid}: {a}-{b} is outside this act's window ({w0:g}-{w1:g} s). Keep every shot "
+                        f"inside the window; times are absolute episode seconds.")
+        if b - a < smin - 0.001:
             errs.append(f"{sid}: lasts {b - a:.2f} s after snapping to word boundaries; every shot must be at "
-                        f"least 1.5 s. Merge it with a neighbour or move its start.")
+                        f"least {smin:g} s. Merge it with a neighbour or move its start.")
+        slack = 0.5 if b >= w1 - 0.001 else 0.3    # snapping to word starts can stretch a shot a little
+        if b - a > smax + slack:
+            errs.append(f"{sid}: lasts {b - a:.2f} s after snapping to word boundaries; every shot must be at "
+                        f"most {smax:g} s. Split it in two (cut on a beat or a sentence start) or move its end.")
         if s["setting"] not in ctx["settings"]:
             errs.append(f"{sid}: unknown setting {s['setting']!r}. Use one of: {', '.join(sorted(ctx['settings']))}.")
         framings.add(s["framing"])
         cam = s["camera"]
+        zmax = float(ctx.get("zoom_max", ZOOM_MAX))
         for k in ("from", "to"):
-            if not 1.0 <= cam[k] <= 1.3:
-                errs.append(f"{sid}: camera.{k}={cam[k]} is outside 1.0-1.3. Keep the zoom between 1.0 and 1.3.")
+            if not ZOOM_MIN <= cam[k] <= zmax:
+                errs.append(f"{sid}: camera.{k}={cam[k]} is outside {ZOOM_MIN}-{zmax}. Keep the zoom between "
+                            f"{ZOOM_MIN} and {zmax}.")
         for k in ("focus_x", "focus_y"):
             if not 0 <= cam[k] <= 1:
                 errs.append(f"{sid}: camera.{k}={cam[k]} must be between 0 and 1.")
@@ -234,17 +358,28 @@ def validate_plan(data: dict, ctx: dict) -> None:
                 errs.append(f"{sid}: {cid} y={c['y']} must be between 0.3 and 2.2.")
             if not 0.4 <= c["scale"] <= 3.0:
                 errs.append(f"{sid}: {cid} scale={c['scale']} must be between 0.4 and 3.0.")
-            hb = (ctx.get("heads") or {}).get(cid) or _head_bbox(bc)
-            top, bot = head_span(c, hb, cam)
+            pose = c.get("pose") or "standing"
+            have = pose_names(bc)
+            if pose not in have:
+                errs.append(f"{sid}: {cid} has no {pose!r} pose. Available poses for {cid}: {', '.join(have)}. "
+                            f"Pick one of those.")
+                pose = "standing"
+            view = c.get("view")
+            gy = pose_geometry(bc, pose, view)[1][1]
+            hb = (ctx.get("heads") or {}).get(head_key(cid, pose, view)) or _head_bbox(bc, pose, view)
+            top, bot = head_span(c, hb, cam, pose_geometry(bc, pose, view)[1])
+            # series plans are checked by reelgen.staging instead, state by state under the camera of that moment
+            if ctx.get("staged"):
+                top, bot = HEAD_TOP_MIN, HEAD_BOTTOM_MAX
             if top < HEAD_TOP_MIN or bot > HEAD_BOTTOM_MAX:
-                up_top, up_bot = (880 - hb[1]) * c["scale"], (880 - hb[1] - hb[3]) * c["scale"]
+                up_top, up_bot = (gy - hb[1]) * c["scale"], (gy - hb[1] - hb[3]) * c["scale"]
                 y_lo, y_hi = (HEAD_TOP_MIN + up_top) / 1920, (HEAD_BOTTOM_MAX - 40 + up_bot) / 1920
                 where = ("below the captions, under the platform buttons" if top >= hi else
                          "inside the caption band" if bot > HEAD_BOTTOM_MAX else "too near the top of the frame")
                 fix = (f"at scale {c['scale']}, y between {y_lo:.2f} and {y_hi:.2f} keeps the head in "
                        f"{HEAD_TOP_MIN}-{HEAD_BOTTOM_MAX} px" if y_lo <= y_hi else
                        f"scale {c['scale']} is too big for this camera; reduce it")
-                errs.append(f"{sid}: {cid}'s head would span y≈{top:.0f}-{bot:.0f} px after the camera move, "
+                errs.append(f"{sid}: {cid}'s ({pose}) head would span y≈{top:.0f}-{bot:.0f} px after the camera move, "
                             f"{where} (keep the whole head between {HEAD_TOP_MIN} and {HEAD_BOTTOM_MAX} px; "
                             f"captions start at {lo} px). Change y or scale ({fix}), or zoom less / move "
                             f"camera.focus_y up to the head.")
@@ -274,8 +409,17 @@ def validate_plan(data: dict, ctx: dict) -> None:
             for k in ("x", "y"):
                 if not 0 <= p[k] <= 1:
                     errs.append(f"{sid}: prop {p['id']} {k}={p[k]} must be between 0 and 1.")
-    if shots and len(framings) < 2:
+    if shots and len(framings) < ctx.get("min_framings", 2):
         errs.append("Use at least 2 different framings across the shots (wide, medium, close_up).")
+    if ctx.get("variety", True):
+        ordered = sorted((x for x in shots if "start" in x), key=lambda x: x["start"])
+        for prev, cur in zip(ordered, ordered[1:]):
+            if cur.get("framing") == prev.get("framing") and _cast(cur) == _cast(prev):
+                who = ", ".join(f"{cid} {pose}" if pose != "standing" else cid for cid, pose in sorted(_cast(cur))) \
+                    or "an empty scene"
+                errs.append(f"{cur.get('id', '?')} repeats {prev.get('id', '?')}'s "
+                            f"{str(cur.get('framing', '')).replace('_', '-')} shot of {who}; change the framing, "
+                            f"who is in frame, or cut to a detail.")
 
     ids = ctx["caption_ids"]
     groups = ctx.get("caption_texts", {})
@@ -299,15 +443,32 @@ def _fmt(t: float) -> str:
     return f"{t:.2f}"
 
 
-def _prompt_vars(select: dict, words: dict, bible: dict, duration: float, groups: list[dict]) -> dict:
+def _head_line(c: dict) -> str:
+    """The head geometry of every pose of a character, in the form the prompt quotes it."""
+    parts = []
+    for pose in pose_names(c):
+        hb, gy = _head_bbox(c, pose), pose_geometry(c, pose)[1][1]
+        what = "feet" if pose == "standing" else "ground point"
+        parts.append(f"head spans {gy - hb[1] - hb[3]:.0f}-{gy - hb[1]:.0f} px × scale above the {what} "
+                     f"(head top y = y·1920 − {gy - hb[1]:.0f}·scale)")
+    return parts[0] if len(parts) == 1 else "; ".join(f"{n}: {t}" for n, t in zip(pose_names(c), parts))
+
+
+def poses_line(bible: dict) -> str:
+    return "; ".join(f"{c['id']}: {', '.join(pose_names(c))}" for c in bible["characters"])
+
+
+def _prompt_vars(select: dict, words: dict, bible: dict, duration: float, groups: list[dict],
+                 cfg: dict | None = None) -> dict:
+    cfg = cfg or {}
+    smin, smax = float(cfg.get("shot_min", SHOT_MIN)), float(cfg.get("shot_max", SHOT_MAX))
+    lo, hi = shot_range(duration, smin, smax)
     chars = []
     for c in bible["characters"]:
-        neck = (c.get("rig") or {}).get("pivots", {}).get("head", [0, 330])[1]
         chars.append({
             "id": c["id"], "name": c["name"], "role": c["role"], "look": c["look"],
             "acting_notes": c["acting_notes"], "gestures": c["gestures"], "scale": c["scale"],
-            "head": (lambda hb: f"head spans {880 - hb[1] - hb[3]:.0f}-{880 - hb[1]:.0f} px × scale above the feet "
-                     f"(head top y = feet_y·1920 − {880 - hb[1]:.0f}·scale)")(_head_bbox(c)),
+            "poses": ", ".join(pose_names(c)), "head": _head_line(c),
         })
     settings = [{k: s[k] for k in ("id", "name", "description", "time_of_day", "lighting")}
                 for s in bible["settings"]]
@@ -319,17 +480,39 @@ def _prompt_vars(select: dict, words: dict, bible: dict, duration: float, groups
         "caption_groups": "\n".join(f"{g['id']} [{_fmt(g['start'])}–{_fmt(g['end'])}] {g['text']}" for g in groups),
         "actions": "\n".join(f"{k}: {v}" for k, v in ACTION_HELP.items()),
         "camera_types": ", ".join(CAMERA_TYPES),
+        "shot_range": f"{lo}–{hi}", "shot_min": f"{smin:g}", "shot_max": f"{smax:g}", "poses": poses_line(bible),
     }
 
 
 def _measure_heads(job: Job, cfg: dict, bible: dict) -> dict:
-    """Measured head boxes per character (headless Chrome, ~1 s). Falls back to estimates on failure."""
+    """Measured head boxes (headless Chrome, ~1 s) keyed by head_key: the character id for standing, "id:pose"
+    for the other poses. Poses whose SVG can't be measured keep the bible's stored head_bbox. Falls back to
+    estimates on failure."""
     try:
-        from reelgen.preview import measure_svgs
-        svgs = {c["id"]: job.path(c["svg"]).read_text() for c in bible["characters"] if c.get("svg")}
+        from reelgen import preview
+        svgs, vbs, keys = {}, {}, {}
+        for c in bible["characters"]:
+            for pose in pose_names(c):
+                rel = c.get("svg") if pose == "standing" else pose_entry(c, pose).get("svg")
+                if not rel or not job.path(rel).exists():
+                    continue
+                k = f"{c['id']}__{pose}"
+                svgs[k] = job.path(rel).read_text()
+                vbs[k] = list(pose_geometry(c, pose)[0])
+                keys[k] = head_key(c["id"], pose)
+            for view in view_names(c)[1:]:
+                rel = view_entry(c, view).get("svg")
+                if not rel or not job.path(rel).exists():
+                    continue
+                k = f"{c['id']}__v_{view}"
+                svgs[k] = job.path(rel).read_text()
+                vbs[k] = list(pose_geometry(c, "standing", view)[0])
+                keys[k] = head_key(c["id"], "standing", view)
         if not svgs:
             return {}
-        return {cid: m["parts"]["head"] for cid, m in measure_svgs(cfg, svgs).items() if "head" in m.get("parts", {})}
+        kw = {"viewboxes": vbs} if "viewboxes" in inspect.signature(preview.measure_svgs).parameters else {}
+        out = preview.measure_svgs(cfg, svgs, **kw)
+        return {keys[k]: m["parts"]["head"] for k, m in out.items() if m.get("parts", {}).get("head")}
     except Exception as e:  # noqa: BLE001 - measurement improves the check but isn't required
         Console().print(f"[yellow]head measurement failed ({e}); using estimates[/yellow]")
         return {}
@@ -337,7 +520,8 @@ def _measure_heads(job: Job, cfg: dict, bible: dict) -> dict:
 
 def build_ctx(job: Job, cfg: dict, bible: dict, words: list[dict], envelope: dict) -> dict:
     """Validation context for validate_plan. Also records the measured head boxes on the bible characters
-    (rig.head_bbox, in memory only) so prompts quote the measurement, not the estimate."""
+    (rig.head_bbox, poses[pose].rig.head_bbox; in memory only) so prompts quote the measurement, not the
+    estimate."""
     groups = caption_groups(words)
     ctx = {
         "duration": envelope["duration"], "words": words, "caption_ids": {g["id"] for g in groups},
@@ -345,14 +529,820 @@ def build_ctx(job: Job, cfg: dict, bible: dict, words: list[dict], envelope: dic
         "characters": {c["id"]: c for c in bible["characters"]},
         "settings": {s["id"] for s in bible["settings"]},
         "heads": _measure_heads(job, cfg, bible),
+        "shot_min": float(cfg.get("shot_min", SHOT_MIN)), "shot_max": float(cfg.get("shot_max", SHOT_MAX)),
     }
     for c in bible["characters"]:
-        if c["id"] in ctx["heads"]:
-            c.setdefault("rig", {})["head_bbox"] = ctx["heads"][c["id"]]
+        for view in view_names(c)[1:]:
+            hb = ctx["heads"].get(head_key(c["id"], "standing", view))
+            if hb and isinstance(c["views"].get(view), dict):
+                c["views"][view].setdefault("rig", {})["head_bbox"] = hb
+        for pose in pose_names(c):
+            hb = ctx["heads"].get(head_key(c["id"], pose))
+            if not hb:
+                continue
+            if pose == "standing":
+                c.setdefault("rig", {})["head_bbox"] = hb
+            else:
+                c["poses"][pose].setdefault("rig", {})["head_bbox"] = hb
     return ctx
 
 
+# ---------------------------------------------------------------- long-form (acts)
+OUTLINE_SCHEMA = _obj({
+    "acts": _arr(_obj({
+        "act": {"type": "integer"}, "setting": _S, "characters": _arr(_S), "mood": _S, "through_line": _S,
+        "opening_framing": _enum(FRAMINGS), "closing_framing": _enum(FRAMINGS), "continuity": _S,
+    })),
+})
+
+
+def split_acts(sentences: list[dict], duration: float, target: float, lo: float, hi: float) -> list[tuple[float, float]]:
+    """Split [0, duration] into contiguous acts whose boundaries are sentence starts. Greedy: close an act once
+    it reaches `target`; never exceed `hi` unless one sentence forces it; a final act shorter than `lo` is
+    merged into the previous one (or the boundary is rebalanced when the merge would exceed `hi`)."""
+    duration = float(duration)
+    starts = sorted({float(s["start"]) for s in sentences if 0 < float(s["start"]) < duration})
+    bounds = [0.0]
+    cur = 0.0
+    while duration - cur > target:
+        cands = [b for b in starts if b > cur]
+        pick = next((b for b in cands if b - cur >= target), None)
+        if pick is None:
+            break
+        if pick - cur > hi:
+            prev = [b for b in cands if b < pick]
+            if prev:
+                pick = prev[-1]
+        bounds.append(pick)
+        cur = pick
+    # tail handling
+    if len(bounds) > 1 and duration - bounds[-1] < lo:
+        last, prev0 = bounds.pop(), bounds[-1]
+        if duration - prev0 > hi:
+            mid = (prev0 + duration) / 2
+            ok = [b for b in starts if prev0 < b < duration and b - prev0 >= lo and duration - b >= lo
+                  and b - prev0 <= hi and duration - b <= hi]
+            if ok:
+                bounds.append(min(ok, key=lambda b: abs(b - mid)))
+    edges = bounds + [duration]
+    return [(round(edges[i], 3), round(edges[i + 1], 3)) for i in range(len(edges) - 1)]
+
+
+def outline_prompt_vars(select: dict, words: dict, bible: dict, duration: float,
+                        acts: list[tuple[float, float]]) -> dict:
+    v = _prompt_vars(select, words, bible, duration, [])
+    chars = [{"id": c["id"], "name": c["name"], "role": c["role"], "scale": c["scale"],
+              "look": (c["look"] if len(c["look"]) <= 160 else c["look"][:157] + "...")} for c in bible["characters"]]
+    settings = [{k: s[k] for k in ("id", "name", "description", "time_of_day")} for s in bible["settings"]]
+    lines = []
+    for n, (a0, a1) in enumerate(acts, 1):
+        text = " ".join(x["text"] for x in words["sentences"] if a0 <= float(x["start"]) < a1 or
+                        (n == 1 and float(x["start"]) < a1))
+        lines.append(f"Act {n} [{a0:.2f}–{a1:.2f} s]: {text}")
+    return {"duration": f"{duration:g}", "story": v["story"], "style": v["style"], "characters": chars,
+            "settings": settings, "acts": "\n".join(lines)}
+
+
+def validate_outline(data: dict, n_acts: int, ctx: dict) -> None:
+    errs: list[str] = []
+    entries = data.get("acts") or []
+    if len(entries) != n_acts:
+        errs.append(f"Give exactly one entry per act ({n_acts}); you gave {len(entries)}.")
+    for i, e in enumerate(entries, 1):
+        if e.get("act") != i:
+            errs.append(f"entry {i}: act must be {i} (entries in order, numbered from 1), got {e.get('act')!r}.")
+        if e["setting"] not in ctx["settings"]:
+            errs.append(f"act {i}: unknown setting {e['setting']!r}. Use one of: {', '.join(sorted(ctx['settings']))}.")
+        for c in e["characters"]:
+            if c not in ctx["characters"]:
+                errs.append(f"act {i}: unknown character {c!r}. Use one of: {', '.join(sorted(ctx['characters']))}.")
+        if len(e["characters"]) > 3:
+            errs.append(f"act {i}: {len(e['characters'])} characters; use at most 3.")
+    if errs:
+        raise ValueError("\n".join(errs))
+
+
+def act_prompt_vars(base: dict, n: int, total_acts: int, window: tuple[float, float], outline: list[dict],
+                    wdata: dict, groups: list[dict], cfg: dict | None = None) -> dict:
+    a0, a1 = window
+    cfg = cfg or {}
+    lo, hi = shot_range(a1 - a0, float(cfg.get("shot_min", SHOT_MIN)), float(cfg.get("shot_max", SHOT_MAX)))
+    inside = lambda t: a0 <= float(t) < a1  # noqa: E731
+    sents = [x for x in wdata["sentences"] if inside(x["start"]) or (n == 1 and float(x["start"]) < a1)]
+    wl = [(i, w) for i, w in enumerate(wdata["words"]) if inside(w["start"])]
+    gl = [g for g in groups if inside(g["start"])]
+    v = dict(base)
+    v.update({
+        "act": str(n), "acts_total": str(total_acts), "total": base["duration"], "shot_range": f"{lo}–{hi}",
+        "outline": outline[n - 1],
+        "prev_outline": outline[n - 2] if n > 1 else "none: this is the first act",
+        "next_outline": outline[n] if n < total_acts else "none: this is the last act",
+        "act_start": _fmt(a0), "act_end": _fmt(a1),
+        "sentences": "\n".join(f"[{_fmt(x['start'])}–{_fmt(x['end'])}] {x['text']}" for x in sents),
+        "words": "\n".join(f"#{i} {_fmt(w['start'])}–{_fmt(w['end'])} {w['w']}" for i, w in wl),
+        "caption_groups": "\n".join(f"{g['id']} [{_fmt(g['start'])}–{_fmt(g['end'])}] {g['text']}" for g in gl),
+    })
+    return v
+
+
+def act_ctx(ctx: dict, window: tuple[float, float], groups: list[dict]) -> dict:
+    gl = [g for g in groups if window[0] <= g["start"] < window[1]]
+    return dict(ctx, window=window, caption_ids={g["id"] for g in gl}, caption_texts={g["id"]: g["text"] for g in gl})
+
+
+def fit_heads(shots: list[dict], ctx: dict, margin: float = 6.0) -> list[dict]:
+    """Deterministically nudge each character so its whole head stays in HEAD_TOP_MIN..HEAD_BOTTOM_MAX after the
+    camera move: shift `y` first, then shrink `scale` (5% steps) if the head is taller than the band allows.
+    Near-misses are arithmetic, not judgement: Haiku missed by 17 px three times in a row on lucknow-3min-v2 and
+    the whole stage failed. Unknown characters/poses are left for validate_plan to report."""
+    out = copy.deepcopy(shots)
+    for s in out:
+        cam = s.get("camera") or {}
+        zooms = [float(cam.get("from", 1.0)), float(cam.get("to", 1.0))]
+        zmin = max(min(zooms), 1e-6)
+        members = []
+        for c in s.get("characters", []):
+            bc = ctx.get("characters", {}).get(c.get("id"))
+            if bc is None:
+                continue
+            pose = c.get("pose") or "standing"
+            if pose not in pose_names(bc):
+                continue
+            view = c.get("view")
+            members.append((c, (ctx.get("heads") or {}).get(head_key(c["id"], pose, view))
+                            or _head_bbox(bc, pose, view), pose_geometry(bc, pose, view)[1]))
+        if not members:
+            continue
+        # Move the whole group together so characters keep their relation to each other and to the ground
+        # (a lying Kavita stays at Mohit's feet; nudging her alone made her float at his waist on lucknow-3min-v2).
+        refocused = False
+        for _ in range(40):
+            spans = [head_span(c, hb, cam, g) for c, hb, g in members]
+            top, bot = min(t for t, _ in spans), max(b for _, b in spans)
+            if top >= HEAD_TOP_MIN and bot <= HEAD_BOTTOM_MAX:
+                break
+            band = HEAD_BOTTOM_MAX - HEAD_TOP_MIN - 2 * margin
+            if (bot - top) > band:
+                # The span includes how far the zoom drags the heads; aim the push at the heads first (no travel),
+                # then shrink the whole group if the heads themselves don't fit the band.
+                if not refocused and cam and max(zooms) > 1.0:
+                    still = [head_span(c, hb, None, g) for c, hb, g in members]
+                    mid = (min(t for t, _ in still) + max(b for _, b in still)) / 2
+                    cam["focus_y"] = round(min(1.0, max(0.0, mid / 1920)), 3)
+                    refocused = True
+                    continue
+                for c, _, _ in members:
+                    c["scale"] = round(max(0.4, c["scale"] * 0.95), 3)
+                continue
+            if top < HEAD_TOP_MIN:
+                dy = (HEAD_TOP_MIN + margin - top) / zmin / 1920
+            else:
+                dy = -(bot - (HEAD_BOTTOM_MAX - margin)) / zmin / 1920
+            for c, _, _ in members:
+                c["y"] = round(c["y"] + dy, 4)
+        for c, _, _ in members:
+            c["y"] = round(min(2.2, max(0.3, c["y"])), 4)
+        # Sideways: keep every head inside the frame. Shift a character alone (characters are spread across x on
+        # purpose); if its head is wider than the frame allows at this zoom, shrink that character.
+        lo_x, hi_x = HEAD_SIDE_MARGIN, 1080 - HEAD_SIDE_MARGIN
+        for c, hb, g in members:
+            for _ in range(20):
+                left, right = head_span_x(c, hb, cam, g)
+                if left >= lo_x and right <= hi_x:
+                    break
+                if right - left > hi_x - lo_x:
+                    c["scale"] = round(max(0.4, c["scale"] * 0.95), 3)
+                    continue
+                zx = max(min(zooms), 1e-6)
+                dx = (lo_x - left) / zx if left < lo_x else -(right - hi_x) / zx
+                c["x"] = round(min(1.0, max(0.0, c["x"] + dx / 1080)), 4)
+    return out
+
+
+def check_act(data: dict, words: list[dict], window: tuple[float, float], actx: dict, outline: dict) -> list[dict]:
+    """Snap, repair and validate one act's shots; raises ValueError listing every problem. Returns the shots."""
+    a0, a1 = window
+    shots = fit_heads(repair_shots(snap_shots_window(data["shots"], words, a0, a1)), actx)
+    errs: list[str] = []
+    try:
+        validate_plan(dict(data, shots=shots), actx)
+    except ValueError as e:
+        errs.append(str(e))
+    if shots and shots[0]["setting"] != outline["setting"]:
+        errs.append(f"{shots[0]['id']}: the first shot must use the outline's setting {outline['setting']!r}, "
+                    f"not {shots[0]['setting']!r}. Change its setting.")
+    allowed = set(outline["characters"])
+    for sh in shots:
+        extra = sorted({c["id"] for c in sh["characters"]} - allowed)
+        if extra:
+            errs.append(f"{sh['id']}: {', '.join(extra)} is not in this act's outline; use only "
+                        f"{', '.join(outline['characters'])}.")
+    if errs:
+        raise ValueError("\n".join(errs))
+    return shots
+
+
+def merge_acts(acts: list[dict]) -> tuple[list[dict], dict, list[dict]]:
+    """acts: [{act, start, end, outline, shots (snapped), emphasis [{id, word}]}] -> (shots renumbered s1..sN,
+    emphasis {caption id: word}, acts records with new shot ids). Contiguous by construction (each act's
+    window is snapped to its edges)."""
+    shots, emph, records, n = [], {}, [], 0
+    for a in sorted(acts, key=lambda x: x["start"]):
+        ids = []
+        for sh in sorted(a["shots"], key=lambda x: x["start"]):
+            n += 1
+            sh = copy.deepcopy(sh)
+            sh["id"] = f"s{n}"
+            ids.append(sh["id"])
+            shots.append(sh)
+        for e in a["emphasis"]:
+            if e["word"].strip():
+                emph[e["id"]] = e["word"]
+        records.append({"act": a["act"], "start": a["start"], "end": a["end"], "outline": a["outline"], "shots": ids})
+    return shots, emph, records
+
+
+def run_long(job: Job, cfg: dict, select: dict, wdata: dict, bible: dict, duration: float, ctx: dict) -> None:
+    say = Console().print
+    words, groups = wdata["words"], caption_groups(wdata["words"])
+    windows = split_acts(wdata["sentences"], duration, cfg.get("plan_act_target", 30),
+                         cfg.get("plan_act_min", 20), cfg.get("plan_act_max", 40))
+    n_acts = len(windows)
+    model = cfg.get("model_plan", cfg["model_default"])
+    llm = LLM(cfg, job.llm_dir)
+    stats: dict = {}
+
+    t0 = time.time()
+    ovars = outline_prompt_vars(select, wdata, bible, duration, windows)
+    outline = llm.ask("s5_outline", ovars, schema=OUTLINE_SCHEMA, model=model, effort="medium", max_tokens=16000,
+                      validate=lambda d: validate_outline(d, n_acts, ctx), retries=2)["acts"]
+    stats["outline"] = time.time() - t0
+    base = _prompt_vars(select, wdata, bible, duration, groups, cfg)
+
+    def one(n: int) -> dict:
+        window, ol = windows[n - 1], outline[n - 1]
+        actx = act_ctx(ctx, window, groups)
+        actx.pop("min_shots", None)
+        actx.pop("max_shots", None)   # the per-act range comes from the act's length and shot_min/shot_max
+        attempts = [0]
+
+        def check(data: dict) -> None:
+            attempts[0] += 1
+            check_act(data, words, window, actx, ol)
+
+        t = time.time()
+        data = llm.ask("s5_plan_act", act_prompt_vars(base, n, n_acts, window, outline, wdata, groups, cfg),
+                       schema=PLAN_SCHEMA, model=model, effort=cfg.get("plan_effort", "medium"), max_tokens=64000, validate=check, retries=2)
+        stats[n] = (time.time() - t, attempts[0])
+        return {"act": n, "start": window[0], "end": window[1], "outline": ol,
+                "shots": check_act(data, words, window, actx, ol), "emphasis": data["emphasis"]}
+
+    with ThreadPoolExecutor(max_workers=max(1, int(cfg.get("plan_workers", 6)))) as ex:
+        acts = list(ex.map(one, range(1, n_acts + 1)))
+
+    shots, emph, records = merge_acts(acts)
+    # Sanity check of the merged plan. Per-act rules were enforced act by act, so here: the summed shot counts,
+    # an act's last shot may be stretched by up to 0.5 s, and the variety rule is skipped (an act boundary can
+    # repeat the previous act's last framing and the acts were planned in parallel).
+    ranges = [shot_range(w1 - w0, ctx["shot_min"], ctx["shot_max"]) for w0, w1 in windows]
+    validate_plan({"shots": shots, "emphasis": [{"id": k, "word": v} for k, v in emph.items()]},
+                  dict(ctx, min_shots=sum(r[0] for r in ranges), max_shots=sum(r[1] for r in ranges),
+                       shot_max=ctx["shot_max"] + 0.5, variety=False))
+    captions = [{"id": g["id"], "text": g["text"], "start": g["start"], "end": g["end"],
+                 "words": [w["w"] for w in g["words"]], "emphasis": emph.get(g["id"])} for g in groups]
+    plan = {"fps": cfg.get("fps", 30), "duration": duration, "part_label": select.get("part_label", "PART 1"),
+            "title": bible["story"]["title"], "shots": shots, "captions": captions, "acts": records}
+    job.write_json("plan.json", plan)
+
+    by_id = {s["id"]: s for s in shots}
+    table = Table(title=f"plan: {n_acts} acts, {len(shots)} shots (outline {stats['outline']:.0f}s)")
+    for col in ("act", "window", "setting", "shots (framing)", "call"):
+        table.add_column(col)
+    for r in records:
+        sec, att = stats[r["act"]]
+        table.add_row(str(r["act"]), f"{r['start']:.1f}–{r['end']:.1f}", r["outline"]["setting"],
+                      " ".join(f"{i}:{by_id[i]['framing'][0]}" for i in r["shots"]), f"{sec:.0f}s x{att}")
+    say(table)
+    say(f"{len(shots)} shots; total {time.time() - t0:.0f}s")
+
+
+# ---------------------------------------------------------------- series mode (script-first, plan v2)
+TRANSITIONS_V2 = TRANSITIONS + ["match_cut", "whip_pan", "zoom_through", "cross_dissolve", "flash", "continuous"]
+VIEWS = ["front", "three_quarter"]
+ACTION_KINDS = ["walk_to", "turn", "pose_to"]
+HANDS = ["l", "r"]
+SERIES_SHOT_MIN, SERIES_SHOT_MAX = 1.5, 6.0
+LINE_SNAP_TOL = 0.3          # a shot start this close to a line start snaps onto it
+MAX_CUTS_PER_SCENE = 2
+SERIES_ACTION_HELP = {
+    "walk_to": "walk to ground point x,y over dur seconds starting at t (cross the frame, approach, back away)",
+    "turn": "at t, switch to `view` and/or `facing` (look at something, turn away)",
+    "pose_to": "at t, change to another pose (kneel down, sit up, lie still)",
+}
+
+
+# Fields that don't apply are sent as "" / "none" / 0 rather than null: eight `anyOf [X, null]` unions made the
+# structured-output grammar too large for the API (400 "compiled grammar is too large", 2026-11-18).
+# normalize_series_shots turns them back into None, so everything downstream still sees None.
+KEEP = "none"
+
+PLAN_SCHEMA_V2 = _obj({
+    "shots": _arr(_obj({
+        "id": _S, "start": _N, "end": _N, "scene": _S, "angle": _S, "setting": _S, "framing": _enum(FRAMINGS),
+        "transition_in": _enum(TRANSITIONS_V2),
+        "camera": _obj({"type": _enum(CAMERA_TYPES), "from": _N, "to": _N, "focus_x": _N, "focus_y": _N}),
+        "characters": _arr(_obj({
+            "id": _S, "pose": _enum(POSES), "view": _enum(VIEWS), "x": _N, "y": _N, "scale": _N,
+            "facing": _enum(["left", "right"]),
+            "acting": _arr(_obj({"t": _N, "do": _enum(ACTIONS), "dur": _N})),
+            "actions": _arr(_obj({
+                "kind": _enum(ACTION_KINDS), "t": _N, "dur": _N, "x": _N, "y": _N,
+                "view": _enum(VIEWS + [KEEP]), "facing": _enum(["left", "right", KEEP]), "pose": _S,
+            })),
+            "speaking": _arr(_obj({"start": _N, "end": _N})),
+        })),
+        "props": _arr(_obj({
+            "id": _S, "x": _N, "y": _N, "scale": _N, "held_by": _S, "hand": _enum(HANDS + [KEEP]), "aim": _S,
+            "enter_t": _N, "motion": _S,
+        })),
+        "fx": _arr(_enum(FX)),
+        "transition_out": _enum(TRANSITIONS),
+        "beat": _S,
+    })),
+    "emphasis": _arr(_obj({"id": _S, "word": _S})),
+})
+
+
+def mid_line_points(lines: list[dict], words: list[dict], min_line: float = 3.0, edge: float = 1.0) -> list[float]:
+    """Word starts inside a long line (>= min_line s, at least `edge` s from its ends): where a long line may be
+    split into two shots ("a long line may get two" in the prompt)."""
+    pts = []
+    for ln in lines:
+        a, b = float(ln["start"]), float(ln["end"])
+        if b - a >= min_line:
+            pts += [round(float(w["start"]), 3) for w in words if a + edge <= float(w["start"]) <= b - edge]
+    return sorted(set(pts))
+
+
+def snap_to_lines(shots: list[dict], line_starts: list[float], duration: float,
+                  tol: float = LINE_SNAP_TOL, splits: list[float] | None = None) -> list[dict]:
+    """Sort the shots; the first starts at 0, the last ends at `duration`, and every interior boundary snaps to
+    the nearest line start within `tol` seconds, else to the nearest word start inside a long line (`splits`) within
+    0.6 s (else stays where it was, for validation to report)."""
+    out = sorted(copy.deepcopy(shots), key=lambda s: s["start"])
+    if not out:
+        return out
+    bounds = [0.0]
+    for s in out[1:]:
+        b = float(s["start"])
+        near = min(line_starts, key=lambda c: abs(c - b)) if line_starts else b
+        if abs(near - b) > tol and splits:
+            mid = min(splits, key=lambda c: abs(c - b))
+            near = mid if abs(mid - b) <= 0.6 else near
+            bounds.append(near if abs(near - b) <= max(tol, 0.6) else b)
+            continue
+        bounds.append(near if abs(near - b) <= tol else b)
+    bounds.append(float(duration))
+    for i, s in enumerate(out):
+        s["start"], s["end"] = round(bounds[i], 3), round(bounds[i + 1], 3)
+    return out
+
+
+def _absolute_times(shot: dict, tol: float = 0.3) -> None:
+    """Models sometimes give in-shot times relative to the shot (t=0.8 in a shot at 14.0–17.4). A time clearly
+    before the shot that lands inside it once the shot start is added was meant that way: shift it."""
+    a, b = float(shot["start"]), float(shot["end"])
+
+    def fix(t):
+        if isinstance(t, (int, float)) and t < a - tol and a + t <= b:
+            return round(a + t, 3)
+        return t
+
+    for c in shot.get("characters", []):
+        for ac in c.get("actions", []):
+            ac["t"] = fix(ac.get("t"))
+        for ac in c.get("acting", []):
+            ac["t"] = fix(ac.get("t"))
+        for sp in c.get("speaking", []):
+            if sp.get("start", a) < a - tol and sp.get("end", a) < a - tol and a + sp["end"] <= b + tol:
+                sp["start"], sp["end"] = round(a + sp["start"], 3), round(min(b, a + sp["end"]), 3)
+    for p in shot.get("props", []):
+        p["enter_t"] = fix(p.get("enter_t"))
+
+
+def normalize_series_shots(shots: list[dict]) -> list[dict]:
+    """Null the fields that don't apply: a prop that isn't held has no hand; an action keeps only the fields
+    its kind uses."""
+    out = copy.deepcopy(shots)
+    keep = {"walk_to": {"x", "y", "dur"}, "turn": {"view", "facing"}, "pose_to": {"pose"}}
+    blank = (None, "", KEEP)
+    for s in out:
+        _absolute_times(s)
+        cast = {c.get("id") for c in s.get("characters", [])}
+        for p in s.get("props", []):
+            if p.get("held_by") in blank:
+                p["held_by"] = None
+                p["hand"] = None
+            elif p.get("hand") in blank:
+                p["hand"] = None
+            # a held light aimed at someone in the shot; anything else can't be aimed
+            if not p.get("held_by") or p.get("aim") in blank or p.get("aim") not in cast or p["aim"] == p["held_by"]:
+                p["aim"] = None
+        for c in s.get("characters", []):
+            for ac in c.get("actions", []):
+                for k in ("dur", "x", "y", "view", "facing", "pose"):
+                    if k not in keep.get(ac.get("kind"), set()) or ac.get(k) in blank:
+                        ac[k] = None
+    return out
+
+
+def _body_bbox(bc: dict | None, pose: str, view: str | None) -> list[float]:
+    """The drawing's visible box [x, y, w, h] in its viewBox (the design kit's rig.bbox), else a rough guess."""
+    e = view_entry(bc, view) if pose == "standing" else pose_entry(bc, pose)
+    for rig in ((e or {}).get("rig"), (bc or {}).get("rig") if pose == "standing" else None):
+        bb = (rig or {}).get("bbox")
+        if isinstance(bb, (list, tuple)) and len(bb) == 4:
+            return [float(v) for v in bb]
+    (vw, vh), _ = pose_geometry(bc, pose, view)
+    return [vw * 0.3, vh * 0.1, vw * 0.4, vh * 0.88]
+
+
+def staging_geo(ctx: dict):
+    """geo(cid, pose, view) for reelgen.staging: ground point, measured head box and body box per drawing."""
+    cache: dict = {}
+
+    def geo(cid: str, pose: str, view: str) -> dict:
+        key = (cid, pose, view)
+        if key not in cache:
+            bc = ctx.get("characters", {}).get(cid)
+            p = pose if pose in pose_names(bc) else "standing"      # unknown poses are reported by validation
+            v = view if view in view_names(bc) else "front"
+            cache[key] = {"ground": pose_geometry(bc, p, v)[1],
+                          "head": list((ctx.get("heads") or {}).get(head_key(cid, p, v)) or _head_bbox(bc, p, v)),
+                          "body": _body_bbox(bc, p, v)}
+        return cache[key]
+    return geo
+
+
+def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
+    """Snap to lines, null what doesn't apply, clamp near-misses, then stage the groups as they will really play
+    (reelgen.staging: kneel at the head, heads in the band, bodies in frame, close-ups aimed)."""
+    shots = repair_shots(normalize_series_shots(snap_to_lines(raw, ctx["line_starts"], ctx["duration"],
+                                                              splits=ctx.get("split_points"))))
+    held = ctx.get("held_scale") or {}
+    for s in shots:                      # a held prop's size in the hand is the bible's, not a guess
+        for p in s.get("props", []):
+            if p.get("held_by") and p.get("id") in held:
+                p["scale"] = held[p["id"]]
+    return staging.stage(shots, staging_geo(ctx))
+
+
+def _prop_ids(bible: dict) -> set:
+    props = bible.get("props") or {}
+    if isinstance(props, dict):
+        return set(props)
+    return {p["id"] for p in props if isinstance(p, dict) and "id" in p}
+
+
+def _angles(setting: dict) -> list[str]:
+    return list((setting.get("angles") or {})) or ["default"]
+
+
+def series_lines(job: Job) -> list[dict]:
+    data = job.read_json("lines.json")
+    return data["lines"] if isinstance(data, dict) else data
+
+
+def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, part: dict,
+               lines: list[dict]) -> dict:
+    """Validation context for script-mode plans: build_ctx plus the part's scenes with their line times."""
+    ctx = build_ctx(job, cfg, bible, wdata["words"], envelope)
+    scenes = []
+    for i, sc in enumerate(part["scenes"]):
+        mine = sorted((ln for ln in lines if ln["scene"] == sc["id"]), key=lambda ln: ln["start"])
+        if not mine:
+            raise ValueError(f"lines.json has no lines for scene {sc['id']}; re-run the audio stage")
+        scenes.append({"id": sc["id"], "place": sc.get("place", ""), "transition_in": sc["transition_in"],
+                       "characters": sc.get("characters", []), "lines": mine,
+                       "first_start": 0.0 if i == 0 else float(mine[0]["start"])})
+    ctx.update(
+        shot_min=float(cfg.get("series_shot_min", SERIES_SHOT_MIN)),
+        shot_max=float(cfg.get("series_shot_max", SERIES_SHOT_MAX)),
+        min_shots=len(scenes), max_shots=999, variety=False, min_framings=1,
+        scenes=scenes, lines=lines, line_starts=sorted({round(float(ln["start"]), 3) for ln in lines}),
+        split_points=mid_line_points(lines, ctx["words"]),
+        props=_prop_ids(bible),
+        held_scale={pid: float(e["held_scale"]) for pid, e in (bible.get("props") or {}).items()
+                    if isinstance(e, dict) and e.get("held_scale")},
+        angles={st["id"]: set(_angles(st)) for st in bible["settings"]},
+        # series mode draws sets from the design kit's angles; a setting without them would be improvised by the
+        # model in the old style, so it can't be used until its angles are drawn
+        drawn_settings={st["id"] for st in bible["settings"] if st.get("angles")},
+        zoom_max=max(staging.ZOOM_LIMIT.values()),
+        staged=True,
+    )
+    return ctx
+
+
+def angle_ground(angle: dict) -> float | None:
+    """Where an angle's ground line falls in the frame (fraction of 1920): the set is drawn 1296x2304 centred on
+    the 1080x1920 frame, so frame y = ground_y - 192."""
+    try:
+        vh = float(angle.get("viewbox", [1296, 2304])[1])
+        return round((float(angle["ground_y"]) - (vh - H_FRAME) / 2) / H_FRAME, 3)
+    except (KeyError, TypeError, ValueError, IndexError):
+        return None
+
+
+H_FRAME = 1920.0
+
+
+def _fmt_list(xs) -> str:
+    return ", ".join(sorted(xs))
+
+
+def series_errors(shots: list[dict], ctx: dict) -> list[str]:
+    """Series-mode rules on prepared (snapped) shots; every problem phrased as a fix."""
+    errs: list[str] = []
+    scenes = {sc["id"]: sc for sc in ctx["scenes"]}
+    lines = ctx["lines"]
+    starts = ctx["line_starts"]
+    prev = None
+    order: list[str] = []
+    cuts: dict[str, int] = {}
+    for idx, s in enumerate(shots):
+        sid, a, b = s.get("id", "?"), s["start"], s["end"]
+        scene = s.get("scene")
+        first = False
+        if idx > 0 and not any(abs(a - t) < 0.01 for t in list(starts) + list(ctx.get("split_points") or [])):
+            near = sorted(starts, key=lambda t: abs(t - a))[:2]
+            errs.append(f"{sid}: starts at {a:g} s, which is not on a line boundary; start it at a line start "
+                        f"({', '.join(f'{t:g}' for t in sorted(near))} are the closest).")
+        sc = scenes.get(scene)
+        if sc is None:
+            errs.append(f"{sid}: unknown scene {scene!r}. Use one of: {', '.join(scenes)}.")
+        else:
+            if not order or order[-1] != scene:
+                first = True
+                if scene in order:
+                    errs.append(f"{sid}: scene {scene} comes back after another scene; keep each scene's shots "
+                                f"together, in script order.")
+                order.append(scene)
+                if abs(a - sc["first_start"]) > 0.05:
+                    errs.append(f"{sid}: the first shot of scene {scene} must start at the scene's first line, "
+                                f"{sc['first_start']:g} s (it starts at {a:g}). Move its start there.")
+                if s.get("transition_in") != sc["transition_in"]:
+                    errs.append(f"{sid}: the first shot of scene {scene} must use the scene's transition_in "
+                                f"{sc['transition_in']!r}, not {s.get('transition_in')!r}.")
+            else:
+                t = s.get("transition_in")
+                if t not in ("continuous", "cut"):
+                    errs.append(f"{sid}: inside scene {scene}, transition_in must be 'continuous' (or a rare 'cut'), "
+                                f"not {t!r}. Change it.")
+                if t == "cut":
+                    cuts[scene] = cuts.get(scene, 0) + 1
+                    if cuts[scene] == MAX_CUTS_PER_SCENE + 1:
+                        errs.append(f"scene {scene}: more than {MAX_CUTS_PER_SCENE} hard cuts inside the scene; make "
+                                    f"{sid} (and any further cut) 'continuous'.")
+        # continuous shots keep the staging
+        if s.get("transition_in") == "continuous" and not first and prev is not None:
+            if s.get("angle") != prev.get("angle"):
+                errs.append(f"{sid}: a continuous shot keeps its angle ({prev.get('angle')!r}); either use that "
+                            f"angle or make this a 'cut'.")
+            if s.get("setting") != prev.get("setting"):
+                errs.append(f"{sid}: a continuous shot keeps its setting ({prev.get('setting')!r}); change it back "
+                            f"or make this a 'cut'.")
+            now, before = {c["id"] for c in s["characters"]}, {c["id"] for c in prev["characters"]}
+            if now != before:
+                errs.append(f"{sid}: a continuous shot keeps the same characters as {prev.get('id')} "
+                            f"({_fmt_list(before) or 'nobody'}); you gave {_fmt_list(now) or 'nobody'}. Keep them "
+                            f"(move them with actions) or make this a 'cut'.")
+        # ids
+        setting = s.get("setting")
+        drawn = ctx.get("drawn_settings") or set()
+        if drawn and setting in ctx["angles"] and setting not in drawn:
+            errs.append(f"{sid}: setting {setting!r} has no drawn set angles yet; use one that has: "
+                        f"{_fmt_list(sorted(drawn))} (pick the angle whose `shows` fits).")
+        elif setting in ctx["angles"] and s.get("angle") not in ctx["angles"][setting]:
+            errs.append(f"{sid}: unknown angle {s.get('angle')!r} for {setting}. Use one of: "
+                        f"{_fmt_list(ctx['angles'][setting])}.")
+        in_shot = {c["id"] for c in s["characters"]}
+        for c in s["characters"]:
+            cid, bc = c["id"], ctx["characters"].get(c["id"])
+            if bc is None:
+                continue                      # validate_plan reports unknown characters
+            have_views = view_names(bc)
+            if c.get("view") not in have_views:
+                errs.append(f"{sid}: {cid} has no {c.get('view')!r} view. Available views: {', '.join(have_views)}.")
+            poses = pose_names(bc)
+            for ac in c.get("actions", []):
+                kind, t = ac.get("kind"), ac["t"]
+                what = f"{sid}: {cid} {kind} at t={t:g}"
+                if not a - 0.001 <= t <= b + 0.001:
+                    errs.append(f"{what} is outside the shot ({a:g}-{b:g}). Use a time inside the shot.")
+                if kind == "walk_to":
+                    if ac.get("x") is None or ac.get("y") is None or not ac.get("dur"):
+                        errs.append(f"{what} needs x, y and dur (> 0).")
+                    else:
+                        if not 0 <= ac["x"] <= 1 or not 0.3 <= ac["y"] <= 2.2:
+                            errs.append(f"{what} goes to x={ac['x']}, y={ac['y']}; x must be 0-1 and y 0.3-2.2.")
+                        if t + ac["dur"] > b + 0.05:
+                            errs.append(f"{what} lasts until {t + ac['dur']:.2f} s, past the shot end ({b:g}). "
+                                        f"Start it earlier or shorten dur so it ends inside the shot.")
+                elif kind == "turn":
+                    if ac.get("view") is None and ac.get("facing") is None:
+                        errs.append(f"{what} needs a view and/or a facing.")
+                    if ac.get("view") is not None and ac["view"] not in have_views:
+                        errs.append(f"{what}: {cid} has no {ac['view']!r} view. Available views: "
+                                    f"{', '.join(have_views)}.")
+                elif kind == "pose_to":
+                    if ac.get("pose") not in poses:
+                        errs.append(f"{what}: {cid} has no {ac.get('pose')!r} pose. Available poses: "
+                                    f"{', '.join(poses)}.")
+            mine = [(float(ln["start"]), float(ln["end"])) for ln in lines if ln["speaker"] == cid]
+            for sp in c.get("speaking", []):
+                if sp["start"] >= sp["end"]:
+                    continue                  # validate_plan reports it
+                covered = sum(max(0.0, min(sp["end"], e) - max(sp["start"], st)) for st, e in mine)
+                if covered < (sp["end"] - sp["start"]) - 0.15:
+                    where = (f"{cid}'s own lines are at " + ", ".join(f"{st:g}-{e:g}" for st, e in mine)
+                             if mine else f"{cid} has no line in this part, so it never speaks")
+                    errs.append(f"{sid}: {cid} speaking {sp['start']:g}-{sp['end']:g} is not on a line spoken by "
+                                f"{cid}; mouths move only on the character's own lines ({where}). Keep the "
+                                f"interval inside one of them or remove it.")
+        for p in s["props"]:
+            pid = p["id"]
+            if pid not in ctx["props"]:
+                errs.append(f"{sid}: unknown prop {pid!r}. Use one of: "
+                            f"{_fmt_list(ctx['props']) or '(the library is empty: leave props empty)'}.")
+            if not 0.2 <= p["scale"] <= 3.0:
+                errs.append(f"{sid}: prop {pid} scale={p['scale']} must be between 0.2 and 3.0.")
+            if p.get("held_by"):
+                if p["held_by"] not in in_shot:
+                    errs.append(f"{sid}: prop {pid} is held by {p['held_by']!r}, who is not in the shot "
+                                f"({_fmt_list(in_shot) or 'nobody'}). Hold it with a character in the shot or "
+                                f"set held_by to null.")
+                if p.get("hand") not in HANDS:
+                    errs.append(f"{sid}: prop {pid} is held but has no hand; set hand to 'l' or 'r'.")
+        prev = s
+    if shots:
+        want = [sc["id"] for sc in ctx["scenes"]]
+        missing = [x for x in want if x not in order]
+        if missing:
+            errs.append(f"no shot covers scene(s) {', '.join(missing)}; every scene needs at least one shot.")
+        elif not any("comes back" in e for e in errs) and [x for x in order if x in want] != want:
+            errs.append(f"scenes must appear in script order ({', '.join(want)}); you gave {', '.join(order)}.")
+    return errs
+
+
+def check_series(data: dict, ctx: dict) -> list[dict]:
+    """Snap, repair and validate a script-mode plan; raises ValueError listing every problem. Returns the shots."""
+    shots = prepare_series_shots(data["shots"], ctx)
+    errs: list[str] = []
+    geo = staging_geo(ctx)
+    for g in staging.groups_of(shots):
+        for pr in dict.fromkeys(staging.problems(g, geo)):
+            errs.append(f"{pr}: staging could not fit this; space the characters out or use a wider framing.")
+    try:
+        validate_plan(dict(data, shots=shots), ctx)
+    except ValueError as e:
+        errs.append(str(e))
+    errs += series_errors(shots, ctx)
+    if errs:
+        raise ValueError("\n".join(errs))
+    return shots
+
+
+def _view_head_lines(c: dict) -> str:
+    out = []
+    for v in view_names(c)[1:]:
+        hb, gy = _head_bbox(c, "standing", v), pose_geometry(c, "standing", v)[1][1]
+        out.append(f"{v}: head top y = y·1920 − {gy - hb[1]:.0f}·scale")
+    return "; ".join(out)
+
+
+def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict], ctx: dict) -> dict:
+    chars = []
+    for c in bible["characters"]:
+        e = {"id": c["id"], "name": c.get("name"), "role": c.get("role"), "look": c.get("look"),
+             "acting_notes": c.get("acting_notes"), "scale": c.get("scale"),
+             "poses": ", ".join(pose_names(c)), "views": ", ".join(view_names(c)), "head": _head_line(c)}
+        if view_names(c)[1:]:
+            e["view_heads"] = _view_head_lines(c)
+        chars.append(e)
+    props = []
+    for pid, pr in sorted((bible.get("props") or {}).items()) if isinstance(bible.get("props"), dict) else []:
+        pr = pr or {}
+        props.append({"id": pid, "description": pr.get("description") or pid.replace("_", " "),
+                      "holdable": bool(pr.get("grip")), "emits_beam": bool(pr.get("beam_origin"))})
+    sets, ys = [], []
+    for st in bible["settings"]:
+        angs = st.get("angles") or {}
+        listed = []
+        for name, a in angs.items():
+            g = angle_ground(a)
+            if g is not None:
+                ys.append(g)
+            listed.append({"angle": name, "shows": a.get("description") or "", "ground_line_y": g})
+        sets.append({"id": st["id"], "name": st.get("name"), "description": st.get("description"),
+                     "time_of_day": st.get("time_of_day"), "lighting": st.get("lighting"),
+                     "angles": listed or _angles(st)})
+    ys.sort()
+    ground = ys[len(ys) // 2] if ys else 0.70
+    by_scene = {}
+    for ln in lines:
+        by_scene.setdefault(ln["scene"], []).append(ln)
+    script_lines = {sc["id"]: sc["lines"] for sc in part["scenes"]}
+    blocks = []
+    for sc in ctx["scenes"]:
+        head = (f"### Scene {sc['id']} — place: {sc['place']}\n"
+                f"characters: {', '.join(sc['characters']) or '-'}; script transition_in: {sc['transition_in']}")
+        rows = []
+        for ln in sc["lines"]:
+            pic = ""
+            try:
+                pic = script_lines[sc["id"]][int(ln["i"])]["picture"]
+            except (KeyError, IndexError, ValueError, TypeError):
+                pass
+            rows.append(f"[{_fmt(ln['start'])}–{_fmt(ln['end'])}] ({ln['speaker']}, {ln.get('delivery', '')}) "
+                        f"{ln['hinglish']} — picture: {pic}")
+        blocks.append(head + "\n" + "\n".join(rows))
+    sl = part.get("series_title") or select.get("title", "")
+    story = (f"{sl}. {part.get('title', '')}\nHook: {part.get('hook', '')}\n"
+             f"Cliffhanger: {part.get('cliffhanger', '')}")
+    return {
+        "part": str(part.get("part", "")), "story": story, "style": bible.get("style", {}),
+        "characters": chars, "props": props or "(none in the library: leave props empty)", "sets": sets,
+        "scenes": "\n\n".join(blocks),
+        "actions": "\n".join(f"{k}: {v}" for k, v in {**ACTION_HELP, **SERIES_ACTION_HELP}.items()),
+        "ground_hint": f"{ground:.2f}",
+        "caption_groups": "\n".join(f"{g['id']} [{_fmt(g['start'])}–{_fmt(g['end'])}] {g['text']}"
+                                    for g in caption_groups(ctx["words"])),
+        "setting_ids": ", ".join(st["id"] for st in bible["settings"]),
+        "scene_ids": ", ".join(sc["id"] for sc in ctx["scenes"]),
+    }
+
+
+def plan_cards(part: dict, lines: list[dict], duration: float) -> list[dict]:
+    """On-screen Reels cards from the script's punch-up (reelgen hooks): the hook card over the opening (until the
+    first line ends, 2-3.5 s) and the CTA card from the last line (the CTA) to the end."""
+    cards = []
+    ordered = sorted(lines, key=lambda ln: ln["start"])
+    if part.get("hook_text") and ordered:
+        end = min(3.5, max(2.0, float(ordered[0]["end"]) + 0.3))
+        cards.append({"kind": "hook", "text": part["hook_text"], "start": 0.0, "end": round(min(end, duration), 3)})
+    if part.get("cta_text") and ordered:
+        cards.append({"kind": "cta", "text": part["cta_text"], "start": round(float(ordered[-1]["start"]), 3),
+                      "end": round(duration, 3)})
+    return cards
+
+
+def run_series(job: Job, cfg: dict) -> None:
+    say = Console().print
+    select = job.read_json("select.json")
+    part = job.read_json("part.json")
+    lines = series_lines(job)
+    wdata = job.read_json("words.json")
+    envelope = job.read_json("envelope.json")
+    bible = job.read_json("bible.json")
+    duration = envelope["duration"]
+    words = wdata["words"]
+    groups = caption_groups(words)
+    try:
+        ctx = series_ctx(job, cfg, bible, wdata, envelope, part, lines)
+    except ValueError as e:
+        raise StageError(str(e)) from e
+
+    t0 = time.time()
+    llm = LLM(cfg, job.llm_dir)
+    data = llm.ask("s5_plan_script", series_prompt_vars(select, bible, part, lines, ctx), schema=PLAN_SCHEMA_V2,
+                   model=cfg.get("model_plan", cfg["model_default"]), effort=cfg.get("plan_effort", "medium"),
+                   max_tokens=64000, validate=lambda d: check_series(d, ctx), retries=2)
+    shots = check_series(data, ctx)
+    emph = {e["id"]: e["word"] for e in data["emphasis"] if e["word"].strip()}
+    captions = [{"id": g["id"], "text": g["text"], "start": g["start"], "end": g["end"],
+                 "words": [w["w"] for w in g["words"]], "emphasis": emph.get(g["id"])} for g in groups]
+    plan = {"mode": "series", "story": job.extra.get("story"), "part": job.extra.get("part"),
+            "scenes": [sc["id"] for sc in ctx["scenes"]],
+            "fps": cfg.get("fps", 30), "duration": duration, "part_label": select.get("part_label", "PART 1"),
+            "title": select.get("title") or bible["story"]["title"], "shots": shots, "captions": captions,
+            "cards": plan_cards(part, lines, duration)}
+    job.write_json("plan.json", plan)
+
+    table = Table(title=f"plan v2 ({time.time() - t0:.0f}s)")
+    for col in ("shot", "time", "scene", "in", "angle", "framing", "camera", "characters"):
+        table.add_column(col)
+    for s in shots:
+        cam = s["camera"]
+        table.add_row(s["id"], f"{s['start']:.1f}–{s['end']:.1f}", s["scene"], s["transition_in"], s["angle"],
+                      s["framing"], f"{cam['type']} {cam['from']}→{cam['to']}",
+                      ", ".join(c["id"] for c in s["characters"]) or "-")
+    say(table)
+
+
 def run(job: Job, cfg: dict) -> None:
+    if job.extra.get("story"):
+        return run_series(job, cfg)
     say = Console().print
     select = job.read_json("select.json")
     wdata = job.read_json("words.json")
@@ -362,17 +1352,19 @@ def run(job: Job, cfg: dict) -> None:
     words = wdata["words"]
     groups = caption_groups(words)
     ctx = build_ctx(job, cfg, bible, words, envelope)
+    if duration > cfg.get("plan_act_max", 40):
+        return run_long(job, cfg, select, wdata, bible, duration, ctx)
 
     def check(data: dict) -> None:
-        data = dict(data, shots=repair_shots(snap_shots(data["shots"], words, duration)))
+        data = dict(data, shots=fit_heads(repair_shots(snap_shots(data["shots"], words, duration)), ctx))
         validate_plan(data, ctx)
 
     t0 = time.time()
     llm = LLM(cfg, job.llm_dir)
-    data = llm.ask("s5_plan", _prompt_vars(select, wdata, bible, duration, groups), schema=PLAN_SCHEMA,
-                   model=cfg.get("model_plan", cfg["model_default"]), effort="high", max_tokens=32000,
+    data = llm.ask("s5_plan", _prompt_vars(select, wdata, bible, duration, groups, cfg), schema=PLAN_SCHEMA,
+                   model=cfg.get("model_plan", cfg["model_default"]), effort=cfg.get("plan_effort", "medium"), max_tokens=64000,
                    validate=check, retries=2)
-    shots = repair_shots(snap_shots(data["shots"], words, duration))
+    shots = fit_heads(repair_shots(snap_shots(data["shots"], words, duration)), ctx)
     emph = {e["id"]: e["word"] for e in data["emphasis"] if e["word"].strip()}
     captions = [{"id": g["id"], "text": g["text"], "start": g["start"], "end": g["end"],
                  "words": [w["w"] for w in g["words"]], "emphasis": emph.get(g["id"])} for g in groups]

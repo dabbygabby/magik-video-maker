@@ -19,7 +19,8 @@ def run(job: Job, cfg: dict) -> None:
     console = Console()
     envelope = job.read_json("envelope.json")
     out = OUT / f"{job.id}.mp4"
-    res = render.render(cfg, job.path("composition"), out)
+    res = render.render(cfg, job.path("composition"), out,
+                        timeout=render.scaled_timeout(900, envelope["duration"], 10))
     verify = render.verify_output(res["path"], envelope["duration"], cfg)
     job.write_json("render.json", {"output": rel(res["path"]), "seconds": round(res["seconds"], 1),
                                    "verify": verify})
@@ -33,7 +34,10 @@ def run(job: Job, cfg: dict) -> None:
     if job.path("plan.json").exists():
         shots = len(job.read_json("plan.json").get("shots", []))
     console.print(f"job [bold]{job.id}[/bold]")
-    console.print(f"segment: {_mmss(sel['start'])}–{_mmss(sel['end'])}")
+    if sel.get("mode") == "series":    # no source segment: the clip is the script part, as long as the audio
+        console.print(f"segment: {sel.get('title', '')} {sel.get('part_label', '')} ({envelope['duration']:.1f}s)")
+    else:
+        console.print(f"segment: {_mmss(sel['start'])}–{_mmss(sel['end'])}")
     console.print(f"characters: {', '.join(names) or '-'}", highlight=False)
     console.print(f"shots: {shots}")
     console.print(f"render time: {res['seconds']:.0f}s")

@@ -9,6 +9,7 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from typing import Callable
 
 from rich.console import Console
@@ -294,6 +295,79 @@ def _whisper(job: Job, cfg: dict, audio, reference: str, console: Console) -> di
     return doc
 
 
+def split_batches(words: list[dict], max_words: int) -> list[list[int]]:
+    """Consecutive index batches of <= max_words, ending after a sentence-ending word when one
+    occurs in the second half of the batch (else a hard split at max_words)."""
+    out: list[list[int]] = []
+    i, n = 0, len(words)
+    while i < n:
+        j = min(i + max_words, n)
+        if j < n:
+            for k in range(j, i + max_words // 2, -1):
+                if words[k - 1]["w"].endswith(SENT_END):
+                    j = k
+                    break
+        out.append(list(range(i, j)))
+        i = j
+    return out
+
+
+def batch_reference(segments: list[dict], base: float, words: list[dict], idx: list[int],
+                    pad: float = 2.0) -> str:
+    lo = base + words[idx[0]]["start"] - pad
+    hi = base + words[idx[-1]]["end"] + pad
+    return reference_for_window(segments, lo, hi)
+
+
+def _respell(job, cfg, words, segments, base, reference, script, roman, needs, console) -> bool:
+    """Respell `words` in place. Returns True if any batch was respelled by Claude."""
+    limit = int(cfg.get("translit_batch_words", 120))
+    llm = LLM(cfg, job.llm_dir)
+    target = "Roman (Hinglish, ASCII letters only)" if roman else "Devanagari"
+
+    def ask(chunk: list[dict], ref: str):
+        n = len(chunk)
+        return llm.ask(
+            "s3_transliterate",
+            {"script": target, "reference_text": ref or "(none)",
+             "words": [{"i": i, "w": w["w"]} for i, w in enumerate(chunk)], "count": n},
+            schema=TRANSLIT_SCHEMA, effort="low",
+            validate=make_validator(n, script), retries=1)
+
+    if len(words) <= limit:
+        res = ask(words, reference)
+        for x in res["words"]:
+            words[x["i"]]["w"] = x["w"].strip()
+        return True
+
+    batches = split_batches(words, limit)
+    console.print(f"spelling pass in {len(batches)} batches of ≤{limit} words")
+
+    def work(idx: list[int]):
+        return ask([words[i] for i in idx], batch_reference(segments, base, words, idx))
+
+    ran = False
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        futs = [ex.submit(work, idx) for idx in batches]
+        results = []
+        for f in futs:
+            try:
+                results.append((f.result(), None))
+            except LLMError as e:
+                results.append((None, e))
+    for b, (idx, (res, err)) in enumerate(zip(batches, results), 1):
+        if err is not None:
+            if needs:
+                raise StageError(f"spelling pass failed for batch {b}/{len(batches)} "
+                                 f"(words {idx[0]}–{idx[-1]}): {err}") from err
+            console.print(f"[yellow]spelling pass skipped for batch {b}/{len(batches)}: {err}[/yellow]")
+            continue
+        for x in res["words"]:
+            words[idx[x["i"]]]["w"] = x["w"].strip()
+        ran = True
+    return ran
+
+
 def run(job: Job, cfg: dict) -> None:
     console = Console()
     select = job.read_json("select.json")
@@ -334,19 +408,9 @@ def run(job: Job, cfg: dict) -> None:
                          "add ANTHROPIC_API_KEY to .env so S3 can transliterate")
     llm_ran = False
     if do_llm:
-        n = len(words)
         try:
-            res = LLM(cfg, job.llm_dir).ask(
-                "s3_transliterate",
-                {"script": "Roman (Hinglish, ASCII letters only)" if roman else "Devanagari",
-                 "reference_text": reference or "(none)",
-                 "words": [{"i": i, "w": w["w"]} for i, w in enumerate(words)],
-                 "count": n},
-                schema=TRANSLIT_SCHEMA, effort="low",
-                validate=make_validator(n, script), retries=1)
-            for x in res["words"]:
-                words[x["i"]]["w"] = x["w"].strip()
-            llm_ran = True
+            llm_ran = _respell(job, cfg, words, transcript["segments"], select["start"],
+                               reference, script, roman, needs, console)
         except LLMError as e:
             if needs:
                 raise

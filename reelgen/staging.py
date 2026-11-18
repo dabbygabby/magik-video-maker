@@ -1,0 +1,707 @@
+"""Series-mode staging: simulate where every actor really is over each DOM group (a host shot plus the `continuous`
+shots merged into it, as composer.shot_groups merges them) and fix the plan deterministically.
+
+Why: the renderer places an actor once per group (from its first entry) and then only plays walks, turns and pose
+changes, so a continuous shot's own x/y are ignored; the old per-shot head fit checked those ignored positions and
+never where a walk ends. On the lucknow slice that left a kneeling Mohit at Kavita's feet under the captions, a body
+cut by the frame edge, and a "close-up" at 1.1x of two small far-apart figures.
+
+What it does, per group:
+1. a character who kneels while another lies in the same shot kneels at her head, facing her (its walk ends there,
+   or it starts there);
+2. every head stays inside the head band and inside the frame, and at least BODY_VISIBLE of every body stays in the
+   frame, at every key moment (each shot start, after each walk, turn and pose change) under the shot's real camera
+   states (mirrors kit.js camState), by moving the group up/down, sliding one character or one walk end sideways,
+   or shrinking;
+3. close-ups and mediums aim the camera at the shot's characters and zoom as far as the band and frame allow
+   (close-ups up to 1.8x, mediums no further than planned);
+4. continuous shots' entries are rewritten to the simulated positions, so the validators check what will be on screen.
+
+Geometry comes from a callback geo(cid, pose, view) -> {"ground": (gx, gy), "head": [x, y, w, h], "body": [x, y, w, h]}
+in the drawing's viewBox units (scale 1 = 1 unit per frame px).
+"""
+from __future__ import annotations
+
+import copy
+from typing import Callable
+
+W, H = 1080.0, 1920.0
+HEAD_TOP, HEAD_BOT = 260.0, 990.0
+SIDE_MARGIN = 16.0
+BODY_VISIBLE = 0.85
+ZOOM_LIMIT = {"close_up": 1.8, "medium": 1.35}
+PUSH = 0.15                      # a framed push-in starts this much wider than it ends
+EPS = 1e-3
+IDENTITY = (1.0, W / 2, H / 2, 0.0, 0.0)
+
+Geo = Callable[[str, str, str], dict]
+
+
+# ---------------------------------------------------------------- camera (mirror of kit.js camState)
+def cam_states(cam: dict | None) -> list[tuple[float, float, float, float, float]]:
+    """[(scale, origin_x, origin_y, tx, ty)] for the a and b ends of a shot's camera move, in frame px.
+    screen = origin + (p - origin) * scale + (tx, ty)."""
+    c = cam or {}
+    typ = c.get("type") or "static"
+    fr = float(c.get("from", 1.0))
+    to = float(c.get("to", fr))
+    fx, fy = float(c.get("focus_x", 0.5)) * W, float(c.get("focus_y", 0.5)) * H
+    lo, hi = min(fr, to), max(fr, to)
+    if typ == "push_in":
+        hi = lo + 0.08 if hi - lo < 0.01 else hi
+        return [(lo, fx, fy, 0, 0), (hi, fx, fy, 0, 0)]
+    if typ == "pull_out":
+        hi = lo + 0.08 if hi - lo < 0.01 else hi
+        return [(hi, fx, fy, 0, 0), (lo, fx, fy, 0, 0)]
+    if typ in ("pan_left", "pan_right"):
+        s = max(hi, 1.1)
+        amt = (s - 1) * W / 2 * 0.8
+        a = -amt if typ == "pan_left" else amt
+        return [(s, W / 2, H / 2, a, 0), (s, W / 2, H / 2, -a, 0)]
+    if typ in ("tilt_up", "tilt_down"):
+        s = max(hi, 1.1)
+        amt = (s - 1) * H / 2 * 0.8
+        a = -amt if typ == "tilt_up" else amt
+        return [(s, W / 2, H / 2, 0, a), (s, W / 2, H / 2, 0, -a)]
+    if typ == "drift":
+        if hi - lo < 0.01:
+            lo, hi = 1.04, 1.06
+        return [(lo, fx, fy, -14, 6), (hi, fx, fy, 14, -6)]
+    return [(fr, fx, fy, -4, 0), (fr * 1.01, fx, fy, 4, 0)]          # static: 1% drift
+
+
+def cam_at(shot: dict, t: float) -> tuple:
+    """The camera state at time t in a shot: a -> b eased power2.inOut over the shot, as the kit tweens it."""
+    a, b = cam_states(shot.get("camera"))
+    dur = max(EPS, shot["end"] - shot["start"])
+    p = min(1.0, max(0.0, (t - shot["start"]) / dur))
+    e = 2 * p * p if p < 0.5 else 1 - (-2 * p + 2) ** 2 / 2
+    return tuple(x + (y - x) * e for x, y in zip(a, b))
+
+
+def on_screen(box: list[float], cs: tuple) -> list[float]:
+    s, ox, oy, tx, ty = cs
+    return [ox + (box[0] - ox) * s + tx, oy + (box[1] - oy) * s + ty,
+            ox + (box[2] - ox) * s + tx, oy + (box[3] - oy) * s + ty]
+
+
+# ---------------------------------------------------------------- boxes
+def frame_box(part: list[float], ground: tuple, st: dict) -> list[float]:
+    """[left, top, right, bottom] in frame px (before the camera) of a viewBox box [x, y, w, h] for an actor whose
+    ground point sits at (x*W, y*H); facing left mirrors the drawing about its ground point (composer .flip)."""
+    gx, gy = float(ground[0]), float(ground[1])
+    X, Y, sc = st["x"] * W, st["y"] * H, st["scale"]
+    if st.get("facing") == "left":
+        left = X - (part[0] + part[2] - gx) * sc
+    else:
+        left = X - (gx - part[0]) * sc
+    top = Y - (gy - part[1]) * sc
+    return [left, top, left + part[2] * sc, top + part[3] * sc]
+
+
+# ---------------------------------------------------------------- groups and simulation
+def groups_of(shots: list[dict]) -> list[list[dict]]:
+    """Same grouping as composer.shot_groups: a continuous shot with the previous shot's setting and angle joins it."""
+    out: list[list[dict]] = []
+    for s in shots:
+        prev = out[-1][-1] if out else None
+        if (s.get("transition_in") == "continuous" and prev is not None and prev.get("setting") == s.get("setting")
+                and prev.get("angle") == s.get("angle")):
+            out[-1].append(s)
+        else:
+            out.append([s])
+    return out
+
+
+def _kind(a: dict) -> str | None:
+    return a.get("kind") or a.get("do")
+
+
+def _norm(entry: dict) -> tuple[str, str, str]:
+    return (entry.get("view") or "front", entry.get("pose") or "standing",
+            "left" if entry.get("facing") == "left" else "right")
+
+
+def simulate(group: list[dict], cid: str) -> list[dict]:
+    """Key states of one actor over a group: [{"t", "shot" (index in group), "x", "y", "scale", "view", "pose",
+    "facing", "src": ("start", None) | ("walk", action dict)}] at each shot start and after each action."""
+    states: list[dict] = []
+    cur = None
+    for si, s in enumerate(group):
+        entry = next((c for c in s.get("characters", []) if c.get("id") == cid), None)
+        if entry is None:
+            continue
+        view, pose, facing = _norm(entry)
+        if cur is None:
+            cur = {"x": float(entry["x"]), "y": float(entry["y"]), "scale": float(entry["scale"]), "view": view,
+                   "pose": pose, "facing": facing, "src": ("start", entry)}
+        else:
+            cur = dict(cur, view=view, pose=pose, facing=facing)      # an entry that differs is an implicit change
+        mine = [dict(cur, t=s["start"], shot=si)]
+        # by the time the state is reached (a walk: when it arrives); a walk first when things coincide, so a
+        # turn or kneel at the arrival time happens where he arrived (15.661 vs 15.661000000000001 once didn't)
+        acts = sorted((a for a in entry.get("actions") or [] if isinstance(a.get("t"), (int, float))),
+                      key=lambda a: (round(a["t"] + (a.get("dur") or 0) if _kind(a) == "walk_to" else a["t"], 3),
+                                     0 if _kind(a) == "walk_to" else 1))
+        begins = []
+        for a in acts:
+            k = _kind(a)
+            if k == "walk_to" and a.get("x") is not None and a.get("y") is not None:
+                cur = dict(cur, x=float(a["x"]), y=float(a["y"]), src=("walk", a))
+                t = round(a["t"] + float(a.get("dur") or 0), 3)
+            elif k == "turn":
+                cur = dict(cur, view=a.get("view") or cur["view"],
+                           facing=a.get("facing") if a.get("facing") in ("left", "right") else cur["facing"])
+                t = a["t"]
+            elif k == "pose_to" and a.get("pose"):
+                cur = dict(cur, pose=a["pose"])
+                t = a["t"]
+            else:
+                continue
+            begins.append(a["t"])
+            mine.append(dict(cur, t=t, shot=si))
+        # each state lasts until the next change starts (a walk starts moving at its t, not at its end)
+        for i, stt in enumerate(mine):
+            nxt = begins[i] if i < len(begins) else s["end"]
+            stt["until"] = max(stt["t"], min(nxt, s["end"]))
+        states += mine
+    return states
+
+
+def _cast(group: list[dict]) -> list[str]:
+    seen: list[str] = []
+    for s in group:
+        for c in s.get("characters", []):
+            if c.get("id") not in seen:
+                seen.append(c["id"])
+    return seen
+
+
+def _sources(group: list[dict], cid: str) -> list[dict]:
+    """Every dict that holds a position of this actor: its first entry and its walk_to actions."""
+    out = []
+    first = True
+    for s in group:
+        for c in s.get("characters", []):
+            if c.get("id") != cid:
+                continue
+            if first:
+                out.append(c)
+                first = False
+            out += [a for a in c.get("actions") or [] if _kind(a) == "walk_to" and a.get("x") is not None]
+    return out
+
+
+# ---------------------------------------------------------------- 0. walk upright
+def _walk_upright(group: list[dict]) -> None:
+    """A walk while kneeling or sitting slides the drawing along the ground. Stand up for it and take the pose
+    when the walk ends (the plan often writes the end pose in the entry and a walk in the same shot)."""
+    prev_pose: dict[str, str] = {}
+    for s in group:
+        for e in s.get("characters", []):
+            cid = e["id"]
+            acts = e.setdefault("actions", [])
+            walks = sorted((a for a in acts if _kind(a) == "walk_to" and a.get("x") is not None), key=lambda a: a["t"])
+            pose = e.get("pose") or "standing"
+            if walks and pose in ("kneeling", "sitting") and prev_pose.get(cid, "standing") == "standing":
+                last = walks[-1]
+                arrive = round(min(s["end"] - 0.05, last["t"] + float(last.get("dur") or 0)), 3)
+                e["pose"] = "standing"
+                if not any(_kind(a) == "pose_to" and a.get("pose") == pose and a["t"] >= last["t"] for a in acts):
+                    acts.append({"kind": "pose_to", "t": arrive, "dur": None, "x": None, "y": None, "view": None,
+                                 "facing": None, "pose": pose})
+            for a in acts:                    # a pose change that lands mid-walk waits for the walk to end
+                if _kind(a) == "pose_to" and a.get("pose") in ("kneeling", "sitting"):
+                    for w in walks:
+                        end = w["t"] + float(w.get("dur") or 0)
+                        if w["t"] - EPS <= a["t"] < end - EPS:
+                            a["t"] = round(min(s["end"] - 0.05, end), 3)
+            poses = [a["pose"] for a in sorted(acts, key=lambda a: a["t"]) if _kind(a) == "pose_to" and a.get("pose")]
+            prev_pose[cid] = poses[-1] if poses else (e.get("pose") or "standing")
+
+
+# ---------------------------------------------------------------- 1. kneel at the head of someone lying
+def _place_kneelers(group: list[dict], geo: Geo) -> None:
+    for s in group:
+        ids = [c["id"] for c in s.get("characters", [])]
+        if len(ids) < 2:
+            continue
+        sims = {cid: [st for st in simulate(group, cid) if group[st["shot"]] is s] for cid in ids}
+        for a_id in ids:
+            kneel = next((st for st in sims[a_id] if st["pose"] == "kneeling"), None)
+            if kneel is None:
+                continue
+            kneel = [st for st in sims[a_id] if abs(st["t"] - kneel["t"]) < EPS][-1]
+            b_id = next((b for b in ids if b != a_id and any(st["pose"] == "lying" for st in sims[b])), None)
+            if b_id is None:
+                continue
+            b = next(st for st in sims[b_id] if st["pose"] == "lying")
+            gb = geo(b_id, "lying", b["view"])
+            hb = frame_box(gb["head"], gb["ground"], b)
+            hx = (hb[0] + hb[2]) / 2
+            side = 1.0 if hx >= b["x"] * W else -1.0               # which end of her body the head is at
+            ga = geo(a_id, "kneeling", kneel["view"])
+            body_w = ga["body"][2] * kneel["scale"]
+            # kneel at her shoulder (just on the body side of the head), facing her head, his reaching arm over
+            # her face; a spot past the head put a wide kneeling drawing off-frame and fought the frame fit
+            facing = "right" if side > 0 else "left"
+            ty = round(b["y"] - 0.004, 4)                       # just behind her, on her ground line
+            tx_px = hx - side * 0.12 * body_w
+            box = frame_box(ga["body"], ga["ground"], {"x": tx_px / W, "y": ty, "scale": kneel["scale"],
+                                                      "facing": facing})
+            if box[0] < 0:
+                tx_px -= box[0]
+            elif box[2] > W:
+                tx_px -= box[2] - W
+            tx = min(0.98, max(0.02, tx_px / W))
+            if abs(tx - kneel["x"]) < 0.02 and abs(ty - kneel["y"]) < 0.01 and kneel["facing"] == facing:
+                continue
+            _move_kneel(group, s, a_id, kneel, round(tx, 4), ty, facing)
+
+
+def _move_kneel(group, s, a_id, kneel, tx, ty, facing):
+    entry = next(c for c in s["characters"] if c["id"] == a_id)
+    acts = entry.setdefault("actions", [])
+    pose_act = next((a for a in acts if _kind(a) == "pose_to" and a.get("pose") == "kneeling"), None)
+    tk = pose_act["t"] if pose_act else s["start"]
+    walk = None
+    for a in acts:
+        if _kind(a) == "walk_to" and a.get("x") is not None and a["t"] <= tk + EPS:
+            walk = a
+    src = kneel["src"]
+    if walk is not None:
+        walk["x"], walk["y"] = tx, ty
+        arrive = round(walk["t"] + float(walk.get("dur") or 0), 3)
+        if pose_act is not None and pose_act["t"] < arrive:
+            tk = pose_act["t"] = min(arrive, round(s["end"] - 0.05, 3))   # kneel once he gets there
+    elif pose_act is None and src[0] == "start" and src[1] is entry:
+        entry["x"], entry["y"] = tx, ty                       # kneeling from the start: start there
+    elif pose_act is None and src[0] == "walk":
+        src[1]["x"], src[1]["y"] = tx, ty
+    else:
+        # walk there first (about 450 px/s), then kneel; _walk_upright stands him up for the walk
+        dist = abs(tx - kneel["x"]) * W
+        dur = min(max(0.6, dist / 450.0), max(0.3, s["end"] - s["start"] - 0.4))
+        t0 = max(s["start"], tk - dur)
+        tk = min(s["end"] - 0.05, t0 + dur)
+        if pose_act is not None:
+            pose_act["t"] = round(tk, 3)
+        acts.append({"kind": "walk_to", "t": round(t0, 3), "dur": round(tk - t0, 3), "x": tx, "y": ty,
+                     "view": None, "facing": None, "pose": None})
+    for a in acts:                       # a turn placed at the old kneel time moves with it
+        if _kind(a) == "turn" and a.get("facing") == facing and walk is not None and a["t"] < tk - EPS \
+                and a["t"] >= walk["t"]:
+            a["t"] = tk
+    if kneel["facing"] != facing:
+        if pose_act is None and src[1] is entry:
+            entry["facing"] = facing
+        elif not any(_kind(a) == "turn" and a.get("facing") == facing and abs(a["t"] - tk) < EPS for a in acts):
+            acts.append({"kind": "turn", "t": round(tk, 3), "dur": None, "x": None, "y": None, "view": None,
+                         "facing": facing, "pose": None})
+
+
+def _same_depth(group: list[dict], geo: Geo, tol: float = 0.04, margin: float = 8.0,
+                min_shrink: float = 0.6) -> None:
+    """In a shot with someone lying down, the upright people in it stand at her depth, just behind her. If a head
+    wouldn't clear the top of the frame there (under that shot's camera), the whole cast of the group shrinks
+    together (they are further back, so smaller), down to `min_shrink`; past that he stands as close to her depth
+    as his head allows. One standing on the front ground line while the head fit had lifted her far back read as
+    her floating at his chest (lucknow Part 1, the reveal)."""
+    for si, s in enumerate(group):
+        ids = [c["id"] for c in s.get("characters", [])]
+        sims = {cid: [x for x in simulate(group, cid) if x["shot"] == si] for cid in ids}
+        lying = [x for cid in ids for x in sims[cid] if x["pose"] == "lying"]
+        if not lying:
+            continue
+        ly = lying[0]["y"]
+        target = round(ly - 0.01, 4)
+        for cid in ids:
+            for x in sims[cid]:
+                if x["pose"] == "lying" or abs(x["y"] - target) <= tol:
+                    continue
+                g = geo(cid, x["pose"], x["view"])
+                up = g["ground"][1] - g["head"][1]            # ground to head top, viewBox units
+                cams = {cam_at(s, x["t"]), cam_at(s, x["until"]), IDENTITY}
+                Y = target * H
+                # largest scale whose head top stays >= HEAD_TOP + margin under every camera of the shot
+                s_max = min((Y - oy - (HEAD_TOP + margin - oy - ty) / z) / up for z, _, oy, _, ty in cams)
+                if x["scale"] <= s_max:
+                    x["src"][1]["y"] = target
+                    continue
+                f = s_max / x["scale"]
+                if f >= min_shrink:
+                    for c in _cast(group):
+                        first = _sources(group, c)[0]
+                        first["scale"] = round(first["scale"] * f, 3)
+                    x["src"][1]["y"] = target
+                    return _same_depth(group, geo, tol, margin, min_shrink)   # everyone is smaller now
+                y_min = max(oy + (HEAD_TOP + margin - oy - ty) / z for z, _, oy, _, ty in cams) + up * x["scale"]
+                x["src"][1]["y"] = round(max(target, y_min / H), 4)
+
+
+def _clear_lying(group: list[dict], geo: Geo, gap: float = 12.0) -> None:
+    """Someone upright standing at or in front of a person lying down must not cover her head: slide them
+    sideways, away from her head; if the frame edge stops that, step them just behind her."""
+    for _ in range(8):
+        hit = None
+        for si, s in enumerate(group):
+            ids = [c["id"] for c in s.get("characters", [])]
+            sims = {cid: [x for x in simulate(group, cid) if x["shot"] == si] for cid in ids}
+            for lid in ids:
+                for ls in (x for x in sims[lid] if x["pose"] == "lying"):
+                    gl = geo(lid, "lying", ls["view"])
+                    hb = frame_box(gl["head"], gl["ground"], ls)
+                    for uid in ids:
+                        for us in sims[uid]:
+                            if uid == lid or us["pose"] == "lying" or us["y"] < ls["y"] - 0.002:
+                                continue
+                            gu = geo(uid, us["pose"], us["view"])
+                            ub = frame_box(gu["body"], gu["ground"], us)
+                            over = min(ub[2], hb[2]) - max(ub[0], hb[0])
+                            if over > 0.2 * (hb[2] - hb[0]):
+                                hit = (us, ub, hb, ls)
+                                break
+                        if hit:
+                            break
+                    if hit:
+                        break
+                if hit:
+                    break
+            if hit:
+                break
+        if hit is None:
+            return
+        us, ub, hb, ls = hit
+        src = us["src"][1]
+        hc = (hb[0] + hb[2]) / 2
+        if (ub[0] + ub[2]) / 2 >= hc:
+            dx = hb[2] + gap - ub[0]
+        else:
+            dx = -(ub[2] - (hb[0] - gap))
+        if 0 <= ub[0] + dx and ub[2] + dx <= W:
+            src["x"] = round(min(1.0, max(0.0, src["x"] + dx / W)), 4)
+        else:
+            src["y"] = round(ls["y"] - 0.012, 4)
+
+
+def _separate(group: list[dict], geo: Geo, keep: float = 0.05) -> None:
+    """Two upright actors (standing, kneeling, sitting) whose bodies overlap by more than `keep` of the narrower
+    one at the same moment: slide one of them clear, to the side that has room. Someone kneeling (placed at a head)
+    never moves; someone arriving from a walk moves their walk's end, so a later walk can't bring the overlap back;
+    when the two can't stand side by side in the frame, the wider one shrinks."""
+    kneelers = {cid for cid in _cast(group) if any(x["pose"] == "kneeling" for x in simulate(group, cid))}
+    for _ in range(24):
+        clash = None
+        for si, s in enumerate(group):
+            ids = [c["id"] for c in s.get("characters", [])]
+            sims = {cid: [x for x in simulate(group, cid) if x["shot"] == si] for cid in ids}
+            for i, a in enumerate(ids):
+                for b in ids[i + 1:]:
+                    for sa in sims[a]:
+                        sb = next((x for x in reversed(sims[b]) if x["t"] <= sa["t"] + EPS), sims[b][0] if sims[b] else None)
+                        if sb is None or "lying" in (sa["pose"], sb["pose"]):
+                            continue
+                        ga, gb = geo(a, sa["pose"], sa["view"]), geo(b, sb["pose"], sb["view"])
+                        ba, bb = frame_box(ga["body"], ga["ground"], sa), frame_box(gb["body"], gb["ground"], sb)
+                        over = min(ba[2], bb[2]) - max(ba[0], bb[0])
+                        narrow = min(ba[2] - ba[0], bb[2] - bb[0])
+                        if narrow > 0 and over > keep * narrow:
+                            clash = ((a, sa, ba), (b, sb, bb), si)
+                            break
+                    if clash:
+                        break
+                if clash:
+                    break
+            if clash:
+                break
+        if clash is None:
+            return
+        (a, sa, ba), (b, sb, bb), si = clash
+        # everyone's body in this shot at the clash moment: a move must not land on a third actor either
+        t_c = max(sa["t"], sb["t"])
+        boxes = {}
+        for cid in [c["id"] for c in group[si].get("characters", [])]:
+            sts = [x for x in simulate(group, cid) if x["shot"] == si]
+            x = next((y for y in reversed(sts) if y["t"] <= t_c + EPS), sts[0] if sts else None)
+            if x is not None and x["pose"] != "lying":
+                g = geo(cid, x["pose"], x["view"])
+                boxes[cid] = frame_box(g["body"], g["ground"], x)
+        # who moves: never a kneeler; a walker before someone standing where they started; else the first one. If
+        # that one has no room on either side, the other one tries.
+        order = sorted([(a, sa, ba, bb), (b, sb, bb, ba)],
+                       key=lambda m: (m[0] in kneelers, m[1]["src"][0] != "walk"))
+        shot = group[si]
+        cams = [IDENTITY] if _reaimed(shot) else [IDENTITY, cam_at(shot, t_c), cam_at(shot, shot["end"])]
+
+        def room(mover, mb, other):
+            w = mb[2] - mb[0]
+            slack = (1 - BODY_VISIBLE) * w * 0.9         # a body may hang off the frame edge by this much
+            margin = 0.5 * keep * min(w, other[2] - other[0])
+            left = mb[2] - other[0] + margin             # move left until its right edge clears the other's left
+            right = other[2] - mb[0] + margin
+
+            def clear(d, n):
+                x0, x1 = mb[0] + d * n, mb[2] + d * n
+                for cs in cams:                          # inside the frame as the camera shows it
+                    sb = on_screen([x0, mb[1], x1, mb[3]], cs)
+                    if sb[0] < -slack * cs[0] or sb[2] > W + slack * cs[0]:
+                        return False
+                return all(min(x1, o[2]) - max(x0, o[0]) <= keep * min(w, o[2] - o[0])
+                           for cid, o in boxes.items() if cid != mover)
+            return [(d, n) for d, n in ((-1.0, left), (1.0, right)) if clear(d, n)]
+
+        pick = None
+        for mover, stm, mb, other in order:
+            if mover in kneelers:
+                continue
+            fits = room(mover, mb, other)
+            if fits:
+                pick = (stm, fits)
+                break
+        if pick is None:
+            if all(m[0] in kneelers for m in order):
+                return
+            # no room beside the others: shrink the widest actor in the shot (all its entries in the group)
+            wide = max(boxes, key=lambda c: boxes[c][2] - boxes[c][0])
+            for s in group:
+                e = next((c for c in s.get("characters", []) if c["id"] == wide), None)
+                if e is not None:
+                    e["scale"] = round(float(e["scale"]) * 0.88, 3)
+            _sync_entries(group)
+            continue
+        stm, fits = pick
+        d, n = min(fits, key=lambda f: f[1])
+        src = stm["src"][1]
+        src["x"] = round(min(1.0, max(0.0, src["x"] + d * n / W)), 4)
+
+
+# ---------------------------------------------------------------- 2. band and frame
+def _checks(group: list[dict], geo: Geo, only: dict | None = None):
+    """Yield (cid, state, camera_state, head_on_screen, body_on_screen) for every key state under both ends of the
+    camera of the shot it is in. `only` = {shot index: set of cids} restricts a shot's checked actors."""
+    for cid in _cast(group):
+        for st in simulate(group, cid):
+            if only is not None and st["shot"] in only and cid not in only[st["shot"]]:
+                continue
+            if st["until"] - st["t"] < EPS and st["until"] < group[st["shot"]]["end"] - EPS:
+                continue                      # an instant (arrives, then kneels at the same moment)
+            g = geo(cid, st["pose"], st["view"])
+            hb, bb = frame_box(g["head"], g["ground"], st), frame_box(g["body"], g["ground"], st)
+            shot = group[st["shot"]]
+            # also with no zoom at all: a planned camera can hide a head in the captions (zooming about a low
+            # point lifts it) and then any re-aimed camera fails. A shot _frame_subjects re-aims is checked with
+            # no zoom only: its final camera keeps the heads in band itself, and a close-up crops bodies on purpose
+            # (checking the stale planned zoom made the fixers undo each other)
+            cams = {IDENTITY} if _reaimed(shot) else {cam_at(shot, st["t"]), cam_at(shot, st["until"]), IDENTITY}
+            for cs in cams:
+                yield cid, st, cs, on_screen(hb, cs), on_screen(bb, cs)
+
+
+def _visible(b: list[float]) -> float:
+    w = b[2] - b[0]
+    return 1.0 if w <= 0 else max(0.0, min(b[2], W) - max(b[0], 0.0)) / w
+
+
+def problems(group: list[dict], geo: Geo) -> list[str]:
+    out = []
+    for cid, st, cs, h, b in _checks(group, geo):
+        sid = group[st["shot"]].get("id")
+        if h[1] < HEAD_TOP - 1 or h[3] > HEAD_BOT + 1:
+            out.append(f"{sid}: {cid} head at y {h[1]:.0f}-{h[3]:.0f} (t={st['t']:g}, zoom {cs[0]:.2f})")
+        if h[0] < SIDE_MARGIN - 1 or h[2] > W - SIDE_MARGIN + 1:
+            out.append(f"{sid}: {cid} head at x {h[0]:.0f}-{h[2]:.0f} (t={st['t']:g}, zoom {cs[0]:.2f})")
+        if _visible(b) < BODY_VISIBLE - 0.01:
+            out.append(f"{sid}: {cid} body {100 * _visible(b):.0f}% in frame (t={st['t']:g})")
+    return out
+
+
+def _fit_band(group: list[dict], geo: Geo, margin: float = 6.0) -> None:
+    """Move the whole group (every start and walk end) up or down so all heads sit in the band; shrink everyone
+    5% at a time if the heads span more than the band."""
+    cast = _cast(group)
+    for _ in range(40):
+        rows = list(_checks(group, geo))
+        if not rows:
+            return
+        top = min(h[1] for *_, h, _ in rows)
+        bot = max(h[3] for *_, h, _ in rows)
+        if top >= HEAD_TOP and bot <= HEAD_BOT:
+            return
+        if bot - top > HEAD_BOT - HEAD_TOP - 2 * margin:
+            # spread too wide for one shift: one position (a start or a walk end) is the outlier; move it alone,
+            # or shrink its actor if its own head is taller than the band
+            def miss(r):
+                h = r[3]
+                return max(HEAD_TOP - h[1], h[3] - HEAD_BOT, 0.0)
+            cid, stt, cs, h, _ = max(rows, key=miss)
+            if h[3] - h[1] > HEAD_BOT - HEAD_TOP - 2 * margin:
+                first = _sources(group, cid)[0]
+                first["scale"] = round(max(0.4, first["scale"] * 0.95), 3)
+                continue
+            dy = (HEAD_TOP + margin - h[1]) if h[1] < HEAD_TOP else -(h[3] - (HEAD_BOT - margin))
+            src = stt["src"][1]
+            src["y"] = round(min(2.2, max(0.3, src["y"] + dy / cs[0] / H)), 4)
+            continue
+        zmin = min(cs[0] for _, _, cs, _, _ in rows)
+        dy = (HEAD_TOP + margin - top) if top < HEAD_TOP else -(bot - (HEAD_BOT - margin))
+        for cid in cast:
+            for src in _sources(group, cid):
+                src["y"] = round(min(2.2, max(0.3, src["y"] + dy / zmin / H)), 4)
+
+
+def _fit_sides(group: list[dict], geo: Geo, margin: float = 6.0) -> None:
+    """Slide the one position (a start or a walk end) behind each sideways problem; shrink that actor if it
+    can't fit at all."""
+    for _ in range(30):
+        worst = None
+        for cid, st, cs, h, b in _checks(group, geo):
+            need = 0.0
+            if h[0] < SIDE_MARGIN:
+                need = SIDE_MARGIN + margin - h[0]
+            elif h[2] > W - SIDE_MARGIN:
+                need = -(h[2] - (W - SIDE_MARGIN - margin))
+            vis = _visible(b)
+            if vis < BODY_VISIBLE:
+                bw = b[2] - b[0]
+                if bw * BODY_VISIBLE > W:
+                    worst = (cid, st, None)
+                    break
+                out_px = bw * (BODY_VISIBLE - vis) + margin
+                need = need or (out_px if b[0] < 0 else -out_px)
+            if need and (worst is None or abs(need) > abs(worst[2] or 0)):
+                worst = (cid, st, need / cs[0])
+        if worst is None:
+            return
+        cid, st, dx = worst
+        src = st["src"][1]
+        if dx is None:
+            first = _sources(group, cid)[0]
+            first["scale"] = round(max(0.4, first["scale"] * 0.95), 3)
+            continue
+        src["x"] = round(min(1.0, max(0.0, src["x"] + dx / W)), 4)
+
+
+# ---------------------------------------------------------------- 3. aim close-ups and mediums
+def _reaimed(shot: dict) -> bool:
+    """Whether _frame_subjects sets this shot's camera (close-ups always; mediums unless they pan or tilt)."""
+    framing = shot.get("framing")
+    if framing not in ZOOM_LIMIT or not shot.get("camera") or not shot.get("characters"):
+        return False
+    return framing == "close_up" or (shot["camera"].get("type") or "static") in ("push_in", "pull_out", "drift", "static")
+
+
+def _frame_subjects(group: list[dict], geo: Geo) -> None:
+    for si, s in enumerate(group):
+        framing = s.get("framing")
+        limit = ZOOM_LIMIT.get(framing)
+        cam = s.get("camera")
+        ids = [c["id"] for c in s.get("characters", [])]
+        if limit is None or not cam or not ids:
+            continue
+        first, last = [], []                # heads when the shot starts / once its actions are done
+        for cid in ids:
+            sts = [x for x in simulate(group, cid) if x["shot"] == si]
+            if not sts:
+                continue
+            for bucket, x in ((first, sts[0]), (last, sts[-1])):
+                g = geo(cid, x["pose"], x["view"])
+                bucket.append(frame_box(g["head"], g["ground"], x))
+        if not last:
+            continue
+        typ = cam.get("type") or "static"
+        if framing == "close_up" and typ not in ("push_in", "pull_out", "drift", "static"):
+            typ = "push_in"
+        if typ not in ("push_in", "pull_out", "drift", "static"):
+            continue                        # pans and tilts of a medium keep their planned move
+        tight = first if typ == "pull_out" else last          # the heads seen at the closest end of the move
+        u = _union(tight)
+        want = limit if framing == "close_up" else min(limit, max(float(cam.get("from", 1)), float(cam.get("to", 1))))
+        z, done = max(1.0, want), None
+        while done is None:
+            # the zoom's fixed point: any point in this range keeps the heads in band and frame; take the one
+            # nearest the faces (zooming about the faces' centre pushes a low head, e.g. someone lying, into
+            # the captions)
+            ox = _anchor(SIDE_MARGIN + 24, W - SIDE_MARGIN - 24, u[0], u[2], z, (u[0] + u[2]) / 2, W)
+            oy = _anchor(HEAD_TOP + 10, HEAD_BOT - 10, u[1], u[3], z, (u[1] + u[3]) / 2, H)
+            if ox is not None and oy is not None:
+                trial = dict(cam, type=typ, focus_x=round(ox / W, 4), focus_y=round(oy / H, 4))
+                lo = max(1.0, round(z - PUSH, 3))
+                trial.update({"push_in": {"from": lo, "to": round(z, 3)},
+                              "pull_out": {"from": round(z, 3), "to": lo},
+                              "drift": {"from": max(1.0, round(z - 0.02, 3)), "to": round(z, 3)},
+                              "static": {"from": round(z / 1.01, 3), "to": round(z / 1.01, 3)}}[typ])
+                ca, cb = cam_states(trial)
+                if all(_inside(on_screen(b, cb)) for b in last) and all(_inside(on_screen(b, ca)) for b in first):
+                    done = trial
+                elif typ == "push_in" and all(_inside(on_screen(b, cb)) for b in last):
+                    # open wider or tighter than z - PUSH: whichever nearest still shows the opening heads
+                    steps = [round(lo + d * 0.05, 3) for d in (1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6)]
+                    for f in [x for x in steps if 1.0 <= x <= z - 0.02]:
+                        trial["from"] = f
+                        if all(_inside(on_screen(b, cam_states(trial)[0])) for b in first):
+                            done = trial
+                            break
+            if done is None:
+                if z <= 1.0 + EPS:
+                    break
+                z = max(1.0, round(z - 0.05, 3))
+        if done is not None:
+            cam.clear()
+            cam.update(done)
+
+
+def _union(boxes: list[list[float]]) -> list[float]:
+    return [min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)]
+
+
+def _anchor(lo_edge: float, hi_edge: float, a: float, b: float, z: float, pref: float, size: float) -> float | None:
+    """On one axis, the zoom fixed point O nearest `pref` (and inside the frame) for which [a, b] zoomed by z about
+    O stays inside [lo_edge, hi_edge]: O + (b - O) z <= hi and O + (a - O) z >= lo. None if impossible."""
+    if z <= 1.0 + EPS:
+        return min(max(pref, 0.0), size) if lo_edge <= a and b <= hi_edge else None
+    o_min = max((b * z - hi_edge) / (z - 1), 0.0)
+    o_max = min((a * z - lo_edge) / (z - 1), size)
+    if o_min > o_max:
+        return None
+    return min(max(pref, o_min), o_max)
+
+
+def _inside(h: list[float]) -> bool:
+    return HEAD_TOP <= h[1] and h[3] <= HEAD_BOT and SIDE_MARGIN <= h[0] and h[2] <= W - SIDE_MARGIN
+
+
+def _sync_entries(group: list[dict]) -> None:
+    """Continuous shots' entries = where the actor really is when the shot starts (the renderer ignores them)."""
+    for cid in _cast(group):
+        first = _sources(group, cid)[0]
+        for st in simulate(group, cid):
+            s = group[st["shot"]]
+            entry = next((c for c in s.get("characters", []) if c.get("id") == cid), None)
+            if entry is None or entry is first or abs(st["t"] - s["start"]) > EPS:
+                continue
+            entry["x"], entry["y"], entry["scale"] = round(st["x"], 4), round(st["y"], 4), first["scale"]
+
+
+def stage(shots: list[dict], geo: Geo) -> list[dict]:
+    """Deterministic staging for a series plan (see the module docstring). Returns new shots."""
+    out = copy.deepcopy(shots)
+    for group in groups_of(out):
+        _walk_upright(group)
+        _place_kneelers(group, geo)
+        _walk_upright(group)
+        for _ in range(3):
+            _fit_band(group, geo)
+            _same_depth(group, geo)
+            _fit_sides(group, geo)
+            _place_kneelers(group, geo)
+            _walk_upright(group)
+            _clear_lying(group, geo)
+            _separate(group, geo)
+            if not problems(group, geo):
+                break
+        _fit_band(group, geo)
+        _fit_sides(group, geo)
+        _separate(group, geo)              # the side fit can push someone back onto a neighbour; _separate keeps frames
+        _frame_subjects(group, geo)
+        _sync_entries(group)
+    return out

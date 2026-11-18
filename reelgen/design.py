@@ -1,0 +1,903 @@
+"""Design kit v2: rig upgrades (legs + hand anchors), three-quarter views, props, extras and set angles,
+drawn once per story with Opus, validated and measured in HyperFrames' Chrome, recorded in bible.json, and
+laid out on review sheets (see docs/series-mode.md, "Design kit v2")."""
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Callable
+
+from rich.console import Console
+
+from reelgen.job import StageError
+from reelgen.llm import LLM
+from reelgen.preview import (band_luma, geometry_problems, image_diff, measure_groups, measure_svgs,
+                             render_html_sheets)
+from reelgen.stages.s4_bible import SVG_SCHEMA
+from reelgen.svgkit import (SET_BACK_GROUPS, SET_FG_GROUPS, SET_GROUPS, SET_VIEWBOX, fg_confinement_problems,
+                            inline_svg, parts_info, prop_anchors, prop_groups_info, rig_anchors, set_ground_y,
+                            validate_prop_svg, validate_rig_extras, validate_set_svg, validate_svg)
+
+CHAR_VB = (600, 900)
+CHAR_GROUND = (300, 880)
+IDENTITY_TOL = 0.02          # rig upgrade: mean abs pixel difference allowed between the old and the new drawing
+CAPTION_BAND = (1248, 1464)  # set angles: viewBox y range of the caption band
+CAPTION_X = (108, 1188)      # ... and the frame-centre crop
+CAPTION_MAX_LUMA = 0.30
+FRAME_X0, FRAME_Y0 = 108, 192   # where the 1080x1920 frame sits inside the 1296x2304 set viewBox
+
+_BIBLE_LOCK = threading.Lock()
+
+# --------------------------------------------------------------------------- story defaults (lucknow-p1)
+RIG_CHARACTERS = ("mohit", "kavita", "tall_figure")
+VIEW_CHARACTERS = ("mohit", "kavita")
+
+STORY_PROPS = {
+    "cow": {
+        "viewbox": (900, 600), "ground": (450, 580),
+        "groups": {"head": True, "tail": True, "body": False}, "anchors": {},
+        "min_fill": 0.75,
+        "brief": (
+            "An Indian village cow (humped zebu, Gir/Sahiwal type) in pure side profile, facing RIGHT, standing relaxed "
+            "with all four hooves on the ground at y=580. It must read instantly as a real COW, not a horse, deer or blob. "
+            "Anatomy to get right: (1) a barrel-shaped body, length about 1.6x the shoulder height, with a smooth "
+            "continuous topline that rises into the shoulder hump as part of the SAME silhouette and the SAME coat colour "
+            "(shade it subtly; the hump is never a separate dome or a darker patch stuck on top); (2) a loose dewlap fold "
+            "hanging from the throat to the chest; (3) a cow's head is a short deep wedge: broad flat forehead between the "
+            "horns, tapering to a wide, blunt, square-ish muzzle with a big nostril and a pale rim; the head is about a "
+            "third as long as the trunk and is NOT long and tapering like a horse; (4) two short horns curving up and "
+            "slightly back from the top of the head, one drooping ear sticking out sideways just below them, a large calm "
+            "dark eye; (5) four sturdy legs, thin below the knees, with visible knees/hocks and dark cloven hooves, the two "
+            "far-side legs a little darker and offset; (6) a thin tail hanging from the rump with a dark tuft, an udder "
+            "and a slightly sagging belly line, a hint of ribs and hip bone. Colour: dusty fawn-brown coat with a few "
+            "pale patches, lighter belly and legs, darker muzzle and hooves. Flat shapes, soft shading in a slightly "
+            "darker tone, minimal brown outline. Groups: `#head` (head, ears, horns and the neck as far as the shoulder; "
+            "data-pivot at the neck base where it meets the shoulder), `#tail` (the whole tail; data-pivot at its root on "
+            "the rump) and `#body` (torso, hump, dewlap, legs, udder). `#head` and `#tail` are top-level siblings of "
+            "`#body`, drawn in the right order. No visible seams: the neck shape in `#head` overlaps into the body and has "
+            "exactly the body's colour so the join is invisible."),
+    },
+    "cow_grazing": {
+        "viewbox": (900, 600), "ground": (450, 580),
+        "groups": {"head": True, "tail": True, "body": False}, "anchors": {},
+        "min_fill": 0.75, "same_as": "cow",
+        "brief": (
+            "The SAME cow as the approved drawing given above as the reference (copy its colours, coat patches, "
+            "proportions, horns, ear, hump, dewlap, legs, hooves, tail and outline weight exactly), in pure side profile "
+            "facing RIGHT, but grazing: the neck lowered and stretched forward-down so the muzzle touches a few tufts of "
+            "dry grass on the ground, ears relaxed, eyes half closed; the front legs planted, one slightly forward, the "
+            "rump higher than the head. Draw a small patch of dry grass tufts under the muzzle (part of `#body`, not of "
+            "`#head`). Groups: `#head` (head, ears, horns and the lowered neck as far as the shoulder; data-pivot at the "
+            "neck base where it meets the shoulder), `#tail` (the whole tail; data-pivot at its root) and `#body` (torso, "
+            "hump, dewlap, legs, udder, grass). `#head` and `#tail` are top-level siblings of `#body`. No visible seams or "
+            "hard rectangular edges where the neck meets the shoulder: overlap the shapes and use exactly the body's "
+            "colours so the join is invisible."),
+    },
+    "phone_torch": {
+        "viewbox": (120, 220), "ground": (60, 220),
+        "groups": {"glow": False}, "anchors": {
+            "grip": "the point where the fingers wrap around the phone (middle of the body, slightly below centre)",
+            "beam": "the flashlight lens at the top edge of the phone, where the light leaves it"},
+        "min_fill": 0.8,
+        "brief": (
+            "A modern smartphone with its flashlight switched on, held upright and seen from the front-back at a slight "
+            "angle so it reads as a phone: a slim rounded rectangle (about 1:2.0), dark slate body with a thin lighter "
+            "edge, a screen showing a dim cold blue-grey lock screen, a small camera bump at the top with a very bright "
+            "cold white-blue flash dot (the lens, in the accent colour #7fa8b8 turning white at its centre). The "
+            "phone fills the canvas height from y≈10 to y=220, centred. Group `#glow`: a soft halo around the flash "
+            "dot built from two or three translucent concentric circles/ellipses (radial gradient allowed) in cold "
+            "white-blue, NOT a beam cone (the light cone is added in code). Root attributes: `data-grip` and "
+            "`data-beam` as described."),
+    },
+    "village_torch": {
+        "viewbox": (160, 520), "ground": (80, 520),
+        "groups": {"flame": True, "glow": False}, "anchors": {
+            "grip": "where a hand wraps around the stick, about 60% of the way down",
+            "flame": "the centre of the flame's base, where it rises from the wrapped cloth"},
+        "min_fill": 0.8,
+        "brief": (
+            "A traditional village torch (mashaal): a straight rough wooden stick (warm brown with a couple of knots "
+            "and a slightly lighter grip area), its top third wrapped thickly with soaked rags bound by twine (dirty "
+            "off-white and charred brown cloth, blackened at the top), a bright burning flame rising from the cloth: "
+            "layered teardrop tongues, outer deep orange-red, middle amber, inner pale yellow, with one small side "
+            "flicker; a few ember dots. The stick's bottom end is at y=520, centred on x=80, the flame reaches near "
+            "the top. Groups: `#flame` (all the flame tongues; data-pivot at the flame base so code can sway it) and "
+            "`#glow` (a soft warm amber halo around the flame from two or three translucent concentric circles, "
+            "radial gradient allowed). The stick and cloth are not in either group. Root attributes: `data-grip` and "
+            "`data-flame` as described."),
+    },
+    "water_bottle": {
+        "viewbox": (120, 300), "ground": (60, 300),
+        "groups": {}, "anchors": {"grip": "where fingers wrap around the middle of the bottle"},
+        "min_fill": 0.75,
+        "brief": (
+            "A plastic mineral-water bottle, about half full, upright: translucent pale blue-grey plastic with a "
+            "narrow neck, a white screw cap, two ribbed bands, a simple paper label in muted red and off-white (no "
+            "text, just colour blocks), clear water in the lower half with a lighter wavy water line and a slight "
+            "highlight, a flat base. The bottle stands on y=300, centred on x=60. Root attribute: `data-grip` as "
+            "described."),
+    },
+}
+
+STORY_EXTRAS = {
+    "villager_1": {
+        "name": "Villager (middle-aged man)", "role": "extra", "age": "about 45",
+        "look": ("Round slightly broad face, short black hair with a little grey at the temples, a full neat black "
+                 "moustache, kind tired eyes, simple soft features, medium build, slight stoop. A background cast "
+                 "member: simple face, plain readable shapes. Holds nothing; hands relaxed at his sides."),
+        "outfit": "Faded mustard-ochre kurta to the knees over loose dust-grey pajama trousers, worn brown leather sandals.",
+        "accessories": ["moustache"],
+        "palette": {"skin": "#9a6342", "hair": "#1c130e", "outfit": "#b98d4e", "outfit_accent": "#8a6a3a", "detail": "#2a1a12"},
+        "personality": "Curious, wary, practical; a neighbour who comes when the shouting starts.",
+        "acting_notes": "Stands with weight on one leg, looks around, points, steps back when frightened.",
+    },
+    "villager_2": {
+        "name": "Villager (older man)", "role": "extra", "age": "about 65",
+        "look": ("Narrow longer face, thinning grey hair, white stubble on cheeks and chin, deep wrinkles around the "
+                 "eyes, heavy-lidded eyes, a slight hunch. A background cast member: simple face, plain readable "
+                 "shapes. Holds nothing; hands relaxed or clasped low."),
+        "outfit": ("A thick dark brown-grey woollen shawl draped over both shoulders, over a cream cotton kurta and "
+                   "off-white dhoti-style pajama, worn flat chappals."),
+        "accessories": ["shawl", "stubble"],
+        "palette": {"skin": "#8f5d40", "hair": "#bdb6a8", "outfit": "#e6dcc6", "outfit_accent": "#5c4636", "detail": "#2a1a12"},
+        "personality": "Weathered and quiet; has seen strange things and says little.",
+        "acting_notes": "Stands very still, shakes his head slowly, mutters, grips the shawl at his chest.",
+    },
+}
+
+STORY_ANGLES = {
+    "wide": {
+        "description": "Establishing wide at dusk: the dirt path running away between dry fields (left, distant cows, village roofs on the horizon) and the ragged dark forest edge on the right. For arrivals, running along the path, the cows.",
+        "ground_y": 1500,
+        "brief": (
+            "Establishing wide shot at dusk, camera at adult eye height looking along the path: a dusty dirt path "
+            "runs from the lower centre away to a vanishing point near the horizon between dry harvested fields on the "
+            "left and a row of mango trees on the right; on the right side a dense forest edge: a ragged, organic tree "
+            "line of many overlapping rounded canopies of different sizes and heights against the sky, with dark trunks "
+            "visible beneath them and darker gaps between (never a straight slab, wall or geometric block, no hard "
+            "diagonal edges); on the left the open fields with a few grazing cows far away and a low field edge; far off "
+            "on the horizon a small cluster of village rooftops with one or two warm lit windows; hazy amber-to-brown sky "
+            "glow low on the left with dust in the air."),
+    },
+    "bushes_low": {
+        "description": "Low, inside the forest edge: dry thorny bushes and heaps of dead leaves under tall dark trunks, deep black forest behind. For searching the bushes, someone lying hidden in the leaves, close dread.",
+        "ground_y": 1450,
+        "brief": (
+            "Low camera at knee height looking into the forest edge: dry thorny bushes, tangled twigs and heaps of "
+            "dead leaves fill the middle ground, with a few pale gaps of path; dark tree trunks rise out of the top "
+            "of the frame; a little dusk light low from the left catches the dry leaves; the forest behind is deep "
+            "brown-black. A place where a person could lie hidden in the bushes."),
+    },
+    "reverse": {
+        "description": "Looking back from the forest edge along the path to the distant village lights, open fields and mango-tree silhouettes either side; the forest is behind the camera. For leaving, villagers coming from the village, looking back at the village.",
+        "ground_y": 1500,
+        "brief": (
+            "Reverse angle from the forest edge looking back along the path towards the village: the dirt path runs "
+            "away from the lower centre towards distant village lights (a few small warm windows and a faint glow on "
+            "the horizon), the sky is a deepening dusk blue-brown, silhouettes of mango trees and a field edge on "
+            "either side; the dark forest edge is behind the camera, so only its shadow and a few branch tips frame "
+            "the sides."),
+    },
+}
+
+# --------------------------------------------------------------------------- small helpers
+
+
+def _atomic_write(path: Path, text: str) -> None:
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _load(bible_path: Path) -> dict:
+    return json.loads(Path(bible_path).read_text(encoding="utf-8"))
+
+
+def _update(bible_path: Path, fn: Callable[[dict], None]) -> None:
+    """Reload bible.json, apply fn, write it back atomically (safe when several steps run in parallel)."""
+    with _BIBLE_LOCK:
+        bible = _load(bible_path)
+        fn(bible)
+        _atomic_write(Path(bible_path), json.dumps(bible, ensure_ascii=False, indent=2))
+
+
+def _pick(bible: dict, characters) -> list[dict]:
+    if characters is None:
+        return list(bible["characters"])
+    have = {c["id"] for c in bible["characters"]}
+    unknown = sorted(set(characters) - have)
+    if unknown:
+        raise ValueError(f"unknown character(s): {', '.join(unknown)}")
+    return [c for c in bible["characters"] if c["id"] in set(characters)]
+
+
+def _model(cfg: dict) -> str:
+    return cfg.get("model_bible", cfg["model_compose"])
+
+
+def _result() -> dict:
+    return {"done": {}, "failed": {}, "skipped": []}
+
+
+def _run(tasks: list, one: Callable) -> None:
+    if tasks:
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            list(ex.map(one, tasks))
+
+
+def _draw(llm, cfg: dict, name: str, variables: dict, check: Callable[[str], tuple]) -> tuple:
+    """Ask for an SVG, validating with check(svg) -> (problems, extra). Returns (svg, attempts, extra, notes);
+    raises StageError after the retries."""
+    attempts = {"n": 0}
+    last: dict = {}
+
+    def validate(data):
+        attempts["n"] += 1
+        svg = data.get("svg")
+        if not isinstance(svg, str) or not svg.strip():
+            raise ValueError("the answer has no svg")
+        probs, extra = check(svg)
+        if probs:
+            raise ValueError("; ".join(probs))
+        last["extra"] = extra
+
+    data = llm.ask(name, variables, schema=SVG_SCHEMA, model=_model(cfg), effort="high", max_tokens=32000,
+                   validate=validate, retries=2)
+    return data["svg"], attempts["n"], last.get("extra"), data.get("notes", "")
+
+
+def _kb(svg: str) -> float:
+    return len(svg.encode("utf-8")) / 1024
+
+
+def _group_ids(svg: str) -> set[str]:
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(svg)
+    return {el.get("id") for el in root.iter() if el.get("id") and el.tag.rsplit("}", 1)[-1] == "g"}
+
+
+def char_rig(svg: str, m: dict) -> dict:
+    """Rig entry for a character drawing: pivots, bbox, head_bbox, accessories, legs (hip pivots), hands."""
+    info = parts_info(svg)
+    anchors = rig_anchors(svg)
+    return {"pivots": info.get("pivots"), "bbox": m.get("bbox"), "head_bbox": (m.get("parts") or {}).get("head"),
+            "accessories": info.get("accessories"), "legs": anchors["legs"], "hands": anchors["hands"]}
+
+
+def anchor_problems(measure: dict, svg: str) -> list[str]:
+    """Hips must sit inside the figure's bbox around mid-height, palms near their arm."""
+    probs: list[str] = []
+    bb = measure.get("bbox")
+    a = rig_anchors(svg)
+    if bb:
+        x, y, w, h = bb
+        for side, (px, py) in a["legs"].items():
+            if not (x - 20 <= px <= x + w + 20 and y + 0.30 * h <= py <= y + 0.90 * h):
+                probs.append(f"#leg-{side} hip pivot {px:.0f},{py:.0f} is not at the hips (the figure spans y={y:.0f}..{y + h:.0f}); "
+                             "put the pivot at the hip joint where the leg meets the body")
+    parts = measure.get("parts") or {}
+    for side, (px, py) in a["hands"].items():
+        pb = parts.get(f"arm-{side}")
+        if pb and pb[2] > 0 and not (pb[0] - 50 <= px <= pb[0] + pb[2] + 50 and pb[1] - 50 <= py <= pb[1] + pb[3] + 50):
+            probs.append(f"#arm-{side} data-hand {px:.0f},{py:.0f} is more than 50px from the arm's drawing; "
+                         "put it at the centre of the palm")
+    return probs
+
+
+def prop_geometry_problems(measure: dict, spec: dict, svg: str) -> list[str]:
+    vw, vh = spec["viewbox"]
+    gx, gy = spec["ground"]
+    probs: list[str] = []
+    bb = measure.get("bbox")
+    if not bb or bb[2] <= 0:
+        return ["could not measure the prop's bounding box (nothing drawn?)"]
+    x, y, w, h = bb
+    if x < -2 or y < -2 or x + w > vw + 2 or y + h > vh + 2:
+        probs.append(f"the prop extends outside the {vw}x{vh} canvas (bbox x={x:.0f}..{x + w:.0f}, y={y:.0f}..{y + h:.0f}); "
+                     "redraw it inside the viewBox")
+    need = float(spec.get("min_fill", 0.6))
+    if max(w / vw, h / vh) < need:
+        probs.append(f"the prop is too small: it spans {w:.0f}x{h:.0f} of the {vw}x{vh} canvas; fill at least "
+                     f"{need * 100:.0f}% of the width or height")
+    if y + h < gy - 60:
+        probs.append(f"the prop ends at y={y + h:.0f}, far above its ground point y={gy}; it must rest on the ground point")
+    groups = measure.get("groups") or {}
+    pivots = prop_groups_info(svg, list(spec["groups"]))
+    for g in spec["groups"]:
+        gb = groups.get(g)
+        if not gb or gb[2] <= 0 or gb[3] <= 0:
+            probs.append(f"#{g} has an empty bounding box (nothing visible drawn in it)")
+            continue
+        pv = (pivots.get(g) or {}).get("pivot")
+        if pv and spec["groups"][g] and not (gb[0] - 60 <= pv[0] <= gb[0] + gb[2] + 60 and gb[1] - 60 <= pv[1] <= gb[1] + gb[3] + 60):
+            probs.append(f"#{g} data-pivot {pv[0]:.0f},{pv[1]:.0f} is more than 60 units from the group's drawing; "
+                         "put the pivot at the joint/base it rotates around")
+    return probs
+
+
+# --------------------------------------------------------------------------- 1. rig upgrade
+def ensure_rig_upgrade(bible_path, cfg: dict, characters=None, force: bool = False) -> dict:
+    """Regroup each character's standing SVG (legs, hand anchors) without changing how it looks. The old drawing
+    is kept as characters/<id>.v1.svg; the new one replaces it only when valid and pixel-identical (< 2 % mean
+    difference). Also records characters[i].views.front."""
+    say = Console().print
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    bible = _load(bible_path)
+    chars = _pick(bible, characters)
+    res = _result()
+    tasks = []
+    for c in chars:
+        cur = (bdir / c["svg"]).read_text(encoding="utf-8")
+        upgraded = not validate_rig_extras(cur, CHAR_VB)
+        if force or not upgraded:
+            tasks.append(c)
+        else:
+            res["skipped"].append(c["id"])
+    llm = LLM(cfg, bdir / "llm") if tasks else None
+
+    def one(c):
+        cid = c["id"]
+        path = bdir / c["svg"]
+        v1 = path.with_name(f"{cid}.v1.svg")
+        old = (v1 if v1.exists() else path).read_text(encoding="utf-8")
+        old_groups = _group_ids(old)
+        old_pivots = parts_info(old)["pivots"]
+
+        def check(svg):
+            probs = validate_svg(svg, CHAR_VB) + validate_rig_extras(svg, CHAR_VB)
+            if probs:
+                return probs, None
+            lost = sorted(old_groups - _group_ids(svg))
+            if lost:
+                probs.append("these groups of the approved drawing are missing now: " + ", ".join(lost) + "; keep every existing id")
+            newp = parts_info(svg)["pivots"]
+            for k, v in old_pivots.items():
+                nv = newp.get(k)
+                if not nv or abs(nv[0] - v[0]) > 1 or abs(nv[1] - v[1]) > 1:
+                    probs.append(f"#{k} data-pivot changed from {v[0]:g} {v[1]:g}; keep the existing pivots exactly")
+            if probs:
+                return probs, None
+            m = measure_svgs(cfg, {cid: svg}, {cid: CHAR_VB})[cid]
+            probs = geometry_problems(m, viewbox=CHAR_VB, min_fill=("h", 0.5)) + anchor_problems(m, svg)
+            if probs:
+                return probs, None
+            d = image_diff(cfg, old, svg, CHAR_VB)
+            if d["diff"] > IDENTITY_TOL:
+                probs.append(f"the drawing no longer looks like the approved one (mean pixel difference {d['diff'] * 100:.1f}%, "
+                             f"limit {IDENTITY_TOL * 100:.0f}%): you changed shapes, colours or drawing order. Reproduce the "
+                             "original shapes exactly; only regroup them and add data-pivot/data-hand")
+            return probs, (m, d["diff"])
+
+        try:
+            svg, n, extra, _ = _draw(llm, cfg, "s4_rig_upgrade", {"svg": old}, check)
+        except StageError as e:
+            say(f"[red]✗ rig {cid}[/red]  {e}", highlight=False)
+            res["failed"][cid] = str(e)
+            return
+        m, diff = extra
+        if not v1.exists():
+            v1.write_text((path).read_text(encoding="utf-8"), encoding="utf-8")
+        path.write_text(svg, encoding="utf-8")
+        _set_front(bible_path, cid, svg, m)
+        res["done"][cid] = {"attempts": n, "kb": round(_kb(svg), 1), "diff": round(diff, 4)}
+        say(f"✓ rig {cid} {_kb(svg):.1f} KB {n} attempt{'s' if n != 1 else ''} (pixel diff {diff * 100:.2f}%)", highlight=False)
+
+    _run(tasks, one)
+    # already-upgraded characters: make sure views.front exists
+    need = [c for c in chars if c["id"] in res["skipped"] and not (c.get("views") or {}).get("front")]
+    if need:
+        txt = {c["id"]: (bdir / c["svg"]).read_text(encoding="utf-8") for c in need}
+        meas = measure_svgs(cfg, txt, {k: CHAR_VB for k in txt})
+        for c in need:
+            _set_front(bible_path, c["id"], txt[c["id"]], meas[c["id"]])
+    return res
+
+
+def _set_front(bible_path: Path, cid: str, svg: str, m: dict) -> None:
+    rig = char_rig(svg, m)
+
+    def fn(b):
+        c = next(x for x in b["characters"] if x["id"] == cid)
+        entry = {"svg": c["svg"], "viewbox": list(CHAR_VB), "ground": list(CHAR_GROUND), "rig": rig}
+        c["rig"] = {**(c.get("rig") or {}), **{k: v for k, v in rig.items() if k != "head_bbox"}}
+        c.setdefault("poses", {})["standing"] = entry
+        c.setdefault("views", {})["front"] = entry
+
+    _update(bible_path, fn)
+
+
+# --------------------------------------------------------------------------- 2. three-quarter views
+def ensure_views(bible_path, cfg: dict, characters=None, force: bool = False) -> dict:
+    say = Console().print
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    bible = _load(bible_path)
+    chars = _pick(bible, characters)
+    res = _result()
+    tasks = []
+    for c in chars:
+        entry = (c.get("views") or {}).get("three_quarter")
+        if not force and entry and (bdir / entry["svg"]).exists():
+            res["skipped"].append(c["id"])
+        else:
+            tasks.append(c)
+    llm = LLM(cfg, bdir / "llm") if tasks else None
+    (bdir / "characters").mkdir(parents=True, exist_ok=True)
+
+    def one(c):
+        cid = c["id"]
+        front = (bdir / c["svg"]).read_text(encoding="utf-8")
+        info = {k: v for k, v in c.items() if k not in ("svg", "rig", "poses", "views")}
+
+        def check(svg):
+            probs = validate_svg(svg, CHAR_VB) + validate_rig_extras(svg, CHAR_VB)
+            if probs:
+                return probs, None
+            m = measure_svgs(cfg, {cid: svg}, {cid: CHAR_VB})[cid]
+            probs = geometry_problems(m, viewbox=CHAR_VB, min_fill=("h", 0.7)) + anchor_problems(m, svg)
+            return probs, m
+
+        try:
+            svg, n, m, _ = _draw(llm, cfg, "s4_view_svg", {"character": info, "front_svg": front}, check)
+        except StageError as e:
+            say(f"[red]✗ view {cid}[/red]  {e}", highlight=False)
+            res["failed"][cid] = str(e)
+            return
+        rel = f"characters/{cid}_three_quarter.svg"
+        (bdir / rel).write_text(svg, encoding="utf-8")
+        entry = {"svg": rel, "viewbox": list(CHAR_VB), "ground": list(CHAR_GROUND), "rig": char_rig(svg, m)}
+
+        def fn(b):
+            x = next(x for x in b["characters"] if x["id"] == cid)
+            x.setdefault("views", {})["three_quarter"] = entry
+
+        _update(bible_path, fn)
+        res["done"][cid] = {"attempts": n, "kb": round(_kb(svg), 1)}
+        say(f"✓ view {cid} three_quarter {_kb(svg):.1f} KB {n} attempt{'s' if n != 1 else ''}", highlight=False)
+
+    _run(tasks, one)
+    return res
+
+
+# --------------------------------------------------------------------------- 3. props
+def _anchor_text(anchors: dict) -> str:
+    if not anchors:
+        return ""
+    names = {"grip": "data-grip", "beam": "data-beam", "flame": "data-flame"}
+    parts = [f'`{names[k]}="X Y"` = {v}' for k, v in anchors.items()]
+    return "Required attributes on the root `<svg>` element (viewBox units): " + "; ".join(parts) + "."
+
+
+def ensure_props(bible_path, cfg: dict, props: dict | None = None, force: bool = False) -> dict:
+    """props: {id: {"brief", "viewbox": (w, h), "ground": (x, y), "groups": {gid: needs_pivot}, "anchors": {name: description},
+    "min_fill"}} (defaults to STORY_PROPS) -> props/<id>.svg and bible["props"][id]."""
+    say = Console().print
+    props = STORY_PROPS if props is None else props
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    bible = _load(bible_path)
+    have = bible.get("props") or {}
+    res = _result()
+    tasks = []
+    for pid in props:
+        if not force and pid in have and (bdir / have[pid]["svg"]).exists():
+            res["skipped"].append(pid)
+        else:
+            tasks.append(pid)
+    llm = LLM(cfg, bdir / "llm") if tasks else None
+    (bdir / "props").mkdir(parents=True, exist_ok=True)
+    ref = (bdir / bible["characters"][0]["svg"]).read_text(encoding="utf-8")
+
+    def reference_for(pid):
+        """A prop with "same_as": <id> is drawn from the approved drawing of that prop (same animal, same look)."""
+        base = props[pid].get("same_as")
+        if base:
+            entry = (_load(bible_path).get("props") or {}).get(base)
+            if entry and (bdir / entry["svg"]).exists():
+                return (bdir / entry["svg"]).read_text(encoding="utf-8")
+        return ref
+
+    def one(pid):
+        spec = props[pid]
+        vb, gr = tuple(spec["viewbox"]), tuple(spec["ground"])
+        gdict = dict(spec.get("groups") or {})
+        anchors = dict(spec.get("anchors") or {})
+
+        def check(svg):
+            probs = validate_prop_svg(svg, vb, gdict, list(anchors))
+            if probs:
+                return probs, None
+            m = measure_groups(cfg, {pid: (svg, vb, list(gdict))})[pid]
+            return prop_geometry_problems(m, spec, svg), m
+
+        variables = {"style": bible["style"], "reference_svg": reference_for(pid), "prop_id": pid, "brief": spec["brief"],
+                     "viewbox": f"0 0 {vb[0]} {vb[1]}", "ground": f"{gr[0]} {gr[1]}", "anchors": _anchor_text(anchors)}
+        try:
+            svg, n, m, _ = _draw(llm, cfg, "s4_prop_svg", variables, check)
+        except StageError as e:
+            say(f"[red]✗ prop {pid}[/red]  {e}", highlight=False)
+            res["failed"][pid] = str(e)
+            return
+        rel = f"props/{pid}.svg"
+        (bdir / rel).write_text(svg, encoding="utf-8")
+        a = prop_anchors(svg)
+        pivots = prop_groups_info(svg, list(gdict))
+        entry = {"svg": rel, "viewbox": list(vb), "ground": list(gr)}
+        if "grip" in a:
+            entry["grip"] = a["grip"]
+        if "beam" in a:
+            entry["beam_origin"] = a["beam"]
+        if "flame" in a:
+            entry["flame"] = a["flame"]
+        entry["rig"] = {"bbox": m["bbox"], "groups": {g: {"pivot": (pivots.get(g) or {}).get("pivot"), "bbox": m["groups"].get(g)}
+                                                      for g in gdict}}
+
+        def fn(b):
+            b.setdefault("props", {})[pid] = entry
+
+        _update(bible_path, fn)
+        res["done"][pid] = {"attempts": n, "kb": round(_kb(svg), 1)}
+        say(f"✓ prop {pid} {_kb(svg):.1f} KB {n} attempt{'s' if n != 1 else ''}", highlight=False)
+
+    # props that copy another prop wait until that one is drawn
+    first = [t for t in tasks if props[t].get("same_as") not in tasks]
+    _run(first, one)
+    _run([t for t in tasks if t not in first], one)
+    return res
+
+
+# --------------------------------------------------------------------------- 4. extras
+_EXTRA_RIG_TEXT = (
+    "Rig requirements (in addition to the structure described): inside `#body` add two groups for the legs, "
+    '`<g id="leg-l" data-pivot="X Y">` (the viewer\'s left leg with its foot/shoe and trouser part below the hip) and '
+    '`<g id="leg-r" data-pivot="X Y">`, pivot at the hip joint; if a long kurta hides the legs, group the visible '
+    'lower legs and feet. Add `data-hand="X Y"` (the centre of the palm, in viewBox units) to both `#arm-l` and '
+    "`#arm-r`. Keep a simple face: big simple eyes, a few lines only. Match the flat style, outline weight and "
+    "proportions of the existing cast; keep the palette harmonised with them.")
+
+
+def ensure_extras(bible_path, cfg: dict, extras: dict | None = None, force: bool = False) -> dict:
+    """Background villagers as normal characters (role "extra", scale 1.0), drawn with the leg/hand rig from the start."""
+    say = Console().print
+    extras = STORY_EXTRAS if extras is None else extras
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    bible = _load(bible_path)
+    have = {c["id"]: c for c in bible["characters"]}
+    res = _result()
+    tasks = []
+    for eid in extras:
+        c = have.get(eid)
+        if not force and c and (bdir / c["svg"]).exists():
+            res["skipped"].append(eid)
+        else:
+            tasks.append(eid)
+    llm = LLM(cfg, bdir / "llm") if tasks else None
+    (bdir / "characters").mkdir(parents=True, exist_ok=True)
+    cast = {c["id"]: c.get("palette") for c in bible["characters"] if c.get("role") != "extra"}
+
+    def one(eid):
+        spec = extras[eid]
+
+        def check(svg):
+            probs = validate_svg(svg, CHAR_VB) + validate_rig_extras(svg, CHAR_VB)
+            if probs:
+                return probs, None
+            m = measure_svgs(cfg, {eid: svg}, {eid: CHAR_VB})[eid]
+            return geometry_problems(m, viewbox=CHAR_VB, min_fill=("h", 0.7)) + anchor_problems(m, svg), m
+
+        character = {"id": eid, **spec, "scale": 1.0, "cast_palettes_for_harmony": cast,
+                     "rig_requirements": _EXTRA_RIG_TEXT}
+        try:
+            svg, n, m, notes = _draw(llm, cfg, "s4_character_svg",
+                                     {"character": character, "style": bible["style"], "mood": bible["story"]["mood"]}, check)
+        except StageError as e:
+            say(f"[red]✗ extra {eid}[/red]  {e}", highlight=False)
+            res["failed"][eid] = str(e)
+            return
+        rel = f"characters/{eid}.svg"
+        (bdir / rel).write_text(svg, encoding="utf-8")
+        rig = char_rig(svg, m)
+        entry = {"svg": rel, "viewbox": list(CHAR_VB), "ground": list(CHAR_GROUND), "rig": rig}
+        char = {"id": eid, "name": spec["name"], "role": "extra", "age": spec["age"], "look": spec["look"],
+                "outfit": spec["outfit"], "accessories": spec.get("accessories", []), "palette": spec["palette"],
+                "personality": spec["personality"], "acting_notes": spec["acting_notes"], "gestures": [], "scale": 1.0,
+                "svg": rel, "rig": {k: v for k, v in rig.items() if k != "head_bbox"}, "design_notes": notes,
+                "poses": {"standing": entry}, "views": {"front": entry}}
+
+        def fn(b):
+            for i, x in enumerate(b["characters"]):
+                if x["id"] == eid:
+                    b["characters"][i] = {**char, "views": {**(x.get("views") or {}), "front": entry}}
+                    return
+            b["characters"].append(char)
+
+        _update(bible_path, fn)
+        res["done"][eid] = {"attempts": n, "kb": round(_kb(svg), 1)}
+        say(f"✓ extra {eid} {_kb(svg):.1f} KB {n} attempt{'s' if n != 1 else ''}", highlight=False)
+
+    _run(tasks, one)
+    return res
+
+
+# --------------------------------------------------------------------------- 5. set angles
+def ensure_set_angles(bible_path, cfg: dict, setting_id: str, angles: dict | None = None, force: bool = False) -> dict:
+    """angles: {name: {"brief", "ground_y"}} (defaults to STORY_ANGLES) -> sets/<setting>_<angle>.svg and
+    settings[i].angles[name] = {svg, viewbox [1296, 2304], ground_y, layers}."""
+    say = Console().print
+    angles = STORY_ANGLES if angles is None else angles
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    bible = _load(bible_path)
+    setting = next((s for s in bible["settings"] if s["id"] == setting_id), None)
+    if setting is None:
+        raise ValueError(f"unknown setting {setting_id!r}")
+    have = setting.get("angles") or {}
+    res = _result()
+    tasks = []
+    for name in angles:
+        if not force and name in have and (bdir / have[name]["svg"]).exists():
+            res["skipped"].append(name)
+        else:
+            tasks.append(name)
+    llm = LLM(cfg, bdir / "llm") if tasks else None
+    (bdir / "sets").mkdir(parents=True, exist_ok=True)
+    info = {k: v for k, v in setting.items() if k != "angles"}
+    vb = SET_VIEWBOX
+
+    def one(name):
+        spec = angles[name]
+        gy = float(spec["ground_y"])
+
+        def check(svg):
+            probs = validate_set_svg(svg, vb)
+            if probs:
+                return probs, None
+            got = set_ground_y(svg)
+            if got is None or abs(got - gy) > 25:
+                probs.append(f'#ground data-ground-y must be {gy:g} (got {got})')
+            m = measure_groups(cfg, {name: (svg, vb, list(SET_GROUPS))})[name]
+            probs += fg_confinement_problems({g: m["groups"].get(g) for g in SET_FG_GROUPS}, width=vb[0])
+            luma = band_luma(cfg, svg, vb, (CAPTION_X[0], CAPTION_BAND[0], CAPTION_X[1], CAPTION_BAND[1]))
+            if luma >= CAPTION_MAX_LUMA:
+                probs.append(f"the caption band (viewBox y {CAPTION_BAND[0]}-{CAPTION_BAND[1]}, centre of the frame) is too bright "
+                             f"(mean luma {luma:.2f}, must be < {CAPTION_MAX_LUMA}): make it the darkest, plainest ground, no sky, "
+                             "horizon, glow or pale path there; darken the ground towards the bottom")
+            return probs, {"luma": luma}
+
+        variables = {"style": bible["style"], "setting": info, "angle": name, "brief": spec["brief"],
+                     "ground_y": f"{gy:g}", "ground_y_frame": f"{gy - FRAME_Y0:g}"}
+        try:
+            svg, n, extra, _ = _draw(llm, cfg, "s4_set_angle", variables, check)
+        except StageError as e:
+            say(f"[red]✗ set {setting_id}/{name}[/red]  {e}", highlight=False)
+            res["failed"][name] = str(e)
+            return
+        rel = f"sets/{setting_id}_{name}.svg"
+        (bdir / rel).write_text(svg, encoding="utf-8")
+        entry = {"svg": rel, "viewbox": list(vb), "ground_y": set_ground_y(svg), "layers": list(SET_GROUPS),
+                 "description": spec.get("description") or spec["brief"].split(":")[0]}
+
+        def fn(b):
+            s = next(x for x in b["settings"] if x["id"] == setting_id)
+            s.setdefault("angles", {})[name] = entry
+
+        _update(bible_path, fn)
+        res["done"][name] = {"attempts": n, "kb": round(_kb(svg), 1), "caption_luma": round(extra["luma"], 3)}
+        say(f"✓ set {setting_id}/{name} {_kb(svg):.1f} KB {n} attempt{'s' if n != 1 else ''} (caption band luma {extra['luma']:.2f})",
+            highlight=False)
+
+    _run(tasks, one)
+    return res
+
+
+# --------------------------------------------------------------------------- 6. review sheets
+_SHEET_CSS = """
+.dot { position:absolute; width:14px; height:14px; border-radius:50%; border:2px solid #fff; box-sizing:border-box; z-index:5; }
+.dot.hip { background:#ff3b30; } .dot.hand { background:#34e36b; } .dot.grip { background:#34e36b; }
+.dot.beam { background:#35c6ff; } .dot.flame { background:#ffb020; } .dot.gnd { background:#ff3b30; width:10px; height:10px; }
+.legend { position:absolute; left:0; width:1080px; text-align:center; font-size:22px; opacity:.7; }
+.cap { position:absolute; text-align:center; font-size:26px; opacity:.85; }
+.frame { position:absolute; overflow:hidden; background:#000; outline:2px solid #888; }
+.layer { position:absolute; left:0; top:0; }
+.band { position:absolute; left:0; width:1080px; border-top:3px dashed #ffe14d; border-bottom:3px dashed #ffe14d;
+        background:rgba(255,225,77,.08); box-sizing:border-box; z-index:6; font-size:22px; color:#ffe14d; }
+.safe { position:absolute; left:0; width:1080px; border-top:2px dotted rgba(255,255,255,.55); z-index:6; }
+.gline { position:absolute; left:0; width:1080px; height:3px; background:#ff3b30; z-index:6; }
+"""
+
+
+def _dot(kind: str, x: float, y: float, s: float) -> str:
+    r = 5 if kind == "gnd" else 7
+    return f'<div class="dot {kind}" style="left:{x * s - r:.1f}px;top:{y * s - r:.1f}px"></div>'
+
+
+def _cast_sheet(bdir: Path, c: dict) -> str | None:
+    views = c.get("views") or {}
+    cid = c["id"]
+    s = 0.86
+    w, h = CHAR_VB[0] * s, CHAR_VB[1] * s
+    cells = []
+
+    def cell(x, y, label, svg, anchors=None, mirror=False, tag="c"):
+        inner = inline_svg(svg, f"{cid}-{tag}", width=f"{w:.0f}", height=f"{h:.0f}")
+        dots = ""
+        if anchors:
+            for side, (px, py) in (anchors.get("legs") or {}).items():
+                dots += _dot("hip", px, py, s)
+            for side, (px, py) in (anchors.get("hands") or {}).items():
+                dots += _dot("hand", px, py, s)
+        dots += _dot("gnd", CHAR_GROUND[0], CHAR_GROUND[1], s)
+        flip = "transform:scaleX(-1);" if mirror else ""
+        cells.append(
+            f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w:.0f}px;height:{h:.0f}px;{flip}">{inner}{dots}</div>'
+            f'<div class="cap" style="left:{x}px;width:{w:.0f}px;top:{y + h + 6:.0f}px">{html.escape(label)}</div>')
+
+    x0, x1, y0, y1 = 20, 544, 130, 130 + 900
+    v1p = (bdir / c["svg"]).with_name(f"{cid}.v1.svg")
+    cur = (bdir / c["svg"]).read_text(encoding="utf-8")
+    if v1p.exists():
+        cell(x0, y0, "front v1 (original)", v1p.read_text(encoding="utf-8"), tag="v1")
+    cell(x1, y0, "front v2 (rig)", cur, rig_anchors(cur), tag="v2")
+    tq = views.get("three_quarter")
+    if tq:
+        tsvg = (bdir / tq["svg"]).read_text(encoding="utf-8")
+        a = rig_anchors(tsvg)
+        cell(x0, y1, "three-quarter (faces right)", tsvg, a, tag="tq")
+        cell(x1, y1, "three-quarter mirrored (faces left)", tsvg, a, mirror=True, tag="tqm")
+    return (f'<div class="title">{html.escape(c.get("name", cid))}</div>'
+            f'<div class="sub">red = hip pivots, green = palms (data-hand), small red = ground point</div>'
+            + "".join(cells) + '<div class="vig"></div>')
+
+
+def _props_sheet(bdir: Path, bible: dict, order: list[str]) -> str:
+    s, gap, maxw, top0 = 0.58, 30.0, 1040.0, 150.0
+    items = []  # (label, svg, vb, ground, anchors{kind: xy}, prefix)
+    ref = next((c for c in bible["characters"] if c.get("views", {}).get("front")), bible["characters"][0])
+    rtxt = (bdir / ref["svg"]).read_text(encoding="utf-8")
+    ra = rig_anchors(rtxt)
+    items.append((f"{ref['name']} (scale 1.0)", rtxt, CHAR_VB, CHAR_GROUND,
+                  [("hand", *xy) for xy in ra["hands"].values()], "ref"))
+    for pid in order:
+        p = bible["props"][pid]
+        pts = [(k, *p[v]) for k, v in (("grip", "grip"), ("beam", "beam_origin"), ("flame", "flame")) if v in p]
+        items.append((pid, (bdir / p["svg"]).read_text(encoding="utf-8"), tuple(p["viewbox"]), tuple(p["ground"]), pts, f"p-{pid}"))
+    rows: list[list] = [[]]
+    used = 0.0
+    for it in items:
+        wd = it[2][0] * s
+        if rows[-1] and used + gap + wd > maxw:
+            rows.append([])
+            used = 0.0
+        used += (gap if rows[-1] else 0) + wd
+        rows[-1].append(it)
+    out, y = [], top0
+    for row in rows:
+        gmax = max(it[3][1] * s for it in row)
+        floor = y + gmax
+        total = sum(it[2][0] * s for it in row) + gap * (len(row) - 1)
+        x = (1080 - total) / 2
+        out.append(f'<div class="floor" style="top:{floor:.1f}px"></div>')
+        for n_i, (label, svg, vb, gr, pts, pfx) in enumerate(row):
+            wd, ht = vb[0] * s, vb[1] * s
+            top = floor - gr[1] * s
+            dots = "".join(_dot(k if k != "hand" else "hand", px, py, s) for k, px, py in pts) + _dot("gnd", gr[0], gr[1], s)
+            out.append(f'<div style="position:absolute;left:{x:.1f}px;top:{top:.1f}px;width:{wd:.1f}px;height:{ht:.1f}px">'
+                       f'{inline_svg(svg, pfx, width=f"{wd:.1f}", height=f"{ht:.1f}")}{dots}</div>'
+                       f'<div class="cap" style="left:{x + wd / 2 - 130:.1f}px;width:260px;top:{floor + 12 + 30 * (n_i % 2):.1f}px;font-size:22px">{html.escape(label)}</div>')
+            x += wd + gap
+        y = floor + 90
+    return ('<div class="title">Props</div><div class="sub">same pixel scale as the character; green = grip / palm, blue = beam, '
+            'orange = flame, red = ground</div>' + "".join(out) + '<div class="vig"></div>')
+
+
+def _frame_html(set_svg: str, ground_y: float, actor_svg: str | None, pfx: str, actor_gy: float | None = None) -> str:
+    """A 1080x1920 frame: set layers behind, the actor (scale 1.0) on the ground line, #fg-* in front, plus the
+    ground line, the caption band and the safe-zone lines."""
+    def hide(txt, groups, p=pfx):
+        for g in groups:
+            txt = re.sub(rf"""(\sid=(["']){re.escape(p)}-{re.escape(g)}\2)""", r'\1 display="none"', txt)
+        return txt
+
+    base = inline_svg(set_svg, pfx, width=SET_VIEWBOX[0], height=SET_VIEWBOX[1])
+    back = hide(base, SET_FG_GROUPS)
+    front = inline_svg(set_svg, pfx + "f", width=SET_VIEWBOX[0], height=SET_VIEWBOX[1])
+    front = hide(front, SET_BACK_GROUPS, pfx + "f")
+    fy = ground_y - FRAME_Y0
+    actor = ""
+    if actor_svg:
+        gx, gy = CHAR_GROUND
+        actor = (f'<div class="layer" style="left:{540 - gx}px;top:{fy - gy:.1f}px;width:600px;height:900px">'
+                 f'{inline_svg(actor_svg, pfx + "a", width=600, height=900)}</div>')
+    pos = f"left:{-FRAME_X0}px;top:{-FRAME_Y0}px;width:{SET_VIEWBOX[0]}px;height:{SET_VIEWBOX[1]}px"
+    cb0, cb1 = CAPTION_BAND[0] - FRAME_Y0, CAPTION_BAND[1] - FRAME_Y0
+    return (f'<div class="layer" style="{pos}">{back}</div>{actor}<div class="layer" style="{pos}">{front}</div>'
+            f'<div class="gline" style="top:{fy:.1f}px"></div>'
+            f'<div class="band" style="top:{cb0}px;height:{cb1 - cb0}px"><span style="margin:6px 10px;display:block">caption band</span></div>'
+            f'<div class="safe" style="top:154px"></div><div class="safe" style="top:1632px"></div>')
+
+
+def render_review_sheets(bible_path, cfg: dict, characters=None, props_order=None, set_ids=None) -> dict:
+    """design/cast_<id>.png, design/props.png, design/sets.png (+ design/set_<setting>_<angle>.png at full size) in one
+    HyperFrames snapshot call. Returns {name: Path}."""
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    bible = _load(bible_path)
+    sheets: dict[str, str] = {}
+    for c in _pick(bible, characters):
+        if (c.get("views") or {}).get("three_quarter") or (bdir / c["svg"]).with_name(f"{c['id']}.v1.svg").exists() \
+                or rig_anchors((bdir / c["svg"]).read_text(encoding="utf-8"))["legs"]:
+            html_ = _cast_sheet(bdir, c)
+            if html_:
+                sheets[f"cast_{c['id']}"] = html_
+    if bible.get("props"):
+        sheets["props"] = _props_sheet(bdir, bible, props_order or list(bible["props"]))
+    actor = None
+    mohit = next((c for c in bible["characters"] if c["id"] == "mohit"), bible["characters"][0])
+    actor = (bdir / mohit["svg"]).read_text(encoding="utf-8")
+    cols, full = [], {}
+    for st in bible["settings"]:
+        if set_ids and st["id"] not in set_ids:
+            continue
+        for name, a in (st.get("angles") or {}).items():
+            svg = (bdir / a["svg"]).read_text(encoding="utf-8")
+            frame = _frame_html(svg, float(a["ground_y"]), actor, f"s{len(cols)}")
+            cols.append((f"{st['id']} / {name}", frame))
+            full[f"set_{st['id']}_{name}"] = (
+                f'<div class="frame" style="left:0;top:0;width:1080px;height:1920px;outline:none">{frame}</div>')
+    if cols:
+        k = 330 / 1080
+        cells = []
+        for i, (label, frame) in enumerate(cols[:3]):
+            left = 30 + i * 345
+            cells.append(f'<div class="frame" style="left:{left}px;top:200px;width:330px;height:587px">'
+                         f'<div style="position:absolute;left:0;top:0;width:1080px;height:1920px;transform:scale({k:.5f});transform-origin:0 0">{frame}</div></div>'
+                         f'<div class="cap" style="left:{left}px;width:330px;top:800px;font-size:22px">{html.escape(label)}</div>')
+        sheets["sets"] = ('<div class="title">Set angles</div><div class="sub">frame 1080x1920 · red = ground line · yellow = caption band · '
+                          'dotted = platform safe zones · Mohit at scale 1.0</div>' + "".join(cells))
+        sheets.update(full)
+    if not sheets:
+        return {}
+    out = render_html_sheets(cfg, bible, sheets, bdir / "design", extra_css=_SHEET_CSS)
+
+    def fn(b):
+        pv = b.setdefault("previews", {})
+        for n, p in out.items():
+            pv[f"design_{n}"] = f"design/{Path(p).name}"
+
+    _update(bible_path, fn)
+    return out
+
+
+# --------------------------------------------------------------------------- cost
+def llm_cost(llm_dir: Path, since: float, names=("s4_rig_upgrade", "s4_view_svg", "s4_prop_svg", "s4_character_svg", "s4_set_angle")) -> dict:
+    """Sum the usage of this kit's LLM logs written since `since` (epoch seconds)."""
+    from reelgen.costs import _price
+    total, calls, tokens = 0.0, 0, [0, 0]
+    unknown = False
+    for p in sorted(Path(llm_dir).glob("*.json")):
+        if p.stat().st_mtime < since:
+            continue
+        try:
+            rec = json.loads(p.read_text())
+        except (OSError, ValueError):
+            continue
+        if rec.get("name") not in names or not rec.get("usage"):
+            continue
+        u = rec["usage"]
+        pr = _price(rec.get("served_by") or rec.get("model") or "")
+        i, o, cr = (int(u.get("input_tokens") or 0), int(u.get("output_tokens") or 0), int(u.get("cache_read_input_tokens") or 0))
+        calls += 1
+        tokens[0] += i
+        tokens[1] += o
+        if pr is None:
+            unknown = True
+        else:
+            total += (i * pr[0] + o * pr[1] + cr * pr[2]) / 1e6
+    return {"calls": calls, "input_tokens": tokens[0], "output_tokens": tokens[1], "cost": round(total, 3), "unknown_price": unknown}

@@ -158,7 +158,8 @@ def assembled(tmp_path_factory):
 
 def test_assemble_files_and_html(assembled):
     for f in ("index.html", "assets/audio.wav", "assets/vendor/gsap.min.js", "assets/kit/kit.js",
-              "assets/textures/grain.png", "assets/fonts/Poppins-ExtraBold.ttf", "assets/fonts/NotoSansDevanagari.ttf"):
+              "assets/textures/grain.png", "assets/fonts/BricolageGrotesque.ttf", "assets/fonts/NotoSansDevanagari.ttf",
+              "assets/fonts/Caveat.ttf", "assets/kit/kit_motion.js"):
         assert (assembled / f).exists(), f
     assert (assembled / "assets/textures/grain.png").read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
     html = (assembled / "index.html").read_text()
@@ -172,7 +173,7 @@ def test_assemble_files_and_html(assembled):
     assert 'window.__timelines["main"] = tl' in html
     assert "Math.random(" not in html
     assert "http" not in html.replace("http://www.w3.org/2000/svg", "")
-    assert 'class="em"' in html
+    assert 'class="w em"><i></i>' in html and 'class="w"' in html
     assert html.index("assets/kit/kit.js") < html.index("window.REEL =") < html.index("window.REEL_SHOTS") < html.index("kit.build")
 
 
@@ -217,3 +218,671 @@ def test_part_problems_blocks_big_actor_moves(js):
 ])
 def test_part_problems_allows_small_or_non_actor_moves(js):
     assert not [p for p in _shot_probs(js) if "move characters" in p]
+
+
+# ---------------------------------------------------------------- poses
+LYING_SVG = FIX / "lying_character.svg"
+
+
+def _reel(html):
+    m = re.search(r"window\.REEL = (\{.*?\});</script>", html, re.S)
+    return json.loads(m.group(1).replace("<\\/", "</"))
+
+
+def _pose_plan_and_bible():
+    job = Job.load("lucknow-p1")
+    bible = job.read_json("bible.json")
+    bible["characters"][0]["poses"] = {"lying": {
+        "svg": str(LYING_SVG), "viewbox": [900, 600], "ground": [450, 560],
+        "rig": {"head_bbox": [85, 295, 230, 250], "bbox": [85, 295, 700, 270]}}}
+    plan = copy.deepcopy(PLAN)
+    c = plan["shots"][0]["characters"][0]
+    assert c["id"] == "mohit"
+    c.update(pose="lying", x=0.5, y=0.5, scale=1.0, facing="right")
+    return job, bible, plan
+
+
+def test_assemble_places_lying_actor_with_its_own_box(tmp_path):
+    job, bible, plan = _pose_plan_and_bible()
+    out = composer.assemble(job, load_config(), plan, bible, CREATIVE, tmp_path / "c")
+    html = (out / "index.html").read_text()
+    m = re.search(r'<div id="s1-mohit" class="actor[^"]*" style="([^"]*)"', html)
+    style = dict(kv.split(":") for kv in m.group(1).rstrip(";").split(";"))
+    # ground point (450, 560) of the 900x600 box lands on x*W, y*H: left = 540 - 450, top = 960 - 560
+    assert style == {"left": "90.0px", "top": "400.0px", "width": "900.0px", "height": "600.0px"}
+    # the lying drawing is the one inlined (it has a viewBox of 900x600), the standing one is untouched
+    assert 'viewBox="0 0 900 600"' in html.split('id="s1-mohit"')[1].split('id="s2"')[0]
+    s2 = re.search(r'<div id="s2-mohit" class="actor[^"]*" style="([^"]*)"', html).group(1)
+    assert "width:600.0px;height:900.0px" in s2.replace(" ", "")
+
+
+def test_assemble_flip_mirrors_about_the_ground_point(tmp_path):
+    job, bible, plan = _pose_plan_and_bible()
+    plan["shots"][0]["characters"][0]["facing"] = "left"
+    html = (composer.assemble(job, load_config(), plan, bible, CREATIVE, tmp_path / "c") / "index.html").read_text()
+    assert 'class="flip left" style="transform-origin:450.0px 50%"' in html
+
+
+def test_assemble_pivots_per_shot_and_pose(tmp_path):
+    job, bible, plan = _pose_plan_and_bible()
+    html = (composer.assemble(job, load_config(), plan, bible, CREATIVE, tmp_path / "c") / "index.html").read_text()
+    piv = _reel(html)["pivots"]
+    assert set(piv) == {s["id"] for s in plan["shots"]}                     # keyed by shot id first
+    assert piv["s1"]["mohit"]["body"] == [450, 560] and piv["s1"]["mohit"]["head"] == [310, 450]
+    assert piv["s2"]["mohit"]["body"] == [300, 880]                          # standing in the next shot
+    assert piv["s2"]["mohit"] != piv["s1"]["mohit"]
+    assert "tall_figure" in piv["s2"] and "tall_figure" not in piv["s1"]
+
+
+def test_assemble_unknown_pose_is_a_clear_error(tmp_path):
+    job, bible, plan = _pose_plan_and_bible()
+    plan["shots"][0]["characters"][0]["pose"] = "sitting"
+    with pytest.raises(composer.StageError, match="pose 'sitting'"):
+        composer.assemble(job, load_config(), plan, bible, CREATIVE, tmp_path / "c")
+
+
+def test_kit_reads_pivots_per_shot_with_old_shape_fallback():
+    js = (ROOT / "assets/kit/kit.js").read_text()
+    assert "function pivotOf(REEL, sid, cid, p)" in js
+    assert "P[sid] && P[sid][cid]) || P[cid]" in js                           # per-shot first, old per-character after
+    assert js.count("pivotOf(REEL,") == 4                                     # definition, makeAct pivot, breathing body pivot, idle sway pivot
+    assert "REEL.pivots[cid]" not in js
+
+
+def test_kit_pivot_lookup_in_node():
+    """Run the kit's own lookup against both REEL shapes (extracted from the source, no DOM needed)."""
+    import shutil
+    import subprocess
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+    js = (ROOT / "assets/kit/kit.js").read_text()
+    fn = re.search(r"function pivotOf\(REEL, sid, cid, p\) \{.*?\n  \}", js, re.S).group(0)
+    script = fn + """
+    const a = {pivots: {s1: {mo: {head: [1, 2]}}, s2: {mo: {head: [3, 4]}}}};
+    const old = {pivots: {mo: {head: [5, 6]}}};
+    console.log(JSON.stringify([pivotOf(a, "s1", "mo", "head"), pivotOf(a, "s2", "mo", "head"),
+      pivotOf(old, "s1", "mo", "head"), pivotOf({}, "s1", "mo", "head"), pivotOf(a, "s1", "zz", "head")]));
+    """
+    r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+    assert json.loads(r.stdout) == [[1, 2], [3, 4], [5, 6], None, None]
+
+
+# ================================================================ kit v2
+import json as _json
+import shutil as _shutil
+import subprocess as _subprocess
+from html.parser import HTMLParser
+
+V2 = FIX / "v2"
+PLAN2 = _json.loads((V2 / "plan_v2.json").read_text())
+
+
+def v2_bible(job):
+    """The job's bible plus the fixture hero (front / three_quarter / kneeling), props and set angles."""
+    b = job.read_json("bible.json")
+    s = _json.loads((V2 / "bible_snippet.json").read_text())
+
+    def absu(e):
+        e["svg"] = str(V2 / e["svg"])
+
+    for c in s["characters"]:
+        absu(c)
+        for v in list(c["views"].values()) + list(c["poses"].values()):
+            absu(v)
+    for p in s["props"].values():
+        absu(p)
+    for st in s["settings"]:
+        for a in st["angles"].values():
+            absu(a)
+    b["characters"] += s["characters"]
+    b["props"] = s["props"]
+    b["settings"] += s["settings"]
+    return b
+
+
+def creative2(plan=PLAN2):
+    return {"settings": [{"id": "pasture", "css": "", "html": ""}],
+            "shots": [{"id": s["id"], "props": "", "fg": "", "fx": "", "js": ""} for s in plan["shots"]]}
+
+
+class _Node:
+    def __init__(self, tag, attrs, parent):
+        self.tag, self.attrs, self.parent, self.kids = tag, dict(attrs), parent, []
+
+    @property
+    def id(self):
+        return self.attrs.get("id")
+
+    def walk(self):
+        yield self
+        for k in self.kids:
+            yield from k.walk()
+
+    def classes(self):
+        return (self.attrs.get("class") or "").split()
+
+    def within(self, other):
+        n = self.parent
+        while n is not None:
+            if n is other:
+                return True
+            n = n.parent
+        return False
+
+
+class _Tree(HTMLParser):
+    VOID = {"meta", "link", "br", "img", "hr", "input"}
+
+    def __init__(self, text):
+        super().__init__(convert_charrefs=True)
+        self.root = _Node("#doc", [], None)
+        self.cur = self.root
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        n = _Node(tag, attrs, self.cur)
+        self.cur.kids.append(n)
+        if tag not in self.VOID:
+            self.cur = n
+
+    def handle_startendtag(self, tag, attrs):
+        self.cur.kids.append(_Node(tag, attrs, self.cur))
+
+    def handle_endtag(self, tag):
+        n = self.cur
+        while n is not None and n.tag != tag:
+            n = n.parent
+        if n is not None and n.parent is not None:
+            self.cur = n.parent
+
+    def by_id(self):
+        return {n.id: n for n in self.root.walk() if n.id}
+
+
+@pytest.fixture(scope="module")
+def v2(tmp_path_factory):
+    out = tmp_path_factory.mktemp("v2proj") / "composition"
+    job = Job.load("lucknow-p1")
+    composer.assemble(job, load_config(), PLAN2, v2_bible(job), creative2(), out)
+    html = (out / "index.html").read_text()
+    t = _Tree(html)
+    return {"out": out, "html": html, "tree": t, "ids": t.by_id(), "reel": _reel(html)}
+
+
+def _child_classes(node):
+    return [c.classes()[0] if c.classes() else c.tag for c in node.kids]
+
+
+def test_v2_layers_in_order(v2):
+    cam = v2["ids"]["s2-cam"]
+    kinds = _child_classes(cam)
+    assert kinds == ["probe", "set", "props", "actors", "fx", "fg-set", "fg"], kinds
+    assert "set-angle" in cam.kids[1].classes() and "fg-edge" in cam.kids[-1].classes()
+    # angle shots have no creative set markup: the angle svg is the background (sized 1296x2304 by CSS)
+    assert 'id="s2-bg-sky"' in v2["html"] and 'id="s2-fr-fg-left"' in v2["html"]
+
+
+def test_v2_angle_layers_split_back_and_front(v2):
+    ids = v2["ids"]
+    for g in ("sky", "far", "mid", "ground"):
+        assert "display" not in ids[f"s1-bg-{g}"].attrs
+        assert ids[f"s1-fr-{g}"].attrs.get("display") == "none"
+    for g in ("fg-left", "fg-right"):
+        assert ids[f"s1-bg-{g}"].attrs.get("display") == "none"
+        assert "display" not in ids[f"s1-fr-{g}"].attrs
+    # the two copies of a shot's angle never share an id, nor do two shots
+    assert 'id="s1-bg-skyg"' in v2["html"] and 'id="s1-fr-skyg"' in v2["html"]
+    all_ids = [n.id for n in v2["tree"].root.walk() if n.id]
+    assert len(all_ids) == len(set(all_ids))
+    # reverse angle for s2, wide for s1
+    assert "#1d2a36" in v2["html"] and "#3a2418" in v2["html"]
+
+
+def test_v2_held_prop_inside_the_arm_group(v2):
+    ids = v2["ids"]
+    for host in ("s1", "s2", "s5"):
+        held = ids[f"{host}-prop-phone"]
+        assert held.within(ids[f"{host}-hero-arm-r"]), host
+        assert not held.within(ids[f"{host}-hero-arm-l"])
+        assert f"{host}-prop-phone-anchor-beam" in ids and f"{host}-prop-phone-anchor-grip" in ids
+    # the grip lands on the arm's data-hand point (387,655): x = 387 - 45*0.9, y = 655 - 105*0.9
+    nested = next(n for n in ids["s1-prop-phone"].kids if n.tag == "svg")
+    assert float(nested.attrs["x"]) == pytest.approx(387 - 45 * 0.9, abs=0.01)
+    assert float(nested.attrs["y"]) == pytest.approx(655 - 105 * 0.9, abs=0.01)
+    assert float(nested.attrs["width"]) == pytest.approx(90 * 0.9)
+    # a held prop is not also a ground prop
+    assert "prop" not in ids["s1-prop-phone"].classes()
+
+
+def test_v2_held_prop_in_every_drawing_with_own_ids(v2):
+    ids = v2["ids"]
+    # s2's hero has three drawings (front, three-quarter facing left, kneeling): each holds its own phone copy
+    for suffix in ("", "-v1", "-v2"):
+        assert f"s2-prop-phone{suffix}" in ids, suffix
+    assert ids["s2-prop-phone-v1"].within(ids["s2-hero-v1-arm-r"])
+    assert ids["s2-prop-phone-v2"].within(ids["s2-hero-v2-arm-r"])
+
+
+def test_v2_depth_order_by_ground_y(v2):
+    ids = v2["ids"]
+    for host, order in (("s1", ["s1-prop-cow", "s1-hero"]), ("s2", ["s2-prop-cow", "s2-hero"])):
+        actors = ids[host + "-cam"].kids[[c.classes()[0] if c.classes() else "" for c in ids[host + "-cam"].kids].index("actors")]
+        assert [c.id for c in actors.kids] == order       # cow (farther, smaller y) is drawn first
+    cow = ids["s1-prop-cow"]
+    assert "left" in cow.kids[0].classes() and "tail" not in cow.id
+    assert "s1-prop-cow-tail" in ids and "s1-prop-cow-head" in ids
+
+
+def test_v2_continuous_shots_are_merged(v2):
+    ids, reel = v2["ids"], v2["reel"]
+    assert "s3" not in ids and "s4" not in ids and "s3-cam" not in ids
+    assert reel["hosts"] == {"s3": "s2", "s4": "s2"}
+    assert float(ids["s2"].attrs["data-start"]) == 3.0
+    # the merged group runs 3.0 .. 14.0, plus 0.35 s overlap for the whip pan into s5
+    assert float(ids["s2"].attrs["data-duration"]) == pytest.approx(11.35)
+    ev = reel["actors"]["s2"]["hero"]["events"]
+    assert [(e["t"], e["kind"]) for e in ev] == [(8.0, "turn"), (11.2, "pose_to")]
+    vs = reel["actors"]["s2"]["hero"]["variants"]
+    assert [(v["view"], v["pose"], v["facing"]) for v in vs] == [
+        ("front", "standing", "right"), ("three_quarter", "standing", "left"), ("three_quarter", "kneeling", "left")]
+    # the three-quarter drawing (cheek patch) is the one in the second .var
+    var1 = ids["s2-hero-v1-var"]
+    assert "#d0907a" in v2["html"].split('id="s2-hero-v1-var"')[1].split('id="s2-hero-v2-var"')[0]
+    assert var1.attrs["style"].endswith("opacity:0") and "style" not in ids["s2-hero-var"].attrs
+
+
+def test_v2_tracks_alternate_and_overlap(v2):
+    ids, reel = v2["ids"], v2["reel"]
+    host_ids = ["s1", "s2", "s5", "s6", "s7", "s8"]
+    assert [ids[h].attrs["data-track-index"] for h in host_ids] == ["1", "2", "1", "2", "1", "2"]
+    spans = {h: (float(ids[h].attrs["data-start"]), float(ids[h].attrs["data-start"]) + float(ids[h].attrs["data-duration"]))
+             for h in host_ids}
+    # each clip is extended by the overlap of the transition into the next group
+    assert spans["s1"][1] == pytest.approx(3.6)       # cross_dissolve 0.6
+    assert spans["s2"][1] == pytest.approx(14.35)     # whip_pan 0.35
+    assert spans["s5"][1] == pytest.approx(18.5)      # zoom_through 0.5
+    assert spans["s6"][1] == pytest.approx(20.5)      # flash: no overlap
+    assert spans["s7"][1] == pytest.approx(23.0)      # dip_to_black: no overlap
+    assert spans["s8"][1] == pytest.approx(26.0)
+    for a, b in zip(host_ids, host_ids[1:]):
+        if spans[a][1] > spans[b][0]:                 # overlapping clips are on different tracks
+            assert ids[a].attrs["data-track-index"] != ids[b].attrs["data-track-index"]
+    assert {h: (t["type"], t["dur"], t["overlap"], t["from"]) for h, t in reel["trans"].items()} == {
+        "s2": ("cross_dissolve", 0.6, 0.6, "s1"), "s5": ("whip_pan", 0.35, 0.35, "s2"),
+        "s6": ("zoom_through", 0.5, 0.5, "s5"), "s7": ("flash", 0.15, 0.0, "s6"),
+        "s8": ("dip_to_black", 0.6, 0.0, "s7")}
+    assert ids["captions"].attrs["data-track-index"] == "3"      # off the shots' tracks
+    assert "flash" in ids
+
+
+def test_v2_anchors_and_prop_pivots_exposed(v2):
+    rp = v2["reel"]["props"]["s2"]
+    assert rp["phone"]["held_by"] == "hero" and {"beam", "grip"} <= set(rp["phone"]["anchors"])
+    assert rp["cow"]["pivots"]["tail"] == [84, 190]
+    assert v2["reel"]["actors"]["s1"]["hero"]["variants"][0]["pivots"]["leg-l"] == [271, 640]
+
+
+def test_v2_actors_have_legs_and_hand_points(v2):
+    ids = v2["ids"]
+    assert "s2-hero-leg-l" in ids and "s2-hero-leg-r" in ids
+    assert v2["html"].count("data-hand=") >= 2
+
+
+def test_v2_walk_target_is_in_the_reel_plan(v2):
+    hero = [c for c in v2["reel"]["plan"]["shots"][1]["characters"] if c["id"] == "hero"][0]
+    assert hero["actions"][0] == {"do": "walk_to", "x": 0.6, "y": 0.8, "t": 3.6, "dur": 2.0}
+    assert v2["reel"]["actors"]["s2"]["hero"]["start"] == [0.25, 0.8]
+
+
+def test_v2_fg_clip_and_creative_layer_order(tmp_path):
+    job = Job.load("lucknow-p1")
+    cre = creative2()
+    cre["shots"][0].update(props='<i id="pp"></i>', fg='<i id="ff"></i>', fx='<i id="xx"></i>')
+    html = (composer.assemble(job, load_config(), PLAN2, v2_bible(job), cre, tmp_path / "c") / "index.html").read_text()
+    t = _Tree(html)
+    ids = t.by_id()
+    kids = _child_classes(ids["s1-cam"])
+    assert kids.index("props") < kids.index("actors") < kids.index("fx") < kids.index("fg-set") < kids.index("fg")
+    assert ids["s1-pp"].within(ids["s1-cam"].kids[kids.index("props")])
+    assert ids["s1-xx"].within(ids["s1-cam"].kids[kids.index("fx")])
+    assert "fg-edge" in ids["s1-cam"].kids[kids.index("fg")].classes()
+    assert "clip-path:polygon(0% 0%,18% 0%" in html
+
+
+def test_v2_creative_markup_of_continuous_shots_is_wrapped_and_css_expanded(tmp_path):
+    job = Job.load("lucknow-p1")
+    cre = creative2()
+    cre["shots"][2].update(fx='<i class="glow"></i>', props='<i class="rock"></i>')
+    cre["css"] = "#s3 .glow { opacity: .5 } #s1 .a { color: red }"
+    html = (composer.assemble(job, load_config(), PLAN2, v2_bible(job), cre, tmp_path / "c") / "index.html").read_text()
+    ids = _Tree(html).by_id()
+    assert ids["s3-fxw"].within(ids["s2-cam"]) and ids["s3"].within(ids["s2-cam"])   # wrappers inside the host's DOM
+    assert "#s3 .glow, #s3-fgw .glow, #s3-fxw .glow" in html
+    assert "#s1 .a" in html
+
+
+def test_v2_missing_held_by_is_a_clear_error(tmp_path):
+    job = Job.load("lucknow-p1")
+    plan = copy.deepcopy(PLAN2)
+    plan["shots"][0]["props"][0]["held_by"] = "nobody"
+    with pytest.raises(composer.StageError, match="nobody"):
+        composer.assemble(job, load_config(), plan, v2_bible(job), creative2(plan), tmp_path / "c")
+
+
+def test_v1_plan_has_no_v2_dom_or_reel_keys(assembled):
+    html = (assembled / "index.html").read_text()
+    reel = _reel(html)
+    assert not ({"hosts", "trans", "actors", "props"} & set(reel))
+    for marker in ('class="var"', 'class="fx"', 'class="fg-set"', 'class="probe"', 'id="flash"', "fg-edge\""):
+        assert marker not in html, marker
+    assert html.count('data-track-index="1"') == len(PLAN["shots"])
+    assert 'id="captions" class="clip" data-start="0" data-duration="30.0" data-track-index="2"' in html
+    # creative props stay in front of the actors in v1, exactly as before
+    assert html.index('class="actors"') < html.index('class="props"') < html.index('class="fg"')
+
+
+def test_shot_groups_normalisation():
+    plan = {"shots": [
+        {"id": "a", "start": 0, "end": 2, "setting": "x", "angle": "w"},
+        {"id": "b", "start": 2, "end": 4, "setting": "x", "angle": "w", "transition_in": "continuous"},
+        {"id": "c", "start": 4, "end": 6, "setting": "x", "angle": "r", "transition_in": "continuous"},   # angle differs: a cut
+        {"id": "d", "start": 6, "end": 8, "setting": "x", "angle": "r", "transition_in": "bogus"},          # unknown: a cut
+        {"id": "e", "start": 8, "end": 10, "setting": "x", "angle": "r", "transition_in": "fade"},          # alias
+        {"id": "f", "start": 10, "end": 12, "setting": "x", "angle": "r"}]}                                  # legacy
+    g = composer.shot_groups(plan)
+    assert [[s["id"] for s in x["shots"]] for x in g] == [["a", "b"], ["c"], ["d"], ["e"], ["f"]]
+    assert [x["in"] for x in g] == [None, "cut", "cut", "cross_dissolve", None]
+    assert [x["clip_end"] for x in g] == [4, 6, 8.6, 10, 12]      # e's dissolve extends d; f is legacy
+
+
+def test_actor_plan_implicit_swaps_from_later_shots():
+    shots = [{"id": "a", "start": 0, "end": 2, "characters": [{"id": "h", "facing": "right"}]},
+             {"id": "b", "start": 2, "end": 4, "characters": [{"id": "h", "facing": "left", "pose": "sitting",
+              "actions": [{"do": "turn", "facing": "right", "t": 3.0}]}]}]
+    ap = composer.actor_plan(shots)["h"]
+    assert ap["variants"] == [("front", "standing", "right"), ("front", "sitting", "left"), ("front", "sitting", "right")]
+    assert [(e["t"], e["from"], e["to"], e["kind"]) for e in ap["events"]] == [(2, 0, 1, "pose_to"), (3.0, 1, 2, "turn")]
+
+
+def test_insert_into_group_handles_nesting_and_self_closing():
+    svg = '<svg><g id="a" x="1"><g><path/></g><g id="b"/></g><g id="c"></g></svg>'
+    out, ok = composer._insert_into_group(svg, "a", "<X/>")
+    assert ok and out == '<svg><g id="a" x="1"><g><path/></g><g id="b"/><X/></g><g id="c"></g></svg>'
+    out, ok = composer._insert_into_group('<svg><g id="b"/></svg>', "b", "<X/>")
+    assert ok and out == '<svg><g id="b"><X/></g></svg>'
+    assert composer._insert_into_group(svg, "zz", "<X/>") == (svg, False)
+
+
+# ---------------------------------------------------------------- kit.js in node (fake gsap timeline recorder)
+HARNESS = r"""
+const fs = require("fs"), vm = require("vm");
+const spec = JSON.parse(fs.readFileSync(0, "utf8"));
+const calls = [];
+const rect = spec.rects || {};
+const els = {};
+function el(id) {
+  if (!els[id]) els[id] = { id: id, querySelector: () => el(id + "|q"), querySelectorAll: () => [],
+    getBoundingClientRect: () => rect[id] || { left: 0, top: 0, width: 100, height: 100 } };
+  return els[id];
+}
+const requested = [];
+const document = { getElementById: (id) => { requested.push(id); return (spec.missing || []).includes(id) ? null : el(id); }, querySelectorAll: () => [] };
+let now = 0;
+const tl = {};
+for (const m of ["fromTo", "to", "set", "from"]) tl[m] = function (target, a, b, c) {
+  const id = typeof target === "string" ? target : target && target.id;
+  calls.push(m === "fromTo" ? { m, id, from: a, to: b, t: c } : { m, id, to: a, t: b });
+  return tl;
+};
+tl.time = function (t) { if (t === undefined) return now; calls.push({ m: "time", t }); now = t; return tl; };
+const win = {};
+vm.runInNewContext(fs.readFileSync(spec.kit, "utf8"), { window: win, document, console });
+const shotsFns = {};
+for (const [sid, body] of Object.entries(spec.js || {})) shotsFns[sid] = new Function("tl", "k", body);
+win.kit.build(tl, spec.reel, shotsFns);
+process.stdout.write(JSON.stringify({ calls, requested }));
+"""
+
+
+class _Calls(list):
+    requested: list
+
+
+def run_kit(reel, js=None, rects=None, missing=None):
+    if not _shutil.which("node"):
+        pytest.skip("node not installed")
+    spec = {"kit": str(ROOT / "assets/kit/kit.js"), "reel": reel, "js": js or {}, "rects": rects or {}, "missing": missing or []}
+    r = _subprocess.run(["node", "-e", HARNESS], input=_json.dumps(spec), capture_output=True, text=True, timeout=60)
+    assert r.returncode == 0, r.stderr
+    out = _json.loads(r.stdout)
+    calls = _Calls(out["calls"])
+    calls.requested = out["requested"]
+    return calls
+
+
+def _mini_reel(shots, trans=None, hosts=None, actors=None, props=None, plan_extra=None):
+    reel = {"plan": {"duration": 30, "shots": shots, "captions": [], **(plan_extra or {})}, "mouths": {}, "blinks": {},
+            "palette": {}, "pivots": {}}
+    if actors is not None:
+        reel.update(actors=actors, hosts=hosts or {}, trans=trans or {}, props=props or {})
+    return reel
+
+
+def _hero_info(variants=None, events=None, start=(0.25, 0.8), legs=True):
+    piv = {"body": [300, 880], "head": [300, 350], "arm-l": [242, 382], "arm-r": [358, 382]}
+    if legs:
+        piv.update({"leg-l": [271, 640], "leg-r": [329, 640]})
+    vs = variants or [{"id": "s1-hero", "view": "front", "pose": "standing", "facing": "right", "origin": "300px 880px", "pivots": piv}]
+    return {"start": list(start), "scale": 1.0, "appear": 0, "events": events or [], "variants": vs}
+
+
+def _tw(calls, id=None, m=None):
+    return [c for c in calls if (id is None or c.get("id") == id) and (m is None or c["m"] == m)]
+
+
+def test_kit_walk_to_swings_legs_in_alternation():
+    shot = {"id": "s1", "start": 0.0, "end": 6.0, "characters": [
+        {"id": "hero", "actions": [{"do": "walk_to", "x": 0.65, "y": 0.8, "t": 1.0, "dur": 2.0}]}]}
+    calls = run_kit(_mini_reel([shot], actors={"s1": {"hero": _hero_info()}}))
+    move = [c for c in _tw(calls, "s1-hero", "fromTo") if c["to"].get("x") not in (None,) and c["to"].get("duration") == 2.0][0]
+    assert move["t"] == 1.0 and move["to"]["x"] == pytest.approx((0.65 - 0.25) * 1080) and move["to"]["y"] == 0
+    assert move["to"]["ease"] == "power1.inOut"                      # eased at both ends
+    ll, lr = _tw(calls, "s1-hero-leg-l", "fromTo"), _tw(calls, "s1-hero-leg-r", "fromTo")
+    assert len(ll) == len(lr) == 4                                   # 2 s at 2 steps/s
+    assert [c["to"]["rotation"] for c in ll] == [18, -18, 18, 0]     # swings +-18 and settles
+    assert [c["to"]["rotation"] for c in lr] == [-18, 18, -18, 0]    # the other leg in alternation
+    assert [c["t"] for c in ll] == [1.0, 1.5, 2.0, 2.5]
+    assert ll[0]["to"]["svgOrigin"] == "271 640" and lr[0]["to"]["svgOrigin"] == "329 640"
+    bob = [c for c in _tw(calls, "s1-hero-body", "fromTo") if c["to"].get("y") is not None]
+    assert len(bob) == 8 and bob[0]["to"]["y"] == -6 and bob[1]["to"]["y"] == 0
+
+
+def test_kit_walk_without_legs_only_bobs_and_chains_walks():
+    shot = {"id": "s1", "start": 0.0, "end": 8.0, "characters": [{"id": "hero", "actions": [
+        {"do": "walk_to", "x": 0.5, "y": 0.8, "t": 1.0, "dur": 1.0}, {"do": "walk_to", "x": 0.3, "y": 0.9, "t": 4.0, "dur": 1.0}]}]}
+    calls = run_kit(_mini_reel([shot], actors={"s1": {"hero": _hero_info(legs=False)}}), missing=["s1-hero-leg-l", "s1-hero-leg-r"])
+    assert not [c for c in calls if "leg" in (c.get("id") or "")]
+    assert _tw(calls, "s1-hero-body", "fromTo")
+    moves = [c for c in _tw(calls, "s1-hero", "fromTo") if c["to"].get("duration") == 1.0]
+    assert moves[1]["from"]["x"] == moves[0]["to"]["x"] == pytest.approx(0.25 * 1080)     # chained from where it stopped
+    assert moves[1]["to"]["x"] == pytest.approx(0.05 * 1080) and moves[1]["to"]["y"] == pytest.approx(0.1 * 1920)
+
+
+def _swap_info():
+    v = [{"id": "s1-hero", "view": "front", "pose": "standing", "facing": "right", "origin": "300px 880px", "pivots": {}},
+         {"id": "s1-hero-v1", "view": "three_quarter", "pose": "standing", "facing": "left", "origin": "300px 880px", "pivots": {}},
+         {"id": "s1-hero-v2", "view": "three_quarter", "pose": "kneeling", "facing": "left", "origin": "300px 880px", "pivots": {}}]
+    return _hero_info(v, [{"t": 2.0, "from": 0, "to": 1, "kind": "turn"}, {"t": 4.0, "from": 1, "to": 2, "kind": "pose_to"}])
+
+
+def test_kit_turn_and_pose_to_swap_drawings():
+    shot = {"id": "s1", "start": 0.0, "end": 6.0, "characters": [{"id": "hero"}]}
+    calls = run_kit(_mini_reel([shot], actors={"s1": {"hero": _swap_info()}}))
+    # squash the old drawing, swap on one frame, unsquash the new one (never both half visible)
+    out, inc = _tw(calls, "s1-hero-var", "fromTo")[0], _tw(calls, "s1-hero-v1-var", "fromTo")[0]
+    assert out["t"] == 2.0 and out["to"]["duration"] == 0.06 and out["to"]["scaleX"] < 1       # turn: squash in x
+    assert inc["t"] == 2.06 and inc["from"]["scaleX"] < 1 and inc["to"]["scaleX"] == 1
+    hide = [c for c in _tw(calls, "s1-hero-var", "set") if c.get("to", c.get("vars", {})).get("opacity") == 0 or
+            c.get("vars", {}).get("opacity") == 0]
+    show = [c for c in _tw(calls, "s1-hero-v1-var", "set")]
+    assert hide and show and hide[0]["t"] == show[0]["t"] == 2.06
+    out2, inc2 = _tw(calls, "s1-hero-v1-var", "fromTo")[1], _tw(calls, "s1-hero-v2-var", "fromTo")[0]
+    assert out2["t"] == 4.0 and out2["to"]["duration"] == 0.08 and inc2["t"] == 4.08          # pose change: 0.16 s
+    assert out2["to"]["scaleY"] < 1 and inc2["from"]["scaleY"] < 1                                    # squash in y
+
+
+def test_kit_acting_follows_the_visible_drawing_and_mouths_cover_all_drawings():
+    shot = {"id": "s1", "start": 0.0, "end": 6.0, "characters": [{"id": "hero", "acting": [
+        {"t": 1.0, "do": "brows_raise"}, {"t": 5.0, "do": "brows_raise"}]}]}
+    reel = _mini_reel([shot], actors={"s1": {"hero": _swap_info()}})
+    reel["mouths"] = {"s1": {"hero": [[0.0, 0], [1.5, 2]]}}
+    calls = run_kit(reel)
+    assert _tw(calls, "s1-hero-brows")[0]["t"] == 1.0                 # before the turn: the first drawing
+    assert {c["id"] for c in _tw(calls, m="fromTo") if c["id"].endswith("-brows")} == {"s1-hero-brows", "s1-hero-v2-brows"}
+    assert any(c["id"] == "s1-hero-v2-brows" and c["t"] == 5.0 for c in calls)   # after pose_to: the kneeling drawing
+    sets = {c["id"] for c in _tw(calls, m="set") if "mouth" in c["id"]}
+    assert {f"s1-hero{v}-mouth-open" for v in ("", "-v1", "-v2")} <= sets
+
+
+@pytest.mark.parametrize("kind,dur,check", [
+    ("cross_dissolve", 0.6, lambda c: [(x["id"], x["to"].get("opacity"), x["t"]) for x in _tw(c, "s2-in", "fromTo")] == [("s2-in", 1, 5.0)]
+        and not _tw(c, "s1-in")),
+    ("whip_pan", 0.35, None), ("zoom_through", 0.5, None), ("flash", 0.15, None), ("dip_to_black", 0.6, None),
+    ("cut", 0, None), ("match_cut", 0, None)])
+def test_kit_transitions(kind, dur, check):
+    s1 = {"id": "s1", "start": 0.0, "end": 5.0, "camera": {"focus_x": 0.3, "focus_y": 0.4}, "characters": []}
+    s2 = {"id": "s2", "start": 5.0, "end": 9.0, "characters": []}
+    tr = {"s2": {"type": kind, "dur": dur, "overlap": 0 if kind in ("flash", "dip_to_black", "cut", "match_cut") else dur, "t": 5.0, "from": "s1"}}
+    calls = run_kit(_mini_reel([s1, s2], trans=tr, actors={"s1": {}, "s2": {}}))
+    a, b = _tw(calls, "s1-in", "fromTo"), _tw(calls, "s2-in", "fromTo")
+    if kind == "cross_dissolve":
+        assert not a and len(b) == 1 and b[0]["t"] == 5.0 and b[0]["to"]["duration"] == 0.6
+        assert (b[0]["from"]["opacity"], b[0]["to"]["opacity"]) == (0, 1)       # the incoming fades in over the outgoing one
+    elif kind == "whip_pan":
+        assert (a[0]["to"]["x"], a[0]["from"]["x"]) == (-1080, 0) and (b[0]["from"]["x"], b[0]["to"]["x"]) == (1080, 0)
+        assert a[0]["t"] == b[0]["t"] == 5.0 and a[0]["to"]["duration"] == b[0]["to"]["duration"] == 0.35
+        assert a[0]["to"]["ease"] == b[0]["to"]["ease"]                         # same ease: the two stay glued
+        assert a[0]["to"]["filter"].startswith("blur(") and b[0]["from"]["filter"] == a[0]["to"]["filter"]
+    elif kind == "zoom_through":
+        assert a[0]["to"]["scale"] > 1.5 and a[0]["from"]["transformOrigin"] == "30% 40%"    # into the outgoing focus
+        sc = [x for x in b if "scale" in x["from"]][0]
+        assert (sc["from"]["scale"], sc["to"]["scale"], sc["to"]["duration"]) == (1.15, 1, 0.5)
+    elif kind == "flash":
+        f = _tw(calls, "#flash", "fromTo")
+        assert [(x["t"], x["to"]["opacity"], x["to"]["duration"]) for x in f] == [(4.95, 1, 0.05), (5.0, 0, 0.1)]
+    elif kind == "dip_to_black":
+        d = _tw(calls, "#dip", "fromTo")
+        assert [(x["t"], x["to"]["opacity"], x["to"]["duration"]) for x in d] == [(4.7, 1, 0.3), (5.0, 0, 0.3)]
+    else:
+        assert not a and not b and not _tw(calls, "#dip") and not _tw(calls, "#flash")
+
+
+def test_kit_legacy_transition_out_still_works_without_v2_keys():
+    s1 = {"id": "s1", "start": 0.0, "end": 5.0, "transition_out": "fade", "characters": []}
+    s2 = {"id": "s2", "start": 5.0, "end": 9.0, "transition_out": "dip_to_black", "characters": []}
+    s3 = {"id": "s3", "start": 9.0, "end": 12.0, "characters": []}
+    calls = run_kit(_mini_reel([s1, s2, s3]))
+    fade_out = _tw(calls, "s1-in", "fromTo")[0]
+    assert fade_out["t"] == 4.7 and fade_out["to"]["opacity"] == 0 and fade_out["to"]["duration"] == 0.3
+    assert _tw(calls, "s2-in", "fromTo")[0]["from"]["opacity"] == 0 and _tw(calls, "s2-in", "fromTo")[0]["t"] == 5.0
+    assert [(c["t"], c["to"]["opacity"]) for c in _tw(calls, "#dip", "fromTo")] == [(8.75, 1), (9.0, 0)]
+
+
+def test_kit_continuous_shots_only_add_a_camera_move():
+    s1 = {"id": "s1", "start": 0.0, "end": 4.0, "camera": {"type": "push_in", "from": 1.0, "to": 1.1}, "characters": [{"id": "hero"}]}
+    s2 = {"id": "s2", "start": 4.0, "end": 7.0, "transition_in": "continuous", "characters": [{"id": "hero"}],
+          "camera": {"type": "push_in", "from": 1.2, "to": 1.3}}
+    s3 = {"id": "s3", "start": 7.0, "end": 9.0, "transition_in": "continuous", "characters": [{"id": "hero"}]}
+    reel = _mini_reel([s1, s2, s3], hosts={"s2": "s1", "s3": "s1"}, actors={"s1": {"hero": _hero_info()}}, trans={})
+    calls = run_kit(reel, missing=["s2-cam", "s3-cam", "s2-in", "s3-in", "s2", "s3", "s2-fgw", "s2-fxw", "s3-fgw", "s3-fxw"])
+    cam = _tw(calls, "s1-cam", "fromTo")
+    assert [c["t"] for c in cam] == [0.0, 4.0, 4.5, 7.0, 7.5]
+    assert cam[1]["to"]["duration"] == 0.5 and cam[1]["to"]["ease"] == "power2.inOut"     # the 0.5 s eased move at the boundary
+    assert cam[1]["from"]["scale"] == pytest.approx(cam[0]["to"]["scale"])                 # starts where the last framing ended
+    assert cam[1]["to"]["scale"] == pytest.approx(1.2) and cam[2]["to"]["scale"] == pytest.approx(1.3)
+    assert cam[3]["to"]["duration"] == 0.5                                                 # s3: no camera -> keeps the framing
+    assert not [c for c in calls if (c.get("id") or "").startswith(("s2-", "s3-")) and c["id"] not in ("s2-hero",)]
+    # blinks / breathing / mouths run once, on the host's drawing
+    assert len([c for c in _tw(calls, "s1-hero-body", "fromTo") if c["to"].get("scaleY") == 1.012]) == 1
+
+
+def test_kit_continuous_newcomer_fades_in_and_walk_merges():
+    s1 = {"id": "s1", "start": 0.0, "end": 4.0, "characters": [{"id": "hero"}]}
+    s2 = {"id": "s2", "start": 4.0, "end": 8.0, "transition_in": "continuous", "characters": [
+        {"id": "hero", "actions": [{"do": "walk_to", "x": 0.5, "y": 0.8, "t": 5.0, "dur": 1.0}]}, {"id": "elder"}]}
+    actors = {"s1": {"hero": _hero_info(), "elder": dict(_hero_info(), variants=[dict(_hero_info()["variants"][0], id="s1-elder")])}}
+    calls = run_kit(_mini_reel([s1, s2], hosts={"s2": "s1"}, actors=actors), missing=["s2-cam"])
+    fade = _tw(calls, "s1-elder", "fromTo")[0]
+    assert fade["t"] == 4.0 and fade["from"]["opacity"] == 0 and fade["to"]["opacity"] == 1
+    assert any(c["id"] == "s1-hero" and c["to"].get("duration") == 1.0 and c["t"] == 5.0 for c in _tw(calls, m="fromTo"))
+
+
+def test_kit_props_enter_and_anchor():
+    s1 = {"id": "s1", "start": 2.0, "end": 8.0, "characters": [{"id": "hero"}]}
+    props = {"s1": {"cow": {"id": "cow", "held_by": None, "enter_t": 4.0, "motion": "slide_in", "pivots": {"tail": [84, 190]}, "anchors": ["grip"]},
+                    "phone": {"id": "phone", "held_by": "hero", "enter_t": 5.0, "motion": "fade", "pivots": {}, "anchors": ["beam"]},
+                    "rock": {"id": "rock", "held_by": None, "enter_t": 2.0, "motion": "fade", "pivots": {}, "anchors": []}}}
+    js = {"s1": "var a = k.anchor('phone','beam', 6.0); tl.set('.x', {x: a.x, y: a.y}, 6.0);"
+                "tl.to(k.part('cow','tail'), {rotation: 10}, 3.0); tl.set('.p', {v: k.pivot('cow','tail')}, 3.0);"
+                "tl.set('.n', {v: String(k.anchor('phone','nothing', 6.0))}, 3.0);"}
+    rects = {"s1-prop-phone-anchor-beam": {"left": 300, "top": 500, "width": 4, "height": 4}, "s1-probe": {"left": 100, "top": 200, "width": 200, "height": 200}}
+    calls = run_kit(_mini_reel([s1], actors={"s1": {"hero": _hero_info(start=(0.5, 0.8))}}, props=props), js=js, rects=rects,
+                    missing=["s1-prop-phone-anchor-nothing", "s1-cow-tail"])
+    cow = _tw(calls, "s1-prop-cow", "fromTo")[0]
+    assert cow["t"] == 4.0 and cow["from"]["x"] == 120 and cow["to"]["x"] == 0
+    assert not _tw(calls, "s1-prop-rock")                                             # present from the start: no tween
+    assert _tw(calls, "s1-prop-phone", "fromTo")[0]["t"] == 5.0                       # held: fades with the hand
+    x = _tw(calls, ".x", "set")[0]["to"]
+    assert x == {"x": (302 - 100) / 2.0, "y": (502 - 200) / 2.0}                      # centre of the marker, in stage units (probe scale 2)
+    seeks = [c for c in calls if c["m"] == "time"]
+    assert [s["t"] for s in seeks][:2] == [6.0, 0]                                    # measured at t, then restored
+    assert _tw(calls, "s1-prop-cow-tail", "to")[0]["to"]["rotation"] == 10            # k.part falls back to a prop's named group
+    assert _tw(calls, ".p", "set")[0]["to"]["v"] == "84 190"
+    assert _tw(calls, ".n", "set")[0]["to"]["v"] == "null"
+
+
+def test_kit_anchor_follows_the_visible_drawing_of_the_holder():
+    v = _swap_info()
+    s1 = {"id": "s1", "start": 0.0, "end": 6.0, "characters": [{"id": "hero"}]}
+    props = {"s1": {"phone": {"id": "phone", "held_by": "hero", "enter_t": 0, "motion": "fade", "pivots": {}, "anchors": ["beam"]}}}
+    js = {"s1": "k.anchor('phone','beam', 1.0); k.anchor('phone','beam', 3.0); k.anchor('phone','beam', 5.0);"}
+    calls = run_kit(_mini_reel([s1], actors={"s1": {"hero": v}}, props=props), js=js)
+    assert [c["t"] for c in calls if c["m"] == "time"] == [1.0, 0, 3.0, 0, 5.0, 0]
+    # the marker measured is the one inside the drawing visible at that time (front, three-quarter, kneeling)
+    markers = [i for i in calls.requested if "-anchor-beam" in i]
+    assert markers == ["s1-prop-phone-anchor-beam", "s1-prop-phone-v1-anchor-beam", "s1-prop-phone-v2-anchor-beam"]
+
+
+def _psnr(a, b):
+    """PSNR between two PNGs via ffmpeg (inf when identical)."""
+    r = _subprocess.run(["ffmpeg", "-hide_banner", "-i", str(a), "-i", str(b), "-lavfi", "psnr", "-f", "null", "-"],
+                        capture_output=True, text=True, timeout=60)
+    m = re.search(r"average:(\S+)", r.stderr)
+    assert m, r.stderr[-300:]
+    return float("inf") if m.group(1) == "inf" else float(m.group(1))
+
+
+@pytest.mark.render
+def test_v2_fixture_renders_and_transitions_overlap(tmp_path):
+    """Smoke: the v2 fixture passes `check` with 0 errors; stills around each transition and during the walk exist
+    and differ the way they should (look at them in tmp: dissolve = both shots visible, whip = blurred sideways
+    slide, walk = legs alternate, phone stays in the hand when the arm rotates, fg only at the edges)."""
+    job = Job.load("lucknow-p1")
+    cfg = load_config()
+    cre = creative2()
+    cre["shots"][1].update(fx='<div class="beamdot" style="position:absolute;left:0;top:0;width:24px;height:24px;'
+                              'margin:-12px 0 0 -12px;border-radius:50%;background:#ff3b3b"></div>',
+                           js='var a = k.anchor("phone","beam",5.0); if (a) tl.set(k.el(".beamdot"), {x: a.x, y: a.y}, 5.0);'
+                              'tl.to(k.part("cow","tail"), {rotation: 12, svgOrigin: k.pivot("cow","tail"), duration: .6}, 4.0);')
+    proj = composer.assemble(job, cfg, PLAN2, v2_bible(job), cre, tmp_path / "composition")
+    errs, _ = render.findings(render.check(cfg, proj))
+    assert errs == []
+    times = [2.9, 3.3, 3.9, 4.3, 4.55, 7.9, 8.4, 11.1, 11.6, 13.2, 13.9, 14.2, 14.6, 20.4, 20.52, 22.8, 23.0, 23.6]
+    frames = dict(zip(times, render.snapshot(cfg, proj, times, tmp_path / "qa")))
+    assert all(p.exists() and p.stat().st_size > 5000 for p in frames.values())
+    assert _psnr(frames[3.3], frames[2.9]) < 40 and _psnr(frames[3.3], frames[3.9]) < 40     # mid-dissolve is neither shot
+    assert _psnr(frames[4.3], frames[4.55]) < 40                                              # the walk moves
+    assert _psnr(frames[14.2], frames[13.9]) < 30 and _psnr(frames[14.2], frames[14.6]) < 30  # mid-whip differs from both ends
+    assert _psnr(frames[8.4], frames[7.9]) < 40                                               # the turn changed the drawing
+    assert _psnr(frames[20.52], frames[20.4]) < 20                                            # white flash
+    assert _psnr(frames[23.0], frames[22.8]) < 20                                             # black dip

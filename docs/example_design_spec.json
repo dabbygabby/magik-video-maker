@@ -1,0 +1,40 @@
+{
+  "bible": "work/they-did-it-design/bible.json",
+  "rig": ["arjun"],
+  "views": ["arjun"],
+  "poses": {"arjun": ["sitting"]},
+  "pose_briefs": {
+    "sitting": "Sitting on a simple wooden desk chair (draw the chair as part of the drawing: a flat seat, four straight legs and a low slatted backrest in warm mid-brown wood), seen facing the viewer with a slight three-quarter turn towards the viewer's right. Torso upright, leaning slightly forward, shoulders a little slumped; thighs horizontal on the seat, shins vertical, feet flat on the ground; hands resting on his knees. The chair legs and his feet stand on the ground line at the ground point; the seat is at about 45% of the standing height."
+  },
+  "props": {
+    "pdf_page": {
+      "viewbox": [200, 260], "ground": [100, 260],
+      "groups": {}, "anchors": {"grip": "where a hand pinches the page, at the middle of its left edge"},
+      "min_fill": 0.8,
+      "brief": "A single document page, upright, seen from the front: an off-white sheet (#efe4d2) with the top-right corner folded over, a short bold muted-red tag block in the top-left corner (a plain rounded rectangle, no letters), a dark warm heading bar and six or seven thin grey-brown text lines of uneven length, a small grey picture box in the lower half. Soft rounded corners, a faint darker edge and a small soft shadow on the right. The page stands on y=260, centred on x=100, filling the canvas height. Root attribute: `data-grip` as described."
+    }
+  },
+  "angles": {
+    "home_desk": {
+      "wide": {
+        "description": "Arjun's room corner at night: a wooden desk on the left with a big glowing widescreen monitor, the PC tower and its open cardboard box, a desk lamp, a dark window with city lights; open floor on the right for Arjun to stand or sit. For setting up the PC, suffering the bloated app, talking to the viewer.",
+        "ground_y": 1500,
+        "brief": "A cosy small room corner at late evening, camera at standing eye height. The LEFT 55% of the width: a warm wooden desk whose top sits at about viewBox y 1000-1040, on it a large widescreen monitor (its screen a soft cool blue-white glow #6f8fa8 to #cfe0ea, showing only a few blank pale window shapes, no text), a keyboard, a steel coffee tumbler, a small desk lamp on the far left throwing an amber cone (#e8a03a) down onto the desk; under and beside the desk a black PC tower next to a half-opened brown cardboard box with crumpled packing paper and a few coiled cables. Behind: a dark warm brown wall (#2a1b12 to #4a3021) with faint grain, a small window up and to the right with a deep indigo night and a few tiny city light dots, a simple shelf with book spines and a potted plant silhouette, a round wall clock. The RIGHT 45% is open floor in front of the wall where a person can stand (keep it uncluttered from viewBox y 700 down to the ground line). The floor is dark warm wood boards, darkening towards the bottom. Foreground (fg-left/fg-right only): a cable coil and the out-of-focus corner of a cardboard flap at the very edges."
+      }
+    },
+    "screen_world": {
+      "wide": {
+        "description": "Inside the monitor: a deep slate desktop space with a huge blank app window frame behind, faint toolbars, loading circles and progress bars; an open floor-like strip for characters (Bloat hovering, Arjun shrunk inside the screen). For the bloated app, pop-ups, logins, clutter.",
+        "ground_y": 1500,
+        "brief": "A stylised flat view INSIDE a computer screen, like a desktop turned into a stage. Background: a deep slate-blue field (#1f2a33) with a faint fine grid texture and a cold blue glow (#6f8fa8) towards the top; a huge empty app window frame filling the upper back plane (a rounded rectangle outline with a title bar strip and three small blank circles at its top-left, slightly lighter slate, no text); a few faint pale progress bars, a loading circle and blank toolbar strips floating at different depths, all low contrast so actors read in front of them; two or three tiny muted-red notification dots (#b8463a) on the window edge. Midground: a flat floor plane like the bottom bar of a window (a slightly lighter slate band with a thin pale edge line at the ground line) where characters stand or hover. Below the ground line the floor darkens to near-black slate. Foreground (fg-left/fg-right only): the soft blurred corner of a pop-up window on one edge and a large cursor arrow tip on the other, both darkish so they don't pull focus. No real logos, no letters or words anywhere."
+      }
+    },
+    "build_workshop": {
+      "wide": {
+        "description": "An imagined warm maker space: a warm brown void with a soft amber radial glow, faint blueprint lines, distant floating window outlines and a simple workbench platform at the centre. For deciding to build, Arjun and Byte assembling the lean app, the finished app glowing.",
+        "ground_y": 1500,
+        "brief": "An imagined, warm maker space for building software, golden-hour feel. Background: a warm dark brown void (#2a1b12 to #5a3a24) with a large soft amber radial glow (#e8a03a, low opacity) high in the centre, faint thin blueprint lines, circles and measurement ticks in pale cream at very low opacity, and several distant small floating window outlines like constellations. Midground: a simple broad workbench platform spanning the centre (a flat warm wooden top at about viewBox y 1380-1420 with a darker front face), a few rounded code blocks (soft cream and amber rounded rectangles with simple short line marks, no letters) resting on it and floating just above it, a soft halo where a finished app would appear above the bench. The area above the bench from viewBox y 500 to 1300 stays open for characters. Below the bench the floor darkens to deep brown. Foreground (fg-left/fg-right only): one or two large out-of-focus glowing blocks drifting at the edges."
+      }
+    }
+  }
+}
