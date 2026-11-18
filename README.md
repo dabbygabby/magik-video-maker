@@ -50,7 +50,12 @@ claude setup-token
 ```bash
 # .env
 CLAUDE_CODE_OAUTH_TOKEN=...
+REELGEN_LLM_MODE=token_then_api   # token_only | token_then_api | api_only
 ```
+
+`REELGEN_LLM_MODE` (wins over `config.yaml: llm_backend`): `token_only` runs every Claude call in a session on the token in `.env` and never touches the API key (no API client is even created); `token_then_api` tries the token first and falls back to the API key; `api_only` uses only the API key. `reelgen doctor` shows the active mode.
+
+**When the subscription runs out mid-run (token_only):** the run does not fail. It prints `⏸ Claude subscription limit reached…`, writes `work/CLAUDE_TOKEN_WAITING.txt`, and pauses; put a new token in `.env` (`CLAUDE_CODE_OAUTH_TOKEN=...`, e.g. from another account's `claude setup-token`) and it continues by itself within 15 s, on the same call (`claude_token_wait` in `config.yaml` = how long it waits, default 6 h). If a run is killed instead, every stage is cached: `reelgen make ... --job <id> --from-stage <stage>` resumes, and compose reuses every shot it already finished.
 
 Optionally verify the keys over the network:
 
@@ -83,10 +88,10 @@ cp ~/Downloads/my-story.mp4 ~/Downloads/my-story.srt input/
 **2. Create the story bible (characters + settings).** Runs only S1 (select) and S4 (bible) on the whole transcript; **calls the Anthropic API** (about $1–2, ~3 min):
 
 ```bash
-.venv/bin/python scripts/new_story_bible.py --video input/my-story.mp4 --transcript input/my-story.srt --job my-story-design
+.venv/bin/python scripts/new_story_bible.py --video input/my-story.mp4 --transcript input/my-story.srt --job my-story-design --style cartoon_stage
 ```
 
-Result: `work/my-story-design/bible.json` and `work/my-story-design/characters/` (SVGs, `preview_<id>.png`, `lineup.png`). Look at the lineup before going on.
+`--style` picks the look: `dark_storybook` (the original dark sepia storytelling style) or `cartoon_stage` (bang-motion's bright, flat, living stages for tech and idea stories); see `prompts/styles/`. Result: `work/my-story-design/bible.json` and `work/my-story-design/characters/` (SVGs, `preview_<id>.png`, `lineup.png`). Look at the lineup before going on.
 
 **3. Write the script.** One Claude call adapts the whole transcript into a 3-part script:
 

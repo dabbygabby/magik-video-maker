@@ -3,9 +3,12 @@
     .venv/bin/python scripts/design_from_spec.py work/<design-job>/design_spec.json
 
 Spec: {"bible", "rig": [character ids with legs], "views": [ids], "poses": {id: ["sitting", ...]},
-"pose_briefs": {pose: brief}, "props": {id: {...}}, "extras": {...}, "angles": {setting: {name: {...}}}};
+"pose_briefs": {pose: brief}, "pose_briefs_by_char": {cid: {pose: brief}}, "props": {id: {...}}, "extras": {...}, "angles": {setting: {name: {...}}}};
 work/they-did-it-design/design_spec.json is a full example. Calls Claude (Opus), roughly $0.25-0.5 per drawing.
 """
+import json
+import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from reelgen.config import load_config, load_env
@@ -40,11 +43,19 @@ with ThreadPoolExecutor(max_workers=8) as ex:
 from reelgen import poses as P
 for name, brief in spec.get("pose_briefs", {}).items():
     P.POSES[name]["brief"] = brief
+base_briefs = {k: v.get("brief") for k, v in P.POSES.items()}
 for cid, poses in spec.get("poses", {}).items():   # after the parallel batch: ensure_poses rewrites bible.json unlocked
+    for name, brief in (spec.get("pose_briefs_by_char", {}).get(cid) or {}).items():
+        P.POSES[name]["brief"] = brief                # a per-character brief (an armchair for one, an office chair for another)
     try:
         print(ensure_poses(bp, cfg, poses=tuple(poses), characters=[cid]))
     except Exception as e:
         print("FAILED poses:", e)
+    for name, brief in spec.get("pose_briefs", {}).items():
+        P.POSES[name]["brief"] = brief
+    for name in (spec.get("pose_briefs_by_char", {}).get(cid) or {}):
+        if name not in spec.get("pose_briefs", {}):
+            P.POSES[name]["brief"] = base_briefs.get(name)
 print(design.render_review_sheets(bp, cfg))
 print("cost", design.llm_cost(bp.parent / "llm", t0, names=("s4_rig_upgrade", "s4_view_svg", "s4_prop_svg", "s4_character_svg", "s4_set_angle", "s4_pose_svg")))
 print(f"done {time.time()-t0:.0f}s")

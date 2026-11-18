@@ -43,6 +43,11 @@ class LLMError(StageError):
     pass
 
 
+class SessionBlocked(LLMError):
+    """The Claude subscription token can't be used right now: a usage limit, or the token expired / was rejected.
+    In token_only mode the call waits for a new CLAUDE_CODE_OAUTH_TOKEN in .env instead of failing."""
+
+
 class LLM:
     def __init__(self, cfg: dict, log_dir: Path):
         load_env()
@@ -52,7 +57,9 @@ class LLM:
         if not self.backends:
             raise LLMError("no Claude backend available: set ANTHROPIC_API_KEY, or CLAUDE_CODE_OAUTH_TOKEN (from "
                            "`claude setup-token`) with the claude CLI installed, in .env")
-        self.client = anthropic.Anthropic(max_retries=4) if os.environ.get("ANTHROPIC_API_KEY") else None
+        # token-only mode never builds an API client, so no call can reach the API with the key
+        self.client = (anthropic.Anthropic(max_retries=4)
+                       if "api" in self.backends and os.environ.get("ANTHROPIC_API_KEY") else None)
 
     # ---- prompts -----------------------------------------------------------
     def render_prompt(self, name: str, variables: dict) -> str:
@@ -149,10 +156,14 @@ class LLM:
         if schema:
             args += ["--json-schema", json.dumps(schema)]
         env = dict(os.environ)
-        env.pop("ANTHROPIC_API_KEY", None)          # the session must run on the subscription token, not the API key
+        for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_USE_BEDROCK",
+                  "CLAUDE_CODE_USE_VERTEX"):
+            env.pop(k, None)                        # the session runs on the subscription token, nothing else
         tok = _dotenv_token()
         if tok:                                     # .env wins over a token inherited from a parent Claude app
             env["CLAUDE_CODE_OAUTH_TOKEN"] = tok
+        elif mode(self.cfg) == "claude_code_only":
+            raise LLMError("no CLAUDE_CODE_OAUTH_TOKEN in .env")
         line = json.dumps({"type": "user", "message": {"role": "user", "content": content}})
         with tempfile.TemporaryDirectory(prefix="reelgen-cc-") as cwd:   # empty dir: no project CLAUDE.md
             try:
@@ -170,11 +181,15 @@ class LLM:
                 result = ev
         if result is None:
             tail = (p.stderr or p.stdout or "").strip()[-300:]
+            if _BLOCKED.search(tail):
+                raise SessionBlocked(f"the Claude subscription token can't be used: {tail}")
             raise LLMError(f"the Claude Code session failed (exit {p.returncode}): {tail}")
         if result.get("is_error") or result.get("subtype") != "success":
             msg = str(result.get("result") or result.get("subtype") or "error")[:300]
-            if re.search(r"usage limit|rate limit|limit reached|quota|overloaded", msg, re.I):
+            if _BLOCKED.search(msg):
                 _CC_DOWN["reason"] = msg
+                _CC_DOWN["token"] = _dotenv_token()
+                raise SessionBlocked(f"the Claude subscription token can't be used: {msg}")
             raise LLMError(f"the Claude Code session returned an error: {msg}")
         if schema and result.get("structured_output") is not None:
             text = json.dumps(result["structured_output"], ensure_ascii=False)
@@ -188,22 +203,36 @@ class LLM:
     def _call(self, model, effort, schema, max_tokens, system, content, rec):
         """Try the configured backends in order; record which one answered in rec["backend"]."""
         errors = []
+        if _CC_DOWN and _dotenv_token() and _dotenv_token() != _CC_DOWN.get("token"):
+            _CC_DOWN.clear()                         # a new token arrived: sessions are worth trying again
+        only_sessions = self.backends == ["claude_code"]
         for b in self.backends:
-            if b == "claude_code" and _CC_DOWN:
+            if b == "claude_code" and _CC_DOWN and not only_sessions:
                 errors.append(f"claude_code skipped: {_CC_DOWN['reason'][:120]}")
                 continue
-            try:
-                out = (self._call_cc if b == "claude_code" else self._call_api)(
-                    model, effort, schema, max_tokens, system, content)
-                rec["backend"] = b
-                if errors:
-                    rec["backend_errors"] = errors
-                return out
-            except LLMError as e:
-                errors.append(f"{b}: {e}")
-                if b == self.backends[-1]:
-                    rec["backend_errors"] = errors
-                    raise
+            while True:
+                try:
+                    out = (self._call_cc if b == "claude_code" else self._call_api)(
+                        model, effort, schema, max_tokens, system, content)
+                    rec["backend"] = b
+                    if errors:
+                        rec["backend_errors"] = errors
+                    return out
+                except SessionBlocked as e:
+                    errors.append(f"{b}: {e}")
+                    if only_sessions:                # token_only: pause until a new token is in .env, then retry
+                        wait_for_new_token(self.cfg, str(e))
+                        continue
+                    if b == self.backends[-1]:
+                        rec["backend_errors"] = errors
+                        raise
+                    break
+                except LLMError as e:
+                    errors.append(f"{b}: {e}")
+                    if b == self.backends[-1]:
+                        rec["backend_errors"] = errors
+                        raise
+                    break
         raise LLMError("; ".join(errors) or "no Claude backend available")
 
     def ask(self, name: str, variables: dict, *, schema: dict | None = None, model: str | None = None,
@@ -279,6 +308,41 @@ class LLM:
         raise LLMError(f"{name}: model output failed validation after {retries + 1} attempts: {last_err}")
 
 
+_BLOCKED = re.compile(r"usage limit|limit reached|hit your limit|out of (?:extra )?usage|quota|resets? (?:at|in)|"
+                      r"oauth|invalid (?:api key|token)|token (?:has )?expired|not logged in|please run /login|"
+                      r"authentication|unauthori[sz]ed|\b401\b|\b403\b", re.I)
+WAIT_FILE = ROOT / "work" / "CLAUDE_TOKEN_WAITING.txt"
+_WAIT_LOCK = threading.Lock()
+
+
+def wait_for_new_token(cfg: dict, reason: str, poll: float = 15.0) -> None:
+    """token_only mode: the subscription token hit its limit (or stopped working). Say so loudly, write
+    work/CLAUDE_TOKEN_WAITING.txt, and block until CLAUDE_CODE_OAUTH_TOKEN in .env changes (all waiting calls
+    resume together), or give up after `claude_token_wait` seconds."""
+    old = _CC_DOWN.get("token") or _dotenv_token()
+    limit = float(cfg.get("claude_token_wait", 6 * 3600))
+    with _WAIT_LOCK:
+        if not WAIT_FILE.exists() and _dotenv_token() == old:
+            msg = (f"⏸ Claude subscription limit reached or token rejected: {reason[:200]}\n"
+                   f"  Waiting for a new CLAUDE_CODE_OAUTH_TOKEN in .env (checked every {poll:.0f} s; the run "
+                   f"continues by itself when it changes; gives up after {limit / 3600:.1f} h).")
+            print(msg, flush=True)
+            WAIT_FILE.parent.mkdir(parents=True, exist_ok=True)
+            WAIT_FILE.write_text(time.strftime("%Y-%m-%d %H:%M:%S ") + msg + "\n")
+    t0 = time.time()
+    while time.time() - t0 < limit:
+        tok = _dotenv_token()
+        if tok and tok != old:
+            with _WAIT_LOCK:
+                if WAIT_FILE.exists():
+                    WAIT_FILE.unlink(missing_ok=True)
+                    print("▶ new Claude token found in .env; continuing", flush=True)
+            _CC_DOWN.clear()
+            return
+        time.sleep(poll)
+    raise LLMError(f"gave up waiting for a new CLAUDE_CODE_OAUTH_TOKEN after {limit / 3600:.1f} h ({reason[:120]})")
+
+
 def _dotenv_token() -> str | None:
     try:
         from dotenv import dotenv_values
@@ -287,15 +351,37 @@ def _dotenv_token() -> str | None:
         return None
 
 
+# REELGEN_LLM_MODE in .env (wins over config `llm_backend`):
+#   token_only     — only a Claude Code session on the long-lived token in .env; the API key is never used
+#   token_then_api — a session first, the API key when a session fails
+#   api_only       — only the API key
+MODES = {"token_only": "claude_code_only", "token_then_api": "claude_code", "api_only": "api"}
+
+
+def mode(cfg: dict) -> str:
+    m = (os.environ.get("REELGEN_LLM_MODE") or "").strip().lower()
+    if m:
+        if m not in MODES:
+            raise LLMError(f"REELGEN_LLM_MODE={m!r}; use one of: {', '.join(MODES)}")
+        return MODES[m]
+    return str(cfg.get("llm_backend", "auto")).lower()
+
+
 def backends(cfg: dict) -> list[str]:
-    """The backends to try, in order, from config `llm_backend` (auto | claude_code | api) and what is available."""
-    load_env()
-    mode = str(cfg.get("llm_backend", "auto")).lower()
+    """The backends to try, in order, from REELGEN_LLM_MODE / config `llm_backend` and what is available (callers load
+    .env first)."""
+    m = mode(cfg)
+    if m == "claude_code_only":
+        if not _dotenv_token():
+            raise LLMError("REELGEN_LLM_MODE=token_only needs CLAUDE_CODE_OAUTH_TOKEN in .env (run `claude setup-token`)")
+        if not shutil.which(cfg.get("claude_cli", "claude")):
+            raise LLMError("REELGEN_LLM_MODE=token_only needs the claude CLI (npm i -g @anthropic-ai/claude-code)")
+        return ["claude_code"]
     has_api = bool(os.environ.get("ANTHROPIC_API_KEY"))
     has_cc = bool(shutil.which(cfg.get("claude_cli", "claude"))) and (
-        bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or _dotenv_token()) or mode == "claude_code")
-    if mode == "api":
+        bool(os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or _dotenv_token()) or m == "claude_code")
+    if m == "api":
         return ["api"] if has_api else []
-    if mode == "claude_code":
+    if m == "claude_code":
         return ["claude_code"] + (["api"] if has_api and cfg.get("llm_api_fallback", True) else [])
     return (["claude_code"] if has_cc else []) + (["api"] if has_api else [])

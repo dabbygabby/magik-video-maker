@@ -144,3 +144,13 @@ and adopt bang-motion's animation craft:
   count, sway, sticker), handwritten `.hand` (Caveat) annotations, `.head` / `.hl` highlight markup, and the rules in
   `prompts/s6_shot.md` (a visual response per phrase, layered accretion ≤ 5, one slam per shot, holds, no caption repeats).
 - Planner: close → look → home camera choreography per scene.
+
+## Style directions and living sets (decided 2026-11-18, "agents" story)
+- A story picks a **style direction** when its bible is made (`scripts/new_story_bible.py --style <name>`); the bible
+  records it as `style.direction`. Prose lives in `prompts/styles/<name>.md` ("## House style" goes into the bible
+  prompt, "## Sets" into the set-angle prompt); render tokens live in `reelgen/styles.py` (grain, vignette, dust,
+  caption treatment). `dark_storybook` = the original look; `cartoon_stage` = bang-motion's bright flat stages
+  (no grain/vignette/dust, captions on white cards, calm caption band instead of a dark one).
+- **Living sets:** the set painter marks moving objects as `<g data-motion="spin|sway|bob|blink|pulse|flicker|drift|rise"
+  data-pivot="x y" data-amp data-period>`; kit.js animates them for the whole DOM group on an inner wrapper group (so the
+  painter's own transform is kept). Cartoon-stage sets ask for at least 10.

@@ -16,17 +16,13 @@ The part being animated first ({{part_label}}, {{part_start}}–{{part_end}} int
 
 ## House style (fixed for the whole series)
 
-- Flat 2D vector, soft shapes, minimal outlines (if any: 2–4 px dark warm brown, never pure black), a subtle paper/grain texture, warm low-key lighting (dark browns, ambers, muted reds, off-white clothing), a vignette.
-- Characters: Indian everyday people (family, neighbours, shopkeepers, friends) built from simple geometry: round or oval heads, big simple eyes (white with a dark pupil), expressive eyebrows, a few lines for wrinkles where age calls for it, an optional moustache, glasses or bindi. Heads are big (about a quarter to a third of the body height). Charming, not realistic.
-- Non-human characters (a ghost, a robot helper, a talking app) are allowed when the story has them; draw them from the same flat shapes. Supernatural beings are made unsettling through proportion, posture and palette (impossibly thin, too tall, a neck at a wrong angle, no visible face), never through gore or realistic detail.
-- Mood follows the story: a tense or scary story gets a darker ground, colder accents against the warm base and slower motion; a funny one gets brighter and snappier.
-- Never draw real people, celebrities, logos or copyrighted characters. If the story names a real place, show a generic version of it.
+{{house_style}}
 
 ## What to design
 
 1. **story**: the title as you would put it on screen (short, in Roman letters), a one-sentence logline, the genre, the mood, and a two-sentence summary of what happens in the part above.
 2. **style**: the series palette (ground, ink for text and lines, one accent, shadow), the lighting, the texture, how things move (motion), and mood_rules: how darkness, colour and pace change between calm and frightening moments. Colours are 6-digit hex like `#2b1a10`.
-3. **characters** (2–4): only those who matter on screen in the story's key moments. The narrator is not a character unless the story is told by someone who appears in it. For each:
+3. **characters** (2–4): only those who matter on screen in the story's key moments. The narrator is not a character unless the story is told by someone who appears in it. If the original is an interview, podcast or talk by real people, invent fictional characters who live through what is described (with ordinary invented names); never the real people, and no real company or product names. For each:
    - `id`: lowercase snake_case, used in file names (`mohit`, `tall_figure`).
    - `name`, `role` (their place in the story), `age` (e.g. "about 25", "ageless").
    - `look`: a concrete brief an illustrator can draw from simple shapes: head shape, hair, facial hair, eyebrows, wrinkles, eye style, body build and proportions in heads tall, posture. Make each character recognisable in silhouette and by palette alone, and clearly different from the others.

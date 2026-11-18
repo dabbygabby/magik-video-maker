@@ -400,12 +400,16 @@ def run(job: Job, cfg: dict) -> None:
     needs = (roman and any(has_devanagari(w["w"]) for w in words)) or \
             (not roman and any(has_latin(w["w"]) for w in words))
     load_env()
-    key = bool(os.environ.get("ANTHROPIC_API_KEY"))
+    from reelgen.llm import LLMError, backends
+    try:
+        key = bool(backends(cfg))
+    except LLMError:
+        key = False
     do_llm = needs or (cfg.get("words_spellfix", True) and bool(reference) and key)
     if needs and not key:
         other = "Devanagari" if roman else "Roman"
         raise StageError(f"whisper returned {other} script but caption_script is {script}; "
-                         "add ANTHROPIC_API_KEY to .env so S3 can transliterate")
+                         "add ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN to .env so S3 can transliterate")
     llm_ran = False
     if do_llm:
         try:

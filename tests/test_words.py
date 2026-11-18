@@ -291,3 +291,60 @@ def test_session_failure_falls_back_to_the_api(monkeypatch, tmp_path):
     assert L.ask("t", {}) == "hi"
     log = json.loads(next((tmp_path).glob("*_t.json")).read_text())
     assert log["backend"] == "api" and "usage limit" in log["backend_errors"][0]
+
+
+def test_token_only_mode_never_uses_the_api(monkeypatch, tmp_path):
+    monkeypatch.setattr(llm_mod, "load_env", lambda: None)
+    monkeypatch.setattr(llm_mod.shutil, "which", lambda name: "/usr/bin/claude")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
+    monkeypatch.setenv("REELGEN_LLM_MODE", "token_only")
+    monkeypatch.setattr(llm_mod, "_dotenv_token", lambda: "t")
+    L = LLM({"model_default": "m"}, tmp_path)
+    assert L.backends == ["claude_code"] and L.client is None
+    monkeypatch.setenv("REELGEN_LLM_MODE", "api_only")
+    assert llm_mod.backends({}) == ["api"]
+    monkeypatch.setenv("REELGEN_LLM_MODE", "token_then_api")
+    assert llm_mod.backends({}) == ["claude_code", "api"]
+    monkeypatch.setenv("REELGEN_LLM_MODE", "token_only")
+    monkeypatch.setattr(llm_mod, "_dotenv_token", lambda: None)
+    with pytest.raises(LLMError, match="token_only needs CLAUDE_CODE_OAUTH_TOKEN"):
+        llm_mod.backends({})
+    monkeypatch.setenv("REELGEN_LLM_MODE", "bogus")
+    with pytest.raises(LLMError, match="REELGEN_LLM_MODE"):
+        llm_mod.backends({})
+
+
+def test_token_only_waits_for_a_new_token_after_a_limit(monkeypatch, tmp_path):
+    monkeypatch.setattr(llm_mod, "load_env", lambda: None)
+    monkeypatch.setattr(llm_mod.shutil, "which", lambda name: "/usr/bin/claude")
+    monkeypatch.setenv("REELGEN_LLM_MODE", "token_only")
+    monkeypatch.setattr(llm_mod, "WAIT_FILE", tmp_path / "WAITING.txt")
+    tokens = {"t": "old"}
+    monkeypatch.setattr(llm_mod, "_dotenv_token", lambda: tokens["t"])
+    L = LLM({"model_default": "m", "claude_token_wait": 5}, tmp_path)
+    calls = []
+
+    def cc(*a):
+        calls.append(tokens["t"])
+        if tokens["t"] == "old":
+            llm_mod._CC_DOWN.update(reason="usage limit reached", token="old")
+            raise llm_mod.SessionBlocked("usage limit reached")
+        return {"text": "ok", "stop_reason": "end_turn", "usage": None, "served_by": "m", "request_id": None}
+    monkeypatch.setattr(L, "_call_cc", cc)
+    sleeps = []
+
+    def fake_sleep(s):                       # the user drops a new token into .env while the run waits
+        sleeps.append(s)
+        tokens["t"] = "new"
+    monkeypatch.setattr(llm_mod.time, "sleep", fake_sleep)
+    rec = {}
+    out = L._call("m", None, None, 100, None, [{"type": "text", "text": "x"}], rec)
+    assert out["text"] == "ok" and calls == ["old", "new"] and rec["backend"] == "claude_code"
+    assert not (tmp_path / "WAITING.txt").exists() and not llm_mod._CC_DOWN and sleeps
+
+
+def test_blocked_patterns():
+    for msg in ("Claude AI usage limit reached|1731960000", "You've hit your limit · resets 11pm",
+                "OAuth token has expired. Please run /login", "Invalid API key · Please run /login"):
+        assert llm_mod._BLOCKED.search(msg), msg
+    assert not llm_mod._BLOCKED.search("Overloaded")

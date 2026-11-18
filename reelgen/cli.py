@@ -124,8 +124,13 @@ def preflight(job: Job, cfg: dict, stages: list[str]) -> list[str]:
     else:
         needs_llm = (("select" in run and job.auto) or bool(run & {"words", "plan", "compose", "qa"})
                      or ("bible" in run and not job.bible))
-    if needs_llm and not os.environ.get("ANTHROPIC_API_KEY", "").strip():
-        out.append("ANTHROPIC_API_KEY is not set; add ANTHROPIC_API_KEY=... to .env")
+    if needs_llm:
+        from reelgen.llm import LLMError, backends
+        try:
+            if not backends(cfg):
+                out.append("no Claude access: set ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN in .env")
+        except LLMError as e:
+            out.append(str(e))
     if series:
         if "audio" in run:
             for key in ("ELEVENLABS_API_KEY", "FREESOUND_API_KEY"):

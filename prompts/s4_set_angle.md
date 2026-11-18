@@ -18,10 +18,9 @@ Required groups, back to front, and nothing outside them:
 Composition rules (these were the problems last time, follow them exactly):
 - The **stage band** (viewBox y 492–1392 = frame y 300–1200) is where characters stand: keep it open and readable, no busy shapes crossing it.
 - The walkable **ground line** sits at viewBox y {{ground_y}} (frame y {{ground_y_frame}}). Put `data-ground-y="{{ground_y}}"` on `#ground`.
-- The **caption band** (viewBox y 1248–1464) must be **dark and plain**: darkest ground colours only, no sky, horizon, glow or bright path across it. Let the ground darken towards the bottom.
-- At least four depth values (sky, far, mid, ground) with atmospheric perspective (farther = lighter and less saturated).
+{{set_rules}}
 - Shapes only: no text. Under 30 KB; suggest detail with a few well-placed shapes.
 
-Allowed elements: g, path, circle, ellipse, rect, line, polyline, polygon, linearGradient/radialGradient in defs. Not allowed: text, image, use, script, style, foreignObject, filter, mask, clipPath, class, CSS, comments.
+Living groups carry `data-motion`, optional `data-pivot="x y"`, `data-amp` and `data-period` attributes (the animation kit moves them). Allowed elements: g, path, circle, ellipse, rect, line, polyline, polygon, linearGradient/radialGradient in defs. Not allowed: text, image, use, script, style, foreignObject, filter, mask, clipPath, class, CSS, comments.
 
 Return JSON: `{"svg": "<svg …>…</svg>", "notes": "one sentence"}`.

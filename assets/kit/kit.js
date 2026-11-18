@@ -567,6 +567,56 @@
       });
     });
 
+    // living set props: groups the set painter marked with data-motion (spin, sway, bob, blink, pulse, flicker,
+    // drift, rise; optional data-pivot, data-amp, data-period) move for the whole DOM group. The motion runs on an
+    // inner <g> wrapping the group's children, so a transform the painter put on the group itself is never overwritten.
+    shots.forEach(function (shot) {
+      var host = domOf(REEL, shot.id), root = $(host);
+      if (host !== shot.id || !root) return;
+      var ms = membersOf[host], a = ms[0].start, span = ms[ms.length - 1].end - a;
+      if (span <= 0.2) return;
+      var live = root.querySelectorAll(".set [data-motion], .fg-set [data-motion]");
+      for (var li = 0; li < live.length; li++) {
+        var el = live[li], kind = el.getAttribute("data-motion");
+        var amp = parseFloat(el.getAttribute("data-amp")), per = parseFloat(el.getAttribute("data-period"));
+        var pv = el.getAttribute("data-pivot");
+        var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        while (el.firstChild) g.appendChild(el.firstChild);
+        el.appendChild(g);
+        var rnd = mulberry32(hash(host + "/live/" + li)), ph = r3(rnd() * 0.8);
+        var o = pv ? { svgOrigin: pv } : { transformOrigin: "50% 50%" };
+        var withO = function (x) { var r = {}, k; for (k in o) r[k] = o[k]; for (k in x) r[k] = x[k]; return r; };
+        var reps;
+        if (kind === "spin") {
+          per = per > 0 ? per : 4; var dir = amp < 0 ? -1 : 1;
+          tl.fromTo(g, withO({ rotation: 0 }), withO({ rotation: r3(dir * 360 * span / per), duration: r3(span), ease: "none", immediateRender: false }), a);
+        } else if (kind === "sway" || kind === "bob" || kind === "pulse") {
+          per = per > 0 ? per : (kind === "sway" ? 2.6 : kind === "bob" ? 2.2 : 1.6);
+          reps = Math.max(1, Math.floor((span - ph) / (per / 2)));
+          var lo, hi;
+          if (kind === "sway") { amp = amp || 4; lo = { rotation: -amp }; hi = { rotation: amp }; }
+          else if (kind === "bob") { amp = amp || 10; lo = { y: -amp / 2 }; hi = { y: amp / 2 }; }
+          else { amp = amp || 0.07; lo = { scale: 1 }; hi = { scale: 1 + amp }; }
+          hi.duration = r3(per / 2); hi.yoyo = true; hi.repeat = reps - 1; hi.ease = "sine.inOut"; hi.immediateRender = false;
+          tl.fromTo(g, withO(lo), withO(hi), r3(a + ph));
+        } else if (kind === "blink") {
+          per = per > 0 ? per : 1.4;
+          reps = Math.max(1, Math.floor((span - ph) / (per / 2)));
+          tl.fromTo(g, { opacity: 1 }, { opacity: 0.15, duration: r3(per / 2), ease: "steps(1)", yoyo: true, repeat: reps - 1, immediateRender: false }, r3(a + ph));
+        } else if (kind === "flicker") {
+          var stepT = 0.12, n = Math.min(240, Math.floor(span / stepT));
+          for (var fi = 0; fi < n; fi++) tl.set(g, { opacity: r3(0.6 + 0.4 * rnd()) }, r3(a + fi * stepT));
+        } else if (kind === "drift") {
+          amp = amp || 120;
+          tl.fromTo(g, { x: r3(-amp / 2) }, { x: r3(amp / 2), duration: r3(span), ease: "none", immediateRender: false }, a);
+        } else if (kind === "rise") {
+          per = per > 0 ? per : 2; amp = amp || 60;
+          reps = Math.max(1, Math.floor((span - ph) / per));
+          tl.fromTo(g, { y: 0, opacity: 0.9 }, { y: -amp, opacity: 0, duration: r3(per), ease: "power1.out", repeat: reps - 1, immediateRender: false }, r3(a + ph));
+        }
+      }
+    });
+
     var acts = {}, rands = {}, seen = {}, walks = {};
     shots.forEach(function (shot) {
       var host = domOf(REEL, shot.id), isHost = host === shot.id;

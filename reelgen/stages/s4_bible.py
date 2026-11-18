@@ -228,7 +228,10 @@ def run(job: Job, cfg: dict) -> None:
     model = cfg.get("model_bible", cfg["model_compose"])
     llm = LLM(cfg, job.llm_dir)
 
+    from reelgen import styles
+    style_name = job.extra.get("style") or cfg.get("style_direction") or styles.DEFAULT
     bible = llm.ask("s4_bible", {
+        "house_style": styles.section(style_name, "House style"),
         "title": sel.get("title", ""),
         "transcript": _transcript_text(tr["segments"]),
         "part_label": sel.get("part_label", "PART 1"),
@@ -237,7 +240,8 @@ def run(job: Job, cfg: dict) -> None:
         "part_text": " ".join(s["text"].strip() for s in sel.get("segments", [])),
     }, schema=BIBLE_SCHEMA, model=model, effort="high", max_tokens=32000,
         validate=validate_bible, retries=1)
-    say(f"bible: {len(bible['characters'])} characters, {len(bible['settings'])} settings")
+    bible["style"]["direction"] = style_name
+    say(f"bible: {len(bible['characters'])} characters, {len(bible['settings'])} settings, style {style_name}")
 
     def make_validator(cid: str):
         def validate(data):

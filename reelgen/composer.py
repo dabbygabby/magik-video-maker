@@ -21,6 +21,7 @@ import numpy as np
 
 from reelgen.config import ROOT
 from reelgen.hello import _mulberry32, mouth_keys
+from reelgen import styles
 from reelgen.job import Job, StageError
 from reelgen.stages.s5_plan import pose_entry, pose_geometry
 from reelgen.svgkit import inline_svg, parts_info, prefix_ids
@@ -451,6 +452,27 @@ def _cards_html(plan: dict) -> str:
         icon = "<i>+</i>" if c["kind"] == "cta" else ""
         out.append(f'<div id="card-{c["kind"]}" class="card {c["kind"]}" data-layout-ignore>'
                    f'<span class="ct">{icon}{html.escape(str(c["text"]))}</span></div>')
+    return "\n    ".join(out)
+
+
+CAPTION_CARD_CSS = """
+  /* caption: "card" (bright styles): ink text on a white rounded card instead of white text on a dark scrim */
+  .cap { color:__INK__; text-shadow:none; font-size:68px; }
+  .slot .cap::before { left:-38px; right:-38px; top:-20px; bottom:-24px; border-radius:30px;
+         background:#fbf8f2; box-shadow:0 10px 0 rgba(31,42,68,.16), 0 22px 44px rgba(31,42,68,.22); }
+  .cap .em { color:__INK__; }
+"""
+
+
+def _effects_html(tokens: dict) -> str:
+    """Dust motes, grain and the vignette, as the story's style direction wants them (bright styles have none)."""
+    out = []
+    if tokens.get("dust", True):
+        out.append(f'<div id="dust" data-layout-ignore>{_dust()}</div>')
+    if tokens.get("grain", True):
+        out.append('<div id="grain" data-layout-ignore></div>')
+    if tokens.get("vignette", True):
+        out.append('<div id="vignette" data-layout-ignore></div>')
     return "\n    ".join(out)
 
 
@@ -984,7 +1006,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             trans[hid] = {"type": g["in"], "dur": g["dur"], "overlap": g["overlap"], "t": host["start"],
                           "from": groups[gi - 1]["host"]["id"]}
 
-    css = (CSS.replace("__ROMAN__", Path(fonts["caption_roman"]).name).replace("__DEVA__", Path(fonts["caption_devanagari"]).name)
+    tokens = styles.render_tokens(bible)
+    css = ((CSS + (CAPTION_CARD_CSS if tokens["caption"] == "card" else "")).replace("__ROMAN__", Path(fonts["caption_roman"]).name).replace("__DEVA__", Path(fonts["caption_devanagari"]).name)
            .replace("__HAND__", Path(fonts.get("hand", fonts["caption_roman"])).name)
            .replace("__GROUND__", palette["ground"]).replace("__INK__", palette["ink"])
            .replace("__ACCENT__", palette["accent"]).replace("__ACCENT_RIM_STRONG__", _rgba(palette["accent"], .75)).replace("__ACCENT_RIM__", _rgba(palette["accent"], .45)).replace("__LABELY__", str(cfg.get("label_y", 300))).replace("__CARDY__", str(cfg.get("card_y", 210))))
@@ -1016,9 +1039,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     <div id="shots">
       {chr(10).join(shot_html)}
     </div>
-    <div id="dust" data-layout-ignore>{_dust()}</div>
-    <div id="grain" data-layout-ignore></div>
-    <div id="vignette" data-layout-ignore></div>
+    {_effects_html(tokens)}
     <div id="dip" data-layout-ignore></div>
     {flash}<div id="label">{html.escape(_label(plan))}</div>
     {_cards_html(plan)}

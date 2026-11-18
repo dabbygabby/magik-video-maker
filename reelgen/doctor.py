@@ -140,6 +140,12 @@ def check_hf_deps(cfg: dict) -> list[dict]:
 
 def check_api_key(cfg: dict, online: bool) -> list[dict]:
     load_env()
+    from reelgen.llm import LLMError, mode
+    try:
+        if mode(cfg) == "claude_code_only":
+            return [rec("ANTHROPIC_API_KEY", "ok", "not used (REELGEN_LLM_MODE=token_only)")]
+    except LLMError as e:
+        return [rec("ANTHROPIC_API_KEY", "fail", str(e))]
     key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not key:
         from reelgen.llm import backends
@@ -162,12 +168,16 @@ def check_api_key(cfg: dict, online: bool) -> list[dict]:
 def check_claude_session(cfg: dict) -> list[dict]:
     """The Claude Code session backend: the claude CLI plus a long-lived token (presence only; no call)."""
     import shutil
-    from reelgen.llm import _dotenv_token, backends
+    from reelgen.llm import LLMError, _dotenv_token, backends, mode
     load_env()
-    order = backends(cfg)
+    try:
+        order = backends(cfg)
+    except LLMError as e:
+        return [rec("Claude session", "fail", str(e))]
+    detail0 = f"mode {mode(cfg)}; "
     exe = shutil.which(cfg.get("claude_cli", "claude"))
     tok = _dotenv_token() or os.environ.get("CLAUDE_CODE_OAUTH_TOKEN")
-    detail = f"backends: {' → '.join(order) or 'none'}"
+    detail = detail0 + f"backends: {' → '.join(order) or 'none'}"
     if not exe:
         return [rec("Claude session", "warn", detail + "; claude CLI not found",
                     "npm i -g @anthropic-ai/claude-code (only needed for llm_backend auto/claude_code)")]

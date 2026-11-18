@@ -14,6 +14,7 @@ from typing import Callable
 
 from rich.console import Console
 
+from reelgen import styles
 from reelgen.job import StageError
 from reelgen.llm import LLM
 from reelgen.preview import (band_luma, geometry_problems, image_diff, measure_groups, measure_svgs,
@@ -651,6 +652,8 @@ def ensure_set_angles(bible_path, cfg: dict, setting_id: str, angles: dict | Non
     info = {k: v for k, v in setting.items() if k != "angles"}
     vb = SET_VIEWBOX
 
+    dark_band = styles.render_tokens(bible)["caption_band_dark"]
+
     def one(name):
         spec = angles[name]
         gy = float(spec["ground_y"])
@@ -665,14 +668,15 @@ def ensure_set_angles(bible_path, cfg: dict, setting_id: str, angles: dict | Non
             m = measure_groups(cfg, {name: (svg, vb, list(SET_GROUPS))})[name]
             probs += fg_confinement_problems({g: m["groups"].get(g) for g in SET_FG_GROUPS}, width=vb[0])
             luma = band_luma(cfg, svg, vb, (CAPTION_X[0], CAPTION_BAND[0], CAPTION_X[1], CAPTION_BAND[1]))
-            if luma >= CAPTION_MAX_LUMA:
+            if dark_band and luma >= CAPTION_MAX_LUMA:
                 probs.append(f"the caption band (viewBox y {CAPTION_BAND[0]}-{CAPTION_BAND[1]}, centre of the frame) is too bright "
                              f"(mean luma {luma:.2f}, must be < {CAPTION_MAX_LUMA}): make it the darkest, plainest ground, no sky, "
                              "horizon, glow or pale path there; darken the ground towards the bottom")
             return probs, {"luma": luma}
 
         variables = {"style": bible["style"], "setting": info, "angle": name, "brief": spec["brief"],
-                     "ground_y": f"{gy:g}", "ground_y_frame": f"{gy - FRAME_Y0:g}"}
+                     "ground_y": f"{gy:g}", "ground_y_frame": f"{gy - FRAME_Y0:g}",
+                     "set_rules": styles.section(styles.direction(bible), "Sets")}
         try:
             svg, n, extra, _ = _draw(llm, cfg, "s4_set_angle", variables, check)
         except StageError as e:
