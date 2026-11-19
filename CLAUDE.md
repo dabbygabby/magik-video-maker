@@ -54,6 +54,10 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > voice "Bunty" (`ibbx9zDYGvLgtYzRbqqG`), one TTS call per scene (`voice_take: scene`) for natural flow, `voice_tempo` 1.1;
 > scripts go `reelgen script` → `reelgen hooks` (Reels hook + CTA cards) → `reelgen polish` (spoken-storytelling wording).
 
+> Decided 2026-11-19 (SpeakEZ stats in `performance/`): series parts are **~40 s with a re-hook in the middle**
+> (`part_seconds: 40`), and hooks must make one claim (every card number is also spoken), name a real number or
+> pain, and open on a human face with a clear emotion. See `docs/series-mode.md` › 3b.
+
 > Decided 2026-11-18: LLM calls can run in a headless Claude Code session (`claude -p`, stream-json in/out,
 > `--json-schema`, tools/settings/CLAUDE.md off) on the long-lived subscription token (`CLAUDE_CODE_OAUTH_TOKEN` from
 > `claude setup-token`), falling back to `ANTHROPIC_API_KEY` (`llm_backend: auto | claude_code | api`).

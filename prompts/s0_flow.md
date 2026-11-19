@@ -17,8 +17,8 @@ Genre: {{genre}}. Mood: {{mood}}.
 ## Rules
 
 - Same parts, same scenes, **same number of lines in every scene**, in the same order; each line keeps its speaker and its meaning (its picture stays tied to it). You may move a few words between neighbouring lines of the same scene for flow.
-- Each part's **first line** stays a hook: at most 9 words, instantly gripping. Each part's **last line** stays the CTA (follow / comment) and keeps its intent; make it warm and natural.
-- Keep all facts, numbers and names. Lines 4–18 words. Each part's total word count stays within ±10% of today's.
+- Lines are tagged: **[HOOK]** (the part's first line) stays a hook: at most 9 words, instantly gripping, one claim. **[RE-HOOK]** (in the middle) stays a sharp turn that makes leaving feel like missing the best bit: at most 12 words. **[CTA]** (the last line) stays the call to action (follow / comment) and keeps its intent; make it warm and natural.
+- Keep all facts, numbers and names. Lines 4–18 words. Each part's total word count stays between 90% and 105% of today's (the parts are short on purpose; never make them longer).
 - `devanagari`: the same words in Devanagari, as the voice should say them: English words spelled the way Indians pronounce them (सॉफ़्टवेयर, ऐप, पीडीएफ़, लॉगिन), **numbers and currency written out as words** (पंद्रह हज़ार रुपये, दस डॉलर, डेढ़ घंटे, तीस मिनट), the same punctuation as the Roman line.
 - `delivery`: a short direction for the voice (e.g. "amused, conversational", "building excitement", "low, suspenseful", "warm, to camera").
 

@@ -19,6 +19,8 @@ work/*
 !work/.gitkeep
 out/*
 !out/.gitkeep
+performance/*
+!performance/.gitkeep
 
 .DS_Store
 .pytest_cache/

@@ -5,6 +5,10 @@ Decided 2026-11-18 with the creator: instead of cutting 30 s of the original aud
 creator), narrated by **their cloned ElevenLabs voice** (`config.yaml: narrator_voice_id`), with Freesound music/SFX,
 better-designed assets and real transitions. This document is the contract between the pieces.
 
+> Decided 2026-11-19 from SpeakEZ stats (`performance/`): parts are now **~40 s** (`part_seconds`, script body
+> `script_words_min/max` 75–95 words, 3–5 scenes, whole part ≤ `part_words_max` 120 words). Viewers left at ~20 s
+> of the 60–67 s parts, and the two flops had a card/voice clash or a vague, faceless opening.
+
 ## Directories
 
 ```
@@ -127,6 +131,11 @@ Prompts are story-neutral; the genre and mood come from the bible's `story` bloc
    also the cover frame) and a CTA line + `cta_text` (follow for the next part / comment) at the end. The plan stage
    turns them into `plan["cards"]`; composer + kit.js draw them in the top band (y≈210, below the platform UI) and hide
    the part label meanwhile.
+   Since 2026-11-19 the hooks step also writes a **re-hook** line (`rehook`: inserted 35–60% of the way in, 4–12 words,
+   a visible turn) and the lines carry `beat: hook | rehook | cta`. Checked rules: every number on the card is also
+   said (in digits) in the opening's `hinglish`, at most one before→after pair; no vague quantities (hazaaron, laakhon, kai, bahut saare) in the card
+   or first line; the opening picture is the main human character's face with one emotion next to one concrete
+   thing (prompt rule). `polish` keeps [RE-HOOK] lines ≤ 12 words and may not grow a part by more than 5%.
 3c. `reelgen polish --story <id> --bible <bible>`: rewrites every line's wording for natural spoken storytelling (same
    scenes, lines, speakers, pictures; original kept as `script_before_flow.json`).
 4. `reelgen make --story <id> --part 1 --bible <bible>`.
