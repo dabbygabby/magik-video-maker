@@ -822,6 +822,24 @@
       }
     });
 
+    // HUD counter: digit 0 from hud.start, each tick swaps the digit and pops the number; seekable (set / fromTo).
+    if (plan.hud && $("hud")) {
+      var hud = plan.hud, hel = $("hud"), hn = hel.querySelector(".n"), digs = hel.querySelectorAll(".n b");
+      var h0 = num(hud.start, 0), h1 = Math.min(num(hud.end, D), D);
+      tl.set(digs, { opacity: 0 }, 0);
+      tl.set(digs[0], { opacity: 1 }, h0);
+      tl.fromTo(hel, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, h0);
+      (hud.ticks || []).forEach(function (t, i) {
+        var k = i + 1;
+        if (!digs[k]) return;
+        tl.set(digs[k - 1], { opacity: 0 }, t);
+        tl.set(digs[k], { opacity: 1 }, t);
+        tl.fromTo(hn, { scale: 1 }, { scale: 1.25, duration: 0.17, ease: "power2.out", immediateRender: false }, t);
+        tl.to(hn, { scale: 1, duration: 0.18, ease: "power2.in" }, r3(t + 0.17));
+      });
+      tl.to(hel, { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, r3(Math.max(h0, h1 - 0.25)));
+    }
+
     // creative layer
     shots.forEach(function (shot) {
       var fn = SHOTS[shot.id];

@@ -159,3 +159,44 @@ def test_name_gate():
     assert sound.name_matches("Cow moo #3", "open field cow") and not sound.name_matches("lock.wav", "open field")
     assert not sound.name_matches("Necksnap_build.wav", "dry twig snapping")
     assert sound.filter_candidates([R(id=1, name="lock.wav"), R(id=2, name="Open Field Wind")], 0.2, 6, "open field")[0]["id"] == 2
+
+
+def _hit_setup(job, monkeypatch):
+    monkeypatch.setattr("reelgen.sound.judge", lambda cfg, job, needs: {n["key"]: (n["cands"][0] if n["cands"] else None) for n in needs})
+    queries = []
+
+    def fake_search(q, filt, page_size=15):
+        queries.append(q)
+        return [R(id=sum(map(ord, q)), name=f"whoosh {q}", username="u", license=BY, duration=1.0)]
+    monkeypatch.setattr(sound, "_search", fake_search)
+    monkeypatch.setattr(sound, "_download", lambda url, dest: dest.write_bytes(b"x"))
+    return queries
+
+
+def test_turn_hits(job, monkeypatch):
+    queries = _hit_setup(job, monkeypatch)
+    part = {"scenes": [{"id": "a", "lines": [{"beat": "turn"}, {"beat": "reveal"}]}, {"id": "b", "lines": [{"beat": "turn"}]}]}
+    out = sound.fetch_sounds(job, {}, part, LINES)
+    assert len(out) == 3 and len({s["freesound_id"] for s in out}) == 1
+    assert [s["start"] for s in out] == [0.22, 4.17, 8.52]
+    assert [s["gain_db"] - sound.SFX_DB for s in out] == [0, 2, 0]
+    assert all(s["end"] - s["start"] == 1.2 or s["end"] - s["start"] <= 1.2 for s in out)
+    assert len([q for q in queries if "whoosh" in q or "impact" in q]) >= 1
+    assert (job.dir / "credits.txt").read_text().count("freesound.org/s/") == 1
+
+
+def test_turn_hit_skips_scripted_sfx_line(job, monkeypatch):
+    _hit_setup(job, monkeypatch)
+    part = {"scenes": [{"id": "a", "sfx": [{"line": 0, "sound": "door slam"}],
+                        "lines": [{"beat": "turn"}, {"beat": "turn"}]}]}
+    out = sound.fetch_sounds(job, {}, part, LINES[:2])
+    assert sorted((s["line"], s["query"] == "door slam" or s["start"]) for s in out if s["line"] == 0)[0][0] == 0
+    assert len([s for s in out if s["line"] == 0]) == 1 and len([s for s in out if s["line"] == 1]) == 1
+
+
+def test_no_beats_no_turn_hit(job, monkeypatch):
+    queries = _hit_setup(job, monkeypatch)
+    out = sound.fetch_sounds(job, {}, {"scenes": [{"id": "a", "lines": [{}, {}]}]}, LINES[:2])
+    assert out == [] and queries == []
+    part = {"scenes": [{"id": "a", "lines": [{"beat": "turn"}]}]}
+    assert sound.fetch_sounds(job, {"turn_hits": False}, part, LINES[:1]) == []

@@ -136,6 +136,20 @@ Prompts are story-neutral; the genre and mood come from the bible's `story` bloc
    said (in digits) in the opening's `hinglish`, at most one before→after pair; no vague quantities (hazaaron, laakhon, kai, bahut saare) in the card
    or first line; the opening picture is the main human character's face with one emotion next to one concrete
    thing (prompt rule). `polish` keeps [RE-HOOK] lines ≤ 12 words and may not grow a part by more than 5%.
+   **Superseded 2026-11-19 (rules 1-7 from `reports/Short video retention best practices.md`):**
+   - Script/condense lines carry `beat`: `turn` (opens with lekin/isliye/tabhi/par/magar/achanak, a new problem or
+     consequence), `proof` (starts within `proof_by_words` 12), `item` (tracked list entry), `reveal` (must be the last
+     story line), or "". Turns at most `turn_max_gap_words` (22) apart, from the start to the end of the body; no line may
+     start with "aur phir"/"aur bhi"; no "pichhle part" recaps. Parts carry `hud` {label, total} (total = item count).
+     Checked by `check_story_rules` (scriptgen.py); `polish` keeps turn words.
+   - Hooks: no `rehook` any more (old hooks.json still applies one); first line 5-10 tokens, card 3-7; the [PROOF] line
+     must survive the opening and start within 20 tokens; `cta_kind` send | question | vote (vote needs `cta_vote: true`);
+     `cta_text` may not start with COMMENT; the CTA line has one ask family.
+   - Plan: `plan["beats"]` (beat times), `plan["hud"]` (label, total, ticks, start, end) drawn by kit.js at `hud_y`;
+     the planner sees [TURN]/[PROOF]/[ITEM n/N]/[REVEAL] tags; `face_first` turns wide shots >2 s in the first 20 s into
+     medium; a robot/app character alone in the first 20 s must be a gesturing close-up. The CTA card icon follows
+     `cta_kind` (➤ send, ? question, ✓ vote). Shot prompts get `turns` (new element per turn, #n card per item).
+   - Sound: one `turn_hit` Freesound pick placed 0.08 s before every turn/reveal line (reveal +2 dB), `turn_hits: true`.
 3a. `reelgen condense --from <old story> --story <new id> --parts 2,3 --bible <bible>` (decided 2026-11-19): rewrites
    parts of a finished ~60 s series to today's `part_seconds`, keeping beats, places, characters and numbers and
    dropping the old hook/CTA lines (the part before is passed as context so it still follows what was posted).

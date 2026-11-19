@@ -421,6 +421,13 @@ CSS = """
                   border:6px solid __ACCENT__; box-shadow:0 0 0 10px __ACCENT_RIM__, 0 20px 50px rgba(0,0,0,.6); }
   .card.cta .ct i { display:inline-block; width:58px; height:58px; margin-right:18px; vertical-align:-8px; border-radius:50%;
                     background:__ACCENT__; color:#160e09; font-style:normal; font-size:56px; line-height:52px; }
+  #hud { position:absolute; left:50%; top:__HUDY__px; transform:translateX(-50%); display:flex; align-items:center; gap:14px;
+         padding:12px 34px 14px; border-radius:999px; background:rgba(22,14,9,.86); border:5px solid __ACCENT__; opacity:0;
+         pointer-events:none; font-family:"ReelCaption","ReelDeva",sans-serif; font-weight:800; font-size:46px; color:#fff;
+         white-space:nowrap; line-height:1.1; }
+  #hud .lab { color:__ACCENT__; letter-spacing:5px; }
+  #hud .n { position:relative; display:inline-block; width:1.1em; height:1.1em; text-align:center; }
+  #hud .n b { position:absolute; inset:0; opacity:0; font-weight:800; }
   .slot { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; visibility:hidden; }
   .cap { display:inline-block; max-width:500px; text-align:center; font-family:"ReelCaption","ReelDeva",sans-serif; font-weight:800;
          font-size:72px; line-height:1.12; color:#fff;
@@ -449,10 +456,21 @@ def _cards_html(plan: dict) -> str:
     """The Reels hook / CTA cards (plan["cards"]); kit.js times them."""
     out = []
     for c in plan.get("cards") or []:
-        icon = "<i>+</i>" if c["kind"] == "cta" else ""
+        icon = f'<i>{html.escape(str(c.get("icon", "+")))}</i>' if c["kind"] == "cta" else ""
         out.append(f'<div id="card-{c["kind"]}" class="card {c["kind"]}" data-layout-ignore>'
                    f'<span class="ct">{icon}{html.escape(str(c["text"]))}</span></div>')
     return "\n    ".join(out)
+
+
+def _hud_html(plan: dict) -> str:
+    """The ticking item counter (plan["hud"]); kit.js shows one digit at a time."""
+    h = plan.get("hud")
+    if not h:
+        return ""
+    n = int(h.get("total", 0))
+    digits = "".join(f"<b>{k}</b>" for k in range(n + 1))
+    return (f'<div id="hud" data-layout-ignore><span class="lab">{html.escape(str(h.get("label", "")))}</span>'
+            f'<span class="n">{digits}</span><span class="of">/{n}</span></div>')
 
 
 CAPTION_CARD_CSS = """
@@ -1023,7 +1041,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     css = ((CSS + (CAPTION_CARD_CSS if tokens["caption"] == "card" else "")).replace("__ROMAN__", Path(fonts["caption_roman"]).name).replace("__DEVA__", Path(fonts["caption_devanagari"]).name)
            .replace("__HAND__", Path(fonts.get("hand", fonts["caption_roman"])).name)
            .replace("__GROUND__", palette["ground"]).replace("__INK__", palette["ink"])
-           .replace("__ACCENT__", palette["accent"]).replace("__ACCENT_RIM_STRONG__", _rgba(palette["accent"], .75)).replace("__ACCENT_RIM__", _rgba(palette["accent"], .45)).replace("__LABELY__", str(cfg.get("label_y", 300))).replace("__CARDY__", str(cfg.get("card_y", 210))))
+           .replace("__ACCENT__", palette["accent"]).replace("__ACCENT_RIM_STRONG__", _rgba(palette["accent"], .75)).replace("__ACCENT_RIM__", _rgba(palette["accent"], .45)).replace("__LABELY__", str(cfg.get("label_y", 300))).replace("__CARDY__", str(cfg.get("card_y", 210))).replace("__HUDY__", str(cfg.get("hud_y", 190))))
     creative_css = "\n".join([s.get("css", "") for s in creative.get("settings", [])] + [creative.get("css", "")])
     for fid in hosts:
         creative_css = _expand_follower_css(creative_css, fid)
@@ -1056,6 +1074,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     <div id="dip" data-layout-ignore></div>
     {flash}<div id="label">{html.escape(_label(plan))}</div>
     {_cards_html(plan)}
+    {_hud_html(plan)}
     <div id="captions" class="clip" data-start="0" data-duration="{D}" data-track-index="{cap_track}" data-track-kind="captions">
       {_caption_html(plan)}
     </div>

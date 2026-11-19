@@ -895,3 +895,9 @@ def test_same_prop_in_a_continuous_shot_is_one_object_that_moves():
     b = {"id": "b", "start": 2, "props": [{"id": "taxi", "x": 0.55, "y": 0.7}]}
     out = lib_props([a, b], bible)
     assert len(out) == 1 and out[0]["moves"] == [{"t": 2, "x": 0.55, "y": 0.7, "dur": 0.8}]
+
+
+def test_hud_markup_only_with_hud():
+    assert composer._hud_html({}) == ""
+    h = composer._hud_html({"hud": {"label": "A<B", "total": 2, "ticks": [1, 2]}})
+    assert 'id="hud"' in h and "A&lt;B" in h and h.count("<b>") == 3 and "/2" in h

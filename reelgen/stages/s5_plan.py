@@ -1028,12 +1028,73 @@ def merge_short_shots(shots: list[dict], smin: float) -> list[dict]:
     return out
 
 
+def face_first(shots: list[dict], horizon: float = 20.0, wide_max: float = 2.0) -> list[dict]:
+    """Early on, viewers need a face: a wide shot longer than `wide_max` s that starts before `horizon` becomes a
+    medium (staging then aims the camera at the characters)."""
+    out = copy.deepcopy(shots)
+    for s in out:
+        if s["start"] < horizon and s.get("framing") == "wide" and s["end"] - s["start"] > wide_max + 1e-6:
+            s["framing"] = "medium"
+    return out
+
+
+BEAT_TAGS = {"hook": "[HOOK] ", "proof": "[PROOF] ", "turn": "[TURN] ", "reveal": "[REVEAL] ", "cta": "[CTA] ",
+             "rehook": "[HOOK] "}
+
+
+def _line_beat(part: dict, scene: str, i) -> str:
+    try:
+        for sc in part["scenes"]:
+            if sc["id"] == scene:
+                return str(sc["lines"][int(i)].get("beat") or "")
+    except (KeyError, IndexError, ValueError, TypeError):
+        pass
+    return ""
+
+
+def beat_times(part: dict, lines: list[dict]) -> list[dict]:
+    """The script's beats (turn / proof / item / reveal / hook / cta) with their spoken times, joined on (scene, i)."""
+    out, n = [], 0
+    ordered = sorted(lines, key=lambda ln: float(ln["start"]))
+    items = sorted((ln for ln in ordered if _line_beat(part, ln["scene"], ln["i"]) == "item"),
+                   key=lambda ln: float(ln["start"]))
+    num = {(ln["scene"], ln["i"]): k + 1 for k, ln in enumerate(items)}
+    for ln in ordered:
+        b = _line_beat(part, ln["scene"], ln["i"])
+        if not b:
+            continue
+        out.append({"beat": b, "start": round(float(ln["start"]), 3), "end": round(float(ln["end"]), 3),
+                    "text": ln.get("hinglish", ""), "scene": ln["scene"], "i": ln["i"],
+                    "n": num.get((ln["scene"], ln["i"]), 0) if b == "item" else 0})
+    return out
+
+
+def plan_hud(part: dict, lines: list[dict], cards: list[dict], duration: float) -> dict | None:
+    """The on-screen counter (LOOT 0/3 ...) that ticks on each item line; None when the part has no HUD."""
+    hud = part.get("hud") or {}
+    try:
+        total = int(hud.get("total", 0) or 0)
+    except (TypeError, ValueError):
+        total = 0
+    if total <= 0:
+        return None
+    ticks = [b["start"] for b in beat_times(part, lines) if b["beat"] == "item"]
+    if not ticks:
+        return None
+    hook = next((c for c in cards if c["kind"] == "hook"), None)
+    cta = next((c for c in cards if c["kind"] == "cta"), None)
+    return {"label": str(hud.get("label", "")).upper(), "total": total, "ticks": [round(t, 3) for t in ticks],
+            "start": round(float(hook["end"]), 3) if hook else 0.0,
+            "end": round(float(cta["start"]), 3) if cta else round(duration, 3)}
+
+
 def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
     """Snap to lines, fold too-short shots into a neighbour, null what doesn't apply, clamp near-misses, then stage
     the groups as they will really play (reelgen.staging: kneel at the head, heads in the band, bodies in frame,
     close-ups aimed)."""
     snapped = snap_to_lines(raw, ctx["line_starts"], ctx["duration"], splits=ctx.get("split_points"))
     snapped = merge_short_shots(snapped, float(ctx.get("shot_min", SHOT_MIN)))
+    snapped = face_first(snapped, float(ctx.get("face_horizon", 20.0)))
     shots = repair_shots(normalize_series_shots(snapped))
     shots = continuous_to_cut(shots)
     held = ctx.get("held_scale") or {}
@@ -1087,6 +1148,9 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
         drawn_settings={st["id"] for st in bible["settings"] if st.get("angles")},
         zoom_max=max(staging.ZOOM_LIMIT.values()),
         staged=True,
+        nonhuman={c["id"] for c in bible["characters"] if re.search(
+            r"\b(robot|bot|ai agent|agent|mascot|app|machine|drone)\b",
+            f"{c['id']} {c.get('role') or ''} {c.get('look') or ''}".lower().replace("_", " "))},
     )
     return ctx
 
@@ -1164,6 +1228,14 @@ def series_errors(shots: list[dict], ctx: dict) -> list[str]:
                 errs.append(f"{sid}: a continuous shot keeps the same characters as {prev.get('id')} "
                             f"({_fmt_list(before) or 'nobody'}); you gave {_fmt_list(now) or 'nobody'}. Keep them "
                             f"(move them with actions) or make this a 'cut'.")
+        # faces first: a machine character alone on screen early is not a face
+        cast = [c["id"] for c in s.get("characters", [])]
+        if a < 20.0 and cast and all(c in (ctx.get("nonhuman") or set()) for c in cast):
+            gestures = {"arm_raise_l", "arm_raise_r", "point_l", "point_r"}
+            gest = any(ac.get("do") in gestures for c in s.get("characters", []) for ac in c.get("acting", []) or [])
+            if not (s.get("framing") == "close_up" and gest):
+                errs.append(f"{sid}: {', '.join(cast)} alone in the first 20 s; put the human lead in the shot "
+                            f"reacting (two-shot), or make it a close_up with an arm gesture (arm_raise_*/point_*)")
         # ids
         setting = s.get("setting")
         drawn = ctx.get("drawn_settings") or set()
@@ -1301,6 +1373,9 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
         by_scene.setdefault(ln["scene"], []).append(ln)
     script_lines = {sc["id"]: sc["lines"] for sc in part["scenes"]}
     blocks = []
+    _items = [b for b in beat_times(part, lines) if b["beat"] == "item"]
+    item_n = {(b["scene"], b["i"]): b["n"] for b in _items}
+    item_total = (part.get("hud") or {}).get("total") or len(_items)
     for sc in ctx["scenes"]:
         head = (f"### Scene {sc['id']} — place: {sc['place']}\n"
                 f"characters: {', '.join(sc['characters']) or '-'}; script transition_in: {sc['transition_in']}")
@@ -1311,7 +1386,10 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
                 pic = script_lines[sc["id"]][int(ln["i"])]["picture"]
             except (KeyError, IndexError, ValueError, TypeError):
                 pass
-            rows.append(f"[{_fmt(ln['start'])}–{_fmt(ln['end'])}] ({ln['speaker']}, {ln.get('delivery', '')}) "
+            tag = BEAT_TAGS.get(_line_beat(part, sc["id"], ln["i"]), "")
+            if _line_beat(part, sc["id"], ln["i"]) == "item":
+                tag = f"[ITEM {item_n.get((sc['id'], ln['i']), 0)}/{item_total}] "
+            rows.append(f"{tag}[{_fmt(ln['start'])}–{_fmt(ln['end'])}] ({ln['speaker']}, {ln.get('delivery', '')}) "
                         f"{ln['hinglish']} — picture: {pic}")
         blocks.append(head + "\n" + "\n".join(rows))
     sl = part.get("series_title") or select.get("title", "")
@@ -1340,7 +1418,8 @@ def plan_cards(part: dict, lines: list[dict], duration: float) -> list[dict]:
         cards.append({"kind": "hook", "text": part["hook_text"], "start": 0.0, "end": round(min(end, duration), 3)})
     if part.get("cta_text") and ordered:
         cards.append({"kind": "cta", "text": part["cta_text"], "start": round(float(ordered[-1]["start"]), 3),
-                      "end": round(duration, 3)})
+                      "end": round(duration, 3),
+                      "icon": {"send": "➤", "question": "?", "vote": "✓"}.get(part.get("cta_kind"), "+")})
     return cards
 
 
@@ -1373,7 +1452,10 @@ def run_series(job: Job, cfg: dict) -> None:
             "scenes": [sc["id"] for sc in ctx["scenes"]],
             "fps": cfg.get("fps", 30), "duration": duration, "part_label": select.get("part_label", "PART 1"),
             "title": select.get("title") or bible["story"]["title"], "shots": shots, "captions": captions,
-            "cards": plan_cards(part, lines, duration)}
+            "cards": plan_cards(part, lines, duration), "beats": beat_times(part, lines)}
+    hud = plan_hud(part, lines, plan["cards"], duration)
+    if hud:
+        plan["hud"] = hud
     job.write_json("plan.json", plan)
 
     table = Table(title=f"plan v2 ({time.time() - t0:.0f}s)")

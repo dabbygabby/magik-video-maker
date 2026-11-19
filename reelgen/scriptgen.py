@@ -30,9 +30,11 @@ SCHEMA = {
         "title": _STR, "logline": _STR,
         "parts": {"type": "array", "items": {
             "type": "object", "additionalProperties": False,
-            "required": ["part", "title", "hook", "cliffhanger", "scenes"],
+            "required": ["part", "title", "hook", "cliffhanger", "hud", "scenes"],
             "properties": {
                 "part": {"type": "integer"}, "title": _STR, "hook": _STR, "cliffhanger": _STR,
+                "hud": {"type": "object", "additionalProperties": False, "required": ["label", "total"],
+                        "properties": {"label": _STR, "total": {"type": "integer"}}},
                 "scenes": {"type": "array", "items": {
                     "type": "object", "additionalProperties": False,
                     "required": ["id", "place", "characters", "transition_in", "ambience", "sfx", "lines"],
@@ -44,9 +46,10 @@ SCHEMA = {
                             "properties": {"line": {"type": "integer"}, "sound": _STR}}},
                         "lines": {"type": "array", "items": {
                             "type": "object", "additionalProperties": False,
-                            "required": ["speaker", "hinglish", "devanagari", "delivery", "picture"],
+                            "required": ["speaker", "hinglish", "devanagari", "delivery", "picture", "beat"],
                             "properties": {"speaker": _STR, "hinglish": _STR, "devanagari": _STR,
-                                           "delivery": _STR, "picture": _STR}}},
+                                           "delivery": _STR, "picture": _STR,
+                                           "beat": {"type": "string", "enum": ["", "turn", "proof", "item", "reveal"]}}}},
                     }}},
             }}},
     },
@@ -57,12 +60,88 @@ def words(text: str) -> list[str]:
     return re.findall(r"[A-Za-zऀ-ॿ']+", text)
 
 
+def line_tokens(text: str) -> list[str]:
+    """Words of a spoken line, numbers and amounts included."""
+    return re.findall(r"[A-Za-z0-9\u0900-\u097F'₹$][\w,.'₹$\u0900-\u097F]*", text)
+
+
+TURN_STARTS = ("lekin", "par", "magar", "isliye", "isi liye", "tabhi", "aur tabhi", "lekin tabhi", "toh",
+               "phir bhi", "achanak", "but", "so")
+BANNED_STARTS = ("aur phir", "aur bhi", "and then")
+RECAP = re.compile(r"\b(pichh?le|pichh?li)\s+(part|episode|baar|video)\b", re.I)
+
+
+def _lead(text: str, phrases: tuple[str, ...]) -> str | None:
+    t = re.sub(r"^[\W_]+", "", text.lower())
+    for ph in sorted(phrases, key=len, reverse=True):
+        if re.match(re.escape(ph) + r"(?!\w)", t):
+            return ph
+    return None
+
+
+def starts_with_turn(text: str) -> bool:
+    return _lead(text, TURN_STARTS) is not None
+
+
+def starts_banned(text: str) -> str | None:
+    return _lead(text, BANNED_STARTS)
+
+
+def check_story_rules(part: dict, max_gap: int = 22, proof_by: int = 12) -> list[str]:
+    """Retention rules for one part: a turn every ~5-8 s, proof of the hook's promise early, the reveal last,
+    tracked lists only, no recaps."""
+    n, errs = part.get("part"), []
+    lines = [ln for sc in part["scenes"] for ln in sc["lines"] if ln.get("beat") not in ("hook", "cta", "rehook")]
+    pos, total = [], 0
+    for ln in lines:
+        pos.append(total)
+        total += len(line_tokens(ln["hinglish"]))
+    for i, ln in enumerate(lines):
+        t = ln["hinglish"]
+        b = starts_banned(t)
+        if b:
+            errs.append(f"Part {n}: a line starts with {b!r} ({' '.join(t.split()[:5])}...); open it with lekin / isliye / "
+                        "tabhi and a new problem or consequence instead.")
+        if RECAP.search(t):
+            errs.append(f"Part {n}: no 'pichhle part' recaps ({' '.join(t.split()[:5])}...); each part must stand alone.")
+        if ln.get("beat") == "turn" and not starts_with_turn(t):
+            errs.append(f"Part {n}: the [turn] line {' '.join(t.split()[:5])!r}... must open with a turn word "
+                        "(lekin / isliye / tabhi / par / magar / achanak).")
+    proofs = [pos[i] for i, ln in enumerate(lines) if ln.get("beat") == "proof"]
+    if not proofs:
+        errs.append(f"Part {n}: no line has beat 'proof'; prove the hook's promise with a proof line within the first {proof_by} words.")
+    elif proofs[0] > proof_by:
+        errs.append(f"Part {n}: the first proof line starts at word {proofs[0]}; it must start by word {proof_by} (about 5 s).")
+    turns = [i for i, ln in enumerate(lines) if ln.get("beat") == "turn"]
+    marks = [(0, None)] + [(pos[i], i) for i in turns] + [(total, None)]
+    for (a, ia), (b, ib) in zip(marks, marks[1:]):
+        if b - a > max_gap:
+            where = ("the start" if ia is None else f"the turn at {' '.join(lines[ia]['hinglish'].split()[:4])!r}")
+            to = ("the end" if ib is None else f"the turn at {' '.join(lines[ib]['hinglish'].split()[:4])!r}")
+            errs.append(f"Part {n}: {b - a} words pass between {where} and {to} with no turn (max {max_gap}); "
+                        "add a [turn] line (lekin / isliye / tabhi ...) in between.")
+    if lines and lines[-1].get("beat") != "reveal":
+        errs.append(f"Part {n}: the last line must have beat 'reveal' (the biggest number or twist).")
+    items = sum(1 for ln in lines if ln.get("beat") == "item")
+    hud = part.get("hud") or {}
+    if items:
+        if items < 2:
+            errs.append(f"Part {n}: only 1 'item' line; a tracked list needs 2-5 items (or make it a turn).")
+        if hud.get("total") != items:
+            errs.append(f"Part {n}: hud.total is {hud.get('total')} but {items} lines have beat 'item'; make them equal.")
+        if not 1 <= len(hud.get("label") or "") <= 14:
+            errs.append(f"Part {n}: hud.label must be 1-14 characters (e.g. 'LOOT').")
+    elif hud.get("total"):
+        errs.append(f"Part {n}: hud.total is {hud.get('total')} but no line has beat 'item'; set hud to total 0.")
+    return errs
+
+
 def part_words(part: dict) -> int:
     return sum(len(words(ln["hinglish"])) for sc in part["scenes"] for ln in sc["lines"])
 
 
 def make_validator(char_ids: set[str], wmin: int, wmax: int, smin: int = 4, smax: int = 6,
-                   part_nos: list[int] | None = None):
+                   part_nos: list[int] | None = None, max_gap: int | None = None, proof_by: int | None = None):
     def check(data: dict) -> None:
         errs = []
         parts = data.get("parts") or []
@@ -74,6 +153,8 @@ def make_validator(char_ids: set[str], wmin: int, wmax: int, smin: int = 4, smax
             if not wmin <= n <= wmax:
                 errs.append(f"Part {p['part']}: {n} words of narration; it must be {wmin}-{wmax} "
                             f"({'cut lines' if n > wmax else 'add a beat'}).")
+            if max_gap is not None:
+                errs.extend(check_story_rules(p, max_gap, proof_by or 12))
             if not smin <= len(p["scenes"]) <= smax:
                 errs.append(f"Part {p['part']}: {len(p['scenes'])} scenes; use {smin}-{smax}.")
             for sc in p["scenes"]:
@@ -136,7 +217,8 @@ def make_script(transcript: Path, bible_path: Path, story: str, cfg: dict) -> Pa
          "scenes_min": str(smin), "scenes_max": str(smax), "part_seconds": str(cfg.get("part_seconds", 60)),
          "genre": (bible.get("story") or {}).get("genre", "horror"), "mood": (bible.get("story") or {}).get("mood", "")},
         schema=SCHEMA, model=cfg.get("model_script", cfg["model_compose"]), effort=cfg.get("script_effort", "medium"),
-        max_tokens=48000, validate=make_validator({c["id"] for c in chars}, wmin, wmax, smin, smax), retries=2)
+        max_tokens=48000, validate=make_validator({c["id"] for c in chars}, wmin, wmax, smin, smax, None,
+                                int(cfg.get("turn_max_gap_words", 22)), int(cfg.get("proof_by_words", 12))), retries=3)
     data["source"] = {"transcript": str(Path(transcript)), "bible": str(Path(bible_path))}
     (out_dir / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=2))
     (out_dir / "script.md").write_text(to_markdown(data))
@@ -179,7 +261,8 @@ def condense_parts(src_story: str, story: str, part_nos: list[int], bible_path: 
          "part_seconds": str(cfg.get("part_seconds", 60)), "part_nos": ", ".join(map(str, part_nos)),
          "genre": (bible.get("story") or {}).get("genre", ""), "mood": (bible.get("story") or {}).get("mood", "")},
         schema=CONDENSE_SCHEMA, model=cfg.get("model_script", cfg["model_compose"]), effort=cfg.get("script_effort", "medium"),
-        max_tokens=32000, validate=make_validator({c["id"] for c in chars}, wmin, wmax, smin, smax, part_nos), retries=2)
+        max_tokens=32000, validate=make_validator({c["id"] for c in chars}, wmin, wmax, smin, smax, part_nos,
+                                int(cfg.get("turn_max_gap_words", 22)), int(cfg.get("proof_by_words", 12))), retries=3)
     new = {"title": src["title"], "logline": src["logline"], "source": src.get("source"), "condensed_from": src_story,
            "parts": sorted(data["parts"], key=lambda p: p["part"])}
     if src.get("voice_id"):
@@ -194,21 +277,21 @@ def condense_parts(src_story: str, story: str, part_nos: list[int], bible_path: 
 _LINE = {"type": "object", "additionalProperties": False,
          "required": ["speaker", "hinglish", "devanagari", "delivery", "picture"],
          "properties": {"speaker": _STR, "hinglish": _STR, "devanagari": _STR, "delivery": _STR, "picture": _STR}}
-_REHOOK = {"type": "object", "additionalProperties": False, "required": ["scene", "before_line", "line"],
-           "properties": {"scene": {"type": "integer"}, "before_line": {"type": "integer"}, "line": _LINE}}
 HOOKS_SCHEMA = {
     "type": "object", "additionalProperties": False, "required": ["parts"],
     "properties": {"parts": {"type": "array", "items": {
         "type": "object", "additionalProperties": False,
-        "required": ["part", "replace_first", "opening", "hook_text", "rehook", "cta", "cta_text", "why"],
+        "required": ["part", "replace_first", "opening", "hook_text", "cta", "cta_kind", "cta_text", "why"],
         "properties": {"part": {"type": "integer"}, "replace_first": {"type": "integer"},
-                       "opening": {"type": "array", "items": _LINE}, "hook_text": _STR, "rehook": _REHOOK,
-                       "cta": _LINE, "cta_text": _STR, "why": _STR}}}},
+                       "opening": {"type": "array", "items": _LINE}, "hook_text": _STR,
+                       "cta": _LINE, "cta_kind": {"type": "string", "enum": ["send", "question", "vote"]},
+                       "cta_text": _STR, "why": _STR}}}},
 }
 
 # Vague quantities that made weak hooks ("hazaaron ka software"); the first line should name a real number or pain.
 VAGUE_WORDS = {"hazaaron", "hazaron", "hazaro", "laakhon", "lakhon", "lakho", "karodon", "croron", "kai"}
-_BEAT_TAG = {"hook": " [HOOK]", "rehook": " [RE-HOOK]", "cta": " [CTA]"}
+_BEAT_TAG = {"hook": " [HOOK]", "rehook": " [RE-HOOK]", "cta": " [CTA]", "turn": " [TURN]", "proof": " [PROOF]",
+             "item": " [ITEM]", "reveal": " [REVEAL]"}
 
 
 def _script_text(s: dict) -> str:
@@ -231,19 +314,11 @@ def _numbers(text: str) -> list[str]:
     return re.findall(r"\d[\d,.]*", text)
 
 
-def _hook_word_counts(p: dict, h: dict) -> tuple[list[list[int]], int, int]:
-    """Words per line of each scene once the opening replaces the first `replace_first` lines (re-hook and CTA not
-    yet added), plus the re-hook's insertion position in that layout as (scene, index)."""
-    k, opening = h["replace_first"], h["opening"]
-    layout = [[len(words(ln["hinglish"])) for ln in sc["lines"]] for sc in p["scenes"]]
-    layout[0] = [len(words(ln["hinglish"])) for ln in opening] + layout[0][k:]
-    rh = h.get("rehook") or {}
-    si, bi = rh.get("scene", -1), rh.get("before_line", -1)
-    pos = bi - k + len(opening) if si == 0 else bi
-    return layout, si, pos
+_ASK_FAMILIES = {"follow": r"\bfollow", "comment": r"\bcomment", "send": r"\b(bhej|share|send|tag)",
+                 "subscribe": r"\bsubscri"}
 
 
-def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = None):
+def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = None, allow_vote: bool = False):
     def check(data: dict) -> None:
         errs = []
         by = {p["part"]: p for p in data.get("parts") or []}
@@ -253,17 +328,19 @@ def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = No
                 errs.append(f"Part {p['part']} is missing.")
                 continue
             first = p["scenes"][0]["lines"]
-            if not 0 <= h["replace_first"] <= len(first):
+            k = h["replace_first"]
+            if not 0 <= k <= len(first):
                 errs.append(f"Part {p['part']}: replace_first must be 0-{len(first)}.")
                 continue
-            if not 1 <= len(h["opening"]) <= 2 and not (h["replace_first"] == 0 and not h["opening"]):
+            if not 1 <= len(h["opening"]) <= 2 and not (k == 0 and not h["opening"]):
                 errs.append(f"Part {p['part']}: write 1-2 opening lines.")
-            if h["replace_first"] == len(first) and not h["opening"]:
+            if k == len(first) and not h["opening"]:
                 errs.append(f"Part {p['part']}: the first scene would have no lines.")
-            if h["opening"] and len(words(h["opening"][0]["hinglish"])) > 9:
-                errs.append(f"Part {p['part']}: the first opening line has {len(words(h['opening'][0]['hinglish']))} words; at most 9.")
-            if not 2 <= len(_card_tokens(h["hook_text"])) <= 6:
-                errs.append(f"Part {p['part']}: hook_text must be 2-6 words.")
+            if h["opening"] and not 5 <= len(line_tokens(h["opening"][0]["hinglish"])) <= 10:
+                errs.append(f"Part {p['part']}: the first opening line has {len(line_tokens(h['opening'][0]['hinglish']))} "
+                            "words; use 5-10.")
+            if not 3 <= len(_card_tokens(h["hook_text"])) <= 7:
+                errs.append(f"Part {p['part']}: hook_text must be 3-7 words.")
             spoken = {n.replace(",", "") for ln in h["opening"] for n in _numbers(ln["hinglish"])}
             unsaid = [n for n in _numbers(h["hook_text"]) if n.replace(",", "") not in spoken]
             if len(_numbers(h["hook_text"])) > 2:
@@ -277,33 +354,56 @@ def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = No
                 vague = [w for w in words(text.lower()) if w in VAGUE_WORDS] + re.findall(r"\bbahut\s+saar[ei]\b", text.lower())
                 if vague:
                     errs.append(f"Part {p['part']}: {label} says {vague[0]!r}; name the real number or the real pain instead.")
-            if not 6 <= len(words(h["cta"]["hinglish"])) <= 13:
-                errs.append(f"Part {p['part']}: the cta line must be 6-13 words.")
-            if not 1 <= len(words(h["cta_text"])) <= 5:
+            # the proof line must survive and come early (about 8 s)
+            rest = first[k:]
+            lead = sum(len(line_tokens(ln["hinglish"])) for ln in h["opening"])
+            proof_at = None
+            for sc_i, sc in enumerate(p["scenes"]):
+                for ln in (rest if sc_i == 0 else sc["lines"]):
+                    if ln.get("beat") == "proof":
+                        proof_at = lead
+                        break
+                    lead += len(line_tokens(ln["hinglish"]))
+                if proof_at is not None:
+                    break
+            if proof_at is None:
+                errs.append(f"Part {p['part']}: don't replace the [PROOF] line (replace_first={k} removes it).")
+            elif proof_at > 20:
+                errs.append(f"Part {p['part']}: the [PROOF] line starts at word {proof_at} with your opening; it must start "
+                            "by word 20 (about 8 s): shorten the opening or replace more lines before it.")
+            # CTA
+            kind = h["cta_kind"]
+            ctext, cline = h["cta_text"], h["cta"]["hinglish"]
+            if kind == "vote" and not allow_vote:
+                errs.append(f"Part {p['part']}: cta_kind 'vote' is not allowed here; use 'send' or 'question'.")
+            if re.match(r"\s*comment\b", ctext, re.I):
+                errs.append(f"Part {p['part']}: cta_text {ctext!r}: Instagram treats comment-a-keyword asks as engagement "
+                            "bait. Use a send card like 'BHEJO US DOST KO' or a short question.")
+            if not 2 <= len(_card_tokens(ctext)) <= 5:
                 errs.append(f"Part {p['part']}: cta_text must be 2-5 words.")
-            rh = h["rehook"]
-            si, bi = rh["scene"], rh["before_line"]
-            if not 0 <= si < len(p["scenes"]) or not 0 <= bi <= len(p["scenes"][si]["lines"]) or (si == 0 and bi < h["replace_first"]):
-                errs.append(f"Part {p['part']}: rehook scene {si} / before_line {bi} is not a place in the script "
-                            "(use the line numbers shown, after your replaced opening lines).")
-            else:
-                layout, si, pos = _hook_word_counts(p, h)
-                total = sum(map(sum, layout)) + len(words(rh["line"]["hinglish"])) + len(words(h["cta"]["hinglish"]))
-                before = sum(map(sum, layout[:si])) + sum(layout[si][:pos])
-                share = before / max(1, total)
-                if not 0.3 <= share <= 0.65:
-                    errs.append(f"Part {p['part']}: the rehook comes after {share:.0%} of the part's words; put it "
-                                "between 35% and 60% (around 15-22 s into a 40 s part).")
-                if max_words and total > max_words:
-                    errs.append(f"Part {p['part']}: with your opening, rehook and CTA the part has {total} words "
+            if not 6 <= len(words(cline)) <= 13:
+                errs.append(f"Part {p['part']}: the cta line must be 6-13 words.")
+            fam = [f for f, rx in _ASK_FAMILIES.items() if re.search(rx, cline, re.I)]
+            if len(fam) > 1:
+                errs.append(f"Part {p['part']}: the cta line asks for {' and '.join(fam)}; ask for ONE thing.")
+            if kind == "send" and "send" not in fam:
+                errs.append(f"Part {p['part']}: a 'send' cta line must ask to send/bhejo/share/tag it to a friend.")
+            if kind == "question" and "?" not in cline:
+                errs.append(f"Part {p['part']}: a 'question' cta line must be a question (contain '?').")
+            if kind == "vote" and not ("?" in cline and re.search(r"\b(ya|or)\b", cline, re.I)):
+                errs.append(f"Part {p['part']}: a 'vote' cta line must be a two-option question ('A ya B?').")
+            if max_words:
+                total = (sum(len(words(ln["hinglish"])) for ln in h["opening"]) + sum(len(words(ln["hinglish"])) for ln in rest)
+                         + sum(len(words(ln["hinglish"])) for sc in p["scenes"][1:] for ln in sc["lines"])
+                         + len(words(cline)))
+                if total > max_words:
+                    errs.append(f"Part {p['part']}: with your opening and CTA the part has {total} words "
                                 f"(over {max_words}, about {max_words / 2.5:.0f} s); replace more of the first lines "
                                 "or shorten your lines.")
-            if not 4 <= len(words(rh["line"]["hinglish"])) <= 12:
-                errs.append(f"Part {p['part']}: the rehook line must be 4-12 words.")
-            for ln in h["opening"] + [h["cta"], rh["line"]]:
+            for ln in h["opening"] + [h["cta"]]:
                 if ln["speaker"] != "narrator" and ln["speaker"] not in char_ids:
                     errs.append(f"Part {p['part']}: speaker {ln['speaker']!r} must be 'narrator' or a character id.")
-                if not re.search(r"[ऀ-ॿ]", ln["devanagari"]):
+                if not re.search(r"[\u0900-\u097F]", ln["devanagari"]):
                     errs.append(f"Part {p['part']}: `devanagari` must be the line in Devanagari script.")
                 for w in words(ln["hinglish"].lower()):
                     if w in HARD_WORDS:
@@ -314,7 +414,7 @@ def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = No
 
 
 def apply_hooks(script: dict, hooks: dict) -> dict:
-    """Insert each part's re-hook line (before line `before_line` of scene `scene`, in the original numbering), splice
+    """Insert each part's legacy re-hook line (old hooks.json only) (before line `before_line` of scene `scene`, in the original numbering), splice
     its new opening into the first scene, append the CTA line to its last scene (shifting sfx line numbers), mark the
     lines' `beat` (hook / rehook / cta) and record hook_text / cta_text on the part."""
     s = json.loads(json.dumps(script))
@@ -341,6 +441,7 @@ def apply_hooks(script: dict, hooks: dict) -> dict:
         p["scenes"][-1]["lines"].append(dict(h["cta"], beat="cta"))
         p["hook"] = new[0]["hinglish"] if new else p["hook"]
         p["hook_text"], p["cta_text"] = h["hook_text"].strip(), h["cta_text"].strip()
+        p["cta_kind"] = h.get("cta_kind", "")
     return s
 
 
@@ -360,9 +461,11 @@ def punch_up(story: str, bible_path: Path, cfg: dict) -> Path:
     hooks = LLM(cfg, out_dir / "llm").ask(
         "s0_hooks", {"script": _script_text(script), "genre": story_info.get("genre", ""), "mood": story_info.get("mood", ""),
                      "part_seconds": str(cfg.get("part_seconds", 60)),
+                     "cta_vote": "yes" if cfg.get("cta_vote") else "no",
                      "characters": ", ".join(f"{c['id']} ({c['name']}, {c['role'][:60]})" for c in bible["characters"])},
         schema=HOOKS_SCHEMA, model=cfg.get("model_script", cfg["model_compose"]), effort=cfg.get("script_effort", "medium"),
-        max_tokens=24000, validate=hooks_validator(script, ids, cfg.get("part_words_max")), retries=2)
+        max_tokens=24000, validate=hooks_validator(script, ids, cfg.get("part_words_max"), allow_vote=bool(cfg.get("cta_vote", False))),
+        retries=2)
     new = apply_hooks(script, hooks)
     (out_dir / "hooks.json").write_text(json.dumps(hooks, ensure_ascii=False, indent=2))
     path.write_text(json.dumps(new, ensure_ascii=False, indent=2))
@@ -404,7 +507,14 @@ def flow_validator(script: dict):
                     new_words += nw
                     if not 3 <= nw <= 18:
                         errs.append(f"{sc['id']} line {i}: {nw} words; keep 4-18.")
-                    if sc["lines"][i].get("beat") == "rehook" and nw > 12:
+                    old_ln = sc["lines"][i]
+                    if old_ln.get("beat") == "turn" and not starts_with_turn(ln["hinglish"]):
+                        errs.append(f"{sc['id']} line {i}: the [TURN] line must keep a turn word at the start "
+                                    "(lekin / isliye / tabhi / par / magar / achanak).")
+                    bad = starts_banned(ln["hinglish"])
+                    if bad:
+                        errs.append(f"{sc['id']} line {i}: don't start a line with {bad!r}; use lekin / isliye / tabhi.")
+                    if old_ln.get("beat") == "rehook" and nw > 12:
                         errs.append(f"{sc['id']} line {i}: the [RE-HOOK] line has {nw} words; keep it a sharp turn of at most 12.")
                     if not re.search(r"[ऀ-ॿ]", ln["devanagari"]):
                         errs.append(f"{sc['id']} line {i}: `devanagari` must be in Devanagari script.")

@@ -249,6 +249,9 @@ def run(job: Job, cfg: dict) -> None:
                  neighbours={"previous": neighbour(shots_plan[i - 1] if i > 0 else None),
                              "next": neighbour(shots_plan[i + 1] if i + 1 < len(shots_plan) else None)},
                  captions=[c for c in caps if c["start"] < s["end"] and c["end"] > s["start"]],
+                 turns=json.dumps([{"t": b["start"], "beat": b["beat"], "text": b.get("text", ""), "n": b.get("n", 0)}
+                                   for b in plan.get("beats", []) if b["start"] < s["end"] and b["end"] > s["start"]],
+                                  ensure_ascii=False),
                  start=s["start"], end=s["end"], dur=f"{s['end'] - s['start']:.2f}", shot_id=s["id"])
         return _ask_part(llm, "s6_shot", v, SHOT_SCHEMA, cfg, "shot", s["id"], part_problems, cache_dir)
 

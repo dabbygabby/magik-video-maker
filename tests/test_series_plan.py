@@ -615,3 +615,48 @@ def test_merge_short_shots_folds_a_short_line_into_its_neighbour():
     meera = next(x for x in c["characters"] if x["id"] == "meera")
     assert meera["speaking"] == [{"start": 4.0, "end": 5.38}]       # her short line keeps its mouth movement
     assert shots[2]["start"] == 5.38                                 # the input is not changed
+
+
+# ------------------------------------------------------------------ beats, faces, HUD
+def test_beat_times_join_order_and_item_numbers():
+    part = {"scenes": [{"id": "a", "lines": [{"beat": ""}, {"beat": "item"}, {"beat": "turn"}]},
+                       {"id": "b", "lines": [{"beat": "item"}, {}]}]}
+    lines = [{"scene": "b", "i": 0, "start": 9.0, "end": 10.0, "hinglish": "z"},
+             {"scene": "a", "i": 1, "start": 3.0, "end": 4.0, "hinglish": "x"},
+             {"scene": "a", "i": 0, "start": 1.0, "end": 2.0, "hinglish": "w"},
+             {"scene": "a", "i": 2, "start": 5.0, "end": 6.0, "hinglish": "y"},
+             {"scene": "b", "i": 1, "start": 10.0, "end": 11.0, "hinglish": "q"}]
+    out = s5.beat_times(part, lines)
+    assert [(b["beat"], b["start"], b["n"], b["text"]) for b in out] == [
+        ("item", 3.0, 1, "x"), ("turn", 5.0, 0, "y"), ("item", 9.0, 2, "z")]
+    assert out[0]["scene"] == "a" and out[0]["i"] == 1 and out[0]["end"] == 4.0
+
+
+def test_series_prompt_vars_beat_tags(job, ctx):
+    part = job.read_json("part.json")
+    part["hud"] = {"label": "LOOT", "total": 2}
+    part["scenes"][0]["lines"][0]["beat"] = "hook"
+    part["scenes"][0]["lines"][1]["beat"] = "item"
+    part["scenes"][1]["lines"][0]["beat"] = "turn"
+    v = s5.series_prompt_vars({}, job.read_json("bible.json"), part, lines_json(), ctx)
+    assert "[HOOK] [" in v["scenes"] and "[ITEM 1/2] [" in v["scenes"] and "[TURN] [" in v["scenes"]
+
+
+def test_face_first_repairs_early_long_wides():
+    sh = [shot(1, 5, 8, "sA", "cut"), shot(2, 8, 9.5, "sA", "cut"), shot(3, 25, 30, "sA", "cut")]
+    out = s5.face_first(sh)
+    assert [s["framing"] for s in out] == ["medium", "wide", "wide"]
+    assert sh[0]["framing"] == "wide"                      # input untouched
+
+
+def test_nonhuman_alone_early(job, ctx):
+    ctx["nonhuman"] = {"kavita"}
+    shots = s5.prepare_series_shots(good()["shots"], ctx)
+    ctx["nonhuman"] = {"mohit"}
+    errs = s5.series_errors(shots, ctx)
+    assert any("alone in the first 20 s" in e for e in errs)
+    for s in shots:                                        # exemption: close_up + arm gesture
+        s["framing"] = "close_up"
+        for c in s["characters"]:
+            c["acting"] = [{"t": s["start"] + 0.1, "do": "point_l"}]
+    assert not any("alone in the first 20 s" in e and "s1:" in e for e in s5.series_errors(shots, ctx))

@@ -74,7 +74,14 @@ voice_tail: 0.6
 # an opening, a re-hook and a CTA (~30 words) on top of the script's body.
 part_seconds: 40
 script_words_min: 60           # script body per part, before hooks (was 120-145 for ~60 s parts)
-script_words_max: 72
+script_words_max: 76           # 72 was too tight together with the turn-spacing rule (dry run 2026-11-19)
 script_scenes_min: 3           # was 4-6 for ~60 s parts
 script_scenes_max: 5
 part_words_max: 100            # whole part after hooks + re-hook + CTA (~40 s); the hooks step must stay under it
+# Story rules (decided 2026-11-19 from the retention research, reports/Short video retention best practices.md):
+turn_max_gap_words: 22         # a "turn" line (lekin/isliye/tabhi...) at least every ~22 words (~8 s at 2.5 words/s)
+proof_by_words: 12             # the [PROOF] line starts within the first 12 words of the script body (~5 s)
+cta_vote: false                # allow a two-option vote CTA (only for series posted a day apart: Part N+1 must open on the result)
+turn_hits: true                # a sound hit on every [TURN]/[REVEAL] line (one Freesound pick, reused)
+turn_hit_query: short cinematic whoosh impact hit
+hud_y: 190                     # top of the on-screen list counter ("LOOT 1/3"), px from the top (8-19% of the frame)

@@ -1,11 +1,11 @@
-"""Hook rules from the SpeakEZ stats: one claim, no vague numbers, a re-hook in the middle, short parts."""
+"""Hook rules from the SpeakEZ stats: one claim, no vague numbers, proof kept early, one-ask CTA, short parts."""
 import pytest
 
 from reelgen.scriptgen import apply_hooks, flow_validator, hooks_validator, make_validator, part_words
 
 
 def _ln(t, **kw):
-    return dict({"speaker": "narrator", "hinglish": t, "devanagari": "क ख", "delivery": "", "picture": ""}, **kw)
+    return dict({"speaker": "narrator", "hinglish": t, "devanagari": "क ख", "delivery": "", "picture": "", "beat": ""}, **kw)
 
 
 EIGHT = "ek do teen chaar paanch chhe saat aath"
@@ -14,19 +14,23 @@ EIGHT = "ek do teen chaar paanch chhe saat aath"
 def _script():
     return {"parts": [{"part": 1, "title": "T", "hook": "old", "scenes": [
         {"id": f"s{i}", "place": "p", "characters": ["arjun"], "sfx": [{"line": 2, "sound": "x"}],
-         "lines": [_ln(EIGHT), _ln(EIGHT), _ln(EIGHT)]} for i in range(3)]}]}
+         "lines": [_ln(EIGHT), _ln(EIGHT, beat="proof" if i == 0 else ""), _ln(EIGHT)]} for i in range(3)]}]}
 
 
 def _hooks(**over):
     h = {"part": 1, "replace_first": 1, "opening": [_ln("PDF padhne ke liye login maanga yaar")],
-         "hook_text": "PDF KE LIYE LOGIN?!", "rehook": {"scene": 1, "before_line": 1, "line": _ln("Lekin asli jhatka toh abhi aaya")},
-         "cta": _ln("Part 2 ke liye follow kar lijiye abhi"), "cta_text": "FOLLOW → PART 2", "why": ""}
+         "hook_text": "PDF KE LIYE LOGIN?!",
+         "cta": _ln("Ye video us dost ko bhejo jo roz yehi jhelta hai"), "cta_kind": "send",
+         "cta_text": "BHEJO US DOST KO", "why": ""}
     h.update(over)
     return {"parts": [h]}
 
 
-def _check(hooks, max_words=None):
-    hooks_validator(_script(), {"arjun"}, max_words)(hooks)
+_REHOOK = {"scene": 1, "before_line": 1, "line": _ln("Lekin asli jhatka toh abhi aaya")}
+
+
+def _check(hooks, max_words=None, allow_vote=False):
+    hooks_validator(_script(), {"arjun"}, max_words, allow_vote)(hooks)
 
 
 def test_valid_hooks_pass():
@@ -38,7 +42,7 @@ def test_card_numbers_must_be_said_by_the_voice():
     with pytest.raises(ValueError, match="hook_text says 2"):
         _check(clash)
     _check(_hooks(opening=[_ln("2 din ka kaam... AI ne 30 second mein")], hook_text="2 DIN → 30 SEC"))
-    _check(_hooks(opening=[_ln("15000 ka software, 10 dollar mein")], hook_text="₹15,000 → $10"))
+    _check(_hooks(opening=[_ln("15000 ka software, 10 dollar mein")], hook_text="SOFTWARE ₹15,000 → $10"))
     with pytest.raises(ValueError, match="3 numbers"):
         _check(_hooks(opening=[_ln("1 2 3 karo bhai sab log")], hook_text="1 2 3 KARO GO NOW"))
 
@@ -50,42 +54,27 @@ def test_vague_quantity_in_first_line_or_card_is_rejected():
         _check(_hooks(hook_text="BAHUT SAARE APPS FREE"))
 
 
-def test_rehook_must_sit_in_the_middle():
-    with pytest.raises(ValueError, match="rehook comes after"):
-        _check(_hooks(rehook={"scene": 0, "before_line": 1, "line": _ln("Lekin asli jhatka toh abhi aaya")}))
-    with pytest.raises(ValueError, match="not a place"):      # inside the lines the opening replaces
-        _check(_hooks(rehook={"scene": 0, "before_line": 0, "line": _ln("Lekin asli jhatka toh abhi aaya")}))
-    with pytest.raises(ValueError, match="rehook line must be 4-12"):
-        _check(_hooks(rehook={"scene": 1, "before_line": 1, "line": _ln(EIGHT + " " + EIGHT)}))
-
-
 def test_part_over_the_word_cap_is_rejected():
     with pytest.raises(ValueError, match="over 60"):
         _check(_hooks(), max_words=60)
 
 
-def test_apply_hooks_inserts_rehook_and_marks_beats():
+def test_apply_hooks_marks_beats_and_cta_kind():
     p = apply_hooks(_script(), _hooks())["parts"][0]
-    s0, s1 = p["scenes"][0], p["scenes"][1]
-    assert s0["lines"][0]["beat"] == "hook" and len(s0["lines"]) == 3
+    s0 = p["scenes"][0]
+    assert [ln.get("beat") for ln in s0["lines"]] == ["hook", "proof", ""]
     assert s0["sfx"] == [{"line": 2, "sound": "x"}]                       # 1 replaced by 1: unchanged
-    assert [ln.get("beat") for ln in s1["lines"]] == [None, "rehook", None, None]
-    assert s1["sfx"] == [{"line": 3, "sound": "x"}]                       # shifted past the re-hook
-    assert p["scenes"][-1]["lines"][-1]["beat"] == "cta"
-
-
-def test_apply_hooks_rehook_in_first_scene_uses_original_numbering():
-    hooks = _hooks(rehook={"scene": 0, "before_line": 2, "line": _ln("Lekin asli jhatka toh abhi aaya")})
-    s0 = apply_hooks(_script(), hooks)["parts"][0]["scenes"][0]
-    assert [ln.get("beat") for ln in s0["lines"]] == ["hook", None, "rehook", None]
-    assert s0["sfx"] == [{"line": 3, "sound": "x"}]
-
-
-def test_apply_hooks_still_reads_old_hooks_without_rehook():
-    old = _hooks()
-    del old["parts"][0]["rehook"]
-    p = apply_hooks(_script(), old)["parts"][0]
+    assert p["scenes"][-1]["lines"][-1]["beat"] == "cta" and p["cta_kind"] == "send"
     assert not any(ln.get("beat") == "rehook" for sc in p["scenes"] for ln in sc["lines"])
+
+
+def test_apply_hooks_still_reads_legacy_rehook():
+    p = apply_hooks(_script(), _hooks(rehook=_REHOOK))["parts"][0]
+    s1 = p["scenes"][1]
+    assert [ln.get("beat") for ln in s1["lines"]] == ["", "rehook", "", ""]
+    assert s1["sfx"] == [{"line": 3, "sound": "x"}]                       # shifted past the re-hook
+    s0 = apply_hooks(_script(), _hooks(rehook={"scene": 0, "before_line": 2, "line": _REHOOK["line"]}))["parts"][0]["scenes"][0]
+    assert [ln.get("beat") for ln in s0["lines"]] == ["hook", "proof", "rehook", ""]
 
 
 def test_script_scene_range_comes_from_config():
@@ -105,8 +94,8 @@ def _flow_reply(script, edit=None):
     return reply
 
 
-def test_flow_keeps_rehook_short_and_part_from_growing():
-    script = apply_hooks(_script(), _hooks())
+def test_flow_keeps_legacy_rehook_short_and_part_from_growing():
+    script = apply_hooks(_script(), _hooks(rehook=_REHOOK))
     check = flow_validator(script)
     check(_flow_reply(script))
 

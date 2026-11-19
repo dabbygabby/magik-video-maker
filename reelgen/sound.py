@@ -340,10 +340,41 @@ def fetch_sounds(job: Job, cfg: dict, part: dict, lines: list[dict]) -> list[dic
             needs.append({"key": f"{sc['id']}:{fx['line']}", "role": "sfx", "scene": sc["id"], "line": fx["line"],
                           "desc": fx["sound"], "min": 0.2, "max": SFX_MAX, "start": ln["start"], "end": None})
 
+    # one shared hit sound for every turn / reveal line (skipping lines that already have a script sfx)
+    hit_lines: list[dict] = []
+    if cfg.get("turn_hits", True):
+        sfx_on = {(n["scene"], n["line"]) for n in needs if n["role"] == "sfx"}
+        for sc in part.get("scenes", []):
+            for i, pl in enumerate(sc.get("lines") or []):
+                if not isinstance(pl, dict) or pl.get("beat") not in ("turn", "reveal"):
+                    continue
+                ln = by_line.get((sc["id"], i))
+                if ln is not None and (sc["id"], i) not in sfx_on:
+                    hit_lines.append({"scene": sc["id"], "i": i, "beat": pl["beat"], "start": ln["start"]})
+    if hit_lines:
+        f = hit_lines[0]
+        needs.append({"key": "turn_hit", "role": "sfx", "scene": f["scene"], "line": f["i"],
+                      "desc": cfg.get("turn_hit_query", "short cinematic whoosh impact hit"),
+                      "min": 0.2, "max": 1.5, "start": f["start"], "end": None})
+
     for n in needs:
         n["cands"] = candidates_for(query_variants(n["desc"]), n["min"], n["max"], set())
     picks = judge(cfg, job, needs)
+    hit_pick = picks.get("turn_hit")
+    if hit_lines and hit_pick is not None:
+        used.add(hit_pick["id"])  # reserved: no other need may reuse it
+        rel = fetch(hit_pick)
+        dur = min(float(hit_pick["duration"]), 1.2)
+        for h in hit_lines:
+            st = max(0.0, h["start"] - 0.08)
+            sounds.append(_record("sfx", h["scene"], h["i"], hit_pick.get("_query", "turn hit"), hit_pick, rel, st, st + dur,
+                                  SFX_DB + (2 if h["beat"] == "reveal" else 0)))
+    elif hit_lines:
+        misses.append({"role": "sfx", "scene": hit_lines[0]["scene"], "line": hit_lines[0]["i"],
+                       "query": cfg.get("turn_hit_query", "short cinematic whoosh impact hit"), "why": "no candidate fitted"})
     for n in needs:
+        if n["key"] == "turn_hit":
+            continue
         pick = picks.get(n["key"])
         if pick is None or pick["id"] in used:
             misses.append({"role": n["role"], "scene": n["scene"], "line": n["line"], "query": n["desc"],

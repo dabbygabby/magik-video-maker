@@ -58,6 +58,14 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > (`part_seconds: 40`), and hooks must make one claim (every card number is also spoken), name a real number or
 > pain, and open on a human face with a clear emotion. See `docs/series-mode.md` › 3b.
 
+> Decided 2026-11-19 (research report `reports/Short video retention best practices.md`, rules 1-7): scripts tag lines
+> `turn` / `proof` / `item` / `reveal`; a turn (lekin/isliye/tabhi…) at least every 22 words (~8 s), never "aur phir";
+> proof of the hook in the first 12 words; the biggest reveal is the last story line; lists only as tracked `item`s with a
+> part `hud` counter the kit draws ("LOOT 1/3"); no intros/flashbacks/recaps. Hooks: one claim, card 3-7 words, line 5-10
+> words; the single mid-part re-hook is gone (the turn chain replaces it). CTA: one ask, `cta_kind` send | question
+> (vote only with `cta_vote`); "COMMENT: <keyword>" cards are rejected. Shots: no wide >2 s and no robot-alone shot in the
+> first 20 s; every turn pops a new on-screen element and gets a sound hit (one Freesound pick, reused).
+
 > Decided 2026-11-18: LLM calls can run in a headless Claude Code session (`claude -p`, stream-json in/out,
 > `--json-schema`, tools/settings/CLAUDE.md off) on the long-lived subscription token (`CLAUDE_CODE_OAUTH_TOKEN` from
 > `claude setup-token`), falling back to `ANTHROPIC_API_KEY` (`llm_backend: auto | claude_code | api`).

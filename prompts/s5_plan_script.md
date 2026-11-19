@@ -46,4 +46,16 @@ Caption groups that will appear on screen (fixed; you only choose emphasis, by t
 
 Every field is always present: in an action, the fields its kind doesn't use are 0 (`dur`, `x`, `y`), "none" (`view`, `facing`) or "" (`pose`); a `turn` that keeps the current view or facing says "none" for it.
 
+## Beats
+
+Some script lines carry a tag in the list above:
+- [TURN]: cut or punch in on the turn's first word, and name in the shot's `beat` the new on-screen element that pops in (a sticker card, a number, an icon).
+- [PROOF]: the promise becomes visible (a counter, the first result).
+- [ITEM n/N]: a big numbered card "#n" appears and the on-screen counter at the top ticks (the kit draws the counter; keep the top band, y 150-370 px, clear of important art).
+- [REVEAL]: the biggest visual moment, a punch-in on the reacting face; the first shot shows the hook's number as an animated counter next to the face.
+
+## Faces and motion
+
+In the first 20 s every shot is a close_up or medium with a large reacting face, ideally the human lead looking toward the camera and gesturing; wide shots there last at most 2 s. A robot/AI/app character is never alone in the first 20 s unless it is a close_up with an arm gesture (arm_raise_* / point_*): prefer a two-shot with the human lead reacting. Diagrams build on screen beside a reacting character. Something new appears every 2-4 s.
+
 Return only the JSON object.
