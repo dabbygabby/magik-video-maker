@@ -23,7 +23,7 @@ Characters already designed for this story (use these ids; you may leave some ou
 - **Part 2** opens with a hook that works for someone who never saw Part 1 (no "Pichhle part mein…"), escalates, and ends on a bigger cliffhanger.
 - **Part 3** opens with a one-line hook, delivers the climax and the ending, and closes with one short last line that stays with you (chilling for horror, a punchline or a sharp thought otherwise). No "like and subscribe".
 - In every part, pay off the opening's question within the first third, then raise a new question (a re-hook line is added in the middle later, and a closing call to action at the end, so leave room for both).
-- Each part: **{{words_min}}–{{words_max}} words** of narration (about {{part_seconds}} s at the voice's pace of ~2.7 words a second including pauses, once the re-hook and the call to action are added). Count them.
+- Each part: **{{words_min}}–{{words_max}} words** of narration (about {{part_seconds}} s at the voice's pace of ~2.5 words a second including pauses, once the re-hook and the call to action are added). Count them.
 
 **Lines and scenes (this is the storyboard):**
 - Split each part into **{{scenes_min}}–{{scenes_max}} scenes**: a scene is one place and one continuous moment (it will be animated with camera moves inside it, not cut to pieces). Change scene only when the place or time changes.

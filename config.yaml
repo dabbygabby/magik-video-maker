@@ -70,11 +70,11 @@ voice_sudden_extra: 0.25
 voice_lead_in: 0.2
 voice_tail: 0.6
 # Part length (decided 2026-11-19 from SpeakEZ stats: viewers left at ~20 s of 60-67 s parts, so parts are ~40 s with a
-# re-hook in the middle). Voices run ~2.65 words/s including pauses; the hooks step adds an opening, a re-hook and a CTA
-# (~20 words) on top of the script's body.
+# re-hook in the middle). Voices run ~2.5 words/s including pauses (agents40: 124 words -> 49.7 s); the hooks step adds
+# an opening, a re-hook and a CTA (~30 words) on top of the script's body.
 part_seconds: 40
-script_words_min: 75           # script body per part, before hooks (was 120-145 for ~60 s parts)
-script_words_max: 95
+script_words_min: 60           # script body per part, before hooks (was 120-145 for ~60 s parts)
+script_words_max: 72
 script_scenes_min: 3           # was 4-6 for ~60 s parts
 script_scenes_max: 5
-part_words_max: 120            # whole part after hooks + re-hook + CTA (~45 s); the hooks step must stay under it
+part_words_max: 100            # whole part after hooks + re-hook + CTA (~40 s); the hooks step must stay under it

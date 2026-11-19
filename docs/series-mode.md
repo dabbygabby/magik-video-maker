@@ -6,7 +6,7 @@ creator), narrated by **their cloned ElevenLabs voice** (`config.yaml: narrator_
 better-designed assets and real transitions. This document is the contract between the pieces.
 
 > Decided 2026-11-19 from SpeakEZ stats (`performance/`): parts are now **~40 s** (`part_seconds`, script body
-> `script_words_min/max` 75–95 words, 3–5 scenes, whole part ≤ `part_words_max` 120 words). Viewers left at ~20 s
+> `script_words_min/max` 60–72 words, 3–5 scenes, whole part ≤ `part_words_max` 100 words, at ~2.5 words/s). Viewers left at ~20 s
 > of the 60–67 s parts, and the two flops had a card/voice clash or a vague, faceless opening.
 
 ## Directories
@@ -136,6 +136,10 @@ Prompts are story-neutral; the genre and mood come from the bible's `story` bloc
    said (in digits) in the opening's `hinglish`, at most one before→after pair; no vague quantities (hazaaron, laakhon, kai, bahut saare) in the card
    or first line; the opening picture is the main human character's face with one emotion next to one concrete
    thing (prompt rule). `polish` keeps [RE-HOOK] lines ≤ 12 words and may not grow a part by more than 5%.
+3a. `reelgen condense --from <old story> --story <new id> --parts 2,3 --bible <bible>` (decided 2026-11-19): rewrites
+   parts of a finished ~60 s series to today's `part_seconds`, keeping beats, places, characters and numbers and
+   dropping the old hook/CTA lines (the part before is passed as context so it still follows what was posted).
+   Then run 3b/3c on the new id and `reelgen make --story <new id> --part N`.
 3c. `reelgen polish --story <id> --bible <bible>`: rewrites every line's wording for natural spoken storytelling (same
    scenes, lines, speakers, pictures; original kept as `script_before_flow.json`).
 4. `reelgen make --story <id> --part 1 --bible <bible>`.

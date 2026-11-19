@@ -61,12 +61,14 @@ def part_words(part: dict) -> int:
     return sum(len(words(ln["hinglish"])) for sc in part["scenes"] for ln in sc["lines"])
 
 
-def make_validator(char_ids: set[str], wmin: int, wmax: int, smin: int = 4, smax: int = 6):
+def make_validator(char_ids: set[str], wmin: int, wmax: int, smin: int = 4, smax: int = 6,
+                   part_nos: list[int] | None = None):
     def check(data: dict) -> None:
         errs = []
         parts = data.get("parts") or []
-        if len(parts) != 3:
-            errs.append(f"Write exactly 3 parts (you wrote {len(parts)}).")
+        want = part_nos or [1, 2, 3]
+        if sorted(p.get("part") for p in parts) != sorted(want):
+            errs.append(f"Write exactly parts {', '.join(map(str, want))} (you wrote {len(parts)}).")
         for p in parts:
             n = part_words(p)
             if not wmin <= n <= wmax:
@@ -139,6 +141,53 @@ def make_script(transcript: Path, bible_path: Path, story: str, cfg: dict) -> Pa
     (out_dir / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=2))
     (out_dir / "script.md").write_text(to_markdown(data))
     return out_dir / "script.json"
+
+
+# --------------------------------------------------------------------------- condense (old long parts -> part_seconds)
+CONDENSE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["parts"],
+                   "properties": {"parts": SCHEMA["properties"]["parts"]}}
+
+
+def condense_parts(src_story: str, story: str, part_nos: list[int], bible_path: Path, cfg: dict) -> Path:
+    """reelgen condense: rewrite some parts of a finished (long) series to today's part length, keeping their beats,
+    places, characters and numbers, and dropping their old opening hook and CTA (`reelgen hooks` writes new ones).
+    The part before the first one is given as context, so the new parts still follow what was already posted.
+    Output: work/<story>/script.json (only the chosen parts)."""
+    src = json.loads((WORK / src_story / "script.json").read_text())
+    for p in src["parts"]:                # scripts punched up before beats existed: first line = hook, last = CTA
+        lines = [ln for sc in p["scenes"] for ln in sc["lines"]]
+        if p.get("cta_text") and lines and not any(ln.get("beat") for ln in lines):
+            lines[0]["beat"], lines[-1]["beat"] = "hook", "cta"
+    by = {p["part"]: p for p in src["parts"]}
+    missing = [n for n in part_nos if n not in by]
+    if missing:
+        raise StageError(f"work/{src_story}/script.json has no part {missing[0]}")
+    bible = json.loads(Path(bible_path).read_text())
+    chars = [{"id": c["id"], "name": c["name"], "role": c["role"]} for c in bible["characters"]]
+    wmin, wmax = int(cfg.get("script_words_min", 135)), int(cfg.get("script_words_max", 170))
+    smin, smax = int(cfg.get("script_scenes_min", 4)), int(cfg.get("script_scenes_max", 6))
+    before = by.get(min(part_nos) - 1)
+    out_dir = WORK / story
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in ("script_before_hooks.json", "script_before_flow.json", "hooks.json"):
+        (out_dir / old).unlink(missing_ok=True)
+    data = LLM(cfg, out_dir / "llm").ask(
+        "s0_condense",
+        {"previous": _script_text({"parts": [before]}) if before else "(none: these parts open the series)",
+         "parts": _script_text({"parts": [by[n] for n in part_nos]}), "characters": chars,
+         "words_min": str(wmin), "words_max": str(wmax), "scenes_min": str(smin), "scenes_max": str(smax),
+         "part_seconds": str(cfg.get("part_seconds", 60)), "part_nos": ", ".join(map(str, part_nos)),
+         "genre": (bible.get("story") or {}).get("genre", ""), "mood": (bible.get("story") or {}).get("mood", "")},
+        schema=CONDENSE_SCHEMA, model=cfg.get("model_script", cfg["model_compose"]), effort=cfg.get("script_effort", "medium"),
+        max_tokens=32000, validate=make_validator({c["id"] for c in chars}, wmin, wmax, smin, smax, part_nos), retries=2)
+    new = {"title": src["title"], "logline": src["logline"], "source": src.get("source"), "condensed_from": src_story,
+           "parts": sorted(data["parts"], key=lambda p: p["part"])}
+    if src.get("voice_id"):
+        new["voice_id"] = src["voice_id"]
+    path = out_dir / "script.json"
+    path.write_text(json.dumps(new, ensure_ascii=False, indent=2))
+    (out_dir / "script.md").write_text(to_markdown(new))
+    return path
 
 
 # --------------------------------------------------------------------------- hooks + CTAs (Instagram punch-up)
@@ -247,7 +296,7 @@ def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = No
                                 "between 35% and 60% (around 15-22 s into a 40 s part).")
                 if max_words and total > max_words:
                     errs.append(f"Part {p['part']}: with your opening, rehook and CTA the part has {total} words "
-                                f"(over {max_words}, about {max_words / 2.65:.0f} s); replace more of the first lines "
+                                f"(over {max_words}, about {max_words / 2.5:.0f} s); replace more of the first lines "
                                 "or shorten your lines.")
             if not 4 <= len(words(rh["line"]["hinglish"])) <= 12:
                 errs.append(f"Part {p['part']}: the rehook line must be 4-12 words.")

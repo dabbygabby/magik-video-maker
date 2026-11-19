@@ -998,11 +998,43 @@ def continuous_to_cut(shots: list[dict]) -> list[dict]:
     return shots
 
 
+def merge_short_shots(shots: list[dict], smin: float) -> list[dict]:
+    """A shot shorter than `smin` after snapping (a 4-word line given its own shot, common in ~40 s parts) is folded
+    into the next shot of the same scene (else the previous one): the neighbour takes over its time, its transition
+    in, and the speaking ranges of characters who appear in both. Deterministic, so the planner isn't asked again."""
+    out = copy.deepcopy(shots)
+    i = 0
+    while i < len(out):
+        s = out[i]
+        if s["end"] - s["start"] >= smin - 0.001:
+            i += 1
+            continue
+        nxt = out[i + 1] if i + 1 < len(out) and out[i + 1].get("scene") == s.get("scene") else None
+        prv = out[i - 1] if i > 0 and out[i - 1].get("scene") == s.get("scene") else None
+        host = nxt or prv
+        if host is None:                  # alone in its scene: leave it for validation to report
+            i += 1
+            continue
+        if host is nxt:
+            host["start"], host["transition_in"] = s["start"], s.get("transition_in", host.get("transition_in"))
+        else:
+            host["end"] = s["end"]
+        mine = {c["id"]: c for c in s.get("characters", [])}
+        for c in host.get("characters", []):
+            extra = (mine.get(c["id"]) or {}).get("speaking") or []
+            c["speaking"] = sorted(extra + c.get("speaking", []), key=lambda r: r["start"])
+        del out[i]
+        i = max(0, i - 1)
+    return out
+
+
 def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
-    """Snap to lines, null what doesn't apply, clamp near-misses, then stage the groups as they will really play
-    (reelgen.staging: kneel at the head, heads in the band, bodies in frame, close-ups aimed)."""
-    shots = repair_shots(normalize_series_shots(snap_to_lines(raw, ctx["line_starts"], ctx["duration"],
-                                                              splits=ctx.get("split_points"))))
+    """Snap to lines, fold too-short shots into a neighbour, null what doesn't apply, clamp near-misses, then stage
+    the groups as they will really play (reelgen.staging: kneel at the head, heads in the band, bodies in frame,
+    close-ups aimed)."""
+    snapped = snap_to_lines(raw, ctx["line_starts"], ctx["duration"], splits=ctx.get("split_points"))
+    snapped = merge_short_shots(snapped, float(ctx.get("shot_min", SHOT_MIN)))
+    shots = repair_shots(normalize_series_shots(snapped))
     shots = continuous_to_cut(shots)
     held = ctx.get("held_scale") or {}
     for s in shots:                      # a held prop's size in the hand is the bible's, not a guess

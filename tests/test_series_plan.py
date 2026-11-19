@@ -370,11 +370,11 @@ def test_cuts_inside_scene_limited(ctx):
     d3 = good()
     d3["shots"][3:] = [shot(4, 9.6, 11.2, "sB", "cross_dissolve", angle="reverse"),
                        shot(5, 11.2, 12.75, "sB", "cut", angle="reverse"),
-                       shot(6, 12.75, 14.2, "sB", "cut", angle="reverse"),
-                       shot(7, 14.2, 16.5, "sB", "cut", angle="reverse")]
+                       shot(6, 12.75, 14.3, "sB", "cut", angle="reverse"),     # >= 1.5 s, so it isn't merged away
+                       shot(7, 14.3, 16.5, "sB", "cut", angle="reverse")]
     d3["shots"][4]["characters"] = d3["shots"][5]["characters"] = d3["shots"][6]["characters"] = [actor("mohit")]
     d3["shots"][3]["characters"] = [actor("mohit")]
-    # boundaries 11.2 / 14.2 are not line starts; snapping can't fix them, so only the cut-count message is checked
+    # boundaries 11.2 / 14.3 are not line starts; snapping can't fix them, so only the cut-count message is checked
     with pytest.raises(ValueError) as e:
         s5.check_series(d3, ctx)
     assert "more than 2 hard cuts inside the scene" in str(e.value)
@@ -598,3 +598,20 @@ def test_a_long_line_may_split_at_a_word_start():
     shots = [{"start": 0, "end": 1}, {"start": 12.4, "end": 15.2}, {"start": 15.1, "end": 16.5}]
     out = snap_to_lines(shots, [0.0, 10.0, 15.2], 16.5, splits=pts)
     assert [s["start"] for s in out] == [0.0, 12.6, 15.2]
+
+
+def test_merge_short_shots_folds_a_short_line_into_its_neighbour():
+    from reelgen.stages.s5_plan import merge_short_shots
+
+    def shot(i, a, b, scene, chars, tin="cut"):
+        return {"id": i, "start": a, "end": b, "scene": scene, "transition_in": tin,
+                "characters": [{"id": c, "speaking": [{"start": a, "end": b}] if c == chars[0] else []} for c in chars]}
+    shots = [shot("a", 0.0, 4.0, "s1", ["arjun"]), shot("b", 4.0, 5.38, "s2", ["meera", "arjun"], "whip_pan"),
+             shot("c", 5.38, 9.0, "s2", ["arjun", "meera"], "continuous"), shot("d", 9.0, 9.9, "s3", ["sharma"])]
+    out = merge_short_shots(shots, 1.5)
+    assert [s["id"] for s in out] == ["a", "c", "d"]                 # d is alone in its scene: left for validation
+    c = out[1]
+    assert (c["start"], c["transition_in"]) == (4.0, "whip_pan")
+    meera = next(x for x in c["characters"] if x["id"] == "meera")
+    assert meera["speaking"] == [{"start": 4.0, "end": 5.38}]       # her short line keeps its mouth movement
+    assert shots[2]["start"] == 5.38                                 # the input is not changed

@@ -316,6 +316,35 @@ def script(
 
 
 @app.command()
+def condense(
+    src: str = typer.Option(..., "--from", help="Finished story id to shorten (work/<id>/script.json)."),
+    story: str = typer.Option(..., "--story", help="New story id for the shortened parts (work/<story>/script.json)."),
+    parts: str = typer.Option(..., "--parts", help="Part numbers to rewrite, e.g. 2,3."),
+    bible: Path = typer.Option(..., "--bible", help="The story's bible.json."),
+    model: Optional[str] = typer.Option(None, "--model", help="haiku | sonnet | opus | <model id> (default: model_script)."),
+) -> None:
+    """Rewrite parts of a finished long series to today's part length (part_seconds), keeping their story beats. Then
+    run `reelgen hooks` and `reelgen polish` on the new story id and `reelgen make --story <story> --part N`."""
+    load_env()
+    cfg = load_config()
+    console = Console()
+    try:
+        from reelgen.scriptgen import condense_parts, part_words
+        if model:
+            cfg = apply_model_override(cfg, resolve_model(model))
+        nos = [int(x) for x in parts.replace(" ", "").split(",") if x]
+        out = condense_parts(src, story, nos, bible, cfg)
+        data = __import__("json").loads(out.read_text())
+        for p in data["parts"]:
+            console.print(f"Part {p['part']}: {p['title']} · {len(p['scenes'])} scenes · {part_words(p)} words",
+                          highlight=False)
+        console.print(f"script: {out}", highlight=False)
+    except StageError as e:
+        console.print(f"[red]error:[/red] {e}", highlight=False, markup=True)
+        raise typer.Exit(1)
+
+
+@app.command()
 def hooks(
     story: str = typer.Option(..., "--story", help="Story id (work/<story>/script.json)."),
     bible: Path = typer.Option(..., "--bible", help="The story's bible.json."),
