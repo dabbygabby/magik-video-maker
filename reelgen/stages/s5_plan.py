@@ -984,11 +984,26 @@ def staging_geo(ctx: dict):
     return geo
 
 
+def continuous_to_cut(shots: list[dict]) -> list[dict]:
+    """A `continuous` shot must keep its setting, angle and cast; one that changes any of them is really a new
+    set-up, so it becomes a plain `cut` (deterministic; the planner kept repeating this mistake instead of fixing it)."""
+    for prev, s in zip(shots, shots[1:]):
+        if s.get("transition_in") != "continuous":
+            continue
+        same = (s.get("setting") == prev.get("setting") and s.get("angle") == prev.get("angle")
+                and {c["id"] for c in s.get("characters", [])} == {c["id"] for c in prev.get("characters", [])})
+        if not same:
+            s["transition_in"] = "cut"
+            s["auto_cut"] = True
+    return shots
+
+
 def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
     """Snap to lines, null what doesn't apply, clamp near-misses, then stage the groups as they will really play
     (reelgen.staging: kneel at the head, heads in the band, bodies in frame, close-ups aimed)."""
     shots = repair_shots(normalize_series_shots(snap_to_lines(raw, ctx["line_starts"], ctx["duration"],
                                                               splits=ctx.get("split_points"))))
+    shots = continuous_to_cut(shots)
     held = ctx.get("held_scale") or {}
     for s in shots:                      # a held prop's size in the hand is the bible's, not a guess
         for p in s.get("props", []):
@@ -1100,7 +1115,7 @@ def series_errors(shots: list[dict], ctx: dict) -> list[str]:
                     errs.append(f"{sid}: inside scene {scene}, transition_in must be 'continuous' (or a rare 'cut'), "
                                 f"not {t!r}. Change it.")
                 if t == "cut":
-                    cuts[scene] = cuts.get(scene, 0) + 1
+                    cuts[scene] = cuts.get(scene, 0) + (0 if s.get("auto_cut") else 1)
                     if cuts[scene] == MAX_CUTS_PER_SCENE + 1:
                         errs.append(f"scene {scene}: more than {MAX_CUTS_PER_SCENE} hard cuts inside the scene; make "
                                     f"{sid} (and any further cut) 'continuous'.")

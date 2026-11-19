@@ -381,9 +381,13 @@ def test_cuts_inside_scene_limited(ctx):
 
 
 def test_continuous_keeps_angle_setting_and_cast(ctx):
-    fails(ctx, lambda d: d["shots"][2].update(angle="reverse"), "keeps its angle ('wide')")
-    fails(ctx, lambda d: d["shots"][2].update(setting="room"), "keeps its setting")
-    fails(ctx, lambda d: d["shots"][4].update(characters=[actor("mohit", .3)]), "same characters as s4")
+    # a "continuous" shot that changes angle, setting or cast is really a new set-up: it becomes a cut (no error)
+    for change in (lambda d: d["shots"][2].update(angle="reverse"),
+                   lambda d: d["shots"][4].update(characters=[actor("mohit", .3)])):
+        d = good()
+        change(d)
+        out = s5.check_series(d, ctx)
+        assert any(s["transition_in"] == "cut" and s.get("auto_cut") for s in out)
     # a cut may change angle and cast; props may come and go on a continuous shot
     d = good()
     d["shots"][2].update(transition_in="cut", angle="reverse", characters=[actor("mohit"), actor("kavita", .8)])
@@ -483,7 +487,7 @@ def test_all_errors_listed(ctx):
     d["shots"][2]["angle"] = "reverse"
     with pytest.raises(ValueError) as e:
         s5.check_series(d, ctx)
-    assert "unknown angle" in str(e.value) and "keeps its angle" in str(e.value)
+    assert "unknown angle" in str(e.value)
 
 
 def test_view_head_box_used_by_fit_heads(ctx):

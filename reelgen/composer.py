@@ -669,13 +669,22 @@ def lib_props(shots: list[dict], bible: dict) -> list[dict]:
     """Library props of a group: [{"inst", "id", "shot", "entry", "held_by", "hand", "scale", "x", "y", "enter_t",
     "motion", "facing"}] with unique instance ids (`inst` field, else the library id, `_2`, `_3` for repeats)."""
     lib = bible.get("props") or {}
-    out, seen = [], {}
+    out, seen, placed = [], {}, {}
     for shot in shots:
         for p in shot.get("props") or []:
             pid = p.get("id")
             if pid not in lib:
                 continue
             base = p.get("inst") or pid
+            # the same free-standing prop listed again by a later (continuous) shot of the group is the SAME object
+            # at a new place: record a move on the first instance instead of drawing a second copy
+            first = placed.get(base)
+            if not p.get("held_by") and first is not None and first["shot"] is not shot:
+                nx, ny = float(p.get("x", first["x"])), float(p.get("y", first["y"]))
+                last = (first["moves"][-1] if first.get("moves") else first)
+                if abs(nx - last["x"]) > 0.005 or abs(ny - last["y"]) > 0.005:
+                    first.setdefault("moves", []).append({"t": shot["start"], "x": nx, "y": ny, "dur": 0.8})
+                continue
             seen[base] = seen.get(base, 0) + 1
             inst = base if seen[base] == 1 else f"{base}_{seen[base]}"
             et = p.get("enter_t")
@@ -685,6 +694,8 @@ def lib_props(shots: list[dict], bible: dict) -> list[dict]:
                         "enter_t": float(et) if isinstance(et, (int, float)) else shot["start"],
                         "motion": p.get("motion") or "fade", "facing": p.get("facing"),
                         "aim": p.get("aim")})
+            if not p.get("held_by") and base not in placed:
+                placed[base] = out[-1]
     return out
 
 
@@ -952,7 +963,9 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                 "id": hp["id"], "held_by": hp["held_by"], "hand": hp["hand"], "enter_t": hp["enter_t"],
                 "motion": hp["motion"], "scale": hp["scale"], "anchors": sorted(pa["anchors"]), "pivots": pa["pivots"],
                 "start": hp["shot"]["start"], "aim": hp.get("aim"), "end": hp["shot"]["end"],
-                "beam": "beam" in pa["anchors"]}
+                "beam": "beam" in pa["anchors"],
+                "moves": [{"t": m["t"], "dx": round((m["x"] - hp["x"]) * 1080, 2), "dy": round((m["y"] - hp["y"]) * 1920, 2),
+                           "dur": m["dur"]} for m in hp.get("moves", [])]}
             if hp["held_by"]:
                 if hp["held_by"] not in aplan:
                     raise StageError(f"prop '{hp['inst']}' is held_by '{hp['held_by']}', who is not in shot {hid}")

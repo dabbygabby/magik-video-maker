@@ -886,3 +886,12 @@ def test_v2_fixture_renders_and_transitions_overlap(tmp_path):
     assert _psnr(frames[8.4], frames[7.9]) < 40                                               # the turn changed the drawing
     assert _psnr(frames[20.52], frames[20.4]) < 20                                            # white flash
     assert _psnr(frames[23.0], frames[22.8]) < 20                                             # black dip
+
+
+def test_same_prop_in_a_continuous_shot_is_one_object_that_moves():
+    from reelgen.composer import lib_props
+    bible = {"props": {"taxi": {"svg": "props/taxi.svg"}}}
+    a = {"id": "a", "start": 0, "props": [{"id": "taxi", "x": 0.3, "y": 0.7}]}
+    b = {"id": "b", "start": 2, "props": [{"id": "taxi", "x": 0.55, "y": 0.7}]}
+    out = lib_props([a, b], bible)
+    assert len(out) == 1 and out[0]["moves"] == [{"t": 2, "x": 0.55, "y": 0.7, "dur": 0.8}]

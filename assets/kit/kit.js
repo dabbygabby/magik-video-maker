@@ -404,6 +404,15 @@
         tl.fromTo(el, from, to, t);
       });
     });
+    // a free-standing prop that a later continuous shot puts somewhere else glides there (one object, not a copy)
+    Object.keys(P).forEach(function (inst) {
+      var p = P[inst], el = p.held_by ? null : $(propPrefix(host, inst, 0)), px = 0, py = 0;
+      if (!el || !p.moves || !p.moves.length) return;
+      p.moves.forEach(function (m) {
+        tl.fromTo(el, { x: px, y: py }, { x: m.dx, y: m.dy, duration: num(m.dur, 0.8), ease: "power2.inOut", immediateRender: false }, m.t);
+        px = m.dx; py = m.dy;
+      });
+    });
   }
 
   // ------------------------------------------------------------------ kit light: aimed beams and darken

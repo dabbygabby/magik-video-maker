@@ -582,6 +582,33 @@ def _fit_sides(group: list[dict], geo: Geo, margin: float = 6.0) -> None:
 
 
 # ---------------------------------------------------------------- 3. aim close-ups and mediums
+def _relax(group: list[dict], geo: Geo) -> None:
+    """Last resort when people still don't fit a shot (three people side by side under a pan/tilt, which the kit runs
+    at >= 1.1x): first turn that shot's move into a near-static one at 1.0x, then shrink the whole cast of the group
+    by 8% at a time (at most 3 times), refitting each time."""
+    def bad_shots():
+        ids = {s["id"] for s in group}
+        return {p.split(":")[0] for p in problems(group, geo)} & ids
+    bad = bad_shots()
+    if not bad:
+        return
+    for s in group:
+        cam = s.get("camera") or {}
+        if s["id"] in bad and not _reaimed(s) and (cam.get("type") in ("pan_left", "pan_right", "tilt_up", "tilt_down")
+                                                   or max(float(cam.get("from", 1) or 1), float(cam.get("to", 1) or 1)) > 1.0):
+            s["camera"] = dict(cam, type="static", **{"from": 1.0, "to": 1.0})
+    for _ in range(3):
+        if not bad_shots():
+            return
+        for s in group:
+            for c in s.get("characters", []):
+                c["scale"] = round(float(c["scale"]) * 0.92, 3)
+        _sync_entries(group)
+        _fit_band(group, geo)
+        _fit_sides(group, geo)
+        _separate(group, geo)
+
+
 def _reaimed(shot: dict) -> bool:
     """Whether _frame_subjects sets this shot's camera (close-ups always; mediums unless they pan or tilt)."""
     framing = shot.get("framing")
@@ -702,6 +729,7 @@ def stage(shots: list[dict], geo: Geo) -> list[dict]:
         _fit_band(group, geo)
         _fit_sides(group, geo)
         _separate(group, geo)              # the side fit can push someone back onto a neighbour; _separate keeps frames
+        _relax(group, geo)                 # still no fit: calm the camera, then shrink the cast a little
         _frame_subjects(group, geo)
         _sync_entries(group)
     return out

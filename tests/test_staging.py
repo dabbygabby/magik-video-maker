@@ -181,3 +181,11 @@ def test_three_in_a_row_nobody_lands_on_a_third():
         for j in range(i + 1, 3):
             a, b = bx[i], bx[j]
             assert min(a[2], b[2]) - max(a[0], b[0]) <= 0.06 * min(a[2] - a[0], b[2] - b[0])
+
+
+def test_three_wide_under_a_tilt_relax_the_camera():
+    cam = {"type": "tilt_down", "from": 1.0, "to": 1.05, "focus_x": 0.5, "focus_y": 0.5}
+    s = shot("s", 0, 3, [ch("mohit", 0.18, 0.6, scale=1.0), ch("villager_1", 0.5, 0.6, scale=1.0),
+                         ch("villager_2", 0.85, 0.6, scale=1.0)], framing="wide", cam=cam)
+    out = st.stage([s], geo)
+    assert st.problems(st.groups_of(out)[0], geo) == []
