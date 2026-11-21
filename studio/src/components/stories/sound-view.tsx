@@ -9,6 +9,7 @@ import { PlayButton } from "@/components/library/play-button";
 import { useChooseSound, useStorySound } from "@/features/stories/hooks";
 import { formatDuration, humanize } from "@/lib/format";
 import type { SoundSlot } from "@/lib/api/types";
+import { CheckSection } from "./check-list";
 import { LoadError } from "./load-error";
 
 interface Props {
@@ -124,6 +125,7 @@ export function SoundView({ storyId, live, canEdit, onRemix }: Props) {
                   <span className="text-sm">Play the mix</span>
                 </div>
               )}
+              <CheckSection title="Reel study sound numbers (advice)" checks={p.checks} />
               {p.slots.length > 0 && <div className={GRID}>{p.slots.map(slot)}</div>}
               {p.hits.length > 0 && (
                 <ul className="divide-y rounded-xl border">

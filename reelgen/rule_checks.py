@@ -90,6 +90,30 @@ def _shown(measure: str, v, unit: str) -> str:
         return f"{v:g} big picture changes per 10 s (measured on the animation)"
     if measure == "longest_still_s":
         return f"longest still stretch {v:g} s (measured on the animation)"
+    if measure == "pitch_range_st":
+        return f"{v:g} semitones of pitch range (measured on the voice)"
+    if measure == "loudness_range_db":
+        return f"{v:g} dB loudness range (measured on the voice)"
+    if measure == "emphasis_per_10s":
+        return f"{v:g} stressed words per 10 s (measured on the voice)"
+    if measure == "pause_before_payoff_s":
+        return f"{v:g} s pause before the payoff (measured on the voice)"
+    if measure == "music_share":
+        return f"music under {round(100 * v)}% of the reel (measured on the mix)"
+    if measure == "music_under_voice":
+        return f"music under {round(100 * v)}% of the speech (measured on the mix)"
+    if measure == "music_level_db":
+        return f"music {v:g} dB against the voice (measured on the mix)"
+    if measure == "sfx_per_10s":
+        return f"{v:g} sound effects per 10 s (measured on the mix)"
+    if measure == "hit_on_turn_share":
+        return f"a sound on {round(100 * v)}% of the turns (measured on the mix)"
+    if measure == "words_per_caption":
+        return f"{v:.1f} words per caption"
+    if measure == "caption_band_y":
+        return f"captions {round(100 * v)}% of the way down the frame"
+    if measure == "caption_text_height":
+        return f"caption text {round(100 * v, 1)}% of the frame height"
     if measure == "proof_s":
         return f"{v:.1f} s"
     if measure == "words_per_s":
@@ -166,10 +190,92 @@ def storyboard_checks(plan: dict, kind: dict | None, version: int | None = None,
     return evaluate(rules, faces(plan), v)
 
 
+FRAME_H = 1920.0
+
+
+def caption_measures(plan: dict, cfg: dict | None = None) -> dict:
+    """Caption numbers from plan.json and the caption settings, measured the way the reel study reads a reel: average
+    words per caption, where the caption's centre sits (the box top plus half its height) and the capital-letter
+    height, as shares of the 1920 px frame."""
+    from reelgen import kitsettings
+    caps = plan.get("captions") or []
+    counts = [len(c.get("words") or str(c.get("text", "")).split()) for c in caps]
+    return {"words_per_caption": round(sum(counts) / len(counts), 2) if counts else None,
+            "caption_band_y": round((float(kitsettings.get(cfg, "caption_band_y")) + kitsettings.CAPTION_BOX_H / 2)
+                                    / FRAME_H, 3),
+            "caption_text_height": round(float(kitsettings.get(cfg, "caption_font_size")) * kitsettings.CAP_HEIGHT
+                                         / FRAME_H, 3)}
+
+
 def animation_checks(plan: dict, measured: dict | None, kind: dict | None, version: int | None = None,
-                     book: dict | None = None) -> list[dict]:
+                     book: dict | None = None, cfg: dict | None = None) -> list[dict]:
     out = storyboard_checks(plan, kind, version, book)
-    if measured:
+    values = dict(measured or {})
+    if plan.get("captions"):
+        values.update(caption_measures(plan, cfg))
+    if values:
         rules, v = _rules("animation", kind, version, book)
-        out += evaluate(rules, measured, v)
+        out += evaluate(rules, values, v)
     return out
+
+
+def voice_checks(measured: dict | None, kind: dict | None, version: int | None = None,
+                 book: dict | None = None) -> list[dict]:
+    """Voices step: the part's voice measured (voice_measure.json: the engine's `voice` numbers)."""
+    if not measured:
+        return []
+    rules, v = _rules("voices", kind, version, book)
+    return evaluate(rules, measured, v)
+
+
+def sound_checks(measured: dict | None, kind: dict | None, version: int | None = None,
+                 book: dict | None = None) -> list[dict]:
+    """Sound step: the part's final mix measured (sound_measure.json: the engine's `sound` numbers)."""
+    if not measured:
+        return []
+    rules, v = _rules("sound", kind, version, book)
+    return evaluate(rules, measured, v)
+
+
+# ------------------------------------------------------------------------------------------ measuring audio
+
+def _engine():
+    """The reel study's media module, or None when it (or numpy) can't be imported. Imported lazily."""
+    import sys
+    from reelgen.config import ROOT
+    game = ROOT / "examples" / "reel-study" / "game"
+    if str(game) not in sys.path:
+        sys.path.append(str(game))
+    try:
+        import media  # noqa: PLC0415
+        return media
+    except Exception:  # noqa: BLE001 - advice only
+        return None
+
+
+def anatomy_of(part: dict, lines: list[dict]) -> dict:
+    """The engine's anatomy for a part: its turn lines as turns and its reveal line as the payoff, at voiced times."""
+    by = {(ln.get("scene"), ln.get("i")): ln for ln in lines}
+    turns, payoff = [], None
+    for sc in part.get("scenes") or []:
+        for i, pl in enumerate(sc.get("lines") or []):
+            ln = by.get((sc.get("id"), i))
+            if ln is None or not isinstance(pl, dict):
+                continue
+            if pl.get("beat") == "turn":
+                turns.append({"t": float(ln["start"])})
+            elif pl.get("beat") == "reveal" and payoff is None:
+                payoff = {"t": float(ln["start"])}
+    return {"read": {"turns": turns, "payoff": payoff or {}}}
+
+
+def measure_audio(wav: Path, words: dict, anatomy: dict | None, which: str) -> dict | None:
+    """`which` is "voice" or "sound": the engine's numbers measured on `wav`, or None when it can't be done."""
+    media = _engine()
+    if media is None:
+        return None
+    y = media.load_audio(Path(wav))
+    ws = media._words(words)
+    if which == "voice":
+        return media.voice(y, ws, anatomy)
+    return media.sound(y, ws, anatomy, media.load_yamnet())

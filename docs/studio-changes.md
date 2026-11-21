@@ -10,6 +10,11 @@ it; then the big tracks (rig, predicted curve, recording upload).
 ## Every step
 
 - [x] **Script improvements and Write a script retired** (21 Nov, ADR 0022): the study's lessons now arrive as proposals on the Rules page; Try on a story compares the current rules with ticked proposals.
+- [x] **One rulebook, stage 4: the study hears and sees more** (21 Nov, done; ADR 0022). The reel study measures each
+  reel's sound (music, effects named by YAMNet), voice (pitch, loudness, emphasis, pauses) and movement (cuts, zooms,
+  pans) on this Mac and reads its captions from screenshots; it keeps each reel's audio and a small video; the 35
+  older reels were downloaded again once and measured. Voices, Sound and Animation show the study's numbers for our
+  own reels. 74 caption, mix and motion numbers moved from code into the rulebook draft (today's values).
 - [x] **One rulebook, stage 3: the reel study proposes** (21 Nov, done; ADR 0022). The published playbook lessons are
   rules now (v2, same wording). After each research pass (or "Check for new proposals") Claude judges the study's
   lessons against the rulebook and writes each change in full on the Rules page's Proposals tab, with the evidence on

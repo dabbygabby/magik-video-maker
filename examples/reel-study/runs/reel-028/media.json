@@ -1,0 +1,702 @@
+{
+  "version": 1,
+  "made": "2026-11-21T21:50:41+05:30",
+  "sound": {
+    "duration_s": 20.64,
+    "speech_share": 0.727,
+    "silence_share": 0.0,
+    "music_share": 0.619,
+    "music_under_voice": 0.659,
+    "music_level_db": -2.4,
+    "music_labels": [
+      "Electronic music",
+      "Electronica",
+      "Dubstep",
+      "Background music",
+      "Techno"
+    ],
+    "top_classes": [
+      "Speech",
+      "Music",
+      "Speech synthesizer",
+      "Narration, monologue",
+      "Radio",
+      "Electronic music",
+      "Inside, small room",
+      "Electronica"
+    ],
+    "sfx": [],
+    "sfx_per_10s": 0.0,
+    "sfx_labels": {},
+    "hit_on_turn_share": 0.0,
+    "hit_on_beat_share": 0.0,
+    "yamnet": true
+  },
+  "voice": {
+    "words": 101,
+    "loudness_range_db": 6.6,
+    "loudness_median_db": -15.8,
+    "pitch_median_hz": 111.5,
+    "pitch_range_st": 7.1,
+    "voiced_words": 9,
+    "emphasis_per_10s": 0.97,
+    "emphasised": [
+      {
+        "t": 19.7,
+        "word": "way."
+      },
+      {
+        "t": 19.76,
+        "word": "Well,"
+      }
+    ],
+    "speed_by_third": [
+      4.38,
+      5.11,
+      5.25
+    ],
+    "pauses": 0,
+    "pause_before_payoff_s": 0.12,
+    "per_word": [
+      {
+        "t": 0.0,
+        "w": "Storytelling",
+        "db": -13.7,
+        "hz": null
+      },
+      {
+        "t": 0.52,
+        "w": "is",
+        "db": -16.9,
+        "hz": null
+      },
+      {
+        "t": 0.66,
+        "w": "a",
+        "db": -21.8,
+        "hz": null
+      },
+      {
+        "t": 0.76,
+        "w": "highly",
+        "db": -15.0,
+        "hz": null
+      },
+      {
+        "t": 1.1,
+        "w": "underrated",
+        "db": -17.8,
+        "hz": null
+      },
+      {
+        "t": 1.62,
+        "w": "skill.",
+        "db": -22.0,
+        "hz": null
+      },
+      {
+        "t": 1.9,
+        "w": "You're",
+        "db": -12.9,
+        "hz": null
+      },
+      {
+        "t": 2.06,
+        "w": "in",
+        "db": -14.3,
+        "hz": null
+      },
+      {
+        "t": 2.16,
+        "w": "the",
+        "db": -15.3,
+        "hz": null
+      },
+      {
+        "t": 2.26,
+        "w": "business",
+        "db": -16.4,
+        "hz": null
+      },
+      {
+        "t": 2.58,
+        "w": "of",
+        "db": -20.7,
+        "hz": null
+      },
+      {
+        "t": 2.74,
+        "w": "storytelling.",
+        "db": -15.8,
+        "hz": null
+      },
+      {
+        "t": 3.42,
+        "w": "When",
+        "db": -13.7,
+        "hz": null
+      },
+      {
+        "t": 3.54,
+        "w": "you",
+        "db": -13.3,
+        "hz": 188.7
+      },
+      {
+        "t": 3.72,
+        "w": "start",
+        "db": -14.0,
+        "hz": null
+      },
+      {
+        "t": 3.94,
+        "w": "up,",
+        "db": -17.0,
+        "hz": null
+      },
+      {
+        "t": 4.1,
+        "w": "you",
+        "db": -12.9,
+        "hz": null
+      },
+      {
+        "t": 4.18,
+        "w": "have",
+        "db": -15.4,
+        "hz": null
+      },
+      {
+        "t": 4.34,
+        "w": "nothing,",
+        "db": -17.2,
+        "hz": null
+      },
+      {
+        "t": 4.76,
+        "w": "so",
+        "db": -13.6,
+        "hz": null
+      },
+      {
+        "t": 4.88,
+        "w": "you",
+        "db": -13.4,
+        "hz": 106.3
+      },
+      {
+        "t": 4.96,
+        "w": "have",
+        "db": -19.5,
+        "hz": null
+      },
+      {
+        "t": 5.14,
+        "w": "to",
+        "db": -16.0,
+        "hz": null
+      },
+      {
+        "t": 5.56,
+        "w": "go",
+        "db": -12.9,
+        "hz": null
+      },
+      {
+        "t": 5.66,
+        "w": "and",
+        "db": -18.6,
+        "hz": 102.4
+      },
+      {
+        "t": 5.96,
+        "w": "attract",
+        "db": -17.0,
+        "hz": null
+      },
+      {
+        "t": 6.3,
+        "w": "your",
+        "db": -15.4,
+        "hz": null
+      },
+      {
+        "t": 6.44,
+        "w": "first",
+        "db": -15.5,
+        "hz": null
+      },
+      {
+        "t": 6.62,
+        "w": "set",
+        "db": -16.6,
+        "hz": null
+      },
+      {
+        "t": 6.74,
+        "w": "of",
+        "db": -20.9,
+        "hz": null
+      },
+      {
+        "t": 6.86,
+        "w": "team",
+        "db": -14.8,
+        "hz": null
+      },
+      {
+        "t": 7.04,
+        "w": "members.",
+        "db": -20.1,
+        "hz": null
+      },
+      {
+        "t": 7.58,
+        "w": "How",
+        "db": -12.5,
+        "hz": null
+      },
+      {
+        "t": 7.72,
+        "w": "will",
+        "db": -14.3,
+        "hz": null
+      },
+      {
+        "t": 7.84,
+        "w": "they",
+        "db": -13.4,
+        "hz": null
+      },
+      {
+        "t": 7.96,
+        "w": "get",
+        "db": -17.7,
+        "hz": null
+      },
+      {
+        "t": 8.12,
+        "w": "convinced?",
+        "db": -18.6,
+        "hz": null
+      },
+      {
+        "t": 8.42,
+        "w": "You",
+        "db": -17.0,
+        "hz": null
+      },
+      {
+        "t": 8.46,
+        "w": "have",
+        "db": -18.3,
+        "hz": null
+      },
+      {
+        "t": 8.54,
+        "w": "to",
+        "db": -21.7,
+        "hz": null
+      },
+      {
+        "t": 8.62,
+        "w": "tell",
+        "db": -15.7,
+        "hz": null
+      },
+      {
+        "t": 8.74,
+        "w": "a",
+        "db": -16.7,
+        "hz": null
+      },
+      {
+        "t": 8.84,
+        "w": "story.",
+        "db": -14.0,
+        "hz": 111.5
+      },
+      {
+        "t": 9.14,
+        "w": "Storytelling.",
+        "db": -24.9,
+        "hz": null
+      },
+      {
+        "t": 9.8,
+        "w": "You",
+        "db": -13.5,
+        "hz": 97.0
+      },
+      {
+        "t": 9.86,
+        "w": "have",
+        "db": -17.7,
+        "hz": null
+      },
+      {
+        "t": 9.96,
+        "w": "to",
+        "db": -15.0,
+        "hz": null
+      },
+      {
+        "t": 10.02,
+        "w": "go",
+        "db": -12.1,
+        "hz": null
+      },
+      {
+        "t": 10.16,
+        "w": "get",
+        "db": -15.0,
+        "hz": null
+      },
+      {
+        "t": 10.3,
+        "w": "customers.",
+        "db": -15.6,
+        "hz": null
+      },
+      {
+        "t": 11.0,
+        "w": "Why",
+        "db": -12.1,
+        "hz": null
+      },
+      {
+        "t": 11.14,
+        "w": "will",
+        "db": -13.2,
+        "hz": null
+      },
+      {
+        "t": 11.26,
+        "w": "they",
+        "db": -13.1,
+        "hz": null
+      },
+      {
+        "t": 11.42,
+        "w": "trust",
+        "db": -14.7,
+        "hz": null
+      },
+      {
+        "t": 11.64,
+        "w": "you?",
+        "db": -16.1,
+        "hz": null
+      },
+      {
+        "t": 11.8,
+        "w": "You",
+        "db": -16.0,
+        "hz": null
+      },
+      {
+        "t": 11.86,
+        "w": "gotta",
+        "db": -14.7,
+        "hz": null
+      },
+      {
+        "t": 12.0,
+        "w": "have",
+        "db": -15.9,
+        "hz": null
+      },
+      {
+        "t": 12.12,
+        "w": "a",
+        "db": -21.9,
+        "hz": null
+      },
+      {
+        "t": 12.22,
+        "w": "story.",
+        "db": -14.1,
+        "hz": 110.8
+      },
+      {
+        "t": 12.82,
+        "w": "You",
+        "db": -14.8,
+        "hz": null
+      },
+      {
+        "t": 12.88,
+        "w": "gotta",
+        "db": -11.7,
+        "hz": 123.0
+      },
+      {
+        "t": 13.02,
+        "w": "go",
+        "db": -11.4,
+        "hz": 143.6
+      },
+      {
+        "t": 13.16,
+        "w": "raise",
+        "db": -12.9,
+        "hz": 143.1
+      },
+      {
+        "t": 13.36,
+        "w": "money.",
+        "db": -15.2,
+        "hz": null
+      },
+      {
+        "t": 13.8,
+        "w": "Why",
+        "db": -13.9,
+        "hz": null
+      },
+      {
+        "t": 13.92,
+        "w": "would",
+        "db": -13.5,
+        "hz": null
+      },
+      {
+        "t": 14.0,
+        "w": "they",
+        "db": -13.2,
+        "hz": null
+      },
+      {
+        "t": 14.08,
+        "w": "invest",
+        "db": -13.0,
+        "hz": null
+      },
+      {
+        "t": 14.28,
+        "w": "in",
+        "db": -12.3,
+        "hz": null
+      },
+      {
+        "t": 14.34,
+        "w": "you?",
+        "db": -15.7,
+        "hz": null
+      },
+      {
+        "t": 14.36,
+        "w": "You",
+        "db": -19.4,
+        "hz": null
+      },
+      {
+        "t": 14.42,
+        "w": "gotta",
+        "db": -16.1,
+        "hz": null
+      },
+      {
+        "t": 14.58,
+        "w": "tell",
+        "db": -15.0,
+        "hz": null
+      },
+      {
+        "t": 14.72,
+        "w": "a",
+        "db": -20.0,
+        "hz": null
+      },
+      {
+        "t": 14.82,
+        "w": "story.",
+        "db": -13.3,
+        "hz": null
+      },
+      {
+        "t": 15.2,
+        "w": "Good",
+        "db": -15.8,
+        "hz": null
+      },
+      {
+        "t": 15.5,
+        "w": "storytellers",
+        "db": -15.2,
+        "hz": null
+      },
+      {
+        "t": 16.34,
+        "w": "can",
+        "db": -17.8,
+        "hz": null
+      },
+      {
+        "t": 16.52,
+        "w": "just",
+        "db": -17.8,
+        "hz": null
+      },
+      {
+        "t": 16.72,
+        "w": "create",
+        "db": -19.8,
+        "hz": null
+      },
+      {
+        "t": 17.06,
+        "w": "so",
+        "db": -17.5,
+        "hz": null
+      },
+      {
+        "t": 17.2,
+        "w": "much",
+        "db": -19.0,
+        "hz": null
+      },
+      {
+        "t": 17.42,
+        "w": "energy",
+        "db": -17.5,
+        "hz": null
+      },
+      {
+        "t": 17.86,
+        "w": "in",
+        "db": -19.5,
+        "hz": null
+      },
+      {
+        "t": 17.96,
+        "w": "the",
+        "db": -18.8,
+        "hz": null
+      },
+      {
+        "t": 18.08,
+        "w": "room.",
+        "db": -17.7,
+        "hz": null
+      },
+      {
+        "t": 18.68,
+        "w": "You",
+        "db": -15.3,
+        "hz": null
+      },
+      {
+        "t": 18.76,
+        "w": "are",
+        "db": -15.8,
+        "hz": null
+      },
+      {
+        "t": 18.88,
+        "w": "a",
+        "db": -19.2,
+        "hz": null
+      },
+      {
+        "t": 18.96,
+        "w": "good",
+        "db": -17.9,
+        "hz": null
+      },
+      {
+        "t": 19.12,
+        "w": "storyteller",
+        "db": -19.1,
+        "hz": null
+      },
+      {
+        "t": 19.56,
+        "w": "by",
+        "db": -18.5,
+        "hz": null
+      },
+      {
+        "t": 19.62,
+        "w": "the",
+        "db": -17.4,
+        "hz": null
+      },
+      {
+        "t": 19.7,
+        "w": "way.",
+        "db": -12.4,
+        "hz": null
+      },
+      {
+        "t": 19.76,
+        "w": "Well,",
+        "db": -12.8,
+        "hz": null
+      },
+      {
+        "t": 20.0,
+        "w": "I",
+        "db": -15.6,
+        "hz": null
+      },
+      {
+        "t": 20.04,
+        "w": "don't",
+        "db": -17.0,
+        "hz": null
+      },
+      {
+        "t": 20.16,
+        "w": "know",
+        "db": -17.1,
+        "hz": null
+      },
+      {
+        "t": 20.26,
+        "w": "about",
+        "db": -19.3,
+        "hz": null
+      },
+      {
+        "t": 20.46,
+        "w": "that",
+        "db": -16.2,
+        "hz": null
+      }
+    ]
+  },
+  "movement": {
+    "fps": 6,
+    "seconds": 21,
+    "labels": [
+      "moving",
+      "cut",
+      "moving",
+      "cut",
+      "cut",
+      "moving",
+      "moving",
+      "moving",
+      "cut",
+      "moving",
+      "moving",
+      "moving",
+      "cut",
+      "cut",
+      "moving",
+      "cut",
+      "cut",
+      "moving",
+      "cut",
+      "cut",
+      "moving"
+    ],
+    "cuts_per_10s": 4.88,
+    "zooms_per_10s": 0.98,
+    "pans_per_10s": 0.0,
+    "camera_move_share": 0.0,
+    "still_share": 0.0,
+    "mean_motion": 12.28
+  }
+}

@@ -116,6 +116,38 @@ English; Hindi and Hinglish are spoken slower). When the playbook half misses a 
 misses listed; the rewrite is kept only if it passes the timing and language checks and misses fewer numbers. The
 half without the playbook is never sent back, so it stays a fair comparison.
 
+## Sound, voice and movement (media.json)
+
+`media.py` measures how a reel sounds, how it is voiced and how its picture moves, all locally (no paid AI), and saves
+`runs/<reel>/media.json` (in git, like `anatomy.json`). The runner does it in the `media` stage after the anatomy; a
+failure there is logged and never fails the reel. By hand: `python game/media.py <reel>` or `python game/media.py all`
+(every reel whose audio and video are still available and has no media.json; `--force` measures again). The clean-up
+keeps `runs/<reel>/media/audio.wav` and `small.mp4` (360 px, 12 fps, no sound; not in git) so this can be redone later.
+Sound names need `game/models/yamnet.tflite` and `yamnet_class_map.csv` (Google's YAMNet); without them the names are null
+and every timing and loudness measure still runs.
+
+**sound**: `speech_share` (how much of the reel the words cover), `silence_share` (share of 50 ms frames quieter than
+-45 dBFS), `music_share` (share of 0.48 s hops where YAMNet hears music or an instrument at 0.2 or more),
+`music_under_voice` (share of the speaking hops that also have music at 0.15 or more), `music_level_db` (how much louder or
+quieter the music-only moments are than the speech; null when there is not both), `music_labels` (the 5 music, genre or
+instrument names with the highest summed score, not the plain word "Music"), `sfx` (sudden sounds, spectral-flux peaks at
+least 0.25 s apart that are not a word starting; each with the most likely non-speech, non-music YAMNet name),
+`sfx_per_10s`, `sfx_labels` (counts), `hit_on_turn_share` and `hit_on_beat_share` (share of the anatomy's turns and
+beats with a sound effect within 0.5 s; null without an anatomy).
+
+**voice**: per word, loudness (dB) and pitch (YIN, 70-400 Hz, null when unvoiced); `loudness_range_db` (loud words minus
+quiet words, 90th minus 10th percentile), `pitch_median_hz`, `pitch_range_st` (the same spread in semitones),
+`emphasised` (words 4 dB louder than the median of the 3 words either side, or 3 semitones higher; the first 20) and
+`emphasis_per_10s`, `speed_by_third` (words a second in each third of the speech), `pauses` (gaps over 0.4 s between
+words), `pause_before_payoff_s` (the gap right before the anatomy's payoff; null without one).
+
+**movement**: the video at 6 frames a second, grey and small; each step between two frames is a `cut` (mean grey
+difference 40 or more), `still` (under 2), `zoom_in` / `zoom_out` (scale change of 0.6% a step or more, found by phase
+correlation on a 3x3 grid and a least-squares fit), `pan` (sideways or up-down motion of 1.5% of the width a step or
+more) or `moving`. `labels` has one dominant label per second (a second with a cut is a cut); `cuts_per_10s`,
+`zooms_per_10s` and `pans_per_10s` count runs, `camera_move_share` is the share of seconds with a zoom or pan,
+`still_share` the share that does not move, `mean_motion` the average grey difference between steps.
+
 ## One reel, start to finish (what the runner does; the same steps can be run by hand)
 
 1. **Break it down** (`breakdown.py`): audio, a screenshot per second, a transcript with word times → `out/<name>/`.
@@ -276,3 +308,12 @@ A reel that is being played is kept out of the database until its guesses are lo
 ## Not built yet
 
 - The **contrast test**: once the rulebook settles, check that winners follow it more than weak reels do.
+
+**Captions and on-screen text** (`game/captions.py`): after `media`, one Claude call reads about 8 screenshots (kept
+`small.mp4`, else the breakdown's or judge screenshots; never stats or the caption) and fills a fixed form (where the
+captions sit, letter height, words at once, case, highlight, outline, emoji, other text) into `runs/<reel>/captions.json`;
+a failure is logged, never fatal. **Backfill** for reels played before this: `python game/backfill.py [--limit N]
+[--reels reel-004,reel-005] [--dry-run]` downloads each Instagram reel again (as the fetch stage does), measures it, reads its
+captions, keeps `media/audio.wav` and `small.mp4`, deletes the download; sequential, resumable, ~10 s between downloads.
+`anatomy.load_all` attaches both files to every anatomy as `media` and `captions`, so the playbook's numbers N15-N30 and the
+research pass use them; the page's reel data carries them as `media` and `captions`.

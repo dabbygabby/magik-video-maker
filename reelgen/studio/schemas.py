@@ -636,6 +636,7 @@ class VoicedPart(BaseModel):
     audio: str | None = None
     duration: float | None = None
     scenes: list[VoicedScene] = Field(default_factory=list)
+    checks: list["RetentionCheck"] = Field(default_factory=list)   # the reel study's voice numbers (advice)
 
 
 class StoryVoices(BaseModel):
@@ -691,6 +692,7 @@ class SoundPart(BaseModel):
     audio: str | None = None
     slots: list[SoundSlot] = Field(default_factory=list)
     hits: list[HitLine] = Field(default_factory=list)
+    checks: list["RetentionCheck"] = Field(default_factory=list)   # the reel study's sound numbers (advice)
 
 
 class StorySound(BaseModel):
@@ -976,3 +978,7 @@ class StartRuleTrialRequest(BaseModel):
     story_id: str
     part: int = 1
     proposals: list[str] = Field(min_length=1)
+
+
+VoicedPart.model_rebuild()
+SoundPart.model_rebuild()

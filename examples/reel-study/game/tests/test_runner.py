@@ -42,6 +42,12 @@ def env(tmp_path, monkeypatch):
             shutil.copyfile(bd / "tiny.jpg", bd / "frames" / f"frame_{t:03d}s.jpg")
             frames.append({"t": t, "file": f"frames/frame_{t:03d}s.jpg"})
         (bd / "frames" / "index.json").write_text(json.dumps(frames))
+        import wave
+        with wave.open(str(bd / "audio.wav"), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(16000)
+            w.writeframes(b"\x00\x01" * 16000)
         words = [{"w": P0[0], "start": 0.5, "end": 0.9}, {"w": P0[1], "start": 1.5, "end": 1.9},
                  {"w": P1[0], "start": 3.5, "end": 3.9}, {"w": P1[1], "start": 4.5, "end": 4.9}]
         (bd / "transcript.json").write_text(json.dumps({"source": "upload-1.mp4", "duration": 5.2,
@@ -153,8 +159,8 @@ def test_full_run(env, monkeypatch):
     assert abs(created["video"]["duration"] - 5.2) < 0.3
     job = run(env, job_id)
     assert job["status"] == "done" and job["pid"] is None and job["error"] is None
-    assert [s["status"] for s in job["stages"]] == ["done"] * 12
-    assert [s["key"] for s in job["stages"]][-6:] == ["judges", "anatomy", "advice", "score", "propose", "research"]
+    assert [s["status"] for s in job["stages"]] == ["done"] * 13
+    assert [s["key"] for s in job["stages"]][-7:] == ["judges", "anatomy", "media", "advice", "score", "propose", "research"]
     assert all(s["done"] == s["total"] for s in job["stages"])
     assert len(job["rounds"]) == 2 and job["rounds"][0]["hook"]
     assert all(r["judge"] == "done" and r["book"] == "done" and r["twin"] == "done" for r in job["rounds"])
@@ -230,8 +236,8 @@ def test_resume_after_failure(env, monkeypatch):
     assert job["status"] == "done"
     assert not fake2.prompts("## What you have seen") and not fake2.prompts("## The notes\n")
     assert not fake2.prompts("## The words after the opening")
-    assert [s["status"] for s in job["stages"]] == ["done"] * 12
-    assert [s["key"] for s in job["stages"]][-6:] == ["judges", "anatomy", "advice", "score", "propose", "research"]
+    assert [s["status"] for s in job["stages"]] == ["done"] * 13
+    assert [s["key"] for s in job["stages"]][-7:] == ["judges", "anatomy", "media", "advice", "score", "propose", "research"]
 
 
 def test_cancel(env, monkeypatch):

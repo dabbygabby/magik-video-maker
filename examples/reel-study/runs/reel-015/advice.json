@@ -92,19 +92,10 @@
       "agrees": [],
       "contradicts": [],
       "status": "new",
-      "match_p": {
-        "P01": {
-          "agrees": 0.32,
-          "contradicts": 0.14
-        },
-        "E07": {
-          "agrees": 0.32,
-          "contradicts": 0.07
-        }
-      }
+      "match_p": {}
     }
   ],
-  "jev_tokens": 61111,
+  "jev_tokens": 77239,
   "extract": {
     "model": "claude-opus-5-5",
     "seconds": 51.9,
@@ -114,5 +105,5 @@
       "item 6: `advice` quotes the reel ('an original story about yourself'); say it in general words and put the reel's words in `quote`"
     ]
   },
-  "matched": "2026-11-21T14:59:21+05:30"
+  "matched": "2026-11-21T21:51:18+05:30"
 }

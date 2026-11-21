@@ -399,6 +399,11 @@ def load_all(runs: Path = RUNS) -> dict[str, dict]:
         except (OSError, ValueError):
             continue
         if isinstance(an, dict) and isinstance(an.get("read"), dict):
+            for key in ("media", "captions"):      # measured later, kept in their own files; the anatomy file is unchanged
+                try:
+                    an[key] = _load(p.parent / f"{key}.json")
+                except (OSError, ValueError):
+                    pass
             out[p.parent.name] = an
     return out
 

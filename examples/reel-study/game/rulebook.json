@@ -1,5 +1,5 @@
 {
-  "version": 48,
+  "version": 49,
   "updated": "2026-11-21",
   "about": "Seeded on 21 Nov 2026 from what ReelGen already believed (rules/retention.json version 1, the research report 'Short video retention best practices', the share-first note in CLAUDE.md). Nothing in the seed comes from a reel played in this game. Every entry starts as an unproven hypothesis.",
   "thresholds": {
@@ -23593,6 +23593,124 @@
       ],
       "history": [],
       "idle_reels": 0
+    },
+    {
+      "id": "E95",
+      "statement": "In an animated story or skit that teaches a concept, the lesson is carried by one character's concrete situation with numbers shown on screen. The concept's proper name, or the tool's name, is said only after that situation has made the point, at about 40-60% of the runtime, and never in the first 10 s.",
+      "applies_to": "all",
+      "added_at_reel": 38,
+      "rank": "hypothesis",
+      "status": "active",
+      "source": "research pass 7 (creator advice reel-029#4)",
+      "born_from": "research-7",
+      "added": "2026-11-21",
+      "note": "research pass 7 (structure): Reels 003, 008, 014, 016, 020 and 037 all act out the problem before naming the fix or concept: the tool arrives at about 30 s in two skits, and the concept is named at 46 s in the case story. The players kept guessing labels and causes too early.",
+      "tally": {
+        "wins": 0,
+        "obvious": 0,
+        "losses": 0,
+        "shared_misses": 0,
+        "cannot_tell": 0
+      },
+      "reels": [],
+      "win_creators": [],
+      "log": [],
+      "history": [],
+      "from_advice": "reel-029#4"
+    },
+    {
+      "id": "E96",
+      "statement": "When the hook claims a result, the finished result is shown on screen (the working product, a before/after count or the payoff screenshot) within the first 4 s, before any step is explained. The steps that follow are framed as how that result was reached.",
+      "applies_to": "hook",
+      "added_at_reel": 38,
+      "rank": "hypothesis",
+      "status": "active",
+      "source": "research pass 7 (creator advice reel-038#1)",
+      "born_from": "research-7",
+      "added": "2026-11-21",
+      "note": "research pass 7 (promise_proof): Reels 005, 016, 022, 027, 031 and 035 show the result first: demo clips, the ad photo, the dashboard, follower cards. Players expected setup first.",
+      "tally": {
+        "wins": 0,
+        "obvious": 0,
+        "losses": 0,
+        "shared_misses": 0,
+        "cannot_tell": 0
+      },
+      "reels": [],
+      "win_creators": [],
+      "log": [],
+      "history": [],
+      "from_advice": "reel-038#1"
+    },
+    {
+      "id": "E97",
+      "statement": "Within the first third, the speaker states the view most viewers hold (the obvious advice, or what 'everyone' does) and in the very next line flips it with a 'but' or 'it's not X, it's Y'. A player can predict that the line after any stated common view is its contradiction.",
+      "applies_to": "all",
+      "added_at_reel": 38,
+      "rank": "hypothesis",
+      "status": "active",
+      "source": "research pass 7 (creator advice reel-038#3)",
+      "born_from": "research-7",
+      "added": "2026-11-21",
+      "note": "research pass 7 (turns): Reels 012, 015, 023, 024, 029, 033, 035 and 036 each set up a received view and then reverse it at once. The reversals were among the turns players missed.",
+      "tally": {
+        "wins": 0,
+        "obvious": 0,
+        "losses": 0,
+        "shared_misses": 0,
+        "cannot_tell": 0
+      },
+      "reels": [],
+      "win_creators": [],
+      "log": [],
+      "history": [],
+      "from_advice": "reel-038#3"
+    },
+    {
+      "id": "E98",
+      "statement": "In a mixed or talking-head reel, every time the speaker names a concrete thing (a tool, an example, a number, a platform), a picture of that exact thing pops in above or beside the speaker within the same second. That picture is replaced at the next named thing, not at sentence ends.",
+      "applies_to": "all",
+      "added_at_reel": 38,
+      "rank": "hypothesis",
+      "status": "active",
+      "source": "research pass 7",
+      "born_from": "research-7",
+      "added": "2026-11-21",
+      "note": "research pass 7 (visuals): Players repeatedly missed which card appeared, for example a tool logo, a post screenshot or a reaction grid. Reels 002, 005, 007, 019, 025, 026, 029 and 031 tie each new overlay to the noun just spoken.",
+      "tally": {
+        "wins": 0,
+        "obvious": 0,
+        "losses": 0,
+        "shared_misses": 0,
+        "cannot_tell": 0
+      },
+      "reels": [],
+      "win_creators": [],
+      "log": [],
+      "history": []
+    },
+    {
+      "id": "E99",
+      "statement": "When a reel explains a technical term through an analogy, the key line maps the term onto one everyday role in a single short sentence ('the [everyday role] is the [term]'). The next lines reuse the same analogy for 2-3 related terms rather than starting a new example.",
+      "applies_to": "all",
+      "added_at_reel": 38,
+      "rank": "hypothesis",
+      "status": "active",
+      "source": "research pass 7",
+      "born_from": "research-7",
+      "added": "2026-11-21",
+      "note": "research pass 7 (language): The API skit maps front end, back end and bug onto the same restaurant after its reveal. The opinion reel's candy analogy and the case story's lawyer example are reused rather than replaced. Players expected new examples.",
+      "tally": {
+        "wins": 0,
+        "obvious": 0,
+        "losses": 0,
+        "shared_misses": 0,
+        "cannot_tell": 0
+      },
+      "reels": [],
+      "win_creators": [],
+      "log": [],
+      "history": []
     }
   ],
   "reels": [

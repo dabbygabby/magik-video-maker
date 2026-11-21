@@ -13,6 +13,7 @@ import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -25,6 +26,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import anatomy  # noqa: E402
+import captions  # noqa: E402
+import media  # noqa: E402
 import claude_call  # noqa: E402
 import db  # noqa: E402
 import deal  # noqa: E402
@@ -47,6 +50,7 @@ STAGES = [("fetch", "Downloading the reel and its stats"), ("breakdown", "Breaki
           ("notes", "Note-taker writes notes for the hook round"), ("guesses", "Guessing every round"),
           ("lock", "Fingerprinting the guesses and unlocking the reel"), ("judges", "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)"),
           ("anatomy", "Taking the whole reel apart (this also names its format)"),
+          ("media", "Measuring how it sounds, is voiced and moves"),
           ("advice", "Does it teach content creation? (Jev) If so, noting its advice"),
           ("score", "Scoring and moving the beliefs"), ("propose", "New hypotheses from this reel (off: research passes make them)"),
           ("research", "Research pass across all reels (every 5 reels)")]
@@ -96,7 +100,7 @@ def _probe_duration(video: Path) -> float:
 
 def _stage_list(rounds: int) -> list[dict]:
     totals = {"fetch": 1, "breakdown": 1, "deal": 1, "notes": 1, "guesses": 2 * (rounds + 1), "lock": 1,
-              "judges": rounds + 1, "score": 1, "propose": 1, "anatomy": 1, "advice": 1, "research": 1}
+              "judges": rounds + 1, "score": 1, "propose": 1, "anatomy": 1, "media": 1, "advice": 1, "research": 1}
     return [{"key": k, "label": label, "status": "pending", "done": 0, "total": totals[k],
              "started": None, "ended": None} for k, label in STAGES]
 
@@ -977,6 +981,8 @@ def _stage_propose(job: Job, run: Path, state: dict, reel: str, rulebook: Path) 
 
 
 ANATOMY = anatomy.make            # tests replace it: ANATOMY(reel, runs, log=...) -> dict
+MEDIA = media.write               # tests replace it: MEDIA(reel, runs, log=...) -> dict
+CAPTIONS = captions.read          # tests replace it: CAPTIONS(reel, runs, log=...) -> dict
 
 
 def _advice(reel: str, runs: Path, rulebook: Path, log):
@@ -1031,6 +1037,21 @@ def _stage_anatomy(job: Job, runs: Path, reel: str) -> None:
     except Exception as exc:  # noqa: BLE001
         job.log(f"(anatomy skipped: {type(exc).__name__}: {str(exc)[:200]}; make it later with: "
                 f"python game/anatomy.py make {reel})")
+
+
+def _stage_media(job: Job, runs: Path, reel: str) -> None:
+    try:
+        MEDIA(reel, runs, log=lambda *_: None)
+        job.log("Media measured: sound, voice and movement")
+    except Exception as exc:  # noqa: BLE001
+        job.log(f"(media skipped: {type(exc).__name__}: {str(exc)[:200]}; make it later with: "
+                f"python game/media.py {reel})")
+    try:
+        CAPTIONS(reel, runs, log=lambda *_: None)
+        job.log("Captions read from screenshots")
+    except Exception as exc:  # noqa: BLE001
+        job.log(f"(captions skipped: {type(exc).__name__}: {str(exc)[:200]}; read them later with: "
+                f"python game/captions.py {reel})")
 
 
 def _stage_research(job: Job, runs: Path, rulebook: Path) -> None:
@@ -1096,6 +1117,43 @@ KEEP_FILES = os.environ.get("REEL_GAME_KEEP_FILES") == "1"   # set to 1 to keep 
 SMALL_SHOT = 540                                                # judges' screenshots are kept at this width
 
 
+def make_small(src: Path, dest: Path) -> str | None:
+    """dest = src at 360 px wide, 12 fps, no sound (what the movement measures read); None, or the error text."""
+    tmp = dest.with_name("small.tmp.mp4")
+    p = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-an", "-vf", "fps=12,scale=360:-2",
+                        "-c:v", "libx264", "-crf", "32", "-pix_fmt", "yuv420p", str(tmp)],
+                       capture_output=True, text=True)
+    if p.returncode == 0:
+        tmp.replace(dest)
+        return None
+    tmp.unlink(missing_ok=True)
+    return p.stderr[-150:]
+
+
+def keep_media(job: Job, runs: Path, dry_run: bool = False) -> None:
+    """Before the video and the breakdown's audio go: keep runs/<reel>/media/audio.wav (a copy) and small.mp4 (360 px
+    wide, 12 fps, no sound) so the reel's sound, voice and movement can be measured again later. Never fails the
+    clean-up; an existing file is not made again."""
+    reel = job.get("reel")
+    if dry_run or KEEP_FILES or not reel or not (Path(runs) / reel).exists():
+        return
+    out = Path(runs) / reel / "media"
+    try:
+        out.mkdir(exist_ok=True)
+        bfile = job.dir / "breakdown.json"
+        audio = Path(_load(bfile)["folder"]) / "audio.wav" if bfile.exists() else None
+        if audio and audio.is_file() and not (out / "audio.wav").exists():
+            shutil.copyfile(audio, out / "audio.wav")
+        video = (job.get("video") or {}).get("file")
+        src = (ROOT / video) if video else None
+        if src and src.is_file() and not (out / "small.mp4").exists():
+            err = make_small(src, out / "small.mp4")
+            if err:
+                job.log(f"(small.mp4 not kept: {err})")
+    except Exception as exc:  # noqa: BLE001
+        job.log(f"(media not kept: {exc})")
+
+
 def cleanup_job(job_id: str, jobs: Path = JOBS, runs: Path = RUNS, dry_run: bool = False) -> dict:
     """After a reel is done, delete what was only needed to play it: the downloaded or uploaded video copy, the
     breakdown's audio and full-size screenshots, the guessers' screenshot copies and the judges' copies of earlier
@@ -1113,6 +1171,7 @@ def cleanup_job(job_id: str, jobs: Path = JOBS, runs: Path = RUNS, dry_run: bool
             if not dry_run:
                 f.unlink()
 
+    keep_media(job, Path(runs), dry_run)
     video = (job.get("video") or {}).get("file")
     if video:
         f = (ROOT / video).resolve()
@@ -1250,6 +1309,10 @@ def run_job(job_id: str, jobs: Path = JOBS, runs: Path = RUNS, rulebook: Path = 
             job.stage_start("anatomy")
             _stage_anatomy(job, runs, reel)
             job.stage_done("anatomy")
+        if job.stage_status("media") != "done":
+            job.stage_start("media")
+            _stage_media(job, runs, reel)
+            job.stage_done("media")
         meta = job.get("meta")
         if job.stage_status("advice") != "done":
             job.stage_start("advice")

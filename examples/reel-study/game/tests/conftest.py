@@ -23,6 +23,10 @@ def _isolated(tmp_path, monkeypatch):
     monkeypatch.setattr(anatomy, "RUNS", tmp_path / "_runs")
     monkeypatch.setattr(research, "FOLDER", tmp_path / "_tasks")
     monkeypatch.setattr(playbook, "PLAYBOOK", tmp_path / "_playbook.json")
+    monkeypatch.setattr(runner, "MEDIA", lambda reel, runs, log=print: {})
+    monkeypatch.setattr(runner, "CAPTIONS", lambda reel, runs, log=print: {})
+    import captions
+    monkeypatch.setattr(captions, "CALL", _no_real_call)
     monkeypatch.setattr(runner, "RESEARCH", lambda log, runs, rulebook: None)
     monkeypatch.setattr(runner, "ADVICE", lambda reel, runs, rulebook, log: {"teaches": False, "items": []})
     import advice

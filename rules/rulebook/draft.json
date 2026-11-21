@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -3349,6 +3349,989 @@
      "version": 2,
      "date": "2026-11-21",
      "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    }
+   ]
+  },
+  {
+   "id": "animation.caption-style",
+   "title": "How captions are chunked, look and move",
+   "source": "creator",
+   "evidence": "Moved from code (reelgen/captions.py, reelgen/composer.py, assets/kit/kit.js), today's values. Big, bold, word-synced Shorts-style captions; pop-in 0.9 to 1 in 120 ms (CLAUDE.md).",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [
+    {
+     "key": "caption_max_words",
+     "value": 4,
+     "step": "animation",
+     "label": "Most words in one caption",
+     "unit": "words"
+    },
+    {
+     "key": "caption_max_chars",
+     "value": 16,
+     "step": "animation",
+     "label": "Most letters in one caption",
+     "unit": "letters"
+    },
+    {
+     "key": "caption_pause",
+     "value": 0.15,
+     "step": "animation",
+     "label": "A pause this long between words starts a new caption",
+     "unit": "s"
+    },
+    {
+     "key": "caption_hold",
+     "value": 0.25,
+     "step": "animation",
+     "label": "How long a caption stays after its last word",
+     "unit": "s"
+    },
+    {
+     "key": "caption_min_dur",
+     "value": 0.35,
+     "step": "animation",
+     "label": "Shortest time a caption stays on screen",
+     "unit": "s"
+    },
+    {
+     "key": "caption_comma_min_words",
+     "value": 2,
+     "step": "animation",
+     "label": "Break the caption after a comma once it has this many words",
+     "unit": "words"
+    },
+    {
+     "key": "caption_font_size",
+     "value": 72,
+     "step": "animation",
+     "label": "Caption text size",
+     "unit": "px"
+    },
+    {
+     "key": "caption_card_font_size",
+     "value": 68,
+     "step": "animation",
+     "label": "Caption text size in the white-card caption style",
+     "unit": "px"
+    },
+    {
+     "key": "caption_band_y",
+     "value": 814,
+     "step": "animation",
+     "label": "Top of the caption band (distance from the top of the frame)",
+     "unit": "px"
+    },
+    {
+     "key": "caption_width",
+     "value": 500,
+     "step": "animation",
+     "label": "Widest a caption line can get",
+     "unit": "px"
+    },
+    {
+     "key": "caption_line_height",
+     "value": 1.12,
+     "step": "animation",
+     "label": "Space between caption lines (times the text size)",
+     "unit": "x"
+    },
+    {
+     "key": "caption_stroke_px",
+     "value": 4,
+     "step": "animation",
+     "label": "Thickness of the dark outline around caption letters",
+     "unit": "px"
+    },
+    {
+     "key": "caption_shadow_opacity",
+     "value": 0.8,
+     "step": "animation",
+     "label": "Strength of the soft shadow under the caption",
+     "unit": "x"
+    },
+    {
+     "key": "caption_scrim_opacity",
+     "value": 0.64,
+     "step": "animation",
+     "label": "Strength of the dark glow behind the caption",
+     "unit": "x"
+    },
+    {
+     "key": "caption_rise_dur",
+     "value": 0.2,
+     "step": "animation",
+     "label": "How long each caption word takes to rise into place",
+     "unit": "s"
+    },
+    {
+     "key": "caption_stagger_max",
+     "value": 0.06,
+     "step": "animation",
+     "label": "Longest delay between one word rising and the next",
+     "unit": "s"
+    },
+    {
+     "key": "caption_entrance_window",
+     "value": 0.35,
+     "step": "animation",
+     "label": "Longest time the whole caption takes to come in",
+     "unit": "s"
+    },
+    {
+     "key": "caption_pill_dur",
+     "value": 0.18,
+     "step": "animation",
+     "label": "How long the colour pill behind the punch word takes to sweep in",
+     "unit": "s"
+    },
+    {
+     "key": "caption_pop_start_scale",
+     "value": 0.9,
+     "step": "animation",
+     "label": "Size a caption pops in from (1 = full size)",
+     "unit": "x"
+    },
+    {
+     "key": "caption_pop_dur",
+     "value": 0.12,
+     "step": "animation",
+     "label": "How long the caption pop-in takes",
+     "unit": "s"
+    },
+    {
+     "key": "caption_fade_out",
+     "value": 0.1,
+     "step": "animation",
+     "label": "How long a caption takes to fade out",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "sound.mix-levels",
+   "title": "Sound mix levels, ducking and fades",
+   "source": "creator",
+   "evidence": "Moved from code (reelgen/sound.py, reelgen/studio/story_audio.py), today's values. The music bed sits under the ambience and ducks with it while the voice speaks.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [
+    {
+     "key": "mix_voice_lufs",
+     "value": -16.0,
+     "step": "sound",
+     "label": "Loudness the voice is measured at; every other sound sits relative to it",
+     "unit": "dB"
+    },
+    {
+     "key": "mix_music_db",
+     "value": -24.0,
+     "step": "sound",
+     "label": "Music bed level under the voice (relative to the voice)",
+     "unit": "dB"
+    },
+    {
+     "key": "mix_ambience_db",
+     "value": -20.0,
+     "step": "sound",
+     "label": "Ambience level (relative to the voice)",
+     "unit": "dB"
+    },
+    {
+     "key": "mix_sfx_db",
+     "value": -8.0,
+     "step": "sound",
+     "label": "Sound-effect and hit level (relative to the voice)",
+     "unit": "dB"
+    },
+    {
+     "key": "mix_reveal_boost_db",
+     "value": 2.0,
+     "step": "sound",
+     "label": "Extra level for the hit on a reveal line",
+     "unit": "dB"
+    },
+    {
+     "key": "mix_duck_db",
+     "value": 4.0,
+     "step": "sound",
+     "label": "How far music and ambience drop while the voice speaks",
+     "unit": "dB"
+    },
+    {
+     "key": "mix_duck_ramp",
+     "value": 0.15,
+     "step": "sound",
+     "label": "How quickly the drop eases in and out",
+     "unit": "s"
+    },
+    {
+     "key": "mix_crossfade",
+     "value": 0.6,
+     "step": "sound",
+     "label": "Crossfade between the ambience of two scenes",
+     "unit": "s"
+    },
+    {
+     "key": "mix_edge_fade",
+     "value": 0.5,
+     "step": "sound",
+     "label": "Fade of the ambience at the start and end of the reel",
+     "unit": "s"
+    },
+    {
+     "key": "mix_music_fade_in",
+     "value": 1.0,
+     "step": "sound",
+     "label": "Music fade-in at the start",
+     "unit": "s"
+    },
+    {
+     "key": "mix_music_fade_out",
+     "value": 1.5,
+     "step": "sound",
+     "label": "Music fade-out at the end",
+     "unit": "s"
+    },
+    {
+     "key": "mix_sfx_max",
+     "value": 6.0,
+     "step": "sound",
+     "label": "Longest a sound effect may play",
+     "unit": "s"
+    },
+    {
+     "key": "mix_sfx_min",
+     "value": 0.2,
+     "step": "sound",
+     "label": "Shortest sound effect worth picking",
+     "unit": "s"
+    },
+    {
+     "key": "mix_sfx_tail_fade",
+     "value": 0.25,
+     "step": "sound",
+     "label": "Fade at the end of a sound effect",
+     "unit": "s"
+    },
+    {
+     "key": "mix_amb_max",
+     "value": 300.0,
+     "step": "sound",
+     "label": "Longest ambience clip to look for",
+     "unit": "s"
+    },
+    {
+     "key": "mix_amb_min_cap",
+     "value": 20.0,
+     "step": "sound",
+     "label": "Ambience clip must be at least as long as its scene, up to this length",
+     "unit": "s"
+    },
+    {
+     "key": "mix_hit_search_max",
+     "value": 1.5,
+     "step": "sound",
+     "label": "Longest hit sound to pick",
+     "unit": "s"
+    },
+    {
+     "key": "mix_hit_play_max",
+     "value": 1.2,
+     "step": "sound",
+     "label": "Longest a hit plays",
+     "unit": "s"
+    },
+    {
+     "key": "mix_hit_lead",
+     "value": 0.08,
+     "step": "sound",
+     "label": "A hit starts this long before its line",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "animation.motion-timing",
+   "title": "Camera, prop, breathing, blink and transition timing",
+   "source": "creator",
+   "evidence": "Moved from code (assets/kit/kit.js, reelgen/composer.py), today's values. Gentle storybook motion: power2.inOut for the camera, back.out(1.4) for props entering (CLAUDE.md).",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [
+    {
+     "key": "motion_cam_ease",
+     "value": "power2.inOut",
+     "step": "animation",
+     "label": "Camera move easing",
+     "unit": "ease"
+    },
+    {
+     "key": "motion_cont_move",
+     "value": 0.5,
+     "step": "animation",
+     "label": "Camera reframe between two continuous shots",
+     "unit": "s"
+    },
+    {
+     "key": "motion_push_amount",
+     "value": 0.08,
+     "step": "animation",
+     "label": "Default push-in / pull-out amount when the plan gives none",
+     "unit": "x"
+    },
+    {
+     "key": "motion_pan_min_zoom",
+     "value": 1.1,
+     "step": "animation",
+     "label": "Zoom a pan or tilt needs to have room to travel",
+     "unit": "x"
+    },
+    {
+     "key": "motion_pan_travel",
+     "value": 0.8,
+     "step": "animation",
+     "label": "How much of the spare room a pan or tilt uses",
+     "unit": "x"
+    },
+    {
+     "key": "motion_drift_lo",
+     "value": 1.04,
+     "step": "animation",
+     "label": "Slow-drift zoom, start",
+     "unit": "x"
+    },
+    {
+     "key": "motion_drift_hi",
+     "value": 1.06,
+     "step": "animation",
+     "label": "Slow-drift zoom, end",
+     "unit": "x"
+    },
+    {
+     "key": "motion_drift_x",
+     "value": 14,
+     "step": "animation",
+     "label": "Slow-drift sideways travel",
+     "unit": "px"
+    },
+    {
+     "key": "motion_drift_y",
+     "value": 6,
+     "step": "animation",
+     "label": "Slow-drift up/down travel",
+     "unit": "px"
+    },
+    {
+     "key": "motion_static_drift",
+     "value": 0.01,
+     "step": "animation",
+     "label": "Tiny zoom on a held shot so it is never frozen",
+     "unit": "x"
+    },
+    {
+     "key": "motion_prop_ease",
+     "value": "back.out(1.4)",
+     "step": "animation",
+     "label": "Easing when a prop or sticker pops in",
+     "unit": "ease"
+    },
+    {
+     "key": "motion_prop_slide_dur",
+     "value": 0.5,
+     "step": "animation",
+     "label": "Prop slide-in time",
+     "unit": "s"
+    },
+    {
+     "key": "motion_prop_pop_dur",
+     "value": 0.4,
+     "step": "animation",
+     "label": "Prop pop-in time",
+     "unit": "s"
+    },
+    {
+     "key": "motion_prop_slide_px",
+     "value": 120,
+     "step": "animation",
+     "label": "How far a prop slides in from",
+     "unit": "px"
+    },
+    {
+     "key": "motion_prop_pop_from",
+     "value": 0.6,
+     "step": "animation",
+     "label": "Size a prop pops in from (1 = full size)",
+     "unit": "x"
+    },
+    {
+     "key": "motion_prop_fade_dur",
+     "value": 0.3,
+     "step": "animation",
+     "label": "Prop fade-in time",
+     "unit": "s"
+    },
+    {
+     "key": "motion_breath_amp",
+     "value": 1.012,
+     "step": "animation",
+     "label": "How much a character swells when breathing (1 = none)",
+     "unit": "x"
+    },
+    {
+     "key": "motion_breath_period",
+     "value": 1.6,
+     "step": "animation",
+     "label": "Time of one breath",
+     "unit": "s"
+    },
+    {
+     "key": "motion_blink_first_min",
+     "value": 0.8,
+     "step": "animation",
+     "label": "Earliest first blink after a shot starts",
+     "unit": "s"
+    },
+    {
+     "key": "motion_blink_first_spread",
+     "value": 2.2,
+     "step": "animation",
+     "label": "Random extra before the first blink",
+     "unit": "s"
+    },
+    {
+     "key": "motion_blink_gap_min",
+     "value": 2.0,
+     "step": "animation",
+     "label": "Shortest gap between blinks",
+     "unit": "s"
+    },
+    {
+     "key": "motion_blink_gap_spread",
+     "value": 3.0,
+     "step": "animation",
+     "label": "Random extra on top of the shortest gap",
+     "unit": "s"
+    },
+    {
+     "key": "motion_blink_dur",
+     "value": 0.06,
+     "step": "animation",
+     "label": "Time to close (and to open) the eyes",
+     "unit": "s"
+    },
+    {
+     "key": "motion_blink_closed",
+     "value": 0.1,
+     "step": "animation",
+     "label": "How shut the eyes get (0 = fully)",
+     "unit": "x"
+    },
+    {
+     "key": "motion_dissolve_dur",
+     "value": 0.6,
+     "step": "animation",
+     "label": "Cross-dissolve length",
+     "unit": "s"
+    },
+    {
+     "key": "motion_whip_dur",
+     "value": 0.35,
+     "step": "animation",
+     "label": "Whip-pan length",
+     "unit": "s"
+    },
+    {
+     "key": "motion_zoom_through_dur",
+     "value": 0.5,
+     "step": "animation",
+     "label": "Zoom-through length",
+     "unit": "s"
+    },
+    {
+     "key": "motion_flash_dur",
+     "value": 0.15,
+     "step": "animation",
+     "label": "Flash transition length",
+     "unit": "s"
+    },
+    {
+     "key": "motion_dip_dur",
+     "value": 0.6,
+     "step": "animation",
+     "label": "Dip-to-black length",
+     "unit": "s"
+    },
+    {
+     "key": "motion_whip_blur_px",
+     "value": 22,
+     "step": "animation",
+     "label": "Blur at the middle of a whip-pan",
+     "unit": "px"
+    },
+    {
+     "key": "motion_zoom_through_scale",
+     "value": 1.7,
+     "step": "animation",
+     "label": "How far the old shot zooms in during a zoom-through",
+     "unit": "x"
+    },
+    {
+     "key": "motion_zoom_in_from",
+     "value": 1.15,
+     "step": "animation",
+     "label": "Size the new shot starts at during a zoom-through",
+     "unit": "x"
+    },
+    {
+     "key": "motion_flash_in",
+     "value": 0.05,
+     "step": "animation",
+     "label": "Flash build-up time",
+     "unit": "s"
+    },
+    {
+     "key": "motion_flash_out",
+     "value": 0.1,
+     "step": "animation",
+     "label": "Flash fade-away time",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.p13",
+   "title": "Exact, non-round numbers as proof",
+   "source": "reel_study",
+   "evidence": "Reel study lesson P13 (most: 23 of 38 reels): Your hook rules already say specific beats vague, but nothing asks the script's proof and reveal lines for exact, non-round numbers. 23 of 38 winning reels did this, and it agrees with your own numbers (\"₹15,000\" and \"1000 guna\" worked, \"hazaaron\" did not). I recommend adding it to the script.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-patterns",
+     "order": 40,
+     "text": "- Prove claims with specific, non-round numbers (an exact count like \"37 tabs\", an exact amount like \"₹4,870\", a ratio like \"1 in 6\") instead of vague words like \"bahut saare\", \"hazaaron\" or \"a lot\". Target: every `proof` line and the `reveal` carry one exact number."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.n11",
+   "title": "Where the biggest payoff lands",
+   "source": "reel_study",
+   "evidence": "Reel study lesson N11 (median 80% on 38 reels): Across 38 reels the biggest payoff landed about 80% of the way through. That fits your 'reveal last, then a short ask' rule. The check only flags a payoff that comes too early, so it never fights the reveal-last rule. I recommend approving it.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-numbers",
+     "order": 100,
+     "text": "- The biggest payoff lands at (share of the part's length): middle half 68% to 88% (median 80%, 38 reels)"
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "retention",
+    "id": "N11",
+    "measure": "payoff_share",
+    "unit": "%",
+    "pass": "at_least_low",
+    "row": {
+     "low": 0.68,
+     "high": 0.88,
+     "median": 0.8,
+     "n": 38
+    }
+   },
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.n20",
+   "title": "Voice pitch range",
+   "source": "reel_study",
+   "evidence": "Reel study lesson N20 (median 9.4 st on 37 reels): Nothing measures how lively the voice's pitch is yet. Winning reels moved through about 8.5 to 11.6 semitones (median 9.4, 37 reels). A check on the voices step would flag a flat or overacted cloned voice, and the script's delivery notes can aim for it, so I recommend adding it.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-numbers",
+     "order": 110,
+     "text": "- Voice pitch range (semitones, measured): middle half 8.5 to 11.6 (median 9.4, 37 reels). Write `delivery` notes that let the voice rise and fall (a surprised line, a low aside), not one flat tone."
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "voices",
+    "id": "N20",
+    "measure": "pitch_range_st",
+    "unit": "st",
+    "pass": "within",
+    "row": {
+     "low": 8.5,
+     "high": 11.6,
+     "median": 9.4,
+     "n": 37
+    }
+   },
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.n21",
+   "title": "Voice loudness range",
+   "source": "reel_study",
+   "evidence": "Reel study lesson N21 (median 9.4 dB on 37 reels): Nothing checks the gap between loud and quiet words yet. In winning reels it was about 7.8 to 10.6 dB (median 9.4, 37 reels). Adding this check on the voices step would catch a monotone read, so I recommend it.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-numbers",
+     "order": 120,
+     "text": "- Voice loudness range (loud words minus quiet words, measured): middle half 7.8 dB to 10.6 dB (median 9.4, 37 reels). Mix quiet `delivery` lines (\"whisper\", \"slow, tense\") with loud ones (\"sudden, loud\")."
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "voices",
+    "id": "N21",
+    "measure": "loudness_range_db",
+    "unit": "dB",
+    "pass": "within",
+    "row": {
+     "low": 7.8,
+     "high": 10.6,
+     "median": 9.4,
+     "n": 37
+    }
+   },
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.n22",
+   "title": "Emphasised words per 10 s",
+   "source": "reel_study",
+   "evidence": "Reel study lesson N22 (median 6.11 on 37 reels): Winning reels stressed about 4 to 7.5 words every 10 s (median 6.1, 37 reels), and nothing in your rules measures this. A check on the voices step would show when the delivery is too flat or stresses too much, so I recommend adding it.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-numbers",
+     "order": 130,
+     "text": "- Emphasised words per 10 s (measured): middle half 4.16 to 7.49 (median 6.11, 37 reels). Each line has one or two words the voice leans on: the number, the cost, the twist."
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "voices",
+    "id": "N22",
+    "measure": "emphasis_per_10s",
+    "unit": "",
+    "pass": "within",
+    "row": {
+     "low": 4.16,
+     "high": 7.49,
+     "median": 6.11,
+     "n": 37
+    }
+   },
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.n28",
+   "title": "Caption words on screen at once",
+   "source": "reel_study",
+   "evidence": "Reel study lesson N28 (median 3 on 35 reels): Your captions already allow at most 4 words at a time, which matches winning reels (2 to 4.25 words, median 3, 35 reels). Adding a measured check confirms the chunks don't end up too long or too short, so I recommend it.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_compose.quality-bar",
+     "order": 20,
+     "text": "Captions show 2 to 4 words at once (measured: middle half 2 to 4.25, median 3, 35 reels); the kit chunks them, so keep the caption band clear for them."
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "animation",
+    "id": "N28",
+    "measure": "words_per_caption",
+    "unit": "",
+    "pass": "within",
+    "row": {
+     "low": 2,
+     "high": 4.25,
+     "median": 3,
+     "n": 35
+    }
+   },
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.n29",
+   "title": "Where the captions sit",
+   "source": "reel_study",
+   "evidence": "Reel study lesson N29 (median 67% on 35 reels): Winning reels put captions 54% to 72% of the way down the frame (median 67%, 35 reels). Your prompts keep captions at y 1040-1220, about 54-64%, which fits. A check would catch drift, and it would show whether the caption_band_y setting (814 px) really lands in that range. I recommend adding the check.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_compose.quality-bar",
+     "order": 30,
+     "text": "Captions sit 54% to 72% of the way down the frame (measured: median 67%, 35 reels): never put a face, a sticker or the hero's key art in that band."
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "animation",
+    "id": "N29",
+    "measure": "caption_band_y",
+    "unit": "%",
+    "pass": "within",
+    "row": {
+     "low": 0.54,
+     "high": 0.72,
+     "median": 0.67,
+     "n": 35
+    }
+   },
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.n30",
+   "title": "Caption letter size",
+   "source": "reel_study",
+   "evidence": "Reel study lesson N30 (median 2% on 35 reels): Caption letters in winning reels were 2-3% of the frame height (35 reels). Your 72 px captions are about that size. A measured check keeps them there if the font size or style changes, so I recommend adding it.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_compose.quality-bar",
+     "order": 40,
+     "text": "Caption letters are 2% to 3% of the frame height (measured: median 2%, 35 reels); stickers and cards stay at least that big so they read next to the captions."
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "animation",
+    "id": "N30",
+    "measure": "caption_text_height",
+    "unit": "%",
+    "pass": "within",
+    "row": {
+     "low": 0.02,
+     "high": 0.03,
+     "median": 0.02,
+     "n": 35
+    }
+   },
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.e41",
+   "title": "List items run straight into each other",
+   "source": "reel_study",
+   "evidence": "Reel study lesson E41 (held in 89% of 9 checks): Fast numbered lists held this shape in 89% of 9 checks: a name, one short clause, then straight into the next item. Your list rules say what goes in a list but not how the item lines flow. This rule only applies to list reels. I recommend approving it.",
+   "kinds": {
+    "format": [
+     "list"
+    ]
+   },
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 100,
+     "text": "- **List items run straight on.** In a fast list, each `item` line is the thing's name plus one 4-8 word clause saying what it does or gives you, and its last words lead straight into the next item's name. No spoken \"next\", \"number two\" or praise line between items; only \"aur\" before the last one."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.p07",
+   "title": "Slower trade of lines in a skit",
+   "source": "reel_study",
+   "evidence": "Reel study lesson P07 (nearly all: 5 of 5 reels): All 5 skits studied traded short lines slowly, with pauses for timing (median 2.34 words a second). None of your rules cover skits yet, so this one only applies to skit reels. I recommend approving it.",
+   "kinds": {
+    "format": [
+     "skit"
+    ]
+   },
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 110,
+     "text": "- **Skit timing.** In a skit, the characters trade very short lines at a slower pace, about 2.0-2.5 words a second, with a small pause between lines for comic timing."
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "retention",
+    "id": "P07",
+    "measure": "words_per_s",
+    "unit": "",
+    "pass": "within",
+    "row": {
+     "low": 2,
+     "high": 2.5,
+     "median": 2.34,
+     "n": 5
+    }
+   },
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.p11",
+   "title": "End a skit on a callback punchline",
+   "source": "reel_study",
+   "evidence": "Reel study lesson P11 (nearly all: 4 of 5 reels): 4 of 5 skits studied ended on a punchline that calls back something from earlier. This rule shapes the skit's last line and only applies to skits. The short send ask that follows stays, because your own share-first decision puts it there. I recommend approving it.",
+   "kinds": {
+    "format": [
+     "skit"
+    ]
+   },
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 120,
+     "text": "- **Skit punchline.** In a skit, the last story line (the `reveal`) is a punchline that calls back a detail or a catchphrase set up earlier in the part."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    }
+   ]
+  },
+  {
+   "id": "study.p15",
+   "title": "Open a skit mid-scene",
+   "source": "reel_study",
+   "evidence": "Reel study lesson P15 (nearly all: 4 of 5 reels): 4 of 5 skits studied opened mid-scene, with one character telling another about the problem in a few words. Your hook rules are written for a line spoken to the viewer, so this adds a skit-only version. I recommend approving it.",
+   "kinds": {
+    "format": [
+     "skit"
+    ]
+   },
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.write-per-part",
+     "order": 60,
+     "text": "   - **In a skit**, the opening starts mid-scene: one character tells another about the problem in under 8 words (`speaker` = that character's id), with no setup before it, and the line is finished by about 3.5 s."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 4,
+     "date": "2026-11-22",
+     "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
     }
    ]
   }

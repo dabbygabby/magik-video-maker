@@ -90,44 +90,49 @@
       "followed_why": "At 5.7 s she promises the list will get 'progressively more unhinged', which keeps viewers waiting for the strangest tip at the end.",
       "id": "reel-035#6",
       "agrees": [
+        "P03",
         "P09"
       ],
       "contradicts": [],
       "match_p": {
+        "P03": {
+          "agrees": 0.68,
+          "contradicts": 0.11
+        },
         "P09": {
-          "agrees": 0.75,
+          "agrees": 0.73,
           "contradicts": 0.01
         },
         "P10": {
-          "agrees": 0.06,
-          "contradicts": 0.48
-        },
-        "P11": {
-          "agrees": 0.19,
+          "agrees": 0.04,
           "contradicts": 0.39
         },
         "P16": {
-          "agrees": 0.46,
-          "contradicts": 0.12
-        },
-        "E07": {
-          "agrees": 0.07,
-          "contradicts": 0.44
+          "agrees": 0.5,
+          "contradicts": 0.08
         },
         "E14": {
-          "agrees": 0.14,
-          "contradicts": 0.31
+          "agrees": 0.18,
+          "contradicts": 0.36
         },
         "E19": {
-          "agrees": 0.03,
-          "contradicts": 0.56
+          "agrees": 0.04,
+          "contradicts": 0.5
         },
         "E41": {
           "agrees": 0.42,
-          "contradicts": 0.04
+          "contradicts": 0.02
+        },
+        "E79": {
+          "agrees": 0.35,
+          "contradicts": 0.05
         },
         "E89": {
-          "agrees": 0.37,
+          "agrees": 0.42,
+          "contradicts": 0.01
+        },
+        "E92": {
+          "agrees": 0.34,
           "contradicts": 0.02
         }
       },
@@ -150,11 +155,11 @@
       "contradicts": [],
       "match_p": {
         "P14": {
-          "agrees": 0.94,
-          "contradicts": 0.01
+          "agrees": 0.93,
+          "contradicts": 0.02
         },
         "E08": {
-          "agrees": 0.87,
+          "agrees": 0.8,
           "contradicts": 0.01
         }
       },
@@ -174,7 +179,7 @@
       "contradicts": [],
       "match_p": {
         "P03": {
-          "agrees": 0.3,
+          "agrees": 0.33,
           "contradicts": 0.0
         }
       },
@@ -211,7 +216,7 @@
       "status": "off_screen"
     }
   ],
-  "jev_tokens": 74114,
+  "jev_tokens": 106338,
   "extract": {
     "model": "claude-opus-5-5",
     "seconds": 40.0,
@@ -219,5 +224,5 @@
     "attempts": 2,
     "left_out": []
   },
-  "matched": "2026-11-21T14:59:29+05:30"
+  "matched": "2026-11-21T21:51:29+05:30"
 }

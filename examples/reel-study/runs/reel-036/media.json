@@ -1,0 +1,878 @@
+{
+  "version": 1,
+  "made": "2026-11-21T21:50:55+05:30",
+  "sound": {
+    "duration_s": 28.48,
+    "speech_share": 0.765,
+    "silence_share": 0.0,
+    "music_share": 0.0,
+    "music_under_voice": 0.0,
+    "music_level_db": null,
+    "music_labels": [],
+    "top_classes": [
+      "Speech",
+      "Narration, monologue",
+      "Inside, small room",
+      "Inside, large room or hall",
+      "Music",
+      "Conversation",
+      "Speech synthesizer",
+      "Silence"
+    ],
+    "sfx": [
+      {
+        "t": 15.67,
+        "label": null,
+        "score": null
+      }
+    ],
+    "sfx_per_10s": 0.35,
+    "sfx_labels": {},
+    "hit_on_turn_share": 0.0,
+    "hit_on_beat_share": 0.0,
+    "yamnet": true
+  },
+  "voice": {
+    "words": 117,
+    "loudness_range_db": 10.2,
+    "loudness_median_db": -16.8,
+    "pitch_median_hz": 179.9,
+    "pitch_range_st": 11.6,
+    "voiced_words": 30,
+    "emphasis_per_10s": 8.08,
+    "emphasised": [
+      {
+        "t": 3.78,
+        "word": "Instead,"
+      },
+      {
+        "t": 4.44,
+        "word": "look"
+      },
+      {
+        "t": 4.72,
+        "word": "something"
+      },
+      {
+        "t": 5.46,
+        "word": "movie"
+      },
+      {
+        "t": 6.3,
+        "word": "vlog,"
+      },
+      {
+        "t": 8.48,
+        "word": "people"
+      },
+      {
+        "t": 11.98,
+        "word": "culture"
+      },
+      {
+        "t": 13.12,
+        "word": "That"
+      },
+      {
+        "t": 13.38,
+        "word": "why"
+      },
+      {
+        "t": 13.64,
+        "word": "so"
+      },
+      {
+        "t": 13.78,
+        "word": "important"
+      },
+      {
+        "t": 17.1,
+        "word": "build"
+      },
+      {
+        "t": 17.6,
+        "word": "reflects"
+      },
+      {
+        "t": 19.76,
+        "word": "So"
+      },
+      {
+        "t": 20.54,
+        "word": "ads"
+      },
+      {
+        "t": 21.6,
+        "word": "and"
+      },
+      {
+        "t": 21.72,
+        "word": "start"
+      },
+      {
+        "t": 22.32,
+        "word": "look"
+      },
+      {
+        "t": 22.5,
+        "word": "more"
+      },
+      {
+        "t": 23.62,
+        "word": "helps"
+      }
+    ],
+    "speed_by_third": [
+      4.34,
+      3.92,
+      4.13
+    ],
+    "pauses": 0,
+    "pause_before_payoff_s": 0.04,
+    "per_word": [
+      {
+        "t": 0.12,
+        "w": "The",
+        "db": -10.8,
+        "hz": 131.7
+      },
+      {
+        "t": 0.26,
+        "w": "biggest",
+        "db": -13.2,
+        "hz": null
+      },
+      {
+        "t": 0.54,
+        "w": "lesson",
+        "db": -17.6,
+        "hz": null
+      },
+      {
+        "t": 0.84,
+        "w": "that",
+        "db": -13.0,
+        "hz": null
+      },
+      {
+        "t": 0.94,
+        "w": "I",
+        "db": -16.0,
+        "hz": 118.7
+      },
+      {
+        "t": 1.02,
+        "w": "learned",
+        "db": -15.5,
+        "hz": null
+      },
+      {
+        "t": 1.24,
+        "w": "from",
+        "db": -20.5,
+        "hz": null
+      },
+      {
+        "t": 1.36,
+        "w": "making",
+        "db": -20.9,
+        "hz": null
+      },
+      {
+        "t": 1.62,
+        "w": "commercials",
+        "db": -16.3,
+        "hz": null
+      },
+      {
+        "t": 2.26,
+        "w": "is",
+        "db": -23.4,
+        "hz": null
+      },
+      {
+        "t": 2.46,
+        "w": "don't",
+        "db": -15.9,
+        "hz": 186.2
+      },
+      {
+        "t": 2.66,
+        "w": "make",
+        "db": -16.4,
+        "hz": 181.4
+      },
+      {
+        "t": 2.8,
+        "w": "it",
+        "db": -16.3,
+        "hz": null
+      },
+      {
+        "t": 2.88,
+        "w": "look",
+        "db": -21.2,
+        "hz": null
+      },
+      {
+        "t": 3.0,
+        "w": "like",
+        "db": -19.3,
+        "hz": null
+      },
+      {
+        "t": 3.12,
+        "w": "a",
+        "db": -31.9,
+        "hz": null
+      },
+      {
+        "t": 3.2,
+        "w": "commercial.",
+        "db": -19.7,
+        "hz": 118.6
+      },
+      {
+        "t": 3.78,
+        "w": "Instead,",
+        "db": -14.4,
+        "hz": 240.0
+      },
+      {
+        "t": 4.2,
+        "w": "make",
+        "db": -19.2,
+        "hz": null
+      },
+      {
+        "t": 4.36,
+        "w": "it",
+        "db": -21.6,
+        "hz": null
+      },
+      {
+        "t": 4.44,
+        "w": "look",
+        "db": -15.0,
+        "hz": 245.2
+      },
+      {
+        "t": 4.58,
+        "w": "like",
+        "db": -20.5,
+        "hz": null
+      },
+      {
+        "t": 4.72,
+        "w": "something",
+        "db": -16.6,
+        "hz": null
+      },
+      {
+        "t": 5.06,
+        "w": "else:",
+        "db": -21.7,
+        "hz": null
+      },
+      {
+        "t": 5.38,
+        "w": "a",
+        "db": -21.9,
+        "hz": null
+      },
+      {
+        "t": 5.46,
+        "w": "movie",
+        "db": -16.4,
+        "hz": null
+      },
+      {
+        "t": 5.72,
+        "w": "trailer,",
+        "db": -19.2,
+        "hz": null
+      },
+      {
+        "t": 6.2,
+        "w": "a",
+        "db": -24.3,
+        "hz": null
+      },
+      {
+        "t": 6.3,
+        "w": "vlog,",
+        "db": -12.9,
+        "hz": null
+      },
+      {
+        "t": 6.76,
+        "w": "a",
+        "db": -22.7,
+        "hz": null
+      },
+      {
+        "t": 6.82,
+        "w": "music",
+        "db": -20.0,
+        "hz": null
+      },
+      {
+        "t": 7.12,
+        "w": "video,",
+        "db": -22.7,
+        "hz": null
+      },
+      {
+        "t": 7.56,
+        "w": "stuff",
+        "db": -16.8,
+        "hz": 225.6
+      },
+      {
+        "t": 7.78,
+        "w": "like",
+        "db": -18.4,
+        "hz": null
+      },
+      {
+        "t": 7.96,
+        "w": "that.",
+        "db": -20.1,
+        "hz": null
+      },
+      {
+        "t": 8.2,
+        "w": "Because",
+        "db": -16.2,
+        "hz": null
+      },
+      {
+        "t": 8.48,
+        "w": "people",
+        "db": -16.4,
+        "hz": 277.8
+      },
+      {
+        "t": 8.8,
+        "w": "don't",
+        "db": -13.2,
+        "hz": null
+      },
+      {
+        "t": 9.0,
+        "w": "spend",
+        "db": -14.5,
+        "hz": 176.8
+      },
+      {
+        "t": 9.18,
+        "w": "their",
+        "db": -12.9,
+        "hz": null
+      },
+      {
+        "t": 9.36,
+        "w": "money",
+        "db": -15.6,
+        "hz": null
+      },
+      {
+        "t": 9.68,
+        "w": "after",
+        "db": -21.5,
+        "hz": null
+      },
+      {
+        "t": 9.94,
+        "w": "watching",
+        "db": -17.3,
+        "hz": null
+      },
+      {
+        "t": 10.38,
+        "w": "ads",
+        "db": -17.0,
+        "hz": null
+      },
+      {
+        "t": 10.6,
+        "w": "anymore.",
+        "db": -27.3,
+        "hz": null
+      },
+      {
+        "t": 11.02,
+        "w": "They",
+        "db": -14.5,
+        "hz": 125.2
+      },
+      {
+        "t": 11.22,
+        "w": "spend",
+        "db": -14.6,
+        "hz": null
+      },
+      {
+        "t": 11.44,
+        "w": "money",
+        "db": -14.9,
+        "hz": null
+      },
+      {
+        "t": 11.74,
+        "w": "on",
+        "db": -17.6,
+        "hz": null
+      },
+      {
+        "t": 11.86,
+        "w": "the",
+        "db": -17.2,
+        "hz": null
+      },
+      {
+        "t": 11.98,
+        "w": "culture",
+        "db": -13.4,
+        "hz": 243.8
+      },
+      {
+        "t": 12.36,
+        "w": "they",
+        "db": -18.4,
+        "hz": null
+      },
+      {
+        "t": 12.52,
+        "w": "relate",
+        "db": -23.5,
+        "hz": null
+      },
+      {
+        "t": 12.86,
+        "w": "to.",
+        "db": -31.5,
+        "hz": null
+      },
+      {
+        "t": 13.12,
+        "w": "That",
+        "db": -12.4,
+        "hz": null
+      },
+      {
+        "t": 13.26,
+        "w": "is",
+        "db": -23.5,
+        "hz": null
+      },
+      {
+        "t": 13.38,
+        "w": "why",
+        "db": -10.6,
+        "hz": null
+      },
+      {
+        "t": 13.5,
+        "w": "it's",
+        "db": -23.6,
+        "hz": null
+      },
+      {
+        "t": 13.64,
+        "w": "so",
+        "db": -14.7,
+        "hz": null
+      },
+      {
+        "t": 13.78,
+        "w": "important",
+        "db": -17.3,
+        "hz": 234.5
+      },
+      {
+        "t": 14.12,
+        "w": "for",
+        "db": -20.9,
+        "hz": null
+      },
+      {
+        "t": 14.28,
+        "w": "us",
+        "db": -16.9,
+        "hz": null
+      },
+      {
+        "t": 14.42,
+        "w": "designers",
+        "db": -18.0,
+        "hz": 118.8
+      },
+      {
+        "t": 14.88,
+        "w": "to",
+        "db": -26.2,
+        "hz": null
+      },
+      {
+        "t": 15.02,
+        "w": "first",
+        "db": -15.2,
+        "hz": null
+      },
+      {
+        "t": 15.42,
+        "w": "understand",
+        "db": -18.1,
+        "hz": null
+      },
+      {
+        "t": 15.9,
+        "w": "that",
+        "db": -23.1,
+        "hz": null
+      },
+      {
+        "t": 16.08,
+        "w": "culture,",
+        "db": -20.1,
+        "hz": null
+      },
+      {
+        "t": 16.5,
+        "w": "and",
+        "db": -23.2,
+        "hz": null
+      },
+      {
+        "t": 16.64,
+        "w": "second,",
+        "db": -15.1,
+        "hz": null
+      },
+      {
+        "t": 17.1,
+        "w": "build",
+        "db": -10.7,
+        "hz": 228.9
+      },
+      {
+        "t": 17.28,
+        "w": "work",
+        "db": -16.7,
+        "hz": 196.3
+      },
+      {
+        "t": 17.46,
+        "w": "that",
+        "db": -14.7,
+        "hz": null
+      },
+      {
+        "t": 17.6,
+        "w": "reflects",
+        "db": -14.6,
+        "hz": 246.4
+      },
+      {
+        "t": 17.98,
+        "w": "that",
+        "db": -15.5,
+        "hz": null
+      },
+      {
+        "t": 18.14,
+        "w": "culture",
+        "db": -18.6,
+        "hz": 160.4
+      },
+      {
+        "t": 18.62,
+        "w": "through",
+        "db": -15.8,
+        "hz": 178.3
+      },
+      {
+        "t": 18.84,
+        "w": "visual",
+        "db": -16.5,
+        "hz": 155.2
+      },
+      {
+        "t": 19.16,
+        "w": "storytelling.",
+        "db": -20.3,
+        "hz": null
+      },
+      {
+        "t": 19.76,
+        "w": "So",
+        "db": -16.8,
+        "hz": 198.7
+      },
+      {
+        "t": 19.96,
+        "w": "stop",
+        "db": -14.1,
+        "hz": null
+      },
+      {
+        "t": 20.2,
+        "w": "making",
+        "db": -22.0,
+        "hz": null
+      },
+      {
+        "t": 20.54,
+        "w": "ads",
+        "db": -13.5,
+        "hz": 154.9
+      },
+      {
+        "t": 20.74,
+        "w": "that",
+        "db": -15.7,
+        "hz": null
+      },
+      {
+        "t": 20.88,
+        "w": "look",
+        "db": -20.8,
+        "hz": null
+      },
+      {
+        "t": 21.06,
+        "w": "like",
+        "db": -18.5,
+        "hz": null
+      },
+      {
+        "t": 21.28,
+        "w": "this,",
+        "db": -14.9,
+        "hz": null
+      },
+      {
+        "t": 21.6,
+        "w": "and",
+        "db": -10.2,
+        "hz": null
+      },
+      {
+        "t": 21.72,
+        "w": "start",
+        "db": -11.5,
+        "hz": 243.4
+      },
+      {
+        "t": 21.92,
+        "w": "making",
+        "db": -20.4,
+        "hz": null
+      },
+      {
+        "t": 22.16,
+        "w": "them",
+        "db": -13.9,
+        "hz": 169.9
+      },
+      {
+        "t": 22.32,
+        "w": "look",
+        "db": -15.8,
+        "hz": 206.7
+      },
+      {
+        "t": 22.5,
+        "w": "more",
+        "db": -11.2,
+        "hz": 155.3
+      },
+      {
+        "t": 22.66,
+        "w": "like",
+        "db": -16.3,
+        "hz": null
+      },
+      {
+        "t": 22.92,
+        "w": "this.",
+        "db": -23.4,
+        "hz": null
+      },
+      {
+        "t": 23.28,
+        "w": "That's",
+        "db": -15.1,
+        "hz": null
+      },
+      {
+        "t": 23.46,
+        "w": "what",
+        "db": -15.5,
+        "hz": null
+      },
+      {
+        "t": 23.62,
+        "w": "helps",
+        "db": -14.7,
+        "hz": 197.2
+      },
+      {
+        "t": 23.88,
+        "w": "your",
+        "db": -20.8,
+        "hz": null
+      },
+      {
+        "t": 24.02,
+        "w": "videos",
+        "db": -18.3,
+        "hz": 133.2
+      },
+      {
+        "t": 24.36,
+        "w": "actually",
+        "db": -24.3,
+        "hz": null
+      },
+      {
+        "t": 24.72,
+        "w": "work,",
+        "db": -15.1,
+        "hz": null
+      },
+      {
+        "t": 25.08,
+        "w": "and",
+        "db": -14.1,
+        "hz": null
+      },
+      {
+        "t": 25.2,
+        "w": "that's",
+        "db": -15.4,
+        "hz": null
+      },
+      {
+        "t": 25.38,
+        "w": "what'll",
+        "db": -16.2,
+        "hz": null
+      },
+      {
+        "t": 25.58,
+        "w": "make",
+        "db": -14.1,
+        "hz": 156.5
+      },
+      {
+        "t": 25.78,
+        "w": "you",
+        "db": -15.3,
+        "hz": 152.3
+      },
+      {
+        "t": 25.88,
+        "w": "a",
+        "db": -21.5,
+        "hz": null
+      },
+      {
+        "t": 25.96,
+        "w": "much",
+        "db": -19.6,
+        "hz": null
+      },
+      {
+        "t": 26.18,
+        "w": "more",
+        "db": -17.4,
+        "hz": null
+      },
+      {
+        "t": 26.42,
+        "w": "wanted",
+        "db": -15.9,
+        "hz": null
+      },
+      {
+        "t": 26.74,
+        "w": "designers",
+        "db": -18.6,
+        "hz": null
+      },
+      {
+        "t": 27.2,
+        "w": "from",
+        "db": -29.8,
+        "hz": null
+      },
+      {
+        "t": 27.38,
+        "w": "clients.",
+        "db": -26.9,
+        "hz": null
+      },
+      {
+        "t": 27.8,
+        "w": "God",
+        "db": -13.3,
+        "hz": null
+      },
+      {
+        "t": 28.0,
+        "w": "bless",
+        "db": -18.1,
+        "hz": null
+      },
+      {
+        "t": 28.34,
+        "w": "you.",
+        "db": -33.6,
+        "hz": null
+      }
+    ]
+  },
+  "movement": {
+    "fps": 6,
+    "seconds": 29,
+    "labels": [
+      "moving",
+      "moving",
+      "moving",
+      "cut",
+      "moving",
+      "cut",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving"
+    ],
+    "cuts_per_10s": 0.71,
+    "zooms_per_10s": 0.0,
+    "pans_per_10s": 0.0,
+    "camera_move_share": 0.0,
+    "still_share": 0.0,
+    "mean_motion": 9.52
+  }
+}

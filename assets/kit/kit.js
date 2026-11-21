@@ -5,7 +5,22 @@
 (function () {
   "use strict";
   var W = 1080, H = 1920;
-  var CONT_MOVE = 0.5;
+  // Rulebook settings (rules animation.caption-style, animation.motion-timing): the composer puts the ones that
+  // differ from these defaults on REEL.settings; DEF must equal reelgen/kitsettings.py KIT_DEFAULTS.
+  var DEF = {
+    caption_rise_dur: 0.2, caption_stagger_max: 0.06, caption_entrance_window: 0.35, caption_pill_dur: 0.18,
+    caption_pop_start_scale: 0.9, caption_pop_dur: 0.12, caption_fade_out: 0.1,
+    motion_cam_ease: "power2.inOut", motion_cont_move: 0.5, motion_push_amount: 0.08,
+    motion_pan_min_zoom: 1.1, motion_pan_travel: 0.8, motion_drift_lo: 1.04, motion_drift_hi: 1.06,
+    motion_drift_x: 14, motion_drift_y: 6, motion_static_drift: 0.01,
+    motion_prop_ease: "back.out(1.4)", motion_prop_slide_dur: 0.5, motion_prop_pop_dur: 0.4,
+    motion_prop_slide_px: 120, motion_prop_pop_from: 0.6, motion_prop_fade_dur: 0.3,
+    motion_breath_amp: 1.012, motion_breath_period: 1.6, motion_blink_dur: 0.06, motion_blink_closed: 0.1,
+    motion_whip_blur_px: 22, motion_zoom_through_scale: 1.7, motion_zoom_in_from: 1.15,
+    motion_flash_in: 0.05, motion_flash_out: 0.1
+  };
+  var SET = {};
+  function S(k) { return SET.hasOwnProperty(k) ? SET[k] : DEF[k]; }
 
   function hash(str) {
     var h = 2166136261 >>> 0;
@@ -52,31 +67,31 @@
     var lo = Math.min(from, to), hi = Math.max(from, to);
     var s, amt;
     if (type === "push_in") {
-      if (hi - lo < 0.01) hi = lo + 0.08;
+      if (hi - lo < 0.01) hi = lo + S("motion_push_amount");
       a.scale = lo; b.scale = hi;
     } else if (type === "pull_out") {
-      if (hi - lo < 0.01) hi = lo + 0.08;
+      if (hi - lo < 0.01) hi = lo + S("motion_push_amount");
       a.scale = hi; b.scale = lo;
     } else if (type === "pan_left" || type === "pan_right") {
-      s = Math.max(hi, 1.1);
-      amt = (s - 1) * W / 2 * 0.8;
+      s = Math.max(hi, S("motion_pan_min_zoom"));
+      amt = (s - 1) * W / 2 * S("motion_pan_travel");
       origin = "50% 50%"; fx = fy = 0.5;
       a.scale = b.scale = s;
       a.x = type === "pan_left" ? -amt : amt;
       b.x = -a.x;
     } else if (type === "tilt_up" || type === "tilt_down") {
-      s = Math.max(hi, 1.1);
-      amt = (s - 1) * H / 2 * 0.8;
+      s = Math.max(hi, S("motion_pan_min_zoom"));
+      amt = (s - 1) * H / 2 * S("motion_pan_travel");
       origin = "50% 50%"; fx = fy = 0.5;
       a.scale = b.scale = s;
       a.y = type === "tilt_up" ? -amt : amt;
       b.y = -a.y;
     } else if (type === "drift") {
-      if (hi - lo < 0.01) { lo = 1.04; hi = 1.06; }
+      if (hi - lo < 0.01) { lo = S("motion_drift_lo"); hi = S("motion_drift_hi"); }
       a.scale = lo; b.scale = hi;
-      a.x = -14; b.x = 14; a.y = 6; b.y = -6;
+      a.x = -S("motion_drift_x"); b.x = S("motion_drift_x"); a.y = S("motion_drift_y"); b.y = -S("motion_drift_y");
     } else { // static: a 1% drift so no frame is ever frozen
-      a.scale = from; b.scale = from * 1.01;
+      a.scale = from; b.scale = from * (1 + S("motion_static_drift"));
       a.x = -4; b.x = 4;
     }
     return { a: a, b: b, origin: origin, fx: fx, fy: fy, dur: dur };
@@ -87,7 +102,7 @@
     if (!cam) return;
     var st = camState(shot), a = st.a, b = st.b;
     a.transformOrigin = st.origin; b.transformOrigin = st.origin;
-    b.duration = st.dur; b.ease = "power2.inOut";
+    b.duration = st.dur; b.ease = S("motion_cam_ease");
     tl.fromTo(cam, a, b, shot.start);
   }
 
@@ -115,17 +130,17 @@
     members.forEach(function (shot, i) {
       var st = centred(camState(shot)), dur = shot.end - shot.start;
       if (i === 0) {
-        tl.fromTo(cam, withTo(st.a, {}), withTo(st.b, { duration: dur, ease: "power2.inOut" }), shot.start);
+        tl.fromTo(cam, withTo(st.a, {}), withTo(st.b, { duration: dur, ease: S("motion_cam_ease") }), shot.start);
         prev = st.b;
         return;
       }
       var has = !!shot.camera;
       var target = has ? st.a : prev;
       var end = has ? st.b : { scale: r3(prev.scale * 1.01), x: r3(prev.x + 6), y: prev.y };
-      var move = Math.min(CONT_MOVE, dur), rest = dur - move;
-      tl.fromTo(cam, withTo(prev, {}), withTo(target, { duration: move, ease: "power2.inOut", immediateRender: false }), shot.start);
+      var move = Math.min(S("motion_cont_move"), dur), rest = dur - move;
+      tl.fromTo(cam, withTo(prev, {}), withTo(target, { duration: move, ease: S("motion_cam_ease"), immediateRender: false }), shot.start);
       if (rest > 0.05) {
-        tl.fromTo(cam, withTo(target, {}), withTo(end, { duration: r3(rest), ease: "power2.inOut", immediateRender: false }), r3(shot.start + move));
+        tl.fromTo(cam, withTo(target, {}), withTo(end, { duration: r3(rest), ease: S("motion_cam_ease"), immediateRender: false }), r3(shot.start + move));
         prev = end;
       } else {
         prev = target;
@@ -156,7 +171,7 @@
   // v2: transitions with real overlap. The incoming shot B starts at T; the outgoing shot A's clip was extended
   // by the overlap, so both are on screen during [T, T + dur]. B is later in the DOM, so it paints on top.
   function overlapTransitions(tl, REEL, membersOf) {
-    var BLUR = "blur(22px)", NOBLUR = "blur(0px)";
+    var BLUR = "blur(" + S("motion_whip_blur_px") + "px)", NOBLUR = "blur(0px)";
     Object.keys(REEL.trans || {}).forEach(function (hid) {
       var tr = REEL.trans[hid], T = tr.t, d = tr.dur, type = tr.type;
       var A = $(tr.from + "-in"), B = $(hid + "-in");
@@ -170,14 +185,14 @@
       } else if (type === "zoom_through") {
         var c = last.camera || {};
         var org = (num(c.focus_x, 0.5) * 100) + "% " + (num(c.focus_y, 0.5) * 100) + "%";
-        if (A) tl.fromTo(A, { scale: 1, transformOrigin: org }, { scale: 1.7, transformOrigin: org, duration: d, ease: "power2.in", immediateRender: false }, T);
+        if (A) tl.fromTo(A, { scale: 1, transformOrigin: org }, { scale: S("motion_zoom_through_scale"), transformOrigin: org, duration: d, ease: "power2.in", immediateRender: false }, T);
         if (B) {
-          tl.fromTo(B, { scale: 1.15, transformOrigin: "50% 50%" }, { scale: 1, transformOrigin: "50% 50%", duration: d, ease: "power2.out", immediateRender: false }, T);
+          tl.fromTo(B, { scale: S("motion_zoom_in_from"), transformOrigin: "50% 50%" }, { scale: 1, transformOrigin: "50% 50%", duration: d, ease: "power2.out", immediateRender: false }, T);
           tl.fromTo(B, { opacity: 0 }, { opacity: 1, duration: r3(d * 0.7), ease: "power1.in", immediateRender: false }, T);
         }
       } else if (type === "flash") {
-        tl.fromTo("#flash", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "power1.in", immediateRender: false }, r3(T - 0.05));
-        tl.fromTo("#flash", { opacity: 1 }, { opacity: 0, duration: 0.1, ease: "power1.out", immediateRender: false }, T);
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 1, duration: S("motion_flash_in"), ease: "power1.in", immediateRender: false }, r3(T - S("motion_flash_in")));
+        tl.fromTo("#flash", { opacity: 1 }, { opacity: 0, duration: S("motion_flash_out"), ease: "power1.out", immediateRender: false }, T);
       } else if (type === "dip_to_black") {
         var h = r3(d / 2);
         tl.fromTo("#dip", { opacity: 0 }, { opacity: 1, duration: h, ease: "power1.in", immediateRender: false }, r3(T - h));
@@ -444,10 +459,10 @@
       }
       els.forEach(function (el) {
         if (!el) return;
-        var from = { opacity: 0 }, to = { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false };
+        var from = { opacity: 0 }, to = { opacity: 1, duration: S("motion_prop_fade_dur"), ease: "power1.out", immediateRender: false };
         if (!p.held_by) {
-          if (p.motion === "slide_in") { from.x = 120; to.x = 0; to.ease = "back.out(1.4)"; to.duration = 0.5; }
-          else if (p.motion === "pop") { from.scale = 0.6; to.scale = 1; from.transformOrigin = to.transformOrigin = "50% 100%"; to.ease = "back.out(1.4)"; to.duration = 0.4; }
+          if (p.motion === "slide_in") { from.x = S("motion_prop_slide_px"); to.x = 0; to.ease = S("motion_prop_ease"); to.duration = S("motion_prop_slide_dur"); }
+          else if (p.motion === "pop") { from.scale = S("motion_prop_pop_from"); to.scale = 1; from.transformOrigin = to.transformOrigin = "50% 100%"; to.ease = S("motion_prop_ease"); to.duration = S("motion_prop_pop_dur"); }
         }
         tl.fromTo(el, from, to, t);
       });
@@ -634,6 +649,7 @@
 
   function build(tl, REEL, SHOTS) {
     SHOTS = SHOTS || {};
+    SET = REEL.settings || {};
     var plan = REEL.plan, D = plan.duration, shots = plan.shots || [];
     var byId = {}, membersOf = {};
     shots.forEach(function (shot) {
@@ -760,10 +776,10 @@
           prefixes.forEach(function (pre, vi) {
             var body = $(pre + "-body");
             var vpv = info && info.variants[vi].pivots && info.variants[vi].pivots.body;
-            if (body && span >= 1.6) {
+            if (body && span >= S("motion_breath_period")) {
               tl.fromTo(body, { scaleY: 1 }, {
-                scaleY: 1.012, svgOrigin: vpv ? vpv[0] + " " + vpv[1] : bodyO, duration: 1.6, ease: "sine.inOut", yoyo: true,
-                repeat: Math.max(0, Math.floor(span / 1.6) - 1), immediateRender: false
+                scaleY: S("motion_breath_amp"), svgOrigin: vpv ? vpv[0] + " " + vpv[1] : bodyO, duration: S("motion_breath_period"), ease: "sine.inOut", yoyo: true,
+                repeat: Math.max(0, Math.floor(span / S("motion_breath_period")) - 1), immediateRender: false
               }, shot.start);
             }
           });
@@ -808,8 +824,8 @@
             var el = $(pre + "-" + side);
             if (!el) return;
             bl.forEach(function (t) {
-              tl.fromTo(el, { scaleY: 1 }, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.06, ease: "power1.in", immediateRender: false }, t);
-              tl.to(el, { scaleY: 1, duration: 0.06, ease: "power1.out" }, r3(t + 0.06));
+              tl.fromTo(el, { scaleY: 1 }, { scaleY: S("motion_blink_closed"), transformOrigin: "50% 50%", duration: S("motion_blink_dur"), ease: "power1.in", immediateRender: false }, t);
+              tl.to(el, { scaleY: 1, duration: S("motion_blink_dur"), ease: "power1.out" }, r3(t + S("motion_blink_dur")));
             });
           });
         });
@@ -878,21 +894,21 @@
       // bang-motion kinetic words: each word rises (yPercent 60 -> 0, scaleY 1.3 -> 1) on a short stagger, then the
       // punch word's pill sweeps in behind it; chunks are short, so the whole entrance fits in ~0.35 s
       var ws = sp.querySelectorAll(".w"), n = ws.length || 1, dur = c.end - c.start;
-      var st = Math.min(0.06, Math.max(0, (Math.min(0.35, dur * 0.4) - 0.2) / n));
+      var st = Math.min(S("caption_stagger_max"), Math.max(0, (Math.min(S("caption_entrance_window"), dur * 0.4) - S("caption_rise_dur")) / n));
       if (ws.length) {
         tl.fromTo(sp, { opacity: 1 }, { opacity: 1, duration: 0.01, immediateRender: false }, c.start);
         tl.fromTo(ws, { opacity: 0, yPercent: 60, scaleY: 1.3 }, {
-          opacity: 1, yPercent: 0, scaleY: 1, duration: 0.2, ease: "power3.out", stagger: st, immediateRender: false
+          opacity: 1, yPercent: 0, scaleY: 1, duration: S("caption_rise_dur"), ease: "power3.out", stagger: st, immediateRender: false
         }, c.start);
         var pills = sp.querySelectorAll(".em > i");
         if (pills.length) {
-          tl.fromTo(pills, { scaleX: 0 }, { scaleX: 1, duration: 0.18, ease: "power3.out", immediateRender: false },
-                    r3(Math.min(c.start + 0.2 + st * n, c.end - 0.15)));
+          tl.fromTo(pills, { scaleX: 0 }, { scaleX: 1, duration: S("caption_pill_dur"), ease: "power3.out", immediateRender: false },
+                    r3(Math.min(c.start + S("caption_rise_dur") + st * n, c.end - 0.15)));
         }
       } else {
-        tl.fromTo(sp, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.12, ease: "back.out(1.6)", immediateRender: false }, c.start);
+        tl.fromTo(sp, { opacity: 0, scale: S("caption_pop_start_scale") }, { opacity: 1, scale: 1, duration: S("caption_pop_dur"), ease: "back.out(1.6)", immediateRender: false }, c.start);
       }
-      tl.to(sp, { opacity: 0, duration: 0.1, ease: "power2.in" }, r3(c.end - 0.1));
+      tl.to(sp, { opacity: 0, duration: S("caption_fade_out"), ease: "power2.in" }, r3(c.end - S("caption_fade_out")));
       tl.set(slot, { visibility: "hidden" }, c.end);
     });
 

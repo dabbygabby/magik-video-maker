@@ -1,0 +1,924 @@
+{
+  "version": 1,
+  "made": "2026-11-21T21:50:31+05:30",
+  "sound": {
+    "duration_s": 37.08,
+    "speech_share": 0.68,
+    "silence_share": 0.009,
+    "music_share": 0.519,
+    "music_under_voice": 0.597,
+    "music_level_db": -1.7,
+    "music_labels": [
+      "Flute",
+      "Musical instrument",
+      "Wind instrument, woodwind instrument",
+      "Mallet percussion",
+      "Marimba, xylophone"
+    ],
+    "top_classes": [
+      "Speech",
+      "Music",
+      "Beep, bleep",
+      "Flute",
+      "Telephone",
+      "Musical instrument",
+      "Inside, small room",
+      "Narration, monologue"
+    ],
+    "sfx": [
+      {
+        "t": 17.67,
+        "label": "Vehicle",
+        "score": 0.043
+      },
+      {
+        "t": 20.03,
+        "label": "Telephone",
+        "score": 0.414
+      },
+      {
+        "t": 20.587,
+        "label": "Beep, bleep",
+        "score": 0.5
+      },
+      {
+        "t": 35.708,
+        "label": "Chink, clink",
+        "score": 0.043
+      }
+    ],
+    "sfx_per_10s": 1.08,
+    "sfx_labels": {
+      "Vehicle": 1,
+      "Telephone": 1,
+      "Beep, bleep": 1,
+      "Chink, clink": 1
+    },
+    "hit_on_turn_share": 0.25,
+    "hit_on_beat_share": 0.2,
+    "yamnet": true
+  },
+  "voice": {
+    "words": 121,
+    "loudness_range_db": 7.8,
+    "loudness_median_db": -18.3,
+    "pitch_median_hz": 233.2,
+    "pitch_range_st": 9.4,
+    "voiced_words": 43,
+    "emphasis_per_10s": 4.58,
+    "emphasised": [
+      {
+        "t": 0.2,
+        "word": "I"
+      },
+      {
+        "t": 7.54,
+        "word": "to"
+      },
+      {
+        "t": 8.84,
+        "word": "our"
+      },
+      {
+        "t": 10.72,
+        "word": "a"
+      },
+      {
+        "t": 13.5,
+        "word": "can"
+      },
+      {
+        "t": 15.3,
+        "word": "using"
+      },
+      {
+        "t": 15.96,
+        "word": "over"
+      },
+      {
+        "t": 23.42,
+        "word": "Everyone's"
+      },
+      {
+        "t": 24.96,
+        "word": "the"
+      },
+      {
+        "t": 25.78,
+        "word": "should"
+      },
+      {
+        "t": 27.84,
+        "word": "all"
+      },
+      {
+        "t": 28.84,
+        "word": "Let"
+      },
+      {
+        "t": 29.02,
+        "word": "this"
+      },
+      {
+        "t": 30.02,
+        "word": "your"
+      },
+      {
+        "t": 34.88,
+        "word": "or"
+      },
+      {
+        "t": 35.04,
+        "word": "comment"
+      },
+      {
+        "t": 36.06,
+        "word": "the"
+      }
+    ],
+    "speed_by_third": [
+      3.6,
+      2.13,
+      4.18
+    ],
+    "pauses": 1,
+    "pause_before_payoff_s": 0.06,
+    "per_word": [
+      {
+        "t": 0.2,
+        "w": "I",
+        "db": -8.9,
+        "hz": null
+      },
+      {
+        "t": 0.28,
+        "w": "turned",
+        "db": -11.7,
+        "hz": null
+      },
+      {
+        "t": 0.54,
+        "w": "my",
+        "db": -17.7,
+        "hz": null
+      },
+      {
+        "t": 0.7,
+        "w": "old",
+        "db": -14.1,
+        "hz": 165.5
+      },
+      {
+        "t": 0.88,
+        "w": "Kindle",
+        "db": -13.6,
+        "hz": 164.4
+      },
+      {
+        "t": 1.38,
+        "w": "into",
+        "db": -15.9,
+        "hz": null
+      },
+      {
+        "t": 1.6,
+        "w": "a",
+        "db": -23.9,
+        "hz": null
+      },
+      {
+        "t": 1.72,
+        "w": "house",
+        "db": -13.0,
+        "hz": null
+      },
+      {
+        "t": 2.08,
+        "w": "manager",
+        "db": -13.8,
+        "hz": null
+      },
+      {
+        "t": 2.66,
+        "w": "that",
+        "db": -16.8,
+        "hz": null
+      },
+      {
+        "t": 2.84,
+        "w": "now",
+        "db": -13.8,
+        "hz": null
+      },
+      {
+        "t": 3.02,
+        "w": "controls",
+        "db": -19.7,
+        "hz": null
+      },
+      {
+        "t": 3.5,
+        "w": "my",
+        "db": -18.6,
+        "hz": null
+      },
+      {
+        "t": 3.66,
+        "w": "vacuum,",
+        "db": -15.1,
+        "hz": 261.7
+      },
+      {
+        "t": 4.26,
+        "w": "music,",
+        "db": -15.2,
+        "hz": 225.3
+      },
+      {
+        "t": 4.86,
+        "w": "groceries,",
+        "db": -19.5,
+        "hz": null
+      },
+      {
+        "t": 5.48,
+        "w": "and",
+        "db": -18.8,
+        "hz": null
+      },
+      {
+        "t": 5.74,
+        "w": "even",
+        "db": -18.1,
+        "hz": null
+      },
+      {
+        "t": 6.04,
+        "w": "chores.",
+        "db": -21.9,
+        "hz": null
+      },
+      {
+        "t": 6.6,
+        "w": "It",
+        "db": -20.3,
+        "hz": null
+      },
+      {
+        "t": 6.7,
+        "w": "can",
+        "db": -16.7,
+        "hz": null
+      },
+      {
+        "t": 6.88,
+        "w": "directly",
+        "db": -16.5,
+        "hz": 232.1
+      },
+      {
+        "t": 7.34,
+        "w": "talk",
+        "db": -15.8,
+        "hz": 205.8
+      },
+      {
+        "t": 7.54,
+        "w": "to",
+        "db": -17.2,
+        "hz": 246.2
+      },
+      {
+        "t": 7.64,
+        "w": "my",
+        "db": -19.1,
+        "hz": 83.1
+      },
+      {
+        "t": 7.78,
+        "w": "robo",
+        "db": -17.7,
+        "hz": 199.4
+      },
+      {
+        "t": 8.08,
+        "w": "vacuum",
+        "db": -18.0,
+        "hz": null
+      },
+      {
+        "t": 8.62,
+        "w": "over",
+        "db": -15.6,
+        "hz": 178.8
+      },
+      {
+        "t": 8.84,
+        "w": "our",
+        "db": -14.1,
+        "hz": null
+      },
+      {
+        "t": 9.02,
+        "w": "local",
+        "db": -18.7,
+        "hz": 153.4
+      },
+      {
+        "t": 9.34,
+        "w": "Wi-Fi,",
+        "db": -18.3,
+        "hz": null
+      },
+      {
+        "t": 10.0,
+        "w": "so",
+        "db": -18.6,
+        "hz": null
+      },
+      {
+        "t": 10.1,
+        "w": "I",
+        "db": -19.8,
+        "hz": null
+      },
+      {
+        "t": 10.16,
+        "w": "can",
+        "db": -21.6,
+        "hz": 207.6
+      },
+      {
+        "t": 10.3,
+        "w": "just",
+        "db": -20.9,
+        "hz": null
+      },
+      {
+        "t": 10.48,
+        "w": "choose",
+        "db": -19.4,
+        "hz": 244.0
+      },
+      {
+        "t": 10.72,
+        "w": "a",
+        "db": -15.1,
+        "hz": 303.2
+      },
+      {
+        "t": 10.78,
+        "w": "room,",
+        "db": -18.9,
+        "hz": 257.6
+      },
+      {
+        "t": 11.1,
+        "w": "pick",
+        "db": -20.4,
+        "hz": null
+      },
+      {
+        "t": 11.26,
+        "w": "the",
+        "db": -17.2,
+        "hz": null
+      },
+      {
+        "t": 11.38,
+        "w": "cleaning",
+        "db": -20.8,
+        "hz": 258.0
+      },
+      {
+        "t": 11.7,
+        "w": "mode,",
+        "db": -19.6,
+        "hz": 236.6
+      },
+      {
+        "t": 12.06,
+        "w": "and",
+        "db": -19.7,
+        "hz": null
+      },
+      {
+        "t": 12.34,
+        "w": "off",
+        "db": -18.5,
+        "hz": null
+      },
+      {
+        "t": 12.6,
+        "w": "it",
+        "db": -21.3,
+        "hz": null
+      },
+      {
+        "t": 12.74,
+        "w": "goes",
+        "db": -18.7,
+        "hz": null
+      },
+      {
+        "t": 13.0,
+        "w": "to",
+        "db": -22.4,
+        "hz": null
+      },
+      {
+        "t": 13.12,
+        "w": "clean.",
+        "db": -25.5,
+        "hz": null
+      },
+      {
+        "t": 13.42,
+        "w": "I",
+        "db": -18.2,
+        "hz": null
+      },
+      {
+        "t": 13.5,
+        "w": "can",
+        "db": -15.6,
+        "hz": null
+      },
+      {
+        "t": 13.66,
+        "w": "also",
+        "db": -20.7,
+        "hz": null
+      },
+      {
+        "t": 13.92,
+        "w": "play",
+        "db": -15.5,
+        "hz": null
+      },
+      {
+        "t": 14.18,
+        "w": "music",
+        "db": -19.6,
+        "hz": 111.5
+      },
+      {
+        "t": 14.58,
+        "w": "on",
+        "db": -18.4,
+        "hz": 118.7
+      },
+      {
+        "t": 14.78,
+        "w": "Spotify",
+        "db": -17.4,
+        "hz": null
+      },
+      {
+        "t": 15.3,
+        "w": "using",
+        "db": -20.8,
+        "hz": 233.2
+      },
+      {
+        "t": 15.62,
+        "w": "it",
+        "db": -22.6,
+        "hz": null
+      },
+      {
+        "t": 15.96,
+        "w": "over",
+        "db": -16.4,
+        "hz": 200.5
+      },
+      {
+        "t": 16.22,
+        "w": "this",
+        "db": -20.7,
+        "hz": null
+      },
+      {
+        "t": 16.46,
+        "w": "Bluetooth",
+        "db": -19.4,
+        "hz": null
+      },
+      {
+        "t": 16.98,
+        "w": "speaker.",
+        "db": -23.3,
+        "hz": null
+      },
+      {
+        "t": 21.08,
+        "w": "This",
+        "db": -17.0,
+        "hz": null
+      },
+      {
+        "t": 21.4,
+        "w": "is",
+        "db": -17.7,
+        "hz": null
+      },
+      {
+        "t": 21.54,
+        "w": "our",
+        "db": -13.5,
+        "hz": null
+      },
+      {
+        "t": 21.7,
+        "w": "household",
+        "db": -14.0,
+        "hz": 240.5
+      },
+      {
+        "t": 22.28,
+        "w": "delivery",
+        "db": -18.5,
+        "hz": 178.6
+      },
+      {
+        "t": 22.72,
+        "w": "dashboard.",
+        "db": -17.2,
+        "hz": 242.9
+      },
+      {
+        "t": 23.42,
+        "w": "Everyone's",
+        "db": -15.1,
+        "hz": 320.7
+      },
+      {
+        "t": 23.88,
+        "w": "orders,",
+        "db": -15.4,
+        "hz": 228.5
+      },
+      {
+        "t": 24.48,
+        "w": "what's",
+        "db": -20.1,
+        "hz": null
+      },
+      {
+        "t": 24.8,
+        "w": "on",
+        "db": -15.7,
+        "hz": null
+      },
+      {
+        "t": 24.96,
+        "w": "the",
+        "db": -11.5,
+        "hz": 245.0
+      },
+      {
+        "t": 25.1,
+        "w": "way,",
+        "db": -18.2,
+        "hz": 206.1
+      },
+      {
+        "t": 25.5,
+        "w": "when",
+        "db": -16.7,
+        "hz": null
+      },
+      {
+        "t": 25.64,
+        "w": "it",
+        "db": -21.6,
+        "hz": null
+      },
+      {
+        "t": 25.78,
+        "w": "should",
+        "db": -16.4,
+        "hz": 277.1
+      },
+      {
+        "t": 25.98,
+        "w": "arrive,",
+        "db": -17.0,
+        "hz": 195.0
+      },
+      {
+        "t": 26.52,
+        "w": "refunds,",
+        "db": -18.4,
+        "hz": 240.1
+      },
+      {
+        "t": 27.1,
+        "w": "exchanges,",
+        "db": -15.9,
+        "hz": 236.4
+      },
+      {
+        "t": 27.84,
+        "w": "all",
+        "db": -14.5,
+        "hz": null
+      },
+      {
+        "t": 28.08,
+        "w": "in",
+        "db": -20.2,
+        "hz": 206.9
+      },
+      {
+        "t": 28.22,
+        "w": "one",
+        "db": -19.1,
+        "hz": null
+      },
+      {
+        "t": 28.4,
+        "w": "place.",
+        "db": -23.8,
+        "hz": null
+      },
+      {
+        "t": 28.84,
+        "w": "Let",
+        "db": -14.6,
+        "hz": null
+      },
+      {
+        "t": 29.02,
+        "w": "this",
+        "db": -13.5,
+        "hz": null
+      },
+      {
+        "t": 29.18,
+        "w": "be",
+        "db": -17.2,
+        "hz": 308.5
+      },
+      {
+        "t": 29.32,
+        "w": "a",
+        "db": -20.9,
+        "hz": 306.8
+      },
+      {
+        "t": 29.42,
+        "w": "sign",
+        "db": -21.3,
+        "hz": null
+      },
+      {
+        "t": 29.7,
+        "w": "to",
+        "db": -21.1,
+        "hz": null
+      },
+      {
+        "t": 29.88,
+        "w": "give",
+        "db": -18.0,
+        "hz": null
+      },
+      {
+        "t": 30.02,
+        "w": "your",
+        "db": -14.3,
+        "hz": 271.1
+      },
+      {
+        "t": 30.18,
+        "w": "old",
+        "db": -20.2,
+        "hz": null
+      },
+      {
+        "t": 30.32,
+        "w": "devices",
+        "db": -17.7,
+        "hz": null
+      },
+      {
+        "t": 30.86,
+        "w": "a",
+        "db": -24.2,
+        "hz": null
+      },
+      {
+        "t": 30.96,
+        "w": "second",
+        "db": -19.9,
+        "hz": null
+      },
+      {
+        "t": 31.28,
+        "w": "life.",
+        "db": -17.4,
+        "hz": null
+      },
+      {
+        "t": 31.62,
+        "w": "And",
+        "db": -17.3,
+        "hz": null
+      },
+      {
+        "t": 31.74,
+        "w": "if",
+        "db": -24.5,
+        "hz": null
+      },
+      {
+        "t": 31.84,
+        "w": "you",
+        "db": -19.4,
+        "hz": 249.8
+      },
+      {
+        "t": 31.92,
+        "w": "want",
+        "db": -21.4,
+        "hz": null
+      },
+      {
+        "t": 32.04,
+        "w": "to",
+        "db": -20.1,
+        "hz": null
+      },
+      {
+        "t": 32.16,
+        "w": "try",
+        "db": -17.1,
+        "hz": 216.6
+      },
+      {
+        "t": 32.3,
+        "w": "it",
+        "db": -22.9,
+        "hz": null
+      },
+      {
+        "t": 32.42,
+        "w": "out",
+        "db": -22.0,
+        "hz": null
+      },
+      {
+        "t": 32.58,
+        "w": "yourself,",
+        "db": -20.3,
+        "hz": null
+      },
+      {
+        "t": 33.1,
+        "w": "you",
+        "db": -23.4,
+        "hz": null
+      },
+      {
+        "t": 33.18,
+        "w": "can",
+        "db": -17.8,
+        "hz": null
+      },
+      {
+        "t": 33.3,
+        "w": "watch",
+        "db": -22.7,
+        "hz": null
+      },
+      {
+        "t": 33.56,
+        "w": "part",
+        "db": -19.3,
+        "hz": null
+      },
+      {
+        "t": 33.82,
+        "w": "one",
+        "db": -18.6,
+        "hz": null
+      },
+      {
+        "t": 33.98,
+        "w": "and",
+        "db": -17.1,
+        "hz": 241.5
+      },
+      {
+        "t": 34.16,
+        "w": "part",
+        "db": -18.9,
+        "hz": null
+      },
+      {
+        "t": 34.38,
+        "w": "two",
+        "db": -18.5,
+        "hz": null
+      },
+      {
+        "t": 34.54,
+        "w": "here",
+        "db": -16.3,
+        "hz": null
+      },
+      {
+        "t": 34.88,
+        "w": "or",
+        "db": -12.5,
+        "hz": null
+      },
+      {
+        "t": 35.04,
+        "w": "comment",
+        "db": -17.1,
+        "hz": 283.9
+      },
+      {
+        "t": 35.38,
+        "w": "dashboard",
+        "db": -16.6,
+        "hz": 200.8
+      },
+      {
+        "t": 35.94,
+        "w": "for",
+        "db": -14.3,
+        "hz": 216.7
+      },
+      {
+        "t": 36.06,
+        "w": "the",
+        "db": -11.3,
+        "hz": 236.3
+      },
+      {
+        "t": 36.16,
+        "w": "written",
+        "db": -18.3,
+        "hz": null
+      },
+      {
+        "t": 36.52,
+        "w": "guide.",
+        "db": -21.4,
+        "hz": null
+      }
+    ]
+  },
+  "movement": {
+    "fps": 6,
+    "seconds": 37,
+    "labels": [
+      "cut",
+      "cut",
+      "moving",
+      "zoom_in",
+      "moving",
+      "cut",
+      "cut",
+      "moving",
+      "moving",
+      "zoom_in",
+      "moving",
+      "moving",
+      "cut",
+      "cut",
+      "moving",
+      "cut",
+      "cut",
+      "still",
+      "still",
+      "still",
+      "cut",
+      "moving",
+      "moving",
+      "cut",
+      "still",
+      "still",
+      "moving",
+      "still",
+      "cut",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "cut",
+      "moving",
+      "moving"
+    ],
+    "cuts_per_10s": 4.32,
+    "zooms_per_10s": 1.08,
+    "pans_per_10s": 0.0,
+    "camera_move_share": 0.054,
+    "still_share": 0.162,
+    "mean_motion": 10.25
+  }
+}

@@ -19,11 +19,11 @@
       "status": "new",
       "match_p": {
         "P03": {
-          "agrees": 0.49,
-          "contradicts": 0.02
+          "agrees": 0.54,
+          "contradicts": 0.01
         },
         "P09": {
-          "agrees": 0.41,
+          "agrees": 0.34,
           "contradicts": 0.0
         }
       }
@@ -43,8 +43,8 @@
       "status": "new",
       "match_p": {
         "P09": {
-          "agrees": 0.33,
-          "contradicts": 0.05
+          "agrees": 0.35,
+          "contradicts": 0.04
         }
       }
     },
@@ -107,16 +107,20 @@
       "contradicts": [],
       "status": "new",
       "match_p": {
+        "P03": {
+          "agrees": 0.43,
+          "contradicts": 0.01
+        },
         "P09": {
-          "agrees": 0.55,
+          "agrees": 0.37,
           "contradicts": 0.0
         },
         "E87": {
-          "agrees": 0.42,
+          "agrees": 0.39,
           "contradicts": 0.0
         },
         "E89": {
-          "agrees": 0.5,
+          "agrees": 0.55,
           "contradicts": 0.0
         }
       }
@@ -135,9 +139,9 @@
       "contradicts": [],
       "status": "new",
       "match_p": {
-        "P10": {
-          "agrees": 0.3,
-          "contradicts": 0.06
+        "P03": {
+          "agrees": 0.39,
+          "contradicts": 0.05
         }
       }
     },
@@ -158,16 +162,12 @@
       "status": "backs",
       "match_p": {
         "P09": {
-          "agrees": 0.4,
-          "contradicts": 0.01
-        },
-        "E87": {
-          "agrees": 0.55,
+          "agrees": 0.33,
           "contradicts": 0.01
         },
         "E89": {
-          "agrees": 0.82,
-          "contradicts": 0.0
+          "agrees": 0.76,
+          "contradicts": 0.01
         }
       }
     },
@@ -181,10 +181,29 @@
       "followed_here": "no",
       "followed_why": "The reel ends on a follow ask, not on a return to its opening situation.",
       "id": "reel-010#9",
-      "agrees": [],
+      "agrees": [
+        "E93"
+      ],
       "contradicts": [],
-      "status": "new",
-      "match_p": {}
+      "status": "backs",
+      "match_p": {
+        "P03": {
+          "agrees": 0.32,
+          "contradicts": 0.08
+        },
+        "P11": {
+          "agrees": 0.46,
+          "contradicts": 0.06
+        },
+        "E79": {
+          "agrees": 0.3,
+          "contradicts": 0.02
+        },
+        "E93": {
+          "agrees": 0.84,
+          "contradicts": 0.04
+        }
+      }
     },
     {
       "advice": "End with the character transformed, carrying both wounds and lessons from the journey.",
@@ -202,7 +221,7 @@
       "match_p": {}
     }
   ],
-  "jev_tokens": 300451,
+  "jev_tokens": 381011,
   "extract": {
     "model": "claude-opus-5-5",
     "seconds": 32.8,
@@ -210,5 +229,5 @@
     "attempts": 2,
     "left_out": []
   },
-  "matched": "2026-11-21T14:59:20+05:30"
+  "matched": "2026-11-21T21:51:17+05:30"
 }

@@ -1,0 +1,803 @@
+{
+  "version": 1,
+  "made": "2026-11-21T21:50:15+05:30",
+  "sound": {
+    "duration_s": 48.74,
+    "speech_share": 0.465,
+    "silence_share": 0.032,
+    "music_share": 0.0,
+    "music_under_voice": 0.0,
+    "music_level_db": null,
+    "music_labels": [],
+    "top_classes": [
+      "Speech",
+      "Outside, rural or natural",
+      "Inside, small room",
+      "Animal",
+      "Outside, urban or manmade",
+      "Wild animals",
+      "Bird",
+      "Narration, monologue"
+    ],
+    "sfx": [
+      {
+        "t": 17.37,
+        "label": null,
+        "score": null
+      },
+      {
+        "t": 47.947,
+        "label": "Explosion",
+        "score": 0.043
+      }
+    ],
+    "sfx_per_10s": 0.41,
+    "sfx_labels": {
+      "Explosion": 1
+    },
+    "hit_on_turn_share": 0.0,
+    "hit_on_beat_share": 0.0,
+    "yamnet": true
+  },
+  "voice": {
+    "words": 100,
+    "loudness_range_db": 12.9,
+    "loudness_median_db": -18.4,
+    "pitch_median_hz": 174.1,
+    "pitch_range_st": 15.5,
+    "voiced_words": 31,
+    "emphasis_per_10s": 5.13,
+    "emphasised": [
+      {
+        "t": 1.6,
+        "word": "client"
+      },
+      {
+        "t": 3.86,
+        "word": "great."
+      },
+      {
+        "t": 5.28,
+        "word": "I"
+      },
+      {
+        "t": 6.56,
+        "word": "You"
+      },
+      {
+        "t": 7.66,
+        "word": "wrote"
+      },
+      {
+        "t": 9.42,
+        "word": "You"
+      },
+      {
+        "t": 11.8,
+        "word": "were"
+      },
+      {
+        "t": 14.34,
+        "word": "You"
+      },
+      {
+        "t": 15.44,
+        "word": "just"
+      },
+      {
+        "t": 15.62,
+        "word": "said"
+      },
+      {
+        "t": 15.98,
+        "word": "no"
+      },
+      {
+        "t": 20.3,
+        "word": "said"
+      },
+      {
+        "t": 22.06,
+        "word": "Anyone"
+      },
+      {
+        "t": 24.88,
+        "word": "I"
+      },
+      {
+        "t": 25.02,
+        "word": "say,"
+      },
+      {
+        "t": 29.42,
+        "word": "no"
+      },
+      {
+        "t": 30.08,
+        "word": "1:00"
+      },
+      {
+        "t": 30.98,
+        "word": "to"
+      },
+      {
+        "t": 32.44,
+        "word": "the"
+      },
+      {
+        "t": 32.64,
+        "word": "wrong"
+      }
+    ],
+    "speed_by_third": [
+      2.26,
+      2.19,
+      2.0
+    ],
+    "pauses": 30,
+    "pause_before_payoff_s": 0.52,
+    "per_word": [
+      {
+        "t": 0.44,
+        "w": "Claude,",
+        "db": -19.9,
+        "hz": 164.0
+      },
+      {
+        "t": 1.44,
+        "w": "the",
+        "db": -28.3,
+        "hz": null
+      },
+      {
+        "t": 1.6,
+        "w": "client",
+        "db": -13.8,
+        "hz": 209.8
+      },
+      {
+        "t": 2.04,
+        "w": "said",
+        "db": -20.1,
+        "hz": 198.5
+      },
+      {
+        "t": 2.2,
+        "w": "it's",
+        "db": -24.5,
+        "hz": null
+      },
+      {
+        "t": 2.46,
+        "w": "great.",
+        "db": -26.6,
+        "hz": null
+      },
+      {
+        "t": 3.52,
+        "w": "That's",
+        "db": -16.7,
+        "hz": null
+      },
+      {
+        "t": 3.86,
+        "w": "great.",
+        "db": -15.5,
+        "hz": null
+      },
+      {
+        "t": 5.28,
+        "w": "I",
+        "db": -14.1,
+        "hz": null
+      },
+      {
+        "t": 5.34,
+        "w": "didn't",
+        "db": -18.6,
+        "hz": null
+      },
+      {
+        "t": 5.64,
+        "w": "build",
+        "db": -20.8,
+        "hz": null
+      },
+      {
+        "t": 5.88,
+        "w": "it.",
+        "db": -25.6,
+        "hz": null
+      },
+      {
+        "t": 6.56,
+        "w": "You",
+        "db": -13.8,
+        "hz": 184.1
+      },
+      {
+        "t": 6.72,
+        "w": "did.",
+        "db": -25.1,
+        "hz": null
+      },
+      {
+        "t": 7.58,
+        "w": "I",
+        "db": -14.3,
+        "hz": null
+      },
+      {
+        "t": 7.66,
+        "w": "wrote",
+        "db": -13.7,
+        "hz": 194.1
+      },
+      {
+        "t": 7.96,
+        "w": "four",
+        "db": -13.4,
+        "hz": 111.3
+      },
+      {
+        "t": 8.2,
+        "w": "thousand",
+        "db": -16.0,
+        "hz": null
+      },
+      {
+        "t": 8.58,
+        "w": "lines.",
+        "db": -20.6,
+        "hz": null
+      },
+      {
+        "t": 9.42,
+        "w": "You",
+        "db": -12.8,
+        "hz": 124.4
+      },
+      {
+        "t": 9.56,
+        "w": "deleted",
+        "db": -18.7,
+        "hz": null
+      },
+      {
+        "t": 10.02,
+        "w": "three",
+        "db": -17.3,
+        "hz": 102.8
+      },
+      {
+        "t": 10.3,
+        "w": "thousand.",
+        "db": -25.4,
+        "hz": null
+      },
+      {
+        "t": 11.66,
+        "w": "They",
+        "db": -17.7,
+        "hz": 139.7
+      },
+      {
+        "t": 11.8,
+        "w": "were",
+        "db": -18.3,
+        "hz": 213.5
+      },
+      {
+        "t": 12.04,
+        "w": "bad.",
+        "db": -21.1,
+        "hz": null
+      },
+      {
+        "t": 13.1,
+        "w": "I",
+        "db": -21.1,
+        "hz": null
+      },
+      {
+        "t": 13.16,
+        "w": "didn't",
+        "db": -18.0,
+        "hz": null
+      },
+      {
+        "t": 13.42,
+        "w": "know",
+        "db": -17.9,
+        "hz": 151.8
+      },
+      {
+        "t": 13.66,
+        "w": "that.",
+        "db": -26.7,
+        "hz": null
+      },
+      {
+        "t": 14.34,
+        "w": "You",
+        "db": -10.3,
+        "hz": null
+      },
+      {
+        "t": 14.48,
+        "w": "did.",
+        "db": -21.2,
+        "hz": null
+      },
+      {
+        "t": 15.32,
+        "w": "I",
+        "db": -14.7,
+        "hz": 257.7
+      },
+      {
+        "t": 15.44,
+        "w": "just",
+        "db": -15.0,
+        "hz": 303.1
+      },
+      {
+        "t": 15.62,
+        "w": "said",
+        "db": -13.4,
+        "hz": 274.2
+      },
+      {
+        "t": 15.98,
+        "w": "no",
+        "db": -10.8,
+        "hz": 198.6
+      },
+      {
+        "t": 16.2,
+        "w": "a",
+        "db": -18.3,
+        "hz": 153.9
+      },
+      {
+        "t": 16.3,
+        "w": "lot.",
+        "db": -17.4,
+        "hz": null
+      },
+      {
+        "t": 17.16,
+        "w": "Sixty-one",
+        "db": -15.3,
+        "hz": null
+      },
+      {
+        "t": 17.92,
+        "w": "times.",
+        "db": -19.2,
+        "hz": null
+      },
+      {
+        "t": 19.0,
+        "w": "You",
+        "db": -23.3,
+        "hz": null
+      },
+      {
+        "t": 19.08,
+        "w": "counted?",
+        "db": -22.2,
+        "hz": null
+      },
+      {
+        "t": 20.14,
+        "w": "You",
+        "db": -18.5,
+        "hz": null
+      },
+      {
+        "t": 20.3,
+        "w": "said",
+        "db": -14.7,
+        "hz": null
+      },
+      {
+        "t": 20.46,
+        "w": "it",
+        "db": -22.0,
+        "hz": null
+      },
+      {
+        "t": 20.72,
+        "w": "very",
+        "db": -14.5,
+        "hz": null
+      },
+      {
+        "t": 21.04,
+        "w": "clearly.",
+        "db": -18.8,
+        "hz": null
+      },
+      {
+        "t": 22.06,
+        "w": "Anyone",
+        "db": -9.2,
+        "hz": 203.9
+      },
+      {
+        "t": 22.54,
+        "w": "can",
+        "db": -18.3,
+        "hz": 172.1
+      },
+      {
+        "t": 22.76,
+        "w": "say",
+        "db": -18.4,
+        "hz": 80.5
+      },
+      {
+        "t": 23.0,
+        "w": "no.",
+        "db": -18.6,
+        "hz": 159.6
+      },
+      {
+        "t": 23.9,
+        "w": "I",
+        "db": -28.8,
+        "hz": null
+      },
+      {
+        "t": 24.02,
+        "w": "can't.",
+        "db": -26.3,
+        "hz": null
+      },
+      {
+        "t": 24.88,
+        "w": "I",
+        "db": -16.9,
+        "hz": null
+      },
+      {
+        "t": 25.02,
+        "w": "say,",
+        "db": -13.8,
+        "hz": null
+      },
+      {
+        "t": 25.64,
+        "w": "\"You're",
+        "db": -25.8,
+        "hz": null
+      },
+      {
+        "t": 26.02,
+        "w": "absolutely",
+        "db": -20.7,
+        "hz": null
+      },
+      {
+        "t": 26.6,
+        "w": "right.\"",
+        "db": -27.8,
+        "hz": null
+      },
+      {
+        "t": 27.86,
+        "w": "That's",
+        "db": -16.6,
+        "hz": null
+      },
+      {
+        "t": 28.26,
+        "w": "true.",
+        "db": -16.3,
+        "hz": null
+      },
+      {
+        "t": 29.02,
+        "w": "You",
+        "db": -18.0,
+        "hz": null
+      },
+      {
+        "t": 29.16,
+        "w": "said",
+        "db": -13.2,
+        "hz": null
+      },
+      {
+        "t": 29.42,
+        "w": "no",
+        "db": -12.0,
+        "hz": 104.7
+      },
+      {
+        "t": 29.72,
+        "w": "at",
+        "db": -26.3,
+        "hz": null
+      },
+      {
+        "t": 30.08,
+        "w": "1:00",
+        "db": -16.8,
+        "hz": null
+      },
+      {
+        "t": 30.32,
+        "w": "AM",
+        "db": -24.8,
+        "hz": null
+      },
+      {
+        "t": 30.98,
+        "w": "to",
+        "db": -19.1,
+        "hz": 115.5
+      },
+      {
+        "t": 31.12,
+        "w": "a",
+        "db": -28.8,
+        "hz": null
+      },
+      {
+        "t": 31.26,
+        "w": "blue.",
+        "db": -21.5,
+        "hz": null
+      },
+      {
+        "t": 32.14,
+        "w": "It",
+        "db": -27.0,
+        "hz": null
+      },
+      {
+        "t": 32.26,
+        "w": "was",
+        "db": -18.5,
+        "hz": null
+      },
+      {
+        "t": 32.44,
+        "w": "the",
+        "db": -13.3,
+        "hz": 198.3
+      },
+      {
+        "t": 32.64,
+        "w": "wrong",
+        "db": -13.9,
+        "hz": 174.1
+      },
+      {
+        "t": 33.14,
+        "w": "blue.",
+        "db": -20.1,
+        "hz": null
+      },
+      {
+        "t": 34.04,
+        "w": "It",
+        "db": -29.0,
+        "hz": null
+      },
+      {
+        "t": 34.14,
+        "w": "was",
+        "db": -19.8,
+        "hz": null
+      },
+      {
+        "t": 34.32,
+        "w": "the",
+        "db": -16.1,
+        "hz": null
+      },
+      {
+        "t": 34.52,
+        "w": "wrong",
+        "db": -17.2,
+        "hz": 90.6
+      },
+      {
+        "t": 35.02,
+        "w": "blue.",
+        "db": -25.4,
+        "hz": null
+      },
+      {
+        "t": 36.1,
+        "w": "Knowing",
+        "db": -12.2,
+        "hz": 123.5
+      },
+      {
+        "t": 36.42,
+        "w": "that",
+        "db": -15.8,
+        "hz": 133.3
+      },
+      {
+        "t": 37.02,
+        "w": "is",
+        "db": -21.1,
+        "hz": null
+      },
+      {
+        "t": 37.18,
+        "w": "the",
+        "db": -22.6,
+        "hz": null
+      },
+      {
+        "t": 37.34,
+        "w": "job.",
+        "db": -25.5,
+        "hz": null
+      },
+      {
+        "t": 38.66,
+        "w": "Okay,",
+        "db": -24.7,
+        "hz": null
+      },
+      {
+        "t": 39.54,
+        "w": "it's",
+        "db": -26.2,
+        "hz": null
+      },
+      {
+        "t": 39.74,
+        "w": "good.",
+        "db": -25.8,
+        "hz": null
+      },
+      {
+        "t": 40.54,
+        "w": "It's",
+        "db": -18.0,
+        "hz": null
+      },
+      {
+        "t": 40.82,
+        "w": "great.",
+        "db": -15.1,
+        "hz": null
+      },
+      {
+        "t": 41.94,
+        "w": "The",
+        "db": -18.2,
+        "hz": 233.0
+      },
+      {
+        "t": 42.1,
+        "w": "footer's",
+        "db": -12.3,
+        "hz": 256.2
+      },
+      {
+        "t": 42.58,
+        "w": "two",
+        "db": -14.7,
+        "hz": 218.3
+      },
+      {
+        "t": 42.8,
+        "w": "pixels",
+        "db": -20.6,
+        "hz": null
+      },
+      {
+        "t": 43.26,
+        "w": "off.",
+        "db": -23.3,
+        "hz": null
+      },
+      {
+        "t": 44.18,
+        "w": "It's",
+        "db": -17.7,
+        "hz": null
+      },
+      {
+        "t": 44.66,
+        "w": "1:00",
+        "db": -11.3,
+        "hz": null
+      },
+      {
+        "t": 44.76,
+        "w": "AM.",
+        "db": -14.7,
+        "hz": null
+      },
+      {
+        "t": 45.72,
+        "w": "Two",
+        "db": -8.6,
+        "hz": 223.4
+      },
+      {
+        "t": 46.0,
+        "w": "pixels,",
+        "db": -19.3,
+        "hz": null
+      },
+      {
+        "t": 46.66,
+        "w": "Claude.",
+        "db": -22.5,
+        "hz": null
+      }
+    ]
+  },
+  "movement": {
+    "fps": 6,
+    "seconds": 49,
+    "labels": [
+      "still",
+      "still",
+      "still",
+      "cut",
+      "cut",
+      "still",
+      "still",
+      "cut",
+      "still",
+      "still",
+      "still",
+      "cut",
+      "cut",
+      "still",
+      "still",
+      "cut",
+      "cut",
+      "moving",
+      "cut",
+      "cut",
+      "moving",
+      "cut",
+      "still",
+      "cut",
+      "still",
+      "still",
+      "still",
+      "cut",
+      "cut",
+      "still",
+      "still",
+      "cut",
+      "still",
+      "cut",
+      "still",
+      "still",
+      "still",
+      "still",
+      "cut",
+      "still",
+      "cut",
+      "cut",
+      "still",
+      "cut",
+      "still",
+      "moving",
+      "moving",
+      "moving",
+      "still"
+    ],
+    "cuts_per_10s": 3.9,
+    "zooms_per_10s": 0.0,
+    "pans_per_10s": 0.0,
+    "camera_move_share": 0.0,
+    "still_share": 0.51,
+    "mean_motion": 4.9
+  }
+}

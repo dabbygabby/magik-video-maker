@@ -11,6 +11,7 @@ import { useKeepVoice, useSetCharacterVoice, useSetNarrator, useStoryVoices } fr
 import { formatDuration } from "@/lib/format";
 import type { CharacterVoice, SceneRef, VoicedScene, VoiceRef } from "@/lib/api/types";
 import { DesignVoiceDialog } from "./design-voice-dialog";
+import { CheckSection } from "./check-list";
 import { LoadError } from "./load-error";
 
 const NARRATOR = "__narrator__"; // the "no voice of their own" choice
@@ -178,6 +179,7 @@ export function VoicesView({ storyId, live, canEdit, onRedoScene }: Props) {
                 ) : (
                   <p className="text-sm text-muted-foreground">This part is not narrated yet.</p>
                 )}
+                <CheckSection title="Reel study voice numbers (advice)" checks={p.checks} />
                 <ul className="divide-y rounded-xl border">
                   {p.scenes.map((s) => (
                     <SceneRow key={s.id} part={p.part} scene={s} audio={p.audio} onRedo={onRedoScene} />

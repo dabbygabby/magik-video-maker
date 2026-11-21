@@ -22,6 +22,7 @@ import numpy as np
 
 from reelgen.config import ROOT
 from reelgen.hello import _mulberry32, mouth_keys
+from reelgen import kitsettings as ks
 from reelgen import rig as rigmod
 from reelgen import styles
 from reelgen.job import Job, StageError
@@ -80,14 +81,17 @@ def mouth_tracks(plan: dict, envelope: dict) -> dict:
     return tracks
 
 
-def blink_times(sid: str, cid: str, start: float, end: float) -> list[float]:
-    """Seeded blinks: first 0.8-3.0 s after the shot start, then gaps of 2-5 s; all inside [start, end - 0.3]."""
+def blink_times(sid: str, cid: str, start: float, end: float, cfg: dict | None = None) -> list[float]:
+    """Seeded blinks: first 0.8-3.0 s after the shot start, then gaps of 2-5 s; all inside [start, end - 0.3]
+    (the rulebook's `motion_blink_*` settings move these numbers)."""
+    first, first_sp = ks.get(cfg, "motion_blink_first_min"), ks.get(cfg, "motion_blink_first_spread")
+    gap, gap_sp = ks.get(cfg, "motion_blink_gap_min"), ks.get(cfg, "motion_blink_gap_spread")
     rnd = _mulberry32(zlib.crc32(f"{sid}:{cid}".encode()))
-    t = start + 0.8 + rnd() * 2.2
+    t = start + first + rnd() * first_sp
     out: list[float] = []
     while t < end - 0.3:
         out.append(round(t, 3))
-        t += 2 + rnd() * 3
+        t += gap + rnd() * gap_sp
     return out
 
 
@@ -666,7 +670,7 @@ CSS = """
   #dip { position:absolute; inset:0; background:#000; opacity:0; pointer-events:none; }
   #label { position:absolute; left:0; top:__LABELY__px; width:1080px; text-align:center; font-family:"ReelCaption","ReelDeva",sans-serif;
            font-weight:800; font-size:30px; letter-spacing:6px; color:__INK__; opacity:.6; }
-  #captions { position:absolute; left:0; top:814px; width:1080px; height:600px; overflow:visible; }
+  #captions { position:absolute; left:0; top:__CAPY__px; width:1080px; height:__CAPH__px; overflow:visible; }
   .card { position:absolute; left:60px; width:960px; top:__CARDY__px; display:flex; justify-content:center; opacity:0;
           pointer-events:none; }
   .card .ct { display:inline-block; max-width:900px; text-align:center; font-family:"ReelCaption","ReelDeva",sans-serif;
@@ -685,11 +689,11 @@ CSS = """
   #hud .n { position:relative; display:inline-block; width:1.1em; height:1.1em; text-align:center; }
   #hud .n b { position:absolute; inset:0; opacity:0; font-weight:800; }
   .slot { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; visibility:hidden; }
-  .cap { display:inline-block; max-width:500px; text-align:center; font-family:"ReelCaption","ReelDeva",sans-serif; font-weight:800;
-         font-size:72px; line-height:1.12; color:#fff;
-         text-shadow:-4px -4px 0 #120a06, 4px -4px 0 #120a06, -4px 4px 0 #120a06, 4px 4px 0 #120a06,
-                     0 -5px 0 #120a06, 0 5px 0 #120a06, -5px 0 0 #120a06, 5px 0 0 #120a06,
-                     0 8px 26px rgba(0,0,0,.8); }
+  .cap { display:inline-block; max-width:__CAPW__px; text-align:center; font-family:"ReelCaption","ReelDeva",sans-serif; font-weight:800;
+         font-size:__CAPFS__px; line-height:__CAPLH__; color:#fff;
+         text-shadow:-__CAPS__px -__CAPS__px 0 #120a06, __CAPS__px -__CAPS__px 0 #120a06, -__CAPS__px __CAPS__px 0 #120a06, __CAPS__px __CAPS__px 0 #120a06,
+                     0 -__CAPS2__px 0 #120a06, 0 __CAPS2__px 0 #120a06, -__CAPS2__px 0 0 #120a06, __CAPS2__px 0 0 #120a06,
+                     0 8px 26px rgba(0,0,0,__CAPSH__); }
   .cap { text-wrap:balance; }
   .cap .w { display:inline-block; white-space:nowrap; }
   .cap .em { position:relative; color:#160e09; text-shadow:none; padding:0 6px; margin:0 2px; isolation:isolate; }
@@ -704,8 +708,23 @@ CSS = """
   .head { font-family:"ReelHead", sans-serif; font-weight:800; }
   .slot .cap { position:relative; isolation:isolate; }
   .slot .cap::before { content:""; position:absolute; left:-70px; right:-70px; top:-34px; bottom:-34px; z-index:-1; pointer-events:none;
-         background:radial-gradient(closest-side, rgba(10,6,4,0.64), rgba(10,6,4,0.38) 55%, rgba(10,6,4,0) 100%); }
+         background:radial-gradient(closest-side, rgba(10,6,4,__CAPSC__), rgba(10,6,4,__CAPSC2__) 55%, rgba(10,6,4,0) 100%); }
 """
+
+
+def _num(v) -> str:
+    return f"{v:g}" if isinstance(v, (int, float)) and not isinstance(v, bool) else str(v)
+
+
+def _caption_css(css: str, cfg: dict) -> str:
+    """Fill the caption look placeholders from the rulebook's `caption_*` settings (today's values by default)."""
+    g = lambda k: ks.get(cfg, k)  # noqa: E731
+    sc = g("caption_scrim_opacity")
+    return (css.replace("__CAPY__", _num(g("caption_band_y"))).replace("__CAPH__", _num(ks.CAPTION_BOX_H)).replace("__CAPW__", _num(g("caption_width")))
+            .replace("__CAPFS__", _num(g("caption_font_size"))).replace("__CAPLH__", _num(g("caption_line_height")))
+            .replace("__CAPS2__", _num(g("caption_stroke_px") + 1)).replace("__CAPS__", _num(g("caption_stroke_px")))
+            .replace("__CAPSH__", _num(g("caption_shadow_opacity")).removeprefix("0")).replace("__CAPSC2__", _num(round(sc * 0.59375, 3)))
+            .replace("__CAPSC__", _num(sc)).replace("__CAPCARDFS__", _num(g("caption_card_font_size"))))
 
 
 def _cards_html(plan: dict) -> str:
@@ -731,7 +750,7 @@ def _hud_html(plan: dict) -> str:
 
 CAPTION_CARD_CSS = """
   /* caption: "card" (bright styles): ink text on a white rounded card instead of white text on a dark scrim */
-  .cap { color:__INK__; text-shadow:none; font-size:68px; }
+  .cap { color:__INK__; text-shadow:none; font-size:__CAPCARDFS__px; }
   .slot .cap::before { left:-38px; right:-38px; top:-20px; bottom:-24px; border-radius:30px;
          background:#fbf8f2; box-shadow:0 10px 0 rgba(31,42,68,.16), 0 22px 44px rgba(31,42,68,.22); }
   .cap .em { color:__INK__; }
@@ -798,6 +817,8 @@ TRANSITIONS = {"cross_dissolve": (0.6, 0.6), "whip_pan": (0.35, 0.35), "zoom_thr
                "match_cut": (0.0, 0.0), "flash": (0.15, 0.0), "dip_to_black": (0.6, 0.0), "cut": (0.0, 0.0)}
 _TRANS_ALIAS = {"fade": "cross_dissolve", "dissolve": "cross_dissolve", "whip": "whip_pan", "zoom": "zoom_through",
                 "dip": "dip_to_black"}
+_TRANS_KEY = {"cross_dissolve": "motion_dissolve_dur", "whip_pan": "motion_whip_dur", "zoom_through": "motion_zoom_through_dur",
+              "flash": "motion_flash_dur", "dip_to_black": "motion_dip_dur"}
 CONTINUOUS_MOVE = 0.5
 _STATE_ACTIONS = ("turn", "pose_to")
 
@@ -806,7 +827,7 @@ def action_name(a: dict) -> str | None:
     return a.get("do") or a.get("kind") or a.get("action") or a.get("type")
 
 
-def shot_groups(plan: dict) -> list[dict]:
+def shot_groups(plan: dict, cfg: dict | None = None) -> list[dict]:
     """Group the plan's shots into DOM groups. A `continuous` shot (same setting and angle as the shot before it)
     joins that shot's group and has no DOM of its own; every other shot starts a group.
     {"host", "shots", "in" (None = legacy / first), "dur", "overlap", "start", "end", "clip_end"}"""
@@ -823,6 +844,9 @@ def shot_groups(plan: dict) -> list[dict]:
             continue
         kind = None if (tin is None or not groups) else (tin if tin in TRANSITIONS else "cut")
         dur, overlap = TRANSITIONS.get(kind, (0.0, 0.0))
+        if cfg and kind in _TRANS_KEY:      # the rulebook's transition lengths (the overlap follows the length)
+            dur = ks.get(cfg, _TRANS_KEY[kind])
+            overlap = dur if TRANSITIONS[kind][1] else 0.0
         groups.append({"host": shot, "shots": [shot], "in": kind, "dur": dur, "overlap": overlap})
     for i, g in enumerate(groups):
         g["start"], g["end"] = g["host"]["start"], g["shots"][-1]["end"]
@@ -1130,7 +1154,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     D = plan["duration"]
     envelope = job.read_json("envelope.json")
     v2 = is_v2(plan, bible)
-    groups = shot_groups(plan)
+    groups = shot_groups(plan, cfg)
     hosts = {s["id"]: g["host"]["id"] for g in groups for s in g["shots"][1:]}
     any_overlap = any(g["overlap"] for g in groups)
 
@@ -1378,15 +1402,18 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
            .replace("__HAND__", Path(fonts.get("hand", fonts["caption_roman"])).name)
            .replace("__GROUND__", palette["ground"]).replace("__INK__", palette["ink"])
            .replace("__ACCENT__", palette["accent"]).replace("__ACCENT_RIM_STRONG__", _rgba(palette["accent"], .75)).replace("__ACCENT_RIM__", _rgba(palette["accent"], .45)).replace("__LABELY__", str(cfg.get("label_y", 300))).replace("__CARDY__", str(cfg.get("card_y", 210))).replace("__HUDY__", str(cfg.get("hud_y", 190))))
+    css = _caption_css(css, cfg)
     css += texture_layer(tokens)[1]
     creative_css = "\n".join([s.get("css", "") for s in creative.get("settings", [])] + [creative.get("css", "")])
     for fid in hosts:
         creative_css = _expand_follower_css(creative_css, fid)
 
     reel = {"plan": plan, "mouths": mouth_tracks(plan, envelope),
-            "blinks": {s["id"]: {c["id"]: blink_times(s["id"], c["id"], s["start"], s["end"]) for c in s.get("characters", [])}
+            "blinks": {s["id"]: {c["id"]: blink_times(s["id"], c["id"], s["start"], s["end"], cfg) for c in s.get("characters", [])}
                        for s in plan["shots"]},
             "palette": palette, "pivots": pivots}
+    if ks.kit_overrides(cfg):       # the rulebook's kit settings that differ from kit.js's own defaults
+        reel["settings"] = ks.kit_overrides(cfg)
     if v2:
         reel.update(hosts=hosts, trans=trans, actors=reel_actors, props=reel_props)
     used_rigs = {cid for acts in reel_actors.values() for cid, a in acts.items() if any(v.get("rig") for v in a["variants"])}

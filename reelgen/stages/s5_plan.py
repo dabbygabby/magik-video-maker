@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from rich.console import Console
 from rich.table import Table
 
-from reelgen.captions import group_captions
+from reelgen.captions import group_captions, group_kwargs
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
 from reelgen import rulebook
@@ -100,8 +100,8 @@ PLAN_SCHEMA = _obj({
 
 
 # ---------------------------------------------------------------- pure helpers
-def caption_groups(words: list[dict]) -> list[dict]:
-    return group_captions(words, max_chars=16)
+def caption_groups(words: list[dict], cfg: dict | None = None) -> list[dict]:
+    return group_captions(words, **group_kwargs(cfg))
 
 
 def cut_points(words: list[dict]) -> list[float]:
@@ -540,7 +540,7 @@ def build_ctx(job: Job, cfg: dict, bible: dict, words: list[dict], envelope: dic
     """Validation context for validate_plan. Also records the measured head boxes on the bible characters
     (rig.head_bbox, poses[pose].rig.head_bbox; in memory only) so prompts quote the measurement, not the
     estimate."""
-    groups = caption_groups(words)
+    groups = caption_groups(words, cfg)
     ctx = {
         "duration": envelope["duration"], "words": words, "caption_ids": {g["id"] for g in groups},
         "caption_texts": {g["id"]: g["text"] for g in groups},
@@ -782,7 +782,7 @@ def merge_acts(acts: list[dict]) -> tuple[list[dict], dict, list[dict]]:
 
 def run_long(job: Job, cfg: dict, select: dict, wdata: dict, bible: dict, duration: float, ctx: dict) -> None:
     say = Console().print
-    words, groups = wdata["words"], caption_groups(wdata["words"])
+    words, groups = wdata["words"], caption_groups(wdata["words"], cfg)
     windows = split_acts(wdata["sentences"], duration, cfg.get("plan_act_target", 30),
                          cfg.get("plan_act_min", 20), cfg.get("plan_act_max", 40))
     n_acts = len(windows)
@@ -1373,7 +1373,8 @@ def _view_head_lines(c: dict) -> str:
     return "; ".join(out)
 
 
-def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict], ctx: dict) -> dict:
+def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict], ctx: dict,
+                       cfg: dict | None = None) -> dict:
     chars = []
     for c in bible["characters"]:
         e = {"id": c["id"], "name": c.get("name"), "role": c.get("role"), "look": c.get("look"),
@@ -1436,7 +1437,7 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
         "actions": "\n".join(f"{k}: {v}" for k, v in {**ACTION_HELP, **SERIES_ACTION_HELP}.items()),
         "ground_hint": f"{ground:.2f}",
         "caption_groups": "\n".join(f"{g['id']} [{_fmt(g['start'])}–{_fmt(g['end'])}] {g['text']}"
-                                    for g in caption_groups(ctx["words"])),
+                                    for g in caption_groups(ctx["words"], cfg)),
         "setting_ids": ", ".join(st["id"] for st in bible["settings"]),
         "scene_ids": ", ".join(sc["id"] for sc in ctx["scenes"]),
     }
@@ -1467,7 +1468,7 @@ def run_series(job: Job, cfg: dict) -> None:
     bible = job.read_json("bible.json")
     duration = envelope["duration"]
     words = wdata["words"]
-    groups = caption_groups(words)
+    groups = caption_groups(words, cfg)
     try:
         ctx = series_ctx(job, cfg, bible, wdata, envelope, part, lines)
     except ValueError as e:
@@ -1482,7 +1483,7 @@ def run_series(job: Job, cfg: dict) -> None:
         old = job.read_json("plan.json")
         previous = {"shots": old.get("shots") or [], "emphasis": [{"id": c["id"], "word": c.get("emphasis") or ""}
                                                                 for c in old.get("captions") or []]}
-    data = llm.ask("s5_plan_script", series_prompt_vars(select, bible, part, lines, ctx), schema=PLAN_SCHEMA_V2,
+    data = llm.ask("s5_plan_script", series_prompt_vars(select, bible, part, lines, ctx, cfg), schema=PLAN_SCHEMA_V2,
                    model=cfg.get("model_plan", cfg["model_default"]), effort=cfg.get("plan_effort", "medium"),
                    max_tokens=64000, validate=lambda d: check_series(d, ctx), retries=2, note=note, previous=previous)
     shots = check_series(data, ctx)
@@ -1522,7 +1523,7 @@ def run(job: Job, cfg: dict) -> None:
     bible = job.read_json("bible.json")
     duration = envelope["duration"]
     words = wdata["words"]
-    groups = caption_groups(words)
+    groups = caption_groups(words, cfg)
     ctx = build_ctx(job, cfg, bible, words, envelope)
     if duration > cfg.get("plan_act_max", 40):
         return run_long(job, cfg, select, wdata, bible, duration, ctx)

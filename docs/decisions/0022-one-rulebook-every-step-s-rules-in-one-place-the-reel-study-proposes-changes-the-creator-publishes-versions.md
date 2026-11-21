@@ -119,3 +119,31 @@ on demand; a rejected lesson comes back only when its evidence grows.
 - First run (21 Nov, 41 lessons): 10 proposals (e.g. a fast talking pace for English explaining reels only, skit timing
   and endings, list items that run straight on, the payoff at about 80% as a check; Claude recommends keeping ~40 s
   parts against the study's 63 s because the creator's own curves are stronger), 29 already covered, 2 no step.
+
+## Stage 4 (built 21 Nov 2026): the study hears, sees movement and reads captions
+
+Agreed with the creator (21 Nov): re-download the reels studied so far once and measure them; from now on keep each
+reel's audio and a small low-resolution video; name sounds with Google's free YAMNet model (downloaded with the
+creator's approval: the official TFLite file from storage.googleapis.com, its class map from tensorflow/models, and the
+ai-edge-litert 2.4.0 runtime from PyPI); move the numbers still fixed in code into the rulebook.
+
+- **Engine** (examples/reel-study/game): `media.py` measures, locally and free, a reel's sound (speech, silence and
+  music shares, music under the voice, music level, sound effects with YAMNet names, hits on turns), voice (loudness
+  and pitch per word, ranges, emphasised words, speed by third, pauses, the pause before the payoff) and movement
+  (6 fps phase correlation: cuts, zooms, pans, camera-move share) into `runs/<reel>/media.json`; `captions.py` reads
+  caption position, size, words at once, case, highlight and outline from ~8 frames (one Claude call) into
+  `captions.json`. Both run as the `media` stage of every new reel; `cleanup_job` keeps `media/audio.wav` and a 360 px
+  12 fps `media/small.mp4` (ignored by git; the JSON files are tracked). `backfill.py` re-downloads the older reels
+  once. Numbers N15-N30 join the export (except N18 sound effects per 10 s and N19 turns with a hit: effects under
+  speech are found only ~1 in 6 times, ~40% precision, so they stay out of lessons until detection improves), and
+  research passes read each reel's media and captions.
+- **Calibration** on 5 rendered ReelGen reels whose plans give the truth: cuts 85-100% found; zoom counts within ±0.8
+  per 10 s on 3 of 5; false pans mostly gone; effects as above.
+- **ReelGen measures its own reels** the same way (`rule_checks.measure_audio` imports the engine's media module;
+  skipped when it can't load): Voices writes `voice_measure.json` (pitch and loudness range, emphasis, pause before the
+  payoff), Sound writes `sound_measure.json` (music shares and level, effects, hits on turns), Animation adds caption
+  words, band and letter height; their steps show the study's checks as advice. New `rulebook.MEASURES` entries.
+- **Code numbers into the rulebook**: 74 settings in three rules (`animation.caption-style` 21, `sound.mix-levels` 19,
+  `animation.motion-timing` 34) with today's values; the code reads them from the config (kit.js through
+  `REEL.settings`, only values that differ from the defaults are sent, so a default page is byte-identical). Left in
+  code: colours from the look's palette, the hook/CTA card and HUD timings, idle sways, legacy fades.

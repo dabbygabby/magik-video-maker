@@ -167,3 +167,59 @@ def test_a_given_book_is_used_instead_of_the_published_one(tmp_path, monkeypatch
     plan = {"duration": 10.0, "shots": [shot("s1", 0, 10)]}
     assert [x["id"] for x in rc.storyboard_checks(plan, None, book=book)] == ["study-F"]
     assert [x["id"] for x in rc.animation_checks(plan, None, None, book=book)] == ["study-F"]
+
+
+NEW = [("voices", "pitch_range_st", "within", {"low": 4, "high": 8, "median": 6, "n": 9}),
+       ("voices", "loudness_range_db", "at_least_low", {"low": 8, "high": 14, "median": 10, "n": 9}),
+       ("voices", "emphasis_per_10s", "at_least_low", {"low": 3, "high": 6, "median": 4, "n": 9}),
+       ("voices", "pause_before_payoff_s", "at_least_low", {"low": 0.4, "high": 1, "median": 0.6, "n": 9}),
+       ("sound", "music_share", "within", {"low": 0.5, "high": 0.9, "median": 0.7, "n": 9}),
+       ("sound", "music_under_voice", "at_most_high", {"low": 0.2, "high": 0.5, "median": 0.3, "n": 9}),
+       ("sound", "music_level_db", "within", {"low": -20, "high": -10, "median": -15, "n": 9}),
+       ("sound", "sfx_per_10s", "at_least_low", {"low": 2, "high": 5, "median": 3, "n": 9}),
+       ("sound", "hit_on_turn_share", "at_least_low", {"low": 0.5, "high": 1, "median": 0.8, "n": 9}),
+       ("animation", "words_per_caption", "within", {"low": 1.5, "high": 3, "median": 2, "n": 9}),
+       ("animation", "caption_band_y", "within", {"low": 0.5, "high": 0.7, "median": 0.6, "n": 9}),
+       ("animation", "caption_text_height", "within", {"low": 0.03, "high": 0.06, "median": 0.04, "n": 9})]
+
+
+@pytest.fixture()
+def study_book(folder):
+    book = json.loads((folder / "v2.json").read_text())
+    book["version"] = 3
+    book["rules"] += [{**measure_rule(f"study.{m}", step, m, p, row, title=m), "source": "reel_study"}
+                      for step, m, p, row in NEW]
+    (folder / "v3.json").write_text(json.dumps(book))
+    rulebook.validate(book)
+    return book
+
+
+def test_voice_and_sound_checks(study_book):
+    voice = {"pitch_range_st": 6.0, "loudness_range_db": 5.0, "emphasis_per_10s": 4.0, "pause_before_payoff_s": None}
+    v = {c["id"]: c["status"] for c in rc.voice_checks(voice, None)}
+    assert v == {"study-STUDY.PITCH_RANGE_ST": "pass", "study-STUDY.LOUDNESS_RANGE_DB": "warn",
+                 "study-STUDY.EMPHASIS_PER_10S": "pass"}
+    sound = {"music_share": 0.7, "music_under_voice": 0.9, "music_level_db": None, "sfx_per_10s": 1.0,
+             "hit_on_turn_share": 1.0}
+    s = {c["id"]: c["status"] for c in rc.sound_checks(sound, None)}
+    assert s == {"study-STUDY.MUSIC_SHARE": "pass", "study-STUDY.MUSIC_UNDER_VOICE": "warn",
+                 "study-STUDY.SFX_PER_10S": "warn", "study-STUDY.HIT_ON_TURN_SHARE": "pass"}
+    assert rc.voice_checks(None, None) == [] and rc.sound_checks({}, None) == []
+
+
+def test_caption_checks_in_animation(study_book):
+    plan = {"duration": 10.0, "shots": [shot("s1", 0, 10)],
+            "captions": [{"text": "a b c", "words": ["a", "b", "c"]}, {"text": "d"}]}
+    cfg = {"caption_band_y": 660, "caption_font_size": 137}
+    an = {c["id"]: c for c in rc.animation_checks(plan, None, None, cfg=cfg)}
+    assert an["study-STUDY.WORDS_PER_CAPTION"]["status"] == "pass"      # (3 + 1) / 2 = 2
+    assert an["study-STUDY.CAPTION_BAND_Y"]["status"] == "pass"         # (660 + 600 / 2) / 1920 = 0.5
+    assert an["study-STUDY.CAPTION_TEXT_HEIGHT"]["status"] == "pass"    # 137 * 0.7 / 1920 = 0.05
+    d = rc.caption_measures(plan, None)
+    assert d["caption_band_y"] == 0.58 and d["caption_text_height"] == 0.026   # today: centre 58% down, 2.6% tall
+
+
+def test_anatomy_of_uses_turns_and_reveal():
+    part = {"scenes": [{"id": "a", "lines": [{"beat": "hook"}, {"beat": "turn"}, {"beat": "reveal"}]}]}
+    lines = [{"scene": "a", "i": i, "start": 2.0 * i} for i in range(3)]
+    assert rc.anatomy_of(part, lines) == {"read": {"turns": [{"t": 2.0}], "payoff": {"t": 4.0}}}

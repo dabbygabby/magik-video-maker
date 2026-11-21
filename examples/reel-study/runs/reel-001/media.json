@@ -1,0 +1,465 @@
+{
+  "version": 1,
+  "made": "2026-11-21T21:49:56+05:30",
+  "sound": {
+    "duration_s": 17.3,
+    "speech_share": 0.743,
+    "silence_share": 0.02,
+    "music_share": 0.083,
+    "music_under_voice": 0.094,
+    "music_level_db": null,
+    "music_labels": [
+      "Synthesizer",
+      "Electronic music",
+      "Keyboard (musical)",
+      "Techno",
+      "House music"
+    ],
+    "top_classes": [
+      "Speech",
+      "Music",
+      "Speech synthesizer",
+      "Narration, monologue",
+      "Inside, small room",
+      "Radio",
+      "Outside, rural or natural",
+      "Synthesizer"
+    ],
+    "sfx": [],
+    "sfx_per_10s": 0.0,
+    "sfx_labels": {},
+    "hit_on_turn_share": 0.0,
+    "hit_on_beat_share": 0.0,
+    "yamnet": true
+  },
+  "voice": {
+    "words": 58,
+    "loudness_range_db": 7.8,
+    "loudness_median_db": -18.0,
+    "pitch_median_hz": 108.4,
+    "pitch_range_st": 4.7,
+    "voiced_words": 12,
+    "emphasis_per_10s": 4.62,
+    "emphasised": [
+      {
+        "t": 0.9,
+        "word": "do"
+      },
+      {
+        "t": 1.32,
+        "word": "two"
+      },
+      {
+        "t": 3.86,
+        "word": "Console."
+      },
+      {
+        "t": 5.92,
+        "word": "Clarity"
+      },
+      {
+        "t": 7.54,
+        "word": "your"
+      },
+      {
+        "t": 8.42,
+        "word": "Core"
+      },
+      {
+        "t": 13.64,
+        "word": "crawl"
+      },
+      {
+        "t": 16.16,
+        "word": "Google"
+      }
+    ],
+    "speed_by_third": [
+      3.37,
+      3.02,
+      3.91
+    ],
+    "pauses": 0,
+    "pause_before_payoff_s": 0.06,
+    "per_word": [
+      {
+        "t": 0.38,
+        "w": "Ten",
+        "db": -16.2,
+        "hz": 111.6
+      },
+      {
+        "t": 0.58,
+        "w": "things",
+        "db": -18.1,
+        "hz": null
+      },
+      {
+        "t": 0.78,
+        "w": "to",
+        "db": -15.2,
+        "hz": null
+      },
+      {
+        "t": 0.9,
+        "w": "do",
+        "db": -11.9,
+        "hz": 108.6
+      },
+      {
+        "t": 1.32,
+        "w": "two",
+        "db": -11.4,
+        "hz": 108.2
+      },
+      {
+        "t": 1.44,
+        "w": "weeks",
+        "db": -16.6,
+        "hz": null
+      },
+      {
+        "t": 1.7,
+        "w": "after",
+        "db": -20.4,
+        "hz": null
+      },
+      {
+        "t": 1.92,
+        "w": "launching",
+        "db": -19.8,
+        "hz": null
+      },
+      {
+        "t": 2.22,
+        "w": "a",
+        "db": -21.6,
+        "hz": null
+      },
+      {
+        "t": 2.28,
+        "w": "website.",
+        "db": -21.1,
+        "hz": null
+      },
+      {
+        "t": 2.74,
+        "w": "Indexing",
+        "db": -18.3,
+        "hz": null
+      },
+      {
+        "t": 3.16,
+        "w": "report",
+        "db": -16.3,
+        "hz": null
+      },
+      {
+        "t": 3.5,
+        "w": "on",
+        "db": -20.0,
+        "hz": null
+      },
+      {
+        "t": 3.64,
+        "w": "Search",
+        "db": -15.9,
+        "hz": null
+      },
+      {
+        "t": 3.86,
+        "w": "Console.",
+        "db": -13.9,
+        "hz": 110.4
+      },
+      {
+        "t": 4.4,
+        "w": "Striking",
+        "db": -19.4,
+        "hz": null
+      },
+      {
+        "t": 4.78,
+        "w": "distance",
+        "db": -21.5,
+        "hz": null
+      },
+      {
+        "t": 5.24,
+        "w": "analysis.",
+        "db": -17.9,
+        "hz": null
+      },
+      {
+        "t": 5.92,
+        "w": "Clarity",
+        "db": -14.3,
+        "hz": null
+      },
+      {
+        "t": 6.3,
+        "w": "recordings",
+        "db": -18.1,
+        "hz": null
+      },
+      {
+        "t": 6.7,
+        "w": "to",
+        "db": -32.5,
+        "hz": null
+      },
+      {
+        "t": 6.82,
+        "w": "Claude.",
+        "db": -15.7,
+        "hz": null
+      },
+      {
+        "t": 7.22,
+        "w": "Submit",
+        "db": -17.0,
+        "hz": null
+      },
+      {
+        "t": 7.54,
+        "w": "your",
+        "db": -15.7,
+        "hz": null
+      },
+      {
+        "t": 7.66,
+        "w": "sitemap",
+        "db": -20.8,
+        "hz": null
+      },
+      {
+        "t": 8.06,
+        "w": "to",
+        "db": -24.5,
+        "hz": null
+      },
+      {
+        "t": 8.16,
+        "w": "Bing.",
+        "db": -19.9,
+        "hz": null
+      },
+      {
+        "t": 8.42,
+        "w": "Core",
+        "db": -11.0,
+        "hz": 117.1
+      },
+      {
+        "t": 8.6,
+        "w": "Web",
+        "db": -16.6,
+        "hz": null
+      },
+      {
+        "t": 8.78,
+        "w": "Vitals",
+        "db": -18.6,
+        "hz": null
+      },
+      {
+        "t": 9.2,
+        "w": "to",
+        "db": -23.3,
+        "hz": null
+      },
+      {
+        "t": 9.34,
+        "w": "Claude.",
+        "db": -14.7,
+        "hz": null
+      },
+      {
+        "t": 9.86,
+        "w": "Steal",
+        "db": -16.1,
+        "hz": null
+      },
+      {
+        "t": 10.22,
+        "w": "your",
+        "db": -14.5,
+        "hz": null
+      },
+      {
+        "t": 10.42,
+        "w": "competitor's",
+        "db": -18.2,
+        "hz": null
+      },
+      {
+        "t": 11.04,
+        "w": "keywords.",
+        "db": -19.2,
+        "hz": null
+      },
+      {
+        "t": 11.7,
+        "w": "Free",
+        "db": -15.0,
+        "hz": 132.0
+      },
+      {
+        "t": 11.9,
+        "w": "website",
+        "db": -17.5,
+        "hz": null
+      },
+      {
+        "t": 12.24,
+        "w": "audit",
+        "db": -17.0,
+        "hz": null
+      },
+      {
+        "t": 12.56,
+        "w": "on",
+        "db": -21.2,
+        "hz": null
+      },
+      {
+        "t": 12.7,
+        "w": "Scorebadge.",
+        "db": -15.3,
+        "hz": null
+      },
+      {
+        "t": 13.26,
+        "w": "Check",
+        "db": -19.8,
+        "hz": null
+      },
+      {
+        "t": 13.44,
+        "w": "your",
+        "db": -15.1,
+        "hz": 96.0
+      },
+      {
+        "t": 13.64,
+        "w": "crawl",
+        "db": -13.4,
+        "hz": null
+      },
+      {
+        "t": 13.92,
+        "w": "stats.",
+        "db": -16.7,
+        "hz": null
+      },
+      {
+        "t": 14.42,
+        "w": "Check",
+        "db": -18.7,
+        "hz": null
+      },
+      {
+        "t": 14.62,
+        "w": "citations",
+        "db": -20.0,
+        "hz": null
+      },
+      {
+        "t": 15.1,
+        "w": "on",
+        "db": -20.1,
+        "hz": 95.6
+      },
+      {
+        "t": 15.22,
+        "w": "Maverick.",
+        "db": -18.6,
+        "hz": null
+      },
+      {
+        "t": 15.62,
+        "w": "And",
+        "db": -28.0,
+        "hz": null
+      },
+      {
+        "t": 15.76,
+        "w": "set",
+        "db": -21.2,
+        "hz": null
+      },
+      {
+        "t": 15.92,
+        "w": "up",
+        "db": -27.2,
+        "hz": 100.9
+      },
+      {
+        "t": 16.16,
+        "w": "Google",
+        "db": -14.1,
+        "hz": 116.2
+      },
+      {
+        "t": 16.44,
+        "w": "alerts",
+        "db": -17.3,
+        "hz": null
+      },
+      {
+        "t": 16.74,
+        "w": "for",
+        "db": -16.2,
+        "hz": null
+      },
+      {
+        "t": 16.84,
+        "w": "your",
+        "db": -17.1,
+        "hz": null
+      },
+      {
+        "t": 16.94,
+        "w": "brand",
+        "db": -19.7,
+        "hz": 88.5
+      },
+      {
+        "t": 17.16,
+        "w": "name.",
+        "db": -24.5,
+        "hz": 88.0
+      }
+    ]
+  },
+  "movement": {
+    "fps": 6,
+    "seconds": 18,
+    "labels": [
+      "cut",
+      "moving",
+      "cut",
+      "moving",
+      "cut",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "cut",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "still"
+    ],
+    "cuts_per_10s": 2.33,
+    "zooms_per_10s": 0.0,
+    "pans_per_10s": 0.0,
+    "camera_move_share": 0.0,
+    "still_share": 0.056,
+    "mean_motion": 5.17
+  }
+}

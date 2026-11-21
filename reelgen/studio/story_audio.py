@@ -20,7 +20,7 @@ from typing import Any, Callable
 
 from reelgen import job as jobmod
 from reelgen import language as lang
-from reelgen import retime, rulebook, sound, voice
+from reelgen import retime, rule_checks, rulebook, sound, voice
 from reelgen.config import load_config
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
@@ -53,8 +53,6 @@ DESCRIPTION_MAX = 600
 SAMPLE_MIN, SAMPLE_MAX = 100, 1000
 MIX_FILES = ("audio.wav", "sound.json", "mix_plan.json", "credits.txt", "sound_misses.json")
 HIT_BEATS = ("turn", "reveal")
-HIT_MAX_DUR = 1.2
-HIT_LEAD = 0.08
 TAIL = 0.6
 SLOT_CANDIDATES = 3
 SEARCH_WORKERS = 6
@@ -237,7 +235,9 @@ def voices_view(story_id: str) -> StoryVoices:
                 lines=lines))
         parts.append(VoicedPart(
             part=n, title=p.get("title", ""), audio=_url(pdir / "audio_voice.wav", jobmod.WORK),
-            duration=max((float(ln["end"]) for ln in voiced or []), default=None), scenes=scenes))
+            duration=max((float(ln["end"]) for ln in voiced or []), default=None), scenes=scenes,
+            checks=rule_checks.voice_checks(_measured(pdir, "voice_measure.json", "audio_voice.wav"),
+                                            *_kind_version(raw, pdir)) if voiced is not None else []))
     return StoryVoices(narrator=_narrator_ref(state, cfg, raw.get("language") or "hinglish"), characters=chars, parts=parts,
                        library=[_ref(vid, item) for vid, item in _library_voices()])
 
@@ -426,6 +426,45 @@ def _job_for(story_id: str, part: int, bible: str | None) -> Job:
     return job
 
 
+def measure_audio_file(job: Job, which: str) -> dict | None:
+    """Measure the part's voice (audio_voice.wav, saved as voice_measure.json) or final mix (audio.wav, saved as
+    sound_measure.json) with the reel study's measures, stamped with the audio file's mtime. Advice only: a
+    failure is logged and never fails the step."""
+    src, out = ("audio_voice.wav", "voice_measure.json") if which == "voice" else ("audio.wav", "sound_measure.json")
+    wav = job.path(src)
+    job.path(out).unlink(missing_ok=True)
+    try:
+        if not wav.is_file() or not job.path("words.json").is_file():
+            return None
+        part = job.read_json("part.json") if job.path("part.json").is_file() else {}
+        lines = job.read_json("lines.json") if job.path("lines.json").is_file() else []
+        m = rule_checks.measure_audio(wav, job.read_json("words.json"), rule_checks.anatomy_of(part, lines), which)
+    except Exception as e:  # noqa: BLE001 - advice only
+        print(f"[{which}] couldn't measure {job.id}: {e}")
+        return None
+    if not m:
+        return None
+    m.pop("per_word", None)
+    m["audio_mtime"] = wav.stat().st_mtime
+    job.write_json(out, m)
+    return m
+
+
+def _measured(pdir: Path, name: str, src: str) -> dict | None:
+    """The saved measure when it was made on the current audio file, else None."""
+    m = stories.read_json(pdir / name)
+    f = pdir / src
+    if not isinstance(m, dict) or not f.is_file() or m.get("audio_mtime") != f.stat().st_mtime:
+        return None
+    return m
+
+
+def _kind_version(raw: dict[str, Any], pdir: Path) -> tuple[dict | None, int | None]:
+    plan = stories.read_json(pdir / "plan.json")
+    plan = plan if isinstance(plan, dict) else {}
+    return plan.get("reel_kind") or stories.reel_kind(raw), plan.get("rulebook_version")
+
+
 def run_voices(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, Any] | None, step: Step) -> None:
     story_id = raw["id"]
     script = _script(story_id)
@@ -473,10 +512,11 @@ def run_voices(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str,
         step(f"Voicing part {n}")
         planned_on = job.read_json("lines.json") if job.path("lines.json").exists() else None
         voice.synthesize_part(job, cfg, job.read_json("part.json"))
-        if isinstance(planned_on, list) and retime.retime_job(job.dir, planned_on):
+        if isinstance(planned_on, list) and retime.retime_job(job.dir, planned_on, cfg):
             step(f"Storyboard of part {n} re-timed to the voice")
-        for name in MIX_FILES:
+        for name in MIX_FILES + ("sound_measure.json",):
             job.path(name).unlink(missing_ok=True)
+        measure_audio_file(job, "voice")
     plan = stories.read_json(stories.story_dir(story_id) / PLAN_FILE)
     if isinstance(plan, dict):
         plan["mix_stale"] = True
@@ -582,7 +622,7 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
     for t in used_types:
         needs.append({"key": f"hit:{t}", "role": "sfx", "scene": "all", "line": None, "label": t.capitalize(),
                       "query": HIT_TYPES[t], "variants": sound.query_variants(HIT_TYPES[t]), "desc": HIT_TYPES[t],
-                      "min": 0.2, "max": 1.5, "slot_role": "hit", "part": None})
+                      "min": sound.mixv(cfg, "mix_sfx_min"), "max": sound.mixv(cfg, "mix_hit_search_max"), "slot_role": "hit", "part": None})
     for p in script["parts"]:
         n = p["part"]
         lines = stories.read_json(_pdir(story_id, n) / "lines.json")
@@ -594,7 +634,7 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
                 w = wins[sc["id"]]
                 needs.append({"key": f"p{n}:{sc['id']}:amb", "role": "ambience", "scene": sc["id"], "line": None,
                               "label": "Ambience", "query": amb, "variants": sound.query_variants(amb), "desc": amb,
-                              "min": min(w["end"] - w["start"], 20.0), "max": sound.AMB_MAX, "slot_role": "ambience",
+                              "min": min(w["end"] - w["start"], sound.mixv(cfg, "mix_amb_min_cap")), "max": sound.mixv(cfg, "mix_amb_max"), "slot_role": "ambience",
                               "part": n})
             seen_lines: set[int] = set()
             for fx in sc.get("sfx") or []:
@@ -605,7 +645,7 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
                 seen_lines.add(li)
                 needs.append({"key": f"p{n}:{sc['id']}:fx{li}", "role": "sfx", "scene": sc["id"], "line": li,
                               "label": _cap(text), "query": text, "variants": sound.query_variants(text),
-                              "desc": text, "min": 0.2, "max": sound.SFX_MAX, "slot_role": "sfx", "part": n})
+                              "desc": text, "min": sound.mixv(cfg, "mix_sfx_min"), "max": sound.mixv(cfg, "mix_sfx_max"), "slot_role": "sfx", "part": n})
 
     def search(need: dict[str, Any]) -> list[dict[str, Any]]:
         return sound.candidates_for(need["variants"], need["min"], need["max"], set(), limit=12)
@@ -674,7 +714,7 @@ def _mix_part(story_id: str, n: int, cfg: dict, plan: dict[str, Any], pplan: dic
     music = _chosen(plan.get("music"))
     if music:
         sounds.append(sound._record("music", None, None, plan["music"]["query"], _as_pick(music), fetch(music),
-                                    0.0, total, sound.MUSIC_DB))
+                                    0.0, total, sound.mixv(cfg, "mix_music_db")))
     wins = {w["scene"]: w for w in sound.scene_windows(lines)}
     sfx_on: set[tuple[str, int]] = set()
     for slot in pplan.get("slots") or []:
@@ -684,11 +724,11 @@ def _mix_part(story_id: str, n: int, cfg: dict, plan: dict[str, Any], pplan: dic
         if slot["role"] == "ambience" and slot["scene"] in wins:
             w = wins[slot["scene"]]
             sounds.append(sound._record("ambience", slot["scene"], None, slot["query"], _as_pick(c), fetch(c),
-                                        w["start"], w["end"], sound.AMBIENCE_DB))
+                                        w["start"], w["end"], sound.mixv(cfg, "mix_ambience_db")))
         elif slot["role"] == "sfx" and (slot["scene"], slot["line"]) in by_line:
             start = by_line[(slot["scene"], slot["line"])]["start"]
             sounds.append(sound._record("sfx", slot["scene"], slot["line"], slot["query"], _as_pick(c), fetch(c),
-                                        start, start + min(c["duration"], sound.SFX_MAX), sound.SFX_DB))
+                                        start, start + min(c["duration"], sound.mixv(cfg, "mix_sfx_max")), sound.mixv(cfg, "mix_sfx_db")))
             sfx_on.add((slot["scene"], slot["line"]))
     for h in pplan.get("hits") or []:
         slot = (plan.get("hits") or {}).get(h["type"])
@@ -696,14 +736,15 @@ def _mix_part(story_id: str, n: int, cfg: dict, plan: dict[str, Any], pplan: dic
         ln = by_line.get((h["scene"], h["line"]))
         if not c or ln is None or (h["scene"], h["line"]) in sfx_on:
             continue
-        start = max(0.0, ln["start"] - HIT_LEAD)
+        start = max(0.0, ln["start"] - sound.mixv(cfg, "mix_hit_lead"))
         sounds.append(sound._record("sfx", h["scene"], h["line"], slot["query"], _as_pick(c), fetch(c), start,
-                                    start + min(c["duration"], HIT_MAX_DUR),
-                                    sound.SFX_DB + (2 if h.get("beat") == "reveal" else 0)))
+                                    start + min(c["duration"], sound.mixv(cfg, "mix_hit_play_max")),
+                                    sound.mixv(cfg, "mix_sfx_db") + (sound.mixv(cfg, "mix_reveal_boost_db") if h.get("beat") == "reveal" else 0)))
     job.write_json("sound.json", sounds)
     job.path("credits.txt").write_text(sound.credits_text(sounds))
     job.write_json("sound_misses.json", [])
     sound.mix(job, cfg, part, lines, sounds)
+    measure_audio_file(job, "sound")
 
 
 # --------------------------------------------------------------------------------------------------- sound view
@@ -714,7 +755,7 @@ def _slot_model(slot: dict[str, Any]) -> SoundSlot:
 
 
 def sound_view(story_id: str) -> StorySound:
-    stories.load_raw(story_id)
+    raw = stories.load_raw(story_id)
     script = _script(story_id)
     plan = stories.read_json(stories.story_dir(story_id) / PLAN_FILE)
     plan = plan if isinstance(plan, dict) else None
@@ -732,6 +773,8 @@ def sound_view(story_id: str) -> StorySound:
         pp = (plan.get("parts") or {}).get(str(n)) or {}
         parts.append(SoundPart(
             part=n, title=p.get("title", ""), audio=audio, slots=[_slot_model(s) for s in pp.get("slots") or []],
+            checks=rule_checks.sound_checks(_measured(_pdir(story_id, n), "sound_measure.json", "audio.wav"),
+                                            *_kind_version(raw, _pdir(story_id, n))),
             hits=[HitLine(scene=h["scene"], line=h["line"], type=h["type"], text=text.get((h["scene"], h["line"]), ""))
                   for h in pp.get("hits") or []]))
     if plan is None:

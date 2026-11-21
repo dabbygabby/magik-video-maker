@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "made": "2026-11-21T21:50:40+05:30",
+  "sound": {
+    "duration_s": 16.98,
+    "speech_share": 0.794,
+    "silence_share": 0.035,
+    "music_share": 0.314,
+    "music_under_voice": 0.353,
+    "music_level_db": null,
+    "music_labels": [
+      "Background music",
+      "Sitar",
+      "Bowed string instrument",
+      "Bagpipes",
+      "Violin, fiddle"
+    ],
+    "top_classes": [
+      "Speech",
+      "Music",
+      "Speech synthesizer",
+      "Narration, monologue",
+      "Background music",
+      "Sitar",
+      "Bagpipes",
+      "Music for children"
+    ],
+    "sfx": [],
+    "sfx_per_10s": 0.0,
+    "sfx_labels": {},
+    "hit_on_turn_share": 0.0,
+    "hit_on_beat_share": 0.0,
+    "yamnet": true
+  },
+  "voice": {
+    "words": 67,
+    "loudness_range_db": 7.0,
+    "loudness_median_db": -16.8,
+    "pitch_median_hz": 188.9,
+    "pitch_range_st": 13.7,
+    "voiced_words": 27,
+    "emphasis_per_10s": 2.36,
+    "emphasised": [
+      {
+        "t": 3.52,
+        "word": "इतना"
+      },
+      {
+        "t": 4.74,
+        "word": "रहे"
+      },
+      {
+        "t": 10.34,
+        "word": "मेरी"
+      },
+      {
+        "t": 12.3,
+        "word": "very"
+      }
+    ],
+    "speed_by_third": [
+      3.99,
+      3.81,
+      4.35
+    ],
+    "pauses": 0,
+    "pause_before_payoff_s": 0.02,
+    "per_word": [
+      {
+        "t": 0.4,
+        "w": "Forty",
+        "db": -16.4,
+        "hz": null
+      },
+      {
+        "t": 0.84,
+        "w": "eight",
+        "db": -13.8,
+        "hz": 250.3
+      },
+      {
+        "t": 1.14,
+        "w": "thousand",
+        "db": -14.5,
+        "hz": 218.7
+      },
+      {
+        "t": 1.54,
+        "w": "मिल",
+        "db": -15.1,
+        "hz": 218.8
+      },
+      {
+        "t": 1.7,
+        "w": "गए",
+        "db": -14.5,
+        "hz": 198.9
+      },
+      {
+        "t": 1.84,
+        "w": "भाई",
+        "db": -15.7,
+        "hz": null
+      },
+      {
+        "t": 2.1,
+        "w": "single",
+        "db": -12.0,
+        "hz": 205.0
+      },
+      {
+        "t": 2.5,
+        "w": "collab",
+        "db": -16.0,
+        "hz": null
+      },
+      {
+        "t": 2.88,
+        "w": "के।",
+        "db": -14.0,
+        "hz": null
+      },
+      {
+        "t": 3.2,
+        "w": "जबकि",
+        "db": -19.8,
+        "hz": null
+      },
+      {
+        "t": 3.44,
+        "w": "मैं",
+        "db": -12.0,
+        "hz": 264.8
+      },
+      {
+        "t": 3.52,
+        "w": "इतना",
+        "db": -16.8,
+        "hz": 298.6
+      },
+      {
+        "t": 3.76,
+        "w": "छोटा",
+        "db": -13.8,
+        "hz": null
+      },
+      {
+        "t": 4.02,
+        "w": "creator",
+        "db": -15.0,
+        "hz": null
+      },
+      {
+        "t": 4.3,
+        "w": "हूं।",
+        "db": -12.8,
+        "hz": 214.0
+      },
+      {
+        "t": 4.4,
+        "w": "लोग",
+        "db": -13.4,
+        "hz": 211.4
+      },
+      {
+        "t": 4.56,
+        "w": "पूछ",
+        "db": -20.4,
+        "hz": null
+      },
+      {
+        "t": 4.74,
+        "w": "रहे",
+        "db": -12.5,
+        "hz": 274.7
+      },
+      {
+        "t": 4.8,
+        "w": "हैं",
+        "db": -21.7,
+        "hz": 275.2
+      },
+      {
+        "t": 4.9,
+        "w": "कैसे?",
+        "db": -15.9,
+        "hz": null
+      },
+      {
+        "t": 5.4,
+        "w": "देख",
+        "db": -20.6,
+        "hz": null
+      },
+      {
+        "t": 5.72,
+        "w": "सबसे",
+        "db": -17.3,
+        "hz": null
+      },
+      {
+        "t": 5.94,
+        "w": "पहले",
+        "db": -14.3,
+        "hz": 173.8
+      },
+      {
+        "t": 6.12,
+        "w": "मैंने",
+        "db": -14.8,
+        "hz": 166.9
+      },
+      {
+        "t": 6.26,
+        "w": "एक",
+        "db": -18.8,
+        "hz": 166.8
+      },
+      {
+        "t": 6.36,
+        "w": "professional",
+        "db": -17.6,
+        "hz": null
+      },
+      {
+        "t": 6.78,
+        "w": "bio",
+        "db": -15.3,
+        "hz": 108.2
+      },
+      {
+        "t": 7.0,
+        "w": "रखा,",
+        "db": -19.6,
+        "hz": null
+      },
+      {
+        "t": 7.34,
+        "w": "एक",
+        "db": -20.3,
+        "hz": 120.5
+      },
+      {
+        "t": 7.5,
+        "w": "business",
+        "db": -16.6,
+        "hz": 128.7
+      },
+      {
+        "t": 7.86,
+        "w": "email",
+        "db": -15.9,
+        "hz": 123.1
+      },
+      {
+        "t": 8.14,
+        "w": "बनाया",
+        "db": -17.3,
+        "hz": null
+      },
+      {
+        "t": 8.48,
+        "w": "and",
+        "db": -16.5,
+        "hz": null
+      },
+      {
+        "t": 8.6,
+        "w": "एक",
+        "db": -28.6,
+        "hz": null
+      },
+      {
+        "t": 8.78,
+        "w": "अच्छा",
+        "db": -20.0,
+        "hz": null
+      },
+      {
+        "t": 9.1,
+        "w": "profile",
+        "db": -18.7,
+        "hz": null
+      },
+      {
+        "t": 9.4,
+        "w": "picture",
+        "db": -22.6,
+        "hz": null
+      },
+      {
+        "t": 9.64,
+        "w": "रखा।",
+        "db": -27.3,
+        "hz": null
+      },
+      {
+        "t": 10.12,
+        "w": "Second",
+        "db": -17.2,
+        "hz": 214.5
+      },
+      {
+        "t": 10.34,
+        "w": "मेरी",
+        "db": -16.3,
+        "hz": 215.5
+      },
+      {
+        "t": 10.52,
+        "w": "personality",
+        "db": -17.3,
+        "hz": null
+      },
+      {
+        "t": 11.08,
+        "w": "and",
+        "db": -19.1,
+        "hz": 167.1
+      },
+      {
+        "t": 11.24,
+        "w": "content",
+        "db": -17.7,
+        "hz": 136.3
+      },
+      {
+        "t": 11.64,
+        "w": "identity",
+        "db": -20.4,
+        "hz": null
+      },
+      {
+        "t": 12.08,
+        "w": "is",
+        "db": -22.2,
+        "hz": 145.1
+      },
+      {
+        "t": 12.3,
+        "w": "very",
+        "db": -13.1,
+        "hz": null
+      },
+      {
+        "t": 12.52,
+        "w": "clear",
+        "db": -19.2,
+        "hz": null
+      },
+      {
+        "t": 12.88,
+        "w": "and",
+        "db": -17.9,
+        "hz": 184.3
+      },
+      {
+        "t": 13.0,
+        "w": "सबसे",
+        "db": -17.8,
+        "hz": null
+      },
+      {
+        "t": 13.26,
+        "w": "important",
+        "db": -17.4,
+        "hz": 188.9
+      },
+      {
+        "t": 13.64,
+        "w": "है",
+        "db": -15.5,
+        "hz": 180.5
+      },
+      {
+        "t": 13.76,
+        "w": "media",
+        "db": -15.3,
+        "hz": null
+      },
+      {
+        "t": 14.06,
+        "w": "kit",
+        "db": -18.7,
+        "hz": null
+      },
+      {
+        "t": 14.32,
+        "w": "तो",
+        "db": -16.6,
+        "hz": null
+      },
+      {
+        "t": 14.4,
+        "w": "मुझे",
+        "db": -17.3,
+        "hz": null
+      },
+      {
+        "t": 14.6,
+        "w": "follow",
+        "db": -14.4,
+        "hz": null
+      },
+      {
+        "t": 14.86,
+        "w": "कर",
+        "db": -13.9,
+        "hz": null
+      },
+      {
+        "t": 14.96,
+        "w": "लेना",
+        "db": -16.0,
+        "hz": null
+      },
+      {
+        "t": 15.16,
+        "w": "because",
+        "db": -18.8,
+        "hz": null
+      },
+      {
+        "t": 15.44,
+        "w": "next",
+        "db": -20.0,
+        "hz": null
+      },
+      {
+        "t": 15.66,
+        "w": "video",
+        "db": -16.8,
+        "hz": null
+      },
+      {
+        "t": 15.96,
+        "w": "media",
+        "db": -16.3,
+        "hz": 111.0
+      },
+      {
+        "t": 16.22,
+        "w": "kit",
+        "db": -20.9,
+        "hz": null
+      },
+      {
+        "t": 16.38,
+        "w": "पे",
+        "db": -16.3,
+        "hz": null
+      },
+      {
+        "t": 16.46,
+        "w": "होने",
+        "db": -19.1,
+        "hz": null
+      },
+      {
+        "t": 16.64,
+        "w": "वाली",
+        "db": -19.9,
+        "hz": null
+      },
+      {
+        "t": 16.86,
+        "w": "है।",
+        "db": -27.1,
+        "hz": null
+      }
+    ]
+  },
+  "movement": {
+    "fps": 6,
+    "seconds": 17,
+    "labels": [
+      "zoom_in",
+      "cut",
+      "cut",
+      "zoom_out",
+      "zoom_out",
+      "cut",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving"
+    ],
+    "cuts_per_10s": 1.78,
+    "zooms_per_10s": 2.38,
+    "pans_per_10s": 0.0,
+    "camera_move_share": 0.176,
+    "still_share": 0.0,
+    "mean_motion": 16.04
+  }
+}

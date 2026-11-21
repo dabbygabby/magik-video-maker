@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from reelgen import composer, job as jobmod, pipeline, render, rule_checks
-from reelgen.config import ROOT
+from reelgen.config import ROOT, load_config
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
 from reelgen.stages import s6_compose, s7_qa
@@ -194,7 +194,7 @@ def animation_view(story_id: str) -> StoryAnimation:
                                    framing=s.get("framing", ""), beat=s.get("beat", ""))
                      for s in plan.get("shots") or []]
             checks = rule_checks.animation_checks(plan, _measured(pdir), plan.get("reel_kind"),
-                                                  plan.get("rulebook_version"))
+                                                  plan.get("rulebook_version"), cfg=load_config())
         out.append(AnimationPart(
             part=n, title=p.get("title", ""),
             duration=float(env["duration"]) if isinstance(env, dict) and env.get("duration") is not None else None,

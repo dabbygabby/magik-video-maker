@@ -516,3 +516,98 @@ def test_routes(story, monkeypatch):
     r = client.get(f"/api/stories/{story.id}/sound")
     assert r.status_code == 200 and r.json()["planned"] is False
     assert client.put(f"/api/stories/{story.id}/sound/slots/music", json={"freesound_id": None}).status_code == 404
+
+
+# ------------------------------------------------------------------------- reel study audio measures
+
+
+@pytest.fixture()
+def study_rules(tmp_path, monkeypatch):
+    import shutil
+    from reelgen import rulebook
+    from reelgen.config import ROOT
+    f = tmp_path / "rulebook"
+    f.mkdir()
+    book = json.loads((ROOT / "rules" / "rulebook" / "v3.json").read_text())
+    for step, m, p, row in (("voices", "pitch_range_st", "at_least_low", {"low": 4, "high": 8, "median": 6, "n": 9}),
+                            ("sound", "sfx_per_10s", "at_least_low", {"low": 2, "high": 5, "median": 3, "n": 9})):
+        book["rules"].append({"id": f"study.{m}", "title": m, "status": "active",
+                              "check": {"engine": "measure", "step": step, "id": m.upper(), "measure": m,
+                                        "unit": "", "pass": p, "row": row}})
+    (f / "v3.json").write_text(json.dumps(book))
+    monkeypatch.setattr(rulebook, "FOLDER", f)
+
+
+def test_voices_measure_is_saved_and_shown(story, fake_voice, study_rules, monkeypatch):
+    from reelgen import rule_checks
+    seen = []
+
+    def fake(wav, words, anatomy, which):
+        seen.append((wav.name, which, anatomy))
+        return {"pitch_range_st": 6.0, "per_word": [1]}
+
+    monkeypatch.setattr(rule_checks, "measure_audio", fake)
+    monkeypatch.setattr(story_audio.Job, "read_json", story_audio.Job.read_json)
+    ran(story, "not_started")
+    job_dir = story.work / f"{story.id}-p1"
+    orig = voice.synthesize_part
+
+    def synth(job, cfg, part):                      # the fake voice, plus a words.json like the real one
+        orig(job, cfg, part)
+        job.write_json("words.json", {"words": []})
+        return {}
+
+    monkeypatch.setattr(voice, "synthesize_part", synth)
+    story_audio.run_voices(stories.load_raw(story.id), CFG, None, None, lambda s: None)
+    m = json.loads((job_dir / "voice_measure.json").read_text())
+    assert m["pitch_range_st"] == 6.0 and "per_word" not in m and "audio_mtime" in m
+    assert seen[0][:2] == ("audio_voice.wav", "voice")
+    assert seen[0][2]["read"]["payoff"]["t"] == 4.0       # the reveal line (third line, 2 s apart)
+    checks = story_audio.voices_view(story.id).parts[0].checks
+    assert [c.id for c in checks] == ["study-PITCH_RANGE_ST"] and checks[0].status == "pass"
+    (job_dir / "audio_voice.wav").write_bytes(b"RIFFxx")  # voice changed since: measure is stale, not shown
+    import os
+    os.utime(job_dir / "audio_voice.wav", (1, 1))
+    assert story_audio.voices_view(story.id).parts[0].checks == []
+
+
+def test_failed_measure_never_fails_voices(story, fake_voice, monkeypatch):
+    from reelgen import rule_checks
+
+    def boom(*a, **k):
+        raise RuntimeError("no model")
+
+    monkeypatch.setattr(rule_checks, "measure_audio", boom)
+    orig = voice.synthesize_part
+
+    def synth(job, cfg, part):
+        orig(job, cfg, part)
+        job.write_json("words.json", {"words": []})
+        return {}
+
+    monkeypatch.setattr(voice, "synthesize_part", synth)
+    ran(story, "not_started")
+    story_audio.run_voices(stories.load_raw(story.id), CFG, None, None, lambda s: None)
+    assert not (story.work / f"{story.id}-p1" / "voice_measure.json").exists()
+    assert story_audio.voices_view(story.id).parts[0].checks == []
+
+
+def test_sound_measure_after_mix(story, sfx, study_rules, monkeypatch):
+    from reelgen import rule_checks
+
+    def fake(wav, words, anatomy, which):
+        assert (wav.name, which) == ("audio.wav", "sound")
+        return {"sfx_per_10s": 1.0}
+
+    monkeypatch.setattr(rule_checks, "measure_audio", fake)
+    orig = sound.mix
+
+    def mix(job, cfg, part, lines, sounds):
+        job.write_json("words.json", {"words": []})
+        return orig(job, cfg, part, lines, sounds)
+
+    monkeypatch.setattr(sound, "mix", mix)
+    story_audio.run_sound(stories.load_raw(story.id), CFG, None, None, lambda s: None)
+    assert json.loads((story.work / f"{story.id}-p1" / "sound_measure.json").read_text())["sfx_per_10s"] == 1.0
+    v = story_audio.sound_view(story.id)
+    assert [c.id for c in v.parts[0].checks] == ["study-SFX_PER_10S"] and v.parts[0].checks[0].status == "warn"

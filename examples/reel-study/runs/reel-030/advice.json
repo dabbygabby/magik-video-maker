@@ -18,22 +18,18 @@
       "contradicts": [],
       "match_p": {
         "P14": {
-          "agrees": 0.43,
+          "agrees": 0.45,
           "contradicts": 0.01
         },
         "E08": {
-          "agrees": 0.33,
-          "contradicts": 0.01
-        },
-        "E79": {
-          "agrees": 0.38,
+          "agrees": 0.32,
           "contradicts": 0.01
         }
       },
       "status": "new"
     }
   ],
-  "jev_tokens": 25619,
+  "jev_tokens": 33692,
   "extract": {
     "model": "claude-opus-5-5",
     "seconds": 39.9,
@@ -45,5 +41,5 @@
       "item 4: `advice` quotes the reel ('and personal transformations myth busting'); say it in general words and put the reel's words in `quote`"
     ]
   },
-  "matched": "2026-11-21T14:59:24+05:30"
+  "matched": "2026-11-21T21:51:23+05:30"
 }

@@ -78,7 +78,7 @@ def test_check_merges_labels_and_fixes(story, monkeypatch):
     assert "p1:p1s1:1 · proof · narrator · " in seen[0][1]["parts"] and seen[0][1]["version"] == str(retention.load_rules()["version"])
     assert v.checked and v.checked_at and v.estimated and v.rules_version == retention.load_rules()["version"]
     p = v.parts[0]
-    assert [c.id for c in p.checks] == [f"R{i}" for i in range(1, 12)]
+    assert [c.id for c in p.checks if not c.id.startswith("study-")] == [f"R{i}" for i in range(1, 12)]   # + the reel study's checks
     st = {c.id: c.status for c in p.checks}
     assert st["R2"] == "warn" and st["R4"] == "warn" and st["R5"] == "fail" and st["R7"] in ("warn", "pass")
     assert [(f.id, f.part, f.scene, f.line, f.before) for f in p.fixes] == [("p1-1", 1, "p1s1", 1, "proof line")]

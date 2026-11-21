@@ -75,10 +75,11 @@ def test_publish_and_discard(client):
     r = body(rule(client.get("/api/rules").json(), "voices.pace-and-pauses"))
     r["settings"][0]["value"] = 1.2
     client.put("/api/rules/voices.pace-and-pauses", json=r)
+    nxt = rulebook.version() + 1
     v = client.post("/api/rules/publish", json={"note": "a bit faster"}).json()
-    assert v["published_version"] == 3 and v["changed"] == [] and v["versions"][0]["note"] == "a bit faster"
+    assert v["published_version"] == nxt and v["changed"] == [] and v["versions"][0]["note"] == "a bit faster"
     hist = rule(v, "voices.pace-and-pauses")["history"]
-    assert hist[-1]["version"] == 3 and hist[-1]["change"] == "Edited: a bit faster"
+    assert hist[-1]["version"] == nxt and hist[-1]["change"] == "Edited: a bit faster"
     assert rulebook.settings(rulebook.current())["voice_tempo"] == 1.2
 
     r["settings"][0]["value"] = 1.5

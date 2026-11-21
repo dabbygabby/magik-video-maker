@@ -48,7 +48,7 @@
       "contradicts": [],
       "match_p": {
         "E87": {
-          "agrees": 0.35,
+          "agrees": 0.3,
           "contradicts": 0.01
         }
       },
@@ -70,7 +70,7 @@
       "status": "new"
     }
   ],
-  "jev_tokens": 53739,
+  "jev_tokens": 77959,
   "extract": {
     "model": "claude-opus-5-5",
     "seconds": 27.0,
@@ -78,5 +78,5 @@
     "attempts": 2,
     "left_out": []
   },
-  "matched": "2026-11-21T14:59:30+05:30"
+  "matched": "2026-11-21T21:51:30+05:30"
 }

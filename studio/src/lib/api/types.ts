@@ -644,6 +644,7 @@ export interface VoicedPart {
   audio: string | null; // the part's voice track (audio_voice.wav?v=<mtime>); null before it is voiced
   duration: number | null;
   scenes: VoicedScene[];
+  checks: RetentionCheck[]; // the reel study's voice numbers (advice)
 }
 
 /** GET /api/stories/{id}/voices */
@@ -704,6 +705,7 @@ export interface SoundPart {
   audio: string | null; // the part's final mix (audio.wav?v=<mtime>); null before it is mixed
   slots: SoundSlot[]; // ambience per scene, then the script's sound effects
   hits: HitLine[];
+  checks: RetentionCheck[]; // the reel study's sound numbers (advice)
 }
 
 /** GET /api/stories/{id}/sound */

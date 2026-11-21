@@ -57,5 +57,5 @@ def test_fx_layer_for_aimed_beam_and_darken(tmp_path):
 
 def test_caption_scrim_css():
     assert ".slot .cap::before" in composer.CSS
-    assert "radial-gradient(closest-side, rgba(10,6,4,0.64)" in composer.CSS
+    assert "radial-gradient(closest-side, rgba(10,6,4,0.64)" in composer._caption_css(composer.CSS, {})
     assert "isolation:isolate" in composer.CSS

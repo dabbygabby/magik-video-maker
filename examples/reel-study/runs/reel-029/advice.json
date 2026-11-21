@@ -48,11 +48,11 @@
       "contradicts": [],
       "match_p": {
         "P02": {
-          "agrees": 0.42,
+          "agrees": 0.37,
           "contradicts": 0.0
         },
         "E87": {
-          "agrees": 0.3,
+          "agrees": 0.32,
           "contradicts": 0.0
         }
       },
@@ -104,12 +104,13 @@
       "status": "off_screen"
     }
   ],
-  "jev_tokens": 34387,
+  "jev_tokens": 66645,
   "extract": {
     "model": "claude-opus-5-5",
     "seconds": 29.4,
     "cost_usd": 0.1037,
     "attempts": 2,
     "left_out": []
-  }
+  },
+  "matched": "2026-11-21T21:51:22+05:30"
 }

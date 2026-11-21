@@ -277,6 +277,15 @@ def reel(rid: str) -> dict:
         raise ApiError(404, "no such reel")
     if isinstance(out.get("reel"), dict):
         out["reel"]["job_id"] = _reel_jobs().get(out["reel"].get("id", rid))
+    run = Path(RUNS) / rid
+    if REEL_RE.match(rid) and run.is_dir() and not _sealed(run):
+        for key in ("media", "captions"):      # measured later (sound, voice, movement; captions read from screenshots)
+            f = run / f"{key}.json"
+            if f.exists():
+                try:
+                    out[key] = json.loads(f.read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    pass
     return out
 
 

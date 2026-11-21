@@ -14,7 +14,9 @@ jobs/**
 runs/**
 !runs/*/
 !runs/*/anatomy.json
+!runs/*/media.json
 !runs/*/advice.json
 scripts/
 game/research/*.pid.json
 game/research/*.log
+game/models/

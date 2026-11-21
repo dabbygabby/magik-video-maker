@@ -35,6 +35,19 @@ CROSSFADE = 0.6
 EDGE_FADE = 0.5
 SFX_MAX = 6.0
 AMB_MAX = 300.0
+# the rulebook's `mix_*` settings (rule sound.mix-levels) override these; today's values are the defaults
+MIX_DEFAULTS = {
+    "mix_voice_lufs": VOICE_LUFS, "mix_ambience_db": AMBIENCE_DB, "mix_music_db": MUSIC_DB, "mix_sfx_db": SFX_DB,
+    "mix_reveal_boost_db": 2.0, "mix_duck_db": DUCK_DB, "mix_duck_ramp": DUCK_RAMP, "mix_crossfade": CROSSFADE,
+    "mix_edge_fade": EDGE_FADE, "mix_music_fade_in": MUSIC_FADE_IN, "mix_music_fade_out": MUSIC_FADE_OUT,
+    "mix_sfx_max": SFX_MAX, "mix_sfx_min": 0.2, "mix_sfx_tail_fade": 0.25, "mix_amb_max": AMB_MAX,
+    "mix_amb_min_cap": 20.0, "mix_hit_search_max": 1.5, "mix_hit_play_max": 1.2, "mix_hit_lead": 0.08,
+}
+
+
+def mixv(cfg: dict | None, key: str):
+    """A mix setting from the config (the rulebook's), else today's value."""
+    return (cfg or {}).get(key, MIX_DEFAULTS[key])
 STOP = {"a", "an", "the", "in", "of", "on", "at", "to", "very", "light", "lightly", "faint", "slight",
         "and", "with", "some", "getting", "while", "from", "into"}
 
@@ -337,9 +350,9 @@ def fetch_sounds(job: Job, cfg: dict, part: dict, lines: list[dict]) -> list[dic
             continue
         amb = (sc.get("ambience") or "").strip()
         if amb:
-            lo = min(w["end"] - w["start"], 20.0)
+            lo = min(w["end"] - w["start"], mixv(cfg, "mix_amb_min_cap"))
             needs.append({"key": f"{sc['id']}:amb", "role": "ambience", "scene": sc["id"], "line": None,
-                          "desc": amb, "min": lo, "max": AMB_MAX, "start": w["start"], "end": w["end"]})
+                          "desc": amb, "min": lo, "max": mixv(cfg, "mix_amb_max"), "start": w["start"], "end": w["end"]})
         for fx in sc.get("sfx") or []:
             ln = by_line.get((sc["id"], fx["line"]))
             if ln is None or not fx.get("sound"):
@@ -351,7 +364,7 @@ def fetch_sounds(job: Job, cfg: dict, part: dict, lines: list[dict]) -> list[dic
                                "why": "voice-like: the narration carries it"})
                 continue
             needs.append({"key": f"{sc['id']}:{fx['line']}", "role": "sfx", "scene": sc["id"], "line": fx["line"],
-                          "desc": fx["sound"], "min": 0.2, "max": SFX_MAX, "start": ln["start"], "end": None})
+                          "desc": fx["sound"], "min": mixv(cfg, "mix_sfx_min"), "max": mixv(cfg, "mix_sfx_max"), "start": ln["start"], "end": None})
 
     # one shared hit sound for every turn / reveal line (skipping lines that already have a script sfx)
     hit_lines: list[dict] = []
@@ -377,11 +390,11 @@ def fetch_sounds(job: Job, cfg: dict, part: dict, lines: list[dict]) -> list[dic
     if hit_lines and hit_pick is not None:
         used.add(hit_pick["id"])  # reserved: no other need may reuse it
         rel = fetch(hit_pick)
-        dur = min(float(hit_pick["duration"]), 1.2)
+        dur = min(float(hit_pick["duration"]), mixv(cfg, "mix_hit_play_max"))
         for h in hit_lines:
-            st = max(0.0, h["start"] - 0.08)
+            st = max(0.0, h["start"] - mixv(cfg, "mix_hit_lead"))
             sounds.append(_record("sfx", h["scene"], h["i"], hit_pick.get("_query", "turn hit"), hit_pick, rel, st, st + dur,
-                                  SFX_DB + (2 if h["beat"] == "reveal" else 0)))
+                                  mixv(cfg, "mix_sfx_db") + (mixv(cfg, "mix_reveal_boost_db") if h["beat"] == "reveal" else 0)))
     elif hit_lines:
         misses.append({"role": "sfx", "scene": hit_lines[0]["scene"], "line": hit_lines[0]["i"],
                        "query": cfg.get("turn_hit_query", "short cinematic whoosh impact hit"), "why": "no candidate fitted"})
@@ -394,9 +407,9 @@ def fetch_sounds(job: Job, cfg: dict, part: dict, lines: list[dict]) -> list[dic
                            "why": "no candidate fitted" if pick is None else "duplicate"})
             continue
         used.add(pick["id"])
-        end_t = n["end"] if n["role"] == "ambience" else n["start"] + min(float(pick["duration"]), SFX_MAX)
+        end_t = n["end"] if n["role"] == "ambience" else n["start"] + min(float(pick["duration"]), mixv(cfg, "mix_sfx_max"))
         sounds.append(_record(n["role"], n["scene"], n["line"], pick.get("_query", n["desc"]), pick, fetch(pick),
-                              n["start"], end_t, AMBIENCE_DB if n["role"] == "ambience" else SFX_DB))
+                              n["start"], end_t, mixv(cfg, "mix_ambience_db") if n["role"] == "ambience" else mixv(cfg, "mix_sfx_db")))
 
     job.write_json("sound.json", sounds)
     job.path("credits.txt").write_text(credits_text(sounds))
@@ -428,7 +441,8 @@ def duck_expr(windows: list[tuple[float, float]], depth_db: float = DUCK_DB, ram
 
 
 def build_mix(total_samples: int, voice: str, ambs: list[dict], sfxs: list[dict],
-              speech: list[tuple[float, float]], duck_db: float = DUCK_DB, sr: int = SR) -> tuple[list[str], str]:
+              speech: list[tuple[float, float]], duck_db: float = DUCK_DB, sr: int = SR,
+              duck_ramp: float = DUCK_RAMP, sfx_max: float = SFX_MAX, sfx_tail_fade: float = 0.25) -> tuple[list[str], str]:
     """(input args, filter_complex) producing [out]. Each stream is padded/trimmed to total_samples.
     ambs: {file,start,end,fade_in,fade_out,applied_db}; sfxs: {file,start,dur,applied_db}."""
     args = ["-i", voice]
@@ -455,12 +469,12 @@ def build_mix(total_samples: int, voice: str, ambs: list[dict], sfxs: list[dict]
             parts.append(f"{''.join(amb_labels)}amix=inputs={len(amb_labels)}:normalize=0:duration=longest[ambsum]")
         else:
             parts.append(f"{amb_labels[0]}anull[ambsum]")
-        parts.append(f"[ambsum]volume='{duck_expr(speech, duck_db)}':eval=frame[amb]")
+        parts.append(f"[ambsum]volume='{duck_expr(speech, duck_db, duck_ramp)}':eval=frame[amb]")
         mix_labels.append("[amb]")
     for s in sfxs:
         args += ["-i", s["file"]]
-        d = max(0.1, min(float(s["dur"]), SFX_MAX))
-        chain = [mono, f"atrim=0:{d:.3f}", "asetpts=PTS-STARTPTS", f"afade=t=out:st={max(0.0, d - 0.25):.3f}:d=0.25",
+        d = max(0.1, min(float(s["dur"]), sfx_max))
+        chain = [mono, f"atrim=0:{d:.3f}", "asetpts=PTS-STARTPTS", f"afade=t=out:st={max(0.0, d - sfx_tail_fade):.3f}:d={sfx_tail_fade:g}",
                  f"volume={s['applied_db']:.2f}dB", "alimiter=limit=0.7:level=disabled",
                  f"adelay={round(s['start'] * 1000)}:all=1", fin]
         parts.append(f"[{idx}:a]{','.join(chain)}[s{idx}]")
@@ -487,10 +501,11 @@ def measure(path: Path) -> tuple[float | None, float | None]:
     return parse_ebur128(p.stderr or "")
 
 
-def applied_gain(target_rel_db: float, lufs: float | None, peak: float | None, sfx: bool = False) -> float:
+def applied_gain(target_rel_db: float, lufs: float | None, peak: float | None, sfx: bool = False,
+                 voice_lufs: float = VOICE_LUFS) -> float:
     """dB to apply so the sound sits `target_rel_db` relative to the voice loudness (peak-safe for SFX)."""
     src = lufs if lufs is not None and lufs > -60 else -23.0
-    g = VOICE_LUFS + target_rel_db - src
+    g = voice_lufs + target_rel_db - src
     if sfx and peak is not None:
         g = min(g, -3.0 - peak)
     return max(-40.0, min(40.0, g))
@@ -503,7 +518,8 @@ def mix(job: Job, cfg: dict, part: dict, lines: list[dict], sounds: list[dict]) 
     total_n = _wav_nframes(voice)
     total = total_n / SR
     scenes = scene_windows(lines)
-    awins = cover_ambience_gaps(ambience_windows(scenes, total),
+    vl, edge = mixv(cfg, "mix_voice_lufs"), mixv(cfg, "mix_edge_fade")
+    awins = cover_ambience_gaps(ambience_windows(scenes, total, mixv(cfg, "mix_crossfade"), edge),
                                 {s["scene"] for s in sounds if s["role"] == "ambience"})
 
     ambs, sfxs = [], []
@@ -511,20 +527,22 @@ def mix(job: Job, cfg: dict, part: dict, lines: list[dict], sounds: list[dict]) 
         f = job.path(s["file"])
         lufs, peak = measure(f)
         if s["role"] == "music":       # one bed under the whole part, looped, faded at both ends
-            ambs.append({"file": str(f), "start": 0.0, "end": total, "fade_in": MUSIC_FADE_IN,
-                         "fade_out": MUSIC_FADE_OUT, "applied_db": applied_gain(s["gain_db"], lufs, peak),
+            ambs.append({"file": str(f), "start": 0.0, "end": total, "fade_in": mixv(cfg, "mix_music_fade_in"),
+                         "fade_out": mixv(cfg, "mix_music_fade_out"), "applied_db": applied_gain(s["gain_db"], lufs, peak, voice_lufs=vl),
                          "scene": None, "freesound_id": s["freesound_id"], "music": True})
         elif s["role"] == "ambience":
-            w = awins.get(s["scene"], {"start": s["start"], "end": s["end"], "fade_in": EDGE_FADE, "fade_out": EDGE_FADE})
+            w = awins.get(s["scene"], {"start": s["start"], "end": s["end"], "fade_in": edge, "fade_out": edge})
             ambs.append({"file": str(f), "start": w["start"], "end": w["end"], "fade_in": w["fade_in"],
-                         "fade_out": w["fade_out"], "applied_db": applied_gain(s["gain_db"], lufs, peak),
+                         "fade_out": w["fade_out"], "applied_db": applied_gain(s["gain_db"], lufs, peak, voice_lufs=vl),
                          "scene": s["scene"], "freesound_id": s["freesound_id"]})
         else:
             sfxs.append({"file": str(f), "start": s["start"], "dur": s["end"] - s["start"],
-                         "applied_db": applied_gain(s["gain_db"], lufs, peak, sfx=True),
+                         "applied_db": applied_gain(s["gain_db"], lufs, peak, sfx=True, voice_lufs=vl),
                          "scene": s["scene"], "line": s["line"], "freesound_id": s["freesound_id"]})
     speech = merge_speech(lines)
-    args, fc = build_mix(total_n, str(voice), ambs, sfxs, speech)
+    duck = mixv(cfg, "mix_duck_db")
+    args, fc = build_mix(total_n, str(voice), ambs, sfxs, speech, duck, duck_ramp=mixv(cfg, "mix_duck_ramp"),
+                         sfx_max=mixv(cfg, "mix_sfx_max"), sfx_tail_fade=mixv(cfg, "mix_sfx_tail_fade"))
     raw = job.path(".mix_raw.wav")
     try:
         media.run(["ffmpeg", "-hide_banner", "-nostdin", "-y", *args, "-filter_complex", fc, "-map", "[out]",
@@ -534,7 +552,7 @@ def mix(job: Job, cfg: dict, part: dict, lines: list[dict], sounds: list[dict]) 
     finally:
         raw.unlink(missing_ok=True)
     job.write_json("mix_plan.json", {
-        "duration": round(total, 3), "voice_lufs": VOICE_LUFS, "duck_db": DUCK_DB,
+        "duration": round(total, 3), "voice_lufs": vl, "duck_db": duck,
         "speech_windows": [[round(a, 3), round(b, 3)] for a, b in speech],
         "ambience": ambs, "sfx": sfxs, "filter_complex": fc})
     return final

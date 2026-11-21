@@ -41,7 +41,11 @@ VOCAB = {"format": FORMATS, "production": PRODUCTIONS, "language": LANGUAGES}
 # checks with engine "measure": what is measured -> the step that can measure it (`reelgen.rule_checks`)
 MEASURES = {"proof_s": "retention", "words_per_s": "retention", "turns_per_min": "retention",
             "payoff_share": "retention", "face_share": "storyboard", "face_in_first_3s": "storyboard",
-            "changes_per_10s": "animation", "longest_still_s": "animation"}
+            "changes_per_10s": "animation", "longest_still_s": "animation",
+            "pitch_range_st": "voices", "loudness_range_db": "voices", "emphasis_per_10s": "voices",
+            "pause_before_payoff_s": "voices", "music_share": "sound", "music_under_voice": "sound",
+            "music_level_db": "sound", "sfx_per_10s": "sound", "hit_on_turn_share": "sound",
+            "words_per_caption": "animation", "caption_band_y": "animation", "caption_text_height": "animation"}
 PASSES = ("at_least_low", "at_most_high", "within", "is_true")
 SLOT = re.compile(r"\{\{rules:([A-Za-z0-9_.\-]+)\}\}")
 

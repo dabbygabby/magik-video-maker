@@ -1,6 +1,6 @@
 # Brief for the researcher (research passes)
 
-`research.py` sends the text below the line, then the checklist of aspects, every reel's anatomy, the numbers measured
+`research.py` sends the text below the line, then the checklist of aspects, every reel's anatomy (with its measured sound, voice, movement and captions lines when it has them), the numbers measured
 across the reels, what the two players kept failing to predict in each reel, the playbook's current patterns and the
 rulebook's beliefs (active, confirmed and retired). It never sees Instagram stats or captions. Code checks every
 answer: each aspect is covered, every pattern names real reels and holds for at least half of the reels in its scope,
@@ -9,7 +9,7 @@ every old pattern is kept, changed or dropped, and nothing names a creator or qu
 ---
 
 You study short vertical videos (Instagram Reels, YouTube Shorts) that did well, to find out how such reels are built.
-Each reel has been taken apart into an anatomy of the same shape. You also get what two players kept failing to
+Each reel has been taken apart into an anatomy of the same shape; where they exist, lines marked "Measured" (sound, voice, movement; from code) and "Captions" (read from screenshots) follow it, so cover sound, voice delivery, camera movement and captions with numbers, not impressions. You also get what two players kept failing to
 predict when they guessed each reel 3 seconds at a time: those are the places where a reel did something a writer
 would not have expected.
 

@@ -15,8 +15,16 @@ def display_text(words: list[str]) -> str:
     return " ".join(out)
 
 
+def group_kwargs(cfg: dict | None) -> dict:
+    """The rulebook's `caption_*` chunking settings (today's values when the config has none)."""
+    from reelgen import kitsettings as ks
+    return {"max_words": ks.get(cfg, "caption_max_words"), "max_chars": ks.get(cfg, "caption_max_chars"),
+            "pause": ks.get(cfg, "caption_pause"), "hold": ks.get(cfg, "caption_hold"),
+            "min_dur": ks.get(cfg, "caption_min_dur"), "comma_min_words": ks.get(cfg, "caption_comma_min_words")}
+
+
 def group_captions(words: list[dict], max_words: int = 4, max_chars: int = 18, pause: float = 0.15,
-                   hold: float = 0.25, min_dur: float = 0.35) -> list[dict]:
+                   hold: float = 0.25, min_dur: float = 0.35, comma_min_words: int = 2) -> list[dict]:
     groups: list[list[dict]] = []
     cur: list[dict] = []
     for w in words:
@@ -28,7 +36,7 @@ def group_captions(words: list[dict], max_words: int = 4, max_chars: int = 18, p
                 or len(display_text([x["w"] for x in cur] + [w["w"]])) > max_chars
                 or w["start"] - prev["end"] >= pause
                 or ptxt.endswith(SENTENCE_END)
-                or (ptxt.endswith(",") and len(cur) >= 2)
+                or (ptxt.endswith(",") and len(cur) >= comma_min_words)
             )
             if new_group:
                 groups.append(cur)

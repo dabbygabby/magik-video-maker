@@ -1,6 +1,6 @@
 {
-  "version": 6,
-  "updated": "2026-11-21T15:00:51+05:30",
+  "version": 7,
+  "updated": "2026-11-21T21:54:58+05:30",
   "patterns": [
     {
       "id": "P01",
@@ -45,16 +45,18 @@
         "reel-033",
         "reel-034",
         "reel-035",
-        "reel-036"
+        "reel-036",
+        "reel-037",
+        "reel-038"
       ],
       "against": [
         "reel-015",
         "reel-018"
       ],
-      "scope_reels": 36,
-      "support": 0.94,
+      "scope_reels": 38,
+      "support": 0.95,
       "strength": "nearly all",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
@@ -69,7 +71,7 @@
       "pass": 1,
       "aspect": "promise_proof",
       "applies_to": "all",
-      "statement": "Make clear what the viewer will get by about 9 s, and back the claim with something shown on screen (a screenshot, a chart, a stat card, example footage or a hard number) by about 11 s.",
+      "statement": "Make clear what the viewer will get by about 9 s. Back the claim by about 11 s with something shown on screen: a screenshot, a chart, a stat card, example footage, a worked case or a hard number.",
       "number": "promise by 9 s; first on-screen proof by 11 s",
       "evidence": [
         "reel-001",
@@ -97,7 +99,8 @@
         "reel-032",
         "reel-034",
         "reel-035",
-        "reel-036"
+        "reel-036",
+        "reel-038"
       ],
       "against": [
         "reel-003",
@@ -109,12 +112,13 @@
         "reel-023",
         "reel-024",
         "reel-026",
-        "reel-033"
+        "reel-033",
+        "reel-037"
       ],
-      "scope_reels": 36,
-      "support": 0.72,
+      "scope_reels": 38,
+      "support": 0.71,
       "strength": "most",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
@@ -129,6 +133,11 @@
           "pass": 6,
           "what": "changed",
           "was": "Make clear what the viewer will get by about 8 s, and back the claim with something shown on screen (a screenshot, a chart, a stat card or a hard number) by about 11 s."
+        },
+        {
+          "pass": 7,
+          "what": "changed",
+          "was": "Make clear what the viewer will get by about 9 s, and back the claim with something shown on screen (a screenshot, a chart, a stat card, example footage or a hard number) by about 11 s."
         }
       ]
     },
@@ -167,7 +176,9 @@
         "reel-032",
         "reel-034",
         "reel-035",
-        "reel-036"
+        "reel-036",
+        "reel-037",
+        "reel-038"
       ],
       "against": [
         "reel-002",
@@ -181,10 +192,10 @@
         "reel-031",
         "reel-033"
       ],
-      "scope_reels": 36,
-      "support": 0.72,
+      "scope_reels": 38,
+      "support": 0.74,
       "strength": "most",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
@@ -231,10 +242,10 @@
         "reel-034",
         "reel-035"
       ],
-      "scope_reels": 16,
-      "support": 0.69,
+      "scope_reels": 17,
+      "support": 0.65,
       "strength": "most",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
@@ -249,8 +260,8 @@
       "pass": 1,
       "aspect": "on_screen_text",
       "applies_to": "all",
-      "statement": "Keep text on screen almost the whole reel: captions of the spoken words, with key words in a different colour, plus labels on cards.",
-      "number": "text on at least 90% of seconds",
+      "statement": "Keep text on screen almost the whole reel. Caption the spoken words in small chunks of 1-4 words, white with a shadow, about two-thirds down the frame. Add labels on cards and a headline for the promise or section. In a skit, caption whole lines near the top instead.",
+      "number": "text on at least 90% of seconds; 1-4 caption words at once; captions about 60-75% down the frame",
       "evidence": [
         "reel-001",
         "reel-002",
@@ -285,20 +296,27 @@
         "reel-033",
         "reel-034",
         "reel-035",
-        "reel-036"
+        "reel-036",
+        "reel-037",
+        "reel-038"
       ],
       "against": [
         "reel-013",
         "reel-018"
       ],
-      "scope_reels": 36,
-      "support": 0.94,
+      "scope_reels": 38,
+      "support": 0.95,
       "strength": "nearly all",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
           "what": "added"
+        },
+        {
+          "pass": 7,
+          "what": "changed",
+          "was": "Keep text on screen almost the whole reel: captions of the spoken words, with key words in a different colour, plus labels on cards."
         }
       ]
     },
@@ -310,7 +328,7 @@
       "aspect": "pacing",
       "applies_to": "all",
       "statement": "When one narrator teaches or explains, talk continuously with no pauses, at a steady fast pace that does not slow toward the end.",
-      "number": "3.2-4.8 words/s; no pause over 0.6 s",
+      "number": "3.2-4.9 words/s; no pause over 0.6 s",
       "evidence": [
         "reel-001",
         "reel-002",
@@ -332,6 +350,7 @@
         "reel-025",
         "reel-026",
         "reel-027",
+        "reel-028",
         "reel-029",
         "reel-030",
         "reel-031",
@@ -339,16 +358,18 @@
         "reel-033",
         "reel-034",
         "reel-035",
-        "reel-036"
+        "reel-036",
+        "reel-038"
       ],
       "against": [
         "reel-015",
-        "reel-018"
+        "reel-018",
+        "reel-037"
       ],
-      "scope_reels": 36,
-      "support": 0.78,
+      "scope_reels": 38,
+      "support": 0.79,
       "strength": "most",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
@@ -381,7 +402,7 @@
       "scope_reels": 5,
       "support": 1.0,
       "strength": "nearly all",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
@@ -401,8 +422,8 @@
       "pass": 1,
       "aspect": "visuals",
       "applies_to": "all",
-      "statement": "Change the picture (a cut, a new card, an overlay, a zoom or a counter tick) at least every 3 s, so it never sits still.",
-      "number": "no still stretch over 3 s",
+      "statement": "Change the picture (a cut, a new card, an overlay above the speaker, a zoom or a counter tick) at least every 3 s, so it never sits still.",
+      "number": "no still stretch over 3 s; about 3-4 big changes per 10 s",
       "evidence": [
         "reel-001",
         "reel-002",
@@ -431,7 +452,8 @@
         "reel-033",
         "reel-034",
         "reel-035",
-        "reel-036"
+        "reel-036",
+        "reel-038"
       ],
       "against": [
         "reel-009",
@@ -441,12 +463,13 @@
         "reel-019",
         "reel-022",
         "reel-023",
-        "reel-029"
+        "reel-029",
+        "reel-037"
       ],
-      "scope_reels": 36,
-      "support": 0.78,
+      "scope_reels": 38,
+      "support": 0.76,
       "strength": "most",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
@@ -456,6 +479,11 @@
           "pass": 2,
           "what": "changed",
           "was": "Change the picture (a cut, a new card, an overlay, a zoom or a counter tick) at least every 3 s, and keep a face (real or a cartoon presenter) on screen most of the time."
+        },
+        {
+          "pass": 7,
+          "what": "changed",
+          "was": "Change the picture (a cut, a new card, an overlay, a zoom or a counter tick) at least every 3 s, so it never sits still."
         }
       ]
     },
@@ -496,7 +524,8 @@
         "reel-031",
         "reel-033",
         "reel-034",
-        "reel-036"
+        "reel-036",
+        "reel-038"
       ],
       "against": [
         "reel-001",
@@ -506,12 +535,13 @@
         "reel-026",
         "reel-029",
         "reel-032",
-        "reel-035"
+        "reel-035",
+        "reel-037"
       ],
-      "scope_reels": 36,
-      "support": 0.78,
+      "scope_reels": 38,
+      "support": 0.76,
       "strength": "most",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
@@ -551,7 +581,8 @@
         "reel-030",
         "reel-031",
         "reel-033",
-        "reel-034"
+        "reel-034",
+        "reel-037"
       ],
       "against": [
         "reel-011",
@@ -561,12 +592,13 @@
         "reel-026",
         "reel-032",
         "reel-035",
-        "reel-036"
+        "reel-036",
+        "reel-038"
       ],
-      "scope_reels": 36,
-      "support": 0.64,
+      "scope_reels": 38,
+      "support": 0.63,
       "strength": "most",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
@@ -595,7 +627,7 @@
       "scope_reels": 5,
       "support": 0.8,
       "strength": "nearly all",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
@@ -658,7 +690,7 @@
       "pass": 1,
       "aspect": "language",
       "applies_to": "all",
-      "statement": "Use specific, non-round numbers ([exact count], [exact dollar amount], [1 in N]) as proof instead of vague words like 'a lot'.",
+      "statement": "Use specific, non-round numbers ([exact count], [exact amount], [1 in N]) as proof instead of vague words like 'a lot'.",
       "number": "",
       "evidence": [
         "reel-002",
@@ -682,7 +714,8 @@
         "reel-029",
         "reel-031",
         "reel-032",
-        "reel-035"
+        "reel-035",
+        "reel-037"
       ],
       "against": [
         "reel-001",
@@ -694,16 +727,22 @@
         "reel-028",
         "reel-033",
         "reel-034",
-        "reel-036"
+        "reel-036",
+        "reel-038"
       ],
-      "scope_reels": 36,
+      "scope_reels": 38,
       "support": 0.61,
       "strength": "most",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 1,
           "what": "added"
+        },
+        {
+          "pass": 7,
+          "what": "changed",
+          "was": "Use specific, non-round numbers ([exact count], [exact dollar amount], [1 in N]) as proof instead of vague words like 'a lot'."
         }
       ]
     },
@@ -745,7 +784,9 @@
         "reel-033",
         "reel-034",
         "reel-035",
-        "reel-036"
+        "reel-036",
+        "reel-037",
+        "reel-038"
       ],
       "against": [
         "reel-003",
@@ -756,10 +797,10 @@
         "reel-022",
         "reel-023"
       ],
-      "scope_reels": 36,
-      "support": 0.81,
+      "scope_reels": 38,
+      "support": 0.82,
       "strength": "nearly all",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 2,
@@ -788,7 +829,7 @@
       "scope_reels": 5,
       "support": 0.8,
       "strength": "nearly all",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 3,
@@ -823,12 +864,13 @@
         "reel-001",
         "reel-011",
         "reel-032",
-        "reel-035"
+        "reel-035",
+        "reel-038"
       ],
-      "scope_reels": 16,
-      "support": 0.75,
+      "scope_reels": 17,
+      "support": 0.71,
       "strength": "most",
-      "last_pass": 6,
+      "last_pass": 7,
       "history": [
         {
           "pass": 4,
@@ -838,6 +880,64 @@
           "pass": 5,
           "what": "changed",
           "was": "End a list by offering [the full list plus extras] to anyone who comments [one short keyword], spoken right after the last item."
+        }
+      ]
+    },
+    {
+      "id": "P17",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 7,
+      "aspect": "sound",
+      "applies_to": "all",
+      "statement": "Let the voice carry the reel: no music, or only a brief sting. If a music bed runs, keep it under the voice, and don't count on sound effects to mark the turns.",
+      "number": "music under at most 10% of the speech, or at least 2 dB below the voice",
+      "evidence": [
+        "reel-001",
+        "reel-006",
+        "reel-010",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-019",
+        "reel-020",
+        "reel-021",
+        "reel-024",
+        "reel-025",
+        "reel-029",
+        "reel-030",
+        "reel-031",
+        "reel-033",
+        "reel-034",
+        "reel-035",
+        "reel-036",
+        "reel-037",
+        "reel-038"
+      ],
+      "against": [
+        "reel-002",
+        "reel-004",
+        "reel-005",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-017",
+        "reel-018",
+        "reel-022",
+        "reel-026",
+        "reel-027",
+        "reel-028",
+        "reel-032"
+      ],
+      "scope_reels": 38,
+      "support": 0.55,
+      "strength": "about half",
+      "last_pass": 7,
+      "history": [
+        {
+          "pass": 7,
+          "what": "added"
         }
       ]
     }
@@ -1619,6 +1719,148 @@
         ]
       },
       "compress": null
+    },
+    {
+      "n": 7,
+      "at": "2026-11-21T21:54:58+05:30",
+      "reels": [
+        "reel-001",
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-016",
+        "reel-017",
+        "reel-018",
+        "reel-019",
+        "reel-020",
+        "reel-021",
+        "reel-022",
+        "reel-023",
+        "reel-024",
+        "reel-025",
+        "reel-026",
+        "reel-027",
+        "reel-028",
+        "reel-029",
+        "reel-030",
+        "reel-031",
+        "reel-032",
+        "reel-033",
+        "reel-034",
+        "reel-035",
+        "reel-036",
+        "reel-037",
+        "reel-038"
+      ],
+      "attempts": 2,
+      "left_out": [],
+      "model": "claude-opus-5-5",
+      "seconds": 205.7,
+      "cost_usd": 1.2842,
+      "findings": [
+        {
+          "aspect": "hook",
+          "finding": "Speech starts almost at once: first word median 0.18 s (list 0.14, explainer 0.08, skit 0.26). 37 of 38 reels show a face and on-screen text in the first 3 s. The two exceptions are a silent walk-in (first word at 3.8 s) and a silent recap (5.6 s). The commonest hook types are number_or_result (8), story_in_motion (8), bold_claim (7) and direct_you (6). Skits open mid-crisis with one short line to the other character."
+        },
+        {
+          "aspect": "promise_proof",
+          "finding": "The promise is clear by a median of 4.95 s (list 4.5, skit 8, story 7.2). First proof comes at a median of 4.95 s, usually a screenshot, a stat card, example thumbnails or a hard number on screen. Opinion reels prove late (median 15 s). Skits back their claims with in-scene UI cards at 7-18 s."
+        },
+        {
+          "aspect": "structure",
+          "finding": "The middle is one repeated unit: an item, a problem then its fix, or a line then its answer. The biggest payoff lands at a median of 80% of the length (middle half 68-88%), then the reel closes fast. Lists repeat one sentence frame per item. Story and skit reels chain problems or rejections until one reveal."
+        },
+        {
+          "aspect": "pacing",
+          "finding": "Single-narrator reels talk continuously at a median of 3.61 words/s (middle half 3.24-3.96), with 0% of the time in pauses over 0.6 s. Skits are slower, at 2.34 words/s with 12% in pauses. Median beat length is 4.89 s and median length is 63 s (lists 45 s)."
+        },
+        {
+          "aspect": "turns",
+          "finding": "A median of 5.35 turns a minute (middle half 4.1-6.4), mostly but, so, contrast and reveal. Skits run highest (6.2). Long list reels with plain item-to-item flow fall under 4 a minute (001, 019, 025, 026, 035)."
+        },
+        {
+          "aspect": "visuals",
+          "finding": "A face is on screen a median of 97% of seconds. There are 3.55 big picture changes per 10 s and 2.33 cuts per 10 s. Zooms are rare (median 0.15 per 10 s) and pans almost never happen. The longest still stretch has a median of 1 s. A split screen (graphic on top, speaker below) is common, and overlays above the head refresh with each new noun."
+        },
+        {
+          "aspect": "on_screen_text",
+          "finding": "Text is on screen a median of 100% of seconds. Captions are small (letters 2% of the frame height), 1-4 words at once (median 3) and sit about 67% down the frame, usually white with a shadow. A coloured highlight appears in only a minority. Skits are the exception: full-sentence captions near the top (15% down), 5-6 words. Lists add a fixed headline plus number labels or n/N counters."
+        },
+        {
+          "aspect": "sound",
+          "finding": "Music is mostly absent or brief: median 8% of the reel, with 10% of the speech having music under it, and 13 reels at 0%. Where a bed runs, it sits about 2 dB under the voice. Sound effects average under 0.5 per 10 s, and in most reels 0% of turns carry one. Voice: pitch range median 9.4 st, loudness range 9.4 dB, 6.1 emphasised words per 10 s. Skits have the widest pitch range (15.5 st)."
+        },
+        {
+          "aspect": "ending_ask",
+          "finding": "21 of 38 reels end on an ask: comment a keyword (13) or follow (9). 7 end on a punchline, mainly skits, with no ask. The ask is usually under 6 s and comes straight after the last item or payoff. Only 2 reels loop back to the start."
+        },
+        {
+          "aspect": "emotion",
+          "finding": "Curiosity is the main note in almost every reel, paired with aspiration or confidence in lists and explainers, amusement in skits, and fear or urgency in risk reels. Relief follows a revealed fix in problem-and-fix reels."
+        },
+        {
+          "aspect": "language",
+          "finding": "Short, plain sentences in second person. Specific, non-round numbers serve as proof (22 reels). Lists repeat a sentence frame such as 'If you want X, post A, B, C'. The pause before the payoff is tiny for narrators (median 0.16 s) and longer in skits (0.54 s), where it is used for comic timing."
+        }
+      ],
+      "kept": [
+        "P01",
+        "P03",
+        "P04",
+        "P06",
+        "P07",
+        "P09",
+        "P10",
+        "P11",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "changed": [
+        "P02",
+        "P05",
+        "P08",
+        "P13"
+      ],
+      "new": [
+        "P17"
+      ],
+      "dropped": [],
+      "hypotheses": [
+        "E95",
+        "E96",
+        "E97",
+        "E98",
+        "E99"
+      ],
+      "advice": {
+        "pattern": [
+          "reel-029#3"
+        ],
+        "hypothesis": [
+          "reel-029#4",
+          "reel-038#1",
+          "reel-038#3"
+        ],
+        "not_seen": [
+          "reel-029#1",
+          "reel-029#2",
+          "reel-038#4",
+          "reel-038#5"
+        ]
+      },
+      "compress": null
     }
   ],
   "advice_verdicts": {
@@ -1836,6 +2078,54 @@
       "pass": 6,
       "verdict": "not_seen",
       "why": "This is advice on ad layout. The reels have no product-photo or price templates to replace.",
+      "hypothesis": null
+    },
+    "reel-029#1": {
+      "pass": 7,
+      "verdict": "not_seen",
+      "why": "Many winning lists only recite items with no stated point of view (001, 007, 025, 038), so this is not a common trait and not something a player could predict.",
+      "hypothesis": null
+    },
+    "reel-029#2": {
+      "pass": 7,
+      "verdict": "not_seen",
+      "why": "Whether a topic is new to its audience can't be read from the anatomies, and the reels give no timing or wording signal for it.",
+      "hypothesis": null
+    },
+    "reel-029#3": {
+      "pass": 7,
+      "verdict": "pattern",
+      "why": "Most reels back their claim on screen early with a case, a worked example, a demo or a result screenshot. This is covered by P02 (on-screen proof, including a worked case, by about 11 s).",
+      "hypothesis": null
+    },
+    "reel-029#4": {
+      "pass": 7,
+      "verdict": "hypothesis",
+      "why": "Several reels teach through a character's situation (003, 008, 014, 016, 020, 037), but not most, so it is proposed as a hypothesis about when the concept gets named.",
+      "hypothesis": "E95"
+    },
+    "reel-038#1": {
+      "pass": 7,
+      "verdict": "hypothesis",
+      "why": "Result-first openings appear in about a third of the reels (005, 016, 022, 027, 031, 035). That is not a majority, but it predicts what the first 4 s will show.",
+      "hypothesis": "E96"
+    },
+    "reel-038#3": {
+      "pass": 7,
+      "verdict": "hypothesis",
+      "why": "Common-view-then-reversal turns appear in 012, 015, 023, 024, 029, 033, 035 and 036. It gives a concrete prediction for the line that follows a stated common view.",
+      "hypothesis": "E97"
+    },
+    "reel-038#4": {
+      "pass": 7,
+      "verdict": "not_seen",
+      "why": "E14 (no second hook after 8 s) held in 100% of 42 checks, and the superlative signpost belief (E85) was retired. A mid-reel re-hook is rare in the winning reels.",
+      "hypothesis": null
+    },
+    "reel-038#5": {
+      "pass": 7,
+      "verdict": "not_seen",
+      "why": "A warning that the method fails without some condition appears only in a few tool reels, and the related caveat belief (E83) failed 11 times, so the winning reels don't reliably do it.",
       "hypothesis": null
     }
   }

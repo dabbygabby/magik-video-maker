@@ -53,12 +53,12 @@ ASPECTS = [
     ("structure", "Structure: the skeleton, the roles of the beats, where the payoff sits"),
     ("pacing", "Pacing: words a second, beat length, pauses, length of the reel"),
     ("turns", "Turns: how and how often the direction changes"),
-    ("visuals", "Visuals: framing, faces, how often the picture changes"),
-    ("on_screen_text", "On-screen text: captions, titles, labels, counters"),
-    ("sound", "Sound: music, effects, voice"),
+    ("visuals", "Visuals: framing, faces, how often the picture changes, camera movement (cuts, zooms, pans)"),
+    ("on_screen_text", "On-screen text: captions (where, how big, how many words, highlight), titles, labels, counters"),
+    ("sound", "Sound: music (share, under the voice, how loud), sound effects and whether they land on turns, voice"),
     ("ending_ask", "Ending and ask: how it ends, what it asks for, whether it loops"),
     ("emotion", "Emotion and tone"),
-    ("language", "Language and delivery: word choice, sentence length, how the lines are said"),
+    ("language", "Language and delivery: word choice, sentence length, how the lines are said (pitch, loudness, emphasis, pause before the payoff)"),
 ]
 ASPECT_KEYS = [k for k, _ in ASPECTS]
 SCOPES = ["all"] + playbook.FORMATS
@@ -155,12 +155,57 @@ def _numbers_md(anatomies: dict) -> str:
     return "\n".join(L)
 
 
+def _v(x, unit=""):
+    return "n/a" if x is None else f"{x:g}{unit}"
+
+
+def _pc(x):
+    return "n/a" if x is None else f"{round(100 * x)}%"
+
+
+def media_md(an: dict) -> str:
+    """Two compact lines per reel for the pass: the measured sound, voice and movement, and how the captions look.
+    Empty when the reel has no media.json and no captions.json yet."""
+    out = []
+    m = an.get("media") or {}
+    snd, vc, mv = m.get("sound") or {}, m.get("voice") or {}, m.get("movement") or {}
+    if m:
+        sfx = ", ".join(f"{k} {n}" for k, n in sorted((snd.get("sfx_labels") or {}).items(), key=lambda kv: -kv[1])[:4])
+        out.append(
+            f"- Measured sound: music {_pc(snd.get('music_share'))} of the reel, {_pc(snd.get('music_under_voice'))} of "
+            f"the speech has music under it ({_v(snd.get('music_level_db'), ' dB')} vs speech; "
+            f"{', '.join(snd.get('music_labels') or []) or 'no labels'}); {_v(snd.get('sfx_per_10s'))} sound effects per "
+            f"10 s ({sfx or 'none named'}), {_pc(snd.get('hit_on_turn_share'))} of turns have one")
+        out.append(
+            f"- Measured voice: pitch range {_v(vc.get('pitch_range_st'), ' st')}, loudness range "
+            f"{_v(vc.get('loudness_range_db'), ' dB')}, {_v(vc.get('emphasis_per_10s'))} emphasised words per 10 s, pause "
+            f"before the payoff {_v(vc.get('pause_before_payoff_s'), ' s')}")
+        out.append(
+            f"- Measured movement: {_v(mv.get('cuts_per_10s'))} cuts, {_v(mv.get('zooms_per_10s'))} zooms, "
+            f"{_v(mv.get('pans_per_10s'))} pans per 10 s; camera moves in {_pc(mv.get('camera_move_share'))} of seconds, "
+            f"still in {_pc(mv.get('still_share'))}")
+    c = an.get("captions") or {}
+    if c:
+        if c.get("captions") == "no":
+            out.append(f"- Captions (read from screenshots): none; other text {c.get('other_text')}"
+                       + (f"; {c['notes']}" if c.get("notes") else ""))
+        else:
+            out.append(
+                f"- Captions (read from screenshots): {c.get('band')} of the frame (centre {_pc(c.get('band_y'))} down), "
+                f"letters {_pc(c.get('text_height'))} of the height, {_v(c.get('words_per_caption'))} words at once on "
+                f"{c.get('lines')} line(s), {c.get('case')} case, highlight {c.get('highlight')}"
+                + (f" ({', '.join(c.get('highlight_colours') or [])})" if c.get("highlight_colours") else "")
+                + f", outline {c.get('outline')}, emoji {c.get('emoji')}; other text {c.get('other_text')}"
+                + (f"; {c['notes']}" if c.get("notes") else ""))
+    return ("\n" + "\n".join(out)) if out else ""
+
+
 def blocks(anatomies: dict, pb: dict, book: dict, runs: Path) -> list[dict]:
     fmts = ", ".join(f"{f} {n}" for f, n in playbook.formats_present(anatomies))
     text = [BRIEF.read_text(encoding="utf-8").split("\n---\n", 1)[1].strip(), "",
             "## The checklist of aspects", ""] + [f"- `{k}`: {label}" for k, label in ASPECTS] + [
         "", f"## The reels ({len(anatomies)}: {fmts})", "",
-        "\n\n".join(anatomy.summary_md(a) for _, a in sorted(anatomies.items())), "",
+        "\n\n".join(anatomy.summary_md(a) + media_md(a) for _, a in sorted(anatomies.items())), "",
         "## Numbers measured across the reels", "", _numbers_md(anatomies), "",
         "## What the players kept failing to predict", ""]
     for reel in sorted(anatomies):

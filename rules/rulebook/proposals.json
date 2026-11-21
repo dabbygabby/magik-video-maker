@@ -1,6 +1,6 @@
 {
- "last_version": 6,
- "made_at": "2026-11-21T20:57:23+05:30",
+ "last_version": 7,
+ "made_at": "2026-11-21T21:57:28+05:30",
  "failed_version": null,
  "proposals": [
   {
@@ -87,13 +87,15 @@
    "recommendation": "approve",
    "why": "All 5 skits studied traded short lines slowly, with pauses for timing (median 2.34 words a second). None of your rules cover skits yet, so this one only applies to skit reels. I recommend approving it.",
    "overturns_your_decision": false,
-   "status": "open",
+   "status": "approved",
    "made_at": "2026-11-21T20:57:23+05:30",
    "came_back": "",
    "steps": [
     "script",
     "retention"
-   ]
+   ],
+   "edited": {},
+   "decided_at": "2026-11-22T02:30:00+05:30"
   },
   {
    "id": "p11-20261121T205723",
@@ -124,50 +126,14 @@
    "recommendation": "approve",
    "why": "4 of 5 skits studied ended on a punchline that calls back something from earlier. This rule shapes the skit's last line and only applies to skits. The short send ask that follows stays, because your own share-first decision puts it there. I recommend approving it.",
    "overturns_your_decision": false,
-   "status": "open",
+   "status": "approved",
    "made_at": "2026-11-21T20:57:23+05:30",
    "came_back": "",
    "steps": [
     "script"
-   ]
-  },
-  {
-   "id": "p13-20261121T205723",
-   "lesson": {
-    "id": "P13",
-    "kind": "pattern",
-    "aspect": "language",
-    "applies_to": "all",
-    "text": "Use specific, non-round numbers ([exact count], [exact dollar amount], [1 in N]) as proof instead of vague words like 'a lot'.",
-    "target": "",
-    "evidence": "most: 22 of 36 reels",
-    "support": 36
-   },
-   "action": "change",
-   "target": "hooks.numbers-specific",
-   "target_title": "Specific beats vague",
-   "before": [
-    {
-     "section": "s0_hooks.our-numbers",
-     "text": "- **Specific beats vague.** \"PDF ke liye login maanga\", \"₹15,000 ka software, $10 mein\" and \"AI bill 1000 guna\" worked; \"hazaaron ka design software\" did not."
-    }
    ],
-   "title": "Specific beats vague",
-   "section": "s0_script.structure",
-   "text": "- **Exact numbers as proof.** Proofs, turns and the reveal use specific, non-round numbers (₹14,999, 37 din, 1 in 8) instead of vague words like \"bahut saare\" or \"hazaaron\".",
-   "kinds": {},
-   "settings": [],
-   "check": null,
-   "recommendation": "approve",
-   "why": "Your own numbers already show that specific beats vague, but the rule only reaches the hooks writer. Most of the reels studied (22 of 36) used exact, non-round numbers as proof all the way through. This change carries the rule into the script prompt too. I recommend approving it.",
-   "overturns_your_decision": false,
-   "status": "open",
-   "made_at": "2026-11-21T20:57:23+05:30",
-   "came_back": "",
-   "steps": [
-    "script",
-    "hooks"
-   ]
+   "edited": {},
+   "decided_at": "2026-11-22T02:30:00+05:30"
   },
   {
    "id": "p15-20261121T205723",
@@ -198,12 +164,14 @@
    "recommendation": "approve",
    "why": "4 of 5 skits studied opened mid-scene, with one character telling another about the problem in a few words. Your hook rules are written for a line spoken to the viewer, so this adds a skit-only version. I recommend approving it.",
    "overturns_your_decision": false,
-   "status": "open",
+   "status": "approved",
    "made_at": "2026-11-21T20:57:23+05:30",
    "came_back": "",
    "steps": [
     "hooks"
-   ]
+   ],
+   "edited": {},
+   "decided_at": "2026-11-22T02:30:00+05:30"
   },
   {
    "id": "e41-20261121T205723",
@@ -234,12 +202,14 @@
    "recommendation": "approve",
    "why": "Fast numbered lists held this shape in 89% of 9 checks: a name, one short clause, then straight into the next item. Your list rules say what goes in a list but not how the item lines flow. This rule only applies to list reels. I recommend approving it.",
    "overturns_your_decision": false,
-   "status": "open",
+   "status": "approved",
    "made_at": "2026-11-21T20:57:23+05:30",
    "came_back": "",
    "steps": [
     "script"
-   ]
+   ],
+   "edited": {},
+   "decided_at": "2026-11-22T02:30:00+05:30"
   },
   {
    "id": "e93-20261121T205723",
@@ -266,12 +236,13 @@
    "recommendation": "reject",
    "why": "This held in only 53% of 17 checks, and only for reels that end without an ask. Your reels always end on a send ask. The evidence is too weak to add a rule; the change is written out in case you want it anyway.",
    "overturns_your_decision": false,
-   "status": "open",
+   "status": "rejected",
    "made_at": "2026-11-21T20:57:23+05:30",
    "came_back": "",
    "steps": [
     "script"
-   ]
+   ],
+   "decided_at": "2026-11-22T02:30:00+05:30"
   },
   {
    "id": "n04-20261121T205723",
@@ -361,13 +332,15 @@
    "recommendation": "approve",
    "why": "Across 38 reels the biggest payoff landed about 80% of the way through. That fits your 'reveal last, then a short ask' rule. The check only flags a payoff that comes too early, so it never fights the reveal-last rule. I recommend approving it.",
    "overturns_your_decision": false,
-   "status": "open",
+   "status": "approved",
    "made_at": "2026-11-21T20:57:23+05:30",
    "came_back": "",
    "steps": [
     "script",
     "retention"
-   ]
+   ],
+   "edited": {},
+   "decided_at": "2026-11-22T02:29:59+05:30"
   },
   {
    "id": "n13-20261121T205723",
@@ -403,13 +376,643 @@
    "recommendation": "reject",
    "why": "The reels studied ran about 63 s (middle half 42-79 s). Your own channel numbers say otherwise: 30-36 s parts kept 24-36% of viewers until the ask, while 60 s parts kept only 4-22%. Your own audience data is stronger here, so keep ~40 s parts. The change is written out in case you want it anyway.",
    "overturns_your_decision": false,
-   "status": "open",
+   "status": "rejected",
    "made_at": "2026-11-21T20:57:23+05:30",
    "came_back": "",
    "steps": [
     "script",
     "hooks"
+   ],
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "p13-20261121T215728",
+   "lesson": {
+    "id": "P13",
+    "kind": "pattern",
+    "aspect": "language",
+    "applies_to": "all",
+    "text": "Use specific, non-round numbers ([exact count], [exact amount], [1 in N]) as proof instead of vague words like 'a lot'.",
+    "target": "",
+    "evidence": "most: 23 of 38 reels",
+    "support": 38
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "Exact, non-round numbers as proof",
+   "section": "s0_script.study-patterns",
+   "text": "- Prove claims with specific, non-round numbers (an exact count like \"37 tabs\", an exact amount like \"₹4,870\", a ratio like \"1 in 6\") instead of vague words like \"bahut saare\", \"hazaaron\" or \"a lot\". Target: every `proof` line and the `reveal` carry one exact number.",
+   "kinds": {},
+   "settings": [],
+   "check": null,
+   "recommendation": "approve",
+   "why": "Your hook rules already say specific beats vague, but nothing asks the script's proof and reveal lines for exact, non-round numbers. 23 of 38 winning reels did this, and it agrees with your own numbers (\"₹15,000\" and \"1000 guna\" worked, \"hazaaron\" did not). I recommend adding it to the script.",
+   "overturns_your_decision": false,
+   "status": "approved",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "script"
+   ],
+   "edited": {},
+   "decided_at": "2026-11-22T02:29:59+05:30"
+  },
+  {
+   "id": "n15-20261121T215728",
+   "lesson": {
+    "id": "N15",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Share of the reel with music or an instrument",
+    "target": "middle half 0% to 37%",
+    "evidence": "median 8% on 37 reels",
+    "support": 37
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "Music plays for only part of the reel",
+   "section": "studio_sound_plan.music",
+   "text": "- **Music only where it helps.** The bed need not run the whole part: winning reels had music for a median 8% of their length (middle half 0% to 37%, 37 reels). Let it come in for the tense or emotional stretch and the reveal, and leave the rest to the voice and ambience.",
+   "kinds": {},
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "sound",
+    "id": "N15",
+    "measure": "music_share",
+    "unit": "%",
+    "pass": "at_most_high",
+    "row": {
+     "low": 0,
+     "high": 0.37,
+     "median": 0.08,
+     "n": 37
+    }
+   },
+   "recommendation": "reject",
+   "why": "Right now a quiet music bed runs under the whole part. That is your own decision, and this change would overturn it. Most of the 37 winning reels had little or no music, but most of them were English talking-head reels, and the few story reels used more music (median 34%). I recommend keeping your bed for animated stories, though you could approve this as a trial.",
+   "overturns_your_decision": false,
+   "status": "rejected",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "sound"
+   ],
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "n16-20261121T215728",
+   "lesson": {
+    "id": "N16",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Share of the speech that has music under it",
+    "target": "middle half 0% to 44%",
+    "evidence": "median 10% on 37 reels",
+    "support": 37
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "Little music under the speech",
+   "section": "studio_sound_plan.music",
+   "text": "- **Keep most of the narration dry.** Music sits under a median 10% of the speech in winning reels (middle half 0% to 44%, 37 reels): let the bed drop out under most lines and come back in the pauses, the tense stretch and the reveal.",
+   "kinds": {},
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "sound",
+    "id": "N16",
+    "measure": "music_under_voice",
+    "unit": "%",
+    "pass": "at_most_high",
+    "row": {
+     "low": 0,
+     "high": 0.44,
+     "median": 0.1,
+     "n": 37
+    }
+   },
+   "recommendation": "reject",
+   "why": "This would take music away from most of the narration. Today the bed plays under all of it, quietly and ducked, which is your own decision. The winning reels were mostly talking heads with little music under speech, while the story reels ran more (median 35%). The evidence doesn't really fit animated stories, so I recommend keeping your bed.",
+   "overturns_your_decision": false,
+   "status": "rejected",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "sound"
+   ],
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "n17-20261121T215728",
+   "lesson": {
+    "id": "N17",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Music-only moments are louder than the speech by",
+    "target": "middle half -4 dB to -1.05 dB",
+    "evidence": "median -1.9 dB on 15 reels",
+    "support": 15
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "How loud music-only moments are",
+   "section": "studio_sound_plan.music",
+   "text": "- **Music-only moments:** where the bed plays with no voice over it, it sits a little below the speech level: middle half -4 dB to -1.05 dB relative to the voice (median -1.9 dB, 15 reels).",
+   "kinds": {},
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "sound",
+    "id": "N17",
+    "measure": "music_level_db",
+    "unit": "dB",
+    "pass": "within",
+    "row": {
+     "low": -4,
+     "high": -1.05,
+     "median": -1.9,
+     "n": 15
+    }
+   },
+   "recommendation": "reject",
+   "why": "In winning reels, moments with only music sat about 1-4 dB below the speech. Your mix keeps the music much quieter than that. This was measured on only 15 reels, so it is weak next to your deliberate quiet-bed mix. I recommend not adding the check for now.",
+   "overturns_your_decision": false,
+   "status": "rejected",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "sound"
+   ],
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "n20-20261121T215728",
+   "lesson": {
+    "id": "N20",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Voice pitch range (semitones)",
+    "target": "middle half 8.5 st to 11.6 st",
+    "evidence": "median 9.4 st on 37 reels",
+    "support": 37
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "Voice pitch range",
+   "section": "s0_script.study-numbers",
+   "text": "- Voice pitch range (semitones, measured): middle half 8.5 to 11.6 (median 9.4, 37 reels). Write `delivery` notes that let the voice rise and fall (a surprised line, a low aside), not one flat tone.",
+   "kinds": {},
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "voices",
+    "id": "N20",
+    "measure": "pitch_range_st",
+    "unit": "st",
+    "pass": "within",
+    "row": {
+     "low": 8.5,
+     "high": 11.6,
+     "median": 9.4,
+     "n": 37
+    }
+   },
+   "recommendation": "approve",
+   "why": "Nothing measures how lively the voice's pitch is yet. Winning reels moved through about 8.5 to 11.6 semitones (median 9.4, 37 reels). A check on the voices step would flag a flat or overacted cloned voice, and the script's delivery notes can aim for it, so I recommend adding it.",
+   "overturns_your_decision": false,
+   "status": "approved",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "script",
+    "voices"
+   ],
+   "edited": {},
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "n21-20261121T215728",
+   "lesson": {
+    "id": "N21",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Voice loudness range (loud words minus quiet words)",
+    "target": "middle half 7.8 dB to 10.6 dB",
+    "evidence": "median 9.4 dB on 37 reels",
+    "support": 37
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "Voice loudness range",
+   "section": "s0_script.study-numbers",
+   "text": "- Voice loudness range (loud words minus quiet words, measured): middle half 7.8 dB to 10.6 dB (median 9.4, 37 reels). Mix quiet `delivery` lines (\"whisper\", \"slow, tense\") with loud ones (\"sudden, loud\").",
+   "kinds": {},
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "voices",
+    "id": "N21",
+    "measure": "loudness_range_db",
+    "unit": "dB",
+    "pass": "within",
+    "row": {
+     "low": 7.8,
+     "high": 10.6,
+     "median": 9.4,
+     "n": 37
+    }
+   },
+   "recommendation": "approve",
+   "why": "Nothing checks the gap between loud and quiet words yet. In winning reels it was about 7.8 to 10.6 dB (median 9.4, 37 reels). Adding this check on the voices step would catch a monotone read, so I recommend it.",
+   "overturns_your_decision": false,
+   "status": "approved",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "script",
+    "voices"
+   ],
+   "edited": {},
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "n22-20261121T215728",
+   "lesson": {
+    "id": "N22",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Emphasised words per 10 s",
+    "target": "middle half 4.16 to 7.49",
+    "evidence": "median 6.11 on 37 reels",
+    "support": 37
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "Emphasised words per 10 s",
+   "section": "s0_script.study-numbers",
+   "text": "- Emphasised words per 10 s (measured): middle half 4.16 to 7.49 (median 6.11, 37 reels). Each line has one or two words the voice leans on: the number, the cost, the twist.",
+   "kinds": {},
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "voices",
+    "id": "N22",
+    "measure": "emphasis_per_10s",
+    "unit": "",
+    "pass": "within",
+    "row": {
+     "low": 4.16,
+     "high": 7.49,
+     "median": 6.11,
+     "n": 37
+    }
+   },
+   "recommendation": "approve",
+   "why": "Winning reels stressed about 4 to 7.5 words every 10 s (median 6.1, 37 reels), and nothing in your rules measures this. A check on the voices step would show when the delivery is too flat or stresses too much, so I recommend adding it.",
+   "overturns_your_decision": false,
+   "status": "approved",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "script",
+    "voices"
+   ],
+   "edited": {},
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "n23-20261121T215728",
+   "lesson": {
+    "id": "N23",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Pause right before the payoff",
+    "target": "middle half 0.06 s to 0.36 s",
+    "evidence": "median 0.16 s on 37 reels",
+    "support": 37
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "Short pause before the payoff",
+   "section": "s0_script.study-numbers",
+   "text": "- Pause right before the payoff (measured): middle half 0.06 s to 0.36 s (median 0.16 s, 37 reels). The `reveal` lands after a short beat, never a long dramatic silence.",
+   "kinds": {},
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "voices",
+    "id": "N23",
+    "measure": "pause_before_payoff_s",
+    "unit": "s",
+    "pass": "within",
+    "row": {
+     "low": 0.06,
+     "high": 0.36,
+     "median": 0.16,
+     "n": 37
+    }
+   },
+   "recommendation": "approve",
+   "why": "Winning reels paused only briefly before the payoff: 0.06 to 0.36 s (median 0.16, 37 reels). Your voice gaps (0.15 s between lines) are about that already, but nothing checks the pause before the reveal. I recommend adding this check on the voices step.",
+   "overturns_your_decision": false,
+   "status": "open",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "script",
+    "voices"
    ]
+  },
+  {
+   "id": "n25-20261121T215728",
+   "lesson": {
+    "id": "N25",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Zooms per 10 s",
+    "target": "middle half 0 to 0.98",
+    "evidence": "median 0.15 on 37 reels",
+    "support": 37
+   },
+   "action": "change",
+   "target": "storyboard.camera-choreography",
+   "target_title": "Close first, look next, then reveal wide",
+   "before": [
+    {
+     "section": "s5_plan_script.directing",
+     "text": "- **Camera choreography (motion-designer style):** open a scene close on the first thing its line is about, \"look\" to the next subject on the next beat (a `continuous` shot that reframes), then go home wider to reveal the whole moment; one move per line, never a cut where a reframe would do."
+    }
+   ],
+   "title": "Close first, look next, then reveal wide",
+   "section": "s5_plan_script.directing",
+   "text": "- **Camera choreography (motion-designer style):** open a scene close on the first thing its line is about, \"look\" to the next subject on the next beat with a cut or a quick reframe, then go home wider to reveal the whole moment. Keep visible zooms rare: at most about one punch-in per 10 s, saved for a shock or the reveal; otherwise hold the framing and let the characters and graphics move.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "settings": [],
+   "check": null,
+   "recommendation": "reject",
+   "why": "Winning reels zoomed rarely (median 0.15 per 10 s), while your camera rules give every shot a push or reframe. Those camera rules are your own decision for animated storytelling. The study's reels are mostly filmed talking heads, where a zoom is a separate editing event, so the numbers don't carry over to animation well. I recommend keeping your camera style.",
+   "overturns_your_decision": true,
+   "status": "rejected",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "storyboard"
+   ],
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "n26-20261121T215728",
+   "lesson": {
+    "id": "N26",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Pans per 10 s",
+    "target": "middle half 0 to 0",
+    "evidence": "median 0 on 37 reels",
+    "support": 37
+   },
+   "action": "change",
+   "target": "storyboard.camera-moves",
+   "target_title": "Every shot has a camera move that serves the line",
+   "before": [
+    {
+     "section": "s5_plan_script.directing",
+     "text": "- **Camera:** every shot has a move that serves the line (slow push for dread or curiosity, quick push for a shock or a punchline, drift for stillness, pan to follow a walk). Zoom 1.0–1.35. For `close_up` and `medium` shots the kit aims the camera at the shot's characters and sets the zoom itself (close-ups go up to 1.8x), so stage the faces you want close together; your `camera.type` sets the move. Someone kneeling by a person lying down is placed at their head automatically."
+    }
+   ],
+   "title": "Every shot has a camera move that serves the line",
+   "section": "s5_plan_script.directing",
+   "text": "- **Camera:** every shot has a move that serves the line (slow push for dread or curiosity, quick push for a shock or a punchline, drift for stillness). Do not pan: to follow a walk or show another subject, cut or reframe instead. Zoom 1.0–1.35. For `close_up` and `medium` shots the kit aims the camera at the shot's characters and sets the zoom itself (close-ups go up to 1.8x), so stage the faces you want close together; your `camera.type` sets the move. Someone kneeling by a person lying down is placed at their head automatically.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "settings": [],
+   "check": null,
+   "recommendation": "reject",
+   "why": "Almost no winning reel used a pan (median 0 per 10 s), and this change would remove pans from your camera rule. That rule is your own decision, though, and in animation a pan following a walk is a normal storytelling move. The evidence comes from mostly filmed reels, so I recommend keeping pans.",
+   "overturns_your_decision": true,
+   "status": "rejected",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "storyboard"
+   ],
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "n27-20261121T215728",
+   "lesson": {
+    "id": "N27",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Seconds with a zoom or pan",
+    "target": "middle half 0% to 4%",
+    "evidence": "median 0% on 37 reels",
+    "support": 37
+   },
+   "action": "change",
+   "target": "storyboard.scenes-continuous",
+   "target_title": "Scenes play as continuous moments",
+   "before": [
+    {
+     "section": "s5_plan_script.directing",
+     "text": "- **Scenes play as continuous moments.** Inside a scene, keep the characters where they are and let the camera do the work: most shots are `continuous` (no cut; the camera eases to a new framing over 0.5 s). Use a hard `cut` inside a scene at most once or twice, only for a real reveal or reaction. The first shot of a scene uses the scene's transition from the script."
+    }
+   ],
+   "title": "Scenes play as continuous moments",
+   "section": "s5_plan_script.directing",
+   "text": "- **Scenes play as continuous moments.** Inside a scene, keep the characters where they are. Change the framing with quick `continuous` reframes or cuts, and keep the camera still between them: visible zooming or panning takes up no more than a few percent of the part's seconds. Use a hard `cut` inside a scene at most once or twice, only for a real reveal or reaction. The first shot of a scene uses the scene's transition from the script.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "settings": [],
+   "check": null,
+   "recommendation": "reject",
+   "why": "In winning reels the camera was almost never zooming or panning (0-4% of seconds), while your scenes are built on gentle camera moves. That is your own decision for animated scenes. The study's reels are mostly filmed creators, so this change would overturn your decision on evidence that doesn't really fit cartoons. I recommend keeping your scene style.",
+   "overturns_your_decision": true,
+   "status": "rejected",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "storyboard"
+   ],
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "n28-20261121T215728",
+   "lesson": {
+    "id": "N28",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Words on screen at once in the captions",
+    "target": "middle half 2 to 4.25",
+    "evidence": "median 3 on 35 reels",
+    "support": 35
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "Caption words on screen at once",
+   "section": "s6_compose.quality-bar",
+   "text": "Captions show 2 to 4 words at once (measured: middle half 2 to 4.25, median 3, 35 reels); the kit chunks them, so keep the caption band clear for them.",
+   "kinds": {},
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "animation",
+    "id": "N28",
+    "measure": "words_per_caption",
+    "unit": "",
+    "pass": "within",
+    "row": {
+     "low": 2,
+     "high": 4.25,
+     "median": 3,
+     "n": 35
+    }
+   },
+   "recommendation": "approve",
+   "why": "Your captions already allow at most 4 words at a time, which matches winning reels (2 to 4.25 words, median 3, 35 reels). Adding a measured check confirms the chunks don't end up too long or too short, so I recommend it.",
+   "overturns_your_decision": false,
+   "status": "approved",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "animation"
+   ],
+   "edited": {},
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "n29-20261121T215728",
+   "lesson": {
+    "id": "N29",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Captions sit this far down the frame",
+    "target": "middle half 54% to 72%",
+    "evidence": "median 67% on 35 reels",
+    "support": 35
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "Where the captions sit",
+   "section": "s6_compose.quality-bar",
+   "text": "Captions sit 54% to 72% of the way down the frame (measured: median 67%, 35 reels): never put a face, a sticker or the hero's key art in that band.",
+   "kinds": {},
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "animation",
+    "id": "N29",
+    "measure": "caption_band_y",
+    "unit": "%",
+    "pass": "within",
+    "row": {
+     "low": 0.54,
+     "high": 0.72,
+     "median": 0.67,
+     "n": 35
+    }
+   },
+   "recommendation": "approve",
+   "why": "Winning reels put captions 54% to 72% of the way down the frame (median 67%, 35 reels). Your prompts keep captions at y 1040-1220, about 54-64%, which fits. A check would catch drift, and it would show whether the caption_band_y setting (814 px) really lands in that range. I recommend adding the check.",
+   "overturns_your_decision": false,
+   "status": "approved",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "animation"
+   ],
+   "edited": {},
+   "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "n30-20261121T215728",
+   "lesson": {
+    "id": "N30",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Caption letter height (share of the frame)",
+    "target": "middle half 2% to 3%",
+    "evidence": "median 2% on 35 reels",
+    "support": 35
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "Caption letter size",
+   "section": "s6_compose.quality-bar",
+   "text": "Caption letters are 2% to 3% of the frame height (measured: median 2%, 35 reels); stickers and cards stay at least that big so they read next to the captions.",
+   "kinds": {},
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "animation",
+    "id": "N30",
+    "measure": "caption_text_height",
+    "unit": "%",
+    "pass": "within",
+    "row": {
+     "low": 0.02,
+     "high": 0.03,
+     "median": 0.02,
+     "n": 35
+    }
+   },
+   "recommendation": "approve",
+   "why": "Caption letters in winning reels were 2-3% of the frame height (35 reels). Your 72 px captions are about that size. A measured check keeps them there if the font size or style changes, so I recommend adding it.",
+   "overturns_your_decision": false,
+   "status": "approved",
+   "made_at": "2026-11-21T21:57:28+05:30",
+   "came_back": "",
+   "steps": [
+    "animation"
+   ],
+   "edited": {},
+   "decided_at": "2026-11-22T02:30:00+05:30"
   }
  ],
  "covered": [
@@ -445,21 +1048,6 @@
   },
   {
    "lesson": {
-    "id": "P02",
-    "kind": "pattern",
-    "aspect": "promise_proof",
-    "applies_to": "all",
-    "text": "Make clear what the viewer will get by about 9 s, and back the claim with something shown on screen (a screenshot, a chart, a stat card, example footage or a hard number) by about 11 s.",
-    "target": "promise by 9 s; first on-screen proof by 11 s",
-    "evidence": "most: 26 of 36 reels",
-    "support": 36
-   },
-   "rule": "script.proof-early",
-   "rule_title": "Prove the promise within 12 words",
-   "note": "Your rules already want the proof within the first 12 words, and the retention check R1 wants it by 4.5 s. That is much earlier than this lesson's 9-11 s, so the stricter rule stays."
-  },
-  {
-   "lesson": {
     "id": "P03",
     "kind": "pattern",
     "aspect": "structure",
@@ -487,21 +1075,6 @@
    "rule": "script.tracked-lists",
    "rule_title": "Lists only as tracked payoff lists",
    "note": "Tracked lists already get an on-screen counter (hud), and every item line ticks it with a big #n card (storyboard.beat-item). That is one counter update per item, as this lesson asks."
-  },
-  {
-   "lesson": {
-    "id": "P08",
-    "kind": "pattern",
-    "aspect": "visuals",
-    "applies_to": "all",
-    "text": "Change the picture (a cut, a new card, an overlay, a zoom or a counter tick) at least every 3 s, so it never sits still.",
-    "target": "no still stretch over 3 s",
-    "evidence": "most: 28 of 36 reels",
-    "support": 36
-   },
-   "rule": "study.p08",
-   "rule_title": "Change the picture (a cut, a new card, an overlay, a zoom or a counter tick) at least every 3 s,…",
-   "note": "This lesson is already in the rulebook as study.p08, in both the script and storyboard prompts."
   },
   {
    "lesson": {
@@ -847,24 +1420,84 @@
    "rule": "voices.pace-and-pauses",
    "rule_title": "Voice speed and pauses",
    "note": "Your voice gaps are 0.15 s between lines and 0.45 s between scenes, both under 0.6 s. Pauses over 0.6 s already stay near the measured 0-2%."
-  }
- ],
- "no_step": [
+  },
+  {
+   "lesson": {
+    "id": "P02",
+    "kind": "pattern",
+    "aspect": "promise_proof",
+    "applies_to": "all",
+    "text": "Make clear what the viewer will get by about 9 s. Back the claim by about 11 s with something shown on screen: a screenshot, a chart, a stat card, example footage, a worked case or a hard number.",
+    "target": "promise by 9 s; first on-screen proof by 11 s",
+    "evidence": "most: 27 of 38 reels",
+    "support": 38
+   },
+   "rule": "script.proof-early",
+   "rule_title": "Prove the promise within 12 words",
+   "note": "The lesson asks for the promise by 9 s and proof shown on screen by 11 s. Your rules are already stricter: the proof line starts within the first 12 words (about 5 s), the Retention check R1 wants it by 4.5 s, and the storyboard makes the proof visible as a counter or first result. Nothing to change."
+  },
   {
    "lesson": {
     "id": "P05",
     "kind": "pattern",
     "aspect": "on_screen_text",
     "applies_to": "all",
-    "text": "Keep text on screen almost the whole reel: captions of the spoken words, with key words in a different colour, plus labels on cards.",
-    "target": "text on at least 90% of seconds",
-    "evidence": "nearly all: 34 of 36 reels",
-    "support": 36
+    "text": "Keep text on screen almost the whole reel. Caption the spoken words in small chunks of 1-4 words, white with a shadow, about two-thirds down the frame. Add labels on cards and a headline for the promise or section. In a skit, caption whole lines near the top instead.",
+    "target": "text on at least 90% of seconds; 1-4 caption words at once; captions about 60-75% down the frame",
+    "evidence": "nearly all: 36 of 38 reels",
+    "support": 38
    },
-   "rule": null,
-   "rule_title": "",
-   "note": "The kit draws captions of the spoken words automatically in the caption band; no prompt step writes them. Any caption styling, such as coloured key words, would be a change to the caption code, not a rulebook rule."
+   "rule": "animation.caption-style",
+   "rule_title": "How captions are chunked, look and move",
+   "note": "Every spoken word is already captioned in chunks of at most 4 words (caption_max_words = 4), bold with a stroke and shadow, in a band in the lower-middle of the frame, plus stickers, cards and a hook card. That covers text on screen almost all the time. The skit variant (whole lines at the top) is not a kind ReelGen makes."
   },
+  {
+   "lesson": {
+    "id": "P08",
+    "kind": "pattern",
+    "aspect": "visuals",
+    "applies_to": "all",
+    "text": "Change the picture (a cut, a new card, an overlay above the speaker, a zoom or a counter tick) at least every 3 s, so it never sits still.",
+    "target": "no still stretch over 3 s; about 3-4 big changes per 10 s",
+    "evidence": "most: 29 of 38 reels",
+    "support": 38
+   },
+   "rule": "study.p08",
+   "rule_title": "Change the picture (a cut, a new card, an overlay, a zoom or a counter tick) at least every 3 s,…",
+   "note": "You already approved this lesson as rule study.p08 (a picture change at least every 3 s). The 3-4 big changes per 10 s target is already rule study.n07, with its check. Nothing new to add."
+  },
+  {
+   "lesson": {
+    "id": "P17",
+    "kind": "pattern",
+    "aspect": "sound",
+    "applies_to": "all",
+    "text": "Let the voice carry the reel: no music, or only a brief sting. If a music bed runs, keep it under the voice, and don't count on sound effects to mark the turns.",
+    "target": "music under at most 10% of the speech, or at least 2 dB below the voice",
+    "evidence": "about half: 21 of 38 reels",
+    "support": 38
+   },
+   "rule": "sound.mix-levels",
+   "rule_title": "Sound mix levels, ducking and fades",
+   "note": "The lesson's target is music under at most 10% of the speech, or at least 2 dB below the voice. Your mix already puts the bed at -24 dB against a -16 LUFS voice and ducks it while the voice speaks, so it is far more than 2 dB below. The part about not relying on sound effects held in only about half the reels (21 of 38), which is weaker than the research decision behind your turn hits, so keep the hits."
+  },
+  {
+   "lesson": {
+    "id": "N24",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Cuts per 10 s (measured on the picture)",
+    "target": "middle half 1.5 to 3.64",
+    "evidence": "median 2.33 on 37 reels",
+    "support": 37
+   },
+   "rule": "storyboard.scenes-continuous",
+   "rule_title": "Scenes play as continuous moments",
+   "note": "Winning reels cut 1.5 to 3.6 times per 10 s. Your parts have 3-5 scene transitions plus one or two hard cuts per scene, which comes to about 5-13 cuts in a 30-40 s part, the same range. Camera reframes then add more picture changes, and study.n07 already checks those. Nothing to change."
+  }
+ ],
+ "no_step": [
   {
    "lesson": {
     "id": "N10",
@@ -881,5 +1514,146 @@
    "note": "Text on screen almost every second comes from the captions, which the kit draws automatically over all the narration. No prompt step controls this."
   }
  ],
- "decisions": {}
+ "decisions": {
+  "P13": {
+   "decision": "approved",
+   "support": 38,
+   "text": "Use specific, non-round numbers ([exact count], [exact amount], [1 in N]) as proof instead of vague words like 'a lot'.",
+   "at": "2026-11-22T02:29:59+05:30",
+   "proposal": "p13-20261121T215728"
+  },
+  "N11": {
+   "decision": "approved",
+   "support": 38,
+   "text": "The biggest payoff lands at (share of the length)",
+   "at": "2026-11-22T02:29:59+05:30",
+   "proposal": "n11-20261121T205723"
+  },
+  "N20": {
+   "decision": "approved",
+   "support": 37,
+   "text": "Voice pitch range (semitones)",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n20-20261121T215728"
+  },
+  "N21": {
+   "decision": "approved",
+   "support": 37,
+   "text": "Voice loudness range (loud words minus quiet words)",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n21-20261121T215728"
+  },
+  "N22": {
+   "decision": "approved",
+   "support": 37,
+   "text": "Emphasised words per 10 s",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n22-20261121T215728"
+  },
+  "N28": {
+   "decision": "approved",
+   "support": 35,
+   "text": "Words on screen at once in the captions",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n28-20261121T215728"
+  },
+  "N29": {
+   "decision": "approved",
+   "support": 35,
+   "text": "Captions sit this far down the frame",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n29-20261121T215728"
+  },
+  "N30": {
+   "decision": "approved",
+   "support": 35,
+   "text": "Caption letter height (share of the frame)",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n30-20261121T215728"
+  },
+  "E41": {
+   "decision": "approved",
+   "support": 9,
+   "text": "In a fast numbered list, each item is said as '[Owner]'s [Title]' plus one verb clause of 4-8 words saying what it teaches ('teaches you how to [verb]', 'shows you how to [verb]'). Its last words lead straight into the next owner's name in the same 3-second window. Only the on-screen badge counts the items: no spoken 'next', 'number two' or praise line between them, except 'And' before the last item.",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "e41-20261121T205723"
+  },
+  "P07": {
+   "decision": "approved",
+   "support": 5,
+   "text": "In a skit, trade very short lines at a slower pace and leave small pauses between lines for comic timing.",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "p07-20261121T205723"
+  },
+  "P11": {
+   "decision": "approved",
+   "support": 5,
+   "text": "End a skit on a punchline that calls back a detail or a catchphrase set up earlier, with no ask to the viewer.",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "p11-20261121T205723"
+  },
+  "P15": {
+   "decision": "approved",
+   "support": 5,
+   "text": "Open a skit mid-scene: the first character's first line tells the other character about [the situation or problem] in under 8 words, with that line captioned word for word, and no setup before it.",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "p15-20261121T205723"
+  },
+  "N13": {
+   "decision": "rejected",
+   "support": 38,
+   "text": "Length",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n13-20261121T205723"
+  },
+  "N15": {
+   "decision": "rejected",
+   "support": 37,
+   "text": "Share of the reel with music or an instrument",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n15-20261121T215728"
+  },
+  "N16": {
+   "decision": "rejected",
+   "support": 37,
+   "text": "Share of the speech that has music under it",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n16-20261121T215728"
+  },
+  "N17": {
+   "decision": "rejected",
+   "support": 15,
+   "text": "Music-only moments are louder than the speech by",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n17-20261121T215728"
+  },
+  "N25": {
+   "decision": "rejected",
+   "support": 37,
+   "text": "Zooms per 10 s",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n25-20261121T215728"
+  },
+  "N26": {
+   "decision": "rejected",
+   "support": 37,
+   "text": "Pans per 10 s",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n26-20261121T215728"
+  },
+  "N27": {
+   "decision": "rejected",
+   "support": 37,
+   "text": "Seconds with a zoom or pan",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "n27-20261121T215728"
+  },
+  "E93": {
+   "decision": "rejected",
+   "support": 17,
+   "text": "When a reel ends without an ask, its last line reuses a key word or phrase from the opening line (the same frame, the same object or the same admission), so the ending circles back to the hook.",
+   "at": "2026-11-22T02:30:00+05:30",
+   "proposal": "e93-20261121T205723"
+  }
+ }
 }

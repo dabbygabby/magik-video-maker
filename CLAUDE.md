@@ -113,8 +113,10 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > story picks its kind on New story (Claude suggests the format), its steps get `rulebook.for_kind` and record
 > `reel_kind`. The reel study proposes changes (stage 3): after each research pass Claude drafts add / change / retire
 > proposals on the Rules page (stronger evidence wins; kinds instead of clashes); approving edits the draft; rejected
-> lessons return only when their evidence grows; Script improvements and Write a script are retired. Next stages: new
-> study measures (captions, movement, voice, sound), the creator's own reels as evidence. Design for many kinds of reel.
+> lessons return only when their evidence grows; Script improvements and Write a script are retired. Stage 4: the study
+> measures sound, voice, movement (local, YAMNet) and reads captions (media.json, captions.json; keeps audio + a small
+> video); ReelGen measures its own voices, mix and captions the same way; 74 caption/mix/motion numbers left the code
+> for the rulebook. Next stage: the creator's own reels as evidence. Design for many kinds of reel.
 
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);

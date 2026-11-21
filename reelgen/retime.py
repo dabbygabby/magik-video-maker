@@ -62,7 +62,7 @@ def _span(f: Callable[[float], float], t: Any, dur: Any) -> tuple[Any, Any]:
 
 
 def retime_plan(plan: dict, part: dict, old_lines: list[dict], new_lines: list[dict], new_words: list[dict],
-                new_dur: float) -> dict:
+                new_dur: float, cfg: dict | None = None) -> dict:
     """A copy of `plan` timed to `new_lines` / `new_words` (the voice) instead of `old_lines`."""
     old_dur = float(plan.get("duration") or (max((float(ln["end"]) for ln in old_lines), default=0.0)))
     f = time_map(anchors(old_lines, new_lines, old_dur, new_dur))
@@ -89,7 +89,7 @@ def retime_plan(plan: dict, part: dict, old_lines: list[dict], new_lines: list[d
     # isn't emphasised again every time it comes back)
     old_emph = [c["emphasis"] for c in plan.get("captions") or [] if c.get("emphasis")]
     caps, j = [], 0
-    for g in s5_plan.caption_groups(new_words):
+    for g in s5_plan.caption_groups(new_words, cfg):
         words = [w["w"] for w in g["words"]]
         norm = {s5_plan._norm(w) for w in words}
         k = next((k for k in range(j, min(j + 3, len(old_emph))) if s5_plan._norm(old_emph[k]) in norm), None)
@@ -110,7 +110,7 @@ def retime_plan(plan: dict, part: dict, old_lines: list[dict], new_lines: list[d
     return out
 
 
-def retime_job(job_dir: Path, old_lines: list[dict]) -> bool:
+def retime_job(job_dir: Path, old_lines: list[dict], cfg: dict | None = None) -> bool:
     """Re-time `job_dir/plan.json` from `old_lines` to the job's current lines.json / words.json / envelope.json.
     Returns False when there is no plan to re-time."""
     plan_path = Path(job_dir) / "plan.json"
@@ -120,6 +120,6 @@ def retime_job(job_dir: Path, old_lines: list[dict]) -> bool:
     lines = read("lines.json")
     lines = lines["lines"] if isinstance(lines, dict) else lines
     new = retime_plan(read("plan.json"), read("part.json"), old_lines, lines, read("words.json")["words"],
-                      float(read("envelope.json")["duration"]))
+                      float(read("envelope.json")["duration"]), cfg)
     plan_path.write_text(json.dumps(new, ensure_ascii=False, indent=2), encoding="utf-8")
     return True

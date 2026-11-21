@@ -54,6 +54,23 @@ NUMBERS = [
     ("N12", ("derived", "devices_per_min"), "Retention devices a minute", ""),
     ("N13", ("measured", "duration_s"), "Length", "s"),
     ("N14", ("measured", "silent_share"), "Time in pauses over 0.6 s", "%"),
+    ("N15", ("media", "sound", "music_share"), "Share of the reel with music or an instrument", "%"),
+    ("N16", ("media", "sound", "music_under_voice"), "Share of the speech that has music under it", "%"),
+    ("N17", ("media", "sound", "music_level_db"), "Music-only moments are louder than the speech by", "dB"),
+    # N18 (sound effects per 10 s) and N19 (turns with a hit) stay out until effects under speech are detected
+    # reliably: tuned on 5 ReelGen reels (21 Nov 2026) the detector found ~1 in 6 effects under speech and ~40% of
+    # what it reported was real. media.json still records them (sound.sfx_per_10s, sound.hit_on_turn_share).
+    ("N20", ("media", "voice", "pitch_range_st"), "Voice pitch range (semitones)", "st"),
+    ("N21", ("media", "voice", "loudness_range_db"), "Voice loudness range (loud words minus quiet words)", "dB"),
+    ("N22", ("media", "voice", "emphasis_per_10s"), "Emphasised words per 10 s", ""),
+    ("N23", ("media", "voice", "pause_before_payoff_s"), "Pause right before the payoff", "s"),
+    ("N24", ("media", "movement", "cuts_per_10s"), "Cuts per 10 s (measured on the picture)", ""),
+    ("N25", ("media", "movement", "zooms_per_10s"), "Zooms per 10 s", ""),
+    ("N26", ("media", "movement", "pans_per_10s"), "Pans per 10 s", ""),
+    ("N27", ("media", "movement", "camera_move_share"), "Seconds with a zoom or pan", "%"),
+    ("N28", ("captions", "words_per_caption"), "Words on screen at once in the captions", ""),
+    ("N29", ("captions", "band_y"), "Captions sit this far down the frame", "%"),
+    ("N30", ("captions", "text_height"), "Caption letter height (share of the frame)", "%"),
 ]
 CHOICES = [
     ("Hook type", ("read", "hook", "type")),
@@ -202,6 +219,8 @@ def show_value(v: float | None, unit: str) -> str:
         return f"{round(100 * v)}%"
     if unit == "s":
         return f"{v:g} s"
+    if unit in ("dB", "st"):
+        return f"{v:g} {unit}"
     return f"{v:g}"
 
 
