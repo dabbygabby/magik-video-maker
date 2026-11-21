@@ -243,8 +243,6 @@ export interface Task {
     | "story_storyboard"
     | "story_animate"
     | "design_voice"
-    | "playbook_marks"
-    | "playbook_trial";
   label: string; // e.g. "Drawing Riya"
   status: TaskStatus;
   step: string; // what it is doing now, e.g. "Writing the character sheet", "Drawing", "Checking the drawing"
@@ -252,7 +250,7 @@ export interface Task {
   finished_at: string | null;
   error: string | null;
   // the new library item, or the story whose step finished
-  result: { kind: LibraryKind; id: string } | { kind: "story"; id: string; step: StepName } | PlaybookTaskResult | null;
+  result: { kind: LibraryKind; id: string } | { kind: "story"; id: string; step: StepName } | null;
 }
 
 export interface DrawCharacterRequest {
@@ -358,6 +356,8 @@ export interface StorySummary {
   look: string;
   parts: number;
   language: StoryLanguage; // captions and voice language; script line fields keep their names
+  format: string; // list, story, explainer, ...
+  production: string; // animation, talking_head, ...
   origin: "studio" | "terminal"; // made here, or found in work/ from the command line
   current: StepName; // the first step that isn't approved
   current_status: StepStatus;
@@ -374,7 +374,21 @@ export interface CreateStoryRequest {
   look: string;
   parts: 1 | 3;
   language?: StoryLanguage; // default hinglish
+  format?: string; // default story
+  production?: string; // default animation
   source: { kind: "transcript"; transcript: string } | { kind: "brief"; brief: string };
+}
+
+export interface SetKindRequest {
+  format: string;
+  production: string;
+}
+
+export type StorySourceRequest = CreateStoryRequest["source"];
+
+export interface SuggestKindResponse {
+  format: string;
+  why: string;
 }
 
 export interface SetLanguageRequest {
@@ -514,8 +528,8 @@ export interface StoryScript {
   title: string;
   logline: string;
   parts: ScriptPart[];
-  playbook_version?: number | null; // the published playbook the script was written with
-  hooks_playbook_version?: number | null; // and the one the hooks and CTA were rewritten with
+  rulebook_version?: number | null; // the published rulebook the script was written with
+  hooks_rulebook_version?: number | null; // and the one the hooks and CTA were rewritten with
 }
 
 export interface LineEdit {
@@ -810,8 +824,8 @@ export interface StoryboardPart {
   audio: string | null; // the part's mix (or its voice track before the mix), to play along; null while estimated
   estimated: boolean; // planned on line times estimated from the script; Voices re-times it to the real voice
   shots: StoryboardShot[]; // empty until the part is planned
-  playbook_version: number | null; // the published playbook it was planned with; null when planned without one
-  checks: RetentionCheck[]; // the playbook's picture numbers, estimated from the plan (advice)
+  rulebook_version: number | null; // the published rulebook it was planned with; null when planned without one
+  checks: RetentionCheck[]; // the reel study's face checks, from the plan (advice)
 }
 
 /** GET /api/stories/{id}/storyboard */
@@ -842,143 +856,12 @@ export interface AnimationPart {
   rounds: number; // fix rounds the compose stage needed
   errors: number; // HyperFrames check errors left (0 when it passed)
   warnings: number;
-  checks: RetentionCheck[]; // the playbook's picture numbers: changes measured on the animation, faces from the plan
+  checks: RetentionCheck[]; // the reel study's picture checks: changes measured on the animation, faces from the plan
 }
 
 /** GET /api/stories/{id}/animation */
 export interface StoryAnimation {
   parts: AnimationPart[];
-}
-
-// ---------------------------------------------------------------------------- script improvements
-
-export type PlaybookKind = "proven" | "pattern" | "confirmed" | "number" | "technique" | "hypothesis";
-export type PlaybookMark = "fits" | "covered" | "not_applicable" | "clashes";
-
-/** Result of a playbook task: "marks", or the trial's id. */
-export interface PlaybookTaskResult {
-  kind: "playbook";
-  id: string;
-}
-
-export interface NumberRow {
-  median: number;
-  low: number;
-  high: number;
-  min: number;
-  max: number;
-  n: number;
-}
-
-export interface PlaybookItem {
-  id: string;
-  kind: PlaybookKind;
-  aspect?: string;
-  applies_to?: string;
-  text: string;
-  target?: string;
-  evidence?: string;
-  unit?: string | null;
-  all?: NumberRow | null;
-  by_format?: Record<string, NumberRow>;
-  by_language?: Record<string, NumberRow>;
-  mark?: PlaybookMark | null;
-  reason?: string;
-  marked_by?: "claude" | "you" | null;
-  on?: boolean;
-  on_by?: "claude" | "you" | null;
-  changed?: boolean;
-}
-
-export interface PlaybookSource {
-  exported_at?: string | null;
-  playbook_version?: number | null;
-  rulebook_version?: number | null;
-  reels?: number;
-  formats?: Record<string, number>;
-  languages?: Record<string, number>;
-  number_languages?: string[];
-}
-
-export interface PlaybookVersionSummary {
-  version: number;
-  published_at: string;
-  note?: string;
-  items_on: number;
-  source: PlaybookSource;
-}
-
-export interface PlaybookVersion {
-  version: number;
-  published_at: string;
-  note?: string;
-  source: PlaybookSource;
-  items: PlaybookItem[];
-}
-
-export interface PlaybookTrialSummary {
-  id: string;
-  story: string;
-  title: string;
-  part: number;
-  language: string;
-  playbook_version: number | null;
-  created_at: string | null;
-}
-
-export interface PlaybookCounts {
-  fits: number;
-  covered: number;
-  not_applicable: number;
-  clashes: number;
-  unmarked: number;
-  on: number;
-}
-
-/** GET /api/script-improvements */
-export interface ScriptImprovements {
-  source?: PlaybookSource | null;
-  fetched_at?: string | null;
-  marked_at?: string | null;
-  items: PlaybookItem[];
-  counts: PlaybookCounts;
-  versions: PlaybookVersionSummary[];
-  current?: number | null;
-  running?: Task | null;
-  trials: PlaybookTrialSummary[];
-}
-
-export interface TrialSide {
-  part: ScriptPart;
-  duration: number;
-  checks: RetentionCheck[];
-  playbook_checks: RetentionCheck[];
-}
-
-export interface PlaybookTrial {
-  id: string;
-  story: string;
-  title: string;
-  part: number;
-  language: string;
-  playbook_version: number | null;
-  created_at: string | null;
-  with_playbook: TrialSide;
-  without_playbook: TrialSide;
-}
-
-export interface SetPlaybookItemRequest {
-  on?: boolean | null;
-  mark?: PlaybookMark | null;
-}
-
-export interface PublishPlaybookRequest {
-  note?: string;
-}
-
-export interface PlaybookTrialRequest {
-  story_id: string;
-  part?: number;
 }
 
 // ---- Reel study (examples/reel-study/game/web/api.md) ----
@@ -1649,119 +1532,6 @@ export interface StudyJobDetailsRequest {
   followers?: number | null;
 }
 
-export interface StudyScriptRequest {
-  material: string;
-  language: "english" | "hindi" | "hinglish";
-  seconds: number;
-  format: "auto" | StudyFormat | (string & {});
-  production: "any" | "talking head" | "2D animation" | "screen recording" | "b-roll and voiceover" | (string & {});
-  audience: string;
-  notes: string;
-}
-
-export interface StudyScriptBeat {
-  t0: number;
-  t1: number;
-  job: StudyRoundJob | (string & {});
-  said: string;
-  said_roman: string;
-  on_screen: string;
-  picture: string;
-  camera: string;
-  sound: string;
-  delivery: string;
-  note: string;
-  rules: string[];
-}
-
-export interface StudyScriptDoc {
-  title: string;
-  logline: string;
-  cover_text: string;
-  beats: StudyScriptBeat[];
-  rules_followed: { id: string; how: string }[];
-  rules_not_followed: { id: string; why: string }[];
-  director_notes: string;
-}
-
-export interface StudyScriptMetrics {
-  beats: number;
-  words: number;
-  seconds: number;
-  spoken_seconds: number;
-  words_per_second: number;
-  first_words: string;
-  rules_cited: Record<string, number>;
-  jobs: Record<string, number>;
-  problems: string[];
-}
-
-export interface StudyScriptCheck {
-  id: string;
-  label: string;
-  script: string;
-  winners: string;
-  ok: boolean;
-  verdict:
-    | "in line"
-    | "lower than most winners"
-    | "higher than most winners"
-    | "later than most winners"
-    | "fewer than most winners"
-    | "none in the script"
-    | (string & {});
-}
-
-export interface StudyScriptVersion {
-  version: number;
-  created: string;
-  status: "writing" | "done" | "failed";
-  request: StudyScriptRequest & { id?: string; created?: string; title?: string };
-  rulebook_version: number;
-  rulebook_active: number;
-  rulebook_rules: string[];
-  playbook_version?: number | null;
-  playbook_reels?: number | null;
-  playbook_patterns?: string[] | null;
-  model: string | null;
-  with_rules: StudyScriptDoc | null;
-  without_rules: StudyScriptDoc | null;
-  metrics: { with_rules: StudyScriptMetrics | null; without_rules: StudyScriptMetrics | null };
-  checks?: {
-    scope: string;
-    reels: number;
-    pace_note: string | null;
-    with_rules: StudyScriptCheck[] | null;
-    without_rules: StudyScriptCheck[] | null;
-    retry: {
-      missed_before: string[];
-      missed_after: string[] | null;
-      problems_after: string[];
-      kept: "rewrite" | "first";
-    } | null;
-  } | null;
-  error: string | null;
-  seconds: number | null;
-  cost_usd: number | null;
-  pid: number | null;
-}
-
-export interface StudyScript {
-  request: StudyScriptRequest & { id: string; created: string; title: string };
-  versions: StudyScriptVersion[];
-}
-
-export interface StudyScriptRow {
-  id: string;
-  created: string;
-  title: string;
-  language: string;
-  seconds: number;
-  format: string;
-  versions: number;
-  latest: { version: number; status: "writing" | "done" | "failed"; rulebook_version: number } | null;
-}
-
 // ---- Rules (the single rulebook) ----
 
 export type RuleSource = "creator" | "channel_data" | "research" | "reel_study";
@@ -1782,22 +1552,32 @@ export interface RuleSetting {
 }
 
 export interface RuleCheck {
-  engine: string;
+  engine: string; // "retention" (the Retention step's checks) or "measure" (a number the reel study measured)
   step: string;
   id: string;
-  kind: string;
-  params: Record<string, unknown>;
-  broken: "fail" | "warn";
-  confidence: string;
-  fix: string;
+  // retention checks
+  kind?: string;
+  params?: Record<string, unknown>;
+  broken?: "fail" | "warn";
+  confidence?: string;
+  fix?: string;
+  // measured checks: what is measured, how it passes, and what winning reels showed
+  measure?: string;
+  pass?: "at_least_low" | "at_most_high" | "within" | "is_true";
+  unit?: string;
+  row?: { low?: number; high?: number; median?: number; n?: number };
 }
+
+export type KindDimension = "format" | "production" | "language";
+export type KindFilter = Partial<Record<KindDimension, string>>; // one chosen value per dimension
+export type RuleKinds = Partial<Record<KindDimension, string[]>>;
 
 export interface Rule {
   id: string;
   title: string;
   source: RuleSource;
   evidence: string;
-  kinds: Record<string, string[]>;
+  kinds: RuleKinds;
   status: "active" | "retired";
   placements: RulePlacement[];
   settings: RuleSetting[];
@@ -1823,14 +1603,6 @@ export interface RuleVersion {
   rules: number;
 }
 
-export interface PlaybookRule {
-  id: string;
-  kind: string;
-  text: string;
-  target: string;
-  steps: RuleStep[];
-}
-
 export interface RulesView {
   draft_version: number;
   published_version: number | null;
@@ -1840,10 +1612,53 @@ export interface RulesView {
   sections: Record<string, RuleSection>;
   rules: RuleView[];
   versions: RuleVersion[];
-  playbook: { version: number | null; items: PlaybookRule[] };
+  kind_values: Record<KindDimension, string[]>;
+  open_proposals: number;
 }
 
 export interface RulePrompts {
   step: string;
   prompts: { name: string; text: string }[];
 }
+
+export interface Lesson { id: string; kind: string; aspect: string; applies_to: string; text: string; target: string; evidence: string; support: number }
+export interface ProposalSetting { key: string; value: number | boolean | string; before: number | boolean | string | null; label: string; unit: string }
+export interface ProposalCheck { measure: string; pass: string; row: { low?: number; high?: number; median?: number; n?: number } }
+export interface Proposal {
+  id: string;
+  lesson: Lesson;
+  action: "add" | "change" | "retire";
+  target: string | null;
+  target_title: string;
+  before: { section: string; text: string }[];
+  title: string;
+  section: string | null;
+  text: string;
+  kinds: Record<string, string[]>;
+  settings: ProposalSetting[];
+  check: ProposalCheck | null;
+  recommendation: "approve" | "reject";
+  why: string;
+  overturns_your_decision: boolean;
+  status: "open" | "approved" | "rejected";
+  made_at: string;
+  came_back: string;
+  steps: RuleStep[];
+}
+export interface LessonNote { lesson: Lesson; rule: string | null; rule_title: string; note: string }
+export interface TrialSummary { id: string; story_id: string; story_title: string; part: number; proposals: string[]; status: "running" | "done" | "failed"; made_at: string; error: string | null }
+export interface TrialSide { lines: { scene: string; speaker: string; text: string; beat: string }[]; duration: number; checks: RetentionCheck[] }
+export interface Trial extends TrialSummary { current: TrialSide | null; with_proposals: TrialSide | null }
+export interface ProposalsView {
+  running: { id: string; step: string } | null;
+  study_version: number | null;
+  last_version: number | null;
+  made_at: string;
+  open: Proposal[];
+  decided: Proposal[];
+  covered: LessonNote[];
+  no_step: LessonNote[];
+  trials: TrialSummary[];
+}
+export interface ApproveProposalRequest { title?: string; text?: string; kinds?: Record<string, string[]> }
+export interface StartTrialRequest { story_id: string; part: number; proposals: string[] }

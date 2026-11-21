@@ -33,8 +33,10 @@ Served by `reelgen/studio/server.py` on :4101, reached through the Next rewrites
 | GET | /api/sources | SourceFile[]: transcripts in input/ (.srt, .vtt, .json) |
 | POST | /api/sources | UploadTranscriptRequest -> SourceFile (validated, at most 2 MB) |
 | GET | /api/stories | StorySummary[] newest first: studio stories and stories made with the CLI |
-| POST | /api/stories | CreateStoryRequest -> Story (source approved; the bible runs next). `language`: hinglish (default) / english / hindi |
+| POST | /api/stories | CreateStoryRequest -> Story (source approved; the bible runs next). `language`: hinglish (default) / english / hindi; `format`: list / story (default) / explainer / demo / skit / opinion / news / other; `production`: animation (default; the only one accepted so far) |
 | PUT | /api/stories/{id}/language | SetLanguageRequest `{language}` -> Story. Before the script exists it just changes; afterwards script, hooks, retention, storyboard, voices, sound and animate are marked stale (the drawings stay); 409 while a step runs |
+| PUT | /api/stories/{id}/kind | SetKindRequest `{format, production}` -> Story. Same staleness rules as language (nothing stale before the script exists; 409 while a step runs). Only production `animation` is accepted so far (else 400) |
+| POST | /api/stories/suggest-kind | SuggestKindRequest `{source}` (same source shape as create) -> KindSuggestion `{format, why}`; 400 when the source is empty or unreadable |
 | GET | /api/stories/{id} | Story: its steps (source, bible, script, hooks, retention, cast, kit, storyboard, voices, sound, animate) with their status |
 | POST | /api/stories/{id}/steps/{step}/run | RunStepRequest `{note?, item?}` -> Task. 409 unless the previous step is approved and nothing runs; `item` (DrawingRef) redraws one picture on the cast or kit step once it has run |
 | POST | /api/stories/{id}/steps/{step}/approve | Story (409 unless the step is waiting for approval) |
@@ -53,32 +55,22 @@ Served by `reelgen/studio/server.py` on :4101, reached through the Next rewrites
 | GET | /api/stories/{id}/retention | StoryRetention: checks and suggested rewrites per voiced part |
 | GET | /api/stories/{id}/sound | StorySound: music bed, hit palette, per-part slots with up to 3 Freesound candidates |
 | PUT | /api/stories/{id}/sound/slots/{slot_id} | ChooseSoundRequest -> StorySound (marks the mix out of date) |
-| GET | /api/script-improvements | ScriptImprovements: the reviewed playbook draft (`source` = the reel-study export's metadata, `items` with Claude's or the creator's `mark` and `reason` and the `on` switch, `counts`), published `versions` newest first, `current` version, the `running` playbook task if any, and `trials` |
-| POST | /api/script-improvements/refresh | ScriptImprovements after re-exporting the playbook from examples/reel-study (items whose text is unchanged keep their mark and switch; new or changed ones come back unmarked and off, `changed` true) |
-| POST | /api/script-improvements/marks | Task `playbook_marks`: Claude marks every item fits / covered / not_applicable / clashes with a one-line reason and switches on what fits; never overrides a mark or switch the creator set |
-| PATCH | /api/script-improvements/items/{id} | SetPlaybookItemRequest `{on?, mark?}` -> ScriptImprovements (the creator's own switch or mark); 404 unknown item |
-| POST | /api/script-improvements/publish | PublishPlaybookRequest `{note}` -> ScriptImprovements with the new version (rules/playbook/v<N>.json); 400 when nothing is switched on |
-| GET | /api/script-improvements/versions/{n} | PlaybookVersion (the switched-on items as published); 404 unknown version |
-| POST | /api/script-improvements/trials | PlaybookTrialRequest `{story_id, part}` -> Task `playbook_trial` (one part written with and without the newest published playbook); 400 until a version is published and the story has its bible |
-| GET | /api/script-improvements/trials/{id} | PlaybookTrial: `with_playbook` / `without_playbook`, each the written part, its estimated duration, ReelGen's own retention checks and the playbook's number checks |
 
-The script step writes the newest published playbook into the script and hooks prompts (`{{playbook}}`, filtered for
-the story's language); `StoryScript.playbook_version` and `hooks_playbook_version` say which version each was written
-with (null: none published). The Retention check adds the playbook's number checks to each part (`id`
-`playbook-N03` etc., status pass or warn, advice only: never offered as an automatic fix).
+`StoryScript.rulebook_version` and `hooks_rulebook_version` say which rulebook version the script and the hooks were written
+with (null: written before the rulebook). Script improvements (`/api/script-improvements`) was retired in decision 0022.
 
 ### Rules (decision 0022)
 
 | Method | Path | Shape |
 |---|---|---|
-| GET | /api/rules | RulesView: `rules` (each Rule with its `steps` and `state` new / edited / retired against the published version), `sections` (prompt slot → prompt, step, title), `changed` rule ids, `draft_version`, `published_version`, `published_at`, `versions` newest first, and the published reel-study `playbook` items with the steps they reach (read-only) |
+| GET | /api/rules | RulesView: `rules` (each Rule with its `steps` and `state` new / edited / retired against the published version), `sections` (prompt slot → prompt, step, title), `changed` rule ids, `draft_version`, `published_version`, `published_at`, `versions` newest first, and the published reel-study `playbook` items with the steps they reach (read-only), and `kind_values` (the names a rule's `kinds` can use) |
 | PUT | /api/rules/{id} | Rule → RulesView: replaces the rule in the draft (its history is kept; the id can't change: 400); 400 when the draft would be invalid |
 | POST | /api/rules | Rule → RulesView: adds a rule to the draft; 409 when the id exists |
 | DELETE | /api/rules/{id} | RulesView: retires a published rule in the draft, or removes a draft-only one; 404 unknown |
 | POST | /api/rules/{id}/restore | RulesView: a retired rule becomes active again |
 | POST | /api/rules/discard | RulesView: the draft goes back to the newest published version |
 | POST | /api/rules/publish | PublishRulesRequest `{note}` → RulesView: the draft becomes the next version (each changed rule's history gets an entry); 400 when nothing changed |
-| GET | /api/rules/prompt/{step} | RulePrompts: the step's prompts filled with the draft's rules (`{{variables}}` left as they are); 404 unknown step |
+| GET | /api/rules/prompt/{step} | RulePrompts: the step's prompts filled with the draft's rules (`{{variables}}` left as they are); optional query `format`, `production`, `language` fill them with only the rules for that kind of reel (400 unknown value); 404 unknown step |
 
 ### Reel study (decision 0021)
 
@@ -109,10 +101,9 @@ The reel-study engine's own API, served by the studio under `/api/reel-study` (`
 | GET | /api/reel-study/queue | `{worker, queued, waiting, playing, fetching}` |
 | GET | /api/reel-study/videos/{job_id} | The job's video (range requests; 404 while its reel is played) |
 | GET | /api/reel-study/shots/{reel}/{round}/{file} | One judged screenshot (404 while the reel is played) |
-| GET | /api/reel-study/scripts, /scripts/{id} | Scripts written from any material, with every version |
-| POST | /api/reel-study/scripts | StudyScriptRequest `{material, language, seconds, format, production, audience, notes}` -> the script (version 1 writing) |
-| POST | /api/reel-study/scripts/{id}/versions | Optional StudyScriptRequest with fields to change -> the script with a new version writing; 409 while one writes |
 
-Every StorySummary / Story has `language` (hinglish | english | hindi). A script line's `hinglish` field is always what
+Write a script (`/api/reel-study/scripts...`) was retired in decision 0022: the study's lessons now arrive as proposals on the Rules page.
+
+Every StorySummary / Story has `language` (hinglish | english | hindi), `format` (default story) and `production` (default animation). A script line's `hinglish` field is always what
 the captions show and `devanagari` what the voice reads: Hinglish = Roman captions + Devanagari voice text; English =
 the English line in both; Hindi = the Devanagari line in both (decision 0020).

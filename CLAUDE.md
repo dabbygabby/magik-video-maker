@@ -103,13 +103,18 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > hooks prompts get the newest version as `{{playbook}}`, our own rules win where they clash, and the Retention check
 > shows its numbers as advice. The storyboard planner (`s5_plan_script.md`) gets the picture items too; faces are
 > checked on the storyboard, picture changes measured on the animation (one frame a second, the reel study's measure).
+> Retired 2026-11-21 (ADR 0022): the Script improvements page, `rules/playbook/` and the study's Write a script page; the lessons are rulebook rules `study.*` and the study proposes changes on the Rules page.
 
 > Decided 2026-11-21 (one rulebook, ADR 0022): every rule a step follows lives in `rules/rulebook/` (`reelgen/rulebook.py`):
 > prompt text (prompts hold `{{rules:<section>}}` slots that `render_prompt` fills), rule numbers (merged into the config
 > by `load_config`; they left config.yaml) and the retention checks (rules/retention.json is gone). The creator edits a
 > draft on the studio's Rules page and publishes versions; steps use the newest and record `rulebook_version`. v1
-> reproduces the old prompts exactly. Next stages: reel kind on New story, the reel study proposing changes, new study
-> measures (captions, movement, voice, sound), the creator's own reels as evidence. Design for many kinds of reel.
+> reproduces the old prompts exactly. A rule may be tied to kinds of reel (format, production, language; stage 2): a
+> story picks its kind on New story (Claude suggests the format), its steps get `rulebook.for_kind` and record
+> `reel_kind`. The reel study proposes changes (stage 3): after each research pass Claude drafts add / change / retire
+> proposals on the Rules page (stronger evidence wins; kinds instead of clashes); approving edits the draft; rejected
+> lessons return only when their evidence grows; Script improvements and Write a script are retired. Next stages: new
+> study measures (captions, movement, voice, sound), the creator's own reels as evidence. Design for many kinds of reel.
 
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);

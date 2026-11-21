@@ -55,7 +55,7 @@ export function AnimationView({ storyId, live, onRedoShot, onReanimatePart }: Pr
             part={p}
             onRedoShot={onRedoShot && ((s) => onRedoShot({ ref: { kind: "shot", part: p.part, id: s.id }, label: `part ${p.part} · shot ${s.id}` }))}
           />
-          {p.src && <CheckSection title="Playbook picture numbers (advice)" checks={p.checks} />}
+          {p.src && <CheckSection title="Reel study picture numbers (advice)" checks={p.checks} />}
         </TabsContent>
       ))}
     </Tabs>

@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 3,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -133,6 +133,126 @@
    "step": "sound",
    "title": "How to pick the music bed",
    "joiner": "\n"
+  },
+  "s0_script.study-proven": {
+   "prompt": "s0_script",
+   "step": "script",
+   "title": "From the reel study: proven rules",
+   "joiner": "\n",
+   "header": "### Proven rules (follow them)",
+   "after": "\n\n"
+  },
+  "s0_script.study-patterns": {
+   "prompt": "s0_script",
+   "step": "script",
+   "title": "From the reel study: patterns most winning reels follow",
+   "joiner": "\n",
+   "header": "### Patterns most winning reels follow",
+   "after": "\n\n"
+  },
+  "s0_script.study-findings": {
+   "prompt": "s0_script",
+   "step": "script",
+   "title": "From the reel study: also true of winning reels",
+   "joiner": "\n",
+   "header": "### Also true of winning reels",
+   "after": "\n\n"
+  },
+  "s0_script.study-numbers": {
+   "prompt": "s0_script",
+   "step": "script",
+   "title": "From the reel study: numbers to aim for",
+   "joiner": "\n",
+   "header": "### Numbers to aim for",
+   "after": "\n\n"
+  },
+  "s0_script.study-testing": {
+   "prompt": "s0_script",
+   "step": "script",
+   "title": "From the reel study: being tested",
+   "joiner": "\n",
+   "header": "### Being tested (unproven; use only where it plainly fits)",
+   "after": "\n\n"
+  },
+  "s0_hooks.study-proven": {
+   "prompt": "s0_hooks",
+   "step": "hooks",
+   "title": "From the reel study: proven rules",
+   "joiner": "\n",
+   "header": "### Proven rules (follow them)",
+   "after": "\n\n"
+  },
+  "s0_hooks.study-patterns": {
+   "prompt": "s0_hooks",
+   "step": "hooks",
+   "title": "From the reel study: patterns most winning reels follow",
+   "joiner": "\n",
+   "header": "### Patterns most winning reels follow",
+   "after": "\n\n"
+  },
+  "s0_hooks.study-findings": {
+   "prompt": "s0_hooks",
+   "step": "hooks",
+   "title": "From the reel study: also true of winning reels",
+   "joiner": "\n",
+   "header": "### Also true of winning reels",
+   "after": "\n\n"
+  },
+  "s0_hooks.study-numbers": {
+   "prompt": "s0_hooks",
+   "step": "hooks",
+   "title": "From the reel study: numbers to aim for",
+   "joiner": "\n",
+   "header": "### Numbers to aim for",
+   "after": "\n\n"
+  },
+  "s0_hooks.study-testing": {
+   "prompt": "s0_hooks",
+   "step": "hooks",
+   "title": "From the reel study: being tested",
+   "joiner": "\n",
+   "header": "### Being tested (unproven; use only where it plainly fits)",
+   "after": "\n\n"
+  },
+  "s5_plan_script.study-proven": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "From the reel study: proven rules",
+   "joiner": "\n",
+   "header": "### Proven rules (follow them)",
+   "after": "\n\n"
+  },
+  "s5_plan_script.study-patterns": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "From the reel study: patterns most winning reels follow",
+   "joiner": "\n",
+   "header": "### Patterns most winning reels follow",
+   "after": "\n\n"
+  },
+  "s5_plan_script.study-findings": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "From the reel study: also true of winning reels",
+   "joiner": "\n",
+   "header": "### Also true of winning reels",
+   "after": "\n\n"
+  },
+  "s5_plan_script.study-numbers": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "From the reel study: numbers to aim for",
+   "joiner": "\n",
+   "header": "### Numbers to aim for",
+   "after": "\n\n"
+  },
+  "s5_plan_script.study-testing": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "From the reel study: being tested",
+   "joiner": "\n",
+   "header": "### Being tested (unproven; use only where it plainly fits)",
+   "after": "\n\n"
   }
  },
  "groups": {
@@ -451,7 +571,11 @@
    "title": "Adapt the story freely, keep its heart",
    "source": "creator",
    "evidence": "",
-   "kinds": {},
+   "kinds": {
+    "format": [
+     "story"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -466,6 +590,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s0_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -911,7 +1040,11 @@
    "title": "Continuous shots keep setting and characters",
    "source": "creator",
    "evidence": "Series mode staging (docs/series-mode.md, 2026-11-18).",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -926,6 +1059,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -934,7 +1072,11 @@
    "title": "At most three characters per shot",
    "source": "creator",
    "evidence": "",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -949,6 +1091,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -957,7 +1104,11 @@
    "title": "Scenes play as continuous moments",
    "source": "creator",
    "evidence": "Series mode (docs/series-mode.md, 2026-11-18).",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -972,6 +1123,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -980,7 +1136,11 @@
    "title": "One shot per line, 1.5 to 6 seconds",
    "source": "creator",
    "evidence": "",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -995,6 +1155,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1003,7 +1168,11 @@
    "title": "Characters act and move",
    "source": "creator",
    "evidence": "",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1018,6 +1187,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1026,7 +1200,11 @@
    "title": "Jointed characters use arm gestures",
    "source": "creator",
    "evidence": "Rubber-hose rig (docs/rig.md, ADR 0017, 2026-11-20).",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1041,6 +1219,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1049,7 +1232,11 @@
    "title": "Stage on the ground line, heads in the safe band",
    "source": "creator",
    "evidence": "Deterministic staging (reelgen/staging.py, 2026-11-18).",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1064,6 +1251,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1072,7 +1264,11 @@
    "title": "Props come from the library only",
    "source": "creator",
    "evidence": "",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1087,6 +1283,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1095,7 +1296,11 @@
    "title": "Close first, look next, then reveal wide",
    "source": "creator",
    "evidence": "",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1110,6 +1315,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1118,7 +1328,11 @@
    "title": "Every shot has a camera move that serves the line",
    "source": "creator",
    "evidence": "",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1133,6 +1347,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1141,7 +1360,11 @@
    "title": "Mouths move only for the speaker",
    "source": "creator",
    "evidence": "",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1156,6 +1379,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1302,7 +1530,11 @@
    "title": "Draw one layered art layer per setting",
    "source": "creator",
    "evidence": "House style (CLAUDE.md section 6) and docs/compose-kit.md.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1317,6 +1549,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_compose.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1325,7 +1562,11 @@
    "title": "Return one entry per plan shot",
    "source": "creator",
    "evidence": "docs/compose-kit.md.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1340,6 +1581,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_compose.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1348,7 +1594,11 @@
    "title": "Draw the plan's props from flat shapes",
    "source": "creator",
    "evidence": "docs/compose-kit.md.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1363,6 +1613,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_compose.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1371,7 +1626,11 @@
    "title": "Optional edge foreground for depth",
    "source": "creator",
    "evidence": "docs/compose-kit.md.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1386,6 +1645,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_compose.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1394,7 +1658,11 @@
    "title": "Words only in short HTML stickers",
    "source": "creator",
    "evidence": "docs/compose-kit.md; text rule shared with the shot step.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1409,6 +1677,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_compose.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1417,7 +1690,11 @@
    "title": "Choreograph props and secondary motion",
    "source": "creator",
    "evidence": "Motion style in CLAUDE.md section 6 (back.out(1.4) props, power2.inOut camera).",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1432,6 +1709,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_compose.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1440,7 +1722,11 @@
    "title": "Scope extra css to its setting or shot",
    "source": "creator",
    "evidence": "docs/compose-kit.md hard rules.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1455,6 +1741,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_compose.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1463,7 +1754,11 @@
    "title": "Readable on a phone, big hero, always moving",
    "source": "creator",
    "evidence": "House style and mood rules (CLAUDE.md section 6).",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1478,6 +1773,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_compose.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1486,7 +1786,11 @@
    "title": "Do not draw backgrounds, characters or props",
    "source": "creator",
    "evidence": "docs/compose-kit.md: the kit draws them.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1501,6 +1805,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1509,7 +1818,11 @@
    "title": "Light, atmosphere and story graphics in fx",
    "source": "creator",
    "evidence": "docs/compose-kit.md.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1524,6 +1837,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1532,7 +1850,11 @@
    "title": "Never emit placeholders or missing selectors",
    "source": "creator",
    "evidence": "docs/compose-kit.md hard rules.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1547,6 +1869,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1555,7 +1882,11 @@
    "title": "Motion density for this series",
    "source": "creator",
    "evidence": "Series motion rules filled from the series settings.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1570,6 +1901,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1578,7 +1914,11 @@
    "title": "Motion design craft with the k.m helpers",
    "source": "creator",
    "evidence": "Bang-motion style, docs/series-mode.md.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1593,6 +1933,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1601,7 +1946,11 @@
    "title": "Visual response on every script beat",
    "source": "research",
    "evidence": "2026-11-19 short-video research: every turn pops a new on-screen element; the reveal is the screenshot-able line (CLAUDE.md decisions).",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1616,6 +1965,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1624,7 +1978,11 @@
    "title": "Small extra props behind the actors",
    "source": "creator",
    "evidence": "docs/compose-kit.md.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1639,6 +1997,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1647,7 +2010,11 @@
    "title": "Foreground only at the frame edges",
    "source": "creator",
    "evidence": "docs/compose-kit.md.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1662,6 +2029,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1670,7 +2042,11 @@
    "title": "Animate fx, library props and extra acting",
    "source": "creator",
    "evidence": "Motion style in CLAUDE.md section 6.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1685,6 +2061,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1693,7 +2074,11 @@
    "title": "Scope css under the shot id",
    "source": "creator",
    "evidence": "docs/compose-kit.md hard rules.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1708,6 +2093,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1716,7 +2106,11 @@
    "title": "Unique class names when a shot continues",
    "source": "creator",
    "evidence": "docs/compose-kit.md.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1731,6 +2125,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -1739,7 +2138,11 @@
    "title": "Keep it tight and readable in a second",
    "source": "creator",
    "evidence": "House style.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -1754,6 +2157,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s6_shot.md"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -2432,7 +2840,11 @@
    "title": "How short and long a shot may be",
    "source": "creator",
    "evidence": "Planner limits from config.yaml (S5), before the rulebook.",
-   "kinds": {},
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
    "status": "active",
    "placements": [],
    "settings": [
@@ -2456,6 +2868,11 @@
     {
      "version": 1,
      "change": "Moved in from config.yaml"
+    },
+    {
+     "version": 3,
+     "date": "2026-11-21",
+     "change": "Edited"
     }
    ]
   },
@@ -2548,6 +2965,390 @@
     {
      "version": 1,
      "change": "Moved in from config.yaml"
+    }
+   ]
+  },
+  {
+   "id": "study.e74",
+   "title": "In a list, item numbers are never said aloud. The creator goes from the end of one item straight…",
+   "source": "reel_study",
+   "evidence": "Reel study E74 (proven): 19 wins against 15 losses on 10 creators. Approved on Script improvements (playbook v1, 21 Nov 2026): Your tracked payoff lists already have a HUD counter, but nothing stops the narrator saying \"number two\". Letting only the counter show the number keeps the item lines tight.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-proven",
+     "order": 10,
+     "text": "- In a list, item numbers are never said aloud. The creator goes from the end of one item straight into the next item's first content word, and only the on-screen counter or label shows the new number. [list]"
+    },
+    {
+     "section": "s0_hooks.study-proven",
+     "order": 10,
+     "text": "- In a list, item numbers are never said aloud. The creator goes from the end of one item straight into the next item's first content word, and only the on-screen counter or label shows the new number. [list]"
+    },
+    {
+     "section": "s5_plan_script.study-proven",
+     "order": 10,
+     "text": "- In a list, item numbers are never said aloud. The creator goes from the end of one item straight into the next item's first content word, and only the on-screen counter or label shows the new number. [list]"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 2,
+     "change": "Moved in from the published playbook v1 (stage 3)"
+    },
+    {
+     "version": 2,
+     "date": "2026-11-21",
+     "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    }
+   ]
+  },
+  {
+   "id": "study.p08",
+   "title": "Change the picture (a cut, a new card, an overlay, a zoom or a counter tick) at least every 3 s,…",
+   "source": "reel_study",
+   "evidence": "Reel study P08 (pattern): most: 28 of 36 reels. Approved on Script improvements (playbook v1, 21 Nov 2026): Your rules only plan a picture per line and allow long continuous scenes. Asking for a visible change (a camera push, a prop, a counter tick) every 3 s or less would add something, and it suits 40 s parts.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-patterns",
+     "order": 20,
+     "text": "- Change the picture (a cut, a new card, an overlay, a zoom or a counter tick) at least every 3 s, so it never sits still. Target: no still stretch over 3 s."
+    },
+    {
+     "section": "s5_plan_script.study-patterns",
+     "order": 20,
+     "text": "- Change the picture (a cut, a new card, an overlay, a zoom or a counter tick) at least every 3 s, so it never sits still. Target: no still stretch over 3 s."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 2,
+     "change": "Moved in from the published playbook v1 (stage 3)"
+    },
+    {
+     "version": 2,
+     "date": "2026-11-21",
+     "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    }
+   ]
+  },
+  {
+   "id": "study.p14",
+   "title": "Keep a face (the creator, a cartoon presenter or a character) on screen for most of the reel,…",
+   "source": "reel_study",
+   "evidence": "Reel study P14 (pattern): nearly all: 29 of 36 reels. Approved on Script improvements (playbook v1, 21 Nov 2026): Your rules only demand a big face in the hook. Keeping the main character's expressive face in most pictures (60%+) after that would add something.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-patterns",
+     "order": 30,
+     "text": "- Keep a face (the creator, a cartoon presenter or a character) on screen for most of the reel, including the first 3 s. Target: face on screen at least 60% of seconds."
+    },
+    {
+     "section": "s5_plan_script.study-patterns",
+     "order": 30,
+     "text": "- Keep a face (the creator, a cartoon presenter or a character) on screen for most of the reel, including the first 3 s. Target: face on screen at least 60% of seconds."
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "storyboard",
+    "id": "P14",
+    "measure": "face_in_first_3s",
+    "unit": "",
+    "pass": "is_true",
+    "row": {
+     "n": 38
+    }
+   },
+   "history": [
+    {
+     "version": 2,
+     "change": "Moved in from the published playbook v1 (stage 3)"
+    },
+    {
+     "version": 2,
+     "date": "2026-11-21",
+     "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    }
+   ]
+  },
+  {
+   "id": "study.e08",
+   "title": "In the first 20 seconds every shot is a close or medium shot of a large, expressive face that…",
+   "source": "reel_study",
+   "evidence": "Reel study E08 (confirmed): held in 86% of 7 checks. Approved on Script improvements (playbook v1, 21 Nov 2026): Close and medium shots of expressive faces for the first 20 s, with wide shots of 2 s at most, would extend your hook-picture rule. Skip the 'looks at camera' part, which is for talking heads.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-findings",
+     "order": 40,
+     "text": "- In the first 20 seconds every shot is a close or medium shot of a large, expressive face that looks at the camera and gestures. A wide shot lasts 2 seconds at most."
+    },
+    {
+     "section": "s5_plan_script.study-findings",
+     "order": 40,
+     "text": "- In the first 20 seconds every shot is a close or medium shot of a large, expressive face that looks at the camera and gestures. A wide shot lasts 2 seconds at most."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 2,
+     "change": "Moved in from the published playbook v1 (stage 3)"
+    },
+    {
+     "version": 2,
+     "date": "2026-11-21",
+     "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    }
+   ]
+  },
+  {
+   "id": "study.e09",
+   "title": "Something new appears on screen every 2 to 4 seconds: a card, a counter tick, a cut, a prop or a…",
+   "source": "reel_study",
+   "evidence": "Reel study E09 (confirmed): held in 100% of 19 checks. Approved on Script improvements (playbook v1, 21 Nov 2026): Something new on screen every 2-4 s isn't in your rules yet and suits animated scenes with camera moves.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-findings",
+     "order": 50,
+     "text": "- Something new appears on screen every 2 to 4 seconds: a card, a counter tick, a cut, a prop or a sticker. The picture never sits unchanged for longer."
+    },
+    {
+     "section": "s5_plan_script.study-findings",
+     "order": 50,
+     "text": "- Something new appears on screen every 2 to 4 seconds: a card, a counter tick, a cut, a prop or a sticker. The picture never sits unchanged for longer."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 2,
+     "change": "Moved in from the published playbook v1 (stage 3)"
+    },
+    {
+     "version": 2,
+     "date": "2026-11-21",
+     "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    }
+   ]
+  },
+  {
+   "id": "study.e79",
+   "title": "Once a phrase frame has been used for two items (the same closing label sentence, the same…",
+   "source": "reel_study",
+   "evidence": "Reel study E79 (confirmed): held in 59% of 17 checks. Approved on Script improvements (playbook v1, 21 Nov 2026): In your 2-5 item payoff lists, reusing one sentence frame once two items have used it would make the escalation easy to follow (evidence is weak, 59%).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-findings",
+     "order": 60,
+     "text": "- Once a phrase frame has been used for two items (the same closing label sentence, the same destination phrase, the same question form), every later item reuses that frame. A player who spots the frame can predict the end words of the next item."
+    },
+    {
+     "section": "s5_plan_script.study-findings",
+     "order": 60,
+     "text": "- Once a phrase frame has been used for two items (the same closing label sentence, the same destination phrase, the same question form), every later item reuses that frame. A player who spots the frame can predict the end words of the next item."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 2,
+     "change": "Moved in from the published playbook v1 (stage 3)"
+    },
+    {
+     "version": 2,
+     "date": "2026-11-21",
+     "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    }
+   ]
+  },
+  {
+   "id": "study.n07",
+   "title": "Big picture changes per 10 s (measured)",
+   "source": "reel_study",
+   "evidence": "Reel study N07 (number): median 3.55 on 38 reels. Approved on Script improvements (playbook v1, 21 Nov 2026): About 3-4 big picture changes per 10 s is a useful animation target for 40 s parts and isn't in your rules.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-numbers",
+     "order": 70,
+     "text": "- Big picture changes per 10 s (measured): middle half 1.79 to 4.67 (median 3.55, 38 reels)"
+    },
+    {
+     "section": "s5_plan_script.study-numbers",
+     "order": 70,
+     "text": "- Big picture changes per 10 s (measured): middle half 1.79 to 4.67 (median 3.55, 38 reels)"
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "animation",
+    "id": "N07",
+    "measure": "changes_per_10s",
+    "unit": "",
+    "pass": "at_least_low",
+    "row": {
+     "low": 1.79,
+     "high": 4.67,
+     "median": 3.55,
+     "n": 38
+    }
+   },
+   "history": [
+    {
+     "version": 2,
+     "change": "Moved in from the published playbook v1 (stage 3)"
+    },
+    {
+     "version": 2,
+     "date": "2026-11-21",
+     "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    }
+   ]
+  },
+  {
+   "id": "study.n08",
+   "title": "Longest stretch with no visible change",
+   "source": "reel_study",
+   "evidence": "Reel study N08 (number): median 1 s on 38 reels. Approved on Script improvements (playbook v1, 21 Nov 2026): Keeping any still stretch under about 3 s suits your parts and isn't stated yet.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-numbers",
+     "order": 80,
+     "text": "- Longest stretch with no visible change: middle half 0 s to 3 s (median 1 s, 38 reels)"
+    },
+    {
+     "section": "s5_plan_script.study-numbers",
+     "order": 80,
+     "text": "- Longest stretch with no visible change: middle half 0 s to 3 s (median 1 s, 38 reels)"
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "animation",
+    "id": "N08",
+    "measure": "longest_still_s",
+    "unit": "s",
+    "pass": "at_most_high",
+    "row": {
+     "low": 0.0,
+     "high": 3.0,
+     "median": 1.0,
+     "n": 38
+    }
+   },
+   "history": [
+    {
+     "version": 2,
+     "change": "Moved in from the published playbook v1 (stage 3)"
+    },
+    {
+     "version": 2,
+     "date": "2026-11-21",
+     "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    }
+   ]
+  },
+  {
+   "id": "study.n09",
+   "title": "Seconds with a face on screen",
+   "source": "reel_study",
+   "evidence": "Reel study N09 (number): median 97% on 38 reels. Approved on Script improvements (playbook v1, 21 Nov 2026): A face on screen for most seconds (67%+) extends your hook-only face rule, and animated characters make it easy.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-numbers",
+     "order": 90,
+     "text": "- Seconds with a face on screen: middle half 67% to 100% (median 97%, 38 reels)"
+    },
+    {
+     "section": "s5_plan_script.study-numbers",
+     "order": 90,
+     "text": "- Seconds with a face on screen: middle half 67% to 100% (median 97%, 38 reels)"
+    }
+   ],
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "storyboard",
+    "id": "N09",
+    "measure": "face_share",
+    "unit": "%",
+    "pass": "at_least_low",
+    "row": {
+     "low": 0.67,
+     "high": 1.0,
+     "median": 0.97,
+     "n": 38
+    }
+   },
+   "history": [
+    {
+     "version": 2,
+     "change": "Moved in from the published playbook v1 (stage 3)"
+    },
+    {
+     "version": 2,
+     "date": "2026-11-21",
+     "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    }
+   ]
+  },
+  {
+   "id": "study.e87",
+   "title": "In an animated or illustrated reel, a new problem is first acted out by the characters' visible…",
+   "source": "reel_study",
+   "evidence": "Reel study E87 (hypothesis): unproven: 1 wins, 17 losses so far. Approved on Script improvements (playbook v1, 21 Nov 2026): Acting out a new problem on the characters before naming it suits animated stories and isn't in your rules, but the evidence is poor so far (1 win, 17 losses).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.study-testing",
+     "order": 100,
+     "text": "- In an animated or illustrated reel, a new problem is first acted out by the characters' visible behaviour (huddling, panting, piling up, a stunned face), with the camera moving closer, before any line names the cause. [story]"
+    },
+    {
+     "section": "s5_plan_script.study-testing",
+     "order": 100,
+     "text": "- In an animated or illustrated reel, a new problem is first acted out by the characters' visible behaviour (huddling, panting, piling up, a stunned face), with the camera moving closer, before any line names the cause. [story]"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 2,
+     "change": "Moved in from the published playbook v1 (stage 3)"
+    },
+    {
+     "version": 2,
+     "date": "2026-11-21",
+     "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
     }
    ]
   }

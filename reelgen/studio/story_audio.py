@@ -619,7 +619,8 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
                              else None, n["line"] if n["slot_role"] == "sfx" else None, n["query"], n["cands"],
                              picks.get(n["key"])) for n in needs}
     plan: dict[str, Any] = {"music": slots["music"], "hits": {t: slots[f"hit:{t}"] for t in used_types},
-                            "parts": {}, "mix_stale": False, "rulebook_version": rulebook.version()}
+                            "parts": {}, "mix_stale": False, "rulebook_version": rulebook.version(),
+                            "reel_kind": cfg.get("reel_kind")}
     for p in script["parts"]:
         n = p["part"]
         plan["parts"][str(n)] = {

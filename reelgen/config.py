@@ -15,9 +15,10 @@ def load_config(path: Path | None = None) -> dict:
     with p.open() as f:
         cfg = yaml.safe_load(f) or {}
     # rule numbers (word budget, part length, voice pace, shot length ...) live in the rulebook (decision 0022)
+    # for the kind of reel the command line makes (`reel_kind`); a studio story overrides it with its own (for_kind)
     from reelgen import rulebook
     try:
-        cfg.update(rulebook.settings())
+        cfg.update(rulebook.settings(kind=cfg.get("reel_kind")))
     except FileNotFoundError:
         pass
     return cfg

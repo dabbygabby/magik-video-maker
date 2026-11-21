@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
@@ -10,11 +11,17 @@ import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { FormField } from "@/components/forms/form-field";
 import { LookSelect } from "@/components/library/look-select";
-import { useCreateStory } from "@/features/stories/hooks";
+import { OptionSelect } from "@/components/library/option-select";
+import { useCreateStory, useSuggestKind } from "@/features/stories/hooks";
 import { createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
 import type { CreateStoryRequest } from "@/lib/api/types";
 import { LANGUAGES } from "@/features/stories/languages";
+import { DEFAULT_FORMAT, DEFAULT_PRODUCTION, FORMATS, PRODUCTIONS, formatLabel } from "@/lib/kinds";
 import { SourceSelect } from "./source-select";
+
+function toSource(v: CreateStoryValues): CreateStoryRequest["source"] {
+  return v.sourceKind === "transcript" ? { kind: "transcript", transcript: v.transcript } : { kind: "brief", brief: v.brief };
+}
 
 function toRequest(v: CreateStoryValues): CreateStoryRequest {
   return {
@@ -22,23 +29,52 @@ function toRequest(v: CreateStoryValues): CreateStoryRequest {
     look: v.look,
     parts: v.parts,
     language: v.language,
-    source: v.sourceKind === "transcript" ? { kind: "transcript", transcript: v.transcript } : { kind: "brief", brief: v.brief },
+    format: v.format,
+    production: v.production,
+    source: toSource(v),
   };
 }
+
+const MIN_BRIEF_CHARS = 80;
+const SUGGEST_DELAY_MS = 1500;
 
 export function CreateStoryForm() {
   const create = useCreateStory();
   const {
     register,
     control,
+    setValue,
     handleSubmit,
     formState: { errors },
   } = useForm<CreateStoryValues>({
     resolver: zodResolver(createStorySchema),
-    defaultValues: { title: "", look: "", parts: 3, language: "hinglish", sourceKind: "transcript", transcript: "", brief: "" },
+    defaultValues: { title: "", look: "", parts: 3, language: "hinglish", format: DEFAULT_FORMAT, production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "" },
   });
 
-  const language = useWatch({ control, name: "language" });
+  const [language, format, sourceKind, transcript, brief] = useWatch({
+    control,
+    name: ["language", "format", "sourceKind", "transcript", "brief"],
+  });
+  const suggest = useSuggestKind();
+  const formatTouched = useRef(false);
+  const { mutate: suggestKind } = suggest;
+
+  // Once a source is chosen (or a brief typed), Claude suggests a format, unless the creator already picked one.
+  const sourceText = sourceKind === "transcript" ? transcript : brief.trim();
+  const sourceReady = sourceKind === "transcript" ? !!transcript : sourceText.length >= MIN_BRIEF_CHARS;
+  useEffect(() => {
+    if (!sourceReady) return;
+    const timer = setTimeout(
+      () =>
+        suggestKind(
+          sourceKind === "transcript" ? { kind: "transcript", transcript: sourceText } : { kind: "brief", brief: sourceText },
+          { onSuccess: (r) => !formatTouched.current && setValue("format", r.format) },
+        ),
+      SUGGEST_DELAY_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [sourceReady, sourceKind, sourceText, suggestKind, setValue]);
+
   return (
     <Card className="mx-auto max-w-2xl">
       <CardHeader>
@@ -90,6 +126,51 @@ export function CreateStoryForm() {
                   >
                     {LANGUAGES.map((l) => (
                       <ToggleGroupItem key={l.value} value={l.value}>{l.label}</ToggleGroupItem>
+                    ))}
+                  </ToggleGroup>
+                )}
+              />
+            </FormField>
+            <FormField label="Format" htmlFor="story-format" error={errors.format} description={FORMATS.find((o) => o.value === format)?.hint}>
+              <Controller
+                control={control}
+                name="format"
+                render={({ field }) => (
+                  <OptionSelect
+                    id="story-format"
+                    className="w-full"
+                    items={FORMATS}
+                    value={field.value}
+                    onValueChange={(v) => {
+                      formatTouched.current = true;
+                      field.onChange(v);
+                    }}
+                  />
+                )}
+              />
+              {suggest.isPending && (
+                <p className="flex items-center gap-2 text-sm text-muted-foreground"><Spinner /> Reading the source…</p>
+              )}
+              {!suggest.isPending && suggest.data && (
+                <p className="text-sm text-muted-foreground">Claude suggests {formatLabel(suggest.data.format)}: {suggest.data.why}</p>
+              )}
+            </FormField>
+            <FormField label="Production" htmlFor="story-production" error={errors.production} description="Only animated reels can be made for now.">
+              <Controller
+                control={control}
+                name="production"
+                render={({ field }) => (
+                  <ToggleGroup
+                    id="story-production"
+                    variant="outline"
+                    className="flex-wrap"
+                    value={[field.value]}
+                    onValueChange={(v) => v[0] && field.onChange(v[0])}
+                  >
+                    {PRODUCTIONS.map((p) => (
+                      <ToggleGroupItem key={p.value} value={p.value} disabled={p.disabled}>
+                        {p.label}{p.disabled && " · not yet"}
+                      </ToggleGroupItem>
                     ))}
                   </ToggleGroup>
                 )}

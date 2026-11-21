@@ -1,7 +1,6 @@
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
-import type { RuleStep, RuleView, RulesView } from "@/lib/api/types";
+import { appliesTo } from "@/lib/kinds";
+import type { KindFilter, RuleStep, RuleView, RulesView } from "@/lib/api/types";
 import { RuleCard } from "./rule-card";
 import { AddRuleDialog, ShowPromptDialog } from "./step-actions";
 
@@ -24,9 +23,9 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-/** The rules one step follows: in its prompt, as numbers, as checks, and from the reel study. */
-export function StepTab({ step, view, onEdit }: { step: RuleStep; view: RulesView; onEdit: (r: RuleView) => void }) {
-  const mine = view.rules.filter((r) => r.steps.includes(step));
+/** The rules one step follows: in its prompt, as numbers and as checks (the reel study's lessons are rules too). */
+export function StepTab({ step, view, filter, onEdit }: { step: RuleStep; view: RulesView; filter: KindFilter; onEdit: (r: RuleView) => void }) {
+  const mine = view.rules.filter((r) => r.steps.includes(step) && appliesTo(r.kinds, filter));
   const sections = Object.entries(view.sections).filter(([, s]) => s.step === step);
   const promptGroups = sections
     .map(([key, s]) => ({
@@ -39,7 +38,6 @@ export function StepTab({ step, view, onEdit }: { step: RuleStep; view: RulesVie
     .filter((g) => g.rules.length > 0);
   const numbers = mine.filter((r) => r.settings.some((s) => s.step === step));
   const checks = mine.filter((r) => r.check?.step === step);
-  const study = view.playbook.items.filter((i) => i.steps.includes(step));
   const count = mine.filter((r) => r.status === "active").length;
 
   return (
@@ -47,7 +45,7 @@ export function StepTab({ step, view, onEdit }: { step: RuleStep; view: RulesVie
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-sm text-muted-foreground">{count} active {count === 1 ? "rule" : "rules"} in this step.</p>
         <div className="ml-auto flex gap-2">
-          {sections.length > 0 && <ShowPromptDialog step={step} />}
+          {sections.length > 0 && <ShowPromptDialog step={step} kind={filter} />}
           {sections.length > 0 && <AddRuleDialog step={step} sections={sections} count={mine.length} />}
         </div>
       </div>
@@ -62,25 +60,7 @@ export function StepTab({ step, view, onEdit }: { step: RuleStep; view: RulesVie
       {checks.length > 0 && (
         <Group title="Checks">{checks.map((r) => <RuleCard key={r.id} rule={r} onEdit={onEdit} />)}</Group>
       )}
-      {study.length > 0 && (
-        <Group title="From the reel study">
-          <p className="text-sm text-muted-foreground">
-            Managed on Script improvements until the reel study feeds this rulebook directly.
-          </p>
-          {study.map((i) => (
-            <Card key={i.id} size="sm">
-              <CardContent className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-semibold">{i.id}</span>
-                  <Badge variant="outline">{i.kind}</Badge>
-                </div>
-                <p className="text-sm">{i.text}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </Group>
-      )}
-      {mine.length === 0 && study.length === 0 && (
+      {mine.length === 0 && (
         <Empty className="border">
           <EmptyHeader>
             <EmptyTitle>No rules for this step yet</EmptyTitle>

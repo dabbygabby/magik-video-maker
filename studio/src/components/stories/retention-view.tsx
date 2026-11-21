@@ -7,7 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useStoryRetention } from "@/features/stories/hooks";
 import type { RetentionPart } from "@/lib/api/types";
-import { CheckList, CheckSection, isPlaybookCheck as isPlaybook } from "./check-list";
+import { CheckList, CheckSection, isStudyCheck } from "./check-list";
 import { ClampedText } from "./clamped-text";
 import { LoadError } from "./load-error";
 
@@ -31,7 +31,7 @@ function PartChecks({
   toggle: (id: string) => void;
   canEdit: boolean;
 }) {
-  const playbookChecks = part.checks.filter(isPlaybook);
+  const studyChecks = part.checks.filter(isStudyCheck);
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -44,8 +44,8 @@ function PartChecks({
         )}
       </div>
 
-      <CheckList checks={part.checks.filter((c) => !isPlaybook(c))} />
-      <CheckSection title="Playbook numbers (advice)" checks={playbookChecks} />
+      <CheckList checks={part.checks.filter((c) => !isStudyCheck(c))} />
+      <CheckSection title="Reel study numbers (advice)" checks={studyChecks} />
 
       <section className="space-y-2">
         <h4 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Suggested rewrites</h4>

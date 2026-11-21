@@ -4,7 +4,11 @@ import type {
   ChooseSoundRequest,
   DesignVoiceRequest,
   KeepVoiceRequest,
+  KindFilter,
+  SetKindRequest,
   SetLanguageRequest,
+  StorySourceRequest,
+  SuggestKindResponse,
   SetVoiceRequest,
   StorySound,
   StoryRetention,
@@ -30,6 +34,11 @@ import type {
   Rule,
   RulePrompts,
   RulesView,
+  ApproveProposalRequest,
+  ProposalsView,
+  StartTrialRequest,
+  Trial,
+  TrialSummary,
   LineEdit,
   RunStepRequest,
   SourceFile,
@@ -41,12 +50,6 @@ import type {
   StorySummary,
   SwapCharacterRequest,
   Task,
-  PlaybookTrial,
-  PlaybookTrialRequest,
-  PlaybookVersion,
-  PublishPlaybookRequest,
-  ScriptImprovements,
-  SetPlaybookItemRequest,
   UploadTranscriptRequest,
   VoiceSampleRequest,
   StudyAdvice,
@@ -64,9 +67,6 @@ import type {
   StudyPlaybook,
   StudyQueue,
   StudyReelDetail,
-  StudyScript,
-  StudyScriptRequest,
-  StudyScriptRow,
   StudyTaskKind,
   StudyWanted,
 } from "@/lib/api/types";
@@ -147,6 +147,9 @@ export const api = {
   createStory: (body: CreateStoryRequest) => request<Story>("/api/stories", send("POST", body)),
   setStoryLanguage: (id: string, body: SetLanguageRequest) =>
     request<Story>(`/api/stories/${encodeURIComponent(id)}/language`, send("PUT", body)),
+  setStoryKind: (id: string, body: SetKindRequest) =>
+    request<Story>(`/api/stories/${encodeURIComponent(id)}/kind`, send("PUT", body)),
+  suggestKind: (source: StorySourceRequest) => request<SuggestKindResponse>("/api/stories/suggest-kind", send("POST", { source })),
   runStep: (id: string, step: StepName, body: RunStepRequest = {}) =>
     request<Task>(`/api/stories/${encodeURIComponent(id)}/steps/${step}/run`, send("POST", body)),
   approveStep: (id: string, step: StepName) =>
@@ -187,18 +190,19 @@ export const api = {
   restoreRule: (id: string) => request<RulesView>(`/api/rules/${encodeURIComponent(id)}/restore`, send("POST")),
   discardRules: () => request<RulesView>("/api/rules/discard", send("POST")),
   publishRules: (note: string) => request<RulesView>("/api/rules/publish", send("POST", { note })),
-  rulePrompt: (step: string) => request<RulePrompts>(`/api/rules/prompt/${encodeURIComponent(step)}`),
+  proposals: () => request<ProposalsView>("/api/rules/proposals"),
+  refreshProposals: () => request<ProposalsView>("/api/rules/proposals/refresh", send("POST")),
+  approveProposal: ({ id, ...body }: ApproveProposalRequest & { id: string }) =>
+    request<ProposalsView>(`/api/rules/proposals/${encodeURIComponent(id)}/approve`, send("POST", body)),
+  rejectProposal: (id: string) => request<ProposalsView>(`/api/rules/proposals/${encodeURIComponent(id)}/reject`, send("POST")),
+  reopenProposal: (id: string) => request<ProposalsView>(`/api/rules/proposals/${encodeURIComponent(id)}/reopen`, send("POST")),
+  startRuleTrial: (req: StartTrialRequest) => request<TrialSummary>("/api/rules/trials", send("POST", req)),
+  ruleTrial: (id: string) => request<Trial>(`/api/rules/trials/${encodeURIComponent(id)}`),
+  rulePrompt: (step: string, kind: KindFilter = {}) => {
+    const qs = new URLSearchParams(Object.entries(kind).filter((e): e is [string, string] => !!e[1])).toString();
+    return request<RulePrompts>(`/api/rules/prompt/${encodeURIComponent(step)}${qs ? `?${qs}` : ""}`);
+  },
 
-  scriptImprovements: () => request<ScriptImprovements>("/api/script-improvements"),
-  refreshImprovements: () => request<ScriptImprovements>("/api/script-improvements/refresh", send("POST")),
-  suggestMarks: () => request<Task>("/api/script-improvements/marks", send("POST")),
-  setPlaybookItem: (id: string, body: SetPlaybookItemRequest) =>
-    request<ScriptImprovements>(`/api/script-improvements/items/${encodeURIComponent(id)}`, send("PATCH", body)),
-  publishPlaybook: (body: PublishPlaybookRequest) =>
-    request<ScriptImprovements>("/api/script-improvements/publish", send("POST", body)),
-  playbookVersion: (n: number) => request<PlaybookVersion>(`/api/script-improvements/versions/${n}`),
-  startTrial: (body: PlaybookTrialRequest) => request<Task>("/api/script-improvements/trials", send("POST", body)),
-  playbookTrial: (id: string) => request<PlaybookTrial>(`/api/script-improvements/trials/${encodeURIComponent(id)}`),
 
   studyOverview: () => request<StudyOverview>("/api/reel-study/overview"),
   studyEntries: () => request<StudyEntry[]>("/api/reel-study/entries"),
@@ -231,10 +235,4 @@ export const api = {
     });
   },
   studyQueue: () => request<StudyQueue>("/api/reel-study/queue"),
-  studyScripts: () => request<StudyScriptRow[]>("/api/reel-study/scripts"),
-  studyScript: (id: string) => request<StudyScript>(`/api/reel-study/scripts/${encodeURIComponent(id)}`),
-  studyNewScript: (body: Partial<StudyScriptRequest> & { material: string }) =>
-    request<StudyScript>("/api/reel-study/scripts", send("POST", body)),
-  studyNewVersion: (id: string, body?: Partial<StudyScriptRequest>) =>
-    request<StudyScript>(`/api/reel-study/scripts/${encodeURIComponent(id)}/versions`, send("POST", body ?? {})),
 };

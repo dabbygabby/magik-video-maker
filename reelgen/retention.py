@@ -205,13 +205,13 @@ LABEL_KINDS = ("label", "label_line_outside")
 # --------------------------------------------------------------------------------------------------------- rules
 
 
-def load_rules(path: Path | None = None) -> dict:
+def load_rules(path: Path | None = None, kind: dict | None = None) -> dict:
     """Read and validate the retention rules: from the newest published rulebook, or from `path` / RULES_PATH
     (fresh every call, so a newly published rulebook applies at once)."""
     path = path or RULES_PATH
     if path is None:
         from reelgen import rulebook
-        rules = rulebook.retention()
+        rules = rulebook.retention(kind=kind)
     else:
         try:
             rules = json.loads(Path(path).read_text(encoding="utf-8"))

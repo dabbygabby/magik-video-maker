@@ -11,7 +11,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { LoadError } from "@/components/stories/load-error";
 import { useAddRule, useRulePrompt } from "@/features/rules/hooks";
-import type { RuleSection, RuleSource, RuleStep } from "@/lib/api/types";
+import type { KindFilter, RuleSection, RuleSource, RuleStep } from "@/lib/api/types";
 import { SourceSelect } from "./edit-rule-sheet";
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
@@ -72,8 +72,8 @@ export function AddRuleDialog({ step, sections, count }: { step: RuleStep; secti
   );
 }
 
-function PromptBody({ step }: { step: string }) {
-  const q = useRulePrompt(step, true);
+function PromptBody({ step, kind }: { step: string; kind: KindFilter }) {
+  const q = useRulePrompt(step, true, kind);
   if (q.isPending) return <Skeleton className="h-64 w-full" />;
   if (q.isError) return <LoadError what="the prompt" error={q.error} onRetry={() => q.refetch()} retrying={q.isFetching} />;
   return (
@@ -90,7 +90,7 @@ function PromptBody({ step }: { step: string }) {
   );
 }
 
-export function ShowPromptDialog({ step }: { step: RuleStep }) {
+export function ShowPromptDialog({ step, kind }: { step: RuleStep; kind: KindFilter }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -101,7 +101,7 @@ export function ShowPromptDialog({ step }: { step: RuleStep }) {
             <DialogTitle>The prompt as it would read with your draft</DialogTitle>
             <DialogDescription>Words in double curly brackets are filled in per story.</DialogDescription>
           </DialogHeader>
-          {open && <PromptBody step={step} />}
+          {open && <PromptBody step={step} kind={kind} />}
         </DialogContent>
       </Dialog>
     </>

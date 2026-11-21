@@ -64,21 +64,14 @@ export function useTaskNotifications() {
           ...STICKY,
           action: { label: "Open", onClick: () => router.push(storyHref(result.id, result.step)) },
         });
-      } else if (t.status === "done" && result?.kind === "playbook") {
-        qc.invalidateQueries({ queryKey: queryKeys.playbook.all });
-        toast.success(`${t.label} is ready`, {
-          ...STICKY,
-          action: { label: "Open", onClick: () => router.push("/script-improvements") },
-        });
       } else if (t.status === "done") {
         qc.invalidateQueries({ queryKey: queryKeys.library.all });
         toast.success(`${subject(t)} is ready`, {
           ...STICKY,
-          action: result && result.kind !== "story" && result.kind !== "playbook" ? { label: "Open", onClick: () => router.push(itemHref(result.kind, result.id)) } : undefined,
+          action: result && result.kind !== "story" ? { label: "Open", onClick: () => router.push(itemHref(result.kind, result.id)) } : undefined,
         });
       } else if (t.status === "failed") {
         if (!isDrawingTask(t)) qc.invalidateQueries({ queryKey: queryKeys.stories.all });
-        if (t.action === "playbook_marks" || t.action === "playbook_trial") qc.invalidateQueries({ queryKey: queryKeys.playbook.all });
         toast.error(`${t.label} failed${t.error ? `: ${t.error}` : ""}`, STICKY);
       }
     }

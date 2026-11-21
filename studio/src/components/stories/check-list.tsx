@@ -9,7 +9,7 @@ const STATUS_ICON: Record<CheckStatus, React.ReactNode> = {
   fail: <CircleX className="mt-0.5 size-4 shrink-0 text-destructive" aria-label="Fails" />,
 };
 
-export const isPlaybookCheck = (c: RetentionCheck) => c.id.startsWith("playbook-");
+export const isStudyCheck = (c: RetentionCheck) => c.id.startsWith("study-");
 
 /** A titled block of checks, hidden when there are none (the playbook's numbers on Retention, Storyboard, Animation). */
 export function CheckSection({ title, checks }: { title: string; checks: RetentionCheck[] }) {

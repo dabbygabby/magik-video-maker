@@ -117,6 +117,6 @@ def list_tasks(limit: int = 20, lib: Path | None = None) -> list[Task]:
     for task_id in ids[:limit]:
         try:
             out.append(get(task_id, lib))
-        except KeyError:
+        except (KeyError, ValueError):   # gone, or written by an older version (e.g. a Polish step's result)
             continue
     return out

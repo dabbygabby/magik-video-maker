@@ -7,7 +7,6 @@ import type {
   StudyJobDetailsRequest,
   StudyJobRow,
   StudyMetric,
-  StudyScriptRequest,
   StudyTaskKind,
 } from "@/lib/api/types";
 import { queryKeys } from "@/lib/query/keys";
@@ -108,19 +107,6 @@ export function useStudyQueue() {
   });
 }
 
-export function useStudyScripts() {
-  return useQuery({ queryKey: queryKeys.study.scripts(), queryFn: api.studyScripts });
-}
-
-export function useStudyScript(id: string | null) {
-  return useQuery({
-    queryKey: queryKeys.study.script(id ?? ""),
-    queryFn: () => api.studyScript(id as string),
-    enabled: id !== null,
-    refetchInterval: (q) => (q.state.data?.versions.some((v) => v.status === "writing") ? 3000 : false),
-  });
-}
-
 const onError = (err: Error) => toast.error(err.message);
 
 export function useStudySync() {
@@ -199,30 +185,6 @@ export function useStudyUpload() {
       qc.invalidateQueries({ queryKey: queryKeys.study.jobs() });
       qc.invalidateQueries({ queryKey: queryKeys.study.queue() });
       toast.success("Reel uploaded");
-    },
-    onError,
-  });
-}
-
-export function useStudyNewScript() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: (body: Partial<StudyScriptRequest> & { material: string }) => api.studyNewScript(body),
-    onSuccess: (script) => {
-      qc.setQueryData(queryKeys.study.script(script.request.id), script);
-      qc.invalidateQueries({ queryKey: queryKeys.study.scripts() });
-    },
-    onError,
-  });
-}
-
-export function useStudyNewVersion() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({ id, body }: { id: string; body?: Partial<StudyScriptRequest> }) => api.studyNewVersion(id, body),
-    onSuccess: (script, { id }) => {
-      qc.setQueryData(queryKeys.study.script(id), script);
-      qc.invalidateQueries({ queryKey: queryKeys.study.scripts() });
     },
     onError,
   });

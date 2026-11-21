@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import styles
+from reelgen import rulebook, styles
 from reelgen.job import StageError
 from reelgen.llm import LLM
 from reelgen.scriptgen import make_script, polish_flow, punch_up
@@ -153,6 +153,7 @@ def run_story_step(task: dict, cfg: dict, step_cb: Step) -> dict[str, Any]:
     story_id, note, item = params["story"], params.get("note"), params.get("item")
     try:
         raw = stories.load_raw(story_id)
+        cfg = rulebook.for_kind(cfg, stories.reel_kind(raw))   # this story's rules and numbers (decision 0022)
         if action in PIECE_RUNNERS:
             PIECE_RUNNERS[action](raw, cfg, note, item, step_cb)
         else:

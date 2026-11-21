@@ -75,9 +75,10 @@ class LLM:
         if not p.exists():
             raise LLMError(f"prompt file not found: {p}")
         text = p.read_text()
-        if "{{rules:" in text:   # the step's rules, from the newest published rulebook (decision 0022)
+        if "{{rules:" in text:   # the step's rules for this kind of reel, newest published rulebook (decision 0022)
             from reelgen import rulebook
-            text = rulebook.expand(text)
+            cfg = getattr(self, "cfg", None) or {}
+            text = rulebook.expand(text, cfg.get("rulebook"), kind=cfg.get("reel_kind"))
         for k, v in variables.items():
             val = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False, indent=2)
             text = text.replace("{{" + k + "}}", val)

@@ -13,16 +13,24 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { OptionSelect } from "@/components/library/option-select";
-import { useSetStoryLanguage } from "@/features/stories/hooks";
+import { useSetStoryKind, useSetStoryLanguage } from "@/features/stories/hooks";
 import { LANGUAGES, languageLabel } from "@/features/stories/languages";
+import { FORMATS, PRODUCTIONS, formatLabel, productionLabel } from "@/lib/kinds";
 import { humanize } from "@/lib/format";
 import type { Story, StoryLanguage } from "@/lib/api/types";
 
 const LANGUAGE_OPTIONS = LANGUAGES.map(({ value, label }) => ({ value, label }));
 
+interface Kind {
+  format: string;
+  production: string;
+}
+
 export function StoryHeader({ story }: { story: Story }) {
   const setLanguage = useSetStoryLanguage(story.id);
+  const setKind = useSetStoryKind(story.id);
   const [pending, setPending] = useState<StoryLanguage | null>(null);
+  const [pendingKind, setPendingKind] = useState<Kind | null>(null);
   const running = story.steps.some((s) => s.status === "running");
   const scriptStarted = story.steps.find((s) => s.name === "script")?.status !== "not_started";
 
@@ -37,6 +45,17 @@ export function StoryHeader({ story }: { story: Story }) {
     else apply(language);
   };
 
+  const applyKind = (kind: Kind) => {
+    setPendingKind(null);
+    setKind.mutate(kind);
+  };
+  const chooseKind = (kind: Kind) => {
+    if (kind.format === story.format && kind.production === story.production) return;
+    if (scriptStarted) setPendingKind(kind);
+    else applyKind(kind);
+  };
+  const error = setLanguage.error ?? setKind.error;
+
   return (
     <div className="space-y-3">
       <div className="space-y-1">
@@ -44,6 +63,7 @@ export function StoryHeader({ story }: { story: Story }) {
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline">{humanize(story.look)}</Badge>
           <Badge variant="secondary">{languageLabel(story.language)}</Badge>
+          <Badge variant="secondary">{formatLabel(story.format)} · {productionLabel(story.production)}</Badge>
           <span className="text-sm text-muted-foreground">{story.parts === 1 ? "1 reel" : `${story.parts} parts`}</span>
           <span className="text-xs text-muted-foreground">{story.id}</span>
           <OptionSelect
@@ -53,11 +73,25 @@ export function StoryHeader({ story }: { story: Story }) {
             disabled={running || setLanguage.isPending}
             className="ml-auto h-7 w-32 text-xs"
           />
+          <OptionSelect
+            items={FORMATS}
+            value={story.format}
+            onValueChange={(format) => chooseKind({ format, production: story.production })}
+            disabled={running || setKind.isPending}
+            className="h-7 w-32 text-xs"
+          />
+          <OptionSelect
+            items={PRODUCTIONS}
+            value={story.production}
+            onValueChange={(production) => chooseKind({ format: story.format, production })}
+            disabled={running || setKind.isPending}
+            className="h-7 w-40 text-xs"
+          />
         </div>
       </div>
-      {setLanguage.isError && (
+      {error && (
         <Alert variant="destructive">
-          <AlertDescription>{setLanguage.error.message}</AlertDescription>
+          <AlertDescription>{error.message}</AlertDescription>
         </Alert>
       )}
       {story.origin === "terminal" && (
@@ -80,6 +114,21 @@ export function StoryHeader({ story }: { story: Story }) {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction onClick={() => pending && apply(pending)}>Change language</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog open={pendingKind !== null} onOpenChange={(open) => !open && setPendingKind(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Change the kind of reel?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Changing the kind marks the script and every step after it (hooks, retention check, storyboard, voices, sound,
+              animation) out of date. Drawings stay.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => pendingKind && applyKind(pendingKind)}>Change kind</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

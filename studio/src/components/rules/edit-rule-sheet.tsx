@@ -10,7 +10,8 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { useSaveRule } from "@/features/rules/hooks";
 import { humanize } from "@/lib/format";
-import type { Rule, RuleSection, RuleSource, RuleView } from "@/lib/api/types";
+import type { Rule, RuleSection, RuleSource, RuleView, RulesView } from "@/lib/api/types";
+import { AppliesTo } from "./kind-controls";
 import { SOURCE_LABELS } from "./rule-card";
 
 export const SOURCE_ITEMS = Object.entries(SOURCE_LABELS).map(([value, label]) => ({ value, label }));
@@ -35,7 +36,7 @@ export function SourceSelect({ value, onChange }: { value: RuleSource; onChange:
   );
 }
 
-function EditForm({ rule, sections, onClose }: { rule: RuleView; sections: Record<string, RuleSection>; onClose: () => void }) {
+function EditForm({ rule, sections, kindValues, onClose }: { rule: RuleView; sections: Record<string, RuleSection>; kindValues: RulesView["kind_values"]; onClose: () => void }) {
   const [draft, setDraft] = useState<Rule>(() => {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { steps, state, ...plain } = rule;
@@ -54,6 +55,7 @@ function EditForm({ rule, sections, onClose }: { rule: RuleView; sections: Recor
           <Field label="Evidence">
             <Textarea rows={3} value={draft.evidence} onChange={(e) => patch({ evidence: e.target.value })} />
           </Field>
+          <AppliesTo values={kindValues} kinds={draft.kinds} onChange={(kinds) => patch({ kinds })} />
           {draft.placements.map((p, i) => (
             <Field key={p.section + p.order} label={sections[p.section]?.title ?? humanize(p.section)}>
               <Textarea
@@ -81,18 +83,31 @@ function EditForm({ rule, sections, onClose }: { rule: RuleView; sections: Recor
           })}
           {check && (
             <>
-              {Object.entries(check.params).filter(([, v]) => typeof v === "number").map(([k, v]) => (
-                <Field key={k} label={humanize(k)}>
-                  <Input
-                    type="number"
-                    value={v as number}
-                    onChange={(e) => e.target.value !== "" && patch({ check: { ...check, params: { ...check.params, [k]: Number(e.target.value) } } })}
-                  />
+              {/* a retention check's numbers live in params; a measured check's in row (what winning reels showed) */}
+              {Object.entries((check.engine === "measure" ? check.row : check.params) ?? {})
+                .filter(([, v]) => typeof v === "number")
+                .map(([k, v]) => (
+                  <Field key={k} label={humanize(k)}>
+                    <Input
+                      type="number"
+                      value={v as number}
+                      onChange={(e) => {
+                        if (e.target.value === "") return;
+                        const n = Number(e.target.value);
+                        patch({
+                          check: check.engine === "measure"
+                            ? { ...check, row: { ...check.row, [k]: n } }
+                            : { ...check, params: { ...check.params, [k]: n } },
+                        });
+                      }}
+                    />
+                  </Field>
+                ))}
+              {check.engine !== "measure" && (
+                <Field label="What to do when this check is broken">
+                  <Textarea rows={3} value={check.fix ?? ""} onChange={(e) => patch({ check: { ...check, fix: e.target.value } })} />
                 </Field>
-              ))}
-              <Field label="What to do when this check is broken">
-                <Textarea rows={3} value={check.fix} onChange={(e) => patch({ check: { ...check, fix: e.target.value } })} />
-              </Field>
+              )}
             </>
           )}
         </div>
@@ -108,7 +123,7 @@ function EditForm({ rule, sections, onClose }: { rule: RuleView; sections: Recor
 }
 
 /** Edit one rule in the draft, from the right. */
-export function EditRuleSheet({ rule, sections, onClose }: { rule: RuleView | null; sections: Record<string, RuleSection>; onClose: () => void }) {
+export function EditRuleSheet({ rule, sections, kindValues, onClose }: { rule: RuleView | null; sections: Record<string, RuleSection>; kindValues: RulesView["kind_values"]; onClose: () => void }) {
   return (
     <Sheet open={rule !== null} onOpenChange={(open) => !open && onClose()}>
       <SheetContent className="w-full gap-0 sm:max-w-xl">
@@ -116,7 +131,7 @@ export function EditRuleSheet({ rule, sections, onClose }: { rule: RuleView | nu
           <SheetTitle>Edit rule</SheetTitle>
           <SheetDescription>Saved to the draft only. Publish a version to use it.</SheetDescription>
         </SheetHeader>
-        {rule && <EditForm key={rule.id} rule={rule} sections={sections} onClose={onClose} />}
+        {rule && <EditForm key={rule.id} rule={rule} sections={sections} kindValues={kindValues} onClose={onClose} />}
       </SheetContent>
     </Sheet>
   );

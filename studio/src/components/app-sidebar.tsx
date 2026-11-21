@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { BookMarked, BookOpen, Clapperboard, Film, Lightbulb, PenLine, Plus, Scale, RefreshCw, Sparkles } from "lucide-react";
+import { BookMarked, BookOpen, Clapperboard, Film, Lightbulb, Plus, Scale, RefreshCw } from "lucide-react";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,7 @@ export function AppSidebar() {
   const stories = useStories();
   const rules = useRules();
   const unpublished = rules.data?.changed.length ?? 0;
+  const proposed = rules.data?.open_proposals ?? 0;
   const { data } = useLibrarySummary();
   const harvest = useHarvestLibrary();
   const drawing = useActiveTaskCount();
@@ -81,7 +82,9 @@ export function AppSidebar() {
                   <Scale />
                   <span>Rules</span>
                 </SidebarMenuButton>
-                {unpublished > 0 && <SidebarMenuBadge title="Unpublished changes">{unpublished}</SidebarMenuBadge>}
+                {unpublished + proposed > 0 && (
+                  <SidebarMenuBadge title="Unpublished changes and new proposals">{unpublished + proposed}</SidebarMenuBadge>
+                )}
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
@@ -125,26 +128,6 @@ export function AppSidebar() {
                 >
                   <Lightbulb />
                   <span>Playbook</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={pathname.startsWith("/reel-study/write")}
-                  tooltip="Write a script"
-                  render={<Link href="/reel-study/write" />}
-                >
-                  <PenLine />
-                  <span>Write a script</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={pathname === "/script-improvements"}
-                  tooltip="Script improvements"
-                  render={<Link href="/script-improvements" />}
-                >
-                  <Sparkles />
-                  <span>Script improvements</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

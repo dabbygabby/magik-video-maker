@@ -26,6 +26,8 @@ Characters already designed for this story (use these ids; you may leave some ou
 
 {{rules:s0_script.send-fields}}
 
-{{playbook}}
+## What winning reels do (learnt by the reel study from reels that did well)
 
-Return only the JSON object.
+Measured on real winning short videos. Apply what fits this story.
+
+{{rules:s0_script.study-proven}}{{rules:s0_script.study-patterns}}{{rules:s0_script.study-findings}}{{rules:s0_script.study-numbers}}{{rules:s0_script.study-testing}}Return only the JSON object.

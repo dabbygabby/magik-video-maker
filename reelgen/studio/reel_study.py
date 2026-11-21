@@ -1,10 +1,10 @@
 """The reel study (examples/reel-study) inside the studio: adding and playing reels, the rulebook, the playbook, research
-passes and the script writer (decision 0021).
+passes (decision 0021; its script writer was retired in decision 0022).
 
 The engine stays in its own folder; these routes call its `service` module (the same functions its old page used), so
 the JSON is the engine's own, documented in examples/reel-study/game/web/api.md. Long work (fetching, playing a reel,
-research, anatomy, advice, writing a script) runs in the engine's own background processes, so restarting the studio
-never stops a game.
+research, anatomy, advice) runs in the engine's own background processes, so restarting the studio never
+stops a game.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 
 from reelgen.config import ROOT
-from reelgen.studio.schemas import StudyJobDetailsRequest, StudyLinksRequest, StudyScriptRequest
+from reelgen.studio.schemas import StudyJobDetailsRequest, StudyLinksRequest
 
 GAME = ROOT / "examples" / "reel-study" / "game"
 PREFIX = "/api/reel-study"
@@ -203,25 +203,3 @@ def shot(reel_id: str, rnd: str, name: str) -> FileResponse:
     if f is None:
         raise HTTPException(404, "not found")
     return FileResponse(f, media_type="image/jpeg", headers={"Cache-Control": "max-age=3600"})
-
-
-# ------------------------------------------------------------------------------------------ writing scripts
-
-@router.get("/scripts")
-def scripts() -> list:
-    return _call("scripts")
-
-
-@router.get("/scripts/{script_id}")
-def script(script_id: str) -> dict:
-    return _call("script", script_id)
-
-
-@router.post("/scripts")
-def new_script(req: StudyScriptRequest) -> dict:
-    return _call("new_script", req.model_dump(exclude_unset=True))
-
-
-@router.post("/scripts/{script_id}/versions")
-def new_version(script_id: str, req: StudyScriptRequest | None = None) -> dict:
-    return _call("new_version", script_id, req.model_dump(exclude_unset=True) if req else None)

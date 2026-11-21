@@ -6,10 +6,10 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from reelgen import styles
-from reelgen.config import ROOT, load_env
+from reelgen.config import ROOT, load_config, load_env
 from reelgen.job import StageError
 from reelgen.studio import (
-    freesound, library, look_recreate, look_trace, looks, reel_study, rules, script_improvements, stories, story_animation, story_audio, story_design, story_retention, story_storyboard, story_views, tasks, voices)
+    freesound, library, look_recreate, look_trace, looks, reel_study, rules, stories, story_animation, story_audio, story_design, story_kind, story_retention, story_storyboard, story_views, tasks, voices)
 from reelgen.studio.schemas import (
     AddSoundRequest,
     ApproveRecreationRequest,
@@ -28,16 +28,13 @@ from reelgen.studio.schemas import (
     LookRecreation,
     LookTrace,
     NewLookRequest,
-    PlaybookTrial,
-    PlaybookTrialRequest,
-    PlaybookVersion,
-    PublishPlaybookRequest,
-    ScriptImprovements,
-    SetPlaybookItemRequest,
     RecreateLookRequest,
     RedoLookRequest,
     RunStepRequest,
+    KindSuggestion,
+    SetKindRequest,
     SetLanguageRequest,
+    SuggestKindRequest,
     SetVoiceRequest,
     SourceFile,
     StepName,
@@ -245,6 +242,11 @@ def stories_create(req: CreateStoryRequest) -> Story:
     return stories.create_story(req)
 
 
+@app.post("/api/stories/suggest-kind")
+def stories_suggest_kind(req: SuggestKindRequest) -> KindSuggestion:
+    return story_kind.suggest_kind(req.source, load_config())
+
+
 @app.get("/api/stories/{story_id}")
 def stories_get(story_id: str) -> Story:
     return stories.get_story(story_id)
@@ -253,6 +255,11 @@ def stories_get(story_id: str) -> Story:
 @app.put("/api/stories/{story_id}/language")
 def stories_language(story_id: str, req: SetLanguageRequest) -> Story:
     return stories.set_language(story_id, req.language)
+
+
+@app.put("/api/stories/{story_id}/kind")
+def stories_kind(story_id: str, req: SetKindRequest) -> Story:
+    return stories.set_kind(story_id, req.format, req.production)
 
 
 @app.post("/api/stories/{story_id}/steps/{step}/run")
@@ -351,50 +358,3 @@ app.mount("/files/library", StaticFiles(directory=ROOT / "library"), name="libra
 app.mount("/files/work", StaticFiles(directory=ROOT / "work"), name="work-files")
 
 
-# ------------------------------------------------------------------------------------------ Script improvements
-
-@app.get("/api/script-improvements")
-def improvements_view() -> ScriptImprovements:
-    return ScriptImprovements(**script_improvements.view())
-
-
-@app.post("/api/script-improvements/refresh")
-def improvements_refresh() -> ScriptImprovements:
-    script_improvements.refresh()
-    return ScriptImprovements(**script_improvements.view())
-
-
-@app.post("/api/script-improvements/marks")
-def improvements_marks() -> Task:
-    return script_improvements.start_marks()
-
-
-@app.patch("/api/script-improvements/items/{item_id}")
-def improvements_item(item_id: str, req: SetPlaybookItemRequest) -> ScriptImprovements:
-    script_improvements.set_item(item_id, req.on, req.mark)
-    return ScriptImprovements(**script_improvements.view())
-
-
-@app.post("/api/script-improvements/publish")
-def improvements_publish(req: PublishPlaybookRequest | None = None) -> ScriptImprovements:
-    script_improvements.publish(req.note if req else "")
-    return ScriptImprovements(**script_improvements.view())
-
-
-@app.get("/api/script-improvements/versions/{version}")
-def improvements_version(version: int) -> PlaybookVersion:
-    from reelgen import playbook
-    pub = playbook.published(version)
-    if pub is None:
-        raise KeyError(f"playbook v{version}")
-    return PlaybookVersion(**pub)
-
-
-@app.post("/api/script-improvements/trials")
-def improvements_trial(req: PlaybookTrialRequest) -> Task:
-    return script_improvements.start_trial(req.story_id, req.part)
-
-
-@app.get("/api/script-improvements/trials/{trial_id}")
-def improvements_trial_get(trial_id: str) -> PlaybookTrial:
-    return PlaybookTrial(**script_improvements.trial(trial_id))

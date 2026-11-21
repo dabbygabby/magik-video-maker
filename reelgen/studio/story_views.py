@@ -209,8 +209,8 @@ def _script_view(story_id: str, script: dict[str, Any]) -> StoryScript:
     return StoryScript(title=script.get("title", ""), logline=script.get("logline", ""),
                        parts=[_part_view(p, cfg, before, raw.get("language") or "hinglish")
                               for p in script.get("parts") or []],
-                       playbook_version=script.get("playbook_version"),
-                       hooks_playbook_version=script.get("hooks_playbook_version"))
+                       rulebook_version=script.get("rulebook_version"),
+                       hooks_rulebook_version=script.get("hooks_rulebook_version"))
 
 
 def get_script(story_id: str) -> StoryScript:

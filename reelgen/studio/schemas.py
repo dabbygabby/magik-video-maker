@@ -101,9 +101,9 @@ class StoryTaskResult(BaseModel):
     step: StepName
 
 
-class PlaybookTaskResult(BaseModel):
-    kind: Literal["playbook"]
-    id: str          # "marks", or the trial's id
+class RulesTaskResult(BaseModel):
+    kind: Literal["rules"]
+    id: str          # "proposals", or the trial's id (decision 0022)
 
 
 class Task(BaseModel):
@@ -111,14 +111,14 @@ class Task(BaseModel):
     action: Literal["draw_character", "redraw_character", "story_bible", "story_script", "story_hooks", "story_polish",
                     "story_cast", "story_kit", "story_voices", "story_sound", "story_retention",
                     "story_storyboard", "story_animate", "design_voice", "make_look", "recreate_look", "trace_look",
-                    "playbook_marks", "playbook_trial"]
+                    "rules_proposals", "rules_trial"]
     label: str
     status: TaskStatus
     step: str
     created_at: str
     finished_at: str | None = None
     error: str | None = None
-    result: TaskResult | StoryTaskResult | PlaybookTaskResult | None = None
+    result: TaskResult | StoryTaskResult | RulesTaskResult | None = None
 
 
 class DrawCharacterRequest(BaseModel):
@@ -338,6 +338,9 @@ class StorySource(BaseModel):
 
 
 StoryLanguage = Literal["hinglish", "english", "hindi"]
+StoryFormat = Literal["list", "story", "explainer", "demo", "skit", "opinion", "news", "other"]
+StoryProduction = Literal["animation", "talking_head", "voiceover_broll", "screen_recording", "acted_skit",
+                          "text_only", "mixed"]
 
 
 class StorySummary(BaseModel):
@@ -346,6 +349,8 @@ class StorySummary(BaseModel):
     look: str
     parts: int
     language: StoryLanguage = "hinglish"
+    format: str = "story"
+    production: str = "animation"
     origin: Literal["studio", "terminal"]
     current: StepName
     current_status: StepStatus
@@ -372,6 +377,8 @@ class CreateStoryRequest(BaseModel):
     look: str
     parts: Literal[1, 3]
     language: StoryLanguage = "hinglish"
+    format: StoryFormat = "story"
+    production: StoryProduction = "animation"
     source: TranscriptSource | BriefSource = Field(discriminator="kind")
 
 
@@ -509,8 +516,8 @@ class StoryScript(BaseModel):
     title: str
     logline: str
     parts: list[ScriptPart]
-    playbook_version: int | None = None        # the published playbook the script was written with
-    hooks_playbook_version: int | None = None  # and the one the hooks and CTA were rewritten with
+    rulebook_version: int | None = None        # the published rulebook the script was written with
+    hooks_rulebook_version: int | None = None  # and the one the hooks and CTA were rewritten with
 
 
 class LineEdit(BaseModel):
@@ -811,8 +818,8 @@ class StoryboardPart(BaseModel):
     audio: str | None = None
     estimated: bool = False   # planned on line times estimated from the script (no voice of this wording yet)
     shots: list[StoryboardShot] = Field(default_factory=list)
-    playbook_version: int | None = None   # the published playbook the part was planned with (None: planned without)
-    checks: list[RetentionCheck] = Field(default_factory=list)   # the playbook's picture numbers, as advice
+    rulebook_version: int | None = None   # the published rulebook the part was planned with (None: planned without)
+    checks: list[RetentionCheck] = Field(default_factory=list)   # the reel study's face checks, as advice
 
 
 class StoryStoryboard(BaseModel):
@@ -840,140 +847,29 @@ class AnimationPart(BaseModel):
     rounds: int = 0
     errors: int = 0
     warnings: int = 0
-    checks: list[RetentionCheck] = Field(default_factory=list)   # the playbook's picture numbers, measured (advice)
+    checks: list[RetentionCheck] = Field(default_factory=list)   # the reel study's picture checks, measured (advice)
 
 
 class StoryAnimation(BaseModel):
     parts: list[AnimationPart] = Field(default_factory=list)
 
 
-# ------------------------------------------------------------------------------------------ Script improvements
-
-PlaybookKind = Literal["proven", "pattern", "confirmed", "number", "technique", "hypothesis"]
-PlaybookMark = Literal["fits", "covered", "not_applicable", "clashes"]
-
-
-class NumberRow(BaseModel):
-    median: float
-    low: float
-    high: float
-    min: float
-    max: float
-    n: int
-
-
-class PlaybookItem(BaseModel):
-    id: str
-    kind: PlaybookKind
-    aspect: str = ""
-    applies_to: str = "all"
-    text: str
-    target: str = ""
-    evidence: str = ""
-    unit: str | None = None
-    all: NumberRow | None = None
-    by_format: dict[str, NumberRow] = Field(default_factory=dict)
-    by_language: dict[str, NumberRow] = Field(default_factory=dict)
-    mark: PlaybookMark | None = None
-    reason: str = ""
-    marked_by: Literal["claude", "you"] | None = None
-    on: bool = False
-    on_by: Literal["claude", "you"] | None = None
-    changed: bool = False
-
-
-class PlaybookSource(BaseModel):
-    exported_at: str | None = None
-    playbook_version: int | None = None
-    rulebook_version: int | None = None
-    reels: int = 0
-    formats: dict[str, int] = Field(default_factory=dict)
-    languages: dict[str, int] = Field(default_factory=dict)
-    number_languages: list[str] = Field(default_factory=list)
-
-
-class PlaybookVersionSummary(BaseModel):
-    version: int
-    published_at: str
-    note: str = ""
-    items_on: int
-    source: PlaybookSource
-
-
-class PlaybookVersion(BaseModel):
-    version: int
-    published_at: str
-    note: str = ""
-    source: PlaybookSource
-    items: list[PlaybookItem]
-
-
-class PlaybookTrialSummary(BaseModel):
-    id: str
-    story: str
-    title: str
-    part: int
-    language: str
-    playbook_version: int | None
-    created_at: str | None
-
-
-class PlaybookCounts(BaseModel):
-    fits: int = 0
-    covered: int = 0
-    not_applicable: int = 0
-    clashes: int = 0
-    unmarked: int = 0
-    on: int = 0
-
-
-class ScriptImprovements(BaseModel):
-    source: PlaybookSource | None = None
-    fetched_at: str | None = None
-    marked_at: str | None = None
-    items: list[PlaybookItem]
-    counts: PlaybookCounts
-    versions: list[PlaybookVersionSummary]
-    current: int | None = None
-    running: Task | None = None
-    trials: list[PlaybookTrialSummary]
-
-
-class TrialSide(BaseModel):
-    part: dict
-    duration: float
-    checks: list[RetentionCheck]
-    playbook_checks: list[RetentionCheck]
-
-
-class PlaybookTrial(BaseModel):
-    id: str
-    story: str
-    title: str
-    part: int
-    language: str
-    playbook_version: int | None
-    created_at: str | None
-    with_playbook: TrialSide
-    without_playbook: TrialSide
-
-
-class SetPlaybookItemRequest(BaseModel):
-    on: bool | None = None
-    mark: PlaybookMark | None = None
-
-
-class PublishPlaybookRequest(BaseModel):
-    note: str = ""
-
-
-class PlaybookTrialRequest(BaseModel):
-    story_id: str
-    part: int = 1
-
-
 class SetLanguageRequest(BaseModel):
     language: StoryLanguage
+
+
+class SetKindRequest(BaseModel):
+    format: StoryFormat
+    production: StoryProduction
+
+
+class SuggestKindRequest(BaseModel):
+    source: TranscriptSource | BriefSource = Field(discriminator="kind")
+
+
+class KindSuggestion(BaseModel):
+    format: StoryFormat
+    why: str
 
 
 # ------------------------------------------------------------------------------------------ Reel study (decision 0021)
@@ -990,16 +886,6 @@ class StudyJobDetailsRequest(BaseModel):
     url: str | None = None
     format: str | None = None
     followers: int | str | None = None
-
-
-class StudyScriptRequest(BaseModel):
-    material: str | None = None
-    language: str | None = None
-    seconds: int | None = None
-    format: str | None = None
-    production: str | None = None
-    audience: str | None = None
-    notes: str | None = None
 
 
 # ------------------------------------------------------------------------------------------ Rules (decision 0022)
@@ -1053,19 +939,6 @@ class RuleVersion(BaseModel):
     rules: int
 
 
-class PlaybookRule(BaseModel):
-    id: str
-    kind: str
-    text: str
-    target: str = ""
-    steps: list[RuleStep] = Field(default_factory=list)
-
-
-class PlaybookRules(BaseModel):
-    version: int | None = None
-    items: list[PlaybookRule] = Field(default_factory=list)
-
-
 class RulesView(BaseModel):
     draft_version: int
     published_version: int | None = None
@@ -1075,7 +948,8 @@ class RulesView(BaseModel):
     sections: dict[str, RuleSection] = Field(default_factory=dict)
     rules: list[RuleView] = Field(default_factory=list)
     versions: list[RuleVersion] = Field(default_factory=list)
-    playbook: PlaybookRules = Field(default_factory=PlaybookRules)
+    kind_values: dict[str, list[str]] = Field(default_factory=dict)   # the names a rule's kinds can use
+    open_proposals: int = 0                                           # the reel study's proposals waiting
 
 
 class PublishRulesRequest(BaseModel):
@@ -1090,3 +964,15 @@ class RulePrompt(BaseModel):
 class RulePrompts(BaseModel):
     step: RuleStep
     prompts: list[RulePrompt] = Field(default_factory=list)
+
+
+class ApproveProposalRequest(BaseModel):
+    title: str | None = Field(default=None, max_length=120)
+    text: str | None = None
+    kinds: dict[str, list[str]] | None = None
+
+
+class StartRuleTrialRequest(BaseModel):
+    story_id: str
+    part: int = 1
+    proposals: list[str] = Field(min_length=1)

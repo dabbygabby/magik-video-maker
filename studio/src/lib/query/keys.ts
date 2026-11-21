@@ -28,16 +28,12 @@ export const queryKeys = {
   tasks: {
     all: ["tasks"] as const,
   },
-  playbook: {
-    all: ["playbook"] as const,
-    improvements: () => [...queryKeys.playbook.all, "improvements"] as const,
-    version: (n: number) => [...queryKeys.playbook.all, "version", n] as const,
-    trial: (id: string) => [...queryKeys.playbook.all, "trial", id] as const,
-  },
   rules: {
     all: ["rules"] as const,
     view: () => [...queryKeys.rules.all, "view"] as const,
-    prompt: (step: string) => [...queryKeys.rules.all, "prompt", step] as const,
+    prompt: (step: string, kind: object = {}) => [...queryKeys.rules.all, "prompt", step, kind] as const,
+    proposals: () => [...queryKeys.rules.all, "proposals"] as const,
+    trial: (id: string) => [...queryKeys.rules.all, "trial", id] as const,
   },
   study: {
     all: ["study"] as const,
@@ -53,8 +49,6 @@ export const queryKeys = {
     jobs: () => [...queryKeys.study.all, "jobs"] as const,
     job: (id: string) => [...queryKeys.study.all, "job", id] as const,
     queue: () => [...queryKeys.study.all, "queue"] as const,
-    scripts: () => [...queryKeys.study.all, "scripts"] as const,
-    script: (id: string) => [...queryKeys.study.all, "script", id] as const,
   },
   freesound: {
     all: ["freesound"] as const,

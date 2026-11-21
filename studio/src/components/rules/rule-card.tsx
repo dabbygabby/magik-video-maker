@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ClampedText } from "@/components/stories/clamped-text";
 import { useRetireRule, useRestoreRule } from "@/features/rules/hooks";
+import { KindBadges } from "./kind-controls";
 import { cn } from "cn";
 import type { RuleCheck, RuleSetting, RuleSource, RuleView } from "@/lib/api/types";
 
@@ -13,11 +14,25 @@ export const SOURCE_LABELS: Record<RuleSource, string> = {
   reel_study: "Reel study",
 };
 
-const settingValue = (s: RuleSetting) =>
-  `${typeof s.value === "boolean" ? (s.value ? "Yes" : "No") : s.value}${s.unit ? ` ${s.unit}` : ""}`;
+export const settingText = (v: number | boolean | string | null) => (typeof v === "boolean" ? (v ? "Yes" : "No") : String(v));
+const settingValue = (s: RuleSetting) => `${settingText(s.value)}${s.unit ? ` ${s.unit}` : ""}`;
+
+const measured = (v: number | undefined, unit = "") =>
+  v === undefined ? "?" : unit === "%" ? `${Math.round(v * 100)}%` : `${v}${unit ? ` ${unit}` : ""}`;
 
 function checkLine(c: RuleCheck) {
-  const params = Object.entries(c.params)
+  if (c.engine === "measure") {
+    const r = c.row ?? {};
+    const aim =
+      c.pass === "is_true" ? "must hold"
+        : c.pass === "at_least_low" ? `at least ${measured(r.low, c.unit)}`
+          : c.pass === "at_most_high" ? `at most ${measured(r.high, c.unit)}`
+            : `${measured(r.low, c.unit)} to ${measured(r.high, c.unit)}`;
+    return [`Check ${c.id}: ${(c.measure ?? "").replace(/_/g, " ")}`, aim, r.n ? `measured on ${r.n} reels` : ""]
+      .filter(Boolean)
+      .join(" · ");
+  }
+  const params = Object.entries(c.params ?? {})
     .filter(([, v]) => typeof v === "number")
     .map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`);
   return [
@@ -50,6 +65,7 @@ export function RuleCard({ rule, onEdit, section }: Props) {
           {(rule.state === "new" || rule.state === "edited") && (
             <Badge variant="secondary">{rule.state === "new" ? "New" : "Edited"}</Badge>
           )}
+          <KindBadges kinds={rule.kinds} />
           {retired && <Badge variant="secondary">Retired</Badge>}
           <div className="ml-auto flex gap-2">
             <Button variant="outline" size="sm" onClick={() => onEdit(rule)}>Edit</Button>

@@ -194,7 +194,7 @@ export default function PlaybookPage() {
         <PageHeader
           icon={Lightbulb}
           title="Playbook"
-          description="What winning reels do, measured across every reel taken apart: proven rules, patterns, numbers, techniques, and what the game is still testing. Script improvements turns it into what ReelGen’s script step uses."
+          description="What winning reels do, measured across every reel taken apart: proven rules, patterns, numbers, techniques, and what the game is still testing. Its lessons arrive as proposals on the Rules page."
           actions={actions}
         />
         {body}

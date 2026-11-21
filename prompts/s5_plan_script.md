@@ -48,6 +48,8 @@ Some script lines carry a tag in the list above:
 
 {{rules:s5_plan_script.faces-motion}}
 
-{{playbook}}
+## What winning reels show (learnt by the reel study from reels that did well)
 
-Return only the JSON object.
+Measured on real winning short videos. The script and the voice are final: take from these only what concerns the picture (shots, framing, faces, what appears on screen and when).
+
+{{rules:s5_plan_script.study-proven}}{{rules:s5_plan_script.study-patterns}}{{rules:s5_plan_script.study-findings}}{{rules:s5_plan_script.study-numbers}}{{rules:s5_plan_script.study-testing}}Return only the JSON object.

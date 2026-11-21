@@ -9,7 +9,8 @@ from pathlib import Path
 from reelgen.config import load_config, load_env
 from reelgen.job import StageError
 from reelgen.studio import (
-    drawing, look_recreate, look_trace, library, looks, script_improvements, story_audio, story_steps, tasks)
+    drawing, look_recreate, look_trace, library, looks, proposals, story_audio, story_steps,
+    tasks)
 
 
 def _human(exc: Exception) -> str:
@@ -30,7 +31,7 @@ def main(task_id: str) -> None:
         actions = {"draw_character": drawing.draw_character, "redraw_character": drawing.redraw_character,
                    "design_voice": story_audio.design_voice, "make_look": looks.make_look,
                    "recreate_look": look_recreate.recreate_look, "trace_look": look_trace.trace_look,
-                   "playbook_marks": script_improvements.run_marks, "playbook_trial": script_improvements.run_trial,
+                   "rules_proposals": proposals.run_refresh, "rules_trial": proposals.run_trial,
                    **{name: story_steps.run_story_step for name in story_steps.ACTIONS}}
         if raw["action"] not in actions:
             raise ValueError(f"unknown action {raw['action']!r}")

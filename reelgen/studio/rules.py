@@ -1,8 +1,8 @@
 """The studio's Rules page (decision 0022): view and edit the rulebook's draft, publish versions, show a step's prompt.
 
 Every rule a step follows lives in `reelgen.rulebook`; this module is the thin API around it. Edits go to the draft
-(rules/rulebook/draft.json) and reach the steps only when a version is published. The reel study's published
-playbook is shown read-only next to the rules it steers, until the study feeds the rulebook directly (stage 3).
+(rules/rulebook/draft.json) and reach the steps only when a version is published. The reel study feeds
+the rulebook through proposals (`reelgen.studio.proposals`, stage 3), approved here into the draft.
 """
 from __future__ import annotations
 
@@ -11,8 +11,10 @@ from typing import Any
 
 from fastapi import APIRouter, HTTPException
 
-from reelgen import playbook, rulebook
-from reelgen.studio.schemas import PublishRulesRequest, Rule, RulePrompts, RulesView
+from reelgen import rulebook
+from reelgen.studio import proposals
+from reelgen.studio.schemas import (ApproveProposalRequest, PublishRulesRequest, Rule, RulePrompts, RulesView,
+                                    StartRuleTrialRequest, Task)
 
 router = APIRouter(prefix="/api/rules")
 
@@ -26,22 +28,6 @@ def _state(r: dict, base: dict | None, changed: set[str]) -> str:
     return "edited" if r["id"] in old else "new"
 
 
-def _playbook() -> dict:
-    pub = playbook.published()
-    if not pub:
-        return {"version": None, "items": []}
-    hooks = {i["id"] for i in pub["items"] if i["kind"] == "proven" or i.get("aspect") in playbook.HOOK_ASPECTS
-             or i["id"] in playbook.HOOK_NUMBERS}
-    items = []
-    for i in pub["items"]:
-        steps = ["script"] + (["hooks"] if i["id"] in hooks else []) + \
-            (["storyboard"] if playbook.for_storyboard(i) else []) + \
-            (["animation"] if i["id"] in ("N07", "N08") else [])
-        items.append({"id": i["id"], "kind": i["kind"], "text": i["text"], "target": i.get("target") or "",
-                      "steps": steps})
-    return {"version": pub["version"], "items": items}
-
-
 def view() -> RulesView:
     book = rulebook.draft()
     base = rulebook.published()
@@ -53,7 +39,8 @@ def view() -> RulesView:
     return RulesView(draft_version=book.get("version", 0), published_version=(base or {}).get("version"),
                      published_at=(base or {}).get("published_at", ""), changed=sorted(changed),
                      steps=list(rulebook.STEPS), sections=sections, rules=rules, versions=rulebook.versions(),
-                     playbook=_playbook())
+                     kind_values={d: list(v) for d, v in rulebook.VOCAB.items()},
+                     open_proposals=proposals.open_count())
 
 
 def _save(book: dict) -> RulesView:
@@ -77,6 +64,7 @@ def _index(book: dict, rule_id: str) -> int:
 
 @router.get("", response_model=RulesView)
 def get_rules() -> RulesView:
+    proposals.maybe_refresh()          # a new research pass in the reel study starts the proposals by itself
     return view()
 
 
@@ -143,8 +131,67 @@ def publish(req: PublishRulesRequest) -> RulesView:
 
 
 @router.get("/prompt/{step}", response_model=RulePrompts)
-def step_prompt(step: str) -> RulePrompts:
+def step_prompt(step: str, format: str | None = None, production: str | None = None,  # noqa: A002 - query name
+                language: str | None = None) -> RulePrompts:
+    """The step's prompts as the draft makes them, for one kind of reel when any part of a kind is given."""
     if step not in rulebook.STEPS:
         raise HTTPException(404, f"No step {step}")
+    kind = None
+    if format or production or language:
+        kind = {"format": format, "production": production, "language": language}
+        for dim, value in kind.items():
+            if value is not None and value not in rulebook.VOCAB[dim]:
+                raise HTTPException(400, f"Unknown {dim} {value!r}")
     book = rulebook.draft()
-    return RulePrompts(step=step, prompts=[{"name": n, "text": t} for n, t in rulebook.step_prompts(step, book)])
+    return RulePrompts(step=step, prompts=[{"name": n, "text": t}
+                                           for n, t in rulebook.step_prompts(step, book, kind)])
+
+
+# ------------------------------------------------------------------------------------------ the reel study's proposals
+
+def _decided(fn, *args) -> dict:
+    try:
+        fn(*args)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+    return proposals.view()
+
+
+@router.get("/proposals")
+def get_proposals() -> dict:
+    proposals.maybe_refresh()
+    return proposals.view()
+
+
+@router.post("/proposals/refresh")
+def refresh_proposals() -> dict:
+    proposals.start_refresh()
+    return proposals.view()
+
+
+@router.post("/proposals/{proposal_id}/approve")
+def approve_proposal(proposal_id: str, req: ApproveProposalRequest | None = None) -> dict:
+    return _decided(proposals.approve, proposal_id, req.model_dump() if req else None)
+
+
+@router.post("/proposals/{proposal_id}/reject")
+def reject_proposal(proposal_id: str) -> dict:
+    return _decided(proposals.reject, proposal_id)
+
+
+@router.post("/proposals/{proposal_id}/reopen")
+def reopen_proposal(proposal_id: str) -> dict:
+    return _decided(proposals.reopen, proposal_id)
+
+
+@router.post("/trials", response_model=Task)
+def start_trial(req: StartRuleTrialRequest) -> Task:
+    try:
+        return proposals.start_trial(req.story_id, req.proposals)
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@router.get("/trials/{trial_id}")
+def get_trial(trial_id: str) -> dict:
+    return proposals.trial(trial_id)

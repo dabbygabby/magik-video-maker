@@ -33,9 +33,6 @@ const STUDY_CRUMBS: Record<string, string> = {
   "/reel-study/rulebook": "Beliefs",
   "/reel-study/rulebook/[id]": "Belief",
   "/reel-study/playbook": "Playbook",
-  "/reel-study/write": "Write a script",
-  "/reel-study/write/[id]": "Script",
-  "/script-improvements": "Script improvements",
 };
 
 function topCrumb(pathname: string): { label: string; href: string } {

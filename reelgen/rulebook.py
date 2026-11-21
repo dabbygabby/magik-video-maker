@@ -8,8 +8,11 @@ A rule steers one or more steps in up to three ways:
   `reelgen.config.load_config`), e.g. the word budget, the part length, the voice speed.
 - **check**: a measured test of a finished step (`check.engine`: `retention` today; see `retention`).
 
-Each rule records where it came from (`source`), its evidence, the kinds of reel it applies to (`kinds`, empty =
-every kind) and its history. The studio's Rules page edits `draft.json`; publishing freezes the draft as
+Each rule records where it came from (`source`), its evidence, the kinds of reel it applies to and its history.
+`kinds` is {"format": [...], "production": [...], "language": [...]}: a missing or empty list means every value, so
+a rule with no kinds applies to every reel. A reel's kind is {"format", "production", "language"} (the studio story's
+choice, or the config's `reel_kind` for the command line); `None` means "no kind known" and applies every rule.
+When two applying rules set the same number, the one tied to more of the reel's kind wins. The studio's Rules page edits `draft.json`; publishing freezes the draft as
 `v<N>.json`, and every step reads the newest published version (a step records the version it used).
 
 Files: `rules/rulebook/v<N>.json` (published, never edited) and `rules/rulebook/draft.json`.
@@ -29,6 +32,17 @@ FOLDER = ROOT / "rules" / "rulebook"
 SOURCES = ("creator", "channel_data", "research", "reel_study")
 STEPS = ("script", "hooks", "retention", "storyboard", "voices", "sound", "animation")
 STATUSES = ("active", "retired")
+KIND_DIMS = ("format", "production", "language")
+# the reel study's names (examples/reel-study/game/anatomy.py), so a lesson and a story speak the same words
+FORMATS = ("list", "story", "explainer", "demo", "skit", "opinion", "news", "other")
+PRODUCTIONS = ("animation", "talking_head", "voiceover_broll", "screen_recording", "acted_skit", "text_only", "mixed")
+LANGUAGES = ("hinglish", "english", "hindi")
+VOCAB = {"format": FORMATS, "production": PRODUCTIONS, "language": LANGUAGES}
+# checks with engine "measure": what is measured -> the step that can measure it (`reelgen.rule_checks`)
+MEASURES = {"proof_s": "retention", "words_per_s": "retention", "turns_per_min": "retention",
+            "payoff_share": "retention", "face_share": "storyboard", "face_in_first_3s": "storyboard",
+            "changes_per_10s": "animation", "longest_still_s": "animation"}
+PASSES = ("at_least_low", "at_most_high", "within", "is_true")
 SLOT = re.compile(r"\{\{rules:([A-Za-z0-9_.\-]+)\}\}")
 
 
@@ -142,8 +156,22 @@ def changed(book: dict, base: dict | None) -> list[str]:
 
 # ------------------------------------------------------------------------------------------ reading rules
 
-def active(book: dict) -> list[dict]:
-    return [r for r in book.get("rules") or [] if r.get("status", "active") == "active"]
+def applies(r: dict, kind: dict | None) -> bool:
+    """Whether a rule applies to a reel of this kind (every rule applies when the kind is not known)."""
+    if not kind:
+        return True
+    want = r.get("kinds") or {}
+    return all(not want.get(d) or kind.get(d) in want[d] for d in KIND_DIMS)
+
+
+def specificity(r: dict) -> int:
+    """How many of the kind's parts a rule is tied to (0 = every reel)."""
+    return sum(1 for d in KIND_DIMS if (r.get("kinds") or {}).get(d))
+
+
+def active(book: dict, kind: dict | None = None) -> list[dict]:
+    """The active rules, only those that apply to `kind` when one is given."""
+    return [r for r in book.get("rules") or [] if r.get("status", "active") == "active" and applies(r, kind)]
 
 
 def rule(book: dict, rule_id: str) -> dict:
@@ -163,43 +191,75 @@ def steps_of(r: dict, book: dict) -> list[str]:
     return [s for s in STEPS if s in steps] + sorted({s for s in steps if s not in STEPS})
 
 
-def section_text(book: dict, section: str) -> str:
+def section_text(book: dict, section: str, kind: dict | None = None) -> str:
     sections = book.get("sections") or {}
     if section not in sections:
         raise KeyError(f"no rulebook section {section!r}")
-    placed = sorted(((p.get("order", 0), r["id"], p["text"]) for r in active(book)
+    placed = sorted(((p.get("order", 0), r["id"], p["text"]) for r in active(book, kind)
                      for p in r.get("placements") or [] if p["section"] == section))
-    return sections[section].get("joiner", "\n").join(t for _, _, t in placed)
+    sec = sections[section]
+    if not placed:
+        return ""
+    text = sec.get("joiner", "\n").join(t for _, _, t in placed)
+    if sec.get("header"):           # a heading shown only when the section has rules for this reel
+        text = sec["header"] + "\n" + text
+    return text + sec.get("after", "")
 
 
-def expand(text: str, book: dict | None = None) -> str:
-    """Fill every `{{rules:<section>}}` slot of a prompt with that section's active rules."""
+def expand(text: str, book: dict | None = None, kind: dict | None = None) -> str:
+    """Fill every `{{rules:<section>}}` slot of a prompt with that section's active rules for this kind of reel."""
     if "{{rules:" not in text:
         return text
     book = book if book is not None else current()
-    return SLOT.sub(lambda m: section_text(book, m.group(1)), text)
+    return SLOT.sub(lambda m: section_text(book, m.group(1), kind), text)
 
 
-def step_prompts(step: str, book: dict) -> list[tuple[str, str]]:
-    """(prompt name, its text filled with `book`'s rules) for every prompt with a section of `step`; the prompt's
-    own {{variables}} stay as they are."""
+def step_prompts(step: str, book: dict, kind: dict | None = None) -> list[tuple[str, str]]:
+    """(prompt name, its text filled with `book`'s rules for this kind) for every prompt with a section of `step`;
+    the prompt's own {{variables}} stay as they are."""
     names = sorted({s["prompt"] for s in (book.get("sections") or {}).values() if s["step"] == step})
-    return [(n, expand((ROOT / "prompts" / f"{n}.md").read_text(encoding="utf-8"), book)) for n in names]
+    return [(n, expand((ROOT / "prompts" / f"{n}.md").read_text(encoding="utf-8"), book, kind)) for n in names]
 
 
-def settings(book: dict | None = None) -> dict[str, Any]:
-    """{config key: value} of every active rule's settings (merged into the config by `load_config`)."""
+def settings(book: dict | None = None, kind: dict | None = None) -> dict[str, Any]:
+    """{config key: value} of the settings of every active rule for this kind (merged into the config by
+    `load_config` and, per story, by `for_kind`); a rule tied to more of the kind wins over a general one."""
     book = book if book is not None else current()
-    return {s["key"]: s["value"] for r in active(book) for s in r.get("settings") or []}
+    out: dict[str, Any] = {}
+    for r in sorted(active(book, kind), key=specificity):
+        out.update({s["key"]: s["value"] for s in r.get("settings") or []})
+    return out
 
 
-def retention(book: dict | None = None) -> dict:
+def kind_of(fmt: str | None, production: str | None, language: str | None) -> dict:
+    """A reel's kind; unknown or missing parts fall back to story, animation and Hinglish (what ReelGen makes today)."""
+    return {"format": fmt if fmt in FORMATS else "story",
+            "production": production if production in PRODUCTIONS else "animation",
+            "language": language if language in LANGUAGES else "hinglish"}
+
+
+def for_kind(cfg: dict, kind: dict, book: dict | None = None) -> dict:
+    """The config for one reel: its kind (read by the prompts, `cfg["reel_kind"]`) and the rule numbers for that kind
+    on top. With `book` (a draft to try, say), the prompts and numbers come from it instead of the newest published
+    version (`cfg["rulebook"]`). Falls back to the config as it is when nothing is published."""
+    out = dict(cfg)
+    out["reel_kind"] = dict(kind)
+    if book is not None:
+        out["rulebook"] = book
+    try:
+        out.update(settings(book=book, kind=kind))
+    except FileNotFoundError:
+        pass
+    return out
+
+
+def retention(book: dict | None = None, kind: dict | None = None) -> dict:
     """The retention rules in the shape `reelgen.retention` reads (the former rules/retention.json): the group's
     version, source, summary, labels and history, and each active rule with a retention check."""
     book = book if book is not None else current()
     group = copy.deepcopy((book.get("groups") or {}).get("retention") or {})
     rules = []
-    for r in active(book):
+    for r in active(book, kind):
         c = r.get("check") or {}
         if c.get("engine") != "retention":
             continue
@@ -244,3 +304,15 @@ def validate(book: dict) -> None:
                 raise ValueError(f"rule {rid}: setting {s['key']} has unknown step {s.get('step')!r}")
         if not (r.get("placements") or r.get("settings") or r.get("check")):
             raise ValueError(f"rule {rid}: it steers nothing (no text, setting or check)")
+        c = r.get("check") or {}
+        if c.get("engine") == "measure":
+            if c.get("measure") not in MEASURES or c.get("pass") not in PASSES:
+                raise ValueError(f"rule {rid}: a measure check needs a known `measure` and `pass`")
+            if c.get("pass") != "is_true" and not all(k in (c.get("row") or {}) for k in ("low", "high", "median")):
+                raise ValueError(f"rule {rid}: a measure check needs its row (low, high, median)")
+        for dim, values in (r.get("kinds") or {}).items():
+            if dim not in VOCAB:
+                raise ValueError(f"rule {rid}: unknown kind {dim!r} (use {', '.join(KIND_DIMS)})")
+            bad = [v for v in values or [] if v not in VOCAB[dim]]
+            if bad:
+                raise ValueError(f"rule {rid}: unknown {dim} {bad}")

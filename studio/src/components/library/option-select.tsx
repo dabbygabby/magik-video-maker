@@ -3,6 +3,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 export interface Option {
   value: string;
   label: string;
+  disabled?: boolean;
 }
 
 interface Props {
@@ -25,7 +26,7 @@ export function OptionSelect({ items, value, onValueChange, placeholder, classNa
       </SelectTrigger>
       <SelectContent alignItemWithTrigger={false}>
         {items.map((o) => (
-          <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+          <SelectItem key={o.value} value={o.value} disabled={o.disabled}>{o.label}</SelectItem>
         ))}
       </SelectContent>
     </Select>

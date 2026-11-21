@@ -340,6 +340,7 @@ def run(job: Job, cfg: dict) -> None:
         "snapshots": [str(p.relative_to(job.dir)) if p.is_relative_to(job.dir) else str(p) for p in snaps],
         "notes": creative.get("notes", ""),
         "rulebook_version": rulebook.version(),   # the rules it was animated with (decision 0022)
+        "reel_kind": cfg.get("reel_kind"),
     })
     (cache_dir / "_complete").write_text("")
     say(f"compose: {rounds} fix round(s), {len(errors)} errors, {len(warnings)} warnings")

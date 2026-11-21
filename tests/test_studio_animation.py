@@ -8,7 +8,8 @@ import pytest
 from fastapi.testclient import TestClient
 from test_studio_stories import env, new_story  # noqa: F401 - env is a fixture
 
-from reelgen import composer, job as jobmod, pipeline, playbook, render
+from reelgen import composer, job as jobmod, pipeline, render
+from reelgen.config import ROOT
 from reelgen.job import Job, StageError
 from reelgen.stages import s7_qa
 from reelgen.studio import server, stories, story_animation as sa
@@ -57,11 +58,12 @@ def snaps(monkeypatch):
 
 @pytest.fixture()
 def book(env, monkeypatch):  # noqa: F811
-    from test_playbook_storyboard import pub
-    folder = env / "rules" / "playbook"
+    import shutil
+    from reelgen import rulebook
+    folder = env / "rules" / "rulebook"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "v3.json").write_text(json.dumps(pub()))
-    monkeypatch.setattr(playbook, "PUBLISHED", folder)
+    shutil.copy(ROOT / "rules" / "rulebook" / "v2.json", folder / "v2.json")
+    monkeypatch.setattr(rulebook, "FOLDER", folder)
     return folder
 
 
@@ -233,8 +235,8 @@ def test_animating_measures_the_picture(story, composer_calls, snaps, book):
     assert (m["seconds"], m["big_changes"], m["longest_still_s"]) == (6, 3, 1)
     assert not (story.pdir / "picture_frames").exists()            # the frames are only needed to measure
     checks = {c.id: c for c in sa.animation_view(story.id).parts[0].checks}
-    assert {"playbook-N07", "playbook-N08", "playbook-N09"} <= set(checks)
-    assert checks["playbook-N08"].status == "pass" and "measured on the animation" in checks["playbook-N08"].detail
+    assert {"study-N07", "study-N08", "study-N09"} <= set(checks)
+    assert checks["study-N08"].status == "pass" and "measured on the animation" in checks["study-N08"].detail
 
 
 def test_a_measure_of_an_older_animation_is_not_shown(story, composer_calls, book):
@@ -244,11 +246,11 @@ def test_a_measure_of_an_older_animation_is_not_shown(story, composer_calls, boo
     import os
     os.utime(index, (st.st_atime, st.st_mtime + 5))                # re-animated since it was measured
     ids = {c.id for c in sa.animation_view(story.id).parts[0].checks}
-    assert "playbook-N07" not in ids and "playbook-N09" in ids
+    assert "study-N07" not in ids and "study-N09" in ids
 
 
 def test_a_failed_measure_never_fails_the_animation(story, composer_calls, snaps, book):
     snaps.fail = "no browser"
     sa.run_animation(raw_of(story), {"compose_workers": 12}, None, None, lambda s: None)
     assert (story.pdir / "composition" / "index.html").is_file() and not (story.pdir / "picture.json").exists()
-    assert "playbook-N07" not in {c.id for c in sa.animation_view(story.id).parts[0].checks}
+    assert "study-N07" not in {c.id for c in sa.animation_view(story.id).parts[0].checks}

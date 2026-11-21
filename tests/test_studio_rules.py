@@ -15,7 +15,8 @@ from reelgen.studio import server
 def client(tmp_path, monkeypatch):
     folder = tmp_path / "rulebook"
     folder.mkdir()
-    shutil.copy(rulebook.FOLDER / "v1.json", folder / "v1.json")
+    for f in rulebook.FOLDER.glob("v*.json"):
+        shutil.copy(f, folder / f.name)
     monkeypatch.setattr(rulebook, "FOLDER", folder)
     return TestClient(server.app)
 
@@ -30,10 +31,11 @@ def body(r: dict) -> dict:
 
 def test_view_lists_every_rule_with_its_steps(client):
     v = client.get("/api/rules").json()
-    assert v["published_version"] == 1 and v["draft_version"] == 1 and v["changed"] == []
-    assert len(v["rules"]) == len(rulebook.published(1)["rules"])
+    latest = rulebook.version()
+    assert v["published_version"] == latest and v["draft_version"] == latest and v["changed"] == []
+    assert len(v["rules"]) == len(rulebook.current()["rules"])
     assert rule(v, "script.word-budget")["steps"] == ["script"] and rule(v, "script.word-budget")["state"] == ""
-    assert v["steps"] == list(rulebook.STEPS) and v["versions"][0]["version"] == 1
+    assert v["steps"] == list(rulebook.STEPS) and v["versions"][0]["version"] == latest
     assert v["sections"]["s0_script.structure"]["step"] == "script"
 
 
@@ -74,9 +76,9 @@ def test_publish_and_discard(client):
     r["settings"][0]["value"] = 1.2
     client.put("/api/rules/voices.pace-and-pauses", json=r)
     v = client.post("/api/rules/publish", json={"note": "a bit faster"}).json()
-    assert v["published_version"] == 2 and v["changed"] == [] and v["versions"][0]["note"] == "a bit faster"
+    assert v["published_version"] == 3 and v["changed"] == [] and v["versions"][0]["note"] == "a bit faster"
     hist = rule(v, "voices.pace-and-pauses")["history"]
-    assert hist[-1]["version"] == 2 and hist[-1]["change"] == "Edited: a bit faster"
+    assert hist[-1]["version"] == 3 and hist[-1]["change"] == "Edited: a bit faster"
     assert rulebook.settings(rulebook.current())["voice_tempo"] == 1.2
 
     r["settings"][0]["value"] = 1.5
@@ -88,3 +90,16 @@ def test_publish_and_discard(client):
 def test_a_step_without_prompts_and_an_unknown_step(client):
     assert client.get("/api/rules/prompt/voices").json() == {"step": "voices", "prompts": []}
     assert client.get("/api/rules/prompt/nope").status_code == 404
+
+
+def test_tagging_a_rule_and_showing_the_prompt_for_a_kind(client):
+    r = body(rule(client.get("/api/rules").json(), "script.no-cta"))
+    r["kinds"] = {"format": ["story"]}
+    v = client.put("/api/rules/script.no-cta", json=r).json()
+    assert rule(v, "script.no-cta")["kinds"] == {"format": ["story"]} and v["kind_values"]["format"][0] == "list"
+    as_list = client.get("/api/rules/prompt/script", params={"format": "list"}).json()["prompts"][0]["text"]
+    as_story = client.get("/api/rules/prompt/script", params={"format": "story"}).json()["prompts"][0]["text"]
+    assert "**No CTA.**" not in as_list and "**No CTA.**" in as_story
+    assert client.get("/api/rules/prompt/script", params={"format": "podcast"}).status_code == 400
+    r["kinds"] = {"format": ["podcast"]}
+    assert client.put("/api/rules/script.no-cta", json=r).status_code == 400

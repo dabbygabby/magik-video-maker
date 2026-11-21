@@ -258,19 +258,14 @@ def _series_name(script: dict) -> str:
 
 
 def draft_script(transcript: Path, bible_path: Path, cfg: dict, parts: int, llm_dir: Path, note: str | None = None,
-                 previous: Any = None, language: str = "hinglish", use_playbook: bool = True) -> dict:
-    """One script answer from the s0_script prompt, not written anywhere (make_script writes it; the Script
-    improvements page writes trial parts with and without the playbook)."""
-    from reelgen import playbook
+                 previous: Any = None, language: str = "hinglish") -> dict:
+    """One script answer from the s0_script prompt, not written anywhere (make_script writes it; the Rules page's
+    "Try on a story" writes trial parts with two rulebooks, through `cfg["rulebook"]`)."""
     segs = load_transcript(transcript)
     bible = json.loads(Path(bible_path).read_text())
     chars = [{"id": c["id"], "name": c["name"], "role": c["role"], "look": c["look"][:200]} for c in bible["characters"]]
     wmin, wmax = word_budget(cfg, language)
     smin, smax = int(cfg.get("script_scenes_min", 4)), int(cfg.get("script_scenes_max", 6))
-    if use_playbook:
-        book_text, book_version = playbook.prompt_text(language, "script")
-    else:
-        book_text, book_version = "(No playbook for this version: write from the rules above.)", None
     data = LLM(cfg, llm_dir).ask(
         "s0_script",
         {"title": Path(transcript).stem if not bible.get("story") else bible["story"]["title"],
@@ -278,14 +273,14 @@ def draft_script(transcript: Path, bible_path: Path, cfg: dict, parts: int, llm_
          "characters": chars, "words_min": str(wmin), "words_max": str(wmax),
          "scenes_min": str(smin), "scenes_max": str(smax), "part_seconds": str(cfg.get("part_seconds", 60)),
          "genre": (bible.get("story") or {}).get("genre", "horror"), "mood": (bible.get("story") or {}).get("mood", ""),
-         "playbook": book_text, **lang.prompt_vars(language), **series_wording(parts, cfg.get("part_seconds", 60))},
+         **lang.prompt_vars(language), **series_wording(parts, cfg.get("part_seconds", 60))},
         schema=SCHEMA, model=cfg.get("model_script", cfg["model_compose"]), effort=cfg.get("script_effort", "medium"),
         max_tokens=48000, validate=make_validator({c["id"] for c in chars}, wmin, wmax, smin, smax, list(range(1, parts + 1)),
                                 int(cfg.get("turn_max_gap_words", 22)), int(cfg.get("proof_by_words", 12)), language),
         retries=3, note=note,
         previous=previous)
-    data["playbook_version"] = book_version
-    data["rulebook_version"] = rulebook.version()   # the rules it was written with (decision 0022)
+    data["rulebook_version"] = (cfg.get("rulebook") or {}).get("version") or rulebook.version()   # decision 0022
+    data["reel_kind"] = cfg.get("reel_kind")         # and the kind of reel they were chosen for
     data["language"] = lang.normalise(language)
     return data
 
@@ -547,12 +542,10 @@ def punch_up(story: str, bible_path: Path, cfg: dict, note: str | None = None, p
     bible = json.loads(Path(bible_path).read_text())
     ids = {c["id"] for c in bible["characters"]}
     story_info = bible.get("story") or {}
-    from reelgen import playbook
     language = lang.normalise(language or script.get("language"))
-    book_text, book_version = playbook.prompt_text(language, "hooks")
     hooks = LLM(cfg, out_dir / "llm").ask(
         "s0_hooks", {"script": _script_text(script), "genre": story_info.get("genre", ""), "mood": story_info.get("mood", ""),
-                     "playbook": book_text, **lang.prompt_vars(language),
+                     **lang.prompt_vars(language),
                      "series": _series_name(script),
                      "part_seconds": str(cfg.get("part_seconds", 60)),
                      "cta_vote": "yes" if cfg.get("cta_vote") else "no",
@@ -562,8 +555,8 @@ def punch_up(story: str, bible_path: Path, cfg: dict, note: str | None = None, p
                                                    language=language),
         retries=2, note=note, previous=previous)
     new = apply_hooks(script, hooks)
-    new["hooks_playbook_version"] = book_version
-    new["hooks_rulebook_version"] = rulebook.version()
+    new["hooks_rulebook_version"] = (cfg.get("rulebook") or {}).get("version") or rulebook.version()
+    new["hooks_reel_kind"] = cfg.get("reel_kind")
     (out_dir / "hooks.json").write_text(json.dumps(hooks, ensure_ascii=False, indent=2))
     path.write_text(json.dumps(new, ensure_ascii=False, indent=2))
     (out_dir / "script.md").write_text(to_markdown(new))

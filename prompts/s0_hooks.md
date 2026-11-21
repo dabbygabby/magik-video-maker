@@ -18,6 +18,8 @@ Characters (ids): {{characters}}
 
 {{rules:s0_hooks.closing-note}}
 
-{{playbook}}
+## What winning reels do (learnt by the reel study from reels that did well)
 
-Return only the JSON object.
+Measured on real winning short videos. Apply what fits this story.
+
+{{rules:s0_hooks.study-proven}}{{rules:s0_hooks.study-patterns}}{{rules:s0_hooks.study-findings}}{{rules:s0_hooks.study-numbers}}{{rules:s0_hooks.study-testing}}Return only the JSON object.

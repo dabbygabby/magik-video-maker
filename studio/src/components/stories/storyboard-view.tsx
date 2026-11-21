@@ -108,9 +108,9 @@ export function StoryboardView({ storyId, live, onRedoShot, onReplanPart }: Prop
                 Estimated timing
               </Badge>
             )}
-            {p.playbook_version != null && (
-              <Badge variant="outline" title="The planner was given the playbook's picture lessons (Reel study › Script improvements).">
-                Planned with playbook v{p.playbook_version}
+            {p.rulebook_version != null && (
+              <Badge variant="outline" title="The planner was given the rulebook (Rules page).">
+                Planned with rulebook v{p.rulebook_version}
               </Badge>
             )}
             {onReplanPart && (
@@ -129,7 +129,7 @@ export function StoryboardView({ storyId, live, onRedoShot, onReplanPart }: Prop
             </div>
           )}
           <CheckSection
-            title={`Playbook faces (advice${p.playbook_version == null ? ", planned without the playbook" : ""}; picture changes are measured in Animation)`}
+            title={`Reel study: faces (advice${p.rulebook_version == null ? ", planned without the rulebook" : ""}; picture changes are measured in Animation)`}
             checks={p.checks}
           />
         </TabsContent>

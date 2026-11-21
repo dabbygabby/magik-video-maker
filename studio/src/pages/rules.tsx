@@ -6,17 +6,21 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PageHeader } from "@/components/page-header";
 import { LoadError } from "@/components/stories/load-error";
+import { KindFilterBar } from "@/components/rules/kind-controls";
 import { EditRuleSheet } from "@/components/rules/edit-rule-sheet";
 import { PublishActions } from "@/components/rules/publish-actions";
 import { STEP_LABELS, StepTab } from "@/components/rules/step-tab";
+import { ProposalsTab } from "@/components/rules/proposals-tab";
 import { VersionsTab } from "@/components/rules/versions-tab";
 import { useRules } from "@/features/rules/hooks";
 import { relativeTime } from "@/lib/format";
-import type { RuleView } from "@/lib/api/types";
+import { appliesTo } from "@/lib/kinds";
+import type { KindFilter, RuleView } from "@/lib/api/types";
 
 export default function RulesPage() {
   const q = useRules();
   const [editing, setEditing] = useState<RuleView | null>(null);
+  const [filter, setFilter] = useState<KindFilter>({});
   const d = q.data;
 
   const actions = d && (
@@ -45,25 +49,30 @@ export default function RulesPage() {
     const view = q.data;
     body = (
       <>
+        <KindFilterBar values={view.kind_values} filter={filter} onChange={setFilter} />
         <Tabs defaultValue={view.steps[0]} className="gap-4">
           <TabsList className="flex-wrap group-data-horizontal/tabs:h-auto">
             {view.steps.map((s) => (
               <TabsTrigger key={s} value={s}>
-                {STEP_LABELS[s]} ({view.rules.filter((r) => r.status === "active" && r.steps.includes(s)).length})
+                {STEP_LABELS[s]} ({view.rules.filter((r) => r.status === "active" && r.steps.includes(s) && appliesTo(r.kinds, filter)).length})
               </TabsTrigger>
             ))}
+            <TabsTrigger value="proposals">Proposals ({view.open_proposals})</TabsTrigger>
             <TabsTrigger value="versions">Versions</TabsTrigger>
           </TabsList>
           {view.steps.map((s) => (
             <TabsContent key={s} value={s}>
-              <StepTab step={s} view={view} onEdit={setEditing} />
+              <StepTab step={s} view={view} filter={filter} onEdit={setEditing} />
             </TabsContent>
           ))}
+          <TabsContent value="proposals">
+            <ProposalsTab view={view} />
+          </TabsContent>
           <TabsContent value="versions">
             <VersionsTab versions={view.versions} inUse={view.published_version} />
           </TabsContent>
         </Tabs>
-        <EditRuleSheet rule={editing} sections={view.sections} onClose={() => setEditing(null)} />
+        <EditRuleSheet rule={editing} sections={view.sections} kindValues={view.kind_values} onClose={() => setEditing(null)} />
       </>
     );
   }

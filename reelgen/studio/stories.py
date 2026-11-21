@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from reelgen import styles
+from reelgen import rulebook, styles
 from reelgen.config import ROOT
 from reelgen.studio import tasks
 from reelgen.studio.schemas import (
@@ -162,7 +162,13 @@ def _validate_transcript(rel: str) -> Path:
     return path
 
 
+def _check_production(production: str) -> None:
+    if production != "animation":
+        raise ValueError("ReelGen only makes animated reels so far")
+
+
 def create_story(req: CreateStoryRequest) -> Story:
+    _check_production(req.production)
     if req.look not in styles.names():
         raise ValueError(f"Unknown look {req.look!r}")
     title = req.title.strip()
@@ -184,7 +190,7 @@ def create_story(req: CreateStoryRequest) -> Story:
     steps = {name: _blank_step() for name in STEPS}
     steps["source"].update(status="approved", updated_at=stamp, approved_at=stamp)
     raw = {"id": story_id, "title": title, "look": req.look, "parts": req.parts, "language": req.language,
-           "created_at": stamp,
+           "kind": {"format": req.format, "production": req.production}, "created_at": stamp,
            "updated_at": stamp, "origin": "studio", "bible": rel_path(WORK / f"{story_id}-design" / "bible.json"),
            "source": {"kind": source.kind, "transcript": transcript, "brief": brief}, "steps": steps}
     write_json(story_dir(story_id) / "story.json", raw)
@@ -261,6 +267,13 @@ def _reconcile(raw: dict[str, Any]) -> bool:
     return changed
 
 
+def reel_kind(raw: dict[str, Any]) -> dict[str, str]:
+    """The story's kind of reel (format, production, language; decision 0022): picks the rules its steps follow.
+    Stories made before kinds existed are story / animation in their language."""
+    k = raw.get("kind") or {}
+    return rulebook.kind_of(k.get("format"), k.get("production"), raw.get("language"))
+
+
 def load_raw(story_id: str) -> dict[str, Any]:
     """The story record (synthesized for a terminal story); KeyError when there is none."""
     folder = story_dir(story_id)
@@ -290,19 +303,35 @@ def set_step(story_id: str, step: str, status: str, *, error: str | None = None,
 LANGUAGE_STEPS = ("script", "hooks", "retention", "voices", "sound", "storyboard", "animate")
 
 
-def set_language(story_id: str, language: str) -> Story:
-    """Change a story's language. Before the script is written it simply changes; afterwards the script and every
-    step made from its words are marked out of date (the drawings are not)."""
+def _change_and_stale(story_id: str, what: str, apply, unchanged: bool) -> Story:
+    """Shared by language and kind changes: no-op when unchanged, 409 while a step runs, otherwise apply the change
+    and mark the script and every step made from its words out of date (the drawings are not)."""
     raw = load_raw(story_id)
-    if language == (raw.get("language") or "hinglish"):
+    if unchanged:
         return get_story(story_id)
     if any(raw["steps"][s]["status"] == "running" for s in raw["steps"]):
-        raise Conflict("Wait for the running step to finish before changing the language")
-    raw["language"] = language
+        raise Conflict(f"Wait for the running step to finish before changing the {what}")
+    apply(raw)
     raw["updated_at"] = now()
     mark_stale(raw, [s for s in LANGUAGE_STEPS if s in raw["steps"]])
     save_raw(raw)
     return get_story(story_id)
+
+
+def set_language(story_id: str, language: str) -> Story:
+    """Change a story's language. Before the script is written it simply changes; afterwards the script and every
+    step made from its words are marked out of date (the drawings are not)."""
+    return _change_and_stale(story_id, "language", lambda raw: raw.__setitem__("language", language),
+                             language == (load_raw(story_id).get("language") or "hinglish"))
+
+
+def set_kind(story_id: str, format: str, production: str) -> Story:
+    """Change a story's kind of reel (format, production); same staleness rules as the language."""
+    _check_production(production)
+    k = reel_kind(load_raw(story_id))
+    return _change_and_stale(story_id, "kind of reel",
+                             lambda raw: raw.__setitem__("kind", {"format": format, "production": production}),
+                             (format, production) == (k["format"], k["production"]))
 
 
 def mark_stale(raw: dict[str, Any], steps: list[str]) -> None:
@@ -339,7 +368,8 @@ def current_step(raw: dict[str, Any]) -> str:
 def _summary_fields(raw: dict[str, Any]) -> dict[str, Any]:
     cur = current_step(raw)
     return {"id": raw["id"], "title": _title(raw), "look": raw["look"], "parts": raw["parts"],
-            "language": raw.get("language") or "hinglish", "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
+            "language": raw.get("language") or "hinglish",
+            "format": reel_kind(raw)["format"], "production": reel_kind(raw)["production"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
             "updated_at": raw["updated_at"], "steps": _step_states(raw)}
 
 

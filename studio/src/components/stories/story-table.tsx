@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { stepConfig, storyHref } from "@/features/stories/steps";
 import { languageLabel } from "@/features/stories/languages";
+import { formatLabel } from "@/lib/kinds";
 import { humanize, relativeTime } from "@/lib/format";
 import type { StorySummary } from "@/lib/api/types";
 import { StatusBadge } from "./status-badge";
@@ -18,6 +19,7 @@ export function StoryTable({ stories }: { stories: StorySummary[] }) {
             <TableHead>Story</TableHead>
             <TableHead className="hidden sm:table-cell">Look</TableHead>
             <TableHead className="hidden md:table-cell">Parts</TableHead>
+            <TableHead className="hidden md:table-cell">Kind</TableHead>
             <TableHead className="hidden md:table-cell">Language</TableHead>
             <TableHead>Step</TableHead>
             <TableHead className="hidden lg:table-cell">Origin</TableHead>
@@ -41,6 +43,7 @@ export function StoryTable({ stories }: { stories: StorySummary[] }) {
                 <Badge variant="outline">{humanize(s.look)}</Badge>
               </TableCell>
               <TableCell className="hidden tabular-nums md:table-cell">{s.parts}</TableCell>
+              <TableCell className="hidden md:table-cell">{formatLabel(s.format)}</TableCell>
               <TableCell className="hidden md:table-cell">{languageLabel(s.language)}</TableCell>
               <TableCell>
                 <div className="flex flex-wrap items-center gap-2">

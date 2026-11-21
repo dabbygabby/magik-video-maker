@@ -31,11 +31,35 @@ def v1():
 
 # ------------------------------------------------------------------------------------------ v1 changes nothing
 
+STUDY = ("s0_script", "s0_hooks", "s5_plan_script")   # their {{playbook}} block became the study's rules in v2
+
+
 @pytest.mark.parametrize("name", PROMPTS)
-def test_v1_rebuilds_each_prompt_exactly(v1, name):
+def test_each_prompt_rebuilds_exactly(v1, name):
+    """v1 rebuilds the prompts as they were; v2 only swaps the playbook block for the same lessons as rules."""
     template = (ROOT / "prompts" / f"{name}.md").read_text(encoding="utf-8")
+    before = (BEFORE / f"{name}.md").read_text(encoding="utf-8")
     assert "{{rules:" in template
-    assert rulebook.expand(template, v1) == (BEFORE / f"{name}.md").read_text(encoding="utf-8")
+    if name not in STUDY:
+        assert rulebook.expand(template, v1) == before
+        return
+    v2 = rulebook.published(2)
+    at = template.index("## What winning reels")
+    block = rulebook.expand(template[at:template.rindex("}}") + 2], v2)
+    assert rulebook.expand(template, v2) == before.replace("{{playbook}}\n\n", block)
+
+
+def test_v2_holds_the_published_lessons_word_for_word():
+    v2, old = rulebook.published(2), json.loads((BEFORE / "playbook_v1.json").read_text(encoding="utf-8"))
+    texts = {p["text"] for r in rulebook.active(v2) if r["id"].startswith("study.") for p in r["placements"]}
+    for i in old["items"]:
+        assert any(i["text"] in t for t in texts), i["id"]
+    script = rulebook.step_prompts("script", v2)[0][1]
+    for heading in ("### Proven rules (follow them)", "### Patterns most winning reels follow",
+                    "### Also true of winning reels", "### Numbers to aim for", "### Being tested"):
+        assert heading in script
+    hooks = rulebook.step_prompts("hooks", v2)[0][1]
+    assert "### Proven rules" in hooks and "### Patterns" not in hooks      # an empty group shows no heading
 
 
 def test_v1_holds_the_retention_rules_exactly(v1):
@@ -53,11 +77,11 @@ def test_v1_holds_the_rule_numbers_and_config_no_longer_does(v1):
     assert all(cfg[k] == before[k] for k in MOVED)
 
 
-def test_every_slot_has_a_section_and_every_section_a_slot(v1):
+def test_every_slot_has_a_section_and_every_section_a_slot():
     slots = set()
     for f in (ROOT / "prompts").glob("*.md"):
         slots |= set(rulebook.SLOT.findall(f.read_text(encoding="utf-8")))
-    assert slots == set(v1["sections"])
+    assert slots == set(rulebook.current()["sections"])
 
 
 def test_v1_rules_are_well_formed(v1):
@@ -75,26 +99,29 @@ def test_v1_rules_are_well_formed(v1):
 def book_dir(tmp_path, monkeypatch):
     folder = tmp_path / "rulebook"
     folder.mkdir()
-    shutil.copy(rulebook.FOLDER / "v1.json", folder / "v1.json")
+    for f in rulebook.FOLDER.glob("v*.json"):
+        shutil.copy(f, folder / f.name)
     monkeypatch.setattr(rulebook, "FOLDER", folder)
     return folder
 
 
 def test_publishing_a_draft_changes_the_prompt_the_settings_and_the_checks(book_dir, monkeypatch):
     d = rulebook.draft()
-    assert d["version"] == 1 and d["note"] == "" and "published_at" not in d
+    latest = rulebook.version()
+    assert d["version"] == latest and d["note"] == "" and "published_at" not in d
     proof = rulebook.rule(d, "script.proof-early")
     proof["placements"][0]["text"] = "- **Proof within 3 seconds.** Show it at once."
     proof["settings"][0]["value"] = 8
     rulebook.rule(d, "script.no-cta")["status"] = "retired"
     rulebook.rule(d, "retention.r6")["check"]["params"]["max_s"] = 99
     rulebook.save_draft(d)
-    assert set(rulebook.changed(rulebook.draft(), rulebook.published(1))) == {
+    assert set(rulebook.changed(rulebook.draft(), rulebook.published(latest))) == {
         "script.proof-early", "script.no-cta", "retention.r6"}
 
     book = rulebook.publish("faster proof")
-    assert book["version"] == 2 and rulebook.version() == 2 and rulebook.versions()[0]["note"] == "faster proof"
-    assert rulebook.draft()["version"] == 2 and rulebook.changed(rulebook.draft(), book) == []
+    assert book["version"] == latest + 1 and rulebook.version() == latest + 1
+    assert rulebook.versions()[0]["note"] == "faster proof"
+    assert rulebook.draft()["version"] == latest + 1 and rulebook.changed(rulebook.draft(), book) == []
 
     text = LLM.render_prompt(object.__new__(LLM), "s0_script", _vars("s0_script"))
     assert "Proof within 3 seconds" in text and "Proof within ~5 seconds" not in text and "**No CTA.**" not in text
@@ -147,3 +174,78 @@ def _vars(name: str) -> dict:
     """Every {{variable}} of a prompt (after its rules are filled) set to a dummy value."""
     text = rulebook.expand((ROOT / "prompts" / f"{name}.md").read_text(encoding="utf-8"))
     return {v: "x" for v in re.findall(r"\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}", text)}
+
+
+# ------------------------------------------------------------------------------------------ rules by kind of reel
+
+STORY = {"format": "story", "production": "animation", "language": "hinglish"}
+LIST_EN = {"format": "list", "production": "animation", "language": "english"}
+
+
+def tagged(book: dict, rid: str, **kinds) -> dict:
+    rulebook.rule(book, rid)["kinds"] = kinds
+    return book
+
+
+def test_a_rule_without_kinds_applies_to_every_reel(v1):
+    r = rulebook.rule(v1, "script.proof-early")
+    assert rulebook.applies(r, STORY) and rulebook.applies(r, LIST_EN) and rulebook.applies(r, None)
+    assert rulebook.specificity(r) == 0
+
+
+def test_a_tagged_rule_applies_only_to_its_kind(v1):
+    b = tagged(copy.deepcopy(v1), "script.adapt-freely", format=["story"])
+    r = rulebook.rule(b, "script.adapt-freely")
+    assert rulebook.applies(r, STORY) and not rulebook.applies(r, LIST_EN) and rulebook.applies(r, None)
+    assert "**Adapt freely.**" in rulebook.section_text(b, "s0_script.adapt-and-share", STORY)
+    assert "**Adapt freely.**" not in rulebook.section_text(b, "s0_script.adapt-and-share", LIST_EN)
+    b = tagged(b, "script.adapt-freely", format=["story", "list"], language=["hindi"])
+    assert not rulebook.applies(rulebook.rule(b, "script.adapt-freely"), LIST_EN)   # every part must match
+
+
+def test_the_more_specific_number_wins(v1):
+    b = copy.deepcopy(v1)
+    b["rules"].append({"id": "script.list-length", "title": "Lists are shorter", "source": "creator", "evidence": "",
+                       "kinds": {"format": ["list"]}, "status": "active", "placements": [], "check": None,
+                       "history": [], "settings": [{"key": "part_seconds", "value": 30, "step": "script",
+                                                    "label": "", "unit": "s"}]})
+    rulebook.validate(b)
+    assert rulebook.settings(b, LIST_EN)["part_seconds"] == 30
+    assert rulebook.settings(b, STORY)["part_seconds"] == 40
+
+
+def test_retention_checks_follow_the_kind(v1):
+    b = tagged(copy.deepcopy(v1), "retention.r3", format=["story"])
+    assert "R3" in {r["id"] for r in rulebook.retention(b, STORY)["rules"]}
+    assert "R3" not in {r["id"] for r in rulebook.retention(b, LIST_EN)["rules"]}
+
+
+def test_unknown_kind_values_are_refused(v1):
+    with pytest.raises(ValueError):
+        rulebook.validate(tagged(copy.deepcopy(v1), "script.no-cta", format=["podcast"]))
+    with pytest.raises(ValueError):
+        rulebook.validate(tagged(copy.deepcopy(v1), "script.no-cta", mood=["dark"]))
+
+
+def test_kind_of_falls_back_to_what_reelgen_makes_today():
+    assert rulebook.kind_of(None, None, None) == STORY
+    assert rulebook.kind_of("list", "animation", "english") == LIST_EN
+    assert rulebook.kind_of("podcast", "radio", "french") == STORY
+
+
+def test_a_story_config_carries_its_kind_and_the_prompt_follows_it(book_dir):
+    d = rulebook.draft()
+    rulebook.save_draft(tagged(d, "script.no-cta", format=["story"]))
+    rulebook.publish("no-cta only for stories")
+    cfg = rulebook.for_kind(config.load_config(), LIST_EN)
+    assert cfg["reel_kind"] == LIST_EN
+    llm = object.__new__(LLM)
+    llm.cfg = cfg
+    assert "**No CTA.**" not in llm.render_prompt("s0_script", _vars("s0_script"))
+    llm.cfg = rulebook.for_kind(cfg, STORY)
+    assert "**No CTA.**" in llm.render_prompt("s0_script", _vars("s0_script"))
+
+
+def test_the_command_line_uses_the_config_kind():
+    cfg = config.load_config()
+    assert cfg["reel_kind"] == STORY

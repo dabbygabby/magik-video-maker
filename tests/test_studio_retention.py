@@ -127,7 +127,7 @@ def test_view_unchecked_shows_current_rules(story, tmp_path, monkeypatch):
     tmp = tmp_path / "r.json"
     tmp.write_text(json.dumps(data))
     monkeypatch.setattr(retention, "RULES_PATH", tmp)
-    monkeypatch.setattr(retention, "load_rules", lambda path=None, _f=retention.load_rules: _f(tmp))
+    monkeypatch.setattr(retention, "load_rules", lambda path=None, kind=None, _f=retention.load_rules: _f(tmp))
     assert sr.retention_view(story.id).rules_version == 99
 
 
@@ -138,7 +138,7 @@ def test_threshold_edit_applies_without_restart(story, tmp_path, monkeypatch):
     tmp = tmp_path / "r.json"
     tmp.write_text(json.dumps(data))
     orig = retention.load_rules
-    monkeypatch.setattr(retention, "load_rules", lambda path=None: orig(tmp))
+    monkeypatch.setattr(retention, "load_rules", lambda path=None, kind=None: orig(tmp))
     v = run(story)
     assert {c.id: c.status for c in v.parts[0].checks}["R6"] == "pass"
     assert json.loads((story.work / story.id / "retention.json").read_text())["rules_version"] == data["version"]

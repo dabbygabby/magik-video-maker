@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
 import { api } from "@/lib/api/client";
-import type { CreateStoryRequest, DesignVoiceRequest, KeepVoiceRequest, LineEdit, RunStepRequest, StepItem, StepName, Story, StoryLanguage } from "@/lib/api/types";
+import type { CreateStoryRequest, SetKindRequest, StorySourceRequest, DesignVoiceRequest, KeepVoiceRequest, LineEdit, RunStepRequest, StepItem, StepName, Story, StoryLanguage } from "@/lib/api/types";
 import { queryKeys } from "@/lib/query/keys";
 import { nextStep, stepConfig, storyHref } from "./steps";
 
@@ -313,4 +313,22 @@ export function useChooseSound(id: string) {
     },
     onError,
   });
+}
+
+export function useSetStoryKind(storyId: string) {
+  const qc = useQueryClient();
+  const invalidate = useInvalidateStory();
+  return useMutation({
+    mutationFn: (body: SetKindRequest) => api.setStoryKind(storyId, body),
+    onSuccess: (story) => {
+      qc.setQueryData(queryKeys.stories.detail(storyId), story);
+      invalidate();
+      toast.success("Kind of reel changed");
+    },
+  });
+}
+
+/** Claude reads the chosen source and suggests a format; failure is silent (the form just keeps its choice). */
+export function useSuggestKind() {
+  return useMutation({ mutationFn: (source: StorySourceRequest) => api.suggestKind(source) });
 }

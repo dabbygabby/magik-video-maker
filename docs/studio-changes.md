@@ -9,6 +9,18 @@ it; then the big tracks (rig, predicted curve, recording upload).
 
 ## Every step
 
+- [x] **Script improvements and Write a script retired** (21 Nov, ADR 0022): the study's lessons now arrive as proposals on the Rules page; Try on a story compares the current rules with ticked proposals.
+- [x] **One rulebook, stage 3: the reel study proposes** (21 Nov, done; ADR 0022). The published playbook lessons are
+  rules now (v2, same wording). After each research pass (or "Check for new proposals") Claude judges the study's
+  lessons against the rulebook and writes each change in full on the Rules page's Proposals tab, with the evidence on
+  both sides and a recommendation; approve (with edits) into the draft, reject (remembered), bring back; "Try on a
+  story" writes one part with today's rules and with the ticked proposals, with the checks. First run: 10 proposals,
+  29 lessons already covered, 2 for no step.
+- [x] **One rulebook, stage 2: the kind of reel** (21 Nov, done; ADR 0022). A story picks its format on New story
+  (Claude suggests one from the source; production is animation only for now) and can change it from the header; rules
+  can be tied to formats, productions and languages, and each story's steps get only the rules for its kind. Rules page:
+  "Only: …" badges, "Applies to" in the edit sheet, a "Kind of reel" filter. Claude's tagging draft (32 rules →
+  animation, 1 → story) waits for the creator to review and publish as v2.
 - [x] **One rulebook, stage 1** (21 Nov, done; ADR 0022). The creator: "I do not want 2 different story writers or
   separate rules, this is one place that impacts the rules with learnings." Every rule of the script, hooks,
   retention, storyboard, voices, sound and animation steps moved into `rules/rulebook/` unchanged (v1: 94 rules; the

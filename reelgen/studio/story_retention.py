@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from reelgen import language as lang, playbook, retention, rulebook
+from reelgen import language as lang, retention, rule_checks, rulebook
 from reelgen.llm import LLM
 from reelgen.studio import stories, story_views
 from reelgen.studio.schemas import (
@@ -91,7 +91,7 @@ def _timing_note(cfg: dict) -> str:
 def _check_story(raw: dict[str, Any], cfg: dict, note: str | None, step: Step) -> None:
     story_id = raw["id"]
     script = _script(story_id)
-    rules = retention.load_rules()
+    rules = retention.load_rules(kind=cfg.get("reel_kind"))
     step("Checking the script")
     story_parts = []
     for part in script["parts"]:
@@ -105,14 +105,12 @@ def _check_story(raw: dict[str, Any], cfg: dict, note: str | None, step: Step) -
                    schema=retention.labels_schema(rules), model=cfg["model_default"], effort="medium",
                    max_tokens=16000, validate=_validator(rules, script["parts"], keys), retries=2, note=note)
     answers = {p["part"]: p for p in data["parts"]}
-    book = playbook.published()                  # the playbook's numbers are shown as advice, never auto-fixed
-    language = raw.get("language") or "hinglish"
     out = []
     for part, lines, dur in story_parts:
         n = part["part"]
         answer = answers[n]
         labels = {name: answer.get(name, "") for name in rules["labels"]}
-        checks = retention.check_part(rules, lines, dur, labels) + playbook.checks(lines, dur, language, book)
+        checks = retention.check_part(rules, lines, dur, labels) + rule_checks.script_checks(lines, dur, cfg.get("reel_kind"))
         current = {ln["key"]: ln["hinglish"] for ln in lines}
         fixes = []
         for k, f in enumerate(answer.get("fixes") or [], 1):
@@ -127,7 +125,8 @@ def _check_story(raw: dict[str, Any], cfg: dict, note: str | None, step: Step) -
     stories.write_json(stories.story_dir(story_id) / FILE, {
         "checked_at": stories.now(), "rules_version": rules["version"], "rules_updated": rules.get("updated", ""),
         "rules_source": rules.get("source", ""), "estimated": True, "parts": [p.model_dump() for p in out],
-        "playbook_version": book["version"] if book else None, "rulebook_version": rulebook.version()})
+        "rulebook_version": rulebook.version(),
+        "reel_kind": cfg.get("reel_kind")})
 
 
 def run_retention(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, Any] | None, step: Step) -> None:
@@ -159,9 +158,9 @@ def retention_view(story_id: str) -> StoryRetention:
                               rules_source=saved.get("rules_source", ""),
                               parts=[RetentionPart(**p) for p in saved["parts"]])
     from reelgen import config as _config
-    rules = retention.load_rules()
+    cfg = rulebook.for_kind(_config.load_config(), stories.reel_kind(stories.load_raw(story_id)))
+    rules = retention.load_rules(kind=cfg["reel_kind"])
     script = stories.read_json(stories.story_dir(story_id) / "script.json")
-    cfg = _config.load_config()
     parts = []
     for part in (script or {}).get("parts") or []:
         _, dur = retention.estimate_timing(part, cfg)

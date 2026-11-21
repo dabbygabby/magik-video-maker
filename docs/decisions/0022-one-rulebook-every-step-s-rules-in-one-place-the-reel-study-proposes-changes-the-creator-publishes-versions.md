@@ -62,3 +62,60 @@ Agreed in a question-by-question discussion (21 Nov 2026):
   `reelgen/language.py`, `{{motion_rules}}`, staging and face-first limits, caption chunking), the bible, cast and
   look prompts, QA, and the CLI-only condense/flow prompts. The playbook stays its own layer until stage 3.
 - `scripts/rulebook_migrate_check.py` checks a future prompt's move the same way (template + fragment == git HEAD).
+
+## Stage 2 (built 21 Nov 2026): the kind of reel
+
+- A reel's kind is `{format, production, language}` with the reel study's names (`rulebook.FORMATS`, `PRODUCTIONS`;
+  languages hinglish, english, hindi). A rule's `kinds` lists the values it is tied to per part; empty = every value.
+  `rulebook.applies` / `active(book, kind)` pick the rules for a kind; prompts (`expand`), numbers (`settings`, the
+  rule tied to more of the kind wins) and retention checks (`retention`) all follow it.
+- The kind travels in the config: `cfg["reel_kind"]`. The command line uses config.yaml's `reel_kind` (story,
+  animation, hinglish); a studio story's steps get `rulebook.for_kind(cfg, stories.reel_kind(raw))` in
+  `story_steps.run_story_step`, and `LLM.render_prompt` fills the rule slots for `self.cfg["reel_kind"]`. Steps record
+  `reel_kind` next to `rulebook_version`.
+- Stories: `raw["kind"] = {format, production}` (language stays `raw["language"]`); stories made before default to
+  story / animation. The New story form picks the format, pre-filled by Claude from the source
+  (`POST /api/stories/suggest-kind`, prompt `studio_kind_suggest`, `reelgen/studio/story_kind.py`); production is
+  animation only for now (the others show as "not yet"). The story header changes it later (`PUT
+  /api/stories/{id}/kind`); after the script exists that marks the script and the later steps out of date.
+- Rules page: "Only: …" badges, an "Applies to" block in the edit sheet, and a "Kind of reel" filter that lists the
+  rules for one kind and shows the prompt as that kind would get it.
+- The creator's call (21 Nov): today's rules keep applying to every kind; only clearly kind-bound ones are tagged, as a
+  draft the creator reviews and publishes. Claude's draft ties 32 rules to animation (the animation prompts' rules and
+  the storyboard's drawn-character, staging and camera rules, and the shot-length numbers) and one ("adapt the story
+  freely") to the story format; scenes, lines and "no intros, flashbacks or recaps" stay general.
+
+## Stage 3 (built 21 Nov 2026): the reel study proposes, the creator approves
+
+Agreed with the creator (21 Nov): the study's proven rules, patterns, confirmed beliefs and measured numbers become
+proposals (techniques and hypotheses stay ideas until they prove themselves); proposals are made after each research
+pass and on a button; Claude drafts each change in full; the published playbook v1 lessons move in as rules; trials run
+on demand; a rejected lesson comes back only when its evidence grows.
+
+- **The 10 published lessons are rules** (`study.<lesson>`, source reel_study), published as rulebook **v2**. The
+  script, hooks and storyboard prompts lost `{{playbook}}`; each has sections `<prompt>.study-proven / -patterns /
+  -findings / -numbers / -testing` whose heading (`header`) shows only when the section has rules for the reel. Every
+  lesson's wording is unchanged; the old closing line ("where an item clashes with the rules above, the rules above
+  win") is gone, and the script and hooks prompts now cite the 38-reel picture numbers instead of the 3-reel Hinglish
+  rows. The four measured lessons carry `check: {engine: "measure", measure, pass, row}`; `reelgen/rule_checks.py`
+  evaluates them (Retention: script numbers; Storyboard: faces; Animation: picture changes on the frames), replacing
+  the playbook's own checks.
+- **Proposals** (`reelgen/studio/proposals.py`, prompt `studio_rule_proposals`, state `rules/rulebook/proposals.json`
+  in git): one Claude call judges the pending lessons against the draft and returns, per lesson, add / change /
+  retire / covered / no_step with the full rule text, section, kinds, numbers (only keys the code reads) and measured
+  check, a recommendation (stronger evidence wins; tie a lesson to the kinds it was seen in instead of fighting a
+  general rule) and a plain why. Code checks every answer (targets, sections, kinds, keys, measures, one item per
+  asked lesson). Approving applies it to the draft (`apply`); a changed rule becomes source reel_study with its old
+  source kept in the evidence; "overturns your decision" is flagged for the creator's own rules. Decisions are kept
+  per lesson with its support (read from the evidence: reels, checks or wins+losses); a rejected lesson returns at
+  1.5x its support and at least 5 more, saying so; an approved one returns only if the study rewrites it.
+- **When:** `GET /api/rules` and `/api/rules/proposals` start a run when the study's `playbook.json` version (one per
+  research pass) differs from the last one judged; a failed run waits for the next pass or the button.
+- **Try on a story** (task `rules_trial`): writes the story as one part with the published rulebook and with the
+  ticked proposals applied (`rulebook.for_kind(cfg, kind, book)` → `cfg["rulebook"]`, read by `render_prompt`), then
+  the retention checks and the study's script numbers for each side.
+- **Retired:** the Script improvements page (its draft, marks and trials) and the reel study's Write a script page;
+  `reelgen/playbook.py` only reads the study's export now.
+- First run (21 Nov, 41 lessons): 10 proposals (e.g. a fast talking pace for English explaining reels only, skit timing
+  and endings, list items that run straight on, the payoff at about 80% as a check; Claude recommends keeping ~40 s
+  parts against the study's 63 s because the creator's own curves are stronger), 29 already covered, 2 no step.

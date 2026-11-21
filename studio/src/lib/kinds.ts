@@ -1,0 +1,56 @@
+import { LANGUAGES } from "@/features/stories/languages";
+import type { KindDimension, KindFilter, RuleKinds } from "@/lib/api/types";
+
+export interface KindOption {
+  value: string;
+  label: string;
+  hint?: string;
+  disabled?: boolean;
+}
+
+export const FORMATS: KindOption[] = [
+  { value: "list", label: "List", hint: "A numbered set of tips or items" },
+  { value: "story", label: "Story", hint: "A narrative with characters and turns" },
+  { value: "explainer", label: "Explainer", hint: "How or why something works" },
+  { value: "demo", label: "Demo", hint: "A product or tool being used" },
+  { value: "skit", label: "Skit", hint: "An acted dialogue scene" },
+  { value: "opinion", label: "Opinion", hint: "Argues a take" },
+  { value: "news", label: "News", hint: "Reports something that happened" },
+  { value: "other", label: "Other" },
+];
+
+/** ReelGen can only make animated reels today. */
+export const PRODUCTIONS: KindOption[] = [
+  { value: "animation", label: "Animation" },
+  { value: "talking_head", label: "Talking head", disabled: true },
+  { value: "voiceover_broll", label: "Voice-over with footage", disabled: true },
+  { value: "screen_recording", label: "Screen recording", disabled: true },
+  { value: "acted_skit", label: "Acted skit", disabled: true },
+  { value: "text_only", label: "Text only", disabled: true },
+  { value: "mixed", label: "Mixed", disabled: true },
+];
+
+export const KIND_DIMENSIONS: { key: KindDimension; title: string; every: string; options: KindOption[] }[] = [
+  { key: "format", title: "Format", every: "every format", options: FORMATS },
+  { key: "production", title: "Production", every: "every production", options: PRODUCTIONS },
+  { key: "language", title: "Language", every: "every language", options: LANGUAGES },
+];
+
+export const DEFAULT_FORMAT = "story";
+export const DEFAULT_PRODUCTION = "animation";
+
+const labelIn = (options: KindOption[]) => (value: string) => options.find((o) => o.value === value)?.label ?? value;
+export const formatLabel = labelIn(FORMATS);
+export const productionLabel = labelIn(PRODUCTIONS);
+export const languageOptionLabel = labelIn(LANGUAGES);
+export const dimensionLabel = (key: KindDimension, value: string) =>
+  labelIn(KIND_DIMENSIONS.find((d) => d.key === key)?.options ?? [])(value);
+
+/** A rule applies to a kind when, for every dimension, its list is empty or has the chosen value. */
+export function appliesTo(kinds: RuleKinds, filter: KindFilter): boolean {
+  return KIND_DIMENSIONS.every(({ key }) => {
+    const chosen = filter[key];
+    const list = kinds[key];
+    return !chosen || !list?.length || list.includes(chosen);
+  });
+}

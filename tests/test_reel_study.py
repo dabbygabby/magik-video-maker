@@ -37,7 +37,6 @@ def fake(monkeypatch, tmp_path):
         start_task=rec("start_task", {"ok": True, "kind": "research", "pid": 1}),
         add_links=rec("add_links", {"added": ["job-1"], "skipped": []}),
         job_details=rec("job_details"), job_action=rec("job_action"),
-        new_version=rec("new_version", ApiError(409, "a version of this script is still writing")),
         check_upload=lambda name, size, q: (name, ".mp4", {"creator": q.get("creator", "")}),
         upload_part=lambda: tmp_path / "x.part",
         finish_upload=lambda part, name, ext, meta: {"id": "job-2", "size": part.stat().st_size, "meta": meta},
@@ -52,9 +51,6 @@ def test_json_passes_through_and_errors_become_detail(fake):
     assert c.get("/api/reel-study/overview").json() == {"reels": []}
     r = c.get("/api/reel-study/entries/E01")
     assert r.status_code == 404 and r.json() == {"detail": "no such entry"}
-    r = c.post("/api/reel-study/scripts/script-20261121-100000/versions")
-    assert r.status_code == 409 and "still writing" in r.json()["detail"]
-    assert ("new_version", "script-20261121-100000", None) in fake
 
 
 def test_screenshots_are_served_from_the_studio(fake):
@@ -84,7 +80,7 @@ def test_upload_streams_the_body(fake):
 
 def test_the_real_engine_loads(monkeypatch, tmp_path):
     g = reel_study.game()
-    for name in ("JOBS", "SCRIPTS", "INPUT"):
+    for name in ("JOBS", "INPUT"):
         monkeypatch.setattr(g, name, tmp_path / name.lower())
     c = TestClient(server.app)
     assert c.get("/api/reel-study/jobs").json() == []

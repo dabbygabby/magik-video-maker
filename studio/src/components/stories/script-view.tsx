@@ -38,16 +38,16 @@ export function ScriptView({ storyId, mode, editable }: Props) {
     return <LoadError what="the script" error={script.error} onRetry={() => script.refetch()} retrying={script.isFetching} />;
   }
 
-  const { parts, playbook_version, hooks_playbook_version } = script.data;
-  const hasPlaybook = playbook_version != null || hooks_playbook_version != null;
+  const { parts, rulebook_version, hooks_rulebook_version } = script.data;
+  const hasRulebook = rulebook_version != null || hooks_rulebook_version != null;
   return (
     <>
-      {hasPlaybook && (
+      {hasRulebook && (
         <p className="mb-3 text-xs text-muted-foreground">
-          <Link href="/script-improvements" className="underline-offset-2 hover:underline">
-            {playbook_version != null && `Written with playbook v${playbook_version}`}
-            {playbook_version != null && hooks_playbook_version != null && " · "}
-            {hooks_playbook_version != null && `${playbook_version != null ? "hooks" : "Hooks"} with v${hooks_playbook_version}`}
+          <Link href="/rules" className="underline-offset-2 hover:underline">
+            {rulebook_version != null && `Written with rulebook v${rulebook_version}`}
+            {rulebook_version != null && hooks_rulebook_version != null && " · "}
+            {hooks_rulebook_version != null && `${rulebook_version != null ? "hooks" : "Hooks"} with v${hooks_rulebook_version}`}
           </Link>
         </p>
       )}
