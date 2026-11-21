@@ -7,6 +7,78 @@ Each one is done later, in one go per page, unless it is marked done. Newest at 
 rule); then design languages; then a new story page by page, building each page's small and medium changes as we reach
 it; then the big tracks (rig, predicted curve, recording upload).
 
+## Test of 22 Nov 2026 (rulebook v4, story "Sitting on a desk") — fix after the test, no changes during it
+
+- [x] **A rewrite note can't change the length.** (done 22 Nov: per-story length, a note that names a length sets it) The creator asked the Script redo for "a longer scene like something
+  in the 60 second range"; the rewrite came back at 76 words, about 32 s (5 scenes). Cause: the length is a global
+  rulebook number, not a per-story choice: `script.word-budget` (60-76 words) and `script.part-length` (part_seconds
+  40, part_words_max 100 after hooks) go into the prompt as hard limits and the script check rejects any script outside
+  60-76 words, so the writer must ignore the note's 60 s. Retention's R6 (30-36 s) would also flag a 60 s part. To fix:
+  a per-story length (like language and kind: chosen on New story and changeable from the header, e.g. 30 / 40 / 60 /
+  90 s) that scales the word budget, scenes, part_words_max and R6 for that story (a story-level override on top of the
+  rulebook numbers), and/or let a redo note that names a length set it. Decide which with the creator.
+- [x] **The script doesn't make sense.** (first pass done 22 Nov: rule strengths, story editor, outline for briefs, test set) The creator: "the script quality sucks, does not make any sense". The rewrite
+  (brief: a coder who codes with Claude while smoking up; note: he creates something awesome because his mind is free)
+  reads as a checklist of rules, not a story:
+  - **Broken logic:** line 2 says he found the missing semicolon on line 58, line 3 asks the AI why there's an error,
+    the AI answers "semicolon missing", and the reveal is that the semicolon is still missing.
+  - **Fragments forced by turn words:** 7 of 11 lines are tagged `turn` ("Isliye poocha, error kyun?", "Lekin lamba
+    kash, dimaag free.", "Magar 2 ghante mein..."), so lines are clipped to open with lekin / isliye / tabhi.
+  - **Numbers for their own sake:** "47" tabs, "4 ghante, 1,206 lines", "2,847 students" (likely pushed by v4's new
+    exact-numbers rule P13 and the proof-within-12-words rule).
+  - **No room:** everything (hook, proof by word 12, a turn every ~22 words, reveal last, send test, exact numbers)
+    has to fit 76 words; the note's "60 s" was refused by the word cap, so the story got squeezed.
+  - **Thin source:** a one-line brief gives no story to adapt; the writer invents and patches.
+  Look at after the test: how the rules interact in a short part (too many hard rules at once; which are must-haves and
+  which are nice-to-haves), the per-story length above, a "does this make sense as a story" read by Claude before the
+  script is shown (cause and effect, nothing contradicts, one clear arc), and whether P13 should be softened.
+- [ ] **One video, five hooks (new mechanism).** The creator: make the same video with different hooks, ideally 5; the
+  rest of the video stays the same, only the hook rotates, and each variant is generated one by one, reusing most of
+  what is already made. Points to settle when building it:
+  - **What changes per variant:** the opening lines (`opening`, `replace_first`), the hook card (`hook_text`), the
+    first shot(s) of the storyboard, the voice for those lines, their captions, and the hit/music at the start.
+  - **What is reused:** the script body, its voice (scene takes after the opening), the cast, sets and props, every
+    storyboard shot and animated shot after the opening, the sound plan and the mix after the opening. The body's
+    times shift by the difference in the opening's length (the re-timing code already moves a plan to new line times).
+  - **Constraints:** each hook still has to pass the hook rules (one claim, card matches the line, proof by about word
+    20, the [PROOF] line never replaced) and fit the part's length.
+  - **In the studio:** the Hooks step proposes 5 different hooks (different angles: pain, number, question, ...), the
+    creator picks which to make, and Animation renders each variant only where it differs; each variant is its own MP4
+    (e.g. `<job>-hook2.mp4`), side by side to compare.
+  - **Evidence later:** each posted variant records its hook, so stage 5 (the creator's own reels as evidence) can
+    learn which kind of hook wins for this audience.
+- [ ] **Voice advice can't be acted on.** The creator: there is no way to improve how the spoken voice should change;
+  the Voices step only shows the suggestions. Today the reel study's voice checks (pitch range, loudness range,
+  emphasised words per 10 s; pause before the payoff is still an open proposal) are advice only, and the only lever is
+  "redo this scene" with a free-text delivery note (an audio tag + a new take) — nothing connects a failing check to a
+  change. This also breaks the agreed design (ADR 0022: a broken rule shows its check AND offers fixes the creator picks,
+  like Retention). To fix: each failing voice check proposes concrete fixes the creator ticks and applies — e.g. per-line
+  `delivery` tags that add contrast (which lines to whisper, which to punch, which word to stress), a re-take of the
+  flattest scenes with stronger direction, or the voice's settings (stability / style / speed) — then re-voices only
+  what changed and re-measures. Same pattern later for the Sound (music level, hits) and Animation (picture changes,
+  captions) checks, which are advice-only too.
+- [ ] **Sound design shows no suggestions at all, and needs a redesign-with-notes.** The creator saw nothing on the
+  Sound step. Why: the mix WAS measured (`work/sitting-on-a-desk-p1/sound_measure.json`), but rulebook v4 has no rule
+  with a sound check for this kind of reel — the three music proposals (N15-N17) were rejected and the effect numbers
+  (N18/N19) are kept out until effects under speech are detected reliably — so there is nothing to compare against and
+  the step stays silent. To fix, both:
+  - **Suggestions always visible:** show the story's measured sound (music share, music under the voice, music level,
+    effects and hits on turns, with their YAMNet names) next to what winning reels of the same kind do, even when no
+    rule checks it yet (marked "for information"), plus the checks once rules exist.
+  - **Redesign with notes:** a "Redo the sound design" with the creator's note and ticked suggestions (e.g. "music
+    only under the tense stretch and the reveal", "a whoosh on every turn", "louder bed in the pauses"), which re-plans
+    the hits and music (the sound plan call already takes a note), re-mixes, re-measures and shows before/after.
+  Same two pieces for Voices (above) and later Animation.
+- [ ] **Overall: the output quality is poor.** The creator's verdict on the whole test story. Context to remember:
+  the rulebook work (stages 1-4) did not change the output on its own (v1 rebuilt the old prompts exactly; v4 added 12
+  approved study rules), so this is mostly the quality the pipeline already had, made worse here by a one-line brief
+  and the 40 s cap. Nothing in the pipeline judges the result the way a viewer would: QA (slice 8) is paused and no
+  step asks "is this a good story / a good reel?". After the test, a quality pass, biggest lever first: (1) the script
+  (the notes above: rule overload in a short part, no coherence read, per-story length, thin sources), (2) a
+  viewer-style review gate on the script and on the finished reel, (3) then picture, voice and sound with the
+  suggestion-and-redesign loops above. Measure each change on the same few stories (before/after with "Try on a story"
+  and side-by-side renders) instead of judging by feel. **Decided 22 Nov: script first.**
+
 ## Every step
 
 - [x] **Script improvements and Write a script retired** (21 Nov, ADR 0022): the study's lessons now arrive as proposals on the Rules page; Try on a story compares the current rules with ticked proposals.

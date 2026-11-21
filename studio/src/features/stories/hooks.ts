@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
 import { api } from "@/lib/api/client";
-import type { CreateStoryRequest, SetKindRequest, StorySourceRequest, DesignVoiceRequest, KeepVoiceRequest, LineEdit, RunStepRequest, StepItem, StepName, Story, StoryLanguage } from "@/lib/api/types";
+import type { CreateStoryRequest, SetKindRequest, StorySourceRequest, DesignVoiceRequest, KeepVoiceRequest, LineEdit, OutlineChoice, RunStepRequest, StepItem, StepName, Story, StoryLanguage } from "@/lib/api/types";
 import { queryKeys } from "@/lib/query/keys";
 import { nextStep, stepConfig, storyHref } from "./steps";
 
@@ -33,6 +33,22 @@ export function useStoryDesign(id: string, enabled: boolean, live: boolean) {
     enabled,
     retry: false,
     refetchInterval: live ? 4000 : false,
+  });
+}
+
+export function useStoryOutline(id: string, enabled: boolean) {
+  return useQuery({ queryKey: queryKeys.stories.outline(id), queryFn: () => api.storyOutline(id), enabled, retry: false });
+}
+
+export function useChooseOutline(id: string) {
+  const invalidate = useInvalidateStory();
+  return useMutation({
+    mutationFn: (body: OutlineChoice) => api.chooseOutline(id, body),
+    onSuccess: () => {
+      invalidate();
+      toast.success("Outline saved");
+    },
+    onError,
   });
 }
 
@@ -198,8 +214,10 @@ export function useApproveAndContinue(id: string) {
   const invalidate = useInvalidateStory();
   return useMutation({
     mutationFn: async (step: StepName) => {
-      await api.approveStep(id, step);
-      const next = nextStep(step);
+      const approved = await api.approveStep(id, step);
+      let next = nextStep(step);
+      // a step that was skipped (a transcript story has no outline) is passed over
+      while (next && approved.steps.find((s) => s.name === next?.name)?.note === "Skipped") next = nextStep(next.name);
       if (next && !next.setup) await api.runStep(id, next.name);
       return next;
     },
@@ -324,6 +342,19 @@ export function useSetStoryKind(storyId: string) {
       qc.setQueryData(queryKeys.stories.detail(storyId), story);
       invalidate();
       toast.success("Kind of reel changed");
+    },
+  });
+}
+
+export function useSetStoryLength(storyId: string) {
+  const qc = useQueryClient();
+  const invalidate = useInvalidateStory();
+  return useMutation({
+    mutationFn: (length_s: number) => api.setStoryLength(storyId, { length_s }),
+    onSuccess: (story) => {
+      qc.setQueryData(queryKeys.stories.detail(storyId), story);
+      invalidate();
+      toast.success("Length changed");
     },
   });
 }

@@ -52,6 +52,9 @@ claude_token_wait: 21600       # token_only: how long a run waits for a new toke
 claude_token_retry: 600        # token_only: while waiting, retry the current token this often (s), in case the limit reset
 llm_fallbacks: default         # server-side refusal fallback ("default" | none)
 compose_effort: medium         # S6: reasoning effort per part call
+script_effort: high            # the script and hooks writers think harder (quality over cost, decided 22 Nov)
+editor_effort: high            # the story editor that reads every script like a viewer (decision 0022)
+editor_rounds: 2               # rewrites from the editor's notes before the creator sees the script
 compose_fix_rounds: 2         # S6: max model fix rounds after HyperFrames check errors
 
 # S5 long-form (episodes longer than plan_act_max s are planned act by act)

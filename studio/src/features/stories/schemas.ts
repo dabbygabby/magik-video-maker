@@ -5,6 +5,7 @@ export const createStorySchema = z
     title: z.string().trim().max(80, "80 characters at most"),
     look: z.string().min(1, "Pick a look"),
     language: z.enum(["hinglish", "english", "hindi"]),
+    length: z.number().int().min(15).max(180),
     format: z.string().min(1),
     production: z.string().min(1),
     parts: z.union([z.literal(1), z.literal(3)]),

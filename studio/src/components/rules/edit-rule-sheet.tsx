@@ -10,11 +10,13 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { useSaveRule } from "@/features/rules/hooks";
 import { humanize } from "@/lib/format";
-import type { Rule, RuleSection, RuleSource, RuleView, RulesView } from "@/lib/api/types";
+import type { Rule, RuleSection, RuleSource, RuleStrength, RuleView, RulesView } from "@/lib/api/types";
 import { AppliesTo } from "./kind-controls";
-import { SOURCE_LABELS } from "./rule-card";
+import { SOURCE_LABELS, STRENGTH_LABELS } from "./rule-card";
 
 export const SOURCE_ITEMS = Object.entries(SOURCE_LABELS).map(([value, label]) => ({ value, label }));
+
+const STRENGTH_ITEMS = Object.entries(STRENGTH_LABELS).map(([value, label]) => ({ value, label }));
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -52,6 +54,17 @@ function EditForm({ rule, sections, kindValues, onClose }: { rule: RuleView; sec
         <div className="space-y-4 px-4 pb-4">
           <Field label="Title"><Input value={draft.title} onChange={(e) => patch({ title: e.target.value })} /></Field>
           <Field label="Where it comes from"><SourceSelect value={draft.source} onChange={(source) => patch({ source })} /></Field>
+          <Field label="How strong">
+            <Select items={STRENGTH_ITEMS} value={draft.strength ?? "must"} onValueChange={(v) => v && patch({ strength: v as RuleStrength })}>
+              <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {STRENGTH_ITEMS.map((i) => <SelectItem key={i.value} value={i.value}>{i.label}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">
+              Must: a hard check that sends a script back. Should: guidance, a clear story comes first. Idea: optional.
+            </p>
+          </Field>
           <Field label="Evidence">
             <Textarea rows={3} value={draft.evidence} onChange={(e) => patch({ evidence: e.target.value })} />
           </Field>

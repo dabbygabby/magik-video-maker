@@ -5,7 +5,7 @@ import { ClampedText } from "@/components/stories/clamped-text";
 import { useRetireRule, useRestoreRule } from "@/features/rules/hooks";
 import { KindBadges } from "./kind-controls";
 import { cn } from "cn";
-import type { RuleCheck, RuleSetting, RuleSource, RuleView } from "@/lib/api/types";
+import type { RuleCheck, RuleSetting, RuleSource, RuleStrength, RuleView } from "@/lib/api/types";
 
 export const SOURCE_LABELS: Record<RuleSource, string> = {
   creator: "Your decision",
@@ -13,6 +13,8 @@ export const SOURCE_LABELS: Record<RuleSource, string> = {
   research: "Research report",
   reel_study: "Reel study",
 };
+
+export const STRENGTH_LABELS: Record<RuleStrength, string> = { must: "Must", should: "Should", idea: "Idea" };
 
 export const settingText = (v: number | boolean | string | null) => (typeof v === "boolean" ? (v ? "Yes" : "No") : String(v));
 const settingValue = (s: RuleSetting) => `${settingText(s.value)}${s.unit ? ` ${s.unit}` : ""}`;
@@ -61,6 +63,9 @@ export function RuleCard({ rule, onEdit, section }: Props) {
       <CardContent className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-semibold">{rule.title}</span>
+          <Badge variant={rule.strength === "should" || rule.strength === "idea" ? "secondary" : "default"}>
+            {STRENGTH_LABELS[rule.strength ?? "must"]}
+          </Badge>
           <Badge variant="outline">{SOURCE_LABELS[rule.source]}</Badge>
           {(rule.state === "new" || rule.state === "edited") && (
             <Badge variant="secondary">{rule.state === "new" ? "New" : "Edited"}</Badge>

@@ -104,11 +104,56 @@ def starts_banned(text: str) -> str | None:
     return _lead(text, BANNED_STARTS)
 
 
+class Errs(list):
+    """A list of problem messages; `append(rule="script.turn-chain", msg=...)` tags the problem with the rulebook rule it
+    enforces (a plain `append(msg)` is a structural problem, always enforced). Items stay plain strings."""
+    def append(self, msg=None, rule=None):
+        super().append(Problem(msg, rule))
+
+
+class Problem(str):
+    rule: str | None = None
+
+    def __new__(cls, msg, rule=None):
+        o = super().__new__(cls, msg)
+        o.rule = rule
+        return o
+
+
+def strengths_of(cfg: dict | None, kind: dict | None = None) -> dict[str, str]:
+    """{rule id: strength} of the active rules of the config's rulebook (the newest published one when the config
+    carries none); {} when there is none, so every check stays a must."""
+    try:
+        book = (cfg or {}).get("rulebook") or rulebook.current()
+    except FileNotFoundError:
+        return {}
+    return {r["id"]: r.get("strength", "must") for r in rulebook.active(book, kind or (cfg or {}).get("reel_kind"))}
+
+
+def split_problems(errs: list, strengths: dict[str, str] | None, part_of=None) -> tuple[list[str], list[dict]]:
+    """(must problems that send the answer back, advice for the should / idea ones). A problem with no rule, or whose
+    rule the rulebook does not list, is a must."""
+    hard, advice = [], []
+    for e in errs:
+        rid = getattr(e, "rule", None)
+        st = (strengths or {}).get(rid, "must") if rid else "must"
+        if st == "must":
+            hard.append(str(e))
+            continue
+        try:
+            title = rulebook.rule(rulebook.current(), rid)["title"]
+        except (KeyError, FileNotFoundError):
+            title = rid
+        m = re.match(r"Part (\d+)", str(e))
+        advice.append({"rule": rid, "title": title, "problem": str(e), "part": int(m.group(1)) if m else None})
+    return hard, advice
+
+
 def check_story_rules(part: dict, max_gap: int = 22, proof_by: int = 12, language: str | None = None) -> list[str]:
     """Retention rules for one part: a turn every ~5-8 s, proof of the hook's promise early, the reveal last,
     tracked lists only, no recaps. The words of every language are accepted; the messages use the story's own."""
     L = lang.spec(language)
-    n, errs = part.get("part"), []
+    n, errs = part.get("part"), Errs()
     lines = [ln for sc in part["scenes"] for ln in sc["lines"] if ln.get("beat") not in ("hook", "cta", "rehook")]
     pos, total = [], 0
     for ln in lines:
@@ -118,56 +163,56 @@ def check_story_rules(part: dict, max_gap: int = 22, proof_by: int = 12, languag
         t = ln["hinglish"]
         b = starts_banned(t)
         if b:
-            errs.append(f"Part {n}: a line starts with {b!r} ({' '.join(t.split()[:5])}...); open it with "
+            errs.append(rule="script.turn-chain", msg=f"Part {n}: a line starts with {b!r} ({' '.join(t.split()[:5])}...); open it with "
                         f"{L['turn_words']} and a new problem or consequence instead.")
         if RECAP.search(t):
-            errs.append(f"Part {n}: no {L['recap_words']} recaps ({' '.join(t.split()[:5])}...); each part must stand alone.")
+            errs.append(rule="script.context-inside-conflict", msg=f"Part {n}: no {L['recap_words']} recaps ({' '.join(t.split()[:5])}...); each part must stand alone.")
         if ln.get("beat") == "turn" and not starts_with_turn(t):
-            errs.append(f"Part {n}: the [turn] line {' '.join(t.split()[:5])!r}... must open with a turn word "
+            errs.append(rule="script.turn-chain", msg=f"Part {n}: the [turn] line {' '.join(t.split()[:5])!r}... must open with a turn word "
                         f"({L['turn_words']}).")
     send_to = (part.get("send_to") or "").strip()
     nst = len(line_tokens(send_to))
     if not 3 <= nst <= 18 or not RELATIVE.search(send_to):
-        errs.append(f"Part {n}: send_to {send_to!r} must name ONE specific person the viewer would send this to, as a "
+        errs.append(rule="script.send-fields", msg=f"Part {n}: send_to {send_to!r} must name ONE specific person the viewer would send this to, as a "
                     f"3-18 word clause with {L['relative_words']} (e.g. {L['send_to_example']}).")
     takeaway = (part.get("takeaway") or "").strip()
     nt = len(line_tokens(takeaway))
     if nt > 25:
-        errs.append(f"Part {n}: takeaway is {nt} words; at most 25.")
+        errs.append(rule="script.send-fields", msg=f"Part {n}: takeaway is {nt} words; at most 25.")
     if part.get("send_reason") == "useful" and not 3 <= nt <= 25:
-        errs.append(f"Part {n}: send_reason is 'useful' so takeaway is required (3-25 words): the free alternative, "
+        errs.append(rule="script.send-fields", msg=f"Part {n}: send_reason is 'useful' so takeaway is required (3-25 words): the free alternative, "
                     "the saving or the trick the viewer can use.")
     for sc in part["scenes"]:
         for ln in sc["lines"]:
             if PART_REF.search(ln["hinglish"]):
-                errs.append(f"Part {n}: a line mentions a part number ({' '.join(ln['hinglish'].split()[:5])}...); each part "
+                errs.append(rule="script.shareability-send-test", msg=f"Part {n}: a line mentions a part number ({' '.join(ln['hinglish'].split()[:5])}...); each part "
                             "must stand alone: never refer to 'Part N' in the narration.")
     proofs = [pos[i] for i, ln in enumerate(lines) if ln.get("beat") == "proof"]
     if not proofs:
-        errs.append(f"Part {n}: no line has beat 'proof'; prove the hook's promise with a proof line within the first {proof_by} words.")
+        errs.append(rule="script.proof-early", msg=f"Part {n}: no line has beat 'proof'; prove the hook's promise with a proof line within the first {proof_by} words.")
     elif proofs[0] > proof_by:
-        errs.append(f"Part {n}: the first proof line starts at word {proofs[0]}; it must start by word {proof_by} (about 5 s).")
+        errs.append(rule="script.proof-early", msg=f"Part {n}: the first proof line starts at word {proofs[0]}; it must start by word {proof_by} (about 5 s).")
     turns = [i for i, ln in enumerate(lines) if ln.get("beat") == "turn"]
     marks = [(0, None)] + [(pos[i], i) for i in turns] + [(total, None)]
     for (a, ia), (b, ib) in zip(marks, marks[1:]):
         if b - a > max_gap:
             where = ("the start" if ia is None else f"the turn at {' '.join(lines[ia]['hinglish'].split()[:4])!r}")
             to = ("the end" if ib is None else f"the turn at {' '.join(lines[ib]['hinglish'].split()[:4])!r}")
-            errs.append(f"Part {n}: {b - a} words pass between {where} and {to} with no turn (max {max_gap}); "
+            errs.append(rule="script.turn-chain", msg=f"Part {n}: {b - a} words pass between {where} and {to} with no turn (max {max_gap}); "
                         f"add a [turn] line ({L['turn_words']}) in between.")
     if lines and lines[-1].get("beat") != "reveal":
-        errs.append(f"Part {n}: the last line must have beat 'reveal' (the biggest number or twist).")
+        errs.append(rule="script.reveal-last", msg=f"Part {n}: the last line must have beat 'reveal' (the biggest number or twist).")
     items = sum(1 for ln in lines if ln.get("beat") == "item")
     hud = part.get("hud") or {}
     if items:
         if items < 2:
-            errs.append(f"Part {n}: only 1 'item' line; a tracked list needs 2-5 items (or make it a turn).")
+            errs.append(rule="script.tracked-lists", msg=f"Part {n}: only 1 'item' line; a tracked list needs 2-5 items (or make it a turn).")
         if hud.get("total") != items:
-            errs.append(f"Part {n}: hud.total is {hud.get('total')} but {items} lines have beat 'item'; make them equal.")
+            errs.append(rule="script.tracked-lists", msg=f"Part {n}: hud.total is {hud.get('total')} but {items} lines have beat 'item'; make them equal.")
         if not 1 <= len(hud.get("label") or "") <= 14:
-            errs.append(f"Part {n}: hud.label must be 1-14 characters (e.g. 'LOOT').")
+            errs.append(rule="script.tracked-lists", msg=f"Part {n}: hud.label must be 1-14 characters (e.g. 'LOOT').")
     elif hud.get("total"):
-        errs.append(f"Part {n}: hud.total is {hud.get('total')} but no line has beat 'item'; set hud to total 0.")
+        errs.append(rule="script.tracked-lists", msg=f"Part {n}: hud.total is {hud.get('total')} but no line has beat 'item'; set hud to total 0.")
     return errs
 
 
@@ -177,9 +222,9 @@ def part_words(part: dict) -> int:
 
 def make_validator(char_ids: set[str], wmin: int, wmax: int, smin: int = 4, smax: int = 6,
                    part_nos: list[int] | None = None, max_gap: int | None = None, proof_by: int | None = None,
-                   language: str | None = None):
+                   language: str | None = None, strengths: dict[str, str] | None = None):
     def check(data: dict) -> None:
-        errs = []
+        errs = Errs()
         parts = data.get("parts") or []
         want = part_nos or [1, 2, 3]
         if sorted(p.get("part") for p in parts) != sorted(want):
@@ -187,15 +232,15 @@ def make_validator(char_ids: set[str], wmin: int, wmax: int, smin: int = 4, smax
         for p in parts:
             n = part_words(p)
             if not wmin <= n <= wmax:
-                errs.append(f"Part {p['part']}: {n} words of narration; it must be {wmin}-{wmax} "
+                errs.append(rule="script.word-budget", msg=f"Part {p['part']}: {n} words of narration; it must be {wmin}-{wmax} "
                             f"({'cut lines' if n > wmax else 'add a beat'}).")
             if max_gap is not None:
                 errs.extend(check_story_rules(p, max_gap, proof_by or 12, language))
             if not smin <= len(p["scenes"]) <= smax:
-                errs.append(f"Part {p['part']}: {len(p['scenes'])} scenes; use {smin}-{smax}.")
+                errs.append(rule="script.scene-split", msg=f"Part {p['part']}: {len(p['scenes'])} scenes; use {smin}-{smax}.")
             for sc in p["scenes"]:
                 if not 2 <= len(sc["lines"]) <= 6:
-                    errs.append(f"Part {p['part']} {sc['id']}: {len(sc['lines'])} lines; use 2-6 per scene.")
+                    errs.append(rule="script.lines-per-scene", msg=f"Part {p['part']} {sc['id']}: {len(sc['lines'])} lines; use 2-6 per scene.")
                 for c in sc["characters"]:
                     if c not in char_ids:
                         errs.append(f"{sc['id']}: unknown character {c!r}; use {', '.join(sorted(char_ids))}.")
@@ -204,7 +249,7 @@ def make_validator(char_ids: set[str], wmin: int, wmax: int, smin: int = 4, smax
                         errs.append(f"{sc['id']} line {i}: speaker {ln['speaker']!r} must be 'narrator' or a character id.")
                     nw = len(words(ln["hinglish"]))
                     if not 2 <= nw <= 18:
-                        errs.append(f"{sc['id']} line {i}: {nw} words; keep lines 4-16 words (one breath).")
+                        errs.append(rule="script.lines-per-scene", msg=f"{sc['id']} line {i}: {nw} words; keep lines 4-16 words (one breath).")
                     hard = [w for w in words(ln["hinglish"].lower()) if w in HARD_WORDS]
                     for w in hard:
                         errs.append(f"{sc['id']} line {i}: '{w}' is too formal; say '{HARD_WORDS[w]}' (easy spoken Hinglish).")
@@ -213,8 +258,10 @@ def make_validator(char_ids: set[str], wmin: int, wmax: int, smin: int = 4, smax
                 for fx in sc["sfx"]:
                     if not 0 <= fx["line"] < len(sc["lines"]):
                         errs.append(f"{sc['id']}: sfx line index {fx['line']} doesn't exist (0-{len(sc['lines']) - 1}).")
-        if errs:
-            raise ValueError("\n".join(errs))
+        hard, check.advice = split_problems(errs, strengths)
+        if hard:
+            raise ValueError("\n".join(hard))
+    check.advice = []
     return check
 
 
@@ -266,6 +313,9 @@ def draft_script(transcript: Path, bible_path: Path, cfg: dict, parts: int, llm_
     chars = [{"id": c["id"], "name": c["name"], "role": c["role"], "look": c["look"][:200]} for c in bible["characters"]]
     wmin, wmax = word_budget(cfg, language)
     smin, smax = int(cfg.get("script_scenes_min", 4)), int(cfg.get("script_scenes_max", 6))
+    check = make_validator({c["id"] for c in chars}, wmin, wmax, smin, smax, list(range(1, parts + 1)),
+                           int(cfg.get("turn_max_gap_words", 22)), int(cfg.get("proof_by_words", 12)), language,
+                           strengths_of(cfg))
     data = LLM(cfg, llm_dir).ask(
         "s0_script",
         {"title": Path(transcript).stem if not bible.get("story") else bible["story"]["title"],
@@ -275,21 +325,43 @@ def draft_script(transcript: Path, bible_path: Path, cfg: dict, parts: int, llm_
          "genre": (bible.get("story") or {}).get("genre", "horror"), "mood": (bible.get("story") or {}).get("mood", ""),
          **lang.prompt_vars(language), **series_wording(parts, cfg.get("part_seconds", 60))},
         schema=SCHEMA, model=cfg.get("model_script", cfg["model_compose"]), effort=cfg.get("script_effort", "medium"),
-        max_tokens=48000, validate=make_validator({c["id"] for c in chars}, wmin, wmax, smin, smax, list(range(1, parts + 1)),
-                                int(cfg.get("turn_max_gap_words", 22)), int(cfg.get("proof_by_words", 12)), language),
-        retries=3, note=note,
+        max_tokens=48000, validate=check, retries=3, note=note,
         previous=previous)
+    data["advice"] = list(check.advice)       # should / idea rules the answer broke (never sent back)
     data["rulebook_version"] = (cfg.get("rulebook") or {}).get("version") or rulebook.version()   # decision 0022
     data["reel_kind"] = cfg.get("reel_kind")         # and the kind of reel they were chosen for
     data["language"] = lang.normalise(language)
     return data
 
 
+def editor_context(transcript: Path, bible_path: Path, cfg: dict) -> dict:
+    """What the story editor needs to read a script like a viewer (reelgen.story_editor.review)."""
+    bible = json.loads(Path(bible_path).read_text())
+    story = bible.get("story") or {}
+    source = " ".join(s["text"] for s in load_transcript(transcript))
+    return {"title": story.get("title", ""), "genre": story.get("genre", ""), "mood": story.get("mood", ""),
+            "characters": [{"id": c["id"], "name": c["name"], "role": c["role"]} for c in bible["characters"]],
+            "source": source[:3000], "kind": cfg.get("reel_kind") or {},
+            "length": cfg.get("length_s") or cfg.get("part_seconds")}
+
+
 def make_script(transcript: Path, bible_path: Path, story: str, cfg: dict, parts: int = 3, note: str | None = None,
-                previous: Any = None, language: str = "hinglish") -> Path:
+                previous: Any = None, language: str = "hinglish", editor: bool = True) -> Path:
+    """Write the script; with the story editor on (default, config `story_editor`), it is read like a viewer and
+    rewritten from the editor's notes (up to `editor_rounds`, default 2) before anyone sees it (decision 0022)."""
     out_dir = WORK / story
     out_dir.mkdir(parents=True, exist_ok=True)
-    data = draft_script(transcript, bible_path, cfg, parts, out_dir / "llm", note, previous, language)
+
+    def write(editor_note: str | None, prev: Any) -> dict:
+        both = "\n\n".join(x for x in (note, editor_note) if x) or None
+        return draft_script(transcript, bible_path, cfg, parts, out_dir / "llm", both,
+                            prev if prev is not None else previous, language)
+    if editor and cfg.get("story_editor", True):
+        from reelgen import story_editor
+        data = story_editor.write_checked(write, editor_context(transcript, bible_path, cfg), cfg, out_dir / "llm",
+                                          rounds=int(cfg.get("editor_rounds", 2)))
+    else:
+        data = write(None, None)
     data["source"] = {"transcript": str(Path(transcript)), "bible": str(Path(bible_path))}
     (out_dir / "script.json").write_text(json.dumps(data, ensure_ascii=False, indent=2))
     (out_dir / "script.md").write_text(to_markdown(data))
@@ -394,10 +466,10 @@ _ASK_FAMILIES = {"follow": r"\bfollow|फ़ॉलो|फॉलो", "comment": 
 
 
 def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = None, allow_vote: bool = False,
-                    language: str | None = None):
+                    language: str | None = None, strengths: dict[str, str] | None = None):
     L = lang.spec(language)
     def check(data: dict) -> None:
-        errs = []
+        errs = Errs()
         by = {p["part"]: p for p in data.get("parts") or []}
         for p in script["parts"]:
             h = by.get(p["part"])
@@ -410,28 +482,28 @@ def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = No
                 errs.append(f"Part {p['part']}: replace_first must be 0-{len(first)}.")
                 continue
             if not 1 <= len(h["opening"]) <= 2 and not (k == 0 and not h["opening"]):
-                errs.append(f"Part {p['part']}: write 1-2 opening lines.")
+                errs.append(rule="hooks.opening", msg=f"Part {p['part']}: write 1-2 opening lines.")
             if k == len(first) and not h["opening"]:
                 errs.append(f"Part {p['part']}: the first scene would have no lines.")
             if h["opening"] and not 5 <= len(line_tokens(h["opening"][0]["hinglish"])) <= 10:
-                errs.append(f"Part {p['part']}: the first opening line has {len(line_tokens(h['opening'][0]['hinglish']))} "
+                errs.append(rule="hooks.opening", msg=f"Part {p['part']}: the first opening line has {len(line_tokens(h['opening'][0]['hinglish']))} "
                             "words; use 5-10.")
             if not 3 <= len(_card_tokens(h["hook_text"])) <= 7:
-                errs.append(f"Part {p['part']}: hook_text must be 3-7 words.")
+                errs.append(rule="hooks.hook-text", msg=f"Part {p['part']}: hook_text must be 3-7 words.")
             spoken = {n.replace(",", "") for ln in h["opening"] for n in _numbers(ln["hinglish"])}
             unsaid = [n for n in _numbers(h["hook_text"]) if n.replace(",", "") not in spoken]
             if len(_numbers(h["hook_text"])) > 2:
-                errs.append(f"Part {p['part']}: hook_text {h['hook_text']!r} has {len(_numbers(h['hook_text']))} numbers; "
+                errs.append(rule="hooks.hook-text", msg=f"Part {p['part']}: hook_text {h['hook_text']!r} has {len(_numbers(h['hook_text']))} numbers; "
                             "use one claim with at most one before→after pair.")
             elif unsaid:
-                errs.append(f"Part {p['part']}: hook_text says {unsaid[0]} but the opening voice doesn't: the card must make "
+                errs.append(rule="hooks.hook-text", msg=f"Part {p['part']}: hook_text says {unsaid[0]} but the opening voice doesn't: the card must make "
                             "the same claim as the voice. Write every card number in the opening's `hinglish` as digits "
                             "(e.g. '2 din ka kaam... 30 second mein'), or drop it from the card.")
             for label, text in (("hook_text", h["hook_text"]), ("the first opening line", (h["opening"] or [{"hinglish": ""}])[0]["hinglish"])):
                 vague = ([w for w in words(text.lower()) if w in VAGUE_WORDS]
                          + re.findall(r"\bbahut\s+saar[ei]\b|\ba\s+lot\s+of\b|बहुत\s+सार[ेी]", text.lower()))
                 if vague:
-                    errs.append(f"Part {p['part']}: {label} says {vague[0]!r}; name the real number or the real pain instead.")
+                    errs.append(rule="hooks.numbers-specific", msg=f"Part {p['part']}: {label} says {vague[0]!r}; name the real number or the real pain instead.")
             # the proof line must survive and come early (about 8 s)
             rest = first[k:]
             lead = sum(len(line_tokens(ln["hinglish"])) for ln in h["opening"])
@@ -445,42 +517,42 @@ def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = No
                 if proof_at is not None:
                     break
             if proof_at is None:
-                errs.append(f"Part {p['part']}: don't replace the [PROOF] line (replace_first={k} removes it).")
+                errs.append(rule="hooks.numbers-twenty-seconds", msg=f"Part {p['part']}: don't replace the [PROOF] line (replace_first={k} removes it).")
             elif proof_at > 20:
-                errs.append(f"Part {p['part']}: the [PROOF] line starts at word {proof_at} with your opening; it must start "
+                errs.append(rule="hooks.numbers-twenty-seconds", msg=f"Part {p['part']}: the [PROOF] line starts at word {proof_at} with your opening; it must start "
                             "by word 20 (about 8 s): shorten the opening or replace more lines before it.")
             # CTA
             kind = h["cta_kind"]
             ctext, cline = h["cta_text"], h["cta"]["hinglish"]
             if kind == "vote" and not allow_vote:
-                errs.append(f"Part {p['part']}: cta_kind 'vote' is not allowed here; use 'send' or 'question'.")
+                errs.append(rule="hooks.cta", msg=f"Part {p['part']}: cta_kind 'vote' is not allowed here; use 'send' or 'question'.")
             if re.match(r"\s*comment\b", ctext, re.I):
-                errs.append(f"Part {p['part']}: cta_text {ctext!r}: Instagram treats comment-a-keyword asks as engagement "
+                errs.append(rule="hooks.cta-text", msg=f"Part {p['part']}: cta_text {ctext!r}: Instagram treats comment-a-keyword asks as engagement "
                             f"bait. Use {L['cta_card_examples']}.")
             if not 2 <= len(_card_tokens(ctext)) <= 5:
-                errs.append(f"Part {p['part']}: cta_text must be 2-5 words.")
+                errs.append(rule="hooks.cta-text", msg=f"Part {p['part']}: cta_text must be 2-5 words.")
             if not 6 <= len(words(cline)) <= 13:
-                errs.append(f"Part {p['part']}: the cta line must be 6-13 words.")
+                errs.append(rule="hooks.cta", msg=f"Part {p['part']}: the cta line must be 6-13 words.")
             fam = [f for f, rx in _ASK_FAMILIES.items() if re.search(rx, cline, re.I)]
             if len(fam) > 1:
-                errs.append(f"Part {p['part']}: the cta line asks for {' and '.join(fam)}; ask for ONE thing.")
+                errs.append(rule="hooks.cta", msg=f"Part {p['part']}: the cta line asks for {' and '.join(fam)}; ask for ONE thing.")
             if kind == "send" and "send" not in fam:
-                errs.append(f"Part {p['part']}: a 'send' cta line must ask to send it to a friend {L['send_line_rule']}")
+                errs.append(rule="hooks.cta", msg=f"Part {p['part']}: a 'send' cta line must ask to send it to a friend {L['send_line_rule']}")
             if PART_REF.search(cline) or PART_REF.search(ctext):
-                errs.append(f"Part {p['part']}: the CTA must not mention 'Part N'; each part stands alone.")
+                errs.append(rule="hooks.numbers-standalone", msg=f"Part {p['part']}: the CTA must not mention 'Part N'; each part stands alone.")
             if (kind == "send" or re.search(r"\bshare\b", cline, re.I)) and not RELATIVE.search(cline):
-                errs.append(f"Part {p['part']}: the send CTA must name the specific friend with {L['relative_words']}, "
+                errs.append(rule="hooks.cta", msg=f"Part {p['part']}: the send CTA must name the specific friend with {L['relative_words']}, "
                             f"never a generic ask {L['send_line_rule']}")
             if kind == "question" and "?" not in cline:
-                errs.append(f"Part {p['part']}: a 'question' cta line must be a question (contain '?').")
+                errs.append(rule="hooks.cta", msg=f"Part {p['part']}: a 'question' cta line must be a question (contain '?').")
             if kind == "vote" and not ("?" in cline and re.search(r"\b(ya|or)\b|(?<![\u0900-\u097F])या(?![\u0900-\u097F])", cline, re.I)):
-                errs.append(f"Part {p['part']}: a 'vote' cta line must be a two-option question ({L['vote_example']}).")
+                errs.append(rule="hooks.cta", msg=f"Part {p['part']}: a 'vote' cta line must be a two-option question ({L['vote_example']}).")
             if max_words:
                 total = (sum(len(words(ln["hinglish"])) for ln in h["opening"]) + sum(len(words(ln["hinglish"])) for ln in rest)
                          + sum(len(words(ln["hinglish"])) for sc in p["scenes"][1:] for ln in sc["lines"])
                          + len(words(cline)))
                 if total > max_words:
-                    errs.append(f"Part {p['part']}: with your opening and CTA the part has {total} words "
+                    errs.append(rule="hooks.opening", msg=f"Part {p['part']}: with your opening and CTA the part has {total} words "
                                 f"(over {max_words}, about {max_words / 2.5:.0f} s); replace more of the first lines "
                                 "or shorten your lines.")
             for ln in h["opening"] + [h["cta"]]:
@@ -491,8 +563,10 @@ def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = No
                 for w in words(ln["hinglish"].lower()):
                     if w in HARD_WORDS:
                         errs.append(f"Part {p['part']}: '{w}' is too formal; say '{HARD_WORDS[w]}'.")
-        if errs:
-            raise ValueError("\n".join(errs))
+        hard, check.advice = split_problems(errs, strengths)
+        if hard:
+            raise ValueError("\n".join(hard))
+    check.advice = []
     return check
 
 
@@ -543,6 +617,8 @@ def punch_up(story: str, bible_path: Path, cfg: dict, note: str | None = None, p
     ids = {c["id"] for c in bible["characters"]}
     story_info = bible.get("story") or {}
     language = lang.normalise(language or script.get("language"))
+    check = hooks_validator(script, ids, cfg.get("part_words_max"), allow_vote=bool(cfg.get("cta_vote", False)),
+                            language=language, strengths=strengths_of(cfg))
     hooks = LLM(cfg, out_dir / "llm").ask(
         "s0_hooks", {"script": _script_text(script), "genre": story_info.get("genre", ""), "mood": story_info.get("mood", ""),
                      **lang.prompt_vars(language),
@@ -551,12 +627,11 @@ def punch_up(story: str, bible_path: Path, cfg: dict, note: str | None = None, p
                      "cta_vote": "yes" if cfg.get("cta_vote") else "no",
                      "characters": ", ".join(f"{c['id']} ({c['name']}, {c['role'][:60]})" for c in bible["characters"])},
         schema=HOOKS_SCHEMA, model=cfg.get("model_script", cfg["model_compose"]), effort=cfg.get("script_effort", "medium"),
-        max_tokens=24000, validate=hooks_validator(script, ids, cfg.get("part_words_max"), allow_vote=bool(cfg.get("cta_vote", False)),
-                                                   language=language),
-        retries=2, note=note, previous=previous)
+        max_tokens=24000, validate=check, retries=2, note=note, previous=previous)
     new = apply_hooks(script, hooks)
     new["hooks_rulebook_version"] = (cfg.get("rulebook") or {}).get("version") or rulebook.version()
     new["hooks_reel_kind"] = cfg.get("reel_kind")
+    new["hooks_advice"] = list(check.advice)
     (out_dir / "hooks.json").write_text(json.dumps(hooks, ensure_ascii=False, indent=2))
     path.write_text(json.dumps(new, ensure_ascii=False, indent=2))
     (out_dir / "script.md").write_text(to_markdown(new))

@@ -232,6 +232,7 @@ export interface Task {
     | "recreate_look"
     | "trace_look"
     | "story_bible"
+    | "story_outline"
     | "story_script"
     | "story_hooks"
     | "story_polish"
@@ -318,6 +319,7 @@ export interface LibrarySummary {
 export type StepName =
   | "source"
   | "bible"
+  | "outline"
   | "script"
   | "hooks"
   | "retention"
@@ -356,6 +358,7 @@ export interface StorySummary {
   look: string;
   parts: number;
   language: StoryLanguage; // captions and voice language; script line fields keep their names
+  length_s: number; // the reel's length in seconds; the word budget, scenes and length check follow it
   format: string; // list, story, explainer, ...
   production: string; // animation, talking_head, ...
   origin: "studio" | "terminal"; // made here, or found in work/ from the command line
@@ -374,6 +377,7 @@ export interface CreateStoryRequest {
   look: string;
   parts: 1 | 3;
   language?: StoryLanguage; // default hinglish
+  length_s?: number; // default 40
   format?: string; // default story
   production?: string; // default animation
   source: { kind: "transcript"; transcript: string } | { kind: "brief"; brief: string };
@@ -386,8 +390,13 @@ export interface SetKindRequest {
 
 export type StorySourceRequest = CreateStoryRequest["source"];
 
+export interface SetLengthRequest {
+  length_s: number;
+}
+
 export interface SuggestKindResponse {
   format: string;
+  length_s: number; // 30, 45, 60 or 90
   why: string;
 }
 
@@ -524,10 +533,75 @@ export interface ScriptPart {
   scenes: ScriptScene[];
 }
 
+export const EDITOR_SCORES = [
+  "makes_sense",
+  "no_contradictions",
+  "one_arc",
+  "cause_and_effect",
+  "every_line_earns",
+  "ending_pays_off_hook",
+  "would_post",
+] as const;
+
+export interface EditorProblem {
+  part: number;
+  scene: string; // "" when about the whole part
+  line: number; // -1 when about the scene or part
+  what: string;
+  fix: string;
+}
+
+export interface EditorVerdict {
+  scores: Record<string, number>; // 1-5
+  problems: EditorProblem[];
+  summary: string;
+}
+
+/** The story editor's read of the script, before the creator saw it. */
+export interface ScriptEditor {
+  passed: boolean;
+  rounds: number; // how many versions were written
+  verdict: EditorVerdict;
+  history: { round: number; scores: Record<string, number>; passed: boolean }[];
+}
+
+/** A "should" rule the script doesn't meet (advice, not a blocker). */
+export interface ScriptAdvice {
+  title?: string;
+  rule?: string;
+  problem?: string;
+}
+
+export interface OutlineAngle {
+  title: string;
+  logline: string;
+  who: string;
+  want: string;
+  what_goes_wrong: string;
+  turns: string[];
+  payoff: string;
+  ending: string;
+}
+
+export interface StoryOutline {
+  angles: OutlineAngle[];
+  chosen: number;
+  edited: string | null; // the creator's own wording of the chosen angle
+  recommended: number;
+  why: string;
+}
+
+export interface OutlineChoice {
+  chosen: number;
+  edited?: string | null;
+}
+
 export interface StoryScript {
   title: string;
   logline: string;
   parts: ScriptPart[];
+  editor?: ScriptEditor | null;
+  advice?: ScriptAdvice[] | null;
   rulebook_version?: number | null; // the published rulebook the script was written with
   hooks_rulebook_version?: number | null; // and the one the hooks and CTA were rewritten with
 }
@@ -1574,6 +1648,8 @@ export type KindDimension = "format" | "production" | "language";
 export type KindFilter = Partial<Record<KindDimension, string>>; // one chosen value per dimension
 export type RuleKinds = Partial<Record<KindDimension, string[]>>;
 
+export type RuleStrength = "must" | "should" | "idea";
+
 export interface Rule {
   id: string;
   title: string;
@@ -1581,6 +1657,7 @@ export interface Rule {
   evidence: string;
   kinds: RuleKinds;
   status: "active" | "retired";
+  strength: RuleStrength;
   placements: RulePlacement[];
   settings: RuleSetting[];
   check: RuleCheck | null;

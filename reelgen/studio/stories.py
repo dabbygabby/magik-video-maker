@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from reelgen import rulebook, styles
+from reelgen import story_length as sl
 from reelgen.config import ROOT
 from reelgen.studio import tasks
 from reelgen.studio.schemas import (
@@ -33,8 +34,8 @@ INPUT = ROOT / "input"
 # the creator's order (2026-11-20): the script work and its retention check first, then the pictures, the storyboard
 # (on estimated timing; re-timed when the voice exists), the voice, the sound and the animation. Polish left the
 # flow (its code stays: reelgen polish).
-STEPS = ["source", "bible", "script", "hooks", "retention", "cast", "kit", "storyboard", "voices", "sound", "animate"]
-STEP_LABELS = {"source": "Source", "bible": "Story bible", "script": "Script", "hooks": "Hooks and CTA",
+STEPS = ["source", "bible", "outline", "script", "hooks", "retention", "cast", "kit", "storyboard", "voices", "sound", "animate"]
+STEP_LABELS = {"source": "Source", "bible": "Story bible", "outline": "Outline", "script": "Script", "hooks": "Hooks and CTA",
                "cast": "Cast drawings", "kit": "Sets and props", "voices": "Voices",
                "retention": "Retention check", "sound": "Sound", "storyboard": "Storyboard",
                "animate": "Animation"}
@@ -189,7 +190,10 @@ def create_story(req: CreateStoryRequest) -> Story:
     stamp = now()
     steps = {name: _blank_step() for name in STEPS}
     steps["source"].update(status="approved", updated_at=stamp, approved_at=stamp)
+    if source.kind != "brief":   # only a brief gets an outline
+        steps["outline"].update(status="approved", note="Skipped", updated_at=stamp, approved_at=stamp)
     raw = {"id": story_id, "title": title, "look": req.look, "parts": req.parts, "language": req.language,
+           "length_s": req.length_s or sl.DEFAULT_S,
            "kind": {"format": req.format, "production": req.production}, "created_at": stamp,
            "updated_at": stamp, "origin": "studio", "bible": rel_path(WORK / f"{story_id}-design" / "bible.json"),
            "source": {"kind": source.kind, "transcript": transcript, "brief": brief}, "steps": steps}
@@ -215,7 +219,7 @@ def _synthesize(story_id: str) -> dict[str, Any]:
     parts = script.get("parts") or []
     bdir = abs_path(bible_rel).parent
     chars, sets = bible.get("characters") or [], bible.get("settings") or []
-    done = {"source": True, "bible": abs_path(bible_rel).is_file(), "script": True,
+    done = {"source": True, "bible": abs_path(bible_rel).is_file(), "outline": True, "script": True,
             "hooks": (folder / "hooks.json").is_file() or any(p.get("cta_text") for p in parts),
             "cast": bool(chars) and all(c.get("svg") and (bdir / c["svg"]).is_file() for c in chars),
             "kit": bool(sets) and all(st.get("angles") for st in sets),
@@ -227,7 +231,7 @@ def _synthesize(story_id: str) -> dict[str, Any]:
                                            for p in parts)}
     stamp = datetime.fromtimestamp((folder / "script.json").stat().st_mtime).isoformat(timespec="seconds")
     steps = {name: {"status": "approved" if done[name] else "not_started", "task_id": None, "error": None,
-                    "note": None, "updated_at": stamp if done[name] else None,
+                    "note": "Skipped" if name == "outline" else None, "updated_at": stamp if done[name] else None,
                     "approved_at": stamp if done[name] else None} for name in STEPS}
     return {"id": story_id, "title": script.get("title") or "", "look": styles.direction(bible),
             "parts": len(parts), "created_at": stamp, "updated_at": stamp, "origin": "terminal",
@@ -248,6 +252,11 @@ def _reconcile(raw: dict[str, Any]) -> bool:
     for name in STEPS:   # records written before a step existed
         if name not in raw["steps"]:
             raw["steps"][name] = _blank_step()
+            if name == "outline" and ((raw.get("source") or {}).get("kind") != "brief"
+                                      or raw["steps"].get("script", {}).get("status") not in (None, "not_started")):
+                # a transcript has no outline; a brief story already past the script keeps going without one
+                stamp = now()
+                raw["steps"][name].update(status="approved", note="Skipped", updated_at=stamp, approved_at=stamp)
             changed = True
     for name, st in raw["steps"].items():
         if st["status"] != "running" or not st.get("task_id"):
@@ -272,6 +281,22 @@ def reel_kind(raw: dict[str, Any]) -> dict[str, str]:
     Stories made before kinds existed are story / animation in their language."""
     k = raw.get("kind") or {}
     return rulebook.kind_of(k.get("format"), k.get("production"), raw.get("language"))
+
+
+def story_length(raw: dict[str, Any]) -> int:
+    """The story's length in seconds. Stories made before lengths existed use the rulebook's `part_seconds`."""
+    if raw.get("length_s"):
+        return int(raw["length_s"])
+    try:
+        return int(rulebook.settings(kind=reel_kind(raw)).get("part_seconds", sl.DEFAULT_S))
+    except FileNotFoundError:
+        return sl.DEFAULT_S
+
+
+def story_cfg(cfg: dict, raw: dict[str, Any]) -> dict:
+    """The config for one story: its kind's rule numbers, scaled to its length."""
+    cfg = rulebook.for_kind(cfg, reel_kind(raw))
+    return sl.scale(cfg, raw.get("length_s") or int(cfg.get("part_seconds") or sl.DEFAULT_S))
 
 
 def load_raw(story_id: str) -> dict[str, Any]:
@@ -334,10 +359,30 @@ def set_kind(story_id: str, format: str, production: str) -> Story:
                              (format, production) == (k["format"], k["production"]))
 
 
+def set_length(story_id: str, length_s: int) -> Story:
+    """Change a story's length; same staleness rules as the language."""
+    if not sl.MIN_S <= length_s <= sl.MAX_S:
+        raise ValueError(f"The length must be {sl.MIN_S} to {sl.MAX_S} seconds")
+    return _change_and_stale(story_id, "length", lambda raw: raw.__setitem__("length_s", length_s),
+                             length_s == story_length(load_raw(story_id)))
+
+
+def gate_step(raw: dict[str, Any], step: str) -> str:
+    """The step that has to be approved before `step` can run: the one before it, looking past a skipped outline
+    (a transcript story has none)."""
+    i = STEPS.index(step) - 1
+    while i > 0 and STEPS[i] == "outline" and raw["steps"]["outline"].get("note") == "Skipped":
+        i -= 1
+    return STEPS[i]
+
+
 def mark_stale(raw: dict[str, Any], steps: list[str]) -> None:
     for name in steps:
-        if name in raw["steps"] and raw["steps"][name]["status"] not in ("not_started", "running"):
-            raw["steps"][name]["status"] = "stale"
+        st = raw["steps"].get(name)
+        if st and name == "outline" and st.get("note") == "Skipped":   # a transcript story never has an outline
+            continue
+        if st and st["status"] not in ("not_started", "running"):
+            st["status"] = "stale"
 
 
 # --------------------------------------------------------------------------------------------------- views
@@ -368,7 +413,7 @@ def current_step(raw: dict[str, Any]) -> str:
 def _summary_fields(raw: dict[str, Any]) -> dict[str, Any]:
     cur = current_step(raw)
     return {"id": raw["id"], "title": _title(raw), "look": raw["look"], "parts": raw["parts"],
-            "language": raw.get("language") or "hinglish",
+            "language": raw.get("language") or "hinglish", "length_s": story_length(raw),
             "format": reel_kind(raw)["format"], "production": reel_kind(raw)["production"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
             "updated_at": raw["updated_at"], "steps": _step_states(raw)}
 
@@ -420,7 +465,7 @@ def run_step(story_id: str, step: str, note: str | None = None, item: dict[str, 
     running = [n for n in STEPS if raw["steps"][n]["status"] == "running"]
     if running:
         raise Conflict(f"{STEP_LABELS[running[0]]} is still running")
-    previous = STEPS[STEPS.index(step) - 1]
+    previous = gate_step(raw, step)
     if raw["steps"][previous]["status"] != "approved":
         raise Conflict(f"Approve {STEP_LABELS[previous]} first")
     note = (note or "").strip() or None
@@ -487,7 +532,7 @@ def skip_step(story_id: str, step: str) -> Story:
         raise ValueError(f"{STEP_LABELS.get(step, step)} can't be skipped")
     if any(raw["steps"][n]["status"] == "running" for n in STEPS):
         raise Conflict("A step is still running")
-    previous = STEPS[STEPS.index(step) - 1]
+    previous = gate_step(raw, step)
     if raw["steps"][previous]["status"] != "approved":
         raise Conflict(f"Approve {STEP_LABELS[previous]} first")
     stamp = now()

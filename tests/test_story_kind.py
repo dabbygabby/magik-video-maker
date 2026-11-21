@@ -64,12 +64,12 @@ def test_suggest_kind(env, monkeypatch):  # noqa: F811
 
     def ask(self, name, variables, **kw):
         seen.update(name=name, variables=variables, schema=kw["schema"])
-        return {"format": "list", "why": "It is a set of tips."}
+        return {"format": "list", "length_s": 30, "why": "It is a set of tips."}
     monkeypatch.setattr(LLM, "ask", ask)
     monkeypatch.setattr(server, "load_config", lambda: {"model_default": "m"})
     client = TestClient(server.app)
     r = client.post("/api/stories/suggest-kind", json={"source": {"kind": "brief", "brief": "Five tips for saving money."}})
-    assert r.status_code == 200 and r.json() == {"format": "list", "why": "It is a set of tips."}
+    assert r.status_code == 200 and r.json() == {"format": "list", "length_s": 30, "why": "It is a set of tips."}
     assert seen["name"] == "studio_kind_suggest" and "Five tips" in seen["variables"]["source"]
     assert "story" in seen["schema"]["properties"]["format"]["enum"]
     r = client.post("/api/stories/suggest-kind", json={"source": {"kind": "transcript", "transcript": "input/talk.srt"}})

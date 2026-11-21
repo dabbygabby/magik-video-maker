@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -325,8 +325,14 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s0_hooks.md"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "hooks.numbers-specific",
@@ -348,8 +354,14 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s0_hooks.md"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "hooks.numbers-twenty-seconds",
@@ -371,8 +383,14 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s0_hooks.md"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "hooks.numbers-standalone",
@@ -394,8 +412,14 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s0_hooks.md"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "hooks.numbers-send-promise",
@@ -417,8 +441,14 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s0_hooks.md"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "hooks.opening",
@@ -672,21 +702,27 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s0_script.md"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "script.turn-chain",
    "title": "A turn every 5-8 seconds",
    "source": "research",
-   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7). Reworded 22 Nov 2026 after the script test: lines opened with turn words whose meaning was wrong (\"isliye\" for a deletion done in spite of a warning).",
    "kinds": {},
    "status": "active",
    "placements": [
     {
      "section": "s0_script.structure",
      "order": 30,
-     "text": "- **A chain of turns, one every 5-8 seconds (12-20 words).** Every `turn` line opens with **{{turn_words}}** and raises a new problem or a consequence of the last beat. Never chain beats with {{banned_openers}} (those are banned as line openers). Each turn must change something: a new obstacle, a cost, a surprise."
+     "text": "- **A chain of turns, one every 5-8 seconds (12-20 words).** A turn is the story changing direction: a new problem, a cost, a surprise, or the consequence of the last beat. Link it with the word whose meaning fits the logic ({{turn_words}}): a \"but\" word only for a real contrast, a \"so\" word only for a real consequence, a \"then\" or \"suddenly\" word for something new arriving; never a linking word whose meaning is wrong for the line, and leave it out when the change is already clear. Never chain beats with {{banned_openers}} (those are banned as line openers). Each turn must change something: a new obstacle, a cost, a surprise."
     }
    ],
    "settings": [
@@ -703,8 +739,14 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s0_script.md"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "script.reveal-last",
@@ -772,8 +814,14 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s0_script.md"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "script.tracked-lists",
@@ -795,8 +843,14 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s0_script.md"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "script.beat-tags",
@@ -809,7 +863,7 @@
     {
      "section": "s0_script.structure",
      "order": 80,
-     "text": "- **Beat tags.** Each line's `beat` is one of: `turn` (opens with a turn word), `proof` (shows the promise is true), `item` (one entry of the tracked list), `reveal` (the final line), or `\"\"` for any other line. Set `hud` to `{\"label\": \"\", \"total\": 0}` when the part has no list."
+     "text": "- **Beat tags.** Each line's `beat` is one of: `turn` (the story changes direction), `proof` (shows the promise is true), `item` (one entry of the tracked list), `reveal` (the final line), or `\"\"` for any other line. Set `hud` to `{\"label\": \"\", \"total\": 0}` when the part has no list."
     }
    ],
    "settings": [],
@@ -818,6 +872,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s0_script.md"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
    ]
   },
@@ -3003,8 +3062,14 @@
      "version": 2,
      "date": "2026-11-21",
      "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.p08",
@@ -3036,8 +3101,14 @@
      "version": 2,
      "date": "2026-11-21",
      "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.p14",
@@ -3079,8 +3150,14 @@
      "version": 2,
      "date": "2026-11-21",
      "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.e08",
@@ -3112,8 +3189,14 @@
      "version": 2,
      "date": "2026-11-21",
      "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.e09",
@@ -3145,8 +3228,14 @@
      "version": 2,
      "date": "2026-11-21",
      "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.e79",
@@ -3178,8 +3267,14 @@
      "version": 2,
      "date": "2026-11-21",
      "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.n07",
@@ -3224,8 +3319,14 @@
      "version": 2,
      "date": "2026-11-21",
      "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.n08",
@@ -3270,8 +3371,14 @@
      "version": 2,
      "date": "2026-11-21",
      "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.n09",
@@ -3316,8 +3423,14 @@
      "version": 2,
      "date": "2026-11-21",
      "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.e87",
@@ -3349,8 +3462,14 @@
      "version": 2,
      "date": "2026-11-21",
      "change": "Added: The reel study's published lessons (playbook v1) moved in as rules, same wording (stage 3)"
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "idea"
   },
   {
    "id": "animation.caption-style",
@@ -3948,8 +4067,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.n11",
@@ -3985,8 +4110,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.n20",
@@ -4022,8 +4153,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.n21",
@@ -4059,8 +4196,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.n22",
@@ -4096,8 +4239,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.n28",
@@ -4133,8 +4282,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.n29",
@@ -4170,8 +4325,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.n30",
@@ -4207,8 +4368,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.e41",
@@ -4235,8 +4402,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.p07",
@@ -4276,8 +4449,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.p11",
@@ -4304,8 +4483,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   },
   {
    "id": "study.p15",
@@ -4332,8 +4517,14 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 5,
+     "date": "2026-11-22",
+     "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
     }
-   ]
+   ],
+   "strength": "should"
   }
  ]
 }

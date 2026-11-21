@@ -7,6 +7,7 @@ import type {
   KindFilter,
   SetKindRequest,
   SetLanguageRequest,
+  SetLengthRequest,
   StorySourceRequest,
   SuggestKindResponse,
   SetVoiceRequest,
@@ -46,6 +47,8 @@ import type {
   Story,
   StoryBible,
   StoryDesign,
+  StoryOutline,
+  OutlineChoice,
   StoryScript,
   StorySummary,
   SwapCharacterRequest,
@@ -147,6 +150,8 @@ export const api = {
   createStory: (body: CreateStoryRequest) => request<Story>("/api/stories", send("POST", body)),
   setStoryLanguage: (id: string, body: SetLanguageRequest) =>
     request<Story>(`/api/stories/${encodeURIComponent(id)}/language`, send("PUT", body)),
+  setStoryLength: (id: string, body: SetLengthRequest) =>
+    request<Story>(`/api/stories/${encodeURIComponent(id)}/length`, send("PUT", body)),
   setStoryKind: (id: string, body: SetKindRequest) =>
     request<Story>(`/api/stories/${encodeURIComponent(id)}/kind`, send("PUT", body)),
   suggestKind: (source: StorySourceRequest) => request<SuggestKindResponse>("/api/stories/suggest-kind", send("POST", { source })),
@@ -161,6 +166,9 @@ export const api = {
       send("POST", body),
     ),
   storyDesign: (id: string) => request<StoryDesign>(`/api/stories/${encodeURIComponent(id)}/design`),
+  storyOutline: (id: string) => request<StoryOutline>(`/api/stories/${encodeURIComponent(id)}/outline`),
+  chooseOutline: (id: string, body: OutlineChoice) =>
+    request<StoryOutline>(`/api/stories/${encodeURIComponent(id)}/outline`, send("PUT", body)),
   storyScript: (id: string) => request<StoryScript>(`/api/stories/${encodeURIComponent(id)}/script`),
   editLine: (id: string, body: LineEdit) =>
     request<StoryScript>(`/api/stories/${encodeURIComponent(id)}/script/lines`, send("PATCH", body)),

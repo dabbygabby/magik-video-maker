@@ -171,13 +171,13 @@ def test_terminal_story_listed_and_adopted(env, fakes):
     assert set(listed) == {"old"}
     t = listed["old"]
     assert t.origin == "terminal" and t.look == "cartoon_stage" and t.title == "The Coin" and t.parts == 1
-    assert [x.status for x in t.steps] == ["approved"] * 3 + ["not_started"] * (len(stories.STEPS) - 3), \
+    assert [x.status for x in t.steps] == ["approved"] * 4 + ["not_started"] * (len(stories.STEPS) - 4), \
         "no hooks, nothing drawn or voiced yet"
     assert t.current == "hooks"
     assert not (folder / "story.json").exists()
     stories.run_step("old", "hooks", None)
     assert (folder / "story.json").exists()
-    assert stories.get_story("old").steps[3].status == "running"
+    assert stories.get_story("old").steps[4].status == "running"
 
 
 def test_run_step_rules(env, fakes):
@@ -203,13 +203,13 @@ def test_worker_path_review_approve_and_stale(env, fakes):
     s = new_story(title="")
     advance(s.id, "bible", "script", "hooks")
     got = stories.get_story(s.id)
-    assert got.title == "The Coin" and got.current == "retention" and all(x.status == "approved" for x in got.steps[:4])
+    assert got.title == "The Coin" and got.current == "retention" and all(x.status == "approved" for x in got.steps[:5])
     assert (env / "work" / f"{s.id}-design" / "bible.json").is_file()
     assert json.loads((env / "work" / f"{s.id}-design" / "bible.json").read_text())["style"]["direction"] == "dark_storybook"
     run_and_finish(s.id, "script", "again")
     got = stories.get_story(s.id)
-    assert got.steps[2].status == "review" and got.steps[3].status == "stale" and \
-        all(x.status == "not_started" for x in got.steps[4:])
+    assert got.steps[3].status == "review" and got.steps[4].status == "stale" and \
+        all(x.status == "not_started" for x in got.steps[5:])
     assert not (env / "work" / s.id / "hooks.json").exists()
     with pytest.raises(stories.Conflict):
         stories.run_step(s.id, "hooks", None)
@@ -223,7 +223,7 @@ def test_worker_main_runs_story_task(env, fakes, monkeypatch):
     monkeypatch.setattr(worker, "load_config", lambda: {"model_compose": "m"})
     worker.main(task.id)
     assert tasks.get(task.id).result.model_dump() == {"kind": "story", "id": s.id, "step": "script"}
-    assert stories.get_story(s.id).steps[2].status == "review"
+    assert stories.get_story(s.id).steps[3].status == "review"
 
 
 def test_failing_step_and_reconcile(env, fakes, monkeypatch):
@@ -282,7 +282,7 @@ def test_bible_view_and_swap(env, fakes):
     assert (c.id, c.name, c.library_id, c.palette) == ("ravi", "Riya", "riya2", ["#c68642", "#222"])
     assert c.role == "shopkeeper", "the story keeps the character's part in the plot"
     assert c.preview == "/files/library/cast/riya2/a.svg"
-    assert [x.status for x in stories.get_story(s.id).steps[2:5]] == ["stale", "not_started", "not_started"]
+    assert [x.status for x in stories.get_story(s.id).steps[3:6]] == ["stale", "not_started", "not_started"]
 
 
 def test_redo_with_note_sends_previous_version_and_keeps_swaps(env, fakes):

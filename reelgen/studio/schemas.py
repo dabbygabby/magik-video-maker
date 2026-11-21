@@ -90,7 +90,7 @@ class TaskResult(BaseModel):
     id: str
 
 
-StepName = Literal["source", "bible", "script", "hooks", "retention", "cast", "kit", "storyboard", "voices", "sound",
+StepName = Literal["source", "bible", "outline", "script", "hooks", "retention", "cast", "kit", "storyboard", "voices", "sound",
                    "animate"]
 StepStatus = Literal["not_started", "running", "review", "approved", "failed", "stale"]
 
@@ -108,7 +108,7 @@ class RulesTaskResult(BaseModel):
 
 class Task(BaseModel):
     id: str
-    action: Literal["draw_character", "redraw_character", "story_bible", "story_script", "story_hooks", "story_polish",
+    action: Literal["draw_character", "redraw_character", "story_bible", "story_outline", "story_script", "story_hooks", "story_polish",
                     "story_cast", "story_kit", "story_voices", "story_sound", "story_retention",
                     "story_storyboard", "story_animate", "design_voice", "make_look", "recreate_look", "trace_look",
                     "rules_proposals", "rules_trial"]
@@ -349,6 +349,7 @@ class StorySummary(BaseModel):
     look: str
     parts: int
     language: StoryLanguage = "hinglish"
+    length_s: int = 40
     format: str = "story"
     production: str = "animation"
     origin: Literal["studio", "terminal"]
@@ -377,6 +378,7 @@ class CreateStoryRequest(BaseModel):
     look: str
     parts: Literal[1, 3]
     language: StoryLanguage = "hinglish"
+    length_s: int | None = Field(default=None, ge=15, le=180)   # seconds; default 40
     format: StoryFormat = "story"
     production: StoryProduction = "animation"
     source: TranscriptSource | BriefSource = Field(discriminator="kind")
@@ -512,10 +514,36 @@ class ScriptPart(BaseModel):
     scenes: list[ScriptScene]
 
 
+class OutlineAngle(BaseModel):
+    title: str
+    logline: str
+    who: str
+    want: str
+    what_goes_wrong: str
+    turns: list[str]
+    payoff: str
+    ending: str
+
+
+class StoryOutline(BaseModel):
+    angles: list[OutlineAngle]
+    chosen: int
+    edited: str | None = None
+    recommended: int = 0
+    why: str = ""
+
+
+class OutlineChoice(BaseModel):
+    chosen: int
+    edited: str | None = None
+
+
 class StoryScript(BaseModel):
     title: str
     logline: str
     parts: list[ScriptPart]
+    editor: dict | None = None    # the story editor's verdict: {passed, rounds, verdict, history}
+    advice: list[dict] | None = None   # "should" rule problems: [{rule, title, problem}]
     rulebook_version: int | None = None        # the published rulebook the script was written with
     hooks_rulebook_version: int | None = None  # and the one the hooks and CTA were rewritten with
 
@@ -865,12 +893,17 @@ class SetKindRequest(BaseModel):
     production: StoryProduction
 
 
+class SetLengthRequest(BaseModel):
+    length_s: int = Field(ge=15, le=180)
+
+
 class SuggestKindRequest(BaseModel):
     source: TranscriptSource | BriefSource = Field(discriminator="kind")
 
 
 class KindSuggestion(BaseModel):
     format: StoryFormat
+    length_s: Literal[30, 45, 60, 90] = 45
     why: str
 
 
@@ -917,6 +950,7 @@ class Rule(BaseModel):
     evidence: str = ""
     kinds: dict[str, list[str]] = Field(default_factory=dict)
     status: Literal["active", "retired"] = "active"
+    strength: Literal["must", "should", "idea"] = "must"
     placements: list[RulePlacement] = Field(default_factory=list)
     settings: list[RuleSetting] = Field(default_factory=list)
     check: dict[str, Any] | None = None

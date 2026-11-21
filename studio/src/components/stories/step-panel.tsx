@@ -10,6 +10,7 @@ import { AnimationView } from "./animation-view";
 import { BibleView } from "./bible-view";
 import { CastView } from "./cast-view";
 import { KitView } from "./kit-view";
+import { OutlineView } from "./outline-view";
 import { RedoDialog, type RedoItem } from "./redo-dialog";
 import { RetentionView } from "./retention-view";
 import { ScriptView } from "./script-view";
@@ -46,6 +47,8 @@ function StepContent({ story, step, editable, canAct, onRedraw, onPickCast, onRe
       return <SourceView story={story} />;
     case "bible":
       return <BibleView storyId={story.id} look={story.look} />;
+    case "outline":
+      return <OutlineView storyId={story.id} canEdit={canAct} />;
     case "cast":
       return <CastView storyId={story.id} live={live} onRedraw={onRedraw} onPick={onPickCast} />;
     case "kit":
@@ -90,7 +93,14 @@ export function StepPanel({ story, step, editable }: Props) {
 
   const config = stepConfig(step.name);
   const next = nextStep(step.name);
-  const prev = previousStep(step.name);
+  // the step before this one, passing over a skipped outline (a transcript story has none)
+  const wasSkipped = (name: StepName) => name === "outline" && story.steps.find((s) => s.name === name)?.note === "Skipped";
+  const findPrev = () => {
+    let p = previousStep(step.name);
+    while (p && wasSkipped(p.name)) p = previousStep(p.name);
+    return p;
+  };
+  const prev = findPrev();
   const prevState = prev ? story.steps.find((s) => s.name === prev.name) : null;
   const anyRunning = story.steps.some((s) => s.status === "running");
   const blockedReason =
@@ -101,7 +111,7 @@ export function StepPanel({ story, step, editable }: Props) {
   const hasContent = step.status === "review" || step.status === "approved" || step.status === "stale";
   const canAct = !busy && !anyRunning && (!prev || prevState?.status === "approved");
   const hasRun = HAS_RUN.includes(step.status);
-  const skipped = config.optional && step.status === "approved" && step.note === "Skipped";
+  const skipped = (config.optional || step.name === "outline") && step.status === "approved" && step.note === "Skipped";
   const showContent =
     (hasContent && !skipped) ||
     (LIVE_STEPS.includes(step.name) && (step.status === "running" || step.status === "failed")) ||
@@ -122,10 +132,16 @@ export function StepPanel({ story, step, editable }: Props) {
 
       {skipped && (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-dashed p-4">
-          <p className="text-sm text-muted-foreground">Skipped. You can still run it.</p>
-          <Button variant="outline" disabled={busy || anyRunning} onClick={() => run.mutate({ step: step.name })}>
-            {run.isPending ? <Spinner /> : <Play />} Run {inSentence(config.label)}
-          </Button>
+          {step.name === "outline" ? (
+            <p className="text-sm text-muted-foreground">Not needed. This story starts from a transcript, so the script follows it directly.</p>
+          ) : (
+            <>
+              <p className="text-sm text-muted-foreground">Skipped. You can still run it.</p>
+              <Button variant="outline" disabled={busy || anyRunning} onClick={() => run.mutate({ step: step.name })}>
+                {run.isPending ? <Spinner /> : <Play />} Run {inSentence(config.label)}
+              </Button>
+            </>
+          )}
         </div>
       )}
 

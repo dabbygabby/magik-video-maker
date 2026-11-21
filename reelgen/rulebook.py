@@ -32,6 +32,11 @@ FOLDER = ROOT / "rules" / "rulebook"
 SOURCES = ("creator", "channel_data", "research", "reel_study")
 STEPS = ("script", "hooks", "retention", "storyboard", "voices", "sound", "animation")
 STATUSES = ("active", "retired")
+# how hard a rule is: "must" = a hard check that sends a script back, "should" = guidance the writer balances against a
+# clear, sensible story, "idea" = optional. A rule with no `strength` is a must (every older version behaves as before).
+STRENGTHS = ("must", "should", "idea")
+STRENGTH_NOTES = {"should": " *(Aim for this, but a clear story that makes sense comes first.)*",
+                  "idea": " *(Optional idea: use it only where it fits.)*"}
 KIND_DIMS = ("format", "production", "language")
 # the reel study's names (examples/reel-study/game/anatomy.py), so a lesson and a story speak the same words
 FORMATS = ("list", "story", "explainer", "demo", "skit", "opinion", "news", "other")
@@ -195,11 +200,21 @@ def steps_of(r: dict, book: dict) -> list[str]:
     return [s for s in STEPS if s in steps] + sorted({s for s in steps if s not in STEPS})
 
 
+def _weighed(text: str, strength: str) -> str:
+    """A rule's text, marked at the end of its first line when it is not a must so the writer knows how to weigh it."""
+    note = STRENGTH_NOTES.get(strength)
+    if not note:
+        return text
+    first, sep, rest = text.partition("\n")
+    return first.rstrip() + note + sep + rest
+
+
 def section_text(book: dict, section: str, kind: dict | None = None) -> str:
     sections = book.get("sections") or {}
     if section not in sections:
         raise KeyError(f"no rulebook section {section!r}")
-    placed = sorted(((p.get("order", 0), r["id"], p["text"]) for r in active(book, kind)
+    placed = sorted(((p.get("order", 0), r["id"], _weighed(p["text"], r.get("strength", "must")))
+                     for r in active(book, kind)
                      for p in r.get("placements") or [] if p["section"] == section))
     sec = sections[section]
     if not placed:
@@ -294,6 +309,8 @@ def validate(book: dict) -> None:
             raise ValueError(f"rule {rid}: no title")
         if r.get("source") not in SOURCES:
             raise ValueError(f"rule {rid}: unknown source {r.get('source')!r}")
+        if r.get("strength", "must") not in STRENGTHS:
+            raise ValueError(f"rule {rid}: unknown strength {r.get('strength')!r} (use {', '.join(STRENGTHS)})")
         if r.get("status", "active") not in STATUSES:
             raise ValueError(f"rule {rid}: unknown status {r.get('status')!r}")
         for p in r.get("placements") or []:

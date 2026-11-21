@@ -204,11 +204,14 @@ def _part_view(part: dict[str, Any], cfg: dict, before: dict[tuple, str], langua
 
 
 def _script_view(story_id: str, script: dict[str, Any]) -> StoryScript:
-    cfg, raw = load_config(), stories.load_raw(story_id)
+    raw = stories.load_raw(story_id)
+    cfg = stories.story_cfg(load_config(), raw)
     before = _before_lines(story_id, raw)
     return StoryScript(title=script.get("title", ""), logline=script.get("logline", ""),
                        parts=[_part_view(p, cfg, before, raw.get("language") or "hinglish")
                               for p in script.get("parts") or []],
+                       editor=script.get("editor") if isinstance(script.get("editor"), dict) else None,
+                       advice=[a for a in script.get("advice") or [] if isinstance(a, dict)] or None,
                        rulebook_version=script.get("rulebook_version"),
                        hooks_rulebook_version=script.get("hooks_rulebook_version"))
 

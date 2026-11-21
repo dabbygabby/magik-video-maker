@@ -9,8 +9,9 @@ from reelgen import styles
 from reelgen.config import ROOT, load_config, load_env
 from reelgen.job import StageError
 from reelgen.studio import (
-    freesound, library, look_recreate, look_trace, looks, reel_study, rules, stories, story_animation, story_audio, story_design, story_kind, story_retention, story_storyboard, story_views, tasks, voices)
+    freesound, library, look_recreate, look_trace, looks, reel_study, rules, stories, story_animation, story_audio, story_design, story_kind, story_outline, story_retention, story_storyboard, story_views, tasks, voices)
 from reelgen.studio.schemas import (
+    OutlineChoice,
     AddSoundRequest,
     ApproveRecreationRequest,
     AddVoiceRequest,
@@ -34,6 +35,7 @@ from reelgen.studio.schemas import (
     KindSuggestion,
     SetKindRequest,
     SetLanguageRequest,
+    SetLengthRequest,
     SuggestKindRequest,
     SetVoiceRequest,
     SourceFile,
@@ -42,6 +44,7 @@ from reelgen.studio.schemas import (
     StoryBible,
     StoryDesign,
     StoryRetention,
+    StoryOutline,
     StoryScript,
     StorySound,
     StoryAnimation,
@@ -257,6 +260,11 @@ def stories_language(story_id: str, req: SetLanguageRequest) -> Story:
     return stories.set_language(story_id, req.language)
 
 
+@app.put("/api/stories/{story_id}/length")
+def stories_length(story_id: str, req: SetLengthRequest) -> Story:
+    return stories.set_length(story_id, req.length_s)
+
+
 @app.put("/api/stories/{story_id}/kind")
 def stories_kind(story_id: str, req: SetKindRequest) -> Story:
     return stories.set_kind(story_id, req.format, req.production)
@@ -286,6 +294,16 @@ def stories_bible(story_id: str) -> StoryBible:
 @app.post("/api/stories/{story_id}/bible/characters/{character_id}/swap")
 def stories_swap(story_id: str, character_id: str, req: SwapCharacterRequest) -> StoryBible:
     return story_views.swap_character(story_id, character_id, req.library_id)
+
+
+@app.get("/api/stories/{story_id}/outline")
+def stories_outline(story_id: str) -> StoryOutline:
+    return story_outline.get_outline(story_id)
+
+
+@app.put("/api/stories/{story_id}/outline")
+def stories_choose_outline(story_id: str, req: OutlineChoice) -> StoryOutline:
+    return story_outline.choose(story_id, req)
 
 
 @app.get("/api/stories/{story_id}/script")

@@ -33,6 +33,7 @@ export function AddRuleDialog({ step, sections, count }: { step: RuleStep; secti
         evidence: "",
         kinds: {},
         status: "active",
+        strength: "must",
         placements: [{ section, order: 1000 + count, text }],
         settings: [],
         check: null,

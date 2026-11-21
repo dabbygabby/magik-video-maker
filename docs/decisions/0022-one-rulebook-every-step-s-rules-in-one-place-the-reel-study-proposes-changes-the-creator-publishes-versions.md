@@ -147,3 +147,28 @@ ai-edge-litert 2.4.0 runtime from PyPI); move the numbers still fixed in code in
   `animation.motion-timing` 34) with today's values; the code reads them from the config (kit.js through
   `REEL.settings`, only values that differ from the defaults are sent, so a default page is byte-identical). Left in
   code: colours from the look's palette, the hook/CTA card and HUD timings, idle sways, legacy fades.
+
+## Script quality pass (built 22 Nov 2026)
+
+After the creator's test ("the script quality sucks, does not make any sense"), agreed question by question:
+- **Per-story length** (`raw["length_s"]`, presets 30/45/60/90 s, Claude suggests it with the format; changeable in
+  the header; a redo note that names a length sets it). `reelgen/story_length.scale` scales the word budget, scenes and
+  part_words_max from the rulebook's 40 s baseline; Retention's R6 scales too.
+- **Rule strengths**: a rule is `must` (a hard check that sends a script back), `should` (guidance; the prompt adds
+  "a clear story that makes sense comes first") or `idea` (optional). Missing = must, so old versions behave as
+  before. Each check in the script and hooks validators names its rule; only must failures are sent back, the rest
+  become `advice` in script.json. Claude's suggested split is a draft for the creator: must = length and word budget,
+  scenes and lines, one-claim hook, reveal last, the send test, the fields later steps need, hooks and CTA basics;
+  should = proof by word 12, the turn chain, context only inside a conflict, tracked lists, the study's lessons, the
+  channel-number hints; idea = the unproven "act the problem out first".
+- **Story editor** (`reelgen/story_editor.py`, prompt `studio_story_editor`): every script is read like a viewer (makes
+  sense, no contradictions, one arc, cause and effect, every line earns its place, the ending pays off the hook, would
+  post; 1-5 each); it passes when every score is at least 3 and the first two at least 4; otherwise the writer rewrites
+  from the editor's notes (`editor_rounds`, 2) before the creator sees it; the best version is kept and the verdict is
+  shown on the Script step.
+- **Outline first for briefs**: a new step `outline` between bible and script (skipped for transcripts) writes 3 angles;
+  the creator picks or edits one, and the script is written from it.
+- The script writer and the editor run at high effort (config `script_effort`, `editor_effort`).
+- **Test set** (`scripts/script_bench.py`): two winning reels from the study (with the original creator's words), one
+  of the creator's transcripts and the test brief, each written the old way and the new way and scored by the same
+  editor; the creator judges "would I post this?".

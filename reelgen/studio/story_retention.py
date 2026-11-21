@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from reelgen import language as lang, retention, rule_checks, rulebook
+from reelgen import language as lang, retention, rule_checks, rulebook, story_length
 from reelgen.llm import LLM
 from reelgen.studio import stories, story_views
 from reelgen.studio.schemas import (
@@ -91,7 +91,7 @@ def _timing_note(cfg: dict) -> str:
 def _check_story(raw: dict[str, Any], cfg: dict, note: str | None, step: Step) -> None:
     story_id = raw["id"]
     script = _script(story_id)
-    rules = retention.load_rules(kind=cfg.get("reel_kind"))
+    rules = story_length.scale_retention(retention.load_rules(kind=cfg.get("reel_kind")), cfg)
     step("Checking the script")
     story_parts = []
     for part in script["parts"]:
@@ -158,8 +158,8 @@ def retention_view(story_id: str) -> StoryRetention:
                               rules_source=saved.get("rules_source", ""),
                               parts=[RetentionPart(**p) for p in saved["parts"]])
     from reelgen import config as _config
-    cfg = rulebook.for_kind(_config.load_config(), stories.reel_kind(stories.load_raw(story_id)))
-    rules = retention.load_rules(kind=cfg["reel_kind"])
+    cfg = stories.story_cfg(_config.load_config(), stories.load_raw(story_id))
+    rules = story_length.scale_retention(retention.load_rules(kind=cfg["reel_kind"]), cfg)
     script = stories.read_json(stories.story_dir(story_id) / "script.json")
     parts = []
     for part in (script or {}).get("parts") or []:

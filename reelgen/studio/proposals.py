@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import playbook, retention, rulebook
+from reelgen import playbook, retention, rulebook, story_length
 from reelgen.llm import LLM
 from reelgen.studio import library, stories, tasks
 
@@ -507,7 +507,7 @@ def run_trial(task: dict, cfg: dict, step: Step) -> dict:
     step("Writing the part with the current rules and with the proposals")
 
     def one(book: dict, name: str) -> dict:
-        c = rulebook.for_kind(cfg, kind, book)
+        c = story_length.scale(rulebook.for_kind(cfg, kind, book), stories.story_length(raw))
         data = draft_script(transcript, bible, c, 1, out / task["id"] / "llm" / name, language=kind["language"])
         return _side(data["parts"][0], c, book, kind)
     with ThreadPoolExecutor(2) as pool:

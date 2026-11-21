@@ -1,4 +1,4 @@
-import { BookOpen, Circle, CircleCheck, CircleDot, CircleX, Clapperboard, FileText, History, Film, Gauge, LayoutPanelTop, Megaphone, Mic, Mountain, Users, Volume2, type LucideIcon } from "lucide-react";
+import { BookOpen, ListTree, Circle, CircleCheck, CircleDot, CircleX, Clapperboard, FileText, History, Film, Gauge, LayoutPanelTop, Megaphone, Mic, Mountain, Users, Volume2, type LucideIcon } from "lucide-react";
 import type { StepName, StepStatus } from "@/lib/api/types";
 
 export interface StepConfig {
@@ -28,6 +28,14 @@ export const STEPS: StepConfig[] = [
     willDo: "Invents the characters and places from your source, so every part of the series looks the same.",
     redo: "Without a note you get a fresh bible, and the library characters you swapped in are replaced.",
     icon: BookOpen,
+  },
+  {
+    name: "outline",
+    label: "Outline",
+    description: "Three ways the story could go; you pick one before the script is written.",
+    willDo: "Reads your brief and writes three different outlines (who, what they want, what goes wrong, the turns and the payoff). You choose one, or edit it.",
+    redo: "Three new outlines replace these, and the one you chose is lost.",
+    icon: ListTree,
   },
   {
     name: "script",

@@ -5,12 +5,12 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import rulebook, styles
+from reelgen import rulebook, story_length, styles
 from reelgen.job import StageError
 from reelgen.llm import LLM
 from reelgen.scriptgen import make_script, polish_flow, punch_up
 from reelgen.stages.s4_bible import BIBLE_SCHEMA, _mmss, _transcript_text, validate_bible
-from reelgen.studio import (library, stories, story_animation, story_audio, story_design, story_retention,
+from reelgen.studio import (library, stories, story_animation, story_audio, story_design, story_outline, story_retention,
                             story_storyboard)
 from reelgen.transcript import load_transcript
 
@@ -119,7 +119,13 @@ def _run_bible(raw: dict[str, Any], cfg: dict, note: str | None) -> None:
 def _run_script(raw: dict[str, Any], cfg: dict, note: str | None) -> None:
     previous = _previous(raw, "script") if note else None   # read before the chain's files are cleared
     _remove(raw["id"], FRESH_CHAIN)
-    make_script(_rel(_source_path(raw)), _rel(_bible_path(raw)), raw["id"], cfg, raw["parts"], note, previous=previous,
+    source = _rel(_source_path(raw))
+    text = story_outline.outline_text(raw["id"])         # a brief's chosen outline is the story to adapt
+    if text:
+        f = stories.story_dir(raw["id"]) / "outline_source.json"
+        stories.write_json(f, {"segments": [{"start": 0.0, "duration": 60.0, "text": text}]})
+        source = _rel(f)
+    make_script(source, _rel(_bible_path(raw)), raw["id"], cfg, raw["parts"], note, previous=previous,
                 language=raw.get("language") or "hinglish")
 
 
@@ -136,11 +142,25 @@ def _run_polish(raw: dict[str, Any], cfg: dict, note: str | None) -> None:
 RUNNERS = {"story_bible": _run_bible, "story_script": _run_script, "story_hooks": _run_hooks,
            "story_polish": _run_polish}
 # (raw, cfg, note, item, step_cb): they report their own progress and can redo one piece (a picture, a scene, the mix)
-PIECE_RUNNERS = {"story_cast": story_design.run_cast, "story_kit": story_design.run_kit,
+PIECE_RUNNERS = {"story_outline": story_outline.run_outline, "story_cast": story_design.run_cast, "story_kit": story_design.run_kit,
                  "story_voices": story_audio.run_voices, "story_retention": story_retention.run_retention,
                  "story_sound": story_audio.run_sound, "story_storyboard": story_storyboard.run_storyboard,
                  "story_animate": story_animation.run_animation}
 ACTIONS = (*RUNNERS, *PIECE_RUNNERS)
+
+
+LENGTH_NOTE_ACTIONS = ("story_script", "story_hooks")
+
+
+def _apply_note_length(raw: dict[str, Any], step: str, note: str | None) -> None:
+    """A redo note that names a length ("make it 60 seconds") sets the story's length first; the other steps made
+    from the script go out of date, the step being run does not."""
+    length = story_length.length_from_note(note)
+    if length is None or length == stories.story_length(raw):
+        return
+    raw["length_s"] = length
+    stories.mark_stale(raw, [s for s in stories.LANGUAGE_STEPS if s != step])
+    stories.save_raw(raw)
 
 
 def run_story_step(task: dict, cfg: dict, step_cb: Step) -> dict[str, Any]:
@@ -153,7 +173,9 @@ def run_story_step(task: dict, cfg: dict, step_cb: Step) -> dict[str, Any]:
     story_id, note, item = params["story"], params.get("note"), params.get("item")
     try:
         raw = stories.load_raw(story_id)
-        cfg = rulebook.for_kind(cfg, stories.reel_kind(raw))   # this story's rules and numbers (decision 0022)
+        if action in LENGTH_NOTE_ACTIONS:
+            _apply_note_length(raw, step, note)
+        cfg = stories.story_cfg(cfg, raw)   # this story's rules and numbers, scaled to its length (decision 0022)
         if action in PIECE_RUNNERS:
             PIECE_RUNNERS[action](raw, cfg, note, item, step_cb)
         else:

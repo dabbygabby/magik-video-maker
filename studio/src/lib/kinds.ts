@@ -36,6 +36,11 @@ export const KIND_DIMENSIONS: { key: KindDimension; title: string; every: string
   { key: "language", title: "Language", every: "every language", options: LANGUAGES },
 ];
 
+/** Reel lengths in seconds; the word budget, scenes and length check follow the choice. */
+export const LENGTHS: KindOption[] = [30, 45, 60, 90].map((s) => ({ value: String(s), label: `${s} s` }));
+export const DEFAULT_LENGTH = 45; // the form's preset until Claude suggests one (the server uses 40 when none is sent)
+export const lengthLabel = (seconds: number) => `${seconds} s`;
+
 export const DEFAULT_FORMAT = "story";
 export const DEFAULT_PRODUCTION = "animation";
 

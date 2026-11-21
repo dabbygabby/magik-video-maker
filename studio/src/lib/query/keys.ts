@@ -15,6 +15,7 @@ export const queryKeys = {
     detail: (id: string) => [...queryKeys.stories.all, "detail", id] as const,
     bible: (id: string) => [...queryKeys.stories.all, "bible", id] as const,
     design: (id: string) => [...queryKeys.stories.all, "design", id] as const,
+    outline: (id: string) => [...queryKeys.stories.all, "outline", id] as const,
     script: (id: string) => [...queryKeys.stories.all, "script", id] as const,
     voices: (id: string) => [...queryKeys.stories.all, "voices", id] as const,
     retention: (id: string) => [...queryKeys.stories.all, "retention", id] as const,

@@ -16,7 +16,7 @@ import { useCreateStory, useSuggestKind } from "@/features/stories/hooks";
 import { createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
 import type { CreateStoryRequest } from "@/lib/api/types";
 import { LANGUAGES } from "@/features/stories/languages";
-import { DEFAULT_FORMAT, DEFAULT_PRODUCTION, FORMATS, PRODUCTIONS, formatLabel } from "@/lib/kinds";
+import { DEFAULT_FORMAT, DEFAULT_LENGTH, DEFAULT_PRODUCTION, FORMATS, LENGTHS, PRODUCTIONS, formatLabel } from "@/lib/kinds";
 import { SourceSelect } from "./source-select";
 
 function toSource(v: CreateStoryValues): CreateStoryRequest["source"] {
@@ -29,6 +29,7 @@ function toRequest(v: CreateStoryValues): CreateStoryRequest {
     look: v.look,
     parts: v.parts,
     language: v.language,
+    length_s: v.length,
     format: v.format,
     production: v.production,
     source: toSource(v),
@@ -48,7 +49,7 @@ export function CreateStoryForm() {
     formState: { errors },
   } = useForm<CreateStoryValues>({
     resolver: zodResolver(createStorySchema),
-    defaultValues: { title: "", look: "", parts: 3, language: "hinglish", format: DEFAULT_FORMAT, production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "" },
+    defaultValues: { title: "", look: "", parts: 3, language: "hinglish", length: DEFAULT_LENGTH, format: DEFAULT_FORMAT, production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "" },
   });
 
   const [language, format, sourceKind, transcript, brief] = useWatch({
@@ -57,6 +58,7 @@ export function CreateStoryForm() {
   });
   const suggest = useSuggestKind();
   const formatTouched = useRef(false);
+  const lengthTouched = useRef(false);
   const { mutate: suggestKind } = suggest;
 
   // Once a source is chosen (or a brief typed), Claude suggests a format, unless the creator already picked one.
@@ -68,7 +70,12 @@ export function CreateStoryForm() {
       () =>
         suggestKind(
           sourceKind === "transcript" ? { kind: "transcript", transcript: sourceText } : { kind: "brief", brief: sourceText },
-          { onSuccess: (r) => !formatTouched.current && setValue("format", r.format) },
+          {
+            onSuccess: (r) => {
+              if (!formatTouched.current) setValue("format", r.format);
+              if (!lengthTouched.current) setValue("length", r.length_s);
+            },
+          },
         ),
       SUGGEST_DELAY_MS,
     );
@@ -153,6 +160,27 @@ export function CreateStoryForm() {
               )}
               {!suggest.isPending && suggest.data && (
                 <p className="text-sm text-muted-foreground">Claude suggests {formatLabel(suggest.data.format)}: {suggest.data.why}</p>
+              )}
+            </FormField>
+            <FormField label="Length" htmlFor="story-length" error={errors.length} description="Each reel's words, scenes and length check follow this.">
+              <Controller
+                control={control}
+                name="length"
+                render={({ field }) => (
+                  <OptionSelect
+                    id="story-length"
+                    className="w-full"
+                    items={LENGTHS}
+                    value={String(field.value)}
+                    onValueChange={(v) => {
+                      lengthTouched.current = true;
+                      field.onChange(Number(v));
+                    }}
+                  />
+                )}
+              />
+              {!suggest.isPending && suggest.data && (
+                <p className="text-sm text-muted-foreground">Claude suggests {suggest.data.length_s} s.</p>
               )}
             </FormField>
             <FormField label="Production" htmlFor="story-production" error={errors.production} description="Only animated reels can be made for now.">

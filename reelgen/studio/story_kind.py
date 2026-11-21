@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from reelgen import rulebook
+from reelgen import rulebook, story_length
 from reelgen.llm import LLM
 from reelgen.studio import library, stories
 from reelgen.studio.schemas import KindSuggestion
@@ -32,11 +32,12 @@ def suggest_kind(source: Any, cfg: dict) -> KindSuggestion:
     text = _source_text(source)
     if not text:
         raise ValueError("There is no text in that source to read")
-    schema = {"type": "object", "additionalProperties": False, "required": ["format", "why"],
+    schema = {"type": "object", "additionalProperties": False, "required": ["format", "length_s", "why"],
               "properties": {"format": {"type": "string", "enum": list(rulebook.FORMATS)},
+                             "length_s": {"type": "integer", "enum": list(story_length.PRESETS)},
                              "why": {"type": "string"}}}
     formats = "\n".join(f"- {f}: {FORMAT_HELP[f]}" for f in rulebook.FORMATS)
     data = LLM(cfg, library.LIB / ".kind" / "llm").ask(
         "studio_kind_suggest", {"source": text, "formats": formats}, schema=schema,
         model=cfg["model_default"], effort="low", max_tokens=2000)
-    return KindSuggestion(format=data["format"], why=data["why"])
+    return KindSuggestion(format=data["format"], length_s=data["length_s"], why=data["why"])

@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { lineLabels } from "@/features/stories/languages";
 import { useStory, useStoryScript } from "@/features/stories/hooks";
+import { AdviceList, EditorVerdict } from "./editor-verdict";
 import { LoadError } from "./load-error";
 import { EditLineDialog, type LineTarget } from "./edit-line-dialog";
 import { ScriptPartView, type ScriptMode } from "./script-part";
@@ -38,7 +39,7 @@ export function ScriptView({ storyId, mode, editable }: Props) {
     return <LoadError what="the script" error={script.error} onRetry={() => script.refetch()} retrying={script.isFetching} />;
   }
 
-  const { parts, rulebook_version, hooks_rulebook_version } = script.data;
+  const { parts, rulebook_version, hooks_rulebook_version, editor, advice } = script.data;
   const hasRulebook = rulebook_version != null || hooks_rulebook_version != null;
   return (
     <>
@@ -51,6 +52,8 @@ export function ScriptView({ storyId, mode, editable }: Props) {
           </Link>
         </p>
       )}
+      {mode === "script" && editor && <EditorVerdict editor={editor} />}
+      {mode === "script" && advice && advice.length > 0 && <AdviceList advice={advice} />}
       <Tabs defaultValue={String(parts[0]?.part ?? 1)}>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <TabsList className="flex-wrap group-data-horizontal/tabs:h-auto">
