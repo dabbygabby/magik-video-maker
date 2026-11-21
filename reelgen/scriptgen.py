@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from reelgen import language as lang
+from reelgen import language as lang, rulebook
 from reelgen.config import ROOT
 from reelgen.job import WORK, StageError
 from reelgen.llm import LLM
@@ -285,6 +285,7 @@ def draft_script(transcript: Path, bible_path: Path, cfg: dict, parts: int, llm_
         retries=3, note=note,
         previous=previous)
     data["playbook_version"] = book_version
+    data["rulebook_version"] = rulebook.version()   # the rules it was written with (decision 0022)
     data["language"] = lang.normalise(language)
     return data
 
@@ -562,6 +563,7 @@ def punch_up(story: str, bible_path: Path, cfg: dict, note: str | None = None, p
         retries=2, note=note, previous=previous)
     new = apply_hooks(script, hooks)
     new["hooks_playbook_version"] = book_version
+    new["hooks_rulebook_version"] = rulebook.version()
     (out_dir / "hooks.json").write_text(json.dumps(hooks, ensure_ascii=False, indent=2))
     path.write_text(json.dumps(new, ensure_ascii=False, indent=2))
     (out_dir / "script.md").write_text(to_markdown(new))

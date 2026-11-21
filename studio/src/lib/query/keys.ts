@@ -34,6 +34,11 @@ export const queryKeys = {
     version: (n: number) => [...queryKeys.playbook.all, "version", n] as const,
     trial: (id: string) => [...queryKeys.playbook.all, "trial", id] as const,
   },
+  rules: {
+    all: ["rules"] as const,
+    view: () => [...queryKeys.rules.all, "view"] as const,
+    prompt: (step: string) => [...queryKeys.rules.all, "prompt", step] as const,
+  },
   study: {
     all: ["study"] as const,
     overview: () => [...queryKeys.study.all, "overview"] as const,

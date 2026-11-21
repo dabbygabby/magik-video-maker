@@ -1,8 +1,9 @@
-"""Retention rules as data: `rules/retention.json` is read fresh on every call and each rule names a `kind` here.
+"""Retention rules as data: the rulebook's rules with a retention check (decision 0022, `reelgen.rulebook.retention`,
+formerly rules/retention.json) are read fresh on every call, and each names a `kind` here.
 
 The studio's retention check runs before the voice exists, so line times come from `estimate_timing` (script words at
 `voice_wps` plus the pauses the voice step adds). Nothing about a rule (threshold, pattern, wording, label value) is
-hard-coded in this module: edit the JSON and the next check uses it.
+hard-coded in this module: change it on the Rules page, publish, and the next check uses it.
 """
 from __future__ import annotations
 
@@ -11,9 +12,8 @@ import re
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen.config import ROOT
 
-RULES_PATH = ROOT / "rules" / "retention.json"
+RULES_PATH: Path | None = None   # a retention rules JSON to read instead of the rulebook (tests, experiments)
 STATUSES = ("fail", "warn")
 
 
@@ -206,12 +206,17 @@ LABEL_KINDS = ("label", "label_line_outside")
 
 
 def load_rules(path: Path | None = None) -> dict:
-    """Read and validate the rules file (fresh every call, so edits apply at once)."""
-    path = Path(path or RULES_PATH)
-    try:
-        rules = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError) as e:
-        raise ValueError(f"Can't read the retention rules {path}: {e}") from e
+    """Read and validate the retention rules: from the newest published rulebook, or from `path` / RULES_PATH
+    (fresh every call, so a newly published rulebook applies at once)."""
+    path = path or RULES_PATH
+    if path is None:
+        from reelgen import rulebook
+        rules = rulebook.retention()
+    else:
+        try:
+            rules = json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            raise ValueError(f"Can't read the retention rules {path}: {e}") from e
     if not isinstance(rules, dict) or not isinstance(rules.get("version"), int) or isinstance(rules["version"], bool):
         raise ValueError("Retention rules: `version` must be an integer")
     labels = rules.setdefault("labels", {})

@@ -1761,3 +1761,89 @@ export interface StudyScriptRow {
   versions: number;
   latest: { version: number; status: "writing" | "done" | "failed"; rulebook_version: number } | null;
 }
+
+// ---- Rules (the single rulebook) ----
+
+export type RuleSource = "creator" | "channel_data" | "research" | "reel_study";
+export type RuleStep = "script" | "hooks" | "retention" | "storyboard" | "voices" | "sound" | "animation";
+
+export interface RulePlacement {
+  section: string;
+  order: number;
+  text: string;
+}
+
+export interface RuleSetting {
+  key: string;
+  value: number | boolean | string;
+  step: RuleStep;
+  label: string;
+  unit: string;
+}
+
+export interface RuleCheck {
+  engine: string;
+  step: string;
+  id: string;
+  kind: string;
+  params: Record<string, unknown>;
+  broken: "fail" | "warn";
+  confidence: string;
+  fix: string;
+}
+
+export interface Rule {
+  id: string;
+  title: string;
+  source: RuleSource;
+  evidence: string;
+  kinds: Record<string, string[]>;
+  status: "active" | "retired";
+  placements: RulePlacement[];
+  settings: RuleSetting[];
+  check: RuleCheck | null;
+  history: { version: number; change: string; date?: string }[];
+}
+
+export interface RuleView extends Rule {
+  steps: RuleStep[];
+  state: "new" | "edited" | "retired" | "";
+}
+
+export interface RuleSection {
+  prompt: string;
+  step: RuleStep;
+  title: string;
+}
+
+export interface RuleVersion {
+  version: number;
+  published_at: string;
+  note: string;
+  rules: number;
+}
+
+export interface PlaybookRule {
+  id: string;
+  kind: string;
+  text: string;
+  target: string;
+  steps: RuleStep[];
+}
+
+export interface RulesView {
+  draft_version: number;
+  published_version: number | null;
+  published_at: string;
+  changed: string[];
+  steps: RuleStep[];
+  sections: Record<string, RuleSection>;
+  rules: RuleView[];
+  versions: RuleVersion[];
+  playbook: { version: number | null; items: PlaybookRule[] };
+}
+
+export interface RulePrompts {
+  step: string;
+  prompts: { name: string; text: string }[];
+}

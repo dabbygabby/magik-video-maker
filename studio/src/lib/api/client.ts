@@ -27,6 +27,9 @@ import type {
   LibrarySummary,
   RedrawCharacterRequest,
   CreateStoryRequest,
+  Rule,
+  RulePrompts,
+  RulesView,
   LineEdit,
   RunStepRequest,
   SourceFile,
@@ -176,6 +179,15 @@ export const api = {
   storySound: (id: string) => request<StorySound>(`/api/stories/${encodeURIComponent(id)}/sound`),
   chooseSound: (id: string, slotId: string, body: ChooseSoundRequest) =>
     request<StorySound>(`/api/stories/${encodeURIComponent(id)}/sound/slots/${encodeURIComponent(slotId)}`, send("PUT", body)),
+
+  rules: () => request<RulesView>("/api/rules"),
+  saveRule: (rule: Rule) => request<RulesView>(`/api/rules/${encodeURIComponent(rule.id)}`, send("PUT", rule)),
+  addRule: (rule: Rule) => request<RulesView>("/api/rules", send("POST", rule)),
+  retireRule: (id: string) => request<RulesView>(`/api/rules/${encodeURIComponent(id)}`, send("DELETE")),
+  restoreRule: (id: string) => request<RulesView>(`/api/rules/${encodeURIComponent(id)}/restore`, send("POST")),
+  discardRules: () => request<RulesView>("/api/rules/discard", send("POST")),
+  publishRules: (note: string) => request<RulesView>("/api/rules/publish", send("POST", { note })),
+  rulePrompt: (step: string) => request<RulePrompts>(`/api/rules/prompt/${encodeURIComponent(step)}`),
 
   scriptImprovements: () => request<ScriptImprovements>("/api/script-improvements"),
   refreshImprovements: () => request<ScriptImprovements>("/api/script-improvements/refresh", send("POST")),

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from reelgen import language as lang, playbook, retention
+from reelgen import language as lang, playbook, retention, rulebook
 from reelgen.llm import LLM
 from reelgen.studio import stories, story_views
 from reelgen.studio.schemas import (
@@ -127,7 +127,7 @@ def _check_story(raw: dict[str, Any], cfg: dict, note: str | None, step: Step) -
     stories.write_json(stories.story_dir(story_id) / FILE, {
         "checked_at": stories.now(), "rules_version": rules["version"], "rules_updated": rules.get("updated", ""),
         "rules_source": rules.get("source", ""), "estimated": True, "parts": [p.model_dump() for p in out],
-        "playbook_version": book["version"] if book else None})
+        "playbook_version": book["version"] if book else None, "rulebook_version": rulebook.version()})
 
 
 def run_retention(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, Any] | None, step: Step) -> None:

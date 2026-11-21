@@ -20,7 +20,7 @@ from typing import Any, Callable
 
 from reelgen import job as jobmod
 from reelgen import language as lang
-from reelgen import retime, sound, voice
+from reelgen import retime, rulebook, sound, voice
 from reelgen.config import load_config
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
@@ -619,7 +619,7 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
                              else None, n["line"] if n["slot_role"] == "sfx" else None, n["query"], n["cands"],
                              picks.get(n["key"])) for n in needs}
     plan: dict[str, Any] = {"music": slots["music"], "hits": {t: slots[f"hit:{t}"] for t in used_types},
-                            "parts": {}, "mix_stale": False}
+                            "parts": {}, "mix_stale": False, "rulebook_version": rulebook.version()}
     for p in script["parts"]:
         n = p["part"]
         plan["parts"][str(n)] = {

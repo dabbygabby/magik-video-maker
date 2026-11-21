@@ -67,6 +67,19 @@ the story's language); `StoryScript.playbook_version` and `hooks_playbook_versio
 with (null: none published). The Retention check adds the playbook's number checks to each part (`id`
 `playbook-N03` etc., status pass or warn, advice only: never offered as an automatic fix).
 
+### Rules (decision 0022)
+
+| Method | Path | Shape |
+|---|---|---|
+| GET | /api/rules | RulesView: `rules` (each Rule with its `steps` and `state` new / edited / retired against the published version), `sections` (prompt slot → prompt, step, title), `changed` rule ids, `draft_version`, `published_version`, `published_at`, `versions` newest first, and the published reel-study `playbook` items with the steps they reach (read-only) |
+| PUT | /api/rules/{id} | Rule → RulesView: replaces the rule in the draft (its history is kept; the id can't change: 400); 400 when the draft would be invalid |
+| POST | /api/rules | Rule → RulesView: adds a rule to the draft; 409 when the id exists |
+| DELETE | /api/rules/{id} | RulesView: retires a published rule in the draft, or removes a draft-only one; 404 unknown |
+| POST | /api/rules/{id}/restore | RulesView: a retired rule becomes active again |
+| POST | /api/rules/discard | RulesView: the draft goes back to the newest published version |
+| POST | /api/rules/publish | PublishRulesRequest `{note}` → RulesView: the draft becomes the next version (each changed rule's history gets an entry); 400 when nothing changed |
+| GET | /api/rules/prompt/{step} | RulePrompts: the step's prompts filled with the draft's rules (`{{variables}}` left as they are); 404 unknown step |
+
 ### Reel study (decision 0021)
 
 The reel-study engine's own API, served by the studio under `/api/reel-study` (`reelgen/studio/reel_study.py` calls

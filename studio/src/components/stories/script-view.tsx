@@ -53,7 +53,7 @@ export function ScriptView({ storyId, mode, editable }: Props) {
       )}
       <Tabs defaultValue={String(parts[0]?.part ?? 1)}>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <TabsList className="h-auto flex-wrap">
+          <TabsList className="flex-wrap group-data-horizontal/tabs:h-auto">
             {parts.map((p) => (
               <TabsTrigger key={p.part} value={String(p.part)}>
                 {p.checks.length > 0 && <TriangleAlert className="text-destructive" aria-label="Has failing checks" />}

@@ -89,7 +89,7 @@ export default function ReelsPage() {
         ) : (
           <>
             <p className="text-sm">
-              Rulebook v{data.meta.rulebook_version} · updated {dateOnly(data.meta.rulebook_updated)} · {data.counts.reels_scored} reels played · {data.counts.active} active beliefs
+              Beliefs v{data.meta.rulebook_version} · updated {dateOnly(data.meta.rulebook_updated)} · {data.counts.reels_scored} reels played · {data.counts.active} active beliefs
               <span className="text-muted-foreground"> · data from {relativeTime(data.meta.built_at)}</span>
             </p>
             <QueueLine queue={queue.data} jobs={jobs.data} />

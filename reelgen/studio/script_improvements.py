@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import playbook, retention
+from reelgen import playbook, retention, rulebook
 from reelgen.config import ROOT
 from reelgen.llm import LLM
 from reelgen.studio import library, stories, tasks
@@ -99,9 +99,9 @@ def _neutral(text: str) -> str:
 
 def rules_text() -> str:
     """What ReelGen's scripts already follow: the script prompt's rules, the hooks prompt and the retention rules."""
-    script = (ROOT / "prompts" / "s0_script.md").read_text(encoding="utf-8")
+    script = rulebook.expand((ROOT / "prompts" / "s0_script.md").read_text(encoding="utf-8"))
     m = re.search(r"## How to write it(.*?)(?:Return only the JSON object|\Z)", script, re.S)
-    hooks = (ROOT / "prompts" / "s0_hooks.md").read_text(encoding="utf-8")
+    hooks = rulebook.expand((ROOT / "prompts" / "s0_hooks.md").read_text(encoding="utf-8"))
     rules = retention.load_rules()
     ret = "\n".join(f"- {r.get('title', r['id'])}: {r.get('why', '')}" for r in retention.enabled_rules(rules))
     return "\n\n".join(["### From the script prompt", _neutral((m.group(1) if m else script)[:12000]).strip(),

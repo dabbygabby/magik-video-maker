@@ -9,6 +9,14 @@ it; then the big tracks (rig, predicted curve, recording upload).
 
 ## Every step
 
+- [x] **One rulebook, stage 1** (21 Nov, done; ADR 0022). The creator: "I do not want 2 different story writers or
+  separate rules, this is one place that impacts the rules with learnings." Every rule of the script, hooks,
+  retention, storyboard, voices, sound and animation steps moved into `rules/rulebook/` unchanged (v1: 94 rules; the
+  seven prompts rebuild character for character, the retention rules and the 19 rule numbers are identical). New
+  top-level **Rules** page: rules by step with their source and evidence, edit / add / retire / restore, discard or
+  publish a version, show a step's prompt as the draft would make it. Steps record `rulebook_version`. The study
+  game's "Rulebook" shows as "Beliefs". Next: reel kind on New story, then the study proposing changes.
+
 - [x] **New order** (20 Nov): source → bible → script → hooks → retention → cast → kit → storyboard → voices → sound →
   animation; Polish out of the flow; the storyboard planned on estimated timing and re-timed by Voices. ADR 0015.
 

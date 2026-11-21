@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { BookMarked, BookOpen, Clapperboard, Film, Lightbulb, PenLine, Plus, RefreshCw, Sparkles } from "lucide-react";
+import { BookMarked, BookOpen, Clapperboard, Film, Lightbulb, PenLine, Plus, Scale, RefreshCw, Sparkles } from "lucide-react";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useHarvestLibrary, useLibrarySummary } from "@/features/library/hooks";
 import { KINDS } from "@/features/library/kinds";
 import { useStudyOverview, useStudyQueue } from "@/features/reel-study/hooks";
+import { useRules } from "@/features/rules/hooks";
 import { useStories } from "@/features/stories/hooks";
 import { useActiveTaskCount } from "@/features/tasks/hooks";
 import { relativeTime } from "@/lib/format";
@@ -28,6 +29,8 @@ import { relativeTime } from "@/lib/format";
 export function AppSidebar() {
   const { query, pathname } = useRouter();
   const stories = useStories();
+  const rules = useRules();
+  const unpublished = rules.data?.changed.length ?? 0;
   const { data } = useLibrarySummary();
   const harvest = useHarvestLibrary();
   const drawing = useActiveTaskCount();
@@ -70,6 +73,20 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
         <SidebarGroup>
+          <SidebarGroupLabel>Rules</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive={pathname.startsWith("/rules")} tooltip="Rules" render={<Link href="/rules" />}>
+                  <Scale />
+                  <span>Rules</span>
+                </SidebarMenuButton>
+                {unpublished > 0 && <SidebarMenuBadge title="Unpublished changes">{unpublished}</SidebarMenuBadge>}
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarGroup>
           <SidebarGroupLabel>Reel study</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
@@ -93,11 +110,11 @@ export function AppSidebar() {
               <SidebarMenuItem>
                 <SidebarMenuButton
                   isActive={pathname.startsWith("/reel-study/rulebook")}
-                  tooltip="Rulebook"
+                  tooltip="Beliefs"
                   render={<Link href="/reel-study/rulebook" />}
                 >
                   <BookMarked />
-                  <span>Rulebook</span>
+                  <span>Beliefs</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>

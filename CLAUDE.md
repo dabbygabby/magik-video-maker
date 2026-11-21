@@ -104,12 +104,19 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > shows its numbers as advice. The storyboard planner (`s5_plan_script.md`) gets the picture items too; faces are
 > checked on the storyboard, picture changes measured on the animation (one frame a second, the reel study's measure).
 
+> Decided 2026-11-21 (one rulebook, ADR 0022): every rule a step follows lives in `rules/rulebook/` (`reelgen/rulebook.py`):
+> prompt text (prompts hold `{{rules:<section>}}` slots that `render_prompt` fills), rule numbers (merged into the config
+> by `load_config`; they left config.yaml) and the retention checks (rules/retention.json is gone). The creator edits a
+> draft on the studio's Rules page and publishes versions; steps use the newest and record `rulebook_version`. v1
+> reproduces the old prompts exactly. Next stages: reel kind on New story, the reel study proposing changes, new study
+> measures (captions, movement, voice, sound), the creator's own reels as evidence. Design for many kinds of reel.
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.
 
 > Decided 2026-11-21 (reel study in the studio, ADR 0021): the reel study is trained from the studio's *Reel study*
-> group (Reels, Rulebook, Playbook, Write a script, Script improvements); the old page on :4110 is retired. The engine
+> group (Reels, Beliefs (the game's rulebook), Playbook, Write a script, Script improvements); the old page on :4110 is retired. The engine
 > stays in `examples/reel-study` (`game/service.py`, served at `/api/reel-study` by `reelgen/studio/reel_study.py`);
 > each reel's anatomy, advice and Instagram stats are kept in git.
 

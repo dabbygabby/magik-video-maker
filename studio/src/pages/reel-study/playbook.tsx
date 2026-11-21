@@ -161,7 +161,7 @@ export default function PlaybookPage() {
         </div>
         <Wanted items={wanted} />
         <Tabs defaultValue="rules" className="gap-4">
-          <TabsList className="h-auto flex-wrap">
+          <TabsList className="flex-wrap group-data-horizontal/tabs:h-auto">
             <TabsTrigger value="rules">Rules and patterns ({d.proven.length + d.patterns.length})</TabsTrigger>
             <TabsTrigger value="numbers">Numbers ({d.numbers.rows.length})</TabsTrigger>
             <TabsTrigger value="techniques">Techniques ({d.techniques.length})</TabsTrigger>

@@ -122,7 +122,7 @@ def test_view_unchecked_shows_current_rules(story, tmp_path, monkeypatch):
     rules = retention.load_rules()
     assert not v.checked and v.estimated and v.rules_version == rules["version"] and v.rules_source == rules["source"]
     assert [(p.part, p.title, p.checks) for p in v.parts] == [(1, "One", [])] and v.parts[0].duration > 0
-    data = json.loads(retention.RULES_PATH.read_text())
+    data = retention.load_rules()   # the rulebook's retention rules, as a fresh dict
     data["version"] = 99
     tmp = tmp_path / "r.json"
     tmp.write_text(json.dumps(data))
@@ -133,7 +133,7 @@ def test_view_unchecked_shows_current_rules(story, tmp_path, monkeypatch):
 
 def test_threshold_edit_applies_without_restart(story, tmp_path, monkeypatch):
     fake_ask(monkeypatch, label())
-    data = json.loads(retention.RULES_PATH.read_text())
+    data = retention.load_rules()   # the rulebook's retention rules, as a fresh dict
     next(r for r in data["rules"] if r["id"] == "R6")["params"].update(min_s=0, max_s=1000)
     tmp = tmp_path / "r.json"
     tmp.write_text(json.dumps(data))

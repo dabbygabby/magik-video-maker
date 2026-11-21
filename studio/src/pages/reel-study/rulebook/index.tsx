@@ -80,11 +80,11 @@ export default function RulebookPage() {
   return (
     <div className="mx-auto max-w-[1800px] space-y-6">
       <Head>
-        <title>Rulebook · ReelGen studio</title>
+        <title>Beliefs · ReelGen studio</title>
       </Head>
       <PageHeader
         icon={BookMarked}
-        title="Rulebook"
+        title="Beliefs"
         description="The beliefs the book guesser plays with. A belief earns its rank by beating plain Claude on real reels: wins minus losses, from more than one creator."
       />
       <Counts />

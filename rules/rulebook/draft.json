@@ -1,0 +1,2555 @@
+{
+ "version": 1,
+ "note": "",
+ "sections": {
+  "s0_hooks.our-numbers": {
+   "prompt": "s0_hooks",
+   "step": "hooks",
+   "title": "What our own numbers showed",
+   "joiner": "\n"
+  },
+  "s0_hooks.write-per-part": {
+   "prompt": "s0_hooks",
+   "step": "hooks",
+   "title": "What to write per part",
+   "joiner": "\n"
+  },
+  "s0_hooks.closing-note": {
+   "prompt": "s0_hooks",
+   "step": "hooks",
+   "title": "Language and brands",
+   "joiner": "\n"
+  },
+  "s0_script.adapt-and-share": {
+   "prompt": "s0_script",
+   "step": "script",
+   "title": "Adapting the story and making it shareable",
+   "joiner": "\n\n"
+  },
+  "s0_script.structure": {
+   "prompt": "s0_script",
+   "step": "script",
+   "title": "How every part is built",
+   "joiner": "\n"
+  },
+  "s0_script.lines-and-scenes": {
+   "prompt": "s0_script",
+   "step": "script",
+   "title": "Lines and scenes (the storyboard)",
+   "joiner": "\n"
+  },
+  "s0_script.send-fields": {
+   "prompt": "s0_script",
+   "step": "script",
+   "title": "Send fields for each part",
+   "joiner": "\n\n"
+  },
+  "s5_plan_script.shot-times": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "Shot times",
+   "joiner": "\n"
+  },
+  "s5_plan_script.shot-transition": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "Shot transitions",
+   "joiner": "\n"
+  },
+  "s5_plan_script.shot-characters": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "Characters per shot",
+   "joiner": "\n"
+  },
+  "s5_plan_script.directing": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "How to direct it",
+   "joiner": "\n"
+  },
+  "s5_plan_script.beats": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "Beat tags",
+   "joiner": "\n"
+  },
+  "s5_plan_script.faces-motion": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "Faces and motion",
+   "joiner": "\n\n"
+  },
+  "s6_compose.what-to-make": {
+   "prompt": "s6_compose",
+   "step": "animation",
+   "title": "What to make (settings, shots, css)",
+   "joiner": "\n"
+  },
+  "s6_compose.quality-bar": {
+   "prompt": "s6_compose",
+   "step": "animation",
+   "title": "Quality bar",
+   "joiner": "\n\n"
+  },
+  "s6_shot.scope": {
+   "prompt": "s6_shot",
+   "step": "animation",
+   "title": "What the shot step must not draw",
+   "joiner": "\n\n"
+  },
+  "s6_shot.what-to-make": {
+   "prompt": "s6_shot",
+   "step": "animation",
+   "title": "What to make (fx, motion design, js, css)",
+   "joiner": "\n"
+  },
+  "s6_shot.finish": {
+   "prompt": "s6_shot",
+   "step": "animation",
+   "title": "Continuity and brevity",
+   "joiner": "\n\n"
+  },
+  "studio_retention.fix-format": {
+   "prompt": "studio_retention",
+   "step": "retention",
+   "title": "How many rewrites to suggest",
+   "joiner": "\n"
+  },
+  "studio_retention.rewrite-rules": {
+   "prompt": "studio_retention",
+   "step": "retention",
+   "title": "How to write a rewrite",
+   "joiner": "\n"
+  },
+  "studio_sound_plan.hits": {
+   "prompt": "studio_sound_plan",
+   "step": "sound",
+   "title": "How to choose each hit sound",
+   "joiner": "\n"
+  },
+  "studio_sound_plan.music": {
+   "prompt": "studio_sound_plan",
+   "step": "sound",
+   "title": "How to pick the music bed",
+   "joiner": "\n"
+  }
+ },
+ "groups": {
+  "retention": {
+   "version": 1,
+   "updated": "2026-11-20",
+   "source": "Instagram retention curves of 9 SpeakEZ reels (They Did It 1-3, Build It Bin It 1-3, Ramp 1-3), read 20 Nov 2026; analysis in performance/curves/2026-11-20/ (local, gitignored)",
+   "summary": [
+    "The biggest loss the script controls is between 3 s and 10 s: every reel lost 15-31 points there.",
+    "The one reel whose second line answered its hook with the concrete how, what or result (the proof) lost 22% of its 3-second viewers by 10 s; reels whose second line repeated the hook, added more pain or started backstory lost 41-53%.",
+    "Hooks that name a loss the viewer has felt (money lost, time wasted, an everyday annoyance) were skipped less (27-34%) than claims about how fast work gets done (37-54%).",
+    "Naming the AI, agent or app between 3 s and 10 s, before showing what it did, cost the most of any line.",
+    "30-36 s parts kept 24-36% of viewers until the ask; 60 s parts kept 4-22%."
+   ],
+   "labels": {
+    "proof_label": {
+     "question": "What the first line after the hook does",
+     "about": "after_hook",
+     "values": {
+      "answers": "the concrete how, what or result the hook promised",
+      "restates_hook": "says the hook again in other words",
+      "more_pain": "more of the problem, who or where",
+      "backstory": "setup, intro or flashback",
+      "off_topic": "something else",
+      "missing": "there is no line there"
+     }
+    },
+    "hook_kind": {
+     "question": "What kind of claim the hook makes",
+     "about": "hook",
+     "values": {
+      "felt_loss": "a loss the viewer has felt: money lost, time wasted, an everyday annoyance",
+      "work_speed_claim": "how fast some work gets done",
+      "product_claim": "what a product or tool can do",
+      "vague": "no clear claim"
+     }
+    },
+    "tool_line": {
+     "question": "The key of the first line that names the AI, agent, app or tool (by name or as \"AI\", \"app\", \"agent\"); \"\" when no line does",
+     "line": true
+    }
+   },
+   "history": [
+    {
+     "version": 1,
+     "date": "2026-11-20",
+     "change": "First rules, from the Instagram curves of 9 reels (They Did It, Build It Bin It, Ramp)."
+    }
+   ]
+  }
+ },
+ "rules": [
+  {
+   "id": "hooks.numbers-face-and-thing",
+   "title": "Open on a face with one concrete thing",
+   "source": "channel_data",
+   "evidence": "Creator's posted reels (Instagram + YouTube) stats, SpeakEZ performance/, 2026-11-19.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.our-numbers",
+     "order": 10,
+     "text": "- Viewers decide in **1–2 seconds**, often with the sound off. Reels that opened on **a person's face with a clear feeling** next to **one concrete thing** (an annoying login pop-up, a ₹15,000 price tag, a 1000× bill) were pushed to 1,200–1,400 views. The two that flopped (130–170 views, 9–10 s average watch) opened on **a robot alone**, and on **a card and a voice that said two different things** (\"2 DIN KA KAAM: 30 SEC\" on screen while the voice said \"teen mahine ka kaam, ek din mein kachra\")."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_hooks.md"
+    }
+   ]
+  },
+  {
+   "id": "hooks.numbers-specific",
+   "title": "Specific beats vague",
+   "source": "channel_data",
+   "evidence": "Creator's posted reels stats, SpeakEZ performance/, 2026-11-19.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.our-numbers",
+     "order": 20,
+     "text": "- **Specific beats vague.** \"PDF ke liye login maanga\", \"₹15,000 ka software, $10 mein\" and \"AI bill 1000 guna\" worked; \"hazaaron ka design software\" did not."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_hooks.md"
+    }
+   ]
+  },
+  {
+   "id": "hooks.numbers-twenty-seconds",
+   "title": "Do not delay the proof",
+   "source": "channel_data",
+   "evidence": "Creator's posted reels retention curves, SpeakEZ performance/, 2026-11-19.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.our-numbers",
+     "order": 30,
+     "text": "- Even the best reels lost most viewers by **~20 seconds**, so the script already has a turn every 5-8 seconds; your opening must not delay the proof of its promise, and the CTA only reaches people who stayed."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_hooks.md"
+    }
+   ]
+  },
+  {
+   "id": "hooks.numbers-standalone",
+   "title": "Each part works on its own",
+   "source": "channel_data",
+   "evidence": "Share-first decision 2026-11-19; many viewers see a later part first.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.our-numbers",
+     "order": 40,
+     "text": "- Many see Part 2 or Part 3 first. Each part's hook must work for someone who never saw the other parts: no \"Pichhle part mein…\", at most one very short catch-up line after the hook. Never mention \"Part N\" anywhere, hook or CTA (no \"Part 3 mein…\" teasers): each part must be sendable to someone who never saw the others."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_hooks.md"
+    }
+   ]
+  },
+  {
+   "id": "hooks.numbers-send-promise",
+   "title": "The hook promises the send feeling",
+   "source": "channel_data",
+   "evidence": "Share-first decision 2026-11-19: parts carry a send test.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.our-numbers",
+     "order": 50,
+     "text": "- Each part's `Send test` line under its header says who the viewer sends it to and why (funny / useful / outrage / awe / so_you). **The hook should already promise that feeling** (the funny, outrageous, jaw-dropping or useful moment), so the right person recognises it at second 1."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_hooks.md"
+    }
+   ]
+  },
+  {
+   "id": "hooks.opening",
+   "title": "Write the opening",
+   "source": "research",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.write-per-part",
+     "order": 10,
+     "text": "1. `opening`: 1-2 new lines that replace the first `replace_first` lines of the part's first scene (0 keeps them all and puts yours in front; prefer replacing a weak first line over stacking). **Never replace the [PROOF] line**, and the proof must still start by about word 20 of the part.\n   - The first line: **5-10 words**, spoken fast and punchy. **One claim only**: ideally a relatable pain with one concrete number, in first or second person {{hook_examples}}. Never a vague quantity ({{vague_examples}}). It must flow straight into the line that follows yours.\n   - Its `picture`: from the very first frame, **the main human character's face, big, with one clear emotion** (annoyed, shocked, worried, delighted), next to the one concrete thing the line is about, and the hook's number appears as an animated counter. Never an object, a screen or a robot alone; nothing covers the face. No slow establishing shot.\n   - Same fields as every line: `speaker` (`narrator` or a character id; if the main character says it to the viewer, use their id so the mouth moves), {{hook_fields}}, `delivery`, `picture`."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_hooks.md"
+    }
+   ]
+  },
+  {
+   "id": "hooks.hook-text",
+   "title": "Write the on-screen hook card",
+   "source": "research",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.write-per-part",
+     "order": 20,
+     "text": "2. `hook_text`: the on-screen hook card (on screen for the first ~3 seconds, for sound-off viewers), **3-7 words**, {{card_language}}. Card and first line must both be readable on mute at frame 0 and make **the same claim**, the card shorter and bolder, never a second story. It may only use numbers the voice says (at most one before→after pair), and every such number is written **in digits in the opening's `hinglish`** too, so captions and card match {{card_example}}. No emoji, no hashtags."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_hooks.md"
+    }
+   ]
+  },
+  {
+   "id": "hooks.cta",
+   "title": "Write the closing call to action",
+   "source": "research",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.write-per-part",
+     "order": 30,
+     "text": "3. `cta`: one closing line (**6-13 words**) after the part's last ([REVEAL]) line, said by the main character straight to the viewer (speaker = their id), warm and natural. It makes **ONE ask** and sets `cta_kind`:\n   - Prefer `send`. Sends (DM shares) are the strongest ranking signal on Instagram. The send line names the part's `send_to` friend specifically {{send_line_rule}}\n   - `question`: one open question tied to the story (the line contains \"?\"); only when the part's reason fits a question better than a send.\n   - `vote`: only when voting is enabled ({{cta_vote}}): a two-option gut question ({{vote_example}}) whose result will open the next part. If voting is \"no\", never use vote.\n   No \"COMMENT: <keyword>\" cards (Instagram treats them as engagement bait), and no \"follow\", \"like\" or \"subscribe\" asks. Its `picture`: the character turns to the camera and gestures, the other characters reacting small."
+    }
+   ],
+   "settings": [
+    {
+     "key": "cta_vote",
+     "value": false,
+     "step": "hooks",
+     "label": "Allow a two-option vote as the ask",
+     "unit": ""
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_hooks.md"
+    }
+   ]
+  },
+  {
+   "id": "hooks.cta-text",
+   "title": "Write the CTA card",
+   "source": "research",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.write-per-part",
+     "order": 40,
+     "text": "4. `cta_text`: the on-screen CTA card, **2-5 words**, matching `cta_kind`: {{cta_card_examples}}."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_hooks.md"
+    }
+   ]
+  },
+  {
+   "id": "hooks.why",
+   "title": "Say why it stops the scroll",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.write-per-part",
+     "order": 50,
+     "text": "5. `why`: one sentence on why this hook stops the scroll."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_hooks.md"
+    }
+   ]
+  },
+  {
+   "id": "hooks.language-and-brands",
+   "title": "Language style and no real brands",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_hooks.closing-note",
+     "order": 10,
+     "text": "{{language_short}} No real brand names or logos on screen; a brand the original names stays generic."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_hooks.md"
+    }
+   ]
+  },
+  {
+   "id": "script.adapt-freely",
+   "title": "Adapt the story freely, keep its heart",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.adapt-and-share",
+     "order": 10,
+     "text": "**Adapt freely.** Merge scenes, cut side plots and minor characters, reorder for suspense, invent small connecting moments: whatever makes {{tight_parts}} that fit the genre. Short parts hold viewers to the end: cut hard, keep only the beats that move the story. Keep the heart of the story: who, where, the key turns and the ending (for horror: the creepy rules and the scares; for an idea or opinion story: the argument, told through what happened to someone, with concrete moments instead of abstract claims). If the original is told in the first person, keep it first person: the narrator is the main character (`speaker` is that character's id on lines said aloud or to the viewer, so the mouth moves; `narrator` on inner-voice lines while they act). If the original is an interview, podcast or talk by real people, tell it through the invented characters listed above (never name or quote the real people; the ideas become what happens to our characters). A brand or product the original names becomes a generic one on screen (\"ek bada famous PDF software\"); never a logo."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.shareability-send-test",
+   "title": "Every part passes the send test",
+   "source": "channel_data",
+   "evidence": "Share-first decision 2026-11-19: Instagram ranks on sends per reach; consumer-problem reels got shared, B2B ones got 0 sends.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.adapt-and-share",
+     "order": 20,
+     "text": "**Shareability (the send test).** On Instagram the most valuable thing a reel can earn is a send: someone DMs it to one specific person. Before writing each part, decide (a) who the viewer sends it to: ONE specific person, written as a clause ({{send_to_example}}), and (b) why: `funny`, `useful`, `outrage`, `awe` or `so_you` (\"this is so you\"). Then make the `reveal` line the one they would send it for: quotable and screenshot-able. Every part must carry a high-arousal feeling: an injustice (\"they charge ₹5,000 a month for this\"), a jaw-drop number, or comedy; calm explanation alone is never shared. When the story has something usable (a free alternative, a ₹ saving, a 30-second trick), put it at the reveal and also write it in `takeaway`. Indian specifics (₹ prices, familiar app types, college and office situations, jugaad) make a reel worth passing on. The audience is mostly 18-24 (students, young developers and professionals): retell a company's or a CFO's problem as the viewer's own problem. Each part stands alone and can be sent to someone who never saw the others: never mention \"Part N\" (or \"next part\") in the narration."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.hook-line",
+   "title": "Open with a strong one-claim hook",
+   "source": "research",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 10,
+     "text": "- **Hook line.** The first line of each part is a hook; a growth step rewrites it later, so just write a strong one (one claim, a pain or a number)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.proof-early",
+   "title": "Prove the promise within 12 words",
+   "source": "research",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 20,
+     "text": "- **Proof within ~5 seconds.** Right after the hook, show that the promise is true: the first `proof` line must start within the first 12 words of the part."
+    }
+   ],
+   "settings": [
+    {
+     "key": "proof_by_words",
+     "value": 12,
+     "step": "script",
+     "label": "The proof line starts within this many words",
+     "unit": "words"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.turn-chain",
+   "title": "A turn every 5-8 seconds",
+   "source": "research",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 30,
+     "text": "- **A chain of turns, one every 5-8 seconds (12-20 words).** Every `turn` line opens with **{{turn_words}}** and raises a new problem or a consequence of the last beat. Never chain beats with {{banned_openers}} (those are banned as line openers). Each turn must change something: a new obstacle, a cost, a surprise."
+    }
+   ],
+   "settings": [
+    {
+     "key": "turn_max_gap_words",
+     "value": 22,
+     "step": "script",
+     "label": "Most words between two turn lines",
+     "unit": "words"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.reveal-last",
+   "title": "Biggest reveal is the last line",
+   "source": "research",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 40,
+     "text": "- **Reveal last.** The biggest number or twist is the LAST line of the part (beat `reveal`). {{ending}}"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.no-cta",
+   "title": "Leave room for the call to action",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 50,
+     "text": "- **No CTA.** A call to action is added later; leave room for it."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.context-inside-conflict",
+   "title": "Context only inside a conflict",
+   "source": "research",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 60,
+     "text": "- **Context only inside a conflict.** Give who/where as one clause inside a turn sentence ({{context_example}}). No self-introductions, no flashbacks, no {{recap_words}} recaps: the pictures tell the viewer who the characters are, and each part must stand alone for someone who never saw the others."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.tracked-lists",
+   "title": "Lists only as tracked payoff lists",
+   "source": "research",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 70,
+     "text": "- **Lists are tracked payoff lists, or they become chains.** A list is only allowed as 2-5 escalating wins or numbers the viewer wants (the last biggest), each line tagged `item`; the part's `hud` then names an on-screen counter: `label` a short uppercase name like \"LOOT\" or \"BACHAT\" (at most 14 characters) and `total` the number of items. A list of reasons must instead become a cause-and-effect chain of turns."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.beat-tags",
+   "title": "Tag every line with its beat",
+   "source": "research",
+   "evidence": "Short-video retention research report, decided 2026-11-19 (CLAUDE.md retention rules 1-7).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 80,
+     "text": "- **Beat tags.** Each line's `beat` is one of: `turn` (opens with a turn word), `proof` (shows the promise is true), `item` (one entry of the tracked list), `reveal` (the final line), or `\"\"` for any other line. Set `hud` to `{\"label\": \"\", \"total\": 0}` when the part has no list."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.word-budget",
+   "title": "Word count per part",
+   "source": "channel_data",
+   "evidence": "Part length ~40 s decided 2026-11-19 from SpeakEZ stats (CLAUDE.md, docs/series-mode.md 3b).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.structure",
+     "order": 90,
+     "text": "- Each part: **{{words_min}}-{{words_max}} words** of narration (about {{part_seconds}} s at the voice's pace of ~2.5 words a second including pauses, once the call to action is added). Count them."
+    }
+   ],
+   "settings": [
+    {
+     "key": "script_words_min",
+     "value": 60,
+     "step": "script",
+     "label": "Fewest words of narration per part (before hooks and CTA)",
+     "unit": "words"
+    },
+    {
+     "key": "script_words_max",
+     "value": 76,
+     "step": "script",
+     "label": "Most words of narration per part (before hooks and CTA)",
+     "unit": "words"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.scene-split",
+   "title": "Split each part into scenes",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.lines-and-scenes",
+     "order": 10,
+     "text": "- Split each part into **{{scenes_min}}–{{scenes_max}} scenes**: a scene is one place and one continuous moment (it will be animated with camera moves inside it, not cut to pieces). Change scene only when the place or time changes."
+    }
+   ],
+   "settings": [
+    {
+     "key": "script_scenes_min",
+     "value": 3,
+     "step": "script",
+     "label": "Fewest scenes per part",
+     "unit": "scenes"
+    },
+    {
+     "key": "script_scenes_max",
+     "value": 5,
+     "step": "script",
+     "label": "Most scenes per part",
+     "unit": "scenes"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.lines-per-scene",
+   "title": "2-6 short lines per scene",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.lines-and-scenes",
+     "order": 20,
+     "text": "- Each scene has 2–6 **lines**. A line is one breath of narration, 4–16 words."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.line-fields",
+   "title": "What to give for every line",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.lines-and-scenes",
+     "order": 30,
+     "text": "- For each line give: who is speaking (`narrator`, or a character id when the narrator is quoting that character's words; the same cloned voice reads everything), {{line_fields}}, the **delivery** (e.g. \"whisper\", \"slow, tense\", \"sudden, loud\", \"normal storytelling\"), and the **beat** tag, and the **picture**: what the viewer sees during this line, concretely (who is where, doing what, which prop, what moves), written so an animator can stage it."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.scene-transitions",
+   "title": "Plan the transition into each scene",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.lines-and-scenes",
+     "order": 40,
+     "text": "- Plan the **transition into each scene**: `cut`, `match_cut` (an object or shape carries over), `whip_pan`, `zoom_through` (push into an object and out into the next scene), `cross_dissolve` (time passing), `flash` (a scare), or `dip_to_black` (a big jump in time or place)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.scene-sound",
+   "title": "List the sound for each scene",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.lines-and-scenes",
+     "order": 50,
+     "text": "- List the **sound** for each scene: one ambience bed (e.g. \"night forest crickets, light wind\") and up to 3 sound effects tied to lines (\"dry leaves crunch under feet\" on line 2). Plain English descriptions; they will be searched in a sound library."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "script.send-fields",
+   "title": "Fill send_to, send_reason and takeaway",
+   "source": "channel_data",
+   "evidence": "Share-first decision 2026-11-19: every part carries a send test (send_to, send_reason, takeaway).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s0_script.send-fields",
+     "order": 10,
+     "text": "Per part, also fill these fields: `send_to` (3-18 words, one specific person, containing {{relative_words}}, e.g. {{send_to_example}}), `send_reason` (one of funny / useful / outrage / awe / so_you), and `takeaway` (the usable thing in at most 25 words: the free alternative, the saving, the trick; required when `send_reason` is `useful`, otherwise a short line or an empty string)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s0_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.absolute-clip-times",
+   "title": "Shot times are absolute clip seconds",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.shot-times",
+     "order": 10,
+     "text": "- `start`, `end`, and every time inside a shot (`acting.t`, `actions.t`, `speaking`, `props.enter_t`): **absolute clip seconds**, the same clock as the line times above, never seconds from the start of the shot. They lie inside [start, end]."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.continuous-transition",
+   "title": "Continuous shots keep setting and characters",
+   "source": "creator",
+   "evidence": "Series mode staging (docs/series-mode.md, 2026-11-18).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.shot-transition",
+     "order": 10,
+     "text": "- `transition_in`: how this shot starts. A `continuous` shot keeps the previous shot's setting, angle and characters (they may move through `actions`); anything else that changes needs a cut-type transition."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.three-characters-max",
+   "title": "At most three characters per shot",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.shot-characters",
+     "order": 10,
+     "text": "- `characters`: at most 3 per shot. `speaking`: intervals where that character's own line is heard; usually empty."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.scenes-continuous",
+   "title": "Scenes play as continuous moments",
+   "source": "creator",
+   "evidence": "Series mode (docs/series-mode.md, 2026-11-18).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 10,
+     "text": "- **Scenes play as continuous moments.** Inside a scene, keep the characters where they are and let the camera do the work: most shots are `continuous` (no cut; the camera eases to a new framing over 0.5 s). Use a hard `cut` inside a scene at most once or twice, only for a real reveal or reaction. The first shot of a scene uses the scene's transition from the script."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.shot-pace",
+   "title": "One shot per line, 1.5 to 6 seconds",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 20,
+     "text": "- **One shot per line on average** (a long line may get two; two short lines may share one). Shot boundaries sit on line boundaries (use the times given). Shots last 1.5–6 s."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.characters-act",
+   "title": "Characters act and move",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 30,
+     "text": "- **Characters act and move.** Use `actions`: `walk_to` (cross the frame, approach, back away), `turn` (front ↔ three_quarter, facing left/right: someone looking at something faces it), `pose_to` (kneel down, sit up, lie still), plus the acting vocabulary ({{actions}}). Someone lying in the bushes is `lying`; someone helping them kneels beside them on the same ground line."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.jointed-gestures",
+   "title": "Jointed characters use arm gestures",
+   "source": "creator",
+   "evidence": "Rubber-hose rig (docs/rig.md, ADR 0017, 2026-11-20).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 40,
+     "text": "- **A `jointed` character has arms that bend.** Give it the named gestures in `acting` (they are in the vocabulary above, marked `jointed`): explaining with an open palm, a shrug, counting on its fingers, grabbing its head, slumping, a fist pump, a hand to the ear for a call, holding something up. Use the `reach` action when a hand must go somewhere exact: a spot on its own body, or a prop in the shot that nobody holds. Use one of these on most lines where that character talks or reacts, a different one each time. They only work while it stands or sits in `front` view, so keep a gesturing character in `front`. Never give them to a character that is not `jointed`."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.staging",
+   "title": "Stage on the ground line, heads in the safe band",
+   "source": "creator",
+   "evidence": "Deterministic staging (reelgen/staging.py, 2026-11-18).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 50,
+     "text": "- **Staging:** `x`,`y` place the ground point (feet; the middle of the body for `lying`) as fractions of the 1080×1920 frame; everyone in a shot shares the set angle's ground line (`ground_line_y` of the angle, ≈ {{ground_hint}}) unless one is clearly further back (smaller scale, slightly higher). `scale` 1.0 = 900 px tall. Keep every head between y 260 and 990 px (captions sit at 1040–1220). Never put two characters on top of each other. Someone seen watching from a distance (in the trees, across the field) stands far back: smaller scale (0.5–0.8) and higher on the ground (y about 0.06–0.12 above the ground line), never in front of the main character."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.props-library",
+   "title": "Props come from the library only",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 60,
+     "text": "- **Props from the library only**, placed on the ground line or held (`held_by` + `hand`; a prop on the ground has `held_by` \"\" and `hand` \"none\"). A held phone torch or torch that lights someone up has `aim` = that character's id (the kit then draws the beam from the hand to them every frame); otherwise `aim` is \"\". Other light (a torch's glow and flicker, fog) is drawn by the animator."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.camera-choreography",
+   "title": "Close first, look next, then reveal wide",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 70,
+     "text": "- **Camera choreography (motion-designer style):** open a scene close on the first thing its line is about, \"look\" to the next subject on the next beat (a `continuous` shot that reframes), then go home wider to reveal the whole moment; one move per line, never a cut where a reframe would do."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.camera-moves",
+   "title": "Every shot has a camera move that serves the line",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 80,
+     "text": "- **Camera:** every shot has a move that serves the line (slow push for dread or curiosity, quick push for a shock or a punchline, drift for stillness, pan to follow a walk). Zoom 1.0–1.35. For `close_up` and `medium` shots the kit aims the camera at the shot's characters and sets the zoom itself (close-ups go up to 1.8x), so stage the faces you want close together; your `camera.type` sets the move. Someone kneeling by a person lying down is placed at their head automatically."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.mouths-speaker-only",
+   "title": "Mouths move only for the speaker",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 90,
+     "text": "- **Mouths:** a character's `speaking` intervals cover only the lines where they are the speaker."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.beat-turn",
+   "title": "A turn pops a new on-screen element",
+   "source": "research",
+   "evidence": "Retention rules 1-7 from the short-video research report (2026-11-19, CLAUDE.md).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.beats",
+     "order": 10,
+     "text": "- [TURN]: cut or punch in on the turn's first word, and name in the shot's `beat` the new on-screen element that pops in (a sticker card, a number, an icon)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.beat-proof",
+   "title": "The proof makes the promise visible",
+   "source": "research",
+   "evidence": "Retention rules 1-7 from the short-video research report (2026-11-19, CLAUDE.md).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.beats",
+     "order": 20,
+     "text": "- [PROOF]: the promise becomes visible (a counter, the first result)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.beat-item",
+   "title": "Numbered items tick the on-screen counter",
+   "source": "research",
+   "evidence": "Retention rules 1-7 from the short-video research report (2026-11-19, CLAUDE.md).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.beats",
+     "order": 30,
+     "text": "- [ITEM n/N]: a big numbered card \"#n\" appears and the on-screen counter at the top ticks (the kit draws the counter; keep the top band, y 150-370 px, clear of important art)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.beat-reveal",
+   "title": "The reveal is a punch-in with the hook number",
+   "source": "research",
+   "evidence": "Retention rules 1-7 from the short-video research report (2026-11-19, CLAUDE.md).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.beats",
+     "order": 40,
+     "text": "- [REVEAL]: the biggest visual moment, a punch-in on the reacting face; the first shot shows the hook's number as an animated counter next to the face."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.reveal-screenshot-shot",
+   "title": "The reveal gets its own screenshot-able shot",
+   "source": "creator",
+   "evidence": "Share-first decision (CLAUDE.md, 2026-11-19).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.beats",
+     "order": 50,
+     "text": "- The [REVEAL] is the line people send this reel to a friend for: give it its own shot that holds still enough to screenshot (the reacting face big, the line's key number or words big on screen, nothing busy around them), lasting the whole line."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.faces-and-motion",
+   "title": "Big reacting faces and no long wides early",
+   "source": "research",
+   "evidence": "Retention rules 1-7 from the short-video research report (2026-11-19, CLAUDE.md).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.faces-motion",
+     "order": 10,
+     "text": "In the first 20 s every shot is a close_up or medium with a large reacting face, ideally the human lead looking toward the camera and gesturing; wide shots there last at most 2 s. A robot/AI/app character is never alone in the first 20 s unless it is a close_up with an arm gesture (arm_raise_* / point_*): prefer a two-shot with the human lead reacting. Diagrams build on screen beside a reacting character. Something new appears every 2-4 s."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s5_plan_script.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.compose-setting-art",
+   "title": "Draw one layered art layer per setting",
+   "source": "creator",
+   "evidence": "House style (CLAUDE.md section 6) and docs/compose-kit.md.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_compose.what-to-make",
+     "order": 10,
+     "text": "1. **One art layer per setting used in the plan** (`settings[]`). Build it as one inline `<svg viewBox=\"0 0 1080 1920\" preserveAspectRatio=\"xMidYMid slice\">` filling its container (`width:100%; height:100%`), made of flat layered shapes: background (sky, wall, far trees), midground (the main surfaces: trunks, a path, a door), a floor or ground plane, and soft light (a gradient pool where the light source is). Use the setting's palette and the series style: warm low-key light, a dark warm ground (not a black void), soft shapes, no outlines or thin dark-brown ones, a vignette is already on top. Keep the middle band (y 250–1000) readable as a stage for the characters, and the caption band (y 1040–1220) calm and dark. Give it depth: at least three layers of different value. Shapes only: no text."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_compose.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.compose-per-shot-entries",
+   "title": "Return one entry per plan shot",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_compose.what-to-make",
+     "order": 20,
+     "text": "2. **Per shot** (`shots[]`, one entry per plan shot, same ids):"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_compose.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.compose-shot-props",
+   "title": "Draw the plan's props from flat shapes",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_compose.what-to-make",
+     "order": 30,
+     "text": "   - `props`: the props from the plan, drawn from flat shapes (inline SVG or simple positioned divs), placed where the plan says, plus small details that sell the place (a lantern glow, roots, a doorway's light spill)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_compose.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.compose-shot-foreground",
+   "title": "Optional edge foreground for depth",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_compose.what-to-make",
+     "order": 40,
+     "text": "   - `fg`: an optional foreground layer drawn in front of the actors (overhanging branches, grass, a door frame edge) for depth; keep it to the frame's edges."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_compose.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.compose-text-rule",
+   "title": "Words only in short HTML stickers",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md; text rule shared with the shot step.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_compose.what-to-make",
+     "order": 50,
+     "text": "   - Text rule for every shot layer: No SVG `<text>` elements. Visible words only in HTML stickers or cards: at most 3 words per sticker (numbers, amounts and one-word labels count), at least 44 px, never in the caption band (y 1040–1220) or over a face, and never a sentence the narrator says word for word."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_compose.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.compose-shot-choreography",
+   "title": "Choreograph props and secondary motion",
+   "source": "creator",
+   "evidence": "Motion style in CLAUDE.md section 6 (back.out(1.4) props, power2.inOut camera).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_compose.what-to-make",
+     "order": 60,
+     "text": "   - `js`: the choreography. Bring each prop in at its `enter_t` with its `motion` (props entering ease `back.out(1.4)`; light and camera-like moves `power2.inOut`). Add the secondary motion that keeps the shot alive and tells the story: a flashlight beam sweeping, branches swaying, fog bands drifting, the being's head bending a few more degrees, a slow step, an arm lifting with `svgOrigin: k.pivot(...)`. Offset parts (the head leads, the arms follow), vary amounts and never move both arms or both eyes in unison. One hero move per shot; secondary moves are smaller and start 0.1–0.2 s later. `fx` from the plan that the kit doesn't cover (`fog`, `flicker`, `darken`) are yours: build them in `props`/`fg` and animate them in `js`."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_compose.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.compose-css-scoping",
+   "title": "Scope extra css to its setting or shot",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md hard rules.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_compose.what-to-make",
+     "order": 70,
+     "text": "3. `css`: any extra global CSS, every rule scoped under `.set-<id>` or `#<shot id>`."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_compose.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.compose-quality-bar",
+   "title": "Readable on a phone, big hero, always moving",
+   "source": "creator",
+   "evidence": "House style and mood rules (CLAUDE.md section 6).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_compose.quality-bar",
+     "order": 10,
+     "text": "Quality bar: every shot should read on a phone in one second. The hero of a shot fills at least 40% of the frame height. Darker and slower as dread builds; never jittery. Something visibly moves at every moment."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_compose.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-do-not-draw",
+   "title": "Do not draw backgrounds, characters or props",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md: the kit draws them.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.scope",
+     "order": 10,
+     "text": "You must NOT draw backgrounds, characters or library props: the kit does. If the plan lists a library prop, it is already there."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-fx-layer",
+   "title": "Light, atmosphere and story graphics in fx",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.what-to-make",
+     "order": 10,
+     "text": "- `fx`: light and atmosphere above the actors: a phone beam as a soft cone placed at `k.anchor(\"<phone>\", \"beam\", t)` (but do not draw beams for held props the plan aims (`aim` set): the kit draws them, following the hand and the target every frame), fog banks, a flicker of torch light, floating dust motes, a vignette pulse, and any story graphics the picture calls for (app windows, pop-ups, chat bubbles, lines of code, icons, price tags, ticks and crosses), flat shapes in the series palette, never a real logo or brand. **Text rule:** No SVG `<text>` elements. Visible words only in HTML stickers or cards: at most 3 words per sticker (numbers, amounts and one-word labels count), at least 44 px, never in the caption band (y 1040–1220) or over a face, and never a sentence the narrator says word for word. Full-frame layer, `pointer-events` irrelevant; keep it transparent where nothing happens and out of the caption band (y 1040–1220). Do not build `darken`: the kit draws it as a vignette that keeps the actors lit. Never lay a full-frame dark layer over the actors (any overlay above the actors stays under 0.3 opacity where a character is)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-never-emit",
+   "title": "Never emit placeholders or missing selectors",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md hard rules.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.what-to-make",
+     "order": 20,
+     "text": "- **Never emit** a placeholder in any field (\"PLACEHOLDER\", \"TODO\", \"(see above)\": every field holds real markup), a `k.el`/`k.all`/`k.m.*` literal selector whose element is not in this shot's own props/fg/fx markup, or a null / undefined / empty `svgOrigin` or `transformOrigin` (use a string like '50% 50%', or drop the key)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-density",
+   "title": "Motion density for this series",
+   "source": "creator",
+   "evidence": "Series motion rules filled from the series settings.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.what-to-make",
+     "order": 30,
+     "text": "- **Density for this series (this overrides the counts below):** {{motion_rules}}"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-motion-design",
+   "title": "Motion design craft with the k.m helpers",
+   "source": "creator",
+   "evidence": "Bang-motion style, docs/series-mode.md.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.what-to-make",
+     "order": 40,
+     "text": "- **Motion design (bang-motion craft, use `k.m`):**\n  - **Every voice-over phrase gets a visual response.** Use the caption times below: on each new phrase, one element arrives (a sticker card, an icon, a number, a price tag, a pop-up, an arrow) and stays (layered accretion), so the shot builds up; at most 5 such elements in a shot. Clear them with `k.m.fall` / `k.m.out` when the idea changes.\n  - Story graphics are `k.m.sticker` cards (cream border + shadow) that `k.m.pop` or `k.m.fly` in; the shot's punch moment (one per shot, at most) gets `k.m.slam` (it shakes the frame).\n  - In-world annotations: at most 3 handwritten words (`class=\"hand\"`, ≥ 56 px, cream `#f4ead8` or the accent colour) with an arrow, underline or circle that `k.m.drawOn`s to the thing they name (a character, a prop, a number). Big numbers use `k.m.count`; headline words in a card use `class=\"head\"`, `k.m.say`, and `<span class=\"hl\"><i></i>word</span>` for one highlighted word.\n  - Don't repeat the caption words: the captions already show the narration. Graphics show what the words are about (the login box, the price, the clock, the scale), labels and annotations add 3 words at most.\n  - Rhythm: one move per beat, a hold of 0.45–0.7 s between big moves; entrances have motion blur (`pop`/`fly`), exits fall or fly out; nothing jitters. Text ≥ 44 px, never in y 1040–1220 (captions) or the top 150 px / bottom 290 px, never over a face."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-script-beats",
+   "title": "Visual response on every script beat",
+   "source": "research",
+   "evidence": "2026-11-19 short-video research: every turn pops a new on-screen element; the reveal is the screenshot-able line (CLAUDE.md decisions).",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.what-to-make",
+     "order": 50,
+     "text": "- **Script beats in this shot** (`{{turns}}`, JSON list of `{t, beat, text, n}`; empty means none): on each `turn`, pop in ONE new on-screen element on its first word (a sticker card, a number, an icon) with the `k.m` helpers; on each `item`, show a big numbered card \"#n\" (the kit draws the top counter: keep y 150-370 clear when the plan has a HUD); on `proof`, make the promise visible (e.g. `k.m.count` the number); on `reveal`, the biggest moment, punching in on the reacting face; it is the line people send the reel to a friend for, so make its last second a clean, screenshot-able frame: the line's key number or 2-4 key words big on screen (`k.m.slam` or a sticker) next to the reacting face, nothing busy around them. In the first shot of the part, if the hook card has a number, animate it with `k.m.count` next to the face within 1.5 s. Something new every 2-4 s; never cover a face or the captions."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-props-extras",
+   "title": "Small extra props behind the actors",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.what-to-make",
+     "order": 60,
+     "text": "- `props`: only small extra details that are not in the library (a few stones, a puddle). It is drawn BEHIND the actors. Usually empty."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-foreground-edges",
+   "title": "Foreground only at the frame edges",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.what-to-make",
+     "order": 70,
+     "text": "- `fg`: optional foreground leaves/branches. It is clipped to the outer 18% of the frame width, so only put things at the left and right edges. Usually empty when the set angle already has foreground."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-choreography-js",
+   "title": "Animate fx, library props and extra acting",
+   "source": "creator",
+   "evidence": "Motion style in CLAUDE.md section 6.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.what-to-make",
+     "order": 80,
+     "text": "- `js`: the body of `function (tl, k)`. Animate the `fx`; add small motion to library props through their named groups (a cow's tail and head, a torch flame: tiny, slow, finite repeats); extra acting: a slow head bend, an arm lifting around `k.pivot(...)`. One hero move, secondary moves smaller and 0.1–0.2 s later; never both arms or both eyes in unison. Build the plan's `fx` other than `dust` and `darken` (`fog`, `flicker`) here. Every tween at absolute times inside [{{start}}, {{end}}]. Do not tween characters across the frame: the plan's `walk_to` does that."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-css-scoping",
+   "title": "Scope css under the shot id",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md hard rules.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.what-to-make",
+     "order": 90,
+     "text": "- `css`: rules for your markup, every selector scoped under `#{{shot_id}}`."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-continued-shots",
+   "title": "Unique class names when a shot continues",
+   "source": "creator",
+   "evidence": "docs/compose-kit.md.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.finish",
+     "order": 10,
+     "text": "If this shot continues the previous one, its markup is wrapped and fades in when the shot starts, and `k.el(...)` searches the whole merged shot: give your classes unique names (prefix them with the shot id, e.g. `.s3-beam`)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "animation.shot-keep-it-tight",
+   "title": "Keep it tight and readable in a second",
+   "source": "creator",
+   "evidence": "House style.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "s6_shot.finish",
+     "order": 20,
+     "text": "Keep it tight: this shot lasts {{dur}} s and reads on a phone in one second."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/s6_shot.md"
+    }
+   ]
+  },
+  {
+   "id": "retention.fixes-per-part",
+   "title": "At most 5 rewrites per part, worst first",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_retention.fix-format",
+     "order": 10,
+     "text": "`fixes`: rewrites of single lines that fix a failing rule, at most 5 per part, most important first. Each: `key` (one of the keys above), `check` (the rule it fixes, from the list below), `hinglish` and `devanagari` as in the script ({{line_fields}}; the voice reads `devanagari`: numbers as words), `why` (one sentence)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_retention.md"
+    }
+   ]
+  },
+  {
+   "id": "retention.keep-speaker-beat",
+   "title": "Keep the line's speaker, beat and turn word",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_retention.rewrite-rules",
+     "order": 10,
+     "text": "- Keep the line's speaker, its beat and its place in the story; a [turn] line keeps its turn word at the start ({{turn_words}}); the hook stays at most 9 words."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_retention.md"
+    }
+   ]
+  },
+  {
+   "id": "retention.same-voice-no-new-facts",
+   "title": "Same voice, no new facts",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_retention.rewrite-rules",
+     "order": 20,
+     "text": "- {{language_short}} The same voice as the rest of the script; no new facts that aren't in the part."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_retention.md"
+    }
+   ]
+  },
+  {
+   "id": "retention.no-padding",
+   "title": "No padding, nothing for passing rules",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_retention.rewrite-rules",
+     "order": 30,
+     "text": "- Never add words just to reach a length, and suggest nothing for rules that pass."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_retention.md"
+    }
+   ]
+  },
+  {
+   "id": "sound.hit-by-screen-change",
+   "title": "Pick each hit by what changes on screen",
+   "source": "creator",
+   "evidence": "The hit types and when to use each were designed with the creator for the Sound step (2026-11-20); the research report (2026-11-19) only asked for a hit on every turn.",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_sound_plan.hits",
+     "order": 10,
+     "text": "- `hits`: one entry per line above, `key` exactly as given and `type` from the list. Choose by what changes on screen at that moment, so the hits tell the story instead of repeating one sound:"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_sound_plan.md"
+    }
+   ]
+  },
+  {
+   "id": "sound.hit-whoosh",
+   "title": "Whoosh for a jump or a sliding-in element",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_sound_plan.hits",
+     "order": 20,
+     "text": "  - `whoosh` for a jump in place or time, or a new element sliding in;"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_sound_plan.md"
+    }
+   ]
+  },
+  {
+   "id": "sound.hit-pop",
+   "title": "Pop for a light or surprising beat",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_sound_plan.hits",
+     "order": 30,
+     "text": "  - `pop` for a light, funny or surprising beat, a sticker or card popping up;"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_sound_plan.md"
+    }
+   ]
+  },
+  {
+   "id": "sound.hit-ding",
+   "title": "Ding for money, phone or an answer arriving",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_sound_plan.hits",
+     "order": 40,
+     "text": "  - `ding` for money, a phone, a notification, an answer arriving;"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_sound_plan.md"
+    }
+   ]
+  },
+  {
+   "id": "sound.hit-glitch",
+   "title": "Glitch for digital, fake or AI going wrong",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_sound_plan.hits",
+     "order": 50,
+     "text": "  - `glitch` for anything digital, fake or AI going wrong;"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_sound_plan.md"
+    }
+   ]
+  },
+  {
+   "id": "sound.hit-riser",
+   "title": "Riser for tension before a turn",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_sound_plan.hits",
+     "order": 60,
+     "text": "  - `riser` for tension building just before a turn lands;"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_sound_plan.md"
+    }
+   ]
+  },
+  {
+   "id": "sound.hit-impact",
+   "title": "Impact for the biggest beats",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_sound_plan.hits",
+     "order": 70,
+     "text": "  - `impact` for the biggest beats: a reveal, a shock, the line people screenshot."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_sound_plan.md"
+    }
+   ]
+  },
+  {
+   "id": "sound.hit-variety",
+   "title": "2 to 4 hit types per part, reveal gets the big one",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_sound_plan.hits",
+     "order": 80,
+     "text": "  Use 2 to 4 different types per part; the last story line of a part (its reveal) usually gets `impact` or `riser`. Never give two lines in a row the same type unless the beats are the same kind."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_sound_plan.md"
+    }
+   ]
+  },
+  {
+   "id": "sound.music-bed",
+   "title": "Quiet instrumental bed, no vocals",
+   "source": "creator",
+   "evidence": "",
+   "kinds": {},
+   "status": "active",
+   "placements": [
+    {
+     "section": "studio_sound_plan.music",
+     "order": 10,
+     "text": "- `music`: `queries` with exactly 3 short Freesound search queries (2 to 4 words each) for an instrumental bed that sits quietly under narration and fits the mood; name a feel and an instrument or style and end with \"loop\" or \"background\" (e.g. \"tense ambient pulse loop\", \"warm lofi piano background\", \"suspense synth drone loop\"). No vocals, no songs, nothing with a strong melody that fights the voice. `why`: one sentence."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from prompts/studio_sound_plan.md"
+    }
+   ]
+  },
+  {
+   "id": "retention.r1",
+   "title": "The proof comes right after the hook",
+   "source": "channel_data",
+   "evidence": "The reel that answered its hook in line two (Ramp 1, proof at 3.3 s) lost 22% of its 3-second viewers by 10 s; reels without a proof there lost 41-53%.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [],
+   "check": {
+    "engine": "retention",
+    "step": "retention",
+    "id": "R1",
+    "kind": "beat_after_hook",
+    "params": {
+     "beat": "proof",
+     "by_s": 4.5
+    },
+    "broken": "fail",
+    "confidence": "medium",
+    "fix": "make the line right after the hook the proof: the concrete how, what or result the hook promised, spoken by 4.5 s"
+   },
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from rules/retention.json"
+    }
+   ]
+  },
+  {
+   "id": "retention.r2",
+   "title": "The proof answers the hook",
+   "source": "channel_data",
+   "evidence": "Ramp 1's proof answered the hook and lost 22%; proofs that added more pain lost 36-40%, backstory or a repeated hook 41-53%.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [],
+   "check": {
+    "engine": "retention",
+    "step": "retention",
+    "id": "R2",
+    "kind": "label",
+    "params": {
+     "label": "proof_label",
+     "pass": [
+      "answers"
+     ]
+    },
+    "broken": "warn",
+    "confidence": "low",
+    "fix": "rewrite the line after the hook so it answers the hook with the concrete how, what or result, not more of the problem"
+   },
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from rules/retention.json"
+    }
+   ]
+  },
+  {
+   "id": "retention.r3",
+   "title": "No backstory before 15 s",
+   "source": "channel_data",
+   "evidence": "Setup lines before 15 s ('Hua ye ki...', 'Team ne teen mahine...') cost 16-18 points each, the steepest mid-reel drops; after 20 s backstory was harmless.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [],
+   "check": {
+    "engine": "retention",
+    "step": "retention",
+    "id": "R3",
+    "kind": "no_patterns_before",
+    "params": {
+     "before_s": 15,
+     "patterns": [
+      "\\bhua ye ki\\b",
+      "\\bmain [a-z]+\\b.*\\bchalata\\b",
+      "\\b(\\d+|ek|do|teen|chhe)\\s+(mahine|saal|hafte)\\s+pehle\\b",
+      "\\bteam ne\\b",
+      "\\bek din\\b",
+      "\\bnaam ki\\b.*\\bcompany\\b"
+     ]
+    },
+    "broken": "fail",
+    "confidence": "medium",
+    "fix": "move the setup after 15 s or drop it, keeping the line's place and beat"
+   },
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from rules/retention.json"
+    }
+   ]
+  },
+  {
+   "id": "retention.r4",
+   "title": "Line two doesn't repeat the hook",
+   "source": "channel_data",
+   "evidence": "Repeating the hook right after it ('...poora clone, sirf dedh ghante mein!') lost 20 points at 3.4x the normal pace.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [],
+   "check": {
+    "engine": "retention",
+    "step": "retention",
+    "id": "R4",
+    "kind": "label",
+    "params": {
+     "label": "proof_label",
+     "pass": [
+      "answers",
+      "more_pain",
+      "backstory",
+      "off_topic",
+      "missing"
+     ]
+    },
+    "broken": "warn",
+    "confidence": "low",
+    "fix": "make line two move the story forward instead of saying the hook again"
+   },
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from rules/retention.json"
+    }
+   ]
+  },
+  {
+   "id": "retention.r5",
+   "title": "The hook is a loss the viewer has felt",
+   "source": "channel_data",
+   "evidence": "Felt-loss hooks were skipped 27-34% of the time; speed-of-work and product claims 37-54%.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [],
+   "check": {
+    "engine": "retention",
+    "step": "retention",
+    "id": "R5",
+    "kind": "label",
+    "params": {
+     "label": "hook_kind",
+     "pass": [
+      "felt_loss"
+     ]
+    },
+    "broken": "fail",
+    "confidence": "medium",
+    "fix": "turn the hook into a loss the viewer has felt (money lost, time wasted, an everyday annoyance), at most 9 words; every number on the hook card must still be spoken"
+   },
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from rules/retention.json"
+    }
+   ]
+  },
+  {
+   "id": "retention.r6",
+   "title": "The part is 30-36 s long",
+   "source": "channel_data",
+   "evidence": "30-36 s parts kept 24-36% of viewers until the ask; 60 s parts kept 4-22%. Nothing shorter than 30 s has been tested.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [],
+   "check": {
+    "engine": "retention",
+    "step": "retention",
+    "id": "R6",
+    "kind": "length_range",
+    "params": {
+     "min_s": 30,
+     "max_s": 36,
+     "under": "warn"
+    },
+    "broken": "fail",
+    "confidence": "medium",
+    "fix": "only for a part longer than 36 s: shorten or merge wording in the lines that carry the least; never cut the hook, the proof, a turn word, the reveal or the ask, and never add words to reach a minimum length"
+   },
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from rules/retention.json"
+    }
+   ]
+  },
+  {
+   "id": "retention.r7",
+   "title": "The tool is named after its result",
+   "source": "channel_data",
+   "evidence": "'Ek developer ne AI se bola...' at 4.3 s was the worst 3-10 s loss (53%).",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [],
+   "check": {
+    "engine": "retention",
+    "step": "retention",
+    "id": "R7",
+    "kind": "label_line_outside",
+    "params": {
+     "label": "tool_line",
+     "not_in_s": [
+      3,
+      10
+     ]
+    },
+    "broken": "warn",
+    "confidence": "low",
+    "fix": "show what the tool did before naming it; move the name after 10 s"
+   },
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from rules/retention.json"
+    }
+   ]
+  },
+  {
+   "id": "retention.r8",
+   "title": "The ask is short",
+   "source": "channel_data",
+   "evidence": "Every reel lost 28-56% of its remaining viewers in the last 2 s; a short ask finishes before they go (an experiment).",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [],
+   "check": {
+    "engine": "retention",
+    "step": "retention",
+    "id": "R8",
+    "kind": "max_beat_length",
+    "params": {
+     "beat": "cta",
+     "max_s": 3.0
+    },
+    "broken": "warn",
+    "confidence": "low",
+    "fix": "keep the ask's one request and the named friend in 8 words or fewer"
+   },
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from rules/retention.json"
+    }
+   ]
+  },
+  {
+   "id": "retention.r9",
+   "title": "The reveal is the last story line",
+   "source": "channel_data",
+   "evidence": "Viewers who reach a reveal stay through it (0.4-0.6x the normal leaving pace).",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [],
+   "check": {
+    "engine": "retention",
+    "step": "retention",
+    "id": "R9",
+    "kind": "last_body_beat",
+    "params": {
+     "beat": "reveal"
+    },
+    "broken": "fail",
+    "confidence": "medium",
+    "fix": ""
+   },
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from rules/retention.json"
+    }
+   ]
+  },
+  {
+   "id": "retention.r10",
+   "title": "No re-hook after 8 s",
+   "source": "channel_data",
+   "evidence": "By 20 s the people a re-hook is for have already left.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [],
+   "check": {
+    "engine": "retention",
+    "step": "retention",
+    "id": "R10",
+    "kind": "no_beat_after",
+    "params": {
+     "beat": "rehook",
+     "after_s": 8
+    },
+    "broken": "warn",
+    "confidence": "low",
+    "fix": ""
+   },
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from rules/retention.json"
+    }
+   ]
+  },
+  {
+   "id": "retention.r11",
+   "title": "A turn at least every 8 s",
+   "source": "channel_data",
+   "evidence": "Turns are neutral in the curves, but long flat stretches are where viewers drift.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [],
+   "check": {
+    "engine": "retention",
+    "step": "retention",
+    "id": "R11",
+    "kind": "max_beat_gap",
+    "params": {
+     "beat": "turn",
+     "max_s": 8
+    },
+    "broken": "warn",
+    "confidence": "low",
+    "fix": ""
+   },
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from rules/retention.json"
+    }
+   ]
+  },
+  {
+   "id": "script.part-length",
+   "title": "How long a part is",
+   "source": "channel_data",
+   "evidence": "Decided 2026-11-19 from SpeakEZ stats: series parts are ~40 s; the Retention check's R6 measures 30-36 s (config.yaml before the rulebook).",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [
+    {
+     "key": "part_seconds",
+     "value": 40,
+     "step": "script",
+     "label": "Target length of a part",
+     "unit": "s"
+    },
+    {
+     "key": "part_words_max",
+     "value": 100,
+     "step": "hooks",
+     "label": "Most words in the whole part after hooks and CTA",
+     "unit": "words"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from config.yaml"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.shot-length",
+   "title": "How short and long a shot may be",
+   "source": "creator",
+   "evidence": "Planner limits from config.yaml (S5), before the rulebook.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [
+    {
+     "key": "shot_min",
+     "value": 1.2,
+     "step": "storyboard",
+     "label": "Shortest shot",
+     "unit": "s"
+    },
+    {
+     "key": "shot_max",
+     "value": 4.0,
+     "step": "storyboard",
+     "label": "Longest shot",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from config.yaml"
+    }
+   ]
+  },
+  {
+   "id": "voices.pace-and-pauses",
+   "title": "Voice speed and pauses",
+   "source": "creator",
+   "evidence": "Decided 2026-11-18: voice_tempo 1.1 (1.3 sounded rushed); gaps from config.yaml before the rulebook.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [
+    {
+     "key": "voice_tempo",
+     "value": 1.1,
+     "step": "voices",
+     "label": "Speed-up applied to the voice after it is made (pitch kept)",
+     "unit": "x"
+    },
+    {
+     "key": "voice_line_gap",
+     "value": 0.15,
+     "step": "voices",
+     "label": "Pause between two lines",
+     "unit": "s"
+    },
+    {
+     "key": "voice_scene_gap",
+     "value": 0.45,
+     "step": "voices",
+     "label": "Pause between two scenes",
+     "unit": "s"
+    },
+    {
+     "key": "voice_sudden_extra",
+     "value": 0.25,
+     "step": "voices",
+     "label": "Extra pause before a sudden line",
+     "unit": "s"
+    },
+    {
+     "key": "voice_lead_in",
+     "value": 0.2,
+     "step": "voices",
+     "label": "Silence before the first line",
+     "unit": "s"
+    },
+    {
+     "key": "voice_tail",
+     "value": 0.6,
+     "step": "voices",
+     "label": "Silence after the last line",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from config.yaml"
+    }
+   ]
+  },
+  {
+   "id": "sound.turn-hits",
+   "title": "A sound hit on every turn and reveal",
+   "source": "research",
+   "evidence": "Decided 2026-11-19 (research report): every turn gets a sound hit (one Freesound pick, reused).",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [
+    {
+     "key": "turn_hits",
+     "value": true,
+     "step": "sound",
+     "label": "A sound hit on every turn and reveal line",
+     "unit": ""
+    },
+    {
+     "key": "turn_hit_query",
+     "value": "short cinematic whoosh impact hit",
+     "step": "sound",
+     "label": "What to search for when picking the hit sound",
+     "unit": ""
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 1,
+     "change": "Moved in from config.yaml"
+    }
+   ]
+  }
+ ]
+}

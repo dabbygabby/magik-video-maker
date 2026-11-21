@@ -12,7 +12,7 @@ from pathlib import Path
 
 from rich.console import Console
 
-from reelgen import render
+from reelgen import render, rulebook
 from reelgen.config import ROOT
 from reelgen.job import Job, StageError, rel
 from reelgen.llm import LLM
@@ -339,6 +339,7 @@ def run(job: Job, cfg: dict) -> None:
         "warnings": _brief(warnings),
         "snapshots": [str(p.relative_to(job.dir)) if p.is_relative_to(job.dir) else str(p) for p in snaps],
         "notes": creative.get("notes", ""),
+        "rulebook_version": rulebook.version(),   # the rules it was animated with (decision 0022)
     })
     (cache_dir / "_complete").write_text("")
     say(f"compose: {rounds} fix round(s), {len(errors)} errors, {len(warnings)} warnings")

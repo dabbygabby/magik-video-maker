@@ -130,7 +130,7 @@ export function RetentionView({ storyId, live, canEdit, onApply }: Props) {
   return (
     <Tabs defaultValue={String(parts[0].part)} className="gap-3">
       {rules}
-      <TabsList className="h-auto flex-wrap">
+      <TabsList className="flex-wrap group-data-horizontal/tabs:h-auto">
         {parts.map((p) => (
           <TabsTrigger key={p.part} value={String(p.part)}>
             {p.checks.some((c) => c.status === "fail") && <TriangleAlert className="text-destructive" aria-label="Has failing checks" />}

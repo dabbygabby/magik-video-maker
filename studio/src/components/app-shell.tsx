@@ -30,7 +30,7 @@ const STUDY_CRUMBS: Record<string, string> = {
   "/reel-study/reels": "Reels",
   "/reel-study/reels/[id]": "Reel",
   "/reel-study/jobs/[id]": "Run",
-  "/reel-study/rulebook": "Rulebook",
+  "/reel-study/rulebook": "Beliefs",
   "/reel-study/rulebook/[id]": "Belief",
   "/reel-study/playbook": "Playbook",
   "/reel-study/write": "Write a script",
@@ -40,6 +40,7 @@ const STUDY_CRUMBS: Record<string, string> = {
 
 function topCrumb(pathname: string): { label: string; href: string } {
   if (pathname.startsWith("/stories")) return { label: "Stories", href: "/stories" };
+  if (pathname === "/rules") return { label: "Rules", href: "/rules" };
   if (pathname in STUDY_CRUMBS) return { label: "Reel study", href: "/reel-study/reels" };
   return { label: "Library", href: "/library/cast" };
 }

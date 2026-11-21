@@ -1,7 +1,7 @@
 """Pydantic models for the studio API (mirror of the TypeScript contract in studio/)."""
 from __future__ import annotations
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
@@ -1000,3 +1000,93 @@ class StudyScriptRequest(BaseModel):
     production: str | None = None
     audience: str | None = None
     notes: str | None = None
+
+
+# ------------------------------------------------------------------------------------------ Rules (decision 0022)
+
+RuleSource = Literal["creator", "channel_data", "research", "reel_study"]
+RuleStep = Literal["script", "hooks", "retention", "storyboard", "voices", "sound", "animation"]
+
+
+class RulePlacement(BaseModel):
+    section: str
+    order: int | float = 0
+    text: str
+
+
+class RuleSetting(BaseModel):
+    key: str
+    value: bool | int | float | str
+    step: RuleStep
+    label: str = ""
+    unit: str = ""
+
+
+class Rule(BaseModel):
+    id: str = Field(min_length=3, max_length=80, pattern=r"^[a-z]+\.[a-z0-9][a-z0-9\-]*$")
+    title: str = Field(min_length=1, max_length=120)
+    source: RuleSource
+    evidence: str = ""
+    kinds: dict[str, list[str]] = Field(default_factory=dict)
+    status: Literal["active", "retired"] = "active"
+    placements: list[RulePlacement] = Field(default_factory=list)
+    settings: list[RuleSetting] = Field(default_factory=list)
+    check: dict[str, Any] | None = None
+    history: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class RuleView(Rule):
+    steps: list[RuleStep] = Field(default_factory=list)
+    state: Literal["new", "edited", "retired", ""] = ""
+
+
+class RuleSection(BaseModel):
+    prompt: str
+    step: RuleStep
+    title: str
+
+
+class RuleVersion(BaseModel):
+    version: int
+    published_at: str
+    note: str = ""
+    rules: int
+
+
+class PlaybookRule(BaseModel):
+    id: str
+    kind: str
+    text: str
+    target: str = ""
+    steps: list[RuleStep] = Field(default_factory=list)
+
+
+class PlaybookRules(BaseModel):
+    version: int | None = None
+    items: list[PlaybookRule] = Field(default_factory=list)
+
+
+class RulesView(BaseModel):
+    draft_version: int
+    published_version: int | None = None
+    published_at: str = ""
+    changed: list[str] = Field(default_factory=list)
+    steps: list[RuleStep] = Field(default_factory=list)
+    sections: dict[str, RuleSection] = Field(default_factory=dict)
+    rules: list[RuleView] = Field(default_factory=list)
+    versions: list[RuleVersion] = Field(default_factory=list)
+    playbook: PlaybookRules = Field(default_factory=PlaybookRules)
+
+
+class PublishRulesRequest(BaseModel):
+    note: str = Field(default="", max_length=500)
+
+
+class RulePrompt(BaseModel):
+    name: str
+    text: str
+
+
+class RulePrompts(BaseModel):
+    step: RuleStep
+    prompts: list[RulePrompt] = Field(default_factory=list)

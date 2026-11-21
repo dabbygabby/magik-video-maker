@@ -212,7 +212,7 @@ export default function BeliefPage() {
         <title>{id ?? "Belief"} · ReelGen studio</title>
       </Head>
       <Link href="/reel-study/rulebook" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ChevronLeft className="size-4" /> Rulebook
+        <ChevronLeft className="size-4" /> Beliefs
       </Link>
       {body}
     </div>

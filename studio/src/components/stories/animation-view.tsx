@@ -27,7 +27,7 @@ export function AnimationView({ storyId, live, onRedoShot, onReanimatePart }: Pr
   const { parts } = anim.data;
   return (
     <Tabs defaultValue={String(parts[0]?.part ?? 1)}>
-      <TabsList className="h-auto flex-wrap">
+      <TabsList className="flex-wrap group-data-horizontal/tabs:h-auto">
         {parts.map((p) => (
           <TabsTrigger key={p.part} value={String(p.part)}>Part {p.part}</TabsTrigger>
         ))}
