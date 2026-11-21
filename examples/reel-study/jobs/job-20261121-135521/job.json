@@ -1,0 +1,1484 @@
+{
+  "id": "job-20261121-135521",
+  "created": "2026-11-21T13:55:21+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DesSAfgu3mw/",
+    "shortcode": "DesSAfgu3mw"
+  },
+  "video": {
+    "original_name": "ig-DesSAfgu3mw.mp4",
+    "file": "input/ig-DesSAfgu3mw.mp4",
+    "size": 24057868,
+    "duration": 112.58
+  },
+  "meta": {
+    "creator": "plotshift.studios",
+    "creator_name": "plotshift.studios",
+    "views": 589048,
+    "likes": 47028,
+    "comments": 5502,
+    "shares": 4047,
+    "posted": "2026-10-19",
+    "duration": 112.58300018310547,
+    "creator_id": "47305029984",
+    "verified": false,
+    "account_type": "creator",
+    "reposts": 2013,
+    "counts_hidden": false,
+    "posted_at": "2026-10-19T22:05:51+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "plotshift.studios",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": true,
+    "from_template": false,
+    "age_days": 32.4,
+    "views_per_day": 18180,
+    "share_rate": 6.9,
+    "like_rate": 79.8,
+    "comment_rate": 9.3,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T13:55:30+05:30",
+    "caption": "THE RESULTS ARE IN:\n🟢 LURE HIM OUTSIDE — 51%\n⚪ SHOW BEN — 49%\n\nYou chose to take the deal. Now you have to live with what happens outside.\n\n$20 million. One old friend. A promise you might regret trusting.\n\nPART 4 is here.\n\nSpecial thanks to our Premium Pass holders:\n\n@ewan__x1\n@2turntvince\n@zair3m_\n@101wajid \n\nWhat do you do next? Comment your choice:\n🚗 HELP BEN ESCAPE\n💰 LET THEM TAKE HIM\n\nYour vote decides what happens in Part 5.\n\n#PlotshiftStudios #InteractiveStory #YouDecide #Part4",
+    "format": "story",
+    "url": "https://www.instagram.com/reel/DesSAfgu3mw/",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 37,
+    "calls": 117,
+    "minutes": 15,
+    "jev_requests": 76
+  },
+  "reel": "reel-018",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T13:55:22+05:30",
+      "ended": "2026-11-21T13:55:30+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T13:57:21+05:30",
+      "ended": "2026-11-21T13:57:29+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T13:57:29+05:30",
+      "ended": "2026-11-21T13:57:30+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T13:57:30+05:30",
+      "ended": "2026-11-21T13:59:36+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 76,
+      "total": 76,
+      "started": "2026-11-21T13:57:30+05:30",
+      "ended": "2026-11-21T13:59:36+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T13:59:36+05:30",
+      "ended": "2026-11-21T13:59:36+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 38,
+      "total": 38,
+      "started": "2026-11-21T13:59:36+05:30",
+      "ended": "2026-11-21T14:00:40+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:02:43+05:30",
+      "ended": "2026-11-21T14:02:43+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:02:43+05:30",
+      "ended": "2026-11-21T14:02:43+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart for the playbook",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:00:40+05:30",
+      "ended": "2026-11-21T14:02:43+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:02:43+05:30",
+      "ended": "2026-11-21T14:02:43+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Part four. You voted to get Ben outside, and it was close.",
+      "twin_said": "You were offered twenty million dollars to betray Ben. Part four.",
+      "actual_said": "",
+      "book_total": 3.47,
+      "twin_total": 3.5,
+      "lead": -0.03
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "(nothing said; dark music keeps playing)",
+      "twin_said": "(nothing said, only music)",
+      "actual_said": "Most of",
+      "book_total": 2.09,
+      "twin_total": 2.43,
+      "lead": -0.34
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you will never be rich, because you're scared",
+      "twin_said": "Most of you will never be rich, because you think",
+      "actual_said": "you chose lure him outside. It was a close call.",
+      "book_total": 3.33,
+      "twin_total": 3.8,
+      "lead": -0.47
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So Jake stood up and said, Ben, come outside with me for a sec.",
+      "twin_said": "So you lean in and tell him, let's talk outside.",
+      "actual_said": "You conceal the message and say, flashing",
+      "book_total": 4.08,
+      "twin_total": 5.08,
+      "lead": -1.0
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "a smile, \"Hey, let's get some fresh air for a sec.\"",
+      "twin_said": "a smile, \"Let's step outside, I need some air.\"",
+      "actual_said": "the cash, \"I brought one bag. It's in my car.\"",
+      "book_total": 3.71,
+      "twin_total": 3.47,
+      "lead": 0.24
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "He narrows his eyes and stands. \"Show me.\" You walk out into the rain.",
+      "twin_said": "He stares at the cash, then nods. \"Show me.\"",
+      "actual_said": "Ben eyes your phone and asks, \"Was that",
+      "book_total": 3.35,
+      "twin_total": 5.22,
+      "lead": -1.87
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "him?\" Your heart pounds. Do you lie, or tell Ben the truth?",
+      "twin_said": "him?\" You shake your head and say, \"Just my mom.\"",
+      "actual_said": "them? What did they say?\" You freeze,",
+      "book_total": 4.65,
+      "twin_total": 5.28,
+      "lead": -0.63
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "then lie: \"Nobody. Just my mom.\" Ben doesn't buy it.",
+      "twin_said": "the text says, \"Come alone. Or he dies.\"",
+      "actual_said": "mouth slightly open. Nothing comes out.",
+      "book_total": 3.88,
+      "twin_total": 4.56,
+      "lead": -0.68
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Ben leans back, eyes narrowing. \"You're hiding something.\"",
+      "twin_said": "Ben's jaw tightens. \"You told them, didn't you?\"",
+      "actual_said": "Ben checks the entrance and says, \"We gotta leave now.",
+      "book_total": 5.04,
+      "twin_total": 4.82,
+      "lead": 0.22
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "before they find us.\" You look toward the door and see",
+      "twin_said": "\" You grab your hoodie and slide out of the booth, but the door swings open.",
+      "actual_said": "Show me the bag, and I'll follow you in my car.\" You",
+      "book_total": 5.35,
+      "twin_total": 5.11,
+      "lead": 0.24
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "You grab the bag from under the table and stand up.",
+      "twin_said": "You grab the bag and follow him out into the rain.",
+      "actual_said": "push open the diner door. Then you realize",
+      "book_total": 5.19,
+      "twin_total": 6.12,
+      "lead": -0.93
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "there's a black van parked right next to your car, engine running.",
+      "twin_said": "your car is gone. Someone took it while you were inside.",
+      "actual_said": "it was all a dream.",
+      "book_total": 5.06,
+      "twin_total": 5.24,
+      "lead": -0.18
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "",
+      "twin_said": "But then you look down, and the bag is right next to your bed.",
+      "actual_said": "Just kidding. Gotcha. It's actually",
+      "book_total": 4.07,
+      "twin_total": 3.95,
+      "lead": 0.12
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "a time loop. And you're back at the diner.",
+      "twin_said": "a time loop. And it starts all over again.",
+      "actual_said": "just after midnight. The parking lot is nearly empty.",
+      "book_total": 5.14,
+      "twin_total": 5.46,
+      "lead": -0.32
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Only two cars outside the diner. You and your friend walk in",
+      "twin_said": "Only two cars sit outside the diner, and rain",
+      "actual_said": "Ben scans the lot as you approach your car.",
+      "book_total": 6.16,
+      "twin_total": 6.42,
+      "lead": -0.26
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Then he stops. Someone is standing next to your car.",
+      "twin_said": "Then he stops and grabs your arm. \"Don't move,\" he whispers.",
+      "actual_said": "He asks, \"Where's the bag?\" You answer,",
+      "book_total": 4.28,
+      "twin_total": 4.67,
+      "lead": -0.39
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "\"It's in the trunk.\" Ben pops it open and",
+      "twin_said": "\"It's in the trunk.\" He nods and says, \"Open it.\"",
+      "actual_said": "\"Here, in the trunk.\" You open the trunk.",
+      "book_total": 6.88,
+      "twin_total": 6.53,
+      "lead": 0.35
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "It's empty. The bag is gone. Ben stares at you.",
+      "twin_said": "But it's empty. The bag is gone.",
+      "actual_said": "No bag, just some old flyers. Both",
+      "book_total": 6.55,
+      "twin_total": 8.03,
+      "lead": -1.48
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "of you just stare at it. Then he looks at you and says,",
+      "twin_said": "Both of you stare at each other in silence.",
+      "actual_said": "bags are still at home. You keep your eyes on the trunk.",
+      "book_total": 4.76,
+      "twin_total": 4.22,
+      "lead": 0.54
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "You can't look at him. He just sighs and says,",
+      "twin_said": "He steps closer. \"So where's the bag?\"",
+      "actual_said": "It's easier than looking at him. Ben slowly",
+      "book_total": 7.32,
+      "twin_total": 5.52,
+      "lead": 1.8
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "closes the trunk. Neither of you says a word.",
+      "twin_said": "closes the trunk. Neither of you says a word.",
+      "actual_said": "turns toward you. When he speaks, the urgency",
+      "book_total": 6.39,
+      "twin_total": 6.62,
+      "lead": -0.23
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "is gone from his voice. \"Is there any way we can still make it?\"",
+      "twin_said": "is gone from his voice. \"We'll figure it out.\"",
+      "actual_said": "is gone. \"What did they offer you?\" An engine",
+      "book_total": 6.6,
+      "twin_total": 6.84,
+      "lead": -0.24
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 69.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "An engine rebuild and two thousand in cash, you say quietly.",
+      "twin_said": "An engine starts somewhere across the lot. You don't answer.",
+      "actual_said": "roars. Headlights swing toward you. The",
+      "book_total": 5.04,
+      "twin_total": 6.43,
+      "lead": -1.39
+    },
+    {
+      "round": 23,
+      "hook": false,
+      "t0": 69.0,
+      "t1": 72.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "The man shoves you behind him. \"Get in the car. Now.\"",
+      "twin_said": "The van door slides open. \"Get in. Now.\"",
+      "actual_said": "car isn't slowing down. Ben grabs your hoodie and yanks",
+      "book_total": 6.29,
+      "twin_total": 6.71,
+      "lead": -0.42
+    },
+    {
+      "round": 24,
+      "hook": false,
+      "t0": 72.0,
+      "t1": 75.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you backward. The car rips past, inches from your chest.",
+      "twin_said": "you backward. The car rips past, inches from your face.",
+      "actual_said": "you aside. His shoulder slams against your car.",
+      "book_total": 7.41,
+      "twin_total": 7.55,
+      "lead": -0.14
+    },
+    {
+      "round": 25,
+      "hook": false,
+      "t0": 75.0,
+      "t1": 78.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "The car tears past, inches from where you stood.",
+      "twin_said": "The car tears past, missing you by inches.",
+      "actual_said": "He drops to one knee, gasping. Their car sweeps",
+      "book_total": 5.29,
+      "twin_total": 5.49,
+      "lead": -0.2
+    },
+    {
+      "round": 26,
+      "hook": false,
+      "t0": 78.0,
+      "t1": 81.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "past, inches from where you stood, and vanishes into the dark.",
+      "twin_said": "past, inches away, and speeds out of the lot. You rush to Ben.",
+      "actual_said": "through where you stood, brakes screaming. It",
+      "book_total": 7.33,
+      "twin_total": 7.98,
+      "lead": -0.65
+    },
+    {
+      "round": 27,
+      "hook": false,
+      "t0": 81.0,
+      "t1": 84.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "It misses you by inches. The car doesn't stop. It",
+      "twin_said": "It doesn't stop. It speeds off into the dark.",
+      "actual_said": "stops nearby. Two men get out. Ben struggles",
+      "book_total": 6.38,
+      "twin_total": 5.83,
+      "lead": 0.55
+    },
+    {
+      "round": 28,
+      "hook": false,
+      "t0": 84.0,
+      "t1": 87.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to his feet. They grab him by the arms and",
+      "twin_said": "to his feet as they walk toward him. \"Get in the car,\"",
+      "actual_said": "to stand, clutching his shoulder. You grip your keys.",
+      "book_total": 8.72,
+      "twin_total": 7.34,
+      "lead": 1.38
+    },
+    {
+      "round": 29,
+      "hook": false,
+      "t0": 87.0,
+      "t1": 90.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "The two men start walking toward you, fast.",
+      "twin_said": "The men walk toward you, slow and silent.",
+      "actual_said": "Help Ben into your car, or step aside",
+      "book_total": 5.41,
+      "twin_total": 5.62,
+      "lead": -0.21
+    },
+    {
+      "round": 30,
+      "hook": false,
+      "t0": 90.0,
+      "t1": 93.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and let the two men take him? Choose wisely.",
+      "twin_said": "and let them take him. What do you do?",
+      "actual_said": "and hope they let you keep the twenty million. He knew you",
+      "book_total": 3.44,
+      "twin_total": 3.16,
+      "lead": 0.28
+    },
+    {
+      "round": 31,
+      "hook": false,
+      "t0": 93.0,
+      "t1": 96.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "would hesitate. Ben looks up at you and whispers, please.",
+      "twin_said": "would never leave him behind. You open the door and help him in.",
+      "actual_said": "set him up. He saved you anyway. The men",
+      "book_total": 6.73,
+      "twin_total": 6.02,
+      "lead": 0.71
+    },
+    {
+      "round": 32,
+      "hook": false,
+      "t0": 96.0,
+      "t1": 99.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "The men who paid you were never after Ben. They wanted you.",
+      "twin_said": "The men who paid you are pulling into the lot right now.",
+      "actual_said": "close in. They promised you wouldn't be harmed. But",
+      "book_total": 4.87,
+      "twin_total": 5.86,
+      "lead": -0.99
+    },
+    {
+      "round": 33,
+      "hook": false,
+      "t0": 99.0,
+      "t1": 102.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "But nobody promised anything about Ben. They grab him",
+      "twin_said": "But they never said anything about Ben. They drag him",
+      "actual_said": "without Ben, that car would've hit you. Were they even",
+      "book_total": 7.55,
+      "twin_total": 7.1,
+      "lead": 0.45
+    },
+    {
+      "round": 34,
+      "hook": false,
+      "t0": 102.0,
+      "t1": 105.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Were they even trying to protect you? Or was Ben",
+      "twin_said": "planning to keep that promise? Or was it all a lie?",
+      "actual_said": "going to stop? What do you do? Comment",
+      "book_total": 5.74,
+      "twin_total": 5.62,
+      "lead": 0.12
+    },
+    {
+      "round": 35,
+      "hook": false,
+      "t0": 105.0,
+      "t1": 108.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Comment below and follow for part two.",
+      "twin_said": "Comment below. Option A: run with the men, or B: stay with Ben.",
+      "actual_said": "\"Help Ben escape\" or \"Let them take him.\"",
+      "book_total": 6.32,
+      "twin_total": 6.59,
+      "lead": -0.27
+    },
+    {
+      "round": 36,
+      "hook": false,
+      "t0": 108.0,
+      "t1": 111.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "",
+      "twin_said": "",
+      "actual_said": "Your vote decides what happens next.",
+      "book_total": 4.11,
+      "twin_total": 4.51,
+      "lead": -0.4
+    },
+    {
+      "round": 37,
+      "hook": false,
+      "t0": 111.0,
+      "t1": 112.58,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "",
+      "twin_said": "",
+      "actual_said": "",
+      "book_total": 6.41,
+      "twin_total": 6.3,
+      "lead": 0.11
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T13:55:30+05:30",
+      "text": "Downloaded: @plotshift.studios, 589,048 views, 47,028 likes, 5,502 comments, 4,047 shares, 1:53"
+    },
+    {
+      "t": "2026-11-21T13:57:29+05:30",
+      "text": "Breakdown done: 112.6 s, 113 screenshots, 294 words"
+    },
+    {
+      "t": "2026-11-21T13:57:30+05:30",
+      "text": "Dealt reel-018: 37 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T13:57:40+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:41+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:41+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:42+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:44+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:45+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T13:57:45+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:48+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:53+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:54+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:54+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:56+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:57+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:57+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:57:58+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:01+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:04+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:04+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:07+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:08+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:09+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:09+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:11+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:14+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:15+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:18+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:19+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:20+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:20+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:21+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:23+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:25+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:26+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:30+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:31+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:33+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:33+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:35+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:35+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:36+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:38+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:42+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:43+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:45+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:46+05:30",
+      "text": "Round 23, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:47+05:30",
+      "text": "Round 23, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:48+05:30",
+      "text": "Round 24, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:49+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:49+05:30",
+      "text": "Round 24, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:54+05:30",
+      "text": "Round 25, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:56+05:30",
+      "text": "Round 26, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:57+05:30",
+      "text": "Round 26, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:58:58+05:30",
+      "text": "Round 28, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:00+05:30",
+      "text": "Round 27, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:01+05:30",
+      "text": "Round 27, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:01+05:30",
+      "text": "Round 25, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:01+05:30",
+      "text": "Round 28, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:06+05:30",
+      "text": "Round 29, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:08+05:30",
+      "text": "Round 29, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:11+05:30",
+      "text": "Round 30, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:11+05:30",
+      "text": "Round 30, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:14+05:30",
+      "text": "Round 32, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:14+05:30",
+      "text": "Round 31, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:14+05:30",
+      "text": "Round 31, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:16+05:30",
+      "text": "Round 32, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:19+05:30",
+      "text": "Round 33, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:21+05:30",
+      "text": "Round 33, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:23+05:30",
+      "text": "Round 34, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:23+05:30",
+      "text": "Round 34, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:25+05:30",
+      "text": "Round 35, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:26+05:30",
+      "text": "Round 35, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:27+05:30",
+      "text": "Round 36, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:29+05:30",
+      "text": "Round 37, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:29+05:30",
+      "text": "Round 37, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:30+05:30",
+      "text": "Round 36, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:33+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:36+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T13:59:36+05:30",
+      "text": "Format: story (the note-taker called it: narrated interactive story episode (choose-your-path); the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-21T13:59:36+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T13:59:43+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 2 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T13:59:43+05:30",
+      "text": "Round 1 judged: with the rulebook 2.09, without it 2.43"
+    },
+    {
+      "t": "2026-11-21T13:59:46+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T13:59:46+05:30",
+      "text": "Round 3 judged: with the rulebook 4.08, without it 5.08"
+    },
+    {
+      "t": "2026-11-21T13:59:47+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T13:59:47+05:30",
+      "text": "Round 5 judged: with the rulebook 3.35, without it 5.22"
+    },
+    {
+      "t": "2026-11-21T13:59:47+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T13:59:47+05:30",
+      "text": "Round 6 judged: with the rulebook 4.65, without it 5.28"
+    },
+    {
+      "t": "2026-11-21T13:59:49+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 4 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T13:59:49+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 3.47, without it 3.50"
+    },
+    {
+      "t": "2026-11-21T13:59:49+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T13:59:49+05:30",
+      "text": "Round 7 judged: with the rulebook 3.88, without it 4.56"
+    },
+    {
+      "t": "2026-11-21T13:59:50+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 5 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T13:59:50+05:30",
+      "text": "Round 2 judged: with the rulebook 3.33, without it 3.80"
+    },
+    {
+      "t": "2026-11-21T13:59:51+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T13:59:51+05:30",
+      "text": "Round 4 judged: with the rulebook 3.71, without it 3.47"
+    },
+    {
+      "t": "2026-11-21T13:59:56+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 4 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T13:59:56+05:30",
+      "text": "Round 8 judged: with the rulebook 5.04, without it 4.82"
+    },
+    {
+      "t": "2026-11-21T13:59:56+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T13:59:56+05:30",
+      "text": "Round 9 judged: with the rulebook 5.35, without it 5.11"
+    },
+    {
+      "t": "2026-11-21T13:59:57+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T13:59:57+05:30",
+      "text": "Round 11 judged: with the rulebook 5.06, without it 5.24"
+    },
+    {
+      "t": "2026-11-21T14:00:00+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:00+05:30",
+      "text": "Round 10 judged: with the rulebook 5.19, without it 6.12"
+    },
+    {
+      "t": "2026-11-21T14:00:01+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:01+05:30",
+      "text": "Round 15 judged: with the rulebook 4.28, without it 4.67"
+    },
+    {
+      "t": "2026-11-21T14:00:01+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:01+05:30",
+      "text": "Round 12 judged: with the rulebook 4.07, without it 3.95"
+    },
+    {
+      "t": "2026-11-21T14:00:02+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:02+05:30",
+      "text": "Round 14 judged: with the rulebook 6.16, without it 6.42"
+    },
+    {
+      "t": "2026-11-21T14:00:03+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:03+05:30",
+      "text": "Round 13 judged: with the rulebook 5.14, without it 5.46"
+    },
+    {
+      "t": "2026-11-21T14:00:06+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:06+05:30",
+      "text": "Round 17 judged: with the rulebook 6.55, without it 8.03"
+    },
+    {
+      "t": "2026-11-21T14:00:08+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:08+05:30",
+      "text": "Round 16 judged: with the rulebook 6.88, without it 6.53"
+    },
+    {
+      "t": "2026-11-21T14:00:08+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:08+05:30",
+      "text": "Round 18 judged: with the rulebook 4.76, without it 4.22"
+    },
+    {
+      "t": "2026-11-21T14:00:12+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:12+05:30",
+      "text": "Round 19 judged: with the rulebook 7.32, without it 5.52"
+    },
+    {
+      "t": "2026-11-21T14:00:12+05:30",
+      "text": "Round 20 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:12+05:30",
+      "text": "Round 20 judged: with the rulebook 6.39, without it 6.62"
+    },
+    {
+      "t": "2026-11-21T14:00:14+05:30",
+      "text": "Round 22 judged by Jev; Opus re-checked 4 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:14+05:30",
+      "text": "Round 22 judged: with the rulebook 5.04, without it 6.43"
+    },
+    {
+      "t": "2026-11-21T14:00:14+05:30",
+      "text": "Round 23 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:14+05:30",
+      "text": "Round 23 judged: with the rulebook 6.29, without it 6.71"
+    },
+    {
+      "t": "2026-11-21T14:00:16+05:30",
+      "text": "Round 24 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:16+05:30",
+      "text": "Round 24 judged: with the rulebook 7.41, without it 7.55"
+    },
+    {
+      "t": "2026-11-21T14:00:17+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:17+05:30",
+      "text": "Round 21 judged: with the rulebook 6.60, without it 6.84"
+    },
+    {
+      "t": "2026-11-21T14:00:19+05:30",
+      "text": "Round 26 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:19+05:30",
+      "text": "Round 26 judged: with the rulebook 7.33, without it 7.98"
+    },
+    {
+      "t": "2026-11-21T14:00:21+05:30",
+      "text": "Round 25 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:21+05:30",
+      "text": "Round 25 judged: with the rulebook 5.29, without it 5.49"
+    },
+    {
+      "t": "2026-11-21T14:00:22+05:30",
+      "text": "Round 27 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:22+05:30",
+      "text": "Round 27 judged: with the rulebook 6.38, without it 5.83"
+    },
+    {
+      "t": "2026-11-21T14:00:23+05:30",
+      "text": "Round 28 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:23+05:30",
+      "text": "Round 28 judged: with the rulebook 8.72, without it 7.34"
+    },
+    {
+      "t": "2026-11-21T14:00:27+05:30",
+      "text": "Round 30 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:27+05:30",
+      "text": "Round 30 judged: with the rulebook 3.44, without it 3.16"
+    },
+    {
+      "t": "2026-11-21T14:00:28+05:30",
+      "text": "Round 29 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:28+05:30",
+      "text": "Round 29 judged: with the rulebook 5.41, without it 5.62"
+    },
+    {
+      "t": "2026-11-21T14:00:29+05:30",
+      "text": "Round 31 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:29+05:30",
+      "text": "Round 31 judged: with the rulebook 6.73, without it 6.02"
+    },
+    {
+      "t": "2026-11-21T14:00:30+05:30",
+      "text": "Round 32 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:30+05:30",
+      "text": "Round 32 judged: with the rulebook 4.87, without it 5.86"
+    },
+    {
+      "t": "2026-11-21T14:00:32+05:30",
+      "text": "Round 33 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:32+05:30",
+      "text": "Round 33 judged: with the rulebook 7.55, without it 7.10"
+    },
+    {
+      "t": "2026-11-21T14:00:32+05:30",
+      "text": "Round 37 judged by Jev; Opus re-checked 1 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:32+05:30",
+      "text": "Round 37 judged: with the rulebook 6.41, without it 6.30"
+    },
+    {
+      "t": "2026-11-21T14:00:33+05:30",
+      "text": "Round 36 judged by Jev; Opus re-checked 2 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:33+05:30",
+      "text": "Round 36 judged: with the rulebook 4.11, without it 4.51"
+    },
+    {
+      "t": "2026-11-21T14:00:33+05:30",
+      "text": "Round 35 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:33+05:30",
+      "text": "Round 35 judged: with the rulebook 6.32, without it 6.59"
+    },
+    {
+      "t": "2026-11-21T14:00:40+05:30",
+      "text": "Round 34 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:00:40+05:30",
+      "text": "Round 34 judged: with the rulebook 5.74, without it 5.62"
+    },
+    {
+      "t": "2026-11-21T14:02:43+05:30",
+      "text": "Anatomy: story, animation, 18 beats, hook story_in_motion, ending cliffhanger"
+    },
+    {
+      "t": "2026-11-21T14:02:43+05:30",
+      "text": "E16: active to retired (net -7.0 (24 wins, 31 losses) with losses on 4 reels)"
+    },
+    {
+      "t": "2026-11-21T14:02:43+05:30",
+      "text": "E22: active to retired (net -4.0 (0 wins, 4 losses) with losses on 3 reels)"
+    },
+    {
+      "t": "2026-11-21T14:02:43+05:30",
+      "text": "E70: active to retired (net -7.0 (4 wins, 11 losses) with losses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T14:02:43+05:30",
+      "text": "E73: active to retired (net -4.0 (0 wins, 4 losses) with losses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T14:02:43+05:30",
+      "text": "Scored: lead -0.17"
+    },
+    {
+      "t": "2026-11-21T14:02:43+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-21T14:02:43+05:30",
+      "text": "Research pass not due: 2 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-21T14:02:45+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T14:02:46+05:30",
+      "text": "Freed 312.1 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.17,
+    "hook_lead": -0.03,
+    "book_total": 5.38,
+    "twin_total": 5.55,
+    "movements": [
+      {
+        "id": "E16",
+        "statement": "Speech never stops: narration runs continuously at about 2.7 to 3.2 words a second (8 to 10 words in 3 seconds), with no silent title, pause or music-only stretch.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -7.0 (24 wins, 31 losses) with losses on 4 reels"
+      },
+      {
+        "id": "E22",
+        "statement": "The opening makes one claim only: the on-screen card (3 to 7 words), the first spoken line (5 to 10 words) and the first frame all say the same thing, and every number on the card is also spoken.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -4.0 (0 wins, 4 losses) with losses on 3 reels"
+      },
+      {
+        "id": "E70",
+        "statement": "After an item or problem is named, the next 3-second window stays on that same item with a concrete example, a filled-in version or a visible consequence. It does not move on to the next item. Only lists with under 2 s per item skip this.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -7.0 (4 wins, 11 losses) with losses on 2 reels"
+      },
+      {
+        "id": "E73",
+        "statement": "The hook's headline number comes back on screen near the payoff as a visible match: a running counter reaches it, or a wall or list fills up to it. It is not left as a one-time claim.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -4.0 (0 wins, 4 losses) with losses on 2 reels"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 115,
+  "cost_usd": 21.384534,
+  "jev_requests": 76,
+  "jev_tokens": 833493,
+  "jev_cost_usd": 0.035008,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T13:55:30+05:30",
+      "views": 589048,
+      "likes": 47028,
+      "comments": 5502,
+      "shares": 4047,
+      "reposts": 2013,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "cleaned": {
+    "at": "2026-11-21T14:02:46+05:30",
+    "freed_mb": 312.1,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

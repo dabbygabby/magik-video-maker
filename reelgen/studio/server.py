@@ -9,7 +9,7 @@ from reelgen import styles
 from reelgen.config import ROOT, load_env
 from reelgen.job import StageError
 from reelgen.studio import (
-    freesound, library, look_recreate, look_trace, looks, script_improvements, stories, story_animation, story_audio, story_design, story_retention, story_storyboard, story_views, tasks, voices)
+    freesound, library, look_recreate, look_trace, looks, reel_study, script_improvements, stories, story_animation, story_audio, story_design, story_retention, story_storyboard, story_views, tasks, voices)
 from reelgen.studio.schemas import (
     AddSoundRequest,
     ApproveRecreationRequest,
@@ -60,6 +60,7 @@ from reelgen.studio.schemas import (
 
 load_env()
 app = FastAPI(title="ReelGen studio")
+app.include_router(reel_study.router)
 
 
 @app.exception_handler(KeyError)

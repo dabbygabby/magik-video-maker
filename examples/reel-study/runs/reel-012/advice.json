@@ -1,0 +1,92 @@
+{
+  "reel": "reel-012",
+  "made": "2026-11-21T14:25:27+05:30",
+  "teaches_p": 0.86,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "Don't automatically make more of a content type just because [a past post] performed well; judge it against your brand strategy first.",
+      "quote": "Just because something performed well doesn't mean that you should double down and make more of that content.",
+      "t": 7.3,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "This is about choosing future topics from past results, which one reel can't show.",
+      "id": "reel-012#1",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    },
+    {
+      "advice": "Before doubling down on [a high-view concept], ask whether it moves you closer to [your business goal] or further from it.",
+      "quote": "If we double down on this concept that got a bunch of views, does it move us closer to the goal that we know we have",
+      "t": 26.2,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Whether this reel serves the creator's goal can't be checked by watching it.",
+      "id": "reel-012#2",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    },
+    {
+      "advice": "Ask whether [the content] attracts the people you want in your audience or pushes them away.",
+      "quote": "Does it attract more of the people that we are wanting to build in our audience, or does it repel them?",
+      "t": 33.7,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Who a reel attracts depends on audience data, not on what's in the video.",
+      "id": "reel-012#3",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    },
+    {
+      "advice": "Watch out for content that brings in an audience you can never work with, because their engagement skews your data about your ideal customer.",
+      "quote": "an audience of people that we will never be able to work with and will actually end up tainting our data",
+      "t": 39.3,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "This is about reading analytics and audience fit, which happens off screen.",
+      "id": "reel-012#4",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    },
+    {
+      "advice": "Judge growth by whether views and followers come from people who will buy from you, not by social metrics alone.",
+      "quote": "just because you're getting more views and followers doesn't mean that they are views and followers from people who are going to buy from you.",
+      "t": 72.8,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Who buys is a business result that the reel itself can't show.",
+      "id": "reel-012#5",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    }
+  ],
+  "jev_tokens": 1397,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 10.4,
+    "cost_usd": 0.055,
+    "attempts": 1,
+    "left_out": []
+  },
+  "matched": "2026-11-21T14:59:20+05:30"
+}

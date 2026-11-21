@@ -32,8 +32,9 @@ everything; `python game/runner.py cleanup --all-done [--dry-run]` cleans reels 
 
 ## Playing a reel from the page
 
-Open the page (`reel-game` in the Claude app, or `.venv/bin/python examples/reel-study/game/server.py` and
-http://127.0.0.1:4110), go to **Play a reel**, drop the video in, fill in creator, views and format, and press Start.
+Open the ReelGen studio (`reelgen studio`, http://localhost:4100) and go to **Reel study › Reels** (decision 0021 in
+`docs/decisions/`): **Add reels** takes Instagram links (they play by themselves, in the order added) or an uploaded
+video (press Start on its page).
 `game/runner.py` then does every step below by itself and the page shows it live: the stages, every round's two
 guesses as they arrive, what was really said once it is judged, and the result. One reel at a time; a stopped or
 failed reel resumes where it was.
@@ -244,14 +245,10 @@ The numbers live in `rulebook.json` → `thresholds`.
 
 ## The page
 
-A local, read-only page shows every reel round by round (guess against what really happened, with the screenshots)
-and every belief with its record and moves:
-
-```bash
-.venv/bin/python examples/reel-study/game/server.py
-```
-
-then open http://127.0.0.1:4110 (in the Claude app: the `reel-game` preview). It reads `game/game.db`, a SQLite
+The studio's Reel study pages show every reel round by round (guess against what really happened, with the
+screenshots) and every belief with its record and moves; they call `game/service.py` through
+`reelgen/studio/reel_study.py`. (The old page, `game/server.py` on http://127.0.0.1:4110, is retired but still runs on
+the same functions.) It reads `game/game.db`, a SQLite
 database rebuilt in full from the files after every `deal.py` and `ledger.py` step, when the server starts and when
 the page's Refresh button is pressed. The files stay the record the game trusts; the database is a copy for reading.
 A reel that is being played is kept out of the database until its guesses are locked. Tables and API:
@@ -268,7 +265,8 @@ A reel that is being played is kept out of the database until its guesses are lo
 | `game/briefs/` | What the guessers, the judges and the note-taker are told |
 | `game/collect.py` | Hands out the briefs; saves a helper's answer untouched and logs what it opened |
 | `game/db.py` | Builds `game/game.db` from the files |
-| `game/server.py`, `game/web/` | The local page and its read-only API |
+| `game/service.py` | The game's API as functions, used by the studio (`/api/reel-study`) and the old page |
+| `game/server.py`, `game/web/` | The old local page (retired; the studio replaces it) |
 | `game/anatomy.py`, `game/briefs/anatomist.md` | Whole-reel anatomy (`runs/<reel>/anatomy.json`) |
 | `game/research.py`, `game/briefs/researcher.md` | Research passes across all anatomies |
 | `game/playbook.py`, `game/playbook.json`, `game/PLAYBOOK.md` | The playbook the writer reads |

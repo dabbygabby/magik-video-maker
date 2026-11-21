@@ -290,6 +290,14 @@ it; then the big tracks (rig, predicted curve, recording upload).
   form and in the story header (a later change marks the script and the steps after it out of date). The script,
   hooks and retention prompts and the script checks follow it; captions in Devanagari for Hindi; the narrator default
   per language from `narrator_voice_by_language`. Condense and Polish (CLI-only) stay Hinglish.
+- [x] **The reel study's training inside the studio** (21 Nov, done; ADR 0021). The creator: "why can I not add reels
+  here, why is that hidden in that other interface". New sidebar group *Reel study*: Reels (add Instagram links or
+  upload a video, the queue, every reel played; a reel's page with its video, score, rounds, anatomy, creator advice
+  and Instagram stats, Edit details, Refresh stats; a run's live progress), Rulebook (beliefs, each belief's history and
+  checks, what goes with doing well), Playbook (patterns, numbers, techniques, testing, research passes, creator
+  advice, reels wanted; research / anatomy / advice buttons), Write a script, and Script improvements (moved here).
+  The engine stays in examples/reel-study; the old page on :4110 is retired. Each reel's anatomy, advice and Instagram
+  stats now go into git.
 
 ## Cast drawings
 

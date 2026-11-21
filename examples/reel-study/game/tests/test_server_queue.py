@@ -10,6 +10,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import server  # noqa: E402
+import service  # noqa: E402
 
 
 def write_job(jobs: Path, jid: str, **over) -> dict:
@@ -32,7 +33,7 @@ def world(tmp_path, monkeypatch):
     for d in ("input", "jobs", "runs"):
         (root / d).mkdir()
     for k, v in (("ROOT", root), ("INPUT", root / "input"), ("JOBS", root / "jobs"), ("RUNS", root / "runs")):
-        monkeypatch.setattr(server, k, v)
+        monkeypatch.setattr(service, k, v)
     state = {"spawn": 0, "worker": None, "new_link": [], "info": [], "info_exit": False, "n": 0}
 
     fetch = types.ModuleType("fetch")
@@ -58,8 +59,8 @@ def world(tmp_path, monkeypatch):
     ledger.update_reel_info = update_reel_info
     for name, mod in (("fetch", fetch), ("runner", runner), ("queue_worker", qw), ("ledger", ledger)):
         monkeypatch.setitem(sys.modules, name, mod)
-    monkeypatch.setattr(server, "spawn_queue_worker", lambda: state.__setitem__("spawn", state["spawn"] + 1) or 4242)
-    monkeypatch.setattr(server, "_sync", lambda: {})
+    monkeypatch.setattr(service, "spawn_queue_worker", lambda: state.__setitem__("spawn", state["spawn"] + 1) or 4242)
+    monkeypatch.setattr(service, "sync", lambda: {})
     srv = server.make_server("127.0.0.1", 0)
     port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()

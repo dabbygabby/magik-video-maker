@@ -1,0 +1,108 @@
+{
+  "reel": "reel-024",
+  "made": "2026-11-21T14:26:33+05:30",
+  "teaches_p": 0.97,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "Stop relying on cheap, templated formats that everyone reuses, because the feed is now saturated with them and they are losing reach.",
+      "quote": "we've seen the lazy copy-paste, low effort formats absolutely flood the feed in every niche... it's starting to stop working because of oversupply.",
+      "t": 3.5,
+      "aspect": "structure",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "The reel uses custom animated charts, a pendulum gauge and unblurring reveals instead of a reused template.",
+      "id": "reel-024#1",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {
+        "E41": {
+          "agrees": 0.09,
+          "contradicts": 0.48
+        },
+        "E79": {
+          "agrees": 0.08,
+          "contradicts": 0.47
+        }
+      }
+    },
+    {
+      "advice": "If you use a simple format, raise the standard of execution: cleaner production, deeper ideas, fresher angles and careful detail, because execution will set content apart.",
+      "quote": "the execution will have to be way more premium, more polish, more insight, more novelty, more attention to detail.",
+      "t": 30.8,
+      "aspect": "visuals",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "A simple talking-head format is lifted with custom animations, chapter headlines and timed text reveals.",
+      "id": "reel-024#2",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {
+        "P05": {
+          "agrees": 0.33,
+          "contradicts": 0.0
+        },
+        "E41": {
+          "agrees": 0.39,
+          "contradicts": 0.0
+        },
+        "E79": {
+          "agrees": 0.32,
+          "contradicts": 0.1
+        }
+      }
+    },
+    {
+      "advice": "Choose a mix of format and visual layout that both take high effort (the top-right of an effort grid), since those will break out most easily.",
+      "quote": "The format visual layout combinations that sit in the upper right will have the easiest time breaking out consistently over the next twelve months.",
+      "t": 50.7,
+      "aspect": "visuals",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "It pairs a high-effort layout (split screen with bespoke animated graphics) with a researched framework format.",
+      "id": "reel-024#3",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {
+        "P05": {
+          "agrees": 0.41,
+          "contradicts": 0.0
+        },
+        "E09": {
+          "agrees": 0.32,
+          "contradicts": 0.02
+        }
+      }
+    },
+    {
+      "advice": "Research which formats nobody in [your niche] is doing well yet, and fill those gaps with a higher-effort version.",
+      "quote": "a Claude skill that will help you map which formats are open in your niche that you could fill in a more premium way.",
+      "t": 59.3,
+      "aspect": "off_screen",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Niche gap research happens before filming and can't be seen in the reel.",
+      "id": "reel-024#4",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    }
+  ],
+  "jev_tokens": 91810,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 26.2,
+    "cost_usd": 0.0965,
+    "attempts": 2,
+    "left_out": []
+  },
+  "matched": "2026-11-21T14:59:22+05:30"
+}

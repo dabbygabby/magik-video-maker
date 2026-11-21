@@ -1,0 +1,943 @@
+{
+  "reel": "reel-016",
+  "version": 1,
+  "made": "2026-11-21T12:56:29+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 83.8,
+  "cost_usd": 0.7369,
+  "screenshots_sent": 103,
+  "format": "explainer",
+  "production": "animation",
+  "measured": {
+    "duration_s": 102.46,
+    "words": 393,
+    "words_per_second": 3.84,
+    "words_per_second_by_third": [
+      4.1,
+      3.78,
+      3.63
+    ],
+    "first_word_s": 0.26,
+    "hook_words": "Take your best Tinder photo and ask ChatGPT to make a better",
+    "words_in_first_3s": 12,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 1.72,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 103,
+      "big_changes": 4,
+      "change_seconds": [
+        7,
+        22,
+        29,
+        70
+      ],
+      "changes_per_10s": 0.39,
+      "longest_still_s": 6,
+      "mean_difference": 5.5
+    }
+  },
+  "read": {
+    "format": "explainer",
+    "format_detail": "A joke tutorial that treats dating like a paid lead-generation funnel. It walks through an animated workflow diagram step by step, then shows the funnel math, compares the cost with the old way, and ends with a troubleshooting checklist.",
+    "production": "animation",
+    "topic": "Using Facebook ads and AI tools as a lead funnel to get a girlfriend, as a vehicle for teaching ad-funnel basics",
+    "audience": "Young men and marketers or founders curious about paid ads, lead funnels and AI automation",
+    "hook": {
+      "said": "Take your best Tinder photo and ask ChatGPT to make a better version of it for the ad.",
+      "on_screen": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI",
+      "picture": "A full workflow diagram zooms in on a Tinder mirror selfie that is turned into a shirtless beach ad photo",
+      "type": "curiosity_gap",
+      "promise": "A step-by-step system for getting a girlfriend with Facebook ads and AI",
+      "promise_clear_at": 1
+    },
+    "first_proof": {
+      "t": 3,
+      "what": "Demo: the mirror selfie becomes a polished 'Ad photo' through the ChatGPT step"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 4.2,
+        "role": "hook",
+        "what": "Turn your best Tinder photo into a better ad photo with ChatGPT",
+        "picture": "Overview diagram, then zoom on the selfie being changed into the ad photo"
+      },
+      {
+        "t0": 4.2,
+        "t1": 7.7,
+        "role": "list_item",
+        "what": "Claude writes three ad versions, run at $10 a day",
+        "picture": "Three mock Facebook ads, then the ad set panel"
+      },
+      {
+        "t0": 7.7,
+        "t1": 13,
+        "role": "list_item",
+        "what": "Target women within 10 miles aged 25–32; 'We don't judge.'",
+        "picture": "Targeting fields fill in; age briefly flips to 65+ as a joke"
+      },
+      {
+        "t0": 13,
+        "t1": 16.8,
+        "role": "list_item",
+        "what": "Meta moves the budget to the ad with the cheapest signups",
+        "picture": "Bar chart of Ad B, A and C costs per lead"
+      },
+      {
+        "t0": 16.8,
+        "t1": 21.6,
+        "role": "explain",
+        "what": "Meta finds prospects across Facebook and Instagram; a tap opens a form",
+        "picture": "Network of people dots, reach counter climbing, then the instant form node"
+      },
+      {
+        "t0": 21.6,
+        "t1": 28.4,
+        "role": "list_item",
+        "what": "Three form questions: something serious, under six foot, likes dogs",
+        "picture": "Question cards with answers ticked"
+      },
+      {
+        "t0": 28.4,
+        "t1": 32.6,
+        "role": "list_item",
+        "what": "Retarget ad 'Still thinking about it?' if she quits halfway",
+        "picture": "Retarget branch with the ad card"
+      },
+      {
+        "t0": 32.6,
+        "t1": 37.8,
+        "role": "list_item",
+        "what": "Claude scores the match 1–10; under 7 goes to a monthly email",
+        "picture": "Lead score card counts up to 9/10; email branch"
+      },
+      {
+        "t0": 37.8,
+        "t1": 44.7,
+        "role": "list_item",
+        "what": "A 9 gets a text within 5 minutes; coffee is booked first, dinner saved for later",
+        "picture": "Text chat with reply, then a calendar entry"
+      },
+      {
+        "t0": 44.7,
+        "t1": 48.3,
+        "role": "list_item",
+        "what": "Reminder texts the day before and an hour before",
+        "picture": "Reminder chat messages"
+      },
+      {
+        "t0": 48.3,
+        "t1": 52.1,
+        "role": "payoff",
+        "what": "Coffee goes well, dinner, three dates later she's your girlfriend",
+        "picture": "Coffee date photo, Girlfriend heart node, 'in a relationship' card"
+      },
+      {
+        "t0": 52.1,
+        "t1": 69.1,
+        "role": "proof",
+        "what": "Funnel math: $300 → 600 clicks → 60 leads → 20 → 8 → 6 → 2 → 1 girlfriend at $300",
+        "picture": "New screen: a funnel fills layer by layer"
+      },
+      {
+        "t0": 69.1,
+        "t1": 75.2,
+        "role": "turn",
+        "what": "The old way: every Friday for two years at $75 = $7,800",
+        "picture": "'The old way' grid of Fridays fills up"
+      },
+      {
+        "t0": 75.2,
+        "t1": 82.8,
+        "role": "payoff",
+        "what": "$1 on ads = $26 at the bar; a 26x return on ad spend",
+        "picture": "Ads card next to it; a big '26x' appears"
+      },
+      {
+        "t0": 82.8,
+        "t1": 98.2,
+        "role": "list_item",
+        "what": "Check your numbers: four problem metrics and their fixes; the last one is 'not an ads problem'",
+        "picture": "'CHECK YOUR NUMBERS' checklist cards fill in one by one"
+      },
+      {
+        "t0": 98.2,
+        "t1": 102.5,
+        "role": "other",
+        "what": "Disclaimer on Meta's dating-ad policy",
+        "picture": "Disclaimer text under the checklist"
+      }
+    ],
+    "turns": [
+      {
+        "t": 12.3,
+        "kind": "other",
+        "what": "Joke aside 'We don't judge' while age flips to 65+"
+      },
+      {
+        "t": 28.6,
+        "kind": "contrast",
+        "what": "What happens if she quits the form halfway"
+      },
+      {
+        "t": 38.1,
+        "kind": "so",
+        "what": "She scores a 9, so the booking flow starts"
+      },
+      {
+        "t": 52.3,
+        "kind": "escalation",
+        "what": "Move from story to 'the funnel math'"
+      },
+      {
+        "t": 69.3,
+        "kind": "contrast",
+        "what": "Comparison with 'the old way' of going to bars"
+      },
+      {
+        "t": 83.1,
+        "kind": "other",
+        "what": "Switch to troubleshooting: 'Now check your numbers'"
+      },
+      {
+        "t": 95.4,
+        "kind": "twist",
+        "what": "No second date is 'not an ads problem', a jab at the viewer"
+      }
+    ],
+    "payoff": {
+      "t": 80.7,
+      "what": "One girlfriend costs $300 compared with $7,800 at bars: a 26x return on ad spend"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "open_loop",
+        "what": "Full diagram shown at the start; the reel then walks through every node"
+      },
+      {
+        "t": 6,
+        "device": "new_visual",
+        "what": "Mock ad cards pop up over the diagram"
+      },
+      {
+        "t": 12,
+        "device": "joke",
+        "what": "Age field flips to 65+ with 'whatever you're into. We don't judge.'"
+      },
+      {
+        "t": 17,
+        "device": "new_visual",
+        "what": "Network animation with live reach and tap counters"
+      },
+      {
+        "t": 22,
+        "device": "list_counter",
+        "what": "Question 1 of 3, 2 of 3, 3 of 3"
+      },
+      {
+        "t": 34,
+        "device": "reveal",
+        "what": "Match score counts up to 9/10"
+      },
+      {
+        "t": 49,
+        "device": "reveal",
+        "what": "Coffee date photo and 'Jake is in a relationship with Emma'"
+      },
+      {
+        "t": 53,
+        "device": "pattern_interrupt",
+        "what": "Hard cut to a funnel graphic that fills layer by layer"
+      },
+      {
+        "t": 81,
+        "device": "reveal",
+        "what": "Big '26x' number"
+      },
+      {
+        "t": 96,
+        "device": "joke",
+        "what": "'that's not an ads problem' with the selfie thumbnail"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI",
+        "framing": "graphic"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Take your best Tinder",
+        "framing": "graphic"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI photo, and ask ChatGPT",
+        "framing": "graphic"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI version of it for the",
+        "framing": "graphic"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI ad.",
+        "framing": "graphic"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Ask Claude to write",
+        "framing": "graphic"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI ad, and run them for",
+        "framing": "graphic"
+      },
+      {
+        "t": 7,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI $10 a day.",
+        "framing": "graphic"
+      },
+      {
+        "t": 8,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Show the ads to women",
+        "framing": "graphic"
+      },
+      {
+        "t": 9,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI within 10 miles of",
+        "framing": "graphic"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI you, aged 25 to 32 or",
+        "framing": "graphic"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI you, aged 25 to 32 or",
+        "framing": "graphic"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI whatever you're into.",
+        "framing": "graphic"
+      },
+      {
+        "t": 13,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI We don't judge.",
+        "framing": "graphic"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Meta puts most of the",
+        "framing": "graphic"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI budget on the ad",
+        "framing": "graphic"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI getting the cheapest",
+        "framing": "graphic"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Meta keeps finding new",
+        "framing": "graphic"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI prospects across",
+        "framing": "graphic"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Instagram, and when",
+        "framing": "graphic"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI one taps your ad,",
+        "framing": "graphic"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI a form opens.",
+        "framing": "graphic"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Question one are you",
+        "framing": "graphic"
+      },
+      {
+        "t": 23,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI looking for something",
+        "framing": "graphic"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI serious?",
+        "framing": "graphic"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Question two would you",
+        "framing": "graphic"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI date a guy under six",
+        "framing": "graphic"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Question three do you",
+        "framing": "graphic"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI like dogs?",
+        "framing": "graphic"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI If she quits halfway,",
+        "framing": "graphic"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI she sees a second ad",
+        "framing": "graphic"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI the next day that says",
+        "framing": "graphic"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI \"Still thinking about",
+        "framing": "graphic"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Claude reads her",
+        "framing": "graphic"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI answers and scores the",
+        "framing": "graphic"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI match from 1 to 10.",
+        "framing": "graphic"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Below a 7, she goes",
+        "framing": "graphic"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI into a monthly email",
+        "framing": "graphic"
+      },
+      {
+        "t": 38,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI She's a 9, so Claude",
+        "framing": "graphic"
+      },
+      {
+        "t": 39,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI She's a 9, so Claude",
+        "framing": "graphic"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI number within five",
+        "framing": "graphic"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI minutes.",
+        "framing": "graphic"
+      },
+      {
+        "t": 42,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI It books coffee first,",
+        "framing": "graphic"
+      },
+      {
+        "t": 43,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI a small ask,",
+        "framing": "graphic"
+      },
+      {
+        "t": 44,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI the second date.",
+        "framing": "graphic"
+      },
+      {
+        "t": 45,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI She gets a reminder",
+        "framing": "graphic"
+      },
+      {
+        "t": 46,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI text the day before",
+        "framing": "graphic"
+      },
+      {
+        "t": 47,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI and an hour before,",
+        "framing": "graphic"
+      },
+      {
+        "t": 48,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI so she shows up.",
+        "framing": "graphic"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI Coffee goes well,",
+        "framing": "graphic"
+      },
+      {
+        "t": 50,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI dinner gets booked,",
+        "framing": "graphic"
+      },
+      {
+        "t": 51,
+        "face": false,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI and three dates later",
+        "framing": "graphic"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "HOW TO GET A GIRLFRIEND WITH FACEBOOK ADS AND AI she's your girlfriend.",
+        "framing": "graphic"
+      },
+      {
+        "t": 53,
+        "face": false,
+        "text": "THE FUNNEL MATH Now the funnel math.",
+        "framing": "graphic"
+      },
+      {
+        "t": 54,
+        "face": false,
+        "text": "THE FUNNEL MATH $10 a day for 30 days",
+        "framing": "graphic"
+      },
+      {
+        "t": 55,
+        "face": false,
+        "text": "THE FUNNEL MATH $300 30 days × $10 ad spend is $300.",
+        "framing": "graphic"
+      },
+      {
+        "t": 56,
+        "face": false,
+        "text": "THE FUNNEL MATH $300 30 days × $10 ad spend At 50 cents a click,",
+        "framing": "graphic"
+      },
+      {
+        "t": 57,
+        "face": false,
+        "text": "THE FUNNEL MATH $300 30 days × $10 ad spend that's 600 clicks.",
+        "framing": "graphic"
+      },
+      {
+        "t": 58,
+        "face": false,
+        "text": "THE FUNNEL MATH $300 ad spend 600 clicks $0.50 each that's 600 clicks.",
+        "framing": "graphic"
+      },
+      {
+        "t": 59,
+        "face": false,
+        "text": "THE FUNNEL MATH $300 600 clicks 60 leads $5 each 60 fill in the form,",
+        "framing": "graphic"
+      },
+      {
+        "t": 60,
+        "face": false,
+        "text": "THE FUNNEL MATH $300 600 clicks 60 leads $5 each so each lead costs $5.",
+        "framing": "graphic"
+      },
+      {
+        "t": 61,
+        "face": false,
+        "text": "THE FUNNEL MATH $300 600 clicks 60 leads $5 each so each lead costs $5.",
+        "framing": "graphic"
+      },
+      {
+        "t": 62,
+        "face": false,
+        "text": "THE FUNNEL MATH $300 600 clicks 60 leads 20 qualify $15 each 20 qualify,",
+        "framing": "graphic"
+      },
+      {
+        "t": 63,
+        "face": false,
+        "text": "THE FUNNEL MATH ... 8 book coffee $37.50 each 8 book coffee,",
+        "framing": "graphic"
+      },
+      {
+        "t": 64,
+        "face": false,
+        "text": "THE FUNNEL MATH ... 6 show up $50 each 6 show up, 2 get a",
+        "framing": "graphic"
+      },
+      {
+        "t": 65,
+        "face": false,
+        "text": "THE FUNNEL MATH ... 2 second date $150 each second date,",
+        "framing": "graphic"
+      },
+      {
+        "t": 66,
+        "face": false,
+        "text": "THE FUNNEL MATH ... 1 girlfriend $300 and 1 becomes your",
+        "framing": "graphic"
+      },
+      {
+        "t": 67,
+        "face": false,
+        "text": "THE FUNNEL MATH ... 1 girlfriend $300 So one girlfriend",
+        "framing": "graphic"
+      },
+      {
+        "t": 68,
+        "face": false,
+        "text": "THE FUNNEL MATH ... $300 per girlfriend costs $300.",
+        "framing": "graphic"
+      },
+      {
+        "t": 69,
+        "face": false,
+        "text": "THE FUNNEL MATH ... $300 per girlfriend costs $300.",
+        "framing": "graphic"
+      },
+      {
+        "t": 70,
+        "face": false,
+        "text": "The old way 0 Fridays say you go out every",
+        "framing": "graphic"
+      },
+      {
+        "t": 71,
+        "face": false,
+        "text": "The old way 28 Fridays Friday for two years",
+        "framing": "graphic"
+      },
+      {
+        "t": 72,
+        "face": false,
+        "text": "The old way 104 Fridays × $75 at $75 a night.",
+        "framing": "graphic"
+      },
+      {
+        "t": 73,
+        "face": false,
+        "text": "The old way 104 Fridays × $75 at $75 a night.",
+        "framing": "graphic"
+      },
+      {
+        "t": 74,
+        "face": false,
+        "text": "The old way 104 Fridays × $75 $7,800 2 years That's $7,800.",
+        "framing": "graphic"
+      },
+      {
+        "t": 75,
+        "face": false,
+        "text": "The old way 104 Fridays × $75 $7,800 2 years That's $7,800.",
+        "framing": "graphic"
+      },
+      {
+        "t": 76,
+        "face": false,
+        "text": "The old way $7,800 2 years Ads $300 Every $1 on ads did",
+        "framing": "graphic"
+      },
+      {
+        "t": 77,
+        "face": false,
+        "text": "The old way $7,800 2 years Ads $300 the job of $26 at the",
+        "framing": "graphic"
+      },
+      {
+        "t": 78,
+        "face": false,
+        "text": "The old way $7,800 Ads $300 $1 on ads = $26 at the bar bar, in one month",
+        "framing": "graphic"
+      },
+      {
+        "t": 79,
+        "face": false,
+        "text": "The old way $7,800 Ads $300 1 month $1 on ads = $26 at the bar bar, in one month",
+        "framing": "graphic"
+      },
+      {
+        "t": 80,
+        "face": false,
+        "text": "The old way $7,800 Ads $300 1 month $1 on ads = $26 at the bar instead of two ye",
+        "framing": "graphic"
+      },
+      {
+        "t": 81,
+        "face": false,
+        "text": "$7,800 $300 $1 on ads = $26 at the bar 26x $7,800 ÷ $300 That's a 26 times",
+        "framing": "graphic"
+      },
+      {
+        "t": 82,
+        "face": false,
+        "text": "$1 on ads = $26 at the bar 26x return on ad spend return on ad spend.",
+        "framing": "graphic"
+      },
+      {
+        "t": 83,
+        "face": false,
+        "text": "CHECK YOUR NUMBERS 26x return on ad spend Now check your",
+        "framing": "graphic"
+      },
+      {
+        "t": 84,
+        "face": false,
+        "text": "CHECK YOUR NUMBERS numbers.",
+        "framing": "graphic"
+      },
+      {
+        "t": 85,
+        "face": false,
+        "text": "CHECK YOUR NUMBERS Cost per click $2.40 $2, your photos are",
+        "framing": "graphic"
+      },
+      {
+        "t": 86,
+        "face": false,
+        "text": "CHECK YOUR NUMBERS Cost per click $2.40 $2, your photos are",
+        "framing": "graphic"
+      },
+      {
+        "t": 87,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS Cost per click $2.40 Chopped chopped. Ask ChatGPT",
+        "framing": "graphic"
+      },
+      {
+        "t": 88,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS Cost per click $2.40 Chopped for better ones.",
+        "framing": "graphic"
+      },
+      {
+        "t": 89,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS Click to form 2% If people click but",
+        "framing": "graphic"
+      },
+      {
+        "t": 90,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS Click to form 2% form, you're asking",
+        "framing": "graphic"
+      },
+      {
+        "t": 91,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS Question 1 of 14 Too many questions too many questions.",
+        "framing": "graphic"
+      },
+      {
+        "t": 92,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS Qualified to booked 10% If they qualify but",
+        "framing": "graphic"
+      },
+      {
+        "t": 93,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS Qualified to booked 10% don't book,",
+        "framing": "graphic"
+      },
+      {
+        "t": 94,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS Qualified to booked 10% Claude is texting them",
+        "framing": "graphic"
+      },
+      {
+        "t": 95,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS First text after 9 hours Text in 5 min too slowly.",
+        "framing": "graphic"
+      },
+      {
+        "t": 96,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS Show up to date 2 0% there's no second",
+        "framing": "graphic"
+      },
+      {
+        "t": 97,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS Show up to date 2 0% date, that's not an",
+        "framing": "graphic"
+      },
+      {
+        "t": 98,
+        "face": true,
+        "text": "CHECK YOUR NUMBERS Show up to date 2 0% Not an ads problem ads problem.",
+        "framing": "graphic"
+      },
+      {
+        "t": 99,
+        "face": true,
+        "text": "*Disclaimer: Meta only allows dating ads with prior written permission.",
+        "framing": "graphic"
+      },
+      {
+        "t": 100,
+        "face": true,
+        "text": "*Disclaimer: Meta only allows dating ads with prior written permission.",
+        "framing": "graphic"
+      },
+      {
+        "t": 101,
+        "face": true,
+        "text": "*Disclaimer: Meta only allows dating ads with prior written permission.",
+        "framing": "graphic"
+      },
+      {
+        "t": 102,
+        "face": true,
+        "text": "*Disclaimer: Meta only allows dating ads with prior written permission.",
+        "framing": "graphic"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "voiceover_only",
+      "notes": "One narrator speaks over animation the whole time, with no pauses longer than 0.6 s. The transcript has no sound tags, so music and effects can't be judged."
+    },
+    "ending": {
+      "type": "punchline",
+      "last_line": "If they show up but there's no second date, that's not an ads problem. Disclaimer: Meta only allows dating ads with prior written permission.",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "amusement",
+      "curiosity",
+      "surprise",
+      "aspiration"
+    ],
+    "structure": "Absurd promise, then a step-by-step walk through the funnel told as one example story, then funnel math, then an old-way vs new-way cost comparison with a big multiple, then a troubleshooting checklist that ends on a punchline and a disclaimer",
+    "notable": [
+      "A serious business process (a paid-ads lead funnel) is taught through an absurd personal goal, so the jokes carry the lesson",
+      "One persistent node diagram is revealed step by step, with checkmarks turning green, so progress through the process is always visible",
+      "Concrete numbers at each funnel stage lead to one headline multiple (26x), set against a costly 'old way' for contrast",
+      "Dry jokes are dropped mid-instruction ('We don't judge', age flipping to 65+, 'not an ads problem') without slowing the pace",
+      "Spoken captions sit in one fixed lower slot with highlighted keywords, while a fixed headline at the top restates the promise for most of the reel"
+    ]
+  },
+  "derived": {
+    "face_share": 0.4,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 0,
+    "beats": 16,
+    "beat_length_s": 6.41,
+    "roles": {
+      "hook": 1,
+      "list_item": 9,
+      "explain": 1,
+      "payoff": 2,
+      "proof": 1,
+      "turn": 1,
+      "other": 1
+    },
+    "turns": 7,
+    "turns_per_min": 4.1,
+    "devices_per_min": 5.86,
+    "promise_clear_s": 1,
+    "first_proof_s": 3,
+    "payoff_position": 0.79
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "reel": "reel-038",
+  "made": "2026-11-21T15:05:10+05:30",
+  "teaches_p": 0.99,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "Show [the result] first, then walk through the steps you took to get it, so viewers keep learning with each step.",
+      "quote": "If you show the results first, then what you did, they will learn with every step.",
+      "t": 1.5,
+      "aspect": "structure",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel opens with a follower credential, but it never shows a result and then the steps behind it. It is a list of tips.",
+      "id": "reel-038#1",
+      "agrees": [
+        "E13"
+      ],
+      "contradicts": [
+        "P03"
+      ],
+      "match_p": {
+        "P02": {
+          "agrees": 0.3,
+          "contradicts": 0.32
+        },
+        "P03": {
+          "agrees": 0.05,
+          "contradicts": 0.87
+        },
+        "P10": {
+          "agrees": 0.06,
+          "contradicts": 0.45
+        },
+        "E13": {
+          "agrees": 0.69,
+          "contradicts": 0.01
+        },
+        "E23": {
+          "agrees": 0.23,
+          "contradicts": 0.36
+        },
+        "E41": {
+          "agrees": 0.05,
+          "contradicts": 0.37
+        }
+      },
+      "status": "clashes"
+    },
+    {
+      "advice": "Rule out [the obvious options] and hold back [the real answer] until later, so viewers stay to hear it.",
+      "quote": "If you say, \"It's not A or B, but it's actually C,\" they will stay for C.",
+      "t": 5.6,
+      "aspect": "turns",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel only describes this move. It never rules out options before giving its own answer.",
+      "id": "reel-038#2",
+      "agrees": [
+        "P03"
+      ],
+      "contradicts": [],
+      "match_p": {
+        "P03": {
+          "agrees": 0.98,
+          "contradicts": 0.01
+        },
+        "P09": {
+          "agrees": 0.33,
+          "contradicts": 0.03
+        },
+        "P10": {
+          "agrees": 0.58,
+          "contradicts": 0.04
+        },
+        "E13": {
+          "agrees": 0.38,
+          "contradicts": 0.01
+        }
+      },
+      "status": "backs"
+    },
+    {
+      "advice": "State [a common belief], then contradict it, so viewers stay to hear why.",
+      "quote": "If you state a common belief and then contradict it, they will stay to hear why.",
+      "t": 10.2,
+      "aspect": "turns",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel never states a common belief and then pushes back on it. It just lists techniques.",
+      "id": "reel-038#3",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {
+        "P01": {
+          "agrees": 0.31,
+          "contradicts": 0.36
+        },
+        "P09": {
+          "agrees": 0.52,
+          "contradicts": 0.03
+        },
+        "E02": {
+          "agrees": 0.34,
+          "contradicts": 0.03
+        },
+        "E23": {
+          "agrees": 0.55,
+          "contradicts": 0.15
+        },
+        "E89": {
+          "agrees": 0.33,
+          "contradicts": 0.01
+        }
+      },
+      "status": "new"
+    },
+    {
+      "advice": "Partway through, re-hook viewers by announcing that an improved or top-level version of [the method] is coming next.",
+      "quote": "If you say, \"But here's the better way,\" or, \"But here's the best way,\" you will re-hook them",
+      "t": 14.4,
+      "aspect": "turns",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel never announces a better or best way partway through. Each item gets the same weight.",
+      "id": "reel-038#4",
+      "agrees": [],
+      "contradicts": [
+        "P03",
+        "E14",
+        "E19"
+      ],
+      "match_p": {
+        "P03": {
+          "agrees": 0.08,
+          "contradicts": 0.76
+        },
+        "P09": {
+          "agrees": 0.52,
+          "contradicts": 0.16
+        },
+        "P10": {
+          "agrees": 0.01,
+          "contradicts": 0.32
+        },
+        "E07": {
+          "agrees": 0.01,
+          "contradicts": 0.36
+        },
+        "E14": {
+          "agrees": 0.0,
+          "contradicts": 0.93
+        },
+        "E19": {
+          "agrees": 0.01,
+          "contradicts": 0.83
+        },
+        "E41": {
+          "agrees": 0.01,
+          "contradicts": 0.54
+        }
+      },
+      "status": "clashes"
+    },
+    {
+      "advice": "Warn viewers that [the method] fails without [a key condition], so they stay to hear how to meet it.",
+      "quote": "If you say, \"But this won't work unless you do this,\" they will stay to hear how",
+      "t": 20,
+      "aspect": "turns",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel never adds a warning that a method fails without some condition. It ends right on this item.",
+      "id": "reel-038#5",
+      "agrees": [
+        "P03",
+        "P09"
+      ],
+      "contradicts": [
+        "E14"
+      ],
+      "match_p": {
+        "P03": {
+          "agrees": 0.7,
+          "contradicts": 0.06
+        },
+        "P09": {
+          "agrees": 0.66,
+          "contradicts": 0.02
+        },
+        "E14": {
+          "agrees": 0.06,
+          "contradicts": 0.61
+        },
+        "E23": {
+          "agrees": 0.49,
+          "contradicts": 0.07
+        }
+      },
+      "status": "clashes"
+    }
+  ],
+  "jev_tokens": 42484,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 22.6,
+    "cost_usd": 0.0701,
+    "attempts": 2,
+    "left_out": []
+  }
+}

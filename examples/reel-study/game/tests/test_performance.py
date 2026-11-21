@@ -10,6 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import db  # noqa: E402
 import server  # noqa: E402
+import service  # noqa: E402
 
 
 def make_db(path: Path, rates: list, log: list, entries=("E01", "E02", "E03")) -> Path:
@@ -72,7 +73,7 @@ def test_odd_count_leaves_middle_out(tmp_path):
 
 def test_server_route(tmp_path, monkeypatch):
     p = make_db(tmp_path / "g.db", [5, 10, 15, 20, 25, 30], six_reel_log())
-    monkeypatch.setattr(server, "DB", p)
+    monkeypatch.setattr(service, "DB", p)
     srv = server.make_server("127.0.0.1", 0)
     port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()

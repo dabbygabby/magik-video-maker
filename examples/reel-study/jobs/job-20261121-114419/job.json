@@ -1,0 +1,1082 @@
+{
+  "id": "job-20261121-114419",
+  "created": "2026-11-21T11:44:19+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/Df-YHsey8lV/",
+    "shortcode": "Df-YHsey8lV"
+  },
+  "video": {
+    "original_name": "ig-Df-YHsey8lV.mp4",
+    "file": "input/ig-Df-YHsey8lV.mp4",
+    "size": 22379643,
+    "duration": 77.9
+  },
+  "meta": {
+    "creator": "ceciliakimdesign",
+    "creator_name": "Cecilia Kim",
+    "views": 2578,
+    "likes": 76,
+    "comments": 3,
+    "shares": 15,
+    "posted": "2026-11-20",
+    "duration": 77.9010009765625,
+    "creator_id": "72818470459",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": null,
+    "counts_hidden": false,
+    "posted_at": "2026-11-20T19:13:23+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "ceciliakimdesign",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 0.5,
+    "views_per_day": 2578,
+    "share_rate": 5.8,
+    "like_rate": 29.5,
+    "comment_rate": 1.2,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T11:44:30+05:30",
+    "caption": "launching my first app ✶ part 9 ✶ landing page psychology\n\nPart 9 of launching Nessie in 10 days 🦕 For a lot of people, my landing page is the first time they’ll ever see Nessie, so I wanted it to feel as calm as the app.\n\nHere are 5 more things I’d put on any app’s landing page 📱\n✶ Show who’s behind it. People trust a site more when they can see who made it and how to reach them, so my footer has my company name, a support page and my Instagram.\n✶ Add Apple’s Smart App Banner. It’s one line of code that puts a small banner at the top of Safari on iPhone, and it opens your app or its App Store page.\n✶ Put a QR code next to your App Store button. Lots of people find you on a laptop, and they can’t download an iPhone app there.\n✶ Make your privacy policy and support pages real pages early. Apple asks for both links in App Store Connect, and your support page needs an easy way to reach you.\n✶ Keep it fast on phones. I read that 53% of people leave a mobile site if it takes more than 3 seconds to load.\n\nThe waitlist for Nessie is in my bio, and part 10 is finally launch day ⭐",
+    "format": "list",
+    "url": "https://www.instagram.com/reel/Df-YHsey8lV/"
+  },
+  "estimate": {
+    "rounds": 25,
+    "calls": 80,
+    "minutes": 10,
+    "jev_requests": 52
+  },
+  "reel": "reel-011",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:44:21+05:30",
+      "ended": "2026-11-21T11:44:30+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:50:57+05:30",
+      "ended": "2026-11-21T11:51:05+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:51:05+05:30",
+      "ended": "2026-11-21T11:51:05+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:51:05+05:30",
+      "ended": "2026-11-21T11:52:32+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 52,
+      "total": 52,
+      "started": "2026-11-21T11:51:05+05:30",
+      "ended": "2026-11-21T11:52:32+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:52:32+05:30",
+      "ended": "2026-11-21T11:52:32+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 26,
+      "total": 26,
+      "started": "2026-11-21T11:52:32+05:30",
+      "ended": "2026-11-21T11:53:07+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:53:07+05:30",
+      "ended": "2026-11-21T11:53:07+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:53:07+05:30",
+      "ended": "2026-11-21T11:53:25+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Three psychology principles I used so people instantly trust my app.",
+      "twin_said": "Here are three psychology principles I used to design my app's landing page.",
+      "actual_said": "Here's how I made my first app look trustworthy before it's even on the App",
+      "book_total": 5.99,
+      "twin_total": 7.2,
+      "lead": -1.21
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Store. Number one: show the real app on your landing page, not a generic mockup.",
+      "twin_said": "Store. Because people decide whether to trust you in like three seconds.",
+      "actual_said": "Store. This is part nine of launching my app in 10 days. People",
+      "book_total": 4.48,
+      "twin_total": 4.54,
+      "lead": -0.06
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "People don't trust what they can't see, so I put real app screenshots",
+      "twin_said": "People don't trust what they can't see, so I put real screenshots of the app right on the",
+      "actual_said": "decide if they like a website in about 50 milliseconds. And",
+      "book_total": 5.44,
+      "twin_total": 5.06,
+      "lead": 0.38
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "And most of that first impression comes down to design. So the first thing I did",
+      "twin_said": "And most of that decision is based on how it looks, not what it says.",
+      "actual_said": "because Nessie is a money app, it has to earn trust fast.",
+      "book_total": 5.33,
+      "twin_total": 5.6,
+      "lead": -0.27
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So the first thing I did was show the real app",
+      "twin_said": "So here are the tricks I used. First, the hero section.",
+      "actual_said": "Here is the exact psychology that I used. The first thing is called",
+      "book_total": 5.91,
+      "twin_total": 6.59,
+      "lead": -0.68
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the aesthetic-usability effect. People assume pretty things work better.",
+      "twin_said": "the aesthetic-usability effect. People assume that if something looks good,",
+      "actual_said": "the halo effect, and basically, if something looks good, we kind of assume the",
+      "book_total": 7.4,
+      "twin_total": 7.49,
+      "lead": -0.09
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "rest of it is good too. So with Nessie, I made the design",
+      "twin_said": "rest of it is good too. So if your app looks polished, people assume it's",
+      "actual_said": "rest of it's good, too. I read that when people talk about whether they trust a website",
+      "book_total": 5.69,
+      "twin_total": 6.25,
+      "lead": -0.56
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "almost half of them mention the design. 46% of comments",
+      "twin_said": "almost half of them talk about the design. So I spent a lot of",
+      "actual_said": "or not, almost half of what they bring up is just how it looks.",
+      "book_total": 8.23,
+      "twin_total": 7.75,
+      "lead": 0.48
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So if your stuff looks polished, people just assume you're good at what you do.",
+      "twin_said": "So if your site looks polished, people assume your work is good too.",
+      "actual_said": "So I made my landing page look just like my app, the same colors and the",
+      "book_total": 4.97,
+      "twin_total": 4.97,
+      "lead": 0.0
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "same fonts, so if they like the page, they assume the app is good too.",
+      "twin_said": "same fonts, so if they trust the website, they'll trust the app too.",
+      "actual_said": "same font. The second thing is called Hick's law. Simply put,",
+      "book_total": 7.06,
+      "twin_total": 6.22,
+      "lead": 0.84
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the more choices you give people, the longer it takes them to decide.",
+      "twin_said": "the more choices you give people, the longer it takes them to decide.",
+      "actual_said": "the more choices you give someone, the longer it takes for them to decide. It's kind",
+      "book_total": 8.8,
+      "twin_total": 9.29,
+      "lead": -0.49
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "of like going to a restaurant with a huge menu, you just can't pick anything.",
+      "twin_said": "of like when you open a menu with a hundred options and you just can't pick anything.",
+      "actual_said": "of like staring at a huge menu and then taking forever to decide. So the",
+      "book_total": 8.29,
+      "twin_total": 7.59,
+      "lead": 0.7
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So the fewer options you put on your page, the faster people will act.",
+      "twin_said": "So the fewer options you show on a screen, the faster",
+      "actual_said": "only thing that my landing page asks you to do is to download the app. There's",
+      "book_total": 6.9,
+      "twin_total": 5.92,
+      "lead": 0.98
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "There's no sign-up form, no pricing table, just one button. Three, the",
+      "twin_said": "There's no sign up form, no newsletter, no pricing, just one button to download.",
+      "actual_said": "no pop-up, no sign-up, and there's nothing else to figure out.",
+      "book_total": 6.65,
+      "twin_total": 6.61,
+      "lead": 0.04
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Number three is Jakob's law. People expect your app to work like the apps they already",
+      "twin_said": "Number three is Fitts's law. The bigger and closer a button is,",
+      "actual_said": "And the third thing is actually letting people try it out, because I'd rather let you see",
+      "book_total": 6.76,
+      "twin_total": 6.33,
+      "lead": 0.43
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "how it actually works before you pay anything. So the first month is free, no card needed.",
+      "twin_said": "how it works before you ever have to pay or make an account.",
+      "actual_said": "how it works rather than you just take my word for it. So right on the page,",
+      "book_total": 7.92,
+      "twin_total": 7.72,
+      "lead": 0.2
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "there's a live demo of the app you can tap through, no download needed.",
+      "twin_said": "there's an interactive demo where you can tap through the app",
+      "actual_said": "you can tap an invoice from negotiating all the way to cleared. You can",
+      "book_total": 5.49,
+      "twin_total": 5.65,
+      "lead": -0.16
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "You can see exactly when it actually becomes money you can spend.",
+      "twin_said": "You can see exactly when that money actually becomes spendable, and what's still on the way.",
+      "actual_said": "move around what gets paid first like in the app, and there's even a little switch",
+      "book_total": 4.88,
+      "twin_total": 4.99,
+      "lead": -0.11
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "that flips everything between before tax and after tax and fees, so you know what's actually yours.",
+      "twin_said": "that flips everything between before tax and after tax, so you see",
+      "actual_said": "that lets you hide every number just like in the app. I've designed so many",
+      "book_total": 6.17,
+      "twin_total": 6.46,
+      "lead": -0.29
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "websites, but this is honestly one of my favorites I've ever made.",
+      "twin_said": "landing pages, but this is the first one that actually feels like the app.",
+      "actual_said": "landing pages for my design clients before, but for once, I got to be the designer",
+      "book_total": 7.46,
+      "twin_total": 8.12,
+      "lead": -0.66
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and the client at the same time, and honestly it was so much fun. Link's in my bio if you",
+      "twin_said": "and the client at the same time, and honestly it was so much fun.",
+      "actual_said": "and the client. And seeing it all finished, it kind of finally",
+      "book_total": 5.89,
+      "twin_total": 6.51,
+      "lead": -0.62
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "hit me that I actually built my own app.",
+      "twin_said": "felt real. Like, this is actually a thing I made.",
+      "actual_said": "made it feel real. And on launch day, this becomes nessiemoneyplanner.com,",
+      "book_total": 6.95,
+      "twin_total": 7.28,
+      "lead": -0.33
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 69.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and Nessie goes live on the App Store.",
+      "twin_said": "so if you're a freelancer, go check it out. Link's in my bio.",
+      "actual_said": "which is currently just the wait list. So if you're making a landing",
+      "book_total": 3.65,
+      "twin_total": 4.07,
+      "lead": -0.42
+    },
+    {
+      "round": 23,
+      "hook": false,
+      "t0": 69.0,
+      "t1": 72.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "page for your own app, comment LANDING and I'll send you my prompts.",
+      "twin_said": "page for your own project, comment \"landing\" and I'll send you my full prompt.",
+      "actual_said": "page for your own app, make it easy to trust and easy to say yes",
+      "book_total": 5.23,
+      "twin_total": 5.37,
+      "lead": -0.14
+    },
+    {
+      "round": 24,
+      "hook": false,
+      "t0": 72.0,
+      "t1": 75.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to. Follow along, I'll see you on launch day.",
+      "twin_said": "to. Follow along to see how launch day goes.",
+      "actual_said": "to. And I also put five more landing page tips in the caption if you want to check them",
+      "book_total": 4.6,
+      "twin_total": 4.51,
+      "lead": 0.09
+    },
+    {
+      "round": 25,
+      "hook": false,
+      "t0": 75.0,
+      "t1": 77.9,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "out.",
+      "twin_said": "out. Good luck with your launch!",
+      "actual_said": "out. And stay tuned for part 10, which is finally launch day.",
+      "book_total": 5.33,
+      "twin_total": 5.38,
+      "lead": -0.05
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T11:44:30+05:30",
+      "text": "Downloaded: @ceciliakimdesign, 2,578 views, 76 likes, 3 comments, 15 shares, 1:18"
+    },
+    {
+      "t": "2026-11-21T11:51:05+05:30",
+      "text": "Breakdown done: 77.9 s, 78 screenshots, 371 words"
+    },
+    {
+      "t": "2026-11-21T11:51:05+05:30",
+      "text": "Dealt reel-011: 25 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T11:51:13+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:16+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:16+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:17+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:18+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T11:51:19+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:20+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:23+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:25+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:28+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:28+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:30+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:31+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:31+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:35+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:35+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:35+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:38+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:41+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:42+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:42+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:44+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:46+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:46+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:48+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:50+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:50+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:54+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:56+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:56+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:56+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:51:59+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:00+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:03+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:06+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:06+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:06+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:08+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:11+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:12+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:12+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:15+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:16+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:16+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:20+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:22+05:30",
+      "text": "Round 23, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:24+05:30",
+      "text": "Round 24, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:24+05:30",
+      "text": "Round 24, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:25+05:30",
+      "text": "Round 25, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:26+05:30",
+      "text": "Round 23, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:26+05:30",
+      "text": "Round 25, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:30+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:32+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:52:32+05:30",
+      "text": "Format: list (the note-taker called it: talking-head numbered list with screen inserts)"
+    },
+    {
+      "t": "2026-11-21T11:52:32+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T11:52:39+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:39+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 5.99, without it 7.20"
+    },
+    {
+      "t": "2026-11-21T11:52:40+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:40+05:30",
+      "text": "Round 7 judged: with the rulebook 8.23, without it 7.75"
+    },
+    {
+      "t": "2026-11-21T11:52:40+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:40+05:30",
+      "text": "Round 2 judged: with the rulebook 5.44, without it 5.06"
+    },
+    {
+      "t": "2026-11-21T11:52:43+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:43+05:30",
+      "text": "Round 5 judged: with the rulebook 7.40, without it 7.49"
+    },
+    {
+      "t": "2026-11-21T11:52:43+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:43+05:30",
+      "text": "Round 4 judged: with the rulebook 5.91, without it 6.59"
+    },
+    {
+      "t": "2026-11-21T11:52:44+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:44+05:30",
+      "text": "Round 6 judged: with the rulebook 5.69, without it 6.25"
+    },
+    {
+      "t": "2026-11-21T11:52:44+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:44+05:30",
+      "text": "Round 1 judged: with the rulebook 4.48, without it 4.54"
+    },
+    {
+      "t": "2026-11-21T11:52:46+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:46+05:30",
+      "text": "Round 3 judged: with the rulebook 5.33, without it 5.60"
+    },
+    {
+      "t": "2026-11-21T11:52:47+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:47+05:30",
+      "text": "Round 8 judged: with the rulebook 4.97, without it 4.97"
+    },
+    {
+      "t": "2026-11-21T11:52:48+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:48+05:30",
+      "text": "Round 9 judged: with the rulebook 7.06, without it 6.22"
+    },
+    {
+      "t": "2026-11-21T11:52:50+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:50+05:30",
+      "text": "Round 10 judged: with the rulebook 8.80, without it 9.29"
+    },
+    {
+      "t": "2026-11-21T11:52:53+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:53+05:30",
+      "text": "Round 11 judged: with the rulebook 8.29, without it 7.59"
+    },
+    {
+      "t": "2026-11-21T11:52:53+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:53+05:30",
+      "text": "Round 13 judged: with the rulebook 6.65, without it 6.61"
+    },
+    {
+      "t": "2026-11-21T11:52:53+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:53+05:30",
+      "text": "Round 12 judged: with the rulebook 6.90, without it 5.92"
+    },
+    {
+      "t": "2026-11-21T11:52:53+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:53+05:30",
+      "text": "Round 14 judged: with the rulebook 6.76, without it 6.33"
+    },
+    {
+      "t": "2026-11-21T11:52:55+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:55+05:30",
+      "text": "Round 16 judged: with the rulebook 5.49, without it 5.65"
+    },
+    {
+      "t": "2026-11-21T11:52:55+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:52:55+05:30",
+      "text": "Round 15 judged: with the rulebook 7.92, without it 7.72"
+    },
+    {
+      "t": "2026-11-21T11:53:00+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:53:00+05:30",
+      "text": "Round 17 judged: with the rulebook 4.88, without it 4.99"
+    },
+    {
+      "t": "2026-11-21T11:53:01+05:30",
+      "text": "Round 20 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:53:01+05:30",
+      "text": "Round 20 judged: with the rulebook 5.89, without it 6.51"
+    },
+    {
+      "t": "2026-11-21T11:53:02+05:30",
+      "text": "Round 22 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:53:02+05:30",
+      "text": "Round 22 judged: with the rulebook 3.65, without it 4.07"
+    },
+    {
+      "t": "2026-11-21T11:53:02+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:53:02+05:30",
+      "text": "Round 18 judged: with the rulebook 6.17, without it 6.46"
+    },
+    {
+      "t": "2026-11-21T11:53:03+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:53:03+05:30",
+      "text": "Round 21 judged: with the rulebook 6.95, without it 7.28"
+    },
+    {
+      "t": "2026-11-21T11:53:03+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:53:03+05:30",
+      "text": "Round 19 judged: with the rulebook 7.46, without it 8.12"
+    },
+    {
+      "t": "2026-11-21T11:53:05+05:30",
+      "text": "Round 24 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:53:05+05:30",
+      "text": "Round 24 judged: with the rulebook 4.60, without it 4.51"
+    },
+    {
+      "t": "2026-11-21T11:53:06+05:30",
+      "text": "Round 25 judged by Jev; Opus re-checked 1 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:53:06+05:30",
+      "text": "Round 25 judged: with the rulebook 5.33, without it 5.38"
+    },
+    {
+      "t": "2026-11-21T11:53:07+05:30",
+      "text": "Round 23 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:53:07+05:30",
+      "text": "Round 23 judged: with the rulebook 5.23, without it 5.37"
+    },
+    {
+      "t": "2026-11-21T11:53:07+05:30",
+      "text": "E41: active to common_sense (8 obvious hits on 2 reels and no wins)"
+    },
+    {
+      "t": "2026-11-21T11:53:07+05:30",
+      "text": "E42: active to retired (net -3.0 after 0 wins, 3 losses, 0 shared misses on 3 reels)"
+    },
+    {
+      "t": "2026-11-21T11:53:07+05:30",
+      "text": "Scored: lead -0.08"
+    },
+    {
+      "t": "2026-11-21T11:53:25+05:30",
+      "text": "New hypothesis E52: In a build-in-public series reel, item one does not start right after the hook. The 3-15 s span runs in four short beats: the part number of the series ('part [N] of [doing X in Y days]'), one striking stat about how fast or how often people judge [the thing], one sentence on why that matters for the creator's own [product], and then a promise line ('here's exactly what I used'). The first numbered item is named only at about 13-16 s."
+    },
+    {
+      "t": "2026-11-21T11:53:25+05:30",
+      "text": "New hypothesis E53: In a list of principles the creator applied to their own work, each item closes with a first-person application line that starts with 'So I [did concrete thing to my product]' and names a specific change (matched [visual detail], removed [element], kept only [one action]). It comes right after the principle's definition and its stat or analogy. The creator does not draw a general lesson for the viewer ('so if your [thing] looks good, people...'). The application takes 3-6 s, and the next item's number follows in the same window."
+    },
+    {
+      "t": "2026-11-21T11:53:25+05:30",
+      "text": "New hypothesis E54: A series-episode reel ends in this order, with no link-in-bio and no comment keyword: a status note on where [the product] stands right now (for example, only a waitlist until launch). Then a one-line takeaway for viewers making their own [thing], in a parallel pair 'make it easy to [A] and easy to [B]'. Then a pointer to extra tips in the caption. Then a final teaser: 'stay tuned for part [N+1], which is [milestone]'. These last three beats take about 8-10 s."
+    },
+    {
+      "t": "2026-11-21T11:53:25+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T11:53:26+05:30",
+      "text": "Freed 200.0 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.08,
+    "hook_lead": -1.21,
+    "book_total": 6.21,
+    "twin_total": 6.29,
+    "movements": [
+      {
+        "id": "E41",
+        "statement": "In a fast numbered list, each item is said as '[Owner]'s [Title]' plus one verb clause of 4-8 words saying what it teaches ('teaches you how to [verb]', 'shows you how to [verb]'). Its last words lead straight into the next owner's name in the same 3-second window. Only the on-screen badge counts the items: no spoken 'next', 'number two' or praise line between them, except 'And' before the last item.",
+        "from": "active",
+        "to": "common_sense",
+        "why": "8 obvious hits on 2 reels and no wins"
+      },
+      {
+        "id": "E42",
+        "statement": "The comment ask begins in the same breath as the last item's final words, with no wrap-up line. After the promise ('and I'll send you [the extras] and [the originals]'), the reel closes with 'Remember,' plus a 4-6 word contrast maxim of the form '[do X], not [Y]'. This line sums up the theme of the whole list, not a follow request.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 after 0 wins, 3 losses, 0 shared misses on 3 reels"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E52",
+        "statement": "In a build-in-public series reel, item one does not start right after the hook. The 3-15 s span runs in four short beats: the part number of the series ('part [N] of [doing X in Y days]'), one striking stat about how fast or how often people judge [the thing], one sentence on why that matters for the creator's own [product], and then a promise line ('here's exactly what I used'). The first numbered item is named only at about 13-16 s."
+      },
+      {
+        "id": "E53",
+        "statement": "In a list of principles the creator applied to their own work, each item closes with a first-person application line that starts with 'So I [did concrete thing to my product]' and names a specific change (matched [visual detail], removed [element], kept only [one action]). It comes right after the principle's definition and its stat or analogy. The creator does not draw a general lesson for the viewer ('so if your [thing] looks good, people...'). The application takes 3-6 s, and the next item's number follows in the same window."
+      },
+      {
+        "id": "E54",
+        "statement": "A series-episode reel ends in this order, with no link-in-bio and no comment keyword: a status note on where [the product] stands right now (for example, only a waitlist until launch). Then a one-line takeaway for viewers making their own [thing], in a parallel pair 'make it easy to [A] and easy to [B]'. Then a pointer to extra tips in the caption. Then a final teaser: 'stay tuned for part [N+1], which is [milestone]'. These last three beats take about 8-10 s."
+      }
+    ]
+  },
+  "calls_made": 80,
+  "cost_usd": 14.851539,
+  "jev_requests": 52,
+  "jev_tokens": 560480,
+  "jev_cost_usd": 0.023538,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T11:44:30+05:30",
+      "views": 2578,
+      "likes": 76,
+      "comments": 3,
+      "shares": 15,
+      "reposts": null,
+      "followers": null
+    }
+  ],
+  "cleaned": {
+    "at": "2026-11-21T11:53:26+05:30",
+    "freed_mb": 200.0,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

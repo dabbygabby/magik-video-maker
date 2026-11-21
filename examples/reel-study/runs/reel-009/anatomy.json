@@ -1,0 +1,626 @@
+{
+  "reel": "reel-009",
+  "version": 1,
+  "made": "2026-11-21T12:54:28+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 82.8,
+  "cost_usd": 0.572,
+  "screenshots_sent": 57,
+  "format": "story",
+  "production": "mixed",
+  "measured": {
+    "duration_s": 57.0,
+    "words": 209,
+    "words_per_second": 3.67,
+    "words_per_second_by_third": [
+      3.53,
+      3.68,
+      3.79
+    ],
+    "first_word_s": 0.28,
+    "hook_words": "I made people leave my app in order to verify their email,",
+    "words_in_first_3s": 12,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.04,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 57,
+      "big_changes": 11,
+      "change_seconds": [
+        1,
+        2,
+        5,
+        7,
+        18,
+        27,
+        30,
+        36,
+        48,
+        49,
+        53
+      ],
+      "changes_per_10s": 1.93,
+      "longest_still_s": 7,
+      "mean_difference": 15.5
+    }
+  },
+  "read": {
+    "format": "story",
+    "format_detail": "Builder's mistake story from a daily series: a confession of one signup mistake, data showing its cost, then the simple fix and how to do it",
+    "production": "mixed",
+    "topic": "How a link that sends users out of an app to verify their email loses signups, and why a six-digit code typed in the app fixes it",
+    "audience": "Indie app developers and solo founders building consumer apps",
+    "hook": {
+      "said": "I made people leave my app in order to verify their email, and about one in seven people never ended up coming back.",
+      "on_screen": "Why your new users never come back after they sign up",
+      "picture": "Creator talking to camera holding a mic in a bedroom; a phone mockup of a 'Check your email' screen appears beside him",
+      "type": "story_in_motion",
+      "promise": "Learn why new users drop off after signing up and how to stop it",
+      "promise_clear_at": 6.4
+    },
+    "first_proof": {
+      "t": 4,
+      "what": "'about 1 in 7' never came back, shown as a highlighted on-screen number"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 6.4,
+        "role": "hook",
+        "what": "Made users leave the app to verify; 1 in 7 never came back",
+        "picture": "Talking head with headline; phone mockup of the verify screen pops in; '1 in 7' highlighted"
+      },
+      {
+        "t0": 6.4,
+        "t1": 11.1,
+        "role": "story",
+        "what": "Thought it was responsible: sign up, get email, click link, come back",
+        "picture": "Cut to blurred b-roll with phone mockup of the signup flow; numbered checklist ticks off each step"
+      },
+      {
+        "t0": 11.1,
+        "t1": 17.2,
+        "role": "turn",
+        "what": "'But people didn't come back' and got distracted by other apps",
+        "picture": "'come back' struck out; notifications from TikTok, Messages and a group chat stack over the app"
+      },
+      {
+        "t0": 17.2,
+        "t1": 26.4,
+        "role": "proof",
+        "what": "Most who verified did so in under a minute; nobody verified after an hour",
+        "picture": "Bar chart card on green background fills in; 'Under a minute' and 'After an hour' rows circled"
+      },
+      {
+        "t0": 26.4,
+        "t1": 29.9,
+        "role": "explain",
+        "what": "If they don't click right away they're gone for good",
+        "picture": "Cut to wide shot of creator typing at a laptop with an italic caption"
+      },
+      {
+        "t0": 29.9,
+        "t1": 36.2,
+        "role": "explain",
+        "what": "The email can land in spam or get lost",
+        "picture": "Phone mockup of the Junk folder; emails circled with 'it landed in Junk' label; switches to the inbox"
+      },
+      {
+        "t0": 36.2,
+        "t1": 43.6,
+        "role": "payoff",
+        "what": "Fix: a six-digit code typed right in the app",
+        "picture": "Code-entry card appears over the typing shot; digits fill in; 'you're in' badge"
+      },
+      {
+        "t0": 43.6,
+        "t1": 47.9,
+        "role": "explain",
+        "what": "Password reset already worked this way, just not signup",
+        "picture": "Code snippet card of the password reset call; 'sign up: still a link' tag"
+      },
+      {
+        "t0": 47.9,
+        "t1": 52.1,
+        "role": "explain",
+        "what": "In Supabase, put the code in the confirmation email instead of the link",
+        "picture": "Screenshot of the email template settings; Token circled, ConfirmationURL struck through"
+      },
+      {
+        "t0": 52.1,
+        "t1": 57,
+        "role": "ask",
+        "what": "Day seven of ten mistakes; follow along for day eight",
+        "picture": "Different b-roll of creator at a desk; 'Mistakes I Made, Day 7, while building my app' title appears"
+      }
+    ],
+    "turns": [
+      {
+        "t": 11.5,
+        "kind": "but",
+        "what": "'But people didn't come back'"
+      },
+      {
+        "t": 17.4,
+        "kind": "reveal",
+        "what": "Timing data: verification happens in under a minute or not at all"
+      },
+      {
+        "t": 26.7,
+        "kind": "so",
+        "what": "So if they don't click right away, they're gone"
+      },
+      {
+        "t": 30.1,
+        "kind": "escalation",
+        "what": "And the email may also land in spam"
+      },
+      {
+        "t": 36.4,
+        "kind": "twist",
+        "what": "'The fix for this is super obvious'"
+      },
+      {
+        "t": 43.9,
+        "kind": "contrast",
+        "what": "Password reset already used codes; signup didn't"
+      }
+    ],
+    "payoff": {
+      "t": 38.2,
+      "what": "The fix: a six-digit code typed in the app so users never leave it"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "open_loop",
+        "what": "Headline 'Why your new users never come back' sets up a question"
+      },
+      {
+        "t": 2,
+        "device": "new_visual",
+        "what": "Phone mockup pops in beside the speaker"
+      },
+      {
+        "t": 7,
+        "device": "list_counter",
+        "what": "Numbered 'email link trip' checklist ticks off steps"
+      },
+      {
+        "t": 12,
+        "device": "reveal",
+        "what": "'come back' struck through"
+      },
+      {
+        "t": 14,
+        "device": "new_visual",
+        "what": "Distracting notifications stack over the app"
+      },
+      {
+        "t": 18,
+        "device": "new_visual",
+        "what": "Animated bar chart with circled rows"
+      },
+      {
+        "t": 32,
+        "device": "new_visual",
+        "what": "Junk folder with circled emails"
+      },
+      {
+        "t": 36,
+        "device": "promise_reminder",
+        "what": "'The fix for this is super obvious'"
+      },
+      {
+        "t": 39,
+        "device": "reveal",
+        "what": "Code digits fill in, then 'you're in' badge"
+      },
+      {
+        "t": 54,
+        "device": "other",
+        "what": "Series title card shows day number"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "Why your new users never come back after they sign up I made people",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Why your new users never come back after they sign up leave my app",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "Why your new users never come back after they sign up in order to",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "Why your new users never come back after they sign up",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "Why your new users never come back after they sign up about 1 in 7",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "people never",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "ended up coming",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "the email link trip 1 sign up 2 get the email 3 click the link 4 come back I thou",
+        "framing": "screen"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "the email link trip 1 sign up 2 get the email 3 click the link 4 come back respo",
+        "framing": "screen"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "the email link trip 1 sign up 2 get the email 3 click the link 4 come back sign ",
+        "framing": "screen"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "the email link trip 1 sign up 2 get the email 3 click the link 4 come back",
+        "framing": "screen"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "Email confirmed the email link trip 1 sign up 2 get the email 3 click the link 4",
+        "framing": "screen"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "Check your email the email link trip 1 sign up 2 get the email 3 click the link ",
+        "framing": "screen"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "Check your email",
+        "framing": "screen"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "Check your email they open TikTok",
+        "framing": "screen"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "TikTok new videos for you Messages 3 new messages something else",
+        "framing": "screen"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "TikTok new videos for you Messages 3 new messages Group chat are we still going ",
+        "framing": "screen"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "TikTok new videos for you Messages 3 new messages Group chat is just forgotten",
+        "framing": "screen"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "When people confirmed their email Under a minute 44% 1 to 5 minutes 0% 5 minute",
+        "framing": "graphic"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "When people confirmed their email Under a minute 74% 1 to 5 minutes 7% 5 minute",
+        "framing": "graphic"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "When people confirmed their email Under a minute 74% 1 to 5 minutes 7% 5 minute",
+        "framing": "graphic"
+      },
+      {
+        "t": 21,
+        "face": false,
+        "text": "When people confirmed their email Under a minute 74% 1 to 5 minutes 7% 5 minute",
+        "framing": "graphic"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "When people confirmed their email Under a minute 74% 1 to 5 minutes 7% 5 minute",
+        "framing": "graphic"
+      },
+      {
+        "t": 23,
+        "face": false,
+        "text": "When people confirmed their email Under a minute 74% 1 to 5 minutes 7% 5 minute",
+        "framing": "graphic"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "When people confirmed their email Under a minute 74% 1 to 5 minutes 7% 5 minute",
+        "framing": "graphic"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "When people confirmed their email Under a minute 74% 1 to 5 minutes 7% 5 minute",
+        "framing": "graphic"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "When people confirmed their email Under a minute 74% 1 to 5 minutes 7% 5 minute",
+        "framing": "graphic"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "if they didn't click right away",
+        "framing": "wide"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "if they didn't click right away",
+        "framing": "wide"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "if they didn't click right away",
+        "framing": "wide"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "Junk good",
+        "framing": "screen"
+      },
+      {
+        "t": 31,
+        "face": false,
+        "text": "Junk email ends up",
+        "framing": "screen"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "Junk it landed in Junk in their spam inbox",
+        "framing": "screen"
+      },
+      {
+        "t": 33,
+        "face": false,
+        "text": "Inbox it landed in Junk on something that",
+        "framing": "screen"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "Inbox it landed in Junk is never going",
+        "framing": "screen"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "Inbox it landed in Junk or they just",
+        "framing": "screen"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "nter the co we sent you to you@email.com can't find it",
+        "framing": "wide"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "Enter the code we sent you to you@email.com this is super",
+        "framing": "wide"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "Enter the code we sent you to you@email.com it's",
+        "framing": "wide"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "Enter the code we sent you to you@email.com 48291 it's a 6 digit code",
+        "framing": "wide"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "Enter the code we sent you to you@email.com 482917 right in the app",
+        "framing": "wide"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "Enter the code we sent you to you@email.com 482917 so they never",
+        "framing": "wide"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "Enter the code we sent you to you@email.com 482917 ✓ you're in have to leave",
+        "framing": "wide"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "the first place",
+        "framing": "wide"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "app/auth.tsx · password reset await supabase.auth.verifyOtp( email: em, token: c",
+        "framing": "wide"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "app/auth.tsx · password reset await supabase.auth.verifyOtp({ already works",
+        "framing": "wide"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "app/auth.tsx · password reset await supabase.auth.verifyOtp({ sign up: still a l",
+        "framing": "wide"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "app/auth.tsx · password reset sign up: still a link never did it for signing up",
+        "framing": "wide"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 49,
+        "face": false,
+        "text": "Supabase: Confirm sign up the email every new user gets Template variables {{ .T",
+        "framing": "screen"
+      },
+      {
+        "t": 50,
+        "face": false,
+        "text": "Supabase: Confirm sign up the email every new user gets Template variables {{ .T",
+        "framing": "screen"
+      },
+      {
+        "t": 51,
+        "face": false,
+        "text": "Supabase: Confirm sign up the email every new user gets Template variables {{ .T",
+        "framing": "screen"
+      },
+      {
+        "t": 52,
+        "face": false,
+        "text": "Supabase: Confirm sign up the email every new user gets Template variables {{ .T",
+        "framing": "screen"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "Mistakes I Made",
+        "framing": "wide"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "Mistakes I Made",
+        "framing": "wide"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "Mistakes I Made DAY 7 WHILE BUILDING MY APP follow along for",
+        "framing": "wide"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "One narrator speaks the whole way with no pauses over 0.6 s. There are no sound tags, so music and sound effects can't be told."
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "Follow along for day eight.",
+      "ask": "follow",
+      "ask_text": "Follow along for day eight.",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "recognition",
+      "relief"
+    ],
+    "structure": "Mistake and its cost, then how it was supposed to work, then why it broke (backed by data), then the simple fix, then how to set it up, then a series follow ask",
+    "notable": [
+      "Opens with a first-person admission of a mistake plus a hard number (1 in 7) in the first five seconds",
+      "Each spoken step is shown as an animated phone mockup or card, so the picture changes every few seconds",
+      "Real data appears as a bar chart, with hand-drawn circles marking the key rows",
+      "The fix is shown being done (code digits filling in to 'you're in') and then the exact settings screen",
+      "Closes with a numbered daily series to give a reason to follow"
+    ]
+  },
+  "derived": {
+    "face_share": 0.67,
+    "face_in_first_3s": true,
+    "text_share": 0.96,
+    "text_in_first_3s": true,
+    "framing_changes": 7,
+    "beats": 10,
+    "beat_length_s": 5.7,
+    "roles": {
+      "hook": 1,
+      "story": 1,
+      "turn": 1,
+      "proof": 1,
+      "explain": 4,
+      "payoff": 1,
+      "ask": 1
+    },
+    "turns": 6,
+    "turns_per_min": 6.32,
+    "devices_per_min": 10.53,
+    "promise_clear_s": 6.4,
+    "first_proof_s": 4,
+    "payoff_position": 0.67
+  }
+}

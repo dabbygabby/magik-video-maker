@@ -1,0 +1,536 @@
+{
+  "reel": "reel-021",
+  "version": 1,
+  "made": "2026-11-21T14:11:29+05:30",
+  "model": "claude-haiku-5-5",
+  "seconds": 36.5,
+  "cost_usd": 0.3137,
+  "screenshots_sent": 42,
+  "format": "list",
+  "production": "mixed",
+  "measured": {
+    "duration_s": 41.57,
+    "words": 158,
+    "words_per_second": 3.8,
+    "words_per_second_by_third": [
+      4.11,
+      3.61,
+      3.68
+    ],
+    "first_word_s": 0.2,
+    "hook_words": "Why do your Claude edits look pro but sound like a silent movie?",
+    "words_in_first_3s": 13,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.09,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 42,
+      "big_changes": 17,
+      "change_seconds": [
+        3,
+        4,
+        5,
+        12,
+        14,
+        16,
+        18,
+        21,
+        24,
+        25,
+        30,
+        31,
+        32,
+        34,
+        35,
+        36,
+        38
+      ],
+      "changes_per_10s": 4.05,
+      "longest_still_s": 1,
+      "mean_difference": 36.1
+    }
+  },
+  "read": {
+    "format": "list",
+    "format_detail": "Three-tool list explainer: a problem question, then three numbered free tools, each with an animated demo graphic, ending in a comment-keyword ask",
+    "production": "mixed",
+    "topic": "Three free tools that give AI-made (Claude) video edits real sound effects",
+    "audience": "Creators who make videos with Claude or Claude Code and want better sound design",
+    "hook": {
+      "said": "Why do your Claude edits look pro but sound like a silent movie?",
+      "on_screen": "Looks pro. Sounds like this: [muted icon] / timeline mockup with an empty SFX track; caption 'silent movie?'",
+      "picture": "Split screen: a muted edit-timeline graphic on top, the speaker talking to camera below",
+      "type": "pain_or_problem",
+      "promise": "Three free tools that fix the fake or missing sound in Claude edits",
+      "promise_clear_at": 7.5
+    },
+    "first_proof": {
+      "t": 11,
+      "what": "A counter shows 5,200,078 Openverse sounds, broken down by source (Wikimedia Commons, Jamendo, Freesound)"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3,
+        "role": "hook",
+        "what": "Why do Claude edits look pro but sound like a silent movie",
+        "picture": "Muted timeline graphic over the talking head, then a 'silent movie' card"
+      },
+      {
+        "t0": 3,
+        "t1": 5.9,
+        "role": "explain",
+        "what": "Claude can't hear, so it fakes the sound",
+        "picture": "Claude and ear icons, then a timeline with a synthesized square-wave SFX track"
+      },
+      {
+        "t0": 5.9,
+        "t1": 7.6,
+        "role": "promise",
+        "what": "These three free tools fix that",
+        "picture": "FREE badge and three numbered blank cards"
+      },
+      {
+        "t0": 7.6,
+        "t1": 11.3,
+        "role": "list_item",
+        "what": "First, Openverse: a free stock library of over five million sounds",
+        "picture": "Openverse logo, 1/3 counter, sound cards (whoosh, hit, rain, click), big 5,200,078 number"
+      },
+      {
+        "t0": 11.3,
+        "t1": 13.4,
+        "role": "proof",
+        "what": "Claude can search it without an API key",
+        "picture": "Terminal GET request returns 240 results, 'no key needed' badge"
+      },
+      {
+        "t0": 13.4,
+        "t1": 17.4,
+        "role": "turn",
+        "what": "But a library is useless if Claude can't tell where each sound goes",
+        "picture": "Back to the talking head, then an out-of-sync timeline with question marks"
+      },
+      {
+        "t0": 17.4,
+        "t1": 24.8,
+        "role": "list_item",
+        "what": "Second, Real SFX: a free Claude Code skill that puts real recordings on the exact frame",
+        "picture": "Dark theme, website screenshot, FREE tag, then a timeline placing click, whoosh and pop, 'frame 698'"
+      },
+      {
+        "t0": 24.8,
+        "t1": 29.2,
+        "role": "turn",
+        "what": "The honest part: it only ships 78 UI sounds, which is why Openverse comes first",
+        "picture": "'the honest part' card, a counter running to 78, then Openverse feeding three sound cards"
+      },
+      {
+        "t0": 29.2,
+        "t1": 32.2,
+        "role": "list_item",
+        "what": "And finally Earshot, with nearly three thousand GitHub stars",
+        "picture": "GitHub repo screenshot, star counter 2,802 to 2,877"
+      },
+      {
+        "t0": 32.2,
+        "t1": 37.4,
+        "role": "payoff",
+        "what": "It gives Claude ears, scores your edit against pro launch films and makes whooshes in code",
+        "picture": "'Claude can't hear' struck through, a spectrogram analysis sheet, a terminal forging a whoosh waveform"
+      },
+      {
+        "t0": 37.4,
+        "t1": 41.6,
+        "role": "ask",
+        "what": "Comment 'sound' and I'll send all three links",
+        "picture": "Talking head with a three-tool summary card and a SOUND comment badge"
+      }
+    ],
+    "turns": [
+      {
+        "t": 3.1,
+        "kind": "reveal",
+        "what": "The cause: Claude can't hear, so it fakes the sound"
+      },
+      {
+        "t": 5.9,
+        "kind": "so",
+        "what": "So three free tools fix it"
+      },
+      {
+        "t": 13.4,
+        "kind": "but",
+        "what": "But here's where it gets good: a library is useless without placement"
+      },
+      {
+        "t": 24.9,
+        "kind": "contrast",
+        "what": "The honest part: Real SFX only ships 78 sounds, which ties it back to Openverse"
+      },
+      {
+        "t": 29.3,
+        "kind": "escalation",
+        "what": "Finally, Earshot gives Claude ears, the strongest fix"
+      }
+    ],
+    "payoff": {
+      "t": 32.3,
+      "what": "Earshot gives Claude ears: it scores the edit against pro launch films and makes its own whooshes in code"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "new_visual",
+        "what": "Animated timeline graphic with a mute icon above the talking head"
+      },
+      {
+        "t": 5.9,
+        "device": "open_loop",
+        "what": "Three numbered blank cards promise three tools"
+      },
+      {
+        "t": 8,
+        "device": "list_counter",
+        "what": "1/3, 2/3, 3/3 counter and tool icons shown at the top throughout"
+      },
+      {
+        "t": 13.4,
+        "device": "cliffhanger_line",
+        "what": "\"But here's where it gets good\""
+      },
+      {
+        "t": 18,
+        "device": "pattern_interrupt",
+        "what": "Background switches from light to dark theme for tool two"
+      },
+      {
+        "t": 24.9,
+        "device": "reveal",
+        "what": "'The honest part' admits a limitation"
+      },
+      {
+        "t": 31,
+        "device": "reveal",
+        "what": "Animated GitHub star counter"
+      },
+      {
+        "t": 38,
+        "device": "new_visual",
+        "what": "Talking head returns with a summary card of all three tools"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "Looks pro. Sounds like this:",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Looks pro. Sounds like this: your Claude edits",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "Looks pro. Sounds like this: but sound",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "silent movie a silent movie?",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "Claude audio Claude can't",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": false,
+        "text": "Claude's edit SO IT FAKES",
+        "framing": "graphic"
+      },
+      {
+        "t": 6,
+        "face": false,
+        "text": "beep.wav · synthesized AND THESE",
+        "framing": "graphic"
+      },
+      {
+        "t": 7,
+        "face": false,
+        "text": "FREE 1 2 3 FIX",
+        "framing": "graphic"
+      },
+      {
+        "t": 8,
+        "face": false,
+        "text": "1/3 Openverse FIRST OPENVERSE",
+        "framing": "graphic"
+      },
+      {
+        "t": 9,
+        "face": false,
+        "text": "1/3 a free stocklibrary whoosh THINK OF IT",
+        "framing": "graphic"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "a free stocklibrary whoosh hit rain click STOCK LIBRARY",
+        "framing": "graphic"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "5,200,078 Wikimedia Commons 3,983,517 Jamendo 644,709 Freesound 591,897 MILLION",
+        "framing": "graphic"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "$ GET api.openverse.org/v1/a CAN SEARCH",
+        "framing": "graphic"
+      },
+      {
+        "t": 13,
+        "face": false,
+        "text": "$ GET api.openverse.org/v1/audio/?q=whoosh 240 results no key needed AN API KEY",
+        "framing": "graphic"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "Openverse 5,220,123 sounds it gets good",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "Openverse 5,220,123 sounds a library's useless",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": false,
+        "text": "OUT OF SYNC Claude can't tell IF CLAUDE CAN'T",
+        "framing": "graphic"
+      },
+      {
+        "t": 17,
+        "face": false,
+        "text": "OUT OF SYNC Claude can't tell SOUND GOES",
+        "framing": "graphic"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "2/3 Real sound effects. On the exact frame Real SFX · free Claude Code skill REAL",
+        "framing": "screen"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "2/3 FREE Real sound effects. On the exact frame A FREE",
+        "framing": "screen"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "Download .skill ~/.claude/skills/real-sfx/ CLAUDE CODE SKILL",
+        "framing": "screen"
+      },
+      {
+        "t": 21,
+        "face": false,
+        "text": "2/3 timeline click EXAMPLE EVERY MOMENT",
+        "framing": "graphic"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "click whoosh pop moments from cue list screen recording A SOUND",
+        "framing": "graphic"
+      },
+      {
+        "t": 23,
+        "face": false,
+        "text": "whoosh.wav real recording · nothing generated A REAL",
+        "framing": "graphic"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "whoosh.wav frame 698 real recording · nothing generated THAT",
+        "framing": "graphic"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "the honest part THE HONEST",
+        "framing": "text_card"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "the honest part 35 IT ONLY SHIPS",
+        "framing": "graphic"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "78 UI sounds 78 UI SOUNDS",
+        "framing": "graphic"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "Openverse whoosh hit foley bring your own OPENVERSE",
+        "framing": "graphic"
+      },
+      {
+        "t": 29,
+        "face": false,
+        "text": "FIRST Openverse 5,220,123 free sounds OPENVERSE COMES FIRST",
+        "framing": "graphic"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "3/3 github.com/Leonxlnx/earshot Ears for coding agents AND FINALLY EARSHOT",
+        "framing": "screen"
+      },
+      {
+        "t": 31,
+        "face": false,
+        "text": "Star 2.9k 2,802 WITH NEARLY 3,000",
+        "framing": "screen"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "2,877 Leonxlnx/earshot MIT created 15 Oct GITHUB STARS",
+        "framing": "graphic"
+      },
+      {
+        "t": 33,
+        "face": false,
+        "text": "Claude earshot Claude can't hear earshot mcp CLAUDE EARS",
+        "framing": "graphic"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "earshot_launch.mp4 · analysis sheet $ earshot YOUR EDIT",
+        "framing": "screen"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "7 pro launch films $ earshot critique film.mp4 timestamped fixes PRO LAUNCH",
+        "framing": "screen"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "$ earshot forge whoosh --refs ITS",
+        "framing": "screen"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "$ earshot forge whoosh 252 code-made SFX made in code, not recorded IN CODE",
+        "framing": "graphic"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "Openverse Real SFX or a friend",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "Openverse Real SFX earshot all free works with Claude with Claude",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "SOUND Openverse Real SFX earshot all free and",
+        "framing": "medium"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "SOUND Openverse Real SFX earshot all free links three",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "One narrator with no pauses over 0.6 s; there are no sound tags in the transcript, so music and sound effects can't be confirmed"
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "If you or a friend make videos with Claude, comment \"sound,\" and I'll send you all three links.",
+      "ask": "comment_keyword",
+      "ask_text": "comment \"sound\" and I'll send you all three links",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "frustration",
+      "relief",
+      "trust"
+    ],
+    "structure": "Pain question, then the cause, then three numbered free tools, each step fixing the gap left by the one before, then a summary card and a comment-keyword ask",
+    "notable": [
+      "The talking head appears only at the start, at one midpoint bridge and at the end; the middle is full-screen motion graphics with big one-word kinetic captions",
+      "Each tool is introduced as the fix for the weakness of the one before, so the list reads as a chain rather than separate items",
+      "A persistent 1/3, 2/3, 3/3 counter and a row of tool icons keep the viewer's place in the list",
+      "An 'honest part' admission of a limitation builds trust and links back to the earlier item",
+      "Animated numbers (sound count, GitHub stars) serve as quick proof, and a light-to-dark theme switch marks a new section"
+    ]
+  },
+  "derived": {
+    "face_share": 0.26,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 12,
+    "beats": 11,
+    "beat_length_s": 3.78,
+    "roles": {
+      "hook": 1,
+      "explain": 1,
+      "promise": 1,
+      "list_item": 3,
+      "proof": 1,
+      "turn": 2,
+      "payoff": 1,
+      "ask": 1
+    },
+    "turns": 5,
+    "turns_per_min": 7.22,
+    "devices_per_min": 11.55,
+    "promise_clear_s": 7.5,
+    "first_proof_s": 11,
+    "payoff_position": 0.78
+  }
+}

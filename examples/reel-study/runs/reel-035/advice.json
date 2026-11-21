@@ -1,0 +1,223 @@
+{
+  "reel": "reel-035",
+  "made": "2026-11-21T14:56:43+05:30",
+  "teaches_p": 0.98,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "Post a short video or a multi-image post several times a week.",
+      "quote": "Post a reel or a carousel three to four times a week.",
+      "t": 12.7,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Posting frequency can't be seen from one reel.",
+      "id": "reel-035#1",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "Run a recurring series of posts.",
+      "quote": "Have a series.",
+      "t": 15.3,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Nothing in this reel shows whether it belongs to a series.",
+      "id": "reel-035#2",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "When a post performs well, make more like it.",
+      "quote": "Double down when something does well.",
+      "t": 16.6,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "This is about choosing content based on analytics, which the reel doesn't show.",
+      "id": "reel-035#3",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "Revise your profile bio every week, and write it for people who have never heard of you.",
+      "quote": "Refine your bio once a week until it feels perfected, and remember that the bio is for brand-new people",
+      "t": 27.2,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "The profile bio isn't shown in the reel.",
+      "id": "reel-035#4",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "Use a cross-posting tool so each post you make on one platform also goes out on your other platforms.",
+      "quote": "Use Repurpose.io to take everything you post on one social platform and distribute it to the rest of them.",
+      "t": 36.9,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Distribution across platforms can't be seen in the reel.",
+      "id": "reel-035#5",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "Keep opening loops: each time you answer one question, set up the next one.",
+      "quote": "Constantly be opening up loops. That just means when you answer one question, you kind of queue up another one.",
+      "t": 42.4,
+      "aspect": "turns",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "At 5.7 s she promises the list will get 'progressively more unhinged', which keeps viewers waiting for the strangest tip at the end.",
+      "id": "reel-035#6",
+      "agrees": [
+        "P09"
+      ],
+      "contradicts": [],
+      "match_p": {
+        "P09": {
+          "agrees": 0.75,
+          "contradicts": 0.01
+        },
+        "P10": {
+          "agrees": 0.06,
+          "contradicts": 0.48
+        },
+        "P11": {
+          "agrees": 0.19,
+          "contradicts": 0.39
+        },
+        "P16": {
+          "agrees": 0.46,
+          "contradicts": 0.12
+        },
+        "E07": {
+          "agrees": 0.07,
+          "contradicts": 0.44
+        },
+        "E14": {
+          "agrees": 0.14,
+          "contradicts": 0.31
+        },
+        "E19": {
+          "agrees": 0.03,
+          "contradicts": 0.56
+        },
+        "E41": {
+          "agrees": 0.42,
+          "contradicts": 0.04
+        },
+        "E89": {
+          "agrees": 0.37,
+          "contradicts": 0.02
+        }
+      },
+      "status": "backs"
+    },
+    {
+      "advice": "Show yourself on camera instead of hiding behind photos or graphics, so viewers can judge who you are.",
+      "quote": "Had I been hiding behind photos or Canva graphics, that connection might not have happened. Let people make a judgment call on you.",
+      "t": 68.4,
+      "aspect": "visuals",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "Her face is on screen in 100% of seconds, filmed as a talking head.",
+      "id": "reel-035#7",
+      "agrees": [
+        "P14",
+        "E08"
+      ],
+      "contradicts": [],
+      "match_p": {
+        "P14": {
+          "agrees": 0.94,
+          "contradicts": 0.01
+        },
+        "E08": {
+          "agrees": 0.87,
+          "contradicts": 0.01
+        }
+      },
+      "status": "backs"
+    },
+    {
+      "advice": "Learn how to build good stories.",
+      "quote": "Learn how to construct good stories.",
+      "t": 74.6,
+      "aspect": "structure",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel is a quick list of tips, not a story arc, though it does include a few short personal stories.",
+      "id": "reel-035#8",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {
+        "P03": {
+          "agrees": 0.3,
+          "contradicts": 0.0
+        }
+      },
+      "status": "new"
+    },
+    {
+      "advice": "Be generous and give away for free what others charge for.",
+      "quote": "Be generous. Give away what everybody else is charging for.",
+      "t": 82.1,
+      "aspect": "promise_proof",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "The reel gives away a full list of growth tactics and names the tools and books she uses, for free.",
+      "id": "reel-035#9",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "new"
+    },
+    {
+      "advice": "Have a distinctive personal feature or trait that sets your personal brand apart.",
+      "quote": "a personal brand, a personal element about you that maybe sets you apart just a little bit.",
+      "t": 98.7,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Personal branding is a choice made outside the video and can't really be judged from one reel.",
+      "id": "reel-035#10",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    }
+  ],
+  "jev_tokens": 74114,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 40.0,
+    "cost_usd": 0.1295,
+    "attempts": 2,
+    "left_out": []
+  },
+  "matched": "2026-11-21T14:59:29+05:30"
+}

@@ -1,0 +1,989 @@
+{
+  "id": "job-20261121-122523",
+  "created": "2026-11-21T12:25:23+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/Df20MtIMdum/",
+    "shortcode": "Df20MtIMdum"
+  },
+  "video": {
+    "original_name": "ig-Df20MtIMdum.mp4",
+    "file": "input/ig-Df20MtIMdum.mp4",
+    "size": 65239876,
+    "duration": 68.8
+  },
+  "meta": {
+    "creator": "bensantos508",
+    "creator_name": "Benjamin Santos",
+    "views": 462204,
+    "likes": 16363,
+    "comments": 673,
+    "shares": 10950,
+    "posted": "2026-11-17",
+    "duration": 68.80000305175781,
+    "creator_id": "212180155",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 1176,
+    "counts_hidden": false,
+    "posted_at": "2026-11-17T23:36:32+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": null,
+      "title": null,
+      "artist": null,
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": true,
+    "from_template": false,
+    "age_days": 3.3,
+    "views_per_day": 140061,
+    "share_rate": 23.7,
+    "like_rate": 35.4,
+    "comment_rate": 1.5,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T12:25:34+05:30",
+    "caption": "Time to actually be yourself and not make ChatGPT your entire brain 🤣🤣🤣 @creators",
+    "format": "opinion",
+    "url": "https://www.instagram.com/reel/Df20MtIMdum/"
+  },
+  "estimate": {
+    "rounds": 22,
+    "calls": 71,
+    "minutes": 9,
+    "jev_requests": 46
+  },
+  "reel": "reel-015",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:25:25+05:30",
+      "ended": "2026-11-21T12:25:34+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:27:29+05:30",
+      "ended": "2026-11-21T12:27:40+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:27:40+05:30",
+      "ended": "2026-11-21T12:27:40+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:27:41+05:30",
+      "ended": "2026-11-21T12:29:08+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 46,
+      "total": 46,
+      "started": "2026-11-21T12:27:41+05:30",
+      "ended": "2026-11-21T12:29:08+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:29:08+05:30",
+      "ended": "2026-11-21T12:29:08+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 23,
+      "total": 23,
+      "started": "2026-11-21T12:29:08+05:30",
+      "ended": "2026-11-21T12:29:40+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:29:40+05:30",
+      "ended": "2026-11-21T12:29:40+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:29:40+05:30",
+      "ended": "2026-11-21T12:29:59+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Instagram is now tracking how original your content is.",
+      "twin_said": "Instagram is now officially tracking how original your content is.",
+      "actual_said": "",
+      "book_total": 6.16,
+      "twin_total": 5.28,
+      "lead": 0.88
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So Instagram just rolled out a new feature called content protection.",
+      "twin_said": "So Instagram just rolled out a new feature called content protection.",
+      "actual_said": "Instagram is officially monitoring",
+      "book_total": 6.3,
+      "twin_total": 6.37,
+      "lead": -0.07
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "how original your content is, and if you're reposting",
+      "twin_said": "how original your content is, and here's what that means",
+      "actual_said": "how original you are. And to those of you",
+      "book_total": 7.55,
+      "twin_total": 7.17,
+      "lead": 0.38
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "who are reposting other people's content, this is not good news for you.",
+      "twin_said": "who keep stealing other people's content and reposting it,",
+      "actual_said": "whose entire content strategy is recycling other people's ideas",
+      "book_total": 7.39,
+      "twin_total": 8.55,
+      "lead": -1.16
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you're gonna want to pay attention to this one.",
+      "twin_said": "you might want to start panicking, because this new tool finds copies",
+      "actual_said": "and using ChatGPT for every single script,",
+      "book_total": 5.28,
+      "twin_total": 5.78,
+      "lead": -0.5
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "this update is about to destroy your reach. Here's why.",
+      "twin_said": "this is going to hurt you. Instagram will stop",
+      "actual_said": "you're cooked. They announced today that they will be flagging",
+      "book_total": 6.92,
+      "twin_total": 7.9,
+      "lead": -0.98
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "any content that isn't original and replacing it with the original creator's post.",
+      "twin_said": "unoriginal content and they will stop pushing it to new audiences.",
+      "actual_said": "unoriginal content heavily, including scripts",
+      "book_total": 7.15,
+      "twin_total": 7.27,
+      "lead": -0.12
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "that match the spoken words of someone else's video.",
+      "twin_said": "that are copied word for word from",
+      "actual_said": "and imagery, and reducing the reach of AI-based",
+      "book_total": 7.62,
+      "twin_total": 7.71,
+      "lead": -0.09
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "content. So if you're copying other people's scripts,",
+      "twin_said": "content. So if you're using AI to write",
+      "actual_said": "content. Meaning copying videos word for word",
+      "book_total": 8.03,
+      "twin_total": 6.73,
+      "lead": 1.3
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "or reposting someone else's video without adding anything new.",
+      "twin_said": "or just swapping the visuals with AI is going to get flagged.",
+      "actual_said": "and outsourcing your every script to ChatGPT and having Claude",
+      "book_total": 6.99,
+      "twin_total": 6.93,
+      "lead": 0.06
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "write your captions. So what does this mean for you?",
+      "twin_said": "write your captions for you. That stuff is getting pushed down.",
+      "actual_said": "edit them just means you're a glorified AI avatar,",
+      "book_total": 6.02,
+      "twin_total": 6.48,
+      "lead": -0.46
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and people can tell. Nobody wants to follow a robot.",
+      "twin_said": "and people can feel that. Your audience can tell.",
+      "actual_said": "and they don't want that shit. And in fact, they're going to reduce",
+      "book_total": 6.37,
+      "twin_total": 5.9,
+      "lead": 0.47
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the reach of content that feels AI generated. So if you want",
+      "twin_said": "your reach if they detect that your content is AI generated.",
+      "actual_said": "your reach as a result. So as I've been preaching,",
+      "book_total": 8.89,
+      "twin_total": 8.62,
+      "lead": 0.27
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "use AI as your assistant, not as your replacement.",
+      "twin_said": "use AI as a tool, not as a replacement for you. Be the human",
+      "actual_said": "now would be a great time to handwrite some",
+      "book_total": 6.22,
+      "twin_total": 5.87,
+      "lead": 0.35
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "scripts, get on camera, and actually be yourself.",
+      "twin_said": "scripts and get your face on camera, because",
+      "actual_said": "scripts, bring some offline ideas onto the platform,",
+      "book_total": 8.6,
+      "twin_total": 7.77,
+      "lead": 0.83
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and stop relying on trending audio and templates. That's how you",
+      "twin_said": "and stop relying on trending audio and templates.",
+      "actual_said": "read books, podcasts, tell an original story about",
+      "book_total": 6.44,
+      "twin_total": 7.05,
+      "lead": -0.61
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "your life, something that actually happened to you, because",
+      "twin_said": "your life, something that actually happened to you. Because that's what",
+      "actual_said": "yourself, and be your own actual",
+      "book_total": 6.93,
+      "twin_total": 6.73,
+      "lead": 0.2
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "person, instead of copying what everyone else is doing.",
+      "twin_said": "person instead of copying everyone else. That's how you actually grow.",
+      "actual_said": "source of originality as your content strategy. And now would be a",
+      "book_total": 5.26,
+      "twin_total": 5.41,
+      "lead": -0.15
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "great time to follow me if you want more content tips",
+      "twin_said": "great time to start, because the algorithm is rewarding original content.",
+      "actual_said": "great time to return to your local content guru who sold you on",
+      "book_total": 5.32,
+      "twin_total": 6.38,
+      "lead": -1.06
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "trending audios and copy-paste templates and ask for a refund.",
+      "twin_said": "trends and templates and ask for a refund. Because that stuff",
+      "actual_said": "comment hook for this AI clickbait content",
+      "book_total": 5.78,
+      "twin_total": 6.03,
+      "lead": -0.25
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and ask for your money back.",
+      "twin_said": "and ask for your money back.",
+      "actual_said": "circus slop that will edit and give you fifty proven",
+      "book_total": 4.66,
+      "twin_total": 4.79,
+      "lead": -0.13
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "hooks that are guaranteed to make you go viral.",
+      "twin_said": "viral hooks that will blow up your page overnight.",
+      "actual_said": "hooks and let them know that their stupid shortcut",
+      "book_total": 7.2,
+      "twin_total": 7.51,
+      "lead": -0.31
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 68.8,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "isn't gonna work. See you in the comments.",
+      "twin_said": "isn't fooling anyone. Real hooks win.",
+      "actual_said": "is now even more stupid",
+      "book_total": 5.07,
+      "twin_total": 6.13,
+      "lead": -1.06
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T12:25:34+05:30",
+      "text": "Downloaded: @bensantos508, 462,204 views, 16,363 likes, 673 comments, 10,950 shares, 1:09"
+    },
+    {
+      "t": "2026-11-21T12:27:40+05:30",
+      "text": "Breakdown done: 68.8 s, 69 screenshots, 188 words"
+    },
+    {
+      "t": "2026-11-21T12:27:40+05:30",
+      "text": "Dealt reel-015: 22 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T12:27:51+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:27:53+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:27:53+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:27:54+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:27:55+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T12:27:55+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:27:57+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:27:57+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:02+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:05+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:06+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:08+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:09+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:09+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:10+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:12+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:12+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:16+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:18+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:21+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:21+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:24+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:24+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:25+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:25+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:29+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:30+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:32+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:33+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:34+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:35+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:37+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:41+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:42+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:43+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:45+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:46+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:46+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:48+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:50+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:52+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:54+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:55+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:28:56+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:29:02+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:29:03+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:29:08+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:29:08+05:30",
+      "text": "Format: opinion (the note-taker called it: talking-head commentary / rant)"
+    },
+    {
+      "t": "2026-11-21T12:29:08+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T12:29:16+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:16+05:30",
+      "text": "Round 4 judged: with the rulebook 5.28, without it 5.78"
+    },
+    {
+      "t": "2026-11-21T12:29:17+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:17+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 6.16, without it 5.28"
+    },
+    {
+      "t": "2026-11-21T12:29:17+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:17+05:30",
+      "text": "Round 5 judged: with the rulebook 6.92, without it 7.90"
+    },
+    {
+      "t": "2026-11-21T12:29:17+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:17+05:30",
+      "text": "Round 1 judged: with the rulebook 6.30, without it 6.37"
+    },
+    {
+      "t": "2026-11-21T12:29:17+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:17+05:30",
+      "text": "Round 2 judged: with the rulebook 7.55, without it 7.17"
+    },
+    {
+      "t": "2026-11-21T12:29:18+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:18+05:30",
+      "text": "Round 6 judged: with the rulebook 7.15, without it 7.27"
+    },
+    {
+      "t": "2026-11-21T12:29:18+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:18+05:30",
+      "text": "Round 7 judged: with the rulebook 7.62, without it 7.71"
+    },
+    {
+      "t": "2026-11-21T12:29:20+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:20+05:30",
+      "text": "Round 3 judged: with the rulebook 7.39, without it 8.55"
+    },
+    {
+      "t": "2026-11-21T12:29:26+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:26+05:30",
+      "text": "Round 13 judged: with the rulebook 6.22, without it 5.87"
+    },
+    {
+      "t": "2026-11-21T12:29:26+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:26+05:30",
+      "text": "Round 12 judged: with the rulebook 8.89, without it 8.62"
+    },
+    {
+      "t": "2026-11-21T12:29:26+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:26+05:30",
+      "text": "Round 14 judged: with the rulebook 8.60, without it 7.77"
+    },
+    {
+      "t": "2026-11-21T12:29:27+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:27+05:30",
+      "text": "Round 9 judged: with the rulebook 6.99, without it 6.93"
+    },
+    {
+      "t": "2026-11-21T12:29:27+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:27+05:30",
+      "text": "Round 11 judged: with the rulebook 6.37, without it 5.90"
+    },
+    {
+      "t": "2026-11-21T12:29:29+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:29+05:30",
+      "text": "Round 15 judged: with the rulebook 6.44, without it 7.05"
+    },
+    {
+      "t": "2026-11-21T12:29:29+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:29+05:30",
+      "text": "Round 8 judged: with the rulebook 8.03, without it 6.73"
+    },
+    {
+      "t": "2026-11-21T12:29:29+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:29+05:30",
+      "text": "Round 10 judged: with the rulebook 6.02, without it 6.48"
+    },
+    {
+      "t": "2026-11-21T12:29:34+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:34+05:30",
+      "text": "Round 18 judged: with the rulebook 5.32, without it 6.38"
+    },
+    {
+      "t": "2026-11-21T12:29:35+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:35+05:30",
+      "text": "Round 16 judged: with the rulebook 6.93, without it 6.73"
+    },
+    {
+      "t": "2026-11-21T12:29:37+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:37+05:30",
+      "text": "Round 17 judged: with the rulebook 5.26, without it 5.41"
+    },
+    {
+      "t": "2026-11-21T12:29:37+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:37+05:30",
+      "text": "Round 19 judged: with the rulebook 5.78, without it 6.03"
+    },
+    {
+      "t": "2026-11-21T12:29:38+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:38+05:30",
+      "text": "Round 21 judged: with the rulebook 7.20, without it 7.51"
+    },
+    {
+      "t": "2026-11-21T12:29:39+05:30",
+      "text": "Round 20 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:39+05:30",
+      "text": "Round 20 judged: with the rulebook 4.66, without it 4.79"
+    },
+    {
+      "t": "2026-11-21T12:29:40+05:30",
+      "text": "Round 22 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T12:29:40+05:30",
+      "text": "Round 22 judged: with the rulebook 5.07, without it 6.13"
+    },
+    {
+      "t": "2026-11-21T12:29:40+05:30",
+      "text": "E10: rule to hypothesis (last 6 scored claims net -6.0)"
+    },
+    {
+      "t": "2026-11-21T12:29:40+05:30",
+      "text": "E13: active to retired (net -3.5 after 10 wins, 11 losses, 5 shared misses on 8 reels)"
+    },
+    {
+      "t": "2026-11-21T12:29:40+05:30",
+      "text": "Scored: lead -0.09"
+    },
+    {
+      "t": "2026-11-21T12:29:59+05:30",
+      "text": "New hypothesis E64: In a news-reaction rant, the hook names who the news is bad for in a 'to those of you who [habit A] and [habit B]' clause. Habit B names a specific popular tool used for every piece of work. The clause ends on a 2-3 word slang verdict ('you're [done]'), and the creator then reports the news with 'they announced today'. The verdict lands around 12-17 s. There is no 'pay attention' or 'here's why' bridge."
+    },
+    {
+      "t": "2026-11-21T12:29:59+05:30",
+      "text": "New hypothesis E65: When a rant explains what the platform is penalising, the creator restates the viewer's shortcut as a mocking label for what they have become ('you're just a glorified [machine/stand-in]'). He follows it with a blunt, often profane line saying the platform doesn't want that, and only then repeats the penalty (reduced reach). The label and the blunt line come from the platform's point of view, not the audience's ('people can tell')."
+    },
+    {
+      "t": "2026-11-21T12:29:59+05:30",
+      "text": "New hypothesis E66: In an anti-shortcut rant with no real call to action, the fix is a quick list of 4-5 low-tech offline habits (write by hand, take ideas from offline life, read, listen, tell your own story), not a balanced 'use the tool as an assistant' line. The ending reuses the same 'this would be a good moment to [act]' frame, but turns it into sarcasm: go back to [the guru or villain] who sold you [the shortcut offers, named mockingly] and tell them their shortcut is now even worse. There is no follow, comment or refund ask."
+    },
+    {
+      "t": "2026-11-21T12:30:00+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T12:30:01+05:30",
+      "text": "Freed 247.2 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.09,
+    "hook_lead": 0.88,
+    "book_total": 6.62,
+    "twin_total": 6.71,
+    "movements": [
+      {
+        "id": "E10",
+        "statement": "When the line turns or a new point starts, the picture changes in the same second: a new on-screen element arrives with it.",
+        "from": "rule",
+        "to": "hypothesis",
+        "why": "last 6 scored claims net -6.0"
+      },
+      {
+        "id": "E13",
+        "statement": "A tool, app or AI is named only after its result has been shown. It is never named between 3 and 10 seconds before the viewer has seen what it did.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.5 after 10 wins, 11 losses, 5 shared misses on 8 reels"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E64",
+        "statement": "In a news-reaction rant, the hook names who the news is bad for in a 'to those of you who [habit A] and [habit B]' clause. Habit B names a specific popular tool used for every piece of work. The clause ends on a 2-3 word slang verdict ('you're [done]'), and the creator then reports the news with 'they announced today'. The verdict lands around 12-17 s. There is no 'pay attention' or 'here's why' bridge."
+      },
+      {
+        "id": "E65",
+        "statement": "When a rant explains what the platform is penalising, the creator restates the viewer's shortcut as a mocking label for what they have become ('you're just a glorified [machine/stand-in]'). He follows it with a blunt, often profane line saying the platform doesn't want that, and only then repeats the penalty (reduced reach). The label and the blunt line come from the platform's point of view, not the audience's ('people can tell')."
+      },
+      {
+        "id": "E66",
+        "statement": "In an anti-shortcut rant with no real call to action, the fix is a quick list of 4-5 low-tech offline habits (write by hand, take ideas from offline life, read, listen, tell your own story), not a balanced 'use the tool as an assistant' line. The ending reuses the same 'this would be a good moment to [act]' frame, but turns it into sarcasm: go back to [the guru or villain] who sold you [the shortcut offers, named mockingly] and tell them their shortcut is now even worse. There is no follow, comment or refund ask."
+      }
+    ]
+  },
+  "calls_made": 71,
+  "cost_usd": 21.130863,
+  "jev_requests": 46,
+  "jev_tokens": 487171,
+  "jev_cost_usd": 0.020461,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T12:25:34+05:30",
+      "views": 462204,
+      "likes": 16363,
+      "comments": 673,
+      "shares": 10950,
+      "reposts": 1176,
+      "followers": null
+    }
+  ],
+  "cleaned": {
+    "at": "2026-11-21T12:30:01+05:30",
+    "freed_mb": 247.2,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

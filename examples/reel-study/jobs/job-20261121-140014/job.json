@@ -1,0 +1,1322 @@
+{
+  "id": "job-20261121-140014",
+  "created": "2026-11-21T14:00:14+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DfsjocVuDDf/",
+    "shortcode": "DfsjocVuDDf"
+  },
+  "video": {
+    "original_name": "ig-DfsjocVuDDf.mp4",
+    "file": "input/ig-DfsjocVuDDf.mp4",
+    "size": 10269154,
+    "duration": 99.94
+  },
+  "meta": {
+    "creator": "nels_ysng",
+    "creator_name": "Nelson • AI, Coding & Tech",
+    "views": 266006,
+    "likes": 6419,
+    "comments": 3714,
+    "shares": 3649,
+    "posted": "2026-11-14",
+    "duration": 99.93699645996094,
+    "creator_id": "37367628938",
+    "verified": false,
+    "account_type": "creator",
+    "reposts": 146,
+    "counts_hidden": false,
+    "posted_at": "2026-11-14T20:08:05+00:00",
+    "language": null,
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "nels_ysng",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 6.5,
+    "views_per_day": 40924,
+    "share_rate": 13.7,
+    "like_rate": 24.1,
+    "comment_rate": 14.0,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T14:00:23+05:30",
+    "caption": "Comment “App” for the full guide on how to build mobile apps with AI. \n\nI sold my first app last month. This is the exact vibe coding workflow I’m using to build my second.\n\n#vibecoding #buildinpublic #mobileapp #aicoding #solofounder",
+    "format": "list",
+    "url": "https://www.instagram.com/reel/DfsjocVuDDf/",
+    "format_source": "anatomy",
+    "format_notes": "explainer"
+  },
+  "estimate": {
+    "rounds": 32,
+    "calls": 102,
+    "minutes": 13,
+    "jev_requests": 66
+  },
+  "reel": "reel-019",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:00:15+05:30",
+      "ended": "2026-11-21T14:00:23+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:02:46+05:30",
+      "ended": "2026-11-21T14:02:54+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:02:54+05:30",
+      "ended": "2026-11-21T14:02:55+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:02:55+05:30",
+      "ended": "2026-11-21T14:04:45+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 66,
+      "total": 66,
+      "started": "2026-11-21T14:02:55+05:30",
+      "ended": "2026-11-21T14:04:45+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:04:45+05:30",
+      "ended": "2026-11-21T14:04:45+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 33,
+      "total": 33,
+      "started": "2026-11-21T14:04:45+05:30",
+      "ended": "2026-11-21T14:05:34+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:06:44+05:30",
+      "ended": "2026-11-21T14:06:44+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:06:44+05:30",
+      "ended": "2026-11-21T14:06:44+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart for the playbook",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:05:34+05:30",
+      "ended": "2026-11-21T14:06:44+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:06:44+05:30",
+      "ended": "2026-11-21T14:06:44+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "If I had to build a mobile app from scratch with AI, here's exactly what I'd do.",
+      "twin_said": "If I had to build a mobile app from scratch with AI, here's exactly what I'd do.",
+      "actual_said": "I've hard-coded my first app in two months, and I just sold it. If I were",
+      "book_total": 5.27,
+      "twin_total": 5.27,
+      "lead": 0.0
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to start over from zero today, here's exactly what I would do. Step one, I'd pick a boring problem",
+      "twin_said": "to start all over again from zero, here's exactly what I would do. Step one:",
+      "actual_said": "to build an app from scratch again, this is exactly how I would do it. First,",
+      "book_total": 6.57,
+      "twin_total": 6.41,
+      "lead": 0.16
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "I would find an idea by looking at apps that are already making money on the App Store.",
+      "twin_said": "I would open Claude and plan out the whole app with it,",
+      "actual_said": "validate your idea. You can build something that solves a problem that you personally",
+      "book_total": 6.1,
+      "twin_total": 6.41,
+      "lead": -0.31
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "face every day, which is exactly what I did. Or you can look",
+      "twin_said": "have, like I did with my finance app. Second, you can look at what's already",
+      "actual_said": "face. Research Reddit and social media to find problems that other people",
+      "book_total": 6.48,
+      "twin_total": 6.54,
+      "lead": -0.06
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "are facing. Or look at successful apps with bad reviews and build a better version.",
+      "twin_said": "are complaining about. Or find an app that's already making money and make it better.",
+      "actual_said": "are experiencing, or look for app ideas that are already proven to be profitable.",
+      "book_total": 7.79,
+      "twin_total": 8.9,
+      "lead": -1.11
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Next, build your app. I use Claude Code to write",
+      "twin_said": "Step two is to build your MVP. Use AI tools like Claude Code to",
+      "actual_said": "You can use platforms like PeakLee, AppMagic, or Sensor Tower",
+      "book_total": 4.95,
+      "twin_total": 4.07,
+      "lead": 0.88
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to see which apps are making the most money, and then build a better version.",
+      "twin_said": "to see which apps are making the most money right now,",
+      "actual_said": "to look at estimated revenues and downloads of existing apps. I'd also",
+      "book_total": 7.04,
+      "twin_total": 8.11,
+      "lead": -1.07
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "recommend reading their one-star reviews to see what users hate",
+      "twin_said": "recommend reading their one-star reviews to see what users hate,",
+      "actual_said": "recommend watching channels like Starter Story to get inspiration from apps or businesses",
+      "book_total": 6.41,
+      "twin_total": 6.27,
+      "lead": 0.14
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "that are already making money. Follow me for more tips on building apps.",
+      "twin_said": "that are already making money. That's exactly how I found my app idea.",
+      "actual_said": "that are already working. Next is to write your PRD, and this stands for",
+      "book_total": 4.59,
+      "twin_total": 5.02,
+      "lead": -0.43
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "product requirements document. It's basically a doc that describes everything your app",
+      "twin_said": "product requirements document. This is basically a doc that describes exactly what your app does",
+      "actual_said": "product requirements document, and you can think of it as a blueprint for your app. It",
+      "book_total": 8.64,
+      "twin_total": 9.41,
+      "lead": -0.77
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "It outlines what your app does, who it's for, and all the core features",
+      "twin_said": "It outlines all the features, the user flow, and the tech stack you'll use.",
+      "actual_said": "outlines what you're building, who it's for, the problem it solves, its core features,",
+      "book_total": 8.53,
+      "twin_total": 7.65,
+      "lead": 0.88
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the tech stack, and the main user flow. You can use ChatGPT",
+      "twin_said": "and the tech stack you'll use. The more detail you give, the better your app turns out.",
+      "actual_said": "and how everything works. Brainstorm with ChatGPT or Claude",
+      "book_total": 7.41,
+      "twin_total": 6.65,
+      "lead": 0.76
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to write it, then save it as a markdown file in your project.",
+      "twin_said": "to flesh out your idea, then save it as a markdown file",
+      "actual_said": "to turn your idea into a structured PRD, and the more specific you are here,",
+      "book_total": 6.22,
+      "twin_total": 6.72,
+      "lead": -0.5
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the better your app is going to turn out. Next,",
+      "twin_said": "the better your app will turn out. Step two is to",
+      "actual_said": "the less time you'll spend tweaking things later on. Step three is to build",
+      "book_total": 6.51,
+      "twin_total": 7.26,
+      "lead": -0.75
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "your app with an AI coding tool like Cursor or Claude Code. Give it your PRD",
+      "twin_said": "it with Claude Code. Just give it your PRD and let it build the first version",
+      "actual_said": "an MVP. For your coding agent, I recommend using Codex or Claude",
+      "book_total": 6.11,
+      "twin_total": 6.65,
+      "lead": -0.54
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Code. Give it your PRD and tell it to build only the core features first,",
+      "twin_said": "Code. I personally use Claude Code. Just give it your PRD and",
+      "actual_said": "Code, and if you prefer working inside an IDE, you can use Cursor.",
+      "book_total": 5.63,
+      "twin_total": 5.86,
+      "lead": -0.23
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Then give it your PRD and ask it to build the core features first.",
+      "twin_said": "Then feed it your PRD and ask it to build",
+      "actual_said": "For the coding framework, I'd choose something like React Native with Expo",
+      "book_total": 4.42,
+      "twin_total": 4.95,
+      "lead": -0.53
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "because it lets you build for both iOS and Android from one codebase.",
+      "twin_said": "so you can ship to both iOS and Android from one codebase.",
+      "actual_said": "if I'm building for iOS and Android, or SwiftUI if I only want to release",
+      "book_total": 6.94,
+      "twin_total": 6.91,
+      "lead": 0.03
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "on the App Store. For the backend and database, I'd use Supabase",
+      "twin_said": "on the App Store. Next, you'll need a backend, and for that I use Supabase.",
+      "actual_said": "on the App Store. And one thing I do at the very beginning is connect my coding agent",
+      "book_total": 4.14,
+      "twin_total": 5.09,
+      "lead": -0.95
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to a UI reference like Mobbin, so it can see how real apps design their screens",
+      "twin_said": "to a UI reference, like Mobbin, so it can see real onboarding screens from apps",
+      "actual_said": "to a design reference tool like Mobbin, which lets your agent look at real",
+      "book_total": 9.41,
+      "twin_total": 8.37,
+      "lead": 1.04
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "apps and real screens from top companies, so it doesn't just guess",
+      "twin_said": "app screens and flows from top apps, so the UI it builds actually looks like a real app",
+      "actual_said": "app screens to use as a design reference when designing your UI. Alternatively,",
+      "book_total": 8.24,
+      "twin_total": 7.91,
+      "lead": 0.33
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you can just screenshot apps you like and paste them straight into your agent.",
+      "twin_said": "you can just screenshot apps you like and give them to your agent",
+      "actual_said": "you can also use Pinterest or give your coding agent actual",
+      "book_total": 8.17,
+      "twin_total": 8.3,
+      "lead": -0.13
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 69.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "screenshots of real apps from the App Store. Next,",
+      "twin_said": "screenshots of real apps from the App Store that you like. And the next tip is",
+      "actual_said": "screenshots from apps that you found on the App Store yourself. And most importantly, don't",
+      "book_total": 6.58,
+      "twin_total": 7.19,
+      "lead": -0.61
+    },
+    {
+      "round": 23,
+      "hook": false,
+      "t0": 69.0,
+      "t1": 72.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "just copy one app one to one. Mix and match elements from different apps",
+      "twin_said": "let your coding agent design the UI from scratch, because",
+      "actual_said": "try to build every feature for your app straight away. Focus on building the smallest",
+      "book_total": 4.81,
+      "twin_total": 4.21,
+      "lead": 0.6
+    },
+    {
+      "round": 24,
+      "hook": false,
+      "t0": 72.0,
+      "t1": 75.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "possible version of your app, with just the one core feature that people actually",
+      "twin_said": "possible version of your app with just the core feature, and ship it.",
+      "actual_said": "version of your app, which is the MVP, or minimum viable product. Next,",
+      "book_total": 8.36,
+      "twin_total": 7.98,
+      "lead": 0.38
+    },
+    {
+      "round": 25,
+      "hook": false,
+      "t0": 75.0,
+      "t1": 78.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you want to test your app on your actual phone.",
+      "twin_said": "Next, get your app onto your phone and test it with TestFlight.",
+      "actual_said": "set up your backend and analytics. Once you've got the core experience",
+      "book_total": 5.45,
+      "twin_total": 5.96,
+      "lead": -0.51
+    },
+    {
+      "round": 26,
+      "hook": false,
+      "t0": 78.0,
+      "t1": 81.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "working, you'll need a backend like Supabase or Firebase to store your users' data",
+      "twin_said": "working, you'll want a backend like Supabase or Firebase to store user data and handle logins,",
+      "actual_said": "working, you'll need to think about the infrastructure behind your app. For user authentication",
+      "book_total": 6.16,
+      "twin_total": 6.37,
+      "lead": -0.21
+    },
+    {
+      "round": 27,
+      "hook": false,
+      "t0": 81.0,
+      "t1": 84.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and storing data, I use Supabase. And for analytics, I use PostHog",
+      "twin_said": "and your database, I use Firebase, and for analytics I use",
+      "actual_said": "and database storage, I'd recommend Firebase or Supabase.",
+      "book_total": 7.13,
+      "twin_total": 7.14,
+      "lead": -0.01
+    },
+    {
+      "round": 28,
+      "hook": false,
+      "t0": 84.0,
+      "t1": 87.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "And for analytics, I use PostHog to track how users",
+      "twin_said": "They both have generous free tiers, so you can start",
+      "actual_said": "If you're building a subscription-based app, use RevenueCat to manage your in-app",
+      "book_total": 3.53,
+      "twin_total": 3.65,
+      "lead": -0.12
+    },
+    {
+      "round": 29,
+      "hook": false,
+      "t0": 87.0,
+      "t1": 90.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "purchases. And to track how users behave in your app, I'd use Mixpanel or",
+      "twin_said": "purchases. And to track how users behave in your app, I'd recommend Mixpanel",
+      "actual_said": "purchases and subscriptions. And for analytics, I'd recommend using PostHog",
+      "book_total": 7.12,
+      "twin_total": 8.03,
+      "lead": -0.91
+    },
+    {
+      "round": 30,
+      "hook": false,
+      "t0": 90.0,
+      "t1": 93.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to track your users and see exactly how they use your app.",
+      "twin_said": "to track your users and see how they actually use your app.",
+      "actual_said": "so you can understand how people are actually using your app and where people",
+      "book_total": 7.61,
+      "twin_total": 8.05,
+      "lead": -0.44
+    },
+    {
+      "round": 31,
+      "hook": false,
+      "t0": 93.0,
+      "t1": 96.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "are dropping off. And for your landing page, I'd use",
+      "twin_said": "are dropping off, so you know exactly what to fix. And finally, for",
+      "actual_said": "are dropping off. Comment \"app\" if you want my guides on how to build mobile apps",
+      "book_total": 5.63,
+      "twin_total": 6.05,
+      "lead": -0.42
+    },
+    {
+      "round": 32,
+      "hook": false,
+      "t0": 96.0,
+      "t1": 99.94,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "with AI.",
+      "twin_said": "with AI.",
+      "actual_said": "with AI. Let me know if you want to see a part two on how to test and launch your app on the App Store.",
+      "book_total": 6.32,
+      "twin_total": 6.64,
+      "lead": -0.32
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T14:00:23+05:30",
+      "text": "Downloaded: @nels_ysng, 266,006 views, 6,419 likes, 3,714 comments, 3,649 shares, 1:40"
+    },
+    {
+      "t": "2026-11-21T14:02:54+05:30",
+      "text": "Breakdown done: 99.9 s, 100 screenshots, 451 words"
+    },
+    {
+      "t": "2026-11-21T14:02:55+05:30",
+      "text": "Dealt reel-019: 32 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T14:03:05+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:07+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:08+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:09+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:10+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:11+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T14:03:12+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:12+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:15+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:20+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:21+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:21+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:22+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:23+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:25+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:30+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:30+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:31+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:31+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:32+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:34+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:36+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:36+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:41+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:42+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:43+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:43+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:44+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:46+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:46+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:56+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:56+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:56+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:56+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:56+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:56+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:03:59+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:00+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:04+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:05+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:08+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:08+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:08+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:10+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:11+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:14+05:30",
+      "text": "Round 23, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:16+05:30",
+      "text": "Round 23, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:18+05:30",
+      "text": "Round 24, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:19+05:30",
+      "text": "Round 24, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:20+05:30",
+      "text": "Round 26, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:21+05:30",
+      "text": "Round 25, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:22+05:30",
+      "text": "Round 25, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:24+05:30",
+      "text": "Round 26, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:25+05:30",
+      "text": "Round 27, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:28+05:30",
+      "text": "Round 27, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:30+05:30",
+      "text": "Round 28, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:30+05:30",
+      "text": "Round 28, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:32+05:30",
+      "text": "Round 29, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:33+05:30",
+      "text": "Round 29, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:33+05:30",
+      "text": "Round 30, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:33+05:30",
+      "text": "Round 30, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:37+05:30",
+      "text": "Round 32, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:38+05:30",
+      "text": "Round 31, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:39+05:30",
+      "text": "Round 31, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:40+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:43+05:30",
+      "text": "Round 32, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:45+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:04:45+05:30",
+      "text": "Format: explainer (the note-taker called it: talking-head step-by-step explainer with b-roll; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-21T14:04:45+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T14:04:56+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 5 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T14:04:56+05:30",
+      "text": "Round 2 judged: with the rulebook 6.10, without it 6.41"
+    },
+    {
+      "t": "2026-11-21T14:04:57+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 5 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T14:04:57+05:30",
+      "text": "Round 4 judged: with the rulebook 7.79, without it 8.90"
+    },
+    {
+      "t": "2026-11-21T14:04:57+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:04:57+05:30",
+      "text": "Round 3 judged: with the rulebook 6.48, without it 6.54"
+    },
+    {
+      "t": "2026-11-21T14:04:57+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 5 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T14:04:57+05:30",
+      "text": "Round 1 judged: with the rulebook 6.57, without it 6.41"
+    },
+    {
+      "t": "2026-11-21T14:04:57+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:04:57+05:30",
+      "text": "Round 7 judged: with the rulebook 6.41, without it 6.27"
+    },
+    {
+      "t": "2026-11-21T14:04:58+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:04:58+05:30",
+      "text": "Round 6 judged: with the rulebook 7.04, without it 8.11"
+    },
+    {
+      "t": "2026-11-21T14:04:58+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:04:58+05:30",
+      "text": "Round 5 judged: with the rulebook 4.95, without it 4.07"
+    },
+    {
+      "t": "2026-11-21T14:05:00+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 4 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:00+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 5.27, without it 5.27"
+    },
+    {
+      "t": "2026-11-21T14:05:05+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 1 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:05+05:30",
+      "text": "Round 9 judged: with the rulebook 8.64, without it 9.41"
+    },
+    {
+      "t": "2026-11-21T14:05:06+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:06+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:06+05:30",
+      "text": "Round 10 judged: with the rulebook 8.53, without it 7.65"
+    },
+    {
+      "t": "2026-11-21T14:05:06+05:30",
+      "text": "Round 8 judged: with the rulebook 4.59, without it 5.02"
+    },
+    {
+      "t": "2026-11-21T14:05:08+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:08+05:30",
+      "text": "Round 14 judged: with the rulebook 6.11, without it 6.65"
+    },
+    {
+      "t": "2026-11-21T14:05:08+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:08+05:30",
+      "text": "Round 13 judged: with the rulebook 6.51, without it 7.26"
+    },
+    {
+      "t": "2026-11-21T14:05:09+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:09+05:30",
+      "text": "Round 12 judged: with the rulebook 6.22, without it 6.72"
+    },
+    {
+      "t": "2026-11-21T14:05:10+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:10+05:30",
+      "text": "Round 15 judged: with the rulebook 5.63, without it 5.86"
+    },
+    {
+      "t": "2026-11-21T14:05:12+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:12+05:30",
+      "text": "Round 11 judged: with the rulebook 7.41, without it 6.65"
+    },
+    {
+      "t": "2026-11-21T14:05:17+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:17+05:30",
+      "text": "Round 17 judged: with the rulebook 6.94, without it 6.91"
+    },
+    {
+      "t": "2026-11-21T14:05:19+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 2 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:19+05:30",
+      "text": "Round 19 judged: with the rulebook 9.41, without it 8.37"
+    },
+    {
+      "t": "2026-11-21T14:05:19+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:19+05:30",
+      "text": "Round 16 judged: with the rulebook 4.42, without it 4.95"
+    },
+    {
+      "t": "2026-11-21T14:05:19+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:19+05:30",
+      "text": "Round 18 judged: with the rulebook 4.14, without it 5.09"
+    },
+    {
+      "t": "2026-11-21T14:05:20+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:20+05:30",
+      "text": "Round 21 judged: with the rulebook 8.17, without it 8.30"
+    },
+    {
+      "t": "2026-11-21T14:05:21+05:30",
+      "text": "Round 23 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:21+05:30",
+      "text": "Round 23 judged: with the rulebook 4.81, without it 4.21"
+    },
+    {
+      "t": "2026-11-21T14:05:21+05:30",
+      "text": "Round 20 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:21+05:30",
+      "text": "Round 20 judged: with the rulebook 8.24, without it 7.91"
+    },
+    {
+      "t": "2026-11-21T14:05:22+05:30",
+      "text": "Round 22 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:22+05:30",
+      "text": "Round 22 judged: with the rulebook 6.58, without it 7.19"
+    },
+    {
+      "t": "2026-11-21T14:05:26+05:30",
+      "text": "Round 24 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:26+05:30",
+      "text": "Round 24 judged: with the rulebook 8.36, without it 7.98"
+    },
+    {
+      "t": "2026-11-21T14:05:29+05:30",
+      "text": "Round 26 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:29+05:30",
+      "text": "Round 26 judged: with the rulebook 6.16, without it 6.37"
+    },
+    {
+      "t": "2026-11-21T14:05:30+05:30",
+      "text": "Round 27 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:30+05:30",
+      "text": "Round 27 judged: with the rulebook 7.13, without it 7.14"
+    },
+    {
+      "t": "2026-11-21T14:05:30+05:30",
+      "text": "Round 25 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:30+05:30",
+      "text": "Round 25 judged: with the rulebook 5.45, without it 5.96"
+    },
+    {
+      "t": "2026-11-21T14:05:31+05:30",
+      "text": "Round 28 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:31+05:30",
+      "text": "Round 28 judged: with the rulebook 3.53, without it 3.65"
+    },
+    {
+      "t": "2026-11-21T14:05:33+05:30",
+      "text": "Round 30 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:33+05:30",
+      "text": "Round 30 judged: with the rulebook 7.61, without it 8.05"
+    },
+    {
+      "t": "2026-11-21T14:05:33+05:30",
+      "text": "Round 29 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:33+05:30",
+      "text": "Round 29 judged: with the rulebook 7.12, without it 8.03"
+    },
+    {
+      "t": "2026-11-21T14:05:33+05:30",
+      "text": "Round 31 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:33+05:30",
+      "text": "Round 31 judged: with the rulebook 5.63, without it 6.05"
+    },
+    {
+      "t": "2026-11-21T14:05:34+05:30",
+      "text": "Round 32 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:05:34+05:30",
+      "text": "Round 32 judged: with the rulebook 6.32, without it 6.64"
+    },
+    {
+      "t": "2026-11-21T14:06:44+05:30",
+      "text": "Anatomy: list, mixed, 17 beats, hook number_or_result, ending ask"
+    },
+    {
+      "t": "2026-11-21T14:06:44+05:30",
+      "text": "Format: list (from the anatomy; the note-taker's word was explainer)"
+    },
+    {
+      "t": "2026-11-21T14:06:44+05:30",
+      "text": "E01: active to retired (net -3.0 (4 wins, 7 losses) with losses on 7 reels)"
+    },
+    {
+      "t": "2026-11-21T14:06:44+05:30",
+      "text": "E72: active to retired (net -9.0 (4 wins, 13 losses) with losses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T14:06:44+05:30",
+      "text": "E76: active to retired (net -3.0 (0 wins, 3 losses) with losses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T14:06:44+05:30",
+      "text": "Scored: lead -0.18"
+    },
+    {
+      "t": "2026-11-21T14:06:44+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-21T14:06:44+05:30",
+      "text": "Research pass not due: 3 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-21T14:06:45+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T14:06:46+05:30",
+      "text": "Freed 216.3 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.18,
+    "hook_lead": 0.0,
+    "book_total": 6.49,
+    "twin_total": 6.67,
+    "movements": [
+      {
+        "id": "E01",
+        "statement": "Right after the opening line the reel starts delivering: the next line is the first concrete piece of what the opening promised (a first item, result or number), landing by about 5 seconds. It is not a greeting, not backstory and not the opening said again in other words.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 (4 wins, 7 losses) with losses on 7 reels"
+      },
+      {
+        "id": "E72",
+        "statement": "When a step uses a tool, the reel names a specific, lesser-known brand and shows its logo or a mock UI on screen, rather than the obvious category leader or a generic 'an AI tool'.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -9.0 (4 wins, 13 losses) with losses on 2 reels"
+      },
+      {
+        "id": "E76",
+        "statement": "The first spoken words are already the first item or step, said as an order or a clause that opens the list. The promise and the item count appear only in the on-screen title or badge. No 'here are N things' or 'here's how to' line is ever spoken.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 (0 wins, 3 losses) with losses on 2 reels"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 100,
+  "cost_usd": 18.606929,
+  "jev_requests": 66,
+  "jev_tokens": 732111,
+  "jev_cost_usd": 0.030747,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T14:00:23+05:30",
+      "views": 266006,
+      "likes": 6419,
+      "comments": 3714,
+      "shares": 3649,
+      "reposts": 146,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "cleaned": {
+    "at": "2026-11-21T14:06:46+05:30",
+    "freed_mb": 216.3,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

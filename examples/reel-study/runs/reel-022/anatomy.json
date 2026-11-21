@@ -1,0 +1,508 @@
+{
+  "reel": "reel-022",
+  "version": 1,
+  "made": "2026-11-21T14:16:12+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 31.6,
+  "cost_usd": 0.2737,
+  "screenshots_sent": 38,
+  "format": "demo",
+  "production": "mixed",
+  "measured": {
+    "duration_s": 37.08,
+    "words": 121,
+    "words_per_second": 3.26,
+    "words_per_second_by_third": [
+      3.56,
+      2.1,
+      4.13
+    ],
+    "first_word_s": 0.2,
+    "hook_words": "I turned my old Kindle into a house manager that now",
+    "words_in_first_3s": 11,
+    "silences": 1,
+    "longest_silence_s": 3.74,
+    "silent_share": 0.1,
+    "silent_tail_s": 0.26,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [
+      {
+        "t": 17.3,
+        "tag": "[beeping]"
+      }
+    ],
+    "language": "eng",
+    "picture": {
+      "seconds": 38,
+      "big_changes": 18,
+      "change_seconds": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        13,
+        14,
+        16,
+        21,
+        22,
+        24,
+        29,
+        32,
+        34,
+        35
+      ],
+      "changes_per_10s": 4.74,
+      "longest_still_s": 4,
+      "mean_difference": 29.1
+    }
+  },
+  "read": {
+    "format": "demo",
+    "format_detail": "Maker shows off a repurposed e-reader used as a home dashboard, going through three numbered features with on-device footage, then a sign-off to camera and a comment-keyword ask",
+    "production": "mixed",
+    "topic": "Turning an old Kindle into a house-manager dashboard that controls a robot vacuum, Spotify music, grocery lists, chores and delivery tracking",
+    "audience": "Tech hobbyists and DIY makers with old devices lying around, plus people interested in home organization",
+    "hook": {
+      "said": "I turned my old Kindle into a house manager that now controls my vacuum, music, groceries, and even chores.",
+      "on_screen": "I turned my old Kindle / HOUSE MANAGER",
+      "picture": "Creator talks to camera, then holds up the Kindle showing the dashboard, then a 'HOUSE MANAGER' title card over a close-up of the dashboard",
+      "type": "bold_claim",
+      "promise": "See what an old Kindle can do as a home control dashboard",
+      "promise_clear_at": 3.5
+    },
+    "first_proof": {
+      "t": 1,
+      "what": "Kindle held up showing the working dashboard UI"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3.5,
+        "role": "hook",
+        "what": "\"I turned my old Kindle into a house manager\"",
+        "picture": "Face to camera, then holding the Kindle, then a HOUSE MANAGER title card"
+      },
+      {
+        "t0": 3.5,
+        "t1": 6.5,
+        "role": "promise",
+        "what": "Lists vacuum, music, groceries, chores",
+        "picture": "Zooms and pans across dashboard panels, each with emoji stickers"
+      },
+      {
+        "t0": 6.5,
+        "t1": 10,
+        "role": "list_item",
+        "what": "1. Talks to the robot vacuum over local Wi-Fi",
+        "picture": "'1. Control my robot vacuum' label; finger taps the vacuum tile; map appears"
+      },
+      {
+        "t0": 10,
+        "t1": 13.4,
+        "role": "proof",
+        "what": "Choose a room, pick a mode, off it goes",
+        "picture": "Close-up of the map with 'choose a room' and 'pick a mode' labels, then the real vacuum starting"
+      },
+      {
+        "t0": 13.4,
+        "t1": 17.3,
+        "role": "list_item",
+        "what": "2. Play Spotify music over a Bluetooth speaker",
+        "picture": "'2. Play music on Spotify' label; playlist screen being tapped"
+      },
+      {
+        "t0": 17.3,
+        "t1": 21,
+        "role": "proof",
+        "what": "Music plays (a beep, then a silent gap)",
+        "picture": "Spotify now-playing card shown over the Kindle"
+      },
+      {
+        "t0": 21,
+        "t1": 23.3,
+        "role": "list_item",
+        "what": "3. Household delivery dashboard",
+        "picture": "TV color-bars transition, then the '3. Track my deliveries' label and a tap on the orders tile"
+      },
+      {
+        "t0": 23.3,
+        "t1": 28.7,
+        "role": "proof",
+        "what": "Orders, ETAs, refunds, exchanges all in one place",
+        "picture": "Orders table with a moving highlight box and 'orders + arrival' then 'refunds + exchanges' labels"
+      },
+      {
+        "t0": 28.7,
+        "t1": 31.5,
+        "role": "payoff",
+        "what": "\"Let this be a sign to give your old devices a second life\"",
+        "picture": "Cut to creator at a laptop talking to camera"
+      },
+      {
+        "t0": 31.5,
+        "t1": 37.1,
+        "role": "ask",
+        "what": "Watch part one and two, or comment 'dashboard' for the guide",
+        "picture": "Two earlier-video thumbnails pop up, then a setup-prompt screenshot with a 'Comment dashboard' label"
+      }
+    ],
+    "turns": [
+      {
+        "t": 6.6,
+        "kind": "so",
+        "what": "Moves from the overview into the numbered feature demos"
+      },
+      {
+        "t": 21,
+        "kind": "other",
+        "what": "Color-bar pattern interrupt before the third feature"
+      },
+      {
+        "t": 28.8,
+        "kind": "contrast",
+        "what": "Moves from screen demos to a takeaway spoken to camera"
+      },
+      {
+        "t": 31.6,
+        "kind": "so",
+        "what": "Turns to the ask: links to earlier parts and the comment keyword"
+      }
+    ],
+    "payoff": {
+      "t": 13,
+      "what": "Tapping a room on the Kindle sends the real robot vacuum off to clean"
+    },
+    "retention_devices": [
+      {
+        "t": 2,
+        "device": "new_visual",
+        "what": "HOUSE MANAGER title card with stickers"
+      },
+      {
+        "t": 5,
+        "device": "new_visual",
+        "what": "Emoji stickers pop around each dashboard panel as it is named"
+      },
+      {
+        "t": 7,
+        "device": "list_counter",
+        "what": "'1. Control my robot vacuum' label"
+      },
+      {
+        "t": 13,
+        "device": "reveal",
+        "what": "Cut to the real vacuum starting up"
+      },
+      {
+        "t": 14,
+        "device": "list_counter",
+        "what": "'2. Play music on Spotify' label"
+      },
+      {
+        "t": 17.3,
+        "device": "sound_hit",
+        "what": "Beeping sound as the music starts"
+      },
+      {
+        "t": 21,
+        "device": "pattern_interrupt",
+        "what": "TV color-bars screen"
+      },
+      {
+        "t": 22,
+        "device": "list_counter",
+        "what": "'3. Track my deliveries' label"
+      },
+      {
+        "t": 32,
+        "device": "new_visual",
+        "what": "Earlier videos pop up as thumbnails"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "I turned my old Kindle",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "HOUSE MANAGER house manager that now",
+        "framing": "graphic"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "HOUSE MANAGER controls my vacuum,",
+        "framing": "graphic"
+      },
+      {
+        "t": 4,
+        "face": false,
+        "text": "controls my vacuum,",
+        "framing": "screen"
+      },
+      {
+        "t": 5,
+        "face": false,
+        "text": "music, groceries, and",
+        "framing": "screen"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "chores.",
+        "framing": "screen"
+      },
+      {
+        "t": 7,
+        "face": false,
+        "text": "1. Control my robot vacuum It can directly talk to",
+        "framing": "screen"
+      },
+      {
+        "t": 8,
+        "face": false,
+        "text": "1. Control my robot vacuum vacuum over our local",
+        "framing": "screen"
+      },
+      {
+        "t": 9,
+        "face": false,
+        "text": "vacuum over our local",
+        "framing": "screen"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "Wi-Fi, so",
+        "framing": "screen"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "choose a room choose a room, pick the",
+        "framing": "screen"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "pick a mode cleaning mode, and off",
+        "framing": "screen"
+      },
+      {
+        "t": 13,
+        "face": false,
+        "text": "off it goes to clean.",
+        "framing": "close"
+      },
+      {
+        "t": 14,
+        "face": false,
+        "text": "2. Play music on Spotify I can also play music on",
+        "framing": "screen"
+      },
+      {
+        "t": 15,
+        "face": false,
+        "text": "2. Play music on Spotify Spotify using it over",
+        "framing": "screen"
+      },
+      {
+        "t": 16,
+        "face": false,
+        "text": "Spotify using it over",
+        "framing": "screen"
+      },
+      {
+        "t": 17,
+        "face": false,
+        "text": "Bluetooth speaker.",
+        "framing": "screen"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "Six Forty Seven Instupendo",
+        "framing": "screen"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "Six Forty Seven Instupendo",
+        "framing": "screen"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "Six Forty Seven Instupendo",
+        "framing": "screen"
+      },
+      {
+        "t": 21,
+        "face": false,
+        "text": "",
+        "framing": "graphic"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "3. Track my deliveries. This is our household",
+        "framing": "screen"
+      },
+      {
+        "t": 23,
+        "face": false,
+        "text": "3. Track my deliveries. dashboard.",
+        "framing": "screen"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "orders + arrival Everyone's orders,",
+        "framing": "screen"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "orders + arrival the way, when it should",
+        "framing": "screen"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "orders + arrival arrive,",
+        "framing": "screen"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "refunds + exchanges refunds,",
+        "framing": "screen"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "refunds + exchanges exchanges, all in one",
+        "framing": "screen"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "Let this be your sign to",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "give",
+        "framing": "medium"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "second life.",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "Kindle is not just for reading books! Your Kindle Can Do More Than Read Books.",
+        "framing": "other"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "Kindle is not just for reading books! Your Kindle Can Do More Than Read Books.",
+        "framing": "other"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "Kindle is not just for reading books! one and part two",
+        "framing": "other"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "Comment \"dashboard\" for the written guide here, or comment",
+        "framing": "screen"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "Comment \"dashboard\" for the written guide for the written guide.",
+        "framing": "screen"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "Comment \"dashboard\" for the written guide",
+        "framing": "screen"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "yes",
+      "voice": "one_narrator",
+      "notes": "One voiceover the whole way through; a beeping tag at 17.3 s, followed by a 3.7 s gap with no speech while the music card is on screen (the song is probably audible then)"
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "you can watch part one and part two here or comment dashboard for the written guide.",
+      "ask": "comment_keyword",
+      "ask_text": "Comment \"dashboard\" for the written guide",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "delight",
+      "inspiration"
+    ],
+    "structure": "A bold transformation claim, then three numbered feature demos each backed by on-screen proof, then an encouraging takeaway, then links to earlier parts and a comment-keyword ask",
+    "notable": [
+      "The hook names every feature up front, and each one later gets its own numbered segment",
+      "Each feature pairs a numbered sticky-note label with a real tap on the device, and one even cuts to the physical result",
+      "Short highlighter-style labels and moving highlight boxes point the eye to the exact part of the screen being described",
+      "A test-pattern screen and a silent stretch of music break up the rhythm in the middle",
+      "The ending mixes a feel-good line with two calls to action: earlier parts and a comment keyword for a written guide"
+    ]
+  },
+  "derived": {
+    "face_share": 0.29,
+    "face_in_first_3s": true,
+    "text_share": 0.95,
+    "text_in_first_3s": true,
+    "framing_changes": 10,
+    "beats": 10,
+    "beat_length_s": 3.71,
+    "roles": {
+      "hook": 1,
+      "promise": 1,
+      "list_item": 3,
+      "proof": 3,
+      "payoff": 1,
+      "ask": 1
+    },
+    "turns": 4,
+    "turns_per_min": 6.47,
+    "devices_per_min": 14.56,
+    "promise_clear_s": 3.5,
+    "first_proof_s": 1,
+    "payoff_position": 0.35
+  }
+}

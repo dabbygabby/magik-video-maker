@@ -67,6 +67,39 @@ the story's language); `StoryScript.playbook_version` and `hooks_playbook_versio
 with (null: none published). The Retention check adds the playbook's number checks to each part (`id`
 `playbook-N03` etc., status pass or warn, advice only: never offered as an automatic fix).
 
+### Reel study (decision 0021)
+
+The reel-study engine's own API, served by the studio under `/api/reel-study` (`reelgen/studio/reel_study.py` calls
+`examples/reel-study/game/service.py`). Response bodies are the engine's JSON, documented in
+`examples/reel-study/game/web/api.md` (the route there without the `/api` prefix, e.g. `GET /api/overview` there is
+`GET /api/reel-study/overview` here); errors come as `{"detail"}` with the engine's status and message.
+
+| Method | Path | What it does |
+|---|---|---|
+| GET | /api/reel-study/overview | Rulebook meta, counts, every reel played (each REEL also has `job_id`: the newest job that played it) and the latest belief moves |
+| GET | /api/reel-study/entries | Every belief (ENTRY), active first |
+| GET | /api/reel-study/entries/{id} | `{entry, log, history}`; 404 unknown |
+| GET | /api/reel-study/reels/{id} | `{reel, layers, rounds}` (screenshot urls point at `/api/reel-study/shots/...`); 404 unknown |
+| GET | /api/reel-study/reels/{id}/anatomy | The reel's anatomy.json; 404 "no anatomy yet" (also while it is played) |
+| GET | /api/reel-study/reels/{id}/advice | The reel's creator advice; 404 "no advice yet" |
+| GET | /api/reel-study/performance?metric= | What goes with doing well (share_rate, views_per_day or views_per_follower); 400 unknown metric |
+| GET | /api/reel-study/playbook?format= | The playbook page data (patterns, numbers, techniques, families, testing, passes, advice, wanted, running runs) |
+| GET | /api/reel-study/wanted | The kinds of reel the game and the playbook are short of |
+| POST | /api/reel-study/sync | Rebuild the engine's database now -> `{ok, built_at}` |
+| POST | /api/reel-study/research, /anatomy, /advice | 202 `{ok, kind, pid}`: start a research pass, the missing anatomies or the advice check in the background; 409 when one already runs (research also while a reel plays) |
+| GET | /api/reel-study/jobs | Every job (one reel added and played), newest first, without log and rounds |
+| GET | /api/reel-study/jobs/{id} | The whole job.json (stages, rounds, log, result, Instagram stats and their history); 404 unknown |
+| POST | /api/reel-study/jobs/{id}/start, /cancel, /discard, /refresh | Queue it to play (or play again), ask it to stop, discard a ready upload, re-read its Instagram stats |
+| POST | /api/reel-study/jobs/{id}/details | StudyJobDetailsRequest `{creator?, views?, url?, format?, followers?}` (only the fields sent change) -> the job |
+| POST | /api/reel-study/links | StudyLinksRequest `{links}` (any text with Instagram reel links) -> `{added, skipped}`; starts the queue worker |
+| POST | /api/reel-study/upload?filename=&creator=&views=&format=&url= | The raw video as the body (not multipart; 300 MB at most) -> the new job (status ready) |
+| GET | /api/reel-study/queue | `{worker, queued, waiting, playing, fetching}` |
+| GET | /api/reel-study/videos/{job_id} | The job's video (range requests; 404 while its reel is played) |
+| GET | /api/reel-study/shots/{reel}/{round}/{file} | One judged screenshot (404 while the reel is played) |
+| GET | /api/reel-study/scripts, /scripts/{id} | Scripts written from any material, with every version |
+| POST | /api/reel-study/scripts | StudyScriptRequest `{material, language, seconds, format, production, audience, notes}` -> the script (version 1 writing) |
+| POST | /api/reel-study/scripts/{id}/versions | Optional StudyScriptRequest with fields to change -> the script with a new version writing; 409 while one writes |
+
 Every StorySummary / Story has `language` (hinglish | english | hindi). A script line's `hinglish` field is always what
 the captions show and `devanagari` what the voice reads: Hinglish = Roman captions + Devanagari voice text; English =
 the English line in both; Hindi = the Devanagari line in both (decision 0020).

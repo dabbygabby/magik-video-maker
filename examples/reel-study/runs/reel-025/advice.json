@@ -1,0 +1,190 @@
+{
+  "reel": "reel-025",
+  "made": "2026-11-21T14:27:00+05:30",
+  "teaches_p": 0.99,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "Treat watch time as the main metric to optimize, since videos without strong watch time won't spread widely.",
+      "quote": "Watch time is the main factor that makes all videos go viral. If it does not have good watch time, it will not go viral.",
+      "t": 3.3,
+      "aspect": "off_screen",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Watch time is an analytics result and can't be seen by watching the reel.",
+      "id": "reel-025#1",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    },
+    {
+      "advice": "Build each video in three parts: a hook, then a build-up, then a payoff, so people keep watching.",
+      "quote": "Structure your videos with a hook, build-up, and payoff to achieve high watch time.",
+      "t": 8.3,
+      "aspect": "structure",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "The title hook promises a list, the numbered tips build up, and the reel ends on a 'Most important!' reveal.",
+      "id": "reel-025#2",
+      "agrees": [
+        "P01",
+        "P03"
+      ],
+      "contradicts": [],
+      "status": "backs",
+      "match_p": {
+        "P01": {
+          "agrees": 0.62,
+          "contradicts": 0.0
+        },
+        "P03": {
+          "agrees": 0.82,
+          "contradicts": 0.01
+        },
+        "P09": {
+          "agrees": 0.45,
+          "contradicts": 0.0
+        },
+        "P11": {
+          "agrees": 0.3,
+          "contradicts": 0.09
+        },
+        "E23": {
+          "agrees": 0.49,
+          "contradicts": 0.0
+        }
+      }
+    },
+    {
+      "advice": "Open with a hook that makes the viewer wonder about [a question], and end with a payoff that answers it.",
+      "quote": "your hook should make the viewer ask a question, and at the end of the video, your payoff should answer that question.",
+      "t": 11.7,
+      "aspect": "hook",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The hook asks what the niche strategies are, but the final 'payoff' is a follow ask, not an answer, and only 9 of the 10 promised tips appear.",
+      "id": "reel-025#3",
+      "agrees": [
+        "P01",
+        "P03",
+        "E23"
+      ],
+      "contradicts": [],
+      "status": "backs",
+      "match_p": {
+        "P01": {
+          "agrees": 0.7,
+          "contradicts": 0.0
+        },
+        "P03": {
+          "agrees": 0.62,
+          "contradicts": 0.01
+        },
+        "P10": {
+          "agrees": 0.58,
+          "contradicts": 0.01
+        },
+        "P11": {
+          "agrees": 0.42,
+          "contradicts": 0.06
+        },
+        "E23": {
+          "agrees": 0.73,
+          "contradicts": 0.1
+        },
+        "E73": {
+          "agrees": 0.42,
+          "contradicts": 0.0
+        }
+      }
+    },
+    {
+      "advice": "When a post performs well, change a couple of its elements and publish it again about a month later.",
+      "quote": "If a video does well, change one or two components and repost it one month later.",
+      "t": 17.4,
+      "aspect": "off_screen",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Reposting is a publishing choice and can't be seen inside this reel.",
+      "id": "reel-025#4",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    },
+    {
+      "advice": "Make several versions of each video, test them all as trial reels, and then share the strongest one with your full audience.",
+      "quote": "make five different versions, post all of them to trial reels, and share the best performing one to everyone.",
+      "t": 21.4,
+      "aspect": "off_screen",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Testing with trial reels happens off the video and isn't visible here.",
+      "id": "reel-025#5",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    },
+    {
+      "advice": "Borrow the format of a video that already went viral and fill it with [your own topic].",
+      "quote": "Take the format of an already viral video and plug in your own topic to make it yours.",
+      "t": 28.4,
+      "aspect": "structure",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "It uses the trending '10 out of 10, but increasingly niche' list format and fills it with content-strategy tips.",
+      "id": "reel-025#6",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {}
+    },
+    {
+      "advice": "Make sure each video gives viewers at least one kind of value: entertainment, education, or emotion.",
+      "quote": "Every viral video has at least one of the three E's of value: entertainment value, educational value, and emotional value.",
+      "t": 32.6,
+      "aspect": "promise_proof",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "The reel is plainly educational, giving a run of practical tips.",
+      "id": "reel-025#7",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {}
+    },
+    {
+      "advice": "Avoid several weak posts in a row, because they shrink the starting audience for your next post, while a run of strong posts grows it.",
+      "quote": "If three of your videos underperform in a row, your next video will have a smaller initial audience.",
+      "t": 38.8,
+      "aspect": "off_screen",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "How a run of posts performs is account history and can't be seen in one reel.",
+      "id": "reel-025#8",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    }
+  ],
+  "jev_tokens": 121534,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 39.8,
+    "cost_usd": 0.1238,
+    "attempts": 2,
+    "left_out": []
+  },
+  "matched": "2026-11-21T14:59:23+05:30"
+}

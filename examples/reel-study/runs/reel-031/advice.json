@@ -1,0 +1,175 @@
+{
+  "reel": "reel-031",
+  "made": "2026-11-21T14:40:18+05:30",
+  "teaches_p": 0.96,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "State [the challenge] in on-screen text from the first frame, and add a clear visual marker (such as a colored outline) that shows viewers exactly what they need to do.",
+      "quote": "It says only 1% can pause at the right time, and you have this red outline which clearly indicates the challenge of the video.",
+      "t": 4.6,
+      "aspect": "on_screen_text",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "not_applicable",
+      "followed_why": "This reel explains a challenge reel and isn't one itself, so it sets no challenge of its own.",
+      "id": "reel-031#1",
+      "agrees": [
+        "P01",
+        "E23"
+      ],
+      "contradicts": [],
+      "match_p": {
+        "P01": {
+          "agrees": 0.68,
+          "contradicts": 0.01
+        },
+        "P05": {
+          "agrees": 0.39,
+          "contradicts": 0.0
+        },
+        "E23": {
+          "agrees": 0.62,
+          "contradicts": 0.01
+        }
+      },
+      "status": "backs"
+    },
+    {
+      "advice": "Flash text on screen too quickly to read in one pass, so viewers want to pause or rewatch to read it.",
+      "quote": "you can also see a whole bunch of text popping up as I pass by the outline, making you wanna try it to see what it says.",
+      "t": 9.5,
+      "aspect": "on_screen_text",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "not_applicable",
+      "followed_why": "The explainer's own captions are normal subtitles; flashing text only appears in the original reel it shows.",
+      "id": "reel-031#2",
+      "agrees": [],
+      "contradicts": [
+        "P05"
+      ],
+      "match_p": {
+        "P01": {
+          "agrees": 0.04,
+          "contradicts": 0.42
+        },
+        "P05": {
+          "agrees": 0.05,
+          "contradicts": 0.81
+        },
+        "E23": {
+          "agrees": 0.03,
+          "contradicts": 0.32
+        }
+      },
+      "status": "clashes"
+    },
+    {
+      "advice": "Show a near-miss message to viewers who just miss [the challenge], so they keep trying until they succeed.",
+      "quote": "If you miss by a couple of frames, it tells you, \"You're so close,\" which makes people try over and over again until they get it.",
+      "t": 14.4,
+      "aspect": "on_screen_text",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "not_applicable",
+      "followed_why": "This reel has no game for viewers to retry; the near-miss frame is only shown as an example.",
+      "id": "reel-031#3",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {
+        "P10": {
+          "agrees": 0.17,
+          "contradicts": 0.33
+        },
+        "P11": {
+          "agrees": 0.03,
+          "contradicts": 0.34
+        }
+      },
+      "status": "new"
+    },
+    {
+      "advice": "Design the reel so people rewatch it and average watch time ends up longer than the video, which gets the platform to push it to more people.",
+      "quote": "This resulted in the average watch time being way higher than the length of the video, which made Instagram push it out like crazy.",
+      "t": 19.2,
+      "aspect": "pacing",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Watch time for this explainer is only visible in its analytics, not in the reel.",
+      "id": "reel-031#4",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "Hide [the product offer] in the payoff frame viewers earn by beating the challenge, and ask them to message you proof of it to get a discount.",
+      "quote": "if you pause it on the right frame, it says, \"New sweatsuit live now\" and \"DM a screenshot for discount.\"",
+      "t": 25.9,
+      "aspect": "ending_ask",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "not_applicable",
+      "followed_why": "This reel ends by asking for a follow, not with a hidden offer; the offer belongs to the original reel.",
+      "id": "reel-031#5",
+      "agrees": [
+        "P03"
+      ],
+      "contradicts": [],
+      "match_p": {
+        "P03": {
+          "agrees": 0.71,
+          "contradicts": 0.06
+        },
+        "P10": {
+          "agrees": 0.22,
+          "contradicts": 0.43
+        },
+        "P11": {
+          "agrees": 0.02,
+          "contradicts": 0.52
+        },
+        "P16": {
+          "agrees": 0.28,
+          "contradicts": 0.3
+        },
+        "E07": {
+          "agrees": 0.24,
+          "contradicts": 0.39
+        }
+      },
+      "status": "backs"
+    },
+    {
+      "advice": "Take a concept that has already gone viral and add an extra layer that turns viewers into real sales.",
+      "quote": "This video is an example of taking an already viral concept and adding that extra layer to actually make it convert into real sales.",
+      "t": 37.5,
+      "aspect": "structure",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "not_applicable",
+      "followed_why": "This explainer isn't a viral format with a sales layer added; it's a breakdown of one.",
+      "id": "reel-031#6",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {
+        "P16": {
+          "agrees": 0.37,
+          "contradicts": 0.02
+        }
+      },
+      "status": "new"
+    }
+  ],
+  "jev_tokens": 122929,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 33.6,
+    "cost_usd": 0.1042,
+    "attempts": 2,
+    "left_out": []
+  },
+  "matched": "2026-11-21T14:59:25+05:30"
+}

@@ -1,0 +1,658 @@
+{
+  "reel": "reel-014",
+  "version": 1,
+  "made": "2026-11-21T12:55:25+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 42.7,
+  "cost_usd": 0.3905,
+  "screenshots_sent": 56,
+  "format": "skit",
+  "production": "animation",
+  "measured": {
+    "duration_s": 55.66,
+    "words": 130,
+    "words_per_second": 2.34,
+    "words_per_second_by_third": [
+      1.67,
+      2.8,
+      2.53
+    ],
+    "first_word_s": 0.42,
+    "hook_words": "Claude, explain an API like I'm five.",
+    "words_in_first_3s": 7,
+    "silences": 12,
+    "longest_silence_s": 1.66,
+    "silent_share": 0.19,
+    "silent_tail_s": 1.76,
+    "speakers": 2,
+    "speaker_switches": 16,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 56,
+      "big_changes": 20,
+      "change_seconds": [
+        4,
+        8,
+        10,
+        12,
+        14,
+        16,
+        17,
+        20,
+        25,
+        26,
+        27,
+        32,
+        34,
+        36,
+        42,
+        46,
+        48,
+        49,
+        52,
+        53
+      ],
+      "changes_per_10s": 3.57,
+      "longest_still_s": 0,
+      "mean_difference": 26.6
+    }
+  },
+  "read": {
+    "format": "skit",
+    "format_detail": "Animated 3D two-character skit: a user keeps telling an AI character to explain an API more simply until it lands on a restaurant analogy drawn on a whiteboard, then it ends on a joke.",
+    "production": "animation",
+    "topic": "What an API is, explained with a restaurant/waiter analogy",
+    "audience": "Non-technical people and beginner builders curious about software and AI terms",
+    "hook": {
+      "said": "Claude, explain an API like I'm five.",
+      "on_screen": "Claude. Explain an API like I'm five. / whiteboard: What is an API?",
+      "picture": "Animated classroom: a girl with glasses at a desk, a small orange blob character with a pointer by an empty whiteboard titled 'What is an API?'",
+      "type": "direct_you",
+      "promise": "A dead-simple explanation of what an API is",
+      "promise_clear_at": 3.3
+    },
+    "first_proof": {
+      "t": 18.2,
+      "what": "The AI switches to a concrete analogy: 'Okay, a restaurant', and it gets drawn on the whiteboard"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3.5,
+        "role": "hook",
+        "what": "\"Claude, explain an API like I'm five.\"",
+        "picture": "Wide classroom shot, caption appears"
+      },
+      {
+        "t0": 3.5,
+        "t1": 7,
+        "role": "other",
+        "what": "AI starts a jargon answer: 'an interface that lets two systems-'",
+        "picture": "Camera pushes in; 'interface' and 'systems' written on the board"
+      },
+      {
+        "t0": 7,
+        "t1": 9.3,
+        "role": "turn",
+        "what": "\"No. Simpler.\"",
+        "picture": "Wide shot; the words get crossed out in red"
+      },
+      {
+        "t0": 9.3,
+        "t1": 12,
+        "role": "other",
+        "what": "Second try: 'a way for software to...'",
+        "picture": "Push-in; 'software' written on the board"
+      },
+      {
+        "t0": 12,
+        "t1": 13.8,
+        "role": "turn",
+        "what": "\"I'm five.\"",
+        "picture": "Wide; 'software' crossed out"
+      },
+      {
+        "t0": 13.8,
+        "t1": 17.5,
+        "role": "other",
+        "what": "\"Can I say computer?\" \"No.\"",
+        "picture": "Cuts between close-ups of the blob and of the girl"
+      },
+      {
+        "t0": 17.5,
+        "t1": 24,
+        "role": "explain",
+        "what": "Restaurant setup: you at the table, food in the kitchen, you're not allowed in",
+        "picture": "Wide; stick figure 'YOU' and box 'KITCHEN' drawn"
+      },
+      {
+        "t0": 24,
+        "t1": 26.8,
+        "role": "other",
+        "what": "\"Why not?\" \"You'd touch everything.\"",
+        "picture": "Close-up of girl, then close-up of blob"
+      },
+      {
+        "t0": 26.8,
+        "t1": 31,
+        "role": "explain",
+        "what": "The waiter takes your order and brings it back",
+        "picture": "Medium shot; WAITER figure and arrows drawn"
+      },
+      {
+        "t0": 31,
+        "t1": 33.5,
+        "role": "payoff",
+        "what": "\"The waiter is the API.\"",
+        "picture": "Wide; '= API' written in red"
+      },
+      {
+        "t0": 33.5,
+        "t1": 36,
+        "role": "other",
+        "what": "\"That's actually good.\"",
+        "picture": "Close-up of the girl, impressed"
+      },
+      {
+        "t0": 36,
+        "t1": 45.3,
+        "role": "explain",
+        "what": "Extends the analogy: you are the front end, the kitchen is the back end, the waiter runs between them",
+        "picture": "'= front end' and '= back end' added, then wide shot"
+      },
+      {
+        "t0": 45.3,
+        "t1": 48.3,
+        "role": "other",
+        "what": "\"What if he brings the wrong dish?\" \"That's a bug.\"",
+        "picture": "Close-up of girl, then close-up of blob"
+      },
+      {
+        "t0": 48.3,
+        "t1": 52.5,
+        "role": "other",
+        "what": "\"What if he says the kitchen's closed?\" \"That's your demo.\"",
+        "picture": "Close-up of girl, then close-up of blob"
+      },
+      {
+        "t0": 52.5,
+        "t1": 55.7,
+        "role": "payoff",
+        "what": "\"Too soon, Claude.\" closing joke",
+        "picture": "Close-up of girl blushing, camera pulls back a little"
+      }
+    ],
+    "turns": [
+      {
+        "t": 7.3,
+        "kind": "but",
+        "what": "User rejects the jargon answer: 'No. Simpler.'"
+      },
+      {
+        "t": 12.2,
+        "kind": "escalation",
+        "what": "'I'm five.' rejects the second try"
+      },
+      {
+        "t": 16.3,
+        "kind": "escalation",
+        "what": "'No' to even saying 'computer'"
+      },
+      {
+        "t": 18.2,
+        "kind": "so",
+        "what": "AI gives up on jargon and switches to the restaurant analogy"
+      },
+      {
+        "t": 31.3,
+        "kind": "reveal",
+        "what": "'The waiter is the API.'"
+      },
+      {
+        "t": 36.2,
+        "kind": "escalation",
+        "what": "Analogy extended to front end and back end"
+      },
+      {
+        "t": 47.5,
+        "kind": "twist",
+        "what": "Follow-up questions turn into jokes: wrong dish = bug, kitchen closed = your demo"
+      }
+    ],
+    "payoff": {
+      "t": 31.3,
+      "what": "'The waiter is the API.' The analogy clicks, and the diagram labels the waiter '= API'"
+    },
+    "retention_devices": [
+      {
+        "t": 7.3,
+        "device": "pattern_interrupt",
+        "what": "Answer cut off with 'No. Simpler.' and the words crossed out on the board"
+      },
+      {
+        "t": 12.2,
+        "device": "joke",
+        "what": "'I'm five.' running gag of rejecting answers"
+      },
+      {
+        "t": 14.2,
+        "device": "joke",
+        "what": "'Can I say computer?' 'No.'"
+      },
+      {
+        "t": 14,
+        "device": "new_visual",
+        "what": "Cuts to close-up reaction shots of each character"
+      },
+      {
+        "t": 21,
+        "device": "new_visual",
+        "what": "Whiteboard diagram builds piece by piece with the speech"
+      },
+      {
+        "t": 25.5,
+        "device": "joke",
+        "what": "'You'd touch everything.'"
+      },
+      {
+        "t": 31.3,
+        "device": "reveal",
+        "what": "'= API' written under the waiter"
+      },
+      {
+        "t": 51.4,
+        "device": "joke",
+        "what": "'That's your demo.' / 'Too soon, Claude.' punchline"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "What is an API? @canwebuildthis",
+        "framing": "wide"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Claude. Explain an API like I'm five. What is an API?",
+        "framing": "wide"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "Claude. Explain an API like I'm five. What is an API?",
+        "framing": "wide"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "Claude. Explain an API like I'm five. What is an API?",
+        "framing": "wide"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "Easy! It's an interface that lets two systems What is an API?",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "Easy! It's an interface that lets two systems What is an API? interface",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "Easy! It's an interface that lets two systems What is an API? interface systems",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "What is an API? interface systems",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "No. Simpler. What is an API?",
+        "framing": "wide"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "What is an API?",
+        "framing": "wide"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "...It's a way for software to What is an API?",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "...It's a way for software to What is an API? software",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "What is an API? software",
+        "framing": "wide"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "I'm five. What is an API?",
+        "framing": "wide"
+      },
+      {
+        "t": 14,
+        "face": false,
+        "text": "@canwebuildthis",
+        "framing": "close"
+      },
+      {
+        "t": 15,
+        "face": false,
+        "text": "...Can I say \"computer\"?",
+        "framing": "close"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "@canwebuildthis",
+        "framing": "close"
+      },
+      {
+        "t": 17,
+        "face": false,
+        "text": "@canwebuildthis",
+        "framing": "close"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "@canwebuildthis",
+        "framing": "close"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "Okay. A restaurant.",
+        "framing": "close"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "You're at the table. The food is in the kitchen. You're not allowed in the kitche",
+        "framing": "wide"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "You're at the table. The food is in the kitchen. You're not allowed in the kitche",
+        "framing": "wide"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "You're at the table. The food is in the kitchen. You're not allowed in the kitche",
+        "framing": "wide"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "You're at the table. The food is in the kitchen. You're not allowed in the kitche",
+        "framing": "wide"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "You're at the table. The food is in the kitchen. You're not allowed in the kitche",
+        "framing": "wide"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "Why not? KITCHEN",
+        "framing": "close"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "You'd touch everything.",
+        "framing": "close"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "So there's a waiter. You tell him what you want. He goes in and brings it back.",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "So there's a waiter. You tell him what you want. He goes in and brings it back.",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "So there's a waiter. You tell him what you want. He goes in and brings it back.",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "So there's a waiter. You tell him what you want. He goes in and brings it back.",
+        "framing": "medium"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "So there's a waiter. You tell him what you want. He goes in and brings it back.",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "The waiter is the API. YOU WAITER KITCHEN",
+        "framing": "wide"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "The waiter is the API. YOU WAITER KITCHEN = API",
+        "framing": "wide"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "...That's actually good.",
+        "framing": "close"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "...That's actually good.",
+        "framing": "close"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "You are the front end. The part people see.",
+        "framing": "medium"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "You are the front end. The part people see. = front end = API",
+        "framing": "medium"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "You are the front end. The part people see. = front end = API",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "The kitchen is the back end. Where the work happens.",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "The kitchen is the back end. Where the work happens. = back end",
+        "framing": "medium"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "The kitchen is the back end. Where the work happens. = back end",
+        "framing": "medium"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "YOU WAITER KITCHEN = front end = API = back end",
+        "framing": "wide"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "And the waiter runs between them. That's an API.",
+        "framing": "wide"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "And the waiter runs between them. That's an API.",
+        "framing": "wide"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "And the waiter runs between them. That's an API.",
+        "framing": "wide"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "What if he brings the wrong dish?",
+        "framing": "close"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "What if he brings the wrong dish?",
+        "framing": "close"
+      },
+      {
+        "t": 48,
+        "face": false,
+        "text": "That's a bug.",
+        "framing": "close"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "What if he says the kitchen's closed?",
+        "framing": "close"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "What if he says the kitchen's closed?",
+        "framing": "close"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "KITCHEN back end @canwebuildthis",
+        "framing": "close"
+      },
+      {
+        "t": 52,
+        "face": false,
+        "text": "...That's your demo.",
+        "framing": "close"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "Too soon, Claude.",
+        "framing": "close"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "Too soon, Claude.",
+        "framing": "close"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "KITCHEN = back end @canwebuildthis",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "sentence_captions",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "dialogue",
+      "notes": "Two voices (user and AI character) with no sound tags in the transcript; pauses between lines leave room for comic timing."
+    },
+    "ending": {
+      "type": "punchline",
+      "last_line": "Too soon, Claude.",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "amusement",
+      "curiosity",
+      "satisfaction",
+      "relief"
+    ],
+    "structure": "Request for a simple explanation, then repeated failed jargon answers that get rejected, then an analogy built visually on a whiteboard, then the key reveal, then extending it to related terms, then quick-fire follow-up questions that end in a punchline",
+    "notable": [
+      "Rejected jargon answers get crossed out on screen, which makes the push for simplicity visible",
+      "The whiteboard diagram builds line by line in step with the speech, so the explanation stays on screen as a recap",
+      "Fast cuts between close-up reaction shots of the two characters give a static scene a new picture every few seconds",
+      "After the payoff, two more related terms get mapped onto the same analogy, so the viewer learns more without a new setup",
+      "Ends on a relatable industry joke rather than a call to action"
+    ]
+  },
+  "derived": {
+    "face_share": 0.86,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 14,
+    "beats": 15,
+    "beat_length_s": 3.71,
+    "roles": {
+      "hook": 1,
+      "other": 7,
+      "turn": 2,
+      "explain": 3,
+      "payoff": 2
+    },
+    "turns": 7,
+    "turns_per_min": 7.55,
+    "devices_per_min": 8.62,
+    "promise_clear_s": 3.3,
+    "first_proof_s": 18.2,
+    "payoff_position": 0.56
+  }
+}

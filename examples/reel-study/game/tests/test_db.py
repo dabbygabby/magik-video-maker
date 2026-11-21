@@ -9,6 +9,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import db  # noqa: E402
 import server  # noqa: E402
+import service  # noqa: E402
 from ledger import closeness  # noqa: E402
 
 JPG = b"\xff\xd8\xff\xe0fake-jpeg-bytes"
@@ -179,10 +180,10 @@ def test_server(world, monkeypatch):
     web.write_text("<html>hi</html>", encoding="utf-8")
     (runs / "reel-002" / "rounds" / "round_0" / "judge").mkdir(parents=True)
     (runs / "reel-002" / "rounds" / "round_0" / "judge" / "actual_0m00s.jpg").write_bytes(JPG)
-    monkeypatch.setattr(server, "RUNS", runs)
-    monkeypatch.setattr(server, "DB", world["db"])
+    monkeypatch.setattr(service, "RUNS", runs)
+    monkeypatch.setattr(service, "DB", world["db"])
     monkeypatch.setattr(server, "WEB", web)
-    monkeypatch.setattr(server, "RULEBOOK_PATH", world["rb"])
+    monkeypatch.setattr(service, "RULEBOOK_PATH", world["rb"])
     srv = server.make_server("127.0.0.1", 0)
     port = srv.server_address[1]
     t = threading.Thread(target=srv.serve_forever, daemon=True)

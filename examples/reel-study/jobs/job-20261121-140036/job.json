@@ -1,0 +1,704 @@
+{
+  "id": "job-20261121-140036",
+  "created": "2026-11-21T14:00:36+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/De9yxpuIG6X/",
+    "shortcode": "De9yxpuIG6X"
+  },
+  "video": {
+    "original_name": "ig-De9yxpuIG6X.mp4",
+    "file": "input/ig-De9yxpuIG6X.mp4",
+    "size": 5621223,
+    "duration": 41.57
+  },
+  "meta": {
+    "creator": "life.with.akshat_",
+    "creator_name": "Akshat Jain",
+    "views": 247049,
+    "likes": 4142,
+    "comments": 7065,
+    "shares": 7544,
+    "posted": "2026-10-26",
+    "duration": 41.566001892089844,
+    "creator_id": "32457185561",
+    "verified": false,
+    "account_type": "creator",
+    "reposts": 147,
+    "counts_hidden": false,
+    "posted_at": "2026-10-26T17:14:47+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "life.with.akshat_",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 25.6,
+    "views_per_day": 9650,
+    "share_rate": 30.5,
+    "like_rate": 16.8,
+    "comment_rate": 28.6,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T14:00:44+05:30",
+    "caption": "Comment \"SOUND\" to get 3 free tools that give your Claude video edits real sound effects.\n\nWhy do your Claude edits look pro but sound like a silent movie? Claude can't hear, so it fakes the sound.\n\n1. Openverse: think of it like a free stock library of over 5 million openly licensed sounds, searchable through a free API with no key.\n2. Real SFX: a free Claude Code skill that finds every moment in your video and puts a real recording on the exact frame. It even reads HyperFrames compositions.\n3. earshot: open source (MIT), 2,877 GitHub stars in 11 days. It gives Claude ears: it scores your edit against 7 pro launch films and makes its own whooshes in code.\n\nThe honest part: Real SFX only ships 78 UI sounds, so it needs a library for whooshes and hits. That's why Openverse comes first. Check each sound's licence before you use it.\n\nSend this to the friend making launch videos with Claude.\n\n[free sound effects for Claude Code · AI video editing · HyperFrames · Claude Code skills · MCP]\n\n#claudecode #aitools #videoediting #soundeffects #opensource",
+    "format": "list",
+    "url": "https://www.instagram.com/reel/De9yxpuIG6X/",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 13,
+    "calls": 45,
+    "minutes": 6,
+    "jev_requests": 28
+  },
+  "reel": "reel-021",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:00:37+05:30",
+      "ended": "2026-11-21T14:00:44+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:09:35+05:30",
+      "ended": "2026-11-21T14:09:39+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:09:39+05:30",
+      "ended": "2026-11-21T14:09:39+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:09:40+05:30",
+      "ended": "2026-11-21T14:10:31+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 28,
+      "total": 28,
+      "started": "2026-11-21T14:09:40+05:30",
+      "ended": "2026-11-21T14:10:31+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:10:31+05:30",
+      "ended": "2026-11-21T14:10:31+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 14,
+      "total": 14,
+      "started": "2026-11-21T14:10:31+05:30",
+      "ended": "2026-11-21T14:10:52+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:11:29+05:30",
+      "ended": "2026-11-21T14:11:29+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:11:29+05:30",
+      "ended": "2026-11-21T14:11:29+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart for the playbook",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:10:52+05:30",
+      "ended": "2026-11-21T14:11:29+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:11:29+05:30",
+      "ended": "2026-11-21T14:14:18+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Claude can't hear, so it makes up fake sound effects.",
+      "twin_said": "Claude can't hear, so it fakes the sound in your edits.",
+      "actual_said": "Why do your Claude edits look pro but sound like a silent movie?",
+      "book_total": 3.72,
+      "twin_total": 3.84,
+      "lead": -0.12
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "It's because there are no sound effects. Here's how to make Claude add them.",
+      "twin_said": "Because there's no sound design. Here's how to get Claude to add sound effects automatically.",
+      "actual_said": "Here's the thing, Claude can't hear, so it fakes the sound, and these",
+      "book_total": 5.89,
+      "twin_total": 5.3,
+      "lead": 0.59
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "these robotic beeps are a dead giveaway. Here's how to fix it.",
+      "twin_said": "beeps land on the wrong beats. So I built a skill that fixes that.",
+      "actual_said": "three free tools fix that. First, Openverse. Think",
+      "book_total": 5.46,
+      "twin_total": 6.27,
+      "lead": -0.81
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Think Google, but only for free sound effects you can actually use.",
+      "twin_said": "of it as Google for free sounds. Millions of clips,",
+      "actual_said": "of it like a free stock library of over five million sounds Claude",
+      "book_total": 9.07,
+      "twin_total": 8.07,
+      "lead": 1.0
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "can search and pull straight into your edit, no fake beeps.",
+      "twin_said": "can search through and pull the right sound straight into your edit.",
+      "actual_said": "can search without an API key. But here's where it gets good. A library is",
+      "book_total": 6.14,
+      "twin_total": 5.7,
+      "lead": 0.44
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "only useful if you can find the right sound. Claude listens to your edit",
+      "twin_said": "only as good as what's in it. What if Claude could make",
+      "actual_said": "useless if Claude can't tell where each sound goes. Second, Real",
+      "book_total": 6.67,
+      "twin_total": 5.35,
+      "lead": 1.32
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "time scene detection. It finds every cut and every moment in your video so",
+      "twin_said": "Real scene detection. It finds every cut in your video so",
+      "actual_said": "SFX, a free Claude code skill that finds every",
+      "book_total": 5.78,
+      "twin_total": 6.09,
+      "lead": -0.31
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "moment in your video and drops a real sound right on the frame.",
+      "twin_said": "moment in your video and puts a real sound right on it.",
+      "actual_said": "moment that needs a sound and puts a real recording on",
+      "book_total": 8.48,
+      "twin_total": 9.81,
+      "lead": -1.33
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "each one, from your own library. Your music and voice",
+      "twin_said": "each one from your library. Your music and voice stay",
+      "actual_said": "that exact frame. The honest part, it only ships seventy-eight UI",
+      "book_total": 4.61,
+      "twin_total": 5.21,
+      "lead": -0.6
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "sounds, so for anything bigger you drop in your own library.",
+      "twin_said": "sounds, so for anything bigger you bring your own library.",
+      "actual_said": "sounds, which is why Openverse comes first. And finally, Earshot,",
+      "book_total": 5.55,
+      "twin_total": 5.45,
+      "lead": 0.1
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "which listens to your finished video and checks every sound",
+      "twin_said": "which listens to your finished video and tells you where the sound is off.",
+      "actual_said": "with nearly three thousand GitHub stars. It gives Claude",
+      "book_total": 5.05,
+      "twin_total": 4.82,
+      "lead": 0.23
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "ears, so it can hear, review and make sound,",
+      "twin_said": "ears, so it can actually hear and review the sounds",
+      "actual_said": "ears, so it scores your edit against pro launch films and makes",
+      "book_total": 8.35,
+      "twin_total": 8.41,
+      "lead": -0.06
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "timestamped fixes for every cut. Save this for your next launch.",
+      "twin_said": "timestamped fixes for every sound that's off. Follow for more Claude tools.",
+      "actual_said": "its own whooshes in code. If you or a friend make videos with Claude,",
+      "book_total": 3.29,
+      "twin_total": 3.95,
+      "lead": -0.66
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 41.57,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "send this to them so they can try all three. Follow for more.",
+      "twin_said": "send this to them so they can save it. Follow for more.",
+      "actual_said": "comment \"sound,\" and I'll send you all three links.",
+      "book_total": 8.2,
+      "twin_total": 8.52,
+      "lead": -0.32
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T14:00:44+05:30",
+      "text": "Downloaded: @life.with.akshat_, 247,049 views, 4,142 likes, 7,065 comments, 7,544 shares, 0:42"
+    },
+    {
+      "t": "2026-11-21T14:09:39+05:30",
+      "text": "Breakdown done: 41.6 s, 42 screenshots, 158 words"
+    },
+    {
+      "t": "2026-11-21T14:09:39+05:30",
+      "text": "Dealt reel-021: 13 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T14:09:50+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:09:50+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:09:52+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:09:53+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:09:53+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:09:53+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:09:54+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:09:55+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T14:10:02+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:03+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:04+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:05+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:06+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:08+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:11+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:13+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:14+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:14+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:17+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:17+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:20+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:20+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:22+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:26+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:27+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:28+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:28+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:29+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:31+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:10:31+05:30",
+      "text": "Format: list (the note-taker called it: numbered list explainer with animated graphics and talking-head bookends; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-21T14:10:31+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T14:10:39+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:39+05:30",
+      "text": "Round 7 judged: with the rulebook 8.48, without it 9.81"
+    },
+    {
+      "t": "2026-11-21T14:10:40+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:40+05:30",
+      "text": "Round 1 judged: with the rulebook 5.89, without it 5.30"
+    },
+    {
+      "t": "2026-11-21T14:10:40+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:40+05:30",
+      "text": "Round 2 judged: with the rulebook 5.46, without it 6.27"
+    },
+    {
+      "t": "2026-11-21T14:10:40+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:40+05:30",
+      "text": "Round 3 judged: with the rulebook 9.07, without it 8.07"
+    },
+    {
+      "t": "2026-11-21T14:10:41+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:41+05:30",
+      "text": "Round 4 judged: with the rulebook 6.14, without it 5.70"
+    },
+    {
+      "t": "2026-11-21T14:10:42+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:42+05:30",
+      "text": "Round 6 judged: with the rulebook 5.78, without it 6.09"
+    },
+    {
+      "t": "2026-11-21T14:10:43+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:43+05:30",
+      "text": "Round 5 judged: with the rulebook 6.67, without it 5.35"
+    },
+    {
+      "t": "2026-11-21T14:10:44+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:44+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 3.72, without it 3.84"
+    },
+    {
+      "t": "2026-11-21T14:10:48+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:48+05:30",
+      "text": "Round 8 judged: with the rulebook 4.61, without it 5.21"
+    },
+    {
+      "t": "2026-11-21T14:10:50+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:50+05:30",
+      "text": "Round 12 judged: with the rulebook 3.29, without it 3.95"
+    },
+    {
+      "t": "2026-11-21T14:10:51+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:51+05:30",
+      "text": "Round 13 judged: with the rulebook 8.20, without it 8.52"
+    },
+    {
+      "t": "2026-11-21T14:10:52+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:52+05:30",
+      "text": "Round 9 judged: with the rulebook 5.55, without it 5.45"
+    },
+    {
+      "t": "2026-11-21T14:10:52+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:52+05:30",
+      "text": "Round 11 judged: with the rulebook 8.35, without it 8.41"
+    },
+    {
+      "t": "2026-11-21T14:10:52+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:10:52+05:30",
+      "text": "Round 10 judged: with the rulebook 5.05, without it 4.82"
+    },
+    {
+      "t": "2026-11-21T14:11:29+05:30",
+      "text": "Anatomy: list, mixed, 11 beats, hook pain_or_problem, ending ask"
+    },
+    {
+      "t": "2026-11-21T14:11:29+05:30",
+      "text": "Scored: lead -0.04"
+    },
+    {
+      "t": "2026-11-21T14:11:29+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-21T14:11:29+05:30",
+      "text": "Research pass 3: reading 21 anatomies"
+    },
+    {
+      "t": "2026-11-21T14:12:51+05:30",
+      "text": "Research pass 3: answer 1 had 1 problems; asking again"
+    },
+    {
+      "t": "2026-11-21T14:14:18+05:30",
+      "text": "Research pass 3 done in 169 s: 1 new patterns, 2 changed, 12 kept, 0 dropped; new hypotheses for the game: E78, E79, E80, E81, E82"
+    },
+    {
+      "t": "2026-11-21T14:14:19+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T14:14:20+05:30",
+      "text": "Freed 52.1 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.04,
+    "hook_lead": -0.12,
+    "book_total": 6.16,
+    "twin_total": 6.2,
+    "movements": [],
+    "new_entries": []
+  },
+  "calls_made": 43,
+  "cost_usd": 7.61633,
+  "jev_requests": 28,
+  "jev_tokens": 298851,
+  "jev_cost_usd": 0.012553,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T14:00:44+05:30",
+      "views": 247049,
+      "likes": 4142,
+      "comments": 7065,
+      "shares": 7544,
+      "reposts": 147,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "research_pass": 3,
+  "cleaned": {
+    "at": "2026-11-21T14:14:20+05:30",
+    "freed_mb": 52.1,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

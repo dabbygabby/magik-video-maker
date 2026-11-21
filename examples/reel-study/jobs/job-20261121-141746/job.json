@@ -1,0 +1,451 @@
+{
+  "id": "job-20261121-141746",
+  "created": "2026-11-21T14:17:46+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/Df9rJeNx5fU/",
+    "shortcode": "Df9rJeNx5fU"
+  },
+  "video": {
+    "original_name": "ig-Df9rJeNx5fU.mp4",
+    "file": "input/ig-Df9rJeNx5fU.mp4",
+    "size": 8363642,
+    "duration": 16.97
+  },
+  "meta": {
+    "creator": "__av1nash__1",
+    "creator_name": "Avinash Sharma",
+    "views": 135532,
+    "likes": 1464,
+    "comments": 16,
+    "shares": 1388,
+    "posted": "2026-11-20",
+    "duration": 16.972000122070312,
+    "creator_id": "71908042298",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 17,
+    "counts_hidden": false,
+    "posted_at": "2026-11-20T12:40:31+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "music",
+      "title": "Gurbani (From \"Bhaag Milkha Bhaag\")",
+      "artist": "Shankar Ehsaan Loy, Daler Mehndi",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 0.8,
+    "views_per_day": 135532,
+    "share_rate": 10.2,
+    "like_rate": 10.8,
+    "comment_rate": 0.1,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T14:17:55+05:30",
+    "caption": "earning money as a new creator \n\n[ i started doing content creation since two months, i was jobless before that, now i started making money from instagram ] #ᴇxᴘʟᴏʀᴇᴘᴀɢᴇ #success",
+    "format": "list",
+    "url": "https://www.instagram.com/reel/Df9rJeNx5fU/",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 5,
+    "calls": 21,
+    "minutes": 3,
+    "jev_requests": 12
+  },
+  "reel": "reel-027",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:17:48+05:30",
+      "ended": "2026-11-21T14:17:55+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:29:48+05:30",
+      "ended": "2026-11-21T14:29:51+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:29:51+05:30",
+      "ended": "2026-11-21T14:29:51+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:29:53+05:30",
+      "ended": "2026-11-21T14:30:22+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 12,
+      "total": 12,
+      "started": "2026-11-21T14:29:53+05:30",
+      "ended": "2026-11-21T14:30:22+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:30:22+05:30",
+      "ended": "2026-11-21T14:30:22+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 6,
+      "total": 6,
+      "started": "2026-11-21T14:30:22+05:30",
+      "ended": "2026-11-21T14:30:33+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:30:55+05:30",
+      "ended": "2026-11-21T14:30:55+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:30:55+05:30",
+      "ended": "2026-11-21T14:30:55+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart for the playbook",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:30:33+05:30",
+      "ended": "2026-11-21T14:30:55+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:30:55+05:30",
+      "ended": "2026-11-21T14:30:55+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Main ek kaafi chhota creator hoon, phir bhi collabs aate hain.",
+      "twin_said": "Main kaafi chhota creator hoon, phir bhi mujhe brand collabs milte hain",
+      "actual_said": "Forty eight thousand मिल गए भाई single collab के।",
+      "book_total": 6.03,
+      "twin_total": 5.8,
+      "lead": 0.23
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "लेकिन इसमें से हाथ में कितना आया, वो कोई नहीं बताता।",
+      "twin_said": "Lekin bhai haath mein kitne aaye, pata hai? Sirf thirty thousand.",
+      "actual_said": "जबकि मैं इतना छोटा creator हूं। लोग पूछ रहे हैं कैसे? देख सबसे पहले",
+      "book_total": 5.03,
+      "twin_total": 4.7,
+      "lead": 0.33
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "सबसे पहले तो brand ने मुझे खुद approach किया, मैंने DM नहीं किया।",
+      "twin_said": "brand को कभी भी अपना rate पहले मत बताना, उनसे पूछ तेरा budget क्या है।",
+      "actual_said": "मैंने एक professional bio रखा, एक business email बनाया and एक अच्छा",
+      "book_total": 5.48,
+      "twin_total": 5.73,
+      "lead": -0.25
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "media kit बनाया। फिर मैंने खुद brands को email करना शुरू किया,",
+      "twin_said": "media kit बनाया। फिर मैंने brands को खुद से email किया,",
+      "actual_said": "profile picture रखा। Second मेरी personality and content identity",
+      "book_total": 6.9,
+      "twin_total": 6.54,
+      "lead": 0.36
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "एकदम clear रखी, ताकि brands को पता हो कि मैं किस type का content बनाता हूं।",
+      "twin_said": "clear रखी। मैंने एक niche चुना और उसी पे consistently",
+      "actual_said": "is very clear and सबसे important है media kit तो मुझे follow कर लेना",
+      "book_total": 6.25,
+      "twin_total": 5.78,
+      "lead": 0.47
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 16.97,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "और comment में 'kit' लिख देना, मैं तुम्हें free media kit भेज दूंगा।",
+      "twin_said": "क्योंकि next video में मैं बताऊंगा कि media kit कैसे बनाते हैं।",
+      "actual_said": "because next video media kit पे होने वाली है।",
+      "book_total": 4.98,
+      "twin_total": 6.32,
+      "lead": -1.34
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T14:17:55+05:30",
+      "text": "Downloaded: @__av1nash__1, 135,532 views, 1,464 likes, 16 comments, 1,388 shares, 0:17"
+    },
+    {
+      "t": "2026-11-21T14:29:51+05:30",
+      "text": "Breakdown done: 17.0 s, 17 screenshots, 67 words"
+    },
+    {
+      "t": "2026-11-21T14:29:51+05:30",
+      "text": "Dealt reel-027: 5 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T14:29:53+05:30",
+      "text": "(game.db not updated: [Errno 2] No such file or directory: '/Users/saurabhdabral/Desktop/remotion.nosync/examples/reel-study/game/game.db.tmp' -> '/Users/saurabhdabral/Desktop/remotion.nosync/examples/reel-study/game/game.db')"
+    },
+    {
+      "t": "2026-11-21T14:30:03+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:03+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T14:30:04+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:04+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:05+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:06+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:06+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:06+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:14+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:15+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:16+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:19+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:22+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:30:22+05:30",
+      "text": "Format: list (the note-taker called it: talking-head selfie tips list; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-21T14:30:22+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T14:30:30+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:30:30+05:30",
+      "text": "Round 1 judged: with the rulebook 5.03, without it 4.70"
+    },
+    {
+      "t": "2026-11-21T14:30:30+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 3 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T14:30:30+05:30",
+      "text": "Round 5 judged: with the rulebook 4.98, without it 6.32"
+    },
+    {
+      "t": "2026-11-21T14:30:30+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:30:30+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 6.03, without it 5.80"
+    },
+    {
+      "t": "2026-11-21T14:30:31+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:30:31+05:30",
+      "text": "Round 4 judged: with the rulebook 6.25, without it 5.78"
+    },
+    {
+      "t": "2026-11-21T14:30:31+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:30:31+05:30",
+      "text": "Round 2 judged: with the rulebook 5.48, without it 5.73"
+    },
+    {
+      "t": "2026-11-21T14:30:33+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:30:33+05:30",
+      "text": "Round 3 judged: with the rulebook 6.90, without it 6.54"
+    },
+    {
+      "t": "2026-11-21T14:30:55+05:30",
+      "text": "Anatomy: list, talking_head, 7 beats, hook number_or_result, ending cliffhanger"
+    },
+    {
+      "t": "2026-11-21T14:30:55+05:30",
+      "text": "Scored: lead -0.03"
+    },
+    {
+      "t": "2026-11-21T14:30:55+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-21T14:30:55+05:30",
+      "text": "Research pass not due: 1 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-21T14:30:56+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T14:30:57+05:30",
+      "text": "Freed 50.5 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.03,
+    "hook_lead": 0.23,
+    "book_total": 5.78,
+    "twin_total": 5.81,
+    "movements": [],
+    "new_entries": []
+  },
+  "calls_made": 19,
+  "cost_usd": 2.942396,
+  "jev_requests": 12,
+  "jev_tokens": 123220,
+  "jev_cost_usd": 0.005175,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T14:17:55+05:30",
+      "views": 135532,
+      "likes": 1464,
+      "comments": 16,
+      "shares": 1388,
+      "reposts": 17,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "cleaned": {
+    "at": "2026-11-21T14:30:57+05:30",
+    "freed_mb": 50.5,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

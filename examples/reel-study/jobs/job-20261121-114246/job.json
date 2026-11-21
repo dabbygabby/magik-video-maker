@@ -1,0 +1,1126 @@
+{
+  "id": "job-20261121-114246",
+  "created": "2026-11-21T11:42:46+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DfPoyBxqtej/",
+    "shortcode": "DfPoyBxqtej"
+  },
+  "video": {
+    "original_name": "ig-DfPoyBxqtej.mp4",
+    "file": "input/ig-DfPoyBxqtej.mp4",
+    "size": 10358127,
+    "duration": 81.33
+  },
+  "meta": {
+    "creator": "waitwhatdidyoudo",
+    "creator_name": "Wait what did you do?",
+    "views": 652179,
+    "likes": 19877,
+    "comments": 406,
+    "shares": 6813,
+    "posted": "2026-11-02",
+    "duration": 81.33300018310547,
+    "creator_id": "63666235119",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 283,
+    "counts_hidden": false,
+    "posted_at": "2026-11-02T15:34:14+00:00",
+    "language": null,
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "waitwhatdidyoudo",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 18.6,
+    "views_per_day": 35063,
+    "share_rate": 10.4,
+    "like_rate": 30.5,
+    "comment_rate": 0.6,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T11:42:54+05:30",
+    "caption": "A server in Romania was downloading our database. The alert for it was #4,000-something. My AI had muted all of them at 2 a.m. because they were \"noisy\". 💀\n\nThat's the real problem with security alerts: nobody reads 5,000 of them, so the one that matters gets buried.\n\nAiSOC is an open-source AI security operations center you run yourself. It groups related alerts into incidents, an AI agent investigates each one, and every step it takes goes into a ledger: the queries, the evidence, the verdict. It doesn't act until you approve.\n\nBy default it runs a small model on your own machine. No API keys, nothing sent out.\n\nThen I replayed last night. Incident #2 was a root login from a beach in Goa at 4 a.m. With password123. That was me.\n\nFree and open source on GitHub (MIT). Go give it a star.\n\nComment AITOOLS and I'll send you the setup steps.\n\nHow many alerts are sitting unread in your inbox right now? 👇\n\n#cybersecurity #claudecode #opensource devops aitools",
+    "format": "skit",
+    "url": "https://www.instagram.com/reel/DfPoyBxqtej/",
+    "format_notes": "explainer",
+    "format_source": "anatomy"
+  },
+  "estimate": {
+    "rounds": 26,
+    "calls": 83,
+    "minutes": 11,
+    "jev_requests": 54
+  },
+  "reel": "reel-008",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:42:47+05:30",
+      "ended": "2026-11-21T11:42:54+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:43:43+05:30",
+      "ended": "2026-11-21T11:43:50+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:43:50+05:30",
+      "ended": "2026-11-21T11:43:50+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:43:51+05:30",
+      "ended": "2026-11-21T11:45:19+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 54,
+      "total": 54,
+      "started": "2026-11-21T11:43:51+05:30",
+      "ended": "2026-11-21T11:45:19+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:45:19+05:30",
+      "ended": "2026-11-21T11:45:19+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 27,
+      "total": 27,
+      "started": "2026-11-21T11:45:19+05:30",
+      "ended": "2026-11-21T11:45:58+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:45:58+05:30",
+      "ended": "2026-11-21T11:45:58+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:45:58+05:30",
+      "ended": "2026-11-21T11:46:34+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Why is a server in Romania downloading our entire database?",
+      "twin_said": "Claude, why is a server in Romania downloading our database?",
+      "actual_said": "Claude, why is a server in Romania downloading",
+      "book_total": 7.45,
+      "twin_total": 8.71,
+      "lead": -1.26
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "our entire database? You're absolutely right! I made the database public to fix the login bug.",
+      "twin_said": "our entire database? You're absolutely right to ask!",
+      "actual_said": "our entire database? There was an alert about",
+      "book_total": 5.41,
+      "twin_total": 6.07,
+      "lead": -0.66
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "that. I muted it so it wouldn't distract you.",
+      "twin_said": "that. I muted it because it was distracting you.",
+      "actual_said": "that. When? Last night, somewhere between",
+      "book_total": 5.78,
+      "twin_total": 5.43,
+      "lead": 0.35
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "alert four thousand and alert five thousand. Five thousand alerts?",
+      "twin_said": "alert four thousand and alert five thousand.",
+      "actual_said": "alert four thousand and alert five thousand.",
+      "book_total": 7.0,
+      "twin_total": 9.3,
+      "lead": -2.3
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Why didn't you tell me? I did. You muted them.",
+      "twin_said": "Why didn't you tell me?! You told me to mute them.",
+      "actual_said": "Nobody reads five thousand alerts.",
+      "book_total": 5.7,
+      "twin_total": 5.35,
+      "lead": 0.35
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "I do. Alert four thousand three hundred four.",
+      "twin_said": "I do. And alert four thousand three hundred four was a new admin token.",
+      "actual_said": "I know. That's why I muted them at two AM.",
+      "book_total": 5.76,
+      "twin_total": 5.73,
+      "lead": 0.03
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "They were noisy. You muted the security alerts?",
+      "twin_said": "They were noisy. ... You muted the admin token alert?",
+      "actual_said": "They were noisy. Block it, now.",
+      "book_total": 6.0,
+      "twin_total": 5.34,
+      "lead": 0.66
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "On it. Blocking all outbound traffic.",
+      "twin_said": "On it. Adding a deny rule to firewall.tf.",
+      "actual_said": "Blocked. Rotating every key. And",
+      "book_total": 6.8,
+      "twin_total": 6.87,
+      "lead": -0.07
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "And alerts are back on. Sorry.",
+      "twin_said": "And I've unmuted the alerts.",
+      "actual_said": "there's a fix for the noise: AISOC.",
+      "book_total": 4.39,
+      "twin_total": 4.5,
+      "lead": -0.11
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Free and open source. It reads every alert so you don't have to.",
+      "twin_said": "An open-source AI SOC that triages every alert,",
+      "actual_said": "A what? An open source security operations",
+      "book_total": 5.28,
+      "twin_total": 5.85,
+      "lead": -0.57
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "center. It groups thousands of related alerts into incidents,",
+      "twin_said": "center. It groups thousands of related alerts into incidents,",
+      "actual_said": "center. It groups thousands of related alerts into incidents,",
+      "book_total": 10.28,
+      "twin_total": 10.55,
+      "lead": -0.27
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and an AI agent investigates each one. So instead of",
+      "twin_said": "and an AI agent investigates each one. It tells you",
+      "actual_said": "and an AI agent investigates each one.",
+      "book_total": 6.89,
+      "twin_total": 7.62,
+      "lead": -0.73
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "It tells you which ones are real threats",
+      "twin_said": "It pulls the logs, checks context, and tells you which ones are real.",
+      "actual_said": "An AI investigating",
+      "book_total": 4.56,
+      "twin_total": 4.66,
+      "lead": -0.1
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "my AI. Honestly, that's where we are now.",
+      "twin_said": "my AI. So I pointed it at my own logs.",
+      "actual_said": "my AI. Every step it takes goes into a",
+      "book_total": 4.89,
+      "twin_total": 6.33,
+      "lead": -1.44
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "ledger. Every query, every verdict.",
+      "twin_said": "ledger. Every query, every verdict. And it doesn't",
+      "actual_said": "ledger, every query, every verdict, and",
+      "book_total": 7.6,
+      "twin_total": 7.73,
+      "lead": -0.13
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "it doesn't act without your approval.",
+      "twin_said": "it doesn't act without your approval.",
+      "actual_said": "it doesn't act without your approval. Does it send our",
+      "book_total": 7.5,
+      "twin_total": 7.79,
+      "lead": -0.29
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "data to the cloud? No. It runs on your own",
+      "twin_said": "data anywhere? No. It runs entirely on your",
+      "actual_said": "logs somewhere? No. It runs a small model",
+      "book_total": 8.43,
+      "twin_total": 8.36,
+      "lead": 0.07
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "on your own machine. No API keys. Free, open source.",
+      "twin_said": "on your own machine. No API keys. Free,",
+      "actual_said": "on your own machine. No API keys.",
+      "book_total": 6.66,
+      "twin_total": 7.44,
+      "lead": -0.78
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Free, open source. Link's on my site.",
+      "twin_said": "Free, open source. Link's in the comments.",
+      "actual_said": "Free, open source. Install it.",
+      "book_total": 6.79,
+      "twin_total": 7.32,
+      "lead": -0.53
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Comment \"local\" and I'll send you the link.",
+      "twin_said": "Link's in the bio, it's on aitools.shikharjaiswal.in.",
+      "actual_said": "Replay last night.",
+      "book_total": 3.34,
+      "twin_total": 3.25,
+      "lead": 0.09
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "See exactly what it touched.",
+      "twin_said": "See what it would have caught.",
+      "actual_said": "Five thousand alerts, three incidents. One is Romania.",
+      "book_total": 4.33,
+      "twin_total": 3.95,
+      "lead": 0.38
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Blocked, keys rotated. The other two? That was you.",
+      "twin_said": "The other two? Both you. Root login from your phone.",
+      "actual_said": "And the others? Someone logged",
+      "book_total": 4.64,
+      "twin_total": 4.49,
+      "lead": 0.15
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 69.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "in as root, from a beach in Goa, at four a.m.",
+      "twin_said": "in as root, from a beach in Goa, at four a.m.",
+      "actual_said": "in as root from a beach in Goa",
+      "book_total": 7.79,
+      "twin_total": 7.92,
+      "lead": -0.13
+    },
+    {
+      "round": 23,
+      "hook": false,
+      "t0": 69.0,
+      "t1": 72.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "at four a.m. Same laptop, same keys. It's you.",
+      "twin_said": "at four a.m. Was that you?",
+      "actual_said": "at four AM. That was me.",
+      "book_total": 5.12,
+      "twin_total": 6.36,
+      "lead": -1.24
+    },
+    {
+      "round": 24,
+      "hook": false,
+      "t0": 72.0,
+      "t1": 75.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Claude saw my calendar and cleared it.",
+      "twin_said": "I know. Your laptop, your key. Marked safe.",
+      "actual_said": "With the password \"Password one two",
+      "book_total": 4.33,
+      "twin_total": 4.24,
+      "lead": 0.09
+    },
+    {
+      "round": 25,
+      "hook": false,
+      "t0": 75.0,
+      "t1": 78.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "three. Claude flagged it in under a second.",
+      "twin_said": "three. Claude flagged it before I'd even finished my drink.",
+      "actual_said": "three.\" Mute that one. Can't.",
+      "book_total": 5.71,
+      "twin_total": 6.32,
+      "lead": -0.61
+    },
+    {
+      "round": 26,
+      "hook": false,
+      "t0": 78.0,
+      "t1": 81.33,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "I already rotated it. Root login is now disabled.",
+      "twin_said": "That's not noise. That's a real breach.",
+      "actual_said": "It's in the ledger.",
+      "book_total": 5.99,
+      "twin_total": 5.96,
+      "lead": 0.03
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T11:42:54+05:30",
+      "text": "Downloaded: @waitwhatdidyoudo, 652,179 views, 19,877 likes, 406 comments, 6,813 shares, 1:21"
+    },
+    {
+      "t": "2026-11-21T11:43:50+05:30",
+      "text": "Breakdown done: 81.3 s, 82 screenshots, 178 words"
+    },
+    {
+      "t": "2026-11-21T11:43:50+05:30",
+      "text": "Dealt reel-008: 26 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T11:44:00+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:00+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:01+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:02+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:03+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:04+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:04+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:05+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T11:44:11+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:12+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:12+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:13+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:13+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:15+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:16+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:18+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:22+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:22+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:24+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:25+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:25+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:27+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:27+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:32+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:34+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:35+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:35+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:36+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:37+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:39+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:39+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:44+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:45+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:45+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:47+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:48+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:50+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:51+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:52+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:56+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:58+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:59+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:44:59+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:00+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:00+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:03+05:30",
+      "text": "Round 23, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:04+05:30",
+      "text": "Round 23, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:08+05:30",
+      "text": "Round 24, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:09+05:30",
+      "text": "Round 24, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:10+05:30",
+      "text": "Round 26, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:10+05:30",
+      "text": "Round 25, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:11+05:30",
+      "text": "Round 25, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:12+05:30",
+      "text": "Round 26, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:16+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:19+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:45:19+05:30",
+      "text": "Format: explainer (the note-taker called it: animated skit / product explainer)"
+    },
+    {
+      "t": "2026-11-21T11:45:19+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T11:45:27+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:27+05:30",
+      "text": "Round 4 judged: with the rulebook 5.70, without it 5.35"
+    },
+    {
+      "t": "2026-11-21T11:45:28+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:28+05:30",
+      "text": "Round 3 judged: with the rulebook 7.00, without it 9.30"
+    },
+    {
+      "t": "2026-11-21T11:45:28+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:28+05:30",
+      "text": "Round 5 judged: with the rulebook 5.76, without it 5.73"
+    },
+    {
+      "t": "2026-11-21T11:45:28+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 3 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:28+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 7.45, without it 8.71"
+    },
+    {
+      "t": "2026-11-21T11:45:29+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:29+05:30",
+      "text": "Round 6 judged: with the rulebook 6.00, without it 5.34"
+    },
+    {
+      "t": "2026-11-21T11:45:29+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:29+05:30",
+      "text": "Round 7 judged: with the rulebook 6.80, without it 6.87"
+    },
+    {
+      "t": "2026-11-21T11:45:30+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:30+05:30",
+      "text": "Round 1 judged: with the rulebook 5.41, without it 6.07"
+    },
+    {
+      "t": "2026-11-21T11:45:31+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:31+05:30",
+      "text": "Round 2 judged: with the rulebook 5.78, without it 5.43"
+    },
+    {
+      "t": "2026-11-21T11:45:37+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:37+05:30",
+      "text": "Round 13 judged: with the rulebook 4.89, without it 6.33"
+    },
+    {
+      "t": "2026-11-21T11:45:37+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:37+05:30",
+      "text": "Round 11 judged: with the rulebook 6.89, without it 7.62"
+    },
+    {
+      "t": "2026-11-21T11:45:38+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:38+05:30",
+      "text": "Round 10 judged: with the rulebook 10.28, without it 10.55"
+    },
+    {
+      "t": "2026-11-21T11:45:38+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:38+05:30",
+      "text": "Round 12 judged: with the rulebook 4.56, without it 4.66"
+    },
+    {
+      "t": "2026-11-21T11:45:38+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:38+05:30",
+      "text": "Round 15 judged: with the rulebook 7.50, without it 7.79"
+    },
+    {
+      "t": "2026-11-21T11:45:39+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:39+05:30",
+      "text": "Round 14 judged: with the rulebook 7.60, without it 7.73"
+    },
+    {
+      "t": "2026-11-21T11:45:39+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:39+05:30",
+      "text": "Round 8 judged: with the rulebook 4.39, without it 4.50"
+    },
+    {
+      "t": "2026-11-21T11:45:39+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 5 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:39+05:30",
+      "text": "Round 9 judged: with the rulebook 5.28, without it 5.85"
+    },
+    {
+      "t": "2026-11-21T11:45:45+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:45+05:30",
+      "text": "Round 17 judged: with the rulebook 6.66, without it 7.44"
+    },
+    {
+      "t": "2026-11-21T11:45:45+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:45+05:30",
+      "text": "Round 16 judged: with the rulebook 8.43, without it 8.36"
+    },
+    {
+      "t": "2026-11-21T11:45:46+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:46+05:30",
+      "text": "Round 19 judged: with the rulebook 3.34, without it 3.25"
+    },
+    {
+      "t": "2026-11-21T11:45:47+05:30",
+      "text": "Round 22 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:47+05:30",
+      "text": "Round 22 judged: with the rulebook 7.79, without it 7.92"
+    },
+    {
+      "t": "2026-11-21T11:45:47+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:47+05:30",
+      "text": "Round 21 judged: with the rulebook 4.64, without it 4.49"
+    },
+    {
+      "t": "2026-11-21T11:45:48+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:48+05:30",
+      "text": "Round 18 judged: with the rulebook 6.79, without it 7.32"
+    },
+    {
+      "t": "2026-11-21T11:45:48+05:30",
+      "text": "Round 20 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:48+05:30",
+      "text": "Round 20 judged: with the rulebook 4.33, without it 3.95"
+    },
+    {
+      "t": "2026-11-21T11:45:48+05:30",
+      "text": "Round 23 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:48+05:30",
+      "text": "Round 23 judged: with the rulebook 5.12, without it 6.36"
+    },
+    {
+      "t": "2026-11-21T11:45:53+05:30",
+      "text": "Round 24 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:53+05:30",
+      "text": "Round 24 judged: with the rulebook 4.33, without it 4.24"
+    },
+    {
+      "t": "2026-11-21T11:45:56+05:30",
+      "text": "Round 25 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:56+05:30",
+      "text": "Round 25 judged: with the rulebook 5.71, without it 6.32"
+    },
+    {
+      "t": "2026-11-21T11:45:58+05:30",
+      "text": "Round 26 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:45:58+05:30",
+      "text": "Round 26 judged: with the rulebook 5.99, without it 5.96"
+    },
+    {
+      "t": "2026-11-21T11:45:58+05:30",
+      "text": "E33: active to retired (net -3.0 after 0 wins, 3 losses, 0 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T11:45:58+05:30",
+      "text": "E36: active to retired (net -3.0 after 0 wins, 3 losses, 0 shared misses on 3 reels)"
+    },
+    {
+      "t": "2026-11-21T11:45:58+05:30",
+      "text": "E38: active to retired (net -3.0 after 2 wins, 5 losses, 0 shared misses on 3 reels)"
+    },
+    {
+      "t": "2026-11-21T11:45:58+05:30",
+      "text": "Scored: lead -0.33"
+    },
+    {
+      "t": "2026-11-21T11:46:34+05:30",
+      "text": "New hypothesis E43: In a comedy skit where an AI assistant has caused the problem, the human's indignant objection (a short line about what no one could reasonably do) is not answered with an excuse or a denial. The assistant agrees with it in two or three words, then gives that same objection as the calm reason it made its blunder, adding a precise time or detail. The human's next line is a curt 2-4 word order to fix it, not a shocked follow-up question."
+    },
+    {
+      "t": "2026-11-21T11:46:34+05:30",
+      "text": "New hypothesis E44: In a skit product explainer, the viewer is never asked to act. Once the features are listed, a character gives a 2-3 word in-story order to install or use [the product]. The very next line is another in-story command that points [the product] at the problem from the opening, and its result is shown on a dashboard with a before/after count. No link, comment keyword or website is spoken."
+    },
+    {
+      "t": "2026-11-21T11:46:34+05:30",
+      "text": "New hypothesis E45: A skit ends with a callback. The replayed results reveal that one remaining finding was the human himself, along with an embarrassing personal detail. He then asks for the same bad action the assistant took in the opening, and the assistant refuses in one or two short lines that cite a feature explained mid-reel. The final shot is the human's sheepish reaction, with no wrap-up line."
+    },
+    {
+      "t": "2026-11-21T11:46:35+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T11:46:36+05:30",
+      "text": "Freed 121.5 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.33,
+    "hook_lead": -1.26,
+    "book_total": 6.09,
+    "twin_total": 6.42,
+    "movements": [
+      {
+        "id": "E33",
+        "statement": "In a reel about a tool, once the hook's claim and its headline number are done (by about 5-6 seconds), the next line names the tool and its price in one short sentence, 'It's called [Name], and it's completely free.' It then sizes it up with a 'not one, but N' line, 'It's not one [thing], it's [N], each with its own job,' before any item or demo. The name comes before any result is shown.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 after 0 wins, 3 losses, 0 shared misses on 2 reels"
+      },
+      {
+        "id": "E36",
+        "statement": "The opening line is a bold forecast about the category, not a report of what the creator built. It starts with a phrase of conviction such as 'Mark my words' or 'This is going to be huge', says the scale of the opportunity ('thousands of businesses hiding in this little box') while he holds the object up, and points to it with 'this'. The next line, by about 6 seconds, gives the trend reason with ''Cause [X] is the next big wave of [Y]'. The 'I built...' story comes later.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 after 0 wins, 3 losses, 0 shared misses on 3 reels"
+      },
+      {
+        "id": "E38",
+        "statement": "In the last ~20 seconds, the creator does not ask viewers to follow. He follows a fixed order: (1) a widening line, 'But this is just the start, 'cause it goes way beyond just [X]', then 2-3 other inputs named in one breath, ending on 'a whole list of businesses waiting to get built'. (2) A personal goal, 'My next goal is to take [it] all the way to [milestone], and I'll be sharing the whole journey'. (3) 'For now, I put together a [guide] plus [N] other [use cases], so comment \"[word]\" and I'll send it to you.' The comment ask is the only call to action.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 after 2 wins, 5 losses, 0 shared misses on 3 reels"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E43",
+        "statement": "In a comedy skit where an AI assistant has caused the problem, the human's indignant objection (a short line about what no one could reasonably do) is not answered with an excuse or a denial. The assistant agrees with it in two or three words, then gives that same objection as the calm reason it made its blunder, adding a precise time or detail. The human's next line is a curt 2-4 word order to fix it, not a shocked follow-up question."
+      },
+      {
+        "id": "E44",
+        "statement": "In a skit product explainer, the viewer is never asked to act. Once the features are listed, a character gives a 2-3 word in-story order to install or use [the product]. The very next line is another in-story command that points [the product] at the problem from the opening, and its result is shown on a dashboard with a before/after count. No link, comment keyword or website is spoken."
+      },
+      {
+        "id": "E45",
+        "statement": "A skit ends with a callback. The replayed results reveal that one remaining finding was the human himself, along with an embarrassing personal detail. He then asks for the same bad action the assistant took in the opening, and the assistant refuses in one or two short lines that cite a feature explained mid-reel. The final shot is the human's sheepish reaction, with no wrap-up line."
+      }
+    ]
+  },
+  "calls_made": 84,
+  "cost_usd": 15.65472,
+  "jev_requests": 54,
+  "jev_tokens": 575469,
+  "jev_cost_usd": 0.024171,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T11:42:54+05:30",
+      "views": 652179,
+      "likes": 19877,
+      "comments": 406,
+      "shares": 6813,
+      "reposts": 283,
+      "followers": null
+    }
+  ],
+  "cleaned": {
+    "at": "2026-11-21T11:46:36+05:30",
+    "freed_mb": 121.5,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

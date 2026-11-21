@@ -1,0 +1,925 @@
+{
+  "id": "job-20261121-104300",
+  "created": "2026-11-21T10:43:00+05:30",
+  "status": "done",
+  "video": {
+    "original_name": "Video-51347.mp4",
+    "file": "input/upload-20261121-104300.mp4",
+    "size": 5636876,
+    "duration": 60.28
+  },
+  "meta": {
+    "creator": "aisenseii",
+    "creator_name": "AI Sensei",
+    "views": 551125,
+    "likes": 10945,
+    "comments": 3788,
+    "shares": 15542,
+    "posted": "2026-11-05",
+    "duration": 60.16600036621094,
+    "creator_id": "72312577034",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 328,
+    "counts_hidden": false,
+    "posted_at": "2026-11-05T08:10:42+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "aisenseii",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 15.9,
+    "views_per_day": 34661,
+    "share_rate": 28.2,
+    "like_rate": 19.9,
+    "comment_rate": 6.9,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T11:30:01+05:30",
+    "caption": "This is how you actually test your business Idea with Claude Ai.",
+    "format": "explainer",
+    "url": "https://www.instagram.com/reels/DfWkNJZuFpJ/"
+  },
+  "estimate": {
+    "rounds": 19,
+    "calls": 62,
+    "minutes": 8,
+    "jev_requests": 40
+  },
+  "reel": "reel-004",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:43:10+05:30",
+      "ended": "2026-11-21T10:43:14+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:43:14+05:30",
+      "ended": "2026-11-21T10:43:14+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:43:15+05:30",
+      "ended": "2026-11-21T10:44:28+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 40,
+      "total": 40,
+      "started": "2026-11-21T10:43:15+05:30",
+      "ended": "2026-11-21T10:44:28+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:44:28+05:30",
+      "ended": "2026-11-21T10:44:28+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 20,
+      "total": 20,
+      "started": "2026-11-21T10:44:28+05:30",
+      "ended": "2026-11-21T10:45:01+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:45:01+05:30",
+      "ended": "2026-11-21T10:45:01+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:45:01+05:30",
+      "ended": "2026-11-21T10:45:20+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "This free Claude skill tests your business idea on 100 fake customers.",
+      "twin_said": "This free Claude skill tests your business idea before you spend a dollar.",
+      "actual_said": "Claude can now test your business idea before you spend a",
+      "book_total": 7.01,
+      "twin_total": 8.03,
+      "lead": -1.02
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "single dollar. Say you want to open a matcha shop like this one.",
+      "twin_said": "single dollar. Let's say you want to open a matcha shop.",
+      "actual_said": "single dollar, and it does it with a hundred fake customers.",
+      "book_total": 6.49,
+      "twin_total": 6.34,
+      "lead": 0.15
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Each one has their own age, budget and habits, and they all react to your idea.",
+      "twin_said": "Each one has their own age, budget, and taste,",
+      "actual_said": "It's called Founder, and it's completely free. It's not one",
+      "book_total": 4.23,
+      "twin_total": 4.44,
+      "lead": -0.21
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "skill, it's eleven skills working together. First, a board trained on",
+      "twin_said": "skill, it's eleven skills that work together, a board",
+      "actual_said": "skill. It's eleven, each with its own job. One",
+      "book_total": 7.5,
+      "twin_total": 7.46,
+      "lead": 0.04
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "is a board trained on Hormozi, Thiel and Jobs.",
+      "twin_said": "is a board trained on Hormozi, Thiel and Jobs.",
+      "actual_said": "is your board. It judges your idea with lessons from Hormozi,",
+      "book_total": 7.85,
+      "twin_total": 7.21,
+      "lead": 0.64
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Thiel and Jobs. Another is your CFO, it runs",
+      "twin_said": "Thiel and Jobs. Another is your marketing director,",
+      "actual_said": "Thiel, and Steve Jobs. One finds your competitors",
+      "book_total": 6.9,
+      "twin_total": 7.86,
+      "lead": -0.96
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "near you and reads their reviews. One prices your menu",
+      "twin_said": "on a real map and reads their reviews. One",
+      "actual_said": "and what their customers hate. One is your CFO and",
+      "book_total": 8.67,
+      "twin_total": 7.95,
+      "lead": 0.72
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and tells you exactly what every cup costs you to make.",
+      "twin_said": "and tells you if you'll actually make money on every cup.",
+      "actual_said": "finds your real profit margin. One plans your launch day",
+      "book_total": 8.26,
+      "twin_total": 8.65,
+      "lead": -0.39
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and your first thirty days. One writes your offer",
+      "twin_said": "and your first thirty days, starting with a pop-up test. And one",
+      "actual_said": "by day. But the craziest one is the consumer panel.",
+      "book_total": 5.9,
+      "twin_total": 5.66,
+      "lead": 0.24
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "It's a room full of AI customers who test your idea",
+      "twin_said": "A room full of AI customers who test your idea before you",
+      "actual_said": "It spins up a hundred buyers, each with their own income,",
+      "book_total": 7.69,
+      "twin_total": 7.62,
+      "lead": 0.07
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "their own habits and opinions, and asks every one of them if they'd buy.",
+      "twin_said": "their own habits, their own reasons to say no. And they all react to your product.",
+      "actual_said": "habits, and doubts. Then every one of them sees your pitch,",
+      "book_total": 6.81,
+      "twin_total": 7.35,
+      "lead": -0.54
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and tells you if they'd actually buy it, and why.",
+      "twin_said": "and tells you if they'd actually buy it, and why.",
+      "actual_said": "and it counts who buys, who walks away, and why.",
+      "book_total": 7.73,
+      "twin_total": 8.51,
+      "lead": -0.78
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "For this latte, thirty-eight bought, and sixty-two walked away.",
+      "twin_said": "For this latte, thirty-eight buy. Most of the rest say it's too pricey.",
+      "actual_said": "Say you're opening a matcha café in Toronto. \"My coffee place is",
+      "book_total": 3.49,
+      "twin_total": 3.64,
+      "lead": -0.15
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "right by my office, why would I switch?\" says one buyer.",
+      "twin_said": "right next door, and it's four bucks.\" Buyer 43 walks away.",
+      "actual_said": "closer. Six fifty is steep for a drink.\" Those are the",
+      "book_total": 6.65,
+      "twin_total": 6.7,
+      "lead": -0.05
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "reasons people walk away, before you've spent a single dollar.",
+      "twin_said": "Those are the objections you'd never hear in a survey.",
+      "actual_said": "doubts that kill a business, and you found them for free. One",
+      "book_total": 5.79,
+      "twin_total": 5.7,
+      "lead": 0.09
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "One conversation could save you a lease you can't afford.",
+      "twin_said": "afternoon of conversations just saved you thousands of dollars.",
+      "actual_said": "warning: AI buyers are too polite, so treat every",
+      "book_total": 3.9,
+      "twin_total": 4.41,
+      "lead": -0.51
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "yes as a maybe, and every no as gold. Real",
+      "twin_said": "yes as a maybe, and every no as gold.",
+      "actual_said": "yes as the most you'll get. Then test it on real people.",
+      "book_total": 6.41,
+      "twin_total": 6.7,
+      "lead": -0.29
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Save this before you spend a dollar on rent.",
+      "twin_said": "Like a pop-up stand where they actually pay. Real money is the only real yes.",
+      "actual_said": "At the end, you get one verdict: profitable or not yet.",
+      "book_total": 2.91,
+      "twin_total": 3.88,
+      "lead": -0.97
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Save this before you spend a single dollar on your idea.",
+      "twin_said": "Comment PLAN and I'll send you the full prompt.",
+      "actual_said": "To install it, paste this link into Claude and say, \"Install",
+      "book_total": 4.58,
+      "twin_total": 4.53,
+      "lead": 0.05
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.28,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "this skill.\"",
+      "twin_said": "this skill.\" Then tell it your business idea. Follow for more.",
+      "actual_said": "skill.\" Comment \"idea\" and I'll send you my starter setup.",
+      "book_total": 7.13,
+      "twin_total": 6.48,
+      "lead": 0.65
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T10:43:14+05:30",
+      "text": "Breakdown done: 60.3 s, 61 screenshots, 210 words"
+    },
+    {
+      "t": "2026-11-21T10:43:14+05:30",
+      "text": "Dealt reel-004: 19 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T10:43:25+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:26+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:27+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:27+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:28+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:28+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T10:43:28+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:30+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:35+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:36+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:38+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:39+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:39+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:40+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:42+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:44+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:46+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:47+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:48+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:49+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:51+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:51+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:53+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:57+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:57+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:59+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:43:59+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:01+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:02+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:05+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:06+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:08+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:10+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:11+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:11+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:12+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:12+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:14+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:17+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:23+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:28+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:44:28+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T10:44:36+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 2 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:36+05:30",
+      "text": "Round 3 judged: with the rulebook 7.50, without it 7.46"
+    },
+    {
+      "t": "2026-11-21T10:44:36+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 3 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:36+05:30",
+      "text": "Round 2 judged: with the rulebook 4.23, without it 4.44"
+    },
+    {
+      "t": "2026-11-21T10:44:39+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 4 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:39+05:30",
+      "text": "Round 6 judged: with the rulebook 8.67, without it 7.95"
+    },
+    {
+      "t": "2026-11-21T10:44:39+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 5 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:39+05:30",
+      "text": "Round 5 judged: with the rulebook 6.90, without it 7.86"
+    },
+    {
+      "t": "2026-11-21T10:44:41+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 5 of 7 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:41+05:30",
+      "text": "Round 4 judged: with the rulebook 7.85, without it 7.21"
+    },
+    {
+      "t": "2026-11-21T10:44:42+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 4 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:42+05:30",
+      "text": "Round 7 judged: with the rulebook 8.26, without it 8.65"
+    },
+    {
+      "t": "2026-11-21T10:44:44+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 7 of 8 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:44+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 7.01, without it 8.03"
+    },
+    {
+      "t": "2026-11-21T10:44:46+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 5 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:46+05:30",
+      "text": "Round 9 judged: with the rulebook 7.69, without it 7.62"
+    },
+    {
+      "t": "2026-11-21T10:44:46+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 5 of 7 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:46+05:30",
+      "text": "Round 1 judged: with the rulebook 6.49, without it 6.34"
+    },
+    {
+      "t": "2026-11-21T10:44:48+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 3 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:48+05:30",
+      "text": "Round 11 judged: with the rulebook 7.73, without it 8.51"
+    },
+    {
+      "t": "2026-11-21T10:44:49+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 2 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:49+05:30",
+      "text": "Round 13 judged: with the rulebook 6.65, without it 6.70"
+    },
+    {
+      "t": "2026-11-21T10:44:49+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 6 of 7 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:49+05:30",
+      "text": "Round 8 judged: with the rulebook 5.90, without it 5.66"
+    },
+    {
+      "t": "2026-11-21T10:44:49+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 5 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:49+05:30",
+      "text": "Round 10 judged: with the rulebook 6.81, without it 7.35"
+    },
+    {
+      "t": "2026-11-21T10:44:51+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 2 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:51+05:30",
+      "text": "Round 12 judged: with the rulebook 3.49, without it 3.64"
+    },
+    {
+      "t": "2026-11-21T10:44:55+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 3 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:55+05:30",
+      "text": "Round 14 judged: with the rulebook 5.79, without it 5.70"
+    },
+    {
+      "t": "2026-11-21T10:44:59+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 4 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:59+05:30",
+      "text": "Round 16 judged: with the rulebook 6.41, without it 6.70"
+    },
+    {
+      "t": "2026-11-21T10:44:59+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 5 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:59+05:30",
+      "text": "Round 15 judged: with the rulebook 3.90, without it 4.41"
+    },
+    {
+      "t": "2026-11-21T10:44:59+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T10:44:59+05:30",
+      "text": "Round 19 judged: with the rulebook 7.13, without it 6.48"
+    },
+    {
+      "t": "2026-11-21T10:45:00+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 5 of 6 claims"
+    },
+    {
+      "t": "2026-11-21T10:45:00+05:30",
+      "text": "Round 17 judged: with the rulebook 2.91, without it 3.88"
+    },
+    {
+      "t": "2026-11-21T10:45:01+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 4 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T10:45:01+05:30",
+      "text": "Round 18 judged: with the rulebook 4.58, without it 4.53"
+    },
+    {
+      "t": "2026-11-21T10:45:01+05:30",
+      "text": "E10: hypothesis to rule (12 wins on 3 creators, net 5.0)"
+    },
+    {
+      "t": "2026-11-21T10:45:01+05:30",
+      "text": "E12: active to retired (net -6.5 after 1 wins, 7 losses, 1 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T10:45:01+05:30",
+      "text": "E18: active to retired (net -26.0 after 9 wins, 32 losses, 6 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T10:45:01+05:30",
+      "text": "E19: active to common_sense (55 obvious hits on 2 reels and no wins)"
+    },
+    {
+      "t": "2026-11-21T10:45:01+05:30",
+      "text": "E22: active to retired (net -3.0 after 0 wins, 2 losses, 2 shared misses on 4 reels)"
+    },
+    {
+      "t": "2026-11-21T10:45:01+05:30",
+      "text": "E25: active to retired (net -4.0 after 0 wins, 4 losses, 0 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T10:45:01+05:30",
+      "text": "Scored: lead -0.17"
+    },
+    {
+      "t": "2026-11-21T10:45:20+05:30",
+      "text": "New hypothesis E33: In a reel about a tool, once the hook's claim and its headline number are done (by about 5-6 seconds), the next line names the tool and its price in one short sentence, 'It's called [Name], and it's completely free.' It then sizes it up with a 'not one, but N' line, 'It's not one [thing], it's [N], each with its own job,' before any item or demo. The name comes before any result is shown."
+    },
+    {
+      "t": "2026-11-21T10:45:20+05:30",
+      "text": "New hypothesis E34: After the demo's payoff line ('Those are the [doubts] that kill a business, and you found them for free'), at about 70-80% of the runtime, the creator adds one honest caution. It starts with 'One warning:', names the tool's weakness in a few words ('AI buyers are too polite'), and ends with an instruction to check results in the real world ('treat every yes as the most you'll get, then test it on real people'). It runs about 5-6 seconds."
+    },
+    {
+      "t": "2026-11-21T10:45:20+05:30",
+      "text": "New hypothesis E35: A free-tool reel ends with two asks in the last 6 seconds, after a one-line 'At the end, you get one verdict: [A] or [B]' summary. First comes the install instruction, 'To install it, paste this link into Claude and say, \"Install this skill,\"' with the link shown in an input box. Then comes 'Comment \"[word]\" and I'll send you my [starter setup]', with a comment box and a list of what's included on screen."
+    },
+    {
+      "t": "2026-11-21T10:45:20+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T11:30:01+05:30",
+      "text": "Refreshed: @aisenseii, 551125 views, 10945 likes, 15542 shares"
+    },
+    {
+      "t": "2026-11-21T11:38:55+05:30",
+      "text": "Freed 53.2 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.17,
+    "hook_lead": -1.02,
+    "book_total": 6.29,
+    "twin_total": 6.46,
+    "movements": [
+      {
+        "id": "E10",
+        "statement": "When the line turns or a new point starts, the picture changes in the same second: a new on-screen element arrives with it.",
+        "from": "hypothesis",
+        "to": "rule",
+        "why": "12 wins on 3 creators, net 5.0"
+      },
+      {
+        "id": "E12",
+        "statement": "The reel ends tight: the video stops within a fraction of a second of the last spoken word. No outro, no logo, no silent tail.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -6.5 after 1 wins, 7 losses, 1 shared misses on 2 reels"
+      },
+      {
+        "id": "E18",
+        "statement": "Each beat shows a conflict or a consequence (a problem, a cost, a surprise), not a calm explanation.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -26.0 after 9 wins, 32 losses, 6 shared misses on 2 reels"
+      },
+      {
+        "id": "E19",
+        "statement": "The reel never refers to another part or video ('part 2', 'last time', 'in my last video'). It stands alone.",
+        "from": "active",
+        "to": "common_sense",
+        "why": "55 obvious hits on 2 reels and no wins"
+      },
+      {
+        "id": "E22",
+        "statement": "The opening makes one claim only: the on-screen card (3 to 7 words), the first spoken line (5 to 10 words) and the first frame all say the same thing, and every number on the card is also spoken.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 after 0 wins, 2 losses, 2 shared misses on 4 reels"
+      },
+      {
+        "id": "E25",
+        "statement": "A list reel ends on its last item: the video stops within half a second of that item's last word, with no ask, no sign-off and no recap.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -4.0 after 0 wins, 4 losses, 0 shared misses on 2 reels"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E33",
+        "statement": "In a reel about a tool, once the hook's claim and its headline number are done (by about 5-6 seconds), the next line names the tool and its price in one short sentence, 'It's called [Name], and it's completely free.' It then sizes it up with a 'not one, but N' line, 'It's not one [thing], it's [N], each with its own job,' before any item or demo. The name comes before any result is shown."
+      },
+      {
+        "id": "E34",
+        "statement": "After the demo's payoff line ('Those are the [doubts] that kill a business, and you found them for free'), at about 70-80% of the runtime, the creator adds one honest caution. It starts with 'One warning:', names the tool's weakness in a few words ('AI buyers are too polite'), and ends with an instruction to check results in the real world ('treat every yes as the most you'll get, then test it on real people'). It runs about 5-6 seconds."
+      },
+      {
+        "id": "E35",
+        "statement": "A free-tool reel ends with two asks in the last 6 seconds, after a one-line 'At the end, you get one verdict: [A] or [B]' summary. First comes the install instruction, 'To install it, paste this link into Claude and say, \"Install this skill,\"' with the link shown in an input box. Then comes 'Comment \"[word]\" and I'll send you my [starter setup]', with a comment box and a list of what's included on screen."
+      }
+    ]
+  },
+  "calls_made": 62,
+  "cost_usd": 6.705808,
+  "jev_requests": 40,
+  "jev_tokens": 465430,
+  "jev_cost_usd": 0.01955,
+  "refreshing": false,
+  "refresh_error": null,
+  "refresh_started": "2026-11-21T11:29:55+05:30",
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T11:30:01+05:30",
+      "views": 551125,
+      "likes": 10945,
+      "comments": 3788,
+      "shares": 15542,
+      "reposts": 328,
+      "followers": null
+    }
+  ],
+  "cleaned": {
+    "at": "2026-11-21T11:38:55+05:30",
+    "freed_mb": 53.2,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

@@ -1,0 +1,1104 @@
+{
+  "id": "job-20261121-115214",
+  "created": "2026-11-21T11:52:14+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/Df5yKP9MsAP/",
+    "shortcode": "Df5yKP9MsAP"
+  },
+  "video": {
+    "original_name": "ig-Df5yKP9MsAP.mp4",
+    "file": "input/ig-Df5yKP9MsAP.mp4",
+    "size": 5524794,
+    "duration": 80.0
+  },
+  "meta": {
+    "creator": "calebralston",
+    "creator_name": "Caleb Ralston",
+    "views": 29614,
+    "likes": 998,
+    "comments": 38,
+    "shares": 217,
+    "posted": "2026-11-19",
+    "duration": 79.99600219726562,
+    "creator_id": "12396481",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 24,
+    "counts_hidden": false,
+    "posted_at": "2026-11-19T00:23:47+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "calebralston",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 2.2,
+    "views_per_day": 13460,
+    "share_rate": 7.3,
+    "like_rate": 33.7,
+    "comment_rate": 1.3,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T11:52:22+05:30",
+    "caption": "Just because something performed well doesn’t mean you should double down and make more of that content.\n\nAsk yourself these 3 questions before doubling down.\n\n#1 - Does it move you closer to your goal, or further?\n\n#2 - Does it attract the people you want in your audience, or repel them?\n\n#3 - Does it attract an audience you will never be able to work with?",
+    "format": "opinion",
+    "url": "https://www.instagram.com/reel/Df5yKP9MsAP/",
+    "format_notes": "explainer",
+    "format_source": "anatomy"
+  },
+  "estimate": {
+    "rounds": 26,
+    "calls": 83,
+    "minutes": 11,
+    "jev_requests": 54
+  },
+  "reel": "reel-012",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:52:15+05:30",
+      "ended": "2026-11-21T11:52:22+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:53:28+05:30",
+      "ended": "2026-11-21T11:53:35+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:53:35+05:30",
+      "ended": "2026-11-21T11:53:35+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:53:36+05:30",
+      "ended": "2026-11-21T11:54:56+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 54,
+      "total": 54,
+      "started": "2026-11-21T11:53:36+05:30",
+      "ended": "2026-11-21T11:54:56+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:54:56+05:30",
+      "ended": "2026-11-21T11:54:56+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 27,
+      "total": 27,
+      "started": "2026-11-21T11:54:56+05:30",
+      "ended": "2026-11-21T11:55:23+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:55:23+05:30",
+      "ended": "2026-11-21T11:55:23+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:55:23+05:30",
+      "ended": "2026-11-21T11:55:40+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Just because this tastes good doesn't mean I should eat more.",
+      "twin_said": "Just because this candy tastes good doesn't mean I should eat more.",
+      "actual_said": "Just because something tastes good doesn't",
+      "book_total": 6.84,
+      "twin_total": 6.9,
+      "lead": -0.06
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "mean it's good for you. And content is the same way.",
+      "twin_said": "mean it's good for you. Same goes for content.",
+      "actual_said": "mean that we should eat more of it, and it's the same",
+      "book_total": 5.71,
+      "twin_total": 5.79,
+      "lead": -0.08
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "with content. Just because a video does well doesn't mean",
+      "twin_said": "with content. Just because a video performs well doesn't mean",
+      "actual_said": "with your content strategy. Just because something performed well doesn't",
+      "book_total": 9.51,
+      "twin_total": 9.08,
+      "lead": 0.43
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "mean that you should make more of it. Your content strategy",
+      "twin_said": "mean that you should make more of it. Your brand strategy",
+      "actual_said": "mean that you should double down and make more of that content.",
+      "book_total": 5.93,
+      "twin_total": 6.87,
+      "lead": -0.94
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "That's where your brand strategy comes in. It tells you",
+      "twin_said": "Because sometimes the content that performs best isn't aligned with your brand.",
+      "actual_said": "There's a difference between content strategy and brand",
+      "book_total": 5.83,
+      "twin_total": 6.03,
+      "lead": -0.2
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "strategy. Content strategy is about what you're posting and",
+      "twin_said": "strategy. Content strategy is what you post. Brand strategy is who you are.",
+      "actual_said": "strategy. Content strategists would tell you that we need",
+      "book_total": 6.55,
+      "twin_total": 6.54,
+      "lead": 0.01
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to make more of what's working. Brand strategists would",
+      "twin_said": "to make more of what's working. Brand strategists would tell you",
+      "actual_said": "to double down on anything that gets a lot of views. They're",
+      "book_total": 7.35,
+      "twin_total": 7.38,
+      "lead": -0.03
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "They're chasing the numbers. Brand strategists would tell you",
+      "twin_said": "They're chasing the numbers. Brand strategists would tell you",
+      "actual_said": "partially correct. But a brand strategist is gonna say,",
+      "book_total": 8.17,
+      "twin_total": 7.28,
+      "lead": 0.89
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "does this actually align with who we are as a brand?",
+      "twin_said": "does this actually reinforce who we are and what we stand for?",
+      "actual_said": "\"Whoa, whoa, whoa, hold up for just a second here. If we double",
+      "book_total": 4.76,
+      "twin_total": 4.4,
+      "lead": 0.36
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "down on this, are we attracting the right people, or just the wrong audience?",
+      "twin_said": "down on everything that gets views, we're gonna lose who we are as a brand.",
+      "actual_said": "down on this concept that got a bunch of views, does it move us closer",
+      "book_total": 8.58,
+      "twin_total": 6.14,
+      "lead": 2.44
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to the brand we're actually trying to build? Or are we just chasing",
+      "twin_said": "to the brand we're trying to build, or does it pull us away?\"",
+      "actual_said": "to the goal that we know we have, or does it actually move us further?",
+      "book_total": 7.17,
+      "twin_total": 8.4,
+      "lead": -1.23
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Because views don't mean anything if they're the wrong people watching.",
+      "twin_said": "Because views don't matter if they don't get us to that goal.",
+      "actual_said": "Does it attract more of the people that we are wanting to",
+      "book_total": 4.91,
+      "twin_total": 5.43,
+      "lead": -0.52
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "attract, or does it just bring in people who will never buy from us?",
+      "twin_said": "attract, or does it just attract more random people? Because views alone",
+      "actual_said": "build in our audience, or does it repel them?\" Or, magical",
+      "book_total": 6.25,
+      "twin_total": 5.74,
+      "lead": 0.51
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Or, magical thinking: we just post it and hope it works.",
+      "twin_said": "question: is this something that only we could make?",
+      "actual_said": "door number three, does it attract an audience, but it's an audience of people",
+      "book_total": 5.69,
+      "twin_total": 4.77,
+      "lead": 0.92
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "that are never actually going to buy from us? That's the question.",
+      "twin_said": "that we don't actually want? That's the one you've got to watch out for.",
+      "actual_said": "that we will never be able to work with and will actually end",
+      "book_total": 6.23,
+      "twin_total": 6.59,
+      "lead": -0.36
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "up hurting our brand. So every piece of content has to pass that test.",
+      "twin_said": "up hurting our brand. So every piece of content has to pass",
+      "actual_said": "up tainting our data because maybe they're engaging with",
+      "book_total": 6.38,
+      "twin_total": 5.74,
+      "lead": 0.64
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the content because it's funny, but they're never going to buy",
+      "twin_said": "the content because it's entertaining, but they'd never buy",
+      "actual_said": "your content, but they're not your ideal customer? And so this is where",
+      "book_total": 7.25,
+      "twin_total": 7.61,
+      "lead": -0.36
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "this is where paid ads come in, because you can tell the algorithm exactly who",
+      "twin_said": "targeting comes in. You want to make content specifically for",
+      "actual_said": "so many people end up getting trapped. They end up doubling down,",
+      "book_total": 5.8,
+      "twin_total": 4.83,
+      "lead": 0.97
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "making more of the content that gets views, but it's not bringing in",
+      "twin_said": "making more of that same content, and the algorithm keeps showing it",
+      "actual_said": "doubling down, doubling down, and they're building an audience,",
+      "book_total": 7.03,
+      "twin_total": 7.04,
+      "lead": -0.01
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "but it's the wrong audience. They're never gonna buy from you.",
+      "twin_said": "but it's the wrong audience. They're never gonna buy from you.",
+      "actual_said": "and they're getting a lot of good social metrics.",
+      "book_total": 6.15,
+      "twin_total": 6.48,
+      "lead": -0.33
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "But they're not making any money from it.",
+      "twin_said": "But they're not actually making any money.",
+      "actual_said": "But just because you're building an audience doesn't mean you're building the right",
+      "book_total": 7.52,
+      "twin_total": 7.54,
+      "lead": -0.02
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "audience. The people who will actually buy what you're selling.",
+      "twin_said": "audience. The right audience is the one that actually buys from you.",
+      "actual_said": "audience. Just like eating more candy is",
+      "book_total": 5.52,
+      "twin_total": 5.86,
+      "lead": -0.34
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 69.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "not gonna make you any healthier. You need the right audience,",
+      "twin_said": "not gonna make you any healthier. You're just getting more calories.",
+      "actual_said": "eating more food, but it's not food that is going to",
+      "book_total": 6.63,
+      "twin_total": 7.49,
+      "lead": -0.86
+    },
+    {
+      "round": 23,
+      "hook": false,
+      "t0": 69.0,
+      "t1": 72.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "nourish your body. The same goes for your audience.",
+      "twin_said": "make you healthy. Same thing with your audience.",
+      "actual_said": "be nourishing to my body and provide me any sort",
+      "book_total": 6.31,
+      "twin_total": 6.68,
+      "lead": -0.37
+    },
+    {
+      "round": 24,
+      "hook": false,
+      "t0": 72.0,
+      "t1": 75.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "of nutritional value. The same is true for views.",
+      "twin_said": "of nutrients or long-term energy. It's the same with your content.",
+      "actual_said": "of health, just because you're getting more views and followers doesn't",
+      "book_total": 6.15,
+      "twin_total": 6.47,
+      "lead": -0.32
+    },
+    {
+      "round": 25,
+      "hook": false,
+      "t0": 75.0,
+      "t1": 78.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "mean that it's actually growing your business or making you any money.",
+      "twin_said": "mean that your business is getting healthier. It's just empty calories.",
+      "actual_said": "mean that they are views and followers from people who are going",
+      "book_total": 6.97,
+      "twin_total": 6.19,
+      "lead": 0.78
+    },
+    {
+      "round": 26,
+      "hook": false,
+      "t0": 78.0,
+      "t1": 80.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to actually buy from you. It's like junk food, it feels good",
+      "twin_said": "to buy from you or ever become a paying customer. It's empty",
+      "actual_said": "to buy from you.",
+      "book_total": 7.74,
+      "twin_total": 7.58,
+      "lead": 0.16
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T11:52:22+05:30",
+      "text": "Downloaded: @calebralston, 29,614 views, 998 likes, 38 comments, 217 shares, 1:20"
+    },
+    {
+      "t": "2026-11-21T11:53:35+05:30",
+      "text": "Breakdown done: 80.0 s, 80 screenshots, 291 words"
+    },
+    {
+      "t": "2026-11-21T11:53:35+05:30",
+      "text": "Dealt reel-012: 26 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T11:53:44+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:44+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:45+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:46+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:47+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:48+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T11:53:48+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:48+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:54+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:54+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:54+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:56+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:58+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:53:59+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:00+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:02+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:03+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:05+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:06+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:07+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:08+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:09+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:12+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:14+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:15+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:16+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:16+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:18+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:19+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:20+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:20+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:25+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:26+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:26+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:28+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:29+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:29+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:30+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:30+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:35+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:36+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:37+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:39+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:40+05:30",
+      "text": "Round 23, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:41+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:41+05:30",
+      "text": "Round 23, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:42+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:45+05:30",
+      "text": "Round 24, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:46+05:30",
+      "text": "Round 24, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:48+05:30",
+      "text": "Round 25, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:51+05:30",
+      "text": "Round 26, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:51+05:30",
+      "text": "Round 25, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:52+05:30",
+      "text": "Round 26, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:54+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:56+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:54:56+05:30",
+      "text": "Format: explainer (the note-taker called it: talking-head explainer)"
+    },
+    {
+      "t": "2026-11-21T11:54:56+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T11:54:57+05:30",
+      "text": "Round 2 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-21T11:54:57+05:30",
+      "text": "Round 2 judged: with the rulebook 9.51, without it 9.08"
+    },
+    {
+      "t": "2026-11-21T11:54:58+05:30",
+      "text": "Round 7 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-21T11:54:58+05:30",
+      "text": "Round 7 judged: with the rulebook 8.17, without it 7.28"
+    },
+    {
+      "t": "2026-11-21T11:55:03+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:03+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 6.84, without it 6.90"
+    },
+    {
+      "t": "2026-11-21T11:55:04+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:04+05:30",
+      "text": "Round 6 judged: with the rulebook 7.35, without it 7.38"
+    },
+    {
+      "t": "2026-11-21T11:55:04+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:04+05:30",
+      "text": "Round 5 judged: with the rulebook 6.55, without it 6.54"
+    },
+    {
+      "t": "2026-11-21T11:55:04+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:04+05:30",
+      "text": "Round 3 judged: with the rulebook 5.93, without it 6.87"
+    },
+    {
+      "t": "2026-11-21T11:55:04+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:04+05:30",
+      "text": "Round 9 judged: with the rulebook 8.58, without it 6.14"
+    },
+    {
+      "t": "2026-11-21T11:55:04+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:04+05:30",
+      "text": "Round 1 judged: with the rulebook 5.71, without it 5.79"
+    },
+    {
+      "t": "2026-11-21T11:55:05+05:30",
+      "text": "Round 12 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-21T11:55:05+05:30",
+      "text": "Round 12 judged: with the rulebook 6.25, without it 5.74"
+    },
+    {
+      "t": "2026-11-21T11:55:05+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:05+05:30",
+      "text": "Round 4 judged: with the rulebook 5.83, without it 6.03"
+    },
+    {
+      "t": "2026-11-21T11:55:06+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:06+05:30",
+      "text": "Round 8 judged: with the rulebook 4.76, without it 4.40"
+    },
+    {
+      "t": "2026-11-21T11:55:10+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:10+05:30",
+      "text": "Round 13 judged: with the rulebook 5.69, without it 4.77"
+    },
+    {
+      "t": "2026-11-21T11:55:11+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:11+05:30",
+      "text": "Round 10 judged: with the rulebook 7.17, without it 8.40"
+    },
+    {
+      "t": "2026-11-21T11:55:12+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:12+05:30",
+      "text": "Round 11 judged: with the rulebook 4.91, without it 5.43"
+    },
+    {
+      "t": "2026-11-21T11:55:13+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:13+05:30",
+      "text": "Round 15 judged: with the rulebook 6.38, without it 5.74"
+    },
+    {
+      "t": "2026-11-21T11:55:13+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:13+05:30",
+      "text": "Round 17 judged: with the rulebook 5.80, without it 4.83"
+    },
+    {
+      "t": "2026-11-21T11:55:14+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:14+05:30",
+      "text": "Round 14 judged: with the rulebook 6.23, without it 6.59"
+    },
+    {
+      "t": "2026-11-21T11:55:14+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:14+05:30",
+      "text": "Round 18 judged: with the rulebook 7.03, without it 7.04"
+    },
+    {
+      "t": "2026-11-21T11:55:16+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:16+05:30",
+      "text": "Round 16 judged: with the rulebook 7.25, without it 7.61"
+    },
+    {
+      "t": "2026-11-21T11:55:18+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:18+05:30",
+      "text": "Round 21 judged: with the rulebook 5.52, without it 5.86"
+    },
+    {
+      "t": "2026-11-21T11:55:20+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:20+05:30",
+      "text": "Round 19 judged: with the rulebook 6.15, without it 6.48"
+    },
+    {
+      "t": "2026-11-21T11:55:20+05:30",
+      "text": "Round 23 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:20+05:30",
+      "text": "Round 23 judged: with the rulebook 6.31, without it 6.68"
+    },
+    {
+      "t": "2026-11-21T11:55:21+05:30",
+      "text": "Round 25 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:21+05:30",
+      "text": "Round 25 judged: with the rulebook 6.97, without it 6.19"
+    },
+    {
+      "t": "2026-11-21T11:55:21+05:30",
+      "text": "Round 20 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:21+05:30",
+      "text": "Round 20 judged: with the rulebook 7.52, without it 7.54"
+    },
+    {
+      "t": "2026-11-21T11:55:22+05:30",
+      "text": "Round 24 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:22+05:30",
+      "text": "Round 24 judged: with the rulebook 6.15, without it 6.47"
+    },
+    {
+      "t": "2026-11-21T11:55:22+05:30",
+      "text": "Round 22 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:22+05:30",
+      "text": "Round 22 judged: with the rulebook 6.63, without it 7.49"
+    },
+    {
+      "t": "2026-11-21T11:55:23+05:30",
+      "text": "Round 26 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:55:23+05:30",
+      "text": "Round 26 judged: with the rulebook 7.74, without it 7.58"
+    },
+    {
+      "t": "2026-11-21T11:55:23+05:30",
+      "text": "E10: rule to hypothesis (last 6 scored claims net -3.0)"
+    },
+    {
+      "t": "2026-11-21T11:55:23+05:30",
+      "text": "Scored: lead +0.08"
+    },
+    {
+      "t": "2026-11-21T11:55:40+05:30",
+      "text": "New hypothesis E55: In an explainer that contrasts two approaches, the creator first names the split in one short sentence ('there's a difference between [A] and [B]'). He then voices the [A] camp's advice in their own words and gives it partial credit in 2-3 words before 'But'. The [B] camp's view comes as a quoted inner voice that opens with a stopping interjection ('whoa / wait / hold on') before its question. This whole sequence takes about 12-15 s, and only then does the creator give his own conclusion."
+    },
+    {
+      "t": "2026-11-21T11:55:40+05:30",
+      "text": "New hypothesis E56: When the creator asks a two-way test question (does it move us toward [goal] or away from it), he does not sum up straight after. He adds a third option with a playful label ('or, option/door number three'). That third option is the hidden trap: [an audience] that engages but will never [buy or convert]. It is followed by one 'because' sentence about what that option quietly damages, such as the data or the signals."
+    },
+    {
+      "t": "2026-11-21T11:55:40+05:30",
+      "text": "New hypothesis E57: A no-call-to-action explainer gives no fix or tool at the point where the trap is described. The creator describes people stuck in the trap by repeating the key verb three times in a row ('[doing X], [doing X], [doing X]'), admits that their surface numbers look good, and then turns with the same 'just because [X] doesn't mean [Y]' frame the hook used. He closes by bringing back the opening analogy and stating its moral as plain fact."
+    },
+    {
+      "t": "2026-11-21T11:55:41+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T11:55:42+05:30",
+      "text": "Freed 106.9 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": 0.08,
+    "hook_lead": -0.06,
+    "book_total": 6.63,
+    "twin_total": 6.55,
+    "movements": [
+      {
+        "id": "E10",
+        "statement": "When the line turns or a new point starts, the picture changes in the same second: a new on-screen element arrives with it.",
+        "from": "rule",
+        "to": "hypothesis",
+        "why": "last 6 scored claims net -3.0"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E55",
+        "statement": "In an explainer that contrasts two approaches, the creator first names the split in one short sentence ('there's a difference between [A] and [B]'). He then voices the [A] camp's advice in their own words and gives it partial credit in 2-3 words before 'But'. The [B] camp's view comes as a quoted inner voice that opens with a stopping interjection ('whoa / wait / hold on') before its question. This whole sequence takes about 12-15 s, and only then does the creator give his own conclusion."
+      },
+      {
+        "id": "E56",
+        "statement": "When the creator asks a two-way test question (does it move us toward [goal] or away from it), he does not sum up straight after. He adds a third option with a playful label ('or, option/door number three'). That third option is the hidden trap: [an audience] that engages but will never [buy or convert]. It is followed by one 'because' sentence about what that option quietly damages, such as the data or the signals."
+      },
+      {
+        "id": "E57",
+        "statement": "A no-call-to-action explainer gives no fix or tool at the point where the trap is described. The creator describes people stuck in the trap by repeating the key verb three times in a row ('[doing X], [doing X], [doing X]'), admits that their surface numbers look good, and then turns with the same 'just because [X] doesn't mean [Y]' frame the hook used. He closes by bringing back the opening analogy and stating its moral as plain fact."
+      }
+    ]
+  },
+  "calls_made": 80,
+  "cost_usd": 14.920758,
+  "jev_requests": 54,
+  "jev_tokens": 555733,
+  "jev_cost_usd": 0.023342,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T11:52:22+05:30",
+      "views": 29614,
+      "likes": 998,
+      "comments": 38,
+      "shares": 217,
+      "reposts": 24,
+      "followers": null
+    }
+  ],
+  "cleaned": {
+    "at": "2026-11-21T11:55:42+05:30",
+    "freed_mb": 106.9,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

@@ -1,0 +1,699 @@
+{
+  "id": "job-20261121-114402",
+  "created": "2026-11-21T11:44:02+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DfmtPBtsyEH/",
+    "shortcode": "DfmtPBtsyEH"
+  },
+  "video": {
+    "original_name": "ig-DfmtPBtsyEH.mp4",
+    "file": "input/ig-DfmtPBtsyEH.mp4",
+    "size": 10704413,
+    "duration": 42.67
+  },
+  "meta": {
+    "creator": "viralvideo.club",
+    "creator_name": "Yasin Mammeri",
+    "views": 460811,
+    "likes": 15045,
+    "comments": 90,
+    "shares": 10305,
+    "posted": "2026-11-11",
+    "duration": 42.66600036621094,
+    "creator_id": "50062729418",
+    "verified": true,
+    "account_type": "business",
+    "reposts": 518,
+    "counts_hidden": false,
+    "posted_at": "2026-11-11T14:35:51+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "viralvideo.club",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 9.7,
+    "views_per_day": 47506,
+    "share_rate": 22.4,
+    "like_rate": 32.6,
+    "comment_rate": 0.2,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T11:44:11+05:30",
+    "caption": "Follow me for more like this! This is called the Story Circle. It's his simplified version of the hero's journey. Dan Harmond developed this in the late 90s. Powerful method of storytelling you can steal for your content",
+    "format": "list",
+    "url": "https://www.instagram.com/reel/DfmtPBtsyEH/"
+  },
+  "estimate": {
+    "rounds": 13,
+    "calls": 44,
+    "minutes": 6,
+    "jev_requests": 28
+  },
+  "reel": "reel-010",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:44:03+05:30",
+      "ended": "2026-11-21T11:44:11+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:48:49+05:30",
+      "ended": "2026-11-21T11:48:53+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:48:53+05:30",
+      "ended": "2026-11-21T11:48:53+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:48:54+05:30",
+      "ended": "2026-11-21T11:49:47+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 28,
+      "total": 28,
+      "started": "2026-11-21T11:48:54+05:30",
+      "ended": "2026-11-21T11:49:47+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:49:47+05:30",
+      "ended": "2026-11-21T11:49:47+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 14,
+      "total": 14,
+      "started": "2026-11-21T11:49:47+05:30",
+      "ended": "2026-11-21T11:50:09+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:50:09+05:30",
+      "ended": "2026-11-21T11:50:09+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:50:09+05:30",
+      "ended": "2026-11-21T11:50:55+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "The creator of Rick and Morty writes every single episode using this circle.",
+      "twin_said": "The creator of Rick and Morty writes every episode using this one circle.",
+      "actual_said": "The guy who wrote Rick and Morty writes his stories",
+      "book_total": 7.67,
+      "twin_total": 7.64,
+      "lead": 0.03
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "using this simple eight-step circle, and you can steal it.",
+      "twin_said": "using this simple eight-step circle. It's called the story circle.",
+      "actual_said": "using this circle, and you can use it",
+      "book_total": 7.36,
+      "twin_total": 7.04,
+      "lead": 0.32
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to write any story. Step one: a character is in a zone of comfort.",
+      "twin_said": "to write literally any story. Step one, your character",
+      "actual_said": "too to go viral more often. It's got eight",
+      "book_total": 6.4,
+      "twin_total": 6.92,
+      "lead": -0.52
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "steps. Step one, your character is in a zone of comfort.",
+      "twin_said": "steps. Step one, a character is in a zone of comfort.",
+      "actual_said": "steps. The top half is order and the bottom",
+      "book_total": 5.45,
+      "twin_total": 5.59,
+      "lead": -0.14
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "half is chaos. Step one, a character is",
+      "twin_said": "half is chaos. Step one, your character is in a zone of comfort.",
+      "actual_said": "half is chaos. Here's how it flows. You have",
+      "book_total": 8.77,
+      "twin_total": 7.71,
+      "lead": 1.06
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "a character in a zone of comfort, but they want something.",
+      "twin_said": "a character in a zone of comfort, but they want something.",
+      "actual_said": "the main character, whether that's you or someone else, and then",
+      "book_total": 6.16,
+      "twin_total": 6.06,
+      "lead": 0.1
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "they're in their zone of comfort. Two, they need something.",
+      "twin_said": "they're in their zone of comfort. Two,",
+      "actual_said": "they have a need that is unfulfilled. They want something,",
+      "book_total": 8.85,
+      "twin_total": 5.8,
+      "lead": 3.05
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "like Morty wants Jessica. Three, they go into an unfamiliar",
+      "twin_said": "like Morty wants Jessica. So then they go",
+      "actual_said": "they can't get it. Three, they go out into the world in",
+      "book_total": 8.11,
+      "twin_total": 7.32,
+      "lead": 0.79
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "search of it. Four, they adapt, they struggle,",
+      "twin_said": "search of that thing. Four, they adapt to this new world,",
+      "actual_said": "search of what they desire. Four, they are tested. They are",
+      "book_total": 7.78,
+      "twin_total": 8.41,
+      "lead": -0.63
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "forced to adapt. Five, they find what they wanted,",
+      "twin_said": "They are challenged, and they adapt. Five, they get what they",
+      "actual_said": "put through trials and tribulations. Five, they get",
+      "book_total": 8.16,
+      "twin_total": 7.89,
+      "lead": 0.27
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "what they wanted. Six, they pay a heavy price",
+      "twin_said": "what they wanted. Six, they pay a heavy price for it.",
+      "actual_said": "what they were after. Six, but it costs them something.",
+      "book_total": 9.8,
+      "twin_total": 9.95,
+      "lead": -0.15
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Seven, they return to where they started.",
+      "twin_said": "Seven, they return to where they started. Eight,",
+      "actual_said": "Seventh, they return back to where they began.",
+      "book_total": 9.86,
+      "twin_total": 9.15,
+      "lead": 0.71
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Eight, and they've changed. That's the story circle.",
+      "twin_said": "Eight, and they have changed. That's the story circle.",
+      "actual_said": "And eight, they're now changed. They are not the same person who",
+      "book_total": 8.48,
+      "twin_total": 8.22,
+      "lead": 0.26
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.67,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "left in the first place. And that's Dan Harmon's story circle.",
+      "twin_said": "started the story. And that's the story circle.",
+      "actual_said": "left. They have scar tissue. They have wisdom. If you like this, give us a follow",
+      "book_total": 6.21,
+      "twin_total": 6.73,
+      "lead": -0.52
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T11:44:11+05:30",
+      "text": "Downloaded: @viralvideo.club, 460,811 views, 15,045 likes, 90 comments, 10,305 shares, 0:43"
+    },
+    {
+      "t": "2026-11-21T11:48:53+05:30",
+      "text": "Breakdown done: 42.7 s, 43 screenshots, 143 words"
+    },
+    {
+      "t": "2026-11-21T11:48:53+05:30",
+      "text": "Dealt reel-010: 13 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T11:49:03+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:03+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:04+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:05+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:05+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:06+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:06+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:07+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T11:49:12+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:14+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:15+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:17+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:19+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:19+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:20+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:21+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:24+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:27+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:28+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:30+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:32+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:33+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:33+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:35+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:36+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:39+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:39+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:43+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:47+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:49:47+05:30",
+      "text": "Format: list (the note-taker called it: talking-head explainer, numbered list)"
+    },
+    {
+      "t": "2026-11-21T11:49:47+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T11:49:54+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:49:54+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:49:54+05:30",
+      "text": "Round 1 judged: with the rulebook 7.36, without it 7.04"
+    },
+    {
+      "t": "2026-11-21T11:49:54+05:30",
+      "text": "Round 4 judged: with the rulebook 8.77, without it 7.71"
+    },
+    {
+      "t": "2026-11-21T11:49:55+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:49:55+05:30",
+      "text": "Round 7 judged: with the rulebook 8.11, without it 7.32"
+    },
+    {
+      "t": "2026-11-21T11:49:55+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T11:49:55+05:30",
+      "text": "Round 3 judged: with the rulebook 5.45, without it 5.59"
+    },
+    {
+      "t": "2026-11-21T11:49:56+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:49:56+05:30",
+      "text": "Round 2 judged: with the rulebook 6.40, without it 6.92"
+    },
+    {
+      "t": "2026-11-21T11:49:56+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:49:56+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 7.67, without it 7.64"
+    },
+    {
+      "t": "2026-11-21T11:49:57+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:49:57+05:30",
+      "text": "Round 6 judged: with the rulebook 8.85, without it 5.80"
+    },
+    {
+      "t": "2026-11-21T11:49:58+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:49:58+05:30",
+      "text": "Round 5 judged: with the rulebook 6.16, without it 6.06"
+    },
+    {
+      "t": "2026-11-21T11:50:02+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:50:02+05:30",
+      "text": "Round 8 judged: with the rulebook 7.78, without it 8.41"
+    },
+    {
+      "t": "2026-11-21T11:50:04+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:50:04+05:30",
+      "text": "Round 10 judged: with the rulebook 9.80, without it 9.95"
+    },
+    {
+      "t": "2026-11-21T11:50:05+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:50:05+05:30",
+      "text": "Round 9 judged: with the rulebook 8.16, without it 7.89"
+    },
+    {
+      "t": "2026-11-21T11:50:05+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:50:05+05:30",
+      "text": "Round 12 judged: with the rulebook 8.48, without it 8.22"
+    },
+    {
+      "t": "2026-11-21T11:50:07+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:50:07+05:30",
+      "text": "Round 11 judged: with the rulebook 9.86, without it 9.15"
+    },
+    {
+      "t": "2026-11-21T11:50:09+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:50:09+05:30",
+      "text": "Round 13 judged: with the rulebook 6.21, without it 6.73"
+    },
+    {
+      "t": "2026-11-21T11:50:09+05:30",
+      "text": "E01: active to retired (net -3.0 after 3 wins, 4 losses, 4 shared misses on 6 reels)"
+    },
+    {
+      "t": "2026-11-21T11:50:09+05:30",
+      "text": "Scored: lead +0.33"
+    },
+    {
+      "t": "2026-11-21T11:50:55+05:30",
+      "text": "New hypothesis E49: When the hook credits a famous person's method, the next sentence (about 3-9 s in) hands the method to the viewer. It promises a result on the viewer's own platform, such as more reach, more views or more frequent hits, and does not repeat the method's original craft purpose (for example, writing better [stories]). The item count follows as a short separate clause in the same window."
+    },
+    {
+      "t": "2026-11-21T11:50:55+05:30",
+      "text": "New hypothesis E50: In a numbered framework explainer, the creator gives a one-sentence overview of the framework before item one, taking about 3-5 s. It splits the framework into two halves with contrasting one-word labels ('the top is [A], the bottom is [B]') while the diagram builds half by half on screen. A short transition about how it flows follows, and only then does item one start."
+    },
+    {
+      "t": "2026-11-21T11:50:55+05:30",
+      "text": "New hypothesis E51: In a framework list, the last item gets 2-3 extra short parallel sentences about what the subject now has or is ('They have [X]. They have [Y].'). The follow ask comes straight after, in the same 3-second window, with a cut to a full-frame smiling shot. The creator never sums up or names the framework at the end."
+    },
+    {
+      "t": "2026-11-21T11:50:56+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T11:50:56+05:30",
+      "text": "Freed 108.9 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": 0.33,
+    "hook_lead": 0.03,
+    "book_total": 7.79,
+    "twin_total": 7.46,
+    "movements": [
+      {
+        "id": "E01",
+        "statement": "Right after the opening line the reel starts delivering: the next line is the first concrete piece of what the opening promised (a first item, result or number), landing by about 5 seconds. It is not a greeting, not backstory and not the opening said again in other words.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 after 3 wins, 4 losses, 4 shared misses on 6 reels"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E49",
+        "statement": "When the hook credits a famous person's method, the next sentence (about 3-9 s in) hands the method to the viewer. It promises a result on the viewer's own platform, such as more reach, more views or more frequent hits, and does not repeat the method's original craft purpose (for example, writing better [stories]). The item count follows as a short separate clause in the same window."
+      },
+      {
+        "id": "E50",
+        "statement": "In a numbered framework explainer, the creator gives a one-sentence overview of the framework before item one, taking about 3-5 s. It splits the framework into two halves with contrasting one-word labels ('the top is [A], the bottom is [B]') while the diagram builds half by half on screen. A short transition about how it flows follows, and only then does item one start."
+      },
+      {
+        "id": "E51",
+        "statement": "In a framework list, the last item gets 2-3 extra short parallel sentences about what the subject now has or is ('They have [X]. They have [Y].'). The follow ask comes straight after, in the same 3-second window, with a cut to a full-frame smiling shot. The creator never sums up or names the framework at the end."
+      }
+    ]
+  },
+  "calls_made": 46,
+  "cost_usd": 8.092846,
+  "jev_requests": 28,
+  "jev_tokens": 295674,
+  "jev_cost_usd": 0.012418,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T11:44:11+05:30",
+      "views": 460811,
+      "likes": 15045,
+      "comments": 90,
+      "shares": 10305,
+      "reposts": 518,
+      "followers": null
+    }
+  ],
+  "cleaned": {
+    "at": "2026-11-21T11:50:56+05:30",
+    "freed_mb": 108.9,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

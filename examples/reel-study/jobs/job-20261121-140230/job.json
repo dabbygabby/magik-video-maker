@@ -1,0 +1,1008 @@
+{
+  "id": "job-20261121-140230",
+  "created": "2026-11-21T14:02:30+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/Df9rbMaN5It/",
+    "shortcode": "Df9rbMaN5It"
+  },
+  "video": {
+    "original_name": "ig-Df9rbMaN5It.mp4",
+    "file": "input/ig-Df9rbMaN5It.mp4",
+    "size": 5229227,
+    "duration": 67.22
+  },
+  "meta": {
+    "creator": "sheesbuilds",
+    "creator_name": "Shees Ahmad",
+    "views": 94374,
+    "likes": 3,
+    "comments": 700,
+    "shares": 1564,
+    "posted": "2026-11-20",
+    "duration": 67.22100067138672,
+    "creator_id": "10540121101",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 83,
+    "counts_hidden": true,
+    "posted_at": "2026-11-20T12:43:58+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "sheesbuilds",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 0.8,
+    "views_per_day": 94374,
+    "share_rate": 16.6,
+    "like_rate": 0.0,
+    "comment_rate": 7.4,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T14:02:36+05:30",
+    "caption": "Day 18/100: Claude ya Codex? Secure website banane mein farq AI model ka nahi… is 20-Point Security Checklist ka hota hai! 🔐💻\n\nDono developers ne models switch kiye (Claude ↔ Codex), phir bhi pehle wale ki website hi zyada secure nikli. Kyunke usne deploy karne se pehle yeh 4 security layers lock ki thin:\n\n1️⃣ Injection & Input: SQLi check, XSS block, CSRF protection, File Upload validation, aur SSRF audit.\n2️⃣ Auth & Access: BOLA/IDOR fix, Rate Limiting, Password Hashing, MFA, Server-side Permissions, aur RLS enable.\n3️⃣ Secrets & Tokens: Strong JWT secrets, Server-side API keys, LocalStorage se tokens hatana (HttpOnly Cookies use karo!), aur Default Credentials change.\n4️⃣ Config & Hygiene: Strict CORS, Webhook signature verification, Source Maps hide, Clean Production Logs, aur Dependency updates.\n\n💬 Comment karo \"AUDIT\" aur main yeh complete 20-Point Security Checklist + mera 1-Click AI Security Audit Prompt (jo tum Claude, Codex, Cursor ya Antigravity mein seedha paste kar sakte ho) tumhare DM mein bhej dunga! 🚀\n\n📌 Deploy se pehle kaam aayegi—abhi SAVE kar lo, aur daily AI + Vibe Coding tips ke liye @sheesbuilds ko follow kar lo! ⚡\n\n.\n.\n.\n#WebSecurity #CyberSecurity #AICoding #VibeCoding #ClaudeCode Codex SecureCoding WebDevelopment CodingTips DeveloperTools 100DaysOfAI SheesBuilds",
+    "format": "list",
+    "url": "https://www.instagram.com/reel/Df9rbMaN5It/",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 22,
+    "calls": 72,
+    "minutes": 9,
+    "jev_requests": 46
+  },
+  "reel": "reel-023",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:02:30+05:30",
+      "ended": "2026-11-21T14:02:36+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:16:16+05:30",
+      "ended": "2026-11-21T14:16:22+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:16:22+05:30",
+      "ended": "2026-11-21T14:16:22+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:16:23+05:30",
+      "ended": "2026-11-21T14:17:43+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 46,
+      "total": 46,
+      "started": "2026-11-21T14:16:23+05:30",
+      "ended": "2026-11-21T14:17:43+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:17:43+05:30",
+      "ended": "2026-11-21T14:17:43+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 23,
+      "total": 23,
+      "started": "2026-11-21T14:17:43+05:30",
+      "ended": "2026-11-21T14:18:17+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:19:13+05:30",
+      "ended": "2026-11-21T14:19:13+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:19:13+05:30",
+      "ended": "2026-11-21T14:19:13+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart for the playbook",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:18:17+05:30",
+      "ended": "2026-11-21T14:19:13+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:19:13+05:30",
+      "ended": "2026-11-21T14:19:13+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Do developers ne website banayi — ek ne Claude se, ek ne Codex se.",
+      "twin_said": "Do developers ne website banayi, ek ne Claude se, ek ne Codex se.",
+      "actual_said": "एक developer ने Claude use किया और दूसरे ने Codex।",
+      "book_total": 7.47,
+      "twin_total": 7.21,
+      "lead": 0.26
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Dono ko same task diya, ek hi app banane ka.",
+      "twin_said": "दोनों को same task दिया, same prompt, और result देखकर…",
+      "actual_said": "testing के बाद पहले वाले की website काफी ज्यादा secure निकली",
+      "book_total": 3.83,
+      "twin_total": 4.85,
+      "lead": -1.02
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "aur doosre wale ki website mein kaafi saare security issues nikle.",
+      "twin_said": "aur doosre wale ki website mein kaafi saare security issues nikle.",
+      "actual_said": "और दूसरे वाले की weak। फिर दोनों ने अपने model switch किए।",
+      "book_total": 6.51,
+      "twin_total": 6.45,
+      "lead": 0.06
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "लेकिन result फिर भी same आया, पहले वाले की website फिर से secure",
+      "twin_said": "लेकिन result फिर भी same आया, पहले वाले की website फिर से secure निकली",
+      "actual_said": "Claude वाले ने Codex चलाया और Codex वाले ने Claude। तब",
+      "book_total": 5.86,
+      "twin_total": 6.46,
+      "lead": -0.6
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "तब भी पहले वाले की website ही secure निकली।",
+      "twin_said": "तब भी पहले वाले की website ही secure निकली।",
+      "actual_said": "भी पहले वाले की website ही ज्यादा secure निकली। तब समझ आया",
+      "book_total": 8.42,
+      "twin_total": 8.07,
+      "lead": 0.35
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "कि फर्क model का नहीं, prompt का था। पहले वाले ने",
+      "twin_said": "कि फर्क model का नहीं, prompt का था। पहले वाले ने",
+      "actual_said": "difference AI model का था ही नहीं। difference था deploy",
+      "book_total": 7.09,
+      "twin_total": 5.97,
+      "lead": 1.12
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "करने के तरीके में। पहले वाले ने अपनी website",
+      "twin_said": "करने के तरीके में। पहले वाले ने deploy से पहले security check किया था।",
+      "actual_said": "से पहले इस 20 point security checklist का। number",
+      "book_total": 5.67,
+      "twin_total": 5.83,
+      "lead": -0.16
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "one: SQL injection. User ka input kabhi bhi directly query mein mat daalo.",
+      "twin_said": "number one, injection और input। हर user input को validate करो",
+      "actual_said": "one, injection and input। SQL injection check करो,",
+      "book_total": 7.93,
+      "twin_total": 7.06,
+      "lead": 0.87
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "XSS block करो, और हर user input को validate करो,",
+      "twin_said": "XSS block करो, हर user input को validate करो,",
+      "actual_said": "XSS block करो, CSRF protection लगाओ, file uploads",
+      "book_total": 8.9,
+      "twin_total": 9.11,
+      "lead": -0.21
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "और SSRF check करो। Number two, auth and access। Passwords",
+      "twin_said": "और SSRF check करो। Number two, auth and access।",
+      "actual_said": "validate करो और SSRF check करो। number two, auth and",
+      "book_total": 8.56,
+      "twin_total": 8.89,
+      "lead": -0.33
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "access। Passwords को bcrypt से hash करो, rate limiting लगाओ,",
+      "twin_said": "access। Passwords को bcrypt से hash करो, login पे rate limiting लगाओ,",
+      "actual_said": "access। BOLA fix करो, rate limiting लगाओ, password",
+      "book_total": 7.69,
+      "twin_total": 7.29,
+      "lead": 0.4
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "hash करो, JWT properly verify करो, और sessions expire करो।",
+      "twin_said": "passwords hash करो, JWT tokens secure करो, sessions expire करो",
+      "actual_said": "securely hash करो, MFA add करो, permission server",
+      "book_total": 7.95,
+      "twin_total": 8.99,
+      "lead": -1.04
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "side check करो और RLS enable करो। number three, data and",
+      "twin_said": "side check करो और RLS enable करो। number three,",
+      "actual_said": "side enforce करो और RLS enable करो। number three,",
+      "book_total": 8.4,
+      "twin_total": 9.52,
+      "lead": -1.12
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Input validation. हर user input को server पर validate करो,",
+      "twin_said": "input validation. SQL injection aur XSS se bacho,",
+      "actual_said": "secrets and tokens। JWT secret secure रखो,",
+      "book_total": 5.65,
+      "twin_total": 6.4,
+      "lead": -0.75
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "API keys server side रखो, tokens को expire करो,",
+      "twin_said": "API keys server side रखो, tokens को expire करो,",
+      "actual_said": "API keys server side रखो, local storage से tokens हटाओ",
+      "book_total": 8.75,
+      "twin_total": 8.85,
+      "lead": -0.1
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "default creds change करो। number four, headers and HTTPS।",
+      "twin_said": "default creds change करो। number four, input validation।",
+      "actual_said": "और default credentials change करो। number four, config and",
+      "book_total": 8.52,
+      "twin_total": 9.21,
+      "lead": -0.69
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "hygiene। .env file को gitignore में डालो, CORS",
+      "twin_said": "hygiene। .env file को gitignore में डालो, debug mode",
+      "actual_said": "hygiene। CORS tight करो, webhook signatures verify",
+      "book_total": 7.87,
+      "twin_total": 8.32,
+      "lead": -0.45
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "करो, source maps हटाओ, और debug mode off करो।",
+      "twin_said": "करो, source maps हटाओ, और debug mode off करो।",
+      "actual_said": "करो, exposed source maps हटाओ, sensitive data log से बाहर",
+      "book_total": 8.69,
+      "twin_total": 9.46,
+      "lead": -0.77
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "रखो, dependencies update करो। बस, ये twenty checks",
+      "twin_said": "रखो, और dependencies update करो। number five,",
+      "actual_said": "रखो और vulnerable dependencies update करो। यह 20",
+      "book_total": 8.78,
+      "twin_total": 9.42,
+      "lead": -0.64
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "यह 20 checks हर launch से पहले ज़रूर करो।",
+      "twin_said": "यह 20 checks launch से पहले ज़रूर करो। इसे save कर लो।",
+      "actual_said": "चीजें सही कर ली तो app किसी भी AI model से बनी हो secure",
+      "book_total": 5.15,
+      "twin_total": 5.72,
+      "lead": -0.57
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "होगी। अगर आपको यह पूरा checklist चाहिए, तो comment में AUDIT लिखो",
+      "twin_said": "होगी। Comment में AUDIT लिखो, पूरी checklist",
+      "actual_said": "होगी। इस checklist को अभी save करो या comment करो \"audit\"",
+      "book_total": 7.05,
+      "twin_total": 7.53,
+      "lead": -0.48
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "और मैं तुम्हें पूरी checklist और AI prompt DM कर दूंगा।",
+      "twin_said": "मैं पूरी checklist और AI prompt आपको DM कर दूँगा।",
+      "actual_said": "और मैं complete 20 point checklist और one click AI prompt",
+      "book_total": 7.14,
+      "twin_total": 5.96,
+      "lead": 1.18
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 67.22,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "सीधा DM कर दूंगा।",
+      "twin_said": "सीधा DM कर दूंगा।",
+      "actual_said": "सीधा DM कर दूंगा।",
+      "book_total": 10.07,
+      "twin_total": 9.53,
+      "lead": 0.54
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T14:02:36+05:30",
+      "text": "Downloaded: @sheesbuilds, 94,374 views, 3 likes, 700 comments, 1,564 shares, 1:07"
+    },
+    {
+      "t": "2026-11-21T14:16:22+05:30",
+      "text": "Breakdown done: 67.2 s, 68 screenshots, 217 words"
+    },
+    {
+      "t": "2026-11-21T14:16:22+05:30",
+      "text": "Dealt reel-023: 22 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T14:16:33+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:34+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:35+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:36+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:36+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:37+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:38+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:39+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T14:16:46+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:48+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:48+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:49+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:49+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:50+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:50+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:52+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:57+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:16:59+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:00+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:01+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:02+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:04+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:05+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:08+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:08+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:12+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:12+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:14+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:15+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:16+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:18+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:22+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:23+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:24+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:27+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:28+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:29+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:30+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:33+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:35+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:37+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:38+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:38+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:39+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:41+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:42+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:43+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:17:43+05:30",
+      "text": "Format: list (the note-taker called it: animated explainer list with Hindi-English voiceover; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-21T14:17:43+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T14:17:51+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:17:51+05:30",
+      "text": "Round 1 judged: with the rulebook 3.83, without it 4.85"
+    },
+    {
+      "t": "2026-11-21T14:17:51+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:17:51+05:30",
+      "text": "Round 2 judged: with the rulebook 6.51, without it 6.45"
+    },
+    {
+      "t": "2026-11-21T14:17:51+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 1 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:17:51+05:30",
+      "text": "Round 5 judged: with the rulebook 7.09, without it 5.97"
+    },
+    {
+      "t": "2026-11-21T14:17:51+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:17:51+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 7.47, without it 7.21"
+    },
+    {
+      "t": "2026-11-21T14:17:53+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:17:53+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:17:53+05:30",
+      "text": "Round 4 judged: with the rulebook 8.42, without it 8.07"
+    },
+    {
+      "t": "2026-11-21T14:17:53+05:30",
+      "text": "Round 3 judged: with the rulebook 5.86, without it 6.46"
+    },
+    {
+      "t": "2026-11-21T14:17:54+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:17:54+05:30",
+      "text": "Round 6 judged: with the rulebook 5.67, without it 5.83"
+    },
+    {
+      "t": "2026-11-21T14:17:54+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:17:54+05:30",
+      "text": "Round 7 judged: with the rulebook 7.93, without it 7.06"
+    },
+    {
+      "t": "2026-11-21T14:17:59+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:17:59+05:30",
+      "text": "Round 9 judged: with the rulebook 8.56, without it 8.89"
+    },
+    {
+      "t": "2026-11-21T14:18:00+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:00+05:30",
+      "text": "Round 10 judged: with the rulebook 7.69, without it 7.29"
+    },
+    {
+      "t": "2026-11-21T14:18:00+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:00+05:30",
+      "text": "Round 8 judged: with the rulebook 8.90, without it 9.11"
+    },
+    {
+      "t": "2026-11-21T14:18:02+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 2 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:02+05:30",
+      "text": "Round 11 judged: with the rulebook 7.95, without it 8.99"
+    },
+    {
+      "t": "2026-11-21T14:18:03+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 4 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:03+05:30",
+      "text": "Round 13 judged: with the rulebook 5.65, without it 6.40"
+    },
+    {
+      "t": "2026-11-21T14:18:04+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:04+05:30",
+      "text": "Round 12 judged: with the rulebook 8.40, without it 9.52"
+    },
+    {
+      "t": "2026-11-21T14:18:05+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:05+05:30",
+      "text": "Round 15 judged: with the rulebook 8.52, without it 9.21"
+    },
+    {
+      "t": "2026-11-21T14:18:06+05:30",
+      "text": "Round 22 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-21T14:18:06+05:30",
+      "text": "Round 22 judged: with the rulebook 10.07, without it 9.53"
+    },
+    {
+      "t": "2026-11-21T14:18:06+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:06+05:30",
+      "text": "Round 14 judged: with the rulebook 8.75, without it 8.85"
+    },
+    {
+      "t": "2026-11-21T14:18:08+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:08+05:30",
+      "text": "Round 16 judged: with the rulebook 7.87, without it 8.32"
+    },
+    {
+      "t": "2026-11-21T14:18:09+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:09+05:30",
+      "text": "Round 17 judged: with the rulebook 8.69, without it 9.46"
+    },
+    {
+      "t": "2026-11-21T14:18:10+05:30",
+      "text": "Round 20 judged by Jev; Opus re-checked 1 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:10+05:30",
+      "text": "Round 20 judged: with the rulebook 7.05, without it 7.53"
+    },
+    {
+      "t": "2026-11-21T14:18:12+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:12+05:30",
+      "text": "Round 18 judged: with the rulebook 8.78, without it 9.42"
+    },
+    {
+      "t": "2026-11-21T14:18:14+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:14+05:30",
+      "text": "Round 21 judged: with the rulebook 7.14, without it 5.96"
+    },
+    {
+      "t": "2026-11-21T14:18:17+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:18:17+05:30",
+      "text": "Round 19 judged: with the rulebook 5.15, without it 5.72"
+    },
+    {
+      "t": "2026-11-21T14:19:13+05:30",
+      "text": "Anatomy: list, animation, 12 beats, hook story_in_motion, ending ask"
+    },
+    {
+      "t": "2026-11-21T14:19:13+05:30",
+      "text": "E79: active to common_sense (10 obvious hits on 2 reels and no wins)"
+    },
+    {
+      "t": "2026-11-21T14:19:13+05:30",
+      "text": "E80: active to retired (net -25.0 (1 wins, 26 losses) with losses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T14:19:13+05:30",
+      "text": "E81: active to retired (net -9.0 (0 wins, 9 losses) with losses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T14:19:13+05:30",
+      "text": "Scored: lead -0.18"
+    },
+    {
+      "t": "2026-11-21T14:19:13+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-21T14:19:13+05:30",
+      "text": "Research pass not due: 2 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-21T14:19:14+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T14:19:15+05:30",
+      "text": "Freed 93.3 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.18,
+    "hook_lead": 0.26,
+    "book_total": 7.48,
+    "twin_total": 7.66,
+    "movements": [
+      {
+        "id": "E79",
+        "statement": "Once a phrase frame has been used for two items (the same closing label sentence, the same destination phrase, the same question form), every later item reuses that frame. A player who spots the frame can predict the end words of the next item.",
+        "from": "active",
+        "to": "common_sense",
+        "why": "10 obvious hits on 2 reels and no wins"
+      },
+      {
+        "id": "E80",
+        "statement": "Just before a new element (a fix, a tool, an item) enters, the picture first cuts back to a wider shot of the unsolved situation. The new element then appears inside that wider shot, sometimes redrawn or restyled from its first appearance.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -25.0 (1 wins, 26 losses) with losses on 2 reels"
+      },
+      {
+        "id": "E81",
+        "statement": "In a problem-fix chain, a fix ends on a short naming sentence of 3-5 words, and the next sentence opens with a contrast word ('but', 'until', 'now') that starts the next problem within the same 3-second window. The fix is never followed by praise or a pause.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -9.0 (0 wins, 9 losses) with losses on 2 reels"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 69,
+  "cost_usd": 12.74596,
+  "jev_requests": 46,
+  "jev_tokens": 496172,
+  "jev_cost_usd": 0.020839,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T14:02:36+05:30",
+      "views": 94374,
+      "likes": 3,
+      "comments": 700,
+      "shares": 1564,
+      "reposts": 83,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "cleaned": {
+    "at": "2026-11-21T14:19:15+05:30",
+    "freed_mb": 93.3,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

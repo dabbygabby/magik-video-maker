@@ -1,0 +1,49 @@
+{
+  "reel": "reel-030",
+  "made": "2026-11-21T14:37:31+05:30",
+  "teaches_p": 0.98,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "To make your audience obsessed with you, post hot takes, a recurring signature series, predictions, and casual talking-to-camera (yap style) content.",
+      "quote": "If you want your target audience to become obsessed with you on social media, you're gonna post hot takes, signature series, predictions, and yap style content.",
+      "t": 0.3,
+      "aspect": "structure",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "It is a casual talking-head piece to camera with a mic, close to yap style, though it is a list, not a hot take or prediction.",
+      "id": "reel-030#1",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {
+        "P14": {
+          "agrees": 0.43,
+          "contradicts": 0.01
+        },
+        "E08": {
+          "agrees": 0.33,
+          "contradicts": 0.01
+        },
+        "E79": {
+          "agrees": 0.38,
+          "contradicts": 0.01
+        }
+      },
+      "status": "new"
+    }
+  ],
+  "jev_tokens": 25619,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 39.9,
+    "cost_usd": 0.1115,
+    "attempts": 3,
+    "left_out": [
+      "item 2: `advice` quotes the reel ('post news style content reaction'); say it in general words and put the reel's words in `quote`",
+      "item 3: `advice` quotes the reel ('journey series and yap style'); say it in general words and put the reel's words in `quote`",
+      "item 4: `advice` quotes the reel ('and personal transformations myth busting'); say it in general words and put the reel's words in `quote`"
+    ]
+  },
+  "matched": "2026-11-21T14:59:24+05:30"
+}

@@ -1,0 +1,854 @@
+{
+  "reel": "reel-011",
+  "version": 1,
+  "made": "2026-11-21T12:54:53+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 55.6,
+  "cost_usd": 0.5335,
+  "screenshots_sent": 78,
+  "format": "list",
+  "production": "mixed",
+  "measured": {
+    "duration_s": 77.9,
+    "words": 371,
+    "words_per_second": 4.76,
+    "words_per_second_by_third": [
+      4.62,
+      4.89,
+      4.78
+    ],
+    "first_word_s": 0.08,
+    "hook_words": "Here's how I made my first app look trustworthy before it's even on the App",
+    "words_in_first_3s": 15,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.2,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [
+      {
+        "t": 7.7,
+        "tag": "[bell dinging]"
+      }
+    ],
+    "language": "eng",
+    "picture": {
+      "seconds": 78,
+      "big_changes": 41,
+      "change_seconds": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        13,
+        15,
+        16,
+        19,
+        20,
+        22,
+        25,
+        27,
+        28,
+        30,
+        32,
+        33,
+        36,
+        37,
+        39,
+        43,
+        45,
+        47,
+        48,
+        49,
+        51,
+        53,
+        54,
+        57,
+        58,
+        62,
+        64,
+        65,
+        67,
+        68,
+        73,
+        76,
+        77
+      ],
+      "changes_per_10s": 5.26,
+      "longest_still_s": 0,
+      "mean_difference": 32.2
+    }
+  },
+  "read": {
+    "format": "list",
+    "format_detail": "Numbered list of three psychology principles, each followed by how the creator applied it to her own app's landing page. It is one episode of a build-in-public series (\"part 9 of launching my app in 10 days\").",
+    "production": "mixed",
+    "topic": "Three psychology principles (halo effect, Hick's law, letting people try the product) used to make a money app's landing page feel trustworthy",
+    "audience": "Indie app makers, designers and founders building landing pages, and followers of the creator's app-launch series",
+    "hook": {
+      "said": "Here's how I made my first app look trustworthy before it's even on the App Store.",
+      "on_screen": "landing page psychology that builds trust",
+      "picture": "Creator sits at her desk setup facing the camera, then holds up two phones showing the app",
+      "type": "direct_you",
+      "promise": "The psychology she used to make her app's landing page build trust",
+      "promise_clear_at": 3.3
+    },
+    "first_proof": {
+      "t": 5.9,
+      "what": "Statistic: people decide if they like a website in about 50 milliseconds"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3.3,
+        "role": "hook",
+        "what": "How I made my first app look trustworthy before the App Store",
+        "picture": "talking head, then two phones with the app held up"
+      },
+      {
+        "t0": 3.3,
+        "t1": 5.8,
+        "role": "other",
+        "what": "Part nine of launching my app in 10 days",
+        "picture": "'part 9' label appears"
+      },
+      {
+        "t0": 5.8,
+        "t1": 8.8,
+        "role": "proof",
+        "what": "People judge a website in about 50 milliseconds",
+        "picture": "'50 ms' headline and a running-cat meme inset"
+      },
+      {
+        "t0": 8.8,
+        "t1": 12.1,
+        "role": "explain",
+        "what": "A money app has to earn trust fast",
+        "picture": "phone app mockups cover the face"
+      },
+      {
+        "t0": 12.1,
+        "t1": 14.3,
+        "role": "promise",
+        "what": "Here is the exact psychology I used",
+        "picture": "landing page mockup over hands typing on a laptop"
+      },
+      {
+        "t0": 14.3,
+        "t1": 18.9,
+        "role": "list_item",
+        "what": "1. Halo effect: if it looks good, we assume the rest is good",
+        "picture": "'1. the halo effect' title; meme insets of a dog with a halo and a dog in sunglasses"
+      },
+      {
+        "t0": 18.9,
+        "t1": 24.1,
+        "role": "proof",
+        "what": "Study: almost half of trust comments are about how a site looks",
+        "picture": "study screenshot over b-roll, then '46%' graphic"
+      },
+      {
+        "t0": 24.1,
+        "t1": 27.7,
+        "role": "explain",
+        "what": "Landing page matches the app's colors and font",
+        "picture": "landing page and phone mockups side by side"
+      },
+      {
+        "t0": 27.7,
+        "t1": 35.8,
+        "role": "list_item",
+        "what": "2. Hick's law: more choices mean slower decisions, like a huge menu",
+        "picture": "'2. Hick's law' title; meme insets of a loading cat and a big menu"
+      },
+      {
+        "t0": 35.8,
+        "t1": 42,
+        "role": "explain",
+        "what": "The page asks for one thing only, the download: no pop-up, no sign-up",
+        "picture": "landing page hero mockup, then laptop b-roll"
+      },
+      {
+        "t0": 42,
+        "t1": 47.2,
+        "role": "list_item",
+        "what": "3. Let people try it instead of taking my word for it",
+        "picture": "'3. let them try it' title; hands using the app on a phone"
+      },
+      {
+        "t0": 47.2,
+        "t1": 56.3,
+        "role": "proof",
+        "what": "Interactive demos: tap an invoice through to cleared, reorder payments, a switch that hides numbers",
+        "picture": "three landing page section mockups in turn"
+      },
+      {
+        "t0": 56.3,
+        "t1": 63.9,
+        "role": "story",
+        "what": "Designed many pages for clients; this time I was the designer and the client, and it finally felt real",
+        "picture": "talking head with a cat meme inset, then a scroll through the full page"
+      },
+      {
+        "t0": 63.9,
+        "t1": 68,
+        "role": "other",
+        "what": "On launch day this becomes the site URL; for now it's a waitlist",
+        "picture": "URL headline over landing page and waitlist mockups"
+      },
+      {
+        "t0": 68,
+        "t1": 72.2,
+        "role": "payoff",
+        "what": "Make it easy to trust and easy to say yes to",
+        "picture": "talking head; 'easy to trust / easy to say yes to' headline"
+      },
+      {
+        "t0": 72.2,
+        "t1": 75.3,
+        "role": "ask",
+        "what": "Five more landing page tips in the caption",
+        "picture": "b-roll of her writing at a desk; '5 more tips in the caption'"
+      },
+      {
+        "t0": 75.3,
+        "t1": 77.9,
+        "role": "ask",
+        "what": "Stay tuned for part 10, launch day",
+        "picture": "talking head with 'part 10' label"
+      }
+    ],
+    "turns": [
+      {
+        "t": 8.9,
+        "kind": "so",
+        "what": "Because it's a money app, it has to earn trust fast"
+      },
+      {
+        "t": 24.2,
+        "kind": "so",
+        "what": "From the principle to her use of it: the landing page matches the app"
+      },
+      {
+        "t": 35.9,
+        "kind": "so",
+        "what": "The page asks only for the download"
+      },
+      {
+        "t": 47.3,
+        "kind": "so",
+        "what": "Interactive demos right on the page"
+      },
+      {
+        "t": 56.4,
+        "kind": "contrast",
+        "what": "Client work before versus being both the designer and the client"
+      },
+      {
+        "t": 64,
+        "kind": "reveal",
+        "what": "The site's URL on launch day; it is currently a waitlist"
+      },
+      {
+        "t": 68.1,
+        "kind": "so",
+        "what": "Takeaway for viewers building their own landing page"
+      }
+    ],
+    "payoff": {
+      "t": 68.1,
+      "what": "Summary rule: make the landing page easy to trust and easy to say yes to"
+    },
+    "retention_devices": [
+      {
+        "t": 4,
+        "device": "open_loop",
+        "what": "Series framing as 'part 9 of 10' toward launch day"
+      },
+      {
+        "t": 7.7,
+        "device": "sound_hit",
+        "what": "Bell ding sound tag"
+      },
+      {
+        "t": 8,
+        "device": "new_visual",
+        "what": "'50 ms' headline with a running-cat meme inset"
+      },
+      {
+        "t": 12.2,
+        "device": "promise_reminder",
+        "what": "'Here is the exact psychology that I used'"
+      },
+      {
+        "t": 15,
+        "device": "list_counter",
+        "what": "On-screen '1. the halo effect'"
+      },
+      {
+        "t": 16,
+        "device": "joke",
+        "what": "Meme inset of a dog with a halo, then a dog in sunglasses"
+      },
+      {
+        "t": 22,
+        "device": "reveal",
+        "what": "Large '46%' stat graphic"
+      },
+      {
+        "t": 28,
+        "device": "list_counter",
+        "what": "On-screen '2. Hick's law'"
+      },
+      {
+        "t": 32,
+        "device": "joke",
+        "what": "Loading-cat meme and huge-menu inset"
+      },
+      {
+        "t": 43,
+        "device": "list_counter",
+        "what": "On-screen '3. let them try it'"
+      },
+      {
+        "t": 60,
+        "device": "joke",
+        "what": "Cat-looking-at-cat meme for 'designer and the client'"
+      },
+      {
+        "t": 75.4,
+        "device": "cliffhanger_line",
+        "what": "'Stay tuned for part 10, which is finally launch day'"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "landing page psychology that builds trust",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "landing page psychology that builds trust",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "landing page psychology that builds trust",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "landing page psychology that builds trust",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "landing page psychology that builds trust part 9",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "landing page psychology that builds trust part 9 1",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "people decide if",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "website in about",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "in about 50 ms 50 milliseconds",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "and because Nessie",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "money app",
+        "framing": "screen"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "Quick capture earn trust fast",
+        "framing": "screen"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "Quick capture earn trust fast",
+        "framing": "screen"
+      },
+      {
+        "t": 13,
+        "face": false,
+        "text": "Know what's safe to spend. exact psychology that",
+        "framing": "screen"
+      },
+      {
+        "t": 14,
+        "face": false,
+        "text": "Know what's safe to spend. I used",
+        "framing": "screen"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "1. the halo effect is called the",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "1. the halo effect and basically",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "1. the halo effect looks good",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "1. the halo effect assume the rest",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "How Do People Evaluate a Web Site's Credibility? I read that",
+        "framing": "screen"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "How Do People Evaluate a Web Site's Credibility? about whether they",
+        "framing": "screen"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "How Do People Evaluate a Web Site's Credibility? trust a website",
+        "framing": "screen"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "46% almost",
+        "framing": "medium"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "46%",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "46% is how it looks",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "my landing page",
+        "framing": "screen"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "my app",
+        "framing": "screen"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "same font",
+        "framing": "screen"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "2. Hick's law the second thing",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "2. Hick's law Hick's law",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "2. Hick's law the more choices",
+        "framing": "medium"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "2. Hick's law you give someone",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "2. Hick's law to decide",
+        "framing": "medium"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "2. Hick's law it's kind of",
+        "framing": "medium"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "2. Hick's law a huge menu",
+        "framing": "medium"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "2. Hick's law forever to decide",
+        "framing": "medium"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "so the only",
+        "framing": "medium"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "Know what's safe to spend. landing page asks",
+        "framing": "screen"
+      },
+      {
+        "t": 38,
+        "face": false,
+        "text": "Know what's safe to spend. is to download",
+        "framing": "screen"
+      },
+      {
+        "t": 39,
+        "face": false,
+        "text": "there's no pop-up",
+        "framing": "screen"
+      },
+      {
+        "t": 40,
+        "face": false,
+        "text": "no sign-up",
+        "framing": "screen"
+      },
+      {
+        "t": 41,
+        "face": false,
+        "text": "else to",
+        "framing": "screen"
+      },
+      {
+        "t": 42,
+        "face": false,
+        "text": "figure out",
+        "framing": "screen"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "3. let them try it thing is actually",
+        "framing": "medium"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "3. let them try it it out",
+        "framing": "medium"
+      },
+      {
+        "t": 45,
+        "face": false,
+        "text": "3. let them try it let you see",
+        "framing": "close"
+      },
+      {
+        "t": 46,
+        "face": false,
+        "text": "3. let them try it rather than you",
+        "framing": "close"
+      },
+      {
+        "t": 47,
+        "face": false,
+        "text": "3. let them try it word for it",
+        "framing": "close"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "you can tap",
+        "framing": "medium"
+      },
+      {
+        "t": 49,
+        "face": false,
+        "text": "An invoice isn't money yet. negotiating all the",
+        "framing": "screen"
+      },
+      {
+        "t": 50,
+        "face": false,
+        "text": "An invoice isn't money yet. negotiating all the",
+        "framing": "screen"
+      },
+      {
+        "t": 51,
+        "face": false,
+        "text": "Pay for what matters first. you can move",
+        "framing": "screen"
+      },
+      {
+        "t": 52,
+        "face": false,
+        "text": "Pay for what matters first. paid first",
+        "framing": "screen"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "and there's even",
+        "framing": "medium"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "Your numbers stay yours. that lets you",
+        "framing": "screen"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "Your numbers stay yours. hide every number",
+        "framing": "screen"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "Your numbers stay yours. the app",
+        "framing": "screen"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "many landing pages",
+        "framing": "medium"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "clients before",
+        "framing": "medium"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "but for once",
+        "framing": "medium"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "be the designer",
+        "framing": "medium"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "and the client",
+        "framing": "medium"
+      },
+      {
+        "t": 62,
+        "face": false,
+        "text": "Know what's safe to spend. An invoice isn't money yet. all finished",
+        "framing": "screen"
+      },
+      {
+        "t": 63,
+        "face": false,
+        "text": "Just say what happened. There's more in the app. finally made it",
+        "framing": "screen"
+      },
+      {
+        "t": 64,
+        "face": false,
+        "text": "Your numbers stay yours. Questions and on",
+        "framing": "screen"
+      },
+      {
+        "t": 65,
+        "face": false,
+        "text": "Know what's safe to spend. this becomes",
+        "framing": "screen"
+      },
+      {
+        "t": 66,
+        "face": false,
+        "text": "Know what's safe to spend. nessiemoneyplanner.com",
+        "framing": "screen"
+      },
+      {
+        "t": 67,
+        "face": false,
+        "text": "Know how long you're covered. nessiemoneyplanner.com",
+        "framing": "screen"
+      },
+      {
+        "t": 68,
+        "face": true,
+        "text": "so if you're",
+        "framing": "medium"
+      },
+      {
+        "t": 69,
+        "face": true,
+        "text": "page for your",
+        "framing": "medium"
+      },
+      {
+        "t": 70,
+        "face": true,
+        "text": "make it",
+        "framing": "medium"
+      },
+      {
+        "t": 71,
+        "face": true,
+        "text": "easy to trust e",
+        "framing": "medium"
+      },
+      {
+        "t": 72,
+        "face": true,
+        "text": "easy to trust easy to say yes to",
+        "framing": "medium"
+      },
+      {
+        "t": 73,
+        "face": true,
+        "text": "5 more tips",
+        "framing": "medium"
+      },
+      {
+        "t": 74,
+        "face": true,
+        "text": "5 more tips in the caption",
+        "framing": "medium"
+      },
+      {
+        "t": 75,
+        "face": true,
+        "text": "5 more tips in the caption",
+        "framing": "medium"
+      },
+      {
+        "t": 76,
+        "face": true,
+        "text": "for part",
+        "framing": "medium"
+      },
+      {
+        "t": 77,
+        "face": true,
+        "text": "part 10",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "yes",
+      "voice": "one_narrator",
+      "notes": "One narrator speaks throughout with no pauses over 0.6 s. A bell-ding sound tag at 7.7 s. Music cannot be determined."
+    },
+    "ending": {
+      "type": "cliffhanger",
+      "last_line": "And stay tuned for part 10, which is finally launch day.",
+      "ask": "follow",
+      "ask_text": "Check the five more landing page tips in the caption; stay tuned for part 10",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "trust",
+      "anticipation",
+      "amusement"
+    ],
+    "structure": "Promise, then series context, then a stat on why trust matters, then three numbered principles, each a definition followed by how she applied it, then a personal reflection, the launch URL, a one-line takeaway, a caption ask and a teaser for the next part",
+    "notable": [
+      "Each list item pairs a named principle with a quick meme inset and then a mockup showing how it was applied",
+      "Numbered yellow headline titles stay on screen through each list item, so viewers always know where they are",
+      "The picture changes about every 1 to 2 seconds, switching between talking head, product mockups laid over the speaker, and b-roll",
+      "Credibility comes from a stat graphic and a screenshot of a research study",
+      "A build-in-public series frame ('part 9 of 10') bookends the reel and ends on a teaser for the next part"
+    ]
+  },
+  "derived": {
+    "face_share": 0.64,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 16,
+    "beats": 17,
+    "beat_length_s": 4.58,
+    "roles": {
+      "hook": 1,
+      "other": 2,
+      "proof": 3,
+      "explain": 3,
+      "promise": 1,
+      "list_item": 3,
+      "story": 1,
+      "payoff": 1,
+      "ask": 2
+    },
+    "turns": 7,
+    "turns_per_min": 5.39,
+    "devices_per_min": 9.24,
+    "promise_clear_s": 3.3,
+    "first_proof_s": 5.9,
+    "payoff_position": 0.87
+  }
+}

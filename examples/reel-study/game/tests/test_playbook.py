@@ -317,6 +317,7 @@ def test_server_routes(tmp_path, monkeypatch):
     import http.client
     import threading
     import server
+    import service
     runs = make_run(tmp_path)
     monkeypatch.setattr(anatomy, "CALL", FakeCall([good_read()]))
     anatomy.make("reel-001", runs, log=lambda *_: None)
@@ -327,9 +328,9 @@ def test_server_routes(tmp_path, monkeypatch):
     rb.write_text(json.dumps(book()))
     for k, v in (("RUNS", runs), ("RULEBOOK_PATH", rb), ("PLAYBOOK_PATH", tmp_path / "pb.json"),
                  ("TASKS", tmp_path / "tasks"), ("JOBS", tmp_path / "jobs")):
-        monkeypatch.setattr(server, k, v)
+        monkeypatch.setattr(service, k, v)
     spawned = []
-    monkeypatch.setattr(server, "spawn_task", lambda kind: spawned.append(kind) or 4321)
+    monkeypatch.setattr(service, "spawn_task", lambda kind: spawned.append(kind) or 4321)
     srv = server.make_server("127.0.0.1", 0)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
 

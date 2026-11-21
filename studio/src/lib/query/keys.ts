@@ -1,4 +1,4 @@
-import type { LibraryKind } from "@/lib/api/types";
+import type { LibraryKind, StudyMetric } from "@/lib/api/types";
 
 export const queryKeys = {
   library: {
@@ -33,6 +33,23 @@ export const queryKeys = {
     improvements: () => [...queryKeys.playbook.all, "improvements"] as const,
     version: (n: number) => [...queryKeys.playbook.all, "version", n] as const,
     trial: (id: string) => [...queryKeys.playbook.all, "trial", id] as const,
+  },
+  study: {
+    all: ["study"] as const,
+    overview: () => [...queryKeys.study.all, "overview"] as const,
+    entries: () => [...queryKeys.study.all, "entries"] as const,
+    entry: (id: string) => [...queryKeys.study.all, "entry", id] as const,
+    reel: (id: string) => [...queryKeys.study.all, "reel", id] as const,
+    anatomy: (id: string) => [...queryKeys.study.all, "anatomy", id] as const,
+    advice: (id: string) => [...queryKeys.study.all, "advice", id] as const,
+    performance: (metric: StudyMetric) => [...queryKeys.study.all, "performance", metric] as const,
+    playbook: (format: string | null) => [...queryKeys.study.all, "playbook", format ?? "all"] as const,
+    wanted: () => [...queryKeys.study.all, "wanted"] as const,
+    jobs: () => [...queryKeys.study.all, "jobs"] as const,
+    job: (id: string) => [...queryKeys.study.all, "job", id] as const,
+    queue: () => [...queryKeys.study.all, "queue"] as const,
+    scripts: () => [...queryKeys.study.all, "scripts"] as const,
+    script: (id: string) => [...queryKeys.study.all, "script", id] as const,
   },
   freesound: {
     all: ["freesound"] as const,

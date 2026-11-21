@@ -1,0 +1,740 @@
+{
+  "reel": "reel-006",
+  "version": 1,
+  "made": "2026-11-21T12:54:42+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 105.0,
+  "cost_usd": 0.6694,
+  "screenshots_sent": 71,
+  "format": "list",
+  "production": "animation",
+  "measured": {
+    "duration_s": 70.31,
+    "words": 237,
+    "words_per_second": 3.37,
+    "words_per_second_by_third": [
+      3.71,
+      3.11,
+      3.29
+    ],
+    "first_word_s": 0.14,
+    "hook_words": "Your Vibe-coded app can get sued for $100,000 before",
+    "words_in_first_3s": 9,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 1.53,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [
+      {
+        "t": 68.8,
+        "tag": "[outro jingle]"
+      }
+    ],
+    "language": "eng",
+    "picture": {
+      "seconds": 71,
+      "big_changes": 26,
+      "change_seconds": [
+        1,
+        3,
+        5,
+        8,
+        13,
+        15,
+        19,
+        20,
+        22,
+        25,
+        27,
+        29,
+        33,
+        36,
+        38,
+        41,
+        45,
+        48,
+        53,
+        55,
+        58,
+        59,
+        61,
+        63,
+        64,
+        66
+      ],
+      "changes_per_10s": 3.66,
+      "longest_still_s": 2,
+      "mean_difference": 24.7
+    }
+  },
+  "read": {
+    "format": "list",
+    "format_detail": "An animated explainer that lists six hidden legal risks in an AI-built app, each with a dollar penalty. A running liability counter adds up the penalties. The reel ends with a one-step fix and a request to follow.",
+    "production": "animation",
+    "topic": "Legal and compliance fines that can hit a vibe-coded app before it makes any sales",
+    "audience": "Indie builders and founders who use AI coding tools to ship apps",
+    "hook": {
+      "said": "Your Vibe-coded app can get sued for $100,000 before it makes a single sale, and it can be fixed with one prompt that I'll give you at the end.",
+      "on_screen": "Your vibe-coded app can get for $100,000 before it makes a single sale, $100,000 $0.00 0 sales",
+      "picture": "A cartoon avatar waves on a cream background; a red $100,000 spins in over a $0.00 revenue card",
+      "type": "number_or_result",
+      "promise": "Learn how an app with no sales can owe $100,000, and get a one-prompt fix at the end",
+      "promise_clear_at": 6.9
+    },
+    "first_proof": {
+      "t": 10.5,
+      "what": "A sign-up form with no age question means one 12-year-old costs $53,000 under COPPA"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3.5,
+        "role": "hook",
+        "what": "Your app can get sued for $100,000 before a single sale",
+        "picture": "The avatar waves; $100,000 and a $0.00 revenue card appear"
+      },
+      {
+        "t0": 3.5,
+        "t1": 7.3,
+        "role": "promise",
+        "what": "It can be fixed with one prompt, given at the end",
+        "picture": "A blurred prompt card with an 'unlocks at 1:03' tag; the avatar winks"
+      },
+      {
+        "t0": 7.3,
+        "t1": 14.3,
+        "role": "list_item",
+        "what": "The sign-up form never asks for an age, so a 12-year-old costs $53,000 under COPPA",
+        "picture": "Red background, a sign-up form, a child typing, a big $53,000; the counter rises"
+      },
+      {
+        "t0": 14.3,
+        "t1": 21.7,
+        "role": "list_item",
+        "what": "Fonts load from Google; a Munich court ordered €100 paid to one visitor for leaking their IP",
+        "picture": "Back to cream; font and server cards, a court judgment card, €100, an IP sent to Google"
+      },
+      {
+        "t0": 21.7,
+        "t1": 30.2,
+        "role": "list_item",
+        "what": "Session replay records keystrokes, which counts as wiretapping in California at $5,000 per session",
+        "picture": "An analytics card, a replay toggle switching on, a password showing as hunter2, a tapped phone cord, $5,000"
+      },
+      {
+        "t0": 30.2,
+        "t1": 37.5,
+        "role": "list_item",
+        "what": "The launch email has no unsubscribe link and no postal address: $53,000 per email",
+        "picture": "An email draft is sent; footer items are marked missing; a big $53,000 with the CAN-SPAM citation"
+      },
+      {
+        "t0": 37.5,
+        "t1": 44.8,
+        "role": "list_item",
+        "what": "Stripe checkout hides the renewal terms, so in California every renewal counts as a gift to refund",
+        "picture": "A checkout card, an empty renewal-terms box, monthly $19 cards turning into gifts"
+      },
+      {
+        "t0": 44.8,
+        "t1": 54.6,
+        "role": "list_item",
+        "what": "No $6 DMCA agent registered, so each stolen profile image costs up to $150,000",
+        "picture": "A grid of profile pictures, a DMCA form marked not registered, a stolen.jpg tile, a red glow behind $150,000"
+      },
+      {
+        "t0": 54.6,
+        "t1": 57.9,
+        "role": "turn",
+        "what": "The word is 'per'; nothing here is a percent of revenue",
+        "picture": "Black background; 'per.' glows, then becomes 'percent'"
+      },
+      {
+        "t0": 57.9,
+        "t1": 63.2,
+        "role": "payoff",
+        "what": "Per visitor, per session, per email: that's how zero sales becomes a hundred grand",
+        "picture": "Stacked 'per' cards with amounts, then a big 0"
+      },
+      {
+        "t0": 63.2,
+        "t1": 66,
+        "role": "payoff",
+        "what": "The fix: send this video's link to Claude and ask it to fix everything",
+        "picture": "A transition, then a Claude chat box with the video attached and a six-item checklist"
+      },
+      {
+        "t0": 66,
+        "t1": 70.3,
+        "role": "ask",
+        "what": "Following me is the cheapest co-founder you'll ever hire",
+        "picture": "The counter resets to $0; a Following button and a co-founder card stamped Hired."
+      }
+    ],
+    "turns": [
+      {
+        "t": 3.5,
+        "kind": "but",
+        "what": "Problem turns to promise: it can be fixed with one prompt"
+      },
+      {
+        "t": 10.5,
+        "kind": "so",
+        "what": "So the first 12-year-old costs $53,000"
+      },
+      {
+        "t": 36,
+        "kind": "escalation",
+        "what": "The liability counter passes $100,000"
+      },
+      {
+        "t": 53,
+        "kind": "escalation",
+        "what": "Up to $150,000 per image; the counter reaches $261,110"
+      },
+      {
+        "t": 54.6,
+        "kind": "reveal",
+        "what": "'The word is per': these fines are per item, not a share of revenue"
+      },
+      {
+        "t": 63.2,
+        "kind": "so",
+        "what": "The fix: send the link to Claude"
+      },
+      {
+        "t": 66,
+        "kind": "contrast",
+        "what": "The counter resets to $0 and the reel moves to the follow request"
+      }
+    ],
+    "payoff": {
+      "t": 57.9,
+      "what": "Fines are counted per visitor, per session and per email, which is how zero sales becomes a hundred grand; then comes the one-prompt fix"
+    },
+    "retention_devices": [
+      {
+        "t": 3.5,
+        "device": "open_loop",
+        "what": "A prompt promised at the end, shown as a blurred card that 'unlocks at 1:03'"
+      },
+      {
+        "t": 0,
+        "device": "list_counter",
+        "what": "Numbered section labels (// 01 hook ... // 10 hire) plus a running LIABILITY counter in the top corner"
+      },
+      {
+        "t": 8,
+        "device": "pattern_interrupt",
+        "what": "The background switches to red for the first item"
+      },
+      {
+        "t": 12,
+        "device": "joke",
+        "what": "A child signs up with the username coolkid_2014"
+      },
+      {
+        "t": 26,
+        "device": "joke",
+        "what": "The replay shows the password 'hunter2'"
+      },
+      {
+        "t": 36,
+        "device": "reveal",
+        "what": "The counter passes $100,000, matching the hook's figure"
+      },
+      {
+        "t": 55,
+        "device": "pattern_interrupt",
+        "what": "A black background for the 'the word is per' reveal"
+      },
+      {
+        "t": 63.2,
+        "device": "reveal",
+        "what": "The promised prompt is delivered"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": false,
+        "text": "// 01 — hook LIABILITY $0",
+        "framing": "graphic"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Your vibe-coded app can get",
+        "framing": "graphic"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "for $100,000",
+        "framing": "graphic"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "for $100,000 before it makes $100,000 // revenue $0.00",
+        "framing": "graphic"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "for $100,000 before it makes a single sale, $100,000 $0.00 0 sales",
+        "framing": "graphic"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "and it can be fixed with // the prompt 1 / 1",
+        "framing": "graphic"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "that I'll give // the prompt 1 / 1",
+        "framing": "graphic"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "that I'll give you at the end. unlocks at 1:03 →",
+        "framing": "graphic"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "It starts with your signup Create account",
+        "framing": "graphic"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "which never Create account Sign up",
+        "framing": "graphic"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "which never asks for an age, Age / date of birth not collected",
+        "framing": "graphic"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "so the first 12-year-old Create account",
+        "framing": "graphic"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "so the first 12-year-old who joins coolkid_2014",
+        "framing": "graphic"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "is $53,000 $53,000",
+        "framing": "graphic"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "is $53,000 under COPPA. $53,000 COPPA · 16 CFR 312 · per child",
+        "framing": "graphic"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "Your fonts load straight Aa fonts.googleapis.com",
+        "framing": "graphic"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "Your fonts load straight from Google's servers,",
+        "framing": "graphic"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "and a court in Munich // judgment LG München I",
+        "framing": "graphic"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "a site pay €100 LG München I",
+        "framing": "graphic"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "a site pay €100 to a single €100 damages · Art. 82 GDPR",
+        "framing": "graphic"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "just for",
+        "framing": "graphic"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "just for leaking their IP address. no consent 203.0.113.42",
+        "framing": "graphic"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "The analytics LIVE visitors · 7 days",
+        "framing": "graphic"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "The analytics you added has session 12,408 Session replay",
+        "framing": "graphic"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "switched on by 12,408 Session replay",
+        "framing": "graphic"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "switched on by default, recording",
+        "framing": "graphic"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "switched on by default, recording every keystroke, hunter2",
+        "framing": "graphic"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "which in California",
+        "framing": "graphic"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "which in California counts as wiretapping CIPA § 631",
+        "framing": "graphic"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "at $5,000 $5,000 // sessions recorded × 13",
+        "framing": "graphic"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "// 05 — email LIABILITY $58,110 waitlist Send →",
+        "framing": "graphic"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "The we launched email We launched! Send →",
+        "framing": "graphic"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "The we launched email you sent your waitlist We launched! Sent",
+        "framing": "graphic"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "has no unsubscribe Unsubscribe link",
+        "framing": "graphic"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "has no unsubscribe link and no Unsubscribe link missing",
+        "framing": "graphic"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "has no unsubscribe link and no postal address, Postal address missing",
+        "framing": "graphic"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "and that's $53,000 LIABILITY $105,330",
+        "framing": "graphic"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "and that's $53,000 per email. $53,000 CAN-SPAM · 15 U.S.C. § 7704",
+        "framing": "graphic"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "Your Stripe subscription Pro plan $19 /month Subscribe",
+        "framing": "graphic"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "doesn't show the Pro plan $19 /month Subscribe",
+        "framing": "graphic"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "doesn't show the renewal terms next to the renewal terms?",
+        "framing": "graphic"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "so in California, California · B&P § 17603",
+        "framing": "graphic"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "so in California, every renewal JAN FEB MAR APR MAY $19",
+        "framing": "graphic"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "so in California, every renewal legally counts as a",
+        "framing": "graphic"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "you have to refund.",
+        "framing": "graphic"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "Even the profile",
+        "framing": "graphic"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "Even the profile pictures your",
+        "framing": "graphic"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "Even the profile pictures your users upload are a risk,",
+        "framing": "graphic"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "because you never DMCA designated agent",
+        "framing": "graphic"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "because you never registered a $6 copyright DMCA designated agent not registe",
+        "framing": "graphic"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "so every DMCA designated agent",
+        "framing": "graphic"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "so every stolen image they stolen.jpg",
+        "framing": "graphic"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "so every stolen image they post is on you,",
+        "framing": "graphic"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "at up to $150,000 LIABILITY $259,930",
+        "framing": "graphic"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "at up to $150,000 $150,000 $6 LIABILITY $261,110",
+        "framing": "graphic"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "// 08 — the word the word is LIABILITY $261,110",
+        "framing": "graphic"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "Nothing on this per.",
+        "framing": "graphic"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "Nothing on this list is a percent of percent",
+        "framing": "graphic"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "per",
+        "framing": "graphic"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "per visitor €100 per session",
+        "framing": "graphic"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "per visitor €100 per session $5,000 per email",
+        "framing": "graphic"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "and that's how zero 0",
+        "framing": "graphic"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "and that's how zero sales turns into a hundred",
+        "framing": "graphic"
+      },
+      {
+        "t": 63,
+        "face": false,
+        "text": "",
+        "framing": "graphic"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "Send this video's link to Claude this video · 1:09",
+        "framing": "graphic"
+      },
+      {
+        "t": 65,
+        "face": true,
+        "text": "and ask it to fix Fix ever 0 / 6 Age gate on signup Self-host fonts",
+        "framing": "graphic"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "// 10 — hire LIABILITY $0",
+        "framing": "graphic"
+      },
+      {
+        "t": 67,
+        "face": true,
+        "text": "By the way, following me Following",
+        "framing": "graphic"
+      },
+      {
+        "t": 68,
+        "face": true,
+        "text": "is the cheapest co-founder you'll Following Co-founder",
+        "framing": "graphic"
+      },
+      {
+        "t": 69,
+        "face": true,
+        "text": "is the cheapest co-founder you'll ever hire. Following Co-founder Hired.",
+        "framing": "graphic"
+      },
+      {
+        "t": 70,
+        "face": true,
+        "text": "is the cheapest co-founder you'll ever hire. Following Co-founder Hired.",
+        "framing": "graphic"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "One narrator speaks with no pauses longer than 0.6 s. The transcript has one sound tag, an outro jingle at 68.8 s. Whether there is background music or there are sound effects cannot be told."
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "By the way, following me is the cheapest co-founder you'll ever hire.",
+      "ask": "follow",
+      "ask_text": "Following me is the cheapest co-founder you'll ever hire",
+      "loops": false
+    },
+    "emotions": [
+      "fear",
+      "surprise",
+      "urgency",
+      "relief",
+      "amusement"
+    ],
+    "structure": "A big-number hook and a fix held back for the end, then six risks that each name a mistake, the law and a dollar fine while a counter climbs, then a reframe ('per'), then the fix, then a request to follow",
+    "notable": [
+      "A running liability counter in the corner climbs with each item and makes the stakes add up visibly; it resets to $0 when the fix arrives",
+      "The fix is held back with a blurred card labelled with its unlock time, which gives the viewer an explicit reason to watch to the end",
+      "Every item follows the same pattern: a common mistake, then the specific law or court case on screen, then a big dollar figure",
+      "Near the end, one word ('per') is singled out to reframe the whole list and explain how zero revenue can still mean six figures of liability",
+      "Word-by-word captions with key words in red italics, a cartoon presenter whose expressions react to each item, and a picture change every one to three seconds"
+    ]
+  },
+  "derived": {
+    "face_share": 0.97,
+    "face_in_first_3s": true,
+    "text_share": 0.99,
+    "text_in_first_3s": true,
+    "framing_changes": 0,
+    "beats": 12,
+    "beat_length_s": 5.86,
+    "roles": {
+      "hook": 1,
+      "promise": 1,
+      "list_item": 6,
+      "turn": 1,
+      "payoff": 2,
+      "ask": 1
+    },
+    "turns": 7,
+    "turns_per_min": 5.97,
+    "devices_per_min": 6.83,
+    "promise_clear_s": 6.9,
+    "first_proof_s": 10.5,
+    "payoff_position": 0.82
+  }
+}

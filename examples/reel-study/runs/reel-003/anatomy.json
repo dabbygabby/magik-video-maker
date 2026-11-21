@@ -1,0 +1,883 @@
+{
+  "reel": "reel-003",
+  "version": 1,
+  "made": "2026-11-21T12:53:05+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 50.5,
+  "cost_usd": 0.5326,
+  "screenshots_sent": 80,
+  "format": "story",
+  "production": "animation",
+  "measured": {
+    "duration_s": 159.7,
+    "words": 540,
+    "words_per_second": 3.38,
+    "words_per_second_by_third": [
+      3.48,
+      3.38,
+      3.29
+    ],
+    "first_word_s": 0.38,
+    "hook_words": "If you put your chicks in a cardboard box, they already have",
+    "words_in_first_3s": 12,
+    "silences": 3,
+    "longest_silence_s": 0.76,
+    "silent_share": 0.01,
+    "silent_tail_s": 0.08,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 160,
+      "big_changes": 59,
+      "change_seconds": [
+        10,
+        11,
+        13,
+        20,
+        29,
+        40,
+        45,
+        46,
+        47,
+        56,
+        58,
+        64,
+        66,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        89,
+        92,
+        94,
+        96,
+        103,
+        104,
+        107,
+        108,
+        109,
+        110,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        127,
+        134,
+        137,
+        143,
+        144,
+        149,
+        152,
+        154,
+        156
+      ],
+      "changes_per_10s": 3.69,
+      "longest_still_s": 1,
+      "mean_difference": 19.6
+    }
+  },
+  "read": {
+    "format": "story",
+    "format_detail": "Animated problem-and-fix chain: each step solves one problem with the chick brooder, then a new problem appears ('But...'), and each fix ends on a 'That's the X' label.",
+    "production": "animation",
+    "topic": "How to set up a brooder box for baby chicks: heat lamp, feeder, waterer, bedding, red bulb, chain, temperature and a corner-free ring",
+    "audience": "New backyard chicken keepers raising chicks at home",
+    "hook": {
+      "said": "If you put your chicks in a cardboard box, they already have a home.",
+      "on_screen": "Empty cardboard box on a bench, then chicks appear; word captions 'a cardboard', 'a home'",
+      "picture": "Illustrated cardboard box on a red workbench in a shed, then cute drawn chicks fill it",
+      "type": "story_in_motion",
+      "promise": "Learn what a cardboard box of chicks is missing and how to fix it",
+      "promise_clear_at": 9.6
+    },
+    "first_proof": {
+      "t": 12,
+      "what": "Thermometer graphic shows 95°F needed against 81°F in the box, marked with a red X"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3.5,
+        "role": "hook",
+        "what": "Chicks in a cardboard box 'already have a home'",
+        "picture": "Empty box, then chicks appear in it"
+      },
+      {
+        "t0": 3.5,
+        "t1": 9.5,
+        "role": "turn",
+        "what": "But they chirp, huddle and shiver",
+        "picture": "Zoom in on chicks huddled, shaking"
+      },
+      {
+        "t0": 9.5,
+        "t1": 14.8,
+        "role": "explain",
+        "what": "Newborn chicks can't keep warm; in nature they go under the hen",
+        "picture": "Thermometer with 95°F vs 81°F, red X; hen silhouette over chicks"
+      },
+      {
+        "t0": 14.8,
+        "t1": 20.6,
+        "role": "list_item",
+        "what": "Add a heat lamp clamped to the box: 'That's the lamp'",
+        "picture": "Lamp appears clamped over box; floating label"
+      },
+      {
+        "t0": 20.6,
+        "t1": 27.4,
+        "role": "turn",
+        "what": "Lamp in the middle overheats; chicks run to edges panting",
+        "picture": "Light cone fills box; chicks scatter to walls"
+      },
+      {
+        "t0": 27.4,
+        "t1": 34.6,
+        "role": "list_item",
+        "what": "Move lamp to one side for a warm and cool zone: 'That's the cool zone'",
+        "picture": "Lamp shifts to corner; chicks spread out; label"
+      },
+      {
+        "t0": 34.6,
+        "t1": 45.2,
+        "role": "list_item",
+        "what": "Hungry, pecking cardboard; add low feeder on warm side, not under lamp: 'That's the feeder'",
+        "picture": "Close-up of chicks pecking; green feeder appears, wrong spot crossed out"
+      },
+      {
+        "t0": 45.2,
+        "t1": 53.8,
+        "role": "turn",
+        "what": "Food makes them thirsty; deep bowl, a chick climbs in and can drown",
+        "picture": "Bowl appears; soaked chick in bowl; red X"
+      },
+      {
+        "t0": 53.8,
+        "t1": 64.5,
+        "role": "list_item",
+        "what": "Trough waterer with marbles; dip beaks once: 'That's the waterer'",
+        "picture": "Waterer with colored marbles; chicks drinking; wide shot with label"
+      },
+      {
+        "t0": 64.5,
+        "t1": 75.6,
+        "role": "list_item",
+        "what": "Slick floor makes legs splay; pine shavings give grip: 'That's the bedding'",
+        "picture": "Chick with splayed legs; bag of shavings; bedding fills floor"
+      },
+      {
+        "t0": 75.6,
+        "t1": 79,
+        "role": "turn",
+        "what": "'Now they have everything, until night falls'",
+        "picture": "Wide shot of full setup"
+      },
+      {
+        "t0": 79,
+        "t1": 92.9,
+        "role": "list_item",
+        "what": "White bulb all night causes toe pecking; swap to red bulb: 'That's the red bulb'",
+        "picture": "Close-ups of chicks pecking; lamp light turns red"
+      },
+      {
+        "t0": 92.9,
+        "t1": 106,
+        "role": "list_item",
+        "what": "Clamp slips, lamp tips, bedding smokes; hang from a chain, 18 in away: 'That's the chain'",
+        "picture": "Lamp tips, scorch mark, flame; lamp hung on chain with 18 in measure"
+      },
+      {
+        "t0": 106,
+        "t1": 121.3,
+        "role": "explain",
+        "what": "As they grow, start at 95°F and lower 5 degrees a week by raising the chain",
+        "picture": "Chicks drift away; thermometer; weekly temperature table builds up"
+      },
+      {
+        "t0": 121.3,
+        "t1": 133.2,
+        "role": "explain",
+        "what": "Read the chicks: huddled is cold, at edges too hot, on one side a draft, spread out just right",
+        "picture": "Chick arrangements change for each case"
+      },
+      {
+        "t0": 133.2,
+        "t1": 142.2,
+        "role": "turn",
+        "what": "Thunderstorm scares them into a corner; bottom ones can't breathe",
+        "picture": "Rainy window; chicks pile in corner; red X"
+      },
+      {
+        "t0": 142.2,
+        "t1": 150.8,
+        "role": "list_item",
+        "what": "Tall cardboard ring with no corners, also blocks drafts: 'That's the ring'",
+        "picture": "Rounded ring replaces box corners"
+      },
+      {
+        "t0": 150.8,
+        "t1": 159.7,
+        "role": "payoff",
+        "what": "Why the box shouldn't have corners; drop a round ring inside, 'and that's how-'",
+        "picture": "Corners crossed out; ring shown inside box"
+      }
+    ],
+    "turns": [
+      {
+        "t": 4.1,
+        "kind": "but",
+        "what": "Chicks are cold and shivering"
+      },
+      {
+        "t": 20.9,
+        "kind": "but",
+        "what": "Lamp in the middle overheats the box"
+      },
+      {
+        "t": 34.9,
+        "kind": "but",
+        "what": "Now they're hungry"
+      },
+      {
+        "t": 45.5,
+        "kind": "but",
+        "what": "Food makes them thirsty; bowl drowning risk"
+      },
+      {
+        "t": 64.8,
+        "kind": "but",
+        "what": "Slick cardboard floor"
+      },
+      {
+        "t": 77.9,
+        "kind": "twist",
+        "what": "'until night falls': pecking under the white bulb"
+      },
+      {
+        "t": 93.1,
+        "kind": "escalation",
+        "what": "Clamp loosens, bedding starts to smoke: fire risk"
+      },
+      {
+        "t": 106.4,
+        "kind": "so",
+        "what": "A week later they need less heat"
+      },
+      {
+        "t": 133.4,
+        "kind": "escalation",
+        "what": "Storm makes them pile up and smother"
+      },
+      {
+        "t": 151.1,
+        "kind": "reveal",
+        "what": "That's why the box shouldn't have corners"
+      }
+    ],
+    "payoff": {
+      "t": 151.1,
+      "what": "Reveal that the finished brooder shouldn't have corners: a round ring stops piling up and drafts"
+    },
+    "retention_devices": [
+      {
+        "t": 4.1,
+        "device": "open_loop",
+        "what": "'But within a few minutes...' sets up the first problem"
+      },
+      {
+        "t": 12,
+        "device": "new_visual",
+        "what": "Thermometer with temperature callouts and red X"
+      },
+      {
+        "t": 19.8,
+        "device": "list_counter",
+        "what": "Repeated 'That's the X' label after each fix marks progress"
+      },
+      {
+        "t": 50.2,
+        "device": "reveal",
+        "what": "Chick stuck soaked in the deep bowl, drowning danger"
+      },
+      {
+        "t": 77.9,
+        "device": "cliffhanger_line",
+        "what": "'Now they have everything, until night falls'"
+      },
+      {
+        "t": 96.2,
+        "device": "reveal",
+        "what": "Bedding starts to smoke and catches fire"
+      },
+      {
+        "t": 118,
+        "device": "new_visual",
+        "what": "Weekly temperature table builds up"
+      },
+      {
+        "t": 133.4,
+        "device": "pattern_interrupt",
+        "what": "Stormy night scene with rain on the window"
+      },
+      {
+        "t": 151.1,
+        "device": "reveal",
+        "what": "Explains why the box shouldn't have corners"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": false,
+        "text": "",
+        "framing": "graphic"
+      },
+      {
+        "t": 2,
+        "face": false,
+        "text": "a cardboard",
+        "framing": "graphic"
+      },
+      {
+        "t": 4,
+        "face": false,
+        "text": "a home",
+        "framing": "graphic"
+      },
+      {
+        "t": 6,
+        "face": false,
+        "text": "chirping",
+        "framing": "graphic"
+      },
+      {
+        "t": 8,
+        "face": false,
+        "text": "and shivering",
+        "framing": "graphic"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "a newborn",
+        "framing": "graphic"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "95°F 35°C 81°F 27°C warm",
+        "framing": "graphic"
+      },
+      {
+        "t": 14,
+        "face": false,
+        "text": "its mom's",
+        "framing": "graphic"
+      },
+      {
+        "t": 16,
+        "face": false,
+        "text": "hen",
+        "framing": "graphic"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "clamped",
+        "framing": "graphic"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "the that's",
+        "framing": "graphic"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "the",
+        "framing": "graphic"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "box",
+        "framing": "graphic"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "panting",
+        "framing": "graphic"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "the lamp",
+        "framing": "graphic"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "underneath",
+        "framing": "graphic"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "so each",
+        "framing": "graphic"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "the coo",
+        "framing": "graphic"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "hungry",
+        "framing": "graphic"
+      },
+      {
+        "t": 38,
+        "face": false,
+        "text": "the",
+        "framing": "graphic"
+      },
+      {
+        "t": 40,
+        "face": false,
+        "text": "feeder",
+        "framing": "graphic"
+      },
+      {
+        "t": 42,
+        "face": false,
+        "text": "the warm",
+        "framing": "graphic"
+      },
+      {
+        "t": 44,
+        "face": false,
+        "text": "the lamp",
+        "framing": "graphic"
+      },
+      {
+        "t": 46,
+        "face": false,
+        "text": "the food",
+        "framing": "graphic"
+      },
+      {
+        "t": 48,
+        "face": false,
+        "text": "a deep",
+        "framing": "graphic"
+      },
+      {
+        "t": 50,
+        "face": false,
+        "text": "in",
+        "framing": "graphic"
+      },
+      {
+        "t": 52,
+        "face": false,
+        "text": "out",
+        "framing": "graphic"
+      },
+      {
+        "t": 54,
+        "face": false,
+        "text": "in there",
+        "framing": "graphic"
+      },
+      {
+        "t": 56,
+        "face": false,
+        "text": "waterer",
+        "framing": "graphic"
+      },
+      {
+        "t": 58,
+        "face": false,
+        "text": "can't",
+        "framing": "graphic"
+      },
+      {
+        "t": 60,
+        "face": false,
+        "text": "at shiny",
+        "framing": "graphic"
+      },
+      {
+        "t": 62,
+        "face": false,
+        "text": "their beaks",
+        "framing": "graphic"
+      },
+      {
+        "t": 64,
+        "face": false,
+        "text": "the Wa",
+        "framing": "graphic"
+      },
+      {
+        "t": 66,
+        "face": false,
+        "text": "is",
+        "framing": "graphic"
+      },
+      {
+        "t": 68,
+        "face": false,
+        "text": "their little",
+        "framing": "graphic"
+      },
+      {
+        "t": 70,
+        "face": false,
+        "text": "you",
+        "framing": "graphic"
+      },
+      {
+        "t": 72,
+        "face": false,
+        "text": "it",
+        "framing": "graphic"
+      },
+      {
+        "t": 74,
+        "face": false,
+        "text": "the poop",
+        "framing": "graphic"
+      },
+      {
+        "t": 76,
+        "face": false,
+        "text": "now",
+        "framing": "graphic"
+      },
+      {
+        "t": 78,
+        "face": false,
+        "text": "everything",
+        "framing": "graphic"
+      },
+      {
+        "t": 80,
+        "face": false,
+        "text": "bulb",
+        "framing": "graphic"
+      },
+      {
+        "t": 82,
+        "face": false,
+        "text": "starts",
+        "framing": "graphic"
+      },
+      {
+        "t": 84,
+        "face": false,
+        "text": "it",
+        "framing": "graphic"
+      },
+      {
+        "t": 86,
+        "face": false,
+        "text": "and another",
+        "framing": "graphic"
+      },
+      {
+        "t": 88,
+        "face": false,
+        "text": "it",
+        "framing": "graphic"
+      },
+      {
+        "t": 90,
+        "face": false,
+        "text": "red",
+        "framing": "graphic"
+      },
+      {
+        "t": 92,
+        "face": false,
+        "text": "the",
+        "framing": "graphic"
+      },
+      {
+        "t": 94,
+        "face": false,
+        "text": "works",
+        "framing": "graphic"
+      },
+      {
+        "t": 96,
+        "face": false,
+        "text": "toward",
+        "framing": "graphic"
+      },
+      {
+        "t": 98,
+        "face": false,
+        "text": "to smoke",
+        "framing": "graphic"
+      },
+      {
+        "t": 100,
+        "face": false,
+        "text": "on fire",
+        "framing": "graphic"
+      },
+      {
+        "t": 102,
+        "face": false,
+        "text": "a chain",
+        "framing": "graphic"
+      },
+      {
+        "t": 104,
+        "face": false,
+        "text": "18 in 46 cm from",
+        "framing": "graphic"
+      },
+      {
+        "t": 106,
+        "face": false,
+        "text": "the chain 18 in 46 cm",
+        "framing": "graphic"
+      },
+      {
+        "t": 108,
+        "face": false,
+        "text": "stop",
+        "framing": "graphic"
+      },
+      {
+        "t": 110,
+        "face": false,
+        "text": "from",
+        "framing": "graphic"
+      },
+      {
+        "t": 112,
+        "face": false,
+        "text": "less",
+        "framing": "graphic"
+      },
+      {
+        "t": 114,
+        "face": false,
+        "text": "the",
+        "framing": "graphic"
+      },
+      {
+        "t": 116,
+        "face": false,
+        "text": "95°F about",
+        "framing": "graphic"
+      },
+      {
+        "t": 118,
+        "face": false,
+        "text": "WEEK 1 95°F 35°C WEEK 2 90°F 32°C degrees",
+        "framing": "graphic"
+      },
+      {
+        "t": 120,
+        "face": false,
+        "text": "WEEK 1 95°F 35°C WEEK 2 90°F 32°C WEEK 3 85°F 29°C WEEK 4 80°F 27°C th",
+        "framing": "graphic"
+      },
+      {
+        "t": 122,
+        "face": false,
+        "text": "if you've",
+        "framing": "graphic"
+      },
+      {
+        "t": 124,
+        "face": false,
+        "text": "huddled",
+        "framing": "graphic"
+      },
+      {
+        "t": 126,
+        "face": false,
+        "text": "pressed",
+        "framing": "graphic"
+      },
+      {
+        "t": 128,
+        "face": false,
+        "text": "hot",
+        "framing": "graphic"
+      },
+      {
+        "t": 130,
+        "face": false,
+        "text": "a draft",
+        "framing": "graphic"
+      },
+      {
+        "t": 132,
+        "face": false,
+        "text": "softly",
+        "framing": "graphic"
+      },
+      {
+        "t": 134,
+        "face": false,
+        "text": "stormy",
+        "framing": "graphic"
+      },
+      {
+        "t": 136,
+        "face": false,
+        "text": "scares",
+        "framing": "graphic"
+      },
+      {
+        "t": 138,
+        "face": false,
+        "text": "corner",
+        "framing": "graphic"
+      },
+      {
+        "t": 140,
+        "face": false,
+        "text": "other",
+        "framing": "graphic"
+      },
+      {
+        "t": 142,
+        "face": false,
+        "text": "breathe",
+        "framing": "graphic"
+      },
+      {
+        "t": 144,
+        "face": false,
+        "text": "of",
+        "framing": "graphic"
+      },
+      {
+        "t": 146,
+        "face": false,
+        "text": "corners",
+        "framing": "graphic"
+      },
+      {
+        "t": 148,
+        "face": false,
+        "text": "up",
+        "framing": "graphic"
+      },
+      {
+        "t": 150,
+        "face": false,
+        "text": "the that's",
+        "framing": "graphic"
+      },
+      {
+        "t": 152,
+        "face": false,
+        "text": "your chicks'",
+        "framing": "graphic"
+      },
+      {
+        "t": 154,
+        "face": false,
+        "text": "a",
+        "framing": "graphic"
+      },
+      {
+        "t": 156,
+        "face": false,
+        "text": "if they're",
+        "framing": "graphic"
+      },
+      {
+        "t": 158,
+        "face": false,
+        "text": "ring",
+        "framing": "graphic"
+      }
+    ],
+    "on_screen_text_style": "word_captions",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "voiceover_only",
+      "notes": "One calm narrator speaks almost without pause. There are no sound tags in the transcript, so music and effects cannot be confirmed."
+    },
+    "ending": {
+      "type": "loop_to_start",
+      "last_line": "If they're already in a box, drop a round ring inside it, and that's how-",
+      "ask": "none",
+      "ask_text": "",
+      "loops": true
+    },
+    "emotions": [
+      "curiosity",
+      "cuteness",
+      "worry",
+      "relief",
+      "satisfaction"
+    ],
+    "structure": "A simple start, then a repeating chain of problem, fix and labelled item, with the stakes rising (drowning, fire, smothering), then a short rule section on how to read the chicks, then a final fix that explains the opening and cuts back to the start",
+    "notable": [
+      "Each new problem comes from the fix before it ('But...'), so the reel keeps raising a new question until the end",
+      "A repeated label line after each fix ('That's the X') works as a steady counter of progress",
+      "Stakes rise toward the end: comfort, then drowning, fire and smothering",
+      "Cute animated characters show each problem through behaviour (huddling, panting, piling up) rather than with words alone",
+      "The last sentence breaks off mid-phrase so the reel loops back into its first line"
+    ]
+  },
+  "derived": {
+    "face_share": 0.0,
+    "face_in_first_3s": false,
+    "text_share": 0.99,
+    "text_in_first_3s": true,
+    "framing_changes": 0,
+    "beats": 18,
+    "beat_length_s": 8.87,
+    "roles": {
+      "hook": 1,
+      "turn": 5,
+      "explain": 3,
+      "list_item": 8,
+      "payoff": 1
+    },
+    "turns": 10,
+    "turns_per_min": 3.76,
+    "devices_per_min": 3.38,
+    "promise_clear_s": 9.6,
+    "first_proof_s": 12,
+    "payoff_position": 0.95
+  }
+}

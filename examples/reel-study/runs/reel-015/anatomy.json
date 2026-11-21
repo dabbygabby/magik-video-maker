@@ -1,0 +1,666 @@
+{
+  "reel": "reel-015",
+  "version": 1,
+  "made": "2026-11-21T12:56:08+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 74.2,
+  "cost_usd": 0.5979,
+  "screenshots_sent": 69,
+  "format": "opinion",
+  "production": "talking_head",
+  "measured": {
+    "duration_s": 68.8,
+    "words": 188,
+    "words_per_second": 2.73,
+    "words_per_second_by_third": [
+      2.09,
+      3.14,
+      2.97
+    ],
+    "first_word_s": 3.8,
+    "hook_words": "",
+    "words_in_first_3s": 0,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.02,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [
+      {
+        "t": 0.1,
+        "tag": "[singing]"
+      }
+    ],
+    "language": "eng",
+    "picture": {
+      "seconds": 69,
+      "big_changes": 12,
+      "change_seconds": [
+        3,
+        4,
+        18,
+        19,
+        32,
+        33,
+        35,
+        36,
+        37,
+        55,
+        56,
+        64
+      ],
+      "changes_per_10s": 1.74,
+      "longest_still_s": 0,
+      "mean_difference": 16.6
+    }
+  },
+  "read": {
+    "format": "opinion",
+    "format_detail": "A talking-head news reaction: a creator reports a platform policy change on originality, mocks people who rely on AI scripts and copying, offers alternatives and ends with a jab at content gurus.",
+    "production": "talking_head",
+    "topic": "Instagram's new content-originality protection, which flags unoriginal and AI-made content and cuts its reach, and what creators should do instead",
+    "audience": "Instagram creators and marketers who use AI tools or recycled ideas for their scripts",
+    "hook": {
+      "said": "Instagram is officially monitoring how original you are.",
+      "on_screen": "instagram is now monitoring how original you are... (with a screenshot of an Instagram post reading 'NEW! Content Protection')",
+      "picture": "A wide shot of an apartment. The creator walks across the room toward the camera while a screenshot of the Instagram 'Content Protection' post floats on top of the shot and grows larger.",
+      "type": "bold_claim",
+      "promise": "What Instagram's new originality monitoring means for your content",
+      "promise_clear_at": 7.8
+    },
+    "first_proof": {
+      "t": 16.5,
+      "what": "'They announced today' that unoriginal content will be flagged, shown with screenshots of the official 'Content Protection' carousel slides"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3.8,
+        "role": "hook",
+        "what": "Silent opening: the creator walks up to the camera under the headline",
+        "picture": "Wide room shot with a floating screenshot of the Content Protection post"
+      },
+      {
+        "t0": 3.8,
+        "t1": 7.8,
+        "role": "hook",
+        "what": "'Instagram is officially monitoring how original you are'",
+        "picture": "Cut to a medium talking head with the headline still showing and one-word captions"
+      },
+      {
+        "t0": 8,
+        "t1": 16.4,
+        "role": "other",
+        "what": "Calls out people who recycle ideas and use ChatGPT for every script: 'you're cooked'",
+        "picture": "same; headline disappears around 15 s"
+      },
+      {
+        "t0": 16.5,
+        "t1": 24.8,
+        "role": "proof",
+        "what": "The announcement: unoriginal scripts and imagery will be flagged and AI content will get less reach",
+        "picture": "Screenshots of four Content Protection slides pop up around his head at about 18 s, then go back to the talking head"
+      },
+      {
+        "t0": 24.9,
+        "t1": 34.4,
+        "role": "explain",
+        "what": "Copying word for word or outsourcing to ChatGPT and Claude makes you 'a glorified AI avatar'",
+        "picture": "same, with more hand gestures"
+      },
+      {
+        "t0": 34.4,
+        "t1": 37.2,
+        "role": "turn",
+        "what": "'They're going to reduce your reach as a result'",
+        "picture": "same"
+      },
+      {
+        "t0": 37.4,
+        "t1": 53.4,
+        "role": "list_item",
+        "what": "What to do instead: handwrite scripts, bring offline ideas, read books, listen to podcasts, tell original stories",
+        "picture": "same"
+      },
+      {
+        "t0": 53.5,
+        "t1": 68.8,
+        "role": "payoff",
+        "what": "Go tell your content guru that sold you AI hooks that 'their stupid shortcut is now even more stupid'",
+        "picture": "same"
+      }
+    ],
+    "turns": [
+      {
+        "t": 8,
+        "kind": "escalation",
+        "what": "Moves from the news to calling out AI-reliant creators: 'you're cooked'"
+      },
+      {
+        "t": 16.5,
+        "kind": "reveal",
+        "what": "Gives the details of the official announcement"
+      },
+      {
+        "t": 34.4,
+        "kind": "escalation",
+        "what": "'In fact, they're going to reduce your reach'"
+      },
+      {
+        "t": 37.4,
+        "kind": "so",
+        "what": "'So as I've been preaching...' moves to the fixes"
+      },
+      {
+        "t": 53.5,
+        "kind": "twist",
+        "what": "Turns the blame on content gurus who sold AI hook shortcuts"
+      }
+    ],
+    "payoff": {
+      "t": 64.9,
+      "what": "The punchline jab: the gurus' 'stupid shortcut is now even more stupid'"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "new_visual",
+        "what": "A floating screenshot of the official post over a wide shot of him walking in"
+      },
+      {
+        "t": 4,
+        "device": "pattern_interrupt",
+        "what": "A hard cut from the wide shot to a close talking head"
+      },
+      {
+        "t": 16,
+        "device": "joke",
+        "what": "'you're cooked'"
+      },
+      {
+        "t": 18,
+        "device": "new_visual",
+        "what": "Screenshots of the announcement slides appear around his head"
+      },
+      {
+        "t": 32.7,
+        "device": "joke",
+        "what": "'glorified AI avatar, and they don't want that shit'"
+      },
+      {
+        "t": 64.9,
+        "device": "joke",
+        "what": "Ends on a mocking punchline aimed at gurus"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... NEW! Content Protection",
+        "framing": "wide"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... NEW! Content Protection",
+        "framing": "wide"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... NEW! Content Protection",
+        "framing": "wide"
+      },
+      {
+        "t": 3,
+        "face": false,
+        "text": "instagram is now monitoring how original you are... NEW! Content Protection",
+        "framing": "screen"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "instagram is now monitoring how original you are...",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... officially",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... monitoring",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... original",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... and",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... you",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... content",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... recycling",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... ideas",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... chat",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "instagram is now monitoring how original you are... every",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "script,",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "cooked.",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "announced",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "Protect Your Original Videos Manage Permissions and Disputes flagging",
+        "framing": "other"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "content",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "including",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "scripts",
+        "framing": "medium"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "and",
+        "framing": "medium"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "the",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "AI",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "Meaning,",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "videos",
+        "framing": "medium"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "word",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "your",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "chat",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "Claude",
+        "framing": "medium"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "means",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "glorified",
+        "framing": "medium"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "avatar",
+        "framing": "medium"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "that",
+        "framing": "medium"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "fact,",
+        "framing": "medium"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "your",
+        "framing": "medium"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "result.",
+        "framing": "medium"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "I've",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "preaching,",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "great",
+        "framing": "medium"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "to",
+        "framing": "medium"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "scripts,",
+        "framing": "medium"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "offline",
+        "framing": "medium"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "ideas",
+        "framing": "medium"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "platform,",
+        "framing": "medium"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "podcasts,",
+        "framing": "medium"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "tell",
+        "framing": "medium"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "about",
+        "framing": "medium"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "be",
+        "framing": "medium"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "own",
+        "framing": "medium"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "source",
+        "framing": "medium"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "originality",
+        "framing": "medium"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "content",
+        "framing": "medium"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "great",
+        "framing": "medium"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "your",
+        "framing": "medium"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "guru",
+        "framing": "medium"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "on",
+        "framing": "medium"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "hook",
+        "framing": "medium"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "AI",
+        "framing": "medium"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "content",
+        "framing": "medium"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "slop",
+        "framing": "medium"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "give",
+        "framing": "medium"
+      },
+      {
+        "t": 63,
+        "face": true,
+        "text": "proven",
+        "framing": "medium"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "let",
+        "framing": "medium"
+      },
+      {
+        "t": 65,
+        "face": true,
+        "text": "that",
+        "framing": "medium"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "shortcut",
+        "framing": "medium"
+      },
+      {
+        "t": 67,
+        "face": true,
+        "text": "now",
+        "framing": "medium"
+      },
+      {
+        "t": 68,
+        "face": true,
+        "text": "more",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "A [singing] tag at 0.1 s suggests a song plays during the silent walk-in opening. After that there is one continuous voice with no pauses over 0.6 s."
+    },
+    "ending": {
+      "type": "punchline",
+      "last_line": "and let them know that their stupid shortcut is now even more stupid",
+      "ask": "share_send",
+      "ask_text": "Return to your local content guru... and let them know",
+      "loops": false
+    },
+    "emotions": [
+      "indignation",
+      "schadenfreude",
+      "urgency",
+      "amusement"
+    ],
+    "structure": "News headline, then calling out the guilty viewer, then proof from the official announcement, then what it means, then what to do instead, then a mocking punchline aimed at a third party",
+    "notable": [
+      "The opening 3.8 seconds have no speech: the creator walks into frame while a headline and a screenshot of the official post carry the hook",
+      "A screenshot of the source appears both in the hook and again when the announcement is cited, as visual proof",
+      "Instead of staying neutral, the news is framed as a callout of part of the audience ('you're cooked')",
+      "Fast single-word captions plus a fixed headline over the first 15 seconds",
+      "It ends on an insult aimed at a third party that invites viewers to send the reel to someone, instead of a follow ask"
+    ]
+  },
+  "derived": {
+    "face_share": 0.99,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 4,
+    "beats": 8,
+    "beat_length_s": 8.51,
+    "roles": {
+      "hook": 2,
+      "other": 1,
+      "proof": 1,
+      "explain": 1,
+      "turn": 1,
+      "list_item": 1,
+      "payoff": 1
+    },
+    "turns": 5,
+    "turns_per_min": 4.36,
+    "devices_per_min": 5.23,
+    "promise_clear_s": 7.8,
+    "first_proof_s": 16.5,
+    "payoff_position": 0.94
+  }
+}

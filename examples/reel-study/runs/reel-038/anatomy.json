@@ -1,0 +1,364 @@
+{
+  "reel": "reel-038",
+  "version": 1,
+  "made": "2026-11-21T15:05:10+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 24.9,
+  "cost_usd": 0.1964,
+  "screenshots_sent": 25,
+  "format": "list",
+  "production": "talking_head",
+  "measured": {
+    "duration_s": 24.61,
+    "words": 96,
+    "words_per_second": 3.9,
+    "words_per_second_by_third": [
+      4.14,
+      3.78,
+      3.78
+    ],
+    "first_word_s": 0.06,
+    "hook_words": "Five ways to make people watch longer. If you show the results first,",
+    "words_in_first_3s": 13,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.05,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 25,
+      "big_changes": 9,
+      "change_seconds": [
+        2,
+        5,
+        6,
+        10,
+        11,
+        14,
+        15,
+        20,
+        24
+      ],
+      "changes_per_10s": 3.6,
+      "longest_still_s": 1,
+      "mean_difference": 16.2
+    }
+  },
+  "read": {
+    "format": "list",
+    "format_detail": "Numbered list of five retention techniques. Each one is a single spoken \"if you say X, they will Y\" line, and a word for it is added to a colour-coded grid on a TV behind the speaker.",
+    "production": "talking_head",
+    "topic": "Five scripting techniques that make viewers watch short videos for longer",
+    "audience": "Content creators who want better retention on short-form video",
+    "hook": {
+      "said": "Five ways to make people watch longer.",
+      "on_screen": "5 ways to make people watch longer (+107k followers)",
+      "picture": "Seated man in a cap points a fly swatter at a TV showing the title slide",
+      "type": "number_or_result",
+      "promise": "Five techniques to raise watch time, backed by a +107k follower credential",
+      "promise_clear_at": 1.5
+    },
+    "first_proof": {
+      "t": 0,
+      "what": "The title slide shows '+107k followers' as a credential. No other concrete result or example is given in the reel."
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 1.5,
+        "role": "hook",
+        "what": "\"Five ways to make people watch longer\"",
+        "picture": "TV title slide with the +107k followers line"
+      },
+      {
+        "t0": 1.5,
+        "t1": 5.5,
+        "role": "list_item",
+        "what": "1: show the results first, then what you did",
+        "picture": "TV switches to a four-colour grid; 'Results First', 'What You Did', 'Learn' and 'Step' are filled in"
+      },
+      {
+        "t0": 5.5,
+        "t1": 10.1,
+        "role": "list_item",
+        "what": "2: \"It's not A or B, but it's actually C\"",
+        "picture": "A, B, C and 'Stay' are added to the grid"
+      },
+      {
+        "t0": 10.1,
+        "t1": 14.3,
+        "role": "list_item",
+        "what": "3: state a common belief, then contradict it",
+        "picture": "'Common Belief', 'Contradict', 'Stay' and 'Why' are added"
+      },
+      {
+        "t0": 14.3,
+        "t1": 20,
+        "role": "list_item",
+        "what": "4: \"But here's the better/best way\" re-hooks them",
+        "picture": "'Better Way', 'Best Way', 'Rehook' and 'Watching' are added"
+      },
+      {
+        "t0": 20,
+        "t1": 24.6,
+        "role": "list_item",
+        "what": "5: \"This won't work unless you do this\"; they stay to hear how",
+        "picture": "'Won't Work', 'Unless', 'Stay' and 'How' fill the grid"
+      }
+    ],
+    "turns": [
+      {
+        "t": 5.6,
+        "kind": "contrast",
+        "what": "Not A or B, but C"
+      },
+      {
+        "t": 10.2,
+        "kind": "contrast",
+        "what": "State a common belief, then contradict it"
+      },
+      {
+        "t": 14.4,
+        "kind": "escalation",
+        "what": "Better way, then best way"
+      },
+      {
+        "t": 20,
+        "kind": "but",
+        "what": "\"But this won't work unless...\""
+      }
+    ],
+    "payoff": {
+      "t": 24,
+      "what": "The grid is complete, showing all five techniques together"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "list_counter",
+        "what": "\"Five ways\" sets up a count"
+      },
+      {
+        "t": 2,
+        "device": "new_visual",
+        "what": "The colour grid appears and fills in cell by cell"
+      },
+      {
+        "t": 4,
+        "device": "new_visual",
+        "what": "Repeated zoom and reframe changes about every 5 seconds"
+      },
+      {
+        "t": 5.6,
+        "device": "open_loop",
+        "what": "\"It's not A or B\" holds back C"
+      },
+      {
+        "t": 0,
+        "device": "other",
+        "what": "A fly swatter used as a pointer adds a light visual gag"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "5 ways to make people watch longer (+107k followers) 5 ways to make people watch lon",
+        "framing": "wide"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "5 ways to make people watch longer (+107k followers) 5 ways to make people watch lon",
+        "framing": "wide"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "Results First if you show the results first",
+        "framing": "wide"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "Results First then what you did",
+        "framing": "wide"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "Results First What You Did they will learn with every step",
+        "framing": "wide"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "What You Did Learn they will learn with every step",
+        "framing": "wide"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "Results First What You Did Learn Step if you say it's not a or B",
+        "framing": "wide"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "Results First What You Did Learn Step A if you say it's not a or B",
+        "framing": "wide"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B but it's actually C",
+        "framing": "wide"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B C they will stay for C",
+        "framing": "wide"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "hat You Did Learn Step B C Stay they will stay for C",
+        "framing": "wide"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B C Stay Common Belief if you state a commo",
+        "framing": "wide"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B C Stay Common Belief Contradict if you st",
+        "framing": "wide"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "esults First What You Did Learn Step A B C Stay ommon Belief Contradict Stay they w",
+        "framing": "wide"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "What You Did Learn Step B C Stay Contradict Stay Why they will stay to hear why",
+        "framing": "wide"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B C Stay Common Belief Contradict Stay Why ",
+        "framing": "wide"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B C Stay Common Belief Contradict Stay Why ",
+        "framing": "wide"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B C Stay Common Belief Contradict Stay Why ",
+        "framing": "wide"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B C Stay Common Belief Contradict Stay Why ",
+        "framing": "wide"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "rst What You Did Learn Step B C Stay elief Contradict Stay Why ay Best Way Rehook yo",
+        "framing": "wide"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B C Stay Common Belief Contradict Stay Why ",
+        "framing": "wide"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B C Stay Common Belief Contradict Stay Why ",
+        "framing": "wide"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B C Stay Common Belief Contradict Stay Why ",
+        "framing": "wide"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "Results First What You Did Learn Step A B C Stay Common Belief Contradict Stay Why ",
+        "framing": "wide"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "What You Did Learn Step B C Stay Contradict Stay Why Best Way Rehook Watching Unles",
+        "framing": "wide"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "Fast delivery with no pauses over 0.6 s; there are no sound tags in the transcript"
+    },
+    "ending": {
+      "type": "abrupt",
+      "last_line": "they will stay to hear how",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "clarity",
+      "confidence"
+    ],
+    "structure": "A numbered promise, then five quick techniques, each said as \"if you say X, they will Y\". A visual grid builds up item by item and is complete at the end, which has no call to action.",
+    "notable": [
+      "Each list item uses the same 'if you do X, they will Y' wording, which keeps the rhythm tight",
+      "A grid on screen fills in cell by cell, so the picture changes as every phrase is spoken",
+      "Punch-in zooms come about every 5 seconds, at the end of each item",
+      "The reel uses the very techniques it teaches, such as contrasts and 'but'",
+      "It ends abruptly on the last item, with no summary or ask"
+    ]
+  },
+  "derived": {
+    "face_share": 1.0,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 0,
+    "beats": 6,
+    "beat_length_s": 4.1,
+    "roles": {
+      "hook": 1,
+      "list_item": 5
+    },
+    "turns": 4,
+    "turns_per_min": 9.75,
+    "devices_per_min": 12.19,
+    "promise_clear_s": 1.5,
+    "first_proof_s": 0,
+    "payoff_position": 0.98
+  }
+}

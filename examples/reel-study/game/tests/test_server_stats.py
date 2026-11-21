@@ -11,6 +11,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import db  # noqa: E402
 import server  # noqa: E402
+import service  # noqa: E402
 
 LINK = {"kind": "link", "url": "https://www.instagram.com/reel/AAA/", "shortcode": "AAA"}
 
@@ -30,15 +31,15 @@ def write_job(jobs: Path, jid: str, **over) -> dict:
 def world(tmp_path, monkeypatch):
     (tmp_path / "jobs").mkdir()
     for k, v in (("ROOT", tmp_path), ("JOBS", tmp_path / "jobs")):
-        monkeypatch.setattr(server, k, v)
-    monkeypatch.setattr(server, "_refresh_pids", {})
+        monkeypatch.setattr(service, k, v)
+    monkeypatch.setattr(service, "_refresh_pids", {})
     state = {"spawned": [], "set": [], "apply": []}
     runner = types.ModuleType("runner")
     runner.set_creator_followers = lambda handle, n, jobs: state["set"].append((handle, n, Path(jobs)))
     runner.apply_followers = lambda handle, jobs: state["apply"].append((handle, Path(jobs)))
     monkeypatch.setitem(sys.modules, "runner", runner)
-    monkeypatch.setattr(server, "spawn_refresh", lambda jid: state["spawned"].append(jid) or 999999)
-    monkeypatch.setattr(server, "_sync", lambda: {})
+    monkeypatch.setattr(service, "spawn_refresh", lambda jid: state["spawned"].append(jid) or 999999)
+    monkeypatch.setattr(service, "sync", lambda: {})
     srv = server.make_server("127.0.0.1", 0)
     port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()

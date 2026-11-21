@@ -10,6 +10,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import server  # noqa: E402
+import service  # noqa: E402
 
 VIDEO = b"0123456789abcdef"
 
@@ -35,7 +36,7 @@ def world(tmp_path, monkeypatch):
     (root / "jobs").mkdir()
     (root / "runs").mkdir()
     for k, v in (("ROOT", root), ("INPUT", root / "input"), ("JOBS", root / "jobs"), ("RUNS", root / "runs")):
-        monkeypatch.setattr(server, k, v)
+        monkeypatch.setattr(service, k, v)
     calls = {"new_job": [], "spawn": []}
 
     def new_job(video, original_name, meta, jobs=None):
@@ -50,8 +51,8 @@ def world(tmp_path, monkeypatch):
     qw = types.ModuleType("queue_worker")
     qw.worker_running = lambda jobs: None
     monkeypatch.setitem(sys.modules, "queue_worker", qw)
-    monkeypatch.setattr(server, "spawn_queue_worker", lambda: calls["spawn"].append("worker") or 4242)
-    monkeypatch.setattr(server.time, "sleep", lambda s: None)
+    monkeypatch.setattr(service, "spawn_queue_worker", lambda: calls["spawn"].append("worker") or 4242)
+    monkeypatch.setattr(service.time, "sleep", lambda s: None)
     srv = server.make_server("127.0.0.1", 0)
     port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()

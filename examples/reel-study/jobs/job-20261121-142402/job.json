@@ -1,0 +1,721 @@
+{
+  "id": "job-20261121-142402",
+  "created": "2026-11-21T14:24:02+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DdHwQ7UxEVx/",
+    "shortcode": "DdHwQ7UxEVx"
+  },
+  "video": {
+    "original_name": "ig-DdHwQ7UxEVx.mp4",
+    "file": "input/ig-DdHwQ7UxEVx.mp4",
+    "size": 19031888,
+    "duration": 42.28
+  },
+  "meta": {
+    "creator": "ameliagonzamonte",
+    "creator_name": "Amelia Willingham Gonzamonte | Social Media Marketing",
+    "views": 167061,
+    "likes": 5663,
+    "comments": 109,
+    "shares": 3950,
+    "posted": "2026-09-10",
+    "duration": 42.28200149536133,
+    "creator_id": "26885845",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 164,
+    "counts_hidden": false,
+    "posted_at": "2026-09-10T21:02:32+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "ameliagonzamonte",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 71.5,
+    "views_per_day": 2336,
+    "share_rate": 23.6,
+    "like_rate": 33.9,
+    "comment_rate": 0.7,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T14:24:12+05:30",
+    "caption": "The content you post literally tells your audience how to feel about you and how to interact with you.\n\nAnd instead of just telling you “do this viral trend because it’s worked before” – I want you to understand WHY these things work, so you can create content that gets you your desired results no matter what trends are going around.\n\nSo here’s why these types of content will get you the outcomes you’re looking for.\n\nIf you want people to be obsessed with you, you essentially need to a) stand out as unique in someone’s mind and b) give them a reason to keep coming back to you. Hot takes and predictions make people wonder what you’ll say next. Signature series that are captivating serialize your content (just like a TV show) so people want to watch the next one. Yap content makes people feel like they’re getting the unfiltered version of you, which makes them feel closer to you.\n\nIf you want to reach a wider group of people, you have about half a second to give people a reason to stop. Unless you want to do outrageous visual content, the best way to get people to stop is to piggyback on something your audience already cares about, rather than try to make them care about something new. Borrowed interest, news, and reaction content allow you to add your unique perspective to something they already pay attention to.\n\nIf you want people to actually connect with you, you need people to see you as a person, not just a content machine. With BTS, voiceover, storytelling, and journey content, people can see themselves in your life, and where we share experiences we share connection.\n\nIf you want people to trust you, you need people to know not just that you’re knowledgeable, but that you understand what they’re going through AND how to help them out of it. Client and personal transformations show that you can actually get results. Myth-busting shows you know where people go wrong, because you’ve watched it happen. And objection-based content shows you already know what’s holding someone back and why it shouldn’t.\n\nNow you know why these things work, so go forth, create, and let me know if you want a breakdown on any one of these :)",
+    "format": "list",
+    "url": "https://www.instagram.com/reel/DdHwQ7UxEVx/",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 13,
+    "calls": 45,
+    "minutes": 6,
+    "jev_requests": 28
+  },
+  "reel": "reel-030",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:24:03+05:30",
+      "ended": "2026-11-21T14:24:12+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:35:39+05:30",
+      "ended": "2026-11-21T14:35:45+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:35:45+05:30",
+      "ended": "2026-11-21T14:35:45+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:35:46+05:30",
+      "ended": "2026-11-21T14:36:40+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 28,
+      "total": 28,
+      "started": "2026-11-21T14:35:46+05:30",
+      "ended": "2026-11-21T14:36:40+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:36:40+05:30",
+      "ended": "2026-11-21T14:36:40+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 14,
+      "total": 14,
+      "started": "2026-11-21T14:36:40+05:30",
+      "ended": "2026-11-21T14:37:01+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:37:01+05:30",
+      "ended": "2026-11-21T14:37:31+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:37:31+05:30",
+      "ended": "2026-11-21T14:38:12+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:38:12+05:30",
+      "ended": "2026-11-21T14:38:12+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:38:12+05:30",
+      "ended": "2026-11-21T14:38:12+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:38:12+05:30",
+      "ended": "2026-11-21T14:38:12+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "If you want people to be obsessed with you online, post",
+      "twin_said": "Here's exactly what content to post based on your goal.",
+      "actual_said": "If you want your target audience to become obsessed with you on social media,",
+      "book_total": 6.73,
+      "twin_total": 5.23,
+      "lead": 1.5
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you need to be creating content that does these three things. Number one,",
+      "twin_said": "you need to start creating content that makes them feel seen. Here's how.",
+      "actual_said": "you're gonna post hot takes, signature series, predictions,",
+      "book_total": 6.01,
+      "twin_total": 5.43,
+      "lead": 0.58
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "rankings, and behind the scenes. Let's start with hot takes.",
+      "twin_said": "behind the scenes, and personal stories. Let's break them down.",
+      "actual_said": "and yap style content. If you wanna reach a wider",
+      "book_total": 7.4,
+      "twin_total": 6.81,
+      "lead": 0.59
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "audience, you're gonna post trends, relatable memes, educational tips,",
+      "twin_said": "audience, you're gonna post trends, relatable content,",
+      "actual_said": "group of people than you would have on your own, you're gonna post news",
+      "book_total": 5.72,
+      "twin_total": 5.64,
+      "lead": 0.08
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "news, trends, tutorials, and relatable content. If you wanna",
+      "twin_said": "news, trends, educational content, and relatable content. And if you want",
+      "actual_said": "style content, reaction style content, and borrowed interest",
+      "book_total": 7.06,
+      "twin_total": 6.79,
+      "lead": 0.27
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "content. And if you wanna build trust with your audience, you're gonna",
+      "twin_said": "content. And if you want to actually make sales, you're gonna post",
+      "actual_said": "content. If you want your target audience to connect with you deeply,",
+      "book_total": 5.71,
+      "twin_total": 5.45,
+      "lead": 0.26
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you're gonna post personal storytelling content, behind the scenes,",
+      "twin_said": "you're gonna post connection content. This is your personal stories,",
+      "actual_said": "you're gonna post behind-the-scenes content, voiceover,",
+      "book_total": 8.89,
+      "twin_total": 7.45,
+      "lead": 1.44
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and storytelling content. If you want your audience to actually buy from you,",
+      "twin_said": "storytelling content, and day-in-the-life content.",
+      "actual_said": "storytelling, journey series, and yap style content.",
+      "book_total": 6.13,
+      "twin_total": 8.39,
+      "lead": -2.26
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "And if you want your audience to actually buy from you,",
+      "twin_said": "And if you want people to actually buy from you, you're gonna post",
+      "actual_said": "Now, if you want your target audience to trust you and say,",
+      "book_total": 5.22,
+      "twin_total": 4.31,
+      "lead": 0.91
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "'wow, she really knows what she's talking about,' you're gonna post authority content.",
+      "twin_said": "\"Wow, she really knows what she's talking about,\" you're gonna post",
+      "actual_said": "\"This is the person who's going to solve my exact problem,\"",
+      "book_total": 5.69,
+      "twin_total": 5.93,
+      "lead": -0.24
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "then you need to post testimonials, case studies,",
+      "twin_said": "then you need to post things like testimonials, case studies, and client results.",
+      "actual_said": "you're going to post client and personal transformations,",
+      "book_total": 7.73,
+      "twin_total": 6.87,
+      "lead": 0.86
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "testimonials, and answer the questions your clients ask you most.",
+      "twin_said": "testimonials, behind-the-scenes of how you work, and case studies.",
+      "actual_said": "myth busting content, and objection-based content.",
+      "book_total": 7.52,
+      "twin_total": 7.8,
+      "lead": -0.28
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So if you mix these three types of content,",
+      "twin_said": "So if you want a full list of content ideas,",
+      "actual_said": "And if you're a nerd like I am and you wanna know why these things work",
+      "book_total": 3.77,
+      "twin_total": 4.04,
+      "lead": -0.27
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.28,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "comment the word NERD and I'll send you my free content guide.",
+      "twin_said": "comment \"strategy\" below and I'll send you my free guide that breaks it all down.",
+      "actual_said": "and how they can apply to content moving forward, check the caption.",
+      "book_total": 5.55,
+      "twin_total": 5.41,
+      "lead": 0.14
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T14:24:12+05:30",
+      "text": "Downloaded: @ameliagonzamonte, 167,061 views, 5,663 likes, 109 comments, 3,950 shares, 0:42"
+    },
+    {
+      "t": "2026-11-21T14:35:45+05:30",
+      "text": "Breakdown done: 42.3 s, 43 screenshots, 144 words"
+    },
+    {
+      "t": "2026-11-21T14:35:45+05:30",
+      "text": "Dealt reel-030: 13 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T14:35:55+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:35:59+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:35:59+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:35:59+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:00+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:01+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:02+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:02+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T14:36:07+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:11+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:12+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:12+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:12+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:12+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:16+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:19+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:23+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:23+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:23+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:25+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:25+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:26+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:30+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:33+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:35+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:36+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:37+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:37+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:40+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:36:40+05:30",
+      "text": "Format: list (the note-taker called it: talking-head list; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-21T14:36:40+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T14:36:48+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:48+05:30",
+      "text": "Round 1 judged: with the rulebook 6.01, without it 5.43"
+    },
+    {
+      "t": "2026-11-21T14:36:48+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:48+05:30",
+      "text": "Round 2 judged: with the rulebook 7.40, without it 6.81"
+    },
+    {
+      "t": "2026-11-21T14:36:49+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:50+05:30",
+      "text": "Round 5 judged: with the rulebook 5.71, without it 5.45"
+    },
+    {
+      "t": "2026-11-21T14:36:50+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:50+05:30",
+      "text": "Round 7 judged: with the rulebook 6.13, without it 8.39"
+    },
+    {
+      "t": "2026-11-21T14:36:50+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:50+05:30",
+      "text": "Round 6 judged: with the rulebook 8.89, without it 7.45"
+    },
+    {
+      "t": "2026-11-21T14:36:51+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:51+05:30",
+      "text": "Round 4 judged: with the rulebook 7.06, without it 6.79"
+    },
+    {
+      "t": "2026-11-21T14:36:52+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:52+05:30",
+      "text": "Round 3 judged: with the rulebook 5.72, without it 5.64"
+    },
+    {
+      "t": "2026-11-21T14:36:54+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:54+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 6.73, without it 5.23"
+    },
+    {
+      "t": "2026-11-21T14:36:57+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:57+05:30",
+      "text": "Round 8 judged: with the rulebook 5.22, without it 4.31"
+    },
+    {
+      "t": "2026-11-21T14:36:57+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:57+05:30",
+      "text": "Round 11 judged: with the rulebook 7.52, without it 7.80"
+    },
+    {
+      "t": "2026-11-21T14:36:58+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:58+05:30",
+      "text": "Round 9 judged: with the rulebook 5.69, without it 5.93"
+    },
+    {
+      "t": "2026-11-21T14:36:59+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:36:59+05:30",
+      "text": "Round 12 judged: with the rulebook 3.77, without it 4.04"
+    },
+    {
+      "t": "2026-11-21T14:37:00+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:37:00+05:30",
+      "text": "Round 10 judged: with the rulebook 7.73, without it 6.87"
+    },
+    {
+      "t": "2026-11-21T14:37:01+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:37:01+05:30",
+      "text": "Round 13 judged: with the rulebook 5.55, without it 5.41"
+    },
+    {
+      "t": "2026-11-21T14:37:31+05:30",
+      "text": "Anatomy: list, talking_head, 6 beats, hook direct_you, ending ask"
+    },
+    {
+      "t": "2026-11-21T14:38:12+05:30",
+      "text": "reel-030: teaches content creation 98%; 1 pieces of advice: 0 back what we have, 0 clash, 1 new, 0 off-screen"
+    },
+    {
+      "t": "2026-11-21T14:38:12+05:30",
+      "text": "E85: active to retired (net -7.0 (1 wins, 8 losses) with losses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T14:38:12+05:30",
+      "text": "Scored: lead +0.26"
+    },
+    {
+      "t": "2026-11-21T14:38:12+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-21T14:38:12+05:30",
+      "text": "Research pass not due: 4 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-21T14:38:13+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T14:38:14+05:30",
+      "text": "Freed 175.5 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": 0.26,
+    "hook_lead": 1.5,
+    "book_total": 6.37,
+    "twin_total": 6.11,
+    "movements": [
+      {
+        "id": "E85",
+        "statement": "Before the last item, the speaker says a superlative signpost ('but the craziest one', 'most importantly', 'finally, the last one', 'most important!'). That item then runs longer than any before it and gets a worked example.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -7.0 (1 wins, 8 losses) with losses on 2 reels"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 43,
+  "cost_usd": 12.275043,
+  "jev_requests": 28,
+  "jev_tokens": 301625,
+  "jev_cost_usd": 0.012668,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T14:24:12+05:30",
+      "views": 167061,
+      "likes": 5663,
+      "comments": 109,
+      "shares": 3950,
+      "reposts": 164,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": true,
+  "cleaned": {
+    "at": "2026-11-21T14:38:14+05:30",
+    "freed_mb": 175.5,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

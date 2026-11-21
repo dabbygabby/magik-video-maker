@@ -971,3 +971,29 @@ class PlaybookTrialRequest(BaseModel):
 
 class SetLanguageRequest(BaseModel):
     language: StoryLanguage
+
+
+# ------------------------------------------------------------------------------------------ Reel study (decision 0021)
+# Responses are the engine's own JSON (examples/reel-study/game/web/api.md); only the request bodies are modelled here.
+# The engine validates every field itself, so these only carry what was sent (routes use exclude_unset).
+
+class StudyLinksRequest(BaseModel):
+    links: str
+
+
+class StudyJobDetailsRequest(BaseModel):
+    creator: str | None = None
+    views: int | str | None = None
+    url: str | None = None
+    format: str | None = None
+    followers: int | str | None = None
+
+
+class StudyScriptRequest(BaseModel):
+    material: str | None = None
+    language: str | None = None
+    seconds: int | None = None
+    format: str | None = None
+    production: str | None = None
+    audience: str | None = None
+    notes: str | None = None

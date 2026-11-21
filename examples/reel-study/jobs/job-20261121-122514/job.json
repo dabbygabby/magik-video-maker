@@ -1,0 +1,856 @@
+{
+  "id": "job-20261121-122514",
+  "created": "2026-11-21T12:25:14+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/Det_3TmTAsF/",
+    "shortcode": "Det_3TmTAsF"
+  },
+  "video": {
+    "original_name": "ig-Det_3TmTAsF.mp4",
+    "file": "input/ig-Det_3TmTAsF.mp4",
+    "size": 6361025,
+    "duration": 55.66
+  },
+  "meta": {
+    "creator": "canwebuildthis",
+    "creator_name": "Can We Build This?",
+    "views": 2490835,
+    "likes": 92049,
+    "comments": 369,
+    "shares": 23466,
+    "posted": "2026-10-20",
+    "duration": 55.65599822998047,
+    "creator_id": "26988139426",
+    "verified": false,
+    "account_type": "creator",
+    "reposts": 2273,
+    "counts_hidden": false,
+    "posted_at": "2026-10-20T14:00:06+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "canwebuildthis",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 31.7,
+    "views_per_day": 78575,
+    "share_rate": 9.4,
+    "like_rate": 37.0,
+    "comment_rate": 0.1,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T12:25:21+05:30",
+    "caption": "explain it like i'm five, part 1: what's an API?\nno technical words allowed. Claude found a waiter.\n\nwhich tech word should Claude explain like you're five next?\n\n#claude #aitools #api #learntocode #techhumor",
+    "format": "skit",
+    "url": "https://www.instagram.com/reel/Det_3TmTAsF/",
+    "format_notes": "explainer",
+    "format_source": "anatomy"
+  },
+  "estimate": {
+    "rounds": 18,
+    "calls": 59,
+    "minutes": 8,
+    "jev_requests": 38
+  },
+  "reel": "reel-014",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:25:15+05:30",
+      "ended": "2026-11-21T12:25:21+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:25:23+05:30",
+      "ended": "2026-11-21T12:25:29+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:25:29+05:30",
+      "ended": "2026-11-21T12:25:29+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:25:30+05:30",
+      "ended": "2026-11-21T12:26:41+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 38,
+      "total": 38,
+      "started": "2026-11-21T12:25:30+05:30",
+      "ended": "2026-11-21T12:26:41+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:26:41+05:30",
+      "ended": "2026-11-21T12:26:41+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 19,
+      "total": 19,
+      "started": "2026-11-21T12:26:41+05:30",
+      "ended": "2026-11-21T12:27:06+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:27:06+05:30",
+      "ended": "2026-11-21T12:27:06+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:27:06+05:30",
+      "ended": "2026-11-21T12:27:27+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Okay, explain what an API is like I'm five.",
+      "twin_said": "Okay Claude, explain what an API is like I'm five.",
+      "actual_said": "Claude, explain an API like I'm five.",
+      "book_total": 7.66,
+      "twin_total": 7.47,
+      "lead": 0.19
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Okay. Imagine you're at a restaurant.",
+      "twin_said": "Okay! Imagine you're at a restaurant. You tell the waiter",
+      "actual_said": "Easy. It's an interface that lets two",
+      "book_total": 6.98,
+      "twin_total": 6.54,
+      "lead": 0.44
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "systems communicate by sending requests and receiving responses through defined endpoints.",
+      "twin_said": "systems communicate with each other using a set of defined protocols.",
+      "actual_said": "systems- No. Simpler.",
+      "book_total": 4.76,
+      "twin_total": 4.94,
+      "lead": -0.18
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Okay. It's like a waiter at a restaurant.",
+      "twin_said": "Okay. Imagine you're at a restaurant. You",
+      "actual_said": "It's a way for software to...",
+      "book_total": 6.2,
+      "twin_total": 5.34,
+      "lead": 0.86
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "communicate with- Simpler!",
+      "twin_said": "communicate with other software. Simpler.",
+      "actual_said": "I'm five. Can I say",
+      "book_total": 5.29,
+      "twin_total": 5.02,
+      "lead": 0.27
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "computer? No. Okay... imagine you're at a restaurant.",
+      "twin_said": "'computer'? No.",
+      "actual_said": "computer? No.",
+      "book_total": 7.02,
+      "twin_total": 6.95,
+      "lead": 0.07
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Okay... imagine you're at a restaurant.",
+      "twin_said": "Okay... It's like a waiter at a restaurant.",
+      "actual_said": "Okay, a restaurant. You're at the table. The",
+      "book_total": 7.39,
+      "twin_total": 7.48,
+      "lead": -0.09
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "food is in the kitchen. You're not allowed in the kitchen.",
+      "twin_said": "food is in the kitchen. You're not allowed in the kitchen.",
+      "actual_said": "food is in the kitchen. You're not allowed in the kitchen.",
+      "book_total": 9.03,
+      "twin_total": 9.25,
+      "lead": -0.22
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So how do you get your food? The waiter.",
+      "twin_said": "So how do you get your food? The waiter.",
+      "actual_said": "Why not? You'd touch everything. So",
+      "book_total": 3.82,
+      "twin_total": 3.25,
+      "lead": 0.57
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So there's a waiter. You tell the waiter what you want.",
+      "twin_said": "So there's a waiter. You tell the waiter what you",
+      "actual_said": "there's a waiter. You tell him what you want, he goes in",
+      "book_total": 9.81,
+      "twin_total": 9.31,
+      "lead": 0.5
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and brings it back. The waiter is the API.",
+      "twin_said": "and brings it back. That waiter is the API.",
+      "actual_said": "and brings it back. The waiter is the API.",
+      "book_total": 9.08,
+      "twin_total": 8.33,
+      "lead": 0.75
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Your app is you. The server is the kitchen.",
+      "twin_said": "You never see the kitchen. You just get your food.",
+      "actual_said": "That's actually good.",
+      "book_total": 5.18,
+      "twin_total": 5.15,
+      "lead": 0.03
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So why didn't you just say that the first time?",
+      "twin_said": "Why didn't anyone just say that?",
+      "actual_said": "You are the front end, the part people see. The",
+      "book_total": 2.63,
+      "twin_total": 3.0,
+      "lead": -0.37
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "kitchen is the back end. Where the real work happens.",
+      "twin_said": "kitchen is the back end, where the work happens.",
+      "actual_said": "kitchen is the back end, where the work happens,",
+      "book_total": 9.92,
+      "twin_total": 11.09,
+      "lead": -1.17
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and the waiter carries messages between the two. That's it.",
+      "twin_said": "and the waiter carries messages between the two.",
+      "actual_said": "and the waiter runs between them. That's an API.",
+      "book_total": 8.79,
+      "twin_total": 8.31,
+      "lead": 0.48
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Wait, that's it? That's all an API is?",
+      "twin_said": "Wait... that's it? Why didn't anyone just say that?",
+      "actual_said": "What if he brings the wrong dish? That's a bug.",
+      "book_total": 5.05,
+      "twin_total": 4.18,
+      "lead": 0.87
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "What if the kitchen is closed? That's the server being down.",
+      "twin_said": "What if the kitchen is closed? That's a server error.",
+      "actual_said": "What if he says the kitchen's closed?",
+      "book_total": 5.83,
+      "twin_total": 5.17,
+      "lead": 0.66
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "That's a server error. What if he never comes back?",
+      "twin_said": "That's a server error. What if he never comes back?",
+      "actual_said": "That's your demo. Too soon, Claude.",
+      "book_total": 6.1,
+      "twin_total": 6.04,
+      "lead": 0.06
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 55.66,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Sorry. So, any more questions?",
+      "twin_said": "",
+      "actual_said": "",
+      "book_total": 4.88,
+      "twin_total": 5.47,
+      "lead": -0.59
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T12:25:21+05:30",
+      "text": "Downloaded: @canwebuildthis, 2,490,835 views, 92,049 likes, 369 comments, 23,466 shares, 0:56"
+    },
+    {
+      "t": "2026-11-21T12:25:29+05:30",
+      "text": "Breakdown done: 55.7 s, 56 screenshots, 130 words"
+    },
+    {
+      "t": "2026-11-21T12:25:29+05:30",
+      "text": "Dealt reel-014: 18 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T12:25:39+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:41+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:41+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:42+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T12:25:42+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:44+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:44+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:45+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:53+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:53+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:54+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:55+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:55+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:55+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:57+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:25:57+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:02+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:04+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:07+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:07+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:08+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:09+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:12+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:13+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:14+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:15+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:16+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:20+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:20+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:23+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:23+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:26+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:26+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:26+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:29+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:32+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:33+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:34+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:41+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:26:41+05:30",
+      "text": "Format: explainer (the note-taker called it: animated comedic explainer skit)"
+    },
+    {
+      "t": "2026-11-21T12:26:41+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T12:26:49+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:49+05:30",
+      "text": "Round 6 judged: with the rulebook 7.39, without it 7.48"
+    },
+    {
+      "t": "2026-11-21T12:26:49+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:49+05:30",
+      "text": "Round 7 judged: with the rulebook 9.03, without it 9.25"
+    },
+    {
+      "t": "2026-11-21T12:26:49+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:49+05:30",
+      "text": "Round 2 judged: with the rulebook 4.76, without it 4.94"
+    },
+    {
+      "t": "2026-11-21T12:26:50+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:50+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 7.66, without it 7.47"
+    },
+    {
+      "t": "2026-11-21T12:26:50+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:50+05:30",
+      "text": "Round 5 judged: with the rulebook 7.02, without it 6.95"
+    },
+    {
+      "t": "2026-11-21T12:26:50+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:50+05:30",
+      "text": "Round 4 judged: with the rulebook 5.29, without it 5.02"
+    },
+    {
+      "t": "2026-11-21T12:26:50+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:50+05:30",
+      "text": "Round 3 judged: with the rulebook 6.20, without it 5.34"
+    },
+    {
+      "t": "2026-11-21T12:26:52+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:52+05:30",
+      "text": "Round 1 judged: with the rulebook 6.98, without it 6.54"
+    },
+    {
+      "t": "2026-11-21T12:26:57+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:57+05:30",
+      "text": "Round 8 judged: with the rulebook 3.82, without it 3.25"
+    },
+    {
+      "t": "2026-11-21T12:26:57+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:57+05:30",
+      "text": "Round 12 judged: with the rulebook 2.63, without it 3.00"
+    },
+    {
+      "t": "2026-11-21T12:26:57+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:57+05:30",
+      "text": "Round 10 judged: with the rulebook 9.08, without it 8.33"
+    },
+    {
+      "t": "2026-11-21T12:26:58+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:58+05:30",
+      "text": "Round 11 judged: with the rulebook 5.18, without it 5.15"
+    },
+    {
+      "t": "2026-11-21T12:26:58+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:26:58+05:30",
+      "text": "Round 9 judged: with the rulebook 9.81, without it 9.31"
+    },
+    {
+      "t": "2026-11-21T12:27:00+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:27:00+05:30",
+      "text": "Round 13 judged: with the rulebook 9.92, without it 11.09"
+    },
+    {
+      "t": "2026-11-21T12:27:02+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:27:02+05:30",
+      "text": "Round 14 judged: with the rulebook 8.79, without it 8.31"
+    },
+    {
+      "t": "2026-11-21T12:27:03+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T12:27:03+05:30",
+      "text": "Round 15 judged: with the rulebook 5.05, without it 4.18"
+    },
+    {
+      "t": "2026-11-21T12:27:05+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:27:05+05:30",
+      "text": "Round 16 judged: with the rulebook 5.83, without it 5.17"
+    },
+    {
+      "t": "2026-11-21T12:27:05+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:27:05+05:30",
+      "text": "Round 17 judged: with the rulebook 6.10, without it 6.04"
+    },
+    {
+      "t": "2026-11-21T12:27:05+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 1 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T12:27:06+05:30",
+      "text": "Round 18 judged: with the rulebook 4.88, without it 5.47"
+    },
+    {
+      "t": "2026-11-21T12:27:06+05:30",
+      "text": "E43: active to retired (net -10.0 after 0 wins, 10 losses, 0 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T12:27:06+05:30",
+      "text": "Scored: lead +0.16"
+    },
+    {
+      "t": "2026-11-21T12:27:27+05:30",
+      "text": "New hypothesis E61: In a two-character 'explain [X] simply' skit, the expert does not open with the comparison. It first starts a textbook definition, and the listener cuts it off mid-sentence with a 1-3 word order to simplify. A red line strikes through the written word in the same second. This repeats at least twice, with a second jargon try and then a joke on the listener's age or level ('can I use [basic word]? No.'). The everyday comparison starts only at about 30-35% of the runtime."
+    },
+    {
+      "t": "2026-11-21T12:27:27+05:30",
+      "text": "New hypothesis E62: Right after the comparison's payoff line ('[the middle thing] is [the term]'), the listener gives a 2-4 word approval and the explanation keeps going. The expert maps each other part of the comparison onto a technical term, one per short clause ('[part A] is [term A], the [what it does] part'). Then the listener tests the comparison with 'What if [that part fails]?' questions, and each is answered at once in 2-3 words that name the technical term."
+    },
+    {
+      "t": "2026-11-21T12:27:27+05:30",
+      "text": "New hypothesis E63: In a skit with an AI character, the last 'what if' question does not get a technical answer. The AI answers with a 2-4 word jab tying [the failure in the comparison] to the human's own recent real-world mishap. The human answers in 2-3 words ('too soon'-style) plus the AI's name. The reel then ends on a 1-2 second silent close-up of the human looking embarrassed, with no wrap-up and no ask."
+    },
+    {
+      "t": "2026-11-21T12:27:28+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T12:27:28+05:30",
+      "text": "Freed 91.1 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": 0.16,
+    "hook_lead": 0.19,
+    "book_total": 6.6,
+    "twin_total": 6.44,
+    "movements": [
+      {
+        "id": "E43",
+        "statement": "In a comedy skit where an AI assistant has caused the problem, the human's indignant objection (a short line about what no one could reasonably do) is not answered with an excuse or a denial. The assistant agrees with it in two or three words, then gives that same objection as the calm reason it made its blunder, adding a precise time or detail. The human's next line is a curt 2-4 word order to fix it, not a shocked follow-up question.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -10.0 after 0 wins, 10 losses, 0 shared misses on 2 reels"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E61",
+        "statement": "In a two-character 'explain [X] simply' skit, the expert does not open with the comparison. It first starts a textbook definition, and the listener cuts it off mid-sentence with a 1-3 word order to simplify. A red line strikes through the written word in the same second. This repeats at least twice, with a second jargon try and then a joke on the listener's age or level ('can I use [basic word]? No.'). The everyday comparison starts only at about 30-35% of the runtime."
+      },
+      {
+        "id": "E62",
+        "statement": "Right after the comparison's payoff line ('[the middle thing] is [the term]'), the listener gives a 2-4 word approval and the explanation keeps going. The expert maps each other part of the comparison onto a technical term, one per short clause ('[part A] is [term A], the [what it does] part'). Then the listener tests the comparison with 'What if [that part fails]?' questions, and each is answered at once in 2-3 words that name the technical term."
+      },
+      {
+        "id": "E63",
+        "statement": "In a skit with an AI character, the last 'what if' question does not get a technical answer. The AI answers with a 2-4 word jab tying [the failure in the comparison] to the human's own recent real-world mishap. The human answers in 2-3 words ('too soon'-style) plus the AI's name. The reel then ends on a 1-2 second silent close-up of the human looking embarrassed, with no wrap-up and no ask."
+      }
+    ]
+  },
+  "calls_made": 59,
+  "cost_usd": 10.917601,
+  "jev_requests": 38,
+  "jev_tokens": 397995,
+  "jev_cost_usd": 0.016715,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T12:25:21+05:30",
+      "views": 2490835,
+      "likes": 92049,
+      "comments": 369,
+      "shares": 23466,
+      "reposts": 2273,
+      "followers": null
+    }
+  ],
+  "cleaned": {
+    "at": "2026-11-21T12:27:28+05:30",
+    "freed_mb": 91.1,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

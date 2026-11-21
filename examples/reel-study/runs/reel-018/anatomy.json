@@ -1,0 +1,1119 @@
+{
+  "reel": "reel-018",
+  "version": 1,
+  "made": "2026-11-21T14:02:43+05:30",
+  "model": "claude-haiku-5-5",
+  "seconds": 121.6,
+  "cost_usd": 0.9932,
+  "screenshots_sent": 113,
+  "format": "story",
+  "production": "animation",
+  "measured": {
+    "duration_s": 112.58,
+    "words": 294,
+    "words_per_second": 2.61,
+    "words_per_second_by_third": [
+      2.34,
+      2.74,
+      2.74
+    ],
+    "first_word_s": 5.64,
+    "hook_words": "",
+    "words_in_first_3s": 0,
+    "silences": 5,
+    "longest_silence_s": 1.4,
+    "silent_share": 0.04,
+    "silent_tail_s": 2.22,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [
+      {
+        "t": 0.0,
+        "tag": "[suspenseful music]"
+      },
+      {
+        "t": 34.8,
+        "tag": "[record scratch]"
+      },
+      {
+        "t": 37.7,
+        "tag": "[playful sound]"
+      },
+      {
+        "t": 66.9,
+        "tag": "[engine roaring]"
+      },
+      {
+        "t": 80.5,
+        "tag": "[tires screeching]"
+      },
+      {
+        "t": 110.5,
+        "tag": "[suspenseful music]"
+      }
+    ],
+    "language": "eng",
+    "picture": {
+      "seconds": 113,
+      "big_changes": 50,
+      "change_seconds": [
+        1,
+        2,
+        6,
+        10,
+        12,
+        16,
+        18,
+        20,
+        24,
+        27,
+        30,
+        31,
+        32,
+        33,
+        34,
+        39,
+        44,
+        46,
+        48,
+        51,
+        55,
+        56,
+        57,
+        58,
+        60,
+        62,
+        67,
+        70,
+        71,
+        72,
+        73,
+        74,
+        76,
+        79,
+        82,
+        83,
+        84,
+        87,
+        88,
+        89,
+        90,
+        93,
+        95,
+        96,
+        98,
+        100,
+        101,
+        102,
+        104,
+        110
+      ],
+      "changes_per_10s": 4.42,
+      "longest_still_s": 4,
+      "mean_difference": 22.1
+    }
+  },
+  "read": {
+    "format": "story",
+    "format_detail": "Part 4 of an interactive second-person choose-your-path crime story. It opens with the audience vote result, continues the plot, and ends on a new choice for viewers to vote on in the comments.",
+    "production": "animation",
+    "topic": "The viewer's character tries to lure their friend Ben outside for men who paid them millions, but Ben saves them from a speeding car",
+    "audience": "Followers of an interactive animated story series who vote on what happens next",
+    "hook": {
+      "said": "(no speech until 5.6 s) Most of you chose lure him outside.",
+      "on_screen": "PART IV",
+      "picture": "Grey flashback of hands holding cash stacks over bags, then a dim diner face, then a black card reading PART IV",
+      "type": "story_in_motion",
+      "promise": "The next chapter of the story, shaped by how viewers voted",
+      "promise_clear_at": 8
+    },
+    "first_proof": {
+      "t": 6,
+      "what": "Poll overlay counts up to the vote result, 51% lure him outside vs 49% show Ben"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3,
+        "role": "hook",
+        "what": "Grey recap flashes of the cash and the diner",
+        "picture": "Grey cash-bag image, then dim faces"
+      },
+      {
+        "t0": 3,
+        "t1": 5.6,
+        "role": "other",
+        "what": "PART IV title card",
+        "picture": "Black card with green text"
+      },
+      {
+        "t0": 5.6,
+        "t1": 9.6,
+        "role": "promise",
+        "what": "\"Most of you chose lure him outside. It was a close call.\"",
+        "picture": "Diner scene with a vote poll counting up to 51/49 and a WINNER label"
+      },
+      {
+        "t0": 9.6,
+        "t1": 15.5,
+        "role": "story",
+        "what": "You hide the message and flash cash: \"one bag, in my car\"",
+        "picture": "Phone under the table, cash in hand, dialogue box"
+      },
+      {
+        "t0": 15.5,
+        "t1": 23.8,
+        "role": "story",
+        "what": "Ben asks who the message was from and you freeze",
+        "picture": "Close shots switching between the two characters"
+      },
+      {
+        "t0": 23.8,
+        "t1": 29.6,
+        "role": "story",
+        "what": "Ben says they must leave now and follow your car",
+        "picture": "Ben checks the door, then a dialogue box: WE GOTTA LEAVE NOW!"
+      },
+      {
+        "t0": 29.6,
+        "t1": 35.5,
+        "role": "turn",
+        "what": "You open the door, then \"it was all a dream\"",
+        "picture": "Door shot, fade to dark, then a bedroom wake-up"
+      },
+      {
+        "t0": 35.5,
+        "t1": 38.2,
+        "role": "turn",
+        "what": "\"Just kidding. Gotcha.\"",
+        "picture": "Front-on bedroom shot, a poster reading 'comment SIKE', a REWIND tag"
+      },
+      {
+        "t0": 38.2,
+        "t1": 44.9,
+        "role": "story",
+        "what": "Just after midnight, an empty lot, and Ben scans it as you approach",
+        "picture": "Wide shot of the parking lot with a 12:05 A.M. clock card, then both characters walking"
+      },
+      {
+        "t0": 44.9,
+        "t1": 50.8,
+        "role": "story",
+        "what": "\"Where's the bag?\" \"In the trunk.\" You open it",
+        "picture": "Close-up of Ben, then the trunk opening"
+      },
+      {
+        "t0": 50.8,
+        "t1": 55.5,
+        "role": "turn",
+        "what": "No bag, just old flyers, and both bags are at home",
+        "picture": "Close-up of flyers in the trunk, then a grey flashback of hiding bags in the washers"
+      },
+      {
+        "t0": 55.5,
+        "t1": 65.5,
+        "role": "story",
+        "what": "You avoid his eyes, and Ben calmly asks, \"What did they offer you?\"",
+        "picture": "Close-up of the hooded character, then Ben, then a dialogue box"
+      },
+      {
+        "t0": 65.5,
+        "t1": 70.5,
+        "role": "turn",
+        "what": "An engine roars, headlights swing in, and the car isn't slowing",
+        "picture": "Black frame, headlights, then the car behind you"
+      },
+      {
+        "t0": 70.5,
+        "t1": 79.3,
+        "role": "payoff",
+        "what": "Ben yanks you aside, slams into the car and drops, gasping",
+        "picture": "Grab shot, a dark flash, Ben clutching his shoulder"
+      },
+      {
+        "t0": 79.3,
+        "t1": 86,
+        "role": "story",
+        "what": "The car screeches to a stop and two men get out; Ben struggles",
+        "picture": "Dark car skid, rear of the car, two men in sunglasses, wide shot of the lot"
+      },
+      {
+        "t0": 86,
+        "t1": 92.3,
+        "role": "ask",
+        "what": "Help Ben into the car, or step aside and keep the twenty million",
+        "picture": "You holding keys, then the money bags with a counter rising to $19,998,000"
+      },
+      {
+        "t0": 92.3,
+        "t1": 103.2,
+        "role": "explain",
+        "what": "He knew you set him up and saved you anyway; were they even going to stop?",
+        "picture": "Grey flashbacks, the men closing in, a close-up of your sweating face"
+      },
+      {
+        "t0": 103.2,
+        "t1": 112.6,
+        "role": "ask",
+        "what": "\"What do you do? Comment 'Help Ben escape' or 'Let them take him.' Your vote decides what happens next.\"",
+        "picture": "Choice buttons appear one after another, then a fade to headlights and black"
+      }
+    ],
+    "turns": [
+      {
+        "t": 8,
+        "kind": "reveal",
+        "what": "The vote winner is revealed by a narrow margin"
+      },
+      {
+        "t": 15.7,
+        "kind": "but",
+        "what": "Ben noticed the phone and asks who it was"
+      },
+      {
+        "t": 34,
+        "kind": "twist",
+        "what": "Fake 'it was all a dream' ending"
+      },
+      {
+        "t": 36.2,
+        "kind": "twist",
+        "what": "\"Just kidding. Gotcha\", and the story rewinds"
+      },
+      {
+        "t": 51.3,
+        "kind": "reveal",
+        "what": "The trunk has no bag, just flyers"
+      },
+      {
+        "t": 63.8,
+        "kind": "contrast",
+        "what": "Ben's urgency is gone: \"What did they offer you?\""
+      },
+      {
+        "t": 65.7,
+        "kind": "escalation",
+        "what": "A car speeds toward you"
+      },
+      {
+        "t": 70.7,
+        "kind": "twist",
+        "what": "The man you betrayed saves you"
+      },
+      {
+        "t": 82.2,
+        "kind": "escalation",
+        "what": "Two men get out"
+      },
+      {
+        "t": 98.9,
+        "kind": "but",
+        "what": "\"But without Ben, that car would've hit you\""
+      }
+    ],
+    "payoff": {
+      "t": 70.7,
+      "what": "Ben, whom you set up, pulls you out of the path of the speeding car and is hurt"
+    },
+    "retention_devices": [
+      {
+        "t": 6,
+        "device": "reveal",
+        "what": "Animated vote poll counts up to the winner"
+      },
+      {
+        "t": 14,
+        "device": "new_visual",
+        "what": "Dialogue boxes appear for spoken lines"
+      },
+      {
+        "t": 34,
+        "device": "pattern_interrupt",
+        "what": "Fake dream ending with a record scratch"
+      },
+      {
+        "t": 37,
+        "device": "joke",
+        "what": "\"Gotcha\" with a playful sound and a 'comment SIKE' poster"
+      },
+      {
+        "t": 37,
+        "device": "question_to_viewer",
+        "what": "Hidden poster asks readers to comment SIKE"
+      },
+      {
+        "t": 40,
+        "device": "new_visual",
+        "what": "12:05 A.M. clock card"
+      },
+      {
+        "t": 51,
+        "device": "reveal",
+        "what": "Trunk opens on flyers, not money"
+      },
+      {
+        "t": 51,
+        "device": "other",
+        "what": "Flyers show viewer handles as tournament finalists"
+      },
+      {
+        "t": 67,
+        "device": "sound_hit",
+        "what": "Engine roar with a cut to black and headlights"
+      },
+      {
+        "t": 80.5,
+        "device": "sound_hit",
+        "what": "Tires screeching"
+      },
+      {
+        "t": 90,
+        "device": "new_visual",
+        "what": "Money counter rising to nearly 20 million"
+      },
+      {
+        "t": 104,
+        "device": "question_to_viewer",
+        "what": "WHAT WOULD YOU DO? with two choice buttons"
+      },
+      {
+        "t": 108.4,
+        "device": "cliffhanger_line",
+        "what": "\"Your vote decides what happens next\""
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 3,
+        "face": false,
+        "text": "PART IV",
+        "framing": "text_card"
+      },
+      {
+        "t": 4,
+        "face": false,
+        "text": "PART IV",
+        "framing": "text_card"
+      },
+      {
+        "t": 5,
+        "face": false,
+        "text": "PART IV",
+        "framing": "text_card"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "THE VOTES ARE IN LURE HIM OUTSIDE 10% SHOW BEN 10% OF",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "THE VOTES ARE IN LURE HIM OUTSIDE 49% SHOW BEN 47% LURE",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "THE VOTES ARE IN WINNER LURE HIM OUTSIDE 51% SHOW BEN 49% OUTSIDE",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "THE VOTES ARE IN WINNER LURE HIM OUTSIDE 51% SHOW BEN 49% CALL",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "YOU",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "MESSAGE",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "FLASHING",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "ONE BAG.",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "ONE BAG. IN MY CAR.",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "EYES",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "ASKS",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "THAT",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "WHAT",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "YOU",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "FREEZE",
+        "framing": "medium"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "OPEN",
+        "framing": "medium"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "NOTHING",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "OUT",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "ENTRANCE",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "AND SAYS",
+        "framing": "medium"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "WE GOTTA LEAVE NOW!",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "WE GOTTA LEAVE NOW! AND",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "WE GOTTA LEAVE NOW! I'LL",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "OPEN",
+        "framing": "wide"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "THEN YOU RALIZE...",
+        "framing": "wide"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "IT WAS ALL A DREAM.",
+        "framing": "wide"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "IT WAS ALL A DREAM.",
+        "framing": "wide"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "IT WAS ALL A DREAM.",
+        "framing": "wide"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "IF YOU READ THIS, COMMENT - SIKE ...just kidding. Gotcha.",
+        "framing": "medium"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "IF YOU READ THIS, COMMENT - SIKE REWIND ...just kidding. Gotcha.",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": false,
+        "text": "CURRENT TIME ACTUALLY",
+        "framing": "wide"
+      },
+      {
+        "t": 40,
+        "face": false,
+        "text": "CURRENT TIME 12:05 A.M. JUST AFTER MIDNIGHT MIDNIGHT",
+        "framing": "wide"
+      },
+      {
+        "t": 41,
+        "face": false,
+        "text": "CURRENT TIME 12:05 A.M. JUST AFTER MIDNIGHT LOT",
+        "framing": "wide"
+      },
+      {
+        "t": 42,
+        "face": false,
+        "text": "CURRENT TIME 12:05 A.M. JUST AFTER MIDNIGHT EMPTY",
+        "framing": "wide"
+      },
+      {
+        "t": 43,
+        "face": false,
+        "text": "CURRENT TIME 12:05 A.M. JUST AFTER MIDNIGHT SCANS",
+        "framing": "wide"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "APPROACH",
+        "framing": "wide"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "CAR",
+        "framing": "wide"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "WHERE'S",
+        "framing": "medium"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "BAG",
+        "framing": "medium"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "HERE",
+        "framing": "wide"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "THE",
+        "framing": "wide"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "OPEN",
+        "framing": "wide"
+      },
+      {
+        "t": 51,
+        "face": false,
+        "text": "GAMING TOURNAMENT FINALISTS @ewan__x1 @2turntvince @zair3m_ @101wajid TRUNK",
+        "framing": "close"
+      },
+      {
+        "t": 52,
+        "face": false,
+        "text": "GAMING TOURNAMENT FINALISTS @ewan__x1 @2turntvince @zair3m_ @101wajid NO BAG.",
+        "framing": "close"
+      },
+      {
+        "t": 53,
+        "face": false,
+        "text": "GAMING TOURNAMENT FINALISTS @ewan__x1 @2turntvince @zair3m_ @101wajid NO BAG. JUS",
+        "framing": "close"
+      },
+      {
+        "t": 54,
+        "face": false,
+        "text": "NO BAG. JUST OLD FLYERS. BOTH BAGS ARE STILL AT HOME. BOTH",
+        "framing": "close"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "HOME",
+        "framing": "wide"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "KEEP",
+        "framing": "wide"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "TRUNK",
+        "framing": "medium"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "EASIER",
+        "framing": "medium"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "HIM",
+        "framing": "medium"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "SLOWLY",
+        "framing": "wide"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "YOU",
+        "framing": "wide"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "SPEAKS",
+        "framing": "wide"
+      },
+      {
+        "t": 63,
+        "face": true,
+        "text": "URGENCY",
+        "framing": "wide"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "GONE",
+        "framing": "wide"
+      },
+      {
+        "t": 65,
+        "face": true,
+        "text": "WHAT DID THEY OFFER",
+        "framing": "wide"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "WHAT DID THEY OFFER YOU? ENGINE",
+        "framing": "wide"
+      },
+      {
+        "t": 67,
+        "face": false,
+        "text": "BLOWS",
+        "framing": "other"
+      },
+      {
+        "t": 68,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 69,
+        "face": false,
+        "text": "CAR",
+        "framing": "close"
+      },
+      {
+        "t": 70,
+        "face": true,
+        "text": "DOWN",
+        "framing": "medium"
+      },
+      {
+        "t": 71,
+        "face": true,
+        "text": "GRABS",
+        "framing": "medium"
+      },
+      {
+        "t": 72,
+        "face": true,
+        "text": "YANKS",
+        "framing": "medium"
+      },
+      {
+        "t": 73,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 74,
+        "face": true,
+        "text": "SLAMS",
+        "framing": "wide"
+      },
+      {
+        "t": 75,
+        "face": true,
+        "text": "CAR",
+        "framing": "wide"
+      },
+      {
+        "t": 76,
+        "face": true,
+        "text": "ONE",
+        "framing": "wide"
+      },
+      {
+        "t": 77,
+        "face": true,
+        "text": "GASPING",
+        "framing": "wide"
+      },
+      {
+        "t": 78,
+        "face": true,
+        "text": "SWEEPS",
+        "framing": "wide"
+      },
+      {
+        "t": 79,
+        "face": false,
+        "text": "STREET",
+        "framing": "wide"
+      },
+      {
+        "t": 80,
+        "face": false,
+        "text": "THE BREAKS SCR",
+        "framing": "wide"
+      },
+      {
+        "t": 81,
+        "face": false,
+        "text": "IT",
+        "framing": "wide"
+      },
+      {
+        "t": 82,
+        "face": false,
+        "text": "RDSTR NEARBY",
+        "framing": "wide"
+      },
+      {
+        "t": 83,
+        "face": true,
+        "text": "RDSTR OUT",
+        "framing": "wide"
+      },
+      {
+        "t": 84,
+        "face": true,
+        "text": "STRUGGLES",
+        "framing": "wide"
+      },
+      {
+        "t": 85,
+        "face": true,
+        "text": "CLUTCHING",
+        "framing": "wide"
+      },
+      {
+        "t": 86,
+        "face": true,
+        "text": "SHOULDER",
+        "framing": "wide"
+      },
+      {
+        "t": 87,
+        "face": true,
+        "text": "KEYS",
+        "framing": "wide"
+      },
+      {
+        "t": 88,
+        "face": true,
+        "text": "BEN",
+        "framing": "wide"
+      },
+      {
+        "t": 89,
+        "face": true,
+        "text": "OR",
+        "framing": "wide"
+      },
+      {
+        "t": 90,
+        "face": false,
+        "text": "$2,605,000 ASIDE",
+        "framing": "graphic"
+      },
+      {
+        "t": 91,
+        "face": false,
+        "text": "$17,500,000 TO GET BEN OUTSIDE YOU",
+        "framing": "graphic"
+      },
+      {
+        "t": 92,
+        "face": false,
+        "text": "$19,998,000 TO GET BEN OUTSIDE 20 MILLION?",
+        "framing": "graphic"
+      },
+      {
+        "t": 93,
+        "face": true,
+        "text": "YOU",
+        "framing": "wide"
+      },
+      {
+        "t": 94,
+        "face": true,
+        "text": "HE",
+        "framing": "wide"
+      },
+      {
+        "t": 95,
+        "face": true,
+        "text": "ANYWAY",
+        "framing": "wide"
+      },
+      {
+        "t": 96,
+        "face": true,
+        "text": "MEN",
+        "framing": "wide"
+      },
+      {
+        "t": 97,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 98,
+        "face": true,
+        "text": "THEY PROMISED YOU WOULDN'T BE",
+        "framing": "close"
+      },
+      {
+        "t": 99,
+        "face": true,
+        "text": "BUT WITHOUT",
+        "framing": "close"
+      },
+      {
+        "t": 100,
+        "face": true,
+        "text": "BEN",
+        "framing": "medium"
+      },
+      {
+        "t": 101,
+        "face": true,
+        "text": "WOULD HAVE HIT ME",
+        "framing": "wide"
+      },
+      {
+        "t": 102,
+        "face": true,
+        "text": "EVEN",
+        "framing": "wide"
+      },
+      {
+        "t": 103,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 104,
+        "face": true,
+        "text": "WHAT WOULD YOU DO?",
+        "framing": "close"
+      },
+      {
+        "t": 105,
+        "face": true,
+        "text": "WHAT WOULD YOU DO? HELP BEN ESCAPE COMMENT YOUR CHOICE",
+        "framing": "close"
+      },
+      {
+        "t": 106,
+        "face": true,
+        "text": "WHAT WOULD YOU DO? HELP BEN ESCAPE COMMENT YOUR CHOICE",
+        "framing": "close"
+      },
+      {
+        "t": 107,
+        "face": true,
+        "text": "WHAT WOULD YOU DO? HELP BEN ESCAPE LET THEM TAKE HIM COMMENT YOUR CHOICE",
+        "framing": "close"
+      },
+      {
+        "t": 108,
+        "face": true,
+        "text": "WHAT WOULD YOU DO? HELP BEN ESCAPE LET THEM TAKE HIM COMMENT YOUR CHOICE",
+        "framing": "close"
+      },
+      {
+        "t": 109,
+        "face": true,
+        "text": "WHAT WOULD YOU DO? HELP BEN ESCAPE LET THEM TAKE HIM COMMENT YOUR CHOICE Your vo",
+        "framing": "close"
+      },
+      {
+        "t": 110,
+        "face": true,
+        "text": "WHAT WOULD YOU DO? HELP BEN ESCAPE LET THEM TAKE HIM COMMENT YOUR CHOICE Your vo",
+        "framing": "close"
+      },
+      {
+        "t": 111,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 112,
+        "face": false,
+        "text": "",
+        "framing": "other"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "quiet_bed",
+      "sound_effects": "yes",
+      "voice": "voiceover_only",
+      "notes": "Suspenseful music at the start and end. A record scratch on the fake dream, a playful sound on 'gotcha', an engine roar and screeching tires in the action scene."
+    },
+    "ending": {
+      "type": "cliffhanger",
+      "last_line": "Your vote decides what happens next.",
+      "ask": "comment_keyword",
+      "ask_text": "Comment \"Help Ben escape\" or \"Let them take him.\"",
+      "loops": false
+    },
+    "emotions": [
+      "suspense",
+      "guilt",
+      "surprise",
+      "fear"
+    ],
+    "structure": "Recap images and a part title, then the vote result, then the plot continues with a fake-out twist, a reveal, an action set piece and a moral dilemma, ending on a binary choice for viewers to vote on in the comments",
+    "notable": [
+      "The episode opens by showing the audience's vote result, so commenters see their choice shaping the story",
+      "Second-person narration ('you') casts the viewer as the morally compromised main character",
+      "A fake 'it was all a dream' ending, quickly taken back with 'gotcha', breaks the pattern mid-story",
+      "Hidden rewards for close viewers: a poster asking readers to comment a code word, and viewer handles printed on in-world flyers",
+      "The closing dilemma restates the stakes with a rising money counter and grey flashbacks before showing two keyword choices to comment"
+    ]
+  },
+  "derived": {
+    "face_share": 0.78,
+    "face_in_first_3s": true,
+    "text_share": 0.89,
+    "text_in_first_3s": false,
+    "framing_changes": 24,
+    "beats": 18,
+    "beat_length_s": 6.26,
+    "roles": {
+      "hook": 1,
+      "other": 1,
+      "promise": 1,
+      "story": 7,
+      "turn": 4,
+      "payoff": 1,
+      "ask": 2,
+      "explain": 1
+    },
+    "turns": 10,
+    "turns_per_min": 5.33,
+    "devices_per_min": 6.93,
+    "promise_clear_s": 8,
+    "first_proof_s": 6,
+    "payoff_position": 0.63
+  }
+}

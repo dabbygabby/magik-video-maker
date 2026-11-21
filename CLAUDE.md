@@ -107,6 +107,11 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.
 
+> Decided 2026-11-21 (reel study in the studio, ADR 0021): the reel study is trained from the studio's *Reel study*
+> group (Reels, Rulebook, Playbook, Write a script, Script improvements); the old page on :4110 is retired. The engine
+> stays in `examples/reel-study` (`game/service.py`, served at `/api/reel-study` by `reelgen/studio/reel_study.py`);
+> each reel's anatomy, advice and Instagram stats are kept in git.
+
 **Claude: do not guess the HyperFrames API or CLI flags.** Read the installed skills and the repo
 README (`github.com/heygen-com/hyperframes`) first, and write down what you learn in
 `docs/hyperframes-notes.md`.

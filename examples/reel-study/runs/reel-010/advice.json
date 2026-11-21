@@ -1,0 +1,214 @@
+{
+  "reel": "reel-010",
+  "made": "2026-11-21T14:24:50+05:30",
+  "teaches_p": 0.83,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "Build your content on an eight-step story circle borrowed from a successful TV writer to reach more viewers.",
+      "quote": "The guy who wrote Rick and Morty writes his stories using this circle, and you can use it too to go viral more often.",
+      "t": 0,
+      "aspect": "structure",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel is a numbered explainer of the circle, not a story told through its eight steps.",
+      "id": "reel-010#1",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {
+        "P03": {
+          "agrees": 0.49,
+          "contradicts": 0.02
+        },
+        "P09": {
+          "agrees": 0.41,
+          "contradicts": 0.0
+        }
+      }
+    },
+    {
+      "advice": "Keep the first part of the story stable and settled, then move the second part into disorder and struggle.",
+      "quote": "The top half is order and the bottom half is chaos.",
+      "t": 9.8,
+      "aspect": "structure",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel moves evenly through list items, with no shift from stability into turmoil.",
+      "id": "reel-010#2",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {
+        "P09": {
+          "agrees": 0.33,
+          "contradicts": 0.05
+        }
+      }
+    },
+    {
+      "advice": "Center the story on one main character, either yourself or another person.",
+      "quote": "You have the main character, whether that's you or someone else",
+      "t": 14.7,
+      "aspect": "structure",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The creator narrates on camera but is not a character with a story arc.",
+      "id": "reel-010#3",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {}
+    },
+    {
+      "advice": "Give the main character a want they have not yet been able to satisfy.",
+      "quote": "then they have a need that is unfulfilled. They want something, they can't get it.",
+      "t": 18,
+      "aspect": "structure",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "No character with an unmet want appears; the reel only describes the step.",
+      "id": "reel-010#4",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {}
+    },
+    {
+      "advice": "Have the character leave their familiar situation to chase [the thing they want].",
+      "quote": "Three, they go out into the world in search of what they desire.",
+      "t": 22.2,
+      "aspect": "structure",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel describes this step but has no character setting off on a journey.",
+      "id": "reel-010#5",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {}
+    },
+    {
+      "advice": "Put the character through hardships and challenges.",
+      "quote": "Four, they are tested. They are put through trials and tribulations.",
+      "t": 25.6,
+      "aspect": "structure",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel names the step, but no character in it faces any test.",
+      "id": "reel-010#6",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {
+        "P09": {
+          "agrees": 0.55,
+          "contradicts": 0.0
+        },
+        "E87": {
+          "agrees": 0.42,
+          "contradicts": 0.0
+        },
+        "E89": {
+          "agrees": 0.5,
+          "contradicts": 0.0
+        }
+      }
+    },
+    {
+      "advice": "Let the character reach the goal they were pursuing.",
+      "quote": "Five, they get what they were after.",
+      "t": 29.4,
+      "aspect": "structure",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "No character in the reel reaches a goal; the step is only listed.",
+      "id": "reel-010#7",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {
+        "P10": {
+          "agrees": 0.3,
+          "contradicts": 0.06
+        }
+      }
+    },
+    {
+      "advice": "Make reaching the goal come at a price for the character.",
+      "quote": "Six, but it costs them something.",
+      "t": 31.1,
+      "aspect": "turns",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The 'but' twist is described as a step, not acted out in a story the reel tells.",
+      "id": "reel-010#8",
+      "agrees": [
+        "E89"
+      ],
+      "contradicts": [],
+      "status": "backs",
+      "match_p": {
+        "P09": {
+          "agrees": 0.4,
+          "contradicts": 0.01
+        },
+        "E87": {
+          "agrees": 0.55,
+          "contradicts": 0.01
+        },
+        "E89": {
+          "agrees": 0.82,
+          "contradicts": 0.0
+        }
+      }
+    },
+    {
+      "advice": "Bring the character back to where the story started.",
+      "quote": "Seventh, they return back to where they began.",
+      "t": 33.6,
+      "aspect": "structure",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel ends on a follow ask, not on a return to its opening situation.",
+      "id": "reel-010#9",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {}
+    },
+    {
+      "advice": "End with the character transformed, carrying both wounds and lessons from the journey.",
+      "quote": "And eight, they're now changed. They are not the same person who left. They have scar tissue. They have wisdom.",
+      "t": 36.2,
+      "aspect": "structure",
+      "platform": "any_social",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "No character changes over the reel; the last step is explained, not shown.",
+      "id": "reel-010#10",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {}
+    }
+  ],
+  "jev_tokens": 300451,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 32.8,
+    "cost_usd": 0.0974,
+    "attempts": 2,
+    "left_out": []
+  },
+  "matched": "2026-11-21T14:59:20+05:30"
+}

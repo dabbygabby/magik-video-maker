@@ -1,0 +1,118 @@
+{
+  "reel": "reel-015",
+  "made": "2026-11-21T14:25:38+05:30",
+  "teaches_p": 0.98,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "Don't build your content on recycling other creators' ideas or copying their videos word for word, because the platform flags unoriginal content and cuts its reach.",
+      "quote": "to those of you whose entire content strategy is recycling other people's ideas... you're cooked",
+      "t": 8,
+      "aspect": "off_screen",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "You can't tell from this reel alone whether the idea was copied from someone else.",
+      "id": "reel-015#1",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    },
+    {
+      "advice": "Avoid scripts and visuals that are machine-made or unoriginal, since the platform flags them and shows them to fewer people.",
+      "quote": "flagging unoriginal content heavily, including scripts and imagery, and reducing the reach of AI-based content",
+      "t": 16.5,
+      "aspect": "visuals",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "The footage is real talking-head video of the creator, and the only images added are screenshots of the official post.",
+      "id": "reel-015#2",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {}
+    },
+    {
+      "advice": "Don't hand every script to an AI tool to write or edit; write it yourself so you don't come across as an AI avatar.",
+      "quote": "outsourcing your every script to ChatGPT and having Claude edit them just means you're a glorified AI avatar",
+      "t": 24.9,
+      "aspect": "language",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "How the script was written can't be seen in the reel.",
+      "id": "reel-015#3",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    },
+    {
+      "advice": "Handwrite your scripts.",
+      "quote": "now would be a great time to handwrite some scripts",
+      "t": 37.4,
+      "aspect": "off_screen",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "The writing process isn't shown.",
+      "id": "reel-015#4",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    },
+    {
+      "advice": "Get ideas from offline sources such as books and podcasts and bring them onto the platform.",
+      "quote": "bring some offline ideas onto the platform, read books, podcasts",
+      "t": 43,
+      "aspect": "off_screen",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "The reel reacts to a platform announcement, so you can't tell where its ideas came from.",
+      "id": "reel-015#5",
+      "agrees": [],
+      "contradicts": [],
+      "status": "off_screen",
+      "match_p": {}
+    },
+    {
+      "advice": "Don't rely on hook templates or comment-bait hooks sold by content gurus as shortcuts.",
+      "quote": "content guru who sold you on comment hook for this AI clickbait content circus slop that will... give you fifty proven hooks",
+      "t": 55.4,
+      "aspect": "hook",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "It opens with a bold news claim backed by the official screenshot and has no comment-bait ask.",
+      "id": "reel-015#6",
+      "agrees": [],
+      "contradicts": [],
+      "status": "new",
+      "match_p": {
+        "P01": {
+          "agrees": 0.32,
+          "contradicts": 0.14
+        },
+        "E07": {
+          "agrees": 0.32,
+          "contradicts": 0.07
+        }
+      }
+    }
+  ],
+  "jev_tokens": 61111,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 51.9,
+    "cost_usd": 0.1439,
+    "attempts": 3,
+    "left_out": [
+      "item 6: `advice` quotes the reel ('an original story about yourself'); say it in general words and put the reel's words in `quote`"
+    ]
+  },
+  "matched": "2026-11-21T14:59:21+05:30"
+}

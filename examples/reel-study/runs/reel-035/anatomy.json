@@ -1,0 +1,683 @@
+{
+  "reel": "reel-035",
+  "version": 1,
+  "made": "2026-11-21T14:56:42+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 40.5,
+  "cost_usd": 0.429,
+  "screenshots_sent": 63,
+  "format": "list",
+  "production": "talking_head",
+  "measured": {
+    "duration_s": 125.74,
+    "words": 498,
+    "words_per_second": 3.96,
+    "words_per_second_by_third": [
+      3.65,
+      3.87,
+      4.37
+    ],
+    "first_word_s": 0.12,
+    "hook_words": "Somehow I gained 300,000 Instagram followers over the last",
+    "words_in_first_3s": 9,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.12,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 126,
+      "big_changes": 0,
+      "change_seconds": [],
+      "changes_per_10s": 0.0,
+      "longest_still_s": 3,
+      "mean_difference": 7.2
+    }
+  },
+  "read": {
+    "format": "list",
+    "format_detail": "Talking-head list of growth tips from a creator who gained 300K followers, said to get \"progressively more unhinged\", told seated at a desk with a legal pad",
+    "production": "talking_head",
+    "topic": "What a creator did to gain 300,000 Instagram followers in two months",
+    "audience": "Aspiring Instagram creators and small business owners, especially busy moms, who want to grow a following",
+    "hook": {
+      "said": "Somehow I gained 300,000 Instagram followers over the last two months, and I actually don't understand it.",
+      "on_screen": "300K NEW FOLLOWERS In 2 Months; then 114K followers -> 436K followers",
+      "picture": "Woman at a desk with a yellow legal pad, title text over the cabinets, then a follower-count before/after graphic",
+      "type": "number_or_result",
+      "promise": "A list of what she did to gain 300K followers, getting more unhinged as it goes",
+      "promise_clear_at": 8.9
+    },
+    "first_proof": {
+      "t": 4,
+      "what": "On-screen graphic showing 114K followers going to 436K followers"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 5.4,
+        "role": "hook",
+        "what": "Gained 300,000 followers in two months and doesn't understand it",
+        "picture": "Title text, then 114K -> 436K follower graphic, hands on cheeks"
+      },
+      {
+        "t0": 5.4,
+        "t1": 9,
+        "role": "promise",
+        "what": "Made a list that gets progressively more unhinged",
+        "picture": "Flips through the legal pad"
+      },
+      {
+        "t0": 9,
+        "t1": 12.6,
+        "role": "list_item",
+        "what": "Be original, authentic, go the extra mile; you already know that",
+        "picture": "same"
+      },
+      {
+        "t0": 12.6,
+        "t1": 18.2,
+        "role": "list_item",
+        "what": "Post 3-4 times a week, have a series, double down on what works",
+        "picture": "same"
+      },
+      {
+        "t0": 18.2,
+        "t1": 27.1,
+        "role": "list_item",
+        "what": "Social media isn't a main street; there's infinite space",
+        "picture": "Large arm gestures"
+      },
+      {
+        "t0": 27.1,
+        "t1": 33.7,
+        "role": "list_item",
+        "what": "Refine your bio weekly; it's for brand-new people",
+        "picture": "same"
+      },
+      {
+        "t0": 33.7,
+        "t1": 42.3,
+        "role": "list_item",
+        "what": "Bingeable highlights, ManyChat weekly, Repurpose.io to cross-post",
+        "picture": "same"
+      },
+      {
+        "t0": 42.3,
+        "t1": 47.2,
+        "role": "list_item",
+        "what": "Constantly open loops, explained",
+        "picture": "same"
+      },
+      {
+        "t0": 47.2,
+        "t1": 57.4,
+        "role": "list_item",
+        "what": "Stay one day ahead; films during naps, edits at night as a mom",
+        "picture": "same"
+      },
+      {
+        "t0": 57.4,
+        "t1": 74.5,
+        "role": "list_item",
+        "what": "Use good intentions; show your face, let people judge you",
+        "picture": "Hands raised around head"
+      },
+      {
+        "t0": 74.5,
+        "t1": 82,
+        "role": "list_item",
+        "what": "Learn storytelling; recommends two books",
+        "picture": "Book cover images pop up, correction note on screen"
+      },
+      {
+        "t0": 82,
+        "t1": 84.7,
+        "role": "list_item",
+        "what": "Be generous, give away what others charge for",
+        "picture": "same"
+      },
+      {
+        "t0": 84.7,
+        "t1": 98,
+        "role": "list_item",
+        "what": "Do the unscalable thing then outsource; husband took kids out Saturdays",
+        "picture": "same"
+      },
+      {
+        "t0": 98,
+        "t1": 107,
+        "role": "list_item",
+        "what": "Cut your hair short, really meaning have a distinctive personal element",
+        "picture": "same"
+      },
+      {
+        "t0": 107,
+        "t1": 115.2,
+        "role": "payoff",
+        "what": "Last one: iron infusion, ferritin at four, finally had energy",
+        "picture": "same"
+      },
+      {
+        "t0": 115.2,
+        "t1": 121.2,
+        "role": "other",
+        "what": "Heads off critics: I know, sometimes we need a shortcut",
+        "picture": "Dismissive hand wave"
+      },
+      {
+        "t0": 121.2,
+        "t1": 125.7,
+        "role": "other",
+        "what": "Still doesn't understand it, but here we are; hopefully helpful",
+        "picture": "Leans toward camera"
+      }
+    ],
+    "turns": [
+      {
+        "t": 11.7,
+        "kind": "contrast",
+        "what": "\"You already know that, though\" dismisses the obvious tips"
+      },
+      {
+        "t": 18.3,
+        "kind": "escalation",
+        "what": "Moves from tactics to the mindset of infinite space"
+      },
+      {
+        "t": 49.3,
+        "kind": "so",
+        "what": "Personal mom-schedule detail added"
+      },
+      {
+        "t": 98,
+        "kind": "twist",
+        "what": "\"Cut your hair short\" absurd tip, then walked back"
+      },
+      {
+        "t": 107,
+        "kind": "reveal",
+        "what": "Last item is an iron infusion, the most unhinged tip"
+      },
+      {
+        "t": 115.2,
+        "kind": "but",
+        "what": "Anticipates critics and defends the shortcut"
+      }
+    ],
+    "payoff": {
+      "t": 107,
+      "what": "The final, most unhinged tip: an iron infusion gave her the energy to create"
+    },
+    "retention_devices": [
+      {
+        "t": 2,
+        "device": "new_visual",
+        "what": "Title text overlay"
+      },
+      {
+        "t": 4,
+        "device": "reveal",
+        "what": "Before/after follower count graphic"
+      },
+      {
+        "t": 5.7,
+        "device": "open_loop",
+        "what": "List promised to get progressively more unhinged"
+      },
+      {
+        "t": 78,
+        "device": "new_visual",
+        "what": "Book covers and a correction note pop on screen"
+      },
+      {
+        "t": 98,
+        "device": "joke",
+        "what": "\"Cut your hair short\" then admits she doesn't mean it"
+      },
+      {
+        "t": 107,
+        "device": "promise_reminder",
+        "what": "\"And the last one is\" signals the end of the list"
+      },
+      {
+        "t": 117,
+        "device": "joke",
+        "what": "\"Blah, blah, blah, I know\" pre-empting commenters"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "300K NEW FOLLOWERS In 2 Months 300,000 Instagram",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "114K followers 436K followers actually don't",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "So, I made a list",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "get progressively",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "authentic, go the",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "You already know",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "carousel three to",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "Have a series",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "something does",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "a main street",
+        "framing": "medium"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "spaces",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "well over here, doesn't",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "have infinite space to",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "refine your bio once a",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "perfected and",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "is for brand new people",
+        "framing": "medium"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "Make your",
+        "framing": "medium"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "least once a week",
+        "framing": "medium"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "Use Repurpose.io to",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "post on one social",
+        "framing": "medium"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "it to the rest of them",
+        "framing": "medium"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "That just means when",
+        "framing": "medium"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "question, you kind of",
+        "framing": "medium"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "I like to be one day",
+        "framing": "medium"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "Because I'm a mom, I",
+        "framing": "medium"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "napping or maybe",
+        "framing": "medium"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "outside",
+        "framing": "medium"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "at night and then I",
+        "framing": "medium"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "person and you have",
+        "framing": "medium"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "good intentions, use",
+        "framing": "medium"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "intelligent and",
+        "framing": "medium"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "skills to perceive me",
+        "framing": "medium"
+      },
+      {
+        "t": 68,
+        "face": true,
+        "text": "am",
+        "framing": "medium"
+      },
+      {
+        "t": 70,
+        "face": true,
+        "text": "behind photos or Canva",
+        "framing": "medium"
+      },
+      {
+        "t": 72,
+        "face": true,
+        "text": "connection might not",
+        "framing": "medium"
+      },
+      {
+        "t": 74,
+        "face": true,
+        "text": "judgment call on you",
+        "framing": "medium"
+      },
+      {
+        "t": 76,
+        "face": true,
+        "text": "My favorite books",
+        "framing": "medium"
+      },
+      {
+        "t": 78,
+        "face": true,
+        "text": "ROBERT McKEE STORY SUBSTANCE, STRUCTURE, STYLE... and also",
+        "framing": "medium"
+      },
+      {
+        "t": 80,
+        "face": true,
+        "text": "*oops I said the name wrong. Storyworthy That one gave me a",
+        "framing": "medium"
+      },
+      {
+        "t": 82,
+        "face": true,
+        "text": "Be generous",
+        "framing": "medium"
+      },
+      {
+        "t": 84,
+        "face": true,
+        "text": "everybody else is",
+        "framing": "medium"
+      },
+      {
+        "t": 86,
+        "face": true,
+        "text": "for a season and then",
+        "framing": "medium"
+      },
+      {
+        "t": 88,
+        "face": true,
+        "text": "you can",
+        "framing": "medium"
+      },
+      {
+        "t": 90,
+        "face": true,
+        "text": "momentum, my",
+        "framing": "medium"
+      },
+      {
+        "t": 92,
+        "face": true,
+        "text": "the kids out for like",
+        "framing": "medium"
+      },
+      {
+        "t": 94,
+        "face": true,
+        "text": "Saturday morning",
+        "framing": "medium"
+      },
+      {
+        "t": 96,
+        "face": true,
+        "text": "content",
+        "framing": "medium"
+      },
+      {
+        "t": 98,
+        "face": true,
+        "text": "cut your hair",
+        "framing": "medium"
+      },
+      {
+        "t": 100,
+        "face": true,
+        "text": "hair",
+        "framing": "medium"
+      },
+      {
+        "t": 102,
+        "face": true,
+        "text": "something about like a",
+        "framing": "medium"
+      },
+      {
+        "t": 104,
+        "face": true,
+        "text": "personal element",
+        "framing": "medium"
+      },
+      {
+        "t": 106,
+        "face": true,
+        "text": "sets you apart just a",
+        "framing": "medium"
+      },
+      {
+        "t": 108,
+        "face": true,
+        "text": "I got an iron",
+        "framing": "medium"
+      },
+      {
+        "t": 110,
+        "face": true,
+        "text": "a four",
+        "framing": "medium"
+      },
+      {
+        "t": 112,
+        "face": true,
+        "text": "After I got the",
+        "framing": "medium"
+      },
+      {
+        "t": 114,
+        "face": true,
+        "text": "I finally had the energy",
+        "framing": "medium"
+      },
+      {
+        "t": 116,
+        "face": true,
+        "text": "and before people start",
+        "framing": "medium"
+      },
+      {
+        "t": 118,
+        "face": true,
+        "text": "root cause, blah, blah,",
+        "framing": "medium"
+      },
+      {
+        "t": 120,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 122,
+        "face": true,
+        "text": "I still don't totally",
+        "framing": "medium"
+      },
+      {
+        "t": 124,
+        "face": true,
+        "text": "But here we are",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "Continuous fast speech with no pauses over 0.6 s; no sound tags in the transcript"
+    },
+    "ending": {
+      "type": "payoff",
+      "last_line": "Hopefully that was helpful.",
+      "ask": "none",
+      "ask_text": "",
+      "loops": true
+    },
+    "emotions": [
+      "curiosity",
+      "amusement",
+      "relatability",
+      "inspiration"
+    ],
+    "structure": "Result-number hook, a promise that the list escalates, rapid-fire tips from obvious to personal to absurd, then the most surprising final item and a shrugging sign-off",
+    "notable": [
+      "Opens with a big follower number plus admitted confusion, which makes a big claim feel humble",
+      "Announces the list will get 'progressively more unhinged', so viewers wait for the strangest item at the end",
+      "Moves from obvious advice ('you already know that') to personal and absurd tips to keep it escalating",
+      "A single static desk shot with word captions; the only visual changes are a few pop-in graphics (follower count, book covers)",
+      "Ends by repeating the opening's 'I don't understand it', so the ending circles back to the hook"
+    ]
+  },
+  "derived": {
+    "face_share": 1.0,
+    "face_in_first_3s": true,
+    "text_share": 0.95,
+    "text_in_first_3s": true,
+    "framing_changes": 0,
+    "beats": 17,
+    "beat_length_s": 7.39,
+    "roles": {
+      "hook": 1,
+      "promise": 1,
+      "list_item": 12,
+      "payoff": 1,
+      "other": 2
+    },
+    "turns": 6,
+    "turns_per_min": 2.86,
+    "devices_per_min": 3.34,
+    "promise_clear_s": 8.9,
+    "first_proof_s": 4,
+    "payoff_position": 0.85
+  }
+}

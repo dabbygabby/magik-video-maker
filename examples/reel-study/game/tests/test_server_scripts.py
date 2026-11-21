@@ -9,6 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import server  # noqa: E402
+import service  # noqa: E402
 
 GOOD_ID = "script-20261121-101500"
 
@@ -17,7 +18,7 @@ GOOD_ID = "script-20261121-101500"
 def world(tmp_path, monkeypatch):
     (tmp_path / "scripts").mkdir()
     for k, v in (("ROOT", tmp_path), ("SCRIPTS", tmp_path / "scripts")):
-        monkeypatch.setattr(server, k, v)
+        monkeypatch.setattr(service, k, v)
     calls = {"new_script": [], "new_version": [], "spawn": [], "load": []}
     state = {"fail": None}
 
@@ -45,7 +46,7 @@ def world(tmp_path, monkeypatch):
     fake.load_script = load_script
     fake.list_scripts = lambda scripts: [{"id": GOOD_ID, "versions": 1}]
     monkeypatch.setitem(sys.modules, "scriptwriter", fake)
-    monkeypatch.setattr(server, "spawn_writer", lambda sid, n: calls["spawn"].append((sid, n)) or 4242)
+    monkeypatch.setattr(service, "spawn_writer", lambda sid, n: calls["spawn"].append((sid, n)) or 4242)
     srv = server.make_server("127.0.0.1", 0)
     port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()

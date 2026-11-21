@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { BookOpen, Clapperboard, Plus, RefreshCw, Sparkles } from "lucide-react";
+import { BookMarked, BookOpen, Clapperboard, Film, Lightbulb, PenLine, Plus, RefreshCw, Sparkles } from "lucide-react";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { useHarvestLibrary, useLibrarySummary } from "@/features/library/hooks";
 import { KINDS } from "@/features/library/kinds";
+import { useStudyOverview, useStudyQueue } from "@/features/reel-study/hooks";
 import { useStories } from "@/features/stories/hooks";
 import { useActiveTaskCount } from "@/features/tasks/hooks";
 import { relativeTime } from "@/lib/format";
@@ -30,6 +31,9 @@ export function AppSidebar() {
   const { data } = useLibrarySummary();
   const harvest = useHarvestLibrary();
   const drawing = useActiveTaskCount();
+  const overview = useStudyOverview();
+  const queue = useStudyQueue();
+  const studyBusy = !!queue.data && (!!queue.data.playing || queue.data.queued > 0 || queue.data.waiting > 0);
   const counts = new Map(data?.kinds.map((k) => [k.kind, k.count]));
 
   return (
@@ -60,6 +64,60 @@ export function AppSidebar() {
                 <SidebarMenuButton isActive={pathname === "/stories/new"} tooltip="New story" render={<Link href="/stories/new" />}>
                   <Plus />
                   <span>New story</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>Reel study</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={pathname.startsWith("/reel-study/reels") || pathname.startsWith("/reel-study/jobs")}
+                  tooltip="Reels"
+                  render={<Link href="/reel-study/reels" />}
+                >
+                  <Film />
+                  <span>Reels</span>
+                </SidebarMenuButton>
+                {studyBusy ? (
+                  <SidebarMenuBadge>
+                    <Spinner className="size-3" />
+                  </SidebarMenuBadge>
+                ) : (
+                  overview.data && <SidebarMenuBadge>{overview.data.counts.reels_scored}</SidebarMenuBadge>
+                )}
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={pathname.startsWith("/reel-study/rulebook")}
+                  tooltip="Rulebook"
+                  render={<Link href="/reel-study/rulebook" />}
+                >
+                  <BookMarked />
+                  <span>Rulebook</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={pathname.startsWith("/reel-study/playbook")}
+                  tooltip="Playbook"
+                  render={<Link href="/reel-study/playbook" />}
+                >
+                  <Lightbulb />
+                  <span>Playbook</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={pathname.startsWith("/reel-study/write")}
+                  tooltip="Write a script"
+                  render={<Link href="/reel-study/write" />}
+                >
+                  <PenLine />
+                  <span>Write a script</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>

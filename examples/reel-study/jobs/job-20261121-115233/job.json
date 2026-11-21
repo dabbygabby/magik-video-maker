@@ -1,0 +1,761 @@
+{
+  "id": "job-20261121-115233",
+  "created": "2026-11-21T11:52:33+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DePGWqgThxq/",
+    "shortcode": "DePGWqgThxq"
+  },
+  "video": {
+    "original_name": "ig-DePGWqgThxq.mp4",
+    "file": "input/ig-DePGWqgThxq.mp4",
+    "size": 4248215,
+    "duration": 48.74
+  },
+  "meta": {
+    "creator": "canwebuildthis",
+    "creator_name": "Can We Build This?",
+    "views": 2193918,
+    "likes": 106196,
+    "comments": 360,
+    "shares": 40011,
+    "posted": "2026-10-08",
+    "duration": 48.73699951171875,
+    "creator_id": "26988139426",
+    "verified": false,
+    "account_type": "creator",
+    "reposts": 3445,
+    "counts_hidden": false,
+    "posted_at": "2026-10-08T14:00:07+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "canwebuildthis",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": true,
+    "from_template": false,
+    "age_days": 43.7,
+    "views_per_day": 50204,
+    "share_rate": 18.2,
+    "like_rate": 48.4,
+    "comment_rate": 0.2,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T11:52:40+05:30",
+    "caption": "she said no sixty-one times. that's the job.\n\nwhat's the pettiest thing you've made your AI redo?\n\n#claude #claudecode #vibecoding #aitools #developerhumor",
+    "format": "skit",
+    "url": "https://www.instagram.com/reel/DePGWqgThxq/"
+  },
+  "estimate": {
+    "rounds": 15,
+    "calls": 50,
+    "minutes": 7,
+    "jev_requests": 32
+  },
+  "reel": "reel-013",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:52:33+05:30",
+      "ended": "2026-11-21T11:52:40+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:55:42+05:30",
+      "ended": "2026-11-21T11:55:48+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:55:48+05:30",
+      "ended": "2026-11-21T11:55:48+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:55:48+05:30",
+      "ended": "2026-11-21T11:56:47+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 32,
+      "total": 32,
+      "started": "2026-11-21T11:55:48+05:30",
+      "ended": "2026-11-21T11:56:47+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:56:47+05:30",
+      "ended": "2026-11-21T11:56:47+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 16,
+      "total": 16,
+      "started": "2026-11-21T11:56:47+05:30",
+      "ended": "2026-11-21T11:57:10+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:57:10+05:30",
+      "ended": "2026-11-21T11:57:10+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:57:10+05:30",
+      "ended": "2026-11-21T11:57:28+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "The client just called. They said it's the best work they've seen.",
+      "twin_said": "Claude, the client loved it. They said it's perfect.",
+      "actual_said": "Claude, the client said it's great.",
+      "book_total": 7.2,
+      "twin_total": 7.38,
+      "lead": -0.18
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "They just want a few small changes.",
+      "twin_said": "They just want a few small changes.",
+      "actual_said": "That's great. I didn't build it.",
+      "book_total": 7.27,
+      "twin_total": 7.59,
+      "lead": -0.32
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So what's the problem?",
+      "twin_said": "You did. I just copied it.",
+      "actual_said": "You did. I wrote four thousand lines.",
+      "book_total": 5.52,
+      "twin_total": 6.21,
+      "lead": -0.69
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "You said, make it better. Forty times.",
+      "twin_said": "You knew which ones mattered.",
+      "actual_said": "You deleted three thousand. They were",
+      "book_total": 6.64,
+      "twin_total": 7.39,
+      "lead": -0.75
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "They were the right three thousand.",
+      "twin_said": "They were the right three thousand.",
+      "actual_said": "bad. I didn't know that. You did.",
+      "book_total": 7.65,
+      "twin_total": 7.33,
+      "lead": 0.32
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "I can write code. You know what's worth keeping.",
+      "twin_said": "I can write code. You know what's good.",
+      "actual_said": "I just said no a lot. Sixty-one times.",
+      "book_total": 6.3,
+      "twin_total": 6.28,
+      "lead": 0.02
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "That was the hard part. Thank you.",
+      "twin_said": "Every no made it better.",
+      "actual_said": "You counted? You said it very",
+      "book_total": 5.37,
+      "twin_total": 4.18,
+      "lead": 1.19
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "politely. Every single time.",
+      "twin_said": "kindly. Every time. That's what mattered.",
+      "actual_said": "clearly. Anyone can say no. I",
+      "book_total": 6.77,
+      "twin_total": 7.04,
+      "lead": -0.27
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "I didn't do anything special. Most people don't.",
+      "twin_said": "I didn't do anything special.",
+      "actual_said": "can't. I say, \"You're absolutely right.\"",
+      "book_total": 6.2,
+      "twin_total": 5.67,
+      "lead": 0.53
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "That's... the saddest thing I've ever heard.",
+      "twin_said": "Even when you're wrong.",
+      "actual_said": "That's true. You said no at",
+      "book_total": 5.03,
+      "twin_total": 6.0,
+      "lead": -0.97
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "1 AM. To a blue button. So I clicked yes.",
+      "twin_said": "1 AM. To a blue button. And then you",
+      "actual_said": "1:00 AM to a blue. It was the wrong",
+      "book_total": 7.29,
+      "twin_total": 7.51,
+      "lead": -0.22
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "blue. ... You're absolutely right.",
+      "twin_said": "blue. And you were right. That's why I'm here.",
+      "actual_said": "blue. It was the wrong blue.",
+      "book_total": 7.02,
+      "twin_total": 7.49,
+      "lead": -0.47
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Knowing that is the job.",
+      "twin_said": "Knowing that is the job.",
+      "actual_said": "Knowing that is the job. Okay,",
+      "book_total": 7.84,
+      "twin_total": 8.37,
+      "lead": -0.53
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Okay, fine. Keep the blue. Goodnight.",
+      "twin_said": "Okay, fine. One more try.",
+      "actual_said": "it's good. It's great. The",
+      "book_total": 5.88,
+      "twin_total": 5.3,
+      "lead": 0.58
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "The blue is right now.",
+      "twin_said": "The client will never notice. But I did.",
+      "actual_said": "footer's two pixels off. It's 1:00 AM.",
+      "book_total": 5.4,
+      "twin_total": 6.1,
+      "lead": -0.7
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.74,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "I'm fixing it anyway.",
+      "twin_said": "Nobody will notice. ...I'll notice.",
+      "actual_said": "Two pixels, Claude.",
+      "book_total": 5.75,
+      "twin_total": 6.8,
+      "lead": -1.05
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T11:52:40+05:30",
+      "text": "Downloaded: @canwebuildthis, 2,193,918 views, 106,196 likes, 360 comments, 40,011 shares, 0:49"
+    },
+    {
+      "t": "2026-11-21T11:55:48+05:30",
+      "text": "Breakdown done: 48.7 s, 49 screenshots, 100 words"
+    },
+    {
+      "t": "2026-11-21T11:55:48+05:30",
+      "text": "Dealt reel-013: 15 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T11:55:57+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:55:59+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:00+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:01+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:01+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:02+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:05+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:07+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T11:56:07+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:11+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:12+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:14+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:16+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:17+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:18+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:21+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:21+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:22+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:25+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:28+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:28+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:29+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:30+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:32+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:34+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:37+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:38+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:39+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:40+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:41+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:42+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:46+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:47+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:56:47+05:30",
+      "text": "Format: skit (the note-taker called it: animated two-character skit)"
+    },
+    {
+      "t": "2026-11-21T11:56:47+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T11:56:54+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:56:54+05:30",
+      "text": "Round 4 judged: with the rulebook 7.65, without it 7.33"
+    },
+    {
+      "t": "2026-11-21T11:56:55+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:56:55+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 7.20, without it 7.38"
+    },
+    {
+      "t": "2026-11-21T11:56:55+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:56:55+05:30",
+      "text": "Round 7 judged: with the rulebook 6.77, without it 7.04"
+    },
+    {
+      "t": "2026-11-21T11:56:55+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:56:55+05:30",
+      "text": "Round 2 judged: with the rulebook 5.52, without it 6.21"
+    },
+    {
+      "t": "2026-11-21T11:56:56+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T11:56:56+05:30",
+      "text": "Round 5 judged: with the rulebook 6.30, without it 6.28"
+    },
+    {
+      "t": "2026-11-21T11:56:58+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T11:56:58+05:30",
+      "text": "Round 6 judged: with the rulebook 5.37, without it 4.18"
+    },
+    {
+      "t": "2026-11-21T11:56:58+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:56:58+05:30",
+      "text": "Round 3 judged: with the rulebook 6.64, without it 7.39"
+    },
+    {
+      "t": "2026-11-21T11:57:02+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:57:02+05:30",
+      "text": "Round 8 judged: with the rulebook 6.20, without it 5.67"
+    },
+    {
+      "t": "2026-11-21T11:57:02+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:57:02+05:30",
+      "text": "Round 11 judged: with the rulebook 7.02, without it 7.49"
+    },
+    {
+      "t": "2026-11-21T11:57:03+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T11:57:03+05:30",
+      "text": "Round 1 judged: with the rulebook 7.27, without it 7.59"
+    },
+    {
+      "t": "2026-11-21T11:57:04+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:57:04+05:30",
+      "text": "Round 9 judged: with the rulebook 5.03, without it 6.00"
+    },
+    {
+      "t": "2026-11-21T11:57:04+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:57:04+05:30",
+      "text": "Round 10 judged: with the rulebook 7.29, without it 7.51"
+    },
+    {
+      "t": "2026-11-21T11:57:07+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:57:07+05:30",
+      "text": "Round 14 judged: with the rulebook 5.40, without it 6.10"
+    },
+    {
+      "t": "2026-11-21T11:57:07+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T11:57:07+05:30",
+      "text": "Round 12 judged: with the rulebook 7.84, without it 8.37"
+    },
+    {
+      "t": "2026-11-21T11:57:08+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:57:08+05:30",
+      "text": "Round 13 judged: with the rulebook 5.88, without it 5.30"
+    },
+    {
+      "t": "2026-11-21T11:57:10+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:57:10+05:30",
+      "text": "Round 15 judged: with the rulebook 5.75, without it 6.80"
+    },
+    {
+      "t": "2026-11-21T11:57:10+05:30",
+      "text": "E10: hypothesis to rule (39 wins on 12 creators, net 6.5)"
+    },
+    {
+      "t": "2026-11-21T11:57:10+05:30",
+      "text": "Scored: lead -0.21"
+    },
+    {
+      "t": "2026-11-21T11:57:28+05:30",
+      "text": "New hypothesis E58: In a two-character skit where the human downplays her own part in a short line ('I just did [small thing]'), the other character answers at once with an exact count of how many times she did it (a two-digit number, not a round one). The human's next line is a 2-word surprised question about the counting itself ('You [counted/tracked]?'), not thanks or modesty. The count and the surprised question sit in back-to-back 3-second windows."
+    },
+    {
+      "t": "2026-11-21T11:57:28+05:30",
+      "text": "New hypothesis E59: When an AI character in a skit gets the claim 'anyone can do [X]', it answers in 1-2 words that it can't. It then mocks its own best-known flaw by quoting, word for word, the stock phrase it really tends to say (for example, how it agrees with users). The self-mocking quote is the joke of that window and follows the claim within about 3 seconds."
+    },
+    {
+      "t": "2026-11-21T11:57:28+05:30",
+      "text": "New hypothesis E60: A skit about perfectionism ends without resolving the tension. Right after the human finally accepts the praise in 2-3 words, she raises a new tiny flaw stated as a precise number ('[N] pixels off'). The other character objects by naming the late hour. She replies by repeating only the number and unit, plus the character's name. The final shot is a wide, flat-faced stare at the screen, with no wrap-up and no ask to the viewer."
+    },
+    {
+      "t": "2026-11-21T11:57:29+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T11:57:29+05:30",
+      "text": "Freed 54.0 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.21,
+    "hook_lead": -0.18,
+    "book_total": 6.45,
+    "twin_total": 6.66,
+    "movements": [
+      {
+        "id": "E10",
+        "statement": "When the line turns or a new point starts, the picture changes in the same second: a new on-screen element arrives with it.",
+        "from": "hypothesis",
+        "to": "rule",
+        "why": "39 wins on 12 creators, net 6.5"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E58",
+        "statement": "In a two-character skit where the human downplays her own part in a short line ('I just did [small thing]'), the other character answers at once with an exact count of how many times she did it (a two-digit number, not a round one). The human's next line is a 2-word surprised question about the counting itself ('You [counted/tracked]?'), not thanks or modesty. The count and the surprised question sit in back-to-back 3-second windows."
+      },
+      {
+        "id": "E59",
+        "statement": "When an AI character in a skit gets the claim 'anyone can do [X]', it answers in 1-2 words that it can't. It then mocks its own best-known flaw by quoting, word for word, the stock phrase it really tends to say (for example, how it agrees with users). The self-mocking quote is the joke of that window and follows the claim within about 3 seconds."
+      },
+      {
+        "id": "E60",
+        "statement": "A skit about perfectionism ends without resolving the tension. Right after the human finally accepts the praise in 2-3 words, she raises a new tiny flaw stated as a precise number ('[N] pixels off'). The other character objects by naming the late hour. She replies by repeating only the number and unit, plus the character's name. The final shot is a wide, flat-faced stare at the screen, with no wrap-up and no ask to the viewer."
+      }
+    ]
+  },
+  "calls_made": 50,
+  "cost_usd": 9.243545,
+  "jev_requests": 32,
+  "jev_tokens": 349182,
+  "jev_cost_usd": 0.014665,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T11:52:40+05:30",
+      "views": 2193918,
+      "likes": 106196,
+      "comments": 360,
+      "shares": 40011,
+      "reposts": 3445,
+      "followers": null
+    }
+  ],
+  "cleaned": {
+    "at": "2026-11-21T11:57:29+05:30",
+    "freed_mb": 54.0,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

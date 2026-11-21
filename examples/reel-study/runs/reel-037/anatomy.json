@@ -1,0 +1,761 @@
+{
+  "reel": "reel-037",
+  "version": 1,
+  "made": "2026-11-21T15:03:48+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 45.5,
+  "cost_usd": 0.5068,
+  "screenshots_sent": 78,
+  "format": "story",
+  "production": "animation",
+  "measured": {
+    "duration_s": 77.44,
+    "words": 199,
+    "words_per_second": 2.57,
+    "words_per_second_by_third": [
+      2.52,
+      2.48,
+      2.71
+    ],
+    "first_word_s": 0.24,
+    "hook_words": "जिस काम में रेखा सबसे तेज थी, वही उसकी",
+    "words_in_first_3s": 9,
+    "silences": 1,
+    "longest_silence_s": 1.68,
+    "silent_share": 0.02,
+    "silent_tail_s": 0.74,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "hin",
+    "picture": {
+      "seconds": 78,
+      "big_changes": 12,
+      "change_seconds": [
+        16,
+        18,
+        20,
+        27,
+        33,
+        41,
+        48,
+        55,
+        60,
+        65,
+        71,
+        75
+      ],
+      "changes_per_10s": 1.54,
+      "longest_still_s": 6,
+      "mean_difference": 9.9
+    }
+  },
+  "read": {
+    "format": "story",
+    "format_detail": "Animated case story of a home tailor that uses a famous economics example (comparative advantage) to explain a fix, then shows the result",
+    "production": "animation",
+    "topic": "A home tailor learns to hand off low-value small jobs and focus on blouses, which pay more (comparative advantage)",
+    "audience": "Hindi-speaking small home-business owners, especially women running tailoring or shop businesses",
+    "hook": {
+      "said": "जिस काम में रेखा सबसे तेज थी, वही उसकी कमाई खा रहा था।",
+      "on_screen": "Sabse tez kaam, sabse bada GHAATA",
+      "picture": "Animated tired tailor at a sewing machine with a stack of cloth",
+      "type": "curiosity_gap",
+      "promise": "Why the job you are fastest at can be costing you money",
+      "promise_clear_at": 4.6
+    },
+    "first_proof": {
+      "t": 25.6,
+      "what": "Day of small jobs earns ₹800 vs four blouses ₹1600, shown on a balance scale"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 4.6,
+        "role": "hook",
+        "what": "Her fastest work was eating her earnings",
+        "picture": "Tired tailor, headline GHAATA"
+      },
+      {
+        "t0": 4.6,
+        "t1": 12.5,
+        "role": "story",
+        "what": "Rekha does tailoring at home; pico, fall, alteration, 10-12 small jobs a day",
+        "picture": "Clock spins, day turns to night, labels and the pile of clothes build up"
+      },
+      {
+        "t0": 12.5,
+        "t1": 20.1,
+        "role": "story",
+        "what": "Oldest customer calls: you never have time, I went to a boutique",
+        "picture": "Phone rings, split screen with customer, then the customer at a boutique"
+      },
+      {
+        "t0": 20.1,
+        "t1": 26.6,
+        "role": "proof",
+        "what": "Daughter asks how much she earned; small jobs ₹800",
+        "picture": "Night scene with daughter, ₹800 shown"
+      },
+      {
+        "t0": 26.6,
+        "t1": 32.3,
+        "role": "turn",
+        "what": "If she sewed blouses: four blouses ₹1600, double",
+        "picture": "Balance scale graphic, 2 GUNA badge"
+      },
+      {
+        "t0": 32.3,
+        "t1": 45.6,
+        "role": "explain",
+        "what": "Lawyer types faster than her secretary but lets the secretary type, or her fees are lost",
+        "picture": "Law office scene, then the lawyer alone with a clock and a bag of case fees"
+      },
+      {
+        "t0": 45.6,
+        "t1": 48.1,
+        "role": "explain",
+        "what": "This is called comparative advantage",
+        "picture": "Title card: Comparative Advantage, David Ricardo 1817"
+      },
+      {
+        "t0": 48.1,
+        "t1": 54.6,
+        "role": "list_item",
+        "what": "Three changes: taught pico-fall to the neighbour's daughter, who keeps 70 of every 100",
+        "picture": "Rekha teaching a girl, ₹30/₹70 labels"
+      },
+      {
+        "t0": 54.6,
+        "t1": 59.9,
+        "role": "list_item",
+        "what": "Alteration only 5-7 pm, the rest of the day only blouses",
+        "picture": "Timetable note being written"
+      },
+      {
+        "t0": 59.9,
+        "t1": 64.6,
+        "role": "list_item",
+        "what": "No rushed blouses, every customer gets a fixed date",
+        "picture": "Dress form, customer, 'Pakki date' label"
+      },
+      {
+        "t0": 64.6,
+        "t1": 70.9,
+        "role": "payoff",
+        "what": "Weekly blouses go from 3 to 12 in two months; old customer returns with two friends",
+        "picture": "Calendar, bar chart 3 to 12, customer and friends at the door"
+      },
+      {
+        "t0": 70.9,
+        "t1": 74.3,
+        "role": "payoff",
+        "what": "Moral: what you do well, you don't have to do yourself",
+        "picture": "Moral written as a headline"
+      },
+      {
+        "t0": 74.3,
+        "t1": 77.4,
+        "role": "ask",
+        "what": "Follow Dukaan Didi for tips like this",
+        "picture": "Follow button card"
+      }
+    ],
+    "turns": [
+      {
+        "t": 12.5,
+        "kind": "escalation",
+        "what": "Oldest customer leaves for a boutique"
+      },
+      {
+        "t": 26.8,
+        "kind": "contrast",
+        "what": "What if the same day went to blouses: double the money"
+      },
+      {
+        "t": 32.3,
+        "kind": "other",
+        "what": "Cuts away to an economics example about a lawyer"
+      },
+      {
+        "t": 48.1,
+        "kind": "so",
+        "what": "Rekha applies it with three changes"
+      },
+      {
+        "t": 64.6,
+        "kind": "reveal",
+        "what": "Result: 3 to 12 blouses a week, the customer returns"
+      }
+    ],
+    "payoff": {
+      "t": 64.6,
+      "what": "Weekly blouses rise from 3 to 12 in two months and the lost customer returns with two friends"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "open_loop",
+        "what": "Paradox: fastest work causing the biggest loss"
+      },
+      {
+        "t": 16,
+        "device": "new_visual",
+        "what": "Split-screen phone call"
+      },
+      {
+        "t": 26.8,
+        "device": "question_to_viewer",
+        "what": "What if she sewed blouses that day?"
+      },
+      {
+        "t": 31,
+        "device": "reveal",
+        "what": "2 GUNA badge on the scale"
+      },
+      {
+        "t": 33,
+        "device": "pattern_interrupt",
+        "what": "Sudden switch to a lawyer's office"
+      },
+      {
+        "t": 47,
+        "device": "reveal",
+        "what": "Concept named on a title card"
+      },
+      {
+        "t": 49,
+        "device": "list_counter",
+        "what": "3 KAAM"
+      },
+      {
+        "t": 67,
+        "device": "reveal",
+        "what": "Bar chart 3 to 12"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "Sabse tez kaam, sabse bada GHAATA",
+        "framing": "graphic"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Sabse tez kaam, sabse bada GHAATA",
+        "framing": "graphic"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "Sabse tez kaam, sabse bada GHAATA",
+        "framing": "graphic"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "wahi uski kamaai",
+        "framing": "graphic"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "kha raha tha.",
+        "framing": "graphic"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "Rekha ghar",
+        "framing": "graphic"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "ladies tailoring karti",
+        "framing": "graphic"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "Din",
+        "framing": "graphic"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "Pico Din bhar pico,",
+        "framing": "graphic"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "Pico Fall Alteration fall, alteration...",
+        "framing": "graphic"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "10-12 kaam roz Pico Fall Alteration 10-12",
+        "framing": "graphic"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "10-12 kaam roz Pico Fall Alteration 10-12 CHHOTE kaam.",
+        "framing": "graphic"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "",
+        "framing": "graphic"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "Phir sabse",
+        "framing": "graphic"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "customer ka phone",
+        "framing": "graphic"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "",
+        "framing": "graphic"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "\"Rekha ji, aapke",
+        "framing": "graphic"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "TIME hi nahi",
+        "framing": "graphic"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "Purani customer gayi boutique BOUTIQUE shaadi",
+        "framing": "graphic"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "Purani customer gayi boutique BOUTIQUE boutique se",
+        "framing": "graphic"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "",
+        "framing": "graphic"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "beti ne poocha,",
+        "framing": "graphic"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "\"Mummy,",
+        "framing": "graphic"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "\"Mummy, aaj kitna kamaya?\"",
+        "framing": "graphic"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "Din bhar",
+        "framing": "graphic"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "chhote kaam...",
+        "framing": "graphic"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "Din bhar: chhote kaam ₹800 Rs 800.",
+        "framing": "graphic"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "1 din Chhote kaam ₹800 Aur agar",
+        "framing": "graphic"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "1 din Chhote kaam ₹800 blouse",
+        "framing": "graphic"
+      },
+      {
+        "t": 29,
+        "face": false,
+        "text": "1 din Chhote kaam ₹800 blouse silti?",
+        "framing": "graphic"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "1 din Chhote kaam ₹800 4 blouse ₹1,600 4 blouse... Rs 1,600.",
+        "framing": "graphic"
+      },
+      {
+        "t": 31,
+        "face": false,
+        "text": "1 din 2 GUNA Chhote kaam ₹800 4 blouse ₹1,600 Seedha",
+        "framing": "graphic"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "1 din 2 GUNA Chhote kaam ₹800 4 blouse ₹1,600 Seedha 2 GUNA.",
+        "framing": "graphic"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "ADVOCATE ek",
+        "framing": "graphic"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "ADVOCATE ek mashhoor misaal hai.",
+        "framing": "graphic"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "ADVOCATE Shehar ki",
+        "framing": "graphic"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "ADVOCATE sabse badi vakeel,",
+        "framing": "graphic"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "ADVOCATE apni secretary",
+        "framing": "graphic"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "Lawyer zyada tez type karti hai... ADVOCATE tez TYPE karti",
+        "framing": "graphic"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "Phir bhi typing, secretary karti hai ADVOCATE Phir",
+        "framing": "graphic"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "Phir bhi typing, secretary karti hai CASE secretary",
+        "framing": "graphic"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "Case Fees secretary karti hai.",
+        "framing": "graphic"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "Case Fees Kyunki jitni der",
+        "framing": "graphic"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "Case Fees vakeel type karegi...",
+        "framing": "graphic"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "Case Fees utni der case",
+        "framing": "graphic"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "Case Fees FEES doobegi.",
+        "framing": "graphic"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "Case Fees Ise kehte",
+        "framing": "graphic"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "COMPARATIVE ADVANTAGE David Ricardo, 1817 Case Fees comparative",
+        "framing": "graphic"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "comparative advantage.",
+        "framing": "graphic"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "3 KAAM 3 kaam",
+        "framing": "graphic"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "Pico-fall Pico",
+        "framing": "graphic"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "Pico-fall ki beti",
+        "framing": "graphic"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "ki beti ko sikhaaya...",
+        "framing": "graphic"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "₹30 Helper ₹70 70",
+        "framing": "graphic"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "Rekha ₹30 Helper ₹70 30",
+        "framing": "graphic"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "Rekha ka time-table S Alteration",
+        "framing": "graphic"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "Rekha ka time-table Shaam 5-7: shaam",
+        "framing": "graphic"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "Rekha ka time-table Shaam 5-7: Alteration shaam 5 se 7.",
+        "framing": "graphic"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "Rekha ka time-table Shaam 5-7: Alteration Baaki d Baaki poora",
+        "framing": "graphic"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "Rekha ka time-table Shaam 5-7: Alteration Baaki din: Sirf BL sirf",
+        "framing": "graphic"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "Rekha ka time-table Shaam 5-7: Alteration Baaki din: Sirf BLOUSE",
+        "framing": "graphic"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "Bina jaldbaazi jaldbaazi",
+        "framing": "graphic"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "Bina jaldbaazi jaldbaazi mein nahi silta,",
+        "framing": "graphic"
+      },
+      {
+        "t": 63,
+        "face": true,
+        "text": "aur har customer",
+        "framing": "graphic"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "Pakki date pakki date.",
+        "framing": "graphic"
+      },
+      {
+        "t": 65,
+        "face": true,
+        "text": "MAHINA 1 2 mahine",
+        "framing": "graphic"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "MAHINA 2 hafte ke blouse...",
+        "framing": "graphic"
+      },
+      {
+        "t": 67,
+        "face": true,
+        "text": "Blouse har hafte 12 3 Pehle Ab 3 se 12.",
+        "framing": "graphic"
+      },
+      {
+        "t": 68,
+        "face": true,
+        "text": "Purani customer",
+        "framing": "graphic"
+      },
+      {
+        "t": 69,
+        "face": true,
+        "text": "Wapas aayi! bhi WAPAS aayi...",
+        "framing": "graphic"
+      },
+      {
+        "t": 70,
+        "face": true,
+        "text": "+ 2 saheliyan 2 saheliyon",
+        "framing": "graphic"
+      },
+      {
+        "t": 71,
+        "face": true,
+        "text": "Jo aap achha karte ho...",
+        "framing": "graphic"
+      },
+      {
+        "t": 72,
+        "face": true,
+        "text": "Jo aap achha karte ho...",
+        "framing": "graphic"
+      },
+      {
+        "t": 73,
+        "face": true,
+        "text": "Jo aap achha karte ho... zaroori nahi woh",
+        "framing": "graphic"
+      },
+      {
+        "t": 74,
+        "face": true,
+        "text": "Jo aap achha karte ho... zaroori nahi woh AAP hi karo.",
+        "framing": "graphic"
+      },
+      {
+        "t": 75,
+        "face": true,
+        "text": "DD DukaanDidi Follow ke liye",
+        "framing": "graphic"
+      },
+      {
+        "t": 76,
+        "face": true,
+        "text": "DD DukaanDidi Follow Dukaan",
+        "framing": "graphic"
+      },
+      {
+        "t": 77,
+        "face": true,
+        "text": "DD DukaanDidi Follow Dukaan Didi.",
+        "framing": "graphic"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "voiceover_only",
+      "notes": "One Hindi narrator voices all characters' lines; there are no sound tags, and the phone-ringing lines drawn at 12 s suggest a ring but it cannot be confirmed"
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "ऐसे ही tips के लिए follow करें दुकान दीदी।",
+      "ask": "follow",
+      "ask_text": "ऐसे ही tips के लिए follow करें दुकान दीदी",
+      "loops": false
+    },
+    "emotions": [
+      "worry",
+      "curiosity",
+      "relief",
+      "pride"
+    ],
+    "structure": "Paradox hook, then the character's pain (busy but losing customers), then the earnings compared with numbers, then an outside textbook example and the named concept, then three changes, then the measured result and a one-line moral, then a follow ask",
+    "notable": [
+      "The hook states a paradox (the strongest skill is the biggest loss) in both narration and a big headline",
+      "Abstract economics is shown through simple rupee numbers on a balance-scale graphic before the concept is named",
+      "An outside example in a different setting is placed between the problem and the fix, and the concept gets a title card with its source",
+      "Every number gets a label or chart on screen (₹800 vs ₹1600, 70/30, 3 to 12 bars)",
+      "The character who left at the start comes back at the end, which closes the story"
+    ]
+  },
+  "derived": {
+    "face_share": 0.92,
+    "face_in_first_3s": true,
+    "text_share": 0.96,
+    "text_in_first_3s": true,
+    "framing_changes": 0,
+    "beats": 13,
+    "beat_length_s": 5.95,
+    "roles": {
+      "hook": 1,
+      "story": 2,
+      "proof": 1,
+      "turn": 1,
+      "explain": 2,
+      "list_item": 3,
+      "payoff": 2,
+      "ask": 1
+    },
+    "turns": 5,
+    "turns_per_min": 3.87,
+    "devices_per_min": 6.2,
+    "promise_clear_s": 4.6,
+    "first_proof_s": 25.6,
+    "payoff_position": 0.83
+  }
+}

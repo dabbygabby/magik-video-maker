@@ -1,0 +1,763 @@
+{
+  "reel": "reel-026",
+  "version": 1,
+  "made": "2026-11-21T14:27:27+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 36.4,
+  "cost_usd": 0.4156,
+  "screenshots_sent": 63,
+  "format": "list",
+  "production": "mixed",
+  "measured": {
+    "duration_s": 124.4,
+    "words": 455,
+    "words_per_second": 3.66,
+    "words_per_second_by_third": [
+      3.67,
+      3.62,
+      3.69
+    ],
+    "first_word_s": 0.14,
+    "hook_words": "You know, philomaths are my favorite species. They are people",
+    "words_in_first_3s": 10,
+    "silences": 1,
+    "longest_silence_s": 0.82,
+    "silent_share": 0.01,
+    "silent_tail_s": 0.14,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 125,
+      "big_changes": 90,
+      "change_seconds": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        36,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        52,
+        53,
+        55,
+        56,
+        57,
+        59,
+        60,
+        62,
+        65,
+        66,
+        67,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        80,
+        81,
+        83,
+        84,
+        85,
+        87,
+        89,
+        91,
+        93,
+        94,
+        95,
+        96,
+        98,
+        99,
+        100,
+        102,
+        103,
+        104,
+        105,
+        106,
+        108,
+        110,
+        111,
+        112,
+        115,
+        117,
+        118,
+        121,
+        122,
+        124
+      ],
+      "changes_per_10s": 7.2,
+      "longest_still_s": 1,
+      "mean_difference": 53.0
+    }
+  },
+  "read": {
+    "format": "list",
+    "format_detail": "Talking-head series episode recommending three learning websites, cut with screen recordings and illustrations of each site",
+    "production": "mixed",
+    "topic": "Three websites for people who love learning: a science simulation site, a camera simulator, and a gadget design tool",
+    "audience": "Curious learners and self-improvement or tech-interested viewers who enjoy learning for fun",
+    "hook": {
+      "said": "You know, philomaths are my favorite species. They are people who just love to learn for fun.",
+      "on_screen": "You know, / 10/10 websites for a PHILOMATH",
+      "picture": "Creator on a sofa talking to camera, then a cut to a painted illustration of a man at a computer with the headline title",
+      "type": "direct_you",
+      "promise": "Websites for people who love to learn",
+      "promise_clear_at": 2
+    },
+    "first_proof": {
+      "t": 31.9,
+      "what": "Screen recording of the satellite orbit simulation game on the first site"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 5.2,
+        "role": "hook",
+        "what": "Philomaths are my favorite species, people who love to learn for fun",
+        "picture": "Talking head, cut to illustrated title card '10/10 websites for a PHILOMATH', back to talking head"
+      },
+      {
+        "t0": 5.4,
+        "t1": 12.8,
+        "role": "story",
+        "what": "A famous founder took a calligraphy class that later shaped the first Mac's fonts",
+        "picture": "Black-and-white photo of the founder with a Mac, talking head, old Mac font screen"
+      },
+      {
+        "t0": 13.1,
+        "t1": 25.1,
+        "role": "promise",
+        "what": "Series intro: corners of the internet that make you knowledgeable; the last one lets you design your own gadgets",
+        "picture": "Simulation graphic, collage of websites, 'BRAIN CANDY' card, talking head with finger raised"
+      },
+      {
+        "t0": 25.2,
+        "t1": 31.7,
+        "role": "list_item",
+        "what": "First site: learn physics, chemistry, biology through simulations",
+        "picture": "Site logo over lab illustration, simulation graphic, talking head"
+      },
+      {
+        "t0": 31.9,
+        "t1": 46,
+        "role": "proof",
+        "what": "Satellite orbit challenge; creator went from a score of 30 to 86",
+        "picture": "Game page and orbit screen recording, then talking head"
+      },
+      {
+        "t0": 46.1,
+        "t1": 50,
+        "role": "explain",
+        "what": "Imagine that precision with a real satellite",
+        "picture": "same"
+      },
+      {
+        "t0": 50,
+        "t1": 59.8,
+        "role": "story",
+        "what": "Built by a school teacher who won Science Teacher of the Year; learning by doing",
+        "picture": "Photo of the teacher receiving an award, then talking head"
+      },
+      {
+        "t0": 59.9,
+        "t1": 68.6,
+        "role": "proof",
+        "what": "Learned lungs have no muscles of their own",
+        "picture": "Talking head, then lung model simulation"
+      },
+      {
+        "t0": 69,
+        "t1": 73.1,
+        "role": "other",
+        "what": "Try the game with friends, there's a live scoreboard",
+        "picture": "Talking head"
+      },
+      {
+        "t0": 73.2,
+        "t1": 82.3,
+        "role": "list_item",
+        "what": "Second: a camera simulator to practice photography without a camera",
+        "picture": "Camera simulator screen, talking head, screen recordings of the settings"
+      },
+      {
+        "t0": 82.4,
+        "t1": 92.5,
+        "role": "proof",
+        "what": "21 built-in challenges like shooting the night sky; 100% would recommend",
+        "picture": "Challenge list, talking head, night-sky challenge screen"
+      },
+      {
+        "t0": 92.6,
+        "t1": 103.6,
+        "role": "list_item",
+        "what": "Last: describe what you want and it designs the circuit, code and 3D device",
+        "picture": "Gadget project gallery, chat prompt screen, talking head, 3D circuit render"
+      },
+      {
+        "t0": 103.7,
+        "t1": 114.9,
+        "role": "proof",
+        "what": "Plant monitor example; over two lakh users; creator plans to use it",
+        "picture": "Talking head"
+      },
+      {
+        "t0": 115,
+        "t1": 121.4,
+        "role": "ask",
+        "what": "Follow and comment keyword to get links plus two bonus sites",
+        "picture": "Talking head, caption 'Comment \"Aevy\"', two fingers raised"
+      },
+      {
+        "t0": 121.4,
+        "t1": 124.4,
+        "role": "ask",
+        "what": "Tell me your orbit score in the comments",
+        "picture": "Talking head, smiling"
+      }
+    ],
+    "turns": [
+      {
+        "t": 13.1,
+        "kind": "so",
+        "what": "From the anecdote to 'here's something for all the philomaths'"
+      },
+      {
+        "t": 22.5,
+        "kind": "escalation",
+        "what": "Teases the last site, where you design your own gadgets"
+      },
+      {
+        "t": 50,
+        "kind": "reveal",
+        "what": "The site was built by an award-winning school teacher"
+      },
+      {
+        "t": 73.2,
+        "kind": "contrast",
+        "what": "Next site: 'I was surprised this even exists'"
+      },
+      {
+        "t": 92.6,
+        "kind": "escalation",
+        "what": "Final, teased site: an AI gadget designer"
+      }
+    ],
+    "payoff": {
+      "t": 96.3,
+      "what": "The last site designs the circuit, writes the code and shows the device working in 3D from a description"
+    },
+    "retention_devices": [
+      {
+        "t": 2,
+        "device": "new_visual",
+        "what": "Illustrated title card with the headline"
+      },
+      {
+        "t": 5.4,
+        "device": "other",
+        "what": "Famous-founder anecdote as a cold open"
+      },
+      {
+        "t": 22.5,
+        "device": "open_loop",
+        "what": "'especially the last one' teases the final site"
+      },
+      {
+        "t": 42.4,
+        "device": "other",
+        "what": "Personal score of 30 rising to 86"
+      },
+      {
+        "t": 59.9,
+        "device": "reveal",
+        "what": "Surprising fact about lungs"
+      },
+      {
+        "t": 73.2,
+        "device": "list_counter",
+        "what": "'next one'"
+      },
+      {
+        "t": 92.6,
+        "device": "list_counter",
+        "what": "'finally, the last one'"
+      },
+      {
+        "t": 121.4,
+        "device": "question_to_viewer",
+        "what": "Asks viewers to post their orbit score"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "You know,",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "10/10 websites for a PHILOMATH",
+        "framing": "graphic"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "to learn,",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "he",
+        "framing": "wide"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "he found it",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "it shaped",
+        "framing": "screen"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "first Mac!",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": false,
+        "text": "for all the",
+        "framing": "graphic"
+      },
+      {
+        "t": 16,
+        "face": false,
+        "text": "where I",
+        "framing": "graphic"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "make",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "BRAIN CANDY one's a",
+        "framing": "graphic"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "Especially",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "design",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "Javalab is Javalab.",
+        "framing": "graphic"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "chemistry,",
+        "framing": "graphic"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "everything",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "Satellite Circular Orbit Creation Game (Scoreboard Edition) Like look",
+        "framing": "screen"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "into",
+        "framing": "medium"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "Circular Orbit Proximity Score:0 too slow,",
+        "framing": "screen"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "it'll",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "you on how",
+        "framing": "medium"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "okay.",
+        "framing": "medium"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "but",
+        "framing": "medium"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "trials.",
+        "framing": "medium"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "in actual",
+        "framing": "medium"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "satellite.",
+        "framing": "medium"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "by a school",
+        "framing": "wide"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "Teacher of",
+        "framing": "medium"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "deserved.",
+        "framing": "close"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "things,",
+        "framing": "medium"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "Like,",
+        "framing": "medium"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "muscles of",
+        "framing": "medium"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "themselves.",
+        "framing": "medium"
+      },
+      {
+        "t": 66,
+        "face": false,
+        "text": "see this.",
+        "framing": "screen"
+      },
+      {
+        "t": 68,
+        "face": true,
+        "text": "facts",
+        "framing": "medium"
+      },
+      {
+        "t": 70,
+        "face": true,
+        "text": "and try",
+        "framing": "close"
+      },
+      {
+        "t": 72,
+        "face": true,
+        "text": "there is",
+        "framing": "medium"
+      },
+      {
+        "t": 74,
+        "face": false,
+        "text": "Camera Simulator one,",
+        "framing": "screen"
+      },
+      {
+        "t": 76,
+        "face": true,
+        "text": "exists.",
+        "framing": "medium"
+      },
+      {
+        "t": 78,
+        "face": true,
+        "text": "by Icon",
+        "framing": "medium"
+      },
+      {
+        "t": 80,
+        "face": false,
+        "text": "practise",
+        "framing": "screen"
+      },
+      {
+        "t": 82,
+        "face": false,
+        "text": "a camera.",
+        "framing": "screen"
+      },
+      {
+        "t": 84,
+        "face": false,
+        "text": "Challenges challenges",
+        "framing": "screen"
+      },
+      {
+        "t": 86,
+        "face": true,
+        "text": "to help you",
+        "framing": "medium"
+      },
+      {
+        "t": 88,
+        "face": true,
+        "text": "the night",
+        "framing": "medium"
+      },
+      {
+        "t": 90,
+        "face": false,
+        "text": "Icon Photography School aperture",
+        "framing": "screen"
+      },
+      {
+        "t": 92,
+        "face": true,
+        "text": "recommend.",
+        "framing": "medium"
+      },
+      {
+        "t": 94,
+        "face": false,
+        "text": "Tinkered one is",
+        "framing": "screen"
+      },
+      {
+        "t": 96,
+        "face": false,
+        "text": "describe",
+        "framing": "screen"
+      },
+      {
+        "t": 98,
+        "face": true,
+        "text": "circuit,",
+        "framing": "medium"
+      },
+      {
+        "t": 100,
+        "face": true,
+        "text": "check that",
+        "framing": "medium"
+      },
+      {
+        "t": 102,
+        "face": false,
+        "text": "show you",
+        "framing": "graphic"
+      },
+      {
+        "t": 104,
+        "face": true,
+        "text": "Like",
+        "framing": "medium"
+      },
+      {
+        "t": 106,
+        "face": true,
+        "text": "you when to",
+        "framing": "medium"
+      },
+      {
+        "t": 108,
+        "face": true,
+        "text": "Over 2 lakh",
+        "framing": "close"
+      },
+      {
+        "t": 110,
+        "face": true,
+        "text": "ideas into",
+        "framing": "medium"
+      },
+      {
+        "t": 112,
+        "face": true,
+        "text": "I'm gonna",
+        "framing": "medium"
+      },
+      {
+        "t": 114,
+        "face": true,
+        "text": "using this",
+        "framing": "medium"
+      },
+      {
+        "t": 116,
+        "face": true,
+        "text": "of these",
+        "framing": "medium"
+      },
+      {
+        "t": 118,
+        "face": true,
+        "text": "Comment \"Aevy\"",
+        "framing": "medium"
+      },
+      {
+        "t": 120,
+        "face": true,
+        "text": "2 bonus",
+        "framing": "medium"
+      },
+      {
+        "t": 122,
+        "face": true,
+        "text": "your orbit",
+        "framing": "medium"
+      },
+      {
+        "t": 124,
+        "face": true,
+        "text": "highest.",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "word_captions",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "No sound tags in the transcript; one continuous narrator talking fast with almost no pauses"
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "And tell me your orbit score in the comments. Let's see who gets the highest.",
+      "ask": "comment_keyword",
+      "ask_text": "Follow me and comment AV, and I'll send them to you along with two bonus websites as always. And tell me your orbit score in the comments.",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "wonder",
+      "enthusiasm",
+      "playful competition"
+    ],
+    "structure": "Identity hook naming the viewer type, a famous-person anecdote, a series intro that teases the best item last, three items each with a demo and a personal result or fact, then a comment-keyword ask and a challenge to the viewer",
+    "notable": [
+      "Opens by naming and flattering an identity the viewer can claim, then backs it with a famous-person anecdote before the list starts",
+      "Teases the strongest item early ('especially the last one') to hold viewers through the whole list",
+      "Cuts from the talking head to a screen recording or illustration about every 2 seconds, so the picture almost never sits still",
+      "Each item is backed by a personal result or a surprising fact, not just a description",
+      "Ends with two asks: a keyword comment to get the links plus bonus sites, and a challenge to post scores tied to the first demo"
+    ]
+  },
+  "derived": {
+    "face_share": 0.73,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 36,
+    "beats": 15,
+    "beat_length_s": 8.17,
+    "roles": {
+      "hook": 1,
+      "story": 2,
+      "promise": 1,
+      "list_item": 3,
+      "proof": 4,
+      "explain": 1,
+      "other": 1,
+      "ask": 2
+    },
+    "turns": 5,
+    "turns_per_min": 2.41,
+    "devices_per_min": 3.86,
+    "promise_clear_s": 2,
+    "first_proof_s": 31.9,
+    "payoff_position": 0.77
+  }
+}

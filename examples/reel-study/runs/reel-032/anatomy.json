@@ -1,0 +1,723 @@
+{
+  "reel": "reel-032",
+  "version": 1,
+  "made": "2026-11-21T14:47:33+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 38.1,
+  "cost_usd": 0.4336,
+  "screenshots_sent": 67,
+  "format": "list",
+  "production": "mixed",
+  "measured": {
+    "duration_s": 66.11,
+    "words": 309,
+    "words_per_second": 4.67,
+    "words_per_second_by_third": [
+      4.77,
+      5.26,
+      3.99
+    ],
+    "first_word_s": 0.12,
+    "hook_words": "If I woke up tomorrow and lost my ability to lock in, this",
+    "words_in_first_3s": 13,
+    "silences": 2,
+    "longest_silence_s": 1.02,
+    "silent_share": 0.03,
+    "silent_tail_s": 0.13,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [
+      {
+        "t": 48.6,
+        "tag": "[slams laptop shut]"
+      }
+    ],
+    "language": "eng",
+    "picture": {
+      "seconds": 67,
+      "big_changes": 44,
+      "change_seconds": [
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29,
+        33,
+        34,
+        35,
+        37,
+        39,
+        41,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        49,
+        50,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        63,
+        64
+      ],
+      "changes_per_10s": 6.57,
+      "longest_still_s": 0,
+      "mean_difference": 34.8
+    }
+  },
+  "read": {
+    "format": "list",
+    "format_detail": "Numbered 8-step \"lock in\" focus protocol, told by a creator in his room, with a demo clip for each step",
+    "production": "mixed",
+    "topic": "A step-by-step routine for starting a focused deep-work session",
+    "audience": "Young self-improvement viewers who want to focus better and stop getting distracted",
+    "hook": {
+      "said": "If I woke up tomorrow and lost my ability to lock in, this would be the exact system I would rebuild first",
+      "on_screen": "How to systematically lock in (Follow this protocol every time)",
+      "picture": "Blurry whip-pan into a selfie shot of the creator at his desk, word captions",
+      "type": "story_in_motion",
+      "promise": "The exact system he uses to lock in on command",
+      "promise_clear_at": 5.6
+    },
+    "first_proof": {
+      "t": 8,
+      "what": "Shows his profile with 218K followers, then clips of his books and his physique, to back his credentials"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 6.3,
+        "role": "hook",
+        "what": "If I lost my ability to lock in, this is the system I'd rebuild",
+        "picture": "Whip-pan into a selfie at the desk, with a title card"
+      },
+      {
+        "t0": 6.3,
+        "t1": 11.6,
+        "role": "proof",
+        "what": "Analyst job, personal brand, daily philosophy, daily training",
+        "picture": "Profile screenshot, then a book stack, then a gym mirror shot"
+      },
+      {
+        "t0": 11.6,
+        "t1": 18.2,
+        "role": "promise",
+        "what": "Mastered locking in on command; pay attention",
+        "picture": "Back to talking head; headline 'Determines your future.'"
+      },
+      {
+        "t0": 18.2,
+        "t1": 22.4,
+        "role": "list_item",
+        "what": "1) Environment scan, clear visible distractions",
+        "picture": "Handheld walk to the desk"
+      },
+      {
+        "t0": 22.4,
+        "t1": 26,
+        "role": "list_item",
+        "what": "2) Read the sheet; screenshot now",
+        "picture": "Selfie, then a close-up of the handwritten READ ME checklist"
+      },
+      {
+        "t0": 26,
+        "t1": 32.2,
+        "role": "list_item",
+        "what": "3) Write down one objective; 42% more likely to achieve it",
+        "picture": "Him writing at the desk, then a pasted screenshot of the statistic"
+      },
+      {
+        "t0": 32.2,
+        "t1": 38.5,
+        "role": "list_item",
+        "what": "4) Set a time limit; Parkinson's Law",
+        "picture": "Timer held to the camera; Parkinson's Law chart overlay"
+      },
+      {
+        "t0": 38.5,
+        "t1": 41.3,
+        "role": "list_item",
+        "what": "5) Close unused tabs to prevent task switching",
+        "picture": "Laptop screen with tabs closing; a task-switching definition overlay"
+      },
+      {
+        "t0": 41.3,
+        "t1": 49.5,
+        "role": "list_item",
+        "what": "6) Phone on do not disturb, out of the room",
+        "picture": "Holds the phone, walks out, slams the laptop, phone left by the front door"
+      },
+      {
+        "t0": 49.5,
+        "t1": 56.1,
+        "role": "list_item",
+        "what": "7) Remove the noise; family and highway nearby",
+        "picture": "Talking head, aside card about the TV, highway b-roll"
+      },
+      {
+        "t0": 56.1,
+        "t1": 62.8,
+        "role": "explain",
+        "what": "Headphones; classical, white, nature or brown noise",
+        "picture": "Earbud and music image overlays"
+      },
+      {
+        "t0": 62.8,
+        "t1": 66.1,
+        "role": "payoff",
+        "what": "8) Go lock in, bro. You got this. Peace.",
+        "picture": "Selfie at the desk with 'Go lock in' text"
+      }
+    ],
+    "turns": [
+      {
+        "t": 11.7,
+        "kind": "so",
+        "what": "So he has mastered locking in on command"
+      },
+      {
+        "t": 18.3,
+        "kind": "escalation",
+        "what": "The list of steps begins"
+      },
+      {
+        "t": 45.8,
+        "kind": "twist",
+        "what": "'I do not care how disciplined you are, this is going out': he physically takes the phone away"
+      },
+      {
+        "t": 63,
+        "kind": "reveal",
+        "what": "The last step is just to go lock in"
+      }
+    ],
+    "payoff": {
+      "t": 63,
+      "what": "The full system is assembled; the last step tells the viewer to go lock in"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "open_loop",
+        "what": "Promises the exact system"
+      },
+      {
+        "t": 8,
+        "device": "new_visual",
+        "what": "Credential clips: profile, books, gym"
+      },
+      {
+        "t": 18.3,
+        "device": "list_counter",
+        "what": "Numbered step headers 1 to 8"
+      },
+      {
+        "t": 24.4,
+        "device": "other",
+        "what": "Tells viewers to screenshot the checklist"
+      },
+      {
+        "t": 29,
+        "device": "new_visual",
+        "what": "Pasted screenshot of the research statistic"
+      },
+      {
+        "t": 35,
+        "device": "new_visual",
+        "what": "Parkinson's Law chart overlay"
+      },
+      {
+        "t": 46,
+        "device": "pattern_interrupt",
+        "what": "Walks out of the room carrying the phone"
+      },
+      {
+        "t": 48.6,
+        "device": "sound_hit",
+        "what": "Laptop slammed shut"
+      },
+      {
+        "t": 54,
+        "device": "joke",
+        "what": "'(They are blasting the TV right now)' aside"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": false,
+        "text": "How to systematically lock in (Follow this protocol every time)",
+        "framing": "other"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "How to systematically lock in (Follow this protocol every time) lost",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "How to systematically lock in (Follow this protocol every time) lock",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "How to systematically lock in (Follow this protocol every time) would",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "How to systematically lock in (Follow this protocol every time) system",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "How to systematically lock in (Follow this protocol every time) first",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "How to systematically lock in (Follow this protocol every time) again",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "For reference full-time",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": false,
+        "text": "nolan_killeen 424 posts 218K followers 218 following",
+        "framing": "screen"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "I",
+        "framing": "close"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "day,",
+        "framing": "other"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "every",
+        "framing": "wide"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "The quality of your consistent effort... Determines your future. mastered",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "The quality of your consistent effort... Determines your future. anything",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "The quality of your consistent effort... Determines your future. locking",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "The quality of your consistent effort... Determines your future. quality",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "The quality of your consistent effort... Determines your future. to",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "The quality of your consistent effort... Determines your future. important",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "The quality of your consistent effort... Determines your future. attention",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "1) Environment Scan conduct",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "1) Environment Scan scan",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": false,
+        "text": "1) Environment Scan distraction",
+        "framing": "wide"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "1) Environment Scan workspace",
+        "framing": "wide"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "2) Read the Sheet do",
+        "framing": "close"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "2) Read the Sheet sheet",
+        "framing": "close"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "(Screenshot this part) READ ME: time",
+        "framing": "close"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "3) Write it down Then",
+        "framing": "medium"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "3) Write it down our",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "3) Write it down objective",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "You are 42% more likely to achieve your goals simply by writing them down. Becau",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "You are 42% more likely to achieve your goals simply by writing them down. 42%",
+        "framing": "medium"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "You are 42% more likely to achieve your goals simply by writing them down. somet",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "You are 42% more likely to achieve your goals simply by writing them down. paper",
+        "framing": "medium"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "4) Set the limit do",
+        "framing": "close"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "4) Set the limit limit",
+        "framing": "close"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "PARKINSON'S LAW something",
+        "framing": "medium"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "PARKINSON'S LAW law,",
+        "framing": "medium"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "PARKINSON'S LAW expands",
+        "framing": "medium"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "PARKINSON'S LAW that",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": false,
+        "text": "5) Close the tabs of",
+        "framing": "screen"
+      },
+      {
+        "t": 40,
+        "face": false,
+        "text": "5) Close the tabs to",
+        "framing": "screen"
+      },
+      {
+        "t": 41,
+        "face": false,
+        "text": "What Is Task Switching? switching",
+        "framing": "screen"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "6) Remove the Distraction we",
+        "framing": "medium"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "6) Remove the Distraction guy,",
+        "framing": "medium"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "6) Remove the Distraction disturb,",
+        "framing": "medium"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "6) Remove the Distraction him",
+        "framing": "medium"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "not",
+        "framing": "close"
+      },
+      {
+        "t": 47,
+        "face": false,
+        "text": "are,",
+        "framing": "other"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "is",
+        "framing": "close"
+      },
+      {
+        "t": 49,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "7) Remove the noise number",
+        "framing": "medium"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "7) Remove the noise distracted",
+        "framing": "medium"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "7) Remove the noise need",
+        "framing": "medium"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "7) Remove the noise noise",
+        "framing": "medium"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "(They are blasting the TV right now) family,",
+        "framing": "close"
+      },
+      {
+        "t": 55,
+        "face": false,
+        "text": "highway",
+        "framing": "wide"
+      },
+      {
+        "t": 56,
+        "face": false,
+        "text": "street",
+        "framing": "wide"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "(Connect to your computer!) favorite",
+        "framing": "medium"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "(Connect to your computer!) blockers",
+        "framing": "medium"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "(They enhance focus!) listening",
+        "framing": "medium"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "(They enhance focus!) music,",
+        "framing": "medium"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "NATURE SOUNDS (They enhance focus!) noise,",
+        "framing": "medium"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "NATURE SOUNDS (They enhance focus!) or",
+        "framing": "medium"
+      },
+      {
+        "t": 63,
+        "face": true,
+        "text": "Go lock in And",
+        "framing": "close"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "Go lock in go",
+        "framing": "medium"
+      },
+      {
+        "t": 65,
+        "face": true,
+        "text": "Go lock in You",
+        "framing": "medium"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "Go lock in Peace",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "yes",
+      "voice": "one_narrator",
+      "notes": "One handheld-mic narrator; the transcript tags a laptop slam at 48.6 s; music cannot be determined"
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "And for step number eight, go lock in, bro. You got this. Peace.",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "motivation",
+      "confidence",
+      "humor",
+      "urgency"
+    ],
+    "structure": "A \"what I'd rebuild\" hook, then quick credentials, then a stakes line, then seven numbered steps each with a demo or evidence overlay, then a last step that tells the viewer to act",
+    "notable": [
+      "Credentials are shown fast as clips (follower count, books, physique) instead of being argued",
+      "Every step has a numbered headline plus its own fresh visual, so the picture changes about every second",
+      "Pasted research screenshots and charts make the tips feel backed by science",
+      "A physical stunt (carrying the phone out of the room, slamming the laptop) breaks the talking-head rhythm halfway through",
+      "A mid-video 'screenshot this' prompt points viewers to a checklist they can save"
+    ]
+  },
+  "derived": {
+    "face_share": 0.81,
+    "face_in_first_3s": true,
+    "text_share": 0.99,
+    "text_in_first_3s": true,
+    "framing_changes": 23,
+    "beats": 12,
+    "beat_length_s": 5.51,
+    "roles": {
+      "hook": 1,
+      "proof": 1,
+      "promise": 1,
+      "list_item": 7,
+      "explain": 1,
+      "payoff": 1
+    },
+    "turns": 4,
+    "turns_per_min": 3.63,
+    "devices_per_min": 8.17,
+    "promise_clear_s": 5.6,
+    "first_proof_s": 8,
+    "payoff_position": 0.95
+  }
+}

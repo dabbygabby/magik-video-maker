@@ -1,0 +1,335 @@
+{
+  "reel": "reel-001",
+  "version": 1,
+  "made": "2026-11-21T12:52:43+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 29.1,
+  "cost_usd": 0.1774,
+  "screenshots_sent": 18,
+  "format": "list",
+  "production": "talking_head",
+  "measured": {
+    "duration_s": 17.39,
+    "words": 58,
+    "words_per_second": 3.34,
+    "words_per_second_by_third": [
+      3.11,
+      3.11,
+      3.8
+    ],
+    "first_word_s": 0.38,
+    "hook_words": "Ten things to do two weeks after launching a website. Indexing",
+    "words_in_first_3s": 11,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.11,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 18,
+      "big_changes": 2,
+      "change_seconds": [
+        1,
+        3
+      ],
+      "changes_per_10s": 1.11,
+      "longest_still_s": 1,
+      "mean_difference": 11.4
+    }
+  },
+  "read": {
+    "format": "list",
+    "format_detail": "Rapid-fire numbered checklist of 10 post-launch website tasks, one short line each, with a numbered card overlay and finger-count gestures",
+    "production": "talking_head",
+    "topic": "Ten SEO and site-health tasks to do two weeks after launching a website",
+    "audience": "Founders, indie makers and marketers who recently launched a website",
+    "hook": {
+      "said": "Ten things to do two weeks after launching a website.",
+      "on_screen": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE",
+      "picture": "Close talking head with a clip-on mic, holding a ruler, raising fingers; headline caption at the top",
+      "type": "number_or_result",
+      "promise": "A checklist of 10 tasks to do after launching a site",
+      "promise_clear_at": 2.6
+    },
+    "first_proof": {
+      "t": 2.7,
+      "what": "First item named: indexing report in Search Console, with a 'Page indexing' card"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 2.6,
+        "role": "hook",
+        "what": "\"Ten things to do two weeks after launching a website\"",
+        "picture": "Talking head with headline caption; cuts from close to medium at 1s"
+      },
+      {
+        "t0": 2.6,
+        "t1": 4.3,
+        "role": "list_item",
+        "what": "1: Indexing report on Search Console",
+        "picture": "1/10 counter and 'Page indexing' card appear"
+      },
+      {
+        "t0": 4.3,
+        "t1": 5.8,
+        "role": "list_item",
+        "what": "2: Striking distance analysis",
+        "picture": "2/10, 'Striking distance' card, two fingers"
+      },
+      {
+        "t0": 5.8,
+        "t1": 7.1,
+        "role": "list_item",
+        "what": "3: Clarity recordings to Claude",
+        "picture": "3/10, 'Clarity to Claude' card"
+      },
+      {
+        "t0": 7.1,
+        "t1": 8.3,
+        "role": "list_item",
+        "what": "4: Submit sitemap to Bing",
+        "picture": "4/10, 'Bing sitemap' card"
+      },
+      {
+        "t0": 8.3,
+        "t1": 9.8,
+        "role": "list_item",
+        "what": "5: Core Web Vitals to Claude",
+        "picture": "5/10, 'Core Web Vitals' card with metrics"
+      },
+      {
+        "t0": 9.8,
+        "t1": 11.5,
+        "role": "list_item",
+        "what": "6: Steal competitor's keywords",
+        "picture": "6/10, 'Competitor keywords' card with tool logos"
+      },
+      {
+        "t0": 11.5,
+        "t1": 13.2,
+        "role": "list_item",
+        "what": "7: Free website audit on a named tool",
+        "picture": "7/10, 'Free site audit' card showing 95/100"
+      },
+      {
+        "t0": 13.2,
+        "t1": 14.4,
+        "role": "list_item",
+        "what": "8: Check crawl stats",
+        "picture": "8/10, 'Crawl stats' card"
+      },
+      {
+        "t0": 14.4,
+        "t1": 15.6,
+        "role": "list_item",
+        "what": "9: Check AI citations on a named tool",
+        "picture": "9/10, 'AI citations' card"
+      },
+      {
+        "t0": 15.6,
+        "t1": 17.4,
+        "role": "list_item",
+        "what": "10: Set up Google Alerts for brand name",
+        "picture": "10/10, 'Google Alerts' card, open palm"
+      }
+    ],
+    "turns": [
+      {
+        "t": 2.7,
+        "kind": "so",
+        "what": "From the headline straight into item 1"
+      }
+    ],
+    "payoff": {
+      "t": 15.6,
+      "what": "Completes the list of 10 with the final item, Google Alerts for your brand"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "list_counter",
+        "what": "Promise of 10 items sets up a countdown"
+      },
+      {
+        "t": 2.7,
+        "device": "list_counter",
+        "what": "On-screen 'n/10' counter plus numbered card updates every item"
+      },
+      {
+        "t": 2.7,
+        "device": "new_visual",
+        "what": "New graphic card with tool icon for each item roughly every 1.5s"
+      },
+      {
+        "t": 1,
+        "device": "other",
+        "what": "Finger-count hand gestures matching item numbers"
+      },
+      {
+        "t": 0,
+        "device": "promise_reminder",
+        "what": "Headline caption stays on screen the whole reel"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE",
+        "framing": "close"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 1/10 1 Page indexing",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 1/10 1 Page indexing",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 2/10 2 Striking distance",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 3/10 3 Clarity to Claude",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 4/10 4 Bing sitemap",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 4/10 4 Bing sitemap",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 5/10 5 Core Web Vitals",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 6/10 6 Competitor keywords",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 6/10 6 Competitor keywords",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 7/10 7 Free site audit",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 7/10 7 Free site audit",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 8/10 8 Crawl stats",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 9/10 9 AI citations",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 10/10 10 Google Alerts",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "10 THINGS TO DO 2 WEEKS AFTER LAUNCHING A WEBSITE 10/10 10 Google Alerts",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "labels",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "Single narrator speaking continuously with no pauses over 0.6s; no sound tags in transcript"
+    },
+    "ending": {
+      "type": "abrupt",
+      "last_line": "And set up Google alerts for your brand name.",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "urgency",
+      "practical confidence"
+    ],
+    "structure": "Numbered headline, then ten one-line items in rapid succession, ending on the last item with no outro",
+    "notable": [
+      "Each list item is a single 1–1.5 second phrase, so ten items fit in under 18 seconds",
+      "A persistent headline plus an 'n/10' counter and numbered card keep the viewer's place in the list",
+      "Each card shows a tool icon or a tiny mock UI snippet, giving visual proof without screen recordings",
+      "Hand gestures count along with item numbers, adding motion to a static talking-head shot",
+      "No intro, no outro, no call to action: the reel starts on the promise and stops on the last item"
+    ]
+  },
+  "derived": {
+    "face_share": 1.0,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 1,
+    "beats": 11,
+    "beat_length_s": 1.58,
+    "roles": {
+      "hook": 1,
+      "list_item": 10
+    },
+    "turns": 1,
+    "turns_per_min": 3.45,
+    "devices_per_min": 17.25,
+    "promise_clear_s": 2.6,
+    "first_proof_s": 2.7,
+    "payoff_position": 0.9
+  }
+}

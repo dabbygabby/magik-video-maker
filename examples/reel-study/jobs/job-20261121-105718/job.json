@@ -1,0 +1,1030 @@
+{
+  "id": "job-20261121-105718",
+  "created": "2026-11-21T10:57:18+05:30",
+  "status": "done",
+  "video": {
+    "original_name": "AQMBGcGSfOJeRukTZKhghFvqYaqNoJC3yfywM1i5VwL7x8p0EDTqF1XqQat0n7qsV0FJHLLe7q--_nuKQxsGZOlltkL31f_Hw4OQaqY.mp4",
+    "file": "input/upload-20261121-105718.mp4",
+    "size": 13151225,
+    "duration": 70.31
+  },
+  "meta": {
+    "creator": "adilet.fndr",
+    "creator_name": "Adilet",
+    "views": 1652815,
+    "likes": 37213,
+    "comments": 7096,
+    "shares": 32969,
+    "posted": "2026-10-18",
+    "duration": 70.19999694824219,
+    "creator_id": "26455618998",
+    "verified": false,
+    "account_type": "creator",
+    "reposts": 1207,
+    "counts_hidden": false,
+    "posted_at": "2026-10-18T18:26:42+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "adilet.fndr",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 33.5,
+    "views_per_day": 49337,
+    "share_rate": 19.9,
+    "like_rate": 22.5,
+    "comment_rate": 4.3,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T11:30:06+05:30",
+    "caption": "Your vibe-coded app can get sued for $100K before it makes a single sale.\n\n6 traps hiding in most AI-built apps:\n\n1. Signup never asks for age → COPPA: up to $53K per child under 13\n2. Google Fonts loaded from Google’s servers → a Munich court made a site pay €100 to ONE visitor for leaking their IP (GDPR)\n3. Session replay on by default → recording keystrokes can count as wiretapping in California (CIPA): $5K per session\n4. “We launched” email with no unsubscribe link or postal address → CAN-SPAM: up to $53K per email\n5. Subscription checkout without renewal terms next to the button → in California, renewals can count as a gift you have to refund\n6. No registered DMCA agent (it costs $6) → you lose safe harbor for user uploads: up to $150K per stolen image\n\nThe word is PER. Per visitor. Per session. Per email.\nThat’s how zero sales turns into a hundred grand.\n\nThe fix: paste this into Claude 👇\n\n“Audit my app for these 6 legal risks and fix them: add an age gate to signup, self-host my fonts, turn off session replay (or add consent + input masking), add an unsubscribe link and postal address to every marketing email, show renewal terms right next to the subscribe button, and walk me through registering a DMCA agent.”\n\nSave this before you launch.\nFollowing me is the cheapest co-founder you’ll ever hire.\n\nNot legal advice. Talk to a lawyer about your specific situation.\n\n#vibecoding #buildinpublic #indiehacker #saas #startup",
+    "format": "list",
+    "url": "https://www.instagram.com/reels/DdyqycEINNe/"
+  },
+  "estimate": {
+    "rounds": 23,
+    "calls": 74,
+    "minutes": 10,
+    "jev_requests": 48
+  },
+  "reel": "reel-006",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:57:25+05:30",
+      "ended": "2026-11-21T10:57:32+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:57:32+05:30",
+      "ended": "2026-11-21T10:57:32+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:57:32+05:30",
+      "ended": "2026-11-21T10:58:57+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 48,
+      "total": 48,
+      "started": "2026-11-21T10:57:32+05:30",
+      "ended": "2026-11-21T10:58:57+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:58:57+05:30",
+      "ended": "2026-11-21T10:58:57+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 24,
+      "total": 24,
+      "started": "2026-11-21T10:58:57+05:30",
+      "ended": "2026-11-21T10:59:33+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:59:33+05:30",
+      "ended": "2026-11-21T10:59:33+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:59:33+05:30",
+      "ended": "2026-11-21T11:00:27+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Your app can owe $100,000 before it makes a single dollar.",
+      "twin_said": "Your app could owe over a hundred thousand dollars before making a dollar.",
+      "actual_said": "Your Vibe-coded app can get sued for $100,000 before",
+      "book_total": 7.44,
+      "twin_total": 6.73,
+      "lead": 0.71
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you make your first dollar. And most founders have no idea why.",
+      "twin_said": "you even make your first dollar. Here's why.",
+      "actual_said": "it makes a single sale, and it can be fixed with one prompt that",
+      "book_total": 5.51,
+      "twin_total": 6.24,
+      "lead": -0.73
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "takes less than five minutes. Here's the problem: your app has no privacy policy.",
+      "twin_said": "I'll give you at the end of this video. Here's",
+      "actual_said": "I'll give you at the end. It starts with your sign-up form, which",
+      "book_total": 5.41,
+      "twin_total": 6.15,
+      "lead": -0.74
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "collects names and emails. That's personal data, and the law says",
+      "twin_said": "which collects names and emails. That's personal data, and you have no privacy policy.",
+      "actual_said": "never asks for an age. So the first twelve-year-old who joins",
+      "book_total": 4.76,
+      "twin_total": 6.03,
+      "lead": -1.27
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "puts you on the hook under a federal law called COPPA,",
+      "twin_said": "puts you in violation of COPPA, the Children's Online Privacy",
+      "actual_said": "is $53,000 under COPPA. Your fonts load",
+      "book_total": 8.41,
+      "twin_total": 8.54,
+      "lead": -0.13
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "from Google's servers, which sends every visitor's IP address to Google",
+      "twin_said": "from Google's servers, which sends every visitor's IP address to Google.",
+      "actual_said": "straight from Google servers, and a court in Munich made a site pay",
+      "book_total": 8.99,
+      "twin_total": 8.25,
+      "lead": 0.74
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "a hundred euros for leaking one visitor's IP address to Google.",
+      "twin_said": "a hundred euros for leaking one visitor's IP address. Your analytics",
+      "actual_said": "one hundred euros to a single visitor just for leaking their IP address.",
+      "book_total": 8.05,
+      "twin_total": 8.33,
+      "lead": -0.28
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Your analytics script drops cookies before anyone clicks accept,",
+      "twin_said": "Your analytics sets cookies before anyone clicks accept,",
+      "actual_said": "The analytics you added has session replay switched on",
+      "book_total": 7.04,
+      "twin_total": 6.04,
+      "lead": 1.0
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "by default, recording every click, scroll and keystroke your visitors make,",
+      "twin_said": "by default, recording every click, scroll and keystroke, passwords included.",
+      "actual_said": "by default, recording every keystroke, which in California",
+      "book_total": 8.37,
+      "twin_total": 8.52,
+      "lead": -0.15
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "counts as wiretapping. That's five thousand dollars per visitor.",
+      "twin_said": "counts as wiretapping. Five thousand dollars per visitor.",
+      "actual_said": "counts as wiretapping at $5,000 per session.",
+      "book_total": 8.76,
+      "twin_total": 8.48,
+      "lead": 0.28
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Your cookie banner doesn't actually block anything until they click",
+      "twin_said": "You had twelve thousand of those last week.",
+      "actual_said": "The \"we launched\" email you sent your waitlist has no",
+      "book_total": 4.81,
+      "twin_total": 4.47,
+      "lead": 0.34
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "unsubscribe link and no physical address, which under CAN-SPAM",
+      "twin_said": "unsubscribe link, which under CAN-SPAM costs up to $51,744",
+      "actual_said": "unsubscribe link and no postal address, and that's $53,000",
+      "book_total": 9.73,
+      "twin_total": 9.56,
+      "lead": 0.17
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "per email. Times 2,418 people on your waitlist.",
+      "twin_said": "per email. Times two thousand four hundred eighteen people.",
+      "actual_said": "per email. Your Stripe subscription doesn't show",
+      "book_total": 7.01,
+      "twin_total": 7.44,
+      "lead": -0.43
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the auto-renewal terms before checkout, and there's no",
+      "twin_said": "the auto-renewal terms before they hit subscribe, and that's",
+      "actual_said": "the renewal terms next to the button, so in California, every renewal",
+      "book_total": 8.19,
+      "twin_total": 8.2,
+      "lead": -0.01
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "is legally a gift, so you refund every single charge.",
+      "twin_said": "you charged counts as an unconditional gift, and you owe it all back.",
+      "actual_said": "legally counts as a gift you have to refund. Even the",
+      "book_total": 6.68,
+      "twin_total": 8.54,
+      "lead": -1.86
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Even the ones they already used. And that's",
+      "twin_said": "Even the ones they already used. That's another",
+      "actual_said": "profile pictures your users upload are a risk because you never",
+      "book_total": 3.53,
+      "twin_total": 3.56,
+      "lead": -0.03
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "scan them, and if someone uploads something illegal, you're",
+      "twin_said": "checked if they own the copyright. One DMCA claim",
+      "actual_said": "registered a six-dollar copyright agent, so every stolen image",
+      "book_total": 5.15,
+      "twin_total": 5.42,
+      "lead": -0.27
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "a user posts makes you liable for up to a hundred and fifty thousand dollars.",
+      "twin_said": "a user uploads is on you, up to a hundred and fifty thousand",
+      "actual_said": "they post is on you at up to $150,000",
+      "book_total": 7.79,
+      "twin_total": 8.61,
+      "lead": -0.82
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "per image. And your cookie banner? If it doesn't let users",
+      "twin_said": "per image. Number eight is the one nobody checks:",
+      "actual_said": "each. The word is per. Nothing on this list is a percent",
+      "book_total": 5.4,
+      "twin_total": 5.29,
+      "lead": 0.11
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "It's per post, per image, per day. And it all stacks.",
+      "twin_said": "of anything. It's per image, per violation, per day.",
+      "actual_said": "of revenue. It's per visitor, per session, per email,",
+      "book_total": 6.21,
+      "twin_total": 7.33,
+      "lead": -1.12
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "per text, per image. It scales with your traffic.",
+      "twin_said": "per text, per image. And it multiplies with every user.",
+      "actual_said": "and that's how zero sales turns into a hundred grand.",
+      "book_total": 5.59,
+      "twin_total": 5.35,
+      "lead": 0.24
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "The good news? Every single one of these is a cheap fix.",
+      "twin_said": "So before you launch anything, check every tracker on your site.",
+      "actual_said": "Send this video's link to Claude and ask it to fix everything.",
+      "book_total": 5.38,
+      "twin_total": 4.9,
+      "lead": 0.48
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 69.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Six fixes, one afternoon, zero liability.",
+      "twin_said": "Follow for part two.",
+      "actual_said": "By the way, following me is the cheapest co-founder you'll ever hire.",
+      "book_total": 3.98,
+      "twin_total": 4.5,
+      "lead": -0.52
+    },
+    {
+      "round": 23,
+      "hook": false,
+      "t0": 69.0,
+      "t1": 70.31,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "",
+      "twin_said": "No salary, no equity.",
+      "actual_said": "",
+      "book_total": 7.36,
+      "twin_total": 5.49,
+      "lead": 1.87
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T10:57:32+05:30",
+      "text": "Breakdown done: 70.3 s, 71 screenshots, 237 words"
+    },
+    {
+      "t": "2026-11-21T10:57:32+05:30",
+      "text": "Dealt reel-006: 23 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T10:57:42+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:57:44+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:57:45+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:57:46+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:57:46+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:57:46+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:57:47+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:57:51+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T10:57:53+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:57:57+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:57:57+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:57:58+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:57:59+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:00+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:01+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:02+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:04+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:08+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:09+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:11+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:12+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:13+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:14+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:15+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:15+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:21+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:22+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:24+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:25+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:26+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:27+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:27+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:29+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:33+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:34+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:37+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:38+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:39+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:39+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:40+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:40+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:45+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:46+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:48+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:50+05:30",
+      "text": "Round 23, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:52+05:30",
+      "text": "Round 23, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:53+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:53+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:57+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:58:57+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T10:59:05+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 1 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:05+05:30",
+      "text": "Round 2 judged: with the rulebook 5.41, without it 6.15"
+    },
+    {
+      "t": "2026-11-21T10:59:05+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:05+05:30",
+      "text": "Round 3 judged: with the rulebook 4.76, without it 6.03"
+    },
+    {
+      "t": "2026-11-21T10:59:06+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:06+05:30",
+      "text": "Round 4 judged: with the rulebook 8.41, without it 8.54"
+    },
+    {
+      "t": "2026-11-21T10:59:06+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:06+05:30",
+      "text": "Round 7 judged: with the rulebook 7.04, without it 6.04"
+    },
+    {
+      "t": "2026-11-21T10:59:09+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:09+05:30",
+      "text": "Round 6 judged: with the rulebook 8.05, without it 8.33"
+    },
+    {
+      "t": "2026-11-21T10:59:11+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 6 of 7 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:11+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 7.44, without it 6.73"
+    },
+    {
+      "t": "2026-11-21T10:59:12+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 4 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:12+05:30",
+      "text": "Round 1 judged: with the rulebook 5.51, without it 6.24"
+    },
+    {
+      "t": "2026-11-21T10:59:12+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:12+05:30",
+      "text": "Round 5 judged: with the rulebook 8.99, without it 8.25"
+    },
+    {
+      "t": "2026-11-21T10:59:16+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:16+05:30",
+      "text": "Round 9 judged: with the rulebook 8.76, without it 8.48"
+    },
+    {
+      "t": "2026-11-21T10:59:17+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:17+05:30",
+      "text": "Round 8 judged: with the rulebook 8.37, without it 8.52"
+    },
+    {
+      "t": "2026-11-21T10:59:17+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:17+05:30",
+      "text": "Round 10 judged: with the rulebook 4.81, without it 4.47"
+    },
+    {
+      "t": "2026-11-21T10:59:19+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:19+05:30",
+      "text": "Round 11 judged: with the rulebook 9.73, without it 9.56"
+    },
+    {
+      "t": "2026-11-21T10:59:19+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:19+05:30",
+      "text": "Round 13 judged: with the rulebook 8.19, without it 8.20"
+    },
+    {
+      "t": "2026-11-21T10:59:21+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:21+05:30",
+      "text": "Round 15 judged: with the rulebook 3.53, without it 3.56"
+    },
+    {
+      "t": "2026-11-21T10:59:21+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:21+05:30",
+      "text": "Round 14 judged: with the rulebook 6.68, without it 8.54"
+    },
+    {
+      "t": "2026-11-21T10:59:23+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:23+05:30",
+      "text": "Round 12 judged: with the rulebook 7.01, without it 7.44"
+    },
+    {
+      "t": "2026-11-21T10:59:24+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:24+05:30",
+      "text": "Round 18 judged: with the rulebook 5.40, without it 5.29"
+    },
+    {
+      "t": "2026-11-21T10:59:26+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:26+05:30",
+      "text": "Round 19 judged: with the rulebook 6.21, without it 7.33"
+    },
+    {
+      "t": "2026-11-21T10:59:26+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:26+05:30",
+      "text": "Round 16 judged: with the rulebook 5.15, without it 5.42"
+    },
+    {
+      "t": "2026-11-21T10:59:27+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:27+05:30",
+      "text": "Round 17 judged: with the rulebook 7.79, without it 8.61"
+    },
+    {
+      "t": "2026-11-21T10:59:29+05:30",
+      "text": "Round 20 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:29+05:30",
+      "text": "Round 20 judged: with the rulebook 5.59, without it 5.35"
+    },
+    {
+      "t": "2026-11-21T10:59:30+05:30",
+      "text": "Round 23 judged by Jev; Opus re-checked 2 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:30+05:30",
+      "text": "Round 23 judged: with the rulebook 7.36, without it 5.49"
+    },
+    {
+      "t": "2026-11-21T10:59:30+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:30+05:30",
+      "text": "Round 21 judged: with the rulebook 5.38, without it 4.90"
+    },
+    {
+      "t": "2026-11-21T10:59:33+05:30",
+      "text": "Round 22 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T10:59:33+05:30",
+      "text": "Round 22 judged: with the rulebook 3.98, without it 4.50"
+    },
+    {
+      "t": "2026-11-21T10:59:33+05:30",
+      "text": "E05: active to retired (net -4.0 after 1 wins, 4 losses, 2 shared misses on 4 reels)"
+    },
+    {
+      "t": "2026-11-21T10:59:33+05:30",
+      "text": "E23: active to common_sense (6 obvious hits on 5 reels and no wins)"
+    },
+    {
+      "t": "2026-11-21T10:59:33+05:30",
+      "text": "E29: active to retired (net -8.0 after 0 wins, 8 losses, 0 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T10:59:33+05:30",
+      "text": "E31: active to retired (net -3.0 after 0 wins, 3 losses, 0 shared misses on 3 reels)"
+    },
+    {
+      "t": "2026-11-21T10:59:33+05:30",
+      "text": "E35: active to retired (net -3.0 after 0 wins, 3 losses, 0 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T10:59:33+05:30",
+      "text": "Scored: lead -0.10"
+    },
+    {
+      "t": "2026-11-21T11:00:27+05:30",
+      "text": "Dropped a proposed hypothesis: proposal 2 quotes this reel ('and it can be fixed'); a belief must hold for other creators' reels: describe the pattern in general words, with placeholders like [the promise] or [the product], never this reel's own lines"
+    },
+    {
+      "t": "2026-11-21T11:00:27+05:30",
+      "text": "Dropped a proposed hypothesis: proposal 3 quotes this reel ('and ask it to fix'); a belief must hold for other creators' reels: describe the pattern in general words, with placeholders like [the promise] or [the product], never this reel's own lines"
+    },
+    {
+      "t": "2026-11-21T11:00:27+05:30",
+      "text": "New hypothesis E39: In a fast list reel, each item takes about 6-9 seconds and gets three beats only: the specific thing the viewer did wrong, what it legally or practically counts as, and its price per unit ('[$N] per [unit]'). The price beat is the item's last words. The next item's opening words follow in the same breath, inside the same 3-second window. There is no multiplier, no 'even worse' add-on and no reaction line between items."
+    },
+    {
+      "t": "2026-11-21T11:00:28+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T11:30:06+05:30",
+      "text": "Refreshed: @adilet.fndr, 1652815 views, 37213 likes, 32969 shares"
+    },
+    {
+      "t": "2026-11-21T11:38:56+05:30",
+      "text": "Freed 188.7 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.1,
+    "hook_lead": 0.71,
+    "book_total": 6.65,
+    "twin_total": 6.75,
+    "movements": [
+      {
+        "id": "E05",
+        "statement": "List items escalate: each is at least as strong as the one before, and the last item is the biggest.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -4.0 after 1 wins, 4 losses, 2 shared misses on 4 reels"
+      },
+      {
+        "id": "E23",
+        "statement": "The first sentence says the title's question or claim outright, often with a 'not X but Y' twist, and speech starts within 0.7 seconds.",
+        "from": "active",
+        "to": "common_sense",
+        "why": "6 obvious hits on 5 reels and no wins"
+      },
+      {
+        "id": "E29",
+        "statement": "A list of resources ends with a freebie: the full list and a few more in a free download, given to anyone who comments one short word (the list's number), and the video stops within half a second of that ask.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -8.0 after 0 wins, 8 losses, 0 shared misses on 2 reels"
+      },
+      {
+        "id": "E31",
+        "statement": "The opening frame shows the empty setting, and the subject drops into it over the first ~2 seconds. The first spoken words are a conditional, 'If you put your [subject] in a [common setup]...', which makes the everyday setup itself the problem. The sentence runs past 3 seconds and ends on a stake word ('...a home'), and subtitles start at about 1 second, two words at a time.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 after 0 wins, 3 losses, 0 shared misses on 3 reels"
+      },
+      {
+        "id": "E35",
+        "statement": "A free-tool reel ends with two asks in the last 6 seconds, after a one-line 'At the end, you get one verdict: [A] or [B]' summary. First comes the install instruction, 'To install it, paste this link into Claude and say, \"Install this skill,\"' with the link shown in an input box. Then comes 'Comment \"[word]\" and I'll send you my [starter setup]', with a comment box and a list of what's included on screen.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 after 0 wins, 3 losses, 0 shared misses on 2 reels"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E39",
+        "statement": "In a fast list reel, each item takes about 6-9 seconds and gets three beats only: the specific thing the viewer did wrong, what it legally or practically counts as, and its price per unit ('[$N] per [unit]'). The price beat is the item's last words. The next item's opening words follow in the same breath, inside the same 3-second window. There is no multiplier, no 'even worse' add-on and no reaction line between items."
+      }
+    ]
+  },
+  "calls_made": 76,
+  "cost_usd": 8.181573,
+  "jev_requests": 48,
+  "jev_tokens": 522700,
+  "jev_cost_usd": 0.021952,
+  "refreshing": false,
+  "refresh_error": null,
+  "refresh_started": "2026-11-21T11:30:01+05:30",
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T11:30:06+05:30",
+      "views": 1652815,
+      "likes": 37213,
+      "comments": 7096,
+      "shares": 32969,
+      "reposts": 1207,
+      "followers": null
+    }
+  ],
+  "cleaned": {
+    "at": "2026-11-21T11:38:56+05:30",
+    "freed_mb": 188.7,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

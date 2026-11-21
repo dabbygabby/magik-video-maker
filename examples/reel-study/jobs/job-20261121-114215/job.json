@@ -1,0 +1,586 @@
+{
+  "id": "job-20261121-114215",
+  "created": "2026-11-21T11:42:15+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DfptB13lS1T/",
+    "shortcode": "DfptB13lS1T"
+  },
+  "video": {
+    "original_name": "ig-DfptB13lS1T.mp4",
+    "file": "input/ig-DfptB13lS1T.mp4",
+    "size": 3883704,
+    "duration": 29.33
+  },
+  "meta": {
+    "creator": "jason.talkss",
+    "creator_name": "Jason",
+    "views": 24401,
+    "likes": 896,
+    "comments": 276,
+    "shares": 710,
+    "posted": "2026-11-12",
+    "duration": 29.33300018310547,
+    "creator_id": "34677159426",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 35,
+    "counts_hidden": false,
+    "posted_at": "2026-11-12T18:30:42+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "jason.talkss",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 8.5,
+    "views_per_day": 2870,
+    "share_rate": 29.1,
+    "like_rate": 36.7,
+    "comment_rate": 11.3,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T11:42:21+05:30",
+    "caption": "5 playbooks to read before you build a startup or apply to YC. Comment PLAYBOOK and I'll send you the cheat sheets and links. 📚\n\n#ycombinator #yc #startups #founders #startupadvice",
+    "format": "list",
+    "url": "https://www.instagram.com/reel/DfptB13lS1T/"
+  },
+  "estimate": {
+    "rounds": 9,
+    "calls": 32,
+    "minutes": 4,
+    "jev_requests": 20
+  },
+  "reel": "reel-007",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:42:15+05:30",
+      "ended": "2026-11-21T11:42:21+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:42:23+05:30",
+      "ended": "2026-11-21T11:42:27+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:42:27+05:30",
+      "ended": "2026-11-21T11:42:27+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:42:27+05:30",
+      "ended": "2026-11-21T11:43:06+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 20,
+      "total": 20,
+      "started": "2026-11-21T11:42:27+05:30",
+      "ended": "2026-11-21T11:43:06+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:43:06+05:30",
+      "ended": "2026-11-21T11:43:06+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 10,
+      "total": 10,
+      "started": "2026-11-21T11:43:06+05:30",
+      "ended": "2026-11-21T11:43:26+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:43:26+05:30",
+      "ended": "2026-11-21T11:43:27+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T11:43:27+05:30",
+      "ended": "2026-11-21T11:43:42+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Here are five resources every founder should read before starting a company.",
+      "twin_said": "If you're starting a company, read these five resources first.",
+      "actual_said": "Before you build a startup or apply to YC or A16Z,",
+      "book_total": 6.99,
+      "twin_total": 7.03,
+      "lead": -0.04
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you need to read these five free playbooks. Number one, YC's",
+      "twin_said": "you need to read these five playbooks from Nvidia, OpenAI and Stripe.",
+      "actual_said": "read Sam Altman's Start a Playbook that covers idea,",
+      "book_total": 5.98,
+      "twin_total": 6.09,
+      "lead": -0.11
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "team, product, and execution. Next, read a16z's",
+      "twin_said": "team, product, and execution. It's free and it's the best place to start.",
+      "actual_said": "market, team, and execution. Peter Thiel's Zero",
+      "book_total": 7.39,
+      "twin_total": 6.94,
+      "lead": 0.45
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to One, which teaches you why every great startup should aim to be a monopoly.",
+      "twin_said": "to One teaches you how to build a monopoly and create something new.",
+      "actual_said": "to One teaches you how to differentiate. Amazon's working backwards",
+      "book_total": 8.59,
+      "twin_total": 8.85,
+      "lead": -0.26
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "teaches you to start with the customer and work backwards from the press release.",
+      "twin_said": "teaches you to start with the customer and work backwards to the product. And",
+      "actual_said": "that turns customers' needs into a product plan.",
+      "book_total": 7.52,
+      "twin_total": 6.51,
+      "lead": 1.01
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Eric Ries's The Lean Startup teaches you how to test",
+      "twin_said": "Eric Ries's The Lean Startup shows you how to test",
+      "actual_said": "Michael Seibel and Dalton Caldwell's podcast that breaks down the",
+      "book_total": 5.89,
+      "twin_total": 5.91,
+      "lead": -0.02
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "biggest mistakes founders make. And Paul Graham's essays, which",
+      "twin_said": "biggest mistakes founders make. And five,",
+      "actual_said": "mistakes that founders make. And Paul Graham's Do Things That Don't",
+      "book_total": 8.45,
+      "twin_total": 7.12,
+      "lead": 1.33
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Scale essay, on how to get your first users by hand.",
+      "twin_said": "Scale essay, which shows how the best startups got their first users by hand.",
+      "actual_said": "Scale shows you how to recruit your first users. Comment \"playbook\"",
+      "book_total": 7.08,
+      "twin_total": 7.35,
+      "lead": -0.27
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and I'll send you all five.",
+      "twin_said": "and I'll send you all five resources for free.",
+      "actual_said": "and I'll send you the cheat sheets and the original resources. Remember,",
+      "book_total": 7.18,
+      "twin_total": 6.93,
+      "lead": 0.25
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 29.33,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Remember, the best founders never stop learning. Follow for more.",
+      "twin_said": "Remember, you don't need a perfect product, you just need users who love it.",
+      "actual_said": "build with evidence, not guesses.",
+      "book_total": 6.41,
+      "twin_total": 6.93,
+      "lead": -0.52
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T11:42:21+05:30",
+      "text": "Downloaded: @jason.talkss, 24,401 views, 896 likes, 276 comments, 710 shares, 0:29"
+    },
+    {
+      "t": "2026-11-21T11:42:27+05:30",
+      "text": "Breakdown done: 29.3 s, 30 screenshots, 94 words"
+    },
+    {
+      "t": "2026-11-21T11:42:27+05:30",
+      "text": "Dealt reel-007: 9 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T11:42:36+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:37+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:37+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:41+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:41+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T11:42:41+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:42+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:44+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:45+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:49+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:51+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:51+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:51+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:53+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:54+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:57+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:57+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:42:58+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:43:00+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:43:02+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T11:43:06+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T11:43:06+05:30",
+      "text": "Format: list (the note-taker called it: talking-head numbered list)"
+    },
+    {
+      "t": "2026-11-21T11:43:06+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T11:43:14+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T11:43:14+05:30",
+      "text": "Round 6 judged: with the rulebook 8.45, without it 7.12"
+    },
+    {
+      "t": "2026-11-21T11:43:16+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:43:16+05:30",
+      "text": "Round 4 judged: with the rulebook 7.52, without it 6.51"
+    },
+    {
+      "t": "2026-11-21T11:43:16+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:43:16+05:30",
+      "text": "Round 7 judged: with the rulebook 7.08, without it 7.35"
+    },
+    {
+      "t": "2026-11-21T11:43:16+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T11:43:16+05:30",
+      "text": "Round 1 judged: with the rulebook 5.98, without it 6.09"
+    },
+    {
+      "t": "2026-11-21T11:43:16+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:43:16+05:30",
+      "text": "Round 3 judged: with the rulebook 8.59, without it 8.85"
+    },
+    {
+      "t": "2026-11-21T11:43:18+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:43:18+05:30",
+      "text": "Round 5 judged: with the rulebook 5.89, without it 5.91"
+    },
+    {
+      "t": "2026-11-21T11:43:18+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 4 of 5 claims"
+    },
+    {
+      "t": "2026-11-21T11:43:18+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 6.99, without it 7.03"
+    },
+    {
+      "t": "2026-11-21T11:43:21+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T11:43:21+05:30",
+      "text": "Round 2 judged: with the rulebook 7.39, without it 6.94"
+    },
+    {
+      "t": "2026-11-21T11:43:25+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:43:25+05:30",
+      "text": "Round 9 judged: with the rulebook 6.41, without it 6.93"
+    },
+    {
+      "t": "2026-11-21T11:43:26+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T11:43:26+05:30",
+      "text": "Round 8 judged: with the rulebook 7.18, without it 6.93"
+    },
+    {
+      "t": "2026-11-21T11:43:26+05:30",
+      "text": "E15: active to retired (net -3.0 after 2 wins, 4 losses, 2 shared misses on 5 reels)"
+    },
+    {
+      "t": "2026-11-21T11:43:27+05:30",
+      "text": "E26: active to retired (net -7.0 after 7 wins, 13 losses, 2 shared misses on 5 reels)"
+    },
+    {
+      "t": "2026-11-21T11:43:27+05:30",
+      "text": "Scored: lead +0.18"
+    },
+    {
+      "t": "2026-11-21T11:43:42+05:30",
+      "text": "New hypothesis E40: In a spoken resource list, the hook is one unfinished sentence: a 'Before you [do the big step] or [apply to the well-known gatekeepers]' clause. Its main verb is the first item itself ('read [Author]'s [Title]...'), spoken by about 3-4 seconds. The count of items appears only in the on-screen title or badge. No 'here are N things' or 'you need to read these' line is ever said."
+    },
+    {
+      "t": "2026-11-21T11:43:42+05:30",
+      "text": "New hypothesis E41: In a fast numbered list, each item is said as '[Owner]'s [Title]' plus one verb clause of 4-8 words saying what it teaches ('teaches you how to [verb]', 'shows you how to [verb]'). Its last words lead straight into the next owner's name in the same 3-second window. Only the on-screen badge counts the items: no spoken 'next', 'number two' or praise line between them, except 'And' before the last item."
+    },
+    {
+      "t": "2026-11-21T11:43:42+05:30",
+      "text": "New hypothesis E42: The comment ask begins in the same breath as the last item's final words, with no wrap-up line. After the promise ('and I'll send you [the extras] and [the originals]'), the reel closes with 'Remember,' plus a 4-6 word contrast maxim of the form '[do X], not [Y]'. This line sums up the theme of the whole list, not a follow request."
+    },
+    {
+      "t": "2026-11-21T11:43:43+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T11:43:43+05:30",
+      "text": "Freed 54.2 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": 0.18,
+    "hook_lead": -0.04,
+    "book_total": 7.15,
+    "twin_total": 6.97,
+    "movements": [
+      {
+        "id": "E15",
+        "statement": "The first hard number is spoken within 2 to 9 seconds.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 after 2 wins, 4 losses, 2 shared misses on 5 reels"
+      },
+      {
+        "id": "E26",
+        "statement": "In a list reel the voice only names the item and the card carries the specifics the voice leaves out (the exact menu path, a number, the tool's logo). The title card with the promise stays on screen for the whole reel; item cards appear under it and never replace it.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -7.0 after 7 wins, 13 losses, 2 shared misses on 5 reels"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E40",
+        "statement": "In a spoken resource list, the hook is one unfinished sentence: a 'Before you [do the big step] or [apply to the well-known gatekeepers]' clause. Its main verb is the first item itself ('read [Author]'s [Title]...'), spoken by about 3-4 seconds. The count of items appears only in the on-screen title or badge. No 'here are N things' or 'you need to read these' line is ever said."
+      },
+      {
+        "id": "E41",
+        "statement": "In a fast numbered list, each item is said as '[Owner]'s [Title]' plus one verb clause of 4-8 words saying what it teaches ('teaches you how to [verb]', 'shows you how to [verb]'). Its last words lead straight into the next owner's name in the same 3-second window. Only the on-screen badge counts the items: no spoken 'next', 'number two' or praise line between them, except 'And' before the last item."
+      },
+      {
+        "id": "E42",
+        "statement": "The comment ask begins in the same breath as the last item's final words, with no wrap-up line. After the promise ('and I'll send you [the extras] and [the originals]'), the reel closes with 'Remember,' plus a 4-6 word contrast maxim of the form '[do X], not [Y]'. This line sums up the theme of the whole list, not a follow request."
+      }
+    ]
+  },
+  "calls_made": 32,
+  "cost_usd": 5.548758,
+  "jev_requests": 20,
+  "jev_tokens": 214801,
+  "jev_cost_usd": 0.009022,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T11:42:21+05:30",
+      "views": 24401,
+      "likes": 896,
+      "comments": 276,
+      "shares": 710,
+      "reposts": 35,
+      "followers": null
+    }
+  ],
+  "cleaned": {
+    "at": "2026-11-21T11:43:43+05:30",
+    "freed_mb": 54.2,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

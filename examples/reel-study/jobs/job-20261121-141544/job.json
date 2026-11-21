@@ -1,0 +1,1584 @@
+{
+  "id": "job-20261121-141544",
+  "created": "2026-11-21T14:15:44+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DfPhrSqB8l-/",
+    "shortcode": "DfPhrSqB8l-"
+  },
+  "video": {
+    "original_name": "ig-DfPhrSqB8l-.mp4",
+    "file": "input/ig-DfPhrSqB8l-.mp4",
+    "size": 27765958,
+    "duration": 124.4
+  },
+  "meta": {
+    "creator": "aevytvdaily",
+    "creator_name": "AevyTV",
+    "views": 357177,
+    "likes": 16616,
+    "comments": 2160,
+    "shares": 8692,
+    "posted": "2026-11-02",
+    "duration": 124.4000015258789,
+    "creator_id": "59238912416",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 361,
+    "counts_hidden": false,
+    "posted_at": "2026-11-02T14:30:06+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "aevytvdaily",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 18.8,
+    "views_per_day": 18998,
+    "share_rate": 24.3,
+    "like_rate": 46.5,
+    "comment_rate": 6.0,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T14:15:55+05:30",
+    "caption": "Here's a PLAYGROUND for your brain !!",
+    "format": "list",
+    "url": "https://www.instagram.com/reel/DfPhrSqB8l-/",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 41,
+    "calls": 129,
+    "minutes": 17,
+    "jev_requests": 84
+  },
+  "reel": "reel-026",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:15:46+05:30",
+      "ended": "2026-11-21T14:15:55+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:23:53+05:30",
+      "ended": "2026-11-21T14:24:02+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:24:02+05:30",
+      "ended": "2026-11-21T14:24:02+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:24:04+05:30",
+      "ended": "2026-11-21T14:26:03+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 84,
+      "total": 84,
+      "started": "2026-11-21T14:24:04+05:30",
+      "ended": "2026-11-21T14:26:03+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:26:03+05:30",
+      "ended": "2026-11-21T14:26:03+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 42,
+      "total": 42,
+      "started": "2026-11-21T14:26:03+05:30",
+      "ended": "2026-11-21T14:26:50+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:27:27+05:30",
+      "ended": "2026-11-21T14:27:27+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:27:27+05:30",
+      "ended": "2026-11-21T14:27:27+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart for the playbook",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:26:50+05:30",
+      "ended": "2026-11-21T14:27:27+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:27:27+05:30",
+      "ended": "2026-11-21T14:29:45+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Learning something just for fun can change your whole life.",
+      "twin_said": "Learning something just for fun can completely change your life.",
+      "actual_said": "You know, philomaths are my favorite species. They are people",
+      "book_total": 4.73,
+      "twin_total": 4.5,
+      "lead": 0.23
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "who love learning just for the joy of it. So here are some websites",
+      "twin_said": "who love learning just for the sake of it. So here are websites",
+      "actual_said": "who just love to learn for fun. Like Steve Jobs,",
+      "book_total": 6.24,
+      "twin_total": 7.71,
+      "lead": -1.47
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Leonardo da Vinci, Benjamin Franklin, and probably you. So here are",
+      "twin_said": "Leonardo da Vinci, Benjamin Franklin. And if you're one too, here's",
+      "actual_said": "he literally took a calligraphy class 'cause he found it beautiful, and 10",
+      "book_total": 4.55,
+      "twin_total": 4.2,
+      "lead": 0.35
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "years later, it ended up shaping the beautiful fonts on the first Mac. So here are",
+      "twin_said": "years later, it inspired the beautiful fonts on the first Mac.",
+      "actual_said": "years later, it shaped the fonts on the very first Mac.",
+      "book_total": 8.01,
+      "twin_total": 9.14,
+      "lead": -1.13
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Or Einstein, who played the violin whenever he got stuck on a problem.",
+      "twin_said": "Or Richard Feynman, who learned to play the bongos",
+      "actual_said": "How cool is that? So here's something for all the philomaths.",
+      "book_total": 4.15,
+      "twin_total": 4.27,
+      "lead": -0.12
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "It's called Brilliant, an app that teaches you math, science and",
+      "twin_said": "If you love learning new things, there's this app called",
+      "actual_said": "Welcome back to your series where I share corners of the internet that'll make",
+      "book_total": 3.85,
+      "twin_total": 4.62,
+      "lead": -0.77
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you smarter every single day. And this one is called",
+      "twin_said": "you a little smarter every day. Follow for more!",
+      "actual_said": "you wildly knowledgeable, and this one's a playground",
+      "book_total": 6.32,
+      "twin_total": 5.41,
+      "lead": 0.91
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "for your brain. It's called Brain Candy, and it's",
+      "twin_said": "for your brain. It's called Brain Candy, and it's packed with",
+      "actual_said": "for your brain, especially the last one, where you can literally design",
+      "book_total": 6.2,
+      "twin_total": 6.13,
+      "lead": 0.07
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and build your own circuits without buying a single wire. Let's get into it.",
+      "twin_said": "and build real electronic circuits without buying a single part. Let's start.",
+      "actual_said": "your own gadgets. Okay, so first is Java Lab. You",
+      "book_total": 6.18,
+      "twin_total": 6.16,
+      "lead": 0.02
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "You can play with hundreds of science simulations, like physics and optics,",
+      "twin_said": "You can play with hundreds of science simulations, like gravity,",
+      "actual_said": "can learn physics, chemistry, biology, space, tech, everything",
+      "book_total": 6.36,
+      "twin_total": 6.15,
+      "lead": 0.21
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "through these interactive simulations, and it's completely free.",
+      "twin_said": "through these interactive simulations, and it's completely free.",
+      "actual_said": "by playing with simulations. Like look at this challenge where you",
+      "book_total": 6.01,
+      "twin_total": 6.24,
+      "lead": -0.23
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "have to drag the satellite to make an orbit that's a perfect circle.",
+      "twin_said": "have to drag the satellite to create a perfect circular orbit around the Earth.",
+      "actual_said": "have to put a satellite into a perfect orbit. If it's too",
+      "book_total": 7.49,
+      "twin_total": 7.76,
+      "lead": -0.27
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "fast, it flies off into space. If it's too slow, it crashes",
+      "twin_said": "fast, it flies off into space. If it's too slow, it crashes",
+      "actual_said": "slow, it crashes. Too fast, it'll fly off into space.",
+      "book_total": 9.05,
+      "twin_total": 8.97,
+      "lead": 0.08
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So you have to find the exact speed, and that's literally orbital",
+      "twin_said": "You have to find the exact right speed to keep it circling.",
+      "actual_said": "And it scores you on how close you get to a perfect circle,",
+      "book_total": 5.8,
+      "twin_total": 6.51,
+      "lead": -0.71
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "which is way harder than it sounds. My best score was like 80.",
+      "twin_said": "which is what real engineers have to do. It's honestly so addictive.",
+      "actual_said": "okay? I started with a score of 30, but eventually got to 86",
+      "book_total": 6.01,
+      "twin_total": 6.74,
+      "lead": -0.73
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "after a lot of tries. Comment your score below and let's see",
+      "twin_said": "after like an hour of playing. Try it and tell me your score in the comments.",
+      "actual_said": "with some trials. Imagine the precision you would need to do that",
+      "book_total": 5.25,
+      "twin_total": 4.81,
+      "lead": 0.44
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "in real life, with an actual satellite moving at 28,000 kilometres an hour.",
+      "twin_said": "in real life with an actual satellite. Go try it,",
+      "actual_said": "with actual space with an actual satellite. Well, this whole website",
+      "book_total": 6.81,
+      "twin_total": 6.5,
+      "lead": 0.31
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "is full of fun little science games just like this one.",
+      "twin_said": "is full of these fun physics games you can play. Go check it out.",
+      "actual_said": "was built by a school teacher in Korea who won Science Teacher",
+      "book_total": 5.02,
+      "twin_total": 4.63,
+      "lead": 0.39
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "of the Year, and he made it so his students could actually",
+      "twin_said": "of the Year, and he made all of these simulations for free.",
+      "actual_said": "of the Year. Honestly, very well deserved, because here you don't",
+      "book_total": 6.54,
+      "twin_total": 6.64,
+      "lead": -0.1
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "don't just read about it, you can actually see it happening in real time.",
+      "twin_said": "need to sign up, you don't need to pay, it's completely free.",
+      "actual_said": "just read about things, you learn by doing them. Like,",
+      "book_total": 6.83,
+      "twin_total": 6.82,
+      "lead": 0.01
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Like, you can build your own circuit and see how it works",
+      "twin_said": "you can actually see how electricity flows through a circuit",
+      "actual_said": "I learned that your lungs don't actually have muscles of their own.",
+      "book_total": 4.7,
+      "twin_total": 4.1,
+      "lead": 0.6
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "They need the diaphragm to pull them open, so we actually built a model",
+      "twin_said": "It's actually your diaphragm that does all the work,",
+      "actual_said": "They can't function by themselves. Yeah. See this.",
+      "book_total": 6.64,
+      "twin_total": 6.88,
+      "lead": -0.24
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 69.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "When the diaphragm pulls down, the lungs fill up with air.",
+      "twin_said": "When the diaphragm pulls down, the lungs fill up with air.",
+      "actual_said": "And there's so many more cool facts like this. Definitely",
+      "book_total": 4.76,
+      "twin_total": 4.79,
+      "lead": -0.03
+    },
+    {
+      "round": 23,
+      "hook": false,
+      "t0": 69.0,
+      "t1": 72.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Definitely check it out. I'll leave the link below.",
+      "twin_said": "Definitely check out JavaLab, it's totally free.",
+      "actual_said": "check it out and try that game with your friends as well, 'cause there",
+      "book_total": 6.82,
+      "twin_total": 7.2,
+      "lead": -0.38
+    },
+    {
+      "round": 24,
+      "hook": false,
+      "t0": 72.0,
+      "t1": 75.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "'cause there are so many fun ways to learn about your body. Bye!",
+      "twin_said": "'cause there are so many cool body facts in there. Link's in my bio!",
+      "actual_said": "is a live scoreboard. Now, next one, honestly, I was surprised",
+      "book_total": 4.49,
+      "twin_total": 4.47,
+      "lead": 0.02
+    },
+    {
+      "round": 25,
+      "hook": false,
+      "t0": 75.0,
+      "t1": 78.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "that this one was free. It's a camera simulator, and you can play with",
+      "twin_said": "that this one is free. It's a camera simulator where you can play with aperture, shutter",
+      "actual_said": "this even exists. It's basically a camera simulator by",
+      "book_total": 7.17,
+      "twin_total": 7.1,
+      "lead": 0.07
+    },
+    {
+      "round": 26,
+      "hook": false,
+      "t0": 78.0,
+      "t1": 81.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "this photographer where you can play with aperture, shutter speed and ISO",
+      "twin_said": "a photographer where you can play with aperture, shutter speed and ISO",
+      "actual_said": "Icon Photography School, so you can practice photography without",
+      "book_total": 7.0,
+      "twin_total": 7.28,
+      "lead": -0.28
+    },
+    {
+      "round": 27,
+      "hook": false,
+      "t0": 81.0,
+      "t1": 84.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "actually owning a camera. You can play with aperture, shutter speed and ISO",
+      "twin_said": "owning a camera. You can play with aperture, shutter speed",
+      "actual_said": "ever owning a camera. I'm not lying. It has 21 challenges",
+      "book_total": 6.97,
+      "twin_total": 6.62,
+      "lead": 0.35
+    },
+    {
+      "round": 28,
+      "hook": false,
+      "t0": 84.0,
+      "t1": 87.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "where you have to match the shot using aperture, shutter and ISO.",
+      "twin_said": "where you have to match a real photo by adjusting the aperture, shutter",
+      "actual_said": "built in with instructions to help you get better, like",
+      "book_total": 5.99,
+      "twin_total": 6.59,
+      "lead": -0.6
+    },
+    {
+      "round": 29,
+      "hook": false,
+      "t0": 87.0,
+      "t1": 90.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "blurring the background, freezing the action, making the water silky",
+      "twin_said": "how to blur the background, freeze the action,",
+      "actual_said": "learning to shoot the night sky by playing with the shutter speed, aperture,",
+      "book_total": 6.94,
+      "twin_total": 6.95,
+      "lead": -0.01
+    },
+    {
+      "round": 30,
+      "hook": false,
+      "t0": 90.0,
+      "t1": 93.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "ISO and focal length so the stars stay as points.",
+      "twin_said": "and ISO, so the stars stay as sharp points instead of trails.",
+      "actual_said": "and ISO. 100% would recommend. And finally,",
+      "book_total": 6.74,
+      "twin_total": 6.72,
+      "lead": 0.02
+    },
+    {
+      "round": 31,
+      "hook": false,
+      "t0": 93.0,
+      "t1": 96.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "if you want to learn how to edit your photos, check out",
+      "twin_said": "if you're a total beginner, check out this free photography course on YouTube",
+      "actual_said": "the last one is Tinkercad, where you describe",
+      "book_total": 6.43,
+      "twin_total": 5.4,
+      "lead": 1.03
+    },
+    {
+      "round": 32,
+      "hook": false,
+      "t0": 96.0,
+      "t1": 99.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "what you want to build, and it gives you the parts and the wiring",
+      "twin_said": "what you want to build and it gives you the parts",
+      "actual_said": "what you wanna build, and it'll design the circuit, write the",
+      "book_total": 8.33,
+      "twin_total": 9.13,
+      "lead": -0.8
+    },
+    {
+      "round": 33,
+      "hook": false,
+      "t0": 99.0,
+      "t1": 102.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "code, and even simulate it before you buy a single part. Super cool.",
+      "twin_said": "firmware, and even simulate it before you build anything.",
+      "actual_said": "code, check that everything works together, and then show",
+      "book_total": 6.32,
+      "twin_total": 6.05,
+      "lead": 0.27
+    },
+    {
+      "round": 34,
+      "hook": false,
+      "t0": 102.0,
+      "t1": 105.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you exactly how to wire it all up in 3D.",
+      "twin_said": "you exactly how to wire it all up, step by step.",
+      "actual_said": "you the whole device working in 3D. Like, imagine building a plant",
+      "book_total": 7.52,
+      "twin_total": 7.47,
+      "lead": 0.05
+    },
+    {
+      "round": 35,
+      "hook": false,
+      "t0": 105.0,
+      "t1": 108.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "monitor that tells you when your plant needs water, and",
+      "twin_said": "monitor that tells you when your plant needs water, without writing a single line",
+      "actual_said": "monitor that tells you when to water your plants. Over two lac",
+      "book_total": 7.51,
+      "twin_total": 7.93,
+      "lead": -0.42
+    },
+    {
+      "round": 36,
+      "hook": false,
+      "t0": 108.0,
+      "t1": 111.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "lakh people are already using it to build their projects, so go try it,",
+      "twin_said": "lakh people are already using it to build projects. Link is",
+      "actual_said": "people have already used it to turn their ideas into working",
+      "book_total": 6.65,
+      "twin_total": 7.04,
+      "lead": -0.39
+    },
+    {
+      "round": 37,
+      "hook": false,
+      "t0": 111.0,
+      "t1": 114.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "prototypes. You can try it for free, the link is in my bio.",
+      "twin_said": "working circuits. So go try it out, the link is in my bio.",
+      "actual_said": "devices, and I think I'm gonna build out a lot of things using",
+      "book_total": 4.19,
+      "twin_total": 4.29,
+      "lead": -0.1
+    },
+    {
+      "round": 38,
+      "hook": false,
+      "t0": 114.0,
+      "t1": 117.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "this. Comment 'circuit' and I'll send you the link.",
+      "twin_said": "this. Comment 'circuit' and I'll send you the link.",
+      "actual_said": "this as well. If you want all of these links, follow",
+      "book_total": 7.11,
+      "twin_total": 7.57,
+      "lead": -0.46
+    },
+    {
+      "round": 39,
+      "hook": false,
+      "t0": 117.0,
+      "t1": 120.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "me and comment 'links' and I'll send them to you.",
+      "twin_said": "me and comment \"AI\" and I'll send them to you.",
+      "actual_said": "me and comment AV, and I'll send them to you along with two",
+      "book_total": 8.35,
+      "twin_total": 8.04,
+      "lead": 0.31
+    },
+    {
+      "round": 40,
+      "hook": false,
+      "t0": 120.0,
+      "t1": 123.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "bonus tools that I use every day. See you there!",
+      "twin_said": "free guides on how to build your own AI apps. See you soon!",
+      "actual_said": "bonus websites as always. And tell me your orbit score in the comments.",
+      "book_total": 5.84,
+      "twin_total": 6.12,
+      "lead": -0.28
+    },
+    {
+      "round": 41,
+      "hook": false,
+      "t0": 123.0,
+      "t1": 124.4,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Bye!",
+      "twin_said": "Bye!",
+      "actual_said": "Let's see who gets the highest.",
+      "book_total": 3.76,
+      "twin_total": 3.73,
+      "lead": 0.03
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T14:15:55+05:30",
+      "text": "Downloaded: @aevytvdaily, 357,177 views, 16,616 likes, 2,160 comments, 8,692 shares, 2:04"
+    },
+    {
+      "t": "2026-11-21T14:24:02+05:30",
+      "text": "Breakdown done: 124.4 s, 125 screenshots, 455 words"
+    },
+    {
+      "t": "2026-11-21T14:24:02+05:30",
+      "text": "Dealt reel-026: 41 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T14:24:12+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:13+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:15+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:15+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:16+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T14:24:16+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:16+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:17+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:23+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:23+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:25+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:26+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:27+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:27+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:28+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:28+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:32+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:35+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:36+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:36+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:37+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:38+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:39+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:39+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:41+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:46+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:46+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:46+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:48+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:48+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:50+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:50+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:51+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:55+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:56+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:57+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:57+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:24:59+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:01+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:01+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:02+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:06+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:07+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:07+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:07+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:08+05:30",
+      "text": "Round 23, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:10+05:30",
+      "text": "Round 24, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:11+05:30",
+      "text": "Round 23, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:11+05:30",
+      "text": "Round 24, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:15+05:30",
+      "text": "Round 25, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:16+05:30",
+      "text": "Round 25, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:18+05:30",
+      "text": "Round 26, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:18+05:30",
+      "text": "Round 26, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:19+05:30",
+      "text": "Round 27, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:19+05:30",
+      "text": "Round 27, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:21+05:30",
+      "text": "Round 28, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:22+05:30",
+      "text": "Round 28, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:25+05:30",
+      "text": "Round 29, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:26+05:30",
+      "text": "Round 29, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:28+05:30",
+      "text": "Round 30, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:29+05:30",
+      "text": "Round 30, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:30+05:30",
+      "text": "Round 31, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:32+05:30",
+      "text": "Round 31, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:33+05:30",
+      "text": "Round 32, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:34+05:30",
+      "text": "Round 32, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:35+05:30",
+      "text": "Round 33, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:36+05:30",
+      "text": "Round 33, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:38+05:30",
+      "text": "Round 34, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:39+05:30",
+      "text": "Round 34, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:40+05:30",
+      "text": "Round 35, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:41+05:30",
+      "text": "Round 35, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:44+05:30",
+      "text": "Round 36, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:45+05:30",
+      "text": "Round 36, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:45+05:30",
+      "text": "Round 37, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:47+05:30",
+      "text": "Round 37, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:49+05:30",
+      "text": "Round 38, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:50+05:30",
+      "text": "Round 39, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:50+05:30",
+      "text": "Round 38, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:51+05:30",
+      "text": "Round 39, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:53+05:30",
+      "text": "Round 40, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:54+05:30",
+      "text": "Round 41, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:55+05:30",
+      "text": "Round 41, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:25:58+05:30",
+      "text": "Round 40, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:26:03+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:26:03+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:26:03+05:30",
+      "text": "Format: list (the note-taker called it: talking-head list with screen-recording cutaways; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-21T14:26:03+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T14:26:10+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:10+05:30",
+      "text": "Round 3 judged: with the rulebook 8.01, without it 9.14"
+    },
+    {
+      "t": "2026-11-21T14:26:10+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:10+05:30",
+      "text": "Round 6 judged: with the rulebook 6.32, without it 5.41"
+    },
+    {
+      "t": "2026-11-21T14:26:11+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:11+05:30",
+      "text": "Round 4 judged: with the rulebook 4.15, without it 4.27"
+    },
+    {
+      "t": "2026-11-21T14:26:11+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:11+05:30",
+      "text": "Round 1 judged: with the rulebook 6.24, without it 7.71"
+    },
+    {
+      "t": "2026-11-21T14:26:12+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:12+05:30",
+      "text": "Round 7 judged: with the rulebook 6.20, without it 6.13"
+    },
+    {
+      "t": "2026-11-21T14:26:14+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:14+05:30",
+      "text": "Round 5 judged: with the rulebook 3.85, without it 4.62"
+    },
+    {
+      "t": "2026-11-21T14:26:16+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:16+05:30",
+      "text": "Round 2 judged: with the rulebook 4.55, without it 4.20"
+    },
+    {
+      "t": "2026-11-21T14:26:17+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:17+05:30",
+      "text": "Round 10 judged: with the rulebook 6.01, without it 6.24"
+    },
+    {
+      "t": "2026-11-21T14:26:17+05:30",
+      "text": "Round 14 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-21T14:26:17+05:30",
+      "text": "Round 14 judged: with the rulebook 6.01, without it 6.74"
+    },
+    {
+      "t": "2026-11-21T14:26:18+05:30",
+      "text": "Round 15 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-21T14:26:18+05:30",
+      "text": "Round 15 judged: with the rulebook 5.25, without it 4.81"
+    },
+    {
+      "t": "2026-11-21T14:26:18+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:18+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 4.73, without it 4.50"
+    },
+    {
+      "t": "2026-11-21T14:26:19+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:19+05:30",
+      "text": "Round 9 judged: with the rulebook 6.36, without it 6.15"
+    },
+    {
+      "t": "2026-11-21T14:26:20+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:20+05:30",
+      "text": "Round 8 judged: with the rulebook 6.18, without it 6.16"
+    },
+    {
+      "t": "2026-11-21T14:26:21+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:21+05:30",
+      "text": "Round 12 judged: with the rulebook 9.05, without it 8.97"
+    },
+    {
+      "t": "2026-11-21T14:26:21+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:21+05:30",
+      "text": "Round 11 judged: with the rulebook 7.49, without it 7.76"
+    },
+    {
+      "t": "2026-11-21T14:26:22+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:22+05:30",
+      "text": "Round 13 judged: with the rulebook 5.80, without it 6.51"
+    },
+    {
+      "t": "2026-11-21T14:26:24+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:24+05:30",
+      "text": "Round 16 judged: with the rulebook 6.81, without it 6.50"
+    },
+    {
+      "t": "2026-11-21T14:26:25+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:25+05:30",
+      "text": "Round 17 judged: with the rulebook 5.02, without it 4.63"
+    },
+    {
+      "t": "2026-11-21T14:26:26+05:30",
+      "text": "Round 20 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:26+05:30",
+      "text": "Round 20 judged: with the rulebook 4.70, without it 4.10"
+    },
+    {
+      "t": "2026-11-21T14:26:26+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:26+05:30",
+      "text": "Round 18 judged: with the rulebook 6.54, without it 6.64"
+    },
+    {
+      "t": "2026-11-21T14:26:27+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:27+05:30",
+      "text": "Round 21 judged: with the rulebook 6.64, without it 6.88"
+    },
+    {
+      "t": "2026-11-21T14:26:28+05:30",
+      "text": "Round 22 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:28+05:30",
+      "text": "Round 22 judged: with the rulebook 4.76, without it 4.79"
+    },
+    {
+      "t": "2026-11-21T14:26:28+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:28+05:30",
+      "text": "Round 19 judged: with the rulebook 6.83, without it 6.82"
+    },
+    {
+      "t": "2026-11-21T14:26:29+05:30",
+      "text": "Round 23 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:29+05:30",
+      "text": "Round 23 judged: with the rulebook 6.82, without it 7.20"
+    },
+    {
+      "t": "2026-11-21T14:26:32+05:30",
+      "text": "Round 26 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:32+05:30",
+      "text": "Round 26 judged: with the rulebook 7.00, without it 7.28"
+    },
+    {
+      "t": "2026-11-21T14:26:33+05:30",
+      "text": "Round 25 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:33+05:30",
+      "text": "Round 25 judged: with the rulebook 7.17, without it 7.10"
+    },
+    {
+      "t": "2026-11-21T14:26:33+05:30",
+      "text": "Round 24 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:33+05:30",
+      "text": "Round 24 judged: with the rulebook 4.49, without it 4.47"
+    },
+    {
+      "t": "2026-11-21T14:26:36+05:30",
+      "text": "Round 27 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:36+05:30",
+      "text": "Round 27 judged: with the rulebook 6.97, without it 6.62"
+    },
+    {
+      "t": "2026-11-21T14:26:36+05:30",
+      "text": "Round 29 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:36+05:30",
+      "text": "Round 29 judged: with the rulebook 6.94, without it 6.95"
+    },
+    {
+      "t": "2026-11-21T14:26:38+05:30",
+      "text": "Round 30 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:38+05:30",
+      "text": "Round 30 judged: with the rulebook 6.74, without it 6.72"
+    },
+    {
+      "t": "2026-11-21T14:26:38+05:30",
+      "text": "Round 28 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:38+05:30",
+      "text": "Round 28 judged: with the rulebook 5.99, without it 6.59"
+    },
+    {
+      "t": "2026-11-21T14:26:40+05:30",
+      "text": "Round 32 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:40+05:30",
+      "text": "Round 32 judged: with the rulebook 8.33, without it 9.13"
+    },
+    {
+      "t": "2026-11-21T14:26:41+05:30",
+      "text": "Round 33 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:41+05:30",
+      "text": "Round 33 judged: with the rulebook 6.32, without it 6.05"
+    },
+    {
+      "t": "2026-11-21T14:26:42+05:30",
+      "text": "Round 31 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:42+05:30",
+      "text": "Round 31 judged: with the rulebook 6.43, without it 5.40"
+    },
+    {
+      "t": "2026-11-21T14:26:44+05:30",
+      "text": "Round 34 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:44+05:30",
+      "text": "Round 34 judged: with the rulebook 7.52, without it 7.47"
+    },
+    {
+      "t": "2026-11-21T14:26:44+05:30",
+      "text": "Round 36 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:44+05:30",
+      "text": "Round 36 judged: with the rulebook 6.65, without it 7.04"
+    },
+    {
+      "t": "2026-11-21T14:26:45+05:30",
+      "text": "Round 35 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:45+05:30",
+      "text": "Round 35 judged: with the rulebook 7.51, without it 7.93"
+    },
+    {
+      "t": "2026-11-21T14:26:45+05:30",
+      "text": "Round 38 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:45+05:30",
+      "text": "Round 38 judged: with the rulebook 7.11, without it 7.57"
+    },
+    {
+      "t": "2026-11-21T14:26:46+05:30",
+      "text": "Round 37 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:46+05:30",
+      "text": "Round 37 judged: with the rulebook 4.19, without it 4.29"
+    },
+    {
+      "t": "2026-11-21T14:26:47+05:30",
+      "text": "Round 39 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:47+05:30",
+      "text": "Round 39 judged: with the rulebook 8.35, without it 8.04"
+    },
+    {
+      "t": "2026-11-21T14:26:50+05:30",
+      "text": "Round 40 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:50+05:30",
+      "text": "Round 40 judged: with the rulebook 5.84, without it 6.12"
+    },
+    {
+      "t": "2026-11-21T14:26:50+05:30",
+      "text": "Round 41 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:26:50+05:30",
+      "text": "Round 41 judged: with the rulebook 3.76, without it 3.73"
+    },
+    {
+      "t": "2026-11-21T14:27:27+05:30",
+      "text": "Anatomy: list, mixed, 15 beats, hook direct_you, ending ask"
+    },
+    {
+      "t": "2026-11-21T14:27:27+05:30",
+      "text": "E82: active to retired (net -3.0 (0 wins, 3 losses) with losses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T14:27:27+05:30",
+      "text": "Scored: lead -0.09"
+    },
+    {
+      "t": "2026-11-21T14:27:27+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-21T14:27:27+05:30",
+      "text": "Research pass 4: reading 26 anatomies"
+    },
+    {
+      "t": "2026-11-21T14:29:45+05:30",
+      "text": "Research pass 4: creator advice: 0 pattern, 0 hypothesis, 13 not seen"
+    },
+    {
+      "t": "2026-11-21T14:29:45+05:30",
+      "text": "Research pass 4 done in 137 s: 1 new patterns, 1 changed, 13 kept, 1 dropped; new hypotheses for the game: E83, E84, E85, E86, E87"
+    },
+    {
+      "t": "2026-11-21T14:29:46+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T14:29:47+05:30",
+      "text": "Freed 176.6 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.09,
+    "hook_lead": 0.23,
+    "book_total": 6.23,
+    "twin_total": 6.32,
+    "movements": [
+      {
+        "id": "E82",
+        "statement": "In a talking-head list, when the count is spoken (in the title or in the setup line), the creator holds up the matching number of fingers in the same second, before item 1 starts.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 (0 wins, 3 losses) with losses on 2 reels"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 125,
+  "cost_usd": 12.355122,
+  "jev_requests": 84,
+  "jev_tokens": 885621,
+  "jev_cost_usd": 0.037198,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T14:15:55+05:30",
+      "views": 357177,
+      "likes": 16616,
+      "comments": 2160,
+      "shares": 8692,
+      "reposts": 361,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "research_pass": 4,
+  "cleaned": {
+    "at": "2026-11-21T14:29:47+05:30",
+    "freed_mb": 176.6,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

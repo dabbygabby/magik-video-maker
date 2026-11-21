@@ -1,0 +1,867 @@
+{
+  "reel": "reel-029",
+  "version": 1,
+  "made": "2026-11-21T14:35:36+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 58.3,
+  "cost_usd": 0.6071,
+  "screenshots_sent": 92,
+  "format": "explainer",
+  "production": "mixed",
+  "measured": {
+    "duration_s": 91.23,
+    "words": 313,
+    "words_per_second": 3.43,
+    "words_per_second_by_third": [
+      3.55,
+      3.19,
+      3.55
+    ],
+    "first_word_s": 0.02,
+    "hook_words": "There's a new type of content that is starting to crush on social media.",
+    "words_in_first_3s": 14,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.07,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 92,
+      "big_changes": 22,
+      "change_seconds": [
+        1,
+        4,
+        5,
+        12,
+        16,
+        30,
+        32,
+        48,
+        52,
+        53,
+        56,
+        60,
+        61,
+        64,
+        68,
+        69,
+        70,
+        71,
+        72,
+        79,
+        85,
+        86
+      ],
+      "changes_per_10s": 2.39,
+      "longest_still_s": 4,
+      "mean_difference": 16.7
+    }
+  },
+  "read": {
+    "format": "explainer",
+    "format_detail": "A talking head explains how content types have changed, using an animated timeline and taxonomy graphic with example reels as clips, and ends with a comment-keyword lead magnet.",
+    "production": "mixed",
+    "topic": "How social media content types changed from entertainment and education to storytelling, then to application, tactical education and edu-slop",
+    "audience": "Business owners and personal-brand creators who want to build authority and get leads from short-form content",
+    "hook": {
+      "said": "There's a new type of content that is starting to crush on social media. It's called application content.",
+      "on_screen": "This New Type Of Content Is Going Crazy Viral Right Now",
+      "picture": "A grid of six example reels with green view-count badges (4.1M, 3.1M, 1.6M, 3.4M, 1.1M, 2.4M) above a framed shot of the speaker",
+      "type": "bold_claim",
+      "promise": "Find out what the new type of content is that is going viral right now",
+      "promise_clear_at": 4.7
+    },
+    "first_proof": {
+      "t": 2,
+      "what": "View-count badges on six example reels (1.1M to 4.1M views)"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3,
+        "role": "hook",
+        "what": "New type of content is starting to crush on social media",
+        "picture": "Grid of example reels; view-count badges appear"
+      },
+      {
+        "t0": 3.1,
+        "t1": 4.7,
+        "role": "promise",
+        "what": "It's called application content",
+        "picture": "Full-screen close-up of the speaker with the word 'Application' in italics"
+      },
+      {
+        "t0": 4.7,
+        "t1": 11.4,
+        "role": "explain",
+        "what": "2021 to 2024: entertainment on one side, education on the other",
+        "picture": "Animated timeline that branches into Entertainment and Educational, with example profile grids"
+      },
+      {
+        "t0": 11.5,
+        "t1": 15.8,
+        "role": "explain",
+        "what": "Any video in either category worked in every niche",
+        "picture": "Full-screen close-up of the speaker"
+      },
+      {
+        "t0": 15.8,
+        "t1": 26.2,
+        "role": "explain",
+        "what": "In 2024 storytelling arrived as a blend of the first two",
+        "picture": "Timeline adds Storytelling; an example storytelling reel plays"
+      },
+      {
+        "t0": 26.4,
+        "t1": 31.8,
+        "role": "turn",
+        "what": "Storytelling builds authority but is hard to scale, so most stick to education",
+        "picture": "Text 'Amazing at building authority / Tough to' appears, then a full-screen close-up"
+      },
+      {
+        "t0": 31.8,
+        "t1": 37.5,
+        "role": "turn",
+        "what": "In 2026, AI and copy culture split education again",
+        "picture": "New headline 'This Is How AI Changed Social Media Forever'; timeline moves to 2026; an AI clip plays"
+      },
+      {
+        "t0": 37.5,
+        "t1": 42.3,
+        "role": "list_item",
+        "what": "Three categories: application, tactical education, edu-slop",
+        "picture": "Three blurred labels appear one at a time"
+      },
+      {
+        "t0": 42.4,
+        "t1": 51,
+        "role": "list_item",
+        "what": "Edu-slop: words with no opinion; junk food that has stopped working",
+        "picture": "Example edu-slop reel with '13.7M Views', then a full-screen close-up"
+      },
+      {
+        "t0": 51.2,
+        "t1": 59.6,
+        "role": "list_item",
+        "what": "Tactical education: how-to tutorials that work if the topic is novel",
+        "picture": "Example tactical reels such as '30 days of content', then a close-up"
+      },
+      {
+        "t0": 59.6,
+        "t1": 67.3,
+        "role": "list_item",
+        "what": "Application content is the newest category with massive opportunity, where the creator demonstrates expertise",
+        "picture": "Application label with an example reel, then a close-up"
+      },
+      {
+        "t0": 67.5,
+        "t1": 75.5,
+        "role": "proof",
+        "what": "Examples: scenarios, case studies, hypotheticals, live builds",
+        "picture": "A labeled carousel of example reels for each format, then a close-up"
+      },
+      {
+        "t0": 75.7,
+        "t1": 84.4,
+        "role": "payoff",
+        "what": "Make content across storytelling, application and tactical; skip entertainment and edu-slop",
+        "picture": "Full taxonomy with three labels turning green and the other two dimming"
+      },
+      {
+        "t0": 84.5,
+        "t1": 91.2,
+        "role": "ask",
+        "what": "Comment 'formats' to get a list of the top formats",
+        "picture": "'Comment Format To Get The Doc' card with a grid of document pages"
+      }
+    ],
+    "turns": [
+      {
+        "t": 15.8,
+        "kind": "escalation",
+        "what": "A third content type, storytelling, arrives in 2024"
+      },
+      {
+        "t": 26.4,
+        "kind": "but",
+        "what": "Storytelling builds authority but is hard to scale"
+      },
+      {
+        "t": 31.8,
+        "kind": "twist",
+        "what": "AI and copy culture split education into three categories"
+      },
+      {
+        "t": 59.6,
+        "kind": "contrast",
+        "what": "'But' application content is where the opportunity is"
+      },
+      {
+        "t": 75.7,
+        "kind": "so",
+        "what": "So business owners should make content in the three good buckets"
+      }
+    ],
+    "payoff": {
+      "t": 80,
+      "what": "The recommendation to make storytelling, application and tactical education content, shown with those labels highlighted in green"
+    },
+    "retention_devices": [
+      {
+        "t": 2,
+        "device": "reveal",
+        "what": "View-count badges pop onto the example grid"
+      },
+      {
+        "t": 4,
+        "device": "pattern_interrupt",
+        "what": "Cut to a full-screen close-up naming 'Application'"
+      },
+      {
+        "t": 5,
+        "device": "new_visual",
+        "what": "An animated timeline scrolls through the years"
+      },
+      {
+        "t": 32,
+        "device": "new_visual",
+        "what": "New headline about AI changing social media"
+      },
+      {
+        "t": 37,
+        "device": "open_loop",
+        "what": "Category labels are blurred and then revealed one by one"
+      },
+      {
+        "t": 37.5,
+        "device": "list_counter",
+        "what": "'Three different categories' sets up a list"
+      },
+      {
+        "t": 68,
+        "device": "new_visual",
+        "what": "A carousel of labeled example formats"
+      },
+      {
+        "t": 80,
+        "device": "reveal",
+        "what": "The recommended buckets turn green"
+      },
+      {
+        "t": 85,
+        "device": "new_visual",
+        "what": "The pages of the document stack up to show what you get"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "This Is Going Crazy Viral Right Now There's",
+        "framing": "graphic"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "This New Type Of Content Is Going Crazy Viral Right Now that",
+        "framing": "graphic"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "This New Type Of Content Is Going Crazy Viral Right Now 4.1M 3.1M 1.6M 3.4M 1.1M",
+        "framing": "graphic"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "This New Type Of Content Is Going Crazy Viral Right Now media.",
+        "framing": "graphic"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "Application",
+        "framing": "close"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before 2021",
+        "framing": "graphic"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before 2023 2024 2024,",
+        "framing": "graphic"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before 2024 roughly",
+        "framing": "graphic"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before Entertainment Educational 2024",
+        "framing": "graphic"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before @MrBeast Entertainment Educati",
+        "framing": "graphic"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before @MrBeast @Kallawaymarketing En",
+        "framing": "graphic"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before @MrBeast @Kallawaymarketing En",
+        "framing": "graphic"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "make",
+        "framing": "close"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "in",
+        "framing": "close"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "categories",
+        "framing": "close"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "in",
+        "framing": "close"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before 2023 2024 2024,",
+        "framing": "graphic"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before 2024 got",
+        "framing": "graphic"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before Entertainment 2024 type",
+        "framing": "graphic"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before Entertainment Storytelling Edu",
+        "framing": "graphic"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before INSTANT COLOR GRADE content.",
+        "framing": "graphic"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before INSTANT COLOR GRADE perfect",
+        "framing": "graphic"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before INSTANT COLOR GRADE original",
+        "framing": "graphic"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before INSTANT Entertaining",
+        "framing": "graphic"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before THIS?! @omgadrian around",
+        "framing": "graphic"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before Yeah. Me too. @omgadrian lesso",
+        "framing": "graphic"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before Yeah. Me too. @omgadrian takea",
+        "framing": "graphic"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before We like this more, right? is",
+        "framing": "graphic"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before Amazing at building authority",
+        "framing": "graphic"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "This Is How Social Media Used To Look Like Before Amazing at building authority ",
+        "framing": "graphic"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "most",
+        "framing": "close"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "to",
+        "framing": "close"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever 2024 2025 2026,",
+        "framing": "graphic"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever 2025 2026 AI",
+        "framing": "graphic"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever 2025 2026 copy",
+        "framing": "graphic"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever 2025 2026 emerged,",
+        "framing": "graphic"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever Entertainment Storytelling content",
+        "framing": "graphic"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever Entertainment Storytelling split",
+        "framing": "graphic"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever different",
+        "framing": "graphic"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever categories.",
+        "framing": "graphic"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever Application content,",
+        "framing": "graphic"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever Application Tactical Edu. education,",
+        "framing": "graphic"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever Application Tactical Edu. Eduslop ed",
+        "framing": "graphic"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever 13.7M Views $21.7M content strategis",
+        "framing": "graphic"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever 13.7M Views Curiosity hook says",
+        "framing": "graphic"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever 13.7M Views doesn't",
+        "framing": "graphic"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever 13.7M Views opinion",
+        "framing": "graphic"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "This Is How AI Changed Social Media Forever 13.7M Views seeing color on",
+        "framing": "graphic"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "complete",
+        "framing": "close"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "largely",
+        "framing": "close"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "in",
+        "framing": "close"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "categories.",
+        "framing": "close"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "Here's how to PLAN your next Tactical Edu. where",
+        "framing": "graphic"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "30 days of content Tactical Edu. to",
+        "framing": "graphic"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "30 days of content in 30 minutes Tactical Edu. a",
+        "framing": "graphic"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "this is called the Tactical Edu. tutorial.",
+        "framing": "graphic"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "very",
+        "framing": "close"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "topics",
+        "framing": "close"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "novel",
+        "framing": "close"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "break",
+        "framing": "close"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "Application Tactical Edu. application",
+        "framing": "graphic"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "fuel band and Application newest",
+        "framing": "graphic"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "I would watch Application is",
+        "framing": "graphic"
+      },
+      {
+        "t": 63,
+        "face": true,
+        "text": "happened to Application opportunity.",
+        "framing": "graphic"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "when the",
+        "framing": "close"
+      },
+      {
+        "t": 65,
+        "face": true,
+        "text": "or",
+        "framing": "close"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "expertise",
+        "framing": "close"
+      },
+      {
+        "t": 67,
+        "face": true,
+        "text": "video.",
+        "framing": "close"
+      },
+      {
+        "t": 68,
+        "face": true,
+        "text": "Scenarios Application scenarios,",
+        "framing": "graphic"
+      },
+      {
+        "t": 69,
+        "face": true,
+        "text": "Scenarios Case Studies Application studies,",
+        "framing": "graphic"
+      },
+      {
+        "t": 70,
+        "face": true,
+        "text": "Studies Hypotheticals building trust. Application hypotheticals,",
+        "framing": "graphic"
+      },
+      {
+        "t": 71,
+        "face": true,
+        "text": "Live Builds ProjectMatch No Matches Yet Application builds.",
+        "framing": "graphic"
+      },
+      {
+        "t": 72,
+        "face": true,
+        "text": "where the",
+        "framing": "close"
+      },
+      {
+        "t": 73,
+        "face": true,
+        "text": "prove",
+        "framing": "close"
+      },
+      {
+        "t": 74,
+        "face": true,
+        "text": "legit",
+        "framing": "close"
+      },
+      {
+        "t": 75,
+        "face": true,
+        "text": "itself.",
+        "framing": "close"
+      },
+      {
+        "t": 76,
+        "face": true,
+        "text": "business",
+        "framing": "close"
+      },
+      {
+        "t": 77,
+        "face": true,
+        "text": "authority",
+        "framing": "close"
+      },
+      {
+        "t": 78,
+        "face": true,
+        "text": "leads",
+        "framing": "close"
+      },
+      {
+        "t": 79,
+        "face": true,
+        "text": "These Formats Will Social Media Forever Entertainment Storytelling Application",
+        "framing": "graphic"
+      },
+      {
+        "t": 80,
+        "face": true,
+        "text": "These Formats Will Change Social Media Forever across",
+        "framing": "graphic"
+      },
+      {
+        "t": 81,
+        "face": true,
+        "text": "These Formats Will Change Social Media Forever Storytelling Application Tactical",
+        "framing": "graphic"
+      },
+      {
+        "t": 82,
+        "face": true,
+        "text": "These Formats Will Change Social Media Forever Storytelling Application Tactical",
+        "framing": "graphic"
+      },
+      {
+        "t": 83,
+        "face": true,
+        "text": "These Formats Will Change Social Media Forever entertainment",
+        "framing": "graphic"
+      },
+      {
+        "t": 84,
+        "face": true,
+        "text": "These Formats Will Change Social Media Forever eduslop.",
+        "framing": "graphic"
+      },
+      {
+        "t": 85,
+        "face": true,
+        "text": "Comment \"Format\" To Get The Doc formats",
+        "framing": "graphic"
+      },
+      {
+        "t": 86,
+        "face": true,
+        "text": "Comment \"Format\" To Get The Doc list",
+        "framing": "graphic"
+      },
+      {
+        "t": 87,
+        "face": true,
+        "text": "Comment \"Format\" To Get The Doc formats",
+        "framing": "graphic"
+      },
+      {
+        "t": 88,
+        "face": true,
+        "text": "Comment \"Format\" To Get The Doc those",
+        "framing": "graphic"
+      },
+      {
+        "t": 89,
+        "face": true,
+        "text": "Comment \"Format\" To Get The Doc so",
+        "framing": "graphic"
+      },
+      {
+        "t": 90,
+        "face": true,
+        "text": "Comment \"Format\" To Get The Doc which",
+        "framing": "graphic"
+      },
+      {
+        "t": 91,
+        "face": true,
+        "text": "Comment \"Format\" To Get The Doc make.",
+        "framing": "graphic"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "One speaker talks continuously with no pauses over 0.6 s. The transcript has no sound tags."
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "Comment \"formats\" and I'll send you a list of the top formats in all three of those hero buckets so that you know exactly which types of videos to make.",
+      "ask": "comment_keyword",
+      "ask_text": "Comment \"formats\" to get the document",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "urgency",
+      "clarity",
+      "fear of missing out"
+    ],
+    "structure": "A bold claim naming the new thing, then a history told year by year, then a split into three categories explained one at a time, then examples of the best one, then a recommendation, then a comment-keyword lead magnet.",
+    "notable": [
+      "The topic is framed as a timeline where each year adds a type, and a single diagram grows and is reused across the whole reel.",
+      "Category labels are blurred first and revealed one by one, which keeps a small open loop going.",
+      "The screen switches between a split layout (graphic on top, speaker framed below) and a full-screen close-up of the speaker every few seconds.",
+      "View counts and real example reels serve as social proof for each category.",
+      "The diagram doubles as the call to action: the recommended categories turn green, then a document grid shows what you get for commenting."
+    ]
+  },
+  "derived": {
+    "face_share": 1.0,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 14,
+    "beats": 14,
+    "beat_length_s": 6.43,
+    "roles": {
+      "hook": 1,
+      "promise": 1,
+      "explain": 3,
+      "turn": 2,
+      "list_item": 4,
+      "proof": 1,
+      "payoff": 1,
+      "ask": 1
+    },
+    "turns": 5,
+    "turns_per_min": 3.29,
+    "devices_per_min": 5.92,
+    "promise_clear_s": 4.7,
+    "first_proof_s": 2,
+    "payoff_position": 0.88
+  }
+}

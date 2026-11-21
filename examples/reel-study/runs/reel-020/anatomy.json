@@ -1,0 +1,780 @@
+{
+  "reel": "reel-020",
+  "version": 1,
+  "made": "2026-11-21T14:09:32+05:30",
+  "model": "claude-haiku-5-5",
+  "seconds": 43.1,
+  "cost_usd": 0.4446,
+  "screenshots_sent": 67,
+  "format": "skit",
+  "production": "animation",
+  "measured": {
+    "duration_s": 66.22,
+    "words": 164,
+    "words_per_second": 2.48,
+    "words_per_second_by_third": [
+      2.81,
+      2.54,
+      2.08
+    ],
+    "first_word_s": 0.18,
+    "hook_words": "Claude, someone cloned our whole app last night.",
+    "words_in_first_3s": 8,
+    "silences": 5,
+    "longest_silence_s": 1.02,
+    "silent_share": 0.06,
+    "silent_tail_s": 2.88,
+    "speakers": 2,
+    "speaker_switches": 18,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 67,
+      "big_changes": 36,
+      "change_seconds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        15,
+        16,
+        17,
+        22,
+        23,
+        25,
+        28,
+        30,
+        31,
+        33,
+        36,
+        38,
+        40,
+        46,
+        47,
+        49,
+        51,
+        52,
+        53,
+        56,
+        58,
+        61,
+        64,
+        65,
+        66
+      ],
+      "changes_per_10s": 5.37,
+      "longest_still_s": 1,
+      "mean_difference": 33.5
+    }
+  },
+  "read": {
+    "format": "skit",
+    "format_detail": "Animated two-character dialogue skit (a stressed founder and an AI blob assistant) that frames a free GitHub tool as the fix for an app-cloning crisis, with UI graphic inserts",
+    "production": "animation",
+    "topic": "A free open-source tool that protects app builds from AI reverse-engineering and cloning bots",
+    "audience": "App developers and indie founders who ship software and worry about AI copying their code",
+    "hook": {
+      "said": "Claude, someone cloned our whole app last night.",
+      "on_screen": "Claude. Someone cloned our whole app last night!",
+      "picture": "Extreme close-up of an alarmed low-poly cartoon woman with round glasses under red-tinted office lights",
+      "type": "story_in_motion",
+      "promise": "How to stop AI bots from cloning your app",
+      "promise_clear_at": 29.8
+    },
+    "first_proof": {
+      "t": 4,
+      "what": "App store graphic showing the original app at $20/mo beside a clone at $9.99/mo launched today"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3.3,
+        "role": "hook",
+        "what": "Founder: someone cloned our whole app last night",
+        "picture": "Close-up of panicked cartoon woman"
+      },
+      {
+        "t0": 3.3,
+        "t1": 4.1,
+        "role": "story",
+        "what": "Assistant: \"Cloned?\"",
+        "picture": "App store comparison graphic, original vs clone"
+      },
+      {
+        "t0": 4.1,
+        "t1": 9,
+        "role": "story",
+        "what": "Same screens, same features, half the price; live this morning",
+        "picture": "Woman in laundromat, hand on chin"
+      },
+      {
+        "t0": 9,
+        "t1": 12.5,
+        "role": "explain",
+        "what": "An AI pulled the app apart file by file",
+        "picture": "Cut to orange blob assistant on desk"
+      },
+      {
+        "t0": 12.5,
+        "t1": 14.7,
+        "role": "proof",
+        "what": "\"Everything we shipped it read\"",
+        "picture": "Code card with agent reading 681 then 1,161 files"
+      },
+      {
+        "t0": 14.7,
+        "t1": 16.4,
+        "role": "story",
+        "what": "Founder blames assistant: you built it",
+        "picture": "Woman close-up"
+      },
+      {
+        "t0": 16.4,
+        "t1": 21.7,
+        "role": "turn",
+        "what": "Assistant: you said ship fast, skip the tidy-up, so code was easy to read",
+        "picture": "Blob with closed eyes in front of washers"
+      },
+      {
+        "t0": 21.7,
+        "t1": 24,
+        "role": "story",
+        "what": "Founder: fix it before they clone the next one",
+        "picture": "Low-angle shot of woman"
+      },
+      {
+        "t0": 24,
+        "t1": 27,
+        "role": "story",
+        "what": "Assistant can't beat a copy bot alone",
+        "picture": "Blob extreme close-up"
+      },
+      {
+        "t0": 27,
+        "t1": 30.1,
+        "role": "turn",
+        "what": "But there's a free shield trending on GitHub",
+        "picture": "Wall screen showing code, zoom in"
+      },
+      {
+        "t0": 30.1,
+        "t1": 32.8,
+        "role": "payoff",
+        "what": "Tool named: BLA, free",
+        "picture": "GitHub repo card with MIT, 2.4k stars, Trending, FREE stamp"
+      },
+      {
+        "t0": 32.8,
+        "t1": 35.4,
+        "role": "story",
+        "what": "Founder: free, against AI",
+        "picture": "Woman close-up"
+      },
+      {
+        "t0": 35.4,
+        "t1": 38,
+        "role": "proof",
+        "what": "MIT license, one command to run it",
+        "picture": "Terminal card running harden command, hardened check"
+      },
+      {
+        "t0": 38,
+        "t1": 39.6,
+        "role": "other",
+        "what": "\"So what does it do?\"",
+        "picture": "Woman medium shot"
+      },
+      {
+        "t0": 39.6,
+        "t1": 45.5,
+        "role": "explain",
+        "what": "Plants decoys, wears out bot budget, sends it chasing ghosts",
+        "picture": "Wall screen diagram Poison, Exhaust, Hallucinate with budget bar draining"
+      },
+      {
+        "t0": 45.5,
+        "t1": 46.6,
+        "role": "other",
+        "what": "\"And?\"",
+        "picture": "Woman close-up"
+      },
+      {
+        "t0": 46.6,
+        "t1": 50.8,
+        "role": "proof",
+        "what": "Tested 12 file types, bot failed on every one",
+        "picture": "Blob, then red team card counting up to 12/12 failed"
+      },
+      {
+        "t0": 50.8,
+        "t1": 53.3,
+        "role": "story",
+        "what": "Push that version now; Done",
+        "picture": "Woman close-up"
+      },
+      {
+        "t0": 53.3,
+        "t1": 55.6,
+        "role": "explain",
+        "what": "Customers won't see any difference",
+        "picture": "Wider shot, smiling blob and woman at desk"
+      },
+      {
+        "t0": 55.6,
+        "t1": 60.5,
+        "role": "turn",
+        "what": "Does it stop everything? Notes say a few tools untested",
+        "picture": "Woman calm close-up, then blob on books"
+      },
+      {
+        "t0": 60.5,
+        "t1": 66.2,
+        "role": "ask",
+        "what": "Protect every build before you launch",
+        "picture": "Smiling woman, then pull back to wide laundromat shot"
+      }
+    ],
+    "turns": [
+      {
+        "t": 16.5,
+        "kind": "reveal",
+        "what": "Cause revealed: rushed shipping left code easy to read"
+      },
+      {
+        "t": 27.2,
+        "kind": "but",
+        "what": "Can't beat it alone, but a free tool exists"
+      },
+      {
+        "t": 30.3,
+        "kind": "reveal",
+        "what": "Tool named on a GitHub card"
+      },
+      {
+        "t": 46.9,
+        "kind": "escalation",
+        "what": "Test result: bot failed on all 12 file types"
+      },
+      {
+        "t": 57.2,
+        "kind": "contrast",
+        "what": "Honest caveat: some tools untested"
+      }
+    ],
+    "payoff": {
+      "t": 30.3,
+      "what": "The free GitHub tool is revealed as the fix, backed up at 49 s by 12/12 file types where the bot failed"
+    },
+    "retention_devices": [
+      {
+        "t": 0.2,
+        "device": "open_loop",
+        "what": "Crisis opens mid-story: app cloned overnight"
+      },
+      {
+        "t": 4,
+        "device": "new_visual",
+        "what": "App store clone comparison overlay"
+      },
+      {
+        "t": 13,
+        "device": "new_visual",
+        "what": "Code card with file counter rising"
+      },
+      {
+        "t": 27.2,
+        "device": "cliffhanger_line",
+        "what": "\"there's a free shield trending on GitHub\" before naming it"
+      },
+      {
+        "t": 31,
+        "device": "reveal",
+        "what": "GitHub repo card with FREE stamp"
+      },
+      {
+        "t": 38.2,
+        "device": "question_to_viewer",
+        "what": "Founder asks \"So what does it do?\" for the viewer"
+      },
+      {
+        "t": 40,
+        "device": "list_counter",
+        "what": "Numbered 1-2-3 steps: poison, exhaust, hallucinate"
+      },
+      {
+        "t": 45.8,
+        "device": "question_to_viewer",
+        "what": "\"And?\" prompts the result"
+      },
+      {
+        "t": 49,
+        "device": "reveal",
+        "what": "Failure count rising from 2 to 12 of 12"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Claude. Someone cloned our whole app last night!",
+        "framing": "close"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "Claude. Someone cloned our whole app last night!",
+        "framing": "close"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "Claude. Someone cloned our whole app last night!",
+        "framing": "close"
+      },
+      {
+        "t": 4,
+        "face": false,
+        "text": "Cloned? APP STORE FocusFlow $20/mo FocusFlo $9.99/mo launched today",
+        "framing": "graphic"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "Our screens, our features, and half the price!",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "Our screens, our features, and half the price!",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "Our screens, our features, and half the price!",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "It went live this morning!",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "It went live this morning!",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "An AI pulled our app apart, file by file.",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "An AI pulled our app apart, file by file.",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "An AI pulled our app apart, file by file.",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": false,
+        "text": "Everything we shipped, it read. dist/app.js REA agent · reading 681 files...",
+        "framing": "graphic"
+      },
+      {
+        "t": 14,
+        "face": false,
+        "text": "Everything we shipped, it read. dist/app.js REA agent · reading 1,161 files...",
+        "framing": "graphic"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "You're the one who built it!",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "You're the one who built it!",
+        "framing": "close"
+      },
+      {
+        "t": 17,
+        "face": false,
+        "text": "You told me to ship fast and skip the tidy-up.",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "You told me to ship fast and skip the tidy-up.",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "You told me to ship fast and skip the tidy-up.",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "So I left it very easy to read.",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": false,
+        "text": "So I left it very easy to read.",
+        "framing": "medium"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "Fix it before they clone the next one!",
+        "framing": "medium"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "Fix it before they clone the next one!",
+        "framing": "close"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "Fix it before they clone the next one!",
+        "framing": "close"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "I can't beat a copy bot by myself.",
+        "framing": "close"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "I can't beat a copy bot by myself.",
+        "framing": "close"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "But there's a free shield trending on GitHub right now.",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": false,
+        "text": "But there's a free shield trending on GitHub right now.",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "But there's a free shield trending on GitHub right now.",
+        "framing": "graphic"
+      },
+      {
+        "t": 31,
+        "face": false,
+        "text": "BLA. GITHUB qybaihe / bla Blind LLM Agents MIT 2.4k Trending",
+        "framing": "graphic"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "Free! GITHUB qybaihe / bla FREE Blind LLM Agents MIT 2.4k Trending",
+        "framing": "graphic"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "Free. Against AI.",
+        "framing": "close"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "Free. Against AI.",
+        "framing": "close"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "Free. Against AI.",
+        "framing": "close"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "MIT license. One command to run it. TERMINAL $ npx bla-agents harden",
+        "framing": "graphic"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "MIT license. One command to run it. $ npx bla-agents harden . ✓ hardened",
+        "framing": "graphic"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "So what does it do?",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "So what does it do?",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": false,
+        "text": "It plants decoys, wears out the bot's budget,",
+        "framing": "graphic"
+      },
+      {
+        "t": 41,
+        "face": false,
+        "text": "It plants decoys, wears out the bot's budget,",
+        "framing": "graphic"
+      },
+      {
+        "t": 42,
+        "face": false,
+        "text": "It plants decoys, wears out the bot's budget, POISON EXHAUST HALLUCINATE",
+        "framing": "graphic"
+      },
+      {
+        "t": 43,
+        "face": false,
+        "text": "and leaves it chasing things that don't exist.",
+        "framing": "graphic"
+      },
+      {
+        "t": 44,
+        "face": false,
+        "text": "and leaves it chasing things that don't exist.",
+        "framing": "graphic"
+      },
+      {
+        "t": 45,
+        "face": false,
+        "text": "and leaves it chasing things that don't exist.",
+        "framing": "graphic"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "And?",
+        "framing": "close"
+      },
+      {
+        "t": 47,
+        "face": false,
+        "text": "They tested twelve kinds of files.",
+        "framing": "medium"
+      },
+      {
+        "t": 48,
+        "face": false,
+        "text": "They tested twelve kinds of files.",
+        "framing": "medium"
+      },
+      {
+        "t": 49,
+        "face": false,
+        "text": "The bot failed on every one. RED TEAM · AFTER BLA 2 / 12 file types · REA failed",
+        "framing": "graphic"
+      },
+      {
+        "t": 50,
+        "face": false,
+        "text": "The bot failed on every one. RED TEAM · AFTER BLA 12 / 12 file types · REA failed",
+        "framing": "graphic"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "Push that version now!",
+        "framing": "close"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "Push that version now!",
+        "framing": "close"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "Done! Your customers won't see any difference.",
+        "framing": "wide"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "Done! Your customers won't see any difference.",
+        "framing": "wide"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "Done! Your customers won't see any difference.",
+        "framing": "wide"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "Does it stop everything?",
+        "framing": "medium"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "Does it stop everything?",
+        "framing": "medium"
+      },
+      {
+        "t": 58,
+        "face": false,
+        "text": "Even their notes say a few tools haven't been tested.",
+        "framing": "medium"
+      },
+      {
+        "t": 59,
+        "face": false,
+        "text": "Even their notes say a few tools haven't been tested.",
+        "framing": "medium"
+      },
+      {
+        "t": 60,
+        "face": false,
+        "text": "Even their notes say a few tools haven't been tested.",
+        "framing": "medium"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "...Protect every build before you launch.",
+        "framing": "medium"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "...Protect every build before you launch.",
+        "framing": "medium"
+      },
+      {
+        "t": 63,
+        "face": true,
+        "text": "...Protect every build before you launch.",
+        "framing": "medium"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 65,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "dialogue",
+      "notes": "Two voices trade short lines, 18 speaker switches; no sound tags in the transcript"
+    },
+    "ending": {
+      "type": "payoff",
+      "last_line": "Protect every build before you launch.",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "panic",
+      "urgency",
+      "relief",
+      "curiosity"
+    ],
+    "structure": "Crisis opens mid-scene, then the cause, then a tool revealed as the fix, how it works in three steps, test result, a short caveat, and a calm closing line",
+    "notable": [
+      "The product pitch is told as a two-character crisis dialogue, with the panicked character asking the viewer's questions",
+      "Every claim is backed by a full-screen UI card (app store, code, repo card, terminal, results), cut in between animated character shots",
+      "Short questions like \"So what does it do?\" and \"And?\" set up each new piece of information",
+      "The tool is held back until about 30 s, after the problem and its cause are set up",
+      "An honest limitation comes just before the closing line, which adds trust"
+    ]
+  },
+  "derived": {
+    "face_share": 0.49,
+    "face_in_first_3s": true,
+    "text_share": 0.93,
+    "text_in_first_3s": true,
+    "framing_changes": 20,
+    "beats": 21,
+    "beat_length_s": 3.15,
+    "roles": {
+      "hook": 1,
+      "story": 7,
+      "explain": 3,
+      "proof": 3,
+      "turn": 3,
+      "payoff": 1,
+      "other": 2,
+      "ask": 1
+    },
+    "turns": 5,
+    "turns_per_min": 4.53,
+    "devices_per_min": 8.15,
+    "promise_clear_s": 29.8,
+    "first_proof_s": 4,
+    "payoff_position": 0.46
+  }
+}

@@ -1,0 +1,589 @@
+{
+  "reel": "reel-013",
+  "version": 1,
+  "made": "2026-11-21T12:55:05+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 36.8,
+  "cost_usd": 0.3405,
+  "screenshots_sent": 49,
+  "format": "skit",
+  "production": "animation",
+  "measured": {
+    "duration_s": 48.74,
+    "words": 100,
+    "words_per_second": 2.05,
+    "words_per_second_by_third": [
+      2.28,
+      2.15,
+      1.72
+    ],
+    "first_word_s": 0.44,
+    "hook_words": "Claude, the client said it's great.",
+    "words_in_first_3s": 6,
+    "silences": 13,
+    "longest_silence_s": 1.02,
+    "silent_share": 0.2,
+    "silent_tail_s": 1.74,
+    "speakers": 2,
+    "speaker_switches": 20,
+    "sound_tags": [
+      {
+        "t": 28.6,
+        "tag": "[laughs]"
+      }
+    ],
+    "language": "eng",
+    "picture": {
+      "seconds": 49,
+      "big_changes": 19,
+      "change_seconds": [
+        4,
+        5,
+        8,
+        12,
+        13,
+        16,
+        17,
+        19,
+        20,
+        22,
+        24,
+        28,
+        29,
+        32,
+        34,
+        39,
+        41,
+        42,
+        44
+      ],
+      "changes_per_10s": 3.88,
+      "longest_still_s": 0,
+      "mean_difference": 23.1
+    }
+  },
+  "read": {
+    "format": "skit",
+    "format_detail": "Animated two-character dialogue skit: a 3D low-poly woman at a late-night desk talks with a small orange blob character that stands for an AI coding assistant. Short back-and-forth lines, with each line cut to whoever is speaking.",
+    "production": "animation",
+    "topic": "A developer and her AI assistant argue over who deserves credit for a project. The AI writes the code, but the human's taste and her many \"no\"s are what made it good.",
+    "audience": "Developers and designers who work with AI coding assistants",
+    "hook": {
+      "said": "Claude, the client said it's great.",
+      "on_screen": "Claude. The client said it's great.",
+      "picture": "Close-up of an animated woman with round glasses and a yellow jacket, at night, city lights behind her",
+      "type": "story_in_motion",
+      "promise": "A small human-and-AI exchange about who really built the project the client loved",
+      "promise_clear_at": 6.9
+    },
+    "first_proof": {
+      "t": 7.6,
+      "what": "Concrete numbers: the AI wrote four thousand lines and she deleted three thousand"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3.4,
+        "role": "hook",
+        "what": "She tells the AI the client said it's great",
+        "picture": "Close-up of the woman"
+      },
+      {
+        "t0": 3.4,
+        "t1": 5.2,
+        "role": "other",
+        "what": "AI replies \"That's great!\"",
+        "picture": "Cut to the orange blob on the desk"
+      },
+      {
+        "t0": 5.2,
+        "t1": 7.5,
+        "role": "promise",
+        "what": "\"I didn't build it. You did.\"",
+        "picture": "Back to the woman's close-up"
+      },
+      {
+        "t0": 7.5,
+        "t1": 11.5,
+        "role": "turn",
+        "what": "AI: wrote 4,000 lines, she deleted 3,000",
+        "picture": "Blob close-up"
+      },
+      {
+        "t0": 11.5,
+        "t1": 12.9,
+        "role": "other",
+        "what": "\"They were bad.\"",
+        "picture": "Woman close-up"
+      },
+      {
+        "t0": 12.9,
+        "t1": 15.2,
+        "role": "explain",
+        "what": "AI: \"I didn't know that. You did.\"",
+        "picture": "Wide shot of the desk with the monitor"
+      },
+      {
+        "t0": 15.2,
+        "t1": 18.9,
+        "role": "proof",
+        "what": "\"I just said no a lot.\" / \"Sixty-one times.\"",
+        "picture": "Woman close-up, then blob"
+      },
+      {
+        "t0": 18.9,
+        "t1": 21.9,
+        "role": "other",
+        "what": "\"You counted?\" / \"You said it very clearly.\"",
+        "picture": "Front-on woman, then blob"
+      },
+      {
+        "t0": 21.9,
+        "t1": 28.8,
+        "role": "turn",
+        "what": "\"Anyone can say no.\" AI: \"I can't. I say 'You're absolutely right.'\" She concedes, laughing",
+        "picture": "Woman, then blob, then wide desk shot"
+      },
+      {
+        "t0": 28.8,
+        "t1": 35.8,
+        "role": "story",
+        "what": "She said no at 1 AM to a blue; \"It was the wrong blue\"",
+        "picture": "Blob, then woman, then blob"
+      },
+      {
+        "t0": 35.8,
+        "t1": 38.5,
+        "role": "payoff",
+        "what": "\"Knowing that is the job.\"",
+        "picture": "Blob holds"
+      },
+      {
+        "t0": 38.5,
+        "t1": 41.7,
+        "role": "other",
+        "what": "\"Okay, it's good.\" / \"It's great!\"",
+        "picture": "Woman, then blob"
+      },
+      {
+        "t0": 41.7,
+        "t1": 48.7,
+        "role": "payoff",
+        "what": "Punchline: \"The footer's two pixels off.\" \"It's 1 AM.\" \"Two pixels, Claude.\"",
+        "picture": "Woman close-up, then wide desk shot as the camera pulls back"
+      }
+    ],
+    "turns": [
+      {
+        "t": 5.3,
+        "kind": "twist",
+        "what": "She gives the credit to the AI"
+      },
+      {
+        "t": 9.4,
+        "kind": "reveal",
+        "what": "The AI points out she deleted 3,000 of its lines, so she did the real work"
+      },
+      {
+        "t": 23.9,
+        "kind": "contrast",
+        "what": "The AI can't say no; it only says \"You're absolutely right\""
+      },
+      {
+        "t": 36.1,
+        "kind": "reveal",
+        "what": "\"Knowing that is the job\": taste is the human's role"
+      },
+      {
+        "t": 41.9,
+        "kind": "twist",
+        "what": "Right after agreeing it's good, she finds a two-pixel flaw, which shows she is still saying no"
+      }
+    ],
+    "payoff": {
+      "t": 45.7,
+      "what": "\"Two pixels, Claude.\" She can't stop saying no, even at 1 AM, which proves the point of the whole talk"
+    },
+    "retention_devices": [
+      {
+        "t": 5.3,
+        "device": "open_loop",
+        "what": "\"I didn't build it. You did.\" sets up the question of who gets the credit"
+      },
+      {
+        "t": 17.2,
+        "device": "reveal",
+        "what": "Specific count: sixty-one times"
+      },
+      {
+        "t": 25.6,
+        "device": "joke",
+        "what": "In-joke about the AI always saying \"You're absolutely right\""
+      },
+      {
+        "t": 28.6,
+        "device": "joke",
+        "what": "Laugh tag after \"That's true\""
+      },
+      {
+        "t": 13,
+        "device": "new_visual",
+        "what": "Cut to a wide shot of the desk scene, used again at 28 s and 44 s"
+      },
+      {
+        "t": 41.9,
+        "device": "joke",
+        "what": "Final callback: the two-pixel nitpick at 1 AM"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Claude. The client said it's great.",
+        "framing": "close"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "Claude. The client said it's great.",
+        "framing": "close"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "Claude. The client said it's great.",
+        "framing": "close"
+      },
+      {
+        "t": 4,
+        "face": false,
+        "text": "That's great!",
+        "framing": "close"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "I didn't build it. You did.",
+        "framing": "close"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "I didn't build it. You did.",
+        "framing": "close"
+      },
+      {
+        "t": 8,
+        "face": false,
+        "text": "I wrote four thousand lines.",
+        "framing": "close"
+      },
+      {
+        "t": 9,
+        "face": false,
+        "text": "I wrote four thousand lines.",
+        "framing": "close"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "You deleted three thousand.",
+        "framing": "close"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "You deleted three thousand.",
+        "framing": "close"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "...They were bad.",
+        "framing": "close"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "I didn't know that. You did.",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "I didn't know that. You did.",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "I didn't know that. You did.",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "I just said no a lot.",
+        "framing": "close"
+      },
+      {
+        "t": 17,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "Sixty-one times.",
+        "framing": "close"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "You counted?",
+        "framing": "close"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "You said it very clearly.",
+        "framing": "close"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "Anyone can say no.",
+        "framing": "close"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "Anyone can say no.",
+        "framing": "close"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "I can't. I say, \"You're absolutely right.\"",
+        "framing": "close"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "I can't. I say, \"You're absolutely right.\"",
+        "framing": "close"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "I can't. I say, \"You're absolutely right.\"",
+        "framing": "close"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "I can't. I say, \"You're absolutely right.\"",
+        "framing": "close"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "...That's true.",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "You said no at 1 AM. To a blue.",
+        "framing": "close"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "You said no at 1 AM. To a blue.",
+        "framing": "close"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "You said no at 1 AM. To a blue.",
+        "framing": "close"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "It was the wrong blue.",
+        "framing": "close"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "It was the wrong blue. Knowing that is the job.",
+        "framing": "close"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "It was the wrong blue. Knowing that is the job.",
+        "framing": "close"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "It was the wrong blue. Knowing that is the job.",
+        "framing": "close"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "It was the wrong blue. Knowing that is the job.",
+        "framing": "close"
+      },
+      {
+        "t": 38,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "...Okay. It's good.",
+        "framing": "close"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "...Okay. It's good.",
+        "framing": "close"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "It's great!",
+        "framing": "close"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "The footer's two pixels off.",
+        "framing": "close"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "The footer's two pixels off.",
+        "framing": "close"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "It's 1 AM.",
+        "framing": "medium"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "Two pixels, Claude.",
+        "framing": "medium"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "Two pixels, Claude.",
+        "framing": "medium"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      }
+    ],
+    "on_screen_text_style": "sentence_captions",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "dialogue",
+      "notes": "Two voices trade short lines, with pauses between them. There is one laugh tag at 28.6 s. No music or sound effects are tagged."
+    },
+    "ending": {
+      "type": "punchline",
+      "last_line": "Two pixels, Claude.",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "warmth",
+      "amusement",
+      "recognition",
+      "pride"
+    ],
+    "structure": "Praise sets up a who-gets-the-credit question. Back-and-forth lines then reveal specific numbers and an example. A thesis line follows (\"Knowing that is the job\"), then a callback punchline that acts the thesis out.",
+    "notable": [
+      "Very short lines alternate between two characters, with a cut on almost every line, so the picture never stays still",
+      "Specific numbers (4,000 lines, 3,000 deleted, 61 times, 1 AM, two pixels) do the job of proof inside a comedy skit",
+      "The message is stated once, quietly, near the end, and then the punchline acts it out instead of explaining it",
+      "An in-joke about an AI catchphrase rewards viewers who already use the tool",
+      "A non-human sidekick character keeps the AI likeable rather than threatening"
+    ]
+  },
+  "derived": {
+    "face_share": 0.67,
+    "face_in_first_3s": true,
+    "text_share": 0.84,
+    "text_in_first_3s": true,
+    "framing_changes": 6,
+    "beats": 13,
+    "beat_length_s": 3.75,
+    "roles": {
+      "hook": 1,
+      "other": 4,
+      "promise": 1,
+      "turn": 2,
+      "explain": 1,
+      "proof": 1,
+      "story": 1,
+      "payoff": 2
+    },
+    "turns": 5,
+    "turns_per_min": 6.16,
+    "devices_per_min": 7.39,
+    "promise_clear_s": 6.9,
+    "first_proof_s": 7.6,
+    "payoff_position": 0.94
+  }
+}

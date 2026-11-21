@@ -25,11 +25,31 @@ function ThemeToggle() {
   );
 }
 
+/** The Reel study group's pages, by route, for the breadcrumb. */
+const STUDY_CRUMBS: Record<string, string> = {
+  "/reel-study/reels": "Reels",
+  "/reel-study/reels/[id]": "Reel",
+  "/reel-study/jobs/[id]": "Run",
+  "/reel-study/rulebook": "Rulebook",
+  "/reel-study/rulebook/[id]": "Belief",
+  "/reel-study/playbook": "Playbook",
+  "/reel-study/write": "Write a script",
+  "/reel-study/write/[id]": "Script",
+  "/script-improvements": "Script improvements",
+};
+
+function topCrumb(pathname: string): { label: string; href: string } {
+  if (pathname.startsWith("/stories")) return { label: "Stories", href: "/stories" };
+  if (pathname in STUDY_CRUMBS) return { label: "Reel study", href: "/reel-study/reels" };
+  return { label: "Library", href: "/library/cast" };
+}
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { query, pathname } = useRouter();
-  const inStories = pathname.startsWith("/stories");
+  const top = topCrumb(pathname);
   const storyCrumb = pathname === "/stories/new" ? "New story" : pathname === "/stories/[id]" ? "Story" : null;
   const kind = isLibraryKind(query.kind) ? kindConfig(query.kind) : null;
+  const crumb = storyCrumb ?? STUDY_CRUMBS[pathname] ?? kind?.label ?? null;
   useTaskNotifications();
 
   return (
@@ -42,23 +62,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Breadcrumb>
             <BreadcrumbList>
               <BreadcrumbItem>
-                <BreadcrumbLink render={<Link href={inStories ? "/stories" : "/library/cast"} />}>
-                  {inStories ? "Stories" : "Library"}
-                </BreadcrumbLink>
+                <BreadcrumbLink render={<Link href={top.href} />}>{top.label}</BreadcrumbLink>
               </BreadcrumbItem>
-              {storyCrumb && (
+              {crumb && (
                 <>
                   <BreadcrumbSeparator />
                   <BreadcrumbItem>
-                    <BreadcrumbPage>{storyCrumb}</BreadcrumbPage>
-                  </BreadcrumbItem>
-                </>
-              )}
-              {kind && (
-                <>
-                  <BreadcrumbSeparator />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage>{kind.label}</BreadcrumbPage>
+                    <BreadcrumbPage>{crumb}</BreadcrumbPage>
                   </BreadcrumbItem>
                 </>
               )}

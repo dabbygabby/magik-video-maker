@@ -1,0 +1,361 @@
+{
+  "reel": "reel-028",
+  "version": 1,
+  "made": "2026-11-21T14:32:06+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 22.3,
+  "cost_usd": 0.1704,
+  "screenshots_sent": 21,
+  "format": "opinion",
+  "production": "mixed",
+  "measured": {
+    "duration_s": 20.64,
+    "words": 101,
+    "words_per_second": 4.89,
+    "words_per_second_by_third": [
+      4.51,
+      4.94,
+      5.23
+    ],
+    "first_word_s": 0.0,
+    "hook_words": "Storytelling is a highly underrated skill. You're in the business of storytelling.",
+    "words_in_first_3s": 12,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.08,
+    "speakers": 2,
+    "speaker_switches": 4,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 21,
+      "big_changes": 14,
+      "change_seconds": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20
+      ],
+      "changes_per_10s": 6.67,
+      "longest_still_s": 0,
+      "mean_difference": 33.3
+    }
+  },
+  "read": {
+    "format": "opinion",
+    "format_detail": "Podcast clip: a guest argues that storytelling is the most underrated founder skill, using a repeated three-part pattern (team, customers, money). The host ends it with a compliment.",
+    "production": "mixed",
+    "topic": "Why storytelling is the most underrated skill for startup founders",
+    "audience": "Startup founders and aspiring entrepreneurs",
+    "hook": {
+      "said": "Storytelling is a highly underrated skill. You're in the business of storytelling.",
+      "on_screen": "THE MOST UNDERRATED FOUNDER SKILL",
+      "picture": "Split-screen podcast shot of guest speaking and host smiling, then a close-up of the guest",
+      "type": "bold_claim",
+      "promise": "Learn why storytelling is the founder skill people underrate",
+      "promise_clear_at": 1.8
+    },
+    "first_proof": {
+      "t": 3.4,
+      "what": "Example: when you start up you must convince your first team members, and that takes a story"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 1.8,
+        "role": "hook",
+        "what": "\"Storytelling is a highly underrated skill\"",
+        "picture": "Split-screen of guest and host with a headline card"
+      },
+      {
+        "t0": 1.8,
+        "t1": 3.4,
+        "role": "promise",
+        "what": "\"You're in the business of storytelling\"",
+        "picture": "Cut to a close-up of the guest"
+      },
+      {
+        "t0": 3.4,
+        "t1": 9.1,
+        "role": "list_item",
+        "what": "To attract your first team members you have to tell a story",
+        "picture": "B-roll of an empty boardroom, then a team at a laptop"
+      },
+      {
+        "t0": 9.1,
+        "t1": 12.5,
+        "role": "list_item",
+        "what": "To get customers to trust you you need a story",
+        "picture": "Back to the side-angle split-screen of both speakers"
+      },
+      {
+        "t0": 12.5,
+        "t1": 15.1,
+        "role": "list_item",
+        "what": "To raise money from investors you have to tell a story",
+        "picture": "B-roll of a meeting room with people at laptops"
+      },
+      {
+        "t0": 15.1,
+        "t1": 18.5,
+        "role": "payoff",
+        "what": "\"Good storytellers can just create so much energy in the room\"",
+        "picture": "B-roll of a speaker on stage, then a medium shot of the guest"
+      },
+      {
+        "t0": 18.5,
+        "t1": 20.6,
+        "role": "other",
+        "what": "Host: \"You are a good storyteller\"; guest: \"Well, I don't know about that\"",
+        "picture": "Split-screen with the host on top, then the guest on top"
+      }
+    ],
+    "turns": [
+      {
+        "t": 3.4,
+        "kind": "so",
+        "what": "Moves from the claim to concrete startup situations"
+      },
+      {
+        "t": 15.2,
+        "kind": "escalation",
+        "what": "Widens out to the general point that storytellers create energy"
+      },
+      {
+        "t": 18.7,
+        "kind": "twist",
+        "what": "The host turns the point back on the guest with a compliment"
+      }
+    ],
+    "payoff": {
+      "t": 15.2,
+      "what": "Good storytellers create so much energy in the room"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "other",
+        "what": "Headline card 'THE MOST UNDERRATED FOUNDER SKILL'"
+      },
+      {
+        "t": 4,
+        "device": "new_visual",
+        "what": "Cut to stock b-roll of a boardroom and a team"
+      },
+      {
+        "t": 7.6,
+        "device": "question_to_viewer",
+        "what": "Rhetorical question: \"How will they get convinced?\""
+      },
+      {
+        "t": 8.4,
+        "device": "list_counter",
+        "what": "Repeated pattern: a need, a question, then \"tell a story\", three times"
+      },
+      {
+        "t": 13,
+        "device": "new_visual",
+        "what": "Investor meeting b-roll"
+      },
+      {
+        "t": 16,
+        "device": "new_visual",
+        "what": "Stage audience b-roll"
+      },
+      {
+        "t": 19.8,
+        "device": "joke",
+        "what": "Modest deflection of the compliment"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "THE MOST UNDERRATED FOUNDER SKILL",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Storytelling is a highly THE MOST UNDERRATED FOUNDER SKILL",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "THE MOST UNDERRATED FOUNDER SKILL",
+        "framing": "close"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "of storytelling. THE MOST UNDERRATED FOUNDER SKILL",
+        "framing": "close"
+      },
+      {
+        "t": 4,
+        "face": false,
+        "text": "When you start up, THE MOST UNDERRATED FOUNDER SKILL",
+        "framing": "wide"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "So you have to go and attract",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "So you have to go and attract",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "your first set of team members.",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "How will they get convinced?",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "You have to tell a story.",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "You have to go get customers.",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "Why will they trust you?",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "You've got to have a story.",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "You got to go raise money.",
+        "framing": "wide"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "Why would the guy say,",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "you got to tell a story.",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "Good storytellers can just create",
+        "framing": "wide"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "so much energy in the room.",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "so much energy in the room.",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "You are a good storyteller.",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "Well, I don't know about that.",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "dialogue",
+      "notes": "Mostly the guest speaking, with short lines from the host; the transcript has no sound tags"
+    },
+    "ending": {
+      "type": "punchline",
+      "last_line": "Well, I don't know about that",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "inspiration",
+      "conviction",
+      "warmth",
+      "humor"
+    ],
+    "structure": "Bold claim, then three parallel examples (team, customers, money) each ending in \"tell a story\", then a summing-up line, then a humble reaction to a compliment",
+    "notable": [
+      "The opening line states the thesis and a headline card frames it in the first second",
+      "A repeated three-part pattern (need, rhetorical question, 'tell a story') makes the argument rhythmic",
+      "Stock b-roll matching each example is cut in so the picture changes about every second",
+      "A podcast split-screen alternates with full-frame close-ups to vary the layout",
+      "Ends on a light moment between the two speakers instead of a call to action"
+    ]
+  },
+  "derived": {
+    "face_share": 0.95,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 7,
+    "beats": 7,
+    "beat_length_s": 2.94,
+    "roles": {
+      "hook": 1,
+      "promise": 1,
+      "list_item": 3,
+      "payoff": 1,
+      "other": 1
+    },
+    "turns": 3,
+    "turns_per_min": 8.72,
+    "devices_per_min": 20.35,
+    "promise_clear_s": 1.8,
+    "first_proof_s": 3.4,
+    "payoff_position": 0.74
+  }
+}

@@ -1,0 +1,764 @@
+{
+  "reel": "reel-012",
+  "version": 1,
+  "made": "2026-11-21T12:55:10+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 45.2,
+  "cost_usd": 0.5146,
+  "screenshots_sent": 80,
+  "format": "opinion",
+  "production": "talking_head",
+  "measured": {
+    "duration_s": 80.0,
+    "words": 291,
+    "words_per_second": 3.64,
+    "words_per_second_by_third": [
+      3.41,
+      4.2,
+      3.3
+    ],
+    "first_word_s": 0.24,
+    "hook_words": "Just because something tastes good doesn't",
+    "words_in_first_3s": 6,
+    "silences": 1,
+    "longest_silence_s": 1.62,
+    "silent_share": 0.02,
+    "silent_tail_s": 0.34,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 80,
+      "big_changes": 18,
+      "change_seconds": [
+        2,
+        3,
+        8,
+        9,
+        11,
+        12,
+        21,
+        23,
+        30,
+        32,
+        43,
+        45,
+        47,
+        51,
+        60,
+        64,
+        67,
+        70
+      ],
+      "changes_per_10s": 2.25,
+      "longest_still_s": 9,
+      "mean_difference": 9.4
+    }
+  },
+  "read": {
+    "format": "opinion",
+    "format_detail": "A seated talking-head opinion piece. It opens with a food analogy, contrasts two professional viewpoints, poses three questions, then brings the analogy back to land the point.",
+    "production": "talking_head",
+    "topic": "Why you shouldn't automatically make more of whatever content performed well: content strategy versus brand strategy, and building the right audience",
+    "audience": "Business owners, creators and marketers who use social media to win customers",
+    "hook": {
+      "said": "Just because something tastes good doesn't mean that we should eat more of it",
+      "on_screen": "Content Strategy vs Brand Strategy / just because",
+      "picture": "Man in a cap seated at a table holding a candy bar, with red and green title labels at the top",
+      "type": "contrarian",
+      "promise": "An explanation of how content strategy differs from brand strategy, and why making more of what performed well can be a mistake",
+      "promise_clear_at": 12
+    },
+    "first_proof": {
+      "t": 26.2,
+      "what": "The brand strategist's questions: does the content move us toward the goal, and does it attract or repel the audience we want?"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 5.4,
+        "role": "hook",
+        "what": "Just because something tastes good doesn't mean we should eat more of it",
+        "picture": "Holds the candy bar under the 'Content Strategy vs Brand Strategy' labels; brief punch-in at 2s"
+      },
+      {
+        "t0": 5.4,
+        "t1": 12,
+        "role": "promise",
+        "what": "Same with content: something performing well doesn't mean you should double down",
+        "picture": "Labels disappear at 8s; cuts alternate between wide and close"
+      },
+      {
+        "t0": 12,
+        "t1": 15.6,
+        "role": "explain",
+        "what": "There's a difference between content strategy and brand strategy",
+        "picture": "Leans forward with hands flat on the table"
+      },
+      {
+        "t0": 15.6,
+        "t1": 22.1,
+        "role": "explain",
+        "what": "Content strategists say double down on views; they're partially correct",
+        "picture": "Punch-in at 21s"
+      },
+      {
+        "t0": 22.1,
+        "t1": 26.1,
+        "role": "turn",
+        "what": "But a brand strategist says 'whoa, whoa, hold up'",
+        "picture": "Cuts back to the wide shot"
+      },
+      {
+        "t0": 26.1,
+        "t1": 33.5,
+        "role": "list_item",
+        "what": "Question 1: does it move us closer to the goal or further?",
+        "picture": "Punch-in at 30s, back to wide at 32s"
+      },
+      {
+        "t0": 33.5,
+        "t1": 38.9,
+        "role": "list_item",
+        "what": "Question 2: does it attract the people we want or repel them?",
+        "picture": "same"
+      },
+      {
+        "t0": 38.9,
+        "t1": 50.1,
+        "role": "list_item",
+        "what": "'Magical door number three': an audience you can't work with that taints your data",
+        "picture": "Close-ups at 43-44s and 47-50s"
+      },
+      {
+        "t0": 50.1,
+        "t1": 60,
+        "role": "explain",
+        "what": "This is the trap: doubling down and getting good social metrics",
+        "picture": "Wide shot, hands on the table"
+      },
+      {
+        "t0": 60,
+        "t1": 63.5,
+        "role": "payoff",
+        "what": "Building an audience doesn't mean building the right audience",
+        "picture": "Close shot"
+      },
+      {
+        "t0": 63.5,
+        "t1": 72.7,
+        "role": "explain",
+        "what": "Callback: eating more candy is more food, but not nourishing",
+        "picture": "Holds the candy wrapper up again; close at 67-69s"
+      },
+      {
+        "t0": 72.7,
+        "t1": 80,
+        "role": "payoff",
+        "what": "More views and followers doesn't mean people who will buy from you",
+        "picture": "Wide shot, gesturing"
+      }
+    ],
+    "turns": [
+      {
+        "t": 5.6,
+        "kind": "so",
+        "what": "The food analogy is applied to content strategy"
+      },
+      {
+        "t": 20.8,
+        "kind": "contrast",
+        "what": "Content strategists are 'partially correct'"
+      },
+      {
+        "t": 22.2,
+        "kind": "but",
+        "what": "The brand strategist's view: 'whoa, whoa, hold up'"
+      },
+      {
+        "t": 39.1,
+        "kind": "escalation",
+        "what": "'Magical door number three': an audience that taints your data"
+      },
+      {
+        "t": 60,
+        "kind": "but",
+        "what": "An audience is not the same as the right audience"
+      },
+      {
+        "t": 63.6,
+        "kind": "reveal",
+        "what": "The candy analogy comes back to close the argument"
+      }
+    ],
+    "payoff": {
+      "t": 72.8,
+      "what": "More views and followers doesn't mean they come from people who will buy from you"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "new_visual",
+        "what": "Props and a two-sided 'vs' title label from the first frame"
+      },
+      {
+        "t": 2,
+        "device": "pattern_interrupt",
+        "what": "Repeated punch-in and punch-out cuts between wide and close shots throughout"
+      },
+      {
+        "t": 24,
+        "device": "joke",
+        "what": "Acts out the brand strategist: 'Whoa, whoa, whoa, hold up'"
+      },
+      {
+        "t": 26.2,
+        "device": "question_to_viewer",
+        "what": "A series of either/or questions about whether the content helps or hurts"
+      },
+      {
+        "t": 39.1,
+        "device": "list_counter",
+        "what": "'Magical door number three'"
+      },
+      {
+        "t": 64,
+        "device": "reveal",
+        "what": "Holds the candy up again for the callback to the opening"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "Content Strategy vs Brand Strategy just because",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Content Strategy vs Brand Strategy tastes good",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "Content Strategy vs Brand Strategy",
+        "framing": "close"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "Content Strategy vs Brand Strategy",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "Content Strategy vs Brand Strategy that we should",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "Content Strategy vs Brand Strategy eat more of it",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "Content Strategy vs Brand Strategy with your content",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "Content Strategy vs Brand Strategy strategy",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "something",
+        "framing": "close"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "doesn't mean",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "double down",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "and make more",
+        "framing": "close"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "there's",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "between",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "content strategy",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "and brand strategy",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "content strategists",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "would tell you",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "that we need to",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "anything that",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "gets a lot of",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "partially correct",
+        "framing": "close"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "but a brand",
+        "framing": "close"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "strategist",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "whoa whoa",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "for just a second",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "here",
+        "framing": "medium"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "if we double down",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "that got a bunch",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "does it move us",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "closer",
+        "framing": "close"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "that we know",
+        "framing": "close"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "or does it",
+        "framing": "medium"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "further?",
+        "framing": "medium"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "attract more of",
+        "framing": "medium"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "that we are",
+        "framing": "medium"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "build in",
+        "framing": "medium"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "or does it",
+        "framing": "medium"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "repel them?",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "or magical door",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "does it attract",
+        "framing": "medium"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "but it's",
+        "framing": "medium"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "of people",
+        "framing": "medium"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "never be able",
+        "framing": "close"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "to work with",
+        "framing": "close"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "end up tainting",
+        "framing": "medium"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "our data",
+        "framing": "medium"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "because maybe",
+        "framing": "close"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "with your content",
+        "framing": "close"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "but they're not",
+        "framing": "close"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "customer",
+        "framing": "close"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "where",
+        "framing": "medium"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "people end up",
+        "framing": "medium"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "they end up",
+        "framing": "medium"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "doubling down",
+        "framing": "medium"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "doubling down",
+        "framing": "medium"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "building",
+        "framing": "medium"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "and they're",
+        "framing": "medium"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "getting a lot of",
+        "framing": "medium"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "good social metrics",
+        "framing": "medium"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "but just because",
+        "framing": "close"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "an audience",
+        "framing": "close"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "you're building",
+        "framing": "close"
+      },
+      {
+        "t": 63,
+        "face": true,
+        "text": "the right audience",
+        "framing": "close"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "just like eating",
+        "framing": "medium"
+      },
+      {
+        "t": 65,
+        "face": true,
+        "text": "more candy",
+        "framing": "medium"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "is eating",
+        "framing": "medium"
+      },
+      {
+        "t": 67,
+        "face": true,
+        "text": "more food",
+        "framing": "close"
+      },
+      {
+        "t": 68,
+        "face": true,
+        "text": "but it's not food",
+        "framing": "close"
+      },
+      {
+        "t": 69,
+        "face": true,
+        "text": "be nourishing",
+        "framing": "close"
+      },
+      {
+        "t": 70,
+        "face": true,
+        "text": "to my body",
+        "framing": "medium"
+      },
+      {
+        "t": 71,
+        "face": true,
+        "text": "and provide me",
+        "framing": "medium"
+      },
+      {
+        "t": 72,
+        "face": true,
+        "text": "any sort of",
+        "framing": "medium"
+      },
+      {
+        "t": 73,
+        "face": true,
+        "text": "just because",
+        "framing": "medium"
+      },
+      {
+        "t": 74,
+        "face": true,
+        "text": "more views",
+        "framing": "medium"
+      },
+      {
+        "t": 75,
+        "face": true,
+        "text": "doesn't mean",
+        "framing": "medium"
+      },
+      {
+        "t": 76,
+        "face": true,
+        "text": "views",
+        "framing": "medium"
+      },
+      {
+        "t": 77,
+        "face": true,
+        "text": "from people",
+        "framing": "medium"
+      },
+      {
+        "t": 78,
+        "face": true,
+        "text": "who are going to",
+        "framing": "medium"
+      },
+      {
+        "t": 79,
+        "face": true,
+        "text": "buy",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "A single speaker talks to the camera with almost no pauses. The transcript has no sound tags."
+    },
+    "ending": {
+      "type": "payoff",
+      "last_line": "just because you're getting more views and followers doesn't mean that they are views and followers from people who are going to buy from you.",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "recognition",
+      "caution"
+    ],
+    "structure": "Analogy hook, then the claim, then a contrast between two viewpoints, then three diagnostic questions, then the trap, then the analogy returns, then the takeaway",
+    "notable": [
+      "A physical prop (candy) sets up the analogy in the opening and comes back near the end to close the argument",
+      "A two-sided 'X vs Y' title label stays on screen only for the first 8 seconds to frame the topic",
+      "Cuts between a wide shot and a punched-in close shot every few seconds give one-camera footage some movement",
+      "The speaker voices the opposing expert's reaction ('whoa, whoa, hold up') to mark the turn",
+      "The opening's 'just because... doesn't mean' wording is repeated in the final line"
+    ]
+  },
+  "derived": {
+    "face_share": 1.0,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 18,
+    "beats": 12,
+    "beat_length_s": 6.67,
+    "roles": {
+      "hook": 1,
+      "promise": 1,
+      "explain": 4,
+      "turn": 1,
+      "list_item": 3,
+      "payoff": 2
+    },
+    "turns": 6,
+    "turns_per_min": 4.5,
+    "devices_per_min": 4.5,
+    "promise_clear_s": 12,
+    "first_proof_s": 26.2,
+    "payoff_position": 0.91
+  }
+}

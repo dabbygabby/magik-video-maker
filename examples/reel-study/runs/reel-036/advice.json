@@ -1,0 +1,82 @@
+{
+  "reel": "reel-036",
+  "made": "2026-11-21T14:58:47+05:30",
+  "teaches_p": 0.7,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "Don't make [the ad] look like an ad; dress it up as a different, non-advertising kind of video, such as a film teaser, a personal diary-style video or a song clip.",
+      "quote": "don't make it look like a commercial. Instead, make it look like something else: a movie trailer, a vlog, a music video, stuff like that.",
+      "t": 0.1,
+      "aspect": "visuals",
+      "platform": "other",
+      "visible": "in_reel",
+      "followed_here": "not_applicable",
+      "followed_why": "This reel is a talking-head lesson, not a commercial, so the advice can't be checked against it.",
+      "id": "reel-036#1",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "new"
+    },
+    {
+      "advice": "Before making [the ad], research and understand the culture your target audience identifies with.",
+      "quote": "it's so important for us designers to first understand that culture",
+      "t": 13.1,
+      "aspect": "off_screen",
+      "platform": "other",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "Research done before production can't be seen in the reel.",
+      "id": "reel-036#2",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "Make [the ad] mirror your audience's culture by telling a story through the images rather than through a sales pitch.",
+      "quote": "second, build work that reflects that culture through visual storytelling.",
+      "t": 15.9,
+      "aspect": "visuals",
+      "platform": "other",
+      "visible": "in_reel",
+      "followed_here": "not_applicable",
+      "followed_why": "The reel is not an ad; it only shows an example image of a culture-driven ad above the speaker.",
+      "id": "reel-036#3",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {
+        "E87": {
+          "agrees": 0.35,
+          "contradicts": 0.01
+        }
+      },
+      "status": "new"
+    },
+    {
+      "advice": "Replace generic template-style ads (product photo, price, buy button) with editorial-style imagery that doesn't feel like a sales layout.",
+      "quote": "So stop making ads that look like this, and start making them look more like this.",
+      "t": 19.8,
+      "aspect": "visuals",
+      "platform": "other",
+      "visible": "in_reel",
+      "followed_here": "not_applicable",
+      "followed_why": "The reel shows a template coffee ad next to an editorial one as an example, but the reel itself isn't an ad.",
+      "id": "reel-036#4",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "new"
+    }
+  ],
+  "jev_tokens": 53739,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 27.0,
+    "cost_usd": 0.0727,
+    "attempts": 2,
+    "left_out": []
+  },
+  "matched": "2026-11-21T14:59:30+05:30"
+}

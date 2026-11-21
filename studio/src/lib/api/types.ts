@@ -977,3 +977,784 @@ export interface PlaybookTrialRequest {
   story_id: string;
   part?: number;
 }
+
+// ---- Reel study (examples/reel-study/game/web/api.md) ----
+
+export type StudyJobStatus = "queued" | "ready" | "waiting" | "running" | "done" | "failed" | "cancelled";
+export type StudyJobAction = "start" | "cancel" | "discard" | "refresh";
+export type StudyTaskKind = "research" | "anatomy" | "advice";
+export type StudyMetric = "share_rate" | "views_per_day" | "views_per_follower";
+export type StudyEntryRank = "core_rule" | "rule" | "hypothesis" | "bench" | "common_sense" | "retired" | (string & {});
+export type StudyEntryStatus = "active" | "bench" | "common_sense" | "technique" | "retired" | (string & {});
+export type StudyClaimResult = "win" | "obvious" | "loss" | "shared_miss" | "cannot_tell" | "not_counted";
+export type StudyRoundJob =
+  | "hook" | "promise" | "proof" | "list_item" | "turn" | "explain" | "story" | "payoff" | "ask" | "other";
+export type StudyFormat = "list" | "story" | "explainer" | "demo" | "skit" | "opinion" | "news";
+
+export interface StudyMeta {
+  built_at: string;
+  rulebook_version: number;
+  rulebook_updated: string;
+}
+
+export interface StudyCounts {
+  active: number;
+  core_rule: number;
+  rule: number;
+  hypothesis: number;
+  bench: number;
+  common_sense: number;
+  retired: number;
+  reels_scored: number;
+  reels_in_play: number;
+  [key: string]: number;
+}
+
+export interface StudyReel {
+  id: string;
+  source: string | null;
+  creator: string | null;
+  views: number | null;
+  url: string | null;
+  format: string | null;
+  duration: number | null;
+  played: string | null;
+  rulebook_version: number | null;
+  status: "scored" | "dealt" | "in_play" | (string & {});
+  rounds: number | null;
+  scored_rounds: number[] | null;
+  book_total: number | null;
+  twin_total: number | null;
+  lead: number | null;
+  book_ends: number | null;
+  twin_ends: number | null;
+  hook_book: number | null;
+  hook_twin: number | null;
+  hook_lead: number | null;
+  // from the reel's job (latest snapshot); null when unknown
+  likes?: number | null;
+  comments?: number | null;
+  shares?: number | null;
+  share_rate?: number | null;
+  views_per_day?: number | null;
+  followers?: number | null;
+  views_per_follower?: number | null;
+  posted?: string | null;
+  language?: string | null;
+  verified?: boolean | null;
+  job_id: string | null;
+}
+
+export interface StudyMovement {
+  date: string;
+  reel: string | null;
+  entry_id: string;
+  statement: string;
+  from_state: string | null;
+  to_state: string | null;
+  why: string | null;
+}
+
+export interface StudyOverview {
+  meta: StudyMeta;
+  counts: StudyCounts;
+  reels: StudyReel[];
+  movements: StudyMovement[];
+}
+
+export interface StudyEntry {
+  id: string;
+  statement: string;
+  applies_to: string;
+  rank: StudyEntryRank;
+  status: StudyEntryStatus;
+  source: string | null;
+  born_from: string | null;
+  added: string | null;
+  note: string | null;
+  wins: number;
+  obvious: number;
+  losses: number;
+  shared_misses: number;
+  cannot_tell: number;
+  net: number;
+  reels_count: number;
+  win_creators: string[];
+  waiting?: boolean;
+  technique?: string | null;
+  merged_into?: string | null;
+  family_of?: string[] | null;
+  from_advice?: string | null;
+}
+
+export interface StudyEntryLog {
+  reel: string;
+  round: number;
+  t: number | string | null;
+  claim: string;
+  result: StudyClaimResult;
+  why: string | null;
+}
+
+export interface StudyEntryHistory {
+  date: string;
+  reel: string | null;
+  from_state: string | null;
+  to_state: string | null;
+  why: string | null;
+}
+
+export interface StudyEntryDetail {
+  entry: StudyEntry;
+  log: StudyEntryLog[];
+  history: StudyEntryHistory[];
+}
+
+export interface StudyCandidate {
+  idx: number;
+  confidence: number;
+  said: string | null;
+  job: string | null;
+  job_note: string | null;
+  shown: string | null;
+  on_screen_text: string | null;
+  change: string | null;
+  ends: boolean | null;
+  s_job: number | null;
+  s_shape: number | null;
+  s_picture: number | null;
+  s_topic: number | null;
+  total: number | null;
+  ends_right: boolean | null;
+  note: string | null;
+}
+
+export interface StudyClaim {
+  entry_id: string;
+  claim: string;
+  follows: boolean | null;
+  inverted: boolean | null;
+  came_true: string | null;
+  twin_had_it: boolean | null;
+  result: StudyClaimResult | null;
+  why: string | null;
+}
+
+export interface StudyRound {
+  round: number;
+  is_hook: boolean;
+  scored: boolean;
+  t0: number;
+  t1: number;
+  actual_said: string | null;
+  actual_job: string | null;
+  actual_summary: string | null;
+  notes: string | null;
+  book_expected: number | null;
+  twin_expected: number | null;
+  lead: number | null;
+  locked_at: string | null;
+  sealed_when_locked: boolean | null;
+  book_sha: string | null;
+  twin_sha: string | null;
+  book_reasoning: string | null;
+  twin_reasoning: string | null;
+  candidates: { book: StudyCandidate[]; twin: StudyCandidate[] };
+  claims: StudyClaim[];
+  surprises: { both_missed: string[]; only_book: string[]; only_twin: string[] };
+  shots: { t: number; url: string }[];
+  audits: { role: "book" | "twin" | "judge" | "briefer" | (string & {}); files_read: number; outside: string[] }[];
+}
+
+export type StudyLayerScores = { job: number; shape: number; picture: number; topic: number };
+
+export interface StudyLayers {
+  book: StudyLayerScores;
+  twin: StudyLayerScores;
+}
+
+export interface StudyReelDetail {
+  reel: StudyReel;
+  layers: StudyLayers | null;
+  rounds: StudyRound[];
+}
+
+export interface StudyAnatomyBeat {
+  t0: number;
+  t1: number;
+  role: StudyRoundJob | (string & {});
+  what: string | null;
+  picture: string | null;
+}
+
+export interface StudyAnatomy {
+  reel: string;
+  version: number;
+  made: string;
+  model: string | null;
+  seconds: number | null;
+  cost_usd: number | null;
+  screenshots_sent: number | null;
+  format: string | null;
+  production: string | null;
+  measured: {
+    duration_s?: number | null;
+    words?: number | null;
+    words_per_second?: number | null;
+    words_per_second_by_third?: number[] | null;
+    first_word_s?: number | null;
+    hook_words?: string | null;
+    words_in_first_3s?: number | null;
+    silences?: number | null;
+    longest_silence_s?: number | null;
+    silent_share?: number | null;
+    silent_tail_s?: number | null;
+    speakers?: number | null;
+    speaker_switches?: number | null;
+    sound_tags?: { t: number; tag: string }[] | null;
+    language?: string | null;
+    picture?: {
+      seconds?: number | null;
+      big_changes?: number | null;
+      change_seconds?: number[] | null;
+      changes_per_10s?: number | null;
+      longest_still_s?: number | null;
+      mean_difference?: number | null;
+    } | null;
+    [key: string]: unknown;
+  };
+  read: {
+    format?: string | null;
+    format_detail?: string | null;
+    production?: string | null;
+    topic?: string | null;
+    audience?: string | null;
+    hook?: {
+      said?: string | null;
+      on_screen?: string | null;
+      picture?: string | null;
+      type?: string | null;
+      promise?: string | null;
+      promise_clear_at?: number | null;
+    } | null;
+    first_proof?: { t?: number | null; what?: string | null } | null;
+    beats?: StudyAnatomyBeat[] | null;
+    turns?: { t: number; kind: string | null; what: string | null }[] | null;
+    payoff?: { t?: number | null; what?: string | null } | null;
+    retention_devices?: { t: number; device: string | null; what: string | null }[] | null;
+    frames?: { t: number; face: boolean | null; text: string | null; framing: string | null }[] | null;
+    on_screen_text_style?: string | null;
+    sound?: {
+      music?: string | null;
+      sound_effects?: string | null;
+      voice?: string | null;
+      notes?: string | null;
+    } | null;
+    ending?: {
+      type?: string | null;
+      last_line?: string | null;
+      ask?: string | null;
+      ask_text?: string | null;
+      loops?: boolean | null;
+    } | null;
+    emotions?: string[] | null;
+    structure?: string | null;
+    notable?: string[] | null;
+    [key: string]: unknown;
+  };
+  derived: {
+    face_share?: number | null;
+    face_in_first_3s?: boolean | null;
+    text_share?: number | null;
+    text_in_first_3s?: boolean | null;
+    framing_changes?: number | null;
+    beats?: number | null;
+    beat_length_s?: number | null;
+    roles?: Record<string, number> | null;
+    turns?: number | null;
+    turns_per_min?: number | null;
+    devices_per_min?: number | null;
+    promise_clear_s?: number | null;
+    first_proof_s?: number | null;
+    payoff_position?: number | null;
+    [key: string]: unknown;
+  };
+}
+
+export type StudyAdviceStatus = "backs" | "clashes" | "new" | "off_screen";
+
+export interface StudyAdviceVerdict {
+  pass: number;
+  verdict: "pattern" | "hypothesis" | "not_seen" | (string & {});
+  why: string | null;
+  hypothesis: string | null;
+}
+
+export interface StudyAdviceItem {
+  id: string;
+  advice: string;
+  quote: string | null;
+  t: number | null;
+  aspect: string | null;
+  platform: "short_video" | "any_social" | "text_post" | "other" | (string & {});
+  visible: "in_reel" | "off_screen" | (string & {});
+  followed_here: "yes" | "no" | "not_applicable" | (string & {});
+  followed_why: string | null;
+  agrees: string[];
+  contradicts: string[];
+  status: StudyAdviceStatus | (string & {});
+  reel?: string;
+  verdict?: StudyAdviceVerdict | null;
+}
+
+export interface StudyAdvice {
+  reel: string;
+  made: string;
+  teaches_p: number;
+  teaches: boolean;
+  items: StudyAdviceItem[];
+  jev_tokens: number | null;
+  extract: {
+    model: string | null;
+    seconds: number | null;
+    cost_usd: number | null;
+    attempts: number | null;
+    left_out: string[];
+  } | null;
+}
+
+export interface StudyPerformanceBelief {
+  id: string;
+  statement: string;
+  applies_to?: string | null;
+  rank?: StudyEntryRank;
+  status?: StudyEntryStatus;
+  better: { held: number; scored: number; reels: number; held_rate: number | null };
+  worse: { held: number; scored: number; reels: number; held_rate: number | null };
+  difference: number | null;
+  verdict: "not enough data" | "goes with doing well" | "goes with doing worse" | "no difference";
+}
+
+export interface StudyPerformance {
+  metric: StudyMetric;
+  label: string;
+  enough_reels: boolean;
+  reels_with_metric: number;
+  reels_scored: number;
+  median: number | null;
+  beliefs: StudyPerformanceBelief[];
+  reels: {
+    id: string;
+    creator: string | null;
+    value: number;
+    side: "better" | "worse" | null;
+    lead: number | null;
+    hook_lead: number | null;
+  }[];
+  lead_by_side: { better: number | null; worse: number | null };
+}
+
+export interface StudyTally {
+  wins: number;
+  obvious: number;
+  losses: number;
+  shared_misses: number;
+  cannot_tell: number;
+}
+
+export interface StudyPlaybookEntry {
+  id: string;
+  statement: string;
+  applies_to: string;
+  rank: StudyEntryRank;
+  status: StudyEntryStatus;
+  source: string | null;
+  born_from: string | null;
+  added: string | null;
+  tally: StudyTally;
+  checks: number;
+  held_share: number | null;
+  waiting?: boolean;
+  technique?: string | null;
+  merged_into?: string | null;
+  family_of?: string[] | null;
+  from_advice?: string | null;
+}
+
+export interface StudyPatternHistory {
+  pass: number;
+  what: "added" | "changed" | "dropped" | (string & {});
+  was?: string;
+  why?: string;
+}
+
+export interface StudyPattern {
+  id: string;
+  aspect: string;
+  applies_to: string;
+  statement: string;
+  number: string;
+  evidence: string[];
+  against: string[];
+  scope_reels: number;
+  support: number;
+  strength: "nearly all" | "most" | "about half" | (string & {});
+  status: "active" | "dropped" | (string & {});
+  added: string;
+  pass: number;
+  last_pass: number;
+  history: StudyPatternHistory[];
+}
+
+export interface StudyNumberRow {
+  id: string;
+  label: string;
+  unit: "s" | "%" | "" | (string & {});
+  n: number;
+  median: number | null;
+  low: number | null;
+  high: number | null;
+  min: number | null;
+  max: number | null;
+}
+
+export interface StudyNumbers {
+  scope: string;
+  reels: number;
+  rows: StudyNumberRow[];
+}
+
+export interface StudyPass {
+  n: number;
+  at: string;
+  reels: string[];
+  attempts: number;
+  left_out: string[];
+  model: string | null;
+  seconds: number | null;
+  cost_usd: number | null;
+  findings: { aspect: string; finding: string }[];
+  kept: string[];
+  changed: string[];
+  new: string[];
+  dropped: string[];
+  hypotheses: string[];
+  compress: {
+    families: { id: string; statement: string; members: string[] }[];
+    techniques: string[];
+    kept: string[];
+    left_out: string[];
+    attempts: number | null;
+    seconds: number | null;
+    cost_usd: number | null;
+  } | null;
+}
+
+export interface StudyRunning {
+  pid: number;
+  started: string;
+}
+
+export interface StudyWanted {
+  format: string;
+  waiting: string[];
+  played: number;
+  taken_apart: number;
+  why: string;
+}
+
+export interface StudyPlaybook {
+  version: number;
+  updated: string | null;
+  format: string;
+  reels: number;
+  formats: { format: string; reels: number }[];
+  min_format_reels: number;
+  proven: StudyPlaybookEntry[];
+  patterns: StudyPattern[];
+  dropped: StudyPattern[];
+  confirmed: StudyPlaybookEntry[];
+  testing: StudyPlaybookEntry[];
+  techniques: StudyPlaybookEntry[];
+  families: StudyPlaybookEntry[];
+  wanted: StudyWanted[];
+  numbers: StudyNumbers;
+  numbers_all: StudyNumbers;
+  choices: { label: string; counts: [string, number][]; reels: number }[];
+  passes: StudyPass[];
+  research: {
+    due: boolean;
+    new_reels: string[];
+    every: number;
+    reels: number;
+    passes: number;
+    wait_for: number;
+    running: StudyRunning | null;
+    aspects: [string, string][];
+  };
+  anatomy: { made: string[]; missing: string[]; running: StudyRunning | null };
+  advice: {
+    checked: number;
+    missing: string[];
+    teaching: { reel: string; teaches_p: number; items: StudyAdviceItem[] }[];
+    items: StudyAdviceItem[];
+    backing: Record<string, string[]>;
+    leads_waiting: string[];
+    running: StudyRunning | null;
+  };
+  writer_view: string;
+  citable: string[];
+}
+
+export interface StudyStage {
+  key: string;
+  label: string;
+  status: "pending" | "running" | "done" | "failed" | "skipped" | (string & {});
+  done: number;
+  total: number;
+  started: string | null;
+  ended: string | null;
+}
+
+export interface StudyJobRound {
+  round: number;
+  hook: boolean;
+  t0: number;
+  t1: number;
+  book: "pending" | "running" | "done" | "failed";
+  twin: "pending" | "running" | "done" | "failed";
+  judge: "pending" | "running" | "done" | "failed";
+  book_said: string | null;
+  twin_said: string | null;
+  actual_said: string | null;
+  book_total: number | null;
+  twin_total: number | null;
+  lead: number | null;
+}
+
+/** The Instagram shortlist kept on a job (the game never sees any of it). */
+export interface StudyJobMeta {
+  creator?: string | null;
+  creator_name?: string | null;
+  creator_id?: string | null;
+  verified?: boolean | null;
+  account_type?: "personal" | "business" | "creator" | null;
+  followers?: number | null;
+  views?: number | null;
+  likes?: number | null;
+  comments?: number | null;
+  shares?: number | null;
+  reposts?: number | null;
+  counts_hidden?: boolean | null;
+  posted_at?: string | null;
+  posted?: string | null;
+  age_days?: number | null;
+  views_per_day?: number | null;
+  share_rate?: number | null;
+  like_rate?: number | null;
+  comment_rate?: number | null;
+  views_per_follower?: number | null;
+  language?: string | null;
+  has_audio?: boolean | null;
+  audio?: {
+    kind: "original" | "music" | null;
+    title?: string | null;
+    artist?: string | null;
+    reels_using_it?: number | null;
+    trend_rank?: number | null;
+  } | null;
+  collab_with?: string[] | null;
+  paid_partnership?: boolean | null;
+  affiliate?: boolean | null;
+  ai_label?: string | null;
+  remixed?: boolean | null;
+  from_template?: boolean | null;
+  caption?: string | null;
+  url?: string | null;
+  format?: string | null;
+  stats_fetched_at?: string | null;
+}
+
+export interface StudyStatsSnapshot {
+  fetched_at: string;
+  views: number | null;
+  likes: number | null;
+  comments: number | null;
+  shares: number | null;
+  reposts: number | null;
+  followers: number | null;
+}
+
+export interface StudyJobResult {
+  lead: number | null;
+  hook_lead: number | null;
+  book_total: number | null;
+  twin_total: number | null;
+  movements: StudyMovement[];
+  new_entries: { id: string; statement: string }[];
+}
+
+export interface StudyJob {
+  id: string;
+  created: string;
+  status: StudyJobStatus;
+  source?: { kind: "link" | "upload"; url?: string; shortcode?: string } | null;
+  video: { original_name?: string; file: string; size: number; duration: number } | null;
+  meta: StudyJobMeta;
+  estimate: { rounds: number; calls: number; minutes: number; jev_requests?: number } | null;
+  reel: string | null;
+  pid: number | null;
+  stage: string | null;
+  stages: StudyStage[];
+  rounds: StudyJobRound[];
+  log: { t: string; text: string }[];
+  error: string | null;
+  result: StudyJobResult | null;
+  calls_made: number;
+  cost_usd: number;
+  jev_requests?: number;
+  jev_tokens?: number;
+  jev_cost_usd?: number;
+  stats_history?: StudyStatsSnapshot[];
+  refreshing?: boolean;
+  refresh_error?: string | null;
+}
+
+/** A row of GET /jobs: the job without `log` and `rounds`. */
+export interface StudyJobRow extends Omit<StudyJob, "log" | "rounds"> {
+  rounds_done: number;
+}
+
+export interface StudyQueue {
+  worker: { running: boolean; pid: number | null };
+  queued: number;
+  waiting: number;
+  playing: string | null;
+  fetching: string[];
+}
+
+export interface StudyLinksResult {
+  added: string[];
+  skipped: { url: string; why: string }[];
+}
+
+export interface StudyJobDetailsRequest {
+  creator?: string;
+  views?: number | null;
+  url?: string;
+  format?: string;
+  followers?: number | null;
+}
+
+export interface StudyScriptRequest {
+  material: string;
+  language: "english" | "hindi" | "hinglish";
+  seconds: number;
+  format: "auto" | StudyFormat | (string & {});
+  production: "any" | "talking head" | "2D animation" | "screen recording" | "b-roll and voiceover" | (string & {});
+  audience: string;
+  notes: string;
+}
+
+export interface StudyScriptBeat {
+  t0: number;
+  t1: number;
+  job: StudyRoundJob | (string & {});
+  said: string;
+  said_roman: string;
+  on_screen: string;
+  picture: string;
+  camera: string;
+  sound: string;
+  delivery: string;
+  note: string;
+  rules: string[];
+}
+
+export interface StudyScriptDoc {
+  title: string;
+  logline: string;
+  cover_text: string;
+  beats: StudyScriptBeat[];
+  rules_followed: { id: string; how: string }[];
+  rules_not_followed: { id: string; why: string }[];
+  director_notes: string;
+}
+
+export interface StudyScriptMetrics {
+  beats: number;
+  words: number;
+  seconds: number;
+  spoken_seconds: number;
+  words_per_second: number;
+  first_words: string;
+  rules_cited: Record<string, number>;
+  jobs: Record<string, number>;
+  problems: string[];
+}
+
+export interface StudyScriptCheck {
+  id: string;
+  label: string;
+  script: string;
+  winners: string;
+  ok: boolean;
+  verdict:
+    | "in line"
+    | "lower than most winners"
+    | "higher than most winners"
+    | "later than most winners"
+    | "fewer than most winners"
+    | "none in the script"
+    | (string & {});
+}
+
+export interface StudyScriptVersion {
+  version: number;
+  created: string;
+  status: "writing" | "done" | "failed";
+  request: StudyScriptRequest & { id?: string; created?: string; title?: string };
+  rulebook_version: number;
+  rulebook_active: number;
+  rulebook_rules: string[];
+  playbook_version?: number | null;
+  playbook_reels?: number | null;
+  playbook_patterns?: string[] | null;
+  model: string | null;
+  with_rules: StudyScriptDoc | null;
+  without_rules: StudyScriptDoc | null;
+  metrics: { with_rules: StudyScriptMetrics | null; without_rules: StudyScriptMetrics | null };
+  checks?: {
+    scope: string;
+    reels: number;
+    pace_note: string | null;
+    with_rules: StudyScriptCheck[] | null;
+    without_rules: StudyScriptCheck[] | null;
+    retry: {
+      missed_before: string[];
+      missed_after: string[] | null;
+      problems_after: string[];
+      kept: "rewrite" | "first";
+    } | null;
+  } | null;
+  error: string | null;
+  seconds: number | null;
+  cost_usd: number | null;
+  pid: number | null;
+}
+
+export interface StudyScript {
+  request: StudyScriptRequest & { id: string; created: string; title: string };
+  versions: StudyScriptVersion[];
+}
+
+export interface StudyScriptRow {
+  id: string;
+  created: string;
+  title: string;
+  language: string;
+  seconds: number;
+  format: string;
+  versions: number;
+  latest: { version: number; status: "writing" | "done" | "failed"; rulebook_version: number } | null;
+}

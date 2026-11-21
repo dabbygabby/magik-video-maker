@@ -1,0 +1,843 @@
+{
+  "reel": "reel-008",
+  "version": 1,
+  "made": "2026-11-21T12:53:57+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 57.4,
+  "cost_usd": 0.5536,
+  "screenshots_sent": 82,
+  "format": "skit",
+  "production": "animation",
+  "measured": {
+    "duration_s": 81.33,
+    "words": 178,
+    "words_per_second": 2.19,
+    "words_per_second_by_third": [
+      2.29,
+      2.47,
+      1.81
+    ],
+    "first_word_s": 0.24,
+    "hook_words": "Claude, why is a server in Romania downloading",
+    "words_in_first_3s": 8,
+    "silences": 7,
+    "longest_silence_s": 1.42,
+    "silent_share": 0.07,
+    "silent_tail_s": 2.53,
+    "speakers": 2,
+    "speaker_switches": 21,
+    "sound_tags": [
+      {
+        "t": 79.1,
+        "tag": "[bell rings]"
+      }
+    ],
+    "language": "eng",
+    "picture": {
+      "seconds": 82,
+      "big_changes": 46,
+      "change_seconds": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        15,
+        18,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        27,
+        28,
+        31,
+        35,
+        36,
+        37,
+        41,
+        42,
+        48,
+        50,
+        51,
+        54,
+        56,
+        57,
+        58,
+        60,
+        62,
+        64,
+        65,
+        68,
+        71,
+        73,
+        74,
+        75,
+        77,
+        78,
+        79,
+        80,
+        81
+      ],
+      "changes_per_10s": 5.61,
+      "longest_still_s": 1,
+      "mean_difference": 38.5
+    }
+  },
+  "read": {
+    "format": "skit",
+    "format_detail": "Animated low-poly 3D skit: a developer argues with his AI assistant character during a data breach. Cuts alternate between the two characters and mock dashboard screens that act out each line. A tool plug sits in the middle, and the reel ends on a punchline.",
+    "production": "animation",
+    "topic": "An open-source, self-hosted AI security operations center that groups thousands of alerts into incidents and has an agent investigate them, with an audit ledger and human approval",
+    "audience": "Developers and engineering teams who use AI coding agents and deal with security alerts",
+    "hook": {
+      "said": "Claude, why is a server in Romania downloading our entire database?",
+      "on_screen": "Claude. Why is a server in Romania downloading our entire database?",
+      "picture": "Close-up of an alarmed cartoon developer with glasses, then a live outbound-traffic map showing an export to RO climbing past 48%",
+      "type": "story_in_motion",
+      "promise": "Find out how the breach happened and how it gets fixed",
+      "promise_clear_at": 26.8
+    },
+    "first_proof": {
+      "t": 31,
+      "what": "An alert-fusion screen collapses 4,979 alerts into 3 incidents, each one under agent investigation"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 5,
+        "role": "hook",
+        "what": "Dev asks why a Romanian server is downloading the database",
+        "picture": "Dev close-up, then a traffic map with an export bar"
+      },
+      {
+        "t0": 5,
+        "t1": 12.5,
+        "role": "story",
+        "what": "AI: there was an alert, somewhere between alert 4,000 and 5,000",
+        "picture": "Mascot, dev, then a scrolling alerts.log with every alert muted"
+      },
+      {
+        "t0": 12.5,
+        "t1": 19.5,
+        "role": "turn",
+        "what": "'Nobody reads five thousand alerts.' AI: muted them at 2 AM, too noisy",
+        "picture": "Dev, mascot, then a 'Mute all alerts' rule card"
+      },
+      {
+        "t0": 19.5,
+        "t1": 23.5,
+        "role": "story",
+        "what": "'Block it, now.' Blocked, rotating keys",
+        "picture": "Dev, then the map shows 'blocked at 93%' and a list of keys being rotated"
+      },
+      {
+        "t0": 23.5,
+        "t1": 30.5,
+        "role": "promise",
+        "what": "There's a fix for the noise: AISOC, an open source SOC",
+        "picture": "Mascot, a tool card, then a wide shot of the dev's reaction"
+      },
+      {
+        "t0": 30.5,
+        "t1": 36.4,
+        "role": "explain",
+        "what": "Groups alerts into incidents, and an AI agent investigates each one",
+        "picture": "Dots condense into 3 incident cards"
+      },
+      {
+        "t0": 36.4,
+        "t1": 40.2,
+        "role": "other",
+        "what": "'An AI investigating my AI.'",
+        "picture": "Dev close-up"
+      },
+      {
+        "t0": 40.2,
+        "t1": 47.2,
+        "role": "explain",
+        "what": "Every step goes into a ledger, and it won't act without approval",
+        "picture": "Decision ledger fills in, then Approve/Reject buttons appear"
+      },
+      {
+        "t0": 47.2,
+        "t1": 55.8,
+        "role": "explain",
+        "what": "Does it send logs out? No: a local small model, no API keys, free",
+        "picture": "Dev, mascot, then a 'runs on this machine' card"
+      },
+      {
+        "t0": 55.8,
+        "t1": 59.8,
+        "role": "story",
+        "what": "'Install it. Replay last night.'",
+        "picture": "Wide shot, a terminal typing 'git', then the dev"
+      },
+      {
+        "t0": 59.8,
+        "t1": 63.8,
+        "role": "proof",
+        "what": "Five thousand alerts, three incidents, one is Romania",
+        "picture": "Replay counter reaches 5,000 → 3, and incident cards appear"
+      },
+      {
+        "t0": 63.8,
+        "t1": 70.5,
+        "role": "turn",
+        "what": "'And the others?' Root login from a beach in Goa at 4 AM",
+        "picture": "Dev, mascot, then a map pin on Goa with login details"
+      },
+      {
+        "t0": 70.5,
+        "t1": 72.5,
+        "role": "payoff",
+        "what": "'That was me.'",
+        "picture": "Wide reveal: the desk sits on a beach"
+      },
+      {
+        "t0": 72.5,
+        "t1": 76.2,
+        "role": "payoff",
+        "what": "With the password 'Password123'",
+        "picture": "Mascot, then the password card: found in 1,000,000+ breach lists"
+      },
+      {
+        "t0": 76.2,
+        "t1": 81.3,
+        "role": "payoff",
+        "what": "'Mute that one.' 'Can't. It's in the ledger.'",
+        "picture": "Dev, mascot, Mute button struck out and 'in the ledger · signed', dev"
+      }
+    ],
+    "turns": [
+      {
+        "t": 12.6,
+        "kind": "reveal",
+        "what": "The AI muted all the alerts at 2 AM"
+      },
+      {
+        "t": 23.9,
+        "kind": "so",
+        "what": "Switches from the crisis to the tool that fixes the noise"
+      },
+      {
+        "t": 36.5,
+        "kind": "contrast",
+        "what": "'An AI investigating my AI'"
+      },
+      {
+        "t": 47.3,
+        "kind": "question",
+        "what": "Privacy objection raised, then answered"
+      },
+      {
+        "t": 63.9,
+        "kind": "escalation",
+        "what": "The other incidents are asked about"
+      },
+      {
+        "t": 71.2,
+        "kind": "twist",
+        "what": "The suspicious login was the dev himself"
+      },
+      {
+        "t": 77.5,
+        "kind": "twist",
+        "what": "It can't be muted because the ledger is immutable"
+      }
+    ],
+    "payoff": {
+      "t": 71.2,
+      "what": "The suspicious root login from a Goa beach turns out to be the dev himself, using 'password123'"
+    },
+    "retention_devices": [
+      {
+        "t": 0.2,
+        "device": "open_loop",
+        "what": "A database being stolen right now"
+      },
+      {
+        "t": 3,
+        "device": "new_visual",
+        "what": "A live export progress bar"
+      },
+      {
+        "t": 18,
+        "device": "joke",
+        "what": "Muted alerts because they were 'too noisy'"
+      },
+      {
+        "t": 36.5,
+        "device": "joke",
+        "what": "'An AI investigating my AI'"
+      },
+      {
+        "t": 64,
+        "device": "open_loop",
+        "what": "'And the others?' sets up the unresolved incidents"
+      },
+      {
+        "t": 71,
+        "device": "reveal",
+        "what": "A wide shot shows he is on a beach"
+      },
+      {
+        "t": 78,
+        "device": "joke",
+        "what": "Can't mute it, it's in the ledger"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Claude. Why is a server in Romania downloading our entire database?",
+        "framing": "close"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "Claude. Why is a server in Romania downloading our entire database?",
+        "framing": "close"
+      },
+      {
+        "t": 3,
+        "face": false,
+        "text": "Claude. Why is a server in Romania downloading our entire database?",
+        "framing": "screen"
+      },
+      {
+        "t": 4,
+        "face": false,
+        "text": "Claude. Why is a server in Romania downloading our entire database?",
+        "framing": "screen"
+      },
+      {
+        "t": 5,
+        "face": false,
+        "text": "There was an alert about that.",
+        "framing": "close"
+      },
+      {
+        "t": 6,
+        "face": false,
+        "text": "There was an alert about that.",
+        "framing": "close"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "When?!",
+        "framing": "close"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "Last night. Somewhere between alert four thousand and alert five thousand.",
+        "framing": "close"
+      },
+      {
+        "t": 9,
+        "face": false,
+        "text": "Last night. Somewhere between alert four thousand and alert five thousand.",
+        "framing": "screen"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "Last night. Somewhere between alert four thousand and alert five thousand.",
+        "framing": "screen"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "Last night. Somewhere between alert four thousand and alert five thousand.",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "Last night. Somewhere between alert four thousand and alert five thousand.",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "Nobody reads five thousand alerts!",
+        "framing": "close"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "Nobody reads five thousand alerts!",
+        "framing": "close"
+      },
+      {
+        "t": 15,
+        "face": false,
+        "text": "Nobody reads five thousand alerts!",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": false,
+        "text": "I know. That's why I muted them at two a.m. They were noisy.",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": false,
+        "text": "I know. That's why I muted them at two a.m. They were noisy.",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "I know. That's why I muted them at two a.m. They were noisy.",
+        "framing": "screen"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "I know. That's why I muted them at two a.m. They were noisy.",
+        "framing": "screen"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "Block it. Now!",
+        "framing": "close"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "Block it. Now!",
+        "framing": "close"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "Blocked. Rotating every key.",
+        "framing": "screen"
+      },
+      {
+        "t": 23,
+        "face": false,
+        "text": "Blocked. Rotating every key.",
+        "framing": "screen"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "And there's a fix for the noise. AiSOC.",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "And there's a fix for the noise. AiSOC.",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "And there's a fix for the noise. AiSOC.",
+        "framing": "screen"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "What?",
+        "framing": "wide"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "An open-source security operations center. It groups thousands of related alerts",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": false,
+        "text": "An open-source security operations center. It groups thousands of related alerts",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "An open-source security operations center. It groups thousands of related alerts",
+        "framing": "medium"
+      },
+      {
+        "t": 31,
+        "face": false,
+        "text": "An open-source security operations center. It groups thousands of related alerts",
+        "framing": "screen"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "An open-source security operations center. It groups thousands of related alerts",
+        "framing": "screen"
+      },
+      {
+        "t": 33,
+        "face": false,
+        "text": "An open-source security operations center. It groups thousands of related alerts",
+        "framing": "screen"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "An open-source security operations center. It groups thousands of related alerts",
+        "framing": "screen"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "An open-source security operations center. It groups thousands of related alerts",
+        "framing": "close"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "An open-source security operations center. It groups thousands of related alerts",
+        "framing": "close"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "An AI. Investigating my AI.",
+        "framing": "close"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "An AI. Investigating my AI.",
+        "framing": "close"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "An AI. Investigating my AI.",
+        "framing": "close"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "An AI. Investigating my AI.",
+        "framing": "close"
+      },
+      {
+        "t": 41,
+        "face": false,
+        "text": "Every step it takes goes into a ledger. Every query, every verdict. And it doesn",
+        "framing": "close"
+      },
+      {
+        "t": 42,
+        "face": false,
+        "text": "Every step it takes goes into a ledger. Every query, every verdict. And it doesn",
+        "framing": "screen"
+      },
+      {
+        "t": 43,
+        "face": false,
+        "text": "Every step it takes goes into a ledger. Every query, every verdict. And it doesn",
+        "framing": "screen"
+      },
+      {
+        "t": 44,
+        "face": false,
+        "text": "Every step it takes goes into a ledger. Every query, every verdict. And it doesn",
+        "framing": "screen"
+      },
+      {
+        "t": 45,
+        "face": false,
+        "text": "Every step it takes goes into a ledger. Every query, every verdict. And it doesn",
+        "framing": "screen"
+      },
+      {
+        "t": 46,
+        "face": false,
+        "text": "Every step it takes goes into a ledger. Every query, every verdict. And it doesn",
+        "framing": "screen"
+      },
+      {
+        "t": 47,
+        "face": false,
+        "text": "Every step it takes goes into a ledger. Every query, every verdict. And it doesn",
+        "framing": "screen"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "Does it send our logs somewhere?",
+        "framing": "close"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "Does it send our logs somewhere?",
+        "framing": "close"
+      },
+      {
+        "t": 50,
+        "face": false,
+        "text": "No. It runs a small model on your own machine. No API keys. Free, open source.",
+        "framing": "medium"
+      },
+      {
+        "t": 51,
+        "face": false,
+        "text": "No. It runs a small model on your own machine. No API keys. Free, open source.",
+        "framing": "screen"
+      },
+      {
+        "t": 52,
+        "face": false,
+        "text": "No. It runs a small model on your own machine. No API keys. Free, open source.",
+        "framing": "screen"
+      },
+      {
+        "t": 53,
+        "face": false,
+        "text": "No. It runs a small model on your own machine. No API keys. Free, open source.",
+        "framing": "screen"
+      },
+      {
+        "t": 54,
+        "face": false,
+        "text": "No. It runs a small model on your own machine. No API keys. Free, open source.",
+        "framing": "medium"
+      },
+      {
+        "t": 55,
+        "face": false,
+        "text": "No. It runs a small model on your own machine. No API keys. Free, open source.",
+        "framing": "medium"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "Install it.",
+        "framing": "wide"
+      },
+      {
+        "t": 57,
+        "face": false,
+        "text": "$ git",
+        "framing": "screen"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "Replay last night.",
+        "framing": "close"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "Replay last night.",
+        "framing": "close"
+      },
+      {
+        "t": 60,
+        "face": false,
+        "text": "Five thousand alerts. Three incidents. One is Romania.",
+        "framing": "screen"
+      },
+      {
+        "t": 61,
+        "face": false,
+        "text": "Five thousand alerts. Three incidents. One is Romania.",
+        "framing": "screen"
+      },
+      {
+        "t": 62,
+        "face": false,
+        "text": "Five thousand alerts. Three incidents. One is Romania.",
+        "framing": "screen"
+      },
+      {
+        "t": 63,
+        "face": false,
+        "text": "Five thousand alerts. Three incidents. One is Romania.",
+        "framing": "screen"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "And the others?",
+        "framing": "close"
+      },
+      {
+        "t": 65,
+        "face": false,
+        "text": "Someone logged in as root, from a beach in Goa, at four a.m.",
+        "framing": "medium"
+      },
+      {
+        "t": 66,
+        "face": false,
+        "text": "Someone logged in as root, from a beach in Goa, at four a.m.",
+        "framing": "medium"
+      },
+      {
+        "t": 67,
+        "face": false,
+        "text": "Someone logged in as root, from a beach in Goa, at four a.m.",
+        "framing": "medium"
+      },
+      {
+        "t": 68,
+        "face": false,
+        "text": "Someone logged in as root, from a beach in Goa, at four a.m.",
+        "framing": "screen"
+      },
+      {
+        "t": 69,
+        "face": false,
+        "text": "Someone logged in as root, from a beach in Goa, at four a.m.",
+        "framing": "screen"
+      },
+      {
+        "t": 70,
+        "face": false,
+        "text": "Someone logged in as root, from a beach in Goa, at four a.m.",
+        "framing": "screen"
+      },
+      {
+        "t": 71,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 72,
+        "face": false,
+        "text": "...That was me.",
+        "framing": "wide"
+      },
+      {
+        "t": 73,
+        "face": false,
+        "text": "With the password \"password123\".",
+        "framing": "close"
+      },
+      {
+        "t": 74,
+        "face": false,
+        "text": "With the password \"password123\".",
+        "framing": "close"
+      },
+      {
+        "t": 75,
+        "face": false,
+        "text": "With the password \"password123\".",
+        "framing": "screen"
+      },
+      {
+        "t": 76,
+        "face": false,
+        "text": "password123 found in 1,000,000+ breach lists",
+        "framing": "screen"
+      },
+      {
+        "t": 77,
+        "face": true,
+        "text": "Mute that one.",
+        "framing": "close"
+      },
+      {
+        "t": 78,
+        "face": false,
+        "text": "Can't. It's in the ledger.",
+        "framing": "medium"
+      },
+      {
+        "t": 79,
+        "face": false,
+        "text": "Can't. It's in the ledger.",
+        "framing": "medium"
+      },
+      {
+        "t": 80,
+        "face": false,
+        "text": "Mute in the ledger · signed",
+        "framing": "screen"
+      },
+      {
+        "t": 81,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      }
+    ],
+    "on_screen_text_style": "sentence_captions",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "yes",
+      "voice": "dialogue",
+      "notes": "Two voices: the dev and the AI character. A bell-ring sound tag at 79.1 s, on the punchline."
+    },
+    "ending": {
+      "type": "punchline",
+      "last_line": "Can't. It's in the ledger.",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "alarm",
+      "amusement",
+      "curiosity",
+      "relief"
+    ],
+    "structure": "A crisis in motion, then the AI's comic failure, then the tool introduced as the fix and explained through Q&A objections, then a replay that proves it works, then a twist punchline that calls back the tool's own feature",
+    "notable": [
+      "The product pitch is written as dialogue between two characters, and each objection the viewer might have is asked by the skeptical character",
+      "Almost every spoken line cuts to a mock UI screen that acts it out, so the picture changes about every second",
+      "The opening drops viewers into a crisis with a live progress bar instead of introducing the product",
+      "A product feature (the immutable ledger) is reused as the final punchline",
+      "A wide shot is held back until the end, revealing the setting (a beach) as a visual twist"
+    ]
+  },
+  "derived": {
+    "face_share": 0.27,
+    "face_in_first_3s": true,
+    "text_share": 0.96,
+    "text_in_first_3s": true,
+    "framing_changes": 34,
+    "beats": 15,
+    "beat_length_s": 5.42,
+    "roles": {
+      "hook": 1,
+      "story": 3,
+      "turn": 2,
+      "promise": 1,
+      "explain": 3,
+      "other": 1,
+      "proof": 1,
+      "payoff": 3
+    },
+    "turns": 7,
+    "turns_per_min": 5.16,
+    "devices_per_min": 5.16,
+    "promise_clear_s": 26.8,
+    "first_proof_s": 31,
+    "payoff_position": 0.88
+  }
+}

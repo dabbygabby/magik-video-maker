@@ -1,0 +1,696 @@
+{
+  "reel": "reel-023",
+  "version": 1,
+  "made": "2026-11-21T14:19:13+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 54.8,
+  "cost_usd": 0.4847,
+  "screenshots_sent": 68,
+  "format": "list",
+  "production": "animation",
+  "measured": {
+    "duration_s": 67.22,
+    "words": 217,
+    "words_per_second": 3.23,
+    "words_per_second_by_third": [
+      3.53,
+      2.86,
+      3.3
+    ],
+    "first_word_s": 0.16,
+    "hook_words": "एक developer ने Claude use किया और दूसरे ने Codex।",
+    "words_in_first_3s": 10,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.1,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "hin",
+    "picture": {
+      "seconds": 68,
+      "big_changes": 5,
+      "change_seconds": [
+        15,
+        16,
+        18,
+        39,
+        57
+      ],
+      "changes_per_10s": 0.74,
+      "longest_still_s": 5,
+      "mean_difference": 10.7
+    }
+  },
+  "read": {
+    "format": "list",
+    "format_detail": "An animated before-and-after experiment story opens the reel. Its twist turns it into a numbered 20-point checklist grouped in 4 categories, and it ends with a comment-keyword DM call to action.",
+    "production": "animation",
+    "topic": "A 20-point security checklist to run before deploying an app built with AI. It argues that this checklist matters more than the choice between Claude and Codex.",
+    "audience": "Hindi-speaking developers and vibe-coders who build websites with AI coding tools",
+    "hook": {
+      "said": "एक developer ने Claude use किया और दूसरे ने Codex।",
+      "on_screen": "DAY 18 // CLAUDE VS CODEX; Ek developer ne CLAUDE use kiya, / aur doosre ne CODEX.",
+      "picture": "Two cartoon developers at laptops, side by side, with Claude and Codex app icons and empty progress bars",
+      "type": "story_in_motion",
+      "promise": "Find out which AI model made the more secure website, and why",
+      "promise_clear_at": 20.7
+    },
+    "first_proof": {
+      "t": 4,
+      "what": "Progress bars show the result: the Claude side fills green ('secure') and the Codex side stays red ('weak')"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3.1,
+        "role": "hook",
+        "what": "One developer used Claude, the other used Codex",
+        "picture": "Two cartoon developers appear with model icons"
+      },
+      {
+        "t0": 3.1,
+        "t1": 7.5,
+        "role": "story",
+        "what": "After testing, the first site came out secure and the second weak",
+        "picture": "Green 'secure' bar fills, then red 'weak' bar"
+      },
+      {
+        "t0": 7.5,
+        "t1": 11.8,
+        "role": "turn",
+        "what": "Both developers switched models",
+        "picture": "Icons swap sides; 'Models Swapped' label; bars reset"
+      },
+      {
+        "t0": 11.8,
+        "t1": 14.4,
+        "role": "story",
+        "what": "The first developer's site was still more secure",
+        "picture": "Bars fill again: secure vs weak"
+      },
+      {
+        "t0": 14.4,
+        "t1": 17.3,
+        "role": "turn",
+        "what": "'The difference was never the AI model'",
+        "picture": "Background dims; model icons crossed out; red label"
+      },
+      {
+        "t0": 17.3,
+        "t1": 20.7,
+        "role": "promise",
+        "what": "The difference was a 20-point security checklist run before deploy",
+        "picture": "Checklist card with 4 categories"
+      },
+      {
+        "t0": 20.7,
+        "t1": 29,
+        "role": "list_item",
+        "what": "#1 Injection & input: SQL injection, XSS, CSRF, file uploads, SSRF",
+        "picture": "Category header; items check off one by one; counter goes to 05/20"
+      },
+      {
+        "t0": 29,
+        "t1": 38.4,
+        "role": "list_item",
+        "what": "#2 Auth & access: BOLA, rate limiting, password hashing, MFA, server-side permissions, RLS",
+        "picture": "New purple category; counter goes to 11/20"
+      },
+      {
+        "t0": 38.4,
+        "t1": 46.8,
+        "role": "list_item",
+        "what": "#3 Secrets & tokens: JWT secret, API keys, localStorage tokens, default credentials",
+        "picture": "Orange category; localStorage→HttpOnly cookie strip; counter goes to 15/20"
+      },
+      {
+        "t0": 46.8,
+        "t1": 56.4,
+        "role": "list_item",
+        "what": "#4 Config & hygiene: CORS, webhook signatures, source maps, logs, dependencies",
+        "picture": "Green category; counter goes to 20/20"
+      },
+      {
+        "t0": 56.4,
+        "t1": 60.6,
+        "role": "payoff",
+        "what": "Get these 20 right and the app is secure whatever model built it",
+        "picture": "'20/20 checks passed', 'Any AI Model • 100% Secure' card"
+      },
+      {
+        "t0": 60.6,
+        "t1": 67.2,
+        "role": "ask",
+        "what": "Save, or comment 'audit' to get the checklist and a one-click prompt by DM",
+        "picture": "Profile card mockup; comment box types AUDIT; 'Sent to DM'"
+      }
+    ],
+    "turns": [
+      {
+        "t": 7.5,
+        "kind": "twist",
+        "what": "The developers swap models to test whether the model is the cause"
+      },
+      {
+        "t": 11.9,
+        "kind": "reveal",
+        "what": "The same developer still wins after the swap"
+      },
+      {
+        "t": 15.6,
+        "kind": "contrast",
+        "what": "The difference was never the AI model"
+      },
+      {
+        "t": 17.3,
+        "kind": "reveal",
+        "what": "The real cause is a 20-point pre-deploy checklist"
+      },
+      {
+        "t": 56.5,
+        "kind": "so",
+        "what": "So with these 20 fixed, any model's app is secure"
+      },
+      {
+        "t": 60.7,
+        "kind": "other",
+        "what": "Switch to the call to action"
+      }
+    ],
+    "payoff": {
+      "t": 17.3,
+      "what": "Reveal that the security gap came from a 20-point pre-deploy checklist, not from the AI model"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "open_loop",
+        "what": "Claude vs Codex framing makes the viewer want to know which one wins"
+      },
+      {
+        "t": 7.5,
+        "device": "open_loop",
+        "what": "Model swap experiment sets up a second test"
+      },
+      {
+        "t": 15,
+        "device": "pattern_interrupt",
+        "what": "Screen dims at 'Tab samajh aaya...'"
+      },
+      {
+        "t": 16,
+        "device": "reveal",
+        "what": "Model icons crossed out; red 'Difference AI Model Ka Tha Hi Nahi!' label"
+      },
+      {
+        "t": 18,
+        "device": "new_visual",
+        "what": "Checklist card with four categories"
+      },
+      {
+        "t": 21,
+        "device": "list_counter",
+        "what": "Running counter from 01/20 to 20/20 with checkmarks"
+      },
+      {
+        "t": 39,
+        "device": "new_visual",
+        "what": "Each category gets a new colour and header"
+      },
+      {
+        "t": 57,
+        "device": "reveal",
+        "what": "'20/20 checks passed' summary card"
+      },
+      {
+        "t": 62,
+        "device": "new_visual",
+        "what": "Animated comment box types AUDIT and shows 'Sent to DM'"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": false,
+        "text": "@sheesbuilds DAY 18 // CLAUDE VS CODEX",
+        "framing": "graphic"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Ek developer ne CLAUDE use kiya,",
+        "framing": "graphic"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "aur doosre ne CODEX.",
+        "framing": "graphic"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "DAY 18 // CLAUDE VS CODEX",
+        "framing": "graphic"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "secure Testing ke baad pehle wale ki website SECURE nikli,",
+        "framing": "graphic"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "secure Testing ke baad pehle wale ki website SECURE nikli,",
+        "framing": "graphic"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "secure Testing ke baad pehle wale ki website SECURE nikli,",
+        "framing": "graphic"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "secure weak aur doosre wale ki WEAK!",
+        "framing": "graphic"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "Models Swapped: Claude ↔ Codex Phir dono ne MODELS SWITCH kiye—",
+        "framing": "graphic"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "Models Swapped: Claude ↔ Codex Phir dono ne MODELS SWITCH kiye—",
+        "framing": "graphic"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "Models Swapped: Claude ↔ Codex Claude → Codex, aur Codex → Claude.",
+        "framing": "graphic"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "Models Swapped: Claude ↔ Codex Claude → Codex, aur Codex → Claude.",
+        "framing": "graphic"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "secure Tab bhi pehle wale ki website hi SECURE NIKLI!",
+        "framing": "graphic"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "secure weak Tab bhi pehle wale ki website hi SECURE NIKLI!",
+        "framing": "graphic"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "secure weak Tab bhi pehle wale ki website hi SECURE NIKLI!",
+        "framing": "graphic"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "Models Swapped: Claude ↔ Codex Tab samajh aaya...",
+        "framing": "graphic"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "Difference AI Model Ka Tha Hi Nahi! Difference AI MODEL ka tha hi nahi.",
+        "framing": "graphic"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "Difference AI Model Ka Tha Hi Nahi! Difference AI MODEL ka tha hi nahi.",
+        "framing": "graphic"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "20-Point Pre-Deploy Security Checklist Difference tha deploy se pehle 20-POINT",
+        "framing": "graphic"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "20-Point Pre-Deploy Security Checklist Difference tha deploy se pehle 20-POINT",
+        "framing": "graphic"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "20-Point Pre-Deploy Security Checklist Difference tha deploy se pehle 20-POINT",
+        "framing": "graphic"
+      },
+      {
+        "t": 21,
+        "face": false,
+        "text": "01 INJECTION & INPUT 01/20 SQL Injection 01 // INJECTION & INPUT",
+        "framing": "graphic"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "01 INJECTION & INPUT 01/20 SQL Injection 01 // INJECTION & INPUT",
+        "framing": "graphic"
+      },
+      {
+        "t": 23,
+        "face": false,
+        "text": "SQL Injection SQL INJECTION check karo, XSS block karo,",
+        "framing": "graphic"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "02/20 XSS (Cross-Site Scripting) SQL INJECTION check karo, XSS block karo,",
+        "framing": "graphic"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "03/20 CSRF Protection CSRF lagao, FILE UPLOADS aur SSRF check karo.",
+        "framing": "graphic"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "03/20 CSRF Protection CSRF lagao, FILE UPLOADS aur SSRF check karo.",
+        "framing": "graphic"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "04/20 File Uploads CSRF lagao, FILE UPLOADS aur SSRF check karo.",
+        "framing": "graphic"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "05/20 SSRF Protection CSRF lagao, FILE UPLOADS aur SSRF check karo.",
+        "framing": "graphic"
+      },
+      {
+        "t": 29,
+        "face": false,
+        "text": "02 AUTH & ACCESS 05/20 02 // AUTH & ACCESS",
+        "framing": "graphic"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "02 AUTH & ACCESS 05/20 BOLA / IDOR 02 // AUTH & ACCESS",
+        "framing": "graphic"
+      },
+      {
+        "t": 31,
+        "face": false,
+        "text": "06/20 BOLA / IDOR BOLA fix karo, RATE LIMITING lagao, PASSWORDS HASH karo,",
+        "framing": "graphic"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "07/20 Rate Limiting BOLA fix karo, RATE LIMITING lagao, PASSWORDS HASH karo,",
+        "framing": "graphic"
+      },
+      {
+        "t": 33,
+        "face": false,
+        "text": "08/20 Password Hashing BOLA fix karo, RATE LIMITING lagao, PASSWORDS HASH karo,",
+        "framing": "graphic"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "08/20 Password Hashing BOLA fix karo, RATE LIMITING lagao, PASSWORDS HASH karo,",
+        "framing": "graphic"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "09/20 MFA Protection MFA add karo, SERVER PERMISSIONS aur RLS ENABLE karo.",
+        "framing": "graphic"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "10/20 Server-Side Permissions MFA add karo, SERVER PERMISSIONS aur RLS ENABLE ka",
+        "framing": "graphic"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "11/20 RLS (Row Level Security) MFA add karo, SERVER PERMISSIONS aur RLS ENABLE k",
+        "framing": "graphic"
+      },
+      {
+        "t": 38,
+        "face": false,
+        "text": "11/20 RLS (Row Level Security) MFA add karo, SERVER PERMISSIONS aur RLS ENABLE k",
+        "framing": "graphic"
+      },
+      {
+        "t": 39,
+        "face": false,
+        "text": "03 SECRETS & TOKENS 11/20 JWT Secret 03 // SECRETS & TOKENS",
+        "framing": "graphic"
+      },
+      {
+        "t": 40,
+        "face": false,
+        "text": "03 SECRETS & TOKENS 11/20 JWT Secret 03 // SECRETS & TOKENS",
+        "framing": "graphic"
+      },
+      {
+        "t": 41,
+        "face": false,
+        "text": "12/20 JWT Secret JWT SECRET secure rakho, API KEYS server-side rakho,",
+        "framing": "graphic"
+      },
+      {
+        "t": 42,
+        "face": false,
+        "text": "13/20 API Keys JWT SECRET secure rakho, API KEYS server-side rakho,",
+        "framing": "graphic"
+      },
+      {
+        "t": 43,
+        "face": false,
+        "text": "13/20 API Keys JWT SECRET secure rakho, API KEYS server-side rakho,",
+        "framing": "graphic"
+      },
+      {
+        "t": 44,
+        "face": false,
+        "text": "14/20 No LocalStorage Tokens LOCALSTORAGE se tokens hatao, DEFAULT CREDS change",
+        "framing": "graphic"
+      },
+      {
+        "t": 45,
+        "face": false,
+        "text": "14/20 No LocalStorage Tokens LOCALSTORAGE se tokens hatao, DEFAULT CREDS change",
+        "framing": "graphic"
+      },
+      {
+        "t": 46,
+        "face": false,
+        "text": "15/20 Default Credentials LOCALSTORAGE se tokens hatao, DEFAULT CREDS change kar",
+        "framing": "graphic"
+      },
+      {
+        "t": 47,
+        "face": false,
+        "text": "04 CONFIG & HYGIENE 15/20 04 // CONFIG & HYGIENE",
+        "framing": "graphic"
+      },
+      {
+        "t": 48,
+        "face": false,
+        "text": "04 CONFIG & HYGIENE 15/20 CORS Policy 04 // CONFIG & HYGIENE",
+        "framing": "graphic"
+      },
+      {
+        "t": 49,
+        "face": false,
+        "text": "16/20 CORS Policy CORS tight karo, WEBHOOKS verify karo, SOURCE MAPS hatao,",
+        "framing": "graphic"
+      },
+      {
+        "t": 50,
+        "face": false,
+        "text": "17/20 Webhook Signatures CORS tight karo, WEBHOOKS verify karo, SOURCE MAPS hatao",
+        "framing": "graphic"
+      },
+      {
+        "t": 51,
+        "face": false,
+        "text": "17/20 Webhook Signatures CORS tight karo, WEBHOOKS verify karo, SOURCE MAPS hatao",
+        "framing": "graphic"
+      },
+      {
+        "t": 52,
+        "face": false,
+        "text": "18/20 Source Maps CORS tight karo, WEBHOOKS verify karo, SOURCE MAPS hatao,",
+        "framing": "graphic"
+      },
+      {
+        "t": 53,
+        "face": false,
+        "text": "19/20 Clean Production Logs SENSITIVE LOGS bahar rakho, DEPENDENCIES update karo",
+        "framing": "graphic"
+      },
+      {
+        "t": 54,
+        "face": false,
+        "text": "19/20 Clean Production Logs SENSITIVE LOGS bahar rakho, DEPENDENCIES update karo",
+        "framing": "graphic"
+      },
+      {
+        "t": 55,
+        "face": false,
+        "text": "20/20 Dependencies SENSITIVE LOGS bahar rakho, DEPENDENCIES update karo!",
+        "framing": "graphic"
+      },
+      {
+        "t": 56,
+        "face": false,
+        "text": "20/20 Dependencies SENSITIVE LOGS bahar rakho, DEPENDENCIES update karo!",
+        "framing": "graphic"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "20 / 20 CHECKS PASSED Any AI Model • 100% Secure Yeh 20 CHEEZEIN sahi kar lein—",
+        "framing": "graphic"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "20 / 20 CHECKS PASSED Any AI Model • 100% Secure Yeh 20 CHEEZEIN sahi kar lein—",
+        "framing": "graphic"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "20 / 20 CHECKS PASSED Any AI Model • 100% Secure Yeh 20 CHEEZEIN sahi kar lein—",
+        "framing": "graphic"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "20 / 20 CHECKS PASSED Any AI Model • 100% Secure Yeh 20 CHEEZEIN sahi kar lein—",
+        "framing": "graphic"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "20-Point Checklist + 1-Click AI Prompt SAVE Abhi SAVE karo ya comment karo \"AUDI",
+        "framing": "graphic"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "20-Point Checklist + 1-Click AI Prompt COMMENT: SEND → DM Abhi SAVE karo ya comm",
+        "framing": "graphic"
+      },
+      {
+        "t": 63,
+        "face": true,
+        "text": "20-Point Checklist + 1-Click AI Prompt COMMENT: AUDIT Abhi SAVE karo ya comment ",
+        "framing": "graphic"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "COMMENT: AUDIT SENT TO DM ✓ 20-Point CHECKLIST + 1-CLICK PROMPT seedha DM kar du",
+        "framing": "graphic"
+      },
+      {
+        "t": 65,
+        "face": true,
+        "text": "COMMENT: AUDIT SENT TO DM ✓ 20-Point CHECKLIST + 1-CLICK PROMPT seedha DM kar du",
+        "framing": "graphic"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "COMMENT: AUDIT SENT TO DM ✓ 20-Point CHECKLIST + 1-CLICK PROMPT seedha DM kar du",
+        "framing": "graphic"
+      },
+      {
+        "t": 67,
+        "face": true,
+        "text": "COMMENT: AUDIT SENT TO DM ✓ 20-Point CHECKLIST + 1-CLICK PROMPT seedha DM kar du",
+        "framing": "graphic"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "voiceover_only",
+      "notes": "One narrator in Hinglish speaks without pauses over 0.6 s. The transcript has no sound tags, so music and effects cannot be determined."
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "complete 20 point checklist और one click AI prompt सीधा DM कर दूंगा।",
+      "ask": "comment_keyword",
+      "ask_text": "इस checklist को अभी save करो या comment करो \"audit\" और मैं complete 20 point checklist और one click AI prompt सीधा DM कर दूंगा।",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "surprise",
+      "concern",
+      "reassurance"
+    ],
+    "structure": "A two-sided experiment story, then a swap test, then a twist that the tool was not the cause. A numbered checklist in four grouped sections follows, then a summary promise and a comment-keyword lead magnet.",
+    "notable": [
+      "A controlled 'swap the variable' mini-experiment turns a tool-versus-tool fight into a twist that points to a process",
+      "A running X/20 counter and checkmarks animate each list item as it is spoken, so progress stays visible",
+      "Karaoke-style captions highlight each keyword as it is spoken, with a different colour per term",
+      "Fast, dense delivery with no pauses packs 20 items into about 36 seconds, grouped into 4 coloured categories",
+      "The call to action is acted out on screen: a profile card, a comment box typing the keyword and a 'Sent to DM' confirmation"
+    ]
+  },
+  "derived": {
+    "face_share": 0.41,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 0,
+    "beats": 12,
+    "beat_length_s": 5.6,
+    "roles": {
+      "hook": 1,
+      "story": 2,
+      "turn": 2,
+      "promise": 1,
+      "list_item": 4,
+      "payoff": 1,
+      "ask": 1
+    },
+    "turns": 6,
+    "turns_per_min": 5.36,
+    "devices_per_min": 8.03,
+    "promise_clear_s": 20.7,
+    "first_proof_s": 4,
+    "payoff_position": 0.26
+  }
+}

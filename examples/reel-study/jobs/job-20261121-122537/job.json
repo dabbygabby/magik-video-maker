@@ -1,0 +1,1352 @@
+{
+  "id": "job-20261121-122537",
+  "created": "2026-11-21T12:25:37+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DfjylAEjyfL/",
+    "shortcode": "DfjylAEjyfL"
+  },
+  "video": {
+    "original_name": "ig-DfjylAEjyfL.mp4",
+    "file": "input/ig-DfjylAEjyfL.mp4",
+    "size": 7941234,
+    "duration": 102.46
+  },
+  "meta": {
+    "creator": "shanepduggan",
+    "creator_name": "Shane Duggan",
+    "views": 63476,
+    "likes": 1114,
+    "comments": 50,
+    "shares": 3167,
+    "posted": "2026-11-10",
+    "duration": 102.46399688720703,
+    "creator_id": "63044626047",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 29,
+    "counts_hidden": false,
+    "posted_at": "2026-11-10T11:25:24+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "shanepduggan",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 10.8,
+    "views_per_day": 5877,
+    "share_rate": 49.9,
+    "like_rate": 17.5,
+    "comment_rate": 0.8,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T12:25:46+05:30",
+    "caption": "How to Larpmaxx and find a girlfriend using Facebook ads and AI\n\n(Disclaimer: this is satire, not dating or marketing advice. Meta only allows ads for dating services with its prior written permission, and approved dating ads must target people 18 and over and follow Meta's dating ad guidelines and Community Standards. Ad copy also can't call out personal traits like someone's age or relationship status. Every number in this video is made up. Don't catfish anyone with AI photos. Fake news.)",
+    "format": "explainer",
+    "url": "https://www.instagram.com/reel/DfjylAEjyfL/"
+  },
+  "estimate": {
+    "rounds": 33,
+    "calls": 104,
+    "minutes": 13,
+    "jev_requests": 68
+  },
+  "reel": "reel-016",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:25:39+05:30",
+      "ended": "2026-11-21T12:25:46+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:30:02+05:30",
+      "ended": "2026-11-21T12:30:14+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:30:14+05:30",
+      "ended": "2026-11-21T12:30:14+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:30:15+05:30",
+      "ended": "2026-11-21T12:32:04+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 68,
+      "total": 68,
+      "started": "2026-11-21T12:30:15+05:30",
+      "ended": "2026-11-21T12:32:04+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:32:04+05:30",
+      "ended": "2026-11-21T12:32:04+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 34,
+      "total": 34,
+      "started": "2026-11-21T12:32:04+05:30",
+      "ended": "2026-11-21T12:32:48+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:32:48+05:30",
+      "ended": "2026-11-21T12:32:48+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T12:32:48+05:30",
+      "ended": "2026-11-21T12:33:28+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Here's how to get a girlfriend using Meta ads and Claude.",
+      "twin_said": "Here's how to get a girlfriend using Meta ads and Claude.",
+      "actual_said": "Take your best Tinder photo and ask ChatGPT to make a better",
+      "book_total": 5.22,
+      "twin_total": 6.0,
+      "lead": -0.78
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "version of it. Then have Claude write three different ads",
+      "twin_said": "one. Then give that photo to Claude and have it write three different ads.",
+      "actual_said": "version of it for the ad. Ask Claude to write three versions of the",
+      "book_total": 8.53,
+      "twin_total": 8.91,
+      "lead": -0.38
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "ad copy. Then run all three in an ad set for ten dollars a day,",
+      "twin_said": "ad copy. Run all three on Facebook for ten dollars a day,",
+      "actual_said": "ad and run them for ten dollars a day. Show the ads to women within ten",
+      "book_total": 8.87,
+      "twin_total": 8.14,
+      "lead": 0.73
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "miles, aged twenty-five to thirty-two. Whichever ad gets the cheapest sign-ups wins.",
+      "twin_said": "miles, aged 25 to 32. After three days, keep the ad with the cheapest sign-ups.",
+      "actual_said": "miles of you, aged twenty-five to thirty-two, or whatever you're into.",
+      "book_total": 6.6,
+      "twin_total": 5.85,
+      "lead": 0.75
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "When a woman hits sign up, Claude texts her to book",
+      "twin_said": "When a woman signs up, Claude texts her and books the coffee.",
+      "actual_said": "We don't judge. After a few days, Meta puts most of the budget",
+      "book_total": 3.94,
+      "twin_total": 4.94,
+      "lead": -1.0
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "on the ad with the cheapest sign-ups. Spoiler: it's the dog one.",
+      "twin_said": "on the ad that gets the cheapest sign-ups. That's your winner, the golden retriever.",
+      "actual_said": "on the ad getting the cheapest signups. Meta keeps finding new prospects",
+      "book_total": 8.06,
+      "twin_total": 7.81,
+      "lead": 0.25
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "while you sleep. Every signup lands in your inbox with her name and number.",
+      "twin_said": "who match, and every day more women see your face and tap sign up.",
+      "actual_said": "across Facebook and Instagram, and when one taps your ad, a form",
+      "book_total": 5.17,
+      "twin_total": 7.7,
+      "lead": -2.53
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "pops up right inside the app asking her a few quick questions.",
+      "twin_said": "pops up asking for her name, her number, and what she's looking for.",
+      "actual_said": "opens. Question one: Are you looking for something serious?",
+      "book_total": 7.81,
+      "twin_total": 6.96,
+      "lead": 0.85
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Question two: Is under six foot okay?",
+      "twin_said": "Question two: Is under six foot okay? Question three:",
+      "actual_said": "Question two: Would you date a guy under six foot? Question",
+      "book_total": 8.46,
+      "twin_total": 8.13,
+      "lead": 0.33
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "three: Do you like dogs? If she says yes to all three,",
+      "twin_said": "three: Do you like dogs? Say yes to all three, and",
+      "actual_said": "three: Do you like dogs? If she quits halfway, she sees a second",
+      "book_total": 9.6,
+      "twin_total": 9.33,
+      "lead": 0.27
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "ad. Jake again, this time holding a puppy. If she finishes,",
+      "twin_said": "ad, reminding her to finish. If she submits, the AI texts her",
+      "actual_said": "ad the next day that says, \"Still thinking about it?\" Claude",
+      "book_total": 7.57,
+      "twin_total": 7.66,
+      "lead": -0.09
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Claude reads every answer and scores how compatible she is with me.",
+      "twin_said": "Claude then scores every answer and picks her best match.",
+      "actual_said": "reads her answers and scores the match from one to ten. Below a seven,",
+      "book_total": 6.68,
+      "twin_total": 6.6,
+      "lead": 0.08
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "she gets a polite \"thanks, but no thanks\" email. Seven or above,",
+      "twin_said": "she gets a polite thank-you message. Seven or above, she gets a link to book a date.",
+      "actual_said": "she goes into a monthly email sequence. She's a nine, so Claude",
+      "book_total": 6.86,
+      "twin_total": 6.44,
+      "lead": 0.42
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "texts her within five minutes and books a coffee date",
+      "twin_said": "texts her within five minutes and books a coffee date",
+      "actual_said": "texts her from your number within five minutes. It books coffee first,",
+      "book_total": 9.21,
+      "twin_total": 9.53,
+      "lead": -0.32
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "then a proper dinner date, and drops both straight into your calendar.",
+      "twin_said": "then a real dinner date on Saturday if it goes well.",
+      "actual_said": "a small ask, and saves dinner for the second date. She",
+      "book_total": 6.27,
+      "twin_total": 6.91,
+      "lead": -0.64
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "She gets a reminder text the day before, so she doesn't flake.",
+      "twin_said": "She gets a reminder text the day before, so she",
+      "actual_said": "gets a reminder text the day before and an hour before, so she shows up.",
+      "book_total": 8.65,
+      "twin_total": 8.31,
+      "lead": 0.34
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "After the date, Claude asks how it went and",
+      "twin_said": "After coffee, Claude texts her that night asking",
+      "actual_said": "Coffee goes well, dinner gets booked, and three dates later,",
+      "book_total": 3.74,
+      "twin_total": 4.1,
+      "lead": -0.36
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Jake has a girlfriend. Comment \"workflow\" and I'll send it",
+      "twin_said": "Emma is Jake's girlfriend. Comment \"girlfriend\" and I'll send you",
+      "actual_said": "she's your girlfriend. Now the funnel math. Ten dollars a day",
+      "book_total": 7.18,
+      "twin_total": 6.74,
+      "lead": 0.44
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Ten dollars a day gets you about a thousand people seeing your ad.",
+      "twin_said": "in ad spend gets you about a thousand impressions, and roughly thirty clicks.",
+      "actual_said": "for thirty days is three hundred dollars. At fifty cents a click,",
+      "book_total": 7.05,
+      "twin_total": 5.92,
+      "lead": 1.13
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "that's six hundred clicks. If ten percent fill out the form,",
+      "twin_said": "that's six hundred clicks. If ten percent message you,",
+      "actual_said": "that's six hundred clicks. Sixty fill in the form, so each",
+      "book_total": 9.62,
+      "twin_total": 8.99,
+      "lead": 0.63
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "so each lead costs you five dollars. Thirty reply to the AI's message,",
+      "twin_said": "lead costs you five dollars. The AI chats with all sixty, and twenty",
+      "actual_said": "lead costs five dollars. Twenty qualify, eight book coffee,",
+      "book_total": 8.58,
+      "twin_total": 8.58,
+      "lead": 0.0
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "six actually show up, and two become clients.",
+      "twin_said": "five actually show up, two become clients.",
+      "actual_said": "six show up, two get a second date, and one becomes",
+      "book_total": 7.98,
+      "twin_total": 8.38,
+      "lead": -0.4
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 69.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "a client. So one client cost you three hundred dollars.",
+      "twin_said": "a client. So that one client cost you three hundred dollars.",
+      "actual_said": "your girlfriend. So one girlfriend costs three hundred dollars.",
+      "book_total": 8.72,
+      "twin_total": 8.5,
+      "lead": 0.22
+    },
+    {
+      "round": 23,
+      "hook": false,
+      "t0": 69.0,
+      "t1": 72.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Which is cheaper than three months of Hinge Premium.",
+      "twin_said": "That's less than you spend on dating apps in a year.",
+      "actual_said": "The old way, say you go out every Friday for two years at seventy-five",
+      "book_total": 3.5,
+      "twin_total": 4.28,
+      "lead": -0.78
+    },
+    {
+      "round": 24,
+      "hook": false,
+      "t0": 72.0,
+      "t1": 75.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "dollars a night. That's a hundred and four Fridays, seven thousand eight hundred",
+      "twin_said": "dollars a night. That's a hundred and four Fridays,",
+      "actual_said": "dollars a night. That's seven thousand eight hundred dollars.",
+      "book_total": 8.65,
+      "twin_total": 8.99,
+      "lead": -0.34
+    },
+    {
+      "round": 25,
+      "hook": false,
+      "t0": 75.0,
+      "t1": 78.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "The new way, three hundred dollars. Same girlfriend.",
+      "twin_said": "The new way? Three hundred dollars and thirty days.",
+      "actual_said": "Every one dollar on ads did the job of twenty-six dollars at",
+      "book_total": 5.58,
+      "twin_total": 4.87,
+      "lead": 0.71
+    },
+    {
+      "round": 26,
+      "hook": false,
+      "t0": 78.0,
+      "t1": 81.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the bar. Same girlfriend, twenty-six times cheaper.",
+      "twin_said": "the bar. That's twenty-six times cheaper for the same girlfriend.",
+      "actual_said": "the bar in one month instead of two years. That's a twenty-six",
+      "book_total": 4.93,
+      "twin_total": 6.72,
+      "lead": -1.79
+    },
+    {
+      "round": 27,
+      "hook": false,
+      "t0": 81.0,
+      "t1": 84.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "times return on the same money. And it took a month, not two years.",
+      "twin_said": "times return on the same money. And that's just the first month.",
+      "actual_said": "times return on ad spend. Now check your numbers.",
+      "book_total": 7.48,
+      "twin_total": 8.05,
+      "lead": -0.57
+    },
+    {
+      "round": 28,
+      "hook": false,
+      "t0": 84.0,
+      "t1": 87.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "What's the old way costing you? Divide it by what ads would cost.",
+      "twin_said": "How much did you spend at the bar last year? Write it down.",
+      "actual_said": "If a click costs over two dollars, your photos are chopped.",
+      "book_total": 5.0,
+      "twin_total": 4.97,
+      "lead": 0.03
+    },
+    {
+      "round": 29,
+      "hook": false,
+      "t0": 87.0,
+      "t1": 90.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "If under ten percent of clicks fill out the form, your form is too long.",
+      "twin_said": "If under ten percent of clicks fill out the form,",
+      "actual_said": "Ask ChatGPT for better ones. If people click but don't fill in the",
+      "book_total": 7.19,
+      "twin_total": 7.57,
+      "lead": -0.38
+    },
+    {
+      "round": 30,
+      "hook": false,
+      "t0": 90.0,
+      "t1": 93.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "form, your form is too long. Cut it to three questions.",
+      "twin_said": "form, your form is too long. Cut it down to three questions.",
+      "actual_said": "form, you're asking too many questions. If they qualify but don't",
+      "book_total": 7.82,
+      "twin_total": 7.9,
+      "lead": -0.08
+    },
+    {
+      "round": 31,
+      "hook": false,
+      "t0": 93.0,
+      "t1": 96.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "book, you're following up too slow. If they book but don't show up,",
+      "twin_said": "book, you're replying way too slow. If they show up but don't",
+      "actual_said": "book, Claude is texting them too slowly. If they show up but",
+      "book_total": 8.29,
+      "twin_total": 7.99,
+      "lead": 0.3
+    },
+    {
+      "round": 32,
+      "hook": false,
+      "t0": 96.0,
+      "t1": 99.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "don't come back for a second date, that's on you. Your call sucks.",
+      "twin_said": "don't book a second date, your first date is the problem.",
+      "actual_said": "there's no second date, that's not an ads problem. Disclaimer:",
+      "book_total": 7.39,
+      "twin_total": 8.43,
+      "lead": -1.04
+    },
+    {
+      "round": 33,
+      "hook": false,
+      "t0": 99.0,
+      "t1": 102.46,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "this is a joke. Please don't actually run ads to get dates.",
+      "twin_said": "I don't actually use this for dating. This is how I run ads for clients.",
+      "actual_said": "Meta only allows dating ads with prior written permission.",
+      "book_total": 5.14,
+      "twin_total": 4.33,
+      "lead": 0.81
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T12:25:46+05:30",
+      "text": "Downloaded: @shanepduggan, 63,476 views, 1,114 likes, 50 comments, 3,167 shares, 1:42"
+    },
+    {
+      "t": "2026-11-21T12:30:14+05:30",
+      "text": "Breakdown done: 102.5 s, 103 screenshots, 393 words"
+    },
+    {
+      "t": "2026-11-21T12:30:14+05:30",
+      "text": "Dealt reel-016: 33 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T12:30:24+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:25+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:25+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:26+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:27+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:29+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:29+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:30+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T12:30:35+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:36+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:36+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:37+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:40+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:40+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:41+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:42+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:46+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:47+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:49+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:49+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:49+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:53+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:54+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:56+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:57+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:57+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:30:58+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:00+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:03+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:04+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:04+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:09+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:09+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:10+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:10+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:11+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:11+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:14+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:16+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:19+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:20+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:22+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:23+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:23+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:23+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:26+05:30",
+      "text": "Round 23, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:27+05:30",
+      "text": "Round 23, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:31+05:30",
+      "text": "Round 24, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:31+05:30",
+      "text": "Round 24, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:33+05:30",
+      "text": "Round 25, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:35+05:30",
+      "text": "Round 25, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:36+05:30",
+      "text": "Round 26, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:36+05:30",
+      "text": "Round 26, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:38+05:30",
+      "text": "Round 27, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:39+05:30",
+      "text": "Round 27, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:43+05:30",
+      "text": "Round 28, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:44+05:30",
+      "text": "Round 29, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:47+05:30",
+      "text": "Round 29, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:49+05:30",
+      "text": "Round 30, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:49+05:30",
+      "text": "Round 28, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:50+05:30",
+      "text": "Round 30, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:52+05:30",
+      "text": "Round 31, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:54+05:30",
+      "text": "Round 31, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:31:55+05:30",
+      "text": "Round 32, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:32:00+05:30",
+      "text": "Round 33, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:32:01+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:32:02+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:32:02+05:30",
+      "text": "Round 33, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T12:32:04+05:30",
+      "text": "Round 32, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T12:32:04+05:30",
+      "text": "Format: explainer (the note-taker called it: animated workflow explainer with voiceover (comedic))"
+    },
+    {
+      "t": "2026-11-21T12:32:04+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T12:32:12+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:12+05:30",
+      "text": "Round 2 judged: with the rulebook 8.87, without it 8.14"
+    },
+    {
+      "t": "2026-11-21T12:32:12+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:12+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 5.22, without it 6.00"
+    },
+    {
+      "t": "2026-11-21T12:32:13+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:13+05:30",
+      "text": "Round 7 judged: with the rulebook 7.81, without it 6.96"
+    },
+    {
+      "t": "2026-11-21T12:32:13+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:13+05:30",
+      "text": "Round 1 judged: with the rulebook 8.53, without it 8.91"
+    },
+    {
+      "t": "2026-11-21T12:32:13+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:13+05:30",
+      "text": "Round 6 judged: with the rulebook 5.17, without it 7.70"
+    },
+    {
+      "t": "2026-11-21T12:32:13+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:13+05:30",
+      "text": "Round 5 judged: with the rulebook 8.06, without it 7.81"
+    },
+    {
+      "t": "2026-11-21T12:32:13+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:13+05:30",
+      "text": "Round 3 judged: with the rulebook 6.60, without it 5.85"
+    },
+    {
+      "t": "2026-11-21T12:32:14+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:14+05:30",
+      "text": "Round 4 judged: with the rulebook 3.94, without it 4.94"
+    },
+    {
+      "t": "2026-11-21T12:32:21+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:21+05:30",
+      "text": "Round 15 judged: with the rulebook 8.65, without it 8.31"
+    },
+    {
+      "t": "2026-11-21T12:32:21+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:21+05:30",
+      "text": "Round 13 judged: with the rulebook 9.21, without it 9.53"
+    },
+    {
+      "t": "2026-11-21T12:32:21+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:21+05:30",
+      "text": "Round 9 judged: with the rulebook 9.60, without it 9.33"
+    },
+    {
+      "t": "2026-11-21T12:32:21+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:21+05:30",
+      "text": "Round 8 judged: with the rulebook 8.46, without it 8.13"
+    },
+    {
+      "t": "2026-11-21T12:32:22+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:22+05:30",
+      "text": "Round 10 judged: with the rulebook 7.57, without it 7.66"
+    },
+    {
+      "t": "2026-11-21T12:32:22+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:22+05:30",
+      "text": "Round 11 judged: with the rulebook 6.68, without it 6.60"
+    },
+    {
+      "t": "2026-11-21T12:32:23+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:23+05:30",
+      "text": "Round 14 judged: with the rulebook 6.27, without it 6.91"
+    },
+    {
+      "t": "2026-11-21T12:32:24+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:24+05:30",
+      "text": "Round 12 judged: with the rulebook 6.86, without it 6.44"
+    },
+    {
+      "t": "2026-11-21T12:32:27+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:27+05:30",
+      "text": "Round 18 judged: with the rulebook 7.05, without it 5.92"
+    },
+    {
+      "t": "2026-11-21T12:32:27+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:27+05:30",
+      "text": "Round 17 judged: with the rulebook 7.18, without it 6.74"
+    },
+    {
+      "t": "2026-11-21T12:32:29+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:29+05:30",
+      "text": "Round 19 judged: with the rulebook 9.62, without it 8.99"
+    },
+    {
+      "t": "2026-11-21T12:32:30+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:30+05:30",
+      "text": "Round 16 judged: with the rulebook 3.74, without it 4.10"
+    },
+    {
+      "t": "2026-11-21T12:32:30+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:30+05:30",
+      "text": "Round 21 judged: with the rulebook 7.98, without it 8.38"
+    },
+    {
+      "t": "2026-11-21T12:32:31+05:30",
+      "text": "Round 20 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:31+05:30",
+      "text": "Round 20 judged: with the rulebook 8.58, without it 8.58"
+    },
+    {
+      "t": "2026-11-21T12:32:33+05:30",
+      "text": "Round 22 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:33+05:30",
+      "text": "Round 22 judged: with the rulebook 8.72, without it 8.50"
+    },
+    {
+      "t": "2026-11-21T12:32:34+05:30",
+      "text": "Round 23 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:34+05:30",
+      "text": "Round 23 judged: with the rulebook 3.50, without it 4.28"
+    },
+    {
+      "t": "2026-11-21T12:32:36+05:30",
+      "text": "Round 25 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:36+05:30",
+      "text": "Round 25 judged: with the rulebook 5.58, without it 4.87"
+    },
+    {
+      "t": "2026-11-21T12:32:37+05:30",
+      "text": "Round 24 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:37+05:30",
+      "text": "Round 24 judged: with the rulebook 8.65, without it 8.99"
+    },
+    {
+      "t": "2026-11-21T12:32:38+05:30",
+      "text": "Round 27 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:38+05:30",
+      "text": "Round 27 judged: with the rulebook 7.48, without it 8.05"
+    },
+    {
+      "t": "2026-11-21T12:32:39+05:30",
+      "text": "Round 26 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:39+05:30",
+      "text": "Round 26 judged: with the rulebook 4.93, without it 6.72"
+    },
+    {
+      "t": "2026-11-21T12:32:39+05:30",
+      "text": "Round 28 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:39+05:30",
+      "text": "Round 28 judged: with the rulebook 5.00, without it 4.97"
+    },
+    {
+      "t": "2026-11-21T12:32:40+05:30",
+      "text": "Round 29 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:40+05:30",
+      "text": "Round 29 judged: with the rulebook 7.19, without it 7.57"
+    },
+    {
+      "t": "2026-11-21T12:32:40+05:30",
+      "text": "Round 30 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:40+05:30",
+      "text": "Round 30 judged: with the rulebook 7.82, without it 7.90"
+    },
+    {
+      "t": "2026-11-21T12:32:43+05:30",
+      "text": "Round 31 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:43+05:30",
+      "text": "Round 31 judged: with the rulebook 8.29, without it 7.99"
+    },
+    {
+      "t": "2026-11-21T12:32:45+05:30",
+      "text": "Round 32 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:45+05:30",
+      "text": "Round 32 judged: with the rulebook 7.39, without it 8.43"
+    },
+    {
+      "t": "2026-11-21T12:32:48+05:30",
+      "text": "Round 33 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T12:32:48+05:30",
+      "text": "Round 33 judged: with the rulebook 5.14, without it 4.33"
+    },
+    {
+      "t": "2026-11-21T12:32:48+05:30",
+      "text": "E10: active to retired (net -6.5 after 46 wins, 31 losses, 43 shared misses on 15 reels)"
+    },
+    {
+      "t": "2026-11-21T12:32:48+05:30",
+      "text": "E34: active to retired (net -7.0 after 0 wins, 7 losses, 0 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T12:32:48+05:30",
+      "text": "E39: active to retired (net -7.0 after 2 wins, 9 losses, 0 shared misses on 3 reels)"
+    },
+    {
+      "t": "2026-11-21T12:32:48+05:30",
+      "text": "E46: active to retired (net -3.0 after 0 wins, 3 losses, 0 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T12:32:48+05:30",
+      "text": "Scored: lead -0.09"
+    },
+    {
+      "t": "2026-11-21T12:33:28+05:30",
+      "text": "New hypothesis E67: In an animated workflow explainer whose title already states the promise on screen, the voiceover never says the promise out loud. The first spoken words are an order giving step one, '[Take your X] and ask [tool] to [improve it]', spoken by about 0-3 s. Each later step is another order naming the next tool. There is no 'here's how to' line."
+    },
+    {
+      "t": "2026-11-21T12:33:28+05:30",
+      "text": "New hypothesis E68: When a workflow explainer reaches its happy outcome, it squeezes the rest of the story into one clause, '[A goes well], [B gets booked], and [N] [steps] later, [outcome]'. In the same 3-second window it moves straight on to 'Now the [math/numbers]'. There is no ask to comment or follow. The math then walks a funnel one tier per clause (spend ÷ unit cost = count, then each count down to 1) and ends on 'So one [outcome] costs [total]'."
+    },
+    {
+      "t": "2026-11-21T12:33:28+05:30",
+      "text": "New hypothesis E69: In a comedic how-to that has a cost breakdown, the end runs in this order. First a costed 'old way' (a habit × how often × how long, given as a total). Then a return-multiple line ('every $1 did the job of $[N]'). Then a short checklist of 'If [metric] is over/under [threshold], [blunt cause]' items, with the last one saying the failure is not [the method]'s problem. The reel closes on a one-line real disclaimer about platform rules, read aloud and shown in italics, with no ask."
+    },
+    {
+      "t": "2026-11-21T12:33:29+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T12:33:30+05:30",
+      "text": "Freed 142.5 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.09,
+    "hook_lead": -0.78,
+    "book_total": 7.1,
+    "twin_total": 7.19,
+    "movements": [
+      {
+        "id": "E10",
+        "statement": "When the line turns or a new point starts, the picture changes in the same second: a new on-screen element arrives with it.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -6.5 after 46 wins, 31 losses, 43 shared misses on 15 reels"
+      },
+      {
+        "id": "E34",
+        "statement": "After the demo's payoff line ('Those are the [doubts] that kill a business, and you found them for free'), at about 70-80% of the runtime, the creator adds one honest caution. It starts with 'One warning:', names the tool's weakness in a few words ('AI buyers are too polite'), and ends with an instruction to check results in the real world ('treat every yes as the most you'll get, then test it on real people'). It runs about 5-6 seconds.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -7.0 after 0 wins, 7 losses, 0 shared misses on 2 reels"
+      },
+      {
+        "id": "E39",
+        "statement": "In a fast list reel, each item takes about 6-9 seconds and gets three beats only: the specific thing the viewer did wrong, what it legally or practically counts as, and its price per unit ('[$N] per [unit]'). The price beat is the item's last words. The next item's opening words follow in the same breath, inside the same 3-second window. There is no multiplier, no 'even worse' add-on and no reaction line between items.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -7.0 after 2 wins, 9 losses, 0 shared misses on 3 reels"
+      },
+      {
+        "id": "E46",
+        "statement": "In a mistake-and-fix explainer, the fix is held back until about 60-65% of the runtime. Before it, the creator lays out the problem in three layers: the flow step by step, then the measured proof (a chart or stat), then a second, separate way it fails (for example a message that never arrives). The fix opens with a short line saying the answer is simple or obvious, and a new on-screen card arrives in the same second.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 after 0 wins, 3 losses, 0 shared misses on 2 reels"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E67",
+        "statement": "In an animated workflow explainer whose title already states the promise on screen, the voiceover never says the promise out loud. The first spoken words are an order giving step one, '[Take your X] and ask [tool] to [improve it]', spoken by about 0-3 s. Each later step is another order naming the next tool. There is no 'here's how to' line."
+      },
+      {
+        "id": "E68",
+        "statement": "When a workflow explainer reaches its happy outcome, it squeezes the rest of the story into one clause, '[A goes well], [B gets booked], and [N] [steps] later, [outcome]'. In the same 3-second window it moves straight on to 'Now the [math/numbers]'. There is no ask to comment or follow. The math then walks a funnel one tier per clause (spend ÷ unit cost = count, then each count down to 1) and ends on 'So one [outcome] costs [total]'."
+      },
+      {
+        "id": "E69",
+        "statement": "In a comedic how-to that has a cost breakdown, the end runs in this order. First a costed 'old way' (a habit × how often × how long, given as a total). Then a return-multiple line ('every $1 did the job of $[N]'). Then a short checklist of 'If [metric] is over/under [threshold], [blunt cause]' items, with the last one saying the failure is not [the method]'s problem. The reel closes on a one-line real disclaimer about platform rules, read aloud and shown in italics, with no ask."
+      }
+    ]
+  },
+  "calls_made": 105,
+  "cost_usd": 20.113689,
+  "jev_requests": 68,
+  "jev_tokens": 712890,
+  "jev_cost_usd": 0.029939,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T12:25:46+05:30",
+      "views": 63476,
+      "likes": 1114,
+      "comments": 50,
+      "shares": 3167,
+      "reposts": 29,
+      "followers": null
+    }
+  ],
+  "cleaned": {
+    "at": "2026-11-21T12:33:30+05:30",
+    "freed_mb": 142.5,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

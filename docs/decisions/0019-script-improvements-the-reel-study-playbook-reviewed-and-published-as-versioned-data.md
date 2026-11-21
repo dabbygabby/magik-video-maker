@@ -31,7 +31,8 @@ comment-keyword ask against the share-first CTA).
 ## Consequences
 
 - The experiment stays its own folder and keeps learning; ReelGen only reads published versions, so a research pass
-  never changes production scripts until the creator publishes again.
+  never changes production scripts until the creator publishes again. (Its training moved into the studio on 21 Nov,
+  decision 0021; the engine still lives in that folder.)
 - Drafts and trials live in `library/.playbook/` (beside `.tasks`, so library scans never see them).
 - Adding a placeholder to `s0_script.md` / `s0_hooks.md` means every caller must fill it; both callers
   (`scriptgen.draft_script`, `scriptgen.punch_up`) do.

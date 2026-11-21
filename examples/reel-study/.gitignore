@@ -3,8 +3,18 @@ input/*
 out/
 game/game.db
 game/game.db*.tmp
-jobs/
-runs/
+# Each reel's key records go into git (decided 21 Nov 2026): its anatomy, creator advice and Instagram stats. Play logs,
+# Claude calls, screenshots and videos stay on this machine.
+jobs/**
+!jobs/*/
+!jobs/*/job.json
+!jobs/*/instagram/
+!jobs/*/instagram/*.json
+!jobs/creators.json
+runs/**
+!runs/*/
+!runs/*/anatomy.json
+!runs/*/advice.json
 scripts/
 game/research/*.pid.json
 game/research/*.log

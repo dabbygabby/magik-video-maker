@@ -1,0 +1,575 @@
+{
+  "reel": "reel-002",
+  "version": 1,
+  "made": "2026-11-21T12:52:56+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 42.2,
+  "cost_usd": 0.34,
+  "screenshots_sent": 45,
+  "format": "list",
+  "production": "talking_head",
+  "measured": {
+    "duration_s": 45.0,
+    "words": 167,
+    "words_per_second": 3.71,
+    "words_per_second_by_third": [
+      3.87,
+      3.13,
+      4.13
+    ],
+    "first_word_s": 0.32,
+    "hook_words": "60 viral LinkedIn hooks in 60 seconds, and all of these",
+    "words_in_first_3s": 11,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.16,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 45,
+      "big_changes": 37,
+      "change_seconds": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "changes_per_10s": 8.22,
+      "longest_still_s": 0,
+      "mean_difference": 37.6
+    }
+  },
+  "read": {
+    "format": "list",
+    "format_detail": "Numbered list of six fill-in-the-blank LinkedIn hook templates. Each one is first shown as a bracketed template caption and then backed by a real LinkedIn post screenshot that uses it, and the reel ends with a comment-keyword lead magnet.",
+    "production": "talking_head",
+    "topic": "Hook templates for viral LinkedIn posts",
+    "audience": "LinkedIn creators, founders and marketers who want more views and leads from their posts",
+    "hook": {
+      "said": "60 viral LinkedIn hooks in 60 seconds, and all of these get me millions of views a month, and one of them closed me a $20,000 a month client.",
+      "on_screen": "60 viral LinkedIn / hooks in 60s. / grid of engagement counts (3,254, 3,866, 3,959...)",
+      "picture": "Black frame, then a selfie-style close-up of the speaker in an apartment, with a grid of LinkedIn reaction counts appearing at 3 s",
+      "type": "number_or_result",
+      "promise": "A fast set of proven LinkedIn hook templates that drive views and clients",
+      "promise_clear_at": 3.3
+    },
+    "first_proof": {
+      "t": 3,
+      "what": "A grid of nine LinkedIn reaction counts (2,300 to 3,900) appears while she says \"all of these get me millions of views\""
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3.3,
+        "role": "hook",
+        "what": "\"60 viral LinkedIn hooks in 60 seconds\"",
+        "picture": "Black frame, then the speaker in close-up with captions"
+      },
+      {
+        "t0": 3.3,
+        "t1": 7.3,
+        "role": "proof",
+        "what": "Hooks get millions of views; one closed a $20k/month client",
+        "picture": "Grid of reaction counts overlaid"
+      },
+      {
+        "t0": 7.3,
+        "t1": 10.3,
+        "role": "list_item",
+        "what": "#1 template: \"There's numbers of ways to get more [desired outcome]\"",
+        "picture": "#1 label with the template caption, placeholder in yellow"
+      },
+      {
+        "t0": 10.3,
+        "t1": 12.5,
+        "role": "proof",
+        "what": "Example: thousands of ways to get more followers on LinkedIn",
+        "picture": "LinkedIn post screenshot pops in at the top"
+      },
+      {
+        "t0": 12.5,
+        "t1": 15.8,
+        "role": "list_item",
+        "what": "#2 template: \"[Industry] is not dead, it's just boring\"",
+        "picture": "#2 template caption"
+      },
+      {
+        "t0": 15.8,
+        "t1": 18,
+        "role": "proof",
+        "what": "Example: email marketing is not dead, it's just boring",
+        "picture": "Post screenshot overlay"
+      },
+      {
+        "t0": 18,
+        "t1": 21.1,
+        "role": "list_item",
+        "what": "#3 template: \"I literally live and breathe this [topic] framework\"",
+        "picture": "#3 template caption"
+      },
+      {
+        "t0": 21.1,
+        "t1": 23.6,
+        "role": "proof",
+        "what": "Example: SEO framework post",
+        "picture": "Post screenshot overlay"
+      },
+      {
+        "t0": 23.6,
+        "t1": 28.7,
+        "role": "list_item",
+        "what": "#4 template: \"My client got [result] on [platform] (and another benefit) using this framework\"",
+        "picture": "#4 caption with yellow and green placeholders"
+      },
+      {
+        "t0": 28.7,
+        "t1": 32,
+        "role": "proof",
+        "what": "Example: client got 3 million views and leads",
+        "picture": "Post screenshot overlay"
+      },
+      {
+        "t0": 32,
+        "t1": 34,
+        "role": "list_item",
+        "what": "#5 template: \"I used to think [common thing] was safe\"",
+        "picture": "#5 caption, with a matching post screenshot shown at the same time"
+      },
+      {
+        "t0": 34,
+        "t1": 36.7,
+        "role": "list_item",
+        "what": "#6 template: \"You've been lied to about [thing your audience wants]\"",
+        "picture": "#6 template caption"
+      },
+      {
+        "t0": 36.7,
+        "t1": 39.3,
+        "role": "proof",
+        "what": "Example: lied to about your success timeline",
+        "picture": "Post screenshot overlay"
+      },
+      {
+        "t0": 39.3,
+        "t1": 45,
+        "role": "ask",
+        "what": "All six and more in a free PDF; comment \"six\"",
+        "picture": "Different room angle with a window; plain captions only"
+      }
+    ],
+    "turns": [
+      {
+        "t": 3.3,
+        "kind": "escalation",
+        "what": "From the list promise to the claim of millions of views and a $20k/month client"
+      },
+      {
+        "t": 7.4,
+        "kind": "so",
+        "what": "Moves into the numbered list"
+      },
+      {
+        "t": 10.4,
+        "kind": "contrast",
+        "what": "Each template is followed by a real filled-in example; this pattern repeats for every item"
+      },
+      {
+        "t": 39.4,
+        "kind": "so",
+        "what": "Shifts from the list to the free-PDF offer"
+      }
+    ],
+    "payoff": {
+      "t": 28.8,
+      "what": "Example of the client-result template: a client got 3M+ views and leads, shown as a post screenshot"
+    },
+    "retention_devices": [
+      {
+        "t": 0.3,
+        "device": "promise_reminder",
+        "what": "Number-in-time promise: 60 hooks in 60 seconds"
+      },
+      {
+        "t": 5.3,
+        "device": "open_loop",
+        "what": "\"One of them closed me a $20,000 a month client\" (never says which one)"
+      },
+      {
+        "t": 3,
+        "device": "new_visual",
+        "what": "Grid of engagement numbers"
+      },
+      {
+        "t": 7.4,
+        "device": "list_counter",
+        "what": "#1 to #6 counters on screen"
+      },
+      {
+        "t": 11,
+        "device": "new_visual",
+        "what": "LinkedIn post screenshots pop in after each template"
+      },
+      {
+        "t": 0,
+        "device": "pattern_interrupt",
+        "what": "Jump cuts about every second, with the framing changing"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": false,
+        "text": "",
+        "framing": "other"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "60 viral LinkedIn",
+        "framing": "close"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "hooks in 60s.",
+        "framing": "close"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "And all of these 3,254 3,866 3,959 2,397 2,702 2,331 3,227 3,338 2,419",
+        "framing": "close"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "get me millions of use 3,254 3,866 3,959 2,397 2,702 2,331 3,227 3,338 2,419",
+        "framing": "close"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "closed me 3,254 3,866 3,959 2,397 2,702 2,331 3,227 3,338 2,419",
+        "framing": "close"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "a $20,000 3,254 3,866 3,959 2,397 2,702 2,331 3,227 3,338 2,419",
+        "framing": "close"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "a month client. 3,254 3,866 3,959 2,397 2,702 2,331 3,227 3,338 2,419",
+        "framing": "close"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "#1 There's numbers of ways to get more [desired outcome]",
+        "framing": "close"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "#1 There's numbers of ways to get more [desired outcome]",
+        "framing": "close"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "#1 There's numbers of ways to get more [desired outcome]",
+        "framing": "close"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "There's 100s of ways to get more followers on LinkedIn. There's thousands a ways",
+        "framing": "close"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "There's 100s of ways to get more followers on LinkedIn. to get more followers",
+        "framing": "close"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "#2 [Industry] is not dead it's just boring",
+        "framing": "close"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "#2 [Industry] is not dead it's just boring",
+        "framing": "close"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "#2 [Industry] is not dead it's just boring",
+        "framing": "close"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "Emaill marketing is not DEAD. It's just... boring Email marketing is not dead",
+        "framing": "close"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "Emaill marketing is not DEAD. It's just... boring It's just boring.",
+        "framing": "close"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "#3 I literally live and breathe this [topic] framework",
+        "framing": "close"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "#3 I literally live and breathe this [topic] framework",
+        "framing": "close"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "#3 I literally live and breathe this [topic] framework",
+        "framing": "close"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "I literally live and breathe this SEO framework. I literally live",
+        "framing": "close"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "I literally live and breathe this SEO framework. and breathe",
+        "framing": "close"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "I literally live and breathe this SEO framework. this SEO framework.",
+        "framing": "close"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "#4 My client got [result] on [platform] (and another benefit)",
+        "framing": "close"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "#4 My client got [result] on [platform] (and another benefit)",
+        "framing": "close"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "#4 My client got [result] on [platform] (and another benefit)",
+        "framing": "close"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "#4 My client got [result] on [platform] (and another benefit)",
+        "framing": "close"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "#4 using this framework",
+        "framing": "close"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "My client got 3M+ views on LinkedIn (and leads)!! my client got 3 million",
+        "framing": "close"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "My client got 3M+ views on LinkedIn (and leads)!! views and leads",
+        "framing": "close"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "My client got 3M+ views on LinkedIn (and leads)!! using this framework.",
+        "framing": "close"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "I used to think a 9-5 was \"safe\". Now all I see is layoffs. #5 I used to think",
+        "framing": "close"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "I used to think a 9-5 was \"safe\". Now all I see is layoffs. #5 I used to think",
+        "framing": "close"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "#6 You've been lied to about [thing your audience wants]",
+        "framing": "close"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "#6 You've been lied to about [thing your audience wants]",
+        "framing": "close"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "#6 You've been lied to about [thing your audience wants]",
+        "framing": "close"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "You've been lied to about your success timeline. you've been lied to you",
+        "framing": "close"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "You've been lied to about your success timeline. about your success timeline",
+        "framing": "close"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "You've been lied to about your success timeline. about your success timeline",
+        "framing": "close"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "If you like these,",
+        "framing": "close"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "I put all of these six",
+        "framing": "close"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "on a free PDF",
+        "framing": "close"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "for you to download,",
+        "framing": "close"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "so comment “six”",
+        "framing": "close"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "Continuous fast talking with no pauses over 0.6 s; the transcript has no sound tags"
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "so comment \"six\" and I'll send it to you",
+      "ask": "comment_keyword",
+      "ask_text": "Comment \"six\" to get the free PDF with these six hooks and a few more",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "aspiration",
+      "confidence"
+    ],
+    "structure": "Result-backed list promise, then six numbered templates each followed by a real example, then a comment-keyword lead magnet",
+    "notable": [
+      "Each list item comes in two steps: the template with placeholders highlighted in color, then a real post screenshot that fills it in",
+      "The hook stacks a quantity-and-speed promise with social proof and one specific money result",
+      "The hook promises 60 but only six are delivered; the rest are held back for the lead magnet",
+      "Cuts about every second keep the picture changing even though it is a single talking head",
+      "Ends on a comment-keyword offer whose keyword matches the number of items"
+    ]
+  },
+  "derived": {
+    "face_share": 0.98,
+    "face_in_first_3s": true,
+    "text_share": 0.98,
+    "text_in_first_3s": true,
+    "framing_changes": 1,
+    "beats": 14,
+    "beat_length_s": 3.21,
+    "roles": {
+      "hook": 1,
+      "proof": 6,
+      "list_item": 6,
+      "ask": 1
+    },
+    "turns": 4,
+    "turns_per_min": 5.33,
+    "devices_per_min": 8.0,
+    "promise_clear_s": 3.3,
+    "first_proof_s": 3,
+    "payoff_position": 0.64
+  }
+}

@@ -1,0 +1,1245 @@
+{
+  "id": "job-20261121-142051",
+  "created": "2026-11-21T14:20:51+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DdEPZQSOsx2/",
+    "shortcode": "DdEPZQSOsx2"
+  },
+  "video": {
+    "original_name": "ig-DdEPZQSOsx2.mp4",
+    "file": "input/ig-DdEPZQSOsx2.mp4",
+    "size": 8055768,
+    "duration": 91.23
+  },
+  "meta": {
+    "creator": "kallawaymarketing",
+    "creator_name": "Kallaway",
+    "views": 819956,
+    "likes": 34887,
+    "comments": 19136,
+    "shares": 16176,
+    "posted": "2026-09-09",
+    "duration": 91.22899627685547,
+    "creator_id": "67218622229",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 1108,
+    "counts_hidden": false,
+    "posted_at": "2026-09-09T12:17:43+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "kallawaymarketing",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": true,
+    "from_template": false,
+    "age_days": 72.9,
+    "views_per_day": 11247,
+    "share_rate": 19.7,
+    "like_rate": 42.5,
+    "comment_rate": 23.3,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-21T14:20:59+05:30",
+    "caption": "There’s a new type of content that is starting to crush on social media.\n\nIt’s called Application Content.\n\nFrom 2021-2024, social media mostly looked like this.\n\nEntertainment content on one side and Education content on the other.\n\nYou could pretty much make any type of video in any niche and it would perform well.\n\nIn 2024, we got a 3rd type of content that started really crushing…Storytelling content.\n\nAnd this was a perfect blend of the two.\n\nEntertaining stories, wrapped around educational lessons or perspective.\n\nThese are amazing for building authority but pretty difficult to make at scale, so most personal brands stick to education.\n\nWell as AI content and copy culture has emerged in 2026, we’re starting to see Educational Content split.\n\nThere’s now three categories…\n\nApplication Content, Tactical Education and Eduslop.\n\nEduslop is where the creator just lists words but doesn’t actually apply any insight or opinion.\n\nThis is complete junk food that has largely stopped working.\n\nTactical Education is where creators share how to do something in a breakdown or tutorial.\n\nThis is still very effective but the topics must be novel or it won’t breakthrough.\n\nApplication Content is the newest category where I think there is a huge opportunity.\n\nApplication is when the creator shows or demonstrates their expertise in the video. \n\nThese are things like scenarios, case studies, hypotheticals, live builds.\n\nAny format where a creator can prove their skills are legit in the video itself.\n\nIf you’re a business owner trying to build authority and drive leads to your business, you want to spend all your time making these 3 types of content.\n\nDo not waste time with Entertainment or Eduslop.\n\nComment “formats” and I’ll send you a list of the top formats to make in each of these 3 buckets that will best accrue trust for your personal brand.\n\nFollow @kallawaymarketing to learn how to grow faster on social media \n\n#socialmedia #contentstrategy #contentcreator #marketing #video",
+    "format": "explainer",
+    "url": "https://www.instagram.com/reel/DdEPZQSOsx2/",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 30,
+    "calls": 96,
+    "minutes": 12,
+    "jev_requests": 62
+  },
+  "reel": "reel-029",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:20:52+05:30",
+      "ended": "2026-11-21T14:20:59+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:32:09+05:30",
+      "ended": "2026-11-21T14:32:16+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:32:16+05:30",
+      "ended": "2026-11-21T14:32:16+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:32:18+05:30",
+      "ended": "2026-11-21T14:33:56+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 62,
+      "total": 62,
+      "started": "2026-11-21T14:32:18+05:30",
+      "ended": "2026-11-21T14:33:56+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:33:56+05:30",
+      "ended": "2026-11-21T14:33:56+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 31,
+      "total": 31,
+      "started": "2026-11-21T14:33:56+05:30",
+      "ended": "2026-11-21T14:34:37+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:35:36+05:30",
+      "ended": "2026-11-21T14:35:36+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:35:36+05:30",
+      "ended": "2026-11-21T14:35:36+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart for the playbook",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:34:37+05:30",
+      "ended": "2026-11-21T14:35:36+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T14:35:36+05:30",
+      "ended": "2026-11-21T14:35:36+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Application content is the biggest opportunity on social media right now.",
+      "twin_said": "Application content is the biggest opportunity on social media right now.",
+      "actual_said": "There's a new type of content that is starting to crush on social media.",
+      "book_total": 6.47,
+      "twin_total": 5.48,
+      "lead": 0.99
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "These videos are pulling millions of views, and the format is actually really simple to copy.",
+      "twin_said": "and it's called the founder-led explainer, and I'll break down exactly why it works.",
+      "actual_said": "It's called application content. From 2021 to 2024,",
+      "book_total": 5.22,
+      "twin_total": 4.79,
+      "lead": 0.43
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "social media was dominated by talking head videos, where",
+      "twin_said": "social media was all about entertainment. Funny skits, trends, dances,",
+      "actual_said": "social media roughly looked like this: entertainment content",
+      "book_total": 6.87,
+      "twin_total": 7.39,
+      "lead": -0.52
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and educational content. Entertainment content was there to make you laugh,",
+      "twin_said": "and educational content. Entertainment content was stuff that made you laugh,",
+      "actual_said": "on one side and education content on the other. You could pretty much",
+      "book_total": 7.16,
+      "twin_total": 6.7,
+      "lead": 0.46
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "put every creator into one of these two buckets. But then in 2025,",
+      "twin_said": "put every creator in one of these two buckets. But in 2025,",
+      "actual_said": "make any type of video in either of these categories, and it would work in",
+      "book_total": 5.15,
+      "twin_total": 4.84,
+      "lead": 0.31
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the algorithm. But in 2025, that completely changed.",
+      "twin_said": "some way, shape, or form. But in 2025, everything changed.",
+      "actual_said": "every niche. In 2024, we got our third content",
+      "book_total": 5.65,
+      "twin_total": 5.93,
+      "lead": -0.28
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "category, which was edutainment. A mix of entertainment and education.",
+      "twin_said": "category, which is what I call inspirational content.",
+      "actual_said": "type that really started working, storytelling content, and this was a",
+      "book_total": 6.81,
+      "twin_total": 6.69,
+      "lead": 0.12
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "hybrid of entertainment and educational content, where you tell a story while you teach.",
+      "twin_said": "hybrid between entertainment and educational, where you tell a story but",
+      "actual_said": "perfect blend of the original two. Entertaining stories wrapped",
+      "book_total": 7.72,
+      "twin_total": 7.14,
+      "lead": 0.58
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "in educational value. And now in 2025, it's changed again.",
+      "twin_said": "around an educational lesson. But in 2025, things",
+      "actual_said": "around educational lessons or takeaways. Storytelling content",
+      "book_total": 5.91,
+      "twin_total": 6.31,
+      "lead": -0.4
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "keeps people watching like entertainment, but it still gives them real value.",
+      "twin_said": "Storytelling content took over in 2024. But now in 2025,",
+      "actual_said": "is amazing at building authority, but it's very tough to scale, so",
+      "book_total": 5.95,
+      "twin_total": 5.12,
+      "lead": 0.83
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "so in 2025, we're seeing the rise of a brand new format",
+      "twin_said": "so in 2025, we saw a brand new format take over.",
+      "actual_said": "most personal brands stick to education. Well, in 2026, as",
+      "book_total": 6.96,
+      "twin_total": 6.46,
+      "lead": 0.5
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "AI tools get better, you can now scale storytelling content",
+      "twin_said": "AI makes it easier than ever to create cinematic storytelling content at scale.",
+      "actual_said": "AI content and copy culture has emerged, education",
+      "book_total": 7.58,
+      "twin_total": 7.03,
+      "lead": 0.55
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "education content has become a commodity. Anyone can copy it",
+      "twin_said": "content has become a commodity. Anyone can copy it in seconds,",
+      "actual_said": "content has now split again. There's three different categories:",
+      "book_total": 5.27,
+      "twin_total": 5.76,
+      "lead": -0.49
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "application, technicality and opinion. Application content is",
+      "twin_said": "Application, technicality, and opinion. Application is showing",
+      "actual_said": "application content, tactical education, and edu-slop.",
+      "book_total": 8.1,
+      "twin_total": 7.84,
+      "lead": 0.26
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Application content is where you actually show people how to use it.",
+      "twin_said": "Application content is where you show people how to actually use it.",
+      "actual_said": "Edu-slop is where the creator just says words but doesn't",
+      "book_total": 7.71,
+      "twin_total": 7.51,
+      "lead": 0.2
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "actually teach you anything you can use. It just sounds smart.",
+      "twin_said": "actually show you anything. They just tell you what a hook is without",
+      "actual_said": "add any opinion or insight on top. This is complete",
+      "book_total": 7.81,
+      "twin_total": 7.55,
+      "lead": 0.26
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "slop, and AI makes it easier than ever to make.",
+      "twin_said": "slop. He's just reading back what she said word for word.",
+      "actual_said": "junk food that has largely stopped working in most categories.",
+      "book_total": 6.44,
+      "twin_total": 5.52,
+      "lead": 0.92
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Tactical edu is where the creator actually shows you how to",
+      "twin_said": "So what's actually working right now? It's this.",
+      "actual_said": "Tactical education is where creators share how to do something in",
+      "book_total": 7.44,
+      "twin_total": 5.0,
+      "lead": 2.44
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "a step-by-step way, like how to plan thirty days of content or how to",
+      "twin_said": "in a step-by-step way, like how to plan your next thirty days of content.",
+      "actual_said": "a breakdown or tutorial. These are still very effective, but the",
+      "book_total": 6.57,
+      "twin_total": 7.31,
+      "lead": -0.74
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "bar is a lot higher now because everyone is doing them.",
+      "twin_said": "the bar for quality is way higher now, so you need to",
+      "actual_said": "topics need to be novel or they won't break through. But application",
+      "book_total": 7.43,
+      "twin_total": 7.91,
+      "lead": -0.48
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "education is where you show yourself actually applying the tactic, so people see it",
+      "twin_said": "education is where creators show how they apply something in their own life",
+      "actual_said": "content is the newest category where there is massive opportunity.",
+      "book_total": 6.31,
+      "twin_total": 5.94,
+      "lead": 0.37
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "This is where you take a product or idea and show how it applies to",
+      "twin_said": "This is where you take a well-known idea and apply it to",
+      "actual_said": "Application is when the creator shows or demonstrates their",
+      "book_total": 7.29,
+      "twin_total": 7.77,
+      "lead": -0.48
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 69.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "own experience with a product or an idea, like this creator",
+      "twin_said": "expertise by actually doing the thing, instead of just talking about it.",
+      "actual_said": "expertise in the video. These are things like scenarios, case",
+      "book_total": 7.63,
+      "twin_total": 7.74,
+      "lead": -0.11
+    },
+    {
+      "round": 23,
+      "hook": false,
+      "t0": 69.0,
+      "t1": 72.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "studies, reviews, and tutorials. The viewer gets to see you actually",
+      "twin_said": "case studies, demos, and walkthroughs where they actually use the product.",
+      "actual_said": "studies, hypotheticals, live builds, any format where",
+      "book_total": 6.97,
+      "twin_total": 7.23,
+      "lead": -0.26
+    },
+    {
+      "round": 24,
+      "hook": false,
+      "t0": 72.0,
+      "t1": 75.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you actually watch them put their knowledge to work.",
+      "twin_said": "you're actually applying what you know to a real problem.",
+      "actual_said": "the creator can prove their skills are legit in the video",
+      "book_total": 6.79,
+      "twin_total": 6.49,
+      "lead": 0.3
+    },
+    {
+      "round": 25,
+      "hook": false,
+      "t0": 75.0,
+      "t1": 78.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "And the last one is personality content, where you",
+      "twin_said": "itself. And that's what builds real trust with the viewer.",
+      "actual_said": "itself. If you're a business owner trying to build authority and drive leads",
+      "book_total": 3.8,
+      "twin_total": 5.54,
+      "lead": -1.74
+    },
+    {
+      "round": 26,
+      "hook": false,
+      "t0": 78.0,
+      "t1": 81.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "with your content, this is the format you need to be using.",
+      "twin_said": "through content, this is the format you need to be using right now.",
+      "actual_said": "for your business, you wanna make content across these three",
+      "book_total": 5.01,
+      "twin_total": 5.31,
+      "lead": -0.3
+    },
+    {
+      "round": 27,
+      "hook": false,
+      "t0": 81.0,
+      "t1": 84.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "formats: storytelling, application, and tactical education.",
+      "twin_said": "formats: storytelling, application, and tactical education.",
+      "actual_said": "buckets. Do not waste your time with entertainment or edu-slop.",
+      "book_total": 5.41,
+      "twin_total": 5.13,
+      "lead": 0.28
+    },
+    {
+      "round": 28,
+      "hook": false,
+      "t0": 84.0,
+      "t1": 87.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Those are for creators. Stick to storytelling, application and tactical education.",
+      "twin_said": "Focus on storytelling, application, and tactical education.",
+      "actual_said": "Comment \"formats\" and I'll send you a list of the top formats",
+      "book_total": 5.43,
+      "twin_total": 4.89,
+      "lead": 0.54
+    },
+    {
+      "round": 29,
+      "hook": false,
+      "t0": 87.0,
+      "t1": 90.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "for each of these buckets, with examples you can copy.",
+      "twin_said": "in each of these buckets with examples.",
+      "actual_said": "in all three of those hero buckets so that you know exactly",
+      "book_total": 6.94,
+      "twin_total": 6.31,
+      "lead": 0.63
+    },
+    {
+      "round": 30,
+      "hook": false,
+      "t0": 90.0,
+      "t1": 91.23,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "what to post and how to structure it.",
+      "twin_said": "what to post next. I'll see you in the next one.",
+      "actual_said": "which types of videos to make.",
+      "book_total": 8.51,
+      "twin_total": 6.82,
+      "lead": 1.69
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T14:20:59+05:30",
+      "text": "Downloaded: @kallawaymarketing, 819,956 views, 34,887 likes, 19,136 comments, 16,176 shares, 1:31"
+    },
+    {
+      "t": "2026-11-21T14:32:16+05:30",
+      "text": "Breakdown done: 91.2 s, 92 screenshots, 313 words"
+    },
+    {
+      "t": "2026-11-21T14:32:16+05:30",
+      "text": "Dealt reel-029: 30 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T14:32:25+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:27+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:28+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:29+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:29+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:30+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:31+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T14:32:32+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:35+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:38+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:40+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:41+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:42+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:43+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:43+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:45+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:45+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:51+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:52+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:52+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:53+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:54+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:55+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:55+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:32:57+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:03+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:04+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:05+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:05+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:06+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:06+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:08+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:09+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:14+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:15+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:16+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:17+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:20+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:20+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:21+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:22+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:26+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:28+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:28+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:30+05:30",
+      "text": "Round 23, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:32+05:30",
+      "text": "Round 24, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:33+05:30",
+      "text": "Round 23, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:33+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:35+05:30",
+      "text": "Round 24, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:39+05:30",
+      "text": "Round 25, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:40+05:30",
+      "text": "Round 26, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:41+05:30",
+      "text": "Round 25, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:42+05:30",
+      "text": "Round 26, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:43+05:30",
+      "text": "Round 27, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:44+05:30",
+      "text": "Round 27, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:46+05:30",
+      "text": "Round 28, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:46+05:30",
+      "text": "Round 28, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:49+05:30",
+      "text": "Round 29, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:52+05:30",
+      "text": "Round 29, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:52+05:30",
+      "text": "Round 30, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:53+05:30",
+      "text": "Round 30, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:53+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:56+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T14:33:56+05:30",
+      "text": "Format: explainer (the note-taker called it: talking-head explainer with animated timeline graphics; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-21T14:33:56+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T14:34:02+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:02+05:30",
+      "text": "Round 5 judged: with the rulebook 5.65, without it 5.93"
+    },
+    {
+      "t": "2026-11-21T14:34:03+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:03+05:30",
+      "text": "Round 3 judged: with the rulebook 7.16, without it 6.70"
+    },
+    {
+      "t": "2026-11-21T14:34:04+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:04+05:30",
+      "text": "Round 4 judged: with the rulebook 5.15, without it 4.84"
+    },
+    {
+      "t": "2026-11-21T14:34:04+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:04+05:30",
+      "text": "Round 6 judged: with the rulebook 6.81, without it 6.69"
+    },
+    {
+      "t": "2026-11-21T14:34:06+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:06+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 6.47, without it 5.48"
+    },
+    {
+      "t": "2026-11-21T14:34:06+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:06+05:30",
+      "text": "Round 2 judged: with the rulebook 6.87, without it 7.39"
+    },
+    {
+      "t": "2026-11-21T14:34:07+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:07+05:30",
+      "text": "Round 7 judged: with the rulebook 7.72, without it 7.14"
+    },
+    {
+      "t": "2026-11-21T14:34:07+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:07+05:30",
+      "text": "Round 1 judged: with the rulebook 5.22, without it 4.79"
+    },
+    {
+      "t": "2026-11-21T14:34:10+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:10+05:30",
+      "text": "Round 10 judged: with the rulebook 6.96, without it 6.46"
+    },
+    {
+      "t": "2026-11-21T14:34:12+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:12+05:30",
+      "text": "Round 8 judged: with the rulebook 5.91, without it 6.31"
+    },
+    {
+      "t": "2026-11-21T14:34:12+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:12+05:30",
+      "text": "Round 9 judged: with the rulebook 5.95, without it 5.12"
+    },
+    {
+      "t": "2026-11-21T14:34:13+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:13+05:30",
+      "text": "Round 12 judged: with the rulebook 5.27, without it 5.76"
+    },
+    {
+      "t": "2026-11-21T14:34:14+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:14+05:30",
+      "text": "Round 11 judged: with the rulebook 7.58, without it 7.03"
+    },
+    {
+      "t": "2026-11-21T14:34:15+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:15+05:30",
+      "text": "Round 13 judged: with the rulebook 8.10, without it 7.84"
+    },
+    {
+      "t": "2026-11-21T14:34:16+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:16+05:30",
+      "text": "Round 15 judged: with the rulebook 7.81, without it 7.55"
+    },
+    {
+      "t": "2026-11-21T14:34:17+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:17+05:30",
+      "text": "Round 14 judged: with the rulebook 7.71, without it 7.51"
+    },
+    {
+      "t": "2026-11-21T14:34:19+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:19+05:30",
+      "text": "Round 17 judged: with the rulebook 7.44, without it 5.00"
+    },
+    {
+      "t": "2026-11-21T14:34:19+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:19+05:30",
+      "text": "Round 16 judged: with the rulebook 6.44, without it 5.52"
+    },
+    {
+      "t": "2026-11-21T14:34:21+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:21+05:30",
+      "text": "Round 19 judged: with the rulebook 7.43, without it 7.91"
+    },
+    {
+      "t": "2026-11-21T14:34:22+05:30",
+      "text": "Round 20 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:22+05:30",
+      "text": "Round 20 judged: with the rulebook 6.31, without it 5.94"
+    },
+    {
+      "t": "2026-11-21T14:34:24+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:24+05:30",
+      "text": "Round 18 judged: with the rulebook 6.57, without it 7.31"
+    },
+    {
+      "t": "2026-11-21T14:34:26+05:30",
+      "text": "Round 23 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:26+05:30",
+      "text": "Round 23 judged: with the rulebook 6.97, without it 7.23"
+    },
+    {
+      "t": "2026-11-21T14:34:26+05:30",
+      "text": "Round 22 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:26+05:30",
+      "text": "Round 22 judged: with the rulebook 7.63, without it 7.74"
+    },
+    {
+      "t": "2026-11-21T14:34:27+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:27+05:30",
+      "text": "Round 21 judged: with the rulebook 7.29, without it 7.77"
+    },
+    {
+      "t": "2026-11-21T14:34:28+05:30",
+      "text": "Round 26 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:28+05:30",
+      "text": "Round 26 judged: with the rulebook 5.01, without it 5.31"
+    },
+    {
+      "t": "2026-11-21T14:34:29+05:30",
+      "text": "Round 24 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:29+05:30",
+      "text": "Round 24 judged: with the rulebook 6.79, without it 6.49"
+    },
+    {
+      "t": "2026-11-21T14:34:33+05:30",
+      "text": "Round 27 judged by Jev; Opus re-checked 3 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:33+05:30",
+      "text": "Round 27 judged: with the rulebook 5.41, without it 5.13"
+    },
+    {
+      "t": "2026-11-21T14:34:33+05:30",
+      "text": "Round 28 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:33+05:30",
+      "text": "Round 28 judged: with the rulebook 5.43, without it 4.89"
+    },
+    {
+      "t": "2026-11-21T14:34:33+05:30",
+      "text": "Round 25 judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:33+05:30",
+      "text": "Round 25 judged: with the rulebook 3.80, without it 5.54"
+    },
+    {
+      "t": "2026-11-21T14:34:35+05:30",
+      "text": "Round 30 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:35+05:30",
+      "text": "Round 30 judged: with the rulebook 8.51, without it 6.82"
+    },
+    {
+      "t": "2026-11-21T14:34:37+05:30",
+      "text": "Round 29 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-21T14:34:37+05:30",
+      "text": "Round 29 judged: with the rulebook 6.94, without it 6.31"
+    },
+    {
+      "t": "2026-11-21T14:35:36+05:30",
+      "text": "Anatomy: explainer, mixed, 14 beats, hook bold_claim, ending ask"
+    },
+    {
+      "t": "2026-11-21T14:35:36+05:30",
+      "text": "E83: active to retired (net -11.0 (0 wins, 11 losses) with losses on 3 reels)"
+    },
+    {
+      "t": "2026-11-21T14:35:36+05:30",
+      "text": "E86: active to retired (net -6.0 (1 wins, 7 losses) with losses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T14:35:36+05:30",
+      "text": "Scored: lead +0.22"
+    },
+    {
+      "t": "2026-11-21T14:35:36+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-21T14:35:36+05:30",
+      "text": "Research pass not due: 3 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-21T14:35:38+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T14:35:39+05:30",
+      "text": "Freed 140.4 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": 0.22,
+    "hook_lead": 0.99,
+    "book_total": 6.59,
+    "twin_total": 6.37,
+    "movements": [
+      {
+        "id": "E83",
+        "statement": "A reel that promotes a tool or fix has one short honest-limitation line at 65-90% of the runtime, just before the final verdict or ask. It opens with a flag phrase like 'the honest part', 'one warning' or 'does it stop everything?', and the picture changes to a warning or caveat card at the same time.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -11.0 (0 wins, 11 losses) with losses on 3 reels"
+      },
+      {
+        "id": "E86",
+        "statement": "When a list item is a template, framework step or rule, the very next window shows one real filled-in instance of it (a screenshot, a mockup or a named example), and the next number appears only after that example.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -6.0 (1 wins, 7 losses) with losses on 2 reels"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 94,
+  "cost_usd": 16.988291,
+  "jev_requests": 62,
+  "jev_tokens": 652806,
+  "jev_cost_usd": 0.027417,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-21T14:20:59+05:30",
+      "views": 819956,
+      "likes": 34887,
+      "comments": 19136,
+      "shares": 16176,
+      "reposts": 1108,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "cleaned": {
+    "at": "2026-11-21T14:35:39+05:30",
+    "freed_mb": 140.4,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

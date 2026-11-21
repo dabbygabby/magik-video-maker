@@ -46,6 +46,26 @@ import type {
   SetPlaybookItemRequest,
   UploadTranscriptRequest,
   VoiceSampleRequest,
+  StudyAdvice,
+  StudyAnatomy,
+  StudyEntry,
+  StudyEntryDetail,
+  StudyJob,
+  StudyJobAction,
+  StudyJobDetailsRequest,
+  StudyJobRow,
+  StudyLinksResult,
+  StudyMetric,
+  StudyOverview,
+  StudyPerformance,
+  StudyPlaybook,
+  StudyQueue,
+  StudyReelDetail,
+  StudyScript,
+  StudyScriptRequest,
+  StudyScriptRow,
+  StudyTaskKind,
+  StudyWanted,
 } from "@/lib/api/types";
 
 /** The backend sends `{"detail": "message"}`; 422s carry a list of `{msg}` objects. */
@@ -167,4 +187,42 @@ export const api = {
   playbookVersion: (n: number) => request<PlaybookVersion>(`/api/script-improvements/versions/${n}`),
   startTrial: (body: PlaybookTrialRequest) => request<Task>("/api/script-improvements/trials", send("POST", body)),
   playbookTrial: (id: string) => request<PlaybookTrial>(`/api/script-improvements/trials/${encodeURIComponent(id)}`),
+
+  studyOverview: () => request<StudyOverview>("/api/reel-study/overview"),
+  studyEntries: () => request<StudyEntry[]>("/api/reel-study/entries"),
+  studyEntry: (id: string) => request<StudyEntryDetail>(`/api/reel-study/entries/${encodeURIComponent(id)}`),
+  studyReel: (id: string) => request<StudyReelDetail>(`/api/reel-study/reels/${encodeURIComponent(id)}`),
+  studyAnatomy: (id: string) => request<StudyAnatomy>(`/api/reel-study/reels/${encodeURIComponent(id)}/anatomy`),
+  studyAdvice: (id: string) => request<StudyAdvice>(`/api/reel-study/reels/${encodeURIComponent(id)}/advice`),
+  studyPerformance: (metric: StudyMetric) =>
+    request<StudyPerformance>(`/api/reel-study/performance?metric=${encodeURIComponent(metric)}`),
+  studyPlaybook: (format?: string) =>
+    request<StudyPlaybook>(`/api/reel-study/playbook${format ? `?format=${encodeURIComponent(format)}` : ""}`),
+  studyWanted: () => request<StudyWanted[]>("/api/reel-study/wanted"),
+  studySync: () => request<{ ok: boolean; built_at: string }>("/api/reel-study/sync", send("POST")),
+  studyStartTask: (kind: StudyTaskKind) =>
+    request<{ ok: boolean; kind: StudyTaskKind; pid: number }>(`/api/reel-study/${kind}`, send("POST")),
+  studyJobs: () => request<StudyJobRow[]>("/api/reel-study/jobs"),
+  studyJob: (id: string) => request<StudyJob>(`/api/reel-study/jobs/${encodeURIComponent(id)}`),
+  studyJobAction: (id: string, action: StudyJobAction) =>
+    request<StudyJob | { ok: boolean }>(`/api/reel-study/jobs/${encodeURIComponent(id)}/${action}`, send("POST")),
+  studyJobDetails: (id: string, body: StudyJobDetailsRequest) =>
+    request<StudyJob>(`/api/reel-study/jobs/${encodeURIComponent(id)}/details`, send("POST", body)),
+  studyAddLinks: (links: string) => request<StudyLinksResult>("/api/reel-study/links", send("POST", { links })),
+  studyUpload: (file: File, meta: { creator?: string; views?: string; format?: string; url?: string } = {}) => {
+    const qs = new URLSearchParams({ filename: file.name });
+    for (const [k, v] of Object.entries(meta)) if (v) qs.set(k, v);
+    return request<StudyJob>(`/api/reel-study/upload?${qs.toString()}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream" },
+      body: file,
+    });
+  },
+  studyQueue: () => request<StudyQueue>("/api/reel-study/queue"),
+  studyScripts: () => request<StudyScriptRow[]>("/api/reel-study/scripts"),
+  studyScript: (id: string) => request<StudyScript>(`/api/reel-study/scripts/${encodeURIComponent(id)}`),
+  studyNewScript: (body: Partial<StudyScriptRequest> & { material: string }) =>
+    request<StudyScript>("/api/reel-study/scripts", send("POST", body)),
+  studyNewVersion: (id: string, body?: Partial<StudyScriptRequest>) =>
+    request<StudyScript>(`/api/reel-study/scripts/${encodeURIComponent(id)}/versions`, send("POST", body ?? {})),
 };

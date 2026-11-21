@@ -1,0 +1,1690 @@
+{
+  "id": "job-20261121-102034",
+  "created": "2026-11-21T10:20:34+05:30",
+  "status": "done",
+  "video": {
+    "original_name": "vidssave.com Never Use a Square Box for Chicks 480P.mp4",
+    "file": "input/upload-20261121-102034.mp4",
+    "size": 15313598,
+    "duration": 159.7
+  },
+  "meta": {
+    "creator": "bru3D",
+    "views": 1100000,
+    "format": "story",
+    "url": "https://www.youtube.com/shorts/fylFdGowu88",
+    "format_notes": "explainer",
+    "format_source": "anatomy"
+  },
+  "estimate": {
+    "rounds": 52,
+    "calls": 214,
+    "minutes": 27
+  },
+  "reel": "reel-003",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:23:01+05:30",
+      "ended": "2026-11-21T10:23:10+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:23:10+05:30",
+      "ended": "2026-11-21T10:23:10+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:23:10+05:30",
+      "ended": "2026-11-21T10:25:42+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 106,
+      "total": 106,
+      "started": "2026-11-21T10:23:10+05:30",
+      "ended": "2026-11-21T10:25:42+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:25:42+05:30",
+      "ended": "2026-11-21T10:25:42+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round",
+      "status": "done",
+      "done": 53,
+      "total": 53,
+      "started": "2026-11-21T10:25:42+05:30",
+      "ended": "2026-11-21T10:29:09+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:29:09+05:30",
+      "ended": "2026-11-21T10:29:09+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "Writing new hypotheses",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-21T10:29:09+05:30",
+      "ended": "2026-11-21T10:29:25+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "You just brought home baby chicks, and they're already shivering.",
+      "twin_said": "You just brought home baby chicks. Let's build them the perfect brooder.",
+      "actual_said": "If you put your chicks in a cardboard box, they already have",
+      "book_total": 5.5,
+      "twin_total": 5.3,
+      "lead": 0.2
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "a problem. Cardboard soaks up moisture and starts to smell.",
+      "twin_said": "four corners where they can pile up and suffocate each other.",
+      "actual_said": "a home. But within a few minutes, they're chirping loudly,",
+      "book_total": 7.5,
+      "twin_total": 4.9,
+      "lead": 2.6
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "huddling together and trying to jump out. That's because they're cold.",
+      "twin_said": "huddling together in a corner because they're freezing cold.",
+      "actual_said": "huddled together and shivering in the middle of the box.",
+      "book_total": 9.0,
+      "twin_total": 9.95,
+      "lead": -0.95
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "That's because chicks can't keep themselves warm yet.",
+      "twin_said": "That's because they're cold. Baby chicks can't keep",
+      "actual_said": "A newborn chick can't keep itself warm.",
+      "book_total": 9.4,
+      "twin_total": 8.15,
+      "lead": 1.25
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "In the first week, they need it around 95 degrees,",
+      "twin_said": "It needs to stay around 95 degrees, but this box",
+      "actual_said": "In nature, it tucks under its mom's feathers. Here,",
+      "book_total": 8.0,
+      "twin_total": 7.7,
+      "lead": 0.3
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "we hang a heat lamp above the box to keep it at 95 degrees.",
+      "twin_said": "Here, we need a heat lamp to keep the brooder at 95 degrees.",
+      "actual_said": "there's no hen, so you put a heat lamp over them, clamped",
+      "book_total": 9.15,
+      "twin_total": 10.0,
+      "lead": -0.85
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to the edge of the box. Right underneath, it should read 95 degrees.",
+      "twin_said": "to the side of the box, so one end is warm",
+      "actual_said": "to the edge of the box. That's the lamp. But you",
+      "book_total": 7.8,
+      "twin_total": 7.6,
+      "lead": 0.2
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "don't read the thermometer. You read the chicks.",
+      "twin_said": "don't heat the whole box. One side stays cooler,",
+      "actual_said": "put it right in the middle, and it heats up the whole box.",
+      "book_total": 5.8,
+      "twin_total": 6.0,
+      "lead": -0.2
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Now the chicks have nowhere to go to cool off.",
+      "twin_said": "Now the chicks have nowhere to go to cool down.",
+      "actual_said": "The chicks run to the edges, panting with their beaks open.",
+      "book_total": 8.95,
+      "twin_total": 8.8,
+      "lead": 0.15
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "That means it's too hot. Raise the lamp a few inches",
+      "twin_said": "That means it's way too hot. Keep the lamp on one side,",
+      "actual_said": "The lamp goes on one side, warm underneath,",
+      "book_total": 6.9,
+      "twin_total": 7.7,
+      "lead": -0.8
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "cool on the other, so they can pick their own spot.",
+      "twin_said": "and the other side stays cool, so they can move between them.",
+      "actual_said": "cool on the other side, so each one picks its spot.",
+      "book_total": 10.4,
+      "twin_total": 10.1,
+      "lead": 0.3
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "When they spread out and peep softly, the heat is just right.",
+      "twin_said": "Raise the lamp a little higher each week.",
+      "actual_said": "That's the cool zone. But now they're hungry,",
+      "book_total": 4.8,
+      "twin_total": 4.75,
+      "lead": 0.05
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "so the feeder goes in next, filled with chick starter.",
+      "twin_said": "so they need chick starter feed and fresh water,",
+      "actual_said": "and they start pecking at the tiny dots on the cardboard.",
+      "book_total": 6.7,
+      "twin_total": 6.2,
+      "lead": 0.5
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "They think it's food, because chicks peck at anything small.",
+      "twin_said": "But those aren't food, so you sprinkle some chick feed on a paper towel.",
+      "actual_said": "You give them a low feeder with chick starter feed on the warm",
+      "book_total": 5.7,
+      "twin_total": 8.7,
+      "lead": -3.0
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "side, and a shallow waterer with marbles so they don't drown.",
+      "twin_said": "side, and a waterer with a few marbles in it so nobody drowns.",
+      "actual_said": "side, but not right under the lamp. That's the feeder.",
+      "book_total": 7.1,
+      "twin_total": 7.85,
+      "lead": -0.75
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Then a shallow waterer, with pebbles in it so they",
+      "twin_said": "Next is water. A shallow waterer, and you dip",
+      "actual_said": "But the food makes them thirsty. You give them a deep",
+      "book_total": 7.4,
+      "twin_total": 8.4,
+      "lead": -1.0
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "waterer, but put marbles in the tray so they can't drown.",
+      "twin_said": "waterer with fresh water on the cool side, away from the",
+      "actual_said": "bowl of water, and one climbs in, gets soaked, and",
+      "book_total": 6.25,
+      "twin_total": 7.55,
+      "lead": -1.3
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "gets too cold to recover. Wet chicks can chill and die.",
+      "twin_said": "wet chicks can't stay warm. It gets chilled and dies.",
+      "actual_said": "can't get back out. A chick can drown in there.",
+      "book_total": 7.15,
+      "twin_total": 8.25,
+      "lead": -1.1
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "So use a shallow waterer, or drop some marbles in",
+      "twin_said": "So drop some marbles or pebbles in the water dish.",
+      "actual_said": "You fix it with a narrow trough waterer filled with marbles.",
+      "book_total": 7.4,
+      "twin_total": 6.55,
+      "lead": 0.85
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "The chicks can drink between the marbles, but they can't climb in.",
+      "twin_said": "They can still drink between the marbles, but they can't fall in.",
+      "actual_said": "Now they can't fit in, and they love pecking at shiny",
+      "book_total": 8.2,
+      "twin_total": 8.75,
+      "lead": -0.55
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "objects, so they actually drink more. Next, never use cedar shavings",
+      "twin_said": "things, so it actually gets them drinking more. Another mistake is",
+      "actual_said": "things anyway. You dip their beaks once, and they get it.",
+      "book_total": 5.85,
+      "twin_total": 5.55,
+      "lead": 0.3
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "The next mistake is using cedar shavings for bedding.",
+      "twin_said": "Next mistake: using the wrong bedding. Cedar shavings",
+      "actual_said": "That's the waterer. But the cardboard floor is",
+      "book_total": 4.15,
+      "twin_total": 5.45,
+      "lead": -1.3
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 69.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "too slippery. Their little legs slide out, so lay down paper towels",
+      "twin_said": "is a problem. It gets slippery, and their legs can splay out.",
+      "actual_said": "slick. They slip, and their little legs splay out to the",
+      "book_total": 9.25,
+      "twin_total": 9.2,
+      "lead": 0.05
+    },
+    {
+      "round": 23,
+      "hook": false,
+      "t0": 69.0,
+      "t1": 72.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "sides. It's called splay leg, and if you don't fix it fast,",
+      "twin_said": "sides. It's called splay leg, and if it sets, it can be permanent.",
+      "actual_said": "sides. You spread a layer of pine shavings. It",
+      "book_total": 5.8,
+      "twin_total": 5.8,
+      "lead": 0.0
+    },
+    {
+      "round": 24,
+      "hook": false,
+      "t0": 72.0,
+      "t1": 75.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "It gives them grip, and it soaks up the mess.",
+      "twin_said": "It gives them grip, and it soaks up the mess.",
+      "actual_said": "gives their feet grip and soaks up the poop. That's the",
+      "book_total": 9.55,
+      "twin_total": 9.55,
+      "lead": 0.0
+    },
+    {
+      "round": 25,
+      "hook": false,
+      "t0": 75.0,
+      "t1": 78.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "That's the brooder done. Now the chicks just need to eat, drink and grow.",
+      "twin_said": "That's the whole brooder. Heat, water, food, bedding.",
+      "actual_said": "bedding. Now they have everything, until",
+      "book_total": 6.3,
+      "twin_total": 7.0,
+      "lead": -0.7
+    },
+    {
+      "round": 26,
+      "hook": false,
+      "t0": 78.0,
+      "t1": 81.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "until a few weeks later, they've outgrown the whole box.",
+      "twin_said": "until they outgrow the box a few weeks later.",
+      "actual_said": "night falls. The white bulb shines all night,",
+      "book_total": 7.0,
+      "twin_total": 7.0,
+      "lead": 0.0
+    },
+    {
+      "round": 27,
+      "hook": false,
+      "t0": 81.0,
+      "t1": 84.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "so the chicks can't sleep and start pecking each other.",
+      "twin_said": "so the chicks can't sleep and start pecking each other.",
+      "actual_said": "and one chick starts pecking at the toes of the one next to it,",
+      "book_total": 6.75,
+      "twin_total": 7.5,
+      "lead": -0.75
+    },
+    {
+      "round": 28,
+      "hook": false,
+      "t0": 84.0,
+      "t1": 87.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "because the bright light makes them stressed. Soon blood appears, and",
+      "twin_said": "until it draws blood. And once they see red, the others join in.",
+      "actual_said": "then another and another. You swap the bulb for",
+      "book_total": 7.6,
+      "twin_total": 8.4,
+      "lead": -0.8
+    },
+    {
+      "round": 29,
+      "hook": false,
+      "t0": 87.0,
+      "t1": 90.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "a red one, and the pecking stops almost overnight.",
+      "twin_said": "a red one, and by morning the pecking stops.",
+      "actual_said": "a red one. It gives off the same heat, and under red light,",
+      "book_total": 8.05,
+      "twin_total": 8.9,
+      "lead": -0.85
+    },
+    {
+      "round": 30,
+      "hook": false,
+      "t0": 90.0,
+      "t1": 93.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "they can't see the red of blood anymore, so the pecking stops.",
+      "twin_said": "the chicks can't see the red of blood anymore, so the pecking stops.",
+      "actual_said": "they peck way less. That's the red bulb.",
+      "book_total": 8.4,
+      "twin_total": 8.8,
+      "lead": -0.4
+    },
+    {
+      "round": 31,
+      "hook": false,
+      "t0": 93.0,
+      "t1": 96.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "By week three, the fluff starts turning into real feathers.",
+      "twin_said": "Now look at the feeder. Those little holes aren't just",
+      "actual_said": "But the clamp works loose, and the lamp slowly tips toward",
+      "book_total": 4.9,
+      "twin_total": 2.6,
+      "lead": 2.3
+    },
+    {
+      "round": 32,
+      "hook": false,
+      "t0": 96.0,
+      "t1": 99.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the bedding. Dry pine shavings under a heat lamp can catch fire.",
+      "twin_said": "the pine shavings. One night, the bedding catches fire.",
+      "actual_said": "the shavings, which start to smoke. A heat lamp can",
+      "book_total": 8.7,
+      "twin_total": 8.55,
+      "lead": 0.15
+    },
+    {
+      "round": 33,
+      "hook": false,
+      "t0": 99.0,
+      "t1": 102.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "burn down a whole coop in minutes. So secure it with a second clamp",
+      "twin_said": "burn down a whole coop in minutes, so double-clamp it.",
+      "actual_said": "set the bedding on fire, so it has to hang from a chain,",
+      "book_total": 8.25,
+      "twin_total": 9.25,
+      "lead": -1.0
+    },
+    {
+      "round": 34,
+      "hook": false,
+      "t0": 102.0,
+      "t1": 105.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "about eighteen inches above the bedding, never clamped to the box.",
+      "twin_said": "never a clamp, with a guard over the bulb. Next is the",
+      "actual_said": "never by the cord, and well away from the shavings.",
+      "book_total": 8.5,
+      "twin_total": 8.15,
+      "lead": 0.35
+    },
+    {
+      "round": 35,
+      "hook": false,
+      "t0": 105.0,
+      "t1": 108.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Start it about eighteen inches above the bedding, then watch the chicks.",
+      "twin_said": "Start it about eighteen inches above the bedding, and raise it",
+      "actual_said": "That's the chain. A week goes by, and they stop crowding",
+      "book_total": 5.55,
+      "twin_total": 5.45,
+      "lead": 0.1
+    },
+    {
+      "round": 36,
+      "hook": false,
+      "t0": 108.0,
+      "t1": 111.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "under the lamp, so you raise the chain a couple of inches.",
+      "twin_said": "under the lamp, so you raise it two or three inches.",
+      "actual_said": "under the light. They drift away from it. They're growing,",
+      "book_total": 8.1,
+      "twin_total": 8.6,
+      "lead": -0.5
+    },
+    {
+      "round": 37,
+      "hook": false,
+      "t0": 111.0,
+      "t1": 114.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and they need less heat. So raise the lamp a link",
+      "twin_said": "so raise the lamp a link or two on the chain.",
+      "actual_said": "and they need less heat. The first week, right under the",
+      "book_total": 8.4,
+      "twin_total": 7.52,
+      "lead": 0.88
+    },
+    {
+      "round": 38,
+      "hook": false,
+      "t0": 114.0,
+      "t1": 117.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "lamp, it should read ninety-five degrees. Then drop it five",
+      "twin_said": "lamp, it should read ninety-five degrees. Then drop it five",
+      "actual_said": "lamp at chick height, you want about 95 degrees,",
+      "book_total": 10.5,
+      "twin_total": 9.0,
+      "lead": 1.5
+    },
+    {
+      "round": 39,
+      "hook": false,
+      "t0": 117.0,
+      "t1": 120.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "then drop it about five degrees every week until they're",
+      "twin_said": "then drop it about five degrees every week until",
+      "actual_said": "and about five degrees less every week. You do that",
+      "book_total": 9.0,
+      "twin_total": 8.6,
+      "lead": 0.4
+    },
+    {
+      "round": 40,
+      "hook": false,
+      "t0": 120.0,
+      "t1": 123.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "until they're fully feathered, around six weeks old. Then",
+      "twin_said": "until they're fully feathered, around six weeks old.",
+      "actual_said": "by raising the chain. And to know if you've got it right, just",
+      "book_total": 7.2,
+      "twin_total": 6.85,
+      "lead": 0.35
+    },
+    {
+      "round": 41,
+      "hook": false,
+      "t0": 123.0,
+      "t1": 126.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "watch your chicks. If they're all huddled under the lamp, they're too cold,",
+      "twin_said": "watch the chicks. If they're huddled under the lamp, they're too cold.",
+      "actual_said": "watch them. Huddled underneath, they're cold. Pressed",
+      "book_total": 8.6,
+      "twin_total": 9.65,
+      "lead": -1.05
+    },
+    {
+      "round": 42,
+      "hook": false,
+      "t0": 126.0,
+      "t1": 129.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "against the walls, they're too hot. Spread out evenly,",
+      "twin_said": "against the walls, they're too hot. Spread out",
+      "actual_said": "against the edges, too hot. All on one side,",
+      "book_total": 10.5,
+      "twin_total": 11.0,
+      "lead": -0.5
+    },
+    {
+      "round": 43,
+      "hook": false,
+      "t0": 129.0,
+      "t1": 132.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "there's a draft. Spread out evenly, they're just right.",
+      "twin_said": "there's a draft. Spread out and moving around? Just right.",
+      "actual_said": "there's a draft. Spread out and chirping softly,",
+      "book_total": 10.4,
+      "twin_total": 10.25,
+      "lead": 0.15
+    },
+    {
+      "round": 44,
+      "hook": false,
+      "t0": 132.0,
+      "t1": 135.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "they're just right. That's your thermometer, right there.",
+      "twin_said": "they're just right. That's your sign the brooder is perfect.",
+      "actual_said": "they're just right. But one stormy night, a clap",
+      "book_total": 5.2,
+      "twin_total": 5.55,
+      "lead": -0.35
+    },
+    {
+      "round": 45,
+      "hook": false,
+      "t0": 135.0,
+      "t1": 138.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "of thunder knocked out the power, and the heat lamp went dark.",
+      "twin_said": "of thunder knocks out the power, and the heat lamp goes dark.",
+      "actual_said": "of thunder scares them, and they all run into one corner.",
+      "book_total": 9.0,
+      "twin_total": 9.45,
+      "lead": -0.45
+    },
+    {
+      "round": 46,
+      "hook": false,
+      "t0": 138.0,
+      "t1": 141.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "They pile on top of each other, and the ones at the bottom",
+      "twin_said": "They pile on top of each other, and the ones at the bottom",
+      "actual_said": "They pile on top of each other, and the ones at the bottom",
+      "book_total": 7.65,
+      "twin_total": 9.95,
+      "lead": -2.3
+    },
+    {
+      "round": 47,
+      "hook": false,
+      "t0": 141.0,
+      "t1": 144.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "get crushed and can't breathe. By morning, some of them",
+      "twin_said": "get crushed and can't breathe. By morning, some of them",
+      "actual_said": "can't breathe. You fix it with a tall ring of",
+      "book_total": 7.15,
+      "twin_total": 7.4,
+      "lead": -0.25
+    },
+    {
+      "round": 48,
+      "hook": false,
+      "t0": 144.0,
+      "t1": 147.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "cardboard inside the brooder, so there are no corners to",
+      "twin_said": "cardboard, so there are no corners to pile into.",
+      "actual_said": "cardboard with no corners. Now they have nowhere",
+      "book_total": 9.35,
+      "twin_total": 9.8,
+      "lead": -0.45
+    },
+    {
+      "round": 49,
+      "hook": false,
+      "t0": 147.0,
+      "t1": 150.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to pile up, so they spread out under the lamp.",
+      "twin_said": "to pile up, and they spread out around the heat.",
+      "actual_said": "to pile up, and it blocks drafts, too. That's",
+      "book_total": 7.4,
+      "twin_total": 8.0,
+      "lead": -0.6
+    },
+    {
+      "round": 50,
+      "hook": false,
+      "t0": 150.0,
+      "t1": 153.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "That's your brooder set up. Next comes food and water, and",
+      "twin_said": "That's why most brooders are round. Next, let's talk about",
+      "actual_said": "the ring. That's why your chick's box shouldn't have corners.",
+      "book_total": 6.7,
+      "twin_total": 5.9,
+      "lead": 0.8
+    },
+    {
+      "round": 51,
+      "hook": false,
+      "t0": 153.0,
+      "t1": 156.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Next is heat. Chicks can't keep themselves warm for the first few weeks,",
+      "twin_said": "Next up is the bedding. Never use newspaper,",
+      "actual_said": "In a corner, they pile up. If they're",
+      "book_total": 3.35,
+      "twin_total": 3.7,
+      "lead": -0.35
+    },
+    {
+      "round": 52,
+      "hook": false,
+      "t0": 156.0,
+      "t1": 159.7,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "cold or scared, the ones on the bottom can get crushed",
+      "twin_said": "If they're cold, the ones on the bottom can smother.",
+      "actual_said": "already in a box, drop a round ring inside it, and that's how-",
+      "book_total": 4.3,
+      "twin_total": 4.3,
+      "lead": 0.0
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-21T10:23:10+05:30",
+      "text": "Breakdown done: 159.7 s, 160 screenshots, 540 words"
+    },
+    {
+      "t": "2026-11-21T10:23:10+05:30",
+      "text": "Dealt reel-003: 52 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-21T10:23:19+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:20+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:20+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:21+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:21+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:22+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:22+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:23+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-21T10:23:28+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:28+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:29+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:32+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:32+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:33+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:34+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:36+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:38+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:40+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:40+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:42+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:43+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:45+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:47+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:47+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:48+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:49+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:52+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:52+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:54+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:56+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:57+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:58+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:23:59+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:00+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:01+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:03+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:04+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:07+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:08+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:09+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:11+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:11+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:12+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:14+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:16+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:18+05:30",
+      "text": "Round 23, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:19+05:30",
+      "text": "Round 23, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:21+05:30",
+      "text": "Round 24, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:21+05:30",
+      "text": "Round 25, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:22+05:30",
+      "text": "Round 24, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:24+05:30",
+      "text": "Round 25, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:25+05:30",
+      "text": "Round 26, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:25+05:30",
+      "text": "Round 26, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:29+05:30",
+      "text": "Round 27, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:31+05:30",
+      "text": "Round 27, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:32+05:30",
+      "text": "Round 29, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:33+05:30",
+      "text": "Round 30, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:33+05:30",
+      "text": "Round 28, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:34+05:30",
+      "text": "Round 28, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:36+05:30",
+      "text": "Round 30, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:40+05:30",
+      "text": "Round 29, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:41+05:30",
+      "text": "Round 31, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:42+05:30",
+      "text": "Round 32, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:43+05:30",
+      "text": "Round 31, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:45+05:30",
+      "text": "Round 33, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:46+05:30",
+      "text": "Round 32, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:46+05:30",
+      "text": "Round 33, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:48+05:30",
+      "text": "Round 34, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:49+05:30",
+      "text": "Round 34, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:52+05:30",
+      "text": "Round 35, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:54+05:30",
+      "text": "Round 36, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:55+05:30",
+      "text": "Round 36, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:56+05:30",
+      "text": "Round 35, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:57+05:30",
+      "text": "Round 37, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:58+05:30",
+      "text": "Round 37, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:24:59+05:30",
+      "text": "Round 38, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:01+05:30",
+      "text": "Round 38, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:02+05:30",
+      "text": "Round 39, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:03+05:30",
+      "text": "Round 39, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:06+05:30",
+      "text": "Round 40, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:06+05:30",
+      "text": "Round 41, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:08+05:30",
+      "text": "Round 41, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:08+05:30",
+      "text": "Round 40, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:10+05:30",
+      "text": "Round 42, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:12+05:30",
+      "text": "Round 42, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:13+05:30",
+      "text": "Round 43, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:15+05:30",
+      "text": "Round 43, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:16+05:30",
+      "text": "Round 44, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:17+05:30",
+      "text": "Round 45, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:19+05:30",
+      "text": "Round 44, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:19+05:30",
+      "text": "Round 45, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:20+05:30",
+      "text": "Round 46, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:21+05:30",
+      "text": "Round 46, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:24+05:30",
+      "text": "Round 47, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:25+05:30",
+      "text": "Round 47, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:26+05:30",
+      "text": "Round 48, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:27+05:30",
+      "text": "Round 49, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:28+05:30",
+      "text": "Round 48, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:28+05:30",
+      "text": "Round 49, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:31+05:30",
+      "text": "Round 50, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:32+05:30",
+      "text": "Round 50, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:35+05:30",
+      "text": "Round 51, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:35+05:30",
+      "text": "Round 52, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:37+05:30",
+      "text": "Round 51, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:39+05:30",
+      "text": "Round 52, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:41+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:42+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-21T10:25:42+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-21T10:26:07+05:30",
+      "text": "Round 6 judged: with the rulebook 7.80, without it 7.60"
+    },
+    {
+      "t": "2026-11-21T10:26:09+05:30",
+      "text": "Round 3 judged: with the rulebook 9.40, without it 8.15"
+    },
+    {
+      "t": "2026-11-21T10:26:10+05:30",
+      "text": "Round 4 judged: with the rulebook 8.00, without it 7.70"
+    },
+    {
+      "t": "2026-11-21T10:26:12+05:30",
+      "text": "Round 5 judged: with the rulebook 9.15, without it 10.00"
+    },
+    {
+      "t": "2026-11-21T10:26:14+05:30",
+      "text": "Round 7 judged: with the rulebook 5.80, without it 6.00"
+    },
+    {
+      "t": "2026-11-21T10:26:16+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 5.50, without it 5.30"
+    },
+    {
+      "t": "2026-11-21T10:26:17+05:30",
+      "text": "Round 1 judged: with the rulebook 7.50, without it 4.90"
+    },
+    {
+      "t": "2026-11-21T10:26:19+05:30",
+      "text": "Round 2 judged: with the rulebook 9.00, without it 9.95"
+    },
+    {
+      "t": "2026-11-21T10:26:33+05:30",
+      "text": "Round 8 judged: with the rulebook 8.95, without it 8.80"
+    },
+    {
+      "t": "2026-11-21T10:26:38+05:30",
+      "text": "Round 10 judged: with the rulebook 10.40, without it 10.10"
+    },
+    {
+      "t": "2026-11-21T10:26:39+05:30",
+      "text": "Round 9 judged: with the rulebook 6.90, without it 7.70"
+    },
+    {
+      "t": "2026-11-21T10:26:41+05:30",
+      "text": "Round 12 judged: with the rulebook 6.70, without it 6.20"
+    },
+    {
+      "t": "2026-11-21T10:26:41+05:30",
+      "text": "Round 11 judged: with the rulebook 4.80, without it 4.75"
+    },
+    {
+      "t": "2026-11-21T10:26:45+05:30",
+      "text": "Round 13 judged: with the rulebook 5.70, without it 8.70"
+    },
+    {
+      "t": "2026-11-21T10:26:49+05:30",
+      "text": "Round 15 judged: with the rulebook 7.40, without it 8.40"
+    },
+    {
+      "t": "2026-11-21T10:26:50+05:30",
+      "text": "Round 14 judged: with the rulebook 7.10, without it 7.85"
+    },
+    {
+      "t": "2026-11-21T10:27:02+05:30",
+      "text": "Round 16 judged: with the rulebook 6.25, without it 7.55"
+    },
+    {
+      "t": "2026-11-21T10:27:04+05:30",
+      "text": "Round 17 judged: with the rulebook 7.15, without it 8.25"
+    },
+    {
+      "t": "2026-11-21T10:27:08+05:30",
+      "text": "Round 18 judged: with the rulebook 7.40, without it 6.55"
+    },
+    {
+      "t": "2026-11-21T10:27:12+05:30",
+      "text": "Round 19 judged: with the rulebook 8.20, without it 8.75"
+    },
+    {
+      "t": "2026-11-21T10:27:13+05:30",
+      "text": "Round 20 judged: with the rulebook 5.85, without it 5.55"
+    },
+    {
+      "t": "2026-11-21T10:27:17+05:30",
+      "text": "Round 21 judged: with the rulebook 4.15, without it 5.45"
+    },
+    {
+      "t": "2026-11-21T10:27:19+05:30",
+      "text": "Round 22 judged: with the rulebook 9.25, without it 9.20"
+    },
+    {
+      "t": "2026-11-21T10:27:22+05:30",
+      "text": "Round 23 judged: with the rulebook 5.80, without it 5.80"
+    },
+    {
+      "t": "2026-11-21T10:27:29+05:30",
+      "text": "Round 24 judged: with the rulebook 9.55, without it 9.55"
+    },
+    {
+      "t": "2026-11-21T10:27:34+05:30",
+      "text": "Round 25 judged: with the rulebook 6.30, without it 7.00"
+    },
+    {
+      "t": "2026-11-21T10:27:38+05:30",
+      "text": "Round 26 judged: with the rulebook 7.00, without it 7.00"
+    },
+    {
+      "t": "2026-11-21T10:27:42+05:30",
+      "text": "Round 27 judged: with the rulebook 6.75, without it 7.50"
+    },
+    {
+      "t": "2026-11-21T10:27:43+05:30",
+      "text": "Round 28 judged: with the rulebook 7.60, without it 8.40"
+    },
+    {
+      "t": "2026-11-21T10:27:45+05:30",
+      "text": "Round 30 judged: with the rulebook 8.40, without it 8.80"
+    },
+    {
+      "t": "2026-11-21T10:27:46+05:30",
+      "text": "Round 29 judged: with the rulebook 8.05, without it 8.90"
+    },
+    {
+      "t": "2026-11-21T10:27:52+05:30",
+      "text": "Round 31 judged: with the rulebook 4.90, without it 2.60"
+    },
+    {
+      "t": "2026-11-21T10:28:01+05:30",
+      "text": "Round 32 judged: with the rulebook 8.70, without it 8.55"
+    },
+    {
+      "t": "2026-11-21T10:28:08+05:30",
+      "text": "Round 33 judged: with the rulebook 8.25, without it 9.25"
+    },
+    {
+      "t": "2026-11-21T10:28:11+05:30",
+      "text": "Round 36 judged: with the rulebook 8.10, without it 8.60"
+    },
+    {
+      "t": "2026-11-21T10:28:13+05:30",
+      "text": "Round 38 judged: with the rulebook 10.50, without it 9.00"
+    },
+    {
+      "t": "2026-11-21T10:28:14+05:30",
+      "text": "Round 35 judged: with the rulebook 5.55, without it 5.45"
+    },
+    {
+      "t": "2026-11-21T10:28:15+05:30",
+      "text": "Round 34 judged: with the rulebook 8.50, without it 8.15"
+    },
+    {
+      "t": "2026-11-21T10:28:17+05:30",
+      "text": "Round 39 judged: with the rulebook 9.00, without it 8.60"
+    },
+    {
+      "t": "2026-11-21T10:28:21+05:30",
+      "text": "Round 37 judged: with the rulebook 8.40, without it 7.52"
+    },
+    {
+      "t": "2026-11-21T10:28:29+05:30",
+      "text": "Round 40 judged: with the rulebook 7.20, without it 6.85"
+    },
+    {
+      "t": "2026-11-21T10:28:35+05:30",
+      "text": "Round 41 judged: with the rulebook 8.60, without it 9.65"
+    },
+    {
+      "t": "2026-11-21T10:28:37+05:30",
+      "text": "Round 42 judged: with the rulebook 10.50, without it 11.00"
+    },
+    {
+      "t": "2026-11-21T10:28:40+05:30",
+      "text": "Round 45 judged: with the rulebook 9.00, without it 9.45"
+    },
+    {
+      "t": "2026-11-21T10:28:43+05:30",
+      "text": "Round 44 judged: with the rulebook 5.20, without it 5.55"
+    },
+    {
+      "t": "2026-11-21T10:28:45+05:30",
+      "text": "Round 43 judged: with the rulebook 10.40, without it 10.25"
+    },
+    {
+      "t": "2026-11-21T10:28:46+05:30",
+      "text": "Round 46 judged: with the rulebook 7.65, without it 9.95"
+    },
+    {
+      "t": "2026-11-21T10:28:54+05:30",
+      "text": "Round 47 judged: with the rulebook 7.15, without it 7.40"
+    },
+    {
+      "t": "2026-11-21T10:28:59+05:30",
+      "text": "Round 48 judged: with the rulebook 9.35, without it 9.80"
+    },
+    {
+      "t": "2026-11-21T10:29:03+05:30",
+      "text": "Round 49 judged: with the rulebook 7.40, without it 8.00"
+    },
+    {
+      "t": "2026-11-21T10:29:06+05:30",
+      "text": "Round 51 judged: with the rulebook 3.35, without it 3.70"
+    },
+    {
+      "t": "2026-11-21T10:29:09+05:30",
+      "text": "Round 50 judged: with the rulebook 6.70, without it 5.90"
+    },
+    {
+      "t": "2026-11-21T10:29:09+05:30",
+      "text": "Round 52 judged: with the rulebook 4.30, without it 4.30"
+    },
+    {
+      "t": "2026-11-21T10:29:09+05:30",
+      "text": "E02: active to common_sense (6 obvious hits on 3 reels and no wins)"
+    },
+    {
+      "t": "2026-11-21T10:29:09+05:30",
+      "text": "E04: active to retired (net -5.0 after 1 wins, 4 losses, 4 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T10:29:09+05:30",
+      "text": "E06: active to retired (net -3.0 after 0 wins, 3 losses, 0 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T10:29:09+05:30",
+      "text": "E11: active to retired (net -20.5 after 1 wins, 21 losses, 1 shared misses on 3 reels)"
+    },
+    {
+      "t": "2026-11-21T10:29:09+05:30",
+      "text": "E14: active to common_sense (42 obvious hits on 2 reels and no wins)"
+    },
+    {
+      "t": "2026-11-21T10:29:09+05:30",
+      "text": "E16: active to retired (net -8.0 after 13 wins, 12 losses, 18 shared misses on 3 reels)"
+    },
+    {
+      "t": "2026-11-21T10:29:09+05:30",
+      "text": "E24: active to retired (net -10.0 after 0 wins, 9 losses, 2 shared misses on 2 reels)"
+    },
+    {
+      "t": "2026-11-21T10:29:09+05:30",
+      "text": "Scored: lead -0.18"
+    },
+    {
+      "t": "2026-11-21T10:29:25+05:30",
+      "text": "New hypothesis E30: In an animated problem-and-fix explainer, each segment closes with a 3-word naming line, 'That's the [item].' (feeder, waterer, bedding, chain, ring). In the same second the camera pulls back to the wide shot and a large coloured title with the item's name appears. The next line then opens the next problem with a turn word ('But...', '...until', 'A week goes by', 'But one stormy night')."
+    },
+    {
+      "t": "2026-11-21T10:29:25+05:30",
+      "text": "New hypothesis E31: The opening frame shows the empty setting, and the subject drops into it over the first ~2 seconds. The first spoken words are a conditional, 'If you put your [subject] in a [common setup]...', which makes the everyday setup itself the problem. The sentence runs past 3 seconds and ends on a stake word ('...a home'), and subtitles start at about 1 second, two words at a time."
+    },
+    {
+      "t": "2026-11-21T10:29:25+05:30",
+      "text": "New hypothesis E32: In a problem-and-fix explainer, the problem is first shown and narrated as the subject's own visible behaviour (huddled in the middle, running to the edges with beaks open, pecking a neighbour's toes, piling into one corner), held for about 3-6 seconds with a red X. The fix comes only after that, as a second-person statement, 'You fix it with a [specific item]...', not as a command."
+    },
+    {
+      "t": "2026-11-21T10:29:25+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-21T11:38:55+05:30",
+      "text": "Freed 145.1 MB: full-size screenshots, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.18,
+    "hook_lead": 0.2,
+    "book_total": 7.48,
+    "twin_total": 7.66,
+    "movements": [
+      {
+        "id": "E02",
+        "statement": "Nobody introduces themselves, greets the viewer, plugs the channel or tells backstory in the first 15 seconds. Any who/where arrives as one clause inside a line that moves forward.",
+        "from": "active",
+        "to": "common_sense",
+        "why": "6 obvious hits on 3 reels and no wins"
+      },
+      {
+        "id": "E04",
+        "statement": "A list is shown as a tracked list: each item gets its own numbered card and ticks a counter that stays on screen, and each item is a win or a number the viewer wants.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -5.0 after 1 wins, 4 losses, 4 shared misses on 2 reels"
+      },
+      {
+        "id": "E06",
+        "statement": "The biggest number or twist is the last line of the body. After it comes at most a one-line ask, or nothing.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -3.0 after 0 wins, 3 losses, 0 shared misses on 2 reels"
+      },
+      {
+        "id": "E11",
+        "statement": "A winning reel runs 30 to 36 seconds (45 at the outside). It does not end before 30 seconds.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -20.5 after 1 wins, 21 losses, 1 shared misses on 3 reels"
+      },
+      {
+        "id": "E14",
+        "statement": "There is no second hook after 8 seconds (no 'but wait', no restated promise). The middle is carried by the chain of turns.",
+        "from": "active",
+        "to": "common_sense",
+        "why": "42 obvious hits on 2 reels and no wins"
+      },
+      {
+        "id": "E16",
+        "statement": "Speech never stops: narration runs continuously at about 2.7 to 3.2 words a second (8 to 10 words in 3 seconds), with no silent title, pause or music-only stretch.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -8.0 after 13 wins, 12 losses, 18 shared misses on 3 reels"
+      },
+      {
+        "id": "E24",
+        "statement": "In a fast list reel every item is only named, never explained: a fragment or short command of 3 to 6 words, about 1.5 to 2 seconds per item, and the first item is as short as the rest.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -10.0 after 0 wins, 9 losses, 2 shared misses on 2 reels"
+      }
+    ],
+    "new_entries": [
+      {
+        "id": "E30",
+        "statement": "In an animated problem-and-fix explainer, each segment closes with a 3-word naming line, 'That's the [item].' (feeder, waterer, bedding, chain, ring). In the same second the camera pulls back to the wide shot and a large coloured title with the item's name appears. The next line then opens the next problem with a turn word ('But...', '...until', 'A week goes by', 'But one stormy night')."
+      },
+      {
+        "id": "E31",
+        "statement": "The opening frame shows the empty setting, and the subject drops into it over the first ~2 seconds. The first spoken words are a conditional, 'If you put your [subject] in a [common setup]...', which makes the everyday setup itself the problem. The sentence runs past 3 seconds and ends on a stake word ('...a home'), and subtitles start at about 1 second, two words at a time."
+      },
+      {
+        "id": "E32",
+        "statement": "In a problem-and-fix explainer, the problem is first shown and narrated as the subject's own visible behaviour (huddled in the middle, running to the edges with beaks open, pecking a neighbour's toes, piling into one corner), held for about 3-6 seconds with a red X. The fix comes only after that, as a second-person statement, 'You fix it with a [specific item]...', not as a command."
+      }
+    ]
+  },
+  "calls_made": 214,
+  "cost_usd": 18.472035,
+  "cleaned": {
+    "at": "2026-11-21T11:38:55+05:30",
+    "freed_mb": 145.1,
+    "removed": [
+      "full-size screenshots",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}
