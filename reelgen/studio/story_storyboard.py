@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from reelgen import job as jobmod
-from reelgen import pipeline, retention
+from reelgen import pipeline, playbook, retention
 from reelgen.job import Job, StageError
 from reelgen.stages import series_part
 from reelgen.stages.s3_words import build_sentences
@@ -240,12 +240,15 @@ def storyboard_view(story_id: str) -> StoryStoryboard:
         bible = stories.read_json(pdir / "bible.json")
         lines = stories.read_json(pdir / "lines.json")
         lines = lines if isinstance(lines, list) else []
-        shots = []
+        shots, version, checks = [], None, []
         if isinstance(plan, dict) and isinstance(bible, dict):
             shots = [_shot_view(job_id, s, bible, lines) for s in plan.get("shots") or []]
+            version = plan.get("playbook_version")
+            # measured against the version it was planned with; a part planned before any was used gets the newest
+            checks = playbook.picture_checks(plan, playbook.published(version) if version else None)
         out.append(StoryboardPart(
             part=n, title=p.get("title", ""),
             duration=float(env["duration"]) if isinstance(env, dict) and env.get("duration") is not None else None,
             audio=None if estimated else (_url(pdir / "audio.wav") or _url(pdir / "audio_voice.wav")),
-            estimated=estimated, shots=shots))
+            estimated=estimated, shots=shots, playbook_version=version, checks=checks))
     return StoryStoryboard(parts=out)

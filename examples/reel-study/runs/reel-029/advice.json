@@ -1,0 +1,115 @@
+{
+  "reel": "reel-029",
+  "made": "2026-11-21T19:07:54+05:30",
+  "teaches_p": 0.97,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "Don't just recite information. Add your own point of view or insight on top of what you present.",
+      "quote": "Edu-slop is where the creator just says words but doesn't add any opinion or insight on top.",
+      "t": 42.4,
+      "aspect": "language",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "yes",
+      "followed_why": "The creator gives his own judgements throughout, such as calling edu-slop 'complete junk food' and saying application holds 'massive opportunity'.",
+      "id": "reel-029#1",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "new"
+    },
+    {
+      "advice": "When you make a how-to or tutorial video, pick a [novel topic], or it won't break through.",
+      "quote": "These are still very effective, but the topics need to be novel or they won't break through.",
+      "t": 55.6,
+      "aspect": "promise_proof",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "not_applicable",
+      "followed_why": "This reel is a trend explainer, not a how-to tutorial.",
+      "id": "reel-029#2",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "new"
+    },
+    {
+      "advice": "Show your expertise inside the video itself with scenarios, case studies, hypotheticals or live builds that prove your skills are real.",
+      "quote": "any format where the creator can prove their skills are legit in the video itself.",
+      "t": 67.5,
+      "aspect": "promise_proof",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The creator explains a content taxonomy and never demonstrates a skill through a scenario, case study or live build.",
+      "id": "reel-029#3",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {
+        "P02": {
+          "agrees": 0.42,
+          "contradicts": 0.0
+        },
+        "E87": {
+          "agrees": 0.3,
+          "contradicts": 0.0
+        }
+      },
+      "status": "new"
+    },
+    {
+      "advice": "To make educational content more engaging, wrap the lesson or takeaway inside an entertaining story.",
+      "quote": "Entertaining stories wrapped around educational lessons or takeaways.",
+      "t": 22.8,
+      "aspect": "structure",
+      "platform": "short_video",
+      "visible": "in_reel",
+      "followed_here": "no",
+      "followed_why": "The reel is a straight explainer with a timeline and categories, not a story built around a lesson.",
+      "id": "reel-029#4",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "new"
+    },
+    {
+      "advice": "If you are a business owner building authority and leads, spread your content across storytelling, application and tactical education videos.",
+      "quote": "you wanna make content across these three buckets.",
+      "t": 75.7,
+      "aspect": "off_screen",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "This is about the mix of content across an account, which one reel can't show.",
+      "id": "reel-029#5",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "Don't spend time making pure entertainment or edu-slop content.",
+      "quote": "Do not waste your time with entertainment or edu-slop.",
+      "t": 81.7,
+      "aspect": "off_screen",
+      "platform": "short_video",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "This is about which content types to make across an account, not something one reel can show.",
+      "id": "reel-029#6",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    }
+  ],
+  "jev_tokens": 34387,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 29.4,
+    "cost_usd": 0.1037,
+    "attempts": 2,
+    "left_out": []
+  }
+}

@@ -811,6 +811,8 @@ class StoryboardPart(BaseModel):
     audio: str | None = None
     estimated: bool = False   # planned on line times estimated from the script (no voice of this wording yet)
     shots: list[StoryboardShot] = Field(default_factory=list)
+    playbook_version: int | None = None   # the published playbook the part was planned with (None: planned without)
+    checks: list[RetentionCheck] = Field(default_factory=list)   # the playbook's picture numbers, as advice
 
 
 class StoryStoryboard(BaseModel):
@@ -838,6 +840,7 @@ class AnimationPart(BaseModel):
     rounds: int = 0
     errors: int = 0
     warnings: int = 0
+    checks: list[RetentionCheck] = Field(default_factory=list)   # the playbook's picture numbers, measured (advice)
 
 
 class StoryAnimation(BaseModel):

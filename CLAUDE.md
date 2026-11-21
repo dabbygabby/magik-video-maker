@@ -101,7 +101,8 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > learnt from real reels) is reviewed on the studio's Script improvements page (Claude suggests fits / covered /
 > not_applicable / clashes, the creator switches items on) and published as `rules/playbook/v<N>.json`; the script and
 > hooks prompts get the newest version as `{{playbook}}`, our own rules win where they clash, and the Retention check
-> shows its numbers as advice.
+> shows its numbers as advice. The storyboard planner (`s5_plan_script.md`) gets the picture items too; faces are
+> checked on the storyboard, picture changes measured on the animation (one frame a second, the reel study's measure).
 
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);

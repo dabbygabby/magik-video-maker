@@ -16,6 +16,7 @@ from rich.table import Table
 from reelgen.captions import group_captions
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
+from reelgen import playbook
 from reelgen import rig as rigmod
 from reelgen import staging
 
@@ -1438,6 +1439,7 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
                                     for g in caption_groups(ctx["words"])),
         "setting_ids": ", ".join(st["id"] for st in bible["settings"]),
         "scene_ids": ", ".join(sc["id"] for sc in ctx["scenes"]),
+        "playbook": playbook.prompt_text(step="storyboard")[0],   # the published picture lessons (decision 0019)
     }
 
 
@@ -1492,7 +1494,8 @@ def run_series(job: Job, cfg: dict) -> None:
             "scenes": [sc["id"] for sc in ctx["scenes"]],
             "fps": cfg.get("fps", 30), "duration": duration, "part_label": select.get("part_label", "PART 1"),
             "title": select.get("title") or bible["story"]["title"], "shots": shots, "captions": captions,
-            "cards": plan_cards(part, lines, duration), "beats": beat_times(part, lines)}
+            "cards": plan_cards(part, lines, duration), "beats": beat_times(part, lines),
+            "playbook_version": (playbook.published() or {}).get("version")}
     hud = plan_hud(part, lines, plan["cards"], duration)
     if hud:
         plan["hud"] = hud

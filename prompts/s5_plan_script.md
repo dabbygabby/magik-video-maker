@@ -60,4 +60,6 @@ Some script lines carry a tag in the list above:
 
 In the first 20 s every shot is a close_up or medium with a large reacting face, ideally the human lead looking toward the camera and gesturing; wide shots there last at most 2 s. A robot/AI/app character is never alone in the first 20 s unless it is a close_up with an arm gesture (arm_raise_* / point_*): prefer a two-shot with the human lead reacting. Diagrams build on screen beside a reacting character. Something new appears every 2-4 s.
 
+{{playbook}}
+
 Return only the JSON object.

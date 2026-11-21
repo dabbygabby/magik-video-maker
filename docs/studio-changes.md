@@ -298,6 +298,16 @@ it; then the big tracks (rig, predicted curve, recording upload).
   advice, reels wanted; research / anatomy / advice buttons), Write a script, and Script improvements (moved here).
   The engine stays in examples/reel-study; the old page on :4110 is retired. Each reel's anatomy, advice and Instagram
   stats now go into git.
+- [x] **The playbook's picture lessons reach the storyboard** (21 Nov, done; ADR 0019 note). The creator: "is our
+  grading game not taking notes on the script writing??" It is, on the picture too, but only the script and hooks
+  writers got the playbook: 7 of v1's 10 items are about the picture. Now the storyboard planner gets the picture items
+  (`playbook.prompt_text(step="storyboard")`: picture patterns and numbers, plus the items without an aspect; numbers
+  from all reels, since picture pace does not depend on the language) and each plan records `playbook_version`. The
+  Storyboard step checks faces (on screen most of the time, one in the first 3 s). Picture changes are measured on the
+  real animation, one frame a second, with the reel study's own measure (an estimate from the plan raised false
+  alarms), and shown in the Animation step. First measure of every animated part: the newer stories pass everything;
+  lucknow-series and uttarakhand change the picture only 0.3-1 times per 10 s (winning reels 1.8-4.7), uttarakhand p1
+  has a 4 s still stretch.
 
 ## Cast drawings
 

@@ -8,7 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from test_studio_stories import env, new_story  # noqa: F401 - env is a fixture
 
-from reelgen import composer, job as jobmod, pipeline, render
+from reelgen import composer, job as jobmod, pipeline, playbook, render
 from reelgen.job import Job, StageError
 from reelgen.stages import s7_qa
 from reelgen.studio import server, stories, story_animation as sa
@@ -35,7 +35,38 @@ def make_part(work, sid, n):
 
 
 @pytest.fixture()
-def story(env, monkeypatch):  # noqa: F811
+def snaps(monkeypatch):
+    """render.snapshot without a browser: flat grey frames, shades taken from `snaps.shades` (cycled)."""
+    from PIL import Image
+    calls = SimpleNamespace(times=[], shades=[10, 10, 200, 60, 60, 140], fail=None)
+
+    def snapshot(cfg, project, times, out_dir, timeout=None):
+        if calls.fail:
+            raise StageError(calls.fail)
+        calls.times.append(list(times))
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out = []
+        for i, _t in enumerate(times):
+            f = out_dir / f"frame-{i:02d}-at-{i}s.png"
+            Image.new("L", (90, 160), calls.shades[i % len(calls.shades)]).save(f)
+            out.append(f)
+        return out
+    monkeypatch.setattr(render, "snapshot", snapshot)
+    return calls
+
+
+@pytest.fixture()
+def book(env, monkeypatch):  # noqa: F811
+    from test_playbook_storyboard import pub
+    folder = env / "rules" / "playbook"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "v3.json").write_text(json.dumps(pub()))
+    monkeypatch.setattr(playbook, "PUBLISHED", folder)
+    return folder
+
+
+@pytest.fixture()
+def story(env, monkeypatch, snaps):  # noqa: F811
     work = env / "work"
     monkeypatch.setattr(jobmod, "WORK", work)
     s = new_story()
@@ -161,7 +192,7 @@ def test_shot_redo_success(story, shot_env):
     steps = []
     shot_env.reports = [{"w": [{"code": "W", "message": "m"}]}]
     sa.run_animation(raw_of(story), {}, "slower", ITEM, steps.append)
-    assert steps == ["Reanimating shot a"]
+    assert steps == ["Reanimating shot a", "Measuring the picture of part 1"]
     assert shot_env.redo == [{"shot a": ["The creator asks for this change: slower"]}]
     assert shot_env.assembled == [{"v": "new1"}]
     assert json.loads((story.pdir / "creative_qa1.json").read_text()) == {"v": "new1"}
@@ -191,3 +222,33 @@ def test_route(story):
     animate(story.pdir)
     r = TestClient(server.app).get(f"/api/stories/{story.id}/animation")
     assert r.status_code == 200 and r.json()["parts"][0]["warnings"] == 2
+
+
+# ------------------------------------------------------------------------------------------ the picture, measured
+
+def test_animating_measures_the_picture(story, composer_calls, snaps, book):
+    sa.run_animation(raw_of(story), {"compose_workers": 12}, None, None, lambda s: None)
+    assert snaps.times == [[0.0, 1.0, 2.0, 3.0, 4.0, 5.0]]          # one frame a second of the 6 s part
+    m = json.loads((story.pdir / "picture.json").read_text())
+    assert (m["seconds"], m["big_changes"], m["longest_still_s"]) == (6, 3, 1)
+    assert not (story.pdir / "picture_frames").exists()            # the frames are only needed to measure
+    checks = {c.id: c for c in sa.animation_view(story.id).parts[0].checks}
+    assert {"playbook-N07", "playbook-N08", "playbook-N09"} <= set(checks)
+    assert checks["playbook-N08"].status == "pass" and "measured on the animation" in checks["playbook-N08"].detail
+
+
+def test_a_measure_of_an_older_animation_is_not_shown(story, composer_calls, book):
+    sa.run_animation(raw_of(story), {"compose_workers": 12}, None, None, lambda s: None)
+    index = story.pdir / "composition" / "index.html"
+    st = index.stat()
+    import os
+    os.utime(index, (st.st_atime, st.st_mtime + 5))                # re-animated since it was measured
+    ids = {c.id for c in sa.animation_view(story.id).parts[0].checks}
+    assert "playbook-N07" not in ids and "playbook-N09" in ids
+
+
+def test_a_failed_measure_never_fails_the_animation(story, composer_calls, snaps, book):
+    snaps.fail = "no browser"
+    sa.run_animation(raw_of(story), {"compose_workers": 12}, None, None, lambda s: None)
+    assert (story.pdir / "composition" / "index.html").is_file() and not (story.pdir / "picture.json").exists()
+    assert "playbook-N07" not in {c.id for c in sa.animation_view(story.id).parts[0].checks}

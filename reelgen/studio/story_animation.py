@@ -6,12 +6,13 @@ composition URL, shots and the compose result counts.
 """
 from __future__ import annotations
 
+import re
 import shutil
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import composer, job as jobmod, pipeline, render
+from reelgen import composer, job as jobmod, pipeline, playbook, render
 from reelgen.config import ROOT
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
@@ -39,6 +40,46 @@ def _clear_after(job: Job) -> None:
                 p.unlink()
 
 
+def _frame_index(path: Path) -> int:
+    m = re.search(r"frame-(\d+)", path.name)   # hyperframes snapshot names: frame-07-at-7s.png
+    return int(m.group(1)) if m else 0
+
+
+def measure_picture(job: Job, cfg: dict) -> dict | None:
+    """One frame a second of the part's animation, measured the way the reel study measures a winning reel
+    (`playbook.frame_changes`), saved as picture.json with the composition it was measured on. Advice for the
+    Animation step: a failure here never fails the animation (None, and no picture.json)."""
+    index = job.path("composition") / "index.html"
+    plan = job.read_json("plan.json") if job.path("plan.json").is_file() else {}
+    dur = float(plan.get("duration") or 0)
+    if not index.is_file() or dur <= 0:
+        return None
+    frames_dir = job.path("picture_frames")
+    shutil.rmtree(frames_dir, ignore_errors=True)
+    try:
+        frames = render.snapshot(cfg, job.path("composition"), [float(t) for t in range(int(dur - 0.05) + 1)],
+                                 frames_dir, timeout=render.scaled_timeout(300, dur, 4))
+        m = playbook.frame_changes(sorted(frames, key=_frame_index))
+    except Exception as e:  # noqa: BLE001 - advice only
+        job.path("picture.json").unlink(missing_ok=True)
+        print(f"[animation] couldn't measure the picture of {job.id}: {e}")
+        return None
+    finally:
+        shutil.rmtree(frames_dir, ignore_errors=True)
+    m["composition_mtime"] = index.stat().st_mtime
+    job.write_json("picture.json", m)
+    return m
+
+
+def _measured(pdir: Path) -> dict | None:
+    """picture.json when it was measured on the current composition, else None (re-animated since)."""
+    m = stories.read_json(pdir / "picture.json")
+    index = pdir / "composition" / "index.html"
+    if not isinstance(m, dict) or not index.is_file() or m.get("composition_mtime") != index.stat().st_mtime:
+        return None
+    return m
+
+
 def _animate_part(story_id: str, part: int, cfg: dict, note: str | None, workers: int) -> None:
     job = Job.load(f"{story_id}-p{part}")
     part_cfg = dict(cfg)
@@ -54,6 +95,7 @@ def _animate_part(story_id: str, part: int, cfg: dict, note: str | None, workers
         job.extra.pop("compose_note", None)
         job.save()
     _clear_after(job)
+    measure_picture(job, cfg)
 
 
 def _reanimate_shot(story_id: str, part: int, shot_id: str, cfg: dict, note: str, step: Step) -> None:
@@ -93,6 +135,8 @@ def _reanimate_shot(story_id: str, part: int, shot_id: str, cfg: dict, note: str
     meta.setdefault("edits", []).append({"shot": shot_id, "note": note})
     job.write_json("compose.json", meta)
     _clear_after(job)
+    step(f"Measuring the picture of part {part}")
+    measure_picture(job, cfg)
 
 
 def run_animation(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, Any] | None, step: Step) -> None:
@@ -144,16 +188,19 @@ def animation_view(story_id: str) -> StoryAnimation:
         plan = stories.read_json(pdir / "plan.json")
         comp = stories.read_json(pdir / "compose.json")
         comp = comp if isinstance(comp, dict) else {}
-        shots = []
+        shots, checks = [], []
         if isinstance(plan, dict):
             shots = [AnimationShot(id=s["id"], start=float(s["start"]), end=float(s["end"]),
                                    framing=s.get("framing", ""), beat=s.get("beat", ""))
                      for s in plan.get("shots") or []]
+            version = plan.get("playbook_version")
+            checks = playbook.picture_checks(plan, playbook.published(version) if version else None,
+                                             measured=_measured(pdir))
         out.append(AnimationPart(
             part=n, title=p.get("title", ""),
             duration=float(env["duration"]) if isinstance(env, dict) and env.get("duration") is not None else None,
             src=_url(pdir / "composition" / "index.html"),
             audio=_url(pdir / "audio.wav") or _url(pdir / "audio_voice.wav"), shots=shots,
             rounds=int(comp.get("rounds") or 0), errors=len(comp.get("errors") or []),
-            warnings=len(comp.get("warnings") or [])))
+            warnings=len(comp.get("warnings") or []), checks=checks))
     return StoryAnimation(parts=out)

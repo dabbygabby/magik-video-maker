@@ -810,6 +810,8 @@ export interface StoryboardPart {
   audio: string | null; // the part's mix (or its voice track before the mix), to play along; null while estimated
   estimated: boolean; // planned on line times estimated from the script; Voices re-times it to the real voice
   shots: StoryboardShot[]; // empty until the part is planned
+  playbook_version: number | null; // the published playbook it was planned with; null when planned without one
+  checks: RetentionCheck[]; // the playbook's picture numbers, estimated from the plan (advice)
 }
 
 /** GET /api/stories/{id}/storyboard */
@@ -840,6 +842,7 @@ export interface AnimationPart {
   rounds: number; // fix rounds the compose stage needed
   errors: number; // HyperFrames check errors left (0 when it passed)
   warnings: number;
+  checks: RetentionCheck[]; // the playbook's picture numbers: changes measured on the animation, faces from the plan
 }
 
 /** GET /api/stories/{id}/animation */

@@ -7,6 +7,7 @@ import { PlayButton } from "@/components/library/play-button";
 import { useStoryStoryboard } from "@/features/stories/hooks";
 import { formatDuration } from "@/lib/format";
 import type { PartRef, ShotRef, StoryboardShot } from "@/lib/api/types";
+import { CheckSection } from "./check-list";
 import { ClampedText } from "./clamped-text";
 import { LoadError } from "./load-error";
 import { ShotFrame } from "./shot-frame";
@@ -107,6 +108,11 @@ export function StoryboardView({ storyId, live, onRedoShot, onReplanPart }: Prop
                 Estimated timing
               </Badge>
             )}
+            {p.playbook_version != null && (
+              <Badge variant="outline" title="The planner was given the playbook's picture lessons (Reel study › Script improvements).">
+                Planned with playbook v{p.playbook_version}
+              </Badge>
+            )}
             {onReplanPart && (
               <Button size="sm" variant="outline" className="ml-auto" onClick={() => onReplanPart({ ref: { kind: "part", part: p.part }, label: `part ${p.part}` })}>
                 Replan this part
@@ -122,6 +128,10 @@ export function StoryboardView({ storyId, live, onRedoShot, onReplanPart }: Prop
               ))}
             </div>
           )}
+          <CheckSection
+            title={`Playbook faces (advice${p.playbook_version == null ? ", planned without the playbook" : ""}; picture changes are measured in Animation)`}
+            checks={p.checks}
+          />
         </TabsContent>
       ))}
     </Tabs>

@@ -8,6 +8,9 @@ studio's Script improvements page and published as versioned data in rules/playb
   story's language (pace numbers only from reels in that language); ReelGen's own rules win where they clash.
 - `checks` measures a part against the published numbers (first proof, pace, turns a minute, where the payoff lands);
   the Retention step shows them as advice next to its own rules, never as automatic fixes.
+- The picture lessons go to the storyboard planner too (`prompt_text(step="storyboard")`). `picture_checks` measures a
+  part against the picture numbers: faces from the plan (Storyboard step), picture changes and still stretches on the
+  animation's frames, the way the reel study measures a reel (`frame_changes`, Animation step). Advice only.
 """
 from __future__ import annotations
 
@@ -26,6 +29,9 @@ LANGUAGES = ("english", "hinglish", "hindi")
 CHECKED = ("N03", "N04", "N06", "N11")   # the numbers a script part can be measured on before it is voiced
 HOOK_ASPECTS = ("hook", "promise_proof", "ending_ask")
 HOOK_NUMBERS = ("N01", "N02", "N03")
+PICTURE_ASPECTS = ("visuals", "on_screen_text")
+PICTURE_NUMBERS = ("N07", "N08", "N09")   # measured on the picture (`picture_checks`)
+CHANGE, STILL = 22.0, 4.0   # the reel study's thresholds (anatomy.py): a big change, and a still second
 
 
 def _now() -> str:
@@ -122,9 +128,20 @@ def number_for(item: dict, language: str | None) -> tuple[dict | None, str]:
     return (row, f"{row['n']} reels") if row else (None, "")
 
 
+def for_storyboard(item: dict) -> bool:
+    """Whether an item goes to the storyboard planner: picture patterns and numbers, and the items that carry no
+    aspect (proven rules, beliefs, techniques, hypotheses), from which the planner takes what concerns the picture."""
+    if item["kind"] == "number":
+        return item["id"] in PICTURE_NUMBERS
+    if item["kind"] == "pattern":
+        return item.get("aspect") in PICTURE_ASPECTS
+    return True
+
+
 def prompt_text(language: str = "hinglish", step: str = "script", pub: dict | None = None,
                 pub_dir: Path | None = None) -> tuple[str, int | None]:
-    """The `{{playbook}}` section of the script (step "script") or hooks (step "hooks") prompt, and its version."""
+    """The `{{playbook}}` section of the script (step "script"), hooks (step "hooks") or storyboard (step
+    "storyboard") prompt, and its version."""
     pub = pub if pub is not None else published(pub_dir=pub_dir)
     if not pub or not pub.get("items"):
         return "(No playbook is published yet: write from the rules above.)", None
@@ -133,10 +150,19 @@ def prompt_text(language: str = "hinglish", step: str = "script", pub: dict | No
         items = [i for i in items if i["kind"] == "proven" or i.get("aspect") in HOOK_ASPECTS
                  or i["id"] in HOOK_NUMBERS]
     src = pub.get("source") or {}
-    head = [f"## What winning reels do (playbook v{pub['version']}, learnt from {src.get('reels', '?')} reels that "
-            "did well)", "",
-            "Measured on real winning short videos. Apply what fits this story. Where an item clashes with the rules "
-            "above, the rules above win.", ""]
+    if step == "storyboard":
+        items = [i for i in items if for_storyboard(i)]
+        language = None   # how often the picture changes does not depend on the spoken language: all reels
+        head = [f"## What winning reels show (playbook v{pub['version']}, learnt from {src.get('reels', '?')} reels "
+                "that did well)", "",
+                "Measured on real winning short videos. The script and the voice are final: take from these only what "
+                "concerns the picture (shots, framing, faces, what appears on screen and when). Where an item clashes "
+                "with the directing rules above, the rules above win.", ""]
+    else:
+        head = [f"## What winning reels do (playbook v{pub['version']}, learnt from {src.get('reels', '?')} reels "
+                "that did well)", "",
+                "Measured on real winning short videos. Apply what fits this story. Where an item clashes with the "
+                "rules above, the rules above win.", ""]
     groups = [("proven", "### Proven rules (follow them)"), ("pattern", "### Patterns most winning reels follow"),
               ("confirmed", "### Also true of winning reels"), ("number", "### Numbers to aim for"),
               ("technique", "### Techniques seen in winning reels (ideas; use one only where it fits)"),
@@ -208,3 +234,84 @@ def checks(lines: list[dict], duration: float, language: str = "hinglish", pub: 
             f"{round(100 * pos)}% of the way" if pos is not None else "no reveal line")
     return out
 
+
+# ------------------------------------------------------------------------------------------ checks on the picture
+
+def faces(plan: dict) -> dict:
+    """Faces in a planned part (plan.json): the share of its time in shots with a character (every cast drawing has
+    a face) and whether one shows in the first 3 s. Reliable from the plan alone."""
+    duration = float(plan.get("duration") or 0)
+    shots = plan.get("shots") or []
+    faced = sum(max(0.0, min(float(s["end"]), duration) - max(float(s["start"]), 0.0))
+                for s in shots if s.get("characters"))
+    return {"face_share": round(faced / duration, 2) if duration > 0 else 0.0,
+            "face_in_first_3s": any(s.get("characters") for s in shots if float(s["start"]) < 3.0)}
+
+
+def _grey(path: Path) -> list[int]:
+    from PIL import Image
+    with Image.open(path) as im:
+        return list(im.convert("L").resize((36, 64)).tobytes())
+
+
+def frame_changes(frames: list[Path]) -> dict:
+    """How much the picture changes, from frames one second apart, measured exactly as the reel study measures a
+    winning reel (examples/reel-study/game/anatomy.py `picture_changes`): the mean grey difference between two frames
+    a second apart, at 36x64; a big change is at least CHANGE, a still second is under STILL."""
+    diffs, prev = [], None
+    for f in frames:
+        g = _grey(Path(f))
+        if prev is not None:
+            diffs.append(sum(abs(a - b) for a, b in zip(g, prev)) / len(g))
+        prev = g
+    big = sum(1 for d in diffs if d >= CHANGE)
+    longest = run = 0
+    for d in diffs:
+        run = run + 1 if d < STILL else 0
+        longest = max(longest, run)
+    span = max(1, len(frames))
+    return {"seconds": len(frames), "big_changes": big, "changes_per_10s": round(10 * big / span, 2),
+            "longest_still_s": longest}
+
+
+def picture_checks(plan: dict, pub: dict | None = None, measured: dict | None = None,
+                   pub_dir: Path | None = None) -> list[dict]:
+    """A part against the published picture numbers. Faces (N09, and P14's face in the first 3 s) come from the plan;
+    picture changes (N07, N08) only from `measured` (`frame_changes` of the animation), because the plan cannot see
+    the motion the animation adds (camera moves, captions, breathing). Advice only: status pass or warn."""
+    pub = pub if pub is not None else published(pub_dir=pub_dir)
+    if not pub or not plan.get("shots") or float(plan.get("duration") or 0) <= 0:
+        return []
+    on = {i["id"]: i for i in pub.get("items") or []}
+    f = faces(plan)
+    out = []
+
+    def add(iid: str, ok: bool, shown: str, aim: str, where: str) -> None:
+        out.append({"id": f"playbook-{iid}", "title": f"Playbook: {on[iid]['text']}", "status": "pass" if ok else "warn",
+                    "detail": f"this part: {shown}; winning reels: {aim}",
+                    "why": f"Measured on {where} that did well (playbook v{pub['version']}). Advice, not a rule.",
+                    "line": None})
+
+    def number(iid: str, value: float, ok_fn, shown: str) -> None:
+        if iid not in on:
+            return
+        row, where = number_for(on[iid], None)
+        if not row:
+            return
+        u = on[iid].get("unit", "")
+        add(iid, ok_fn(value, row), shown,
+            f"{_fmt(row['low'], u)} to {_fmt(row['high'], u)} (median {_fmt(row['median'], u)})", where)
+
+    if measured:
+        number("N07", measured["changes_per_10s"], lambda v, r: v >= r["low"],
+               f"{measured['changes_per_10s']:g} big picture changes per 10 s (measured on the animation)")
+        number("N08", measured["longest_still_s"], lambda v, r: v <= r["high"],
+               f"longest still stretch {measured['longest_still_s']:g} s (measured on the animation)")
+    number("N09", f["face_share"], lambda v, r: v >= r["low"],
+           f"a face on screen {round(100 * f['face_share'])}% of the time (from the storyboard)")
+    if "P14" in on:
+        src = pub.get("source") or {}
+        add("P14", f["face_in_first_3s"],
+            "a face in the first 3 s" if f["face_in_first_3s"] else "no face in the first 3 s",
+            "a face in the first 3 s", f"{src.get('reels', '?')} reels")
+    return out

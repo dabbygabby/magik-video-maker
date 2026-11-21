@@ -5,6 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useStoryAnimation } from "@/features/stories/hooks";
 import type { PartRef, ShotRef } from "@/lib/api/types";
 import { AnimationPlayer } from "./animation-player";
+import { CheckSection } from "./check-list";
 import { LoadError } from "./load-error";
 
 interface Props {
@@ -54,6 +55,7 @@ export function AnimationView({ storyId, live, onRedoShot, onReanimatePart }: Pr
             part={p}
             onRedoShot={onRedoShot && ((s) => onRedoShot({ ref: { kind: "shot", part: p.part, id: s.id }, label: `part ${p.part} · shot ${s.id}` }))}
           />
+          {p.src && <CheckSection title="Playbook picture numbers (advice)" checks={p.checks} />}
         </TabsContent>
       ))}
     </Tabs>

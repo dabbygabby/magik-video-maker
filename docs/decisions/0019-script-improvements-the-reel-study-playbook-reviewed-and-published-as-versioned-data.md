@@ -36,3 +36,22 @@ comment-keyword ask against the share-first CTA).
 - Drafts and trials live in `library/.playbook/` (beside `.tasks`, so library scans never see them).
 - Adding a placeholder to `s0_script.md` / `s0_hooks.md` means every caller must fill it; both callers
   (`scriptgen.draft_script`, `scriptgen.punch_up`) do.
+
+## Addendum 21 Nov 2026: the picture lessons go to the storyboard
+
+The game learns from the picture as well as the words (a guess is scored on job, shape, picture and topic; the anatomy
+measures picture changes and faces), and 7 of v1's 10 items are about the picture, which the script writer cannot
+make happen. So:
+- `prompt_text(step="storyboard")` gives the storyboard planner (`s5_plan_script.md`, `{{playbook}}`, filled in
+  `s5_plan.series_prompt_vars`) the picture patterns (`visuals`, `on_screen_text`), the picture numbers (N07, N08, N09,
+  from all reels: picture pace does not depend on the spoken language) and the items that carry no aspect, with the
+  instruction to take only what concerns the picture. Our directing rules win where they clash.
+- Each plan records `playbook_version`; re-timing to the voice keeps it.
+- Faces are checked on the storyboard (`playbook.faces`: every cast drawing has a face, so a shot with a character
+  shows one). Picture changes are not: an estimate from the plan said every old storyboard had 4-5 s still stretches,
+  but the rendered animation of the same part, measured with the reel study's own code, had 3.3 big changes per 10 s
+  and a longest still stretch of 1 s (camera moves, captions and breathing are motion the plan cannot see). So after
+  each part is animated (or a shot reanimated) the studio snapshots one frame a second (`render.snapshot`, ~15-40 s a
+  part), measures it exactly as the reel study does (`playbook.frame_changes`, same thresholds, a test keeps them equal)
+  and saves `picture.json`; the Animation step shows big changes per 10 s and the longest still stretch next to the
+  face checks, as advice. A measure of an older composition is not shown; a failed measure never fails the step.

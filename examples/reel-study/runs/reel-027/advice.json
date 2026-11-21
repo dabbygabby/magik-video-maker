@@ -1,0 +1,91 @@
+{
+  "reel": "reel-027",
+  "made": "2026-11-21T19:07:43+05:30",
+  "teaches_p": 0.52,
+  "teaches": true,
+  "items": [
+    {
+      "advice": "To land brand collabs, write a professional bio on your profile.",
+      "quote": "सबसे पहले मैंने एक professional bio रखा",
+      "t": 5.4,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "A profile screenshot shows up at 4 s, but you can't judge the bio's quality from the reel.",
+      "id": "reel-027#1",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "Create a business email so brands can contact you.",
+      "quote": "एक business email बनाया",
+      "t": 7,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "The reel never shows an email address.",
+      "id": "reel-027#2",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "Use a good profile picture.",
+      "quote": "and एक अच्छा profile picture रखा।",
+      "t": 8.5,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "The profile screenshot flashes by too fast to judge the picture, and this is about the profile, not the video.",
+      "id": "reel-027#3",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "Make your personality and content identity very clear so brands know what you stand for.",
+      "quote": "Second मेरी personality and content identity is very clear",
+      "t": 10.1,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "This is about the account's niche overall, which one reel can't show.",
+      "id": "reel-027#4",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    },
+    {
+      "advice": "Have a media kit ready for brands. It is the most important factor for getting collabs.",
+      "quote": "सबसे important है media kit",
+      "t": 13,
+      "aspect": "off_screen",
+      "platform": "any_social",
+      "visible": "off_screen",
+      "followed_here": "not_applicable",
+      "followed_why": "The reel never shows a media kit and leaves it for the next video.",
+      "id": "reel-027#5",
+      "agrees": [],
+      "contradicts": [],
+      "match_p": {},
+      "status": "off_screen"
+    }
+  ],
+  "jev_tokens": 754,
+  "extract": {
+    "model": "claude-opus-5-5",
+    "seconds": 11.1,
+    "cost_usd": 0.0471,
+    "attempts": 1,
+    "left_out": []
+  }
+}
