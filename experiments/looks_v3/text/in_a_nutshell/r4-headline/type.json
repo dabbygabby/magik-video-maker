@@ -1,0 +1,290 @@
+{
+ "id": "r4-headline",
+ "found": true,
+ "text": "you aRe\na chicken\nwith biRd flu",
+ "lines": [
+  "you aRe",
+  "a chicken",
+  "with biRd flu"
+ ],
+ "case": "mixed",
+ "box": [
+  39,
+  626,
+  605,
+  905
+ ],
+ "align": "left",
+ "slant": 0.0,
+ "letter_height": 64,
+ "x_height": 49,
+ "glyph_height": 59.0,
+ "stroke": 24.0,
+ "line_height": 73.5,
+ "fill": "#fdfdfd",
+ "outline": {
+  "color": "#030202",
+  "width": 10
+ },
+ "soft_edge": 5,
+ "shadow": null,
+ "font": {
+  "family": "Bowlby One",
+  "weight": 400,
+  "italic": false,
+  "file": "assets/fonts/google/BowlbyOne-400.ttf",
+  "source": "https://fonts.google.com/specimen/Bowlby+One",
+  "score": 0.4519,
+  "margin": 0.0122,
+  "match": "poor"
+ },
+ "match": "poor",
+ "styles": [
+  {
+   "look": "heavy condensed GTA-style display sans, white with black outline",
+   "text": "you aRe a chicken with biRd flu",
+   "fill": "#fdfdfd",
+   "candidates": [
+    {
+     "family": "Bowlby One",
+     "weight": 400,
+     "italic": false,
+     "score": 0.4519,
+     "iou": 0.5121,
+     "tracking": -0.1202,
+     "stroke_ratio": 0.574
+    },
+    {
+     "family": "Fredoka",
+     "weight": 700,
+     "italic": false,
+     "score": 0.4397,
+     "iou": 0.4583,
+     "tracking": -0.051,
+     "stroke_ratio": 0.722
+    },
+    {
+     "family": "M PLUS Rounded 1c",
+     "weight": 800,
+     "italic": false,
+     "score": 0.4115,
+     "iou": 0.4364,
+     "tracking": -0.0615,
+     "stroke_ratio": 0.983
+    },
+    {
+     "family": "Anton",
+     "weight": 400,
+     "italic": false,
+     "score": 0.3957,
+     "iou": 0.4295,
+     "tracking": 0.0764,
+     "stroke_ratio": 1.053
+    },
+    {
+     "family": "Bungee",
+     "weight": 400,
+     "italic": false,
+     "score": 0.3922,
+     "iou": 0.4522,
+     "tracking": -0.1199,
+     "stroke_ratio": 0.571
+    },
+    {
+     "family": "Outfit",
+     "weight": 700,
+     "italic": false,
+     "score": 0.3881,
+     "iou": 0.4087,
+     "tracking": -0.0544,
+     "stroke_ratio": 0.938
+    },
+    {
+     "family": "Nunito",
+     "weight": 900,
+     "italic": false,
+     "score": 0.3872,
+     "iou": 0.4174,
+     "tracking": -0.0703,
+     "stroke_ratio": 0.851
+    },
+    {
+     "family": "Russo One",
+     "weight": 400,
+     "italic": false,
+     "score": 0.3832,
+     "iou": 0.4337,
+     "tracking": -0.1041,
+     "stroke_ratio": 0.795
+    },
+    {
+     "family": "Black Ops One",
+     "weight": 400,
+     "italic": false,
+     "score": 0.3791,
+     "iou": 0.4369,
+     "tracking": -0.1162,
+     "stroke_ratio": 0.787
+    },
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": true,
+     "score": 0.3647,
+     "iou": 0.4133,
+     "tracking": -0.101,
+     "stroke_ratio": 0.819
+    },
+    {
+     "family": "Manrope",
+     "weight": 600,
+     "italic": false,
+     "score": 0.3467,
+     "iou": 0.3707,
+     "tracking": -0.0602,
+     "stroke_ratio": 1.344
+    },
+    {
+     "family": "Montserrat",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2519,
+     "iou": 0.2963,
+     "tracking": -0.0941,
+     "stroke_ratio": 1.488
+    },
+    {
+     "family": "Bowlby One",
+     "weight": 300,
+     "italic": false,
+     "score": 0.0,
+     "error": "not available from Google Fonts"
+    }
+   ],
+   "size": 84.0,
+   "cap_height": 64,
+   "x_height": 49,
+   "font": {
+    "family": "Bowlby One",
+    "weight": 400,
+    "italic": false,
+    "file": "assets/fonts/google/BowlbyOne-400.ttf",
+    "source": "https://fonts.google.com/specimen/Bowlby+One",
+    "score": 0.4519,
+    "margin": 0.0122,
+    "match": "poor"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "you aRe",
+   "fill": "#fdfefd",
+   "box": [
+    54,
+    641,
+    361,
+    722
+   ],
+   "size": 84.0,
+   "tracking": -10.08,
+   "x": 54.0,
+   "baseline": 701.0
+  },
+  {
+   "line": 1,
+   "style": 0,
+   "text": "a chicken",
+   "fill": "#fdfdfd",
+   "box": [
+    54,
+    722,
+    433,
+    788
+   ],
+   "size": 84.0,
+   "tracking": -10.08,
+   "x": 53.0,
+   "baseline": 786.5
+  },
+  {
+   "line": 2,
+   "style": 0,
+   "text": "with biRd flu",
+   "fill": "#fdfdfd",
+   "box": [
+    65,
+    788,
+    590,
+    890
+   ],
+   "size": 84.0,
+   "tracking": -8.0,
+   "x": 65.0,
+   "baseline": 871.0
+  }
+ ],
+ "picture": [
+  739,
+  1438
+ ],
+ "reading": {
+  "lines": [
+   "you aRe",
+   "a chicken",
+   "with biRd flu"
+  ],
+  "styles": [
+   {
+    "look": "heavy condensed GTA-style display sans, white with black outline",
+    "fonts": [
+     {
+      "family": "Bowlby One",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "family": "Russo One",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "family": "Black Ops One",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "family": "Bungee",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "family": "Anton",
+      "weight": 400,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "you aRe",
+    "style": 0
+   },
+   {
+    "text": "a chicken",
+    "style": 0
+   },
+   {
+    "text": "with biRd flu",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"54.0\" y=\"701.0\" font-family=\"&apos;Bowlby One&apos;\" font-weight=\"400\" font-style=\"normal\" font-size=\"84.0\" letter-spacing=\"-10.08\" fill=\"#fdfefd\" stroke=\"#030202\" stroke-width=\"20.0\" stroke-linejoin=\"round\" paint-order=\"stroke\" xml:space=\"preserve\">you aRe</text>\n<text x=\"53.0\" y=\"786.5\" font-family=\"&apos;Bowlby One&apos;\" font-weight=\"400\" font-style=\"normal\" font-size=\"84.0\" letter-spacing=\"-10.08\" fill=\"#fdfdfd\" stroke=\"#030202\" stroke-width=\"20.0\" stroke-linejoin=\"round\" paint-order=\"stroke\" xml:space=\"preserve\">a chicken</text>\n<text x=\"65.0\" y=\"871.0\" font-family=\"&apos;Bowlby One&apos;\" font-weight=\"400\" font-style=\"normal\" font-size=\"84.0\" letter-spacing=\"-8.00\" fill=\"#fdfdfd\" stroke=\"#030202\" stroke-width=\"20.0\" stroke-linejoin=\"round\" paint-order=\"stroke\" xml:space=\"preserve\">with biRd flu</text>",
+ "drawn_by": "browser",
+ "diff": 0.2206,
+ "seconds": 3.9
+}

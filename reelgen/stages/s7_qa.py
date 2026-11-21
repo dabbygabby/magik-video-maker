@@ -256,10 +256,22 @@ def _is_midpoint(plan: dict, shot: dict, t: float) -> bool:
     return abs(t - shot_sample_time(plan, shot)) < 1e-6
 
 
+def caption_rule(bible: dict) -> str:
+    """The reviewer's caption check for this story's style: white captions on a dark band need a calm, dark
+    background; card captions (dark text on their own white card) are readable on any background."""
+    from reelgen import styles
+    if styles.render_tokens(bible).get("caption_band_dark", True):
+        return "the caption must be readable at phone size: nothing bright or busy behind it, no face behind it, and no prop or foreground shape over it."
+    return ("captions sit on their own white cards with dark text, so a bright or light background behind them is fine and is NOT a problem; "
+            "only flag a caption that is covered by a prop or foreground shape, sits on a face, or is clipped.")
+
+
 def compute_auto(plan: dict, bible: dict, heads: dict, times: list[float], lumas: list[tuple[float, float]],
                  bands: list[float | None], measured: list[dict] | None = None) -> dict:
     """Findings from the pixels and boxes. With `measured` (preview.measure_composition output, one entry per
     time) the head and body boxes are the real ones from the page; without it they come from the plan."""
+    from reelgen import styles
+    dark_band = styles.render_tokens(bible).get("caption_band_dark", True)   # card captions carry their own background
     bchars = {c["id"]: c for c in bible.get("characters", [])}
     frames, flags = [], []
 
@@ -292,7 +304,7 @@ def compute_auto(plan: dict, bible: dict, heads: dict, times: list[float], lumas
             if opacity is not None and opacity < MIN_ACTOR_OPACITY and _is_midpoint(plan, shot, t):
                 flag(i, t, shot["id"], "actor_invisible",
                      f"{c['id']} has opacity {opacity:.2f} at the middle of its shot (limit {MIN_ACTOR_OPACITY})")
-        if bands[i - 1] is not None and bands[i - 1] > BRIGHT_CAPTION_BG:
+        if dark_band and bands[i - 1] is not None and bands[i - 1] > BRIGHT_CAPTION_BG:
             flag(i, t, shot["id"], "bright_caption_background",
                  f"mean luma {bands[i - 1]:.2f} behind the caption area (limit {BRIGHT_CAPTION_BG})")
         frames.append(info)
@@ -725,7 +737,7 @@ def _review_batched(job, cfg, llm, model, plan, bible, heads, times, smalls, mea
             "s7_qa",
             {"frames": frame_descriptions(plan, times), "shots": shots_brief(plan),
              "measured": measured_lines(plan, bible, heads, times, measured),
-             "auto_findings": auto_lines(auto["flags"])},
+             "auto_findings": auto_lines(auto["flags"]), "caption_rule": caption_rule(bible)},
             images=smalls, schema=QA_SCHEMA, model=model, effort="medium", max_tokens=16000, retries=1)
 
     def one(r):
@@ -736,7 +748,7 @@ def _review_batched(job, cfg, llm, model, plan, bible, heads, times, smalls, mea
             "s7_qa",
             {"frames": frame_descriptions(plan, bt), "shots": batch_shots(plan, bt),
              "measured": measured_lines(plan, bible, heads, bt, measured[a:b] if measured else None),
-             "auto_findings": auto_lines(flags)},
+             "auto_findings": auto_lines(flags), "caption_rule": caption_rule(bible)},
             images=smalls[a:b], schema=QA_SCHEMA, model=model, effort="medium", max_tokens=16000, retries=1)
 
     with ThreadPoolExecutor(max_workers=max(1, min(int(cfg.get("qa_workers", 4)), len(ranges)))) as ex:

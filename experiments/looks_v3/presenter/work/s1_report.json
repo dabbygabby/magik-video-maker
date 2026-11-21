@@ -1,0 +1,28 @@
+{
+ "crop_box_in_screenshot": [
+  600,
+  1600,
+  1170,
+  2277
+ ],
+ "ui_pixels": 36347,
+ "ui_share": 0.0942,
+ "head_frame3": {
+  "angle": 0.75,
+  "scale": 0.98,
+  "tx": -4.0,
+  "ty": -14.5,
+  "mean_abs_diff": 19.3,
+  "pixels_taken": 3291
+ },
+ "head_frame2": {
+  "angle": 5.5,
+  "scale": 0.977,
+  "tx": 12.5,
+  "ty": -14.5,
+  "mean_abs_diff": 21.72,
+  "pixels_taken": 1649
+ },
+ "left_for_neighbour_fill": 31407,
+ "seconds": 41.4
+}

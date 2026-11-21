@@ -1,0 +1,114 @@
+{
+ "claude": 10,
+ "jev": 8,
+ "log": [
+  {
+   "kind": "claude",
+   "what": "studio_trace_subjects",
+   "seconds": 11.3,
+   "at": "11:43:46"
+  },
+  {
+   "kind": "jev",
+   "what": "1 questions",
+   "seconds": 0.4,
+   "at": "11:43:47"
+  },
+  {
+   "kind": "jev",
+   "what": "16 questions",
+   "seconds": 0.5,
+   "at": "11:44:42"
+  },
+  {
+   "kind": "claude",
+   "what": "studio_trace_labels",
+   "seconds": 45.5,
+   "at": "11:45:44"
+  },
+  {
+   "kind": "claude",
+   "what": "studio_trace_labels",
+   "seconds": 46.0,
+   "at": "11:48:08"
+  },
+  {
+   "kind": "claude",
+   "what": "studio_trace_subjects",
+   "seconds": 18.3,
+   "at": "11:48:41"
+  },
+  {
+   "kind": "jev",
+   "what": "6 questions",
+   "seconds": 0.4,
+   "at": "11:48:41"
+  },
+  {
+   "kind": "jev",
+   "what": "10 questions",
+   "seconds": 0.4,
+   "at": "11:48:54"
+  },
+  {
+   "kind": "claude",
+   "what": "studio_trace_labels",
+   "seconds": 40.3,
+   "at": "11:49:34"
+  },
+  {
+   "kind": "claude",
+   "what": "studio_trace_labels",
+   "seconds": 11.9,
+   "at": "11:49:46"
+  },
+  {
+   "kind": "jev",
+   "what": "15 questions",
+   "seconds": 0.5,
+   "at": "11:49:51"
+  },
+  {
+   "kind": "claude",
+   "what": "studio_trace_labels",
+   "seconds": 45.1,
+   "at": "11:50:36"
+  },
+  {
+   "kind": "claude",
+   "what": "studio_trace_subjects",
+   "seconds": 17.0,
+   "at": "11:51:07"
+  },
+  {
+   "kind": "jev",
+   "what": "4 questions",
+   "seconds": 0.4,
+   "at": "11:51:07"
+  },
+  {
+   "kind": "jev",
+   "what": "13 questions",
+   "seconds": 0.5,
+   "at": "11:51:21"
+  },
+  {
+   "kind": "claude",
+   "what": "studio_trace_labels",
+   "seconds": 32.9,
+   "at": "11:51:54"
+  },
+  {
+   "kind": "claude",
+   "what": "studio_trace_subjects",
+   "seconds": 19.4,
+   "at": "12:42:30"
+  },
+  {
+   "kind": "jev",
+   "what": "6 questions",
+   "seconds": 0.4,
+   "at": "12:42:31"
+  }
+ ]
+}

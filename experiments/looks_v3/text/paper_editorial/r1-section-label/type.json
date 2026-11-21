@@ -1,0 +1,236 @@
+{
+ "id": "r1-section-label",
+ "found": true,
+ "text": "// 01 — hook",
+ "lines": [
+  "// 01 — hook"
+ ],
+ "case": "lower",
+ "box": [
+  99,
+  151,
+  306,
+  184
+ ],
+ "align": "left",
+ "slant": 0.0,
+ "letter_height": 21,
+ "x_height": 16,
+ "glyph_height": 21.0,
+ "stroke": 6.0,
+ "line_height": null,
+ "fill": "#7c7b76",
+ "outline": null,
+ "soft_edge": 3,
+ "shadow": null,
+ "font": {
+  "family": "JetBrains Mono",
+  "weight": 600,
+  "italic": false,
+  "file": "assets/fonts/google/JetBrainsMono-600.ttf",
+  "source": "https://fonts.google.com/specimen/JetBrains+Mono",
+  "score": 0.7402,
+  "margin": 0.156,
+  "match": "good"
+ },
+ "match": "good",
+ "styles": [
+  {
+   "look": "semibold monospace with dotted zero, warm grey",
+   "text": "// 01 — hook",
+   "fill": "#7c7b76",
+   "candidates": [
+    {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.7402,
+     "iou": 0.7402,
+     "tracking": -0.0124,
+     "stroke_ratio": 0.989
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.6998,
+     "iou": 0.6998,
+     "tracking": -0.0155,
+     "stroke_ratio": 1.077
+    },
+    {
+     "family": "Fira Code",
+     "weight": 600,
+     "italic": false,
+     "score": 0.5842,
+     "iou": 0.5842,
+     "tracking": -0.0155,
+     "stroke_ratio": 0.917
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.5446,
+     "iou": 0.5526,
+     "tracking": -0.0333,
+     "stroke_ratio": 0.998
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.5352,
+     "iou": 0.545,
+     "tracking": -0.0363,
+     "stroke_ratio": 0.912
+    },
+    {
+     "family": "DM Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.513,
+     "iou": 0.5436,
+     "tracking": -0.0709,
+     "stroke_ratio": 0.956
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.4511,
+     "iou": 0.4904,
+     "tracking": -0.0855,
+     "stroke_ratio": 0.842
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.3563,
+     "iou": 0.3972,
+     "tracking": -0.0882,
+     "stroke_ratio": 0.884
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 600,
+     "italic": false,
+     "score": 0.2136,
+     "iou": 0.2279,
+     "tracking": 0.0439,
+     "stroke_ratio": 0.895
+    },
+    {
+     "family": "DM Sans",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1781,
+     "iou": 0.2135,
+     "tracking": 0.079,
+     "stroke_ratio": 1.073
+    },
+    {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1607,
+     "iou": 0.1977,
+     "tracking": 0.0817,
+     "stroke_ratio": 1.067
+    },
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true,
+     "score": 0.0485,
+     "iou": 0.1579,
+     "tracking": 0.2024,
+     "stroke_ratio": 1.62
+    }
+   ],
+   "size": 29.0,
+   "cap_height": 21,
+   "x_height": 16,
+   "font": {
+    "family": "JetBrains Mono",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/JetBrainsMono-600.ttf",
+    "source": "https://fonts.google.com/specimen/JetBrains+Mono",
+    "score": 0.7402,
+    "margin": 0.156,
+    "match": "good"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "// 01 — hook",
+   "fill": "#7b7974",
+   "box": [
+    102,
+    154,
+    303,
+    181
+   ],
+   "size": 29.0,
+   "tracking": -0.36,
+   "x": 100.0,
+   "baseline": 178.0
+  }
+ ],
+ "picture": [
+  1170,
+  2275
+ ],
+ "reading": {
+  "lines": [
+   "// 01 — hook"
+  ],
+  "styles": [
+   {
+    "look": "semibold monospace with dotted zero, warm grey",
+    "fonts": [
+     {
+      "family": "JetBrains Mono",
+      "weight": 600,
+      "italic": false
+     },
+     {
+      "family": "IBM Plex Mono",
+      "weight": 600,
+      "italic": false
+     },
+     {
+      "family": "Fira Code",
+      "weight": 600,
+      "italic": false
+     },
+     {
+      "family": "Roboto Mono",
+      "weight": 600,
+      "italic": false
+     },
+     {
+      "family": "DM Mono",
+      "weight": 500,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "// 01 — hook",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"100.0\" y=\"178.0\" font-family=\"&apos;JetBrains Mono&apos;\" font-weight=\"600\" font-style=\"normal\" font-size=\"29.0\" letter-spacing=\"-0.36\" fill=\"#7b7974\" xml:space=\"preserve\">// 01 — hook</text>",
+ "drawn_by": "browser",
+ "diff": 0.0135,
+ "seconds": 0.6
+}

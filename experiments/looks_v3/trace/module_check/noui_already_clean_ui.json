@@ -1,0 +1,17 @@
+{
+ "art_box": [
+  0,
+  0,
+  1170,
+  2280
+ ],
+ "boxes": [],
+ "repainted": 0.0,
+ "interface": false,
+ "missed": [],
+ "requests": 1,
+ "tokens": 5018,
+ "seconds": 0.22,
+ "jev_seconds": 0.02,
+ "source": "lowpoly_scene_art_clean.png"
+}

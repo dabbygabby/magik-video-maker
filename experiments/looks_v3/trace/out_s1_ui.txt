@@ -1,0 +1,103 @@
+
+lowpoly_scene_art: absent on the whole picture: {'plus_icon': 0.03, 'tabs_text': 0.03}; filled 11.6% of the picture
+  whole-picture elements (pass 1 = whole picture, pass 2 = close crop, same wording)
+    status_bar     presence 0.98  pass1 [35, 46, 1123, 137] (0.32)  pass2 [58, 48, 281, 103] (0.42)
+    back_arrow     presence 0.97  pass1 [82, 182, 140, 274] (0.95)  pass2 [82, 186, 140, 251] (0.88)
+    search_icon    presence 0.97  pass1 [1030, 182, 1112, 274] (0.34)  pass2 [1030, 186, 1123, 255] (0.56)
+    like           presence 0.98  pass1 [1041, 1186, 1123, 1322] (0.89)  pass2 [1036, 1221, 1115, 1326] (0.95)
+    comment        presence 0.97  pass1 [1041, 1391, 1123, 1528] (0.93)  pass2 [1042, 1430, 1112, 1547] (0.91)
+    repost         presence 0.94  pass1 [1041, 1596, 1112, 1710] (0.77)  pass2 [1048, 1651, 1112, 1710] (0.79)
+    send           presence 0.53  pass1 [1041, 1801, 1112, 1870] (0.86)  pass2 [1042, 1791, 1112, 1896] (0.77)
+    save           presence 0.95  pass1 [1041, 2006, 1123, 2120] (0.68)  pass2 [1048, 2001, 1112, 2082] (0.82)
+    more           presence 0.64  pass1 [1041, 2166, 1100, 2212] (0.56)  pass2 [1042, 2152, 1106, 2199] (0.91)
+    avatar         presence 0.96  pass1 [47, 2120, 129, 2212] (0.94)  pass2 [51, 2128, 143, 2208] (0.83)
+    account_text   presence 0.98  pass1 [140, 2052, 503, 2166] (0.69)  pass2 [93, 2086, 202, 2203] (0.23)
+    follow_button  presence 0.98  pass1 [585, 2052, 772, 2166] (0.87)  pass2 [606, 2101, 766, 2167] (0.76)
+    post_caption   presence 0.94  pass1 [187, 2098, 526, 2212] (0.68)  pass2 [168, 2185, 530, 2208] (0.41)
+    video_caption  presence 0.83  pass1 [187, 365, 655, 502] (0.79)  pass2 None (None)
+  pass 3 (used for the fill)
+    clock          presence 0.98  conf 0.86  USED  box   [82, 62, 281, 100]
+    status_icons   presence 0.96  conf 0.71  USED  box   [866, 58, 1053, 100]
+    back_arrow     presence 0.98  conf 0.92  USED  glyph [82, 186, 140, 251]  glyph coverage 1.00
+    plus_icon      presence 0.02  conf 0.10  skip  glyph [1018, 189, 1112, 230]
+    search_icon    presence 0.98  conf 0.68  USED  glyph [1030, 186, 1123, 255]  glyph coverage 1.00
+    tab_word_1     presence 0.02  conf 0.08  skip  box   [58, 179, 164, 189]
+    tab_word_2     presence 0.03  conf 0.17  skip  box   [58, 182, 164, 234]
+    like           presence 0.92  conf 0.91  USED  glyph [1039, 1221, 1118, 1302]  glyph coverage 1.00
+    like_count     presence 0.93  conf 0.92  USED  glyph [1045, 1267, 1109, 1349]  glyph coverage 0.71
+    comment        presence 0.84  conf 0.92  USED  glyph [1042, 1419, 1115, 1512]  glyph coverage 1.00
+    comment_count  presence 0.93  conf 0.90  USED  glyph [1048, 1488, 1109, 1547]  glyph coverage 0.59
+    repost         presence 0.98  conf 0.80  USED  glyph [1045, 1651, 1115, 1721]  glyph coverage 0.99
+    repost_count   presence 0.11  conf 0.27  skip  glyph [1045, 1756, 1112, 1873]
+    send           presence 0.79  conf 0.73  USED  glyph [1042, 1803, 1112, 1873]  glyph coverage 1.00
+    send_count     presence 0.93  conf 0.76  USED  glyph [1045, 1861, 1109, 1942]  glyph coverage 0.67
+    save           presence 0.92  conf 0.89  USED  glyph [1048, 2001, 1112, 2082]  glyph coverage 1.00
+    save_count     presence 0.29  conf 0.59  skip  glyph [1045, 2129, 1109, 2199]
+    more           presence 0.95  conf 0.91  USED  glyph [1045, 2152, 1106, 2199]  glyph coverage 1.00
+    avatar         presence 0.99  conf 0.65  USED  box   [51, 2125, 143, 2203]
+    account_name   presence 0.95  conf 0.53  USED  box   [168, 2089, 547, 2173]
+    verified_badge presence 0.08  conf 0.12  skip  box   [93, 2113, 185, 2155]
+    follow_button  presence 0.95  conf 0.81  USED  box   [598, 2101, 775, 2170]
+    small_label    presence 0.96  conf 0.56  USED  box   [168, 2179, 370, 2208]
+    post_caption   presence 0.78  conf 0.59  USED  glyph [168, 2179, 362, 2211]  glyph coverage 0.00
+    video_caption  presence 0.83  conf 0.79  USED  box   [187, 365, 655, 502]
+  request lowpoly_ui_presence           0.46 s  {'input_tokens': 3963, 'output_tokens': 270}
+  request lowpoly_ui_boxes_whole        0.50 s  {'input_tokens': 3907, 'output_tokens': 236}
+  request lowpoly_ui_boxes_top          0.33 s  {'input_tokens': 1475, 'output_tokens': 55}
+  request lowpoly_ui_detail_top         0.45 s  {'input_tokens': 1798, 'output_tokens': 255}
+  request lowpoly_ui_boxes_right        0.54 s  {'input_tokens': 1396, 'output_tokens': 101}
+  request lowpoly_ui_detail_right       0.40 s  {'input_tokens': 1734, 'output_tokens': 381}
+  request lowpoly_ui_boxes_bottom       0.52 s  {'input_tokens': 1096, 'output_tokens': 71}
+  request lowpoly_ui_detail_bottom      0.35 s  {'input_tokens': 1308, 'output_tokens': 216}
+
+paper_editorial_1: absent on the whole picture: {'search_icon': 0.05}; filled 10.9% of the picture
+  whole-picture elements (pass 1 = whole picture, pass 2 = close crop, same wording)
+    status_bar     presence 0.89  pass1 [58, 46, 269, 114] (0.44)  pass2 [94, 62, 1123, 103] (0.4)
+    back_arrow     presence 0.96  pass1 [82, 182, 129, 250] (0.93)  pass2 [82, 192, 129, 254] (0.89)
+    plus_icon      presence 0.96  pass1 [82, 182, 1123, 250] (0.26)  pass2 [1065, 189, 1135, 254] (0.39)
+    tabs_text      presence 0.98  pass1 [339, 182, 515, 273] (0.54)  pass2 [351, 182, 526, 254] (0.59)
+    like           presence 0.98  pass1 [1041, 1047, 1112, 1138] (0.9)  pass2 [1037, 1055, 1108, 1146] (0.93)
+    comment        presence 0.96  pass1 [1041, 1275, 1112, 1388] (0.83)  pass2 [1043, 1276, 1108, 1354] (0.87)
+    repost         presence 0.95  pass1 [1041, 1479, 1112, 1593] (0.77)  pass2 [1047, 1497, 1111, 1575] (0.85)
+    send           presence 0.81  pass1 [1053, 1684, 1123, 1798] (0.83)  pass2 [1043, 1730, 1111, 1821] (0.71)
+    save           presence 0.95  pass1 [1053, 1912, 1135, 2026] (0.87)  pass2 [1047, 1951, 1111, 2029] (0.85)
+    more           presence 0.89  pass1 [1041, 2162, 1100, 2208] (0.79)  pass2 [1047, 2159, 1099, 2211] (0.9)
+    avatar         presence 0.98  pass1 [35, 2026, 140, 2139] (0.97)  pass2 [44, 2026, 169, 2129] (0.78)
+    account_text   presence 0.99  pass1 [117, 2026, 398, 2117] (0.71)  pass2 [160, 2062, 418, 2110] (0.42)
+    follow_button  presence 0.98  pass1 [515, 2026, 690, 2139] (0.79)  pass2 [516, 2052, 693, 2106] (0.6)
+    post_caption   presence 0.98  pass1 [35, 2117, 819, 2230] (0.8)  pass2 [44, 2180, 853, 2209] (0.63)
+    video_caption  presence 0.69  pass1 [94, 296, 690, 432] (0.72)  pass2 None (None)
+  pass 3 (used for the fill)
+    clock          presence 0.97  conf 0.62  USED  box   [105, 69, 246, 103]
+    status_icons   presence 0.96  conf 0.61  USED  box   [866, 62, 1030, 96]
+    back_arrow     presence 0.97  conf 0.92  USED  glyph [82, 189, 140, 254]  glyph coverage 1.00
+    plus_icon      presence 0.97  conf 0.33  USED  glyph [1065, 189, 1135, 250]  glyph coverage 1.00
+    search_icon    presence 0.02  conf 0.08  skip  glyph [1053, 189, 1135, 230]
+    tab_word_1     presence 0.93  conf 0.67  USED  box   [351, 192, 526, 250]
+    tab_word_2     presence 0.96  conf 0.78  USED  box   [351, 189, 526, 254]
+    like           presence 0.89  conf 0.92  USED  glyph [1037, 1068, 1111, 1133]  glyph coverage 1.00
+    like_count     presence 0.92  conf 0.92  USED  glyph [1033, 1120, 1108, 1211]  glyph coverage 0.66
+    comment        presence 0.83  conf 0.77  USED  glyph [1040, 1276, 1111, 1328]  glyph coverage 0.71
+    comment_count  presence 0.86  conf 0.87  USED  glyph [1040, 1354, 1111, 1406]  glyph coverage 0.79
+    repost         presence 0.90  conf 0.86  USED  glyph [1040, 1471, 1111, 1562]  glyph coverage 0.99
+    repost_count   presence 0.89  conf 0.78  USED  glyph [1043, 1588, 1118, 1639]  glyph coverage 1.00
+    send           presence 0.85  conf 0.76  USED  glyph [1040, 1704, 1111, 1743]  glyph coverage 0.74
+    send_count     presence 0.92  conf 0.77  USED  glyph [1037, 1808, 1108, 1873]  glyph coverage 0.85
+    save           presence 0.89  conf 0.87  USED  glyph [1047, 1925, 1111, 2016]  glyph coverage 1.00
+    save_count     presence 0.93  conf 0.77  USED  glyph [1040, 2029, 1111, 2094]  glyph coverage 0.82
+    more           presence 0.93  conf 0.90  USED  glyph [1043, 2159, 1099, 2211]  glyph coverage 0.99
+    avatar         presence 0.98  conf 0.89  USED  box   [44, 2026, 160, 2135]
+    account_name   presence 0.95  conf 0.61  USED  box   [178, 2062, 427, 2110]
+    verified_badge presence 0.84  conf 0.57  USED  box   [427, 2071, 471, 2103]
+    follow_button  presence 0.93  conf 0.69  USED  box   [516, 2049, 693, 2103]
+    small_label    presence 0.04  conf 0.15  skip  box   [427, 2094, 462, 2106]
+    post_caption   presence 0.95  conf 0.84  USED  glyph [44, 2174, 853, 2212]  glyph coverage 1.00
+    video_caption  presence 0.69  conf 0.72  skip  box   [94, 296, 690, 432]
+  request paper_ui_presence             1.17 s  {'input_tokens': 3964, 'output_tokens': 270}
+  request paper_ui_boxes_whole          0.50 s  {'input_tokens': 3940, 'output_tokens': 253}
+  request paper_ui_boxes_top            0.45 s  {'input_tokens': 1509, 'output_tokens': 72}
+  request paper_ui_detail_top           0.35 s  {'input_tokens': 1795, 'output_tokens': 255}
+  request paper_ui_boxes_right          0.52 s  {'input_tokens': 1599, 'output_tokens': 101}
+  request paper_ui_detail_right         0.38 s  {'input_tokens': 1938, 'output_tokens': 381}
+  request paper_ui_boxes_bottom         0.52 s  {'input_tokens': 1180, 'output_tokens': 71}
+  request paper_ui_detail_bottom        0.49 s  {'input_tokens': 1394, 'output_tokens': 216}

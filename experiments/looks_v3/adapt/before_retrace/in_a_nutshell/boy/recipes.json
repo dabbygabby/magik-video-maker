@@ -1,0 +1,366 @@
+[
+ {
+  "id": "a",
+  "idea": "r2-girl base: drop the pigtails, turn the bob into short black hair, recolour the bib, green shirt and grey sleeves into a red t-shirt, use a brown skin tone, and give him bigger eyes on a narrower body.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails"
+  ],
+  "use": [],
+  "edits": [
+   {
+    "part": "hair",
+    "scale_x": 0.95,
+    "scale_y": 0.9,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 2.0,
+    "mirror": false
+   },
+   {
+    "part": "bib",
+    "scale_x": 1.0,
+    "scale_y": 0.95,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "shirt",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "bib",
+    "to": "#C2362A"
+   },
+   {
+    "part": "collar",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "arms",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.1,
+   "head_width": 0.95,
+   "head_height": 1.0,
+   "hair_volume": 0.85,
+   "eye_distance": 1.05,
+   "eye_size": 1.25,
+   "body_width": 0.8,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "b",
+  "idea": "r2-girl base: drop the pigtails, make the hair black with the chicken's comb added on top in black as a messy tuft, recolour the bib and shirt into a red t-shirt with blue sleeves, and make his head bigger with wide eyes.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails"
+  ],
+  "use": [
+   {
+    "from": "r4-chicken/comb",
+    "as": "hair-tuft",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "hair",
+    "under": "",
+    "keep": [],
+    "scale": 0.45,
+    "rotate": -10.0,
+    "move_x": -4.0,
+    "move_y": 12.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "bib",
+    "scale_x": 0.95,
+    "scale_y": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "hair-tuft",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#2A2222"
+   },
+   {
+    "part": "shirt",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "bib",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "collar",
+    "to": "#B8322A"
+   },
+   {
+    "part": "arms",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.15,
+   "head_width": 1.0,
+   "head_height": 1.0,
+   "hair_volume": 0.8,
+   "eye_distance": 1.1,
+   "eye_size": 1.3,
+   "body_width": 0.75,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "c",
+  "idea": "r3-wizard base: drop the beard, hat, white hair and props, put the girl's bob on him in black as short hair, swap the sleepy eyes for the girl's round eyes, and turn the robe into a red tee on a small body with a big head.",
+  "base": "r3-wizard",
+  "drop": [
+   "beard",
+   "hat",
+   "hat-symbols",
+   "hair",
+   "eight-ball",
+   "robe-trim",
+   "buttons"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/hair",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 0.95,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-girl/eyes",
+    "as": "eyes",
+    "kind": "eyes",
+    "replace": "eyes",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "robe",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "collar",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "sleeve-cuffs",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   }
+  ],
+  "mouths": {
+   "closed": "r3-wizard/mouth",
+   "half": "",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.3,
+   "head_width": 1.05,
+   "head_height": 0.95,
+   "hair_volume": 0.85,
+   "eye_distance": 1.05,
+   "eye_size": 1.2,
+   "body_width": 0.75,
+   "limb_length": 0.9
+  },
+  "shadow": true
+ },
+ {
+  "id": "d",
+  "idea": "r3-wizard base: drop the beard, star symbols and white hair, flatten the green hat into a black cap of short messy hair, give him the girl's round eyes, and make the robe a red t-shirt with a dark collar on a child's build.",
+  "base": "r3-wizard",
+  "drop": [
+   "beard",
+   "hat-symbols",
+   "hair",
+   "eight-ball",
+   "robe-trim",
+   "buttons"
+  ],
+  "use": [
+   {
+    "from": "r3-wizard/hat",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "hat",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-girl/eyes",
+    "as": "eyes",
+    "kind": "eyes",
+    "replace": "eyes",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "hair",
+    "scale_x": 1.15,
+    "scale_y": 0.45,
+    "rotate": -4.0,
+    "move_x": 0.0,
+    "move_y": 32.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "robe",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "collar",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "sleeve-cuffs",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   }
+  ],
+  "mouths": {
+   "closed": "r3-wizard/mouth",
+   "half": "",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.25,
+   "head_width": 1.05,
+   "head_height": 0.95,
+   "hair_volume": 1.0,
+   "eye_distance": 1.1,
+   "eye_size": 1.25,
+   "body_width": 0.75,
+   "limb_length": 0.9
+  },
+  "shadow": true
+ }
+]

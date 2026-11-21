@@ -1,0 +1,77 @@
+{
+ "paths_raw": 1861,
+ "kb_raw": 945,
+ "paths_tidy": 52,
+ "kb_tidy": 205.3,
+ "points_tidy": 18091,
+ "diff_vs_clean": {
+  "raw_trace_mean": 0.0227,
+  "tidy_mean": 0.0278,
+  "tidy_hot": [
+   {
+    "box": [
+     0,
+     1155,
+     180,
+     1283
+    ],
+    "amount": 0.1315
+   },
+   {
+    "box": [
+     0,
+     1026,
+     180,
+     1155
+    ],
+    "amount": 0.13
+   },
+   {
+    "box": [
+     0,
+     898,
+     180,
+     1026
+    ],
+    "amount": 0.1162
+   },
+   {
+    "box": [
+     900,
+     898,
+     1080,
+     1026
+    ],
+    "amount": 0.0935
+   },
+   {
+    "box": [
+     900,
+     770,
+     1080,
+     898
+    ],
+    "amount": 0.0831
+   }
+  ]
+ },
+ "per_part": {
+  "shadow": 2,
+  "neck": 2,
+  "tshirt": 2,
+  "jacket": 3,
+  "ears": 3,
+  "earring": 1,
+  "face_skin": 4,
+  "beard": 4,
+  "mouth": 3,
+  "nose": 2,
+  "eyes": 10,
+  "brows": 4,
+  "glasses": 2,
+  "cap": 2,
+  "cap_brim": 2,
+  "cap_badge": 6
+ },
+ "seconds": 17.0
+}

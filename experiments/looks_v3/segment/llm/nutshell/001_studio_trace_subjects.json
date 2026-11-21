@@ -1,0 +1,171 @@
+{
+  "name": "studio_trace_subjects",
+  "attempt": 1,
+  "model": "claude-opus-5-5",
+  "served_by": "claude-opus-5-5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "system": null,
+  "prompt": "You are preparing a reference picture for an animation studio that learns a drawing style by tracing it. The attached picture is one frame of an illustrator's work, 1080 x 2104 px. A phone app's interface has already been painted out of it; ignore any smudge or stray icon that is left.\n\nList what is drawn in the picture, so that each thing can be cut out and traced as a drawing of its own, and say which parts each thing is made of.\n\n## Subjects\n\nA subject is one thing worth keeping as a separate drawing. Its `kind` is one of `character`, `prop`, `type`, `background`:\n\n- `character`: each person, animal or creature, together with what it wears.\n- `prop`: each object, device, card, sticker or mock-up. Something a character holds is its own subject when it is bigger than the character's head; a small held or worn thing (a pen, a badge, an earring) is a part of the character instead. Never list the same thing twice.\n- `type`: each designed block of lettering that belongs to the artwork: a headline, a small label, a caption. Lettering printed on a prop (the words on a card, the text on a screen) is a part of that prop, not a subject.\n- `background`: the surface everything sits on, with its texture, glow or big flat shapes. List it once.\n\nAt most 14 subjects; when there are more, keep the ones that carry the look.\n\nFor each subject give:\n\n- `id`: a short kebab-case name for what it is (`presenter`, `phone`, `note-card`, `headline`, `backdrop`).\n- `name`: a phrase of 3 to 9 words that picks this thing out in this picture by what it looks like, starting with \"the\" (`the man in a cream cap and green jacket`, `the white note card held by orange tape`). A detector will be asked to find exactly this phrase, so name one thing, not two.\n- `kind`.\n- `box`: `x0`, `y0`, `x1`, `y1` as fractions of the picture's width and height (0 to 1, `x0` left, `y0` top), tight around everything that belongs to the subject, including a shadow drawn with it. A subject cut by the frame ends at the frame.\n- `parts`: see below.\n\nName and describe by what a thing is, never by who it is or which brand: no person's name, no company or product name, no word that is written in the picture.\n\n## Parts\n\nThe parts of a subject, listed back to front (the first is drawn first, the last lies on top). A part is something with pixels of its own that an animator would move or restyle separately. Its `kind` is one of `head`, `skin`, `hair`, `headwear`, `eyes`, `brows`, `nose`, `mouth`, `facial-hair`, `ears`, `glasses`, `neck`, `torso`, `arm`, `hand`, `legs`, `feet`, `clothing`, `accessory`, `prop`, `text`, `surface`, `shadow`, `other`.\n\n- For a character: the cast shadow drawn with it (if any), neck, each piece of clothing, ears, the skin of the head, facial hair, mouth, nose, eyes, brows, glasses, hair or headwear and its pieces (a cap's crown, brim and badge are three parts), hands, small things it holds or wears.\n- For a prop: its main surfaces as a maker would name them (a phone: body, screen, the lettering on the screen, the icons and buttons, its shadow), usually 2 to 8 parts.\n- For type: one part for each piece that looks different (the plain words, an accent word in another colour or script, an underline).\n- For the background: the surface, and any glow or large shape on it.\n\nRules for parts:\n\n- List only what is visible in this picture. Do not list a part that is hidden or that you would have to imagine.\n- A left and a right of the same thing are one part (`eyes`, `brows`, `ears`, `hands`), unless they look different.\n- Shading, highlights and folds on a part are not parts. A pattern or picture printed on a part belongs to that part.\n- At most 20 parts per subject.\n\nFor each part give `id` (kebab-case, unique inside the subject; not `background` or `other-subject`), `name` (a phrase of 2 to 8 words starting with \"the\" that a detector can find in a close-up of this subject: `the black glasses frame`, `the dark green cap brim`), `kind`, and `thin`: true when the part is small or line-like and its exact pixels matter (eyes, brows, mouths, glasses frames, small badges, earrings, lines, straps, underlines), false for everything with real area.\n\nReturn JSON: `{\"subjects\": [{\"id\", \"name\", \"kind\", \"box\": {\"x0\", \"y0\", \"x1\", \"y1\"}, \"parts\": [{\"id\", \"name\", \"kind\", \"thin\"}]}]}`.\n",
+  "images": [
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/reelgen-trace-_n77n8xc/picture.png"
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "subjects": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "character",
+                "prop",
+                "type",
+                "background"
+              ]
+            },
+            "box": {
+              "type": "object",
+              "properties": {
+                "x0": {
+                  "type": "number"
+                },
+                "y0": {
+                  "type": "number"
+                },
+                "x1": {
+                  "type": "number"
+                },
+                "y1": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x0",
+                "y0",
+                "x1",
+                "y1"
+              ],
+              "additionalProperties": false
+            },
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "head",
+                      "skin",
+                      "hair",
+                      "headwear",
+                      "eyes",
+                      "brows",
+                      "nose",
+                      "mouth",
+                      "facial-hair",
+                      "ears",
+                      "glasses",
+                      "neck",
+                      "torso",
+                      "arm",
+                      "hand",
+                      "legs",
+                      "feet",
+                      "clothing",
+                      "accessory",
+                      "prop",
+                      "text",
+                      "surface",
+                      "shadow",
+                      "other"
+                    ]
+                  },
+                  "thin": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "kind",
+                  "thin"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "kind",
+            "box",
+            "parts"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "subjects"
+    ],
+    "additionalProperties": false
+  },
+  "response_text": "{\"subjects\": [{\"id\": \"backdrop\", \"name\": \"the magenta gradient backdrop with pink circle\", \"kind\": \"background\", \"box\": {\"x0\": 0, \"y0\": 0, \"x1\": 1, \"y1\": 1}, \"parts\": [{\"id\": \"gradient\", \"name\": \"the purple to pink gradient surface\", \"kind\": \"surface\", \"thin\": false}, {\"id\": \"circle\", \"name\": \"the large light pink circle\", \"kind\": \"other\", \"thin\": false}]}, {\"id\": \"headline\", \"name\": \"the white headline with pink outline\", \"kind\": \"type\", \"box\": {\"x0\": 0.15, \"y0\": 0.14, \"x1\": 0.86, \"y1\": 0.34}, \"parts\": [{\"id\": \"words\", \"name\": \"the white bold outlined lettering\", \"kind\": \"text\", \"thin\": false}]}, {\"id\": \"clown\", \"name\": \"the white-faced clown in a dark top hat\", \"kind\": \"character\", \"box\": {\"x0\": 0.02, \"y0\": 0.31, \"x1\": 0.68, \"y1\": 1}, \"parts\": [{\"id\": \"suit\", \"name\": \"the dark purple suit body\", \"kind\": \"clothing\", \"thin\": false}, {\"id\": \"arms\", \"name\": \"the dark purple suit sleeves\", \"kind\": \"arm\", \"thin\": false}, {\"id\": \"collar\", \"name\": \"the purple ruffled collar\", \"kind\": \"clothing\", \"thin\": false}, {\"id\": \"ears\", \"name\": \"the white round ears\", \"kind\": \"ears\", \"thin\": false}, {\"id\": \"face\", \"name\": \"the white clown face\", \"kind\": \"skin\", \"thin\": false}, {\"id\": \"mouth\", \"name\": \"the purple outlined smiling mouth\", \"kind\": \"mouth\", \"thin\": true}, {\"id\": \"nose\", \"name\": \"the round magenta clown nose\", \"kind\": \"nose\", \"thin\": false}, {\"id\": \"eyes\", \"name\": \"the dark oval eyes\", \"kind\": \"eyes\", \"thin\": true}, {\"id\": \"brows\", \"name\": \"the purple arched eyebrows\", \"kind\": \"brows\", \"thin\": true}, {\"id\": \"hat-crown\", \"name\": \"the dark purple top hat crown\", \"kind\": \"headwear\", \"thin\": false}, {\"id\": \"hat-brim\", \"name\": \"the dark purple hat brim\", \"kind\": \"headwear\", \"thin\": false}, {\"id\": \"pompom\", \"name\": \"the yellow bobbled hat decoration\", \"kind\": \"headwear\", \"thin\": false}, {\"id\": \"hands\", \"name\": \"the white cartoon gloved hands\", \"kind\": \"hand\", \"thin\": false}]}, {\"id\": \"balloon\", \"name\": \"the red inflated balloon\", \"kind\": \"prop\", \"box\": {\"x0\": 0.27, \"y0\": 0.46, \"x1\": 0.71, \"y1\": 0.65}, \"parts\": [{\"id\": \"body\", \"name\": \"the red round balloon body\", \"kind\": \"surface\", \"thin\": false}, {\"id\": \"highlight\", \"name\": \"the pale pink round highlight\", \"kind\": \"other\", \"thin\": false}]}, {\"id\": \"gas-tank\", \"name\": \"the blue gas cylinder with valve\", \"kind\": \"prop\", \"box\": {\"x0\": 0.15, \"y0\": 0.63, \"x1\": 0.57, \"y1\": 0.91}, \"parts\": [{\"id\": \"cylinder\", \"name\": \"the blue cylinder body\", \"kind\": \"surface\", \"thin\": false}, {\"id\": \"bands\", \"name\": \"the dark blue cylinder rings\", \"kind\": \"other\", \"thin\": true}, {\"id\": \"valve\", \"name\": \"the light blue valve nozzle\", \"kind\": \"other\", \"thin\": false}, {\"id\": \"wheel\", \"name\": \"the yellow round valve wheel\", \"kind\": \"other\", \"thin\": false}]}]}",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3953,
+    "cache_read_input_tokens": 935,
+    "output_tokens": 1706,
+    "output_tokens_details": {
+      "thinking_tokens": 551
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3953,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1706,
+        "cache_read_input_tokens": 935,
+        "cache_creation_input_tokens": 3953,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3953
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "request_id": "5398e5af-69dd-40ac-af49-124684587840",
+  "seconds": 17.0,
+  "error": null,
+  "backend": "claude_code",
+  "list_cost_usd": 0.065939
+}

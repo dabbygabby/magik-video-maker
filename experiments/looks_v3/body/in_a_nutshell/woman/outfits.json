@@ -1,0 +1,55 @@
+{
+ "a": {
+  "top": {
+   "colour": "#D9A21B",
+   "length": "knee",
+   "sleeves": "long",
+   "sleeve_colour": "",
+   "cuff_colour": ""
+  },
+  "bottom": {
+   "kind": "trousers",
+   "colour": "#B03A2E"
+  },
+  "shoes": {
+   "colour": "#4A2E1E"
+  },
+  "keep": []
+ },
+ "b": {
+  "top": {
+   "colour": "#D9A21B",
+   "length": "knee",
+   "sleeves": "long",
+   "sleeve_colour": "",
+   "cuff_colour": ""
+  },
+  "bottom": {
+   "kind": "trousers",
+   "colour": "#B03A2E"
+  },
+  "shoes": {
+   "colour": "#4A2E1E"
+  },
+  "keep": []
+ },
+ "c": {
+  "top": {
+   "colour": "#D9A21B",
+   "length": "knee",
+   "sleeves": "long",
+   "sleeve_colour": "",
+   "cuff_colour": "#B03A2E"
+  },
+  "bottom": {
+   "kind": "trousers",
+   "colour": "#B03A2E"
+  },
+  "shoes": {
+   "colour": "#4A2E1E"
+  },
+  "keep": [
+   "collar"
+  ]
+ }
+}

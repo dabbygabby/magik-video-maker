@@ -1,0 +1,40 @@
+
+== lowpoly_scene_art  1170x2280
+run                    paths      KB  fills  trace s render s  diff%  map_cl map_orig
+fine                  11,036   5,083  10605     2.68     1.31   1.47    1.24     1.11
+medium                 1,518   1,698   1508     2.27     0.31   2.06    1.64     1.57
+coarse                   314     720    314     2.10     0.25   2.97    2.48     2.49
+vtracer_defaults       2,290     752   2276     0.26     0.25  11.52   12.85    12.13
+medium_simplified      1,518     689   1508     2.25     0.30   2.07    1.65     1.57
+medium_polygon         1,518     336   1508     2.26     0.30   2.06    1.64     1.57
+medium_cutout          1,203   1,342   1176     2.14     0.31   2.20    1.82     1.77
+medium_24_colours      1,429   1,694     24     2.32     0.30   4.37    4.05     4.01
+colour shares % (palette: reference / fine / medium / coarse)
+  #e4a05d     4.8     4.5     4.6     4.5
+  #ba6842     8.1     8.6     8.4     9.3
+  #7e3c22     8.0     8.3     8.7     8.1
+  #6b4e60     6.7     6.3     6.3     5.9
+  #4c2415    11.8    12.6    12.4    13.9
+  #24274c    10.9    11.2     9.6    10.6
+  #0a122f    35.7    35.4    37.3    38.3
+  #1f0e0c    14.1    13.1    12.7     9.4
+
+== paper_editorial_1  1170x2276
+run                    paths      KB  fills  trace s render s  diff%  map_cl map_orig
+fine                   8,238   3,437   5604     3.24     0.36   2.33    1.16     1.14
+medium                 1,344   1,231   1276     3.05     0.24   2.72    1.55     1.57
+coarse                   306     510    296     2.88     0.25   3.82    2.59     2.52
+vtracer_defaults       2,676     893   2526     0.84     0.25   4.69    3.86     3.48
+medium_simplified      1,344     619   1276     2.97     0.25   2.75    1.56     1.59
+medium_polygon         1,344     258   1276     2.93     0.25   2.71    1.54     1.56
+medium_cutout          1,182   1,068   1089     2.88     0.25   2.74    1.66     1.70
+medium_24_colours      1,247   1,171     24     3.02     0.25   3.21    2.10     2.08
+colour shares % (palette: reference / fine / medium / coarse)
+  #f5f3ee    20.4    12.9     0.2     0.2
+  #efeae5    25.5    31.8    45.3    35.9
+  #e5dfd8    13.1    12.4    12.3    28.1
+  #d7d2cd    11.3    13.6    12.8     6.2
+  #bfbbb6     5.2     4.9     4.8     5.0
+  #e0af8e     2.7     2.7     2.7     2.7
+  #a6745a     4.1     4.3     4.3     4.3
+  #272620    17.6    17.4    17.4    17.4

@@ -14,6 +14,7 @@ import struct
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 import zlib
 from pathlib import Path
 
@@ -21,6 +22,7 @@ import numpy as np
 
 from reelgen.config import ROOT
 from reelgen.hello import _mulberry32, mouth_keys
+from reelgen import rig as rigmod
 from reelgen import styles
 from reelgen.job import Job, StageError
 from reelgen.stages.s5_plan import pose_entry, pose_geometry
@@ -113,7 +115,7 @@ _ANY_BANNED = [
     (r"<iframe\b", "<iframe>"),
     (r"<video\b", "<video>"),
     (r"<audio\b", "<audio>"),
-    (r"<text\b", "<text> (no text of any kind)"),
+    (r"<text\b", "<text> (no SVG <text> elements: words go in HTML stickers or cards, max 3 words)"),
     (r"\son[a-z]+\s*=", "on*= event attribute"),
 ]
 _RESERVED_SEL = re.compile(r"""["'`][^"'`]*?(\.flip|\.shot-in|\.shot|\.cam|\.var|\.fg-set|\.set-angle|#captions|#label)(?![\w-])""")
@@ -243,6 +245,122 @@ def _node_check(js: str) -> str | None:
     return f"{msg} (js line {line_no})" if line_no else msg
 
 
+# ---- null origins, placeholder output, missing selectors, long stickers (found on 1-rupee-p1, 2026-11-20)
+_NULL_ORIGIN = re.compile(r"""['"]?\b(svgOrigin|transformOrigin)['"]?\s*:\s*(null|undefined|(['"`])\s*\3)""")
+_PLACEHOLDER_WHOLE = re.compile(r"^\s*\(?(?:PLACEHOLDER|TODO|TBD|FIXME|N/?A|\.{3}|…|(?:see|same as|as|unchanged from|omitted|truncated)(?: (?:above|below|before|previous|earlier))?)\)?\.?\s*$", re.I)
+_LIT_LOOKUP = re.compile(r"""\bk\s*\.\s*(?:(?:el|all)|m\s*\.\s*\w+)\s*\(\s*(['"])([^'"`$\\]*)\1\s*,|\bk\s*\.\s*(?:el|all)\s*\(\s*(['"])([^'"`$\\]*)\3\s*\)""")
+_DYNAMIC_DOM = re.compile(r"createElement|innerHTML|outerHTML|insertAdjacentHTML|appendChild|\.append\s*\(|\.prepend\s*\(|cloneNode|classList|className|setAttribute\s*\(\s*['\"]class|\.id\s*=")
+# classes / ids the shell, the kit or the k.m helpers always provide inside a shot
+_KIT_CLASSES = {"actor", "var", "flip", "prop", "props", "fx", "fg", "fg-edge", "fg-set", "set", "set-angle", "cam", "shot",
+                "shot-in", "w", "hl", "em", "sticker", "kit-light", "cont", "clip"}
+_SIMPLE_SEL = re.compile(r"^[\w\s.#>+~-]+$")
+MAX_STICKER_WORDS = 3
+
+
+def _origin_problems(sid: str, js: str) -> list[str]:
+    out = []
+    for m in _NULL_ORIGIN.finditer(js):
+        out.append(f"shot {sid} js: {m.group(1)}: {m.group(2)} crashes GSAP when the tween starts (and stops the whole clip); "
+                   f"use a string like '50% 50%', k.pivot(...) only after checking it is not null, or drop the key")
+    return out
+
+
+def _placeholder_problems(where: str, text) -> list[str]:
+    if not isinstance(text, str) or not text.strip():
+        return []
+    if _PLACEHOLDER_WHOLE.match(text) or re.search(r"\bPLACEHOLDER\b", text):
+        return [f"{where}: is a placeholder, write the real content"]
+    return []
+
+
+def _own_names(markup: str) -> tuple[set[str], set[str]]:
+    classes, ids = set(), set()
+    for m in re.finditer(r"""\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')""", markup):
+        classes.update((m.group(1) or m.group(2) or "").split())
+    for m in re.finditer(r"""\bid\s*=\s*(?:"([^"]*)"|'([^']*)')""", markup):
+        ids.add(m.group(1) or m.group(2) or "")
+    return classes, ids
+
+
+def _selector_problems(sid: str, part: dict, js: str, extra_markup: str = "") -> list[str]:
+    if _DYNAMIC_DOM.search(js):
+        return []
+    markup = "\n".join([str(part.get(f) or "") for f in ("props", "fg", "fx")] + [extra_markup])
+    classes, ids = _own_names(markup)
+    out = []
+    for m in _LIT_LOOKUP.finditer(js):
+        sel = (m.group(2) if m.group(2) is not None else m.group(4) or "").strip()
+        if not sel or not _SIMPLE_SEL.match(sel):
+            continue
+        toks = re.findall(r"[.#]([\w-]+)", sel)
+        if any(t in ("set", "set-angle") or t.startswith("set-") for t in toks):
+            continue  # targets the set art (not this shot's markup)
+        missing = []
+        for kind, name in re.findall(r"([.#])([\w-]+)", sel):
+            if kind == "." and (name in _KIT_CLASSES or name.startswith("set-")):
+                continue
+            if kind == "#" and name.startswith(sid):
+                continue  # kit-made ids (#<sid>-<cid>...)
+            if (kind == "." and name not in classes) or (kind == "#" and name not in ids):
+                missing.append(kind + name)
+        if missing:
+            out.append(f"shot {sid} js: k lookup '{sel}' finds nothing: {', '.join(missing)} is not in this shot's "
+                       f"props/fg/fx markup (add the element there, or drop the lookup)")
+    return out
+
+
+class _TextWalk(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.svg = 0
+        self.skip = 0
+        self.stack: list[list] = []   # [tag, text]
+        self.found: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "svg":
+            self.svg += 1
+        if tag in ("style", "script"):
+            self.skip += 1
+        if tag not in ("br", "img", "hr", "input"):
+            self.stack.append([tag, ""])
+
+    def handle_endtag(self, tag):
+        if tag == "svg":
+            self.svg = max(0, self.svg - 1)
+        if tag in ("style", "script"):
+            self.skip = max(0, self.skip - 1)
+        while self.stack:
+            t, txt = self.stack.pop()
+            if txt.strip() and not self.svg:
+                self.found.append(txt.strip())
+            if t == tag:
+                break
+
+    def handle_data(self, data):
+        if self.stack and not self.skip:
+            self.stack[-1][1] += data
+
+
+def sticker_text_problems(sid: str, part: dict) -> list[str]:
+    out = []
+    for f in ("props", "fg", "fx"):
+        markup = part.get(f)
+        if not isinstance(markup, str) or "<" not in markup:
+            continue
+        w = _TextWalk()
+        try:
+            w.feed(markup)
+            w.close()
+        except Exception:
+            continue
+        for txt in w.found:
+            n = len([t for t in txt.split() if re.search(r"\w", t)])
+            if n > MAX_STICKER_WORDS:
+                out.append(f"shot {sid} {f}: text '{txt[:40]}' has {n} words; at most {MAX_STICKER_WORDS} words per sticker or card")
+    return out
+
+
 def _scan(where: str, text, js: bool, probs: list[str]) -> None:
     if not isinstance(text, str):
         return
@@ -251,12 +369,31 @@ def _scan(where: str, text, js: bool, probs: list[str]) -> None:
             probs.append(f"{where}: remove {label}")
 
 
-def part_problems(kind: str, part_id: str, part: dict) -> list[str]:
-    """Static checks for ONE creative part: a setting ({css, html}) or a shot ({props, fg, js, css?})."""
+def shot_context(plan: dict, settings: dict | list, sid: str) -> dict:
+    """Keyword arguments for `part_problems("shot", sid, ...)`: the set art markup the shot may look elements up in, and
+    whether its literal selectors can be checked at all (a `continuous` shot is merged into the previous shot's DOM,
+    so `k.el` can find that shot's elements too). `settings` is {id: {html}} or the creative `settings` list."""
+    by = settings if isinstance(settings, dict) else {x.get("id"): x for x in settings or []}
+    shots = plan.get("shots", [])
+    i = next((n for n, x in enumerate(shots) if x.get("id") == sid), None)
+    if i is None:
+        return {}
+    cur = shots[i]
+    prev = shots[i - 1] if i else None
+    merged = bool(prev) and cur.get("transition_in") == "continuous" and prev.get("setting") == cur.get("setting") \
+        and prev.get("angle") == cur.get("angle")
+    return {"extra_markup": str((by.get(cur.get("setting")) or {}).get("html") or ""), "check_selectors": not merged}
+
+
+def part_problems(kind: str, part_id: str, part: dict, extra_markup: str = "", check_selectors: bool = True) -> list[str]:
+    """Static checks for ONE creative part: a setting ({css, html}) or a shot ({props, fg, js, css?}).
+    `shot_context` gives the keyword arguments for a shot (the set art its lookups may target)."""
     probs: list[str] = []
     if kind == "setting":
         _scan(f"setting '{part_id}' html", part.get("html", ""), False, probs)
         _scan(f"setting '{part_id}' css", part.get("css", ""), False, probs)
+        for f in ("html", "css"):
+            probs += _placeholder_problems(f"setting '{part_id}' {f}", part.get(f))
         ok = re.compile(rf"^\.set-{re.escape(str(part_id))}(?![\w-])")
         for sel in _css_selectors(part.get("css", "") or ""):
             if not ok.match(sel):
@@ -274,6 +411,13 @@ def part_problems(kind: str, part_id: str, part: dict) -> list[str]:
         if _TWEEN_CAM.search(js):
             probs.append(f"shot {sid} js: do not animate k.cam (the kit owns the camera)")
         probs += actor_move_problems(sid, js)
+        for f in ("props", "fg", "fx", "css"):
+            probs += _placeholder_problems(f"shot {sid} {f}", part.get(f))
+        probs += _placeholder_problems(f"shot {sid} js", js)
+        probs += _origin_problems(sid, js)
+        if check_selectors:
+            probs += _selector_problems(sid, part, js, extra_markup)
+        probs += sticker_text_problems(sid, part)
         err = _node_check(js)
         if err:
             probs.append(f"shot {sid} js: syntax error, {err}")
@@ -313,7 +457,7 @@ def static_problems(creative: dict, plan: dict) -> list[str]:
     for s in settings:
         probs += part_problems("setting", s.get("id"), s)
     for s in shots:
-        probs += part_problems("shot", s.get("id"), s)
+        probs += part_problems("shot", s.get("id"), s, **shot_context(plan, settings, s.get("id")))
     _scan("css", creative.get("css", ""), False, probs)
 
     sid_alt = "|".join(re.escape(x) for x in plan_sids) or "s\\d+"
@@ -341,6 +485,118 @@ def _grain_png(size: int = 512, seed: int = 7) -> bytes:
 
     return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 0, 0, 0, 0))
             + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+
+
+# ---------------------------------------------------------------- code-made textures
+def _png_bytes(px: np.ndarray) -> bytes:
+    """px: (h, w) uint8 -> grayscale PNG, or (h, w, 2) -> grayscale+alpha PNG."""
+    h, w = px.shape[:2]
+    ctype = 0 if px.ndim == 2 else 4
+    raw = b"".join(b"\x00" + px[y].tobytes() for y in range(h))
+
+    def chunk(tag: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+
+    return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, ctype, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
+
+
+def _wrap_noise(rng, size: int, sx: float, sy: float | None = None) -> np.ndarray:
+    """Seamless gaussian-blurred noise (blur done in the frequency domain, so it wraps), scaled to mean 0, std 1."""
+    sy = sx if sy is None else sy
+    n = rng.normal(0, 1, (size, size))
+    fy = np.fft.fftfreq(size)[:, None]
+    fx = np.fft.fftfreq(size)[None, :]
+    k = np.exp(-2 * (np.pi ** 2) * ((fx * sx) ** 2 + (fy * sy) ** 2))
+    out = np.fft.ifft2(np.fft.fft2(n) * k).real
+    return (out - out.mean()) / (out.std() or 1.0)
+
+
+def _smooth(x: np.ndarray, lo: float, hi: float) -> np.ndarray:
+    t = np.clip((x - lo) / (hi - lo), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def _la(alpha: np.ndarray, gray: int = 24) -> np.ndarray:
+    a = np.clip(alpha * 255 + 0.5, 0, 255).astype(np.uint8)
+    return np.stack([np.full_like(a, gray), a], axis=-1)
+
+
+def texture_png(kind: str, size: int = 512, seed: int = 11) -> bytes:
+    """A tileable PNG for a texture kind: paper | halftone | hatch | riso (deterministic; ValueError otherwise)."""
+    if kind not in ("paper", "halftone", "hatch", "riso"):
+        raise ValueError(f"unknown texture {kind!r}; choose from paper, halftone, hatch, riso")
+    rng = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:size, 0:size].astype(np.float64)
+    if kind == "paper":
+        mottle = _wrap_noise(rng, size, size / 14)           # soft clouds
+        mid = _wrap_noise(rng, size, size / 60)
+        fine = _wrap_noise(rng, size, 1.2)
+        # fibres: short streaks in a few directions, blended
+        fib = _wrap_noise(rng, size, 9.0, 0.7) * 0.5 + _wrap_noise(rng, size, 0.7, 9.0) * 0.5
+        fib = np.clip(fib, -3, 3)
+        v = 196 + 9 * mottle + 5 * mid + 4 * fine + 6 * np.where(np.abs(fib) > 1.3, fib, 0)
+        return _png_bytes(np.clip(v, 0, 255).astype(np.uint8))
+    if kind == "halftone":
+        n = 24                                                # lattice cells across the tile (even, so it wraps)
+        s = size / n
+        fxv, fyv = xx / s, yy / s
+        k0, l0 = np.round(fxv), np.round(fyv)
+        size_noise = _wrap_noise(rng, size, size / 5)
+        best = np.full((size, size), 1e9)
+        rad = np.zeros((size, size))
+        for dk in (-1, 0, 1):
+            for dl in (-1, 0, 1):
+                k, l = k0 + dk, l0 + dl
+                ok = ((k + l) % 2 == 0)
+                d = np.hypot(fxv - k, fyv - l) * s
+                cx = ((k * s) % size).astype(int) % size
+                cy = ((l * s) % size).astype(int) % size
+                r = s * (0.40 + 0.07 * size_noise[cy, cx])
+                upd = ok & (d < best)
+                best = np.where(upd, d, best)
+                rad = np.where(upd, r, rad)
+        return _png_bytes(_la(np.clip(rad - best + 0.6, 0, 1) * 0.9))
+    if kind == "hatch":
+        n = 56                                                # lines across the tile
+        wob = _wrap_noise(rng, size, 40) * 0.22 + _wrap_noise(rng, size, 6) * 0.05
+        ph = (xx + yy) * n / size + wob
+        f = ph - np.floor(ph)
+        line = _smooth(0.28 - np.abs(f - 0.5), 0.0, 0.1)
+        # small short gaps (fine noise), per-line weight, and a very gentle low-frequency density drift (about +-15%)
+        gaps = _smooth(_wrap_noise(rng, size, 2.5) + 2.0, 0.0, 1.2)
+        per_line = rng.uniform(0.75, 1.0, n)[np.floor(ph).astype(int) % n]
+        drift = 1 + 0.15 * np.clip(_wrap_noise(rng, size, 90), -1.5, 1.5)
+        tooth = _smooth(_wrap_noise(rng, size, 1.0) + 1.3, 0.0, 1.0)
+        return _png_bytes(_la(np.clip(line * gaps * per_line * drift * tooth, 0, 1) * 0.75))
+    # riso: clumped speckle plus faint horizontal streaks
+    clump = _wrap_noise(rng, size, 14)
+    spec = _wrap_noise(rng, size, 0.9)
+    streak = _wrap_noise(rng, size, 30, 1.0)
+    v = spec + 0.9 * clump + 0.5 * streak
+    alpha = _smooth(v, 1.7, 2.6) * 0.9 + _smooth(streak, 1.6, 3.0) * 0.18
+    return _png_bytes(_la(np.clip(alpha, 0, 1)))
+
+
+def texture_layer(tokens: dict) -> tuple[str, str, dict[str, bytes]]:
+    """(html, css, files) for the look's texture overlay; ("", "", {}) when the look has none. Pure function."""
+    tex = (tokens or {}).get("texture") or {}
+    kind = tex.get("kind", "none")
+    try:
+        strength = min(1.0, max(0.0, float(tex.get("strength", 0.0))))
+        scale = min(4.0, max(0.25, float(tex.get("scale", 1.0))))
+    except (TypeError, ValueError):
+        return "", "", {}
+    if kind == "none" or strength <= 0:
+        return "", "", {}
+    if kind not in styles.TEXTURES:
+        raise ValueError(f"unknown texture {kind!r}")
+    blend = tex.get("blend") if tex.get("blend") in styles.TEXTURE_BLENDS else "multiply"
+    px = f"{512 * scale:g}px"
+    path = f"assets/textures/{kind}.png"
+    css = (f'  #texture {{ position:absolute; inset:0; pointer-events:none; background:url("{path}") 0 0 / {px} {px} repeat;\n'
+           f'             opacity:{strength:g}; mix-blend-mode:{blend}; }}\n')
+    return '<div id="texture" data-layout-ignore></div>', css, {path: texture_png(kind)}
 
 
 def _dust(n: int = 36) -> str:
@@ -487,6 +743,9 @@ def _effects_html(tokens: dict) -> str:
     out = []
     if tokens.get("dust", True):
         out.append(f'<div id="dust" data-layout-ignore>{_dust()}</div>')
+    tex_html = texture_layer(tokens)[0]
+    if tex_html:
+        out.append(tex_html)
     if tokens.get("grain", True):
         out.append('<div id="grain" data-layout-ignore></div>')
     if tokens.get("vignette", True):
@@ -683,6 +942,50 @@ def actor_plan(shots: list[dict]) -> dict:
     return out
 
 
+def rig_items(cid: str, shots: list[dict], hose: dict, table: dict, sc: float, ground: tuple[float, float],
+              props: dict) -> list[dict]:
+    """What a rigged actor does with its limbs over a group, as items for rig.track: gestures (and the old arm
+    actions) from `acting`, and `reach` actions. A reach goes to a spot on the actor's own body or to a free-standing
+    library prop of the group; `props` is {instance or library id: (lib_props entry, prop asset)}. The prop's grip
+    point is turned from frame pixels into the actor's drawing units, from where the actor stands at that moment
+    (its entry in that shot, or the end of a walk that finished before the reach)."""
+    names = set(rigmod.gesture_names()) | set(rigmod.LEGACY)
+    gx0, gy0 = ground
+    items: list[dict] = []
+    for shot in shots:
+        for ch in shot.get("characters", []):
+            if ch.get("id") != cid:
+                continue
+            for a in ch.get("acting") or []:
+                if action_name(a) in names and isinstance(a.get("t"), (int, float)):
+                    items.append({"t": float(a["t"]), "pose": action_name(a), "hold": float(a.get("dur") or 0.8)})
+            acts = [a for a in ch.get("actions") or [] if isinstance(a.get("t"), (int, float))]
+            for a in acts:
+                if action_name(a) != "reach":
+                    continue
+                hand, to = ("l" if a.get("hand") == "l" else "r"), a.get("to")
+                if to in rigmod.spot_names():
+                    pose = rigmod.spot_reach(to, hand, hose)
+                elif to in props:
+                    hp, pa = props[to]
+                    px, py = float(ch.get("x", 0.5)), float(ch.get("y", 0.8))
+                    for w in sorted(acts, key=lambda w: w["t"]):
+                        if action_name(w) == "walk_to" and w["t"] + float(w.get("dur") or 0) <= a["t"] + 1e-6:
+                            px, py = float(w.get("x", px)), float(w.get("y", py))
+                    ax, ay = pa["anchors"]["grip"]
+                    side = -1.0 if hp.get("facing") == "left" else 1.0
+                    sx = hp["x"] * W + (ax - pa["ground"][0]) * hp["scale"] * side
+                    sy = hp["y"] * H + (ay - pa["ground"][1]) * hp["scale"]
+                    face = -1.0 if ch.get("facing") == "left" else 1.0
+                    rest = table.get(ch.get("pose") or "standing") or {}
+                    pose = rigmod.point_reach(gx0 + face * (sx - px * W) / sc - float(rest.get("body_x") or 0),
+                                              gy0 + (sy - py * H) / sc - float(rest.get("body_y") or 0), hand)
+                else:
+                    continue
+                items.append({"t": float(a["t"]), "pose": pose, "hold": float(a.get("dur") or 1.0)})
+    return items
+
+
 def lib_props(shots: list[dict], bible: dict) -> list[dict]:
     """Library props of a group: [{"inst", "id", "shot", "entry", "held_by", "hand", "scale", "x", "y", "enter_t",
     "motion", "facing"}] with unique instance ids (`inst` field, else the library id, `_2`, `_3` for repeats)."""
@@ -818,6 +1121,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         src = ROOT / fonts[key]
         shutil.copy(src, out_dir / "assets/fonts" / src.name)
     (out_dir / "assets/textures/grain.png").write_bytes(_grain_png())
+    for rel, data in texture_layer(styles.render_tokens(bible))[2].items():
+        (out_dir / rel).write_bytes(data)
 
     style = bible.get("style", {})
     palette = {k: style.get(k, d) for k, d in (("ground", "#1e140d"), ("ink", "#f2e6d0"),
@@ -831,6 +1136,11 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
 
     bchars = {c["id"]: c for c in bible.get("characters", [])}
     bsets = {s["id"]: s for s in bible.get("settings", [])}
+    # rubber-hose rigs (docs/rig.md): a character with a hose file is drawn by assets/kit/hose.js in the stances the
+    # rig has (front view), so its gestures and reaches are pose keys instead of rigid arm turns
+    hoses = {cid: h for cid, c in bchars.items()
+             if v2 and c.get("hose") and (h := rigmod.load(job.path(rigmod.hose_file(c))))}
+    rig_tables = {cid: rigmod.poses_for(h) for cid, h in hoses.items()}
     svgs: dict = {}      # (character id, pose, view) -> svg text
     infos: dict = {}     # same key -> {"pivots", "hands", "vb": (w, h), "ground": (x, y)}
 
@@ -838,20 +1148,23 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         bc = bchars.get(cid)
         tq = ((bc or {}).get("views") or {}).get("three_quarter") if (view == "three_quarter" and pose == "standing") else None
         key = (cid, pose, "three_quarter" if tq else "front")
+        rigged = not tq and cid in hoses and pose in rigmod.stance_names(hoses[cid])
         if key not in svgs:
             if tq:
                 entry, vbz, grd = tq, tq.get("viewbox") or [600, 900], tq.get("ground") or [300, 880]
                 p = job.path(tq["svg"])
                 vb, ground = (float(vbz[0]), float(vbz[1])), (float(grd[0]), float(grd[1]))
             else:
-                entry = pose_entry(bc, pose)
-                if pose != "standing" and not entry.get("svg"):
+                # a rigged stance is posed from the standing drawing's own parts, so that is the drawing to measure
+                src = "standing" if rigged else pose
+                entry = pose_entry(bc, src)
+                if src != "standing" and not entry.get("svg"):
                     raise StageError(f"plan puts '{cid}' in pose '{pose}' but the bible has no such pose for it")
-                rel = entry.get("svg") if pose != "standing" else None
+                rel = entry.get("svg") if src != "standing" else None
                 p = job.path(rel or (bc or {}).get("svg") or f"characters/{cid}.svg")
-                if not p.exists() and pose == "standing":
+                if not p.exists() and src == "standing":
                     p = job.path(f"characters/{cid}.svg")
-                vb, ground = pose_geometry(bc, pose)
+                vb, ground = pose_geometry(bc, src)
             if not p.exists():
                 raise StageError(f"plan uses character '{cid}' ({pose}) but {p} does not exist")
             svgs[key] = p.read_text(encoding="utf-8")
@@ -866,7 +1179,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                     if arm not in hands and arm in piv and arm in base["hands"] and arm in base["pivots"]:
                         hands[arm] = [piv[arm][0] + base["hands"][arm][0] - base["pivots"][arm][0],
                                       piv[arm][1] + base["hands"][arm][1] - base["pivots"][arm][1]]
-            infos[key] = {"pivots": piv, "hands": hands, "vb": vb, "ground": ground}
+            infos[key] = {"pivots": piv, "hands": hands, "vb": vb, "ground": ground, "rig": rigged}
         return infos[key] | {"key": key}
 
     props_cache: dict = {}
@@ -940,8 +1253,25 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             inner = []
             for vi, v in enumerate(vlist):
                 flip = f' left" style="transform-origin:{v["gx"] * sc:.1f}px 50%' if v["facing"] == "left" else ""
-                svg = inline_svg(svgs[v["a"]["key"]], v["prefix"], width="100%", height="100%")
-                for hp in held:
+                v["held"] = []
+                if v["a"]["rig"]:
+                    # the kit mounts the rig into #<prefix>-rigmount; a seated stance brings its own seat, drawn behind
+                    hose = hoses[cid]
+                    seat = ((hose.get("stances") or {}).get(v["pose"]) or {}).get("seat") or ""
+                    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {v["vw"]:g} {v["vh"]:g}" width="100%" '
+                           f'height="100%" overflow="visible"><g id="{v["prefix"]}-chair">{prefix_ids(seat, v["prefix"] + "-chair")}</g>'
+                           f'<g id="{v["prefix"]}-rigmount"></g></svg>')
+                    for hp in held:
+                        # a held prop lives in the hand's own frame: wrist at 0,0, forearm pointing down, palm below it
+                        pa, ps = prop_asset(hp["id"]), hp["scale"]
+                        gp, palm = pa["anchors"]["grip"], float(hose["arms"][hp["hand"]]["palm"])
+                        pre = f"{hid}-prop-{hp['inst']}" + (f"-v{vi}" if vi else "")
+                        v["held"].append({"inst": hp["inst"], "hand": hp["hand"], "markup": f'<g id="{pre}">' + inline_svg(
+                            pa["marked"], pre, x=f"{-gp[0] * ps:.2f}", y=f"{palm - gp[1] * ps:.2f}",
+                            width=f"{pa['vb'][0] * ps:.2f}", height=f"{pa['vb'][1] * ps:.2f}", overflow="visible") + "</g>"})
+                else:
+                    svg = inline_svg(svgs[v["a"]["key"]], v["prefix"], width="100%", height="100%")
+                for hp in ([] if v["a"]["rig"] else held):
                     arm = f"arm-{hp['hand']}"
                     hand = v["a"]["hands"].get(arm)
                     if not hand:
@@ -972,7 +1302,13 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                 "events": ap["events"],
                 "variants": [{"id": v["prefix"], "view": v["view"], "pose": v["pose"], "facing": v["facing"],
                               "origin": f'{v["gx"] * sc:.1f}px {v["gy"] * sc:.1f}px', "pivots": v["a"]["pivots"]}
+                             | ({"rig": True, "held": v["held"]} if v["a"]["rig"] else {})
                              for v in vlist]}
+            if any(v["a"]["rig"] for v in vlist):
+                free = [p for p in props if not p["held_by"]]
+                reel_actors[hid][cid]["track"] = rigmod.track(g["start"], rig_items(
+                    cid, members, hoses[cid], rig_tables[cid], sc, (gx0, gy0),
+                    {p["inst"]: (p, prop_asset(p["id"])) for p in free} | {p["id"]: (p, prop_asset(p["id"])) for p in reversed(free)}))
         # ground library props (held ones live inside their actor's arm group)
         reel_props[hid] = {}
         for pi, hp in enumerate(props):
@@ -1042,6 +1378,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
            .replace("__HAND__", Path(fonts.get("hand", fonts["caption_roman"])).name)
            .replace("__GROUND__", palette["ground"]).replace("__INK__", palette["ink"])
            .replace("__ACCENT__", palette["accent"]).replace("__ACCENT_RIM_STRONG__", _rgba(palette["accent"], .75)).replace("__ACCENT_RIM__", _rgba(palette["accent"], .45)).replace("__LABELY__", str(cfg.get("label_y", 300))).replace("__CARDY__", str(cfg.get("card_y", 210))).replace("__HUDY__", str(cfg.get("hud_y", 190))))
+    css += texture_layer(tokens)[1]
     creative_css = "\n".join([s.get("css", "") for s in creative.get("settings", [])] + [creative.get("css", "")])
     for fid in hosts:
         creative_css = _expand_follower_css(creative_css, fid)
@@ -1052,6 +1389,11 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             "palette": palette, "pivots": pivots}
     if v2:
         reel.update(hosts=hosts, trans=trans, actors=reel_actors, props=reel_props)
+    used_rigs = {cid for acts in reel_actors.values() for cid, a in acts.items() if any(v.get("rig") for v in a["variants"])}
+    if used_rigs:
+        shutil.copy(ROOT / "assets/kit/hose.js", out_dir / "assets/kit/hose.js")
+        reel.update(rigs={c: hoses[c] for c in sorted(used_rigs)}, rig_poses={c: rig_tables[c] for c in sorted(used_rigs)},
+                    gestures=rigmod.gesture_names())
     shot_fns = ",\n".join(
         f'{json.dumps(s["id"])}: function (tl, k) {{\n{cshots.get(s["id"], {}).get("js", "")}\n}}' for s in plan["shots"])
     cap_track = 3 if any_overlap else 2
@@ -1079,7 +1421,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
       {_caption_html(plan)}
     </div>
   </div>
-  <script src="assets/kit/kit_motion.js"></script>
+  <script src="assets/kit/kit_motion.js"></script>{chr(10) + '  <script src="assets/kit/hose.js"></script>' if used_rigs else ""}
   <script src="assets/kit/kit.js"></script>
   <script>window.REEL = {_json_script(reel)};</script>
   <script>window.REEL_SHOTS = {{

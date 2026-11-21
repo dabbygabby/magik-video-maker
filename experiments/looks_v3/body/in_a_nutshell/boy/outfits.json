@@ -1,0 +1,59 @@
+{
+ "a": {
+  "top": {
+   "colour": "#A83A32",
+   "length": "hip",
+   "sleeves": "short",
+   "sleeve_colour": "",
+   "cuff_colour": ""
+  },
+  "bottom": {
+   "kind": "shorts",
+   "colour": "#2F5DA8"
+  },
+  "shoes": {
+   "colour": "#1E1A1A"
+  },
+  "keep": [
+   "shirt"
+  ]
+ },
+ "b": {
+  "top": {
+   "colour": "#365C9A",
+   "length": "hip",
+   "sleeves": "short",
+   "sleeve_colour": "",
+   "cuff_colour": ""
+  },
+  "bottom": {
+   "kind": "shorts",
+   "colour": "#1E1A1A"
+  },
+  "shoes": {
+   "colour": "#D23B2E"
+  },
+  "keep": [
+   "shirt"
+  ]
+ },
+ "d": {
+  "top": {
+   "colour": "#D23B2E",
+   "length": "hip",
+   "sleeves": "short",
+   "sleeve_colour": "",
+   "cuff_colour": ""
+  },
+  "bottom": {
+   "kind": "shorts",
+   "colour": "#2F5DA8"
+  },
+  "shoes": {
+   "colour": "#1E1A1A"
+  },
+  "keep": [
+   "collar"
+  ]
+ }
+}

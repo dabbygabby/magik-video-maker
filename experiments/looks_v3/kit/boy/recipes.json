@@ -1,0 +1,149 @@
+[
+ {
+  "skin": "#E4AA7E",
+  "hair": "#3B302D",
+  "eyes": "#4A3A2C",
+  "top": "dome",
+  "fringe": "notch",
+  "notch_at": 0.14,
+  "sides": "short",
+  "volume": 1.04,
+  "extras": [],
+  "eye_size": 1.1,
+  "eye_gap": 1.0,
+  "brow_tilt": 2.0,
+  "brow_lift": 0.015,
+  "mouth_size": 1.08,
+  "mouth_dx": 0.0,
+  "facial_hair": "none",
+  "facial_hair_colour": "",
+  "glasses": false,
+  "bindi": "",
+  "cap": "",
+  "own": false,
+  "id": "a",
+  "idea": "Classic Chintu: short messy black hair with an off-centre parting, red T-shirt and blue shorts, a skinny restless kid with big eyes and a wide grin.",
+  "outfit": {
+   "top": {
+    "colour": "#CC4536",
+    "length": "hip",
+    "sleeves": "short",
+    "sleeve_colour": "",
+    "cuff_colour": ""
+   },
+   "bottom": {
+    "kind": "shorts",
+    "colour": "#3A62A6"
+   },
+   "shoes": {
+    "colour": "#E8DCC8"
+   },
+   "collar": {
+    "style": "round",
+    "colour": ""
+   }
+  },
+  "build": {
+   "body_width": 0.84,
+   "limb_length": 1.0
+  }
+ },
+ {
+  "skin": "#E4AA7E",
+  "hair": "#3B302D",
+  "eyes": "#4A3A2C",
+  "top": "dome",
+  "fringe": "arc",
+  "notch_at": 0.0,
+  "sides": "ear",
+  "volume": 0.98,
+  "extras": [],
+  "eye_size": 1.08,
+  "eye_gap": 1.02,
+  "brow_tilt": 0.0,
+  "brow_lift": 0.01,
+  "mouth_size": 1.05,
+  "mouth_dx": 0.0,
+  "facial_hair": "none",
+  "facial_hair_colour": "",
+  "glasses": false,
+  "bindi": "",
+  "cap": "#3A62A6",
+  "own": false,
+  "id": "b",
+  "idea": "Explorer Chintu: a blue cap pulled over a straight-cut fringe, red T-shirt with long khaki trousers, the curious kid out on an adventure.",
+  "outfit": {
+   "top": {
+    "colour": "#CC4536",
+    "length": "hip",
+    "sleeves": "short",
+    "sleeve_colour": "",
+    "cuff_colour": ""
+   },
+   "bottom": {
+    "kind": "trousers",
+    "colour": "#B89A6E"
+   },
+   "shoes": {
+    "colour": "#4A3F3A"
+   },
+   "collar": {
+    "style": "none",
+    "colour": ""
+   }
+  },
+  "build": {
+   "body_width": 0.82,
+   "limb_length": 1.03
+  }
+ },
+ {
+  "skin": "#E4AA7E",
+  "hair": "#3B302D",
+  "eyes": "#4A3A2C",
+  "top": "dome",
+  "fringe": "high",
+  "notch_at": 0.0,
+  "sides": "short",
+  "volume": 1.06,
+  "extras": [],
+  "eye_size": 1.1,
+  "eye_gap": 0.98,
+  "brow_tilt": 3.0,
+  "brow_lift": 0.02,
+  "mouth_size": 1.1,
+  "mouth_dx": 0.0,
+  "facial_hair": "none",
+  "facial_hair_colour": "",
+  "glasses": true,
+  "bindi": "",
+  "cap": "",
+  "own": false,
+  "id": "c",
+  "idea": "Bookish Chintu: round glasses, a big tousled mop of black hair with a high forehead, a red long-sleeved top with blue cuffs and dark grey shorts.",
+  "outfit": {
+   "top": {
+    "colour": "#CC4536",
+    "length": "hip",
+    "sleeves": "long",
+    "sleeve_colour": "",
+    "cuff_colour": "#3A62A6"
+   },
+   "bottom": {
+    "kind": "shorts",
+    "colour": "#5A5550"
+   },
+   "shoes": {
+    "colour": "#3A62A6"
+   },
+   "collar": {
+    "style": "round",
+    "colour": "#3A62A6"
+   }
+  },
+  "build": {
+   "body_width": 0.8,
+   "limb_length": 1.05
+  }
+ }
+]

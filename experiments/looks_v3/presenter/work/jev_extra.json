@@ -1,0 +1,54 @@
+{
+ "requests": 5,
+ "facts": {
+  "reference_itself": {
+   "three_quarter": 0.18,
+   "organic": 0.23,
+   "soft_planes": 0.73,
+   "white_border": 0.11,
+   "same_hand": 0.96
+  },
+  "new": {
+   "three_quarter": 0.24,
+   "organic": 0.45,
+   "soft_planes": 0.75,
+   "white_border": 0.05,
+   "same_hand": 0.8
+  },
+  "old": {
+   "three_quarter": 0.19,
+   "organic": 0.21,
+   "soft_planes": 0.62,
+   "white_border": 0.84,
+   "same_hand": 0.6
+  }
+ },
+ "diagnostic": [
+  {
+   "a": "ours+glasses+beard",
+   "b": "old",
+   "answer": {
+    "type": "choice",
+    "choice": "a",
+    "confidence": 0.72,
+    "probabilities": {
+     "a": 0.86,
+     "b": 0.14
+    }
+   }
+  },
+  {
+   "a": "old",
+   "b": "ours+glasses+beard",
+   "answer": {
+    "type": "choice",
+    "choice": "b",
+    "confidence": 0.72,
+    "probabilities": {
+     "a": 0.14,
+     "b": 0.86
+    }
+   }
+  }
+ ]
+}

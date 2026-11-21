@@ -1,0 +1,38 @@
+{
+ "traced_points_reused": 7238,
+ "paths": 40,
+ "fresh_points": 0,
+ "points_by_source_part": {
+  "neck": 554,
+  "tshirt": 189,
+  "jacket": 333,
+  "ears": 386,
+  "face_skin": 725,
+  "beard": 1434,
+  "nose": 143,
+  "mouth": 1314,
+  "eyes:l": 735,
+  "eyes:r": 727,
+  "brows:l": 97,
+  "brows:r": 109,
+  "cap": 492
+ },
+ "kb": 125.7,
+ "groups": [
+  "body/cardigan",
+  "body/neck",
+  "body/tshirt",
+  "head/beanie",
+  "head/brows/brow-l",
+  "head/brows/brow-r",
+  "head/ears",
+  "head/eyes/eye-l",
+  "head/eyes/eye-r",
+  "head/face",
+  "head/moustache",
+  "head/mouth-closed",
+  "head/mouth-half",
+  "head/mouth-open",
+  "head/nose"
+ ]
+}

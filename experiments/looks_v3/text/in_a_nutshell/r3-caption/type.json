@@ -1,0 +1,248 @@
+{
+ "id": "r3-caption",
+ "found": true,
+ "text": "How long",
+ "lines": [
+  "How long"
+ ],
+ "case": "sentence",
+ "box": [
+  272,
+  1108,
+  469,
+  1166
+ ],
+ "align": "center",
+ "slant": 0.0,
+ "letter_height": 29,
+ "x_height": 21,
+ "glyph_height": 28.0,
+ "stroke": 6.0,
+ "line_height": null,
+ "fill": "#fdfdfc",
+ "outline": {
+  "color": "#191513",
+  "width": 3
+ },
+ "soft_edge": 6,
+ "shadow": null,
+ "font": {
+  "family": "Manrope",
+  "weight": 600,
+  "italic": false,
+  "file": "assets/fonts/google/Manrope-600.ttf",
+  "source": "https://fonts.google.com/specimen/Manrope",
+  "score": 0.5995,
+  "margin": 0.0486,
+  "match": "fair"
+ },
+ "match": "fair",
+ "styles": [
+  {
+   "look": "bold geometric sans, white with dark outline",
+   "text": "How long",
+   "fill": "#fdfdfc",
+   "candidates": [
+    {
+     "family": "Manrope",
+     "weight": 600,
+     "italic": false,
+     "score": 0.5995,
+     "iou": 0.6068,
+     "tracking": 0.0323,
+     "stroke_ratio": 0.838
+    },
+    {
+     "family": "Manrope",
+     "weight": 700,
+     "italic": false,
+     "score": 0.5912,
+     "iou": 0.5921,
+     "tracking": 0.0215,
+     "stroke_ratio": 0.77
+    },
+    {
+     "family": "Outfit",
+     "weight": 600,
+     "italic": false,
+     "score": 0.5509,
+     "iou": 0.5509,
+     "tracking": 0.01,
+     "stroke_ratio": 0.668
+    },
+    {
+     "family": "Manrope",
+     "weight": 500,
+     "italic": false,
+     "score": 0.505,
+     "iou": 0.5187,
+     "tracking": 0.0427,
+     "stroke_ratio": 1.006
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 700,
+     "italic": false,
+     "score": 0.498,
+     "iou": 0.498,
+     "tracking": -0.0139,
+     "stroke_ratio": 0.673
+    },
+    {
+     "family": "DM Sans",
+     "weight": 700,
+     "italic": false,
+     "score": 0.4853,
+     "iou": 0.4853,
+     "tracking": -0.0136,
+     "stroke_ratio": 0.698
+    },
+    {
+     "family": "Outfit",
+     "weight": 700,
+     "italic": false,
+     "score": 0.4775,
+     "iou": 0.4775,
+     "tracking": 0.0136,
+     "stroke_ratio": 0.587
+    },
+    {
+     "family": "Figtree",
+     "weight": 700,
+     "italic": false,
+     "score": 0.4739,
+     "iou": 0.4739,
+     "tracking": -0.01,
+     "stroke_ratio": 0.666
+    },
+    {
+     "family": "Fredoka",
+     "weight": 700,
+     "italic": false,
+     "score": 0.455,
+     "iou": 0.4573,
+     "tracking": 0.0238,
+     "stroke_ratio": 0.473
+    },
+    {
+     "family": "M PLUS Rounded 1c",
+     "weight": 800,
+     "italic": false,
+     "score": 0.4052,
+     "iou": 0.4052,
+     "tracking": -0.0071,
+     "stroke_ratio": 0.63
+    },
+    {
+     "family": "Nunito",
+     "weight": 900,
+     "italic": false,
+     "score": 0.3538,
+     "iou": 0.3846,
+     "tracking": -0.0714,
+     "stroke_ratio": 0.485
+    },
+    {
+     "family": "Montserrat",
+     "weight": 500,
+     "italic": false,
+     "score": 0.3494,
+     "iou": 0.3833,
+     "tracking": -0.0765,
+     "stroke_ratio": 0.906
+    },
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": true,
+     "score": 0.2716,
+     "iou": 0.3269,
+     "tracking": -0.1121,
+     "stroke_ratio": 0.459
+    }
+   ],
+   "size": 40.0,
+   "cap_height": 29,
+   "x_height": 21,
+   "font": {
+    "family": "Manrope",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/Manrope-600.ttf",
+    "source": "https://fonts.google.com/specimen/Manrope",
+    "score": 0.5995,
+    "margin": 0.0486,
+    "match": "fair"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "How long",
+   "fill": "#fdfdfd",
+   "box": [
+    281,
+    1117,
+    460,
+    1157
+   ],
+   "size": 40.0,
+   "tracking": 1.29,
+   "x": 278.0,
+   "baseline": 1146.0
+  }
+ ],
+ "picture": [
+  739,
+  1438
+ ],
+ "reading": {
+  "lines": [
+   "How long"
+  ],
+  "styles": [
+   {
+    "look": "bold geometric sans, white with dark outline",
+    "fonts": [
+     {
+      "family": "Plus Jakarta Sans",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "DM Sans",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Manrope",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Outfit",
+      "weight": 600,
+      "italic": false
+     },
+     {
+      "family": "Figtree",
+      "weight": 700,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "How long",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"278.0\" y=\"1146.0\" font-family=\"&apos;Manrope&apos;\" font-weight=\"600\" font-style=\"normal\" font-size=\"40.0\" letter-spacing=\"1.29\" fill=\"#fdfdfd\" stroke=\"#191513\" stroke-width=\"6.0\" stroke-linejoin=\"round\" paint-order=\"stroke\" xml:space=\"preserve\">How long</text>",
+ "drawn_by": "browser",
+ "diff": 0.0976,
+ "seconds": 0.8
+}

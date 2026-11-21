@@ -122,10 +122,13 @@ screen. Staging simulates each group the way it plays and fixes the plan determi
 Prompts are story-neutral; the genre and mood come from the bible's `story` block (horror stays horror). Per story:
 1. Bible: `scripts/new_story_bible.py --video … --transcript … --job <story>-design` (S1 + S4 only).
 2. `reelgen script --bible <that bible> --story <id>`.
+   One standalone reel instead of a 3-part series (decided 2026-11-19, first test: `work/playbook`, a brief of
+   another creator's reel retold): `reelgen script --parts 1 ...` (the prompts say "one-reel"; the part gets no
+   "PART 1" label). Then hooks / polish / `make --part 1` as usual.
 3. Design kit: `scripts/design_from_spec.py <spec>` from a spec JSON (`work/<design job>/design_spec.json`, example in
    `docs/example_design_spec.json`: rig/views/poses/props/angles with briefs, one
-   angle per setting is enough), run with `design.ensure_*` + `poses.ensure_poses` (poses after the others: it
-   rewrites bible.json without the lock). Check the pose sheet: a seated figure must be shorter than standing.
+   angle per setting is enough), run with `design.ensure_*` + `poses.ensure_poses` (since 2026-11-20 every bible write
+   goes through the design kit's lock, so poses can be drawn alongside the rest; the studio does). Check the pose sheet: a seated figure must be shorter than standing.
 3b. `reelgen hooks --story <id> --bible <bible>` (decided 2026-11-18): rewrites each part's opening for Reels (first line
    ≤ 9 words, works without the other parts, no recap opener), adds `hook_text` (on-screen card for the first ~2.5 s,
    also the cover frame) and a CTA line + `cta_text` (follow for the next part / comment) at the end. The plan stage
@@ -150,6 +153,12 @@ Prompts are story-neutral; the genre and mood come from the bible's `story` bloc
      medium; a robot/app character alone in the first 20 s must be a gesturing close-up. The CTA card icon follows
      `cta_kind` (➤ send, ? question, ✓ vote). Shot prompts get `turns` (new element per turn, #n card per item).
    - Sound: one `turn_hit` Freesound pick placed 0.08 s before every turn/reveal line (reveal +2 dB), `turn_hits: true`.
+   **Share-first (2026-11-19):** parts carry `send_to` (must name one specific person with a relative clause: jo/jis…/who),
+   `send_reason` (funny | useful | outrage | awe | so_you) and `takeaway` (3-25 words, required when useful), checked by
+   `check_story_rules`; no line, CTA or card may mention "Part N"; a `send` CTA must name the friend and may not be a
+   generic "share karo". The planner/shot prompts make the [REVEAL] a still, screenshot-able frame (big key words + face).
+   KPIs: `scripts/perf_kpis.py performance/<snapshot>.csv` sorts posts by shares per 1,000 reached (plus saves, likes,
+   average watch and % watched).
 3a. `reelgen condense --from <old story> --story <new id> --parts 2,3 --bible <bible>` (decided 2026-11-19): rewrites
    parts of a finished ~60 s series to today's `part_seconds`, keeping beats, places, characters and numbers and
    dropping the old hook/CTA lines (the part before is passed as context so it still follows what was posted).

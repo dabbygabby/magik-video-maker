@@ -47,6 +47,14 @@ class SessionBlocked(LLMError):
     """The Claude subscription token can't be used right now: a usage limit, or the token expired / was rejected.
     In token_only mode the call waits for a new CLAUDE_CODE_OAUTH_TOKEN in .env instead of failing."""
 
+NOTE_SECTION = ("\n\n## The creator's notes on the previous version\n\n{note}\n\n"
+                "Make a new version that follows these notes; keep everything else that the rules above ask for.\n")
+# with the previous version in the prompt, "keep everything else" can mean keeping what it already says
+PREVIOUS_SECTION = ("\n\n## The previous version\n\n```json\n{previous}\n```\n\n"
+                    "## The creator's notes on it\n\n{note}\n\n"
+                    "Make a new version that changes what these notes ask for and keeps everything else from the previous "
+                    "version as it is (names, wording, choices), while still following every rule above.\n")
+
 
 class LLM:
     def __init__(self, cfg: dict, log_dir: Path):
@@ -240,9 +248,16 @@ class LLM:
     def ask(self, name: str, variables: dict, *, schema: dict | None = None, model: str | None = None,
             effort: str | None = None, max_tokens: int = 16000, images: list[Path] | None = None,
             system: str | None = None, validate: Callable[[Any], None] | None = None,
-            retries: int = 1) -> Any:
+            retries: int = 1, note: str | None = None, previous: Any = None) -> Any:
+        """`note`: the creator's feedback on the previous version of this output (from the studio's "redo with a
+        note"); it is appended to the prompt as its own section. `previous`: that version (JSON-able), shown with the
+        note so Claude changes only what the note asks."""
         model = model or self.cfg["model_default"]
         base_prompt = self.render_prompt(name, variables)
+        if note and note.strip():
+            base_prompt += (PREVIOUS_SECTION.format(previous=json.dumps(previous, ensure_ascii=False, indent=1),
+                                                    note=note.strip()) if previous is not None
+                            else NOTE_SECTION.format(note=note.strip()))
         image_blocks = []
         for img in images or []:
             img = Path(img)

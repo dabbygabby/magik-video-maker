@@ -1,0 +1,29 @@
+{
+ "tag": "lowpoly_part_single_moon",
+ "answers": {
+  "moon": {
+   "type": "box",
+   "box": {
+    "top": 0.27,
+    "bottom": 0.36,
+    "left": 0.72,
+    "right": 0.87
+   },
+   "confidence": 0.86
+  }
+ },
+ "latency_s": 0.5,
+ "usage": {
+  "input_tokens": 3539,
+  "output_tokens": 20
+ },
+ "image_size": [
+  805,
+  1568
+ ],
+ "questions": 1,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

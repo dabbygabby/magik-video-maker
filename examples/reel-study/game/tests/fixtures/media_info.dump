@@ -1,0 +1,51 @@
+HTTP/2 200
+content-type: application/json
+
+{
+ "num_results": 1,
+ "items": [
+  {
+   "code": "DdyqycEINNe",
+   "play_count": 1652790,
+   "ig_play_count": 1652790,
+   "like_count": 37212,
+   "comment_count": 7096,
+   "reshare_count": 32963,
+   "media_repost_count": 1207,
+   "like_and_view_counts_disabled": false,
+   "taken_at": 1792348002,
+   "original_lang_for_translations": "en",
+   "has_audio": true,
+   "video_duration": 70.19999694824219,
+   "coauthor_producers": [],
+   "is_paid_partnership": false,
+   "is_affiliate_post": false,
+   "gen_ai_detection_method": {
+    "detection_method": "NONE"
+   },
+   "user": {
+    "username": "adilet.fndr",
+    "full_name": "Adilet",
+    "pk": "26455618998",
+    "is_verified": false,
+    "account_type": 3
+   },
+   "clips_metadata": {
+    "audio_type": "original_sounds",
+    "original_sound_info": {
+     "original_audio_title": "Original audio",
+     "formatted_clips_media_count": null,
+     "trend_rank": null,
+     "ig_artist": {
+      "username": "adilet.fndr"
+     }
+    },
+    "music_info": null,
+    "mashup_info": {
+     "has_been_mashed_up": false
+    },
+    "template_info": null
+   }
+  }
+ ]
+}

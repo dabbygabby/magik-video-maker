@@ -1,0 +1,79 @@
+{
+ "tag": "paper_ui_boxes_right",
+ "answers": {
+  "like": {
+   "type": "box",
+   "box": {
+    "top": 0.06,
+    "bottom": 0.13,
+    "left": 0.59,
+    "right": 0.81
+   },
+   "confidence": 0.93
+  },
+  "comment": {
+   "type": "box",
+   "box": {
+    "top": 0.23,
+    "bottom": 0.29,
+    "left": 0.61,
+    "right": 0.81
+   },
+   "confidence": 0.87
+  },
+  "repost": {
+   "type": "box",
+   "box": {
+    "top": 0.4,
+    "bottom": 0.46,
+    "left": 0.62,
+    "right": 0.82
+   },
+   "confidence": 0.85
+  },
+  "send": {
+   "type": "box",
+   "box": {
+    "top": 0.58,
+    "bottom": 0.65,
+    "left": 0.61,
+    "right": 0.82
+   },
+   "confidence": 0.71
+  },
+  "save": {
+   "type": "box",
+   "box": {
+    "top": 0.75,
+    "bottom": 0.81,
+    "left": 0.62,
+    "right": 0.82
+   },
+   "confidence": 0.85
+  },
+  "more": {
+   "type": "box",
+   "box": {
+    "top": 0.91,
+    "bottom": 0.95,
+    "left": 0.62,
+    "right": 0.78
+   },
+   "confidence": 0.9
+  }
+ },
+ "latency_s": 0.52,
+ "usage": {
+  "input_tokens": 1599,
+  "output_tokens": 101
+ },
+ "image_size": [
+  325,
+  1299
+ ],
+ "questions": 6,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

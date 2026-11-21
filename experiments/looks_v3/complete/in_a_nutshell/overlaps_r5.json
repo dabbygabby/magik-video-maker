@@ -1,0 +1,86 @@
+{
+ "overlaps": [
+  {
+   "front": "r5-gas-tank",
+   "behind": "r5-clown",
+   "see_through": false,
+   "held_by": "r5-clown",
+   "front_parts": [
+    "gloves"
+   ],
+   "why": "Tank held in front of coat, glove wraps over tank"
+  },
+  {
+   "front": "r5-balloon",
+   "behind": "r5-clown",
+   "see_through": false,
+   "held_by": "r5-clown",
+   "front_parts": [
+    "gloves"
+   ],
+   "why": "Balloon covers coat and arm; upper glove over balloon edge"
+  },
+  {
+   "front": "r5-balloon",
+   "behind": "r5-gas-tank",
+   "see_through": false,
+   "held_by": null,
+   "front_parts": [],
+   "why": "Balloon neck fits over valve nozzle"
+  }
+ ],
+ "relations": {
+  "r5-backdrop": {
+   "in_front_of": [],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r5-headline": {
+   "in_front_of": [],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r5-clown": {
+   "in_front_of": [],
+   "behind": [
+    "r5-gas-tank",
+    "r5-balloon"
+   ],
+   "held_by": null,
+   "held_with": [],
+   "holds": [
+    "r5-gas-tank",
+    "r5-balloon"
+   ]
+  },
+  "r5-gas-tank": {
+   "in_front_of": [
+    "r5-clown"
+   ],
+   "behind": [
+    "r5-balloon"
+   ],
+   "held_by": "r5-clown",
+   "held_with": [
+    "gloves"
+   ],
+   "holds": []
+  },
+  "r5-balloon": {
+   "in_front_of": [
+    "r5-clown",
+    "r5-gas-tank"
+   ],
+   "behind": [],
+   "held_by": "r5-clown",
+   "held_with": [
+    "gloves"
+   ],
+   "holds": []
+  }
+ }
+}

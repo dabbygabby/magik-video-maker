@@ -1,0 +1,498 @@
+{
+ "aarav": {
+  "ok": true,
+  "rest_diff": 0.00611,
+  "shape_diff": 0.00109,
+  "legs": true,
+  "problems": [],
+  "notes": [
+   "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap"
+  ],
+  "limb_diff": {
+   "arm-l": 0.017,
+   "arm-r": 0.024,
+   "leg-l": 0.092,
+   "leg-r": 0.085
+  },
+  "hand_made": false
+ },
+ "aaru": {
+  "ok": true,
+  "rest_diff": 0.00786,
+  "shape_diff": 0.00197,
+  "legs": true,
+  "problems": [],
+  "notes": [
+   "the two hands differ: one changes shape in gestures, the other keeps its drawn shape",
+   "hand r: the drawn hand is kept in every gesture: it holds something or is not one plain shape"
+  ],
+  "limb_diff": {
+   "arm-l": 0.057,
+   "arm-r": 0.055,
+   "leg-l": 0.066,
+   "leg-r": 0.055
+  },
+  "hand_made": false
+ },
+ "aashi": {
+  "ok": true,
+  "rest_diff": 0.00438,
+  "shape_diff": 0.00102,
+  "legs": true,
+  "problems": [],
+  "notes": [],
+  "limb_diff": {
+   "arm-l": 0.033,
+   "arm-r": 0.119,
+   "leg-l": 0.01,
+   "leg-r": 0.005
+  },
+  "hand_made": false
+ },
+ "agent_bot": {
+  "ok": false,
+  "rest_diff": 0.0045,
+  "shape_diff": 0.00143,
+  "legs": false,
+  "problems": [
+   "arm-r loses its look as a rubber-hose limb: 26 % of it differs from the drawing at rest (limit 20 %); a hose is flat colour in stretches, it cannot carry stripes, a second tone or a pattern along the limb",
+   "the arms are too short for this body: in 10 of the library's poses the hand cannot get to its spot (chin, count, ear, hands_on_head, head, phone), by up to 94 units",
+   "pose count: the right hand ends 30 units from its target",
+   "pose hands_on_head: the left hand ends 85 units from its target, the right hand ends 83 units from its target",
+   "pose phone_r: the right hand ends 85 units from its target",
+   "pose phone_l: the left hand ends 87 units from its target",
+   "pose spot head l: the left hand ends 90 units from its target",
+   "pose spot head r: the right hand ends 88 units from its target",
+   "pose spot ear l: the left hand ends 94 units from its target",
+   "pose spot ear r: the right hand ends 92 units from its target",
+   "pose spot chin l: the left hand ends 16 units from its target",
+   "pose spot chin r: the right hand ends 14 units from its target"
+  ],
+  "notes": [
+   "hand l: the drawn hand is kept in every gesture: it is not skin-coloured (a glove, a robot hand)",
+   "hand r: the drawn hand is kept in every gesture: it is not skin-coloured (a glove, a robot hand)",
+   "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down",
+   "no leg groups in the drawing: arms-only rig, the lower body stays as drawn"
+  ],
+  "limb_diff": {
+   "arm-l": 0.211,
+   "arm-r": 0.255
+  },
+  "hand_made": false
+ },
+ "alyssa": {
+  "ok": true,
+  "rest_diff": 0.00231,
+  "shape_diff": 0.00035,
+  "legs": true,
+  "problems": [],
+  "notes": [
+   "the two hands differ: one changes shape in gestures, the other keeps its drawn shape",
+   "hand r: the drawn hand is kept in every gesture: it holds something or is not one plain shape"
+  ],
+  "limb_diff": {
+   "arm-l": 0.069,
+   "arm-r": 0.072,
+   "leg-l": 0.001,
+   "leg-r": 0.001
+  },
+  "hand_made": false
+ },
+ "arjun": {
+  "ok": true,
+  "rest_diff": 0.00383,
+  "shape_diff": 0.00106,
+  "legs": true,
+  "problems": [],
+  "notes": [],
+  "limb_diff": {
+   "arm-l": 0.045,
+   "arm-r": 0.088,
+   "leg-l": 0.016,
+   "leg-r": 0.017
+  },
+  "hand_made": true
+ },
+ "arjun-they-did-it": {
+  "ok": true,
+  "rest_diff": 0.00429,
+  "shape_diff": 0.0011,
+  "legs": true,
+  "problems": [],
+  "notes": [
+   "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap"
+  ],
+  "limb_diff": {
+   "arm-l": 0.018,
+   "arm-r": 0.079,
+   "leg-l": 0.008,
+   "leg-r": 0.023
+  },
+  "hand_made": false
+ },
+ "bloat_app": {
+  "ok": false,
+  "rest_diff": 0.01881,
+  "shape_diff": 0.00374,
+  "legs": false,
+  "problems": [
+   "left and right arm do not match: 91 and 74 units from shoulder to wrist",
+   "the rig at rest does not reproduce the drawing: 1.88 % of the picture differs (limit 1.2 %), outline 0.37 % (limit 0.5 %)",
+   "arm-r loses its look as a rubber-hose limb: 39 % of it differs from the drawing at rest (limit 20 %); a hose is flat colour in stretches, it cannot carry stripes, a second tone or a pattern along the limb",
+   "the arms are too short for this body: in 10 of the library's poses the hand cannot get to its spot (chin, count, ear, hands_on_head, head, phone), by up to 189 units",
+   "pose count: the right hand ends 189 units from its target",
+   "pose hands_on_head: the left hand ends 112 units from its target, the right hand ends 116 units from its target",
+   "pose phone_r: the right hand ends 124 units from its target",
+   "pose phone_l: the left hand ends 121 units from its target",
+   "pose spot head l: the left hand ends 117 units from its target",
+   "pose spot head r: the right hand ends 120 units from its target",
+   "pose spot ear l: the left hand ends 139 units from its target",
+   "pose spot ear r: the right hand ends 142 units from its target",
+   "pose spot chin l: the left hand ends 172 units from its target",
+   "pose spot chin r: the right hand ends 175 units from its target"
+  ],
+  "notes": [
+   "the two hands differ: one changes shape in gestures, the other keeps its drawn shape",
+   "hand l: the drawn hand is kept in every gesture: it holds something or is not one plain shape",
+   "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down",
+   "no leg groups in the drawing: arms-only rig, the lower body stays as drawn"
+  ],
+  "limb_diff": {
+   "arm-l": 0.302,
+   "arm-r": 0.391
+  },
+  "hand_made": false
+ },
+ "elder": {
+  "ok": false,
+  "rest_diff": 0.00339,
+  "shape_diff": 0.00029,
+  "legs": false,
+  "problems": [
+   "the right hand holds a long or big thing drawn inside arm-r (it reaches 258 units from the palm): it would swing with the hand, across the face and through the floor. Draw it as a separate prop"
+  ],
+  "notes": [
+   "arm-l has no data-hand: the palm was taken as the middle of the blob the arm ends in",
+   "arm-r has no data-hand: the palm was taken as the middle of the blob the arm ends in",
+   "the two hands differ: one changes shape in gestures, the other keeps its drawn shape",
+   "hand r: the drawn hand is kept in every gesture: it holds something or is not one plain shape",
+   "no leg groups in the drawing: arms-only rig, the lower body stays as drawn"
+  ],
+  "limb_diff": {
+   "arm-l": 0.025,
+   "arm-r": 0.054
+  },
+  "hand_made": false
+ },
+ "engineer_kabir": {
+  "ok": true,
+  "rest_diff": 0.00253,
+  "shape_diff": 0.00069,
+  "legs": true,
+  "problems": [],
+  "notes": [
+   "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap",
+   "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down"
+  ],
+  "limb_diff": {
+   "arm-l": 0.022,
+   "arm-r": 0.026,
+   "leg-l": 0.013,
+   "leg-r": 0.012
+  },
+  "hand_made": false
+ },
+ "jaab": {
+  "ok": false,
+  "rest_diff": 1.0,
+  "shape_diff": 1.0,
+  "legs": false,
+  "problems": [
+   "only 41 units between the shoulders and the hips: there is no torso to bend"
+  ],
+  "notes": [],
+  "limb_diff": {},
+  "hand_made": false
+ },
+ "juden": {
+  "ok": true,
+  "rest_diff": 0.00214,
+  "shape_diff": 0.00085,
+  "legs": true,
+  "problems": [],
+  "notes": [
+   "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down"
+  ],
+  "limb_diff": {
+   "arm-l": 0.031,
+   "arm-r": 0.038,
+   "leg-l": 0.0,
+   "leg-r": 0.0
+  },
+  "hand_made": false
+ },
+ "kavita": {
+  "ok": true,
+  "rest_diff": 0.00369,
+  "shape_diff": 0.00013,
+  "legs": false,
+  "problems": [],
+  "notes": [
+   "arm-l has no data-hand: the palm was taken as the middle of the blob the arm ends in",
+   "arm-r has no data-hand: the palm was taken as the middle of the blob the arm ends in",
+   "no leg groups in the drawing: arms-only rig, the lower body stays as drawn"
+  ],
+  "limb_diff": {
+   "arm-l": 0.11,
+   "arm-r": 0.1
+  },
+  "hand_made": false
+ },
+ "lodge_man": {
+  "ok": true,
+  "rest_diff": 0.00627,
+  "shape_diff": 0.00154,
+  "legs": true,
+  "problems": [],
+  "notes": [],
+  "limb_diff": {
+   "arm-l": 0.025,
+   "arm-r": 0.031,
+   "leg-l": 0.063,
+   "leg-r": 0.064
+  },
+  "hand_made": false
+ },
+ "meera": {
+  "ok": true,
+  "rest_diff": 0.00204,
+  "shape_diff": 0.00044,
+  "legs": true,
+  "problems": [],
+  "notes": [
+   "the two hands differ: one changes shape in gestures, the other keeps its drawn shape",
+   "hand r: the drawn hand is kept in every gesture: it holds something or is not one plain shape",
+   "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down"
+  ],
+  "limb_diff": {
+   "arm-l": 0.01,
+   "arm-r": 0.012,
+   "leg-l": 0.008,
+   "leg-r": 0.013
+  },
+  "hand_made": false
+ },
+ "mohit": {
+  "ok": false,
+  "rest_diff": 0.00349,
+  "shape_diff": 0.00042,
+  "legs": false,
+  "problems": [
+   "the left hand holds a long or big thing drawn inside arm-l (it reaches 262 units from the palm): it would swing with the hand, across the face and through the floor. Draw it as a separate prop"
+  ],
+  "notes": [
+   "arm-l has no data-hand: the palm was taken as the middle of the blob the arm ends in",
+   "arm-r has no data-hand: the palm was taken as the middle of the blob the arm ends in",
+   "the two hands differ: one changes shape in gestures, the other keeps its drawn shape",
+   "hand l: the drawn hand is kept in every gesture: it holds something or is not one plain shape",
+   "no leg groups in the drawing: arms-only rig, the lower body stays as drawn"
+  ],
+  "limb_diff": {
+   "arm-l": 0.081,
+   "arm-r": 0.066
+  },
+  "hand_made": false
+ },
+ "nakshu": {
+  "ok": false,
+  "rest_diff": 0.00325,
+  "shape_diff": 0.00092,
+  "legs": false,
+  "problems": [
+   "the arms are too short for this body: in 9 of the library's poses the hand cannot get to its spot (chin, ear, hands_on_head, head, phone), by up to 128 units",
+   "pose hands_on_head: the left hand ends 123 units from its target, the right hand ends 123 units from its target",
+   "pose phone_r: the right hand ends 116 units from its target",
+   "pose phone_l: the left hand ends 116 units from its target",
+   "pose spot head l: the left hand ends 128 units from its target",
+   "pose spot head r: the right hand ends 128 units from its target",
+   "pose spot ear l: the left hand ends 122 units from its target",
+   "pose spot ear r: the right hand ends 122 units from its target",
+   "pose spot chin l: the left hand ends 40 units from its target",
+   "pose spot chin r: the right hand ends 40 units from its target"
+  ],
+  "notes": [
+   "arm-l has no data-hand: the palm was taken as the middle of the blob the arm ends in",
+   "arm-r has no data-hand: the palm was taken as the middle of the blob the arm ends in",
+   "hand l: the drawn hand is kept in every gesture: it is not skin-coloured (a glove, a robot hand)",
+   "hand r: the drawn hand is kept in every gesture: it is not skin-coloured (a glove, a robot hand)",
+   "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down",
+   "no leg groups in the drawing: arms-only rig, the lower body stays as drawn"
+  ],
+  "limb_diff": {
+   "arm-l": 0.114,
+   "arm-r": 0.113
+  },
+  "hand_made": false
+ },
+ "rakesh": {
+  "ok": true,
+  "rest_diff": 0.00361,
+  "shape_diff": 0.00102,
+  "legs": true,
+  "problems": [],
+  "notes": [
+   "the two hands differ: one changes shape in gestures, the other keeps its drawn shape",
+   "hand r: the drawn hand is kept in every gesture: it holds something or is not one plain shape"
+  ],
+  "limb_diff": {
+   "arm-l": 0.06,
+   "arm-r": 0.039,
+   "leg-l": 0.0,
+   "leg-r": 0.0
+  },
+  "hand_made": false
+ },
+ "riya": {
+  "ok": true,
+  "rest_diff": 0.00692,
+  "shape_diff": 0.00132,
+  "legs": true,
+  "problems": [],
+  "notes": [
+   "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap",
+   "the two hands differ: one changes shape in gestures, the other keeps its drawn shape",
+   "hand r: the drawn hand is kept in every gesture: it holds something or is not one plain shape"
+  ],
+  "limb_diff": {
+   "arm-l": 0.05,
+   "arm-r": 0.055,
+   "leg-l": 0.057,
+   "leg-r": 0.055
+  },
+  "hand_made": false
+ },
+ "sharma": {
+  "ok": false,
+  "rest_diff": 0.00478,
+  "shape_diff": 0.00458,
+  "legs": true,
+  "problems": [
+   "the right hand holds a long or big thing drawn inside arm-r (it reaches 281 units from the palm): it would swing with the hand, across the face and through the floor. Draw it as a separate prop"
+  ],
+  "notes": [
+   "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap",
+   "the two hands differ: one changes shape in gestures, the other keeps its drawn shape",
+   "hand r: the drawn hand is kept in every gesture: it holds something or is not one plain shape",
+   "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down"
+  ],
+  "limb_diff": {
+   "arm-l": 0.024,
+   "arm-r": 0.026,
+   "leg-l": 0.012,
+   "leg-r": 0.014
+  },
+  "hand_made": false
+ },
+ "snehal": {
+  "ok": true,
+  "rest_diff": 0.00646,
+  "shape_diff": 0.00113,
+  "legs": true,
+  "problems": [],
+  "notes": [
+   "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down"
+  ],
+  "limb_diff": {
+   "arm-l": 0.043,
+   "arm-r": 0.037,
+   "leg-l": 0.068,
+   "leg-r": 0.066
+  },
+  "hand_made": false
+ },
+ "sunita": {
+  "ok": true,
+  "rest_diff": 0.00287,
+  "shape_diff": 0.00065,
+  "legs": true,
+  "problems": [],
+  "notes": [],
+  "limb_diff": {
+   "arm-l": 0.036,
+   "arm-r": 0.03,
+   "leg-l": 0.015,
+   "leg-r": 0.018
+  },
+  "hand_made": false
+ },
+ "tall_figure": {
+  "ok": false,
+  "rest_diff": 1.0,
+  "shape_diff": 1.0,
+  "legs": false,
+  "problems": [
+   "no torso found at the waist (between the shoulders and the hips, on the body's middle line)"
+  ],
+  "notes": [
+   "arm-l has no data-hand: the palm was taken as the middle of the blob the arm ends in",
+   "arm-r has no data-hand: the palm was taken as the middle of the blob the arm ends in"
+  ],
+  "limb_diff": {},
+  "hand_made": false
+ },
+ "the_clone": {
+  "ok": false,
+  "rest_diff": 0.01233,
+  "shape_diff": 0.00017,
+  "legs": false,
+  "problems": [
+   "the rig at rest does not reproduce the drawing: 1.23 % of the picture differs (limit 1.2 %), outline 0.02 % (limit 0.5 %)",
+   "arm-r loses its look as a rubber-hose limb: 39 % of it differs from the drawing at rest (limit 20 %); a hose is flat colour in stretches, it cannot carry stripes, a second tone or a pattern along the limb"
+  ],
+  "notes": [
+   "hand l: the drawn hand is kept in every gesture: it is not skin-coloured (a glove, a robot hand)",
+   "hand r: the drawn hand is kept in every gesture: it is not skin-coloured (a glove, a robot hand)",
+   "legs are kept as drawn (arms-only rig): with rigged legs 3.12 % of the picture differed at rest"
+  ],
+  "limb_diff": {
+   "arm-l": 0.391,
+   "arm-r": 0.391,
+   "leg-l": 0.001,
+   "leg-r": 0.001
+  },
+  "hand_made": false
+ },
+ "villager_1": {
+  "ok": true,
+  "rest_diff": 0.00634,
+  "shape_diff": 0.00151,
+  "legs": true,
+  "problems": [],
+  "notes": [],
+  "limb_diff": {
+   "arm-l": 0.077,
+   "arm-r": 0.05,
+   "leg-l": 0.022,
+   "leg-r": 0.023
+  },
+  "hand_made": false
+ },
+ "villager_2": {
+  "ok": true,
+  "rest_diff": 0.00894,
+  "shape_diff": 0.00076,
+  "legs": true,
+  "problems": [],
+  "notes": [
+   "hand l: the drawn hand is kept in every gesture: it holds something or is not one plain shape",
+   "hand r: the drawn hand is kept in every gesture: it holds something or is not one plain shape"
+  ],
+  "limb_diff": {
+   "arm-l": 0.146,
+   "arm-r": 0.146,
+   "leg-l": 0.079,
+   "leg-r": 0.077
+  },
+  "hand_made": false
+ }
+}

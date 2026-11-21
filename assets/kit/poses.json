@@ -1,0 +1,261 @@
+{
+ "authored": {
+  "leg": 253.04
+ },
+ "gestures": {
+  "explain": {
+   "help": "open palm out to the side, as when explaining something",
+   "sided": true,
+   "legacy": false,
+   "pose": {
+    "shoulder_r": 34,
+    "elbow_r": 97,
+    "wrist_r": -18,
+    "hand_r": "open",
+    "shoulder_l": 9,
+    "elbow_l": -14,
+    "head_tilt": 4,
+    "lean": 2,
+    "face": {
+     "mouth": "half",
+     "brows": -4
+    }
+   }
+  },
+  "point": {
+   "help": "arm out with the index finger pointing",
+   "sided": true,
+   "legacy": true,
+   "pose": {
+    "shoulder_r": 97,
+    "elbow_r": 5,
+    "hand_r": "point",
+    "shoulder_l": 8,
+    "elbow_l": -10,
+    "head_tilt": 5,
+    "lean": 3,
+    "face": {
+     "mouth": "half",
+     "brows": -3
+    }
+   }
+  },
+  "shrug": {
+   "help": "shoulders up, both palms out: no idea, what can I do",
+   "sided": false,
+   "legacy": false,
+   "pose": {
+    "shrug": 14,
+    "head_nod": 2,
+    "head_tilt": -5,
+    "shoulder_l": 20,
+    "elbow_l": 92,
+    "wrist_l": -24,
+    "hand_l": "open",
+    "shoulder_r": 20,
+    "elbow_r": 92,
+    "wrist_r": -24,
+    "hand_r": "open",
+    "face": {
+     "mouth": "closed",
+     "brows": -7
+    }
+   }
+  },
+  "count": {
+   "help": "one hand held up, the other ticks off points on its fingers",
+   "sided": false,
+   "legacy": false,
+   "pose": {
+    "shoulder_l": 54,
+    "elbow_l": 122,
+    "wrist_l": 0,
+    "hand_l": "open",
+    "reach_r": [
+     "hand_l",
+     50,
+     14
+    ],
+    "wrist_r": 22,
+    "hand_r": "point",
+    "head_tilt": -5,
+    "head_nod": 3,
+    "face": {
+     "mouth": "half"
+    }
+   }
+  },
+  "hands_on_head": {
+   "help": "both hands grab the head: shock, panic, disbelief",
+   "sided": false,
+   "legacy": false,
+   "pose": {
+    "reach_l": [
+     "head_top",
+     -66,
+     92
+    ],
+    "reach_r": [
+     "head_top",
+     66,
+     92
+    ],
+    "wrist_l": 18,
+    "wrist_r": 18,
+    "hand_l": "open",
+    "hand_r": "open",
+    "layer_arm_l": "top",
+    "layer_arm_r": "top",
+    "shrug": 8,
+    "head_nod": -3,
+    "squash": -0.03,
+    "face": {
+     "mouth": "open",
+     "brows": -10,
+     "eyes": 1.14
+    }
+   }
+  },
+  "slump": {
+   "help": "shoulders and head drop: defeated, air goes out of him",
+   "sided": false,
+   "legacy": false,
+   "pose": {
+    "head_nod": 14,
+    "head_tilt": 8,
+    "shrug": -8,
+    "crunch": 20,
+    "spine": 4,
+    "shoulder_l": 1,
+    "elbow_l": -8,
+    "shoulder_r": 2,
+    "elbow_r": -6,
+    "face": {
+     "mouth": "closed",
+     "brows": 4
+    }
+   }
+  },
+  "fist_pump": {
+   "help": "fist pumped up in triumph: yes!",
+   "sided": true,
+   "legacy": false,
+   "pose": {
+    "shoulder_r": 100,
+    "elbow_r": 84,
+    "wrist_r": 0,
+    "hand_r": "fist",
+    "shoulder_l": 30,
+    "elbow_l": -116,
+    "hand_l": "fist",
+    "squash": -0.05,
+    "head_nod": -4,
+    "head_tilt": -3,
+    "lean": -3,
+    "face": {
+     "mouth": "open",
+     "brows": -8
+    },
+    "shrug": 4
+   }
+  },
+  "phone": {
+   "help": "hand to the ear as on a phone call",
+   "sided": true,
+   "legacy": false,
+   "pose": {
+    "reach_r": [
+     "ear_r",
+     24,
+     8
+    ],
+    "wrist_r": -30,
+    "hand_r": "hold",
+    "layer_arm_r": "top",
+    "head_tilt": 6,
+    "shrug": 4,
+    "shoulder_l": 7,
+    "elbow_l": -8,
+    "face": {
+     "mouth": "half"
+    }
+   }
+  },
+  "hold_up": {
+   "help": "lifts the hand high to show what it holds",
+   "sided": true,
+   "legacy": false,
+   "pose": {
+    "shoulder_r": 140,
+    "elbow_r": 16,
+    "wrist_r": 24,
+    "hand_r": "hold",
+    "reach_l": [
+     "hip_l",
+     -22,
+     -4
+    ],
+    "hand_l": "fist",
+    "head_tilt": 6,
+    "head_nod": -4,
+    "face": {
+     "mouth": "half",
+     "brows": -6
+    },
+    "layer_arm_r": "top"
+   }
+  },
+  "arm_raise": {
+   "help": "arm lifts to shoulder height, open hand: shielding, reaching, stop",
+   "sided": true,
+   "legacy": true,
+   "pose": {
+    "shoulder_r": 92,
+    "elbow_r": 38,
+    "wrist_r": 4,
+    "hand_r": "open",
+    "shoulder_l": 6,
+    "elbow_l": -10,
+    "head_tilt": 3,
+    "lean": 1
+   }
+  }
+ },
+ "spots": {
+  "head": {
+   "help": "hand on top of the head, as when grabbing hair",
+   "anchor": "head_top",
+   "dx": 66,
+   "dy": 92,
+   "hand": "open"
+  },
+  "ear": {
+   "help": "hand beside the ear, as when listening or on a call",
+   "anchor": "ear_{s}",
+   "dx": 24,
+   "dy": 8,
+   "hand": "open"
+  },
+  "chin": {
+   "help": "hand at the chin, as when thinking",
+   "anchor": "chin",
+   "dx": -30,
+   "dy": 40,
+   "hand": "fist"
+  },
+  "chest": {
+   "help": "hand on the chest: me, honestly, sincerely",
+   "anchor": "chest",
+   "dx": 34,
+   "dy": 0,
+   "hand": "open"
+  },
+  "hip": {
+   "help": "hand on the hip",
+   "anchor": "hip_{s}",
+   "dx": 22,
+   "dy": -4,
+   "hand": "fist"
+  }
+ }
+}

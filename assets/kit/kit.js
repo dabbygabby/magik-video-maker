@@ -256,6 +256,7 @@
     }
 
     var act = function (cid, action, t, dur) {
+      if (REEL.gestures && REEL.gestures.indexOf(action) >= 0) return;   // rig gestures: pose keys, built by the composer
       dur = num(dur, 0.8);
       var ch = charOf(cid), inf = info(cid);
       var v = inf && inf.variants[variantIdx(inf, t)];
@@ -303,10 +304,11 @@
           }
           break;
         }
-        case "arm_raise_l": pulse(P("arm-l"), { rotation: 0 }, { rotation: 70 }, t, dur, svgO("arm-l")); break;
-        case "arm_raise_r": pulse(P("arm-r"), { rotation: 0 }, { rotation: -70 }, t, dur, svgO("arm-r")); break;
-        case "point_l":     pulse(P("arm-l"), { rotation: 0 }, { rotation: 85 }, t, dur, svgO("arm-l")); break;
-        case "point_r":     pulse(P("arm-r"), { rotation: 0 }, { rotation: -85 }, t, dur, svgO("arm-r")); break;
+        // a rigged actor's arms come from its pose track (the composer turned these into pose keys)
+        case "arm_raise_l": if (!(v && v.rig)) pulse(P("arm-l"), { rotation: 0 }, { rotation: 70 }, t, dur, svgO("arm-l")); break;
+        case "arm_raise_r": if (!(v && v.rig)) pulse(P("arm-r"), { rotation: 0 }, { rotation: -70 }, t, dur, svgO("arm-r")); break;
+        case "point_l":     if (!(v && v.rig)) pulse(P("arm-l"), { rotation: 0 }, { rotation: 85 }, t, dur, svgO("arm-l")); break;
+        case "point_r":     if (!(v && v.rig)) pulse(P("arm-r"), { rotation: 0 }, { rotation: -85 }, t, dur, svgO("arm-r")); break;
         case "lean_in":     pulse(actor, { rotation: 0 }, { rotation: 5 * dirF }, t, dur, feet); break;
         case "step_back":
           if (actor) tl.to(actor, { x: "+=" + r3(-40 * sc * dirF), duration: 0.5, ease: "power2.inOut" }, t);
@@ -315,7 +317,7 @@
           if (actor) tl.to(actor, { x: "+=" + r3(40 * sc * dirF), duration: 0.5, ease: "power2.inOut" }, t);
           break;
         case "freeze": break; // handled at build time: idle breathing stops at t
-        case "walk_to": case "turn": case "pose_to": break; // handled at build time (kit v2 actions)
+        case "walk_to": case "turn": case "pose_to": case "gesture": case "reach": break; // handled at build time (kit v2 actions)
         default:
           console.error("shot " + shot.id + ": unknown acting action '" + action + "'");
       }
@@ -323,6 +325,52 @@
     act.part = part;
     act.pivot = pivot;
     return act;
+  }
+
+  // Rigged actors: mount each rigged variant's hose rig into its <g id="<variant id>-rigmount"> and draw it from the
+  // actor's pose track. GSAP only carries the clock (one dummy tween, the beams' pattern); the picture is a pure
+  // function of the time, so seeks in any order give the same frame. Returns after pushing draw(t) functions to `draws`.
+  function mountRigs(tl, REEL, host, cid, info, groupStart, groupEnd, draws) {
+    var HoseLib = (typeof window !== "undefined" && window.Hose) || (typeof Hose !== "undefined" ? Hose : null);
+    info.variants.forEach(function (v) {
+      if (!v.rig) return;
+      var why = null, mountEl = $(v.id + "-rigmount");
+      if (!mountEl) why = "no element " + v.id + "-rigmount";
+      else if (!HoseLib) why = "Hose runtime is not loaded";
+      else if (!(REEL.rigs && REEL.rigs[cid])) why = "no REEL.rigs entry";
+      if (why) { console.error("rig for " + cid + " could not be mounted: " + why); return; }
+      try {
+        // "rest" is the stance of THIS drawing (standing, sitting...); gestures are layered on it (from: "rest")
+        var base = (REEL.rig_poses && REEL.rig_poses[cid]) || {}, table = {}, bk;
+        for (bk in base) table[bk] = base[bk];
+        table.rest = base[v.pose] || {};
+        var rig = HoseLib.create(REEL.rigs[cid], table);
+        var REST = [{ t: groupStart, pose: "rest" }];
+        var track = info.track && info.track.length ? info.track : REST;
+        var ov = {}, heldMap = {}, bad = false;
+        (v.held || []).forEach(function (h) {
+          ov["held_" + h.hand] = h.inst; ov["hand_" + h.hand] = "hold"; heldMap[h.inst] = h.markup;
+        });
+        var poseAt = function (t) {
+          var P;
+          try { P = rig.at(track, t); }
+          catch (e) {
+            if (!bad) { bad = true; console.error("rig " + cid + " pose track: " + (e && e.message ? e.message : e)); }
+            P = rig.at(REST, t);
+          }
+          for (var k in ov) P[k] = ov[k];
+          return P;
+        };
+        rig.set(poseAt(groupStart));
+        rig.mount(mountEl, { prefix: v.id + "-", held: heldMap, bodyId: "body" });
+        var draw = function (t) { rig.set(poseAt(t)); };
+        draws.push(draw);
+        var dummy = { p: 0 }, redraw = function () { draw(tl.time()); };
+        tl.fromTo(dummy, { p: 0 }, { p: 1, duration: Math.max(0.01, groupEnd - groupStart), ease: "none", immediateRender: false, onStart: redraw, onUpdate: redraw }, groupStart);
+      } catch (e) {
+        console.error("rig for " + cid + " could not be mounted: " + (e && e.message ? e.message : e));
+      }
+    });
   }
 
   // walk_to {x, y, t, dur}: translate the actor's ground point to (x, y) (plan fractions), legs swinging +-18 degrees
@@ -543,6 +591,47 @@
   }
 
   // ------------------------------------------------------------------ build
+  // GSAP reads svgOrigin / transformOrigin with .split() when a tween starts, so a null / undefined / "" origin
+  // (e.g. a k.pivot() that found nothing) throws at init, and that error carries no shot and stops the whole clip
+  // (seen on 1-rupee-p1 shot p1s1_d). The timeline handed to creative shot code drops such keys from the tween vars
+  // (from- and to-vars of to/from/fromTo/set); valid values pass through untouched. GSAP inits tweens lazily, so
+  // forcing init here to attribute errors would change what later tweens record as start values: we don't.
+  var ORIGIN_KEYS = ["svgOrigin", "transformOrigin"];
+  function cleanVars(v) {
+    if (!v || typeof v !== "object") return v;
+    ORIGIN_KEYS.forEach(function (key) {
+      if (Object.prototype.hasOwnProperty.call(v, key) && (v[key] == null || v[key] === "")) {
+        try { console.warn("kit: dropped " + key + ": " + (v[key] === "" ? "''" : v[key])); } catch (e) { /* ignore */ }
+        delete v[key];
+      }
+    });
+    return v;
+  }
+  function safeTl(tl) {
+    var wrapped = {
+      to: 2, from: 2, set: 2, fromTo: 3   // method -> number of leading args (target + vars...)
+    };
+    var proxy = new Proxy(tl, {
+      get: function (target, prop) {
+        var val = target[prop];
+        if (typeof val !== "function") return val;
+        if (Object.prototype.hasOwnProperty.call(wrapped, prop)) {
+          return function () {
+            var args = Array.prototype.slice.call(arguments);
+            for (var i = 1; i < wrapped[prop] && i < args.length; i++) cleanVars(args[i]);
+            var r = val.apply(target, args);
+            return r === target ? proxy : r;
+          };
+        }
+        return function () {
+          var r = val.apply(target, arguments);
+          return r === target ? proxy : r;
+        };
+      }
+    });
+    return proxy;
+  }
+
   function build(tl, REEL, SHOTS) {
     SHOTS = SHOTS || {};
     var plan = REEL.plan, D = plan.duration, shots = plan.shots || [];
@@ -626,7 +715,7 @@
       }
     });
 
-    var acts = {}, rands = {}, seen = {}, walks = {};
+    var acts = {}, rands = {}, seen = {}, walks = {}, rigDraws = {};
     shots.forEach(function (shot) {
       var host = domOf(REEL, shot.id), isHost = host === shot.id;
       var rand = mulberry32(hash(shot.id));
@@ -647,7 +736,13 @@
             var actorEl = $(host + "-" + cid);
             if (actorEl) tl.fromTo(actorEl, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, shot.start);
           }
-          if (info) swapVariants(tl, info);
+          if (info) {
+            if (info.variants.some(function (v) { return v.rig; })) {
+              rigDraws[host] = rigDraws[host] || [];
+              mountRigs(tl, REEL, host, cid, info, membersOf[host][0].start, groupEnd, rigDraws[host]);
+            }
+            swapVariants(tl, info);
+          }
 
           // breathing, stopped by a freeze action (of any shot of the group)
           var limit = groupEnd;
@@ -841,6 +936,7 @@
     }
 
     // creative layer
+    var shotErrors = [];
     shots.forEach(function (shot) {
       var fn = SHOTS[shot.id];
       if (typeof fn !== "function") return;
@@ -874,10 +970,12 @@
           var marker = $(propPrefix(host, inst, variantIdx(inf, t)) + "-anchor-" + name);
           var probe = $(host + "-probe");
           if (!marker || !probe) return null;
-          var cur = tl.time();
+          var cur = tl.time(), draws = rigDraws[host] || [];
           tl.time(t, true);
+          draws.forEach(function (d) { d(t); });
           var mr = marker.getBoundingClientRect(), pr = probe.getBoundingClientRect();
           tl.time(cur, true);
+          draws.forEach(function (d) { d(cur); });
           var sc = pr.width / 100 || 1;
           return { x: r3((mr.left + mr.width / 2 - pr.left) / sc), y: r3((mr.top + mr.height / 2 - pr.top) / sc) };
         },
@@ -887,9 +985,16 @@
         palette: REEL.palette
       };
       k.m = window.kitMotion ? window.kitMotion(tl, k) : {};
-      try { fn(tl, k); }
-      catch (e) { console.error("shot " + sid + ": " + e.message); }
+      try { fn(safeTl(tl), k); }
+      catch (e) {
+        var msg = "shot " + sid + ": " + (e && e.message ? e.message : e);
+        console.error(msg);
+        shotErrors.push(msg);
+      }
     });
+    // Rethrow once every shot is built (a bad shot must not hide the others' errors). The "shot <id>: " prefix is what
+    // s6_compose._error_parts uses to re-ask only that shot; a bare GSAP error has no shot in it and re-asks them all.
+    if (shotErrors.length) throw new Error(shotErrors.join(" | "));
   }
 
   window.kit = { build: build };

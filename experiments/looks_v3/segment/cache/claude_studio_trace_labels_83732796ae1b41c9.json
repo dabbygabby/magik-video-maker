@@ -1,0 +1,684 @@
+{
+ "regions": [
+  {
+   "n": 1,
+   "part": "screen"
+  },
+  {
+   "n": 2,
+   "part": "screen"
+  },
+  {
+   "n": 3,
+   "part": "background"
+  },
+  {
+   "n": 4,
+   "part": "background"
+  },
+  {
+   "n": 5,
+   "part": "screen"
+  },
+  {
+   "n": 6,
+   "part": "screen"
+  },
+  {
+   "n": 7,
+   "part": "answer-slider"
+  },
+  {
+   "n": 8,
+   "part": "caller-avatar"
+  },
+  {
+   "n": 9,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 10,
+   "part": "phone-body"
+  },
+  {
+   "n": 11,
+   "part": "background"
+  },
+  {
+   "n": 12,
+   "part": "phone-body"
+  },
+  {
+   "n": 13,
+   "part": "phone-body"
+  },
+  {
+   "n": 14,
+   "part": "caller-avatar"
+  },
+  {
+   "n": 15,
+   "part": "phone-body"
+  },
+  {
+   "n": 16,
+   "part": "phone-body"
+  },
+  {
+   "n": 17,
+   "part": "background"
+  },
+  {
+   "n": 18,
+   "part": "caller-avatar"
+  },
+  {
+   "n": 19,
+   "part": "caller-text"
+  },
+  {
+   "n": 20,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 21,
+   "part": "status-bar"
+  },
+  {
+   "n": 22,
+   "part": "background"
+  },
+  {
+   "n": 23,
+   "part": "caller-avatar"
+  },
+  {
+   "n": 24,
+   "part": "background"
+  },
+  {
+   "n": 25,
+   "part": "screen"
+  },
+  {
+   "n": 26,
+   "part": "caller-avatar"
+  },
+  {
+   "n": 27,
+   "part": "phone-body"
+  },
+  {
+   "n": 28,
+   "part": "action-buttons"
+  },
+  {
+   "n": 29,
+   "part": "action-buttons"
+  },
+  {
+   "n": 30,
+   "part": "action-buttons"
+  },
+  {
+   "n": 31,
+   "part": "phone-body"
+  },
+  {
+   "n": 32,
+   "part": "answer-slider"
+  },
+  {
+   "n": 33,
+   "part": "action-buttons"
+  },
+  {
+   "n": 34,
+   "part": "phone-body"
+  },
+  {
+   "n": 35,
+   "part": "answer-slider"
+  },
+  {
+   "n": 36,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 37,
+   "part": "phone-body"
+  },
+  {
+   "n": 38,
+   "part": "answer-slider"
+  },
+  {
+   "n": 39,
+   "part": "home-bar"
+  },
+  {
+   "n": 40,
+   "part": "status-bar"
+  },
+  {
+   "n": 41,
+   "part": "phone-body"
+  },
+  {
+   "n": 42,
+   "part": "status-bar"
+  },
+  {
+   "n": 43,
+   "part": "side-buttons"
+  },
+  {
+   "n": 44,
+   "part": "side-buttons"
+  },
+  {
+   "n": 45,
+   "part": "action-buttons"
+  },
+  {
+   "n": 46,
+   "part": "action-buttons"
+  },
+  {
+   "n": 47,
+   "part": "phone-body"
+  },
+  {
+   "n": 48,
+   "part": "phone-body"
+  },
+  {
+   "n": 49,
+   "part": "phone-body"
+  },
+  {
+   "n": 50,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 51,
+   "part": "background"
+  },
+  {
+   "n": 52,
+   "part": "answer-slider"
+  },
+  {
+   "n": 53,
+   "part": "caller-text"
+  },
+  {
+   "n": 54,
+   "part": "background"
+  },
+  {
+   "n": 55,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 56,
+   "part": "answer-slider"
+  },
+  {
+   "n": 57,
+   "part": "phone-body"
+  },
+  {
+   "n": 58,
+   "part": "caller-text"
+  },
+  {
+   "n": 59,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 60,
+   "part": "phone-body"
+  },
+  {
+   "n": 61,
+   "part": "caller-text"
+  },
+  {
+   "n": 62,
+   "part": "caller-text"
+  },
+  {
+   "n": 63,
+   "part": "action-buttons"
+  },
+  {
+   "n": 64,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 65,
+   "part": "background"
+  },
+  {
+   "n": 66,
+   "part": "screen"
+  },
+  {
+   "n": 67,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 68,
+   "part": "phone-body"
+  },
+  {
+   "n": 69,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 70,
+   "part": "screen"
+  },
+  {
+   "n": 71,
+   "part": "phone-body"
+  },
+  {
+   "n": 72,
+   "part": "side-buttons"
+  },
+  {
+   "n": 73,
+   "part": "caller-text"
+  },
+  {
+   "n": 74,
+   "part": "answer-slider"
+  },
+  {
+   "n": 75,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 76,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 77,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 78,
+   "part": "phone-body"
+  },
+  {
+   "n": 79,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 80,
+   "part": "action-buttons"
+  },
+  {
+   "n": 81,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 82,
+   "part": "side-buttons"
+  },
+  {
+   "n": 83,
+   "part": "phone-body"
+  },
+  {
+   "n": 84,
+   "part": "action-buttons"
+  },
+  {
+   "n": 85,
+   "part": "phone-body"
+  },
+  {
+   "n": 86,
+   "part": "side-buttons"
+  },
+  {
+   "n": 87,
+   "part": "phone-body"
+  },
+  {
+   "n": 88,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 89,
+   "part": "action-buttons"
+  },
+  {
+   "n": 90,
+   "part": "caller-avatar"
+  },
+  {
+   "n": 91,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 92,
+   "part": "screen"
+  },
+  {
+   "n": 93,
+   "part": "caller-avatar"
+  },
+  {
+   "n": 94,
+   "part": "phone-body"
+  },
+  {
+   "n": 95,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 96,
+   "part": "phone-body"
+  },
+  {
+   "n": 97,
+   "part": "answer-slider"
+  },
+  {
+   "n": 98,
+   "part": "side-buttons"
+  },
+  {
+   "n": 99,
+   "part": "phone-body"
+  },
+  {
+   "n": 100,
+   "part": "phone-body"
+  },
+  {
+   "n": 101,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 102,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 103,
+   "part": "caller-text"
+  },
+  {
+   "n": 104,
+   "part": "screen"
+  },
+  {
+   "n": 105,
+   "part": "caller-text"
+  },
+  {
+   "n": 106,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 107,
+   "part": "side-buttons"
+  },
+  {
+   "n": 108,
+   "part": "phone-body"
+  },
+  {
+   "n": 109,
+   "part": "answer-slider"
+  },
+  {
+   "n": 110,
+   "part": "answer-slider"
+  },
+  {
+   "n": 111,
+   "part": "status-bar"
+  },
+  {
+   "n": 112,
+   "part": "caller-text"
+  },
+  {
+   "n": 113,
+   "part": "answer-slider"
+  },
+  {
+   "n": 114,
+   "part": "background"
+  },
+  {
+   "n": 115,
+   "part": "screen"
+  },
+  {
+   "n": 116,
+   "part": "caller-text"
+  },
+  {
+   "n": 117,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 118,
+   "part": "caller-text"
+  },
+  {
+   "n": 119,
+   "part": "phone-body"
+  },
+  {
+   "n": 120,
+   "part": "status-bar"
+  },
+  {
+   "n": 121,
+   "part": "phone-body"
+  },
+  {
+   "n": 122,
+   "part": "screen"
+  },
+  {
+   "n": 123,
+   "part": "phone-body"
+  },
+  {
+   "n": 124,
+   "part": "side-buttons"
+  },
+  {
+   "n": 125,
+   "part": "phone-body"
+  },
+  {
+   "n": 126,
+   "part": "phone-body"
+  },
+  {
+   "n": 127,
+   "part": "phone-body"
+  },
+  {
+   "n": 128,
+   "part": "phone-body"
+  },
+  {
+   "n": 129,
+   "part": "answer-slider"
+  },
+  {
+   "n": 130,
+   "part": "phone-body"
+  },
+  {
+   "n": 131,
+   "part": "action-buttons"
+  },
+  {
+   "n": 132,
+   "part": "phone-body"
+  },
+  {
+   "n": 133,
+   "part": "phone-body"
+  },
+  {
+   "n": 134,
+   "part": "answer-slider"
+  },
+  {
+   "n": 135,
+   "part": "screen"
+  },
+  {
+   "n": 136,
+   "part": "other-subject"
+  },
+  {
+   "n": 137,
+   "part": "phone-body"
+  },
+  {
+   "n": 138,
+   "part": "side-buttons"
+  },
+  {
+   "n": 139,
+   "part": "phone-body"
+  },
+  {
+   "n": 140,
+   "part": "status-bar"
+  },
+  {
+   "n": 141,
+   "part": "phone-body"
+  },
+  {
+   "n": 142,
+   "part": "phone-body"
+  },
+  {
+   "n": 143,
+   "part": "phone-body"
+  },
+  {
+   "n": 144,
+   "part": "phone-body"
+  },
+  {
+   "n": 145,
+   "part": "phone-body"
+  },
+  {
+   "n": 146,
+   "part": "phone-shadow"
+  },
+  {
+   "n": 147,
+   "part": "background"
+  },
+  {
+   "n": 148,
+   "part": "screen"
+  },
+  {
+   "n": 149,
+   "part": "answer-slider"
+  },
+  {
+   "n": 150,
+   "part": "phone-body"
+  },
+  {
+   "n": 151,
+   "part": "phone-body"
+  },
+  {
+   "n": 152,
+   "part": "answer-slider"
+  },
+  {
+   "n": 153,
+   "part": "phone-body"
+  },
+  {
+   "n": 154,
+   "part": "phone-body"
+  },
+  {
+   "n": 155,
+   "part": "phone-body"
+  },
+  {
+   "n": 156,
+   "part": "caller-text"
+  },
+  {
+   "n": 157,
+   "part": "phone-body"
+  },
+  {
+   "n": 158,
+   "part": "screen"
+  },
+  {
+   "n": 159,
+   "part": "phone-body"
+  },
+  {
+   "n": 160,
+   "part": "answer-slider"
+  },
+  {
+   "n": 161,
+   "part": "phone-body"
+  },
+  {
+   "n": 162,
+   "part": "phone-body"
+  },
+  {
+   "n": 163,
+   "part": "phone-body"
+  },
+  {
+   "n": 164,
+   "part": "background"
+  },
+  {
+   "n": 165,
+   "part": "screen"
+  },
+  {
+   "n": 166,
+   "part": "phone-body"
+  },
+  {
+   "n": 167,
+   "part": "phone-body"
+  },
+  {
+   "n": 168,
+   "part": "phone-body"
+  },
+  {
+   "n": 169,
+   "part": "action-buttons"
+  },
+  {
+   "n": 170,
+   "part": "phone-body"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "name": "a (from r2-girl)",
+  "same_artist": 0.82,
+  "same_person": 0.64,
+  "logo": 0.02
+ },
+ {
+  "name": "b (from r3-wizard)",
+  "same_artist": 0.59,
+  "same_person": 0.55,
+  "logo": 0.02
+ },
+ {
+  "name": "c (from r3-wizard)",
+  "same_artist": 0.67,
+  "same_person": 0.82,
+  "logo": 0.02
+ },
+ {
+  "name": "d (from r5-clown)",
+  "same_artist": 0.45,
+  "same_person": 0.12,
+  "logo": 0.02
+ }
+]

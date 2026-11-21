@@ -1,0 +1,43 @@
+{
+ "lines": [
+  "How long"
+ ],
+ "styles": [
+  {
+   "look": "bold geometric sans, white with dark outline",
+   "fonts": [
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "DM Sans",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Manrope",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Outfit",
+     "weight": 600,
+     "italic": false
+    },
+    {
+     "family": "Figtree",
+     "weight": 700,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "How long",
+   "style": 0
+  }
+ ]
+}

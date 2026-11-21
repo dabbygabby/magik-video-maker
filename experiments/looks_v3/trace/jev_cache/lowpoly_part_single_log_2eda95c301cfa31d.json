@@ -1,0 +1,29 @@
+{
+ "tag": "lowpoly_part_single_log",
+ "answers": {
+  "log": {
+   "type": "box",
+   "box": {
+    "top": 0.65,
+    "bottom": 0.89,
+    "left": 0.09,
+    "right": 0.79
+   },
+   "confidence": 0.26
+  }
+ },
+ "latency_s": 0.4,
+ "usage": {
+  "input_tokens": 3547,
+  "output_tokens": 20
+ },
+ "image_size": [
+  805,
+  1568
+ ],
+ "questions": 1,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

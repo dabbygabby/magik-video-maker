@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "studio",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["-m", "reelgen", "studio"],
+      "port": 4100
+    },
+    {
+      "name": "reel-game",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["examples/reel-study/game/server.py", "--port", "4110"],
+      "port": 4110
+    }
+  ]
+}

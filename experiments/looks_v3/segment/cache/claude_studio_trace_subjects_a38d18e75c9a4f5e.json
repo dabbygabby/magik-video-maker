@@ -1,0 +1,311 @@
+{
+ "subjects": [
+  {
+   "id": "section-label",
+   "name": "the small gray monospace section label top left",
+   "kind": "type",
+   "box": {
+    "x0": 0.083,
+    "y0": 0.064,
+    "x1": 0.264,
+    "y1": 0.083
+   },
+   "parts": [
+    {
+     "id": "label-text",
+     "name": "the gray monospace label text",
+     "kind": "text",
+     "thin": true
+    }
+   ]
+  },
+  {
+   "id": "corner-label",
+   "name": "the small gray monospace label top right",
+   "kind": "type",
+   "box": {
+    "x0": 0.63,
+    "y0": 0.064,
+    "x1": 0.92,
+    "y1": 0.083
+   },
+   "parts": [
+    {
+     "id": "label-text",
+     "name": "the gray monospace uppercase label text",
+     "kind": "text",
+     "thin": true
+    }
+   ]
+  },
+  {
+   "id": "headline",
+   "name": "the black headline with pink italic word",
+   "kind": "type",
+   "box": {
+    "x0": 0.083,
+    "y0": 0.135,
+    "x1": 0.613,
+    "y1": 0.189
+   },
+   "parts": [
+    {
+     "id": "plain-words",
+     "name": "the bold black sans-serif words",
+     "kind": "text",
+     "thin": false
+    },
+    {
+     "id": "accent-word",
+     "name": "the pink italic serif word",
+     "kind": "text",
+     "thin": false
+    }
+   ]
+  },
+  {
+   "id": "note-card",
+   "name": "the white note card held by orange tape",
+   "kind": "prop",
+   "box": {
+    "x0": 0.028,
+    "y0": 0.322,
+    "x1": 0.544,
+    "y1": 0.512
+   },
+   "parts": [
+    {
+     "id": "card-shadow",
+     "name": "the gray dotted card shadow",
+     "kind": "shadow",
+     "thin": false
+    },
+    {
+     "id": "card-surface",
+     "name": "the off-white card with black outline",
+     "kind": "surface",
+     "thin": false
+    },
+    {
+     "id": "card-lettering",
+     "name": "the bold black uppercase lettering",
+     "kind": "text",
+     "thin": false
+    },
+    {
+     "id": "underlines",
+     "name": "the red hand-drawn underlines",
+     "kind": "other",
+     "thin": true
+    },
+    {
+     "id": "tape",
+     "name": "the orange tape strips on corners",
+     "kind": "accessory",
+     "thin": false
+    }
+   ]
+  },
+  {
+   "id": "phone",
+   "name": "the orange smartphone showing an incoming call",
+   "kind": "prop",
+   "box": {
+    "x0": 0.552,
+    "y0": 0.274,
+    "x1": 0.955,
+    "y1": 0.684
+   },
+   "parts": [
+    {
+     "id": "phone-shadow",
+     "name": "the dotted orange phone shadow",
+     "kind": "shadow",
+     "thin": false
+    },
+    {
+     "id": "side-buttons",
+     "name": "the orange side buttons",
+     "kind": "other",
+     "thin": true
+    },
+    {
+     "id": "phone-body",
+     "name": "the orange phone frame",
+     "kind": "surface",
+     "thin": false
+    },
+    {
+     "id": "screen",
+     "name": "the dark brown phone screen",
+     "kind": "surface",
+     "thin": false
+    },
+    {
+     "id": "status-bar",
+     "name": "the white status bar and notch",
+     "kind": "other",
+     "thin": true
+    },
+    {
+     "id": "caller-text",
+     "name": "the white caller name text",
+     "kind": "text",
+     "thin": false
+    },
+    {
+     "id": "caller-avatar",
+     "name": "the round orange starburst avatar",
+     "kind": "other",
+     "thin": false
+    },
+    {
+     "id": "action-buttons",
+     "name": "the two round gray action buttons",
+     "kind": "other",
+     "thin": false
+    },
+    {
+     "id": "answer-slider",
+     "name": "the green answer slider bar",
+     "kind": "other",
+     "thin": false
+    },
+    {
+     "id": "home-bar",
+     "name": "the white home indicator bar",
+     "kind": "other",
+     "thin": true
+    }
+   ]
+  },
+  {
+   "id": "presenter",
+   "name": "the bearded man in cream cap and green jacket",
+   "kind": "character",
+   "box": {
+    "x0": 0.566,
+    "y0": 0.724,
+    "x1": 0.99,
+    "y1": 1
+   },
+   "parts": [
+    {
+     "id": "shadow",
+     "name": "the dotted black outline shadow",
+     "kind": "shadow",
+     "thin": false
+    },
+    {
+     "id": "neck",
+     "name": "the skin-toned neck",
+     "kind": "neck",
+     "thin": false
+    },
+    {
+     "id": "t-shirt",
+     "name": "the black t-shirt",
+     "kind": "clothing",
+     "thin": false
+    },
+    {
+     "id": "jacket",
+     "name": "the dark green jacket",
+     "kind": "clothing",
+     "thin": false
+    },
+    {
+     "id": "ears",
+     "name": "the ears",
+     "kind": "ears",
+     "thin": false
+    },
+    {
+     "id": "face-skin",
+     "name": "the face skin",
+     "kind": "skin",
+     "thin": false
+    },
+    {
+     "id": "beard",
+     "name": "the ginger beard and mustache",
+     "kind": "facial-hair",
+     "thin": false
+    },
+    {
+     "id": "mouth",
+     "name": "the smiling mouth",
+     "kind": "mouth",
+     "thin": true
+    },
+    {
+     "id": "nose",
+     "name": "the nose",
+     "kind": "nose",
+     "thin": false
+    },
+    {
+     "id": "eyes",
+     "name": "the eyes",
+     "kind": "eyes",
+     "thin": true
+    },
+    {
+     "id": "brows",
+     "name": "the ginger eyebrows",
+     "kind": "brows",
+     "thin": true
+    },
+    {
+     "id": "glasses",
+     "name": "the black glasses frame",
+     "kind": "glasses",
+     "thin": true
+    },
+    {
+     "id": "cap-crown",
+     "name": "the cream cap crown",
+     "kind": "headwear",
+     "thin": false
+    },
+    {
+     "id": "cap-brim",
+     "name": "the dark green cap brim",
+     "kind": "headwear",
+     "thin": false
+    },
+    {
+     "id": "cap-badge",
+     "name": "the dog patch on cap",
+     "kind": "headwear",
+     "thin": false
+    }
+   ]
+  },
+  {
+   "id": "backdrop",
+   "name": "the off-white halftone textured backdrop",
+   "kind": "background",
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 1,
+    "y1": 1
+   },
+   "parts": [
+    {
+     "id": "surface",
+     "name": "the off-white grainy surface",
+     "kind": "surface",
+     "thin": false
+    },
+    {
+     "id": "glow",
+     "name": "the soft peach glow",
+     "kind": "other",
+     "thin": false
+    }
+   ]
+  }
+ ]
+}

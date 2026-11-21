@@ -48,6 +48,8 @@ def flatten_lines(part: dict) -> list[dict]:
                 "scene": sc["id"], "i": i, "speaker": ln.get("speaker", "narrator"),
                 "delivery": ln.get("delivery", "") or "",
                 "hinglish": ln.get("hinglish", ""), "devanagari": ln.get("devanagari", ""),
+                # set by the studio's "redo this scene": a delivery direction (an audio tag) and a take number
+                "voice_note": (sc.get("voice_note") or "").strip(), "voice_take": int(sc.get("voice_take") or 0),
             })
     if not out:
         raise StageError("part.json has no lines")
@@ -66,8 +68,9 @@ def model_and_text(line: dict, cfg: dict | None = None) -> tuple[str, str]:
     return cfg.get("tts_model", MODEL_DEFAULT), line["devanagari"]
 
 
-def cache_key(voice_id: str, model: str, text: str, prev: str, nxt: str, speed: float = 1.0) -> str:
-    parts = [voice_id, model, text, prev or "", nxt or ""] + ([f"speed={speed:g}"] if speed != 1.0 else [])
+def cache_key(voice_id: str, model: str, text: str, prev: str, nxt: str, speed: float = 1.0, take: int = 0) -> str:
+    parts = [voice_id, model, text, prev or "", nxt or ""] + ([f"speed={speed:g}"] if speed != 1.0 else []) \
+        + ([f"take={take}"] if take else [])
     return hashlib.sha1("\x1f".join(parts).encode()).hexdigest()
 
 
@@ -141,6 +144,19 @@ def alignment_words(alignment: dict | None) -> list[dict]:
     if cur:
         words.append(cur)
     return words
+
+
+def strip_tags(words: list[dict]) -> list[dict]:
+    """Alignment words without bracketed audio tags ("[whispers]", "[quietly, with controlled fear]"): the voice
+    doesn't speak them, and leaving them in shifts every line's word count."""
+    out, inside = [], False
+    for w in words:
+        t = w["w"]
+        if inside or t.startswith("["):
+            inside = not t.endswith("]")
+            continue
+        out.append(w)
+    return out
 
 
 def _has_alnum(s: str) -> bool:
@@ -298,12 +314,19 @@ def loudnorm_wav(src: Path, dst: Path, total_samples: int, I: float = -16.0, TP:
 
 
 # ---------------------------------------------------------------- scene takes
-def take_units(lines: list[dict]) -> list[list[int]]:
+def voice_for(line: dict, voices: dict | None, narrator: str) -> str:
+    """The voice that reads a line: the speaking character's own voice, else the narrator's."""
+    return (voices or {}).get(line.get("speaker")) or narrator
+
+
+def take_units(lines: list[dict], voices: dict | None = None, narrator: str = "") -> list[list[int]]:
     """Line indices voiced together: every scene in one take (natural storytelling flow: one TTS call keeps the
-    intonation running across lines), except scenes with a whispered line, which are voiced line by line."""
+    intonation running across lines), split where the voice changes (a character with their own voice), and
+    scenes with a whispered line voiced line by line."""
     groups: list[list[int]] = []
     for k, ln in enumerate(lines):
-        if groups and lines[groups[-1][0]]["scene"] == ln["scene"]:
+        same_voice = not groups or voice_for(lines[groups[-1][-1]], voices, narrator) == voice_for(ln, voices, narrator)
+        if groups and lines[groups[-1][0]]["scene"] == ln["scene"] and same_voice:
             groups[-1].append(k)
         else:
             groups.append([k])
@@ -319,7 +342,7 @@ def take_units(lines: list[dict]) -> list[list[int]]:
 def split_take_words(deva_words: list[dict], line_texts: list[str]) -> list[list[dict]]:
     """A take's alignment words split back into its lines by each line's word count (the alignment follows the
     input text exactly; punctuation-only tokens are glued on both sides). Leftovers go to the last line."""
-    merged = merge_punct(deva_words)
+    merged = merge_punct(strip_tags(deva_words))
     out, k = [], 0
     for text in line_texts:
         n = len(tokens(text))
@@ -331,22 +354,29 @@ def split_take_words(deva_words: list[dict], line_texts: list[str]) -> list[list
 
 
 def _synthesize_takes(job: Job, cfg: dict, lines: list[dict], voice_id: str, vdir: Path, speed: float,
-                      tempo: float) -> tuple:
-    units = take_units(lines)
-    texts, models_ = [], []
+                      tempo: float, voices: dict | None = None) -> tuple:
+    units = take_units(lines, voices, voice_id)
+    texts, plain, models_, vids, takes = [], [], [], [], []
     for u in units:
+        head = lines[u[0]]
         if len(u) == 1:
-            m, tx = model_and_text(lines[u[0]], cfg)
+            m, tx = model_and_text(head, cfg)
         else:
             m, tx = cfg.get("tts_model", MODEL_DEFAULT), " ".join(lines[i]["devanagari"].strip() for i in u)
+        plain.append(" ".join(lines[i]["devanagari"].strip() for i in u))
+        if head["voice_note"] and not is_whisper(head["delivery"]):
+            tx = f"[{head['voice_note']}] {tx}"   # the creator's direction, as an Eleven v4 audio tag
         models_.append(m)
         texts.append(tx)
+        vids.append(voice_for(head, voices, voice_id))
+        takes.append(head["voice_take"])
     hits = billed = 0
     samples, aligns = [], []
     for k, u in enumerate(units):
-        prev = texts[k - 1] if k else ""
-        nxt = texts[k + 1] if k + 1 < len(units) else ""
-        key = cache_key(voice_id, models_[k], texts[k], prev, nxt, speed)
+        # neighbours as plain text: a direction or new take on one scene doesn't re-voice the scenes around it
+        prev = plain[k - 1] if k else ""
+        nxt = plain[k + 1] if k + 1 < len(units) else ""
+        key = cache_key(vids[k], models_[k], texts[k], prev, nxt, speed, takes[k])
         stem = f"take_{lines[u[0]]['scene']}_{lines[u[0]]['i']}-{lines[u[-1]]['i']}"
         mp3, meta = vdir / f"{stem}.mp3", vdir / f"{stem}.json"
         cached = None
@@ -359,10 +389,10 @@ def _synthesize_takes(job: Job, cfg: dict, lines: list[dict], voice_id: str, vdi
             hits += 1
             alignment = cached.get("alignment")
         else:
-            res = _tts_request(voice_id, models_[k], texts[k], prev, nxt, speed)
+            res = _tts_request(vids[k], models_[k], texts[k], prev, nxt, speed)
             mp3.write_bytes(base64.b64decode(res["audio_base64"]))
             alignment = res.get("alignment") or res.get("normalized_alignment")
-            meta.write_text(json.dumps({"key": key, "voice_id": voice_id, "model": models_[k], "text": texts[k],
+            meta.write_text(json.dumps({"key": key, "voice_id": vids[k], "model": models_[k], "text": texts[k],
                                         "previous_text": prev, "next_text": nxt, "alignment": alignment},
                                        ensure_ascii=False))
             billed += len(texts[k])
@@ -378,7 +408,7 @@ def _synthesize_takes(job: Job, cfg: dict, lines: list[dict], voice_id: str, vdi
         dur = len(s) / SR
         chunks = split_take_words(alignment_words(al), [lines[i]["devanagari"] for i in u])
         if len(u) == 1 and is_whisper(lines[u[0]]["delivery"]):
-            chunks = [merge_punct(alignment_words(al))]
+            chunks = [merge_punct(strip_tags(alignment_words(al)))]
         for j, (i, ch) in enumerate(zip(u, chunks)):
             if ch:
                 a, b = ch[0]["start"] / tempo, ch[-1]["end"] / tempo
@@ -406,9 +436,10 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
     configure(cfg)
     speed = float(cfg.get("voice_speed", 1.0))
     tempo = float(cfg.get("voice_tempo", 1.0))
+    voices = part.get("voices") or {}   # {speaker: ElevenLabs voice id}; anyone else is read by the narrator
     if cfg.get("voice_take", "line") == "scene":
         samples, starts, total, line_times, words, hits, billed, models = _synthesize_takes(
-            job, cfg, lines, voice_id, vdir, speed, tempo)
+            job, cfg, lines, voice_id, vdir, speed, tempo, voices)
         return _finish(job, cfg, lines, samples, starts, total, line_times, words, hits, billed, models)
 
     hits = billed = 0
@@ -420,7 +451,8 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
         models.add(model)
         prev = lines[k - 1]["devanagari"] if k else ""
         nxt = lines[k + 1]["devanagari"] if k + 1 < len(lines) else ""
-        key = cache_key(voice_id, model, text, prev, nxt, speed)
+        vid = voice_for(ln, voices, voice_id)
+        key = cache_key(vid, model, text, prev, nxt, speed, ln["voice_take"])
         stem = f"line_{ln['scene']}_{ln['i']}"
         mp3, meta = vdir / f"{stem}.mp3", vdir / f"{stem}.json"
         cached = None
@@ -433,11 +465,11 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
             hits += 1
             alignment = cached.get("alignment")
         else:
-            res = _tts_request(voice_id, model, text, prev, nxt, speed)
+            res = _tts_request(vid, model, text, prev, nxt, speed)
             mp3.write_bytes(base64.b64decode(res["audio_base64"]))
             alignment = res.get("alignment") or res.get("normalized_alignment")
             meta.write_text(json.dumps({
-                "key": key, "voice_id": voice_id, "model": model, "text": text,
+                "key": key, "voice_id": vid, "model": model, "text": text,
                 "previous_text": prev, "next_text": nxt, "alignment": alignment}, ensure_ascii=False))
             billed += len(text)
         samples_per_line.append(decode_mp3(mp3, tempo=tempo))
@@ -449,7 +481,7 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
     for ln, st, d, al in zip(lines, starts, durations, aligns):
         end = round(st + d, 3)
         line_times.append((round(st, 3), end))
-        mapped = map_words(alignment_words(al), ln["hinglish"])
+        mapped = map_words(strip_tags(alignment_words(al)), ln["hinglish"])
         if abs(tempo - 1.0) > 1e-3:                # the TTS timings are for the un-stretched audio
             mapped = [dict(w, start=round(w["start"] / tempo, 3), end=round(w["end"] / tempo, 3)) for w in mapped]
         words += offset_words(mapped, st, prev_start=words[-1]["start"] if words else 0.0, clip_end=end)

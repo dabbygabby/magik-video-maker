@@ -1,0 +1,164 @@
+{
+ "art_box": [
+  0,
+  0,
+  585,
+  709
+ ],
+ "boxes": [
+  {
+   "id": "account_band",
+   "mode": "box",
+   "source": "layout",
+   "box": [
+    0,
+    462,
+    96,
+    552
+   ],
+   "repainted": true
+  },
+  {
+   "id": "comment_count",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    450,
+    224,
+    538,
+    280
+   ],
+   "repainted": true,
+   "coverage": 0.99,
+   "presence": 0.56,
+   "confidence": 0.31
+  },
+  {
+   "id": "repost_count",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    451,
+    230,
+    538,
+    263
+   ],
+   "repainted": true,
+   "coverage": 0.4,
+   "presence": 0.68,
+   "confidence": 0.46
+  },
+  {
+   "id": "send",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    457,
+    153,
+    530,
+    219
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.6,
+   "confidence": 0.76
+  },
+  {
+   "id": "send_count",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    451,
+    224,
+    540,
+    263
+   ],
+   "repainted": true,
+   "coverage": 0.4,
+   "presence": 0.6,
+   "confidence": 0.5
+  },
+  {
+   "id": "save",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    462,
+    368,
+    529,
+    440
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.75,
+   "confidence": 0.6
+  },
+  {
+   "id": "save_count",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    456,
+    467,
+    541,
+    495
+   ],
+   "repainted": true,
+   "coverage": 0.8,
+   "presence": 0.73,
+   "confidence": 0.38
+  },
+  {
+   "id": "more",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    459,
+    594,
+    527,
+    627
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.71,
+   "confidence": 0.62
+  },
+  {
+   "id": "follow_button",
+   "mode": "band",
+   "source": "jev",
+   "box": [
+    0,
+    470,
+    93,
+    544
+   ],
+   "repainted": true,
+   "presence": 0.52,
+   "confidence": 0.75
+  },
+  {
+   "id": "post_caption",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    3,
+    610,
+    257,
+    648
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.78,
+   "confidence": 0.37
+  }
+ ],
+ "repainted": 0.0692,
+ "interface": true,
+ "missed": [],
+ "requests": 3,
+ "tokens": 5947,
+ "seconds": 1.3,
+ "jev_seconds": 1.05,
+ "source": "presenter_crop.png"
+}

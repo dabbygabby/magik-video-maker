@@ -1,0 +1,58 @@
+{
+ "lines": [
+  "Why",
+  "Laughing Gas",
+  "Feels So",
+  "Good"
+ ],
+ "styles": [
+  {
+   "look": "heavy rounded geometric sans, white with pink outline",
+   "fonts": [
+    {
+     "family": "Nunito",
+     "weight": 900,
+     "italic": false
+    },
+    {
+     "family": "Varela Round",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "family": "M PLUS Rounded 1c",
+     "weight": 800,
+     "italic": false
+    },
+    {
+     "family": "Quicksand",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Baloo 2",
+     "weight": 800,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "Why",
+   "style": 0
+  },
+  {
+   "text": "Laughing Gas",
+   "style": 0
+  },
+  {
+   "text": "Feels So",
+   "style": 0
+  },
+  {
+   "text": "Good",
+   "style": 0
+  }
+ ]
+}

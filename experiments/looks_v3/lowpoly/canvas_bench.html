@@ -1,0 +1,172 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>canvas bench</title>
+<style>html,body{margin:0;background:#000}canvas,svg{display:block;position:absolute;left:0;top:0}pre{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden}</style>
+<script src="scene_data.js"></script></head>
+<body><canvas id="c" width="1080" height="1920"></canvas><pre id="result"></pre>
+<script>
+(function(){
+var S = window.SCENE, W = S.width, H = S.height, cam = S.camera, L = S.lights;
+var eye = cam.eye, fwd = cam.fwd, rgt = cam.right, upv = cam.up, focal = cam.focal;
+var LAY = {far:0, mid:1, front:2};
+// ---- flatten once
+var N = 0, i, m, k;
+for (m of S.meshes) N += m.f.length / 3;
+var P0 = new Float32Array(N*9), P = new Float32Array(N*9);
+var base = new Float64Array(N*3), emi = new Float64Array(N);
+var layer = new Uint8Array(N), ground = new Uint8Array(N), grp = new Uint8Array(N);
+var t = 0, cx=0, cy=0, cz=0, cn=0;
+for (m of S.meshes) {
+  var g = m.group === "boy" ? 1 : (m.group === "creature" ? 2 : 0);
+  var isG = m.name.indexOf("ground") === 0 ? 1 : 0, ly = LAY[m.layer] || 0;
+  if (g === 2) for (i = 0; i < m.v.length; i += 3) { cx += m.v[i]; cy += m.v[i+1]; cz += m.v[i+2]; cn++; }
+  for (var f = 0; f < m.f.length; f += 3, t++) {
+    for (k = 0; k < 3; k++) { var vi = m.f[f+k]*3; P0[t*9+k*3]=m.v[vi]; P0[t*9+k*3+1]=m.v[vi+1]; P0[t*9+k*3+2]=m.v[vi+2]; }
+    var fi = f/3;
+    for (k = 0; k < 3; k++) base[t*3+k] = Math.pow(m.color[fi*3+k], 2.2);
+    emi[t] = m.emissive[fi]; layer[t] = ly; ground[t] = isG; grp[t] = g;
+  }
+}
+var cenC = [cx/cn, cy/cn, cz/cn], pb = S.pivots.boy;
+var gnd = new Uint8Array(N); // group code reused
+var sx = new Float32Array(N*3), sy = new Float32Array(N*3), zc = new Float32Array(N*3);
+var col = new Uint8Array(N*3), keep = new Uint8Array(N), key = new Float64Array(N);
+var order = new Uint32Array(N);
+var pts = L.points.map(function(p){return {pos:p[0], c:p[1].slice(), r:p[2], reach:p[3]};});
+var p0col = L.points[0][1];
+var skyc = L.sky, grc = L.ground, wrap = L.wrap, ik = 1/(1+wrap);
+
+function frame(fr, tm) {
+  var t0 = performance.now(), j;
+  // a. transform
+  var ab = 25*Math.sin(fr*0.2)*Math.PI/180, cb = Math.cos(ab), sb = Math.sin(ab);
+  for (j = 0; j < N; j++) {
+    var o = j*9, g = grp[j];
+    if (g === 0) { for (k = 0; k < 9; k++) P[o+k] = P0[o+k]; continue; }
+    var c = g === 1 ? pb : cenC;
+    for (k = 0; k < 3; k++) {
+      var dx = P0[o+k*3]-c[0], dz = P0[o+k*3+2]-c[2];
+      P[o+k*3] = c[0] + dx*cb + dz*sb; P[o+k*3+1] = P0[o+k*3+1]; P[o+k*3+2] = c[2] - dx*sb + dz*cb;
+    }
+  }
+  var fl = 1 + 0.15*Math.sin(fr*1.7);
+  pts[0].c = [p0col[0]*fl, p0col[1]*fl, p0col[2]*fl];
+  var t1 = performance.now();
+  // b. shade
+  var nd = L.dirs.length, np = pts.length;
+  for (j = 0; j < N; j++) {
+    var o = j*9;
+    var ax=P[o],ay=P[o+1],az=P[o+2], bx=P[o+3]-ax,by=P[o+4]-ay,bz=P[o+5]-az, qx=P[o+6]-ax,qy=P[o+7]-ay,qz=P[o+8]-az;
+    var nx=by*qz-bz*qy, ny=bz*qx-bx*qz, nz=bx*qy-by*qx;
+    var nl = Math.sqrt(nx*nx+ny*ny+nz*nz) || 1; nx/=nl; ny/=nl; nz/=nl;
+    var mx=(ax+P[o+3]+P[o+6])/3, my=(ay+P[o+4]+P[o+7])/3, mz=(az+P[o+5]+P[o+8])/3;
+    if (nx*(eye[0]-mx)+ny*(eye[1]-my)+nz*(eye[2]-mz) < 0) { nx=-nx; ny=-ny; nz=-nz; }
+    var up = ny*0.5+0.5;
+    var r = up*skyc[0]+(1-up)*grc[0], gg = up*skyc[1]+(1-up)*grc[1], b = up*skyc[2]+(1-up)*grc[2];
+    for (k = 0; k < nd; k++) {
+      var d = L.dirs[k][0], dc = L.dirs[k][1];
+      var kk = Math.max(0, (nx*d[0]+ny*d[1]+nz*d[2]+wrap)*ik);
+      r += kk*dc[0]; gg += kk*dc[1]; b += kk*dc[2];
+    }
+    for (k = 0; k < np; k++) {
+      var pl = pts[k], tx = pl.pos[0]-mx, ty = pl.pos[1]-my, tz = pl.pos[2]-mz;
+      var dist = Math.sqrt(tx*tx+ty*ty+tz*tz) || 1e-6;
+      var q = dist/pl.r, e = dist/pl.reach, e2 = e*e, att = 1 - e2*e2; att = att < 0 ? 0 : (att > 1 ? 1 : att);
+      var kk = Math.max(0, ((nx*tx+ny*ty+nz*tz)/dist + wrap)*ik) / (1+q*q) * att*att;
+      r += kk*pl.c[0]; gg += kk*pl.c[1]; b += kk*pl.c[2];
+    }
+    var em = emi[j];
+    var v0 = base[j*3]*(r+em), v1 = base[j*3+1]*(gg+em), v2 = base[j*3+2]*(b+em);
+    v0 = v0<0?0:v0>1?1:v0; v1 = v1<0?0:v1>1?1:v1; v2 = v2<0?0:v2>1?1:v2;
+    col[j*3] = Math.round(255*Math.pow(v0,1/2.2)); col[j*3+1] = Math.round(255*Math.pow(v1,1/2.2)); col[j*3+2] = Math.round(255*Math.pow(v2,1/2.2));
+  }
+  var t2 = performance.now();
+  // c. project
+  var hw = W/2, hh = H/2, nk = 0;
+  for (j = 0; j < N; j++) {
+    var o = j*9, ok = 1, mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9, zs = 0;
+    for (k = 0; k < 3; k++) {
+      var dx=P[o+k*3]-eye[0], dy=P[o+k*3+1]-eye[1], dz=P[o+k*3+2]-eye[2];
+      var x = dx*rgt[0]+dy*rgt[1]+dz*rgt[2], y = dx*upv[0]+dy*upv[1]+dz*upv[2], z = dx*fwd[0]+dy*fwd[1]+dz*fwd[2];
+      if (z < 0.3) { ok = 0; break; }
+      var X = hw+focal*x/z, Y = hh-focal*y/z;
+      sx[j*3+k]=X; sy[j*3+k]=Y; zs += z;
+      if (X<mnx)mnx=X; if (X>mxx)mxx=X; if (Y<mny)mny=Y; if (Y>mxy)mxy=Y;
+    }
+    if (ok && (mxx < 0 || mnx > W || mxy < 0 || mny > H)) ok = 0;
+    keep[j] = ok;
+    if (ok) { key[j] = (layer[j]*2 + (ground[j] ? 0 : 1))*1e6 - zs/3; order[nk++] = j; }
+  }
+  var t3 = performance.now();
+  // d. sort
+  var ord = order.subarray(0, nk); ord.sort(function(a,b){return key[a]-key[b];});
+  var t4 = performance.now();
+  tm.t += t1-t0; tm.s += t2-t1; tm.p += t3-t2; tm.o += t4-t3;
+  return {nk:nk, ord:ord};
+}
+function css(j){return "rgb("+col[j*3]+","+col[j*3+1]+","+col[j*3+2]+")";}
+
+var cv = document.getElementById("c"), ctx = cv.getContext("2d");
+var WARM = 5, NF = 60, tot = [], acc = {t:0,s:0,p:0,o:0,d:0}, kept = 0, cnt = 0;
+for (var fr = 0; fr < NF; fr++) {
+  var tm = {t:0,s:0,p:0,o:0}, a = performance.now();
+  var res = frame(fr, tm);
+  var d0 = performance.now();
+  var gr = ctx.createLinearGradient(0,0,0,H);
+  gr.addColorStop(0, S.sky[0]); gr.addColorStop(S.horizon/2, S.sky[1]); gr.addColorStop(S.horizon, S.sky[2]);
+  ctx.fillStyle = gr; ctx.fillRect(0,0,W,H);
+  ctx.lineWidth = 0.8; ctx.lineJoin = "round";
+  for (var q = 0; q < res.nk; q++) {
+    var j = res.ord[q], c = css(j);
+    ctx.fillStyle = c; ctx.strokeStyle = c;
+    ctx.beginPath(); ctx.moveTo(sx[j*3],sy[j*3]); ctx.lineTo(sx[j*3+1],sy[j*3+1]); ctx.lineTo(sx[j*3+2],sy[j*3+2]); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+  }
+  ctx.getImageData(0,0,1,1);
+  var d1 = performance.now(); tm.d = d1-d0;
+  if (fr >= WARM) {
+    acc.t+=tm.t; acc.s+=tm.s; acc.p+=tm.p; acc.o+=tm.o; acc.d+=tm.d; kept += res.nk; cnt++;
+    tot.push(tm.t+tm.s+tm.p+tm.o+tm.d);
+  }
+}
+var lastCanvasFrame = NF-1;
+tot.sort(function(a,b){return a-b;});
+function r2(x){return Math.round(x*100)/100;}
+
+// ---- SVG variant
+var NS = "http://www.w3.org/2000/svg";
+var svg = document.createElementNS(NS,"svg"); svg.setAttribute("viewBox","0 0 1080 1920"); svg.setAttribute("width",W); svg.setAttribute("height",H);
+var gA = document.createElementNS(NS,"g"); svg.appendChild(gA); document.body.appendChild(svg);
+function dstr(j){return "M"+sx[j*3].toFixed(1)+" "+sy[j*3].toFixed(1)+"L"+sx[j*3+1].toFixed(1)+" "+sy[j*3+1].toFixed(1)+"L"+sx[j*3+2].toFixed(1)+" "+sy[j*3+2].toFixed(1)+"Z";}
+function svgInner(fr){ // method A: innerHTML rebuild
+  var res = frame(fr, {t:0,s:0,p:0,o:0}), a = performance.now(), parts = new Array(res.nk);
+  for (var q = 0; q < res.nk; q++) { var j = res.ord[q], c = css(j); parts[q] = '<path d="'+dstr(j)+'" fill="'+c+'" stroke="'+c+'" stroke-width="0.8" stroke-linejoin="round"/>'; }
+  gA.innerHTML = parts.join(""); svg.getBoundingClientRect();
+  return performance.now()-a;
+}
+var gB = document.createElementNS(NS,"g"), paths = new Array(N);
+for (var j2 = 0; j2 < N; j2++) { var pe = document.createElementNS(NS,"path"); pe.setAttribute("stroke-width","0.8"); pe.setAttribute("stroke-linejoin","round"); paths[j2] = pe; }
+function svgReappend(fr){ // method B: persistent paths, set attrs, re-append in order
+  var res = frame(fr, {t:0,s:0,p:0,o:0}), a = performance.now();
+  var frag = document.createDocumentFragment();
+  for (var q = 0; q < res.nk; q++) { var j = res.ord[q], c = css(j), pe = paths[j]; pe.setAttribute("d", dstr(j)); pe.setAttribute("fill", c); pe.setAttribute("stroke", c); frag.appendChild(pe); }
+  gB.textContent = ""; gB.appendChild(frag); svg.getBoundingClientRect();
+  return performance.now()-a;
+}
+function run(fn){ var s = 0, c = 0; for (var fr = 0; fr < 30; fr++) { var ms = fn(fr); if (fr >= 3) { s += ms; c++; } } return s/c; }
+var mA = run(svgInner);
+svg.replaceChild(gB, gA);
+var mB = run(svgReappend);
+var best = mA <= mB ? "innerHTML rebuild of a <g> from one joined string" : "persistent <path> per facet; set d/fill/stroke and re-append in painter order via DocumentFragment";
+svg.parentNode.removeChild(svg);
+
+var out = {
+  triangles: N, drawn_per_frame: Math.round(kept/cnt), frames: NF,
+  canvas: { transform_ms: r2(acc.t/cnt), shade_ms: r2(acc.s/cnt), project_ms: r2(acc.p/cnt), sort_ms: r2(acc.o/cnt), draw_ms: r2(acc.d/cnt),
+            total_ms: r2(tot.reduce(function(a,b){return a+b;},0)/tot.length), total_ms_p95: r2(tot[Math.min(tot.length-1, Math.floor(tot.length*0.95))]) },
+  svg: { update_ms: r2(Math.min(mA,mB)), method: best, innerHTML_ms: r2(mA), reappend_ms: r2(mB),
+         note: "Times only the DOM update + getBoundingClientRect (style/layout); paint/raster is not measurable here. Averaged over 27 frames after 3 warm-up; the vertex work (transform/shade/project/sort) is excluded." },
+  userAgent: navigator.userAgent
+};
+document.getElementById("result").textContent = JSON.stringify(out);
+})();
+</script></body></html>

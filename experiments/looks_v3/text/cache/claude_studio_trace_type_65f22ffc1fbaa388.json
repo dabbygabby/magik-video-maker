@@ -1,0 +1,82 @@
+{
+ "lines": [
+  "Silent Killer",
+  "On The Moon!"
+ ],
+ "styles": [
+  {
+   "look": "heavy geometric sans, white",
+   "fonts": [
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": false
+    },
+    {
+     "family": "Poppins",
+     "weight": 800,
+     "italic": false
+    },
+    {
+     "family": "Nunito Sans",
+     "weight": 900,
+     "italic": false
+    },
+    {
+     "family": "Outfit",
+     "weight": 800,
+     "italic": false
+    },
+    {
+     "family": "Lexend",
+     "weight": 800,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "look": "heavy geometric sans, pink",
+   "fonts": [
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": false
+    },
+    {
+     "family": "Poppins",
+     "weight": 800,
+     "italic": false
+    },
+    {
+     "family": "Nunito Sans",
+     "weight": 900,
+     "italic": false
+    },
+    {
+     "family": "Outfit",
+     "weight": 800,
+     "italic": false
+    },
+    {
+     "family": "Lexend",
+     "weight": 800,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "Silent ",
+   "style": 0
+  },
+  {
+   "text": "Killer",
+   "style": 1
+  },
+  {
+   "text": "On The Moon!",
+   "style": 0
+  }
+ ]
+}

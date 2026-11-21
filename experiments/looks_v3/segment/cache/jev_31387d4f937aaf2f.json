@@ -1,0 +1,19 @@
+{
+ "model": "jev-1.14.0",
+ "answers": {
+  "q0": {
+   "type": "box",
+   "box": {
+    "top": 0.07,
+    "bottom": 0.99,
+    "left": 0.12,
+    "right": 0.94
+   },
+   "confidence": 0.84
+  }
+ },
+ "usage": {
+  "input_tokens": 1352,
+  "output_tokens": 21
+ }
+}

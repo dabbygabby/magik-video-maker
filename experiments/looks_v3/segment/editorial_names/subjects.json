@@ -1,0 +1,359 @@
+[
+ {
+  "id": "backdrop",
+  "name": "Backdrop",
+  "describe": "the pale cream textured background with soft glow",
+  "kind": "background",
+  "ref": null,
+  "box": [
+   0,
+   0,
+   1170,
+   2276
+  ],
+  "confidence": 0.4,
+  "parts": [
+   {
+    "id": "paper-surface",
+    "name": "Paper surface",
+    "describe": "the pale cream grainy paper surface",
+    "kind": "surface",
+    "thin": false
+   },
+   {
+    "id": "orange-glow",
+    "name": "Orange glow",
+    "describe": "the soft orange dotted glow behind phone",
+    "kind": "other",
+    "thin": false
+   }
+  ]
+ },
+ {
+  "id": "section-label",
+  "name": "Section label",
+  "describe": "the small gray monospace label at top left",
+  "kind": "type",
+  "ref": null,
+  "box": [
+   105,
+   159,
+   304,
+   228
+  ],
+  "confidence": 0.87,
+  "parts": [
+   {
+    "id": "label-text",
+    "name": "Label text",
+    "describe": "the small gray monospace words",
+    "kind": "text",
+    "thin": true
+   }
+  ]
+ },
+ {
+  "id": "corner-label",
+  "name": "Corner label",
+  "describe": "the small gray uppercase monospace label top right",
+  "kind": "type",
+  "ref": null,
+  "box": [
+   737,
+   148,
+   1076,
+   187
+  ],
+  "confidence": 0.42,
+  "parts": [
+   {
+    "id": "label-text",
+    "name": "Label text",
+    "describe": "the gray uppercase monospace words",
+    "kind": "text",
+    "thin": true
+   }
+  ]
+ },
+ {
+  "id": "headline",
+  "name": "Headline",
+  "describe": "the large black headline with orange script word",
+  "kind": "type",
+  "ref": null,
+  "box": [
+   105,
+   319,
+   702,
+   432
+  ],
+  "confidence": 0.85,
+  "parts": [
+   {
+    "id": "plain-words",
+    "name": "Plain words",
+    "describe": "the bold black sans serif words",
+    "kind": "text",
+    "thin": false
+   },
+   {
+    "id": "accent-word",
+    "name": "Accent word",
+    "describe": "the orange italic serif word",
+    "kind": "text",
+    "thin": false
+   }
+  ]
+ },
+ {
+  "id": "note-card",
+  "name": "Note card",
+  "describe": "the white note card held by orange tape",
+  "kind": "prop",
+  "ref": null,
+  "box": [
+   47,
+   728,
+   620,
+   1161
+  ],
+  "confidence": 0.87,
+  "parts": [
+   {
+    "id": "card-shadow",
+    "name": "Card shadow",
+    "describe": "the gray dotted shadow under the card",
+    "kind": "shadow",
+    "thin": false
+   },
+   {
+    "id": "card",
+    "name": "Card",
+    "describe": "the white card with black outline",
+    "kind": "surface",
+    "thin": false
+   },
+   {
+    "id": "card-lettering",
+    "name": "Card lettering",
+    "describe": "the bold black uppercase lettering",
+    "kind": "text",
+    "thin": false
+   },
+   {
+    "id": "underlines",
+    "name": "Underlines",
+    "describe": "the orange hand-drawn underlines",
+    "kind": "other",
+    "thin": true
+   },
+   {
+    "id": "tape-strips",
+    "name": "Tape strips",
+    "describe": "the orange tape strips on top corners",
+    "kind": "accessory",
+    "thin": false
+   }
+  ]
+ },
+ {
+  "id": "phone",
+  "name": "Phone",
+  "describe": "the orange smartphone showing an incoming call",
+  "kind": "prop",
+  "ref": null,
+  "box": [
+   655,
+   615,
+   1100,
+   1570
+  ],
+  "confidence": 0.86,
+  "parts": [
+   {
+    "id": "dotted-shadow",
+    "name": "Dotted shadow",
+    "describe": "the dark dotted shadow beside the phone",
+    "kind": "shadow",
+    "thin": false
+   },
+   {
+    "id": "phone-body",
+    "name": "Phone body",
+    "describe": "the orange phone frame with side buttons",
+    "kind": "surface",
+    "thin": false
+   },
+   {
+    "id": "screen",
+    "name": "Screen",
+    "describe": "the dark brown call screen",
+    "kind": "surface",
+    "thin": false
+   },
+   {
+    "id": "status-bar",
+    "name": "Status bar",
+    "describe": "the white time and signal icons",
+    "kind": "other",
+    "thin": true
+   },
+   {
+    "id": "caller-text",
+    "name": "Caller text",
+    "describe": "the white caller name lettering",
+    "kind": "text",
+    "thin": false
+   },
+   {
+    "id": "caller-avatar",
+    "name": "Caller avatar",
+    "describe": "the round avatar with orange starburst",
+    "kind": "other",
+    "thin": false
+   },
+   {
+    "id": "call-buttons",
+    "name": "Call buttons",
+    "describe": "the round reminder and message buttons",
+    "kind": "other",
+    "thin": false
+   },
+   {
+    "id": "answer-slider",
+    "name": "Answer slider",
+    "describe": "the dark slider with green phone button",
+    "kind": "other",
+    "thin": false
+   },
+   {
+    "id": "home-bar",
+    "name": "Home bar",
+    "describe": "the white home indicator line",
+    "kind": "other",
+    "thin": true
+   }
+  ]
+ },
+ {
+  "id": "presenter",
+  "name": "Presenter",
+  "describe": "the man in a cream cap and green jacket",
+  "kind": "character",
+  "ref": null,
+  "box": [
+   667,
+   1616,
+   1135,
+   2253
+  ],
+  "confidence": 0.91,
+  "parts": [
+   {
+    "id": "dotted-shadow",
+    "name": "Dotted shadow",
+    "describe": "the black dotted shadow behind the man",
+    "kind": "shadow",
+    "thin": false
+   },
+   {
+    "id": "neck",
+    "name": "Neck",
+    "describe": "the tan skin of the neck",
+    "kind": "neck",
+    "thin": false
+   },
+   {
+    "id": "t-shirt",
+    "name": "T-shirt",
+    "describe": "the black crew neck t-shirt",
+    "kind": "clothing",
+    "thin": false
+   },
+   {
+    "id": "jacket",
+    "name": "Jacket",
+    "describe": "the dark green open jacket",
+    "kind": "clothing",
+    "thin": false
+   },
+   {
+    "id": "ears",
+    "name": "Ears",
+    "describe": "the tan ears beside the glasses",
+    "kind": "ears",
+    "thin": false
+   },
+   {
+    "id": "face-skin",
+    "name": "Face skin",
+    "describe": "the tan skin of the face",
+    "kind": "skin",
+    "thin": false
+   },
+   {
+    "id": "beard",
+    "name": "Beard",
+    "describe": "the short ginger beard and mustache",
+    "kind": "facial-hair",
+    "thin": false
+   },
+   {
+    "id": "mouth",
+    "name": "Mouth",
+    "describe": "the smiling open mouth",
+    "kind": "mouth",
+    "thin": true
+   },
+   {
+    "id": "nose",
+    "name": "Nose",
+    "describe": "the rounded tan nose",
+    "kind": "nose",
+    "thin": true
+   },
+   {
+    "id": "eyes",
+    "name": "Eyes",
+    "describe": "the brown eyes looking sideways",
+    "kind": "eyes",
+    "thin": true
+   },
+   {
+    "id": "brows",
+    "name": "Brows",
+    "describe": "the ginger eyebrows",
+    "kind": "brows",
+    "thin": true
+   },
+   {
+    "id": "glasses",
+    "name": "Glasses",
+    "describe": "the black rectangular glasses frame",
+    "kind": "glasses",
+    "thin": true
+   },
+   {
+    "id": "cap-crown",
+    "name": "Cap crown",
+    "describe": "the cream trucker cap crown",
+    "kind": "headwear",
+    "thin": false
+   },
+   {
+    "id": "cap-brim",
+    "name": "Cap brim",
+    "describe": "the dark green cap brim",
+    "kind": "headwear",
+    "thin": false
+   },
+   {
+    "id": "cap-badge",
+    "name": "Cap badge",
+    "describe": "the green-bordered dog patch on cap",
+    "kind": "headwear",
+    "thin": false
+   }
+  ]
+ }
+]

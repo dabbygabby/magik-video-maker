@@ -1,0 +1,118 @@
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { BookOpen, Clapperboard, Plus, RefreshCw, Sparkles } from "lucide-react";
+import { cn } from "cn";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuBadge,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar";
+import { Spinner } from "@/components/ui/spinner";
+import { useHarvestLibrary, useLibrarySummary } from "@/features/library/hooks";
+import { KINDS } from "@/features/library/kinds";
+import { useStories } from "@/features/stories/hooks";
+import { useActiveTaskCount } from "@/features/tasks/hooks";
+import { relativeTime } from "@/lib/format";
+
+export function AppSidebar() {
+  const { query, pathname } = useRouter();
+  const stories = useStories();
+  const { data } = useLibrarySummary();
+  const harvest = useHarvestLibrary();
+  const drawing = useActiveTaskCount();
+  const counts = new Map(data?.kinds.map((k) => [k.kind, k.count]));
+
+  return (
+    <Sidebar collapsible="icon">
+      <SidebarHeader>
+        <div className="flex h-10 items-center gap-2 px-2 font-semibold">
+          <Clapperboard className="size-5 shrink-0" />
+          <span className="truncate group-data-[collapsible=icon]:hidden">ReelGen studio</span>
+        </div>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Stories</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={pathname === "/stories" || pathname === "/stories/[id]"}
+                  tooltip="All stories"
+                  render={<Link href="/stories" />}
+                >
+                  <BookOpen />
+                  <span>All stories</span>
+                </SidebarMenuButton>
+                {stories.data && <SidebarMenuBadge>{stories.data.length}</SidebarMenuBadge>}
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive={pathname === "/stories/new"} tooltip="New story" render={<Link href="/stories/new" />}>
+                  <Plus />
+                  <span>New story</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={pathname === "/script-improvements"}
+                  tooltip="Script improvements"
+                  render={<Link href="/script-improvements" />}
+                >
+                  <Sparkles />
+                  <span>Script improvements</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>Library</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {KINDS.map(({ kind, label, icon: Icon }) => (
+                <SidebarMenuItem key={kind}>
+                  <SidebarMenuButton
+                    isActive={query.kind === kind}
+                    tooltip={label}
+                    render={<Link href={`/library/${kind}`} />}
+                  >
+                    <Icon />
+                    <span>{label}</span>
+                    {kind === "cast" && drawing > 0 && (
+                      <Badge variant="secondary" className="mr-6 ml-auto group-data-[collapsible=icon]:hidden" title="Drawings in progress">
+                        <Spinner className="size-3" />
+                        {drawing}
+                      </Badge>
+                    )}
+                  </SidebarMenuButton>
+                  {counts.has(kind) && <SidebarMenuBadge>{counts.get(kind)}</SidebarMenuBadge>}
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>
+        <Button variant="outline" size="sm" disabled={harvest.isPending} onClick={() => harvest.mutate()}>
+          <RefreshCw className={cn(harvest.isPending && "animate-spin")} />
+          <span className="group-data-[collapsible=icon]:hidden">Refresh library</span>
+        </Button>
+        {data?.harvested_at && (
+          <p className="px-1 text-xs text-muted-foreground group-data-[collapsible=icon]:hidden">
+            Updated {relativeTime(data.harvested_at)}
+          </p>
+        )}
+      </SidebarFooter>
+    </Sidebar>
+  );
+}

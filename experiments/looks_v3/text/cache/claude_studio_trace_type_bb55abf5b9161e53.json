@@ -1,0 +1,43 @@
+{
+ "lines": [
+  "// 04 — the call"
+ ],
+ "styles": [
+  {
+   "look": "bold monospace sans, warm grey",
+   "fonts": [
+    {
+     "family": "JetBrains Mono",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Space Mono",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "DM Mono",
+     "weight": 500,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "// 04 — the call",
+   "style": 0
+  }
+ ]
+}

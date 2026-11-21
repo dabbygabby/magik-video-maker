@@ -1,0 +1,107 @@
+{
+ "accuracy_in_figure": 0.9632652634659198,
+ "figure_px": 765488,
+ "parts": {
+  "neck": {
+   "iou": 0.961,
+   "share_of_figure": 0.0455,
+   "ours_px": 34537,
+   "gt_px": 34825
+  },
+  "t-shirt": {
+   "iou": 0.983,
+   "share_of_figure": 0.1147,
+   "ours_px": 88488,
+   "gt_px": 87787
+  },
+  "jacket": {
+   "iou": 0.989,
+   "share_of_figure": 0.3124,
+   "ours_px": 239224,
+   "gt_px": 239163
+  },
+  "ears": {
+   "iou": 0.883,
+   "share_of_figure": 0.0183,
+   "ours_px": 13695,
+   "gt_px": 14035
+  },
+  "face": {
+   "iou": 0.885,
+   "share_of_figure": 0.1503,
+   "ours_px": 110556,
+   "gt_px": 115063
+  },
+  "beard": {
+   "iou": 0.925,
+   "share_of_figure": 0.0935,
+   "ours_px": 73570,
+   "gt_px": 71605
+  },
+  "mouth": {
+   "iou": 0.499,
+   "share_of_figure": 0.0032,
+   "ours_px": 1217,
+   "gt_px": 2437
+  },
+  "nose": {
+   "iou": 0.648,
+   "share_of_figure": 0.0088,
+   "ours_px": 5022,
+   "gt_px": 6721
+  },
+  "eyes": {
+   "iou": 0.729,
+   "share_of_figure": 0.0059,
+   "ours_px": 4191,
+   "gt_px": 4482
+  },
+  "brows": {
+   "iou": 0.906,
+   "share_of_figure": 0.0098,
+   "ours_px": 7458,
+   "gt_px": 7529
+  },
+  "glasses": {
+   "iou": 0.754,
+   "share_of_figure": 0.0242,
+   "ours_px": 19946,
+   "gt_px": 18525
+  },
+  "earring": {
+   "iou": 0.0,
+   "share_of_figure": 0.0002,
+   "ours_px": 0,
+   "gt_px": 157
+  },
+  "cap-crown": {
+   "iou": 0.916,
+   "share_of_figure": 0.0812,
+   "ours_px": 63846,
+   "gt_px": 62176
+  },
+  "cap-brim": {
+   "iou": 0.848,
+   "share_of_figure": 0.0257,
+   "ours_px": 20289,
+   "gt_px": 19697
+  },
+  "cap-badge": {
+   "iou": 0.942,
+   "share_of_figure": 0.1053,
+   "ours_px": 78322,
+   "gt_px": 80599
+  }
+ },
+ "large_parts_under_0.7": [],
+ "regions": 170,
+ "flagged": [
+  79
+ ],
+ "changed": 0,
+ "seconds": 10.7,
+ "calls": {
+  "claude": 2,
+  "jev": 1
+ }
+}

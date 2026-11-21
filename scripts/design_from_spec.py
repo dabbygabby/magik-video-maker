@@ -44,7 +44,7 @@ from reelgen import poses as P
 for name, brief in spec.get("pose_briefs", {}).items():
     P.POSES[name]["brief"] = brief
 base_briefs = {k: v.get("brief") for k, v in P.POSES.items()}
-for cid, poses in spec.get("poses", {}).items():   # after the parallel batch: ensure_poses rewrites bible.json unlocked
+for cid, poses in spec.get("poses", {}).items():   # after the batch: these mutate the global pose briefs (bible writes are locked since 2026-11-20)
     for name, brief in (spec.get("pose_briefs_by_char", {}).get(cid) or {}).items():
         P.POSES[name]["brief"] = brief                # a per-character brief (an armchair for one, an office chair for another)
     try:

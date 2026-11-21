@@ -1,0 +1,227 @@
+{
+ "id": "r2-section-label",
+ "found": true,
+ "text": "// 03 — the errand",
+ "lines": [
+  "// 03 — the errand"
+ ],
+ "case": "lower",
+ "box": [
+  99,
+  151,
+  408,
+  184
+ ],
+ "align": "left",
+ "slant": 0.0,
+ "letter_height": 21,
+ "x_height": 16,
+ "glyph_height": 21.0,
+ "stroke": 6.0,
+ "line_height": null,
+ "fill": "#7c7a76",
+ "outline": null,
+ "soft_edge": 3,
+ "shadow": null,
+ "font": {
+  "family": "JetBrains Mono",
+  "weight": 600,
+  "italic": false,
+  "file": "assets/fonts/google/JetBrainsMono-600.ttf",
+  "source": "https://fonts.google.com/specimen/JetBrains+Mono",
+  "score": 0.8292,
+  "margin": 0.2506,
+  "match": "good"
+ },
+ "match": "good",
+ "styles": [
+  {
+   "look": "medium monospace sans with slashed zero, warm grey",
+   "text": "// 03 — the errand",
+   "fill": "#7c7a76",
+   "candidates": [
+    {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.8292,
+     "iou": 0.8292,
+     "tracking": -0.0121,
+     "stroke_ratio": 1.008
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.8062,
+     "iou": 0.8062,
+     "tracking": -0.0121,
+     "stroke_ratio": 1.092
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.5786,
+     "iou": 0.5866,
+     "tracking": -0.0333,
+     "stroke_ratio": 0.946
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.5633,
+     "iou": 0.5701,
+     "tracking": -0.0313,
+     "stroke_ratio": 1.008
+    },
+    {
+     "family": "DM Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4984,
+     "iou": 0.5284,
+     "tracking": -0.07,
+     "stroke_ratio": 0.949
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.475,
+     "iou": 0.5132,
+     "tracking": -0.0836,
+     "stroke_ratio": 0.894
+    },
+    {
+     "family": "Space Mono",
+     "weight": 400,
+     "italic": false,
+     "score": 0.4488,
+     "iou": 0.4626,
+     "tracking": -0.043,
+     "stroke_ratio": 1.358
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 600,
+     "italic": false,
+     "score": 0.2283,
+     "iou": 0.255,
+     "tracking": 0.0645,
+     "stroke_ratio": 0.891
+    },
+    {
+     "family": "DM Sans",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1953,
+     "iou": 0.2288,
+     "tracking": 0.0758,
+     "stroke_ratio": 1.061
+    },
+    {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1341,
+     "iou": 0.1739,
+     "tracking": 0.0863,
+     "stroke_ratio": 1.058
+    },
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true,
+     "score": 0.0107,
+     "iou": 0.1201,
+     "tracking": 0.2024,
+     "stroke_ratio": 1.551
+    }
+   ],
+   "size": 29.0,
+   "cap_height": 21,
+   "x_height": 16,
+   "font": {
+    "family": "JetBrains Mono",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/JetBrainsMono-600.ttf",
+    "source": "https://fonts.google.com/specimen/JetBrains+Mono",
+    "score": 0.8292,
+    "margin": 0.2506,
+    "match": "good"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "// 03 — the errand",
+   "fill": "#7b7974",
+   "box": [
+    102,
+    154,
+    405,
+    181
+   ],
+   "size": 29.0,
+   "tracking": -0.35,
+   "x": 100.0,
+   "baseline": 178.0
+  }
+ ],
+ "picture": [
+  1170,
+  2275
+ ],
+ "reading": {
+  "lines": [
+   "// 03 — the errand"
+  ],
+  "styles": [
+   {
+    "look": "medium monospace sans with slashed zero, warm grey",
+    "fonts": [
+     {
+      "family": "JetBrains Mono",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "IBM Plex Mono",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "Roboto Mono",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "Space Mono",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "family": "DM Mono",
+      "weight": 500,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "// 03 — the errand",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"100.0\" y=\"178.0\" font-family=\"&apos;JetBrains Mono&apos;\" font-weight=\"600\" font-style=\"normal\" font-size=\"29.0\" letter-spacing=\"-0.35\" fill=\"#7b7974\" xml:space=\"preserve\">// 03 — the errand</text>",
+ "drawn_by": "browser",
+ "diff": 0.0141,
+ "seconds": 1.2
+}

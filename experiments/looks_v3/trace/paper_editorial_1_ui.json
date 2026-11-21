@@ -1,0 +1,886 @@
+{
+ "size": [
+  1170,
+  2276
+ ],
+ "elements": {
+  "status_bar": {
+   "presence": 0.89,
+   "mode": "box",
+   "group": "top",
+   "pass1": [
+    58,
+    46,
+    269,
+    114
+   ],
+   "pass1_confidence": 0.44,
+   "pass2": [
+    94,
+    62,
+    1123,
+    103
+   ],
+   "pass2_confidence": 0.4
+  },
+  "back_arrow": {
+   "presence": 0.96,
+   "mode": "glyph",
+   "group": "top",
+   "pass1": [
+    82,
+    182,
+    129,
+    250
+   ],
+   "pass1_confidence": 0.93,
+   "pass2": [
+    82,
+    192,
+    129,
+    254
+   ],
+   "pass2_confidence": 0.89
+  },
+  "plus_icon": {
+   "presence": 0.96,
+   "mode": "glyph",
+   "group": "top",
+   "pass1": [
+    82,
+    182,
+    1123,
+    250
+   ],
+   "pass1_confidence": 0.26,
+   "pass2": [
+    1065,
+    189,
+    1135,
+    254
+   ],
+   "pass2_confidence": 0.39
+  },
+  "tabs_text": {
+   "presence": 0.98,
+   "mode": "box",
+   "group": "top",
+   "pass1": [
+    339,
+    182,
+    515,
+    273
+   ],
+   "pass1_confidence": 0.54,
+   "pass2": [
+    351,
+    182,
+    526,
+    254
+   ],
+   "pass2_confidence": 0.59
+  },
+  "like": {
+   "presence": 0.98,
+   "mode": "glyph",
+   "group": "right",
+   "pass1": [
+    1041,
+    1047,
+    1112,
+    1138
+   ],
+   "pass1_confidence": 0.9,
+   "pass2": [
+    1037,
+    1055,
+    1108,
+    1146
+   ],
+   "pass2_confidence": 0.93
+  },
+  "comment": {
+   "presence": 0.96,
+   "mode": "glyph",
+   "group": "right",
+   "pass1": [
+    1041,
+    1275,
+    1112,
+    1388
+   ],
+   "pass1_confidence": 0.83,
+   "pass2": [
+    1043,
+    1276,
+    1108,
+    1354
+   ],
+   "pass2_confidence": 0.87
+  },
+  "repost": {
+   "presence": 0.95,
+   "mode": "glyph",
+   "group": "right",
+   "pass1": [
+    1041,
+    1479,
+    1112,
+    1593
+   ],
+   "pass1_confidence": 0.77,
+   "pass2": [
+    1047,
+    1497,
+    1111,
+    1575
+   ],
+   "pass2_confidence": 0.85
+  },
+  "send": {
+   "presence": 0.81,
+   "mode": "glyph",
+   "group": "right",
+   "pass1": [
+    1053,
+    1684,
+    1123,
+    1798
+   ],
+   "pass1_confidence": 0.83,
+   "pass2": [
+    1043,
+    1730,
+    1111,
+    1821
+   ],
+   "pass2_confidence": 0.71
+  },
+  "save": {
+   "presence": 0.95,
+   "mode": "glyph",
+   "group": "right",
+   "pass1": [
+    1053,
+    1912,
+    1135,
+    2026
+   ],
+   "pass1_confidence": 0.87,
+   "pass2": [
+    1047,
+    1951,
+    1111,
+    2029
+   ],
+   "pass2_confidence": 0.85
+  },
+  "more": {
+   "presence": 0.89,
+   "mode": "glyph",
+   "group": "right",
+   "pass1": [
+    1041,
+    2162,
+    1100,
+    2208
+   ],
+   "pass1_confidence": 0.79,
+   "pass2": [
+    1047,
+    2159,
+    1099,
+    2211
+   ],
+   "pass2_confidence": 0.9
+  },
+  "avatar": {
+   "presence": 0.98,
+   "mode": "box",
+   "group": "bottom",
+   "pass1": [
+    35,
+    2026,
+    140,
+    2139
+   ],
+   "pass1_confidence": 0.97,
+   "pass2": [
+    44,
+    2026,
+    169,
+    2129
+   ],
+   "pass2_confidence": 0.78
+  },
+  "account_text": {
+   "presence": 0.99,
+   "mode": "box",
+   "group": "bottom",
+   "pass1": [
+    117,
+    2026,
+    398,
+    2117
+   ],
+   "pass1_confidence": 0.71,
+   "pass2": [
+    160,
+    2062,
+    418,
+    2110
+   ],
+   "pass2_confidence": 0.42
+  },
+  "follow_button": {
+   "presence": 0.98,
+   "mode": "box",
+   "group": "bottom",
+   "pass1": [
+    515,
+    2026,
+    690,
+    2139
+   ],
+   "pass1_confidence": 0.79,
+   "pass2": [
+    516,
+    2052,
+    693,
+    2106
+   ],
+   "pass2_confidence": 0.6
+  },
+  "post_caption": {
+   "presence": 0.98,
+   "mode": "glyph",
+   "group": "bottom",
+   "pass1": [
+    35,
+    2117,
+    819,
+    2230
+   ],
+   "pass1_confidence": 0.8,
+   "pass2": [
+    44,
+    2180,
+    853,
+    2209
+   ],
+   "pass2_confidence": 0.63
+  },
+  "video_caption": {
+   "presence": 0.69,
+   "mode": "box",
+   "group": "caption",
+   "pass1": [
+    94,
+    296,
+    690,
+    432
+   ],
+   "pass1_confidence": 0.72
+  }
+ },
+ "requests": [
+  {
+   "tag": "paper_ui_presence",
+   "latency_s": 1.17,
+   "usage": {
+    "input_tokens": 3964,
+    "output_tokens": 270
+   },
+   "questions": 16
+  },
+  {
+   "tag": "paper_ui_boxes_whole",
+   "latency_s": 0.5,
+   "usage": {
+    "input_tokens": 3940,
+    "output_tokens": 253
+   },
+   "questions": 15
+  },
+  {
+   "tag": "paper_ui_boxes_top",
+   "latency_s": 0.45,
+   "usage": {
+    "input_tokens": 1509,
+    "output_tokens": 72
+   },
+   "questions": 4
+  },
+  {
+   "tag": "paper_ui_detail_top",
+   "latency_s": 0.35,
+   "usage": {
+    "input_tokens": 1795,
+    "output_tokens": 255
+   },
+   "questions": 14
+  },
+  {
+   "tag": "paper_ui_boxes_right",
+   "latency_s": 0.52,
+   "usage": {
+    "input_tokens": 1599,
+    "output_tokens": 101
+   },
+   "questions": 6
+  },
+  {
+   "tag": "paper_ui_detail_right",
+   "latency_s": 0.38,
+   "usage": {
+    "input_tokens": 1938,
+    "output_tokens": 381
+   },
+   "questions": 22
+  },
+  {
+   "tag": "paper_ui_boxes_bottom",
+   "latency_s": 0.52,
+   "usage": {
+    "input_tokens": 1180,
+    "output_tokens": 71
+   },
+   "questions": 4
+  },
+  {
+   "tag": "paper_ui_detail_bottom",
+   "latency_s": 0.49,
+   "usage": {
+    "input_tokens": 1394,
+    "output_tokens": 216
+   },
+   "questions": 12
+  }
+ ],
+ "absent": {
+  "search_icon": 0.05
+ },
+ "details": {
+  "clock": {
+   "group": "top",
+   "mode": "box",
+   "presence": 0.97,
+   "confidence": 0.62,
+   "box": [
+    105,
+    69,
+    246,
+    103
+   ],
+   "crop": [
+    0,
+    0,
+    1170,
+    343
+   ],
+   "used": true
+  },
+  "status_icons": {
+   "group": "top",
+   "mode": "box",
+   "presence": 0.96,
+   "confidence": 0.61,
+   "box": [
+    866,
+    62,
+    1030,
+    96
+   ],
+   "crop": [
+    0,
+    0,
+    1170,
+    343
+   ],
+   "used": true
+  },
+  "back_arrow": {
+   "group": "top",
+   "mode": "glyph",
+   "presence": 0.97,
+   "confidence": 0.92,
+   "box": [
+    82,
+    189,
+    140,
+    254
+   ],
+   "crop": [
+    0,
+    0,
+    1170,
+    343
+   ],
+   "used": true,
+   "coverage": 1.0,
+   "glyph_px": 419
+  },
+  "plus_icon": {
+   "group": "top",
+   "mode": "glyph",
+   "presence": 0.97,
+   "confidence": 0.33,
+   "box": [
+    1065,
+    189,
+    1135,
+    250
+   ],
+   "crop": [
+    0,
+    0,
+    1170,
+    343
+   ],
+   "used": true,
+   "coverage": 1.0,
+   "glyph_px": 660
+  },
+  "search_icon": {
+   "group": "top",
+   "mode": "glyph",
+   "presence": 0.02,
+   "confidence": 0.08,
+   "box": [
+    1053,
+    189,
+    1135,
+    230
+   ],
+   "crop": [
+    0,
+    0,
+    1170,
+    343
+   ],
+   "used": false
+  },
+  "tab_word_1": {
+   "group": "top",
+   "mode": "box",
+   "presence": 0.93,
+   "confidence": 0.67,
+   "box": [
+    351,
+    192,
+    526,
+    250
+   ],
+   "crop": [
+    0,
+    0,
+    1170,
+    343
+   ],
+   "used": true
+  },
+  "tab_word_2": {
+   "group": "top",
+   "mode": "box",
+   "presence": 0.96,
+   "confidence": 0.78,
+   "box": [
+    351,
+    189,
+    526,
+    254
+   ],
+   "crop": [
+    0,
+    0,
+    1170,
+    343
+   ],
+   "used": true
+  },
+  "like": {
+   "group": "right",
+   "mode": "glyph",
+   "presence": 0.89,
+   "confidence": 0.92,
+   "box": [
+    1037,
+    1068,
+    1111,
+    1133
+   ],
+   "crop": [
+    845,
+    977,
+    1170,
+    2276
+   ],
+   "used": true,
+   "coverage": 1.0,
+   "glyph_px": 1032
+  },
+  "like_count": {
+   "group": "right",
+   "mode": "glyph",
+   "presence": 0.92,
+   "confidence": 0.92,
+   "box": [
+    1033,
+    1120,
+    1108,
+    1211
+   ],
+   "crop": [
+    845,
+    977,
+    1170,
+    2276
+   ],
+   "used": true,
+   "coverage": 0.661,
+   "glyph_px": 1206
+  },
+  "comment": {
+   "group": "right",
+   "mode": "glyph",
+   "presence": 0.83,
+   "confidence": 0.77,
+   "box": [
+    1040,
+    1276,
+    1111,
+    1328
+   ],
+   "crop": [
+    845,
+    977,
+    1170,
+    2276
+   ],
+   "used": true,
+   "coverage": 0.708,
+   "glyph_px": 1058
+  },
+  "comment_count": {
+   "group": "right",
+   "mode": "glyph",
+   "presence": 0.86,
+   "confidence": 0.87,
+   "box": [
+    1040,
+    1354,
+    1111,
+    1406
+   ],
+   "crop": [
+    845,
+    977,
+    1170,
+    2276
+   ],
+   "used": true,
+   "coverage": 0.793,
+   "glyph_px": 759
+  },
+  "repost": {
+   "group": "right",
+   "mode": "glyph",
+   "presence": 0.9,
+   "confidence": 0.86,
+   "box": [
+    1040,
+    1471,
+    1111,
+    1562
+   ],
+   "crop": [
+    845,
+    977,
+    1170,
+    2276
+   ],
+   "used": true,
+   "coverage": 0.993,
+   "glyph_px": 1076
+  },
+  "repost_count": {
+   "group": "right",
+   "mode": "glyph",
+   "presence": 0.89,
+   "confidence": 0.78,
+   "box": [
+    1043,
+    1588,
+    1118,
+    1639
+   ],
+   "crop": [
+    845,
+    977,
+    1170,
+    2276
+   ],
+   "used": true,
+   "coverage": 1.0,
+   "glyph_px": 436
+  },
+  "send": {
+   "group": "right",
+   "mode": "glyph",
+   "presence": 0.85,
+   "confidence": 0.76,
+   "box": [
+    1040,
+    1704,
+    1111,
+    1743
+   ],
+   "crop": [
+    845,
+    977,
+    1170,
+    2276
+   ],
+   "used": true,
+   "coverage": 0.739,
+   "glyph_px": 1042
+  },
+  "send_count": {
+   "group": "right",
+   "mode": "glyph",
+   "presence": 0.92,
+   "confidence": 0.77,
+   "box": [
+    1037,
+    1808,
+    1108,
+    1873
+   ],
+   "crop": [
+    845,
+    977,
+    1170,
+    2276
+   ],
+   "used": true,
+   "coverage": 0.852,
+   "glyph_px": 613
+  },
+  "save": {
+   "group": "right",
+   "mode": "glyph",
+   "presence": 0.89,
+   "confidence": 0.87,
+   "box": [
+    1047,
+    1925,
+    1111,
+    2016
+   ],
+   "crop": [
+    845,
+    977,
+    1170,
+    2276
+   ],
+   "used": true,
+   "coverage": 1.0,
+   "glyph_px": 1308
+  },
+  "save_count": {
+   "group": "right",
+   "mode": "glyph",
+   "presence": 0.93,
+   "confidence": 0.77,
+   "box": [
+    1040,
+    2029,
+    1111,
+    2094
+   ],
+   "crop": [
+    845,
+    977,
+    1170,
+    2276
+   ],
+   "used": true,
+   "coverage": 0.822,
+   "glyph_px": 676
+  },
+  "more": {
+   "group": "right",
+   "mode": "glyph",
+   "presence": 0.93,
+   "confidence": 0.9,
+   "box": [
+    1043,
+    2159,
+    1099,
+    2211
+   ],
+   "crop": [
+    845,
+    977,
+    1170,
+    2276
+   ],
+   "used": true,
+   "coverage": 0.986,
+   "glyph_px": 560
+  },
+  "avatar": {
+   "group": "bottom",
+   "mode": "box",
+   "presence": 0.98,
+   "confidence": 0.89,
+   "box": [
+    44,
+    2026,
+    160,
+    2135
+   ],
+   "crop": [
+    0,
+    1956,
+    889,
+    2276
+   ],
+   "used": true
+  },
+  "account_name": {
+   "group": "bottom",
+   "mode": "box",
+   "presence": 0.95,
+   "confidence": 0.61,
+   "box": [
+    178,
+    2062,
+    427,
+    2110
+   ],
+   "crop": [
+    0,
+    1956,
+    889,
+    2276
+   ],
+   "used": true
+  },
+  "verified_badge": {
+   "group": "bottom",
+   "mode": "box",
+   "presence": 0.84,
+   "confidence": 0.57,
+   "box": [
+    427,
+    2071,
+    471,
+    2103
+   ],
+   "crop": [
+    0,
+    1956,
+    889,
+    2276
+   ],
+   "used": true
+  },
+  "follow_button": {
+   "group": "bottom",
+   "mode": "box",
+   "presence": 0.93,
+   "confidence": 0.69,
+   "box": [
+    516,
+    2049,
+    693,
+    2103
+   ],
+   "crop": [
+    0,
+    1956,
+    889,
+    2276
+   ],
+   "used": true
+  },
+  "small_label": {
+   "group": "bottom",
+   "mode": "box",
+   "presence": 0.04,
+   "confidence": 0.15,
+   "box": [
+    427,
+    2094,
+    462,
+    2106
+   ],
+   "crop": [
+    0,
+    1956,
+    889,
+    2276
+   ],
+   "used": false
+  },
+  "post_caption": {
+   "group": "bottom",
+   "mode": "glyph",
+   "presence": 0.95,
+   "confidence": 0.84,
+   "box": [
+    44,
+    2174,
+    853,
+    2212
+   ],
+   "crop": [
+    0,
+    1956,
+    889,
+    2276
+   ],
+   "used": true,
+   "coverage": 1.0,
+   "glyph_px": 4579
+  },
+  "video_caption": {
+   "group": "caption",
+   "mode": "box",
+   "presence": 0.69,
+   "confidence": 0.72,
+   "box": [
+    94,
+    296,
+    690,
+    432
+   ],
+   "used": false,
+   "kept_as_art": true
+  }
+ },
+ "bands": {
+  "status_band": [
+   0,
+   50,
+   1170,
+   115
+  ],
+  "account_band": [
+   28,
+   2010,
+   709,
+   2151
+  ]
+ },
+ "manual": {
+  "tab_word_2_manual": [
+   556,
+   176,
+   836,
+   262
+  ]
+ },
+ "hole_share": 0.1094
+}

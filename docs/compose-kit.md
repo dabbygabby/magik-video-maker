@@ -104,6 +104,19 @@ character in a shot a `pose`; the composer inlines that drawing and places its g
 `x`,`y` (1 viewBox unit = `scale` px). Pivots, blinks, mouths and acting work the same in every pose. Pose
 changes happen on cuts, or live with `pose_to`.
 
+## Rigged actors
+
+A variant with `rig: true` is not a static drawing: its markup is an empty `<g id="<variant id>-rigmount">` and the kit mounts a
+rubber-hose rig (`assets/kit/hose.js`, data in `REEL.rigs` / `REEL.rig_poses`) into it. The rig draws the limbs from pose numbers; the
+actor's `track` (pose keys at absolute seconds) is evaluated on every frame by one dummy tween, so seeking in any order is exact.
+Poses come from the plan (`pose_to`, `gesture`, `reach`), which the composer turns into track keys; `arm_raise_*` and `point_*` do
+nothing on a rigged actor. Shot code must not set limb angles or any transform on the rig's inner groups (the rig rewrites them each frame).
+
+Part ids that exist on a rigged actor and are safe to animate from shot code (they are prefixed like any variant, `s1-arjun-head`):
+`body`, `head`, `eyes`, `eye-l`, `eye-r`, `brows`, `mouth-closed`, `mouth-half`, `mouth-open`, `arm-l`, `arm-r`, `leg-l`, `leg-r`.
+Blinks, mouths, face acting, `head_*`, breathing and the walk's leg swing work as for any actor. A prop the actor holds (`held` on the
+variant) is drawn inside its hand, and `k.anchor(inst, name, t)` returns its anchor point at time t, redrawing the rig at t first.
+
 ## What the kit does by itself (don't re-implement it in the creative layer)
 
 - **Camera** per shot from `plan.camera` (`static` still gets a 1% drift, so no frame is ever frozen;
@@ -180,7 +193,8 @@ Pulses hold for `dur` (default 0.8 s) then ease back; moves persist until the sh
 - No `Math.random`, `Date`, `setTimeout`, `setInterval`, `requestAnimationFrame`, `fetch`,
   `XMLHttpRequest`, `import`, `eval`, `new Function`, `repeat: -1`, `yoyo` without a finite `repeat`.
 - No network: no `http(s)://`, no `@import`, no `url(` except `url(#…)`, no `<img>`, `<script>`,
-  `<iframe>`, `<video>`, `<audio>`, no `on*=` attributes, no `<text>` or visible text of any kind.
+  `<iframe>`, `<video>`, `<audio>`, no `on*=` attributes.
+- Visible text (shots): No SVG `<text>` elements. Visible words only in HTML stickers or cards: at most 3 words per sticker (numbers, amounts and one-word labels count), at least 44 px, never in the caption band (y 1040–1220) or over a face, and never a sentence the narrator says word for word. Settings (set art) stay shapes only, no text.
 - Don't redraw the set, characters or library props; the kit's `.var`, `.prop`, `.fg-set`, `.set-angle` elements are off limits.
 - No CSS `transform` on anything you animate with GSAP (set start states with `fromTo`); never animate
   `display`/`visibility`; never touch `.flip`, `.shot`, `.shot-in`, `.cam`, `#captions`, `#label`.

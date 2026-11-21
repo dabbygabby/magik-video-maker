@@ -1,0 +1,283 @@
+{
+ "question": "`reference` is a portrait drawn by an illustrator. `a` and `b` are two drawings of OTHER people, made by two different methods. Ignore who the person is, their clothes, hat, glasses, hair and all colours, and ignore the background. Judge only HOW it is drawn: the construction of the head and its proportions, the three-quarter angle, how the shading planes are placed, the softness and quality of the edges. Which of the two is drawn more like `reference`?",
+ "runs": [
+  {
+   "view": "whole figure",
+   "a": "new",
+   "b": "old",
+   "answers": {
+    "closer": {
+     "type": "choice",
+     "choice": "a",
+     "confidence": 0.32,
+     "probabilities": {
+      "a": 0.66,
+      "b": 0.34
+     }
+    },
+    "a_like": {
+     "type": "score",
+     "score": 0.99,
+     "confidence": 0.07,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.32,
+      "1": 0.38,
+      "2": 0.3
+     }
+    },
+    "b_like": {
+     "type": "score",
+     "score": 0.98,
+     "confidence": 0.05,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.33,
+      "1": 0.37,
+      "2": 0.3
+     }
+    }
+   }
+  },
+  {
+   "view": "whole figure",
+   "a": "old",
+   "b": "new",
+   "answers": {
+    "closer": {
+     "type": "choice",
+     "choice": "b",
+     "confidence": 0.12,
+     "probabilities": {
+      "a": 0.44,
+      "b": 0.56
+     }
+    },
+    "a_like": {
+     "type": "score",
+     "score": 0.99,
+     "confidence": 0.04,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.32,
+      "1": 0.36,
+      "2": 0.32
+     }
+    },
+    "b_like": {
+     "type": "score",
+     "score": 0.94,
+     "confidence": 0.05,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.34,
+      "1": 0.37,
+      "2": 0.29
+     }
+    }
+   }
+  },
+  {
+   "view": "head only",
+   "a": "new",
+   "b": "old",
+   "answers": {
+    "closer": {
+     "type": "choice",
+     "choice": "b",
+     "confidence": 0.04,
+     "probabilities": {
+      "a": 0.48,
+      "b": 0.52
+     }
+    },
+    "a_like": {
+     "type": "score",
+     "score": 0.96,
+     "confidence": 0.04,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.34,
+      "1": 0.36,
+      "2": 0.3
+     }
+    },
+    "b_like": {
+     "type": "score",
+     "score": 0.9,
+     "confidence": 0.0,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.37,
+      "1": 0.36,
+      "2": 0.27
+     }
+    }
+   }
+  },
+  {
+   "view": "head only",
+   "a": "old",
+   "b": "new",
+   "answers": {
+    "closer": {
+     "type": "choice",
+     "choice": "a",
+     "confidence": 0.14,
+     "probabilities": {
+      "a": 0.57,
+      "b": 0.43
+     }
+    },
+    "a_like": {
+     "type": "score",
+     "score": 0.91,
+     "confidence": 0.05,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.36,
+      "1": 0.37,
+      "2": 0.27
+     }
+    },
+    "b_like": {
+     "type": "score",
+     "score": 0.95,
+     "confidence": 0.04,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.35,
+      "1": 0.36,
+      "2": 0.29
+     }
+    }
+   }
+  },
+  {
+   "view": "control: tidied trace vs old",
+   "a": "tidy",
+   "b": "old",
+   "answers": {
+    "closer": {
+     "type": "choice",
+     "choice": "a",
+     "confidence": 0.9,
+     "probabilities": {
+      "a": 0.95,
+      "b": 0.05
+     }
+    },
+    "a_like": {
+     "type": "score",
+     "score": 0.81,
+     "confidence": 0.0,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.42,
+      "1": 0.36,
+      "2": 0.22
+     }
+    },
+    "b_like": {
+     "type": "score",
+     "score": 0.87,
+     "confidence": 0.0,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.41,
+      "1": 0.32,
+      "2": 0.27
+     }
+    }
+   }
+  },
+  {
+   "view": "control: tidied trace vs old",
+   "a": "old",
+   "b": "tidy",
+   "answers": {
+    "closer": {
+     "type": "choice",
+     "choice": "b",
+     "confidence": 0.96,
+     "probabilities": {
+      "a": 0.02,
+      "b": 0.98
+     }
+    },
+    "a_like": {
+     "type": "score",
+     "score": 0.93,
+     "confidence": 0.0,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.36,
+      "1": 0.34,
+      "2": 0.3
+     }
+    },
+    "b_like": {
+     "type": "score",
+     "score": 0.82,
+     "confidence": 0.0,
+     "legend": {
+      "0": "the head is built the same way (same three-quarter angle, volumes and proportions)",
+      "1": "the shading planes are placed and shaped the same way",
+      "2": "the edges and curves have the same quality"
+     },
+     "probabilities": {
+      "0": 0.41,
+      "1": 0.36,
+      "2": 0.23
+     }
+    }
+   }
+  }
+ ],
+ "requests": 6,
+ "seconds": 2.5
+}

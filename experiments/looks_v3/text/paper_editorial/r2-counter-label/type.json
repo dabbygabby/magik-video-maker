@@ -1,0 +1,441 @@
+{
+ "id": "r2-counter-label",
+ "found": true,
+ "text": "WHO IT CAN CALL 3",
+ "lines": [
+  "WHO IT CAN CALL 3"
+ ],
+ "case": "upper",
+ "box": [
+  739,
+  152,
+  1073,
+  181
+ ],
+ "align": "right",
+ "slant": 0.0,
+ "letter_height": 20,
+ "x_height": 15,
+ "glyph_height": 21.0,
+ "stroke": 6.0,
+ "line_height": null,
+ "fill": "#7c7a76",
+ "outline": null,
+ "soft_edge": 3,
+ "shadow": null,
+ "font": {
+  "family": "IBM Plex Mono",
+  "weight": 600,
+  "italic": false,
+  "file": "assets/fonts/google/IBMPlexMono-600.ttf",
+  "source": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+  "score": 0.6877,
+  "margin": 0.0267,
+  "match": "fair"
+ },
+ "match": "fair",
+ "styles": [
+  {
+   "look": "bold monospace sans, grey",
+   "text": "WHO IT CAN CALL",
+   "fill": "#7c7a76",
+   "candidates": [
+    {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.6877,
+     "iou": 0.7185,
+     "tracking": 0.0714,
+     "stroke_ratio": 0.898
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 700,
+     "italic": false,
+     "score": 0.661,
+     "iou": 0.6918,
+     "tracking": 0.0714,
+     "stroke_ratio": 0.843
+    },
+    {
+     "family": "DM Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.6501,
+     "iou": 0.6824,
+     "tracking": 0.0738,
+     "stroke_ratio": 0.992
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.631,
+     "iou": 0.6633,
+     "tracking": 0.0738,
+     "stroke_ratio": 1.026
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.6143,
+     "iou": 0.6636,
+     "tracking": 0.1021,
+     "stroke_ratio": 1.042
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 700,
+     "italic": false,
+     "score": 0.6137,
+     "iou": 0.663,
+     "tracking": 0.1021,
+     "stroke_ratio": 0.905
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.6092,
+     "iou": 0.6415,
+     "tracking": 0.0738,
+     "stroke_ratio": 0.995
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.5953,
+     "iou": 0.6446,
+     "tracking": 0.1021,
+     "stroke_ratio": 1.08
+    },
+    {
+     "family": "Space Mono",
+     "weight": 700,
+     "italic": false,
+     "score": 0.5771,
+     "iou": 0.5879,
+     "tracking": 0.038,
+     "stroke_ratio": 0.814
+    },
+    {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2518,
+     "iou": 0.3226,
+     "tracking": 0.1379,
+     "stroke_ratio": 1.052
+    },
+    {
+     "family": "DM Sans",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2297,
+     "iou": 0.2798,
+     "tracking": 0.1034,
+     "stroke_ratio": 1.083
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 600,
+     "italic": false,
+     "score": 0.1683,
+     "iou": 0.2436,
+     "tracking": 0.1456,
+     "stroke_ratio": 1.001
+    },
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true,
+     "score": 0.1049,
+     "iou": 0.211,
+     "tracking": 0.1969,
+     "stroke_ratio": 1.529
+    }
+   ],
+   "size": 29.0,
+   "cap_height": 20,
+   "x_height": 15,
+   "font": {
+    "family": "IBM Plex Mono",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/IBMPlexMono-600.ttf",
+    "source": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+    "score": 0.6877,
+    "margin": 0.0267,
+    "match": "fair"
+   }
+  },
+  {
+   "look": "bold monospace sans, orange-red",
+   "text": "3",
+   "fill": "#be5639",
+   "candidates": [
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.6882,
+     "iou": 0.7343,
+     "tracking": -0.0968,
+     "stroke_ratio": 0.852
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 400,
+     "italic": false,
+     "score": 0.6736,
+     "iou": 0.7197,
+     "tracking": -0.0968,
+     "stroke_ratio": 1.02
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.6625,
+     "iou": 0.7086,
+     "tracking": -0.0968,
+     "stroke_ratio": 0.803
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 700,
+     "italic": false,
+     "score": 0.6129,
+     "iou": 0.6731,
+     "tracking": -0.1203,
+     "stroke_ratio": 0.74
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 600,
+     "italic": false,
+     "score": 0.5919,
+     "iou": 0.6525,
+     "tracking": -0.121,
+     "stroke_ratio": 0.828
+    },
+    {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.5731,
+     "iou": 0.6335,
+     "tracking": -0.1206,
+     "stroke_ratio": 0.86
+    },
+    {
+     "family": "Space Mono",
+     "weight": 700,
+     "italic": false,
+     "score": 0.4814,
+     "iou": 0.5405,
+     "tracking": -0.1185,
+     "stroke_ratio": 0.697
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4609,
+     "iou": 0.5207,
+     "tracking": -0.1197,
+     "stroke_ratio": 0.803
+    },
+    {
+     "family": "DM Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4551,
+     "iou": 0.5155,
+     "tracking": -0.1206,
+     "stroke_ratio": 0.826
+    },
+    {
+     "family": "DM Sans",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4496,
+     "iou": 0.5094,
+     "tracking": -0.1197,
+     "stroke_ratio": 0.838
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.446,
+     "iou": 0.5058,
+     "tracking": -0.1197,
+     "stroke_ratio": 0.751
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 700,
+     "italic": false,
+     "score": 0.4392,
+     "iou": 0.5,
+     "tracking": -0.1213,
+     "stroke_ratio": 0.684
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4067,
+     "iou": 0.4675,
+     "tracking": -0.1213,
+     "stroke_ratio": 0.792
+    },
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true,
+     "score": 0.3111,
+     "iou": 0.3111,
+     "tracking": 0.0,
+     "stroke_ratio": 1.321
+    }
+   ],
+   "size": 31.0,
+   "cap_height": 22,
+   "x_height": 17,
+   "font": {
+    "family": "JetBrains Mono",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/JetBrainsMono-500.ttf",
+    "source": "https://fonts.google.com/specimen/JetBrains+Mono",
+    "score": 0.6882,
+    "margin": 0.0963,
+    "match": "fair"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "WHO IT CAN CALL",
+   "fill": "#7b7974",
+   "box": [
+    742,
+    157,
+    1031,
+    178
+   ],
+   "size": 29.0,
+   "tracking": 2.07,
+   "x": 742.0,
+   "baseline": 177.5
+  },
+  {
+   "line": 0,
+   "style": 1,
+   "text": "3",
+   "fill": "#c35437",
+   "box": [
+    1057,
+    155,
+    1070,
+    178
+   ],
+   "size": 31.0,
+   "tracking": -3.0,
+   "x": 1055.0,
+   "baseline": 177.5
+  }
+ ],
+ "picture": [
+  1170,
+  2275
+ ],
+ "reading": {
+  "lines": [
+   "WHO IT CAN CALL 3"
+  ],
+  "styles": [
+   {
+    "look": "bold monospace sans, grey",
+    "fonts": [
+     {
+      "family": "JetBrains Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "IBM Plex Mono",
+      "weight": 600,
+      "italic": false
+     },
+     {
+      "family": "Roboto Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Space Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "DM Mono",
+      "weight": 500,
+      "italic": false
+     }
+    ]
+   },
+   {
+    "look": "bold monospace sans, orange-red",
+    "fonts": [
+     {
+      "family": "JetBrains Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "IBM Plex Mono",
+      "weight": 600,
+      "italic": false
+     },
+     {
+      "family": "Roboto Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Space Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "DM Mono",
+      "weight": 500,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "WHO IT CAN CALL ",
+    "style": 0
+   },
+   {
+    "text": "3",
+    "style": 1
+   }
+  ]
+ },
+ "svg": "<text x=\"742.0\" y=\"177.5\" font-family=\"&apos;IBM Plex Mono&apos;\" font-weight=\"600\" font-style=\"normal\" font-size=\"29.0\" letter-spacing=\"2.07\" fill=\"#7b7974\" xml:space=\"preserve\">WHO IT CAN CALL</text>\n<text x=\"1055.0\" y=\"177.5\" font-family=\"&apos;JetBrains Mono&apos;\" font-weight=\"500\" font-style=\"normal\" font-size=\"31.0\" letter-spacing=\"-3.00\" fill=\"#c35437\" xml:space=\"preserve\">3</text>",
+ "drawn_by": "browser",
+ "diff": 0.0193,
+ "seconds": 1.6
+}

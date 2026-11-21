@@ -1,0 +1,22 @@
+{
+  "triangles": 10532,
+  "drawn_per_frame": 7421,
+  "frames": 60,
+  "canvas": {
+    "transform_ms": 0.11,
+    "shade_ms": 0.59,
+    "project_ms": 0.4,
+    "sort_ms": 0.77,
+    "draw_ms": 25.35,
+    "total_ms": 27.21,
+    "total_ms_p95": 27.9
+  },
+  "svg": {
+    "update_ms": 14.24,
+    "method": "persistent <path> per facet; set d/fill/stroke and re-append in painter order via DocumentFragment",
+    "innerHTML_ms": 18.51,
+    "reappend_ms": 14.24,
+    "note": "Times only the DOM update + getBoundingClientRect (style/layout); paint/raster is not measurable here. Averaged over 27 frames after 3 warm-up; the vertex work (transform/shade/project/sort) is excluded."
+  },
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/152.0.7977.30 Safari/537.36"
+}

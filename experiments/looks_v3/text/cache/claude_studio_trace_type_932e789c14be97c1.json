@@ -1,0 +1,43 @@
+{
+ "lines": [
+  "Our Moon has"
+ ],
+ "styles": [
+  {
+   "look": "bold geometric rounded sans, white with dark outline",
+   "fonts": [
+    {
+     "family": "Lexend",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Urbanist",
+     "weight": 800,
+     "italic": false
+    },
+    {
+     "family": "Outfit",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Questrial",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "family": "Poppins",
+     "weight": 700,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "Our Moon has",
+   "style": 0
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+[
+ {
+  "skin": "#E2A97C",
+  "hair": "#3A2F2D",
+  "eyes": "#4E3B2A",
+  "top": "dome",
+  "fringe": "notch",
+  "notch_at": -0.12,
+  "sides": "long",
+  "volume": 1.0,
+  "extras": [
+   "braid"
+  ],
+  "eye_size": 1.0,
+  "eye_gap": 1.0,
+  "brow_tilt": 0.0,
+  "brow_lift": 0.0,
+  "mouth_size": 0.92,
+  "mouth_dx": 0.0,
+  "facial_hair": "none",
+  "facial_hair_colour": "",
+  "glasses": false,
+  "bindi": "#B03A2E",
+  "cap": "",
+  "own": false,
+  "id": "a",
+  "idea": "Meera in class: side-parted hair with her braid over the shoulder, a long-sleeved mustard kurta with a red dupatta edge at the neck and cream leggings.",
+  "outfit": {
+   "top": {
+    "colour": "#D9A21B",
+    "length": "knee",
+    "sleeves": "long",
+    "sleeve_colour": "",
+    "cuff_colour": ""
+   },
+   "bottom": {
+    "kind": "trousers",
+    "colour": "#EADBC0"
+   },
+   "shoes": {
+    "colour": "#7A4A2E"
+   },
+   "collar": {
+    "style": "round",
+    "colour": "#B03A2E"
+   }
+  },
+  "build": {
+   "body_width": 0.9,
+   "limb_length": 1.04
+  }
+ },
+ {
+  "skin": "#E2A97C",
+  "hair": "#3A2F2D",
+  "eyes": "#4E3B2A",
+  "top": "dome",
+  "fringe": "arc",
+  "notch_at": 0.0,
+  "sides": "ear",
+  "volume": 0.97,
+  "extras": [
+   "braid"
+  ],
+  "eye_size": 0.98,
+  "eye_gap": 1.0,
+  "brow_tilt": 0.0,
+  "brow_lift": 0.005,
+  "mouth_size": 0.9,
+  "mouth_dx": 0.0,
+  "facial_hair": "none",
+  "facial_hair_colour": "",
+  "glasses": true,
+  "bindi": "#B03A2E",
+  "cap": "",
+  "own": false,
+  "id": "b",
+  "idea": "Meera grading papers: a straight fringe and round glasses, a short-sleeved mustard kurta with a V neckline over maroon trousers.",
+  "outfit": {
+   "top": {
+    "colour": "#D9A21B",
+    "length": "knee",
+    "sleeves": "short",
+    "sleeve_colour": "",
+    "cuff_colour": ""
+   },
+   "bottom": {
+    "kind": "trousers",
+    "colour": "#7E3530"
+   },
+   "shoes": {
+    "colour": "#C9A27A"
+   },
+   "collar": {
+    "style": "v",
+    "colour": ""
+   }
+  },
+  "build": {
+   "body_width": 0.88,
+   "limb_length": 1.02
+  }
+ },
+ {
+  "skin": "#E2A97C",
+  "hair": "#3A2F2D",
+  "eyes": "#4E3B2A",
+  "top": "dome",
+  "fringe": "high",
+  "notch_at": 0.0,
+  "sides": "long",
+  "volume": 0.95,
+  "extras": [
+   "braid"
+  ],
+  "eye_size": 1.02,
+  "eye_gap": 1.0,
+  "brow_tilt": 1.0,
+  "brow_lift": 0.0,
+  "mouth_size": 0.93,
+  "mouth_dx": 0.0,
+  "facial_hair": "none",
+  "facial_hair_colour": "",
+  "glasses": false,
+  "bindi": "#B03A2E",
+  "cap": "",
+  "own": false,
+  "id": "c",
+  "idea": "Meera on a school trip: hair swept back from a bare forehead into her braid, a mustard kurta with red cuffs over slate-blue leggings.",
+  "outfit": {
+   "top": {
+    "colour": "#D9A21B",
+    "length": "knee",
+    "sleeves": "long",
+    "sleeve_colour": "",
+    "cuff_colour": "#B03A2E"
+   },
+   "bottom": {
+    "kind": "trousers",
+    "colour": "#4A5568"
+   },
+   "shoes": {
+    "colour": "#B0703F"
+   },
+   "collar": {
+    "style": "round",
+    "colour": ""
+   }
+  },
+  "build": {
+   "body_width": 0.92,
+   "limb_length": 1.05
+  }
+ }
+]

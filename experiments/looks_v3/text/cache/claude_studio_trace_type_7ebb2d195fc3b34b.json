@@ -1,0 +1,77 @@
+{
+ "lines": [
+  "its own phone"
+ ],
+ "styles": [
+  {
+   "look": "medium grotesque sans, near-black",
+   "fonts": [
+    {
+     "family": "Inter",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "Inter Tight",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "Manrope",
+     "weight": 600,
+     "italic": false
+    },
+    {
+     "family": "DM Sans",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "Figtree",
+     "weight": 500,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "look": "italic transitional serif, salmon pink",
+   "fonts": [
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true
+    },
+    {
+     "family": "Libre Caslon Text",
+     "weight": 400,
+     "italic": true
+    },
+    {
+     "family": "Source Serif 4",
+     "weight": 400,
+     "italic": true
+    },
+    {
+     "family": "Newsreader",
+     "weight": 400,
+     "italic": true
+    },
+    {
+     "family": "EB Garamond",
+     "weight": 400,
+     "italic": true
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "its own ",
+   "style": 0
+  },
+  {
+   "text": "phone",
+   "style": 1
+  }
+ ]
+}

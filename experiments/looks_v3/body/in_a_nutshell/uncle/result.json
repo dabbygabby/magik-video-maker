@@ -1,0 +1,408 @@
+{
+ "look": "in_a_nutshell",
+ "brief": {
+  "id": "sharma_uncle",
+  "name": "Sharma uncle",
+  "role": "kirana shopkeeper",
+  "age": 60,
+  "look": "stout, grey hair thinning on top, thick grey moustache, cream kurta under a brown waistcoat",
+  "palette": [
+   "#F2E6CF",
+   "#7A4B2A",
+   "#9A9A9A",
+   "#B9824F"
+  ],
+  "personality": "warm, talkative, a little sly: raised brows and a tilted head"
+ },
+ "seconds": 26.8,
+ "spec": {
+  "head_share": {
+   "child": 0.44,
+   "adult": 0.4,
+   "elder": 0.41
+  },
+  "shoulders": {
+   "child": 0.9,
+   "adult": 0.95,
+   "elder": 1.0
+  },
+  "hips": {
+   "child": 0.85,
+   "adult": 0.9,
+   "elder": 0.95
+  },
+  "torso_length": 0.5,
+  "torso_round": 0.65,
+  "neck": {
+   "length": 0.06,
+   "width": 0.35
+  },
+  "arm": {
+   "width": 0.22,
+   "taper": 0.85,
+   "angle": 9.0
+  },
+  "leg": {
+   "width": 0.26,
+   "taper": 0.85,
+   "gap": 0.06
+  },
+  "hand": {
+   "style": "mitten",
+   "size": 0.28
+  },
+  "shoe": {
+   "length": 0.38,
+   "height": 0.13
+  },
+  "shade": {
+   "side": "right",
+   "strength": 0.15
+  }
+ },
+ "candidates": [
+  {
+   "id": "a",
+   "base": "r2-girl",
+   "idea": "Girl base: drop the pigtails and recolour her hair grey with the wizard's side tufts added, take a moustache from the top band of the wizard's beard, make her shirt a cream kurta and her vest a brown waistcoat, and give her a wider, older build.",
+   "problems": [
+    "rig: the rig at rest does not reproduce the drawing: 0.85 % of the picture differs (limit 1.2 %), outline 0.53 % (limit 0.5 %)",
+    "rig: pose spot chest l: the left hand ends 74 units from its target",
+    "rig: pose spot chest r: the right hand ends 78 units from its target"
+   ],
+   "notes": [
+    "mouth-closed is the open mouth squashed to 0.28 of its height",
+    "mouth-half is the open mouth squashed to 0.6 of its height",
+    "the look's shoulders would be 389 units wide; they are drawn 271 wide, because one hand must be able to reach the other across the chest",
+    "the arms hang 121 units lower than the look would draw them: any shorter and the hands could not reach the head in the rig's gestures",
+    "the look's hands would be 95 units wide; they are drawn 58 wide, because the rig's own hand shapes (fist, point, open) stop at about 50 and a bigger resting hand would shrink whenever it gestures",
+    "shirt runs off the donor's picture: only the piece above where it narrows was kept",
+    "the kept neckline pieces (shirt, collar) were shrunk to 81 % to fit the new shoulders",
+    "when the head tilts, a pocket of background shows between the hair and the shoulders (0.6 % of the figure)",
+    "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap",
+    "legs are kept as drawn (arms-only rig): with rigged legs 0.87 % of the picture differed at rest"
+   ],
+   "scores": {
+    "same_artist": 0.47,
+    "same_person": 0.4,
+    "same_as_bust": 0.88
+   },
+   "outfit": {
+    "top": {
+     "colour": "#744D31",
+     "length": "hip",
+     "sleeves": "long",
+     "sleeve_colour": "#E2DCCE",
+     "cuff_colour": ""
+    },
+    "bottom": {
+     "kind": "trousers",
+     "colour": "#F2E6CF"
+    },
+    "shoes": {
+     "colour": "#4A2E1A"
+    },
+    "keep": [
+     "shirt",
+     "collar"
+    ]
+   },
+   "layout": {
+    "scale": 0.34,
+    "unit": 338.58,
+    "head_share": 0.41,
+    "height": 850.0,
+    "chin_y": 378.5,
+    "shoulder_y": 398.81,
+    "hip_y": 639.41,
+    "leg_len": 240.59,
+    "arm_w": 79.88,
+    "leg_w": 94.4,
+    "gap": 20.31,
+    "shoulder_half": 135.73,
+    "hip_half": 156.95,
+    "shoe_h": 44.01,
+    "shoe_len": 128.66,
+    "hand_w": 58.0,
+    "hand_len": 63.8,
+    "s_y": 438.75,
+    "s_dx": 107.78,
+    "angle": 22.01,
+    "neck_traced": false,
+    "arm_len": 345.91,
+    "arm_natural": 224.71,
+    "arm_reach": 203.24,
+    "palm": 31.9,
+    "ear_half": 175.01,
+    "eye_y": 251.24,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      242.6,
+      639.4
+     ],
+     "leg-r": [
+      357.4,
+      639.4
+     ],
+     "arm-l": [
+      192.2,
+      438.8
+     ],
+     "arm-r": [
+      407.8,
+      438.8
+     ],
+     "head": [
+      300,
+      367.4
+     ]
+    },
+    "hands": {
+     "l": [
+      50.6,
+      789.0
+     ],
+     "r": [
+      549.4,
+      789.0
+     ]
+    },
+    "waist_y": 571.2,
+    "hem_y": 670.7,
+    "age": 60.0,
+    "body_width": 1.15,
+    "limb_length": 1.0
+   },
+   "rigged": false,
+   "rest_diff": 0.00855,
+   "bytes": 27038
+  },
+  {
+   "id": "b",
+   "base": "r3-wizard",
+   "idea": "Wizard base: put the girl's hair, recoloured grey, in place of the hat, cut the full beard down to a thick moustache, drop the eight ball and cuffs, and recolour the robe as a brown waistcoat over a cream kurta collar.",
+   "problems": [],
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height",
+    "mouth-open is the half mouth stretched to 1.7 of its height",
+    "the look's shoulders would be 373 units wide; they are drawn 289 wide, because one hand must be able to reach the other across the chest",
+    "the arms hang 130 units lower than the look would draw them: any shorter and the hands could not reach the head in the rig's gestures",
+    "the look's hands would be 87 units wide; they are drawn 58 wide, because the rig's own hand shapes (fist, point, open) stop at about 50 and a bigger resting hand would shrink whenever it gestures",
+    "the kept neckline pieces (collar) were shrunk to 60 % to fit the new shoulders",
+    "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap"
+   ],
+   "scores": {
+    "same_artist": 0.46,
+    "same_person": 0.14,
+    "same_as_bust": 0.85
+   },
+   "outfit": {
+    "top": {
+     "colour": "#7A4B2A",
+     "length": "hip",
+     "sleeves": "long",
+     "sleeve_colour": "#F2E6CF",
+     "cuff_colour": ""
+    },
+    "bottom": {
+     "kind": "trousers",
+     "colour": "#E2DCCE"
+    },
+    "shoes": {
+     "colour": "#4A2E1A"
+    },
+    "keep": [
+     "collar"
+    ]
+   },
+   "layout": {
+    "scale": 0.67,
+    "unit": 310.6,
+    "head_share": 0.41,
+    "height": 850.0,
+    "chin_y": 378.5,
+    "shoulder_y": 397.14,
+    "hip_y": 662.71,
+    "leg_len": 217.29,
+    "arm_w": 74.85,
+    "leg_w": 88.46,
+    "gap": 18.64,
+    "shoulder_half": 144.55,
+    "hip_half": 157.18,
+    "shoe_h": 40.38,
+    "shoe_len": 118.03,
+    "hand_w": 58.0,
+    "hand_len": 63.8,
+    "s_y": 434.56,
+    "s_dx": 118.35,
+    "angle": 16.78,
+    "neck_traced": false,
+    "arm_len": 379.62,
+    "arm_natural": 249.88,
+    "arm_reach": 283.83,
+    "palm": 31.9,
+    "ear_half": 138.03,
+    "eye_y": 158.96,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      246.4,
+      662.7
+     ],
+     "leg-r": [
+      353.6,
+      662.7
+     ],
+     "arm-l": [
+      181.7,
+      434.6
+     ],
+     "arm-r": [
+      418.3,
+      434.6
+     ],
+     "head": [
+      300,
+      366.5
+     ]
+    },
+    "hands": {
+     "l": [
+      62.9,
+      828.6
+     ],
+     "r": [
+      537.1,
+      828.6
+     ]
+    },
+    "waist_y": 585.1,
+    "hem_y": 692.3,
+    "age": 60.0,
+    "body_width": 1.2,
+    "limb_length": 0.9
+   },
+   "rigged": true,
+   "rest_diff": 0.00299,
+   "bytes": 22792
+  },
+  {
+   "id": "c",
+   "base": "r3-wizard",
+   "idea": "Wizard base: keep only the lower band of the hat and recolour it grey as a low, thinning cap of hair, trim the beard to a moustache, and turn the robe into a cream kurta with a brown waistcoat collar.",
+   "problems": [],
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height",
+    "mouth-open is the half mouth stretched to 1.7 of its height",
+    "the look's shoulders would be 399 units wide; they are drawn 290 wide, because one hand must be able to reach the other across the chest",
+    "the arms hang 133 units lower than the look would draw them: any shorter and the hands could not reach the head in the rig's gestures",
+    "the look's hands would be 89 units wide; they are drawn 58 wide, because the rig's own hand shapes (fist, point, open) stop at about 50 and a bigger resting hand would shrink whenever it gestures",
+    "the kept neckline pieces (collar) were shrunk to 54 % to fit the new shoulders"
+   ],
+   "scores": {
+    "same_artist": 0.48,
+    "same_person": 0.39,
+    "same_as_bust": 0.91
+   },
+   "outfit": {
+    "top": {
+     "colour": "#F2E6CF",
+     "length": "knee",
+     "sleeves": "long",
+     "sleeve_colour": "",
+     "cuff_colour": "#B9824F"
+    },
+    "bottom": {
+     "kind": "trousers",
+     "colour": "#7A4B2A"
+    },
+    "shoes": {
+     "colour": "#3A2414"
+    },
+    "keep": [
+     "collar"
+    ]
+   },
+   "layout": {
+    "scale": 0.72,
+    "unit": 318.86,
+    "head_share": 0.41,
+    "height": 850.0,
+    "chin_y": 378.5,
+    "shoulder_y": 397.63,
+    "hip_y": 662.93,
+    "leg_len": 217.07,
+    "arm_w": 78.43,
+    "leg_w": 92.69,
+    "gap": 19.13,
+    "shoulder_half": 144.92,
+    "hip_half": 163.5,
+    "shoe_h": 41.45,
+    "shoe_len": 122.18,
+    "hand_w": 58.0,
+    "hand_len": 63.8,
+    "s_y": 436.85,
+    "s_dx": 117.47,
+    "angle": 18.9,
+    "neck_traced": false,
+    "arm_len": 381.25,
+    "arm_natural": 247.79,
+    "arm_reach": 286.93,
+    "palm": 31.9,
+    "ear_half": 156.09,
+    "eye_y": 160.33,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      244.1,
+      662.9
+     ],
+     "leg-r": [
+      355.9,
+      662.9
+     ],
+     "arm-l": [
+      182.5,
+      436.8
+     ],
+     "arm-r": [
+      417.5,
+      436.8
+     ],
+     "head": [
+      300,
+      366.6
+     ]
+    },
+    "hands": {
+     "l": [
+      48.7,
+      827.7
+     ],
+     "r": [
+      551.3,
+      827.7
+     ]
+    },
+    "waist_y": 586.1,
+    "hem_y": 771.5,
+    "age": 60.0,
+    "body_width": 1.25,
+    "limb_length": 0.9
+   },
+   "rigged": true,
+   "rest_diff": 0.00438,
+   "bytes": 26031
+  }
+ ]
+}

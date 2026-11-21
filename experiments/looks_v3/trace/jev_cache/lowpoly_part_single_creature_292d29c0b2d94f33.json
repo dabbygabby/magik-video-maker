@@ -1,0 +1,29 @@
+{
+ "tag": "lowpoly_part_single_creature",
+ "answers": {
+  "creature": {
+   "type": "box",
+   "box": {
+    "top": 0.52,
+    "bottom": 0.69,
+    "left": 0.61,
+    "right": 0.98
+   },
+   "confidence": 0.78
+  }
+ },
+ "latency_s": 0.5,
+ "usage": {
+  "input_tokens": 3547,
+  "output_tokens": 21
+ },
+ "image_size": [
+  805,
+  1568
+ ],
+ "questions": 1,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

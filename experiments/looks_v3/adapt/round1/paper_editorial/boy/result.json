@@ -1,0 +1,371 @@
+{
+ "look": "paper_editorial",
+ "brief": {
+  "id": "chintu",
+  "name": "Chintu",
+  "role": "curious kid",
+  "age": 10,
+  "look": "small and skinny, big round eyes, short messy black hair, red t-shirt",
+  "palette": [
+   "#D23B2E",
+   "#1E1A1A",
+   "#C98B5E",
+   "#2F5DA8"
+  ],
+  "personality": "restless, wide-eyed, grins a lot"
+ },
+ "seconds_recipes": 76.0,
+ "jev_requests": 4,
+ "candidates": [
+  {
+   "id": "a",
+   "idea": "r1 with cap, glasses and beard gone, the cap crown turned into a black dome of short hair, the jacket and tee recoloured into a red t-shirt, a bigger head with bigger eyes on a narrow body.",
+   "base": "r1-presenter",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 37345,
+    "paths": 52,
+    "points": 3925,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.672,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      284.8,
+      566.0
+     ],
+     "arm-l": [
+      135.2,
+      626.9
+     ],
+     "arm-r": [
+      412.4,
+      624.2
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       135.2,
+       626.9
+      ],
+      "hand": [
+       99.8,
+       856.0
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       412.4,
+       624.2
+      ],
+      "hand": [
+       445.1,
+       857.3
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "a (from r1-presenter)",
+    "same_artist": 0.63,
+    "same_person": 0.07,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "b",
+   "idea": "r2 with a messy black mop from its own cap crown tilted and squashed, no beard or glasses, a red tee under a blue open overshirt, child proportions.",
+   "base": "r2-presenter",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 36802,
+    "paths": 52,
+    "points": 3760,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.6293,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      293.0,
+      626.6
+     ],
+     "arm-l": [
+      165.9,
+      681.0
+     ],
+     "arm-r": [
+      419.9,
+      683.5
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       165.9,
+       681.0
+      ],
+      "hand": [
+       136.0,
+       860.6
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       419.9,
+       683.5
+      ],
+      "hand": [
+       448.5,
+       861.9
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "b (from r2-presenter)",
+    "same_artist": 0.65,
+    "same_person": 0.08,
+    "logo": 0.02
+   },
+   "acting_sheet": true
+  },
+  {
+   "id": "c",
+   "idea": "r3 with the jacket dropped so only a skinny red tee remains, r1's cap crown as short black hair, r2's open grin, big wide eyes.",
+   "base": "r3-avatar",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 29684,
+    "paths": 44,
+    "points": 2947,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.6789,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      275.0,
+      589.8
+     ],
+     "arm-l": [
+      198.9,
+      700.9
+     ],
+     "arm-r": [
+      331.4,
+      698.2
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       198.9,
+       700.9
+      ],
+      "hand": [
+       186.8,
+       864.0
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       331.4,
+       698.2
+      ],
+      "hand": [
+       340.5,
+       864.0
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "c (from r3-avatar)",
+    "same_artist": 0.43,
+    "same_person": 0.05,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "d",
+   "idea": "r1 with the cap and beard dropped and the beard's chin mass flipped upside down onto the head as tufty messy black hair, red tee from the recoloured jacket, kid head and eyes.",
+   "base": "r1-presenter",
+   "problems": [
+    "head tilt: a gap opens inside the figure (2.4% of it)"
+   ],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 37065,
+    "paths": 52,
+    "points": 3760,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.6073,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      278.3,
+      597.5
+     ],
+     "arm-l": [
+      144.9,
+      650.8
+     ],
+     "arm-r": [
+      391.4,
+      649.6
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       144.9,
+       650.8
+      ],
+      "hand": [
+       113.3,
+       859.1
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       391.4,
+       649.6
+      ],
+      "hand": [
+       420.8,
+       860.3
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "d (from r1-presenter)",
+    "same_artist": 0.6,
+    "same_person": 0.07,
+    "logo": 0.06
+   },
+   "acting_sheet": false
+  }
+ ]
+}

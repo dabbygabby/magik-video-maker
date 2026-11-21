@@ -1,0 +1,297 @@
+{
+  "name": "studio_trace_adapt",
+  "attempt": 2,
+  "model": "claude-opus-5-5",
+  "served_by": "claude-opus-5-5",
+  "effort": "medium",
+  "max_tokens": 16000,
+  "system": null,
+  "prompt": "You are casting a new character for an animated reel in an illustrator's style. The style was learned by tracing the illustrator's own drawings: each traced character (a \"donor\") is cut into parts, and every part is the artist's real outline. You do not draw. You write 4 edit recipes; code runs each recipe on the traced parts and builds the character. A recipe picks parts, recolours them, moves, scales, turns, mirrors or cuts them. Nothing else is possible, so think like a collage artist with a box of the illustrator's own shapes.\n\n## The character to cast\n\n{\n \"id\": \"chintu\",\n \"name\": \"Chintu\",\n \"role\": \"curious kid\",\n \"age\": 10,\n \"look\": \"small and skinny, big round eyes, short messy black hair, red t-shirt\",\n \"palette\": [\n  \"#D23B2E\",\n  \"#1E1A1A\",\n  \"#C98B5E\",\n  \"#2F5DA8\"\n ],\n \"personality\": \"restless, wide-eyed, grins a lot\"\n}\n\n## The donors\n\nThe attached pictures show the traced characters, in this order:\n\n1. `r1-shadow-figure`\n2. `r2-girl`\n3. `r3-wizard`\n4. `r4-chicken`\n5. `r5-clown`\n\nEverything that can be picked:\n\n### `r1-shadow-figure` (character): Shadow figure. a bust (no legs); its head is 400 px wide, the figure 813 x 1184 px. Traced cleanly.\nparts, back to front (place = left-right and top-bottom in percent of the figure):\n- `body` [torso] Body; #040000; x 1-97, y 22-100.\n    pieces: #1 #040000 at x 1-87, y 22-65; #2 #040000 at x 1-97, y 44-99; #3 #040000 at x 12-40, y 83-100; #4 #440742 at x 32-40, y 84-96; #5 #0D0110 at x 24-65, y 23-29; #6 #0D0110 at x 12-26, y 83-100\n- `arms` [arm] Arms; #060204; x 70-100, y 36-61.\n    pieces: #1 #060204 at x 70-100, y 36-61; #2 #060204 at x 81-92, y 52-56; #3 #0E010E at x 87-92, y 53-56; #4 #0E010E at x 88-93, y 53-56\n- `hand` [hand] Hand; #2B0230; x 11-21, y 49-63.\n    pieces: #1 #2B0230 at x 18-21, y 52-59; #2 #2B0230 at x 18-21, y 52-58\n- `helmet` [headwear] Helmet; #060002; x 19-68, y 0-29.\n    pieces: #1 #060002 at x 19-68, y 0-29; #2 #2E0144 at x 21-65, y 2-29; #3 #8C06A3 at x 21-64, y 0-17\n- `rim-light` [other] Rim light; #9105A8; x 0-88, y 21-49.\n    pieces: #1 #9105A8 at x 0-24, y 21-49; #2 #9105A8 at x 64-88, y 22-37; #3 #750B84 at x 3-8, y 31-41; #4 #750B84 at x 1-3, y 41-48; #5 #750B84 at x 64-71, y 22-24; #6 #750B84 at x 15-23, y 21-23\n- `eyes` [eyes] Eyes (left and right); #2F0415; x 30-64, y 14-21.\n\n### `r2-girl` (character): Girl. a bust (no legs); its head is 972 px wide, the figure 1477 x 2223 px. Traced cleanly.\nparts, back to front (place = left-right and top-bottom in percent of the figure):\n- `sleeves` [clothing] Sleeves; #927C62; x 1-99, y 62-91.\n    pieces: #1 #72624B at x 1-21, y 62-91; #2 #72624B at x 81-99, y 63-89; #3 #BE9B7A at x 3-17, y 86-90; #4 #BE9B7A at x 86-95, y 67-74; #5 #BE9B7A at x 6-8, y 76-79\n- `shirt` [clothing] Shirt; #C4B186; x 24-79, y 49-100.\n    pieces: #1 #C4B186 at x 24-79, y 49-100; #2 #A09867 at x 34-67, y 51-61; #3 #DEBB9C at x 44-58, y 77-88; #4 #DEBB9C at x 45-57, y 93-94\n- `vest` [clothing] Vest; #C2764C; x 15-91, y 50-100.\n    pieces: #1 #A66541 at x 15-46, y 50-100; #2 #A66541 at x 56-91, y 55-100; #3 #A65D3A at x 39-44, y 77-100; #4 #A65D3A at x 57-62, y 77-95; #5 #C1835D at x 16-20, y 84-92; #6 #A65D3A at x 74-78, y 58-60\n- `collar` [clothing] Collar; #B4633D; x 26-75, y 47-63.\n    pieces: #1 #B4633D at x 63-75, y 47-63; #2 #B4633D at x 26-39, y 47-63\n- `arms` [arm] Arms (left and right); #CA926E; x 0-100, y 79-100.\n    pieces: #1 #BB8664 at x 42-100, y 79-100; #2 #CFA380 at x 0-33, y 87-100; #3 #D5A985 at x 0-23, y 87-96; #4 #C38D68 at x 23-28, y 94-97; #5 #C38D68 at x 16-20, y 87-90\n- `pigtails` [hair] Pigtails; #763B17; x 6-96, y 32-54.\n    pieces: #1 #763B17 at x 6-30, y 32-54; #2 #763B17 at x 72-96, y 38-53; #3 #8F522C at x 82-85, y 43-46\n- `ears` [ears] Ears; #E5A275; x 16-26, y 32-42.\n- `face` [skin] Face; #FFCA9E; x 20-86, y 14-53.\n- `cheeks` [skin] Cheeks; #F5B385; x 27-74, y 36-42.\n    pieces: #1 #F5B385 at x 62-74, y 36-42; #2 #F5B385 at x 27-39, y 36-42; #3 #F6BA8E at x 27-38, y 37-42\n- `mouth` [mouth] Mouth; #A34234; x 42-58, y 38-48.\n    pieces: #1 #A34234 at x 42-58, y 38-48; #2 #CD7D59 at x 43-57, y 44-48\n- `teeth` [mouth] Teeth; #FEFEFD; x 42-57, y 38-42.\n    pieces: #1 #FEFEFD at x 51-57, y 38-42; #2 #FEFEFD at x 42-49, y 38-42\n- `nose` [nose] Nose; #E6A378; x 48-52, y 32-37.\n    pieces: #1 #E6A378 at x 48-52, y 32-37; #2 #D9946A at x 48-52, y 35-37\n- `eyes` [eyes] Eyes (left and right); #816E40; x 32-70, y 32-39.\n- `brows` [brows] Brows (left and right); #7D3E16; x 32-70, y 29-32.\n    pieces: #1 #7D3E16 at x 59-70, y 29-32; #2 #7D3F15 at x 32-43, y 29-32\n- `hair` [hair] Hair; #8E4920; x 11-90, y 0-34. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #8E4920 at x 12-90, y 0-34; #2 #6E3823 at x 25-90, y 0-29; #3 #6E3823 at x 11-15, y 18-26\n\n### `r3-wizard` (character): Wizard. a bust (no legs); its head is 354 px wide, the figure 1395 x 1224 px. Traced cleanly.\nparts, back to front (place = left-right and top-bottom in percent of the figure):\n- `robe` [clothing] Robe; #E1357C; x 2-100, y 39-100.\n    pieces: #1 #E1357C at x 2-100, y 39-100; #2 #54197C at x 83-95, y 52-96; #3 #E1357C at x 29-79, y 87-99; #4 #54197C at x 5-17, y 75-93; #5 #FA8B0B at x 31-47, y 74-89; #6 #FA8B0B at x 48-64, y 73-91\n- `sleeve-cuffs` [clothing] Sleeve cuffs; #FCB204; x 2-98, y 47-99.\n    pieces: #1 #FCB204 at x 81-98, y 47-99; #2 #FCB204 at x 15-20, y 69-93; #3 #FCB204 at x 2-8, y 78-93; #4 #FBAE31 at x 81-87, y 49-95; #5 #FBAE31 at x 93-98, y 52-94; #6 #FBAE31 at x 2-7, y 80-93\n- `collar` [clothing] Collar; #3399F5; x 28-68, y 44-90.\n    pieces: #1 #3399F5 at x 28-68, y 44-90; #2 #207FCE at x 33-62, y 46-90; #3 #6B89D0 at x 48-68, y 53-86; #4 #6B89D0 at x 28-33, y 56-75; #5 #6B89D0 at x 37-46, y 80-86; #6 #6B89D0 at x 33-35, y 75-78\n- `ears` [ears] Ears (left and right); #FC7E44; x 31-61, y 30-43.\n    pieces: #1 #FC7E44 at x 31-36, y 34-43; #2 #FC6341 at x 57-61, y 30-40; #3 #E68163 at x 32-36, y 34-42; #4 #D76A5F at x 57-59, y 31-39; #5 #EEA0A6 at x 31-35, y 38-42; #6 #EE6750 at x 58-61, y 35-39\n- `face` [skin] Face; #FA9268; x 33-58, y 27-63.\n    pieces: #1 #F88148 at x 33-58, y 27-63; #2 #FD8D5F at x 43-51, y 30-32; #3 #FD8D5F at x 40-42, y 32-33\n- `hair` [hair] Hair; #E2C0F5; x 31-64, y 28-49.\n    pieces: #1 #E2C0F5 at x 57-64, y 28-48; #2 #E2C0F5 at x 31-37, y 33-49; #3 #F0BCFB at x 59-64, y 29-48; #4 #F0BCFB at x 31-32, y 38-49; #5 #FAB8D2 at x 58-61, y 31-39; #6 #D1C6FB at x 32-36, y 46-49\n- `beard` [facial-hair] Beard; #EDD7F2; x 32-59, y 26-63.\n    pieces: #1 #EDD7F2 at x 32-59, y 26-63; #2 #EDD7F2 at x 48-54, y 32-37; #3 #EDD7F2 at x 38-43, y 33-39; #4 #DEDFFC at x 36-58, y 46-63; #5 #FAD7E2 at x 36-49, y 32-45; #6 #FAD7E2 at x 50-56, y 28-44\n- `mouth` [mouth] Mouth; #DD4B3D; x 44-49, y 39-42.\n    pieces: #1 #DD4B3D at x 44-49, y 39-42; #2 #D54D37 at x 44-49, y 41-42\n- `eyes` [eyes] Eyes (left and right); #5A2363; x 39-53, y 34-39.\n- `brows` [brows] Brows (left and right); #EFD9F2; x 38-54, y 32-36.\n    pieces: #1 #EFD9F2 at x 48-54, y 32-34; #2 #F0D9F2 at x 38-43, y 33-36\n- `hat` [headwear] Hat; #1D763A; x 32-60, y 0-34. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #1D763A at x 32-60, y 0-34; #2 #F1B710 at x 42-56, y 19-25; #3 #9B9C1C at x 35-43, y 12-22; #4 #F1B710 at x 34-41, y 3-10; #5 #F1B710 at x 44-52, y 2-12; #6 #F1B710 at x 35-39, y 23-28\n- `hands` [hand] Hands (left and right); #F47C50; x 0-100, y 36-81.\n    pieces: #1 #F06D3D at x 84-100, y 36-53; #2 #FC7A3C at x 0-17, y 66-81; #3 #CC6471 at x 88-90, y 37-43; #4 #FC805B at x 96-100, y 39-43; #5 #CC6471 at x 87-90, y 48-52; #6 #FC805B at x 91-93, y 45-48\n- `eight-ball` [prop] Eight ball; #06869B; x 2-14, y 62-76.\n    pieces: #1 #06869B at x 2-14, y 62-76; #2 #EDFAF8 at x 3-10, y 63-71; #3 #0D482A at x 4-8, y 64-70; #4 #3A7C7D at x 2-14, y 67-76; #5 #2F79B5 at x 2-11, y 62-69; #6 #3FB5BE at x 7-10, y 62-65\n\n### `r4-chicken` (character): Chicken. a full figure; its head is 963 px wide, the figure 1266 x 2430 px. BADLY TRACED (large holes where something stood in front of it): a poor base, take single parts from it at most.\nparts, back to front (place = left-right and top-bottom in percent of the figure):\n- `legs` [legs] Legs; #C27C4A; x 3-74, y 88-100.\n    pieces: #1 #C27C4A at x 3-74, y 88-100; #2 #8C5A30 at x 4-72, y 91-100; #3 #583A13 at x 54-71, y 94-100; #4 #583A13 at x 9-27, y 95-100\n- `body` [torso] Body; #F7BE7F; x 0-100, y 35-94.\n    pieces: #1 #F7BE7F at x 0-100, y 35-94; #2 #FCD7B1 at x 62-87, y 54-85; #3 #D87943 at x 75-94, y 60-87; #4 #FCD7B1 at x 65-85, y 42-52; #5 #FCD7B1 at x 57-67, y 53-58; #6 #D87943 at x 81-85, y 53-59\n- `wing` [arm] Wing; #EA9B77; x 0-75, y 33-82.\n    pieces: #1 #EA9B77 at x 0-75, y 33-82; #2 #DA7D5C at x 26-72, y 39-54; #3 #F4B086 at x 0-29, y 35-51; #4 #DA7D5C at x 50-61, y 49-56; #5 #DA7D5C at x 0-12, y 73-78; #6 #F4B086 at x 1-9, y 58-62\n- `head` [head] Head; #EFA771; x 0-76, y 14-44.\n    pieces: #1 #EFA771 at x 0-76, y 14-44; #2 #F9C07C at x 19-42, y 33-40; #3 #FCC68C at x 54-76, y 37-44; #4 #F9C07C at x 32-58, y 15-26; #5 #F9C07C at x 50-57, y 37-41\n- `wattle` [other] Wattle; #F85649; x 39-67, y 27-40.\n    pieces: #1 #F85649 at x 39-67, y 27-40; #2 #C74037 at x 41-56, y 28-35; #3 #F24A40 at x 54-67, y 35-40\n- `beak` [mouth] Beak; #F4823E; x 47-74, y 24-36.\n    pieces: #1 #F4823E at x 47-74, y 24-36; #2 #F27337 at x 47-70, y 26-35; #3 #F59C31 at x 49-67, y 32-36; #4 #AF4E1E at x 50-61, y 32-34; #5 #AF4E1E at x 50-54, y 28-31\n- `eyes` [eyes] Eyes (left and right); #FAE6D6; x 22-72, y 18-32.\n- `brows` [brows] Brows (left and right); #D3955E; x 27-73, y 16-25.\n    pieces: #1 #D3955E at x 28-49, y 16-25; #2 #D3955D at x 53-73, y 16-25; #3 #EEA86A at x 33-48, y 16-21; #4 #EEA86A at x 59-72, y 19-24\n- `comb` [headwear] Comb; #FB4039; x 21-59, y 0-20. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #FB4039 at x 21-58, y 0-20; #2 #BD302A at x 21-56, y 6-20; #3 #DF443E at x 21-55, y 0-9; #4 #DF443E at x 52-59, y 10-17\n\n### `r5-clown` (character): Clown. a bust (no legs); its head is 258 px wide, the figure 969 x 1618 px. Traced cleanly.\nparts, back to front (place = left-right and top-bottom in percent of the figure):\n- `coat` [clothing] Coat; #2D055E; x 13-97, y 39-100.\n    pieces: #1 #2D055E at x 20-82, y 39-100; #2 #2D055E at x 13-47, y 49-80; #3 #2D055E at x 17-48, y 83-100; #4 #2D055E at x 41-72, y 59-80; #5 #2D055E at x 39-49, y 41-47; #6 #2D055E at x 78-97, y 49-53\n- `sleeves` [arm] Sleeves (left and right); #1F0340; x 0-100, y 37-87.\n    pieces: #1 #1F0340 at x 0-37, y 43-87; #2 #1D043E at x 50-97, y 37-60; #3 #1D043E at x 59-100, y 51-64; #4 #28023C at x 90-100, y 52-64; #5 #28023C at x 70-90, y 62-64; #6 #28023C at x 59-73, y 59-60\n- `collar-ruff` [clothing] Collar ruff; #9108C8; x 18-51, y 36-48.\n    pieces: #1 #9108C8 at x 18-33, y 38-48; #2 #9108C8 at x 43-51, y 36-43; #3 #8011AA at x 18-32, y 38-47; #4 #8011AA at x 44-49, y 39-42; #5 #8011AA at x 46-48, y 36-39; #6 #A343C1 at x 21-25, y 39-41\n- `ears` [ears] Ears (left and right); #FEFEFE; x 19-50, y 22-35.\n    pieces: #1 #FEFEFE at x 19-26, y 24-35; #2 #D6DDFE at x 45-50, y 25-34; #3 #EDD5FD at x 46-50, y 25-33; #4 #D6DDFE at x 44-46, y 22-23; #5 #D6DDFE at x 44-45, y 25-33; #6 #F8D5F5 at x 19-20, y 29-32\n- `face` [skin] Face; #FBFBFC; x 21-47, y 16-45.\n    pieces: #1 #FBFBFC at x 21-47, y 16-45; #2 #D6DCFC at x 22-44, y 21-44; #3 #E8E8FA at x 26-27, y 36-39; #4 #E8E8FA at x 23-26, y 20-22; #5 #E8E8FA at x 30-33, y 39-41; #6 #E8E8FA at x 43-45, y 41-41\n- `mouth` [mouth] Mouth; #FDFBFD; x 30-46, y 31-39.\n    pieces: #1 #FDFBFD at x 30-46, y 31-39; #2 #774BAD at x 31-46, y 32-39; #3 #6B4A94 at x 32-46, y 32-39; #4 #6B4A94 at x 30-34, y 31-36; #5 #6B4A94 at x 32-40, y 34-38; #6 #6B4A94 at x 33-35, y 33-33\n- `nose` [nose] Nose; #B907AD; x 33-44, y 28-34.\n    pieces: #1 #B907AD at x 33-44, y 28-34; #2 #E340D9 at x 35-42, y 28-31; #3 #8F3AA5 at x 33-42, y 31-34\n- `eyes` [eyes] Eyes (left and right); #300663; x 31-45, y 24-29.\n- `brows` [brows] Brows (left and right); #734AA7; x 28-47, y 20-24.\n    pieces: #1 #734AA7 at x 39-47, y 20-23; #2 #774BAE at x 28-36, y 21-24; #3 #694B91 at x 31-36, y 21-24; #4 #694B91 at x 28-31, y 22-24\n- `hat-crown` [headwear] Hat crown; #300561; x 18-44, y 0-19.\n    pieces: #1 #300561 at x 18-44, y 0-19; #2 #2E0646 at x 24-43, y 4-14; #3 #2E0646 at x 20-30, y 16-19; #4 #5A126D at x 18-19, y 4-13; #5 #5A126D at x 18-31, y 0-3; #6 #5A126D at x 19-20, y 13-17\n- `hat-pom-pom` [headwear] Hat pom-pom; #FBED95; x 25-39, y 4-16.\n    pieces: #1 #FBED95 at x 25-39, y 4-16; #2 #F0BE96 at x 25-34, y 5-15; #3 #FAE1BA at x 25-34, y 4-7; #4 #FAE1BA at x 34-37, y 8-10; #5 #FAE1BA at x 34-39, y 14-15; #6 #FAE1BA at x 37-39, y 11-14\n- `hat-brim` [headwear] Hat brim; #1F043F; x 16-51, y 14-24. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #1F043F at x 16-51, y 14-24; #2 #18032C at x 25-44, y 17-20; #3 #18032C at x 31-39, y 14-16; #4 #18032C at x 44-46, y 17-20; #5 #55255F at x 29-33, y 15-16; #6 #55255F at x 22-23, y 21-24\n- `gloves` [hand] Gloves; #FCFCFC; x 21-48, y 43-85.\n    pieces: #1 #FCFCFC at x 23-47, y 69-85; #2 #FCFCFC at x 21-48, y 43-58; #3 #E7EBF5 at x 33-36, y 57-58; #4 #E7EBF5 at x 36-37, y 56-57; #5 #E7EBF5 at x 33-36, y 57-58\n\n### `r1-cloud-bank` (prop): Cloud bank. 1481 x 1780 px.\nparts: `magenta-clouds` #6B107E, `lilac-clouds` #BE79D7, `indigo-clouds` #5E52CC, `pale-clouds` #829AC7\n\n### `r2-dental-chair` (prop): Dental chair. 1479 x 1662 px.\nparts: `chair-back` #D69961, `chair-seat` #AE7E50\n\n### `r2-dental-lamp` (prop): Dental lamp. 690 x 615 px.\nparts: `lamp-housing` #683C2C, `lamp-rims` #F8E2B5, `lamp-lights` #FDFDFD\n\n### `r3-crystal-ball` (prop): Crystal ball. 255 x 464 px.\nparts: `sphere` #5B18A6, `rim` #98A4F7, `highlight` #FAF9FA\n\n### `r3-spell-book` (prop): Spell book. 936 x 480 px.\nparts: `cover` #EF2A6C, `pages` #FEF1EC, `symbols` #F0BB68, `bookmark` #F0377C\n\n### `r4-silo` (prop): Silo. 152 x 953 px.\nparts: `tank` #8B907D, `ladder` #606860, `pipe` #64685B\n\n### `r5-balloon` (prop): Balloon. 647 x 559 px.\nparts: `balloon-body` #ED2F6B, `highlight` #F591B2\n\n### `r5-gas-canister` (prop): Gas canister. 580 x 660 px.\nparts: `cylinder-body` #2758C3, `valve` #99C4F8, `valve-knob` #FBFDD9\n\nLeft and right always mean the viewer's left and right.\n\n## A recipe\n\n```\n{\"id\": \"a\", \"idea\": \"one sentence: which donor, and the three or four moves that make the new person\",\n \"base\": \"<character donor id>\",\n \"drop\": [\"<part of the base>\", ...],\n \"use\": [{\"from\": \"...\", \"as\": \"...\", \"kind\": \"...\", \"replace\": \"\", \"on\": \"\", \"over\": \"\", \"under\": \"\", \"keep\": [],\n          \"scale\": 1, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}],\n \"mouths\": {\"closed\": \"\", \"half\": \"\", \"open\": \"\"},\n \"edits\": [{\"part\": \"...\", \"scale_x\": 1, \"scale_y\": 1, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}],\n \"handles\": {\"head_size\": 1, \"head_width\": 1, \"head_height\": 1, \"hair_volume\": 1, \"eye_distance\": 1, \"eye_size\": 1,\n             \"body_width\": 1, \"limb_length\": 1},\n \"recolour\": [{\"part\": \"...\", \"to\": \"#rrggbb\"}],\n \"shadow\": true}\n```\n\n- `base`: the character whose construction the new one keeps (head, face, body, pose). Every part of the base stays unless you drop or replace it.\n- `drop`: parts of the base to leave out. The skin underneath is already complete, so dropping glasses, a beard or a hat leaves a clean face.\n- `use`: bring in a part.\n  - `from` is `<donor>/<part>` (the whole part), `<donor>/<part>#<n>` (one piece of it, as numbered in the list above) or a prop's id alone (the whole prop). It can be a part of the base itself, used again for something else.\n  - `as` is the new part's name (lower case, hyphens). `kind` says what it now is, one of: head, skin, hair, headwear, eyes, brows, nose, mouth, facial-hair, ears, glasses, neck, torso, arm, hand, legs, feet, clothing, accessory, prop, text, surface, shadow, other. Leave `kind` empty to keep the source's kind. Give the kind it has in the new character: a hat's dome recoloured as hair is `hair`.\n  - `replace`: a part of the character so far that this one takes the place and layer of (it is removed). Empty to add.\n  - Placement is automatic: a part from another donor lands in the same place on the head (or under the shoulders) as on its own donor, scaled so the two heads are equally wide. A replacement for eyes, brows, nose, mouth or glasses is centred on the part it replaces. A prop needs `on` (`head`, `body`, `arm-l` or `arm-r`): it is centred on the top of the head, the chest or that hand.\n  - `over` / `under`: a part of the character to sit just in front of or behind. Empty: it is layered by its kind (hair over the face and under a hat, facial hair under the mouth unless you say otherwise).\n  - `keep`: `[x0, y0, x1, y1]` as fractions of the source part's own box (0 to 1, x0 left, y0 top). Only what lies inside the oval filling that box is taken. This is how a moustache comes out of a full beard, or a fringe out of a head of hair. `[]` takes it all.\n  - `scale`, `rotate` (degrees, clockwise), `mirror` act about the part's own centre; `move_x`, `move_y` are in percent of the base head's width (positive = right, down).\n- `mouths`: a traced mouth for each state, as `<donor>/<part>`. Use it when donors show the same kind of mouth closed, half open and open. A state left empty is made from the nearest one by squashing or stretching, which is weaker than a traced one.\n- `edits`: adjust a part that is already in the character (a base part, or one you brought in, by its `as` name). `\"brows:l\"` or `\"eyes:r\"` edits one side.\n- `handles` (1 = unchanged):\n- `head_size`: 0.7 to 1.5\n- `head_width`: 0.75 to 1.35\n- `head_height`: 0.75 to 1.35\n- `hair_volume`: 0.6 to 1.6\n- `eye_distance`: 0.8 to 1.3\n- `eye_size`: 0.7 to 1.5\n- `body_width`: 0.7 to 1.4\n- `limb_length`: 0.7 to 1.4\n  `head_size`, `head_width` and `head_height` scale the head from the chin; the features ride along and keep their own shape. `hair_volume` scales the hair about the middle of the head. `eye_distance` moves the eyes and brows apart. `body_width` scales the torso and clothes sideways; arms follow the shoulders. `limb_length` lengthens arms and legs from the shoulder or hip.\n- `recolour`: `part` is a part's name, a kind (all parts of that kind) or `skin` (face, ears, neck, nose, hands, and the skin seen through lips or lenses, together). Shading keeps its steps: you give the main colour only. Take colours from the brief's palette, shifted towards the look's own range of lightness and saturation so the character still belongs in these pictures.\n- `shadow`: keep the look's cast shadow when the base has one.\n\n## What makes a recipe good\n\n1. **Another person.** The result must not be the donor in new colours. Whatever the base has of hair and facial hair, headwear, glasses and clothes must each be dropped, replaced or clearly restyled (recoloured and reshaped), and the skin tone should move to the brief's. Change the head with the handles too. A recipe that keeps any of those as they were is rejected.\n2. **Generic.** Never a real person, a brand or a logo. Drop every badge, patch, emblem, sticker and piece of lettering; never bring one in.\n3. **The brief first.** Age, build and the two or three things the brief's look names (a moustache, a braid, a kurta, a cap) must be readable. Build each from the shape nearest to it: hair from a hat's dome or another donor's hair; a braid or plait from a pigtail, a long narrow piece of hair or a beard turned and thinned; a moustache from the top band of a beard (`keep`); a kurta or shirt from the base's clothing recoloured, with the layer over it dropped. A child has a larger head on a narrower body, larger eyes set a little wider, no facial hair. An older person: grey or white hair, wider body.\n4. **Few, large moves.** Prefer whole parts and large pieces. A recipe with fifteen small pieces looks like a collage; one with six confident choices looks drawn. Do not stack parts where they would hide the face.\n5. **Stay in the artist's hand.** Keep the base's eyes, nose, mouth, ears and head outline: they carry the style, and a feature from a donor drawn differently (a clown's painted smile on a plain face, a flat silhouette's eyes in a shaded portrait) reads as a mask. Swap one only for the same kind of drawing. Do not use a badly traced donor as the base.\n6. **A whole head, nothing floating.** Where the list says THE HEAD IS NOT DRAWN UNDER IT, the skull ends in a straight cut under that hat or hair. If you drop, shrink or lift it, something else must sit down on the head and cover that cut from side to side: the same part recoloured as hair, another donor's hair, a hat. A bald head is not available in such a look. Every part must overlap the figure: hair starts on the forehead, not above it; check `move_y` so nothing hangs in the air, and remember a part cut with `keep` stays where it was.\n7. **It must act.** The head turns 8 degrees about the neck, each arm lifts 70 degrees about its shoulder, the eyes blink, the brows lift. Do not put a part across the neck or between an arm and the body that would tear when they move. A donor drawn as a bust has no arms: code cuts the shoulders from the torso for you, do not try to build arms from other parts.\n\nMake the 4 recipes genuinely different from each other: another base where the look has more than one kind of character, or another way of building the hair, headwear and clothes. Give each its own short `id` (`a`, `b`, `c`, ...).\n\nReturn JSON: `{\"recipes\": [ ... ]}` with exactly 4 recipes, every key present in each (empty string, empty list, `1` or `0` where you have nothing to say).\n\n\nYour previous answer:\n{\"recipes\": [{\"id\": \"a\", \"idea\": \"The girl becomes Chintu: drop the pigtails, vest and collar, cut her hair down to a short black mop, turn the shirt and sleeves into a red t-shirt, warm the skin and enlarge the dark eyes.\", \"base\": \"r2-girl\", \"drop\": [\"pigtails\", \"vest\", \"collar\"], \"use\": [], \"mouths\": {\"closed\": \"\", \"half\": \"\", \"open\": \"r2-girl/mouth\"}, \"edits\": [{\"part\": \"hair\", \"scale_x\": 1, \"scale_y\": 0.92, \"rotate\": 0, \"move_x\": 0, \"move_y\": 2, \"mirror\": false}], \"handles\": {\"head_size\": 1.1, \"head_width\": 0.95, \"head_height\": 1, \"hair_volume\": 0.85, \"eye_distance\": 1.05, \"eye_size\": 1.25, \"body_width\": 0.8, \"limb_length\": 1}, \"recolour\": [{\"part\": \"hair\", \"to\": \"#1E1A1A\"}, {\"part\": \"brows\", \"to\": \"#1E1A1A\"}, {\"part\": \"eyes\", \"to\": \"#2A2222\"}, {\"part\": \"skin\", \"to\": \"#C98B5E\"}, {\"part\": \"cheeks\", \"to\": \"#BE7E55\"}, {\"part\": \"shirt\", \"to\": \"#D23B2E\"}, {\"part\": \"sleeves\", \"to\": \"#B8342A\"}], \"shadow\": true}, {\"id\": \"b\", \"idea\": \"Girl base with a messy look: drop the pigtails and collar, add the chicken's spiky comb as a black tuft over the black hair, red t-shirt under a blue open overshirt made from the vest.\", \"base\": \"r2-girl\", \"drop\": [\"pigtails\", \"collar\"], \"use\": [{\"from\": \"r4-chicken/comb\", \"as\": \"hair-tuft\", \"kind\": \"hair\", \"replace\": \"\", \"on\": \"\", \"over\": \"hair\", \"under\": \"\", \"keep\": [], \"scale\": 0.7, \"rotate\": -10, \"move_x\": -4, \"move_y\": 8, \"mirror\": false}], \"mouths\": {\"closed\": \"\", \"half\": \"\", \"open\": \"r2-girl/mouth\"}, \"edits\": [], \"handles\": {\"head_size\": 1.1, \"head_width\": 0.95, \"head_height\": 1, \"hair_volume\": 0.9, \"eye_distance\": 1.05, \"eye_size\": 1.2, \"body_width\": 0.8, \"limb_length\": 1}, \"recolour\": [{\"part\": \"hair\", \"to\": \"#1E1A1A\"}, {\"part\": \"hair-tuft\", \"to\": \"#1E1A1A\"}, {\"part\": \"brows\", \"to\": \"#1E1A1A\"}, {\"part\": \"eyes\", \"to\": \"#2A2222\"}, {\"part\": \"skin\", \"to\": \"#C98B5E\"}, {\"part\": \"cheeks\", \"to\": \"#BE7E55\"}, {\"part\": \"shirt\", \"to\": \"#D23B2E\"}, {\"part\": \"vest\", \"to\": \"#2F5DA8\"}, {\"part\": \"sleeves\", \"to\": \"#D23B2E\"}], \"shadow\": true}, {\"id\": \"c\", \"idea\": \"The clown becomes a grinning kid: drop the hat crown, pom-pom and ruff, swap the brim for the girl's hair in black, turn the coat and sleeves into a red t-shirt, skin-tone the face, nose and gloves, and give him a bigger head.\", \"base\": \"r5-clown\", \"drop\": [\"hat-crown\", \"hat-pom-pom\", \"collar-ruff\"], \"use\": [{\"from\": \"r2-girl/hair\", \"as\": \"hair\", \"kind\": \"hair\", \"replace\": \"hat-brim\", \"on\": \"\", \"over\": \"\", \"under\": \"\", \"keep\": [], \"scale\": 1, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}], \"mouths\": {\"closed\": \"\", \"half\": \"\", \"open\": \"\"}, \"edits\": [], \"handles\": {\"head_size\": 1.3, \"head_width\": 1.1, \"head_height\": 0.9, \"hair_volume\": 0.9, \"eye_distance\": 1.1, \"eye_size\": 1.3, \"body_width\": 0.75, \"limb_length\": 0.9}, \"recolour\": [{\"part\": \"hair\", \"to\": \"#1E1A1A\"}, {\"part\": \"skin\", \"to\": \"#C98B5E\"}, {\"part\": \"nose\", \"to\": \"#B5774E\"}, {\"part\": \"brows\", \"to\": \"#1E1A1A\"}, {\"part\": \"mouth\", \"to\": \"#8E3A2E\"}, {\"part\": \"coat\", \"to\": \"#D23B2E\"}, {\"part\": \"sleeves\", \"to\": \"#B8342A\"}], \"shadow\": true}, {\"id\": \"d\", \"idea\": \"The wizard turned young: drop the beard, side hair, cuffs and eight ball, swap the hat for the girl's hair in short black, make the robe a red t-shirt with a blue collar, darken the brows, and give him a big child's head on a narrow body.\", \"base\": \"r3-wizard\", \"drop\": [\"beard\", \"hair\", \"sleeve-cuffs\", \"eight-ball\"], \"use\": [{\"from\": \"r2-girl/hair\", \"as\": \"hair\", \"kind\": \"hair\", \"replace\": \"hat\", \"on\": \"\", \"over\": \"\", \"under\": \"\", \"keep\": [], \"scale\": 1, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}], \"mouths\": {\"closed\": \"\", \"half\": \"\", \"open\": \"\"}, \"edits\": [], \"handles\": {\"head_size\": 1.4, \"head_width\": 1.05, \"head_height\": 0.9, \"hair_volume\": 0.9, \"eye_distance\": 1.1, \"eye_size\": 1.4, \"body_width\": 0.75, \"limb_length\": 0.9}, \"recolour\": [{\"part\": \"hair\", \"to\": \"#1E1A1A\"}, {\"part\": \"brows\", \"to\": \"#1E1A1A\"}, {\"part\": \"eyes\", \"to\": \"#1E1A1A\"}, {\"part\": \"skin\", \"to\": \"#C98B5E\"}, {\"part\": \"robe\", \"to\": \"#D23B2E\"}, {\"part\": \"collar\", \"to\": \"#2F5DA8\"}], \"shadow\": true}]}\n\nIt was rejected: recipe \"a\": at rest the figure is in 2 separate pieces: something floats free of the body\nrecipe \"b\": arm raise right: a gap opens inside the figure (1.0% of it)\nReturn the full corrected output, changing only what these problems need.",
+  "images": [
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmprbd6qawc/0.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmprbd6qawc/1.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmprbd6qawc/2.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmprbd6qawc/3.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmprbd6qawc/4.png"
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "recipes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "idea": {
+              "type": "string"
+            },
+            "base": {
+              "type": "string"
+            },
+            "drop": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "use": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string"
+                  },
+                  "as": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "replace": {
+                    "type": "string"
+                  },
+                  "on": {
+                    "type": "string",
+                    "enum": [
+                      "",
+                      "head",
+                      "body",
+                      "arm-l",
+                      "arm-r"
+                    ]
+                  },
+                  "over": {
+                    "type": "string"
+                  },
+                  "under": {
+                    "type": "string"
+                  },
+                  "keep": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "scale": {
+                    "type": "number"
+                  },
+                  "rotate": {
+                    "type": "number"
+                  },
+                  "move_x": {
+                    "type": "number"
+                  },
+                  "move_y": {
+                    "type": "number"
+                  },
+                  "mirror": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "from",
+                  "as",
+                  "kind",
+                  "replace",
+                  "on",
+                  "over",
+                  "under",
+                  "keep",
+                  "scale",
+                  "rotate",
+                  "move_x",
+                  "move_y",
+                  "mirror"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "mouths": {
+              "type": "object",
+              "properties": {
+                "closed": {
+                  "type": "string"
+                },
+                "half": {
+                  "type": "string"
+                },
+                "open": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "closed",
+                "half",
+                "open"
+              ],
+              "additionalProperties": false
+            },
+            "edits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "part": {
+                    "type": "string"
+                  },
+                  "scale_x": {
+                    "type": "number"
+                  },
+                  "scale_y": {
+                    "type": "number"
+                  },
+                  "rotate": {
+                    "type": "number"
+                  },
+                  "move_x": {
+                    "type": "number"
+                  },
+                  "move_y": {
+                    "type": "number"
+                  },
+                  "mirror": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "part",
+                  "scale_x",
+                  "scale_y",
+                  "rotate",
+                  "move_x",
+                  "move_y",
+                  "mirror"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "handles": {
+              "type": "object",
+              "properties": {
+                "head_size": {
+                  "type": "number"
+                },
+                "head_width": {
+                  "type": "number"
+                },
+                "head_height": {
+                  "type": "number"
+                },
+                "hair_volume": {
+                  "type": "number"
+                },
+                "eye_distance": {
+                  "type": "number"
+                },
+                "eye_size": {
+                  "type": "number"
+                },
+                "body_width": {
+                  "type": "number"
+                },
+                "limb_length": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "head_size",
+                "head_width",
+                "head_height",
+                "hair_volume",
+                "eye_distance",
+                "eye_size",
+                "body_width",
+                "limb_length"
+              ],
+              "additionalProperties": false
+            },
+            "recolour": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "part": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "part",
+                  "to"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "shadow": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "idea",
+            "base",
+            "drop",
+            "use",
+            "mouths",
+            "edits",
+            "handles",
+            "recolour",
+            "shadow"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "recipes"
+    ],
+    "additionalProperties": false
+  },
+  "response_text": "{\"recipes\": [{\"id\": \"a\", \"idea\": \"The girl becomes Chintu: drop the pigtails, collar and sleeves, cut her hair down to a short black mop, turn the shirt and vest together into one red t-shirt, warm the skin and enlarge the dark eyes.\", \"base\": \"r2-girl\", \"drop\": [\"pigtails\", \"collar\", \"sleeves\"], \"use\": [], \"mouths\": {\"closed\": \"\", \"half\": \"\", \"open\": \"r2-girl/mouth\"}, \"edits\": [{\"part\": \"hair\", \"scale_x\": 1, \"scale_y\": 0.92, \"rotate\": 0, \"move_x\": 0, \"move_y\": 2, \"mirror\": false}], \"handles\": {\"head_size\": 1.1, \"head_width\": 0.95, \"head_height\": 1, \"hair_volume\": 0.85, \"eye_distance\": 1.05, \"eye_size\": 1.25, \"body_width\": 0.8, \"limb_length\": 1}, \"recolour\": [{\"part\": \"hair\", \"to\": \"#1E1A1A\"}, {\"part\": \"brows\", \"to\": \"#1E1A1A\"}, {\"part\": \"eyes\", \"to\": \"#2A2222\"}, {\"part\": \"skin\", \"to\": \"#C98B5E\"}, {\"part\": \"cheeks\", \"to\": \"#BE7E55\"}, {\"part\": \"shirt\", \"to\": \"#D23B2E\"}, {\"part\": \"vest\", \"to\": \"#B8342A\"}], \"shadow\": true}, {\"id\": \"b\", \"idea\": \"Girl base with a messy look: drop the pigtails, collar and sleeves, add the chicken's spiky comb as a black tuft over the black hair, red t-shirt under a blue open overshirt made from the vest.\", \"base\": \"r2-girl\", \"drop\": [\"pigtails\", \"collar\", \"sleeves\"], \"use\": [{\"from\": \"r4-chicken/comb\", \"as\": \"hair-tuft\", \"kind\": \"hair\", \"replace\": \"\", \"on\": \"\", \"over\": \"hair\", \"under\": \"\", \"keep\": [], \"scale\": 0.7, \"rotate\": -10, \"move_x\": -4, \"move_y\": 8, \"mirror\": false}], \"mouths\": {\"closed\": \"\", \"half\": \"\", \"open\": \"r2-girl/mouth\"}, \"edits\": [], \"handles\": {\"head_size\": 1.1, \"head_width\": 0.95, \"head_height\": 1, \"hair_volume\": 0.9, \"eye_distance\": 1.05, \"eye_size\": 1.2, \"body_width\": 0.8, \"limb_length\": 1}, \"recolour\": [{\"part\": \"hair\", \"to\": \"#1E1A1A\"}, {\"part\": \"hair-tuft\", \"to\": \"#1E1A1A\"}, {\"part\": \"brows\", \"to\": \"#1E1A1A\"}, {\"part\": \"eyes\", \"to\": \"#2A2222\"}, {\"part\": \"skin\", \"to\": \"#C98B5E\"}, {\"part\": \"cheeks\", \"to\": \"#BE7E55\"}, {\"part\": \"shirt\", \"to\": \"#D23B2E\"}, {\"part\": \"vest\", \"to\": \"#2F5DA8\"}], \"shadow\": true}, {\"id\": \"c\", \"idea\": \"The clown becomes a grinning kid: drop the hat crown, pom-pom and ruff, swap the brim for the girl's hair in black, turn the coat and sleeves into a red t-shirt, skin-tone the face, nose and gloves, and give him a bigger head.\", \"base\": \"r5-clown\", \"drop\": [\"hat-crown\", \"hat-pom-pom\", \"collar-ruff\"], \"use\": [{\"from\": \"r2-girl/hair\", \"as\": \"hair\", \"kind\": \"hair\", \"replace\": \"hat-brim\", \"on\": \"\", \"over\": \"\", \"under\": \"\", \"keep\": [], \"scale\": 1, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}], \"mouths\": {\"closed\": \"\", \"half\": \"\", \"open\": \"\"}, \"edits\": [], \"handles\": {\"head_size\": 1.3, \"head_width\": 1.1, \"head_height\": 0.9, \"hair_volume\": 0.9, \"eye_distance\": 1.1, \"eye_size\": 1.3, \"body_width\": 0.75, \"limb_length\": 0.9}, \"recolour\": [{\"part\": \"hair\", \"to\": \"#1E1A1A\"}, {\"part\": \"skin\", \"to\": \"#C98B5E\"}, {\"part\": \"nose\", \"to\": \"#B5774E\"}, {\"part\": \"brows\", \"to\": \"#1E1A1A\"}, {\"part\": \"mouth\", \"to\": \"#8E3A2E\"}, {\"part\": \"coat\", \"to\": \"#D23B2E\"}, {\"part\": \"sleeves\", \"to\": \"#B8342A\"}], \"shadow\": true}, {\"id\": \"d\", \"idea\": \"The wizard turned young: drop the beard, side hair, cuffs and eight ball, swap the hat for the girl's hair in short black, make the robe a red t-shirt with a blue collar, darken the brows, and give him a big child's head on a narrow body.\", \"base\": \"r3-wizard\", \"drop\": [\"beard\", \"hair\", \"sleeve-cuffs\", \"eight-ball\"], \"use\": [{\"from\": \"r2-girl/hair\", \"as\": \"hair\", \"kind\": \"hair\", \"replace\": \"hat\", \"on\": \"\", \"over\": \"\", \"under\": \"\", \"keep\": [], \"scale\": 1, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}], \"mouths\": {\"closed\": \"\", \"half\": \"\", \"open\": \"\"}, \"edits\": [], \"handles\": {\"head_size\": 1.4, \"head_width\": 1.05, \"head_height\": 0.9, \"hair_volume\": 0.9, \"eye_distance\": 1.1, \"eye_size\": 1.4, \"body_width\": 0.75, \"limb_length\": 0.9}, \"recolour\": [{\"part\": \"hair\", \"to\": \"#1E1A1A\"}, {\"part\": \"brows\", \"to\": \"#1E1A1A\"}, {\"part\": \"eyes\", \"to\": \"#1E1A1A\"}, {\"part\": \"skin\", \"to\": \"#C98B5E\"}, {\"part\": \"robe\", \"to\": \"#D23B2E\"}, {\"part\": \"collar\", \"to\": \"#2F5DA8\"}], \"shadow\": true}]}",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 18209,
+    "cache_read_input_tokens": 1500,
+    "output_tokens": 3236,
+    "output_tokens_details": {
+      "thinking_tokens": 904
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 18209,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 3236,
+        "cache_read_input_tokens": 1500,
+        "cache_creation_input_tokens": 18209,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 18209
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "request_id": "0ac73b89-607e-4443-9271-ee3c648e71dc",
+  "seconds": 31.69,
+  "error": "recipe \"a\": arm raise right: a gap opens inside the figure (1.1% of it)\nrecipe \"b\": arm raise right: a gap opens inside the figure (1.0% of it)",
+  "backend": "claude_code",
+  "list_cost_usd": 0.2107
+}

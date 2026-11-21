@@ -1,0 +1,158 @@
+{
+ "cut": {
+  "figure_px": 191372,
+  "shadow_px": 13497,
+  "size": [
+   570,
+   677
+  ]
+ },
+ "settings": {
+  "default_1x": {
+   "scale": 1
+  },
+  "default_2x": {
+   "scale": 2
+  },
+  "fine_2x": {
+   "scale": 2,
+   "filter_speckle": 6,
+   "color_precision": 7,
+   "layer_difference": 8,
+   "corner_threshold": 60,
+   "length_threshold": 4.0,
+   "splice_threshold": 45,
+   "path_precision": 2
+  },
+  "coarse_2x": {
+   "scale": 2,
+   "filter_speckle": 10,
+   "color_precision": 5,
+   "layer_difference": 24,
+   "path_precision": 1
+  },
+  "mid_2x": {
+   "scale": 2,
+   "filter_speckle": 8,
+   "color_precision": 6,
+   "layer_difference": 12,
+   "path_precision": 1
+  },
+  "mid_3x": {
+   "scale": 3,
+   "filter_speckle": 12,
+   "color_precision": 6,
+   "layer_difference": 12,
+   "path_precision": 1
+  },
+  "poster_2x": {
+   "scale": 2,
+   "preset": "poster"
+  },
+  "colors32_2x": {
+   "scale": 2,
+   "filter_speckle": 8,
+   "max_colors": 32,
+   "path_precision": 1
+  },
+  "cutout_2x": {
+   "scale": 2,
+   "filter_speckle": 8,
+   "color_precision": 6,
+   "layer_difference": 12,
+   "path_precision": 1,
+   "hierarchical": "cutout"
+  },
+  "fine_cutout_2x": {
+   "scale": 2,
+   "filter_speckle": 6,
+   "color_precision": 7,
+   "layer_difference": 8,
+   "path_precision": 2,
+   "hierarchical": "cutout"
+  }
+ },
+ "results": [
+  {
+   "name": "default_1x",
+   "paths": 617,
+   "kb": 212.9,
+   "mean_abs_err": 4.52,
+   "trace_s": 0.08,
+   "scale": 1
+  },
+  {
+   "name": "default_2x",
+   "paths": 2203,
+   "kb": 772.9,
+   "mean_abs_err": 5.1,
+   "trace_s": 0.32,
+   "scale": 2
+  },
+  {
+   "name": "fine_2x",
+   "paths": 1861,
+   "kb": 945.3,
+   "mean_abs_err": 3.06,
+   "trace_s": 0.42,
+   "scale": 2
+  },
+  {
+   "name": "coarse_2x",
+   "paths": 302,
+   "kb": 245.4,
+   "mean_abs_err": 18.24,
+   "trace_s": 0.24,
+   "scale": 2
+  },
+  {
+   "name": "mid_2x",
+   "paths": 732,
+   "kb": 418.4,
+   "mean_abs_err": 5.68,
+   "trace_s": 0.3,
+   "scale": 2
+  },
+  {
+   "name": "mid_3x",
+   "paths": 670,
+   "kb": 674.9,
+   "mean_abs_err": 17.34,
+   "trace_s": 0.63,
+   "scale": 3
+  },
+  {
+   "name": "poster_2x",
+   "paths": 3007,
+   "kb": 1207.2,
+   "mean_abs_err": 2.56,
+   "trace_s": 0.6,
+   "scale": 2
+  },
+  {
+   "name": "colors32_2x",
+   "paths": 664,
+   "kb": 410.5,
+   "mean_abs_err": 6.02,
+   "trace_s": 0.3,
+   "scale": 2
+  },
+  {
+   "name": "cutout_2x",
+   "paths": 731,
+   "kb": 363.9,
+   "mean_abs_err": 5.42,
+   "trace_s": 0.25,
+   "scale": 2
+  },
+  {
+   "name": "fine_cutout_2x",
+   "paths": 1832,
+   "kb": 729.1,
+   "mean_abs_err": 2.83,
+   "trace_s": 0.35,
+   "scale": 2
+  }
+ ],
+ "seconds": 7.5
+}

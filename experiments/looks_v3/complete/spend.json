@@ -1,0 +1,45 @@
+{
+ "claude": 8,
+ "log": [
+  {
+   "what": "studio_trace_overlaps",
+   "seconds": 11.5,
+   "at": "13:01:26"
+  },
+  {
+   "what": "studio_trace_overlaps",
+   "seconds": 5.5,
+   "at": "13:01:31"
+  },
+  {
+   "what": "studio_trace_overlaps",
+   "seconds": 9.0,
+   "at": "13:01:41"
+  },
+  {
+   "what": "studio_trace_overlaps",
+   "seconds": 4.6,
+   "at": "13:01:45"
+  },
+  {
+   "what": "studio_trace_overlaps",
+   "seconds": 12.9,
+   "at": "13:07:30"
+  },
+  {
+   "what": "studio_trace_overlaps",
+   "seconds": 6.2,
+   "at": "13:07:37"
+  },
+  {
+   "what": "studio_trace_overlaps",
+   "seconds": 6.8,
+   "at": "13:07:43"
+  },
+  {
+   "what": "studio_trace_overlaps",
+   "seconds": 4.8,
+   "at": "13:07:48"
+  }
+ ]
+}

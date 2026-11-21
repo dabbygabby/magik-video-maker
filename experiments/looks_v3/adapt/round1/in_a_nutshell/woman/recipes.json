@@ -1,0 +1,483 @@
+[
+ {
+  "id": "a",
+  "idea": "r2-girl base: the bob is recoloured black, the left pigtail is stretched into one braid over the shoulder, the orange bib is recoloured as a mustard kurta with the lettered shirt dropped, a tiny clown nose becomes a red bindi, and the head is made more adult.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails",
+   "shirt"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/pigtails#1",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "bib",
+    "under": "",
+    "keep": [],
+    "scale": 1.2,
+    "rotate": -12.0,
+    "move_x": 8.0,
+    "move_y": 24.0,
+    "mirror": false
+   },
+   {
+    "from": "r5-clown/nose#1",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "face",
+    "under": "hair",
+    "keep": [],
+    "scale": 0.12,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -18.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "braid",
+    "scale_x": 0.7,
+    "scale_y": 1.6,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#2A201C"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "bib",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "arms",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "collar",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "mouth",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   }
+  ],
+  "mouths": {
+   "closed": "r5-clown/mouth",
+   "half": "r3-wizard/mouth",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 0.88,
+   "head_width": 0.95,
+   "head_height": 1.05,
+   "hair_volume": 0.9,
+   "eye_distance": 0.95,
+   "eye_size": 0.82,
+   "body_width": 0.9,
+   "limb_length": 1.05
+  },
+  "shadow": true
+ },
+ {
+  "id": "b",
+  "idea": "r2-girl base with the bib and shirt swapped for the wizard's robe body recoloured as a mustard kurta, a braid made from the wizard's beard thinned and laid over her shoulder onto the chest, and the wizard's small mouth reused as a red bindi.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails",
+   "shirt",
+   "bib"
+  ],
+  "use": [
+   {
+    "from": "r3-wizard/robe#1",
+    "as": "kurta",
+    "kind": "clothing",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "collar",
+    "keep": [],
+    "scale": 0.9,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-wizard/beard#1",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "kurta",
+    "under": "",
+    "keep": [],
+    "scale": 0.6,
+    "rotate": 15.0,
+    "move_x": -15.0,
+    "move_y": 25.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-wizard/mouth#1",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "face",
+    "under": "hair",
+    "keep": [],
+    "scale": 0.2,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -30.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "braid",
+    "scale_x": 0.5,
+    "scale_y": 1.4,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#2A201C"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "kurta",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "arms",
+    "to": "#C99418"
+   },
+   {
+    "part": "collar",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "mouth",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   }
+  ],
+  "mouths": {
+   "closed": "r5-clown/mouth",
+   "half": "r3-wizard/mouth",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 0.9,
+   "head_width": 0.92,
+   "head_height": 1.08,
+   "hair_volume": 0.85,
+   "eye_distance": 1.0,
+   "eye_size": 0.8,
+   "body_width": 0.85,
+   "limb_length": 1.05
+  },
+  "shadow": true
+ },
+ {
+  "id": "c",
+  "idea": "r3-wizard base without the beard, hat or eight ball: the girl's bob in black with a pigtail braid, the robe recoloured as a mustard kurta with red cuffs and trim, the calm half-closed eyes kept, and a clown-nose bindi.",
+  "base": "r3-wizard",
+  "drop": [
+   "beard",
+   "hat",
+   "hat-symbols",
+   "eight-ball",
+   "collar"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/hair",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "hair",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-girl/pigtails#1",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "robe",
+    "under": "",
+    "keep": [],
+    "scale": 1.1,
+    "rotate": -10.0,
+    "move_x": 8.0,
+    "move_y": 28.0,
+    "mirror": false
+   },
+   {
+    "from": "r5-clown/nose#1",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "face",
+    "under": "hair",
+    "keep": [],
+    "scale": 0.15,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -18.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "braid",
+    "scale_x": 0.7,
+    "scale_y": 1.6,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#2A201C"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "robe",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "sleeve-cuffs",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "robe-trim",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "buttons",
+    "to": "#8A2E24"
+   },
+   {
+    "part": "mouth",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   }
+  ],
+  "mouths": {
+   "closed": "r5-clown/mouth",
+   "half": "r3-wizard/mouth",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.05,
+   "head_width": 0.95,
+   "head_height": 0.9,
+   "hair_volume": 1.0,
+   "eye_distance": 1.0,
+   "eye_size": 1.1,
+   "body_width": 0.8,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "d",
+  "idea": "r5-clown base, a full slim figure: the top hat, plume, ruff and loose gloves are dropped, the girl's bob is recoloured black with a pigtail braid, the long coat is recoloured as a mustard kurta over dark trousers, and the clown's own nose shrinks into a red bindi.",
+  "base": "r5-clown",
+  "drop": [
+   "hat-crown",
+   "hat-brim",
+   "pompom",
+   "ruff",
+   "nose",
+   "gloves"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/hair",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-girl/pigtails#2",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "coat",
+    "under": "",
+    "keep": [],
+    "scale": 1.1,
+    "rotate": 10.0,
+    "move_x": -8.0,
+    "move_y": 30.0,
+    "mirror": false
+   },
+   {
+    "from": "r5-clown/nose#1",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "face",
+    "under": "hair",
+    "keep": [],
+    "scale": 0.35,
+    "rotate": 0.0,
+    "move_x": -5.0,
+    "move_y": -48.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "braid",
+    "scale_x": 0.7,
+    "scale_y": 1.7,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "coat",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "arms",
+    "to": "#C99418"
+   },
+   {
+    "part": "legs",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "mouth",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   }
+  ],
+  "mouths": {
+   "closed": "r5-clown/mouth",
+   "half": "r3-wizard/mouth",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.0,
+   "head_width": 1.12,
+   "head_height": 0.85,
+   "hair_volume": 1.0,
+   "eye_distance": 1.0,
+   "eye_size": 1.1,
+   "body_width": 0.9,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ }
+]

@@ -1,0 +1,22 @@
+{
+ "pairs": [
+  {
+   "a": "r1-creature",
+   "b": "r1-clouds",
+   "front": "r1-clouds",
+   "see_through": true,
+   "held_by": "none",
+   "front_parts": [],
+   "why": "Translucent purple clouds cover the creature's lower body; legs show tinted through them"
+  },
+  {
+   "a": "r1-clouds",
+   "b": "r1-caption",
+   "front": "r1-caption",
+   "see_through": false,
+   "held_by": "none",
+   "front_parts": [],
+   "why": "Subtitle lettering is laid over the blue clouds"
+  }
+ ]
+}

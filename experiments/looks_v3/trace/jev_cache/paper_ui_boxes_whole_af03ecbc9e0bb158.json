@@ -1,0 +1,169 @@
+{
+ "tag": "paper_ui_boxes_whole",
+ "answers": {
+  "status_bar": {
+   "type": "box",
+   "box": {
+    "top": 0.02,
+    "bottom": 0.05,
+    "left": 0.05,
+    "right": 0.23
+   },
+   "confidence": 0.44
+  },
+  "back_arrow": {
+   "type": "box",
+   "box": {
+    "top": 0.08,
+    "bottom": 0.11,
+    "left": 0.07,
+    "right": 0.11
+   },
+   "confidence": 0.93
+  },
+  "plus_icon": {
+   "type": "box",
+   "box": {
+    "top": 0.08,
+    "bottom": 0.11,
+    "left": 0.07,
+    "right": 0.96
+   },
+   "confidence": 0.26
+  },
+  "tabs_text": {
+   "type": "box",
+   "box": {
+    "top": 0.08,
+    "bottom": 0.12,
+    "left": 0.29,
+    "right": 0.44
+   },
+   "confidence": 0.54
+  },
+  "like": {
+   "type": "box",
+   "box": {
+    "top": 0.46,
+    "bottom": 0.5,
+    "left": 0.89,
+    "right": 0.95
+   },
+   "confidence": 0.9
+  },
+  "comment": {
+   "type": "box",
+   "box": {
+    "top": 0.56,
+    "bottom": 0.61,
+    "left": 0.89,
+    "right": 0.95
+   },
+   "confidence": 0.83
+  },
+  "repost": {
+   "type": "box",
+   "box": {
+    "top": 0.65,
+    "bottom": 0.7,
+    "left": 0.89,
+    "right": 0.95
+   },
+   "confidence": 0.77
+  },
+  "send": {
+   "type": "box",
+   "box": {
+    "top": 0.74,
+    "bottom": 0.79,
+    "left": 0.9,
+    "right": 0.96
+   },
+   "confidence": 0.83
+  },
+  "save": {
+   "type": "box",
+   "box": {
+    "top": 0.84,
+    "bottom": 0.89,
+    "left": 0.9,
+    "right": 0.97
+   },
+   "confidence": 0.87
+  },
+  "more": {
+   "type": "box",
+   "box": {
+    "top": 0.95,
+    "bottom": 0.97,
+    "left": 0.89,
+    "right": 0.94
+   },
+   "confidence": 0.79
+  },
+  "avatar": {
+   "type": "box",
+   "box": {
+    "top": 0.89,
+    "bottom": 0.94,
+    "left": 0.03,
+    "right": 0.12
+   },
+   "confidence": 0.97
+  },
+  "account_text": {
+   "type": "box",
+   "box": {
+    "top": 0.89,
+    "bottom": 0.93,
+    "left": 0.1,
+    "right": 0.34
+   },
+   "confidence": 0.71
+  },
+  "follow_button": {
+   "type": "box",
+   "box": {
+    "top": 0.89,
+    "bottom": 0.94,
+    "left": 0.44,
+    "right": 0.59
+   },
+   "confidence": 0.79
+  },
+  "post_caption": {
+   "type": "box",
+   "box": {
+    "top": 0.93,
+    "bottom": 0.98,
+    "left": 0.03,
+    "right": 0.7
+   },
+   "confidence": 0.8
+  },
+  "video_caption": {
+   "type": "box",
+   "box": {
+    "top": 0.13,
+    "bottom": 0.19,
+    "left": 0.08,
+    "right": 0.59
+   },
+   "confidence": 0.72
+  }
+ },
+ "latency_s": 0.5,
+ "usage": {
+  "input_tokens": 3940,
+  "output_tokens": 253
+ },
+ "image_size": [
+  806,
+  1568
+ ],
+ "questions": 15,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

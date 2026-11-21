@@ -1,0 +1,391 @@
+{
+ "look": "paper_editorial",
+ "brief": {
+  "id": "sharma_uncle",
+  "name": "Sharma uncle",
+  "role": "kirana shopkeeper",
+  "age": 60,
+  "look": "stout, grey hair thinning on top, thick grey moustache, cream kurta under a brown waistcoat",
+  "palette": [
+   "#F2E6CF",
+   "#7A4B2A",
+   "#9A9A9A",
+   "#B9824F"
+  ],
+  "personality": "warm, talkative, a little sly: raised brows and a tilted head"
+ },
+ "seconds": 17.9,
+ "spec": {
+  "head_share": {
+   "child": 0.3,
+   "adult": 0.24,
+   "elder": 0.25
+  },
+  "shoulders": {
+   "child": 1.15,
+   "adult": 1.5,
+   "elder": 1.52
+  },
+  "hips": {
+   "child": 1.0,
+   "adult": 1.25,
+   "elder": 1.38
+  },
+  "torso_length": 0.45,
+  "torso_round": 0.65,
+  "neck": {
+   "length": 0.12,
+   "width": 0.42
+  },
+  "arm": {
+   "width": 0.3,
+   "taper": 0.8,
+   "angle": 9.0
+  },
+  "leg": {
+   "width": 0.38,
+   "taper": 0.82,
+   "gap": 0.06
+  },
+  "hand": {
+   "style": "mitten",
+   "size": 0.26
+  },
+  "shoe": {
+   "length": 0.45,
+   "height": 0.16
+  },
+  "shade": {
+   "side": "right",
+   "strength": 0.1
+  }
+ },
+ "candidates": [
+  {
+   "id": "a",
+   "base": "r1-presenter",
+   "idea": "Base r1-presenter. Its cap crown, lowered and squashed, is recoloured grey as a hair dome. The brim, badge, glasses and beard are dropped, and the beard's moustache band becomes a thick grey moustache. The tee and jacket are recoloured into a cream kurta under a brown waistcoat, and the build is wider.",
+   "problems": [],
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height",
+    "the look's shoulders would be 379 units wide; they are drawn 304 wide, because one hand must be able to reach the other across the chest",
+    "t-shirt runs off the donor's picture: only the piece above where it narrows was kept",
+    "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap"
+   ],
+   "scores": {
+    "same_artist": 0.32,
+    "same_person": 0.15,
+    "same_as_bust": 0.87
+   },
+   "outfit": {
+    "top": {
+     "colour": "#784C2C",
+     "length": "hip",
+     "sleeves": "long",
+     "sleeve_colour": "#F0E3CA",
+     "cuff_colour": ""
+    },
+    "bottom": {
+     "kind": "trousers",
+     "colour": "#E8D9BC"
+    },
+    "shoes": {
+     "colour": "#4A2E1A"
+    },
+    "keep": [
+     "t-shirt"
+    ]
+   },
+   "layout": {
+    "scale": 0.3,
+    "unit": 199.61,
+    "head_share": 0.25,
+    "height": 850.0,
+    "chin_y": 242.5,
+    "shoulder_y": 264.5,
+    "hip_y": 541.48,
+    "leg_len": 338.52,
+    "arm_w": 66.95,
+    "leg_w": 84.8,
+    "gap": 11.98,
+    "shoulder_half": 151.91,
+    "hip_half": 155.04,
+    "shoe_h": 31.94,
+    "shoe_len": 108.31,
+    "hand_w": 51.9,
+    "hand_len": 57.09,
+    "s_y": 297.98,
+    "s_dx": 128.48,
+    "angle": 12.36,
+    "neck_traced": true,
+    "arm_len": 277.35,
+    "arm_natural": 277.35,
+    "arm_reach": 173.33,
+    "palm": 28.54,
+    "ear_half": 83.42,
+    "eye_y": 126.9,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      251.6,
+      541.5
+     ],
+     "leg-r": [
+      348.4,
+      541.5
+     ],
+     "arm-l": [
+      171.5,
+      298.0
+     ],
+     "arm-r": [
+      428.5,
+      298.0
+     ],
+     "head": [
+      300,
+      226.9
+     ]
+    },
+    "hands": {
+     "l": [
+      106.1,
+      596.8
+     ],
+     "r": [
+      493.9,
+      596.8
+     ]
+    },
+    "waist_y": 458.7,
+    "hem_y": 569.9,
+    "age": 60.0,
+    "body_width": 1.25,
+    "limb_length": 1.0
+   },
+   "rigged": true,
+   "rest_diff": 0.00201,
+   "bytes": 17502
+  },
+  {
+   "id": "b",
+   "base": "r2-presenter",
+   "idea": "Base r2-presenter. Its cap crown becomes a lowered skin-coloured scalp, and r3's crown, cut to its lower band, sits on top as a grey fringe around the sides, so the hair reads as thinning on top. A moustache is cut from the beard, and the tee and jacket become a cream kurta and a brown waistcoat.",
+   "problems": [],
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height",
+    "the look's shoulders would be 408 units wide; they are drawn 305 wide, because one hand must be able to reach the other across the chest",
+    "t-shirt runs off the donor's picture: only the piece above where it narrows was kept",
+    "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap"
+   ],
+   "scores": {
+    "same_artist": 0.35,
+    "same_person": 0.12,
+    "same_as_bust": 0.88
+   },
+   "outfit": {
+    "top": {
+     "colour": "#7A4B2A",
+     "length": "hip",
+     "sleeves": "long",
+     "sleeve_colour": "#F0E3CA",
+     "cuff_colour": ""
+    },
+    "bottom": {
+     "kind": "trousers",
+     "colour": "#E8D9BC"
+    },
+    "shoes": {
+     "colour": "#4A2E1A"
+    },
+    "keep": [
+     "t-shirt"
+    ]
+   },
+   "layout": {
+    "scale": 0.3,
+    "unit": 206.38,
+    "head_share": 0.25,
+    "height": 850.0,
+    "chin_y": 242.5,
+    "shoulder_y": 265.95,
+    "hip_y": 542.27,
+    "leg_len": 337.73,
+    "arm_w": 70.59,
+    "leg_w": 89.42,
+    "gap": 12.38,
+    "shoulder_half": 152.52,
+    "hip_half": 161.8,
+    "shoe_h": 33.02,
+    "shoe_len": 113.99,
+    "hand_w": 53.66,
+    "hand_len": 59.03,
+    "s_y": 301.25,
+    "s_dx": 127.81,
+    "angle": 14.48,
+    "neck_traced": true,
+    "arm_len": 274.8,
+    "arm_natural": 274.8,
+    "arm_reach": 178.92,
+    "palm": 29.51,
+    "ear_half": 86.43,
+    "eye_y": 124.85,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      249.1,
+      542.3
+     ],
+     "leg-r": [
+      350.9,
+      542.3
+     ],
+     "arm-l": [
+      172.2,
+      301.2
+     ],
+     "arm-r": [
+      427.8,
+      301.2
+     ],
+     "head": [
+      300,
+      226.6
+     ]
+    },
+    "hands": {
+     "l": [
+      96.1,
+      595.9
+     ],
+     "r": [
+      503.9,
+      595.9
+     ]
+    },
+    "waist_y": 460.3,
+    "hem_y": 572.1,
+    "age": 60.0,
+    "body_width": 1.3,
+    "limb_length": 1.0
+   },
+   "rigged": true,
+   "rest_diff": 0.00195,
+   "bytes": 18088
+  },
+  {
+   "id": "c",
+   "base": "r3-avatar-man",
+   "idea": "Base r3-avatar-man. The r2 cap crown replaces its cap as a squashed grey hair dome. The brim, badge, glasses and beard are dropped, and a moustache is cut from r3's beard. The shirt becomes a cream kurta and the jacket a brown waistcoat, with a broader body and a rounder head.",
+   "problems": [],
+   "notes": [
+    "the look's shoulders would be 431 units wide; they are drawn 308 wide, because one hand must be able to reach the other across the chest",
+    "shirt runs off the donor's picture: only the piece above where it narrows was kept",
+    "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap"
+   ],
+   "scores": {
+    "same_artist": 0.28,
+    "same_person": 0.12,
+    "same_as_bust": 0.92
+   },
+   "outfit": {
+    "top": {
+     "colour": "#784C2C",
+     "length": "hip",
+     "sleeves": "long",
+     "sleeve_colour": "#F0E3CA",
+     "cuff_colour": ""
+    },
+    "bottom": {
+     "kind": "trousers",
+     "colour": "#E8D9BC"
+    },
+    "shoes": {
+     "colour": "#4A2E1A"
+    },
+    "keep": [
+     "shirt"
+    ]
+   },
+   "layout": {
+    "scale": 0.3,
+    "unit": 210.19,
+    "head_share": 0.25,
+    "height": 850.0,
+    "chin_y": 242.5,
+    "shoulder_y": 262.29,
+    "hip_y": 540.26,
+    "leg_len": 339.74,
+    "arm_w": 73.27,
+    "leg_w": 92.81,
+    "gap": 12.61,
+    "shoulder_half": 153.9,
+    "hip_half": 167.76,
+    "shoe_h": 33.63,
+    "shoe_len": 118.15,
+    "hand_w": 54.65,
+    "hand_len": 60.12,
+    "s_y": 298.92,
+    "s_dx": 128.25,
+    "angle": 15.91,
+    "neck_traced": true,
+    "arm_len": 275.31,
+    "arm_natural": 275.31,
+    "arm_reach": 176.52,
+    "palm": 30.06,
+    "ear_half": 92.88,
+    "eye_y": 124.81,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      247.3,
+      540.3
+     ],
+     "leg-r": [
+      352.7,
+      540.3
+     ],
+     "arm-l": [
+      171.7,
+      298.9
+     ],
+     "arm-r": [
+      428.3,
+      298.9
+     ],
+     "head": [
+      300,
+      226.4
+     ]
+    },
+    "hands": {
+     "l": [
+      88.0,
+      592.6
+     ],
+     "r": [
+      512.0,
+      592.6
+     ]
+    },
+    "waist_y": 458.2,
+    "hem_y": 571.1,
+    "age": 60.0,
+    "body_width": 1.35,
+    "limb_length": 1.0
+   },
+   "rigged": true,
+   "rest_diff": 0.00295,
+   "bytes": 16003
+  }
+ ]
+}

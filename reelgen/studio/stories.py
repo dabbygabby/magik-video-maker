@@ -1,0 +1,478 @@
+"""Studio stories: records in `work/<id>/story.json`, the step state machine, and terminal-made stories.
+
+A story is made step by step (source, bible, script, hooks, the optional retention check, cast drawings, sets and
+props, storyboard, voices, sound, animation); each step runs in a worker and waits for the creator's approval. Stories made with the CLI (a `work/<x>/script.json` without a story.json) are synthesized on
+read and "adopted" (their story.json written) by the first write.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+from reelgen import styles
+from reelgen.config import ROOT
+from reelgen.studio import tasks
+from reelgen.studio.schemas import (
+    CreateStoryRequest,
+    StepState,
+    Story,
+    StorySource,
+    StorySummary,
+    Task,
+)
+from reelgen.transcript import load_transcript
+
+WORK = ROOT / "work"
+INPUT = ROOT / "input"
+
+# the retention check comes before Voices: its rewrites only edit text, so no voice is made twice
+# the creator's order (2026-11-20): the script work and its retention check first, then the pictures, the storyboard
+# (on estimated timing; re-timed when the voice exists), the voice, the sound and the animation. Polish left the
+# flow (its code stays: reelgen polish).
+STEPS = ["source", "bible", "script", "hooks", "retention", "cast", "kit", "storyboard", "voices", "sound", "animate"]
+STEP_LABELS = {"source": "Source", "bible": "Story bible", "script": "Script", "hooks": "Hooks and CTA",
+               "cast": "Cast drawings", "kit": "Sets and props", "voices": "Voices",
+               "retention": "Retention check", "sound": "Sound", "storyboard": "Storyboard",
+               "animate": "Animation"}
+OPTIONAL_STEPS = ("retention",)   # can be skipped: marked approved without running
+CHECK_ONLY = ("retention",)       # running it without an item only reads, so later steps stay as they are
+# later steps a step's changes can't affect: retention rewrites change wording, never the drawings
+UNAFFECTED = {"retention": {"cast", "kit"}}
+# steps that can redo one piece (RunStepRequest.item): a picture, a scene's voice, the mix
+ITEM_KINDS = {"cast": ("character",), "kit": ("view", "pose", "prop", "angle"), "voices": ("scene",),
+              "retention": ("fixes",), "sound": ("mix",), "storyboard": ("shot", "part"),
+              "animate": ("shot", "part")}
+ID_RE = re.compile(r"^[A-Za-z0-9_-]+$")
+MAX_ID = 40
+BRIEF_MIN, BRIEF_MAX = 40, 20000
+EXCERPT_CHARS = 1200
+SEGMENT_WORDS = 25
+WORDS_PER_SECOND = 2.5
+DEFAULT_LOOK = "dark_storybook"
+
+
+class Conflict(Exception):
+    """The action isn't allowed in the story's current state (HTTP 409)."""
+
+
+def now() -> str:
+    return datetime.now().isoformat(timespec="seconds")
+
+
+def abs_path(rel: str) -> Path:
+    path = Path(rel)
+    return path if path.is_absolute() else ROOT / path
+
+
+def rel_path(path: Path) -> str:
+    try:
+        return str(Path(path).resolve().relative_to(Path(ROOT).resolve()))
+    except ValueError:
+        return str(path)
+
+
+def story_dir(story_id: str) -> Path:
+    return WORK / check_id(story_id)
+
+
+def check_id(story_id: str) -> str:
+    if not ID_RE.match(story_id or ""):
+        raise KeyError(story_id)
+    return story_id
+
+
+def read_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def write_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+# ------------------------------------------------------------------------------------------------- ids and sources
+
+
+def slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def _taken(story_id: str) -> bool:
+    return ((WORK / story_id).exists() or (WORK / f"{story_id}-design").exists()
+            or story_id.endswith("-design") or bool(re.search(r"-p\d", story_id)))
+
+
+def new_story_id(title: str, transcript: str | None, brief: str | None = None) -> str:
+    """From the title, else the transcript's file name, else the brief's first words."""
+    base = (slugify(title) or slugify(Path(transcript).stem if transcript else "")
+            or slugify(" ".join((brief or "").split()[:5])) or "untitled-story")
+    base = base[:MAX_ID].strip("-") or "untitled-story"
+    cand, n = base, 2
+    while _taken(cand):
+        suffix = f"-{n}"
+        cand = f"{base[:MAX_ID - len(suffix)].strip('-')}{suffix}"
+        n += 1
+    return cand
+
+
+def brief_segments(brief: str) -> list[dict[str, Any]]:
+    """The brief as transcript segments of about 25 words, timed at 2.5 words per second."""
+    chunks: list[str] = []
+    for sentence in re.split(r"(?<=[.!?।])\s+", brief.strip()):
+        tokens = sentence.split()
+        chunks += [" ".join(tokens[i:i + SEGMENT_WORDS]) for i in range(0, len(tokens), SEGMENT_WORDS)] \
+            if len(tokens) > SEGMENT_WORDS * 1.6 else ([sentence] if tokens else [])
+    groups: list[list[str]] = [[]]
+    for chunk in chunks:
+        if sum(len(c.split()) for c in groups[-1]) >= SEGMENT_WORDS:
+            groups.append([])
+        groups[-1].append(chunk)
+    segments, clock = [], 0.0
+    for group in groups:
+        text = " ".join(group)
+        n = len(text.split())
+        if not n:
+            continue
+        segments.append({"start": round(clock, 2), "duration": round(n / WORDS_PER_SECOND, 2), "text": text})
+        clock += n / WORDS_PER_SECOND
+    return segments
+
+
+def _validate_transcript(rel: str) -> Path:
+    path = abs_path(rel).resolve()
+    try:
+        path.relative_to(Path(INPUT).resolve())
+    except ValueError:
+        raise ValueError("The transcript must be a file in input/") from None
+    if not path.is_file():
+        raise ValueError(f"Transcript not found: {rel}")
+    try:
+        load_transcript(path)
+    except (ValueError, OSError) as exc:
+        raise ValueError(f"That file isn't a transcript we can read: {exc}") from exc
+    return path
+
+
+def create_story(req: CreateStoryRequest) -> Story:
+    if req.look not in styles.names():
+        raise ValueError(f"Unknown look {req.look!r}")
+    title = req.title.strip()
+    source = req.source
+    brief = None
+    if source.kind == "transcript":
+        transcript = rel_path(_validate_transcript(source.transcript))
+    else:
+        brief = source.brief.strip()
+        if not BRIEF_MIN <= len(brief) <= BRIEF_MAX:
+            raise ValueError(f"The brief needs {BRIEF_MIN} to {BRIEF_MAX} characters, got {len(brief)}")
+        transcript = None
+    story_id = new_story_id(title, transcript, brief)
+    if brief is not None:
+        target = story_dir(story_id) / "source.json"
+        write_json(target, {"segments": brief_segments(brief)})
+        transcript = rel_path(target)
+    stamp = now()
+    steps = {name: _blank_step() for name in STEPS}
+    steps["source"].update(status="approved", updated_at=stamp, approved_at=stamp)
+    raw = {"id": story_id, "title": title, "look": req.look, "parts": req.parts, "language": req.language,
+           "created_at": stamp,
+           "updated_at": stamp, "origin": "studio", "bible": rel_path(WORK / f"{story_id}-design" / "bible.json"),
+           "source": {"kind": source.kind, "transcript": transcript, "brief": brief}, "steps": steps}
+    write_json(story_dir(story_id) / "story.json", raw)
+    return get_story(story_id)
+
+
+# ------------------------------------------------------------------------------------- terminal stories
+
+
+def is_terminal_dir(folder: Path) -> bool:
+    name = folder.name
+    return (folder.is_dir() and (folder / "script.json").is_file() and not (folder / "story.json").exists()
+            and not name.endswith("-design") and not re.search(r"-p\d", name))
+
+
+def _synthesize(story_id: str) -> dict[str, Any]:
+    folder = WORK / story_id
+    script = read_json(folder / "script.json") or {}
+    src = script.get("source") or {}
+    bible_rel = src.get("bible") or rel_path(WORK / f"{story_id}-design" / "bible.json")
+    bible = read_json(abs_path(bible_rel)) or {}
+    parts = script.get("parts") or []
+    bdir = abs_path(bible_rel).parent
+    chars, sets = bible.get("characters") or [], bible.get("settings") or []
+    done = {"source": True, "bible": abs_path(bible_rel).is_file(), "script": True,
+            "hooks": (folder / "hooks.json").is_file() or any(p.get("cta_text") for p in parts),
+            "cast": bool(chars) and all(c.get("svg") and (bdir / c["svg"]).is_file() for c in chars),
+            "kit": bool(sets) and all(st.get("angles") for st in sets),
+            "voices": bool(parts) and all((WORK / f"{story_id}-p{p['part']}" / "audio_voice.wav").is_file() for p in parts),
+            "retention": (folder / "retention.json").is_file(),
+            "sound": bool(parts) and all((WORK / f"{story_id}-p{p['part']}" / "audio.wav").is_file() for p in parts),
+            "storyboard": bool(parts) and all((WORK / f"{story_id}-p{p['part']}" / "plan.json").is_file() for p in parts),
+            "animate": bool(parts) and all((WORK / f"{story_id}-p{p['part']}" / "composition" / "index.html").is_file()
+                                           for p in parts)}
+    stamp = datetime.fromtimestamp((folder / "script.json").stat().st_mtime).isoformat(timespec="seconds")
+    steps = {name: {"status": "approved" if done[name] else "not_started", "task_id": None, "error": None,
+                    "note": None, "updated_at": stamp if done[name] else None,
+                    "approved_at": stamp if done[name] else None} for name in STEPS}
+    return {"id": story_id, "title": script.get("title") or "", "look": styles.direction(bible),
+            "parts": len(parts), "created_at": stamp, "updated_at": stamp, "origin": "terminal",
+            "bible": bible_rel, "source": {"kind": "transcript", "transcript": src.get("transcript"), "brief": None},
+            "steps": steps}
+
+
+# ------------------------------------------------------------------------------------------------- load / save
+
+
+def _blank_step() -> dict[str, Any]:
+    return {"status": "not_started", "task_id": None, "error": None, "note": None, "updated_at": None,
+            "approved_at": None}
+
+
+def _reconcile(raw: dict[str, Any]) -> bool:
+    changed = False
+    for name in STEPS:   # records written before a step existed
+        if name not in raw["steps"]:
+            raw["steps"][name] = _blank_step()
+            changed = True
+    for name, st in raw["steps"].items():
+        if st["status"] != "running" or not st.get("task_id"):
+            continue
+        try:
+            task = tasks.get(st["task_id"])
+        except KeyError:
+            st.update(status="failed", error="The task disappeared", updated_at=now())
+            changed = True
+            continue
+        if task.status == "failed":
+            st.update(status="failed", error=task.error or "The step failed", updated_at=now())
+            changed = True
+        elif task.status == "done":
+            st.update(status="review", error=None, updated_at=now())
+            changed = True
+    return changed
+
+
+def load_raw(story_id: str) -> dict[str, Any]:
+    """The story record (synthesized for a terminal story); KeyError when there is none."""
+    folder = story_dir(story_id)
+    raw = read_json(folder / "story.json")
+    if not isinstance(raw, dict):
+        if not is_terminal_dir(folder):
+            raise KeyError(story_id)
+        return _synthesize(story_id)
+    if _reconcile(raw):
+        raw["updated_at"] = now()
+        write_json(folder / "story.json", raw)
+    return raw
+
+
+def save_raw(raw: dict[str, Any]) -> None:
+    raw["updated_at"] = now()
+    write_json(story_dir(raw["id"]) / "story.json", raw)
+
+
+def set_step(story_id: str, step: str, status: str, *, error: str | None = None, **extra: Any) -> None:
+    """Update one step's status and save (adopting a terminal story)."""
+    raw = load_raw(story_id)
+    raw["steps"][step].update(status=status, error=error, updated_at=now(), **extra)
+    save_raw(raw)
+
+
+LANGUAGE_STEPS = ("script", "hooks", "retention", "voices", "sound", "storyboard", "animate")
+
+
+def set_language(story_id: str, language: str) -> Story:
+    """Change a story's language. Before the script is written it simply changes; afterwards the script and every
+    step made from its words are marked out of date (the drawings are not)."""
+    raw = load_raw(story_id)
+    if language == (raw.get("language") or "hinglish"):
+        return get_story(story_id)
+    if any(raw["steps"][s]["status"] == "running" for s in raw["steps"]):
+        raise Conflict("Wait for the running step to finish before changing the language")
+    raw["language"] = language
+    raw["updated_at"] = now()
+    mark_stale(raw, [s for s in LANGUAGE_STEPS if s in raw["steps"]])
+    save_raw(raw)
+    return get_story(story_id)
+
+
+def mark_stale(raw: dict[str, Any], steps: list[str]) -> None:
+    for name in steps:
+        if name in raw["steps"] and raw["steps"][name]["status"] not in ("not_started", "running"):
+            raw["steps"][name]["status"] = "stale"
+
+
+# --------------------------------------------------------------------------------------------------- views
+
+
+def _title(raw: dict[str, Any]) -> str:
+    if raw.get("title"):
+        return raw["title"]
+    bible = read_json(abs_path(raw["bible"])) if raw.get("bible") else None
+    if isinstance(bible, dict) and (bible.get("story") or {}).get("title"):
+        return bible["story"]["title"]
+    source = raw.get("source") or {}
+    # a brief's transcript is the generated source.json, whose name says nothing
+    if source.get("kind") != "brief" and source.get("transcript"):
+        return Path(source["transcript"]).stem
+    return "Untitled story"
+
+
+def _step_states(raw: dict[str, Any]) -> list[StepState]:
+    return [StepState(name=n, label=STEP_LABELS[n], **{k: raw["steps"][n].get(k) for k in
+            ("status", "task_id", "error", "note", "updated_at", "approved_at")}) for n in STEPS]
+
+
+def current_step(raw: dict[str, Any]) -> str:
+    return next((n for n in STEPS if raw["steps"][n]["status"] != "approved"), STEPS[-1])
+
+
+def _summary_fields(raw: dict[str, Any]) -> dict[str, Any]:
+    cur = current_step(raw)
+    return {"id": raw["id"], "title": _title(raw), "look": raw["look"], "parts": raw["parts"],
+            "language": raw.get("language") or "hinglish", "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
+            "updated_at": raw["updated_at"], "steps": _step_states(raw)}
+
+
+def _source_text(raw: dict[str, Any]) -> tuple[str, int]:
+    transcript = (raw.get("source") or {}).get("transcript")
+    try:
+        text = " ".join(s["text"] for s in load_transcript(abs_path(transcript)))
+    except (TypeError, ValueError, OSError):
+        return "", 0
+    return text[:EXCERPT_CHARS], len(text.split())
+
+
+def get_story(story_id: str) -> Story:
+    raw = load_raw(story_id)
+    src = raw["source"]
+    excerpt, words = _source_text(raw)
+    return Story(**_summary_fields(raw), source=StorySource(
+        kind=src["kind"], transcript=src.get("transcript"), brief=src.get("brief"), excerpt=excerpt, words=words))
+
+
+def list_stories() -> list[StorySummary]:
+    out: list[StorySummary] = []
+    for folder in sorted(WORK.iterdir()) if WORK.exists() else []:
+        if not folder.is_dir() or not ID_RE.match(folder.name):
+            continue
+        if not (folder / "story.json").is_file() and not is_terminal_dir(folder):
+            continue
+        try:
+            out.append(StorySummary(**_summary_fields(load_raw(folder.name))))
+        except (KeyError, TypeError, ValueError):
+            continue
+    return sorted(out, key=lambda s: s.updated_at, reverse=True)
+
+
+# ------------------------------------------------------------------------------------------------- actions
+
+
+def run_step(story_id: str, step: str, note: str | None = None, item: dict[str, Any] | None = None) -> Task:
+    """Start a step in a worker. `item` (cast and kit steps, once they have run) redraws only that picture."""
+    raw = load_raw(story_id)
+    if step not in STEPS or step == "source":
+        raise Conflict("The source step doesn't run" if step == "source" else f"Unknown step {step!r}")
+    if item is not None:
+        if item.get("kind") not in ITEM_KINDS.get(step, ()):
+            raise ValueError(f"{STEP_LABELS[step]} can't redo a {item.get('kind')}")
+        if raw["steps"][step]["status"] in ("not_started", "running"):
+            raise Conflict(f"Run {STEP_LABELS[step]} first")
+    running = [n for n in STEPS if raw["steps"][n]["status"] == "running"]
+    if running:
+        raise Conflict(f"{STEP_LABELS[running[0]]} is still running")
+    previous = STEPS[STEPS.index(step) - 1]
+    if raw["steps"][previous]["status"] != "approved":
+        raise Conflict(f"Approve {STEP_LABELS[previous]} first")
+    note = (note or "").strip() or None
+    raw["steps"][step].update(status="running", task_id=None, note=note, error=None, updated_at=now(),
+                              approved_at=None)
+    if not (step in CHECK_ONLY and item is None):
+        mark_stale(raw, [n for n in STEPS[STEPS.index(step) + 1:] if n not in UNAFFECTED.get(step, set())])
+    save_raw(raw)
+    title = _title(raw)
+    label = f"{item_label(item, step)} · {title}" if item else f"{STEP_LABELS[step]} · {title}"
+    params: dict[str, Any] = {"story": story_id, "note": note}
+    if item is not None:
+        params["item"] = item
+    try:
+        task = tasks.create(f"story_{step}", label, params)
+    except Exception as exc:
+        set_step(story_id, step, "failed", error=f"Couldn't start the worker: {exc}")
+        raise
+    raw = load_raw(story_id)
+    if raw["steps"][step]["status"] == "running" and not raw["steps"][step].get("task_id"):
+        raw["steps"][step]["task_id"] = task.id
+        save_raw(raw)
+    return task
+
+
+def item_label(item: dict[str, Any], step: str | None = None) -> str:
+    """How a one-piece redo is named in its task: "Redraw aarav sitting", "Revoice part 1 scene p1s2", "Remix"."""
+    kind, iid = item.get("kind"), item.get("id", "")
+    if kind == "scene":
+        return f"Revoice part {item.get('part')} scene {iid}"
+    if kind == "mix":
+        return "Remix"
+    verb = "Reanimate" if step == "animate" else "Replan"
+    if kind == "shot":
+        return f"{verb} part {item.get('part')} shot {iid}"
+    if kind == "part":
+        return f"{verb} part {item.get('part')}"
+    if kind == "fixes":
+        n = len(item.get("ids") or [])
+        return f"Apply {n} retention fix{'' if n == 1 else 'es'}"
+    if kind == "character" and item.get("pick"):
+        return f"Switch {iid}'s drawing"
+    return f"Redraw {picture_label(item)}"
+
+
+def picture_label(item: dict[str, Any]) -> str:
+    """A picture's name in messages: "aarav", "aarav sitting", "the verma_home wide angle", "prop phone"."""
+    kind, iid = item.get("kind"), item.get("id", "")
+    if kind == "pose":
+        return f"{iid} {item.get('pose') or ''}".strip()
+    if kind == "view":
+        return f"{iid} three-quarter"
+    if kind == "angle":
+        return f"the {item.get('setting')} {iid} angle"
+    if kind == "prop":
+        return f"prop {iid}"
+    return iid
+
+
+def skip_step(story_id: str, step: str) -> Story:
+    """Mark an optional step done without running it (the next step can then run)."""
+    raw = load_raw(story_id)
+    if step not in OPTIONAL_STEPS:
+        raise ValueError(f"{STEP_LABELS.get(step, step)} can't be skipped")
+    if any(raw["steps"][n]["status"] == "running" for n in STEPS):
+        raise Conflict("A step is still running")
+    previous = STEPS[STEPS.index(step) - 1]
+    if raw["steps"][previous]["status"] != "approved":
+        raise Conflict(f"Approve {STEP_LABELS[previous]} first")
+    stamp = now()
+    raw["steps"][step].update(status="approved", note="Skipped", error=None, updated_at=stamp, approved_at=stamp)
+    save_raw(raw)
+    return get_story(story_id)
+
+
+def approve_step(story_id: str, step: str) -> Story:
+    raw = load_raw(story_id)
+    if step not in STEPS:
+        raise ValueError(f"Unknown step {step!r}")
+    if raw["steps"][step]["status"] != "review":
+        raise Conflict(f"{STEP_LABELS[step]} isn't waiting for approval")
+    stamp = now()
+    raw["steps"][step].update(status="approved", approved_at=stamp, updated_at=stamp)
+    save_raw(raw)
+    return get_story(story_id)

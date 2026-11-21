@@ -1,0 +1,29 @@
+{
+ "tag": "lowpoly_part_single_glasses",
+ "answers": {
+  "glasses": {
+   "type": "box",
+   "box": {
+    "top": 0.4,
+    "bottom": 0.49,
+    "left": 0.21,
+    "right": 0.53
+   },
+   "confidence": 0.88
+  }
+ },
+ "latency_s": 0.51,
+ "usage": {
+  "input_tokens": 3541,
+  "output_tokens": 21
+ },
+ "image_size": [
+  805,
+  1568
+ ],
+ "questions": 1,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

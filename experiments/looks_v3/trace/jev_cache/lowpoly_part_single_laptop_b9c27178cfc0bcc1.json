@@ -1,0 +1,29 @@
+{
+ "tag": "lowpoly_part_single_laptop",
+ "answers": {
+  "laptop": {
+   "type": "box",
+   "box": {
+    "top": 0.54,
+    "bottom": 0.69,
+    "left": 0.0,
+    "right": 0.49
+   },
+   "confidence": 0.86
+  }
+ },
+ "latency_s": 0.49,
+ "usage": {
+  "input_tokens": 3538,
+  "output_tokens": 22
+ },
+ "image_size": [
+  805,
+  1568
+ ],
+ "questions": 1,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

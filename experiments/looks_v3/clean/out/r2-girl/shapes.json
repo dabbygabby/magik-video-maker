@@ -1,0 +1,867 @@
+{
+ "stats": {
+  "subject": "r2-girl",
+  "axis_x": 750.8,
+  "shapes": 42,
+  "skipped": 0,
+  "kinds": {
+   "path": 33,
+   "rect": 6,
+   "circle": 3
+  },
+  "mirror_pairs": 3,
+  "numbers": 5457,
+  "traced_points": 15343,
+  "anchors_in_paths": 902,
+  "soft_shapes": 7,
+  "holes": 1,
+  "shapes_with_holes": 1,
+  "diff_traced": {
+   "mean": 0.011309735449501418,
+   "changed": 0.012221146977426944
+  },
+  "diff_clean": {
+   "mean": 0.012246359779793199,
+   "changed": 0.017921215796726425
+  }
+ },
+ "shapes": [
+  {
+   "part": "sleeves",
+   "kind_of_part": "clothing",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 128198,
+   "fill": "url(#grad-sleeves)",
+   "blur": 6.15,
+   "shape": {
+    "kind": "path",
+    "anchors": 54,
+    "rms": 0.38,
+    "max": 1.17,
+    "bridged": 0,
+    "soft": 15.75
+   }
+  },
+  {
+   "part": "sleeves",
+   "kind_of_part": "clothing",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 99211,
+   "fill": "url(#grad-sleeves)",
+   "blur": 3.42,
+   "shape": {
+    "kind": "path",
+    "anchors": 48,
+    "rms": 0.47,
+    "max": 2.09,
+    "bridged": 0,
+    "soft": 8.76
+   }
+  },
+  {
+   "part": "sleeves",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 10142,
+   "fill": "#BE9B7A",
+   "blur": 13.18,
+   "shape": {
+    "kind": "rect",
+    "cx": 143.63,
+    "cy": 2047.43,
+    "w": 183.69,
+    "h": 7.25,
+    "r": 1.18,
+    "rot": -3.44,
+    "rms": 1.11,
+    "max": 2.64,
+    "cover": 0.5,
+    "soft": 33.75
+   }
+  },
+  {
+   "part": "sleeves",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "smoothed",
+   "paired": false,
+   "area": 3312,
+   "fill": "#BE9B7A",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 15,
+    "rms": 0.58,
+    "max": 1.43,
+    "bridged": 0,
+    "soft": 0.0
+   }
+  },
+  {
+   "part": "sleeves",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 1521,
+   "fill": "#BE9B7A",
+   "blur": 0.0,
+   "shape": {
+    "kind": "rect",
+    "cx": 110.34,
+    "cy": 1837.87,
+    "w": 27.28,
+    "h": 76.34,
+    "r": 10.66,
+    "rot": 0.0,
+    "rms": 2.55,
+    "max": 7.6,
+    "cover": 0.67,
+    "soft": 8.27
+   }
+  },
+  {
+   "part": "shirt",
+   "kind_of_part": "clothing",
+   "role": "base",
+   "side": null,
+   "how": "smoothed",
+   "paired": false,
+   "area": 547509,
+   "fill": "#C4B186",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 59,
+    "rms": 0.52,
+    "max": 1.55,
+    "bridged": 0,
+    "soft": 0.0
+   }
+  },
+  {
+   "part": "shirt",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 83723,
+   "fill": "#A09867",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 19,
+    "rms": 0.45,
+    "max": 1.19,
+    "bridged": 0,
+    "soft": 4.61
+   }
+  },
+  {
+   "part": "shirt",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "smoothed",
+   "paired": false,
+   "area": 46570,
+   "fill": "#DEBB9C",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 28,
+    "rms": 0.55,
+    "max": 1.86,
+    "bridged": 0,
+    "soft": 0.0,
+    "holes": [
+     "M770.40 2041.36 C764.40 2044.94 759.60 2044.85 752.58 2045.35 C740.05 2055.64 722.24 2047.13 707.60 2044.73 L719.64 2036.34 C726.35 2033.32 761.65 2032.75 767.68 2036.45 C769.95 2037.85 769.52 2039.37 770.40 2041.36 Z"
+    ]
+   }
+  },
+  {
+   "part": "shirt",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "smoothed",
+   "paired": false,
+   "area": 2484,
+   "fill": "#DEBB9C",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 20,
+    "rms": 0.62,
+    "max": 1.62,
+    "bridged": 0,
+    "soft": 0.0
+   }
+  },
+  {
+   "part": "vest",
+   "kind_of_part": "clothing",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 273439,
+   "fill": "url(#grad-vest)",
+   "blur": 3.35,
+   "shape": {
+    "kind": "path",
+    "anchors": 58,
+    "rms": 0.5,
+    "max": 1.35,
+    "bridged": 0,
+    "soft": 8.58
+   }
+  },
+  {
+   "part": "vest",
+   "kind_of_part": "clothing",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 265881,
+   "fill": "url(#grad-vest)",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 58,
+    "rms": 0.42,
+    "max": 1.75,
+    "bridged": 0,
+    "soft": 6.8
+   }
+  },
+  {
+   "part": "vest",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 30967,
+   "fill": "#A65D3A",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 17,
+    "rms": 0.34,
+    "max": 1.18,
+    "bridged": 0,
+    "soft": 5.76
+   }
+  },
+  {
+   "part": "vest",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 24424,
+   "fill": "#A65D3A",
+   "blur": 0.0,
+   "shape": {
+    "kind": "rect",
+    "cx": 889.02,
+    "cy": 2026.55,
+    "w": 66.98,
+    "h": 379.45,
+    "r": 0.0,
+    "rot": 0.0,
+    "rms": 2.22,
+    "max": 5.33,
+    "cover": 0.68,
+    "soft": 4.0
+   }
+  },
+  {
+   "part": "vest",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "smoothed",
+   "paired": false,
+   "area": 1583,
+   "fill": "#A65D3A",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 16,
+    "rms": 0.67,
+    "max": 1.59,
+    "bridged": 0,
+    "soft": 0.0
+   }
+  },
+  {
+   "part": "vest",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "smoothed",
+   "paired": false,
+   "area": 571,
+   "fill": "#A65D3A",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 11,
+    "rms": 0.51,
+    "max": 1.87,
+    "bridged": 0,
+    "soft": 0.0
+   }
+  },
+  {
+   "part": "vest",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "smoothed",
+   "paired": false,
+   "area": 481,
+   "fill": "#A65D3A",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 7,
+    "rms": 0.64,
+    "max": 1.57,
+    "bridged": 0,
+    "soft": 0.0
+   }
+  },
+  {
+   "part": "vest",
+   "kind_of_part": "clothing",
+   "role": "tone",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 4894,
+   "fill": "#C1835D",
+   "blur": 6.4,
+   "shape": {
+    "kind": "rect",
+    "cx": 267.78,
+    "cy": 2027.62,
+    "w": 58.55,
+    "h": 83.53,
+    "r": 21.92,
+    "rot": -2.03,
+    "rms": 1.35,
+    "max": 6.18,
+    "cover": 0.6,
+    "soft": 16.4
+   }
+  },
+  {
+   "part": "collar",
+   "kind_of_part": "clothing",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": true,
+   "area": 40359,
+   "fill": "#B4633D",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 26,
+    "rms": 0.41,
+    "max": 1.27,
+    "bridged": 0,
+    "soft": 4.72
+   }
+  },
+  {
+   "part": "collar",
+   "kind_of_part": "clothing",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": true,
+   "area": 40324,
+   "fill": "#B4633D",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 26,
+    "rms": 0.41,
+    "max": 1.27,
+    "bridged": 0,
+    "soft": 5.23
+   }
+  },
+  {
+   "part": "arms",
+   "kind_of_part": "arm",
+   "role": "base",
+   "side": "l",
+   "how": "smoothed",
+   "paired": false,
+   "area": 80692,
+   "fill": "#CFA380",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 35,
+    "rms": 0.69,
+    "max": 1.96,
+    "bridged": 0,
+    "soft": 0.0
+   }
+  },
+  {
+   "part": "arms",
+   "kind_of_part": "arm",
+   "role": "tone",
+   "side": "l",
+   "how": "measured",
+   "paired": false,
+   "area": 2207,
+   "fill": "#C38D68",
+   "blur": 8.3,
+   "shape": {
+    "kind": "path",
+    "anchors": 12,
+    "rms": 0.48,
+    "max": 1.52,
+    "bridged": 0,
+    "soft": 21.26
+   }
+  },
+  {
+   "part": "arms",
+   "kind_of_part": "arm",
+   "role": "tone",
+   "side": "l",
+   "how": "smoothed",
+   "paired": false,
+   "area": 2095,
+   "fill": "#C38D68",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 9,
+    "rms": 0.46,
+    "max": 1.48,
+    "bridged": 0,
+    "soft": 0.0
+   }
+  },
+  {
+   "part": "arms",
+   "kind_of_part": "arm",
+   "role": "base",
+   "side": "r",
+   "how": "smoothed",
+   "paired": false,
+   "area": 134970,
+   "fill": "url(#grad-arms-r)",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 35,
+    "rms": 0.48,
+    "max": 1.51,
+    "bridged": 0,
+    "soft": 0.0
+   }
+  },
+  {
+   "part": "pigtails",
+   "kind_of_part": "hair",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 99616,
+   "fill": "#763B17",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 18,
+    "rms": 0.47,
+    "max": 1.21,
+    "bridged": 0,
+    "soft": 3.88
+   }
+  },
+  {
+   "part": "pigtails",
+   "kind_of_part": "hair",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 87274,
+   "fill": "#763B17",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 28,
+    "rms": 0.44,
+    "max": 1.52,
+    "bridged": 0,
+    "soft": 3.71
+   }
+  },
+  {
+   "part": "pigtails",
+   "kind_of_part": "hair",
+   "role": "tone",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 1443,
+   "fill": "#8F522C",
+   "blur": 6.83,
+   "shape": {
+    "kind": "path",
+    "anchors": 14,
+    "rms": 0.6,
+    "max": 1.72,
+    "bridged": 0,
+    "soft": 17.47
+   }
+  },
+  {
+   "part": "pigtails",
+   "kind_of_part": "hair",
+   "role": "tone",
+   "side": null,
+   "how": "smoothed",
+   "paired": false,
+   "area": 941,
+   "fill": "#8F522C",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 8,
+    "rms": 0.6,
+    "max": 2.52,
+    "bridged": 0,
+    "soft": 0.0
+   }
+  },
+  {
+   "part": "ears",
+   "kind_of_part": "ears",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 24293,
+   "fill": "#E5A275",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 26,
+    "rms": 0.51,
+    "max": 1.89,
+    "bridged": 0,
+    "soft": 4.03
+   }
+  },
+  {
+   "part": "face",
+   "kind_of_part": "skin",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 506496,
+   "fill": "#FFCA9E",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 47,
+    "rms": 0.43,
+    "max": 2.56,
+    "bridged": 0,
+    "soft": 4.26
+   }
+  },
+  {
+   "part": "cheeks",
+   "kind_of_part": "skin",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": true,
+   "area": 18357,
+   "fill": "#F5B385",
+   "blur": 0.0,
+   "shape": {
+    "kind": "rect",
+    "cx": 1016.22,
+    "cy": 998.53,
+    "w": 166.74,
+    "h": 110.18,
+    "r": 55.09,
+    "rot": -6.31,
+    "rms": 0.37,
+    "max": 1.2,
+    "cover": 0.76,
+    "soft": 6.36
+   }
+  },
+  {
+   "part": "cheeks",
+   "kind_of_part": "skin",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": true,
+   "area": 18312,
+   "fill": "#F5B385",
+   "blur": 0.0,
+   "shape": {
+    "kind": "rect",
+    "cx": 485.29,
+    "cy": 998.53,
+    "w": 166.74,
+    "h": 110.18,
+    "r": 55.09,
+    "rot": 6.31,
+    "rms": 0.37,
+    "max": 1.2,
+    "cover": 0.76,
+    "soft": 6.61
+   }
+  },
+  {
+   "part": "mouth",
+   "kind_of_part": "mouth",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 31942,
+   "fill": "#A34234",
+   "blur": 0.0,
+   "shape": {
+    "kind": "circle",
+    "cx": 739.54,
+    "cy": 1074.77,
+    "r": 113.46,
+    "rms": 0.28,
+    "max": 0.89,
+    "cover": 0.55,
+    "soft": 3.81
+   }
+  },
+  {
+   "part": "mouth",
+   "kind_of_part": "mouth",
+   "role": "tone",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 12541,
+   "fill": "#CD7D59",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 10,
+    "rms": 0.38,
+    "max": 1.08,
+    "bridged": 0,
+    "soft": 3.65
+   }
+  },
+  {
+   "part": "teeth",
+   "kind_of_part": "mouth",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 6989,
+   "fill": "#FEFEFD",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 7,
+    "rms": 0.46,
+    "max": 1.09,
+    "bridged": 0,
+    "soft": 4.54
+   }
+  },
+  {
+   "part": "teeth",
+   "kind_of_part": "mouth",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 6921,
+   "fill": "#FEFEFD",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 12,
+    "rms": 0.46,
+    "max": 1.18,
+    "bridged": 0,
+    "soft": 4.64
+   }
+  },
+  {
+   "part": "nose",
+   "kind_of_part": "nose",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 6122,
+   "fill": "#E6A378",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 8,
+    "rms": 0.5,
+    "max": 1.16,
+    "bridged": 0,
+    "soft": 4.73
+   }
+  },
+  {
+   "part": "nose",
+   "kind_of_part": "nose",
+   "role": "feature",
+   "side": null,
+   "how": "smoothed",
+   "paired": false,
+   "area": 1270,
+   "fill": "#D9946A",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 5,
+    "rms": 0.54,
+    "max": 1.37,
+    "bridged": 0,
+    "soft": 0.0
+   }
+  },
+  {
+   "part": "eyes",
+   "kind_of_part": "eyes",
+   "role": "base",
+   "side": "l",
+   "how": "measured",
+   "paired": true,
+   "area": 18640,
+   "fill": "#816E40",
+   "blur": 0.0,
+   "shape": {
+    "kind": "circle",
+    "cx": 546.41,
+    "cy": 908.31,
+    "r": 76.4,
+    "rms": 0.15,
+    "max": 0.5,
+    "cover": 1.0,
+    "soft": 4.29
+   }
+  },
+  {
+   "part": "eyes",
+   "kind_of_part": "eyes",
+   "role": "base",
+   "side": "r",
+   "how": "measured",
+   "paired": true,
+   "area": 18634,
+   "fill": "#806F41",
+   "blur": 0.0,
+   "shape": {
+    "kind": "circle",
+    "cx": 955.1,
+    "cy": 908.31,
+    "r": 76.4,
+    "rms": 0.15,
+    "max": 0.5,
+    "cover": 1.0,
+    "soft": 4.08
+   }
+  },
+  {
+   "part": "brows",
+   "kind_of_part": "brows",
+   "role": "base",
+   "side": "l",
+   "how": "measured",
+   "paired": false,
+   "area": 7592,
+   "fill": "#7D3F15",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 8,
+    "rms": 0.28,
+    "max": 1.06,
+    "bridged": 0,
+    "soft": 3.47
+   }
+  },
+  {
+   "part": "brows",
+   "kind_of_part": "brows",
+   "role": "base",
+   "side": "r",
+   "how": "measured",
+   "paired": false,
+   "area": 7598,
+   "fill": "#7D3E16",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 8,
+    "rms": 0.28,
+    "max": 0.69,
+    "bridged": 0,
+    "soft": 3.46
+   }
+  },
+  {
+   "part": "hair",
+   "kind_of_part": "hair",
+   "role": "base",
+   "side": null,
+   "how": "measured",
+   "paired": false,
+   "area": 562926,
+   "fill": "#8E4920",
+   "blur": 0.0,
+   "shape": {
+    "kind": "path",
+    "anchors": 145,
+    "rms": 0.43,
+    "max": 1.79,
+    "bridged": 0,
+    "soft": 3.98
+   }
+  }
+ ]
+}

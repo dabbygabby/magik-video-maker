@@ -310,8 +310,9 @@ def test_schema_v2_closed_and_extended():
                                                  "cross_dissolve", "flash", "continuous"}
     actor_p = shot["characters"]["items"]["properties"]
     assert actor_p["view"]["enum"] == ["front", "three_quarter"] and "acting" in actor_p
-    assert set(actor_p["actions"]["items"]["properties"]) == {"kind", "t", "dur", "x", "y", "view", "facing", "pose"}
-    assert actor_p["actions"]["items"]["properties"]["kind"]["enum"] == ["walk_to", "turn", "pose_to"]
+    assert set(actor_p["actions"]["items"]["properties"]) == {"kind", "t", "dur", "x", "y", "view", "facing", "pose",
+                                                                   "hand", "to"}
+    assert actor_p["actions"]["items"]["properties"]["kind"]["enum"] == ["walk_to", "turn", "pose_to", "reach"]
     assert set(shot["props"]["items"]["properties"]) == {"id", "x", "y", "scale", "held_by", "hand", "aim", "enter_t",
                                                          "motion"}
     assert s5.PLAN_SCHEMA is not s5.PLAN_SCHEMA_V2 and "scene" not in str(s5.PLAN_SCHEMA)

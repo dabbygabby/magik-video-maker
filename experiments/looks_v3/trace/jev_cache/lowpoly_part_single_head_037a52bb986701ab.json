@@ -1,0 +1,29 @@
+{
+ "tag": "lowpoly_part_single_head",
+ "answers": {
+  "head": {
+   "type": "box",
+   "box": {
+    "top": 0.3,
+    "bottom": 0.51,
+    "left": 0.14,
+    "right": 0.54
+   },
+   "confidence": 0.85
+  }
+ },
+ "latency_s": 0.5,
+ "usage": {
+  "input_tokens": 3550,
+  "output_tokens": 20
+ },
+ "image_size": [
+  805,
+  1568
+ ],
+ "questions": 1,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

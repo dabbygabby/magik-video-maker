@@ -1,0 +1,205 @@
+[
+  {
+    "family": "Playfair Display",
+    "weight": 700,
+    "italic": true,
+    "file": "assets/fonts/google/PlayfairDisplay-700i.ttf",
+    "source": "https://fonts.google.com/specimen/Playfair+Display"
+  },
+  {
+    "family": "Poppins",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/Poppins-600.ttf",
+    "source": "https://fonts.google.com/specimen/Poppins"
+  },
+  {
+    "family": "Instrument Serif",
+    "weight": 400,
+    "italic": true,
+    "file": "assets/fonts/google/InstrumentSerif-400i.ttf",
+    "source": "https://fonts.google.com/specimen/Instrument+Serif"
+  },
+  {
+    "family": "JetBrains Mono",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/JetBrainsMono-500.ttf",
+    "source": "https://fonts.google.com/specimen/JetBrains+Mono"
+  },
+  {
+    "family": "Barlow Condensed",
+    "weight": 800,
+    "italic": false,
+    "file": "assets/fonts/google/BarlowCondensed-800.ttf",
+    "source": "https://fonts.google.com/specimen/Barlow+Condensed"
+  },
+  {
+    "family": "Inter",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/Inter-600.ttf",
+    "source": "https://fonts.google.com/specimen/Inter"
+  },
+  {
+    "family": "M PLUS Rounded 1c",
+    "weight": 800,
+    "italic": false,
+    "file": "assets/fonts/google/MPLUSRounded1c-800.ttf",
+    "source": "https://fonts.google.com/specimen/M+PLUS+Rounded+1c"
+  },
+  {
+    "family": "Outfit",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/Outfit-700.ttf",
+    "source": "https://fonts.google.com/specimen/Outfit"
+  },
+  {
+    "family": "Manrope",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/Manrope-600.ttf",
+    "source": "https://fonts.google.com/specimen/Manrope"
+  },
+  {
+    "family": "Montserrat",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/Montserrat-500.ttf",
+    "source": "https://fonts.google.com/specimen/Montserrat"
+  },
+  {
+    "family": "Outfit",
+    "weight": 800,
+    "italic": false,
+    "file": "assets/fonts/google/Outfit-800.ttf",
+    "source": "https://fonts.google.com/specimen/Outfit"
+  },
+  {
+    "family": "Montserrat",
+    "weight": 800,
+    "italic": true,
+    "file": "assets/fonts/google/Montserrat-800i.ttf",
+    "source": "https://fonts.google.com/specimen/Montserrat"
+  },
+  {
+    "family": "JetBrains Mono",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/JetBrainsMono-600.ttf",
+    "source": "https://fonts.google.com/specimen/JetBrains+Mono"
+  },
+  {
+    "family": "Roboto Mono",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/RobotoMono-500.ttf",
+    "source": "https://fonts.google.com/specimen/Roboto+Mono"
+  },
+  {
+    "family": "Bowlby One",
+    "weight": 400,
+    "italic": false,
+    "file": "assets/fonts/google/BowlbyOne-400.ttf",
+    "source": "https://fonts.google.com/specimen/Bowlby+One"
+  },
+  {
+    "family": "DM Sans",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/DMSans-500.ttf",
+    "source": "https://fonts.google.com/specimen/DM+Sans"
+  },
+  {
+    "family": "Roboto Mono",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/RobotoMono-700.ttf",
+    "source": "https://fonts.google.com/specimen/Roboto+Mono"
+  },
+  {
+    "family": "Space Grotesk",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/SpaceGrotesk-500.ttf",
+    "source": "https://fonts.google.com/specimen/Space+Grotesk"
+  },
+  {
+    "family": "Space Mono",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/SpaceMono-700.ttf",
+    "source": "https://fonts.google.com/specimen/Space+Mono"
+  },
+  {
+    "family": "IBM Plex Mono",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/IBMPlexMono-500.ttf",
+    "source": "https://fonts.google.com/specimen/IBM+Plex+Mono"
+  },
+  {
+    "family": "Plus Jakarta Sans",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/PlusJakartaSans-600.ttf",
+    "source": "https://fonts.google.com/specimen/Plus+Jakarta+Sans"
+  },
+  {
+    "family": "Nunito",
+    "weight": 900,
+    "italic": false,
+    "file": "assets/fonts/google/Nunito-900.ttf",
+    "source": "https://fonts.google.com/specimen/Nunito"
+  },
+  {
+    "family": "Fredoka",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/Fredoka-700.ttf",
+    "source": "https://fonts.google.com/specimen/Fredoka"
+  },
+  {
+    "family": "IBM Plex Mono",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/IBMPlexMono-600.ttf",
+    "source": "https://fonts.google.com/specimen/IBM+Plex+Mono"
+  },
+  {
+    "family": "DM Sans",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/DMSans-600.ttf",
+    "source": "https://fonts.google.com/specimen/DM+Sans"
+  },
+  {
+    "family": "Montserrat",
+    "weight": 600,
+    "italic": false,
+    "file": "assets/fonts/google/Montserrat-600.ttf",
+    "source": "https://fonts.google.com/specimen/Montserrat"
+  },
+  {
+    "family": "Figtree",
+    "weight": 800,
+    "italic": false,
+    "file": "assets/fonts/google/Figtree-800.ttf",
+    "source": "https://fonts.google.com/specimen/Figtree"
+  },
+  {
+    "family": "Poppins",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/Poppins-700.ttf",
+    "source": "https://fonts.google.com/specimen/Poppins"
+  },
+  {
+    "family": "Squada One",
+    "weight": 400,
+    "italic": false,
+    "file": "assets/fonts/google/SquadaOne-400.ttf",
+    "source": "https://fonts.google.com/specimen/Squada+One"
+  }
+]

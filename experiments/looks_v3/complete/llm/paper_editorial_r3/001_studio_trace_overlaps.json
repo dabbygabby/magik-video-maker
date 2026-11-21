@@ -1,0 +1,102 @@
+{
+  "name": "studio_trace_overlaps",
+  "attempt": 1,
+  "model": "claude-opus-5-5",
+  "served_by": "claude-opus-5-5",
+  "effort": "medium",
+  "max_tokens": 8000,
+  "system": null,
+  "prompt": "You are looking at one frame of an illustrator's work that has been cut into the things drawn in it, called subjects. A studio traces each subject as a drawing of its own. Where two subjects overlap, the one behind has a hole in it, so the studio must know which of the two is in front.\n\nPicture 1 is the frame. Picture 2 is the same frame with every subject's box drawn in cyan and its id written at the top-left corner of the box.\n\n## The subjects\n\n- `r3-section-label` (type): the small grey monospace section label. Box x 9-32%, y 6-11%. Parts: `label-text`\n- `r3-counter-label` (type): the grey uppercase monospace counter label. Box x 63-93%, y 6-10%. Parts: `counter-text`\n- `r3-headline` (type): the rust orange greeting headline. Box x 9-62%, y 13-20%. Parts: `plain-word`, `accent-name`\n- `r3-phone` (prop): the copper framed phone showing a call. Box x 2-43%, y 27-71%. Parts: `shadow`, `side-buttons`, `body`, `screen`, `status-bar`, `caller-pill`, `call-buttons`, `button-labels`\n- `r3-caller-card` (prop): the cream speech bubble caller card. Box x 47-99%, y 27-41%. Parts: `shadow`, `bubble`, `app-icon`, `title`, `waveform`\n- `r3-video-inset` (prop): the white framed video of capped man. Box x 1-35%, y 55-77%. Parts: `shadow`, `frame`, `video`, `sticker`, `sticker-text`\n- `r3-avatar` (character): the cartoon bearded man in cream cap. Box x 58-98%, y 73-99%. Parts: `shadow`, `neck`, `shirt`, `jacket`, `ears`, `face`, `beard`, `mouth`, `nose`, `eyes`, `brows`, `glasses`, `cap-crown`, `cap-brim`, `cap-badge`\n\n## The pairs\n\nThe boxes of these 1 pairs meet. For each pair, look in picture 1 at the place where the two meet:\n\n- `r3-phone` and `r3-video-inset`\n\nAnswer each pair with:\n\n- `a`, `b`: the two ids, as given.\n- `front`: the id of the subject that is in front where the two overlap: the one whose own pixels you see there, while the other one carries on unseen behind it. `none` when the two do not overlap at all: they are side by side, or one is only near the other, and neither hides any of the other.\n  - Judge the pair as a whole. When most of the overlap shows A, A is in front, even if a small piece of B (a hand closed around A) lies over A.\n  - Something that is held, carried or worn is normally in front of the body that holds it.\n  - Lettering laid over a drawing is in front of the drawing.\n  - Something translucent (a cloud, glass, smoke, a glow) through which the other subject shows is in front of it.\n- `front_parts`: part ids of the subject that is **behind** which nevertheless lie in front of the other subject: the hand or glove closed around the thing it holds, an arm reaching round it, a strap over it. Use only part ids listed for that subject. Usually empty.\n- `held_by`: the id of the subject that holds, carries or wears the other one, `none` when neither does.\n- `why`: what you see, in at most 12 words.\n\nEvery pair gets exactly one answer.\n\nReturn JSON: `{\"pairs\": [{\"a\", \"b\", \"front\", \"held_by\", \"front_parts\": [], \"why\"}]}`.\n",
+  "images": [
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/reelgen-trace-fi45m35h/picture.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/reelgen-trace-fi45m35h/boxes.png"
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "pairs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "string"
+            },
+            "b": {
+              "type": "string"
+            },
+            "front": {
+              "type": "string"
+            },
+            "held_by": {
+              "type": "string"
+            },
+            "front_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "why": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "a",
+            "b",
+            "front",
+            "held_by",
+            "front_parts",
+            "why"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "pairs"
+    ],
+    "additionalProperties": false
+  },
+  "response_text": "{\"pairs\": [{\"a\": \"r3-phone\", \"b\": \"r3-video-inset\", \"front\": \"r3-video-inset\", \"held_by\": \"none\", \"front_parts\": [], \"why\": \"Video inset frame covers the phone's lower left portion\"}]}",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5129,
+    "cache_read_input_tokens": 652,
+    "output_tokens": 124,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5129,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 124,
+        "cache_read_input_tokens": 652,
+        "cache_creation_input_tokens": 5129,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5129
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "request_id": "1beab70a-34da-4d04-8d10-6a131cbc795c",
+  "seconds": 4.63,
+  "error": null,
+  "backend": "claude_code",
+  "list_cost_usd": 0.0436504
+}

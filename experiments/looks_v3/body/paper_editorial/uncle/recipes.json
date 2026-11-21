@@ -1,0 +1,378 @@
+[
+ {
+  "id": "a",
+  "idea": "Base r1-presenter. Its cap crown, lowered and squashed, is recoloured grey as a hair dome. The brim, badge, glasses and beard are dropped, and the beard's moustache band becomes a thick grey moustache. The tee and jacket are recoloured into a cream kurta under a brown waistcoat, and the build is wider.",
+  "base": "r1-presenter",
+  "drop": [
+   "cap-brim",
+   "cap-badge",
+   "glasses",
+   "beard"
+  ],
+  "use": [
+   {
+    "from": "r1-presenter/cap-crown",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/beard#4",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [],
+    "scale": 1.2,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "hair",
+    "scale_x": 1.02,
+    "scale_y": 0.75,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 8.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:l",
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "rotate": -6.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:r",
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "rotate": 3.0,
+    "move_x": 0.0,
+    "move_y": -0.5,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#A6A49F"
+   },
+   {
+    "part": "moustache",
+    "to": "#8F8D89"
+   },
+   {
+    "part": "brows",
+    "to": "#8F8D89"
+   },
+   {
+    "part": "skin",
+    "to": "#C99566"
+   },
+   {
+    "part": "t-shirt",
+    "to": "#F0E3CA"
+   },
+   {
+    "part": "jacket",
+    "to": "#7A4B2A"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "r1-presenter/mouth",
+   "open": "r2-presenter/mouth"
+  },
+  "handles": {
+   "head_size": 1.0,
+   "head_width": 1.1,
+   "head_height": 0.95,
+   "hair_volume": 1.0,
+   "eye_distance": 1.0,
+   "eye_size": 0.9,
+   "body_width": 1.25,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "b",
+  "idea": "Base r2-presenter. Its cap crown becomes a lowered skin-coloured scalp, and r3's crown, cut to its lower band, sits on top as a grey fringe around the sides, so the hair reads as thinning on top. A moustache is cut from the beard, and the tee and jacket become a cream kurta and a brown waistcoat.",
+  "base": "r2-presenter",
+  "drop": [
+   "cap-brim",
+   "cap-badge",
+   "glasses",
+   "beard"
+  ],
+  "use": [
+   {
+    "from": "r2-presenter/cap-crown",
+    "as": "scalp",
+    "kind": "skin",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-avatar-man/cap-crown",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "scalp",
+    "under": "",
+    "keep": [
+     0.0,
+     0.5,
+     1.0,
+     1.0
+    ],
+    "scale": 1.05,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-presenter/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.18,
+     0.33,
+     0.82,
+     0.55
+    ],
+    "scale": 1.05,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "scalp",
+    "scale_x": 1.0,
+    "scale_y": 0.7,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 9.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:r",
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "rotate": 6.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:l",
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "rotate": -2.0,
+    "move_x": 0.0,
+    "move_y": -0.5,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "scalp",
+    "to": "#C99566"
+   },
+   {
+    "part": "skin",
+    "to": "#C99566"
+   },
+   {
+    "part": "hair",
+    "to": "#ADABA6"
+   },
+   {
+    "part": "moustache",
+    "to": "#8F8D89"
+   },
+   {
+    "part": "brows",
+    "to": "#8F8D89"
+   },
+   {
+    "part": "t-shirt",
+    "to": "#F0E3CA"
+   },
+   {
+    "part": "jacket",
+    "to": "#7A4B2A"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "r1-presenter/mouth",
+   "open": "r2-presenter/mouth"
+  },
+  "handles": {
+   "head_size": 1.0,
+   "head_width": 1.12,
+   "head_height": 0.95,
+   "hair_volume": 1.0,
+   "eye_distance": 1.0,
+   "eye_size": 0.9,
+   "body_width": 1.3,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "c",
+  "idea": "Base r3-avatar-man. The r2 cap crown replaces its cap as a squashed grey hair dome. The brim, badge, glasses and beard are dropped, and a moustache is cut from r3's beard. The shirt becomes a cream kurta and the jacket a brown waistcoat, with a broader body and a rounder head.",
+  "base": "r3-avatar-man",
+  "drop": [
+   "cap-brim",
+   "cap-badge",
+   "glasses",
+   "beard"
+  ],
+  "use": [
+   {
+    "from": "r2-presenter/cap-crown",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-avatar-man/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.18,
+     0.34,
+     0.82,
+     0.55
+    ],
+    "scale": 1.08,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "hair",
+    "scale_x": 1.04,
+    "scale_y": 0.72,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 9.0,
+    "mirror": false
+   },
+   {
+    "part": "brows",
+    "scale_x": 1.05,
+    "scale_y": 1.1,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -1.5,
+    "mirror": false
+   },
+   {
+    "part": "brows:l",
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "rotate": -5.0,
+    "move_x": 0.0,
+    "move_y": -1.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#9E9C97"
+   },
+   {
+    "part": "moustache",
+    "to": "#8A8884"
+   },
+   {
+    "part": "brows",
+    "to": "#8A8884"
+   },
+   {
+    "part": "skin",
+    "to": "#C4905F"
+   },
+   {
+    "part": "shirt",
+    "to": "#F0E3CA"
+   },
+   {
+    "part": "jacket",
+    "to": "#7A4B2A"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "r3-avatar-man/mouth",
+   "open": "r2-presenter/mouth"
+  },
+  "handles": {
+   "head_size": 1.03,
+   "head_width": 1.15,
+   "head_height": 0.93,
+   "hair_volume": 1.0,
+   "eye_distance": 1.02,
+   "eye_size": 0.88,
+   "body_width": 1.35,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ }
+]

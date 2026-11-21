@@ -1,0 +1,53 @@
+{
+ "lines": [
+  "you aRe",
+  "a chicken",
+  "with biRd flu"
+ ],
+ "styles": [
+  {
+   "look": "heavy condensed GTA-style display sans, white with black outline",
+   "fonts": [
+    {
+     "family": "Bowlby One",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "family": "Russo One",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "family": "Black Ops One",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "family": "Bungee",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "family": "Anton",
+     "weight": 400,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "you aRe",
+   "style": 0
+  },
+  {
+   "text": "a chicken",
+   "style": 0
+  },
+  {
+   "text": "with biRd flu",
+   "style": 0
+  }
+ ]
+}

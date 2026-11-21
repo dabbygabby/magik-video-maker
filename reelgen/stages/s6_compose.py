@@ -54,12 +54,12 @@ def part_cache_key(cfg: dict, prompt: str) -> str:
 
 
 def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kind: str,
-              part_id: str, part_problems, cache_dir: Path | None = None) -> tuple[dict, dict]:
+              part_id: str, part_problems, cache_dir: Path | None = None, note: str | None = None) -> tuple[dict, dict]:
     """One part call. Returns (data, {"seconds", "attempts"}). With `cache_dir`, a part already answered for
     the exact same prompt in an unfinished compose run is reused (see run: crash-resume only)."""
     cfile = key = None
     if cache_dir is not None:
-        key = part_cache_key(cfg, llm.render_prompt(name, variables))
+        key = part_cache_key(cfg, llm.render_prompt(name, variables) + (f"\n\nNOTE: {note}" if note else ""))
         cfile = cache_dir / f"{kind}_{re.sub(r'[^A-Za-z0-9_.-]', '_', part_id)}.json"
         try:
             hit = json.loads(cfile.read_text())
@@ -78,7 +78,7 @@ def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kin
     t0 = time.time()
     data = llm.ask(name, variables, schema=schema, model=cfg["model_compose"],
                    effort=cfg.get("compose_effort", "medium"), max_tokens=64000,
-                   validate=validate, retries=1)
+                   validate=validate, retries=1, note=note)
     if cfile is not None:
         cfile.write_text(json.dumps({"key": key, "data": data}, ensure_ascii=False))
     return data, {"seconds": round(time.time() - t0, 1), "attempts": max(attempts[0], 1)}
@@ -161,7 +161,9 @@ def _combine(settings: dict, shots: dict, plan: dict) -> dict:
 
 
 def run(job: Job, cfg: dict) -> None:
-    from reelgen.composer import assemble, part_problems  # lazy: written separately
+    import reelgen.composer as _composer  # lazy: written separately
+    from reelgen.composer import assemble, part_problems as _part_problems
+    shot_context = getattr(_composer, "shot_context", lambda plan, settings, sid: {})
 
     console = Console()
     say = console.print
@@ -188,9 +190,16 @@ def run(job: Job, cfg: dict) -> None:
         return {"id": s["id"], "framing": s.get("framing"), "beat": s.get("beat")} if s else None
 
     llm = LLM(cfg, job.llm_dir)
+    compose_note = (job.extra.get("compose_note") or "").strip() or None   # the studio's "redo with a note"
     parts: dict[str, dict] = {}
     settings: dict[str, dict] = {}
     shots: dict[str, dict] = {}
+
+    def part_problems(kind, pid, part):
+        # a shot's literal k.el lookups may also target its set art (and merged shots share a DOM): see shot_context
+        ctx = shot_context(plan, settings, pid) if kind == "shot" else {}
+        return _part_problems(kind, pid, part, **ctx)
+
     # Crash-resume: the first-pass setting/shot parts are cached by prompt while compose runs. A compose that
     # finished marks the cache complete, and the next run starts clean, so `--from-stage compose` still
     # regenerates the visuals; only a run that died part-way (render error, missing file...) reuses them.
@@ -253,7 +262,8 @@ def run(job: Job, cfg: dict) -> None:
                                    for b in plan.get("beats", []) if b["start"] < s["end"] and b["end"] > s["start"]],
                                   ensure_ascii=False),
                  start=s["start"], end=s["end"], dur=f"{s['end'] - s['start']:.2f}", shot_id=s["id"])
-        return _ask_part(llm, "s6_shot", v, SHOT_SCHEMA, cfg, "shot", s["id"], part_problems, cache_dir)
+        return _ask_part(llm, "s6_shot", v, SHOT_SCHEMA, cfg, "shot", s["id"], part_problems, cache_dir,
+                         note=compose_note)
 
     idx = list(range(len(shots_plan)))
     for i, (data, meta) in zip(idx, _parallel(idx, ask_shot, say, lambda i: f"shot {shot_ids[i]}", workers)):

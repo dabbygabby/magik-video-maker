@@ -1,0 +1,59 @@
+{
+ "tag": "paper_ui_boxes_top",
+ "answers": {
+  "status_bar": {
+   "type": "box",
+   "box": {
+    "top": 0.18,
+    "bottom": 0.3,
+    "left": 0.08,
+    "right": 0.96
+   },
+   "confidence": 0.4
+  },
+  "back_arrow": {
+   "type": "box",
+   "box": {
+    "top": 0.56,
+    "bottom": 0.74,
+    "left": 0.07,
+    "right": 0.11
+   },
+   "confidence": 0.89
+  },
+  "plus_icon": {
+   "type": "box",
+   "box": {
+    "top": 0.55,
+    "bottom": 0.74,
+    "left": 0.91,
+    "right": 0.97
+   },
+   "confidence": 0.39
+  },
+  "tabs_text": {
+   "type": "box",
+   "box": {
+    "top": 0.53,
+    "bottom": 0.74,
+    "left": 0.3,
+    "right": 0.45
+   },
+   "confidence": 0.59
+  }
+ },
+ "latency_s": 0.45,
+ "usage": {
+  "input_tokens": 1509,
+  "output_tokens": 72
+ },
+ "image_size": [
+  1170,
+  343
+ ],
+ "questions": 4,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

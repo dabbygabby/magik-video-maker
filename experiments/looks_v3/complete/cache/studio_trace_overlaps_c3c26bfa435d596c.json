@@ -1,0 +1,12 @@
+{
+ "pairs": [
+  {
+   "a": "r3-phone",
+   "b": "r3-video-inset",
+   "front": "r3-video-inset",
+   "held_by": "none",
+   "front_parts": [],
+   "why": "Video inset frame covers the phone's lower left portion"
+  }
+ ]
+}

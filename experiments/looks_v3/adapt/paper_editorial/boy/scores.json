@@ -1,0 +1,26 @@
+[
+ {
+  "name": "a (from r1-presenter)",
+  "same_artist": 0.5,
+  "same_person": 0.1,
+  "logo": 0.03
+ },
+ {
+  "name": "b (from r2-presenter)",
+  "same_artist": 0.64,
+  "same_person": 0.1,
+  "logo": 0.03
+ },
+ {
+  "name": "c (from r3-avatar)",
+  "same_artist": 0.47,
+  "same_person": 0.12,
+  "logo": 0.02
+ },
+ {
+  "name": "d (from r1-presenter)",
+  "same_artist": 0.61,
+  "same_person": 0.11,
+  "logo": 0.02
+ }
+]

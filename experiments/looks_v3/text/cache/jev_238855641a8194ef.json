@@ -1,0 +1,21 @@
+{
+ "model": "jev-1.14.0",
+ "answers": {
+  "closest": {
+   "type": "choice",
+   "choice": "A",
+   "confidence": 0.66,
+   "probabilities": {
+    "A": 0.73,
+    "B": 0.08,
+    "C": 0.03,
+    "D": 0.09,
+    "E": 0.07
+   }
+  }
+ },
+ "usage": {
+  "input_tokens": 2049,
+  "output_tokens": 52
+ }
+}

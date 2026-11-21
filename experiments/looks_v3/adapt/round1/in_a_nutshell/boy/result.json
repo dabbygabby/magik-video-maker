@@ -1,0 +1,443 @@
+{
+ "look": "in_a_nutshell",
+ "brief": {
+  "id": "chintu",
+  "name": "Chintu",
+  "role": "curious kid",
+  "age": 10,
+  "look": "small and skinny, big round eyes, short messy black hair, red t-shirt",
+  "palette": [
+   "#D23B2E",
+   "#1E1A1A",
+   "#C98B5E",
+   "#2F5DA8"
+  ],
+  "personality": "restless, wide-eyed, grins a lot"
+ },
+ "seconds_recipes": 82.1,
+ "jev_requests": 4,
+ "candidates": [
+  {
+   "id": "a",
+   "idea": "r2-girl as base: drop the pigtails, cut her bob down to a short black cap of hair, turn the dental bib into a red t-shirt (shirt and collar dropped), warm brown skin, bigger head and eyes on a narrower body.",
+   "base": "r2-girl",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "none",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height"
+   ],
+   "stats": {
+    "bytes": 26782,
+    "paths": 42,
+    "points": 3097,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.3784,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      303.0,
+      470.4
+     ],
+     "arm-l": [
+      142.0,
+      594.4
+     ],
+     "arm-r": [
+      430.9,
+      599.1
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       142.0,
+       594.4
+      ],
+      "elbow": [
+       100.2,
+       690.1
+      ],
+      "wrist": [
+       77.0,
+       791.4
+      ],
+      "hand": [
+       106.0,
+       831.5
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       430.9,
+       599.1
+      ],
+      "elbow": [
+       471.6,
+       682.4
+      ],
+      "wrist": [
+       478.6,
+       774.2
+      ],
+      "hand": [
+       449.3,
+       831.9
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "a (from r2-girl)",
+    "same_artist": 0.82,
+    "same_person": 0.14,
+    "logo": 0.07
+   },
+   "acting_sheet": true
+  },
+  {
+   "id": "b",
+   "idea": "r2-girl as base: short cropped black hair with the chicken's comb laid on top in black for messy spikes, red t-shirt under an open blue overshirt made from the bib, no pigtails, brown skin, wide eyes.",
+   "base": "r2-girl",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "none",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height"
+   ],
+   "stats": {
+    "bytes": 34254,
+    "paths": 50,
+    "points": 3988,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.3624,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      301.4,
+      486.8
+     ],
+     "arm-l": [
+      150.3,
+      606.4
+     ],
+     "arm-r": [
+      420.8,
+      610.9
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       150.3,
+       606.4
+      ],
+      "elbow": [
+       110.4,
+       698.1
+      ],
+      "wrist": [
+       88.1,
+       795.1
+      ],
+      "hand": [
+       114.7,
+       833.5
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       420.8,
+       610.9
+      ],
+      "elbow": [
+       459.7,
+       690.7
+      ],
+      "wrist": [
+       466.4,
+       778.7
+      ],
+      "hand": [
+       442.5,
+       833.9
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "b (from r2-girl)",
+    "same_artist": 0.71,
+    "same_person": 0.1,
+    "logo": 0.11
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "c",
+   "idea": "r5-clown as base for a full skinny figure: drop the top hat, plume and loose gloves, swap the clown nose for the girl's small nose, give him the girl's hair cropped short and black, ruff shrunk into a red t-shirt neckband, coat recoloured into a red t-shirt, blue trousers, brown skin.",
+   "base": "r5-clown",
+   "problems": [
+    "at rest the figure is in 4 separate pieces: something floats free of the body"
+   ],
+   "changes": {
+    "hair": "added",
+    "headwear": "removed",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [],
+   "stats": {
+    "bytes": 22823,
+    "paths": 43,
+    "points": 2587,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.4987,
+    "bust": false,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      236.6,
+      256.0
+     ],
+     "arm-l": [
+      235.5,
+      319.5
+     ],
+     "arm-r": [
+      371.0,
+      389.5
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       235.5,
+       319.5
+      ],
+      "elbow": [
+       125.7,
+       429.4
+      ],
+      "wrist": [
+       214.3,
+       555.3
+      ],
+      "hand": [
+       214.3,
+       555.3
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       371.0,
+       389.5
+      ],
+      "elbow": [
+       452.4,
+       394.3
+      ],
+      "wrist": [
+       515.2,
+       342.5
+      ],
+      "hand": [
+       515.2,
+       342.5
+      ]
+     }
+    },
+    "legs": {
+     "l": {
+      "hip": [
+       164.0,
+       827.3
+      ],
+      "ankle": [
+       163.0,
+       849.2
+      ],
+      "foot": [
+       163.0,
+       849.2
+      ]
+     },
+     "r": {
+      "hip": [
+       239.1,
+       803.1
+      ],
+      "ankle": [
+       304.9,
+       877.7
+      ],
+      "foot": [
+       304.9,
+       877.7
+      ]
+     }
+    },
+    "waist": 800.1
+   },
+   "jev": {
+    "name": "c (from r5-clown)",
+    "same_artist": 0.4,
+    "same_person": 0.18,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "d",
+   "idea": "r3-wizard as base: drop beard, hat, symbols, white hair, eight ball and trim, add the girl's hair as a short black mop, her big round eyes and open grin, robe recoloured to a red t-shirt with a blue collar, slim body and big head.",
+   "base": "r3-wizard",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height"
+   ],
+   "stats": {
+    "bytes": 29426,
+    "paths": 43,
+    "points": 3414,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.482,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      263.6,
+      653.6
+     ],
+     "arm-l": [
+      118.5,
+      712.2
+     ],
+     "arm-r": [
+      490.5,
+      566.7
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "wrist",
+      "wrist": [
+       118.5,
+       712.2
+      ],
+      "hand": [
+       80.1,
+       725.6
+      ]
+     },
+     "r": {
+      "joint": "wrist",
+      "wrist": [
+       490.5,
+       566.7
+      ],
+      "hand": [
+       523.4,
+       546.9
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "d (from r3-wizard)",
+    "same_artist": 0.57,
+    "same_person": 0.19,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  }
+ ]
+}

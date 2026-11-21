@@ -1,0 +1,398 @@
+"""FastAPI server for ReelGen studio: the shared library over HTTP, plus the library's files."""
+from __future__ import annotations
+
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+from reelgen import styles
+from reelgen.config import ROOT, load_env
+from reelgen.job import StageError
+from reelgen.studio import (
+    freesound, library, look_recreate, look_trace, looks, script_improvements, stories, story_animation, story_audio, story_design, story_retention, story_storyboard, story_views, tasks, voices)
+from reelgen.studio.schemas import (
+    AddSoundRequest,
+    ApproveRecreationRequest,
+    AddVoiceRequest,
+    CreateStoryRequest,
+    ChooseSoundRequest,
+    DesignVoiceRequest,
+    DrawCharacterRequest,
+    FreesoundSearch,
+    ItemPatch,
+    KeepVoiceRequest,
+    LibraryItem,
+    LibraryKind,
+    LibrarySummary,
+    LineEdit,
+    LookRecreation,
+    LookTrace,
+    NewLookRequest,
+    PlaybookTrial,
+    PlaybookTrialRequest,
+    PlaybookVersion,
+    PublishPlaybookRequest,
+    ScriptImprovements,
+    SetPlaybookItemRequest,
+    RecreateLookRequest,
+    RedoLookRequest,
+    RunStepRequest,
+    SetLanguageRequest,
+    SetVoiceRequest,
+    SourceFile,
+    StepName,
+    Story,
+    StoryBible,
+    StoryDesign,
+    StoryRetention,
+    StoryScript,
+    StorySound,
+    StoryAnimation,
+    StoryStoryboard,
+    StoryVoices,
+    StorySummary,
+    SwapCharacterRequest,
+    UploadTranscriptRequest,
+    RedrawCharacterRequest,
+    Task,
+    VoiceSampleRequest,
+)
+
+load_env()
+app = FastAPI(title="ReelGen studio")
+
+
+@app.exception_handler(KeyError)
+async def _not_found(_: Request, exc: KeyError) -> JSONResponse:
+    return JSONResponse({"detail": f"not found: {exc.args[0] if exc.args else ''}"}, status_code=404)
+
+
+@app.exception_handler(ValueError)
+async def _bad_request(_: Request, exc: ValueError) -> JSONResponse:
+    return JSONResponse({"detail": str(exc)}, status_code=400)
+
+
+@app.exception_handler(StageError)
+async def _upstream(_: Request, exc: StageError) -> JSONResponse:
+    return JSONResponse({"detail": str(exc)}, status_code=502)
+
+
+@app.exception_handler(stories.Conflict)
+async def _conflict(_: Request, exc: stories.Conflict) -> JSONResponse:
+    return JSONResponse({"detail": str(exc)}, status_code=409)
+
+
+@app.get("/api/health")
+def health() -> dict[str, bool]:
+    return {"ok": True}
+
+
+@app.get("/api/library")
+def library_summary() -> LibrarySummary:
+    return library.summary()
+
+
+@app.post("/api/library/harvest")
+def library_harvest() -> LibrarySummary:
+    return library.harvest()
+
+
+@app.get("/api/library/{kind}")
+def library_list(kind: LibraryKind, include_retired: bool = False) -> list[LibraryItem]:
+    return library.list_items(kind, include_retired=include_retired)
+
+
+@app.get("/api/library/{kind}/{item_id}")
+def library_item(kind: LibraryKind, item_id: str) -> LibraryItem:
+    return library.get_item(kind, item_id)
+
+
+@app.patch("/api/library/{kind}/{item_id}")
+def library_patch(kind: LibraryKind, item_id: str, patch: ItemPatch) -> LibraryItem:
+    return library.patch_item(kind, item_id, patch)
+
+
+def _require_look(look: str) -> None:
+    if look not in styles.names():
+        raise HTTPException(422, f"unknown look {look!r}")
+
+
+@app.post("/api/library/cast/draw")
+def cast_draw(req: DrawCharacterRequest) -> Task:
+    _require_look(req.look)
+    return tasks.create("draw_character", f"Drawing {req.name}", req.model_dump())
+
+
+@app.post("/api/library/cast/{item_id}/redraw")
+def cast_redraw(item_id: str, req: RedrawCharacterRequest) -> Task:
+    _require_look(req.look)
+    item = library.get_item("cast", item_id)
+    return tasks.create("redraw_character", f"Redrawing {item.name}", {**req.model_dump(), "item_id": item_id})
+
+
+@app.post("/api/library/looks")
+def looks_create(req: NewLookRequest) -> Task:
+    return looks.create_look(req)
+
+
+@app.post("/api/library/looks/{look_id}/redo")
+def looks_redo(look_id: str, req: RedoLookRequest) -> Task:
+    return looks.redo_look(look_id, req.note)
+
+
+@app.post("/api/library/looks/{look_id}/approve")
+def looks_approve(look_id: str) -> LibraryItem:
+    return looks.approve_look(look_id)
+
+
+@app.get("/api/library/looks/{look_id}/recreation")
+def looks_recreation(look_id: str) -> LookRecreation:
+    return look_recreate.recreation_view(look_id)
+
+
+@app.post("/api/library/looks/{look_id}/recreate")
+def looks_recreate(look_id: str, req: RecreateLookRequest) -> Task:
+    return look_recreate.start_recreation(look_id, req.note)
+
+
+@app.post("/api/library/looks/{look_id}/recreation/approve")
+def looks_recreation_approve(look_id: str, req: ApproveRecreationRequest) -> LookRecreation:
+    return look_recreate.approve_recreation(look_id, req.round)
+
+
+@app.get("/api/library/looks/{look_id}/trace")
+def looks_trace(look_id: str) -> LookTrace:
+    return look_trace.trace_view(look_id)
+
+
+@app.post("/api/library/looks/{look_id}/trace")
+def looks_trace_start(look_id: str, req: look_trace.TraceRequest | None = None) -> Task:
+    return look_trace.start_trace(look_id, bool(req and req.fresh))
+
+
+@app.post("/api/library/looks/{look_id}/trace/approve")
+def looks_trace_approve(look_id: str) -> LookTrace:
+    return look_trace.approve_trace(look_id)
+
+
+@app.post("/api/library/looks/{look_id}/refs")
+def looks_add_refs(look_id: str, req: look_trace.AddRefsRequest) -> Task:
+    """Add reference screenshots to a look (draft or approved) and trace it again."""
+    return look_trace.add_refs(look_id, req.images)
+
+
+@app.post("/api/library/looks/{look_id}/trace/cast")
+def looks_trace_cast(look_id: str, req: look_trace.CastRequest) -> LookTrace:
+    """Switch on or off: stories in this look build their characters from the look's own traced drawings."""
+    return look_trace.set_cast(look_id, req.enabled)
+
+
+@app.delete("/api/library/looks/{look_id}")
+def looks_delete(look_id: str) -> dict[str, bool]:
+    looks.delete_look(look_id)
+    return {"ok": True}
+
+
+@app.get("/api/tasks")
+def tasks_list() -> list[Task]:
+    return tasks.list_tasks()
+
+
+@app.get("/api/tasks/{task_id}")
+def tasks_get(task_id: str) -> Task:
+    return tasks.get(task_id)
+
+
+@app.post("/api/library/voices")
+def voices_add(req: AddVoiceRequest) -> LibraryItem:
+    return voices.add_voice(req.voice_id, req.text)
+
+
+@app.post("/api/library/voices/{item_id}/sample")
+def voices_sample(item_id: str, req: VoiceSampleRequest) -> LibraryItem:
+    return voices.voice_sample(item_id, req.text)
+
+
+@app.get("/api/freesound/search")
+def freesound_search(q: str, page: int = 1) -> FreesoundSearch:
+    return freesound.search(q, page)
+
+
+@app.post("/api/library/sounds")
+def sounds_add(req: AddSoundRequest) -> LibraryItem:
+    return freesound.add_sound(req.freesound_id, req.query, req.role)
+
+
+@app.get("/api/sources")
+def sources_list() -> list[SourceFile]:
+    return story_views.list_sources()
+
+
+@app.post("/api/sources")
+def sources_upload(req: UploadTranscriptRequest) -> SourceFile:
+    return story_views.upload_source(req)
+
+
+@app.get("/api/stories")
+def stories_list() -> list[StorySummary]:
+    return stories.list_stories()
+
+
+@app.post("/api/stories")
+def stories_create(req: CreateStoryRequest) -> Story:
+    return stories.create_story(req)
+
+
+@app.get("/api/stories/{story_id}")
+def stories_get(story_id: str) -> Story:
+    return stories.get_story(story_id)
+
+
+@app.put("/api/stories/{story_id}/language")
+def stories_language(story_id: str, req: SetLanguageRequest) -> Story:
+    return stories.set_language(story_id, req.language)
+
+
+@app.post("/api/stories/{story_id}/steps/{step}/run")
+def stories_run(story_id: str, step: StepName, req: RunStepRequest | None = None) -> Task:
+    return stories.run_step(story_id, step, req.note if req else None,
+                            req.item.model_dump() if req and req.item else None)
+
+
+@app.post("/api/stories/{story_id}/steps/{step}/skip")
+def stories_skip(story_id: str, step: StepName) -> Story:
+    return stories.skip_step(story_id, step)
+
+
+@app.post("/api/stories/{story_id}/steps/{step}/approve")
+def stories_approve(story_id: str, step: StepName) -> Story:
+    return stories.approve_step(story_id, step)
+
+
+@app.get("/api/stories/{story_id}/bible")
+def stories_bible(story_id: str) -> StoryBible:
+    return story_views.get_bible(story_id)
+
+
+@app.post("/api/stories/{story_id}/bible/characters/{character_id}/swap")
+def stories_swap(story_id: str, character_id: str, req: SwapCharacterRequest) -> StoryBible:
+    return story_views.swap_character(story_id, character_id, req.library_id)
+
+
+@app.get("/api/stories/{story_id}/script")
+def stories_script(story_id: str) -> StoryScript:
+    return story_views.get_script(story_id)
+
+
+@app.get("/api/stories/{story_id}/design")
+def stories_design(story_id: str) -> StoryDesign:
+    return story_design.design_view(story_id)
+
+
+@app.patch("/api/stories/{story_id}/script/lines")
+def stories_edit_line(story_id: str, edit: LineEdit) -> StoryScript:
+    return story_views.edit_line(story_id, edit)
+
+
+@app.get("/api/stories/{story_id}/animation")
+def stories_animation(story_id: str) -> StoryAnimation:
+    return story_animation.animation_view(story_id)
+
+
+@app.get("/api/stories/{story_id}/storyboard")
+def stories_storyboard(story_id: str) -> StoryStoryboard:
+    return story_storyboard.storyboard_view(story_id)
+
+
+@app.get("/api/stories/{story_id}/retention")
+def stories_retention(story_id: str) -> StoryRetention:
+    return story_retention.retention_view(story_id)
+
+
+@app.get("/api/stories/{story_id}/voices")
+def stories_voices(story_id: str) -> StoryVoices:
+    return story_audio.voices_view(story_id)
+
+
+@app.put("/api/stories/{story_id}/voices/narrator")
+def stories_set_narrator(story_id: str, req: SetVoiceRequest) -> StoryVoices:
+    return story_audio.set_narrator(story_id, req.library_id)
+
+
+@app.put("/api/stories/{story_id}/voices/characters/{cid}")
+def stories_set_character_voice(story_id: str, cid: str, req: SetVoiceRequest) -> StoryVoices:
+    return story_audio.set_character_voice(story_id, cid, req.library_id)
+
+
+@app.post("/api/stories/{story_id}/voices/characters/{cid}/design")
+def stories_design_voice(story_id: str, cid: str, req: DesignVoiceRequest) -> Task:
+    return story_audio.start_design(story_id, cid, req.description)
+
+
+@app.post("/api/stories/{story_id}/voices/characters/{cid}/keep")
+def stories_keep_voice(story_id: str, cid: str, req: KeepVoiceRequest) -> StoryVoices:
+    return story_audio.keep_voice(story_id, cid, req.generated_voice_id, req.name)
+
+
+@app.get("/api/stories/{story_id}/sound")
+def stories_sound(story_id: str) -> StorySound:
+    return story_audio.sound_view(story_id)
+
+
+@app.put("/api/stories/{story_id}/sound/slots/{slot_id}")
+def stories_choose_sound(story_id: str, slot_id: str, req: ChooseSoundRequest) -> StorySound:
+    return story_audio.choose_sound(story_id, slot_id, req.freesound_id)
+
+
+(ROOT / "library").mkdir(exist_ok=True)
+app.mount("/files/library", StaticFiles(directory=ROOT / "library"), name="library-files")
+app.mount("/files/work", StaticFiles(directory=ROOT / "work"), name="work-files")
+
+
+# ------------------------------------------------------------------------------------------ Script improvements
+
+@app.get("/api/script-improvements")
+def improvements_view() -> ScriptImprovements:
+    return ScriptImprovements(**script_improvements.view())
+
+
+@app.post("/api/script-improvements/refresh")
+def improvements_refresh() -> ScriptImprovements:
+    script_improvements.refresh()
+    return ScriptImprovements(**script_improvements.view())
+
+
+@app.post("/api/script-improvements/marks")
+def improvements_marks() -> Task:
+    return script_improvements.start_marks()
+
+
+@app.patch("/api/script-improvements/items/{item_id}")
+def improvements_item(item_id: str, req: SetPlaybookItemRequest) -> ScriptImprovements:
+    script_improvements.set_item(item_id, req.on, req.mark)
+    return ScriptImprovements(**script_improvements.view())
+
+
+@app.post("/api/script-improvements/publish")
+def improvements_publish(req: PublishPlaybookRequest | None = None) -> ScriptImprovements:
+    script_improvements.publish(req.note if req else "")
+    return ScriptImprovements(**script_improvements.view())
+
+
+@app.get("/api/script-improvements/versions/{version}")
+def improvements_version(version: int) -> PlaybookVersion:
+    from reelgen import playbook
+    pub = playbook.published(version)
+    if pub is None:
+        raise KeyError(f"playbook v{version}")
+    return PlaybookVersion(**pub)
+
+
+@app.post("/api/script-improvements/trials")
+def improvements_trial(req: PlaybookTrialRequest) -> Task:
+    return script_improvements.start_trial(req.story_id, req.part)
+
+
+@app.get("/api/script-improvements/trials/{trial_id}")
+def improvements_trial_get(trial_id: str) -> PlaybookTrial:
+    return PlaybookTrial(**script_improvements.trial(trial_id))

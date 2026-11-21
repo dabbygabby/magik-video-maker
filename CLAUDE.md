@@ -66,9 +66,46 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > (vote only with `cta_vote`); "COMMENT: <keyword>" cards are rejected. Shots: no wide >2 s and no robot-alone shot in the
 > first 20 s; every turn pops a new on-screen element and gets a sound hit (one Freesound pick, reused).
 
+> Decided 2026-11-19 (share-first): Instagram ranks on sends per reach, and our consumer-problem reels got shared while
+> B2B ones got 0 sends. Every part carries a send test: `send_to` (one specific person, "us dost ko jo…"), `send_reason`
+> (funny | useful | outrage | awe | so_you) and `takeaway` (required when useful); the [REVEAL] is the screenshot-able line
+> people send it for; parts stand alone (no "Part N" in narration or CTA); the send CTA names that friend. Track
+> shares/saves per 1,000 reached with `scripts/perf_kpis.py performance/<snapshot>.csv`.
+
 > Decided 2026-11-18: LLM calls can run in a headless Claude Code session (`claude -p`, stream-json in/out,
 > `--json-schema`, tools/settings/CLAUDE.md off) on the long-lived subscription token (`CLAUDE_CODE_OAUTH_TOKEN` from
 > `claude setup-token`), falling back to `ANTHROPIC_API_KEY` (`llm_backend: auto | claude_code | api`).
+
+> Decided 2026-11-19 (studio): a local web UI is built slice by slice on top of the CLI: Next.js Pages Router + shadcn in
+> `studio/`, FastAPI in `reelgen/studio/`, `reelgen studio` runs both (web :4100, API :4101). Files stay the source of truth
+> (no database). A shared `library/` (cast, sets, props, looks, voices, sounds; `reelgen library harvest`) tracks where
+> each item was used so stories stop reusing one bible. See `docs/architecture.md` and `docs/decisions/`.
+
+> Decided 2026-11-20 (studio order): source → bible → script → hooks → retention → cast → kit → storyboard → voices →
+> sound → animate. Polish left the flow (code kept: `reelgen polish`). The storyboard is planned on line times estimated
+> from the script (`retention.estimate_timing`); Voices re-times the plan to the real voice (`reelgen/retime.py`), so a
+> voice never forces a re-plan. Retention fixes mark the storyboard, voices and sound stale, not the drawings. See ADR 0015.
+
+> Decided 2026-11-20 (rig): a character may carry a rubber-hose rig (`library/cast/<id>/hose.json`, bible `hose`): the kit
+> draws its arms and legs from pose numbers (`assets/kit/hose.js`, `reelgen/rig.py`). The planner directs a `jointed`
+> character with named gestures in `acting` and a `reach` action; stances the rig has (standing, Arjun's sitting) are
+> posed, everything else stays a drawing. Characters without a rig are untouched. See `docs/rig.md` and ADR 0017.
+
+> Decided 2026-11-21 (looks from screenshots): a reference screenshot is only measured, never copied. Each shape's true
+> edge is found and the simplest clean shape fitted (`reelgen/looktrace/fit.py`, `redraw.py`); a look's rules are measured
+> on those clean characters (`kit.py`, `trace/kit.json`) and must be able to rebuild the artist's own character; new
+> characters come from the kit (Claude picks parameters, code draws), full figures with joints. No image generation,
+> no traced shapes in any drawing. Switched on per look; the Cast step then offers three versions. See ADR 0018.
+
+> Decided 2026-11-21 (script improvements, ADR 0019): the reel-study playbook (examples/reel-study: what winning reels do,
+> learnt from real reels) is reviewed on the studio's Script improvements page (Claude suggests fits / covered /
+> not_applicable / clashes, the creator switches items on) and published as `rules/playbook/v<N>.json`; the script and
+> hooks prompts get the newest version as `{{playbook}}`, our own rules win where they clash, and the Retention check
+> shows its numbers as advice.
+
+> Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
+> caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
+> `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.
 
 **Claude: do not guess the HyperFrames API or CLI flags.** Read the installed skills and the repo
 README (`github.com/heygen-com/hyperframes`) first, and write down what you learn in

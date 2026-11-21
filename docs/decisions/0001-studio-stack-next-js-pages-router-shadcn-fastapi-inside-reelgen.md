@@ -1,0 +1,3 @@
+**Decision:** The studio UI is a Next.js 16 Pages Router app in `studio/` (TypeScript, Tailwind v4, shadcn/ui style base-nova on Base UI, TanStack Query, zustand, next-themes). The backend is FastAPI in `reelgen/studio/` (server.py, library.py, schemas.py). `reelgen studio` starts both: web :4100, API :4101; Next rewrites /api and /files to the API.
+**Why:** the pipeline is already a Python package, so the API lives next to it. The user asked for shadcn components only, DRY code and a usable layout.
+**Rejected:** Docker (Chrome + HyperFrames + ffmpeg + fonts make the image heavy for a one-person local tool); login (localhost only, one user).

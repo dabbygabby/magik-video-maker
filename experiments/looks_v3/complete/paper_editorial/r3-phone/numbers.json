@@ -1,0 +1,32 @@
+{
+ "hidden": 0.1966,
+ "covered": 0.1965,
+ "seen_through": 0.0,
+ "open": 0.0,
+ "filled": 1.0,
+ "cut": 0.0156,
+ "chord": 0.3664,
+ "line": "20% was behind the white framed video of capped man",
+ "flag": "cut off: 37% of its outline is a straight guess across the white framed video of capped man; a corner or a side of it is lost there",
+ "by": [
+  {
+   "id": "r3-video-inset",
+   "name": "the white framed video of capped man",
+   "share": 0.1966
+  }
+ ],
+ "parts": {
+  "shadow": 0.2095,
+  "body": 0.0825,
+  "screen": 0.2725
+ },
+ "diff_before_all": 0.2417,
+ "diff_after_all": 0.1943,
+ "diff_before_comparable": 0.0376,
+ "diff_after_comparable": 0.0371,
+ "outline_drawn_before": 0.8034,
+ "outline_drawn_after": 0.9997,
+ "shapes": 24,
+ "guessed_shapes": 3,
+ "seconds": 15.8
+}

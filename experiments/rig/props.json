@@ -1,0 +1,19 @@
+{
+ "chair": {
+  "kind": "scene",
+  "markup": "<polygon points=\"182.0,824.0 194.0,824.0 191.0,862.0 186.0,862.0\" fill=\"#6e4528\" /><polygon points=\"406.0,824.0 418.0,824.0 414.0,862.0 409.0,862.0\" fill=\"#6e4528\" /><g transform=\"translate(0 36.0)\"><path d=\"M150,650 Q138,424 300,416 Q462,424 450,650 Z\" fill=\"#f6efe0\" stroke=\"#c9b894\" stroke-width=\"2\" /></g><g transform=\"translate(0 36.0)\"><path d=\"M184,650 Q182,460 300,452 Q418,460 416,650 Z\" fill=\"#ebe1cd\" /></g><g transform=\"translate(0 36.0)\"><rect x=\"168\" y=\"668\" width=\"264\" height=\"128\" rx=\"24\" fill=\"#e6dbc5\" stroke=\"#c9b894\" stroke-width=\"2\" /></g><g transform=\"translate(0 36.0)\"><rect x=\"169\" y=\"669\" width=\"262\" height=\"110\" rx=\"23\" fill=\"#f6efe0\" /></g><polygon points=\"196.0,828.0 214.0,828.0 209.0,878.0 203.0,878.0\" fill=\"#8a5a36\" /><polygon points=\"386.0,828.0 404.0,828.0 397.0,878.0 391.0,878.0\" fill=\"#8a5a36\" /><g transform=\"translate(0 36.0)\"><rect x=\"190\" y=\"634\" width=\"220\" height=\"46\" rx=\"16\" fill=\"#2f9c95\" /></g><g transform=\"translate(0 36.0)\"><rect x=\"198\" y=\"637\" width=\"204\" height=\"8\" rx=\"4\" fill=\"#45b3ab\" /></g><g transform=\"translate(0 36.0)\"><rect x=\"146\" y=\"592\" width=\"70\" height=\"196\" rx=\"30\" fill=\"#f6efe0\" stroke=\"#c9b894\" stroke-width=\"2\" /></g><g transform=\"translate(0 36.0)\"><rect x=\"203\" y=\"612\" width=\"12\" height=\"166\" rx=\"6\" fill=\"#e9dfca\" /></g><g transform=\"translate(0 36.0)\"><ellipse cx=\"181\" cy=\"604\" rx=\"28\" ry=\"9\" fill=\"#fffaf0\" /></g><g transform=\"translate(0 36.0)\"><rect x=\"384\" y=\"592\" width=\"70\" height=\"196\" rx=\"30\" fill=\"#f6efe0\" stroke=\"#c9b894\" stroke-width=\"2\" /></g><g transform=\"translate(0 36.0)\"><rect x=\"385\" y=\"612\" width=\"12\" height=\"166\" rx=\"6\" fill=\"#e9dfca\" /></g><g transform=\"translate(0 36.0)\"><ellipse cx=\"419\" cy=\"604\" rx=\"28\" ry=\"9\" fill=\"#fffaf0\" /></g>",
+  "note": "copied from arjun_sitting.svg, lowered"
+ },
+ "phone": {
+  "kind": "held",
+  "markup": "<rect x=\"-17\" y=\"-18\" width=\"32\" height=\"68\" rx=\"8\" fill=\"#2fbfa9\"/><rect x=\"-13\" y=\"-14\" width=\"13\" height=\"13\" rx=\"4\" fill=\"#1a1410\"/>"
+ },
+ "box": {
+  "kind": "held",
+  "markup": "<rect x=\"-36\" y=\"14\" width=\"68\" height=\"60\" rx=\"7\" fill=\"#f2b632\"/><rect x=\"-36\" y=\"58\" width=\"68\" height=\"16\" rx=\"7\" fill=\"#d99a1c\"/><rect x=\"-9\" y=\"14\" width=\"14\" height=\"60\" fill=\"#fbf8f2\"/>"
+ },
+ "laptop": {
+  "kind": "scene",
+  "markup": "<rect x=\"222\" y=\"716\" width=\"156\" height=\"12\" rx=\"6\" fill=\"#aebdc5\"/><rect x=\"232\" y=\"632\" width=\"136\" height=\"90\" rx=\"9\" fill=\"#cdd9de\"/><rect x=\"236\" y=\"636\" width=\"128\" height=\"82\" rx=\"6\" fill=\"#dbe5e9\"/><circle cx=\"300\" cy=\"677\" r=\"8\" fill=\"#f2b632\"/>"
+ }
+}

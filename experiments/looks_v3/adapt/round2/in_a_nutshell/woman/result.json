@@ -1,0 +1,422 @@
+{
+ "look": "in_a_nutshell",
+ "brief": {
+  "id": "meera",
+  "name": "Meera",
+  "role": "young schoolteacher",
+  "age": 25,
+  "look": "slim, long black hair in one braid over her shoulder, small red bindi, mustard yellow kurta",
+  "palette": [
+   "#D9A21B",
+   "#1E1A1A",
+   "#C98B5E",
+   "#B03A2E"
+  ],
+  "personality": "calm and observant, small smiles"
+ },
+ "seconds_recipes": 0.0,
+ "jev_requests": 4,
+ "candidates": [
+  {
+   "id": "a",
+   "idea": "Girl base: bob hair recoloured black, one pigtail stretched into a long braid over the left shoulder, the dental bib recoloured mustard as the kurta (shirt and collar dropped), a small red bindi made from the nose tip, and a slimmer, longer head.",
+   "base": "r2-girl",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "none",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed",
+    "head_top": "covered"
+   },
+   "notes": [
+    "mouth-closed is the open mouth squashed to 0.28 of its height",
+    "mouth-half is the open mouth squashed to 0.6 of its height"
+   ],
+   "stats": {
+    "bytes": 26829,
+    "paths": 46,
+    "points": 3087,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.375,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      310.5,
+      475.7
+     ],
+     "arm-l": [
+      134.6,
+      597.2
+     ],
+     "arm-r": [
+      453.4,
+      601.9
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       134.6,
+       597.2
+      ],
+      "elbow": [
+       93.0,
+       691.9
+      ],
+      "wrist": [
+       69.9,
+       792.2
+      ],
+      "hand": [
+       105.3,
+       831.9
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       453.4,
+       601.9
+      ],
+      "elbow": [
+       494.0,
+       684.2
+      ],
+      "wrist": [
+       501.0,
+       775.2
+      ],
+      "hand": [
+       450.4,
+       832.3
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "a (from r2-girl)",
+    "same_artist": 0.77,
+    "same_person": 0.4,
+    "logo": 0.05
+   },
+   "acting_sheet": true
+  },
+  {
+   "id": "b",
+   "idea": "Girl base: bib dropped so the shirt becomes a mustard kurta with a deep red collar band, the left pigtail stretched into a braid lying on the kurta front, black hair, a red bindi from the nose tip.",
+   "base": "r2-girl",
+   "problems": [
+    "at rest the figure is in 2 separate pieces: something floats free of the body",
+    "arm raise right: a part comes loose from the figure"
+   ],
+   "changes": {
+    "hair": "changed",
+    "headwear": "none",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed",
+    "head_top": "covered"
+   },
+   "notes": [
+    "mouth-closed is the open mouth squashed to 0.28 of its height",
+    "mouth-half is the open mouth squashed to 0.6 of its height"
+   ],
+   "stats": {
+    "bytes": 23605,
+    "paths": 48,
+    "points": 2644,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.3601,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      303.0,
+      491.8
+     ],
+     "arm-l": [
+      141.8,
+      609.3
+     ],
+     "arm-r": [
+      432.5,
+      613.9
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       141.8,
+       609.3
+      ],
+      "elbow": [
+       101.8,
+       705.5
+      ],
+      "wrist": [
+       80.7,
+       806.9
+      ],
+      "hand": [
+       105.9,
+       833.8
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       432.5,
+       613.9
+      ],
+      "elbow": [
+       471.6,
+       697.4
+      ],
+      "wrist": [
+       476.6,
+       788.9
+      ],
+      "hand": [
+       449.4,
+       834.2
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "b (from r2-girl)",
+    "same_artist": 0.77,
+    "same_person": 0.41,
+    "logo": 0.13
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "c",
+   "idea": "Wizard base: beard, hat and white hair dropped, the girl's bob brought in as black hair with her pigtail as a braid over the shoulder, the robe recoloured as a mustard kurta with red cuffs, and a bindi made from the mouth.",
+   "base": "r3-wizard",
+   "problems": [
+    "the eyes are behind brows, hair: move that part, layer it under the face, or drop it",
+    "the mouth is behind hair: move that part, layer it under the face, or drop it"
+   ],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed",
+    "hidden": [
+     "the eyes are behind brows, hair",
+     "the mouth is behind hair"
+    ],
+    "head_top": "covered"
+   },
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height",
+    "mouth-open is the half mouth stretched to 1.7 of its height"
+   ],
+   "stats": {
+    "bytes": 31662,
+    "paths": 49,
+    "points": 3700,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.4368,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      272.4,
+      677.2
+     ],
+     "arm-l": [
+      119.0,
+      728.1
+     ],
+     "arm-r": [
+      497.8,
+      602.0
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "wrist",
+      "wrist": [
+       119.0,
+       728.1
+      ],
+      "hand": [
+       80.6,
+       740.0
+      ]
+     },
+     "r": {
+      "joint": "wrist",
+      "wrist": [
+       497.8,
+       602.0
+      ],
+      "hand": [
+       528.2,
+       583.0
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "c (from r3-wizard)",
+    "same_artist": 0.57,
+    "same_person": 0.16,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "d",
+   "idea": "Wizard base: hat replaced by the girl's bob in black, the wizard's own long side hair kept and blackened so it falls past the ears, the right pigtail as a braid over the right shoulder, and the robe recoloured mustard as a kurta with a deep red collar.",
+   "base": "r3-wizard",
+   "problems": [
+    "the eyes are behind brows, hair-top: move that part, layer it under the face, or drop it",
+    "the mouth is behind hair-top: move that part, layer it under the face, or drop it"
+   ],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed",
+    "hidden": [
+     "the eyes are behind brows, hair-top",
+     "the mouth is behind hair-top"
+    ],
+    "head_top": "covered"
+   },
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height",
+    "mouth-open is the half mouth stretched to 1.7 of its height"
+   ],
+   "stats": {
+    "bytes": 33622,
+    "paths": 53,
+    "points": 3924,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.4368,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      272.4,
+      677.2
+     ],
+     "arm-l": [
+      119.0,
+      728.1
+     ],
+     "arm-r": [
+      497.8,
+      602.0
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "wrist",
+      "wrist": [
+       119.0,
+       728.1
+      ],
+      "hand": [
+       80.6,
+       740.0
+      ]
+     },
+     "r": {
+      "joint": "wrist",
+      "wrist": [
+       497.8,
+       602.0
+      ],
+      "hand": [
+       528.2,
+       583.0
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "d (from r3-wizard)",
+    "same_artist": 0.56,
+    "same_person": 0.13,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  }
+ ]
+}

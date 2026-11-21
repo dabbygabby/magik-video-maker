@@ -1,0 +1,979 @@
+// The API contract with the Python backend (reelgen/studio/schemas.py mirrors these shapes).
+// Change both sides together.
+
+export type LibraryKind = "cast" | "sets" | "props" | "looks" | "voices" | "sounds";
+
+/** One reel (job) that used a library item. */
+export interface Usage {
+  job: string; // folder name under work/
+  story: string; // story slug, e.g. "ramp" for ramp-p1 / ramp-design
+  part: number | null; // 1, 2, 3 for series parts; null for design jobs and one-offs
+  date: string; // YYYY-MM-DD of the job's last activity
+  rendered: boolean; // out/<job>.mp4 exists
+}
+
+/** An image or file shown in an item's gallery. `src` is a URL path served by the backend (/files/...). */
+export interface MediaRef {
+  label: string;
+  src: string;
+}
+
+/** A detail line, already formatted for display by the backend. */
+export interface Fact {
+  label: string;
+  value: string;
+}
+
+export interface LibraryItem {
+  kind: LibraryKind;
+  id: string; // unique within its kind
+  name: string;
+  look: string | null; // look id for cast / sets / props / looks; null for voices and sounds
+  summary: string; // one short line
+  tags: string[];
+  preview: string | null; // image URL path (SVG or PNG)
+  audio: string | null; // audio URL path (voices, sounds)
+  gallery: MediaRef[]; // more images: poses, views, set angles, sample frames
+  palette: string[]; // hex colours
+  facts: Fact[];
+  origin: string; // the story it was first harvested from ("studio" for items made in the studio)
+  used_in: Usage[]; // newest first
+  uses: number; // used_in.length
+  last_used: string | null; // YYYY-MM-DD
+  source: "story" | "studio"; // harvested from a story, or made in the studio
+  derived_from: string | null; // id of the item (same kind) this one was redrawn from
+  retired: boolean; // hidden from lists unless asked for
+  status: "draft" | "ready" | null; // looks made in the studio: a draft waits for approval; null for everything else
+}
+
+/** One reference screenshot for a new look (read in the browser, sent as base64). */
+export interface LookImage {
+  filename: string;
+  content_base64: string; // PNG / JPEG / WebP, up to ~5 MB
+}
+
+/** POST /api/library/looks/{id}/refs → Task (trace_look). Adds 1-6 screenshots (a look holds at most 12) and traces again. */
+export interface AddLookRefsRequest {
+  images: LookImage[];
+}
+
+/** POST /api/library/looks → Task (make_look). Drafts the look, then draws its sample sheet. */
+export interface NewLookRequest {
+  name: string; // 2-40 chars
+  description: string; // 10-3000 chars
+  images: LookImage[]; // 0-6
+}
+
+/** POST /api/library/looks/{id}/redo → Task (make_look with the note and the previous draft). */
+export interface RedoLookRequest {
+  note: string; // 3-1000 chars
+}
+
+export interface RecreationScore {
+  layer: string; // framing | characters | shading | colour | light | backgrounds | titles
+  score: number; // 0-10
+  note: string;
+}
+
+export interface RecreationCheck {
+  item: string; // sharp_corners | stiff | expression | invented | simplified | proportions | gaps
+  ok: boolean;
+  note: string;
+}
+
+/** One part of the picture refined in close-up (face, hands, title...). */
+export interface RecreationRegion {
+  id: string;
+  what: string;
+  reference: string; // close-up of the reference (PNG url)
+  ours: string; // the same area of our drawing after this round (PNG url)
+  before: number | null; // close-up score before this round's pass
+  score: number | null; // close-up score after it (null when the check failed)
+  checklist: RecreationCheck[];
+  differences: string[];
+}
+
+/** One attempt at redrawing the picked reference screenshot as SVG. */
+export interface RecreationRound {
+  n: number; // 1-based
+  kind: "whole" | "detail"; // whole: the picture laid out or re-laid; detail: parts refined in close-up
+  regions: RecreationRegion[]; // detail rounds: the parts worked on
+  checklist: RecreationCheck[]; // the critic's checklist over the whole picture
+  diff: string | null; // where the two pictures differ most (heat map PNG url)
+  render: string; // the recreation alone (PNG url)
+  compare: string; // reference | recreation side by side (PNG url)
+  svg: string; // the SVG's url
+  overall: number | null; // the critic's 0-10; null when the critique failed
+  verdict: string; // match | close | off
+  scores: RecreationScore[];
+  differences: string[]; // what is still off, most damaging first
+  keep: string[];
+  note: string | null; // the creator's note that asked for this round
+  notes: string; // the illustrator's own remark
+}
+
+export interface LookLayer {
+  name: string; // framing | characters | line | attitude | shading | colour | light | backgrounds | titles | motion
+  findings: string[];
+}
+
+/** GET /api/library/looks/{id}/recreation: the look learned by recreating one reference screenshot. */
+export interface LookRecreation {
+  stage: "none" | "review" | "approved"; // none: not recreated yet (a look with no screenshots stays here)
+  reference: string | null; // the picked screenshot cropped to its artwork
+  why: string; // why this screenshot was picked
+  summary: string; // what makes the look itself
+  layers: LookLayer[];
+  palette: string[];
+  must_capture: string[];
+  absent: string[]; // what this look does not have
+  rounds: RecreationRound[]; // oldest first
+  best_round: number | null; // highest overall so far
+  approved_round: number | null;
+}
+
+/** POST /api/library/looks/{id}/recreate → Task (recreate_look). First run: analyse + up to 3 rounds; later: one more round. */
+export interface RecreateLookRequest {
+  note: string | null; // up to 1000 chars
+}
+
+/** POST /api/library/looks/{id}/recreation/approve → LookRecreation */
+export interface ApproveRecreationRequest {
+  round: number;
+}
+
+/** One reference screenshot of a look, before and after the phone app's interface was repainted. */
+export interface TracedRef {
+  n: number; // 1-based
+  original: string;
+  clean: string | null; // null until cleaned
+  repainted: number; // share of the art that was repainted, 0-1
+  textfree: string | null; // the picture with its lettering repainted away; null when it had none
+  lettering: number; // share of the picture that was lettering, 0-1
+}
+
+export interface TracedPart {
+  id: string;
+  name: string;
+  kind: string; // head, skin, hair, headwear, eyes, brows, nose, mouth, facial-hair, ears, glasses, neck, torso, arm, hand, ...
+}
+
+/** A block of lettering recorded as type: what it says and the font that sets it closest. */
+export interface TracedType {
+  text: string;
+  font: string | null; // "Montserrat 500"
+  match: "good" | "fair" | "poor" | null; // how close the font is to the lettering
+  score: number | null; // ink overlap with the lettering, 0-1
+  fill: string | null; // letter colour, #rrggbb
+  outline: string | null; // outline colour, #rrggbb
+}
+
+/** One thing cut out of a reference (a character, a prop, a block of type, the background) and traced. */
+export interface TracedSubject {
+  id: string; // unique in the look, e.g. "r1-presenter"
+  ref: number; // which screenshot it comes from
+  name: string;
+  kind: string; // character | prop | type | background
+  crop: string; // the cleaned original, cut out
+  tidy: string | null; // the traced, tidied drawing (PNG); null for type and background
+  svg: string | null;
+  compare: string | null; // crop | tidy side by side
+  parts_sheet: string | null; // every part alone
+  parts: TracedPart[];
+  paths: number | null; // shapes in the tidy drawing
+  diff: number | null; // mean pixel difference to the crop, 0-1 (lower is closer)
+  error: string | null; // why this subject could not be traced
+  before: string | null; // the trace before its hidden areas were filled (PNG); null if nothing was hidden
+  hidden: number | null; // share that stood behind something else, 0-1
+  hidden_line: string | null; // "28% was behind the balloon and the gas tank"
+  flag: string | null; // why to pick another screenshot for this subject
+  guessed: number | null; // shapes that continue under what was in front
+  held_by: string | null; // id of the character holding this prop
+  type: TracedType | null; // for a block of lettering
+  clean?: string | null; // the character redrawn with clean shapes (PNG)
+  clean_shapes?: number | null;
+}
+
+/** GET /api/library/looks/{id}/trace: the look learned by tracing its reference screenshots.
+ *  POST /api/library/looks/{id}/trace → Task (trace_look). POST /api/library/looks/{id}/trace/approve → LookTrace. */
+export interface LookTrace {
+  stage: "none" | "review" | "approved";
+  refs: TracedRef[];
+  subjects: TracedSubject[];
+  traced_at: string | null;
+  cast?: boolean; // stories in this look build their characters from these drawings
+  can_cast?: boolean;
+  cast_note?: string | null; // why it cannot, when it cannot
+  cast_faces?: string[]; // characters whose faces new characters are built on
+}
+
+/** POST /api/library/looks/{id}/trace/cast → LookTrace (4xx with a detail when it cannot be switched on). */
+export interface CastSwitchRequest {
+  enabled: boolean;
+}
+
+/** Fields a person can change on any item (stored in user.json; survives re-harvests). */
+export interface ItemPatch {
+  name?: string;
+  summary?: string;
+  tags?: string[];
+  retired?: boolean;
+}
+
+export type TaskStatus = "queued" | "running" | "done" | "failed";
+
+/** A long-running job (drawing a character takes 1-3 minutes), run by a worker process. */
+export interface Task {
+  id: string;
+  action:
+    | "draw_character"
+    | "redraw_character"
+    | "make_look"
+    | "recreate_look"
+    | "trace_look"
+    | "story_bible"
+    | "story_script"
+    | "story_hooks"
+    | "story_polish"
+    | "story_cast"
+    | "story_kit"
+    | "story_voices"
+    | "story_sound"
+    | "story_retention"
+    | "story_storyboard"
+    | "story_animate"
+    | "design_voice"
+    | "playbook_marks"
+    | "playbook_trial";
+  label: string; // e.g. "Drawing Riya"
+  status: TaskStatus;
+  step: string; // what it is doing now, e.g. "Writing the character sheet", "Drawing", "Checking the drawing"
+  created_at: string; // ISO timestamp
+  finished_at: string | null;
+  error: string | null;
+  // the new library item, or the story whose step finished
+  result: { kind: LibraryKind; id: string } | { kind: "story"; id: string; step: StepName } | PlaybookTaskResult | null;
+}
+
+export interface DrawCharacterRequest {
+  name: string;
+  look: string; // look id
+  brief: string; // who they are, age, appearance, clothes: free text
+}
+
+export interface RedrawCharacterRequest {
+  note: string; // what to change, e.g. "make him older, grey beard"
+  look: string; // the same look, or another look to make a sibling in that look
+}
+
+export interface AddVoiceRequest {
+  voice_id: string; // ElevenLabs voice ID
+  text?: string; // sample line; the backend has a Hinglish default
+}
+
+export interface VoiceSampleRequest {
+  text: string;
+}
+
+export interface FreesoundHit {
+  id: number;
+  name: string;
+  username: string;
+  license: string; // short label, e.g. "CC0", "CC BY 4.0"
+  duration: number; // seconds
+  preview: string; // Freesound's HQ MP3 preview URL (plays straight from freesound.org)
+  tags: string[];
+  in_library: boolean;
+}
+
+export interface FreesoundSearch {
+  count: number;
+  results: FreesoundHit[];
+}
+
+export interface AddSoundRequest {
+  freesound_id: number;
+  query?: string; // the search that found it (saved as a tag)
+  role?: string; // e.g. "sfx", "ambience", "turn_hit"
+}
+
+export interface KindSummary {
+  kind: LibraryKind;
+  label: string;
+  count: number;
+}
+
+export interface LookRef {
+  id: string;
+  name: string;
+}
+
+export interface LibrarySummary {
+  kinds: KindSummary[]; // always all six kinds, in sidebar order
+  looks: LookRef[];
+  harvested_at: string | null; // ISO timestamp of the last harvest
+}
+
+// ---------------------------------------------------------------------------- stories (slice 3)
+
+/** The steps of a story, in order. Each waits for the creator's approval before the next can run. */
+export type StepName =
+  | "source"
+  | "bible"
+  | "script"
+  | "hooks"
+  | "retention"
+  | "cast"
+  | "kit"
+  | "storyboard"
+  | "voices"
+  | "sound"
+  | "animate";
+export type StepStatus = "not_started" | "running" | "review" | "approved" | "failed" | "stale";
+
+export interface StepState {
+  name: StepName;
+  label: string; // "Source", "Story bible", "Script", "Hooks and CTA", "Polish", "Cast drawings", "Sets and props", "Retention check", "Voices", "Sound", "Storyboard", "Animation"
+  status: StepStatus; // review = done and waiting for you; stale = an earlier step changed since it ran
+  task_id: string | null; // the running or last task
+  error: string | null;
+  note: string | null; // the note the last run followed
+  updated_at: string | null; // ISO timestamp
+  approved_at: string | null;
+}
+
+export interface StorySource {
+  kind: "transcript" | "brief";
+  transcript: string | null; // repo-relative path of the transcript file (for a brief: the generated source.json)
+  brief: string | null; // the pasted brief
+  excerpt: string; // first ~1200 characters of the source text
+  words: number;
+}
+
+export type StoryLanguage = "hinglish" | "english" | "hindi";
+
+export interface StorySummary {
+  id: string; // also the work/ folder name; the bible lives in work/<id>-design/
+  title: string;
+  look: string;
+  parts: number;
+  language: StoryLanguage; // captions and voice language; script line fields keep their names
+  origin: "studio" | "terminal"; // made here, or found in work/ from the command line
+  current: StepName; // the first step that isn't approved
+  current_status: StepStatus;
+  updated_at: string;
+  steps: StepState[]; // always every step, in order
+}
+
+export interface Story extends StorySummary {
+  source: StorySource;
+}
+
+export interface CreateStoryRequest {
+  title: string; // may be empty: the story bible names it
+  look: string;
+  parts: 1 | 3;
+  language?: StoryLanguage; // default hinglish
+  source: { kind: "transcript"; transcript: string } | { kind: "brief"; brief: string };
+}
+
+export interface SetLanguageRequest {
+  language: StoryLanguage;
+}
+
+/** A transcript file in input/. */
+export interface SourceFile {
+  path: string; // repo-relative, e.g. "input/Ramps-Bet-on-AI.srt"
+  name: string;
+  size: number;
+  modified: string;
+  video: string | null; // a video with the same name, when there is one
+}
+
+export interface UploadTranscriptRequest {
+  filename: string; // .srt, .vtt or .json
+  content: string; // the file's text, at most 2 MB
+}
+
+/** One picture of a story's design kit that can be redrawn on its own. */
+export interface DrawingRef {
+  kind: "character" | "view" | "pose" | "prop" | "angle";
+  id: string; // character id, prop id or angle name
+  setting?: string | null; // angle: the setting it belongs to
+  pose?: string | null; // pose: sitting | kneeling | lying
+  pick?: string | null; // character: switch to this candidate version instead of redrawing
+}
+
+/** Voices step: voice one scene again (with the note as a delivery direction). */
+export interface SceneRef {
+  kind: "scene";
+  part: number;
+  id: string; // scene id
+}
+
+/** Sound step: mix every part again with the current sound picks. */
+export interface MixRef {
+  kind: "mix";
+}
+
+/** Retention check: apply these suggested rewrites to the script and check again (before any voice is made). */
+export interface FixesRef {
+  kind: "fixes";
+  ids: string[]; // RetentionFix ids
+}
+
+/** Storyboard: plan one shot again with a note (the rest of its part stays as it is).
+ *  Animation: rewrite that shot's animation from a note (the plan stays as it is). */
+export interface ShotRef {
+  kind: "shot";
+  part: number;
+  id: string; // shot id, e.g. "p1s2_a"
+}
+
+/** Storyboard: plan one part again (with the note, if any). Animation: animate one part again. */
+export interface PartRef {
+  kind: "part";
+  part: number;
+}
+
+export type StepItem = DrawingRef | SceneRef | MixRef | FixesRef | ShotRef | PartRef;
+
+export interface RunStepRequest {
+  note?: string; // what to change compared with the last version
+  item?: StepItem; // redo only this piece; the step must have run before
+}
+
+export interface BibleCharacter {
+  id: string;
+  name: string;
+  role: string;
+  age: string;
+  look: string;
+  outfit: string;
+  palette: string[];
+  personality: string;
+  library_id: string | null; // set when the creator swapped in a library character
+  preview: string | null; // that library character's drawing
+}
+
+export interface BibleSetting {
+  id: string;
+  name: string;
+  description: string;
+}
+
+export interface StoryBible {
+  title: string;
+  logline: string;
+  genre: string;
+  mood: string;
+  characters: BibleCharacter[];
+  settings: BibleSetting[];
+}
+
+export interface SwapCharacterRequest {
+  library_id: string; // a cast item in the story's look
+}
+
+export interface ScriptLine {
+  index: number; // position in its scene
+  beat: string; // hook | proof | turn | item | reveal | cta | ""
+  speaker: string; // "narrator" or a character id
+  hinglish: string;
+  devanagari: string; // what the voice reads
+  delivery: string;
+  picture: string; // what the viewer sees
+  before: string | null; // the wording before polish changed it (stories polished before Polish left the flow)
+}
+
+export interface ScriptScene {
+  id: string;
+  place: string;
+  characters: string[];
+  lines: ScriptLine[];
+}
+
+export interface ScriptPart {
+  part: number;
+  title: string;
+  hook_text: string | null; // the on-screen hook card (after the hooks step)
+  cta_text: string | null; // the closing card
+  cta_kind: string | null;
+  send_to: string;
+  send_reason: string;
+  takeaway: string;
+  hud: { label: string; total: number } | null;
+  cliffhanger: string;
+  words: number;
+  seconds: number; // estimated voice length
+  checks: string[]; // rule problems; empty means every check passes
+  scenes: ScriptScene[];
+}
+
+export interface StoryScript {
+  title: string;
+  logline: string;
+  parts: ScriptPart[];
+  playbook_version?: number | null; // the published playbook the script was written with
+  hooks_playbook_version?: number | null; // and the one the hooks and CTA were rewritten with
+}
+
+export interface LineEdit {
+  part: number;
+  scene: string;
+  line: number;
+  hinglish: string;
+  devanagari: string;
+  delivery?: string;
+  beat?: string;
+}
+
+// ---------------------------------------------------------------------------- design (slice 4)
+
+/** A picture in the story's design kit: drawn (src) or only planned / failed (src null). */
+export interface Drawing {
+  ref: DrawingRef;
+  label: string; // "Front", "Three-quarter", "Sitting", "Wide", or the prop's name
+  src: string | null; // /files/work/...?v=<mtime>; changes after every redraw
+  brief: string | null; // what was asked for (kit pictures); null for the cast's front drawings
+  from_library: boolean; // copied from a library item rather than drawn for this story
+}
+
+/** One candidate version of a character built from the look's traced drawings. */
+export interface CastCandidate {
+  id: string;
+  src: string | null;
+  built_from: string;
+  fit: boolean;
+  note: string | null;
+  score: number | null;
+}
+
+export interface CastLineup {
+  picture: string | null; // all versions gesturing, one sheet
+  picked: string | null; // id of the candidate in use
+  candidates: CastCandidate[];
+}
+
+export interface DesignCharacter {
+  id: string;
+  name: string;
+  role: string;
+  library_id: string | null;
+  palette: string[];
+  front: Drawing;
+  extras: Drawing[]; // three-quarter view, then poses
+  lineup?: CastLineup | null; // set when built from the look's traced drawings
+}
+
+export interface DesignSet {
+  id: string;
+  name: string;
+  description: string;
+  angles: Drawing[]; // drawn or planned camera angles of this place (1296x2304 SVGs; the frame is the centre 1080x1920)
+}
+
+/** GET /api/stories/{id}/design: the cast drawings (cast step) and the sets, props, poses and views (kit step). */
+export interface StoryDesign {
+  characters: DesignCharacter[];
+  sets: DesignSet[]; // every place in the bible
+  props: Drawing[];
+  planned: boolean; // the kit step has made its plan
+}
+
+// ---------------------------------------------------------------- voices and sound (slice 5)
+
+/** A voice that can read lines: a library voice item (its ElevenLabs voice ID and a sample to play). */
+export interface VoiceRef {
+  library_id: string;
+  voice_id: string; // ElevenLabs voice ID
+  name: string;
+  sample: string | null; // audio URL
+}
+
+/** One Voice Design preview, waiting for the creator to keep it or not. */
+export interface VoicePreview {
+  generated_voice_id: string;
+  audio: string; // URL of the preview mp3
+}
+
+export interface CharacterVoice {
+  id: string; // character id (the script's speaker)
+  name: string;
+  role: string;
+  lines: number; // lines this character speaks across all parts
+  voice: VoiceRef | null; // null = the narrator reads their lines
+  suggested_description: string; // a Voice Design description built from the story bible
+  design: { description: string; previews: VoicePreview[] } | null; // the last Voice Design run
+}
+
+export interface VoicedLine {
+  speaker: string;
+  hinglish: string;
+  start: number; // seconds in the part's voice track
+  end: number;
+}
+
+export interface VoicedScene {
+  id: string;
+  place: string;
+  start: number;
+  end: number;
+  note: string | null; // the delivery direction it was last voiced with
+  takes: number; // how many times it has been redone
+  lines: VoicedLine[];
+}
+
+export interface VoicedPart {
+  part: number;
+  title: string;
+  audio: string | null; // the part's voice track (audio_voice.wav?v=<mtime>); null before it is voiced
+  duration: number | null;
+  scenes: VoicedScene[];
+}
+
+/** GET /api/stories/{id}/voices */
+export interface StoryVoices {
+  narrator: VoiceRef;
+  characters: CharacterVoice[]; // characters who speak in the script (the narrator excluded)
+  parts: VoicedPart[]; // every part; audio null until voiced
+  library: VoiceRef[]; // voices to choose from
+}
+
+export interface SetVoiceRequest {
+  library_id: string | null; // a library voice; null (characters only) = the narrator reads their lines
+}
+
+export interface DesignVoiceRequest {
+  description: string; // what the voice sounds like; the backend adds the character's lines as the sample text
+}
+
+export interface KeepVoiceRequest {
+  generated_voice_id: string; // one of the design's previews
+  name?: string; // library name; defaults to "<character name> (<story title>)"
+}
+
+export interface SoundCandidate {
+  freesound_id: number;
+  name: string;
+  username: string;
+  license: string; // "CC0", "CC BY 4.0", ...
+  duration: number; // seconds
+  preview: string; // Freesound's HQ MP3 preview URL (plays straight from freesound.org)
+}
+
+export type SoundRole = "music" | "hit" | "ambience" | "sfx";
+
+/** A place in the mix that takes one sound, with up to 3 candidates to choose from. */
+export interface SoundSlot {
+  id: string; // "music", "hit:whoosh", "p1:p1s1:amb", "p1:p1s1:fx1"
+  role: SoundRole;
+  label: string; // "Music bed", "Whoosh", "Ambience", "Phone ringtone vibrating"
+  scene: string | null; // ambience and sfx: the scene
+  line: number | null; // sfx: the line it plays on
+  query: string; // what was searched for
+  candidates: SoundCandidate[];
+  chosen: number | null; // freesound id; null = no sound here
+}
+
+/** A turn or reveal line and the hit type it gets. */
+export interface HitLine {
+  scene: string;
+  line: number;
+  type: string; // whoosh | pop | riser | ding | glitch | impact
+  text: string; // the line's Hinglish
+}
+
+export interface SoundPart {
+  part: number;
+  title: string;
+  audio: string | null; // the part's final mix (audio.wav?v=<mtime>); null before it is mixed
+  slots: SoundSlot[]; // ambience per scene, then the script's sound effects
+  hits: HitLine[];
+}
+
+/** GET /api/stories/{id}/sound */
+export interface StorySound {
+  planned: boolean; // the sound step has run its plan
+  music: SoundSlot | null; // one music bed for every part (the series sounds like one series)
+  hits: SoundSlot[]; // one slot per hit type in use: the story's hit palette
+  parts: SoundPart[];
+  mix_stale: boolean; // a pick changed since the parts were mixed
+}
+
+export interface ChooseSoundRequest {
+  freesound_id: number | null; // one of the slot's candidates; null = no sound
+}
+
+// ---------------------------------------------------------------- retention check (optional, after Voices)
+
+export type CheckStatus = "pass" | "warn" | "fail";
+
+/** One retention rule tested on a voiced part (rules from the 20 Nov Instagram retention curves). */
+export interface RetentionCheck {
+  id: string; // "R1", "R2", ...
+  title: string; // "The proof comes right after the hook"
+  status: CheckStatus; // warn = a low-confidence rule, or close to the limit
+  detail: string; // what was measured: "The proof starts at 3.6 s (rule: by 4.5 s)"
+  why: string; // the evidence behind the rule, one sentence
+  line: { scene: string; line: number } | null; // the line it points at, when there is one
+}
+
+/** A suggested rewrite of one line that fixes a failing check. */
+export interface RetentionFix {
+  id: string;
+  check: string; // the check it fixes ("R1")
+  part: number;
+  scene: string;
+  line: number;
+  before: string; // the line's Hinglish now
+  hinglish: string; // the suggested wording
+  devanagari: string;
+  why: string;
+}
+
+export interface RetentionPart {
+  part: number;
+  title: string;
+  duration: number | null; // seconds (estimated from the script before the voice exists)
+  checks: RetentionCheck[];
+  fixes: RetentionFix[];
+}
+
+/** GET /api/stories/{id}/retention */
+export interface StoryRetention {
+  checked: boolean; // the step has run
+  checked_at: string | null; // ISO timestamp
+  estimated: boolean; // line times are estimated from the script (the check runs before the voice exists)
+  rules_version: number; // rules/retention.json version the check used (the current version before the first run)
+  rules_updated: string; // when those rules were last updated (YYYY-MM-DD)
+  rules_source: string; // the data they were learned from
+  parts: RetentionPart[];
+}
+
+// ---------------------------------------------------------------- storyboard (slice 6)
+
+/** A box in the 1080x1920 frame, in frame pixels (before the camera's zoom). */
+export interface FrameBox {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export interface StoryboardActor extends FrameBox {
+  id: string;
+  name: string;
+  src: string; // the drawing for this pose and view (SVG URL)
+  flip: boolean; // facing left: mirror it around its ground point (the box's own coordinates already account for it)
+  pose: string; // standing | sitting | kneeling | lying
+  view: string; // front | three_quarter
+  speaking: boolean; // speaks during the shot
+}
+
+export interface StoryboardProp extends FrameBox {
+  id: string;
+  src: string; // SVG URL
+}
+
+export interface ShotCamera {
+  type: string; // static | slow_push_in | pull_out | pan_left ...
+  from: number; // zoom at the start of the shot (1 = the whole frame)
+  to: number; // zoom at the end
+  focus_x: number; // zoom centre, 0-1 of the frame width
+  focus_y: number; // 0-1 of the frame height
+}
+
+export interface StoryboardShot {
+  id: string;
+  start: number; // seconds in the part
+  end: number;
+  scene: string;
+  setting: string;
+  setting_name: string;
+  angle: string;
+  framing: string; // close_up | medium | wide | ...
+  transition_in: string; // cut | continuous | dip_to_black | ...
+  camera: ShotCamera;
+  set: string | null; // the set angle's SVG URL: 1296x2304, the frame is its centre 1080x1920 (offset 108, 192)
+  actors: StoryboardActor[]; // back to front
+  props: StoryboardProp[]; // props standing in the set (held ones are listed in `held`)
+  held: string[]; // e.g. "Rakesh Verma holds phone"
+  beat: string; // what happens in the shot, in the planner's words
+  lines: { speaker: string; hinglish: string }[]; // spoken during the shot
+}
+
+export interface StoryboardPart {
+  part: number;
+  title: string;
+  duration: number | null;
+  audio: string | null; // the part's mix (or its voice track before the mix), to play along; null while estimated
+  estimated: boolean; // planned on line times estimated from the script; Voices re-times it to the real voice
+  shots: StoryboardShot[]; // empty until the part is planned
+}
+
+/** GET /api/stories/{id}/storyboard */
+export interface StoryStoryboard {
+  parts: StoryboardPart[];
+}
+
+// ---------------------------------------------------------------- animation (slice 7)
+
+export interface AnimationShot {
+  id: string;
+  start: number;
+  end: number;
+  framing: string;
+  beat: string; // what happens in the shot (from the plan)
+}
+
+export interface AnimationPart {
+  part: number;
+  title: string;
+  duration: number | null;
+  /** The HyperFrames composition (composition/index.html?v=<mtime>), null until the part is animated. It holds one
+   *  paused GSAP timeline at window.__timelines.main; clips (class "clip", data-start, data-duration) show over
+   *  [start, start + duration). The player seeks the timeline to the audio's time on every frame. */
+  src: string | null;
+  audio: string | null; // the part's mix (or voice track) to play along
+  shots: AnimationShot[];
+  rounds: number; // fix rounds the compose stage needed
+  errors: number; // HyperFrames check errors left (0 when it passed)
+  warnings: number;
+}
+
+/** GET /api/stories/{id}/animation */
+export interface StoryAnimation {
+  parts: AnimationPart[];
+}
+
+// ---------------------------------------------------------------------------- script improvements
+
+export type PlaybookKind = "proven" | "pattern" | "confirmed" | "number" | "technique" | "hypothesis";
+export type PlaybookMark = "fits" | "covered" | "not_applicable" | "clashes";
+
+/** Result of a playbook task: "marks", or the trial's id. */
+export interface PlaybookTaskResult {
+  kind: "playbook";
+  id: string;
+}
+
+export interface NumberRow {
+  median: number;
+  low: number;
+  high: number;
+  min: number;
+  max: number;
+  n: number;
+}
+
+export interface PlaybookItem {
+  id: string;
+  kind: PlaybookKind;
+  aspect?: string;
+  applies_to?: string;
+  text: string;
+  target?: string;
+  evidence?: string;
+  unit?: string | null;
+  all?: NumberRow | null;
+  by_format?: Record<string, NumberRow>;
+  by_language?: Record<string, NumberRow>;
+  mark?: PlaybookMark | null;
+  reason?: string;
+  marked_by?: "claude" | "you" | null;
+  on?: boolean;
+  on_by?: "claude" | "you" | null;
+  changed?: boolean;
+}
+
+export interface PlaybookSource {
+  exported_at?: string | null;
+  playbook_version?: number | null;
+  rulebook_version?: number | null;
+  reels?: number;
+  formats?: Record<string, number>;
+  languages?: Record<string, number>;
+  number_languages?: string[];
+}
+
+export interface PlaybookVersionSummary {
+  version: number;
+  published_at: string;
+  note?: string;
+  items_on: number;
+  source: PlaybookSource;
+}
+
+export interface PlaybookVersion {
+  version: number;
+  published_at: string;
+  note?: string;
+  source: PlaybookSource;
+  items: PlaybookItem[];
+}
+
+export interface PlaybookTrialSummary {
+  id: string;
+  story: string;
+  title: string;
+  part: number;
+  language: string;
+  playbook_version: number | null;
+  created_at: string | null;
+}
+
+export interface PlaybookCounts {
+  fits: number;
+  covered: number;
+  not_applicable: number;
+  clashes: number;
+  unmarked: number;
+  on: number;
+}
+
+/** GET /api/script-improvements */
+export interface ScriptImprovements {
+  source?: PlaybookSource | null;
+  fetched_at?: string | null;
+  marked_at?: string | null;
+  items: PlaybookItem[];
+  counts: PlaybookCounts;
+  versions: PlaybookVersionSummary[];
+  current?: number | null;
+  running?: Task | null;
+  trials: PlaybookTrialSummary[];
+}
+
+export interface TrialSide {
+  part: ScriptPart;
+  duration: number;
+  checks: RetentionCheck[];
+  playbook_checks: RetentionCheck[];
+}
+
+export interface PlaybookTrial {
+  id: string;
+  story: string;
+  title: string;
+  part: number;
+  language: string;
+  playbook_version: number | null;
+  created_at: string | null;
+  with_playbook: TrialSide;
+  without_playbook: TrialSide;
+}
+
+export interface SetPlaybookItemRequest {
+  on?: boolean | null;
+  mark?: PlaybookMark | null;
+}
+
+export interface PublishPlaybookRequest {
+  note?: string;
+}
+
+export interface PlaybookTrialRequest {
+  story_id: string;
+  part?: number;
+}

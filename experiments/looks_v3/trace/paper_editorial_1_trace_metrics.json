@@ -1,0 +1,262 @@
+{
+ "size": [
+  1170,
+  2276
+ ],
+ "palette": [
+  "#f5f3ee",
+  "#efeae5",
+  "#e5dfd8",
+  "#d7d2cd",
+  "#bfbbb6",
+  "#e0af8e",
+  "#a6745a",
+  "#272620"
+ ],
+ "levels": {
+  "fine": {
+   "trace_s": 3.24,
+   "render_s": 0.36,
+   "paths": 8238,
+   "svg_kb": 3437.1,
+   "fills": 5604,
+   "diff_full": 0.02329,
+   "diff_map_clean": 0.01161,
+   "hot": [],
+   "diff_map_original_masked": 0.01142,
+   "colour_masses": [
+    {
+     "hex": "#f5f3ee",
+     "reference": 0.20427513227513228,
+     "ours": 0.12869135802469137
+    },
+    {
+     "hex": "#efeae5",
+     "reference": 0.25492768959435624,
+     "ours": 0.3182504409171076
+    },
+    {
+     "hex": "#d7d2cd",
+     "reference": 0.11323456790123457,
+     "ours": 0.13565432098765431
+    },
+    {
+     "hex": "#e5dfd8",
+     "reference": 0.13116754850088183,
+     "ours": 0.12440917107583774
+    },
+    {
+     "hex": "#bfbbb6",
+     "reference": 0.05235273368606702,
+     "ours": 0.048529100529100526
+    },
+    {
+     "hex": "#a6745a",
+     "reference": 0.04076190476190476,
+     "ours": 0.042645502645502646
+    },
+    {
+     "hex": "#272620",
+     "reference": 0.1758236331569665,
+     "ours": 0.17448324514991181
+    },
+    {
+     "hex": "#e0af8e",
+     "reference": 0.02745679012345679,
+     "ours": 0.027336860670194002
+    }
+   ]
+  },
+  "medium": {
+   "trace_s": 3.05,
+   "render_s": 0.24,
+   "paths": 1344,
+   "svg_kb": 1230.7,
+   "fills": 1276,
+   "diff_full": 0.02719,
+   "diff_map_clean": 0.0155,
+   "hot": [],
+   "diff_map_original_masked": 0.01574,
+   "colour_masses": [
+    {
+     "hex": "#f5f3ee",
+     "reference": 0.20427513227513228,
+     "ours": 0.002236331569664903
+    },
+    {
+     "hex": "#efeae5",
+     "reference": 0.25492768959435624,
+     "ours": 0.45308641975308644
+    },
+    {
+     "hex": "#d7d2cd",
+     "reference": 0.11323456790123457,
+     "ours": 0.1280564373897707
+    },
+    {
+     "hex": "#e5dfd8",
+     "reference": 0.13116754850088183,
+     "ours": 0.12319576719576719
+    },
+    {
+     "hex": "#bfbbb6",
+     "reference": 0.05235273368606702,
+     "ours": 0.04840917107583774
+    },
+    {
+     "hex": "#a6745a",
+     "reference": 0.04076190476190476,
+     "ours": 0.0432310405643739
+    },
+    {
+     "hex": "#272620",
+     "reference": 0.1758236331569665,
+     "ours": 0.17429276895943563
+    },
+    {
+     "hex": "#e0af8e",
+     "reference": 0.02745679012345679,
+     "ours": 0.02749206349206349
+    }
+   ]
+  },
+  "coarse": {
+   "trace_s": 2.88,
+   "render_s": 0.25,
+   "paths": 306,
+   "svg_kb": 510.2,
+   "fills": 296,
+   "diff_full": 0.03816,
+   "diff_map_clean": 0.02592,
+   "hot": [],
+   "diff_map_original_masked": 0.02521,
+   "colour_masses": [
+    {
+     "hex": "#f5f3ee",
+     "reference": 0.20427513227513228,
+     "ours": 0.0016225749559082893
+    },
+    {
+     "hex": "#e5dfd8",
+     "reference": 0.13116754850088183,
+     "ours": 0.2814462081128748
+    },
+    {
+     "hex": "#efeae5",
+     "reference": 0.25492768959435624,
+     "ours": 0.35948500881834217
+    },
+    {
+     "hex": "#d7d2cd",
+     "reference": 0.11323456790123457,
+     "ours": 0.062447971781305116
+    },
+    {
+     "hex": "#a6745a",
+     "reference": 0.04076190476190476,
+     "ours": 0.043477954144620815
+    },
+    {
+     "hex": "#bfbbb6",
+     "reference": 0.05235273368606702,
+     "ours": 0.050455026455026454
+    },
+    {
+     "hex": "#272620",
+     "reference": 0.1758236331569665,
+     "ours": 0.17403880070546737
+    },
+    {
+     "hex": "#e0af8e",
+     "reference": 0.02745679012345679,
+     "ours": 0.027026455026455027
+    }
+   ]
+  }
+ },
+ "variants": {
+  "vtracer_defaults": {
+   "trace_s": 0.84,
+   "render_s": 0.25,
+   "paths": 2676,
+   "svg_kb": 893.1,
+   "fills": 2526,
+   "diff_full": 0.04686,
+   "diff_map_clean": 0.0386,
+   "hot": [
+    {
+     "box": [
+      0,
+      1891,
+      180,
+      2101
+     ],
+     "amount": 0.1245
+    },
+    {
+     "box": [
+      180,
+      1891,
+      360,
+      2101
+     ],
+     "amount": 0.1155
+    },
+    {
+     "box": [
+      360,
+      1891,
+      540,
+      2101
+     ],
+     "amount": 0.1114
+    }
+   ],
+   "diff_map_original_masked": 0.03476
+  },
+  "medium_simplified": {
+   "trace_s": 2.97,
+   "render_s": 0.25,
+   "paths": 1344,
+   "svg_kb": 619.4,
+   "fills": 1276,
+   "diff_full": 0.02749,
+   "diff_map_clean": 0.01561,
+   "hot": [],
+   "diff_map_original_masked": 0.01586
+  },
+  "medium_polygon": {
+   "trace_s": 2.93,
+   "render_s": 0.25,
+   "paths": 1344,
+   "svg_kb": 257.5,
+   "fills": 1276,
+   "diff_full": 0.02711,
+   "diff_map_clean": 0.01541,
+   "hot": [],
+   "diff_map_original_masked": 0.01563
+  },
+  "medium_cutout": {
+   "trace_s": 2.88,
+   "render_s": 0.25,
+   "paths": 1182,
+   "svg_kb": 1067.8,
+   "fills": 1089,
+   "diff_full": 0.02736,
+   "diff_map_clean": 0.0166,
+   "hot": [],
+   "diff_map_original_masked": 0.01702
+  },
+  "medium_24_colours": {
+   "trace_s": 3.02,
+   "render_s": 0.25,
+   "paths": 1247,
+   "svg_kb": 1171.0,
+   "fills": 24,
+   "diff_full": 0.03208,
+   "diff_map_clean": 0.02097,
+   "hot": [],
+   "diff_map_original_masked": 0.02081
+  }
+ }
+}

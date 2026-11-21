@@ -1,0 +1,43 @@
+{
+ "lines": [
+  "// 03 — the errand"
+ ],
+ "styles": [
+  {
+   "look": "medium monospace sans with slashed zero, warm grey",
+   "fonts": [
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "Space Mono",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "family": "DM Mono",
+     "weight": 500,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "// 03 — the errand",
+   "style": 0
+  }
+ ]
+}

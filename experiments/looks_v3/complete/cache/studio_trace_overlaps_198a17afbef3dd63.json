@@ -1,0 +1,28 @@
+{
+ "pairs": [
+  {
+   "a": "r4-chicken",
+   "b": "r4-headline",
+   "front": "r4-headline",
+   "held_by": "none",
+   "front_parts": [],
+   "why": "Headline lettering is laid over the chicken's body"
+  },
+  {
+   "a": "r4-chicken",
+   "b": "r4-subtitle",
+   "front": "r4-subtitle",
+   "held_by": "none",
+   "front_parts": [],
+   "why": "Green caption text is laid over the chicken's belly"
+  },
+  {
+   "a": "r4-headline",
+   "b": "r4-subtitle",
+   "front": "none",
+   "held_by": "none",
+   "front_parts": [],
+   "why": "Caption sits just below the headline without overlapping it"
+  }
+ ]
+}

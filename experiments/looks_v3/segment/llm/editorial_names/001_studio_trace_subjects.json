@@ -1,0 +1,172 @@
+{
+  "name": "studio_trace_subjects",
+  "attempt": 1,
+  "model": "claude-opus-5-5",
+  "served_by": "claude-opus-5-5",
+  "effort": "medium",
+  "max_tokens": 12000,
+  "system": null,
+  "prompt": "You are preparing a reference picture for an animation studio that learns a drawing style by tracing it. The attached picture is one frame of an illustrator's work, 1170 x 2276 px. A phone app's interface has already been painted out of it; ignore any smudge or stray icon that is left.\n\nList what is drawn in the picture, so that each thing can be cut out and traced as a drawing of its own, and say which parts each thing is made of.\n\n## Subjects\n\nA subject is one thing worth keeping as a separate drawing. Its `kind` is one of `character`, `prop`, `type`, `background`, `photo`:\n\n- `character`: each person, animal or creature, together with what it wears.\n- `prop`: each object, device, card, sticker or mock-up. Something a character holds is its own subject when it is bigger than the character's head; a small held or worn thing (a pen, a badge, an earring) is a part of the character instead. Never list the same thing twice.\n- `type`: each designed block of lettering that belongs to the artwork: a headline, a small label, a caption. Lettering printed on a prop (the words on a card, the text on a screen) is a part of that prop, not a subject.\n- `background`: the surface everything sits on, with its texture, glow or big flat shapes. List it once.\n- `photo`: each photograph or video frame of the real world, and each inset, window or frame that shows one (a person filmed by a camera, real footage inside a rounded box). A photo is kept as a picture and never traced: give it an empty `parts` list, and do not list what is in it as subjects of their own. A drawing of a person is a `character`, not a photo.\n\nAt most 14 subjects; when there are more, keep the ones that carry the look.\n\nFor each subject give:\n\n- `name`: a short label for what it is, 1 to 3 words in sentence case (`Presenter`, `Phone`, `Note card`, `Headline`, `Backdrop`, `Video inset`). People read it on a card, and an id is made from it, so two subjects must not share a name (`Section label`, `Corner label`).\n- `describe`: a phrase of 3 to 9 words that picks this thing out in this picture by what it looks like, starting with \"the\" (`the man in a cream cap and green jacket`, `the white note card held by orange tape`). A detector will be asked to find exactly this phrase, so describe one thing, not two.\n- `kind`.\n- `box`: `x0`, `y0`, `x1`, `y1` as fractions of the picture's width and height (0 to 1, `x0` left, `y0` top), tight around everything that belongs to the subject, including a shadow drawn with it. A subject cut by the frame ends at the frame.\n- `parts`: see below.\n\n`name` and `describe` say what a thing is, never who it is or which brand: no person's name, no company or product name, no word that is written in the picture. That holds for a photo too: `Video inset`, `the rounded video frame of a man talking`.\n\n## Parts\n\nThe parts of a subject, listed back to front (the first is drawn first, the last lies on top). A part is something with pixels of its own that an animator would move or restyle separately. Its `kind` is one of `head`, `skin`, `hair`, `headwear`, `eyes`, `brows`, `nose`, `mouth`, `facial-hair`, `ears`, `glasses`, `neck`, `torso`, `arm`, `hand`, `legs`, `feet`, `clothing`, `accessory`, `prop`, `text`, `surface`, `shadow`, `other`.\n\n- For a character: the cast shadow drawn with it (if any), neck, each piece of clothing, ears, the skin of the head, facial hair, mouth, nose, eyes, brows, glasses, hair or headwear and its pieces (a cap's crown, brim and badge are three parts), hands, small things it holds or wears.\n- For a prop: its main surfaces as a maker would name them (a phone: body, screen, the lettering on the screen, the icons and buttons, its shadow), usually 2 to 8 parts.\n- For type: one part for each piece that looks different (the plain words, an accent word in another colour or script, an underline).\n- For the background: the surface, and any glow or large shape on it.\n\nRules for parts:\n\n- List only what is visible in this picture. Do not list a part that is hidden or that you would have to imagine.\n- A left and a right of the same thing are one part (`eyes`, `brows`, `ears`, `hands`), unless they look different.\n- Shading, highlights and folds on a part are not parts. A pattern or picture printed on a part belongs to that part.\n- At most 20 parts per subject.\n\nFor each part give:\n\n- `name`: a short label, 1 to 3 words in sentence case, unique inside the subject (`Jacket`, `Beard`, `Cap badge`, `Dotted shadow`, `Screen`).\n- `describe`: a phrase of 2 to 8 words starting with \"the\" that a detector can find in a close-up of this subject (`the black glasses frame`, `the dark green cap brim`).\n- `kind`.\n- `thin`: true when the part is small or line-like and its exact pixels matter (eyes, brows, mouths, glasses frames, small badges, earrings, lines, straps, underlines), false for everything with real area.\n\nReturn JSON: `{\"subjects\": [{\"name\", \"describe\", \"kind\", \"box\": {\"x0\", \"y0\", \"x1\", \"y1\"}, \"parts\": [{\"name\", \"describe\", \"kind\", \"thin\"}]}]}`.\n",
+  "images": [
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/reelgen-trace-zt5zuk2b/picture.png"
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "subjects": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "describe": {
+              "type": "string"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "character",
+                "prop",
+                "type",
+                "background",
+                "photo"
+              ]
+            },
+            "box": {
+              "type": "object",
+              "properties": {
+                "x0": {
+                  "type": "number"
+                },
+                "y0": {
+                  "type": "number"
+                },
+                "x1": {
+                  "type": "number"
+                },
+                "y1": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "x0",
+                "y0",
+                "x1",
+                "y1"
+              ],
+              "additionalProperties": false
+            },
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "describe": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "head",
+                      "skin",
+                      "hair",
+                      "headwear",
+                      "eyes",
+                      "brows",
+                      "nose",
+                      "mouth",
+                      "facial-hair",
+                      "ears",
+                      "glasses",
+                      "neck",
+                      "torso",
+                      "arm",
+                      "hand",
+                      "legs",
+                      "feet",
+                      "clothing",
+                      "accessory",
+                      "prop",
+                      "text",
+                      "surface",
+                      "shadow",
+                      "other"
+                    ]
+                  },
+                  "thin": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "name",
+                  "describe",
+                  "kind",
+                  "thin"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "name",
+            "describe",
+            "kind",
+            "box",
+            "parts"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "subjects"
+    ],
+    "additionalProperties": false
+  },
+  "response_text": "{\"subjects\": [{\"name\": \"Backdrop\", \"describe\": \"the pale cream textured background with soft glow\", \"kind\": \"background\", \"box\": {\"x0\": 0, \"y0\": 0, \"x1\": 1, \"y1\": 1}, \"parts\": [{\"name\": \"Paper surface\", \"describe\": \"the pale cream grainy paper surface\", \"kind\": \"surface\", \"thin\": false}, {\"name\": \"Orange glow\", \"describe\": \"the soft orange dotted glow behind phone\", \"kind\": \"other\", \"thin\": false}]}, {\"name\": \"Section label\", \"describe\": \"the small gray monospace label at top left\", \"kind\": \"type\", \"box\": {\"x0\": 0.084, \"y0\": 0.065, \"x1\": 0.263, \"y1\": 0.082}, \"parts\": [{\"name\": \"Label text\", \"describe\": \"the small gray monospace words\", \"kind\": \"text\", \"thin\": true}]}, {\"name\": \"Corner label\", \"describe\": \"the small gray uppercase monospace label top right\", \"kind\": \"type\", \"box\": {\"x0\": 0.63, \"y0\": 0.065, \"x1\": 0.92, \"y1\": 0.082}, \"parts\": [{\"name\": \"Label text\", \"describe\": \"the gray uppercase monospace words\", \"kind\": \"text\", \"thin\": true}]}, {\"name\": \"Headline\", \"describe\": \"the large black headline with orange script word\", \"kind\": \"type\", \"box\": {\"x0\": 0.082, \"y0\": 0.133, \"x1\": 0.613, \"y1\": 0.19}, \"parts\": [{\"name\": \"Plain words\", \"describe\": \"the bold black sans serif words\", \"kind\": \"text\", \"thin\": false}, {\"name\": \"Accent word\", \"describe\": \"the orange italic serif word\", \"kind\": \"text\", \"thin\": false}]}, {\"name\": \"Note card\", \"describe\": \"the white note card held by orange tape\", \"kind\": \"prop\", \"box\": {\"x0\": 0.028, \"y0\": 0.318, \"x1\": 0.546, \"y1\": 0.513}, \"parts\": [{\"name\": \"Card shadow\", \"describe\": \"the gray dotted shadow under the card\", \"kind\": \"shadow\", \"thin\": false}, {\"name\": \"Card\", \"describe\": \"the white card with black outline\", \"kind\": \"surface\", \"thin\": false}, {\"name\": \"Card lettering\", \"describe\": \"the bold black uppercase lettering\", \"kind\": \"text\", \"thin\": false}, {\"name\": \"Underlines\", \"describe\": \"the orange hand-drawn underlines\", \"kind\": \"other\", \"thin\": true}, {\"name\": \"Tape strips\", \"describe\": \"the orange tape strips on top corners\", \"kind\": \"accessory\", \"thin\": false}]}, {\"name\": \"Phone\", \"describe\": \"the orange smartphone showing an incoming call\", \"kind\": \"prop\", \"box\": {\"x0\": 0.553, \"y0\": 0.274, \"x1\": 0.958, \"y1\": 0.68}, \"parts\": [{\"name\": \"Dotted shadow\", \"describe\": \"the dark dotted shadow beside the phone\", \"kind\": \"shadow\", \"thin\": false}, {\"name\": \"Phone body\", \"describe\": \"the orange phone frame with side buttons\", \"kind\": \"surface\", \"thin\": false}, {\"name\": \"Screen\", \"describe\": \"the dark brown call screen\", \"kind\": \"surface\", \"thin\": false}, {\"name\": \"Status bar\", \"describe\": \"the white time and signal icons\", \"kind\": \"other\", \"thin\": true}, {\"name\": \"Caller text\", \"describe\": \"the white caller name lettering\", \"kind\": \"text\", \"thin\": false}, {\"name\": \"Caller avatar\", \"describe\": \"the round avatar with orange starburst\", \"kind\": \"other\", \"thin\": false}, {\"name\": \"Call buttons\", \"describe\": \"the round reminder and message buttons\", \"kind\": \"other\", \"thin\": false}, {\"name\": \"Answer slider\", \"describe\": \"the dark slider with green phone button\", \"kind\": \"other\", \"thin\": false}, {\"name\": \"Home bar\", \"describe\": \"the white home indicator line\", \"kind\": \"other\", \"thin\": true}]}, {\"name\": \"Presenter\", \"describe\": \"the man in a cream cap and green jacket\", \"kind\": \"character\", \"box\": {\"x0\": 0.565, \"y0\": 0.725, \"x1\": 0.99, \"y1\": 1}, \"parts\": [{\"name\": \"Dotted shadow\", \"describe\": \"the black dotted shadow behind the man\", \"kind\": \"shadow\", \"thin\": false}, {\"name\": \"Neck\", \"describe\": \"the tan skin of the neck\", \"kind\": \"neck\", \"thin\": false}, {\"name\": \"T-shirt\", \"describe\": \"the black crew neck t-shirt\", \"kind\": \"clothing\", \"thin\": false}, {\"name\": \"Jacket\", \"describe\": \"the dark green open jacket\", \"kind\": \"clothing\", \"thin\": false}, {\"name\": \"Ears\", \"describe\": \"the tan ears beside the glasses\", \"kind\": \"ears\", \"thin\": false}, {\"name\": \"Face skin\", \"describe\": \"the tan skin of the face\", \"kind\": \"skin\", \"thin\": false}, {\"name\": \"Beard\", \"describe\": \"the short ginger beard and mustache\", \"kind\": \"facial-hair\", \"thin\": false}, {\"name\": \"Mouth\", \"describe\": \"the smiling open mouth\", \"kind\": \"mouth\", \"thin\": true}, {\"name\": \"Nose\", \"describe\": \"the rounded tan nose\", \"kind\": \"nose\", \"thin\": true}, {\"name\": \"Eyes\", \"describe\": \"the brown eyes looking sideways\", \"kind\": \"eyes\", \"thin\": true}, {\"name\": \"Brows\", \"describe\": \"the ginger eyebrows\", \"kind\": \"brows\", \"thin\": true}, {\"name\": \"Glasses\", \"describe\": \"the black rectangular glasses frame\", \"kind\": \"glasses\", \"thin\": true}, {\"name\": \"Cap crown\", \"describe\": \"the cream trucker cap crown\", \"kind\": \"headwear\", \"thin\": false}, {\"name\": \"Cap brim\", \"describe\": \"the dark green cap brim\", \"kind\": \"headwear\", \"thin\": false}, {\"name\": \"Cap badge\", \"describe\": \"the green-bordered dog patch on cap\", \"kind\": \"headwear\", \"thin\": false}]}]}",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5163,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 2198,
+    "output_tokens_details": {
+      "thinking_tokens": 321
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5163,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2198,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 5163,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5163
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "request_id": "c9e69eb9-a7fd-438b-9ae8-41c9503709fc",
+  "seconds": 19.36,
+  "error": null,
+  "backend": "claude_code",
+  "list_cost_usd": 0.085272
+}

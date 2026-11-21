@@ -1,0 +1,261 @@
+{
+ "id": "r3-section-label",
+ "found": true,
+ "text": "// 04 — the call",
+ "lines": [
+  "// 04 — the call"
+ ],
+ "case": "lower",
+ "box": [
+  99,
+  150,
+  369,
+  185
+ ],
+ "align": "left",
+ "slant": 0.0,
+ "letter_height": 22,
+ "x_height": 16,
+ "glyph_height": 21.0,
+ "stroke": 6.0,
+ "line_height": null,
+ "fill": "#7d7b76",
+ "outline": null,
+ "soft_edge": 3,
+ "shadow": null,
+ "font": {
+  "family": "Space Mono",
+  "weight": 700,
+  "italic": false,
+  "file": "assets/fonts/google/SpaceMono-700.ttf",
+  "source": "https://fonts.google.com/specimen/Space+Mono",
+  "score": 0.2949,
+  "margin": 0.022,
+  "match": "poor"
+ },
+ "match": "poor",
+ "styles": [
+  {
+   "look": "bold monospace sans, warm grey",
+   "text": "// 04 — the call",
+   "fill": "#7d7b76",
+   "candidates": [
+    {
+     "family": "Space Mono",
+     "weight": 700,
+     "italic": false,
+     "score": 0.2949,
+     "iou": 0.328,
+     "tracking": -0.0752,
+     "stroke_ratio": 0.875
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 700,
+     "italic": false,
+     "score": 0.2729,
+     "iou": 0.2996,
+     "tracking": -0.0645,
+     "stroke_ratio": 0.968
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 700,
+     "italic": false,
+     "score": 0.2718,
+     "iou": 0.3086,
+     "tracking": -0.0813,
+     "stroke_ratio": 0.811
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.269,
+     "iou": 0.2957,
+     "tracking": -0.0645,
+     "stroke_ratio": 1.134
+    },
+    {
+     "family": "DM Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2639,
+     "iou": 0.3177,
+     "tracking": -0.1097,
+     "stroke_ratio": 0.961
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2556,
+     "iou": 0.291,
+     "tracking": -0.0791,
+     "stroke_ratio": 1.093
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.255,
+     "iou": 0.2817,
+     "tracking": -0.0645,
+     "stroke_ratio": 1.008
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.254,
+     "iou": 0.2894,
+     "tracking": -0.0791,
+     "stroke_ratio": 0.943
+    },
+    {
+     "family": "DM Sans",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2419,
+     "iou": 0.2712,
+     "tracking": 0.0688,
+     "stroke_ratio": 1.093
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2275,
+     "iou": 0.2867,
+     "tracking": -0.1186,
+     "stroke_ratio": 0.873
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 600,
+     "italic": false,
+     "score": 0.2126,
+     "iou": 0.2333,
+     "tracking": 0.0545,
+     "stroke_ratio": 0.931
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 700,
+     "italic": false,
+     "score": 0.2069,
+     "iou": 0.2678,
+     "tracking": -0.1215,
+     "stroke_ratio": 0.795
+    },
+    {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1865,
+     "iou": 0.2195,
+     "tracking": 0.075,
+     "stroke_ratio": 1.123
+    },
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true,
+     "score": 0.1049,
+     "iou": 0.211,
+     "tracking": 0.1969,
+     "stroke_ratio": 1.637
+    },
+    {
+     "family": "Space Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.0,
+     "error": "not available from Google Fonts"
+    }
+   ],
+   "size": 31.0,
+   "cap_height": 22,
+   "x_height": 16,
+   "font": {
+    "family": "Space Mono",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/SpaceMono-700.ttf",
+    "source": "https://fonts.google.com/specimen/Space+Mono",
+    "score": 0.2949,
+    "margin": 0.022,
+    "match": "poor"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "// 04 — the call",
+   "fill": "#7b7974",
+   "box": [
+    102,
+    153,
+    366,
+    182
+   ],
+   "size": 31.0,
+   "tracking": -2.33,
+   "x": 99.0,
+   "baseline": 178.0
+  }
+ ],
+ "picture": [
+  1170,
+  2275
+ ],
+ "reading": {
+  "lines": [
+   "// 04 — the call"
+  ],
+  "styles": [
+   {
+    "look": "bold monospace sans, warm grey",
+    "fonts": [
+     {
+      "family": "JetBrains Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Space Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "IBM Plex Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Roboto Mono",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "DM Mono",
+      "weight": 500,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "// 04 — the call",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"99.0\" y=\"178.0\" font-family=\"&apos;Space Mono&apos;\" font-weight=\"700\" font-style=\"normal\" font-size=\"31.0\" letter-spacing=\"-2.33\" fill=\"#7b7974\" xml:space=\"preserve\">// 04 — the call</text>",
+ "drawn_by": "browser",
+ "diff": 0.0465,
+ "seconds": 0.8
+}

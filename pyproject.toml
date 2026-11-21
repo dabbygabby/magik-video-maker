@@ -15,6 +15,10 @@ dependencies = [
   "anthropic>=0.40",
   "faster-whisper>=1.1",
   "numpy",
+  "vtracer>=1.0.0a4",          # studio looks v3: classical raster-to-vector tracer (pre-release line has Config / cutout)
+  "pillow>=10",                # studio looks: cropping reference screenshots, side-by-side comparisons
+  "fastapi>=0.165.0",
+  "uvicorn[standard]>=0.54.0",
 ]
 
 [project.optional-dependencies]

@@ -1,0 +1,43 @@
+{
+ "lines": [
+  "MISSION: INFECT EVERYONE"
+ ],
+ "styles": [
+  {
+   "look": "extra-bold italic geometric sans caps, dark green",
+   "fonts": [
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": true
+    },
+    {
+     "family": "Poppins",
+     "weight": 800,
+     "italic": true
+    },
+    {
+     "family": "Montserrat",
+     "weight": 900,
+     "italic": true
+    },
+    {
+     "family": "Raleway",
+     "weight": 900,
+     "italic": true
+    },
+    {
+     "family": "Nunito Sans",
+     "weight": 900,
+     "italic": true
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "MISSION: INFECT EVERYONE",
+   "style": 0
+  }
+ ]
+}

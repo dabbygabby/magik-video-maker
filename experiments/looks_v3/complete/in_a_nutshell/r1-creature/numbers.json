@@ -1,0 +1,31 @@
+{
+ "hidden": 0.4109,
+ "covered": 0.0549,
+ "seen_through": 0.3559,
+ "open": 0.0,
+ "filled": 1.0,
+ "cut": 0.0329,
+ "chord": 0.1473,
+ "line": "41% was behind the layered purple and blue cartoon clouds",
+ "flag": "too hidden: only 59% of it is seen in the clear",
+ "by": [
+  {
+   "id": "r1-clouds",
+   "name": "the layered purple and blue cartoon clouds",
+   "share": 0.4104
+  }
+ ],
+ "parts": {
+  "body": 0.3929,
+  "arms": 0.9735
+ },
+ "diff_before_all": 0.1605,
+ "diff_after_all": 0.2058,
+ "diff_before_comparable": 0.0661,
+ "diff_after_comparable": 0.0661,
+ "outline_drawn_before": 0.5891,
+ "outline_drawn_after": 0.9995,
+ "shapes": 23,
+ "guessed_shapes": 5,
+ "seconds": 8.3
+}

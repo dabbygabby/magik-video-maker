@@ -162,3 +162,23 @@ def test_scene_take_one_call_per_scene(job, fake_tts, monkeypatch):
     assert lines[0]["start"] < lines[0]["end"] <= lines[1]["start"] < lines[1]["end"]
     words = json.loads((job.dir / "words.json").read_text())["words"]
     assert [w["w"] for w in words] == ["Ek", "do", "Teen", "char"]
+
+
+def test_strip_tags_drops_bracketed_directions():
+    from reelgen.voice import strip_tags
+    words = [{"w": w, "start": 0, "end": 0} for w in ["[quietly,", "with", "fear]", "पापा", "[sighs]", "सुनो"]]
+    assert [w["w"] for w in strip_tags(words)] == ["पापा", "सुनो"]
+
+
+def test_take_units_split_where_the_voice_changes():
+    from reelgen.voice import take_units
+    ln = lambda sc, sp: {"scene": sc, "speaker": sp, "delivery": "", "voice_note": "", "voice_take": 0}  # noqa: E731
+    lines = [ln("a", "narrator"), ln("a", "rakesh"), ln("a", "narrator"), ln("a", "sunita"), ln("b", "narrator")]
+    assert take_units(lines) == [[0, 1, 2, 3], [4]], "one voice: one take per scene, as before"
+    assert take_units(lines, {"rakesh": "V2"}, "V1") == [[0], [1], [2, 3], [4]], "sunita has no voice: narrator reads"
+
+
+def test_cache_key_take_and_old_keys():
+    from reelgen.voice import cache_key
+    assert cache_key("v", "m", "t", "", "") == cache_key("v", "m", "t", "", "", take=0), "existing caches stay valid"
+    assert cache_key("v", "m", "t", "", "", take=1) != cache_key("v", "m", "t", "", "")

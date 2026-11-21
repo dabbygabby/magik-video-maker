@@ -1,0 +1,83 @@
+{
+ "tag": "lowpoly_ui_presence",
+ "answers": {
+  "status_bar": {
+   "type": "noul",
+   "noul": 0.98
+  },
+  "back_arrow": {
+   "type": "noul",
+   "noul": 0.97
+  },
+  "plus_icon": {
+   "type": "noul",
+   "noul": 0.03
+  },
+  "search_icon": {
+   "type": "noul",
+   "noul": 0.97
+  },
+  "tabs_text": {
+   "type": "noul",
+   "noul": 0.03
+  },
+  "like": {
+   "type": "noul",
+   "noul": 0.98
+  },
+  "comment": {
+   "type": "noul",
+   "noul": 0.97
+  },
+  "repost": {
+   "type": "noul",
+   "noul": 0.94
+  },
+  "send": {
+   "type": "noul",
+   "noul": 0.53
+  },
+  "save": {
+   "type": "noul",
+   "noul": 0.95
+  },
+  "more": {
+   "type": "noul",
+   "noul": 0.64
+  },
+  "avatar": {
+   "type": "noul",
+   "noul": 0.96
+  },
+  "account_text": {
+   "type": "noul",
+   "noul": 0.98
+  },
+  "follow_button": {
+   "type": "noul",
+   "noul": 0.98
+  },
+  "post_caption": {
+   "type": "noul",
+   "noul": 0.94
+  },
+  "video_caption": {
+   "type": "noul",
+   "noul": 0.83
+  }
+ },
+ "latency_s": 0.46,
+ "usage": {
+  "input_tokens": 3963,
+  "output_tokens": 270
+ },
+ "image_size": [
+  805,
+  1568
+ ],
+ "questions": 16,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

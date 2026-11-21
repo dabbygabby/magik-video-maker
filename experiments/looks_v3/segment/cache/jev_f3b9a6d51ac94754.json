@@ -1,0 +1,169 @@
+{
+ "model": "jev-1.14.0",
+ "answers": {
+  "q0": {
+   "type": "box",
+   "box": {
+    "top": 0.04,
+    "bottom": 0.97,
+    "left": 0.57,
+    "right": 0.82
+   },
+   "confidence": 0.14
+  },
+  "q1": {
+   "type": "box",
+   "box": {
+    "top": 0.65,
+    "bottom": 0.78,
+    "left": 0.33,
+    "right": 0.66
+   },
+   "confidence": 0.68
+  },
+  "q2": {
+   "type": "box",
+   "box": {
+    "top": 0.69,
+    "bottom": 1.0,
+    "left": 0.34,
+    "right": 0.65
+   },
+   "confidence": 0.84
+  },
+  "q3": {
+   "type": "box",
+   "box": {
+    "top": 0.63,
+    "bottom": 0.99,
+    "left": 0.05,
+    "right": 0.93
+   },
+   "confidence": 0.73
+  },
+  "q4": {
+   "type": "box",
+   "box": {
+    "top": 0.37,
+    "bottom": 0.51,
+    "left": 0.25,
+    "right": 0.32
+   },
+   "confidence": 0.19
+  },
+  "q5": {
+   "type": "box",
+   "box": {
+    "top": 0.32,
+    "bottom": 0.68,
+    "left": 0.27,
+    "right": 0.76
+   },
+   "confidence": 0.53
+  },
+  "q6": {
+   "type": "box",
+   "box": {
+    "top": 0.48,
+    "bottom": 0.66,
+    "left": 0.32,
+    "right": 0.66
+   },
+   "confidence": 0.73
+  },
+  "q7": {
+   "type": "box",
+   "box": {
+    "top": 0.51,
+    "bottom": 0.56,
+    "left": 0.42,
+    "right": 0.6
+   },
+   "confidence": 0.82
+  },
+  "q8": {
+   "type": "box",
+   "box": {
+    "top": 0.37,
+    "bottom": 0.51,
+    "left": 0.45,
+    "right": 0.54
+   },
+   "confidence": 0.86
+  },
+  "q9": {
+   "type": "box",
+   "box": {
+    "top": 0.38,
+    "bottom": 0.44,
+    "left": 0.35,
+    "right": 0.47
+   },
+   "confidence": 0.41
+  },
+  "q10": {
+   "type": "box",
+   "box": {
+    "top": 0.31,
+    "bottom": 0.38,
+    "left": 0.29,
+    "right": 0.47
+   },
+   "confidence": 0.68
+  },
+  "q11": {
+   "type": "box",
+   "box": {
+    "top": 0.35,
+    "bottom": 0.49,
+    "left": 0.25,
+    "right": 0.78
+   },
+   "confidence": 0.85
+  },
+  "q12": {
+   "type": "box",
+   "box": {
+    "top": 0.47,
+    "bottom": 0.49,
+    "left": 0.75,
+    "right": 0.81
+   },
+   "confidence": 0.62
+  },
+  "q13": {
+   "type": "box",
+   "box": {
+    "top": 0.08,
+    "bottom": 0.35,
+    "left": 0.22,
+    "right": 0.8
+   },
+   "confidence": 0.81
+  },
+  "q14": {
+   "type": "box",
+   "box": {
+    "top": 0.26,
+    "bottom": 0.4,
+    "left": 0.17,
+    "right": 0.79
+   },
+   "confidence": 0.69
+  },
+  "q15": {
+   "type": "box",
+   "box": {
+    "top": 0.1,
+    "bottom": 0.3,
+    "left": 0.36,
+    "right": 0.63
+   },
+   "confidence": 0.91
+  }
+ },
+ "usage": {
+  "input_tokens": 4184,
+  "output_tokens": 282
+ }
+}

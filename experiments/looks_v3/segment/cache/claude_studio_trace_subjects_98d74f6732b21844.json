@@ -1,0 +1,132 @@
+{
+ "subjects": [
+  {
+   "id": "presenter",
+   "name": "the bearded man in a cream cap and green jacket",
+   "kind": "character",
+   "box": {
+    "x0": 0.11,
+    "y0": 0.08,
+    "x1": 0.97,
+    "y1": 1
+   },
+   "parts": [
+    {
+     "id": "halftone-shadow",
+     "name": "the black halftone dot shadow",
+     "kind": "shadow",
+     "thin": false
+    },
+    {
+     "id": "neck",
+     "name": "the tan skin neck",
+     "kind": "neck",
+     "thin": false
+    },
+    {
+     "id": "t-shirt",
+     "name": "the black crew neck t-shirt",
+     "kind": "clothing",
+     "thin": false
+    },
+    {
+     "id": "jacket",
+     "name": "the dark green open shirt jacket",
+     "kind": "clothing",
+     "thin": false
+    },
+    {
+     "id": "ears",
+     "name": "the tan ears",
+     "kind": "ears",
+     "thin": false
+    },
+    {
+     "id": "face",
+     "name": "the tan face skin",
+     "kind": "skin",
+     "thin": false
+    },
+    {
+     "id": "beard",
+     "name": "the ginger beard and moustache",
+     "kind": "facial-hair",
+     "thin": false
+    },
+    {
+     "id": "mouth",
+     "name": "the smiling open mouth",
+     "kind": "mouth",
+     "thin": true
+    },
+    {
+     "id": "nose",
+     "name": "the rounded nose",
+     "kind": "nose",
+     "thin": true
+    },
+    {
+     "id": "eyes",
+     "name": "the blue gray eyes",
+     "kind": "eyes",
+     "thin": true
+    },
+    {
+     "id": "brows",
+     "name": "the ginger eyebrows",
+     "kind": "brows",
+     "thin": true
+    },
+    {
+     "id": "glasses",
+     "name": "the thick black glasses frame",
+     "kind": "glasses",
+     "thin": true
+    },
+    {
+     "id": "earring",
+     "name": "the small earring on the ear",
+     "kind": "accessory",
+     "thin": true
+    },
+    {
+     "id": "cap-crown",
+     "name": "the cream trucker cap crown",
+     "kind": "headwear",
+     "thin": false
+    },
+    {
+     "id": "cap-brim",
+     "name": "the dark green cap brim",
+     "kind": "headwear",
+     "thin": false
+    },
+    {
+     "id": "cap-badge",
+     "name": "the green framed dog portrait patch",
+     "kind": "headwear",
+     "thin": false
+    }
+   ]
+  },
+  {
+   "id": "backdrop",
+   "name": "the light gray dotted backdrop",
+   "kind": "background",
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 1,
+    "y1": 1
+   },
+   "parts": [
+    {
+     "id": "surface",
+     "name": "the light gray dotted surface",
+     "kind": "surface",
+     "thin": false
+    }
+   ]
+  }
+ ]
+}

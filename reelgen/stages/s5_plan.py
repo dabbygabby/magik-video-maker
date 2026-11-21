@@ -16,6 +16,7 @@ from rich.table import Table
 from reelgen.captions import group_captions
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
+from reelgen import rig as rigmod
 from reelgen import staging
 
 NAME = "plan"
@@ -48,6 +49,11 @@ ACTION_HELP = {
     "step_forward": "character slides a little forwards, the way it faces; persists to the end of the shot",
     "freeze": "all idle breathing stops from this moment to the end of the shot (dread)",
 }
+# Whole-arm gestures of a character with a rubber-hose rig (docs/rig.md). The kit plays them as poses of jointed
+# limbs; a character without a rig can't do them, and validate_plan says so.
+GESTURES = rigmod.gesture_help()
+ACTIONS = ACTIONS + list(GESTURES)
+ACTION_HELP.update({k: f"{v}; only for a `jointed` character, standing or sitting in front view" for k, v in GESTURES.items()})
 CAMERA_TYPES = ["static", "push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "drift"]
 FRAMINGS = ["wide", "medium", "close_up"]
 POSES = ["standing", "sitting", "kneeling", "lying"]
@@ -168,8 +174,16 @@ HEAD_TOP_MIN, HEAD_BOTTOM_MAX = 260, 990
 
 def pose_names(bible_char: dict | None) -> list[str]:
     """Poses a character has: standing always, then the bible's `poses` keys in canonical order."""
-    have = (bible_char or {}).get("poses") or {}
+    have = set((bible_char or {}).get("poses") or {}) | set(rigmod.bible_stances(bible_char))
     return ["standing"] + [p for p in POSES if p != "standing" and p in have]
+
+
+def jointed_line(bible_char: dict | None) -> dict:
+    """{"jointed": ...} for a character with a rig (what its limbs can do, for the planner's character list), else {}."""
+    if not rigmod.hose_file(bible_char):
+        return {}
+    return {"jointed": "yes: its arms bend. Acting can use " + ", ".join(GESTURES) + "; a hand can `reach` to "
+                       + ", ".join(rigmod.spot_names()) + " or to a prop nobody holds"}
 
 
 def pose_entry(bible_char: dict | None, pose: str = "standing") -> dict:
@@ -389,6 +403,9 @@ def validate_plan(data: dict, ctx: dict) -> None:
                                 f"({a}-{b}). Use a time inside the shot.")
                 if ac["do"] not in ACTIONS:
                     errs.append(f"{sid}: {cid} unknown action {ac['do']!r}.")
+                elif ac["do"] in GESTURES and not rigmod.hose_file(bc):
+                    errs.append(f"{sid}: {cid} can't do {ac['do']!r}: only a `jointed` character can. For {cid} use "
+                                f"arm_raise_l/r, point_l/r or a face action.")
                 if not 0.1 <= ac["dur"] <= 6:
                     errs.append(f"{sid}: {cid} acting {ac['do']} dur={ac['dur']} must be 0.1-6 s. Set dur to 6 or less "
                                 f"(for freeze, step_back and step_forward dur is ignored: they last to the end of the shot).")
@@ -469,7 +486,7 @@ def _prompt_vars(select: dict, words: dict, bible: dict, duration: float, groups
             "id": c["id"], "name": c["name"], "role": c["role"], "look": c["look"],
             "acting_notes": c["acting_notes"], "gestures": c["gestures"], "scale": c["scale"],
             "poses": ", ".join(pose_names(c)), "head": _head_line(c),
-        })
+        } | jointed_line(c))
     settings = [{k: s[k] for k in ("id", "name", "description", "time_of_day", "lighting")}
                 for s in bible["settings"]]
     return {
@@ -829,7 +846,7 @@ def run_long(job: Job, cfg: dict, select: dict, wdata: dict, bible: dict, durati
 # ---------------------------------------------------------------- series mode (script-first, plan v2)
 TRANSITIONS_V2 = TRANSITIONS + ["match_cut", "whip_pan", "zoom_through", "cross_dissolve", "flash", "continuous"]
 VIEWS = ["front", "three_quarter"]
-ACTION_KINDS = ["walk_to", "turn", "pose_to"]
+ACTION_KINDS = ["walk_to", "turn", "pose_to", "reach"]
 HANDS = ["l", "r"]
 SERIES_SHOT_MIN, SERIES_SHOT_MAX = 1.5, 6.0
 LINE_SNAP_TOL = 0.3          # a shot start this close to a line start snaps onto it
@@ -838,6 +855,9 @@ SERIES_ACTION_HELP = {
     "walk_to": "walk to ground point x,y over dur seconds starting at t (cross the frame, approach, back away)",
     "turn": "at t, switch to `view` and/or `facing` (look at something, turn away)",
     "pose_to": "at t, change to another pose (kneel down, sit up, lie still)",
+    "reach": "from t, `hand` (l or r) goes to `to` and stays for dur seconds, then goes back; `to` is a spot on the "
+             "character's own body (" + ", ".join(rigmod.spot_names()) + ") or the id of a prop in this shot that nobody "
+             "holds (tap the phone, press a button, touch the screen); only for a `jointed` character",
 }
 
 
@@ -858,6 +878,7 @@ PLAN_SCHEMA_V2 = _obj({
             "actions": _arr(_obj({
                 "kind": _enum(ACTION_KINDS), "t": _N, "dur": _N, "x": _N, "y": _N,
                 "view": _enum(VIEWS + [KEEP]), "facing": _enum(["left", "right", KEEP]), "pose": _S,
+                "hand": _enum(HANDS + [KEEP]), "to": _S,
             })),
             "speaking": _arr(_obj({"start": _N, "end": _N})),
         })),
@@ -934,7 +955,8 @@ def normalize_series_shots(shots: list[dict]) -> list[dict]:
     """Null the fields that don't apply: a prop that isn't held has no hand; an action keeps only the fields
     its kind uses."""
     out = copy.deepcopy(shots)
-    keep = {"walk_to": {"x", "y", "dur"}, "turn": {"view", "facing"}, "pose_to": {"pose"}}
+    keep = {"walk_to": {"x", "y", "dur"}, "turn": {"view", "facing"}, "pose_to": {"pose"},
+            "reach": {"dur", "hand", "to"}}
     blank = (None, "", KEEP)
     for s in out:
         _absolute_times(s)
@@ -950,7 +972,7 @@ def normalize_series_shots(shots: list[dict]) -> list[dict]:
                 p["aim"] = None
         for c in s.get("characters", []):
             for ac in c.get("actions", []):
-                for k in ("dur", "x", "y", "view", "facing", "pose"):
+                for k in ("dur", "x", "y", "view", "facing", "pose", "hand", "to"):
                     if k not in keep.get(ac.get("kind"), set()) or ac.get(k) in blank:
                         ac[k] = None
     return out
@@ -1278,6 +1300,16 @@ def series_errors(shots: list[dict], ctx: dict) -> list[str]:
                     if ac.get("pose") not in poses:
                         errs.append(f"{what}: {cid} has no {ac.get('pose')!r} pose. Available poses: "
                                     f"{', '.join(poses)}.")
+                elif kind == "reach":
+                    free = sorted({p.get("inst") or p.get("id") for p in s.get("props", []) if not p.get("held_by")} - {None})
+                    if not rigmod.hose_file(bc):
+                        errs.append(f"{what}: {cid} is not `jointed`, so it can't reach. Use arm_raise_l/r or point_l/r.")
+                    elif ac.get("hand") not in HANDS:
+                        errs.append(f"{what} needs hand 'l' or 'r'.")
+                    elif ac.get("to") not in set(rigmod.spot_names()) | set(free):
+                        errs.append(f"{what}: can't reach {ac.get('to')!r}. Use a spot on its own body "
+                                    f"({', '.join(rigmod.spot_names())})"
+                                    + (f" or a prop of this shot that nobody holds ({', '.join(free)})." if free else "."))
             mine = [(float(ln["start"]), float(ln["end"])) for ln in lines if ln["speaker"] == cid]
             for sp in c.get("speaking", []):
                 if sp["start"] >= sp["end"]:
@@ -1346,6 +1378,7 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
         e = {"id": c["id"], "name": c.get("name"), "role": c.get("role"), "look": c.get("look"),
              "acting_notes": c.get("acting_notes"), "scale": c.get("scale"),
              "poses": ", ".join(pose_names(c)), "views": ", ".join(view_names(c)), "head": _head_line(c)}
+        e |= jointed_line(c)
         if view_names(c)[1:]:
             e["view_heads"] = _view_head_lines(c)
         chars.append(e)
@@ -1441,9 +1474,16 @@ def run_series(job: Job, cfg: dict) -> None:
 
     t0 = time.time()
     llm = LLM(cfg, job.llm_dir)
+    # the studio's storyboard redo: a note on the current plan ("in shot s3, ..."); the previous shots go with it
+    note = (job.extra.get("plan_note") or "").strip() or None
+    previous = None
+    if note and job.path("plan.json").exists():
+        old = job.read_json("plan.json")
+        previous = {"shots": old.get("shots") or [], "emphasis": [{"id": c["id"], "word": c.get("emphasis") or ""}
+                                                                for c in old.get("captions") or []]}
     data = llm.ask("s5_plan_script", series_prompt_vars(select, bible, part, lines, ctx), schema=PLAN_SCHEMA_V2,
                    model=cfg.get("model_plan", cfg["model_default"]), effort=cfg.get("plan_effort", "medium"),
-                   max_tokens=64000, validate=lambda d: check_series(d, ctx), retries=2)
+                   max_tokens=64000, validate=lambda d: check_series(d, ctx), retries=2, note=note, previous=previous)
     shots = check_series(data, ctx)
     emph = {e["id"]: e["word"] for e in data["emphasis"] if e["word"].strip()}
     captions = [{"id": g["id"], "text": g["text"], "start": g["start"], "end": g["end"],

@@ -1,0 +1,1842 @@
+{
+  "version": 6,
+  "updated": "2026-11-21T15:00:51+05:30",
+  "patterns": [
+    {
+      "id": "P01",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "hook",
+      "applies_to": "all",
+      "statement": "Start speaking on the first frame with the hook line, and put that hook (or the promise headline) on screen as text at the same time.",
+      "number": "first word by 0.5 s; text on screen within 1 s",
+      "evidence": [
+        "reel-001",
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-016",
+        "reel-017",
+        "reel-019",
+        "reel-020",
+        "reel-021",
+        "reel-022",
+        "reel-023",
+        "reel-024",
+        "reel-025",
+        "reel-026",
+        "reel-027",
+        "reel-028",
+        "reel-029",
+        "reel-030",
+        "reel-031",
+        "reel-032",
+        "reel-033",
+        "reel-034",
+        "reel-035",
+        "reel-036"
+      ],
+      "against": [
+        "reel-015",
+        "reel-018"
+      ],
+      "scope_reels": 36,
+      "support": 0.94,
+      "strength": "nearly all",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "promise_proof",
+      "applies_to": "all",
+      "statement": "Make clear what the viewer will get by about 9 s, and back the claim with something shown on screen (a screenshot, a chart, a stat card, example footage or a hard number) by about 11 s.",
+      "number": "promise by 9 s; first on-screen proof by 11 s",
+      "evidence": [
+        "reel-001",
+        "reel-002",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-013",
+        "reel-016",
+        "reel-017",
+        "reel-018",
+        "reel-019",
+        "reel-021",
+        "reel-022",
+        "reel-025",
+        "reel-027",
+        "reel-028",
+        "reel-029",
+        "reel-030",
+        "reel-031",
+        "reel-032",
+        "reel-034",
+        "reel-035",
+        "reel-036"
+      ],
+      "against": [
+        "reel-003",
+        "reel-008",
+        "reel-012",
+        "reel-014",
+        "reel-015",
+        "reel-020",
+        "reel-023",
+        "reel-024",
+        "reel-026",
+        "reel-033"
+      ],
+      "scope_reels": 36,
+      "support": 0.72,
+      "strength": "most",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        },
+        {
+          "pass": 2,
+          "what": "changed",
+          "was": "Make clear what the viewer will get by about 7 s, and back the claim with something shown on screen (a screenshot, a chart, a stat card or a hard number) by about 8 s."
+        },
+        {
+          "pass": 6,
+          "what": "changed",
+          "was": "Make clear what the viewer will get by about 8 s, and back the claim with something shown on screen (a screenshot, a chart, a stat card or a hard number) by about 11 s."
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "structure",
+      "applies_to": "all",
+      "statement": "Build the middle from one repeated unit (an item, a problem then its fix, or a line then its answer), each one adding to the question the hook raised. Hold the biggest payoff, the direct answer to [the hook's question], until late, then close fast.",
+      "number": "payoff at 70-95% of the length",
+      "evidence": [
+        "reel-001",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-015",
+        "reel-016",
+        "reel-017",
+        "reel-019",
+        "reel-021",
+        "reel-024",
+        "reel-025",
+        "reel-026",
+        "reel-027",
+        "reel-028",
+        "reel-029",
+        "reel-032",
+        "reel-034",
+        "reel-035",
+        "reel-036"
+      ],
+      "against": [
+        "reel-002",
+        "reel-009",
+        "reel-014",
+        "reel-018",
+        "reel-020",
+        "reel-022",
+        "reel-023",
+        "reel-030",
+        "reel-031",
+        "reel-033"
+      ],
+      "scope_reels": 36,
+      "support": 0.72,
+      "strength": "most",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        },
+        {
+          "pass": 4,
+          "what": "changed",
+          "was": "Build the middle from one repeated unit (an item, a problem then its fix, or a line then its answer) and hold the biggest payoff until late, then close fast."
+        },
+        {
+          "pass": 6,
+          "what": "changed",
+          "was": "Build the middle from one repeated unit (an item, a problem then its fix, or a line then its answer), hold the biggest payoff until late, then close fast."
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "on_screen_text",
+      "applies_to": "list",
+      "statement": "In a list, give every item an on-screen number or n/N counter that stays visible while the item runs.",
+      "number": "one counter update per item",
+      "evidence": [
+        "reel-001",
+        "reel-002",
+        "reel-006",
+        "reel-007",
+        "reel-010",
+        "reel-011",
+        "reel-019",
+        "reel-021",
+        "reel-023",
+        "reel-025",
+        "reel-032"
+      ],
+      "against": [
+        "reel-026",
+        "reel-027",
+        "reel-030",
+        "reel-034",
+        "reel-035"
+      ],
+      "scope_reels": 16,
+      "support": 0.69,
+      "strength": "most",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        }
+      ]
+    },
+    {
+      "id": "P05",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "on_screen_text",
+      "applies_to": "all",
+      "statement": "Keep text on screen almost the whole reel: captions of the spoken words, with key words in a different colour, plus labels on cards.",
+      "number": "text on at least 90% of seconds",
+      "evidence": [
+        "reel-001",
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-014",
+        "reel-015",
+        "reel-016",
+        "reel-017",
+        "reel-019",
+        "reel-020",
+        "reel-021",
+        "reel-022",
+        "reel-023",
+        "reel-024",
+        "reel-025",
+        "reel-026",
+        "reel-027",
+        "reel-028",
+        "reel-029",
+        "reel-030",
+        "reel-031",
+        "reel-032",
+        "reel-033",
+        "reel-034",
+        "reel-035",
+        "reel-036"
+      ],
+      "against": [
+        "reel-013",
+        "reel-018"
+      ],
+      "scope_reels": 36,
+      "support": 0.94,
+      "strength": "nearly all",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        }
+      ]
+    },
+    {
+      "id": "P06",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "pacing",
+      "applies_to": "all",
+      "statement": "When one narrator teaches or explains, talk continuously with no pauses, at a steady fast pace that does not slow toward the end.",
+      "number": "3.2-4.8 words/s; no pause over 0.6 s",
+      "evidence": [
+        "reel-001",
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-016",
+        "reel-019",
+        "reel-021",
+        "reel-022",
+        "reel-023",
+        "reel-024",
+        "reel-025",
+        "reel-026",
+        "reel-027",
+        "reel-029",
+        "reel-030",
+        "reel-031",
+        "reel-032",
+        "reel-033",
+        "reel-034",
+        "reel-035",
+        "reel-036"
+      ],
+      "against": [
+        "reel-015",
+        "reel-018"
+      ],
+      "scope_reels": 36,
+      "support": 0.78,
+      "strength": "most",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        },
+        {
+          "pass": 3,
+          "what": "changed",
+          "was": "With one narrator, talk continuously with no pauses, at a steady fast pace."
+        }
+      ]
+    },
+    {
+      "id": "P07",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "pacing",
+      "applies_to": "skit",
+      "statement": "In a skit, trade very short lines at a slower pace and leave small pauses between lines for comic timing.",
+      "number": "2.0-2.5 words/s",
+      "evidence": [
+        "reel-008",
+        "reel-013",
+        "reel-014",
+        "reel-017",
+        "reel-020"
+      ],
+      "against": [],
+      "scope_reels": 5,
+      "support": 1.0,
+      "strength": "nearly all",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        },
+        {
+          "pass": 3,
+          "what": "changed",
+          "was": "In a two-character skit, trade very short lines at a slower pace and leave small pauses between lines for comic timing."
+        }
+      ]
+    },
+    {
+      "id": "P08",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "visuals",
+      "applies_to": "all",
+      "statement": "Change the picture (a cut, a new card, an overlay, a zoom or a counter tick) at least every 3 s, so it never sits still.",
+      "number": "no still stretch over 3 s",
+      "evidence": [
+        "reel-001",
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-010",
+        "reel-011",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-017",
+        "reel-020",
+        "reel-021",
+        "reel-024",
+        "reel-025",
+        "reel-026",
+        "reel-027",
+        "reel-028",
+        "reel-030",
+        "reel-031",
+        "reel-032",
+        "reel-033",
+        "reel-034",
+        "reel-035",
+        "reel-036"
+      ],
+      "against": [
+        "reel-009",
+        "reel-012",
+        "reel-016",
+        "reel-018",
+        "reel-019",
+        "reel-022",
+        "reel-023",
+        "reel-029"
+      ],
+      "scope_reels": 36,
+      "support": 0.78,
+      "strength": "most",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        },
+        {
+          "pass": 2,
+          "what": "changed",
+          "was": "Change the picture (a cut, a new card, an overlay, a zoom or a counter tick) at least every 3 s, and keep a face (real or a cartoon presenter) on screen most of the time."
+        }
+      ]
+    },
+    {
+      "id": "P09",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "turns",
+      "applies_to": "all",
+      "statement": "Change direction regularly with a 'but', a reveal or an escalation that raises a new problem or raises the stakes.",
+      "number": "at least 4 turns a minute",
+      "evidence": [
+        "reel-002",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-016",
+        "reel-017",
+        "reel-018",
+        "reel-020",
+        "reel-021",
+        "reel-022",
+        "reel-023",
+        "reel-024",
+        "reel-027",
+        "reel-028",
+        "reel-030",
+        "reel-031",
+        "reel-033",
+        "reel-034",
+        "reel-036"
+      ],
+      "against": [
+        "reel-001",
+        "reel-003",
+        "reel-019",
+        "reel-025",
+        "reel-026",
+        "reel-029",
+        "reel-032",
+        "reel-035"
+      ],
+      "scope_reels": 36,
+      "support": 0.78,
+      "strength": "most",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        }
+      ]
+    },
+    {
+      "id": "P10",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "ending_ask",
+      "applies_to": "all",
+      "statement": "End within a few seconds of the payoff on either one short ask (comment [keyword] or follow for [next part]) or a punchline. Never recap the body.",
+      "number": "ask at most 6 s",
+      "evidence": [
+        "reel-002",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-010",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-016",
+        "reel-017",
+        "reel-021",
+        "reel-022",
+        "reel-023",
+        "reel-025",
+        "reel-027",
+        "reel-028",
+        "reel-030",
+        "reel-031",
+        "reel-033",
+        "reel-034"
+      ],
+      "against": [
+        "reel-011",
+        "reel-018",
+        "reel-019",
+        "reel-024",
+        "reel-026",
+        "reel-032",
+        "reel-035",
+        "reel-036"
+      ],
+      "scope_reels": 36,
+      "support": 0.64,
+      "strength": "most",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        }
+      ]
+    },
+    {
+      "id": "P11",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "ending_ask",
+      "applies_to": "skit",
+      "statement": "End a skit on a punchline that calls back a detail or a catchphrase set up earlier, with no ask to the viewer.",
+      "number": "",
+      "evidence": [
+        "reel-008",
+        "reel-013",
+        "reel-014",
+        "reel-017"
+      ],
+      "against": [
+        "reel-020"
+      ],
+      "scope_reels": 5,
+      "support": 0.8,
+      "strength": "nearly all",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        }
+      ]
+    },
+    {
+      "id": "P12",
+      "status": "dropped",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "emotion",
+      "applies_to": "all",
+      "statement": "In reels over 40 s, drop at least one joke or playful aside into the middle without slowing the pace, while keeping curiosity and stakes running.",
+      "number": "at least 1 joke per reel over 40 s",
+      "evidence": [
+        "reel-005",
+        "reel-006",
+        "reel-008",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-016",
+        "reel-017",
+        "reel-018"
+      ],
+      "against": [
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-009",
+        "reel-010",
+        "reel-019",
+        "reel-020",
+        "reel-021"
+      ],
+      "scope_reels": 21,
+      "support": 0.52,
+      "strength": "about half",
+      "last_pass": 3,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        },
+        {
+          "pass": 4,
+          "what": "dropped",
+          "why": "Only 11 of the 23 reels over 40 s have a mid-reel joke, which is under half. reel-023, reel-024, reel-025 and reel-026 add four more against it. Jokes belong to skits and to some creators, not to winning reels in general."
+        }
+      ]
+    },
+    {
+      "id": "P13",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 1,
+      "aspect": "language",
+      "applies_to": "all",
+      "statement": "Use specific, non-round numbers ([exact count], [exact dollar amount], [1 in N]) as proof instead of vague words like 'a lot'.",
+      "number": "",
+      "evidence": [
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-008",
+        "reel-009",
+        "reel-011",
+        "reel-013",
+        "reel-016",
+        "reel-018",
+        "reel-019",
+        "reel-020",
+        "reel-021",
+        "reel-024",
+        "reel-025",
+        "reel-026",
+        "reel-027",
+        "reel-029",
+        "reel-031",
+        "reel-032",
+        "reel-035"
+      ],
+      "against": [
+        "reel-001",
+        "reel-007",
+        "reel-012",
+        "reel-014",
+        "reel-015",
+        "reel-022",
+        "reel-028",
+        "reel-033",
+        "reel-034",
+        "reel-036"
+      ],
+      "scope_reels": 36,
+      "support": 0.61,
+      "strength": "most",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 1,
+          "what": "added"
+        }
+      ]
+    },
+    {
+      "id": "P14",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 2,
+      "aspect": "visuals",
+      "applies_to": "all",
+      "statement": "Keep a face (the creator, a cartoon presenter or a character) on screen for most of the reel, including the first 3 s.",
+      "number": "face on screen at least 60% of seconds",
+      "evidence": [
+        "reel-001",
+        "reel-002",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-017",
+        "reel-018",
+        "reel-019",
+        "reel-024",
+        "reel-025",
+        "reel-026",
+        "reel-027",
+        "reel-028",
+        "reel-029",
+        "reel-030",
+        "reel-031",
+        "reel-032",
+        "reel-033",
+        "reel-034",
+        "reel-035",
+        "reel-036"
+      ],
+      "against": [
+        "reel-003",
+        "reel-008",
+        "reel-016",
+        "reel-020",
+        "reel-021",
+        "reel-022",
+        "reel-023"
+      ],
+      "scope_reels": 36,
+      "support": 0.81,
+      "strength": "nearly all",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 2,
+          "what": "added"
+        }
+      ]
+    },
+    {
+      "id": "P15",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 3,
+      "aspect": "hook",
+      "applies_to": "skit",
+      "statement": "Open a skit mid-scene: the first character's first line tells the other character about [the situation or problem] in under 8 words, with that line captioned word for word, and no setup before it.",
+      "number": "first line done by 3.5 s",
+      "evidence": [
+        "reel-008",
+        "reel-013",
+        "reel-014",
+        "reel-020"
+      ],
+      "against": [
+        "reel-017"
+      ],
+      "scope_reels": 5,
+      "support": 0.8,
+      "strength": "nearly all",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 3,
+          "what": "added"
+        }
+      ]
+    },
+    {
+      "id": "P16",
+      "status": "active",
+      "added": "2026-11-21",
+      "pass": 4,
+      "aspect": "ending_ask",
+      "applies_to": "list",
+      "statement": "End a list on an ask spoken right after the last item: comment [one short keyword] to get [the full list plus extras], or follow for [the next part].",
+      "number": "ask in the last 6 s",
+      "evidence": [
+        "reel-002",
+        "reel-006",
+        "reel-007",
+        "reel-010",
+        "reel-019",
+        "reel-021",
+        "reel-023",
+        "reel-025",
+        "reel-026",
+        "reel-027",
+        "reel-030",
+        "reel-034"
+      ],
+      "against": [
+        "reel-001",
+        "reel-011",
+        "reel-032",
+        "reel-035"
+      ],
+      "scope_reels": 16,
+      "support": 0.75,
+      "strength": "most",
+      "last_pass": 6,
+      "history": [
+        {
+          "pass": 4,
+          "what": "added"
+        },
+        {
+          "pass": 5,
+          "what": "changed",
+          "was": "End a list by offering [the full list plus extras] to anyone who comments [one short keyword], spoken right after the last item."
+        }
+      ]
+    }
+  ],
+  "passes": [
+    {
+      "n": 1,
+      "at": "2026-11-21T12:59:08+05:30",
+      "reels": [
+        "reel-001",
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-016"
+      ],
+      "attempts": 1,
+      "left_out": [],
+      "model": "claude-opus-5-5",
+      "seconds": 117.6,
+      "cost_usd": 0.7108,
+      "findings": [
+        {
+          "aspect": "hook",
+          "finding": "Speech starts almost at once: median first word at 0.27 s, and 15 of 16 reels speak by 0.5 s. The one exception (reel-015) opens with a 3.8 s silent walk-in under a headline. All 16 reels have text on screen in the first 3 s, usually the hook line itself as a headline. 15 of 16 show a face (real or cartoon) in the first 3 s. Hook types vary (story in motion 4, bold claim 3, direct 'you' 3, number or result 3), so the type matters less than speed and putting the hook on screen."
+        },
+        {
+          "aspect": "promise_proof",
+          "finding": "The viewer knows the payoff by a median of 6.4 s, and 12 of 16 make it clear by 8 s. The late ones are skits and analogy openers (reel-008 at 26.8 s, reel-012 at 12 s). The first proof comes at a median of 7 s, and 10 of 16 have it by 8 s. Proof is usually a thing on screen: a screenshot, a chart, a stat card or a hard number."
+        },
+        {
+          "aspect": "structure",
+          "finding": "The common skeleton is hook, promise, a repeated unit (list item, problem then fix, or line then answer), payoff, then a short ask or punchline. The biggest payoff lands at a median of 83% of the length, and 12 of 16 land it between 75% and 95%. List reels use a fixed per-item shape: name, then example or proof."
+        },
+        {
+          "aspect": "pacing",
+          "finding": "Reels with one narrator run at 3.2-3.9 words/s (median 3.38) with 0% of time in pauses over 0.6 s. Dialogue skits run at about 2.0-2.4 words/s, with 7-20% pauses for comic timing. Average beat is 4.7 s (lists 3.4 s). Median length is 64 s, from 17 s to 160 s."
+        },
+        {
+          "aspect": "turns",
+          "finding": "Median 5.25 turns a minute (one every 9-14 s), and 14 of 16 reach at least 4 a minute. 'But' is the most common turn word. Reveals and escalations raise the stakes toward the end. Fast lists turn least (about 3.5 a minute) because the items carry the movement."
+        },
+        {
+          "aspect": "visuals",
+          "finding": "The picture rarely sits still: the median longest stretch without a change is 1 s, and 13 of 16 never go more than 3 s. Big picture changes run at a median of 3.6 per 10 s. A face is on screen for a median 97% of seconds; animated reels use a cartoon presenter or characters. Split screens (demo or clips on top, speaker below) and overlay cards over a talking head are common."
+        },
+        {
+          "aspect": "on_screen_text",
+          "finding": "Text is on screen for a median 100% of seconds, and 15 of 16 reach 90% or more. Most mix captions with labels. Key words are often coloured or italic. Lists add n/N counters or numbered titles. A headline that restates the promise often stays on screen through the hook or the whole reel."
+        },
+        {
+          "aspect": "sound",
+          "finding": "No clear pattern yet: music is unknown for all 16 reels and only 3 have effect tags (a bell, a laugh, a jingle). Voice is one narrator in 13 reels and two-voice dialogue in the 3 skits."
+        },
+        {
+          "aspect": "ending_ask",
+          "finding": "Endings split: 7 end on an ask (4 comment keyword, 4 follow; one of these also points to the caption), 5 on a punchline, and 1 each abrupt, cliffhanger, loop and payoff. Asks are short, 1.5-6 s, and come right after the payoff. Skits and comic explainers end on a joke with no ask. There is no recap of the body."
+        },
+        {
+          "aspect": "emotion",
+          "finding": "Curiosity is tagged in 15 of 16 reels. It is usually paired with stakes (fear, urgency, worry) and relief, or with amusement. 9 of the 14 reels over 40 s drop in at least one joke or playful aside, even in serious topics."
+        },
+        {
+          "aspect": "language",
+          "finding": "Short, plain, second-person or first-person lines. 10 of 16 use specific, non-round numbers as proof (1 in 7, $53,000, 61 times, 4,979 alerts). Items are said as fragments or one-clause sentences. Analogies and callbacks to the opening wording appear in opinion and skit reels."
+        }
+      ],
+      "kept": [],
+      "changed": [],
+      "new": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13"
+      ],
+      "dropped": [],
+      "hypotheses": [
+        "E70",
+        "E71",
+        "E72",
+        "E73",
+        "E74"
+      ]
+    },
+    {
+      "n": 2,
+      "at": "2026-11-21T13:40:31+05:30",
+      "reels": [
+        "reel-001",
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-016"
+      ],
+      "attempts": 1,
+      "left_out": [],
+      "model": "claude-opus-5-5",
+      "seconds": 58.3,
+      "cost_usd": 0.5108,
+      "findings": [
+        {
+          "aspect": "hook",
+          "finding": "First word median 0.27 s (15/16 before 0.5 s; only reel-015 opens with a 3.8 s silent walk-in). All 16 have text on screen in the first 3 s, and 15/16 show a face. Hook types are spread out: story_in_motion 4, bold_claim 3, direct_you 3, number_or_result 3, curiosity_gap 2, contrarian 1. Players kept missing that the framing changes inside the first second (a black frame, a cut from close to medium, an empty set the subject drops into)."
+        },
+        {
+          "aspect": "promise_proof",
+          "finding": "Promise median 6.4 s (middle half 3.3-7.9 s); first proof median 7 s (middle half 4-13 s). Lists are faster: promise 3.3 s, proof 4 s. 11/16 state the promise by about 8 s and show proof by about 11 s. Skits and opinion pieces prove late (reel-008 at 31 s, reel-012 at 26 s, reel-014 at 18 s, reel-015 at 16.5 s). Proof is almost always something on screen: a screenshot, a chart, a stat card or a counter."
+        },
+        {
+          "aspect": "structure",
+          "finding": "The middle is one repeated unit: an item, a problem then its fix, or a line then its answer. The biggest payoff lands at a median 83% of the length, and 12/16 put it between 75% and 95%. The exceptions pay off early: reel-002 at 64%, reel-004 at 71%, reel-009 at 67%, reel-014 at 56%."
+        },
+        {
+          "aspect": "pacing",
+          "finding": "Single narrators run at a median 3.38 words/s with essentially no pauses (median pause time 0%). 10 of 13 narrated reels fall between 3.0 and 4.0 words/s; the outliers are reel-005 at 4.19, reel-011 at 4.76 and reel-015 at 2.73. Skits run slower, at 2.05-2.34 words/s with 7-20% pauses. Median length 64.5 s, but lists run shorter (median 44 s). Median beat length is 4.7 s; in lists it is 3.4 s."
+        },
+        {
+          "aspect": "turns",
+          "finding": "Median 5.25 turns a minute (middle half 4.2-6.0). 14/16 fall between 4 and 8 a minute; reel-001 (3.45) and reel-003 (3.76) are just below. The turns are mostly 'but', 'so', reveal and escalation, and skits end on twists."
+        },
+        {
+          "aspect": "visuals",
+          "finding": "The longest stretch with no visible change has a median of 1 s; 13/16 never sit still for more than 3 s (the exceptions are reel-009 at 7 s, reel-012 at 9 s and reel-016 at 6 s). Big picture changes have a median of 3.6 per 10 s, but the range is wide (0.4-8.2), because small changes such as cards and counter ticks also keep the picture moving. A face is on screen a median 97% of seconds; 13/16 keep a real or cartoon face on screen most of the time (not reel-003, reel-008 or reel-016)."
+        },
+        {
+          "aspect": "on_screen_text",
+          "finding": "Text is on screen a median 100% of seconds, and 15/16 are at 90% or more (reel-013 is at 84%). Most mix captions with cards and labels. Every list shows an item number or n/N counter, and many keep a headline that restates the promise on screen for long stretches."
+        },
+        {
+          "aspect": "sound",
+          "finding": "No clear pattern yet. Music is unknown for all 16 reels and there are almost no effect tags (a bell at reel-011 7.7 s, a bell on the punchline at reel-008 79 s, an outro jingle in reel-006). Voice: one narrator in 11, dialogue in 3, voiceover only in 2."
+        },
+        {
+          "aspect": "ending_ask",
+          "finding": "Endings: ask 7, punchline 5, abrupt 1, cliffhanger 1, loop 1, payoff 1. Asks: none 7, comment keyword 4, follow 4, share 1. Where there is an ask, it is one short request of about 6 s or less after the last beat. All three skits end on a callback punchline with no ask. Only reel-011 stacks a takeaway, a caption pointer and a teaser for the next part."
+        },
+        {
+          "aspect": "emotion",
+          "finding": "Curiosity appears in nearly every reel. Reels over 40 s usually drop in a joke or playful aside (9 of 14), often alongside fear, stakes or urgency. Pure-utility reels (reel-002, reel-003, reel-004, reel-009, reel-010) stay earnest."
+        },
+        {
+          "aspect": "language",
+          "finding": "Lines are short and declarative, in second person or a first-person confession. Specific, non-round numbers serve as proof in 10/16 (for example $20,000 a month, 1 in 7, 61 times, $261,110). Players kept missing exact wording: reels say concrete behaviour or named lesser-known tools rather than abstractions, and they often skip saying item numbers aloud."
+        }
+      ],
+      "kept": [
+        "P01",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13"
+      ],
+      "changed": [
+        "P02",
+        "P08"
+      ],
+      "new": [
+        "P14"
+      ],
+      "dropped": [],
+      "hypotheses": [],
+      "compress": {
+        "families": [
+          {
+            "id": "E75",
+            "statement": "A two-character skit ends with one last short jab or twist aimed at the human, then a held wordless reaction shot of the human (sheepish, embarrassed or blank stare). No line comes after it: no wrap-up and no ask.",
+            "members": [
+              "E45",
+              "E60",
+              "E63"
+            ]
+          },
+          {
+            "id": "E76",
+            "statement": "The first spoken words are already the first item or step, said as an order or a clause that opens the list. The promise and the item count appear only in the on-screen title or badge. No 'here are N things' or 'here's how to' line is ever spoken.",
+            "members": [
+              "E40",
+              "E67"
+            ]
+          },
+          {
+            "id": "E77",
+            "statement": "In a two-character skit that explains or praises something, the reacting character answers a longer line with a 1-4 word challenge: a cut-off order, a 'what if' test, a 'you [did X]?' or a flat 'I can't'. The other character answers it in the very next line with a concrete answer or a joke.",
+            "members": [
+              "E58",
+              "E59",
+              "E61",
+              "E62"
+            ]
+          }
+        ],
+        "techniques": [
+          "E28",
+          "E30",
+          "E32",
+          "E40",
+          "E44",
+          "E45",
+          "E47",
+          "E48",
+          "E49",
+          "E50",
+          "E51",
+          "E52",
+          "E53",
+          "E54",
+          "E55",
+          "E56",
+          "E57",
+          "E58",
+          "E59",
+          "E60",
+          "E61",
+          "E62",
+          "E63",
+          "E64",
+          "E65",
+          "E66",
+          "E67",
+          "E68",
+          "E69"
+        ],
+        "kept": [],
+        "left_out": [],
+        "attempts": 1,
+        "seconds": 37.4,
+        "cost_usd": 0.1536
+      }
+    },
+    {
+      "n": 3,
+      "at": "2026-11-21T14:14:18+05:30",
+      "reels": [
+        "reel-001",
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-016",
+        "reel-017",
+        "reel-018",
+        "reel-019",
+        "reel-020",
+        "reel-021"
+      ],
+      "attempts": 2,
+      "left_out": [],
+      "model": "claude-haiku-5-5",
+      "seconds": 168.5,
+      "cost_usd": 0.8205,
+      "findings": [
+        {
+          "aspect": "hook",
+          "finding": "19 of 21 reels speak by 0.5 s (median 0.26 s) and 20 of 21 have text on screen in the first 3 s. The two exceptions are reel-015 (a silent walk-in until 3.8 s) and reel-018 (a recap montage until 5.6 s). Hook types vary: story_in_motion 6, number_or_result 4, bold_claim 3, direct_you 3. 4 of 5 skits open mid-scene, with one character telling the other about the situation, and the line is captioned word for word. In the misses, the framing often changes inside the first second (a black frame, a close shot cutting to medium, an empty set the subject drops into)."
+        },
+        {
+          "aspect": "promise_proof",
+          "finding": "The promise is clear by a median of 6.9 s and the first proof comes at a median of 7 s. 15 of 21 reels state the promise by about 8 s and show proof by about 11 s. The late ones are skits and slow builds (reel-008 at 26.8 s, reel-020 at 29.8 s, reel-012 at 12 s). Lists are faster: promise at a median of 4.45 s, proof at 4.95 s. Proof is nearly always something on screen: a screenshot, a chart, a counter or a stat card."
+        },
+        {
+          "aspect": "structure",
+          "finding": "The middle is one repeated unit: an item, a problem then its fix, or a line then its answer. The biggest payoff sits at a median of 80% of the length (middle half 71-88%), and 14 of 21 reels place it between 75% and 95%. Problem-fix chains (reel-003, reel-021, reel-004) make each new unit come out of the weakness of the one before."
+        },
+        {
+          "aspect": "pacing",
+          "finding": "Single-narrator teaching reels run at 3.2-4.8 words/s and almost never pause: the median time in pauses over 0.6 s is 0% overall and 0% in lists. Skits are slower, 2.0-2.5 words/s, with 7-19% of their time in pauses. The median beat is 4.58 s (3.72 s in lists). The median length is 66 s; lists run shorter (median 44 s) and stories longer (median 113 s)."
+        },
+        {
+          "aspect": "turns",
+          "finding": "The median is 5.33 turns a minute and 18 of 21 reels fall between 4 and 8. 'But' turns and reveals dominate. The reels under 4 are the flat lists or tutorials (reel-001, reel-019) and the very long story (reel-003). Skits turn most often (median 6.16 a minute)."
+        },
+        {
+          "aspect": "visuals",
+          "finding": "A big picture change comes every ~2.7 s (median 3.66 per 10 s), and the median longest still stretch is 1 s. 16 of 21 reels never sit still for more than 3 s. A face is on screen in a median of 86% of seconds and in the first 3 s of 20 of 21 reels. Split screens (a demo on top, the face below) and cartoon presenters keep a face on screen while the content changes."
+        },
+        {
+          "aspect": "on_screen_text",
+          "finding": "Text is on screen in a median of 99% of seconds, and 19 of 21 reels are at or above 90%. All 8 lists show an item number or an n/N counter that stays up while the item runs. A headline often holds the promise for the first part of the reel or for all of it. Key words are picked out in colour or italics."
+        },
+        {
+          "aspect": "sound",
+          "finding": "No clear pattern yet: music is unknown in 20 of 21 reels. The voice is one narrator in 14 reels, dialogue in 4 and voiceover only in 3. Sound effects are confirmed only on punchlines or action beats (a bell on the punchline, a record scratch, an engine roar)."
+        },
+        {
+          "aspect": "ending_ask",
+          "finding": "9 reels end on an ask (7 of them comment-keyword, mostly lists and tool reels), 6 on a punchline (mostly skits), 2 on a cliffhanger, 2 on a payoff, 1 abruptly and 1 on a loop. The ask comes within a few seconds of the payoff and the body is never recapped. Two-part asks (reel-011, reel-019) are the exception."
+        },
+        {
+          "aspect": "emotion",
+          "finding": "Curiosity runs through almost every reel. 11 of the 19 reels over 40 s add a joke or a playful aside in the middle without slowing down. Tool reels add relief or trust through an honest caveat near the end (reel-004, reel-020, reel-021)."
+        },
+        {
+          "aspect": "language",
+          "finding": "14 of 21 reels use exact, non-round numbers as proof (1 in 7, $53,000, 4,000 lines, 12/12). Lines are short and concrete, and item numbers are rarely spoken (E74). Repeated line frames carry a series of items: a fixed label sentence after each fix, the same question frame on every line, the same destination phrase across several items. Problems are described through visible physical behaviour, not abstract terms."
+        }
+      ],
+      "kept": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P12",
+        "P13",
+        "P14"
+      ],
+      "changed": [
+        "P06",
+        "P07"
+      ],
+      "new": [
+        "P15"
+      ],
+      "dropped": [],
+      "hypotheses": [
+        "E78",
+        "E79",
+        "E80",
+        "E81",
+        "E82"
+      ],
+      "compress": null
+    },
+    {
+      "n": 4,
+      "at": "2026-11-21T14:29:45+05:30",
+      "reels": [
+        "reel-001",
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-016",
+        "reel-017",
+        "reel-018",
+        "reel-019",
+        "reel-020",
+        "reel-021",
+        "reel-022",
+        "reel-023",
+        "reel-024",
+        "reel-025",
+        "reel-026"
+      ],
+      "attempts": 1,
+      "left_out": [],
+      "model": "claude-opus-5-5",
+      "seconds": 137.3,
+      "cost_usd": 0.9504,
+      "findings": [
+        {
+          "aspect": "hook",
+          "finding": "24 of 26 reels speak by 0.5 s (median 0.22 s; lists 0.16 s), and 25 of 26 have a face and text on screen in the first 3 s. Only reel-015 and reel-018 open on a silent stretch of 3.8-5.6 s. Hook types vary: story in motion 7, bold claim 5, number or result 4, direct 'you' 4. All 5 skits except the sung parody open mid-scene on one line to the AI character."
+        },
+        {
+          "aspect": "promise_proof",
+          "finding": "Promise is clear by a median 6.4 s (lists 3.3 s). First proof comes at a median 7 s (lists 4 s, opinion 16.5 s). 17 of 26 meet 'promise by 8 s, proof by 11 s'. The ones that miss are skits and stories that hold the tool or fix back to 20-30 s, the opinion reels, and reel-023 and reel-026."
+        },
+        {
+          "aspect": "structure",
+          "finding": "The middle is one repeated unit: a list item, a problem then its fix, or a line then its answer. The biggest payoff lands at a median 80% of the length, and 19 of 26 land it between 70% and 95%. The early payoffs are demos and twists (reel-022 at 35%, reel-023 at 26%, reel-020 at 46%)."
+        },
+        {
+          "aspect": "pacing",
+          "finding": "Single narrators talk with no pauses over 0.6 s at 3.2-4.8 words/s (median 3.38; lists 3.66). Skits run 2.0-2.5 words/s with 12% of the time in pauses. Beats average 4.9 s. Length has a median of 66 s with a wide spread (17-160 s)."
+        },
+        {
+          "aspect": "turns",
+          "finding": "Median 5.33 turns a minute. 21 of 26 are in the 4-8 range, built from 'but', reveals and escalations. Fast plain lists (reel-001, reel-019, reel-025, reel-026) fall below 3.5."
+        },
+        {
+          "aspect": "visuals",
+          "finding": "Big picture changes have a median of 3.6 per 10 s, and the longest still stretch has a median of 1 s. 19 of 26 never hold a still picture longer than 3 s. A face is on screen for a median 82% of seconds; 19 of 26 have one for at least 60%. Common layouts are a split screen (graphic on top, speaker below) and cards over a talking head."
+        },
+        {
+          "aspect": "on_screen_text",
+          "finding": "Text is on screen for a median 100% of seconds, and 24 of 26 are at 90% or more. Captions are word or chunk captions with highlighted key words, plus a fixed headline. 10 of 11 lists show an on-screen number or n/N counter for each item, and the numbers are usually not spoken."
+        },
+        {
+          "aspect": "sound",
+          "finding": "No clear pattern yet: music is unknown in 25 of 26 reels. Voice is a single narrator in 18, dialogue in 4 and voice-over in 4. Sound effects are tagged only in a few reels (a bell, a record scratch, an engine)."
+        },
+        {
+          "aspect": "ending_ask",
+          "finding": "14 end on an ask: comment-keyword in 11, follow in 5, share in 1. 6 end on a punchline; skits end on a punchline with no ask. Lists mostly end on a comment-keyword offer of the full resource (6 of 11). Only reel-003 loops back to the start."
+        },
+        {
+          "aspect": "emotion",
+          "finding": "Curiosity appears in almost every reel, paired with aspiration or confidence in teaching reels and amusement in skits. Jokes appear in 11 of the 23 reels over 40 s, which is under half, so this is not a general rule."
+        },
+        {
+          "aspect": "language",
+          "finding": "Short declarative lines with concrete, non-round numbers ($45,026, 1 in 7, 61 times, 26x) used as proof. Most reels speak straight to 'you'. Item numbers are mostly left to the screen and not said aloud."
+        }
+      ],
+      "kept": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P13",
+        "P14",
+        "P15"
+      ],
+      "changed": [
+        "P03"
+      ],
+      "new": [
+        "P16"
+      ],
+      "dropped": [
+        "P12"
+      ],
+      "hypotheses": [
+        "E83",
+        "E84",
+        "E85",
+        "E86",
+        "E87"
+      ],
+      "advice": {
+        "pattern": [],
+        "hypothesis": [],
+        "not_seen": [
+          "reel-002#1",
+          "reel-002#3",
+          "reel-002#4",
+          "reel-002#5",
+          "reel-010#3",
+          "reel-010#4",
+          "reel-010#5",
+          "reel-010#7",
+          "reel-010#9",
+          "reel-010#10",
+          "reel-015#2",
+          "reel-015#6",
+          "reel-024#1"
+        ]
+      },
+      "compress": null
+    },
+    {
+      "n": 5,
+      "at": "2026-11-21T14:44:44+05:30",
+      "reels": [
+        "reel-001",
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-016",
+        "reel-017",
+        "reel-018",
+        "reel-019",
+        "reel-020",
+        "reel-021",
+        "reel-022",
+        "reel-023",
+        "reel-024",
+        "reel-025",
+        "reel-026",
+        "reel-027",
+        "reel-028",
+        "reel-029",
+        "reel-030",
+        "reel-031"
+      ],
+      "attempts": 2,
+      "left_out": [],
+      "model": "claude-opus-5-5",
+      "seconds": 221.0,
+      "cost_usd": 1.2314,
+      "findings": [
+        {
+          "aspect": "hook",
+          "finding": "Speech starts almost at once: median first word 0.2 s, and 29 of 31 reels speak by 0.5 s. The two exceptions (reel-015, reel-018) open on a silent walk-in or a recap. 30 of 31 have a face and text on screen in the first 3 s. Hook types are spread out: bold claim 7, story in motion 7, number or result 6, direct 'you' 5. The opening sentence often keeps going past 3 s and adds a second, bigger claim with 'and' (reel-002, 004, 006, 010, 019)."
+        },
+        {
+          "aspect": "promise_proof",
+          "finding": "The promise is clear by a median 5.6 s (middle half 3.3-7.9 s). First proof comes at a median 5.9 s, about 4 s in lists and 2.5 s in explainers. It comes later in opinion pieces (15.8 s) and skits (11 s). The proof is usually a real screenshot, chart or stat card that shows the number being said."
+        },
+        {
+          "aspect": "structure",
+          "finding": "Hook, then promise, then a middle built from one repeated unit (an item, a problem and its fix, a line and its answer), then the payoff, then the ask. The biggest payoff lands at a median 79% of the length (middle half 66-88%). Lists put it at 80%. A few put it early: reel-022 at 35%, reel-023 at 26%."
+        },
+        {
+          "aspect": "pacing",
+          "finding": "Single-narrator reels talk at a median 3.43 words/s (middle half 3.21-3.82), with 0% of the time in pauses over 0.6 s. Skits are slower, at 2.05-2.48 words/s, with about 12% of the time in pauses. Beats average 4.76 s. Length has a median of 60 s, but runs from 17 s to 160 s; lists have a median of 45 s."
+        },
+        {
+          "aspect": "turns",
+          "finding": "Median 5.36 turns a minute (middle half 4.21-6.24). Most turns are 'but', 'so', a reveal or an escalation. Lists run lowest, with several around 2.3-3.5 a minute (reel-019, 025, 026, 001)."
+        },
+        {
+          "aspect": "visuals",
+          "finding": "A face is on screen for a median 97% of seconds. Skits and stories have less (about 67%) because they cut to UI or scene shots. There are a median 3.53 big picture changes per 10 s, and the longest still stretch is a median 1 s. Common layouts are a split screen (graphic on top, speaker below) or cards laid over a talking head, with cuts or new cards every 1-3 s."
+        },
+        {
+          "aspect": "on_screen_text",
+          "finding": "Text is on screen for a median 100% of seconds; 23 of 31 reels mix captions with labels. The usual set is a persistent headline or section label, word-by-word captions with key words in colour, and in lists an n/N counter or numbered label (10 of 13 lists)."
+        },
+        {
+          "aspect": "sound",
+          "finding": "No clear pattern yet. Music is unknown in 30 of 31 reels, and sound effects are tagged only in a few (a bell on a punchline, record scratches, engine sounds in a story). The one measurable thing is the voice: 22 reels have one continuous narrator, 5 are dialogue and 4 are voiceover only."
+        },
+        {
+          "aspect": "ending_ask",
+          "finding": "17 of 31 end on an ask: comment a keyword in 12 reels, follow in 7. 7 end on a punchline, mostly skits with no ask, and 3 on a cliffhanger for the next part. The ask usually comes within about 6 s of the payoff. Only 1 reel loops back to its start."
+        },
+        {
+          "aspect": "emotion",
+          "finding": "Curiosity is listed in almost every reel. It is paired with aspiration or confidence in teaching reels, amusement in skits, and fear or urgency in risk reels. Relief often follows a problem once the fix arrives."
+        },
+        {
+          "aspect": "language",
+          "finding": "Lines are short and direct and address 'you'. Specific, non-round numbers are used as proof (17 of 31 reels). Items repeat the same sentence frame. In lists, item numbers are rarely said aloud and the screen carries the count."
+        }
+      ],
+      "kept": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P13",
+        "P14",
+        "P15"
+      ],
+      "changed": [
+        "P16"
+      ],
+      "new": [],
+      "dropped": [],
+      "hypotheses": [
+        "E88",
+        "E89",
+        "E90",
+        "E91"
+      ],
+      "advice": {
+        "pattern": [
+          "reel-010#6",
+          "reel-024#2",
+          "reel-025#7"
+        ],
+        "hypothesis": [
+          "reel-010#8"
+        ],
+        "not_seen": [
+          "reel-002#2",
+          "reel-010#1",
+          "reel-010#2",
+          "reel-024#3",
+          "reel-025#6",
+          "reel-030#1",
+          "reel-031#2",
+          "reel-031#3",
+          "reel-031#5",
+          "reel-031#6"
+        ]
+      },
+      "compress": null
+    },
+    {
+      "n": 6,
+      "at": "2026-11-21T15:00:51+05:30",
+      "reels": [
+        "reel-001",
+        "reel-002",
+        "reel-003",
+        "reel-004",
+        "reel-005",
+        "reel-006",
+        "reel-007",
+        "reel-008",
+        "reel-009",
+        "reel-010",
+        "reel-011",
+        "reel-012",
+        "reel-013",
+        "reel-014",
+        "reel-015",
+        "reel-016",
+        "reel-017",
+        "reel-018",
+        "reel-019",
+        "reel-020",
+        "reel-021",
+        "reel-022",
+        "reel-023",
+        "reel-024",
+        "reel-025",
+        "reel-026",
+        "reel-027",
+        "reel-028",
+        "reel-029",
+        "reel-030",
+        "reel-031",
+        "reel-032",
+        "reel-033",
+        "reel-034",
+        "reel-035",
+        "reel-036"
+      ],
+      "attempts": 1,
+      "left_out": [],
+      "model": "claude-opus-5-5",
+      "seconds": 80.5,
+      "cost_usd": 0.8294,
+      "findings": [
+        {
+          "aspect": "hook",
+          "finding": "Speech starts almost at once: median first word 0.18 s, and 34 of 36 reels speak by 0.5 s. Text is on screen in the first 3 s in 35 of 36. The most common hook types are story_in_motion (8), bold_claim (7) and number_or_result (7). Only reel-015 and reel-018 open on silence. Talking-head reels often put a picture of the hook's object above the head in the first second (reel-034 graph, reel-036 ad image, reel-029 reel grid)."
+        },
+        {
+          "aspect": "promise_proof",
+          "finding": "The viewer knows the promise by a median of 5.4 s (middle half 3.4-7.9 s). First proof comes at a median of 4.95 s and is usually something shown on screen. Skits and opinions back their claim later (skit median 11 s, opinion median 15 s). Reel-033 backs its claim with a spoken career observation, not a picture."
+        },
+        {
+          "aspect": "structure",
+          "finding": "The middle repeats one unit: an item, a problem then its fix, or a line then its answer. The biggest payoff lands at a median of 79% of the length (middle half 66-87%) and delivers what the hook promised. Exceptions put the payoff early: reel-022 at 35%, reel-023 at 26%, reel-033 at 35%."
+        },
+        {
+          "aspect": "pacing",
+          "finding": "Solo narrators talk with no pauses: median 3.61 words/s and 0% of time in pauses over 0.6 s. Skits are slower (2.34 words/s, 12% pauses). Median beat length is 4.9 s and median length is 63 s (lists 49 s)."
+        },
+        {
+          "aspect": "turns",
+          "finding": "Median 5.35 turns a minute. Turns are mostly but/so/reveal/escalation. Lists run lower (reel-025 2.3, reel-035 2.9, reel-032 3.6); short opinions run highest (reel-036 10.5)."
+        },
+        {
+          "aspect": "visuals",
+          "finding": "A face is on screen for a median 97% of seconds and is in the first 3 s in 35 of 36 reels. The longest still stretch has a median of 1 s, and 28 of 36 reels never sit still for more than 3 s. The usual layout is a talking head with a graphic above it or a split screen."
+        },
+        {
+          "aspect": "on_screen_text",
+          "finding": "Text is on screen for a median 100% of seconds; 34 of 36 reels have text on at least 90% of seconds. Most use mixed text: captions plus a headline plus labels. Lists mostly carry a number or an n/N counter (12 of 16)."
+        },
+        {
+          "aspect": "sound",
+          "finding": "No clear pattern yet. Music is unknown in 35 of 36 reels. One narrator in 27 reels. The few effects tagged sit on a stunt, punchline or action beat (reel-008, reel-018, reel-032)."
+        },
+        {
+          "aspect": "ending_ask",
+          "finding": "20 reels end on an ask: comment keyword 13, follow 8. 7 end on a punchline (skits), and the rest on a payoff or sign-off. Asks are short and sit in the last ~6 s. Reels with no ask often echo the opening line at the end (reel-012, reel-035, reel-032, reel-003)."
+        },
+        {
+          "aspect": "emotion",
+          "finding": "Curiosity appears in nearly every reel. It is paired with aspiration or confidence in teaching reels, and with amusement or alarm in skits. Payoffs bring relief or a sense of being shown something."
+        },
+        {
+          "aspect": "language",
+          "finding": "Direct 'you' address, short clauses and specific numbers (20 of 33 reels checked use exact, non-round numbers). Item numbers are mostly not spoken. A repeated sentence frame carries list items (reel-030, reel-034, reel-028)."
+        }
+      ],
+      "kept": [
+        "P01",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08",
+        "P09",
+        "P10",
+        "P11",
+        "P13",
+        "P14",
+        "P15",
+        "P16"
+      ],
+      "changed": [
+        "P02",
+        "P03"
+      ],
+      "new": [],
+      "dropped": [],
+      "hypotheses": [
+        "E92",
+        "E93",
+        "E94"
+      ],
+      "advice": {
+        "pattern": [
+          "reel-034#5",
+          "reel-034#8",
+          "reel-034#9"
+        ],
+        "hypothesis": [
+          "reel-035#9"
+        ],
+        "not_seen": [
+          "reel-034#7",
+          "reel-035#8",
+          "reel-036#1",
+          "reel-036#3",
+          "reel-036#4"
+        ]
+      },
+      "compress": null
+    }
+  ],
+  "advice_verdicts": {
+    "reel-002#1": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "This is a LinkedIn text-post template. No reel opens with 'there are N ways to [outcome]'; reel hooks are claims, results or mid-scene lines.",
+      "hypothesis": null
+    },
+    "reel-002#3": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "No reel opens by declaring devotion to a method; it is a text-post format.",
+      "hypothesis": null
+    },
+    "reel-002#4": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "Reels lead with the creator's own result (reel-005, reel-019), not a client's result plus a second benefit. That is too rare to count.",
+      "hypothesis": null
+    },
+    "reel-002#5": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "No reel opens with 'I used to think [X] was safe'. The closest is reel-009's mistake confession, which states a cost, not a changed belief.",
+      "hypothesis": null
+    },
+    "reel-010#3": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "Most winners are lists and explainers with no main character. Only stories and skits centre on one, so it does not hold across the set.",
+      "hypothesis": null
+    },
+    "reel-010#4": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "Stories and skits here open on a problem or crisis, not on an unmet want.",
+      "hypothesis": null
+    },
+    "reel-010#5": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "No reel has a character leave a familiar place to go after a goal.",
+      "hypothesis": null
+    },
+    "reel-010#7": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "Payoffs are fixes, reveals or punchlines. A character reaching a pursued goal shows up only in reel-016's joke funnel.",
+      "hypothesis": null
+    },
+    "reel-010#9": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "Callbacks to the opening (reel-003, reel-012, reel-013) are a minority. P11 covers the skit case only.",
+      "hypothesis": null
+    },
+    "reel-010#10": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "No reel ends with a transformed character carrying lessons; endings are asks or punchlines.",
+      "hypothesis": null
+    },
+    "reel-015#2": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "Originality can't be measured from these anatomies, and several winners are AI-animated, so the reels don't back it.",
+      "hypothesis": null
+    },
+    "reel-015#6": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "The winners use templated hooks and comment-keyword asks heavily (11 of 26 ask for a comment keyword), which goes against this advice.",
+      "hypothesis": null
+    },
+    "reel-024#1": {
+      "pass": 4,
+      "verdict": "not_seen",
+      "why": "The winners mostly use common reusable formats (11 numbered lists, a split-screen talking head), so saturation is not hurting them.",
+      "hypothesis": null
+    },
+    "reel-002#2": {
+      "pass": 5,
+      "verdict": "not_seen",
+      "why": "This is advice for text posts. No reel here opens by pushing back on the idea that an industry no longer works.",
+      "hypothesis": null
+    },
+    "reel-010#1": {
+      "pass": 5,
+      "verdict": "not_seen",
+      "why": "None of the reels, including the one giving this advice, is built on an eight-step story circle. The skeleton they share is hook, repeated unit, late payoff, then ask.",
+      "hypothesis": null
+    },
+    "reel-010#2": {
+      "pass": 5,
+      "verdict": "not_seen",
+      "why": "No reel runs a calm first half followed by a chaotic second half. Most open on a problem or a claim straight away (P01, P15).",
+      "hypothesis": null
+    },
+    "reel-010#6": {
+      "pass": 5,
+      "verdict": "pattern",
+      "why": "The story and skit reels keep raising new problems and the stakes (reel-003, 008, 018, 020). P09 already covers this with its turns that raise a new problem or raise the stakes.",
+      "hypothesis": null
+    },
+    "reel-010#8": {
+      "pass": 5,
+      "verdict": "hypothesis",
+      "why": "In the problem-and-fix stories each gain brings a cost or a new problem (reel-003, 018, 020). This is proposed as a hypothesis about predicting the next problem from the last fix.",
+      "hypothesis": "E89"
+    },
+    "reel-024#2": {
+      "pass": 5,
+      "verdict": "pattern",
+      "why": "Even the simple talking-head reels are dressed up with overlays, animated cards and captions that change every 1-3 s. P08 and P05 cover this.",
+      "hypothesis": null
+    },
+    "reel-024#3": {
+      "pass": 5,
+      "verdict": "not_seen",
+      "why": "An effort grid cannot be measured from the anatomies, and low-effort layouts such as a static talking head with cards (reel-001, 007, 030) do well too.",
+      "hypothesis": null
+    },
+    "reel-025#6": {
+      "pass": 5,
+      "verdict": "not_seen",
+      "why": "The anatomies cannot show whether a format was borrowed from an earlier viral video, so this cannot be checked.",
+      "hypothesis": null
+    },
+    "reel-025#7": {
+      "pass": 5,
+      "verdict": "pattern",
+      "why": "Every reel delivers clear educational or entertainment value that is promised early. P02 covers this with its early promise and proof.",
+      "hypothesis": null
+    },
+    "reel-030#1": {
+      "pass": 5,
+      "verdict": "not_seen",
+      "why": "This is a strategy for choosing a content mix across many posts, not something that can be seen inside a single reel.",
+      "hypothesis": null
+    },
+    "reel-031#2": {
+      "pass": 5,
+      "verdict": "not_seen",
+      "why": "The reels keep text readable and on screen almost all the time (P05). None of them flashes text too fast to read.",
+      "hypothesis": null
+    },
+    "reel-031#3": {
+      "pass": 5,
+      "verdict": "not_seen",
+      "why": "Only the interactive challenge reel that reel-031 discusses does this. None of the 31 reels includes a challenge.",
+      "hypothesis": null
+    },
+    "reel-031#5": {
+      "pass": 5,
+      "verdict": "not_seen",
+      "why": "No reel hides an offer in a frame the viewer has to pause on. Their endings are comment or follow asks, or punchlines.",
+      "hypothesis": null
+    },
+    "reel-031#6": {
+      "pass": 5,
+      "verdict": "not_seen",
+      "why": "This is business strategy, and it cannot be seen in how the reels are built.",
+      "hypothesis": null
+    },
+    "reel-034#5": {
+      "pass": 6,
+      "verdict": "pattern",
+      "why": "Most reels add to the hook's question through the middle with repeated units and turns. P03 and P09 cover this.",
+      "hypothesis": null
+    },
+    "reel-034#7": {
+      "pass": 6,
+      "verdict": "not_seen",
+      "why": "The reels keep attention with constant picture changes and turns (P08, P09), not with spoken re-hooks. E14 (no second hook after 8 s) held in 100% of 42 checks.",
+      "hypothesis": null
+    },
+    "reel-034#8": {
+      "pass": 6,
+      "verdict": "pattern",
+      "why": "In most reels the late payoff delivers exactly what the hook promised. P03 now says so.",
+      "hypothesis": null
+    },
+    "reel-034#9": {
+      "pass": 6,
+      "verdict": "pattern",
+      "why": "Every payoff teaches, gets a laugh or brings relief. This is folded into P03's payoff rule, though it predicts little on its own.",
+      "hypothesis": null
+    },
+    "reel-035#8": {
+      "pass": 6,
+      "verdict": "not_seen",
+      "why": "This is general career advice, not something a reel visibly does. It cannot be checked in the anatomies.",
+      "hypothesis": null
+    },
+    "reel-035#9": {
+      "pass": 6,
+      "verdict": "hypothesis",
+      "why": "Keyword asks often promise extras beyond what the reel showed. This is proposed as a hypothesis about the wording of the offer.",
+      "hypothesis": "E92"
+    },
+    "reel-036#1": {
+      "pass": 6,
+      "verdict": "not_seen",
+      "why": "This is about making paid commercials. None of these reels is an ad dressed up as another kind of video.",
+      "hypothesis": null
+    },
+    "reel-036#3": {
+      "pass": 6,
+      "verdict": "not_seen",
+      "why": "This is advice on ad creative. It does not apply to how these winning reels are built.",
+      "hypothesis": null
+    },
+    "reel-036#4": {
+      "pass": 6,
+      "verdict": "not_seen",
+      "why": "This is advice on ad layout. The reels have no product-photo or price templates to replace.",
+      "hypothesis": null
+    }
+  }
+}

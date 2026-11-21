@@ -1,0 +1,40 @@
+{
+ "regions": [
+  {
+   "n": 28,
+   "part": "action-buttons"
+  },
+  {
+   "n": 30,
+   "part": "action-buttons"
+  },
+  {
+   "n": 43,
+   "part": "side-buttons"
+  },
+  {
+   "n": 44,
+   "part": "side-buttons"
+  },
+  {
+   "n": 46,
+   "part": "action-buttons"
+  },
+  {
+   "n": 63,
+   "part": "action-buttons"
+  },
+  {
+   "n": 82,
+   "part": "side-buttons"
+  },
+  {
+   "n": 107,
+   "part": "side-buttons"
+  },
+  {
+   "n": 169,
+   "part": "action-buttons"
+  }
+ ]
+}

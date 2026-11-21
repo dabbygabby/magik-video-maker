@@ -1,0 +1,177 @@
+[
+ {
+  "look": "paper_editorial",
+  "id": "r2-headline",
+  "style": 0,
+  "text": "Hey Claude, I\u2019ve got",
+  "code": [
+   "A Space Grotesk 500 0.77",
+   "B Inter Tight 500 0.45",
+   "C Schibsted Grotesk 500 0.39",
+   "D Hanken Grotesk 500 0.38",
+   "E Familjen Grotesk 500 0.32"
+  ],
+  "jev_choice": "A",
+  "jev_confidence": 0.62,
+  "jev_probabilities": {
+   "A": 0.7,
+   "B": 0.08,
+   "C": 0.03,
+   "D": 0.12,
+   "E": 0.07
+  },
+  "order": "best-first",
+  "agree": true,
+  "tokens": 2283
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r3-headline",
+  "style": 1,
+  "text": "Christian,",
+  "code": [
+   "A Instrument Serif 400 0.81",
+   "B Crimson Pro 400 0.23",
+   "C EB Garamond 400 0.18",
+   "D Libre Caslon Text 400 0.17",
+   "E Playfair Display 400 0.16"
+  ],
+  "jev_choice": "A",
+  "jev_confidence": 0.47,
+  "jev_probabilities": {
+   "A": 0.58,
+   "B": 0.02,
+   "C": 0.16,
+   "D": 0.05,
+   "E": 0.19
+  },
+  "order": "best-first",
+  "agree": true,
+  "tokens": 1553
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r2-section-label",
+  "style": 0,
+  "text": "// 03 \u2014 the errand",
+  "code": [
+   "A JetBrains Mono 500 0.81",
+   "B IBM Plex Mono 500 0.56",
+   "C DM Mono 500 0.50",
+   "D Roboto Mono 500 0.47",
+   "E Space Mono 400 0.45"
+  ],
+  "jev_choice": "A",
+  "jev_confidence": 0.29,
+  "jev_probabilities": {
+   "A": 0.43,
+   "B": 0.1,
+   "C": 0.22,
+   "D": 0.11,
+   "E": 0.14
+  },
+  "order": "best-first",
+  "agree": true,
+  "tokens": 1757
+ },
+ {
+  "look": "in_a_nutshell",
+  "id": "r1-headline",
+  "style": 0,
+  "text": "On The Moon!",
+  "code": [
+   "A Outfit 800 0.72",
+   "B Montserrat 800 0.64",
+   "C Nunito Sans 900 0.63",
+   "D Lexend 800 0.59",
+   "E Poppins 800 0.56"
+  ],
+  "jev_choice": "A",
+  "jev_confidence": 0.6,
+  "jev_probabilities": {
+   "A": 0.68,
+   "B": 0.07,
+   "C": 0.07,
+   "D": 0.09,
+   "E": 0.09
+  },
+  "order": "best-first",
+  "agree": true,
+  "tokens": 1461
+ },
+ {
+  "look": "in_a_nutshell",
+  "id": "r5-headline",
+  "style": 0,
+  "text": "Laughing Gas",
+  "code": [
+   "A M PLUS Rounded 1c 800 0.65",
+   "B Baloo 2 800 0.63",
+   "C Nunito 900 0.63",
+   "D Quicksand 700 0.59",
+   "E Varela Round 400 0.48"
+  ],
+  "jev_choice": "A",
+  "jev_confidence": 0.61,
+  "jev_probabilities": {
+   "A": 0.69,
+   "B": 0.09,
+   "C": 0.07,
+   "D": 0.13,
+   "E": 0.02
+  },
+  "order": "best-first",
+  "agree": true,
+  "tokens": 1379
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r1-corner-label",
+  "style": 0,
+  "text": "WHO IT CAN CALL 0",
+  "code": [
+   "A Roboto Mono 500 0.60",
+   "B JetBrains Mono 500 0.57",
+   "C IBM Plex Mono 500 0.57",
+   "D DM Mono 500 0.49",
+   "E Space Mono 400 0.43"
+  ],
+  "jev_choice": "A",
+  "jev_confidence": 0.55,
+  "jev_probabilities": {
+   "A": 0.64,
+   "B": 0.17,
+   "C": 0.07,
+   "D": 0.05,
+   "E": 0.07
+  },
+  "order": "best-first",
+  "agree": true,
+  "tokens": 2049
+ },
+ {
+  "look": "in_a_nutshell",
+  "id": "r3-caption",
+  "style": 0,
+  "text": "How long",
+  "code": [
+   "A Manrope 600 0.60",
+   "B Manrope 700 0.59",
+   "C Outfit 600 0.55",
+   "D Manrope 500 0.51",
+   "E Plus Jakarta Sans 700 0.50"
+  ],
+  "jev_choice": "A",
+  "jev_confidence": 0.55,
+  "jev_probabilities": {
+   "A": 0.64,
+   "B": 0.07,
+   "C": 0.05,
+   "D": 0.19,
+   "E": 0.05
+  },
+  "order": "best-first",
+  "agree": true,
+  "tokens": 1043
+ }
+]

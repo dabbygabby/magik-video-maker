@@ -1,0 +1,51 @@
+"""Worker process for studio tasks: `python -m reelgen.studio.worker <task_id>`."""
+from __future__ import annotations
+
+import sys
+import traceback
+from datetime import datetime
+from pathlib import Path
+
+from reelgen.config import load_config, load_env
+from reelgen.job import StageError
+from reelgen.studio import (
+    drawing, look_recreate, look_trace, library, looks, script_improvements, story_audio, story_steps, tasks)
+
+
+def _human(exc: Exception) -> str:
+    return str(exc) if isinstance(exc, StageError) else f"{type(exc).__name__}: {exc}"
+
+
+def main(task_id: str) -> None:
+    """Run one task to completion, recording status, step, result or a one-line error in task.json."""
+    load_env()
+    raw = tasks.read_raw(task_id)
+    tasks.update(task_id, status="running", step="Starting")
+
+    def step(text: str) -> None:
+        tasks.update(task_id, step=text)
+
+    try:
+        cfg = load_config()
+        actions = {"draw_character": drawing.draw_character, "redraw_character": drawing.redraw_character,
+                   "design_voice": story_audio.design_voice, "make_look": looks.make_look,
+                   "recreate_look": look_recreate.recreate_look, "trace_look": look_trace.trace_look,
+                   "playbook_marks": script_improvements.run_marks, "playbook_trial": script_improvements.run_trial,
+                   **{name: story_steps.run_story_step for name in story_steps.ACTIONS}}
+        if raw["action"] not in actions:
+            raise ValueError(f"unknown action {raw['action']!r}")
+        result = actions[raw["action"]](raw, cfg, step)
+        tasks.update(task_id, status="done", step="Done", result=result,
+                     finished_at=datetime.now().isoformat(timespec="seconds"))
+    except Exception as exc:  # noqa: BLE001 - every failure must land in task.json
+        print(traceback.format_exc(), file=sys.stderr, flush=True)
+        tasks.update(task_id, status="failed", error=_human(exc),
+                     finished_at=datetime.now().isoformat(timespec="seconds"))
+
+
+if __name__ == "__main__":
+    import os
+
+    if os.environ.get("REELGEN_LIBRARY"):
+        library.LIB = Path(os.environ["REELGEN_LIBRARY"])
+    main(sys.argv[1])

@@ -1,0 +1,82 @@
+{
+ "lines": [
+  "Silent Killer",
+  "On The Moon!"
+ ],
+ "styles": [
+  {
+   "look": "heavy rounded geometric sans, white",
+   "fonts": [
+    {
+     "family": "Fredoka",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Nunito",
+     "weight": 900,
+     "italic": false
+    },
+    {
+     "family": "Poppins",
+     "weight": 800,
+     "italic": false
+    },
+    {
+     "family": "Varela Round",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "family": "Baloo 2",
+     "weight": 800,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "look": "heavy rounded geometric sans, pink",
+   "fonts": [
+    {
+     "family": "Fredoka",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Nunito",
+     "weight": 900,
+     "italic": false
+    },
+    {
+     "family": "Poppins",
+     "weight": 800,
+     "italic": false
+    },
+    {
+     "family": "Varela Round",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "family": "Baloo 2",
+     "weight": 800,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "Silent ",
+   "style": 0
+  },
+  {
+   "text": "Killer",
+   "style": 1
+  },
+  {
+   "text": "On The Moon!",
+   "style": 0
+  }
+ ]
+}

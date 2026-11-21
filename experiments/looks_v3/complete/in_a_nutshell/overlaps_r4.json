@@ -1,0 +1,57 @@
+{
+ "overlaps": [
+  {
+   "front": "r4-headline",
+   "behind": "r4-chicken",
+   "see_through": false,
+   "held_by": null,
+   "front_parts": [],
+   "why": "Headline lettering is laid over the chicken's body"
+  },
+  {
+   "front": "r4-subtitle",
+   "behind": "r4-chicken",
+   "see_through": false,
+   "held_by": null,
+   "front_parts": [],
+   "why": "Green caption text is laid over the chicken's belly"
+  }
+ ],
+ "relations": {
+  "r4-backdrop": {
+   "in_front_of": [],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r4-chicken": {
+   "in_front_of": [],
+   "behind": [
+    "r4-headline",
+    "r4-subtitle"
+   ],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r4-headline": {
+   "in_front_of": [
+    "r4-chicken"
+   ],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r4-subtitle": {
+   "in_front_of": [
+    "r4-chicken"
+   ],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  }
+ }
+}

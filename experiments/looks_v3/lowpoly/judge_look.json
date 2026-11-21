@@ -1,0 +1,14 @@
+{
+  "same_scene": {
+    "type": "noul",
+    "noul": 0.95
+  },
+  "same_style": {
+    "type": "noul",
+    "noul": 0.89
+  },
+  "same_maker": {
+    "type": "noul",
+    "noul": 0.44
+  }
+}

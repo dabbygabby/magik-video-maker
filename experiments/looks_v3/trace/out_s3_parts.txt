@@ -1,0 +1,51 @@
+
+lowpoly_scene_art: 1518 shapes; the size guard sent 12 shapes (150% of the canvas by outline area) to rest; regrouping changes 7.45% of the pixels (stacked) vs 0.02% (cutout, 1203 shapes, guard moved 9)
+  cutout: rest 316/0%, boy 62/20%, moon 17/7%, hair 70/0%, glasses 95/11%, head 29/35%, tent 97/1%, jacket 61/1%, laptop 96/4%, creature 119/3%, legs 65/7%, fire 76/7%, log 100/5%   (shapes / drawn outside its box)
+  part          conf   from  whole  inner single IoU s/w shapes  spill  fill  box
+  boy           0.69  whole   0.69    nan   0.69    1.00     79    28%   51%  [23, 661, 702, 2006]
+  head          0.82  whole   0.82   0.75   0.85    1.00     37    16%    8%  [164, 684, 632, 1163]
+  hair          0.70  whole   0.70   0.55   0.67    1.00     88    22%   79%  [152, 684, 632, 1026]
+  glasses       0.86  whole   0.86   0.73   0.88    1.00    122    24%   86%  [246, 912, 620, 1117]
+  jacket        0.75  whole   0.75   0.70   0.73    0.98     81    18%   51%  [140, 1072, 714, 1664]
+  legs          0.62  whole   0.62   0.21   0.60    1.00     87     8%   63%  [23, 1482, 562, 2006]
+  laptop        0.86  whole   0.86    nan   0.86    1.00    104    24%   22%  [0, 1231, 573, 1573]
+  creature      0.79  whole   0.79    nan   0.78    0.94    149    31%   94%  [714, 1163, 1147, 1573]
+  log           0.31  whole   0.31    nan   0.26    0.95    140    35%   51%  [94, 1505, 924, 2029]
+  tent          0.88  whole   0.88    nan   0.88    0.97    120    23%   56%  [760, 912, 1170, 1322]
+  fire          0.84  whole   0.84    nan   0.84    1.00     99    13%   68%  [0, 1619, 222, 2120]
+  moon          0.88  whole   0.88    nan   0.86    0.93     20     9%   72%  [854, 616, 1018, 821]
+  rest                                                      392
+  request lowpoly_parts_whole             0.46 s  in  3748  out  201  questions 12  image [805, 1568]
+  request lowpoly_parts_inner             0.48 s  in  3415  out   86  questions  5  image [756, 1561]
+  request lowpoly_part_single_boy         0.50 s  in  3557  out   20  questions  1  image [805, 1568]
+  request lowpoly_part_single_head        0.50 s  in  3550  out   20  questions  1  image [805, 1568]
+  request lowpoly_part_single_hair        0.49 s  in  3540  out   20  questions  1  image [805, 1568]
+  request lowpoly_part_single_glasses     0.51 s  in  3541  out   21  questions  1  image [805, 1568]
+  request lowpoly_part_single_jacket      0.49 s  in  3542  out   21  questions  1  image [805, 1568]
+  request lowpoly_part_single_legs        0.49 s  in  3548  out   20  questions  1  image [805, 1568]
+  request lowpoly_part_single_laptop      0.49 s  in  3538  out   22  questions  1  image [805, 1568]
+  request lowpoly_part_single_creature    0.50 s  in  3547  out   21  questions  1  image [805, 1568]
+  request lowpoly_part_single_log         0.40 s  in  3547  out   20  questions  1  image [805, 1568]
+  request lowpoly_part_single_tent        0.48 s  in  3542  out   20  questions  1  image [805, 1568]
+  request lowpoly_part_single_fire        0.60 s  in  3542  out   20  questions  1  image [805, 1568]
+  request lowpoly_part_single_moon        0.50 s  in  3539  out   20  questions  1  image [805, 1568]
+
+paper_editorial_1: 1344 shapes; the size guard sent 11 shapes (151% of the canvas by outline area) to rest; regrouping changes 2.39% of the pixels (stacked) vs 0.06% (cutout, 1182 shapes, guard moved 10)
+  cutout: rest 232/0%, label_right 27/13%, headline 83/2%, label_left 13/6%, note_card 239/1%, phone 313/10%, cap_badge 53/1%, cap 35/0%, glasses 74/14%, presenter 9/26%, face 23/23%, beard 33/3%, jacket 40/2%, tshirt 8/12%   (shapes / drawn outside its box)
+  part          conf   from  whole  inner single IoU s/w shapes  spill  fill  box
+  headline      0.74  whole   0.74    nan    nan     nan    107    12%   50%  [94, 296, 679, 432]
+  label_left    0.88  whole   0.88    nan    nan     nan     21    26%   11%  [94, 159, 316, 250]
+  label_right   0.56  whole   0.56    nan    nan     nan     33    21%   16%  [714, 159, 1076, 228]
+  note_card     0.81  whole   0.81    nan    nan     nan    252    19%   26%  [35, 751, 620, 1161]
+  phone         0.78  whole   0.78    nan    nan     nan    342    15%   98%  [655, 615, 1100, 1548]
+  presenter     0.93  whole   0.93    nan    nan     nan     14    10%   77%  [667, 1684, 1135, 2276]
+  cap           0.92  whole   0.92   0.76    nan     nan     39     3%   30%  [725, 1661, 1076, 1866]
+  cap_badge     0.90  whole   0.90   0.88    nan     nan     59    33%   79%  [819, 1661, 994, 1821]
+  face          0.90  whole   0.90   0.38    nan     nan     24    22%    9%  [737, 1684, 1076, 2071]
+  glasses       0.93  whole   0.93   0.79    nan     nan     94    17%   81%  [760, 1775, 1053, 1935]
+  beard         0.84  whole   0.84   0.68    nan     nan     37     4%   22%  [772, 1821, 1030, 2094]
+  jacket        0.84  inner   0.81   0.84    nan     nan     41     2%   79%  [662, 2020, 1132, 2276]
+  tshirt        0.75  inner   0.64   0.75    nan     nan      9    13%   89%  [819, 2072, 981, 2263]
+  rest                                                      272
+  request paper_parts_whole               0.40 s  in  3800  out  224  questions 13  image [806, 1568]
+  request paper_parts_inner               0.35 s  in  1366  out  124  questions  7  image [540, 639]

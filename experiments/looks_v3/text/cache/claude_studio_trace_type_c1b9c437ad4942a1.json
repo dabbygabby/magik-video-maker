@@ -1,0 +1,77 @@
+{
+ "lines": [
+  "Hey Christian,"
+ ],
+ "styles": [
+  {
+   "look": "bold geometric sans, terracotta",
+   "fonts": [
+    {
+     "family": "Outfit",
+     "weight": 600,
+     "italic": false
+    },
+    {
+     "family": "Lexend",
+     "weight": 600,
+     "italic": false
+    },
+    {
+     "family": "Urbanist",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Red Hat Display",
+     "weight": 700,
+     "italic": false
+    }
+   ]
+  },
+  {
+   "look": "italic transitional serif, terracotta",
+   "fonts": [
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true
+    },
+    {
+     "family": "Libre Caslon Text",
+     "weight": 400,
+     "italic": true
+    },
+    {
+     "family": "Playfair Display",
+     "weight": 400,
+     "italic": true
+    },
+    {
+     "family": "Crimson Pro",
+     "weight": 400,
+     "italic": true
+    },
+    {
+     "family": "EB Garamond",
+     "weight": 400,
+     "italic": true
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "Hey ",
+   "style": 0
+  },
+  {
+   "text": "Christian,",
+   "style": 1
+  }
+ ]
+}

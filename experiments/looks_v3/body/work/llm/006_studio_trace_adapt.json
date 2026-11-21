@@ -1,0 +1,295 @@
+{
+  "name": "studio_trace_adapt",
+  "attempt": 1,
+  "model": "claude-opus-5-5",
+  "served_by": "claude-opus-5-5",
+  "effort": "medium",
+  "max_tokens": 16000,
+  "system": null,
+  "prompt": "You are casting a new character for an animated reel in an illustrator's style. The style was learned by tracing the illustrator's own drawings: each traced character (a \"donor\") is cut into parts, and every part is the artist's real outline. You do not draw. You write 3 edit recipes; code runs each recipe on the traced parts and builds the character. A recipe picks parts, recolours them, moves, scales, turns, mirrors or cuts them. Nothing else is possible, so think like a collage artist with a box of the illustrator's own shapes.\n\n## The character to cast\n\n{\n \"id\": \"sharma_uncle\",\n \"name\": \"Sharma uncle\",\n \"role\": \"kirana shopkeeper\",\n \"age\": 60,\n \"look\": \"stout, grey hair thinning on top, thick grey moustache, cream kurta under a brown waistcoat\",\n \"palette\": [\n  \"#F2E6CF\",\n  \"#7A4B2A\",\n  \"#9A9A9A\",\n  \"#B9824F\"\n ],\n \"personality\": \"warm, talkative, a little sly: raised brows and a tilted head\"\n}\n\n## The donors\n\nThe attached pictures show the traced characters, in this order:\n\n1. `r1-presenter`\n2. `r2-presenter`\n3. `r3-avatar-man`\n\nEverything that can be picked:\n\n### `r1-presenter` (character): Presenter. a bust (no legs); its head is 574 px wide, the figure 944 x 1244 px. Traced cleanly.\nparts, back to front (place = left-right and top-bottom in percent of the figure):\n- `dotted-shadow` [shadow] Dotted shadow; #33342D; x 53-105, y 0-100.\n- `neck` [neck] Neck; #D6AE87; x 31-70, y 60-77.\n- `t-shirt` [clothing] T-shirt; #262A24; x 31-70, y 68-100.\n    pieces: #1 #262A24 at x 31-70, y 68-100; #2 #1D221C at x 34-67, y 72-88\n- `jacket` [clothing] Jacket; #38503C; x 0-100, y 58-100.\n    pieces: #1 #334937 at x 64-100, y 59-100; #2 #334937 at x 0-36, y 61-100; #3 #2B412E at x 21-34, y 67-80; #4 #2B412E at x 66-79, y 70-80; #5 #2B412E at x 64-65, y 76-100; #6 #5C6A5B at x 4-8, y 74-80\n- `ears` [ears] Ears (left and right); #EEC096; x 23-88, y 32-49.\n    pieces: #1 #EEC096 at x 78-88, y 32-47; #2 #DFAB7D at x 23-29, y 35-49; #3 #DEAB7F at x 80-85, y 35-43; #4 #EEC097 at x 23-28, y 36-48; #5 #BCA388 at x 80-82, y 44-47; #6 #E5C4A4 at x 23-27, y 40-47\n- `face-skin` [skin] Face skin; #EDC094; x 23-84, y 24-68.\n    pieces: #1 #E5BA90 at x 23-84, y 24-68; #2 #D5A478 at x 25-82, y 25-34; #3 #D5A478 at x 29-51, y 34-44; #4 #D5A478 at x 60-78, y 33-43; #5 #D5A478 at x 54-71, y 31-36; #6 #D5A478 at x 57-67, y 33-34\n- `beard` [facial-hair] Beard; #C68B5A; x 27-80, y 33-68.\n    pieces: #1 #C68B5A at x 27-80, y 33-68; #2 #BE8555 at x 32-76, y 55-65; #3 #AB7144 at x 34-76, y 56-68; #4 #AB7144 at x 38-66, y 46-54; #5 #C68B5A at x 55-72, y 41-43; #6 #CC986A at x 33-45, y 57-67\n- `mouth` [mouth] Mouth; #D49E7C; x 44-61, y 49-54.\n    pieces: #1 #D49E7C at x 44-61, y 49-54; #2 #C4886A at x 45-57, y 51-53; #3 #F7EDDF at x 47-58, y 50-51\n- `nose` [nose] Nose; #DEAA7C; x 44-60, y 37-47.\n    pieces: #1 #DEAA7C at x 44-60, y 37-47; #2 #EBB88A at x 47-53, y 46-47\n- `eyes` [eyes] Eyes (left and right); #F8F3EE; x 34-67, y 33-37.\n- `brows` [brows] Brows (left and right); #B37546; x 30-69, y 27-31.\n    pieces: #1 #B37546 at x 53-69, y 27-31; #2 #B37445 at x 30-45, y 28-31\n- `glasses` [glasses] Glasses; #332F28; x 24-81, y 30-44.\n    pieces: #1 #332F28 at x 24-81, y 30-44; #2 #EBC8A7 at x 27-45, y 32-43; #3 #EBC8A7 at x 64-72, y 35-42\n- `cap-crown` [headwear] Cap crown; #F8E3C5; x 20-84, y 0-29. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #F8E3C5 at x 20-84, y 0-29; #2 #D6BE92 at x 77-84, y 9-28; #3 #F0E4CB at x 22-52, y 0-25; #4 #F0E4CB at x 64-79, y 4-26; #5 #F0E4CB at x 45-62, y 3-4; #6 #D6BE92 at x 49-55, y 0-1\n- `cap-brim` [headwear] Cap brim; #283A2A; x 15-84, y 22-34. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #283A2A at x 15-84, y 22-34; #2 #415140 at x 15-82, y 23-31; #3 #978768 at x 79-84, y 28-34\n- `cap-badge` [accessory] Cap badge; #F3E0C5; x 34-66, y 3-24.\n    pieces: #1 #F3E0C5 at x 34-66, y 3-24; #2 #FCF5EA at x 38-59, y 9-22; #3 #43563A at x 34-66, y 3-24; #4 #765036 at x 40-46, y 7-16; #5 #765036 at x 50-58, y 8-15; #6 #43563A at x 53-58, y 8-15\n\n### `r2-presenter` (character): Presenter. a bust (no legs); its head is 601 px wide, the figure 963 x 1217 px. Traced cleanly.\nparts, back to front (place = left-right and top-bottom in percent of the figure):\n- `dotted-shadow` [shadow] Dotted shadow; #2F3028; x 45-104, y 0-100.\n- `neck` [neck] Neck; #D2AB84; x 31-70, y 61-80.\n    pieces: #1 #C6A27F at x 31-70, y 61-80; #2 #C49368 at x 46-69, y 64-71; #3 #C49368 at x 32-46, y 62-70\n- `t-shirt` [clothing] T-shirt; #262A24; x 31-70, y 72-100.\n    pieces: #1 #262A24 at x 31-70, y 72-100; #2 #1D211B at x 35-65, y 78-82\n- `jacket` [clothing] Jacket; #364C39; x 0-100, y 61-100.\n    pieces: #1 #364C39 at x 0-36, y 63-100; #2 #364C39 at x 64-100, y 65-100; #3 #3F5542 at x 66-78, y 65-79; #4 #3F5542 at x 23-33, y 63-77; #5 #293B2B at x 21-34, y 72-83; #6 #3F5542 at x 8-24, y 70-78\n- `ears` [ears] Ears (left and right); #EFC196; x 20-83, y 31-53.\n    pieces: #1 #EFC196 at x 75-83, y 31-47; #2 #DDAA7D at x 20-27, y 38-53; #3 #DCA97C at x 77-81, y 34-43; #4 #E0B68E at x 77-82, y 42-47; #5 #EBBF95 at x 20-26, y 40-51; #6 #E5C4A2 at x 20-26, y 39-52\n- `face-skin` [skin] Face skin; #ECBE94; x 19-81, y 24-71.\n    pieces: #1 #E2B78D at x 19-81, y 24-71; #2 #D2A476 at x 21-81, y 26-36; #3 #D2A476 at x 56-73, y 33-44; #4 #D2A476 at x 26-47, y 35-47; #5 #D2A476 at x 50-68, y 31-40; #6 #D2A476 at x 24-28, y 43-52\n- `beard` [facial-hair] Beard; #A86F43; x 26-77, y 32-71.\n    pieces: #1 #A86F43 at x 26-77, y 32-71; #2 #BA8253 at x 31-76, y 55-68; #3 #C68C5A at x 60-77, y 33-62; #4 #C68C5A at x 26-41, y 51-61\n- `mouth` [mouth] Mouth; #D09D7E; x 42-59, y 51-57.\n    pieces: #1 #D09D7E at x 42-59, y 51-57; #2 #845C48 at x 43-56, y 53-56; #3 #F2E7D9 at x 44-57, y 52-54\n- `nose` [nose] Nose; #DDA97B; x 43-56, y 39-49.\n- `eyes` [eyes] Eyes (left and right); #F8F4EB; x 30-64, y 33-40.\n- `brows` [brows] Brows (left and right); #B37545; x 26-65, y 28-34.\n    pieces: #1 #B37545 at x 26-41, y 30-34; #2 #B37547 at x 49-65, y 28-31\n- `glasses` [glasses] Glasses; #332F28; x 20-77, y 30-47.\n    pieces: #1 #332F28 at x 20-77, y 30-47; #2 #F4D7BB at x 24-31, y 35-42; #3 #332F28 at x 62-68, y 35-42; #4 #F4D7BB at x 62-68, y 35-42\n- `cap-crown` [headwear] Cap crown; #F8E3C5; x 16-79, y 0-30. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #F8E3C5 at x 16-79, y 0-30; #2 #D9C093 at x 70-78, y 7-26; #3 #F2E5CE at x 17-29, y 5-28; #4 #F2E5CE at x 31-44, y 0-5; #5 #F2E5CE at x 60-74, y 23-26; #6 #D9C093 at x 41-47, y 0-2\n- `cap-brim` [headwear] Cap brim; #273A29; x 11-80, y 23-36. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #273A29 at x 11-80, y 23-36; #2 #404F3F at x 11-80, y 23-34; #3 #6A6A54 at x 70-79, y 25-27\n- `cap-badge` [headwear] Cap badge; #59583D; x 28-60, y 3-25. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #59583D at x 28-60, y 3-25; #2 #EFDDC2 at x 30-59, y 4-24; #3 #FBF5EA at x 33-53, y 9-24; #4 #EFDDC2 at x 37-48, y 16-20\n\n### `r3-avatar-man` (character): Avatar man. a bust (no legs); its head is 586 px wide, the figure 960 x 1221 px. Traced cleanly.\nparts, back to front (place = left-right and top-bottom in percent of the figure):\n- `dotted-shadow` [shadow] Dotted shadow; #A29F9A; x 59-104, y 2-100.\n- `shirt` [clothing] Shirt; #262A24; x 31-70, y 71-100.\n    pieces: #1 #262A24 at x 31-70, y 71-100; #2 #1C211B at x 34-64, y 77-100\n- `jacket` [clothing] Jacket; #394E3C; x 0-100, y 61-100.\n    pieces: #1 #344837 at x 62-100, y 62-100; #2 #344837 at x 0-37, y 61-100; #3 #2B402E at x 21-34, y 70-83; #4 #2B402E at x 66-78, y 77-83; #5 #2B402E at x 64-68, y 74-87; #6 #2B402E at x 76-79, y 70-81\n- `neck` [neck] Neck; #D6AD86; x 31-69, y 57-79.\n    pieces: #1 #C8A380 at x 31-69, y 57-79; #2 #C6956A at x 32-69, y 60-71\n- `ears` [ears] Ears (left and right); #D7A981; x 22-86, y 33-55.\n    pieces: #1 #D7A981 at x 77-86, y 33-55; #2 #DFAB7E at x 22-29, y 36-51; #3 #EDC098 at x 79-86, y 34-43; #4 #AA9078 at x 78-85, y 43-55; #5 #EBC19A at x 23-28, y 37-50; #6 #EBD1B9 at x 22-25, y 38-48\n- `face` [skin] Face; #ECBE94; x 22-83, y 24-70.\n    pieces: #1 #E2B78E at x 22-83, y 24-70; #2 #D3A478 at x 25-82, y 26-35; #3 #D3A478 at x 59-77, y 34-45; #4 #D3A478 at x 30-51, y 35-46; #5 #D3A478 at x 57-66, y 34-35; #6 #D3A478 at x 55-70, y 32-33\n- `beard` [facial-hair] Beard; #A86F43; x 28-80, y 34-70.\n    pieces: #1 #A86F43 at x 28-80, y 34-70; #2 #BA8354 at x 31-77, y 54-67; #3 #C68B5B at x 62-80, y 35-60; #4 #C68B5B at x 28-44, y 48-62; #5 #BA8354 at x 77-80, y 46-52\n- `mouth` [mouth] Mouth; #D49A7A; x 42-61, y 51-56.\n    pieces: #1 #D49A7A at x 42-61, y 51-56; #2 #C1856B at x 43-58, y 53-55; #3 #F6EEE3 at x 45-59, y 52-53\n- `nose` [nose] Nose; #DDA97B; x 45-55, y 39-49.\n- `eyes` [eyes] Eyes (left and right); #F6F1E8; x 34-67, y 35-39.\n- `brows` [brows] Brows (left and right); #B47546; x 30-68, y 28-33.\n    pieces: #1 #B47546 at x 52-68, y 28-31; #2 #B37546 at x 30-45, y 29-33\n- `glasses` [glasses] Glasses; #332F28; x 23-80, y 31-46.\n    pieces: #1 #332F28 at x 23-80, y 31-46; #2 #EBCCAE at x 27-38, y 34-45; #3 #EBCCAE at x 64-72, y 36-43\n- `cap-crown` [headwear] Cap crown; #F4E0C1; x 19-85, y 0-29. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #F1DCBA at x 19-85, y 0-29; #2 #DAC595 at x 74-85, y 7-28; #3 #DAC595 at x 47-61, y 0-3\n- `cap-brim` [headwear] Cap brim; #273A2A; x 14-84, y 23-34. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #273A2A at x 14-84, y 23-34; #2 #414F3F at x 14-77, y 23-33; #3 #726E55 at x 73-83, y 25-32; #4 #414F3F at x 80-84, y 28-33\n- `cap-badge` [headwear] Cap badge; #5A593E; x 32-65, y 3-25. THE HEAD IS NOT DRAWN UNDER IT: if you drop it, cover the top of the head with something else\n    pieces: #1 #5A593E at x 32-65, y 3-25; #2 #EEDDC2 at x 35-63, y 4-23; #3 #FBF5EA at x 37-58, y 9-23; #4 #EEDDC2 at x 42-53, y 16-19\n\n### `r1-note-card` (prop): Note card. 1199 x 880 px.\nparts: `card-shadow` #B09183, `card` #F5F2EC, `card-lettering` #1D1B19, `underlines` #E05B38, `tape-strips` #E26949\n\n### `r1-phone` (prop): Phone. 946 x 1829 px.\nparts: `phone-shadow` #99847C, `phone-body` #99847C, `screen` #100E0C, `status-bar` #100F0F, `caller-text` #E9E7E6, `caller-avatar` #352E2A, `call-buttons` #464442, `answer-slider` #31302D, `home-bar` #DCDAD8\n\n### `r2-laptop` (prop): Laptop. 2020 x 1413 px.\nparts: `dotted-shadow` #A8A6A1, `base` #A8A6A1, `lid-frame` #A8A6A1, `app-window` #FAF2EC, `orange-glow` #A8A6A1, `title-bar` #332E2A, `avatar-icon` #F7F1EA, `question-badge` #E55B37, `highlight-row` #FBEAE3, `screen-text` #D6CAC4, `accent-option` #D46344\n\n### `r2-voice-pill` (prop): Voice pill. 1052 x 175 px.\nparts: `dotted-shadow` #DDDBD6, `pill-body` #F3EFE9, `mic-button` #DF6342, `waveform` #0B0804\n\n### `r3-caller-card` (prop): Caller card. 1342 x 577 px.\nparts: `card-shadow` #D7D4CE, `bubble` #F2F0EA, `app-icon` #2A2723, `card-title` #1C1A17, `waveform` #F0E8DD\n\n### `r3-phone` (prop): Phone. 955 x 1838 px.\nparts: `dotted-shadow` #E1D6CF, `side-buttons` #CB8D78, `body` #DDA591, `screen` #120F0E, `status-bar` #524E4A, `caller-pill` #5B504A, `control-buttons` #433E3C, `button-labels` #2A2725\n\n### `r3-tag-sticker` (prop): Tag sticker. 571 x 156 px.\nparts: `tag-body` #CE5636, `camera-icon` #FEFDFC, `tag-text` #FCF4EE\n\nLeft and right always mean the viewer's left and right.\n\n## A recipe\n\n```\n{\"id\": \"a\", \"idea\": \"one sentence: which donor, and the three or four moves that make the new person\",\n \"base\": \"<character donor id>\",\n \"drop\": [\"<part of the base>\", ...],\n \"use\": [{\"from\": \"...\", \"as\": \"...\", \"kind\": \"...\", \"replace\": \"\", \"on\": \"\", \"over\": \"\", \"under\": \"\", \"keep\": [],\n          \"scale\": 1, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}],\n \"mouths\": {\"closed\": \"\", \"half\": \"\", \"open\": \"\"},\n \"edits\": [{\"part\": \"...\", \"scale_x\": 1, \"scale_y\": 1, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}],\n \"handles\": {\"head_size\": 1, \"head_width\": 1, \"head_height\": 1, \"hair_volume\": 1, \"eye_distance\": 1, \"eye_size\": 1,\n             \"body_width\": 1, \"limb_length\": 1},\n \"recolour\": [{\"part\": \"...\", \"to\": \"#rrggbb\"}],\n \"shadow\": true}\n```\n\n- `base`: the character whose construction the new one keeps (head, face, body, pose). Every part of the base stays unless you drop or replace it.\n- `drop`: parts of the base to leave out. The skin underneath is already complete, so dropping glasses, a beard or a hat leaves a clean face.\n- `use`: bring in a part.\n  - `from` is `<donor>/<part>` (the whole part), `<donor>/<part>#<n>` (one piece of it, as numbered in the list above) or a prop's id alone (the whole prop). It can be a part of the base itself, used again for something else.\n  - `as` is the new part's name (lower case, hyphens). `kind` says what it now is, one of: head, skin, hair, headwear, eyes, brows, nose, mouth, facial-hair, ears, glasses, neck, torso, arm, hand, legs, feet, clothing, accessory, prop, text, surface, shadow, other. Leave `kind` empty to keep the source's kind. Give the kind it has in the new character: a hat's dome recoloured as hair is `hair`.\n  - `replace`: a part of the character so far that this one takes the place and layer of (it is removed). Empty to add.\n  - Placement is automatic: a part from another donor lands in the same place on the head (or under the shoulders) as on its own donor, scaled so the two heads are equally wide. A replacement for eyes, brows, nose, mouth or glasses is centred on the part it replaces. A prop needs `on` (`head`, `body`, `arm-l` or `arm-r`): it is centred on the top of the head, the chest or that hand.\n  - `over` / `under`: a part of the character to sit just in front of or behind. Empty: it is layered by its kind (hair over the face and under a hat, facial hair under the mouth unless you say otherwise).\n  - `keep`: `[x0, y0, x1, y1]` as fractions of the source part's own box (0 to 1, x0 left, y0 top). Only what lies inside the oval filling that box is taken. This is how a moustache comes out of a full beard, or a fringe out of a head of hair. `[]` takes it all.\n  - `scale`, `rotate` (degrees, clockwise), `mirror` act about the part's own centre; `move_x`, `move_y` are in percent of the base head's width (positive = right, down).\n- `mouths`: a traced mouth for each state, as `<donor>/<part>`. Use it when donors show the same kind of mouth closed, half open and open. A state left empty is made from the nearest one by squashing or stretching, which is weaker than a traced one.\n- `edits`: adjust a part that is already in the character (a base part, or one you brought in, by its `as` name). `\"brows:l\"` or `\"eyes:r\"` edits one side.\n- `handles` (1 = unchanged):\n- `head_size`: 0.7 to 1.5\n- `head_width`: 0.75 to 1.35\n- `head_height`: 0.75 to 1.35\n- `hair_volume`: 0.6 to 1.6\n- `eye_distance`: 0.8 to 1.3\n- `eye_size`: 0.7 to 1.5\n- `body_width`: 0.7 to 1.4\n- `limb_length`: 0.7 to 1.4\n  `head_size`, `head_width` and `head_height` scale the head from the chin; the features ride along and keep their own shape. `hair_volume` scales the hair about the middle of the head. `eye_distance` moves the eyes and brows apart. `body_width` scales the torso and clothes sideways; arms follow the shoulders. `limb_length` lengthens arms and legs from the shoulder or hip.\n- `recolour`: `part` is a part's name, a kind (all parts of that kind) or `skin` (face, ears, neck, nose, hands, and the skin seen through lips or lenses, together). Shading keeps its steps: you give the main colour only. Take colours from the brief's palette, shifted towards the look's own range of lightness and saturation so the character still belongs in these pictures.\n- `shadow`: keep the look's cast shadow when the base has one.\n\n## What makes a recipe good\n\n1. **Another person.** The result must not be the donor in new colours. Whatever the base has of hair and facial hair, headwear, glasses and clothes must each be dropped, replaced or clearly restyled (recoloured and reshaped), and the skin tone should move to the brief's. Change the head with the handles too. A recipe that keeps any of those as they were is rejected.\n2. **Generic.** Never a real person, a brand or a logo. Drop every badge, patch, emblem, sticker and piece of lettering; never bring one in.\n3. **The brief first.** Age, build and the two or three things the brief's look names (a moustache, a braid, a kurta, a cap) must be readable. Build each from the shape nearest to it: hair from a hat's dome or another donor's hair; a braid or plait from a pigtail, a long narrow piece of hair or a beard turned and thinned; a moustache from the top band of a beard (`keep`); a kurta or shirt from the base's clothing recoloured, with the layer over it dropped. A child has a larger head on a narrower body, larger eyes set a little wider, no facial hair. An older person: grey or white hair, wider body.\n4. **Few, large moves.** Prefer whole parts and large pieces. A recipe with fifteen small pieces looks like a collage; one with six confident choices looks drawn. Do not stack parts where they would hide the face.\n5. **Stay in the artist's hand.** Keep the base's eyes, nose, mouth, ears and head outline: they carry the style, and a feature from a donor drawn differently (a clown's painted smile on a plain face, a flat silhouette's eyes in a shaded portrait) reads as a mask. Swap one only for the same kind of drawing. Do not use a badly traced donor as the base.\n6. **A whole head, nothing floating.** Where the list says THE HEAD IS NOT DRAWN UNDER IT, the skull ends in a straight cut under that hat or hair. If you drop, shrink or lift it, something else must sit down on the head and cover that cut from side to side: the same part recoloured as hair, another donor's hair, a hat. A bald head is not available in such a look. Every part must overlap the figure: hair starts on the forehead, not above it; check `move_y` so nothing hangs in the air, and remember a part cut with `keep` stays where it was.\n7. **It must act.** The head turns 8 degrees about the neck, each arm lifts 70 degrees about its shoulder, the eyes blink, the brows lift. Do not put a part across the neck or between an arm and the body that would tear when they move. A donor drawn as a bust has no arms: code cuts the shoulders from the torso for you, do not try to build arms from other parts.\n\nMake the 3 recipes genuinely different from each other: another base where the look has more than one kind of character, or another way of building the hair, headwear and clothes. Give each its own short `id` (`a`, `b`, `c`, ...).\n\nReturn JSON: `{\"recipes\": [ ... ]}` with exactly 3 recipes, every key present in each (empty string, empty list, `1` or `0` where you have nothing to say).\n",
+  "images": [
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmpm0spmv5v/0.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmpm0spmv5v/1.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmpm0spmv5v/2.png"
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "recipes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "idea": {
+              "type": "string"
+            },
+            "base": {
+              "type": "string"
+            },
+            "drop": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "use": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string"
+                  },
+                  "as": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string"
+                  },
+                  "replace": {
+                    "type": "string"
+                  },
+                  "on": {
+                    "type": "string",
+                    "enum": [
+                      "",
+                      "head",
+                      "body",
+                      "arm-l",
+                      "arm-r"
+                    ]
+                  },
+                  "over": {
+                    "type": "string"
+                  },
+                  "under": {
+                    "type": "string"
+                  },
+                  "keep": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "scale": {
+                    "type": "number"
+                  },
+                  "rotate": {
+                    "type": "number"
+                  },
+                  "move_x": {
+                    "type": "number"
+                  },
+                  "move_y": {
+                    "type": "number"
+                  },
+                  "mirror": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "from",
+                  "as",
+                  "kind",
+                  "replace",
+                  "on",
+                  "over",
+                  "under",
+                  "keep",
+                  "scale",
+                  "rotate",
+                  "move_x",
+                  "move_y",
+                  "mirror"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "mouths": {
+              "type": "object",
+              "properties": {
+                "closed": {
+                  "type": "string"
+                },
+                "half": {
+                  "type": "string"
+                },
+                "open": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "closed",
+                "half",
+                "open"
+              ],
+              "additionalProperties": false
+            },
+            "edits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "part": {
+                    "type": "string"
+                  },
+                  "scale_x": {
+                    "type": "number"
+                  },
+                  "scale_y": {
+                    "type": "number"
+                  },
+                  "rotate": {
+                    "type": "number"
+                  },
+                  "move_x": {
+                    "type": "number"
+                  },
+                  "move_y": {
+                    "type": "number"
+                  },
+                  "mirror": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "part",
+                  "scale_x",
+                  "scale_y",
+                  "rotate",
+                  "move_x",
+                  "move_y",
+                  "mirror"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "handles": {
+              "type": "object",
+              "properties": {
+                "head_size": {
+                  "type": "number"
+                },
+                "head_width": {
+                  "type": "number"
+                },
+                "head_height": {
+                  "type": "number"
+                },
+                "hair_volume": {
+                  "type": "number"
+                },
+                "eye_distance": {
+                  "type": "number"
+                },
+                "eye_size": {
+                  "type": "number"
+                },
+                "body_width": {
+                  "type": "number"
+                },
+                "limb_length": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "head_size",
+                "head_width",
+                "head_height",
+                "hair_volume",
+                "eye_distance",
+                "eye_size",
+                "body_width",
+                "limb_length"
+              ],
+              "additionalProperties": false
+            },
+            "recolour": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "part": {
+                    "type": "string"
+                  },
+                  "to": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "part",
+                  "to"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "shadow": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "id",
+            "idea",
+            "base",
+            "drop",
+            "use",
+            "mouths",
+            "edits",
+            "handles",
+            "recolour",
+            "shadow"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "recipes"
+    ],
+    "additionalProperties": false
+  },
+  "response_text": "{\"recipes\": [{\"id\": \"a\", \"idea\": \"Base r1-presenter. Its cap crown, lowered and squashed, is recoloured grey as a hair dome. The brim, badge, glasses and beard are dropped, and the beard's moustache band becomes a thick grey moustache. The tee and jacket are recoloured into a cream kurta under a brown waistcoat, and the build is wider.\", \"base\": \"r1-presenter\", \"drop\": [\"cap-brim\", \"cap-badge\", \"glasses\", \"beard\"], \"use\": [{\"from\": \"r1-presenter/cap-crown\", \"as\": \"hair\", \"kind\": \"hair\", \"replace\": \"cap-crown\", \"on\": \"\", \"over\": \"\", \"under\": \"\", \"keep\": [], \"scale\": 1, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}, {\"from\": \"r1-presenter/beard#4\", \"as\": \"moustache\", \"kind\": \"facial-hair\", \"replace\": \"\", \"on\": \"\", \"over\": \"\", \"under\": \"mouth\", \"keep\": [], \"scale\": 1.2, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}], \"mouths\": {\"closed\": \"\", \"half\": \"r1-presenter/mouth\", \"open\": \"r2-presenter/mouth\"}, \"edits\": [{\"part\": \"hair\", \"scale_x\": 1.02, \"scale_y\": 0.75, \"rotate\": 0, \"move_x\": 0, \"move_y\": 8, \"mirror\": false}, {\"part\": \"brows:l\", \"scale_x\": 1, \"scale_y\": 1, \"rotate\": -6, \"move_x\": 0, \"move_y\": -2, \"mirror\": false}, {\"part\": \"brows:r\", \"scale_x\": 1, \"scale_y\": 1, \"rotate\": 3, \"move_x\": 0, \"move_y\": -0.5, \"mirror\": false}], \"handles\": {\"head_size\": 1, \"head_width\": 1.1, \"head_height\": 0.95, \"hair_volume\": 1, \"eye_distance\": 1, \"eye_size\": 0.9, \"body_width\": 1.25, \"limb_length\": 1}, \"recolour\": [{\"part\": \"hair\", \"to\": \"#A6A49F\"}, {\"part\": \"moustache\", \"to\": \"#8F8D89\"}, {\"part\": \"brows\", \"to\": \"#8F8D89\"}, {\"part\": \"skin\", \"to\": \"#C99566\"}, {\"part\": \"t-shirt\", \"to\": \"#F0E3CA\"}, {\"part\": \"jacket\", \"to\": \"#7A4B2A\"}], \"shadow\": true}, {\"id\": \"b\", \"idea\": \"Base r2-presenter. Its cap crown becomes a lowered skin-coloured scalp, and r3's crown, cut to its lower band, sits on top as a grey fringe around the sides, so the hair reads as thinning on top. A moustache is cut from the beard, and the tee and jacket become a cream kurta and a brown waistcoat.\", \"base\": \"r2-presenter\", \"drop\": [\"cap-brim\", \"cap-badge\", \"glasses\", \"beard\"], \"use\": [{\"from\": \"r2-presenter/cap-crown\", \"as\": \"scalp\", \"kind\": \"skin\", \"replace\": \"cap-crown\", \"on\": \"\", \"over\": \"\", \"under\": \"\", \"keep\": [], \"scale\": 1, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}, {\"from\": \"r3-avatar-man/cap-crown\", \"as\": \"hair\", \"kind\": \"hair\", \"replace\": \"\", \"on\": \"\", \"over\": \"scalp\", \"under\": \"\", \"keep\": [0, 0.5, 1, 1], \"scale\": 1.05, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}, {\"from\": \"r2-presenter/beard\", \"as\": \"moustache\", \"kind\": \"facial-hair\", \"replace\": \"\", \"on\": \"\", \"over\": \"\", \"under\": \"mouth\", \"keep\": [0.18, 0.33, 0.82, 0.55], \"scale\": 1.05, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}], \"mouths\": {\"closed\": \"\", \"half\": \"r1-presenter/mouth\", \"open\": \"r2-presenter/mouth\"}, \"edits\": [{\"part\": \"scalp\", \"scale_x\": 1, \"scale_y\": 0.7, \"rotate\": 0, \"move_x\": 0, \"move_y\": 9, \"mirror\": false}, {\"part\": \"brows:r\", \"scale_x\": 1, \"scale_y\": 1, \"rotate\": 6, \"move_x\": 0, \"move_y\": -2, \"mirror\": false}, {\"part\": \"brows:l\", \"scale_x\": 1, \"scale_y\": 1, \"rotate\": -2, \"move_x\": 0, \"move_y\": -0.5, \"mirror\": false}], \"handles\": {\"head_size\": 1, \"head_width\": 1.12, \"head_height\": 0.95, \"hair_volume\": 1, \"eye_distance\": 1, \"eye_size\": 0.9, \"body_width\": 1.3, \"limb_length\": 1}, \"recolour\": [{\"part\": \"scalp\", \"to\": \"#C99566\"}, {\"part\": \"skin\", \"to\": \"#C99566\"}, {\"part\": \"hair\", \"to\": \"#ADABA6\"}, {\"part\": \"moustache\", \"to\": \"#8F8D89\"}, {\"part\": \"brows\", \"to\": \"#8F8D89\"}, {\"part\": \"t-shirt\", \"to\": \"#F0E3CA\"}, {\"part\": \"jacket\", \"to\": \"#7A4B2A\"}], \"shadow\": true}, {\"id\": \"c\", \"idea\": \"Base r3-avatar-man. The r2 cap crown replaces its cap as a squashed grey hair dome. The brim, badge, glasses and beard are dropped, and a moustache is cut from r3's beard. The shirt becomes a cream kurta and the jacket a brown waistcoat, with a broader body and a rounder head.\", \"base\": \"r3-avatar-man\", \"drop\": [\"cap-brim\", \"cap-badge\", \"glasses\", \"beard\"], \"use\": [{\"from\": \"r2-presenter/cap-crown\", \"as\": \"hair\", \"kind\": \"hair\", \"replace\": \"cap-crown\", \"on\": \"\", \"over\": \"\", \"under\": \"\", \"keep\": [], \"scale\": 1, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}, {\"from\": \"r3-avatar-man/beard\", \"as\": \"moustache\", \"kind\": \"facial-hair\", \"replace\": \"\", \"on\": \"\", \"over\": \"\", \"under\": \"mouth\", \"keep\": [0.18, 0.34, 0.82, 0.55], \"scale\": 1.08, \"rotate\": 0, \"move_x\": 0, \"move_y\": 0, \"mirror\": false}], \"mouths\": {\"closed\": \"\", \"half\": \"r3-avatar-man/mouth\", \"open\": \"r2-presenter/mouth\"}, \"edits\": [{\"part\": \"hair\", \"scale_x\": 1.04, \"scale_y\": 0.72, \"rotate\": 0, \"move_x\": 0, \"move_y\": 9, \"mirror\": false}, {\"part\": \"brows\", \"scale_x\": 1.05, \"scale_y\": 1.1, \"rotate\": 0, \"move_x\": 0, \"move_y\": -1.5, \"mirror\": false}, {\"part\": \"brows:l\", \"scale_x\": 1, \"scale_y\": 1, \"rotate\": -5, \"move_x\": 0, \"move_y\": -1, \"mirror\": false}], \"handles\": {\"head_size\": 1.03, \"head_width\": 1.15, \"head_height\": 0.93, \"hair_volume\": 1, \"eye_distance\": 1.02, \"eye_size\": 0.88, \"body_width\": 1.35, \"limb_length\": 1}, \"recolour\": [{\"part\": \"hair\", \"to\": \"#9E9C97\"}, {\"part\": \"moustache\", \"to\": \"#8A8884\"}, {\"part\": \"brows\", \"to\": \"#8A8884\"}, {\"part\": \"skin\", \"to\": \"#C4905F\"}, {\"part\": \"shirt\", \"to\": \"#F0E3CA\"}, {\"part\": \"jacket\", \"to\": \"#7A4B2A\"}], \"shadow\": true}]}",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 13152,
+    "cache_read_input_tokens": 1500,
+    "output_tokens": 5149,
+    "output_tokens_details": {
+      "thinking_tokens": 2626
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13152,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 5149,
+        "cache_read_input_tokens": 1500,
+        "cache_creation_input_tokens": 13152,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 13152
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "request_id": "b4afb6bd-470d-4bf8-a034-95fec29e80f2",
+  "seconds": 52.37,
+  "error": null,
+  "backend": "claude_code",
+  "list_cost_usd": 0.208504
+}

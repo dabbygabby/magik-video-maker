@@ -1,0 +1,129 @@
+{
+  "name": "studio_trace_type",
+  "attempt": 1,
+  "model": "claude-opus-5-5",
+  "served_by": "claude-opus-5-5",
+  "effort": "low",
+  "max_tokens": 4000,
+  "system": null,
+  "prompt": "The attached picture is a close crop of lettering from one frame of an illustrator's work: a headline, a caption or a small label. An animation studio will set these words again in a font instead of tracing them, so it needs to know exactly what is written and which fonts could have been used.\n\nMeasured from the pixels already (for your information, do not repeat them): fill colour(s) #fefdfd; outline #080d17, about 3 px wide.\n\nGive three things.\n\n## 1. `lines`\n\nThe words exactly as they are set, one string per line of lettering, top to bottom.\n\n- Keep the capital and small letters as drawn: a headline in capitals stays in capitals. Keep punctuation, digits and symbols (`//`, `—`, `?`, `'`).\n- Read only this block of lettering. Ignore other lettering that only pokes into the crop from above or below, and anything that is a drawing rather than a letter.\n- If a letter is cut off or smeared, write the letter it most likely is. Do not correct spelling and do not finish a sentence.\n\n## 2. `styles` and `runs`\n\nA style is one look of the letters: one typeface at one weight and slant in one colour. Most blocks have one style. A block has two when a word is set differently (another colour, an italic or serif accent word, a number in an accent colour).\n\n- `styles`: each with `look` (a few words: \"heavy geometric sans, white\", \"italic high-contrast serif, orange\") and `fonts` (see 3).\n- `runs`: the text cut into pieces in reading order, each `{\"text\", \"style\"}` with `style` an index into `styles`. A run never crosses a line. One style for the whole block means one run per line. Joined in order, the runs must spell exactly the text of `lines`.\n\n## 3. `fonts` for each style\n\nUp to 5 candidate families from **Google Fonts** that could be this typeface, the most likely first. Each is `{\"family\", \"weight\", \"italic\"}`: the family's exact Google Fonts name (`Poppins`, `Baloo 2`, `JetBrains Mono`, `Instrument Serif`), a weight from 100 to 900 in steps of 100 that the family really has, and whether it is the italic.\n\n- Every candidate will be set in these words and compared with the picture letter by letter, so make them real alternatives: different families that share the picture's construction (the shape of `a`, `g`, `e`, `t`, `y`, `R`, how round the bowls are, how the strokes end, the width of the letters). Do not list five weights of one family; at most two entries may share a family.\n- Judge the weight from the strokes in the picture.\n- Set `italic` true only when the letters are a true italic or clearly slanted and the family has an italic.\n- If the lettering is a display face that Google Fonts does not have, give the closest families anyway.\n\nReturn JSON: `{\"lines\": [...], \"styles\": [{\"look\", \"fonts\": [{\"family\", \"weight\", \"italic\"}]}], \"runs\": [{\"text\", \"style\"}]}`.\n",
+  "images": [
+    "/Users/saurabhdabral/Desktop/remotion.nosync/experiments/looks_v3/text/in_a_nutshell/r1-caption/crop.png"
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "lines": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "styles": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "look": {
+              "type": "string"
+            },
+            "fonts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "family": {
+                    "type": "string"
+                  },
+                  "weight": {
+                    "type": "integer"
+                  },
+                  "italic": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "family",
+                  "weight",
+                  "italic"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "look",
+            "fonts"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "runs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "style": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "text",
+            "style"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "lines",
+      "styles",
+      "runs"
+    ],
+    "additionalProperties": false
+  },
+  "response_text": "{\"lines\": [\"Our Moon has\"], \"styles\": [{\"look\": \"bold geometric rounded sans, white with dark outline\", \"fonts\": [{\"family\": \"Lexend\", \"weight\": 700, \"italic\": false}, {\"family\": \"Urbanist\", \"weight\": 800, \"italic\": false}, {\"family\": \"Outfit\", \"weight\": 700, \"italic\": false}, {\"family\": \"Questrial\", \"weight\": 400, \"italic\": false}, {\"family\": \"Poppins\", \"weight\": 700, \"italic\": false}]}], \"runs\": [{\"text\": \"Our Moon has\", \"style\": 0}]}",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 2101,
+    "cache_read_input_tokens": 767,
+    "output_tokens": 258,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 2101,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 258,
+        "cache_read_input_tokens": 767,
+        "cache_creation_input_tokens": 2101,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2101
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "request_id": "34cb4dd6-ba95-44fe-9ed4-c102f0faf97d",
+  "seconds": 5.4,
+  "error": null,
+  "backend": "claude_code",
+  "list_cost_usd": 0.0221294
+}

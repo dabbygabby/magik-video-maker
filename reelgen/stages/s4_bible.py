@@ -192,9 +192,9 @@ def _reuse(job: Job, cfg: dict, say) -> None:
             raise StageError(f"reused SVG {c['id']} is invalid: " + "; ".join(probs))
         shutil.copyfile(f, cdir / f"{c['id']}.svg")
         svgs[c["id"]] = text
-        for pose in (c.get("poses") or {}):
-            if pose == "standing":
-                continue
+        for pose, pe in (c.get("poses") or {}).items():
+            if pose == "standing" or ((pe or {}).get("hose") and not (pe or {}).get("svg")):
+                continue                      # a stance the rig plays has no drawing of its own (docs/rig.md)
             pf = src.parent / "characters" / f"{c['id']}_{pose}.svg"
             if pf.exists():
                 shutil.copyfile(pf, cdir / pf.name)

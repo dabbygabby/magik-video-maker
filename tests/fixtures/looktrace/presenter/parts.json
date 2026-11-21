@@ -1,0 +1,98 @@
+[
+ {
+  "id": "shadow",
+  "name": "dotted shadow",
+  "kind": "shadow",
+  "thin": false
+ },
+ {
+  "id": "neck",
+  "name": "neck",
+  "kind": "neck",
+  "thin": false
+ },
+ {
+  "id": "t-shirt",
+  "name": "t-shirt",
+  "kind": "clothing",
+  "thin": false
+ },
+ {
+  "id": "jacket",
+  "name": "jacket",
+  "kind": "clothing",
+  "thin": false
+ },
+ {
+  "id": "ears",
+  "name": "ears",
+  "kind": "ears",
+  "thin": false
+ },
+ {
+  "id": "earring",
+  "name": "earring",
+  "kind": "accessory",
+  "thin": true
+ },
+ {
+  "id": "face",
+  "name": "face",
+  "kind": "skin",
+  "thin": false
+ },
+ {
+  "id": "beard",
+  "name": "beard and moustache",
+  "kind": "facial-hair",
+  "thin": false
+ },
+ {
+  "id": "mouth",
+  "name": "mouth",
+  "kind": "mouth",
+  "thin": true
+ },
+ {
+  "id": "nose",
+  "name": "nose",
+  "kind": "nose",
+  "thin": false
+ },
+ {
+  "id": "eyes",
+  "name": "eyes",
+  "kind": "eyes",
+  "thin": true
+ },
+ {
+  "id": "brows",
+  "name": "eyebrows",
+  "kind": "brows",
+  "thin": false
+ },
+ {
+  "id": "glasses",
+  "name": "glasses",
+  "kind": "glasses",
+  "thin": true
+ },
+ {
+  "id": "cap",
+  "name": "cap crown",
+  "kind": "headwear",
+  "thin": false
+ },
+ {
+  "id": "cap-brim",
+  "name": "cap brim",
+  "kind": "headwear",
+  "thin": false
+ },
+ {
+  "id": "cap-badge",
+  "name": "cap badge",
+  "kind": "accessory",
+  "thin": false
+ }
+]

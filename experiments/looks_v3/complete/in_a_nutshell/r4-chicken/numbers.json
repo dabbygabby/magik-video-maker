@@ -1,0 +1,36 @@
+{
+ "hidden": 0.2097,
+ "covered": 0.2094,
+ "seen_through": 0.0003,
+ "open": 0.0,
+ "filled": 1.0,
+ "cut": 0.0035,
+ "chord": 0.0161,
+ "line": "21% was behind the white blocky headline with black outline and the dark green italic mission caption",
+ "flag": null,
+ "by": [
+  {
+   "id": "r4-headline",
+   "name": "the white blocky headline with black outline",
+   "share": 0.2057
+  },
+  {
+   "id": "r4-subtitle",
+   "name": "the dark green italic mission caption",
+   "share": 0.0036
+  }
+ ],
+ "parts": {
+  "body": 0.2926,
+  "wing": 0.2181
+ },
+ "diff_before_all": 0.2716,
+ "diff_after_all": 0.2611,
+ "diff_before_comparable": 0.2334,
+ "diff_after_comparable": 0.2342,
+ "outline_drawn_before": 0.7903,
+ "outline_drawn_after": 0.9999,
+ "shapes": 41,
+ "guessed_shapes": 5,
+ "seconds": 22.0
+}

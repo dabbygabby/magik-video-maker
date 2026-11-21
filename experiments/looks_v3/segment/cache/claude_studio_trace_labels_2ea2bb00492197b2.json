@@ -1,0 +1,684 @@
+{
+ "regions": [
+  {
+   "n": 1,
+   "part": "background"
+  },
+  {
+   "n": 2,
+   "part": "background"
+  },
+  {
+   "n": 3,
+   "part": "background"
+  },
+  {
+   "n": 4,
+   "part": "other-subject"
+  },
+  {
+   "n": 5,
+   "part": "background"
+  },
+  {
+   "n": 6,
+   "part": "background"
+  },
+  {
+   "n": 7,
+   "part": "arms"
+  },
+  {
+   "n": 8,
+   "part": "suit"
+  },
+  {
+   "n": 9,
+   "part": "suit"
+  },
+  {
+   "n": 10,
+   "part": "suit"
+  },
+  {
+   "n": 11,
+   "part": "other-subject"
+  },
+  {
+   "n": 12,
+   "part": "other-subject"
+  },
+  {
+   "n": 13,
+   "part": "other-subject"
+  },
+  {
+   "n": 14,
+   "part": "background"
+  },
+  {
+   "n": 15,
+   "part": "hands"
+  },
+  {
+   "n": 16,
+   "part": "face"
+  },
+  {
+   "n": 17,
+   "part": "hands"
+  },
+  {
+   "n": 18,
+   "part": "arms"
+  },
+  {
+   "n": 19,
+   "part": "background"
+  },
+  {
+   "n": 20,
+   "part": "hat-crown"
+  },
+  {
+   "n": 21,
+   "part": "other-subject"
+  },
+  {
+   "n": 22,
+   "part": "hat-brim"
+  },
+  {
+   "n": 23,
+   "part": "suit"
+  },
+  {
+   "n": 24,
+   "part": "other-subject"
+  },
+  {
+   "n": 25,
+   "part": "face"
+  },
+  {
+   "n": 26,
+   "part": "other-subject"
+  },
+  {
+   "n": 27,
+   "part": "other-subject"
+  },
+  {
+   "n": 28,
+   "part": "arms"
+  },
+  {
+   "n": 29,
+   "part": "background"
+  },
+  {
+   "n": 30,
+   "part": "other-subject"
+  },
+  {
+   "n": 31,
+   "part": "pompom"
+  },
+  {
+   "n": 32,
+   "part": "background"
+  },
+  {
+   "n": 33,
+   "part": "other-subject"
+  },
+  {
+   "n": 34,
+   "part": "other-subject"
+  },
+  {
+   "n": 35,
+   "part": "other-subject"
+  },
+  {
+   "n": 36,
+   "part": "collar"
+  },
+  {
+   "n": 37,
+   "part": "mouth"
+  },
+  {
+   "n": 38,
+   "part": "background"
+  },
+  {
+   "n": 39,
+   "part": "other-subject"
+  },
+  {
+   "n": 40,
+   "part": "other-subject"
+  },
+  {
+   "n": 41,
+   "part": "mouth"
+  },
+  {
+   "n": 42,
+   "part": "other-subject"
+  },
+  {
+   "n": 43,
+   "part": "other-subject"
+  },
+  {
+   "n": 44,
+   "part": "other-subject"
+  },
+  {
+   "n": 45,
+   "part": "other-subject"
+  },
+  {
+   "n": 46,
+   "part": "arms"
+  },
+  {
+   "n": 47,
+   "part": "other-subject"
+  },
+  {
+   "n": 48,
+   "part": "other-subject"
+  },
+  {
+   "n": 49,
+   "part": "ears"
+  },
+  {
+   "n": 50,
+   "part": "other-subject"
+  },
+  {
+   "n": 51,
+   "part": "other-subject"
+  },
+  {
+   "n": 52,
+   "part": "other-subject"
+  },
+  {
+   "n": 53,
+   "part": "other-subject"
+  },
+  {
+   "n": 54,
+   "part": "other-subject"
+  },
+  {
+   "n": 55,
+   "part": "background"
+  },
+  {
+   "n": 56,
+   "part": "other-subject"
+  },
+  {
+   "n": 57,
+   "part": "collar"
+  },
+  {
+   "n": 58,
+   "part": "other-subject"
+  },
+  {
+   "n": 59,
+   "part": "other-subject"
+  },
+  {
+   "n": 60,
+   "part": "other-subject"
+  },
+  {
+   "n": 61,
+   "part": "other-subject"
+  },
+  {
+   "n": 62,
+   "part": "hat-crown"
+  },
+  {
+   "n": 63,
+   "part": "nose"
+  },
+  {
+   "n": 64,
+   "part": "other-subject"
+  },
+  {
+   "n": 65,
+   "part": "other-subject"
+  },
+  {
+   "n": 66,
+   "part": "other-subject"
+  },
+  {
+   "n": 67,
+   "part": "other-subject"
+  },
+  {
+   "n": 68,
+   "part": "other-subject"
+  },
+  {
+   "n": 69,
+   "part": "other-subject"
+  },
+  {
+   "n": 70,
+   "part": "other-subject"
+  },
+  {
+   "n": 71,
+   "part": "other-subject"
+  },
+  {
+   "n": 72,
+   "part": "other-subject"
+  },
+  {
+   "n": 73,
+   "part": "ears"
+  },
+  {
+   "n": 74,
+   "part": "nose"
+  },
+  {
+   "n": 75,
+   "part": "other-subject"
+  },
+  {
+   "n": 76,
+   "part": "other-subject"
+  },
+  {
+   "n": 77,
+   "part": "other-subject"
+  },
+  {
+   "n": 78,
+   "part": "other-subject"
+  },
+  {
+   "n": 79,
+   "part": "other-subject"
+  },
+  {
+   "n": 80,
+   "part": "background"
+  },
+  {
+   "n": 81,
+   "part": "other-subject"
+  },
+  {
+   "n": 82,
+   "part": "other-subject"
+  },
+  {
+   "n": 83,
+   "part": "other-subject"
+  },
+  {
+   "n": 84,
+   "part": "brows"
+  },
+  {
+   "n": 85,
+   "part": "brows"
+  },
+  {
+   "n": 86,
+   "part": "suit"
+  },
+  {
+   "n": 87,
+   "part": "suit"
+  },
+  {
+   "n": 88,
+   "part": "other-subject"
+  },
+  {
+   "n": 89,
+   "part": "pompom"
+  },
+  {
+   "n": 90,
+   "part": "other-subject"
+  },
+  {
+   "n": 91,
+   "part": "other-subject"
+  },
+  {
+   "n": 92,
+   "part": "other-subject"
+  },
+  {
+   "n": 93,
+   "part": "other-subject"
+  },
+  {
+   "n": 94,
+   "part": "suit"
+  },
+  {
+   "n": 95,
+   "part": "eyes"
+  },
+  {
+   "n": 96,
+   "part": "other-subject"
+  },
+  {
+   "n": 97,
+   "part": "other-subject"
+  },
+  {
+   "n": 98,
+   "part": "background"
+  },
+  {
+   "n": 99,
+   "part": "pompom"
+  },
+  {
+   "n": 100,
+   "part": "collar"
+  },
+  {
+   "n": 101,
+   "part": "other-subject"
+  },
+  {
+   "n": 102,
+   "part": "arms"
+  },
+  {
+   "n": 103,
+   "part": "other-subject"
+  },
+  {
+   "n": 104,
+   "part": "other-subject"
+  },
+  {
+   "n": 105,
+   "part": "other-subject"
+  },
+  {
+   "n": 106,
+   "part": "suit"
+  },
+  {
+   "n": 107,
+   "part": "other-subject"
+  },
+  {
+   "n": 108,
+   "part": "suit"
+  },
+  {
+   "n": 109,
+   "part": "other-subject"
+  },
+  {
+   "n": 110,
+   "part": "other-subject"
+  },
+  {
+   "n": 111,
+   "part": "other-subject"
+  },
+  {
+   "n": 112,
+   "part": "other-subject"
+  },
+  {
+   "n": 113,
+   "part": "other-subject"
+  },
+  {
+   "n": 114,
+   "part": "other-subject"
+  },
+  {
+   "n": 115,
+   "part": "background"
+  },
+  {
+   "n": 116,
+   "part": "eyes"
+  },
+  {
+   "n": 117,
+   "part": "hat-crown"
+  },
+  {
+   "n": 118,
+   "part": "other-subject"
+  },
+  {
+   "n": 119,
+   "part": "other-subject"
+  },
+  {
+   "n": 120,
+   "part": "other-subject"
+  },
+  {
+   "n": 121,
+   "part": "background"
+  },
+  {
+   "n": 122,
+   "part": "arms"
+  },
+  {
+   "n": 123,
+   "part": "background"
+  },
+  {
+   "n": 124,
+   "part": "other-subject"
+  },
+  {
+   "n": 125,
+   "part": "nose"
+  },
+  {
+   "n": 126,
+   "part": "other-subject"
+  },
+  {
+   "n": 127,
+   "part": "other-subject"
+  },
+  {
+   "n": 128,
+   "part": "arms"
+  },
+  {
+   "n": 129,
+   "part": "arms"
+  },
+  {
+   "n": 130,
+   "part": "other-subject"
+  },
+  {
+   "n": 131,
+   "part": "suit"
+  },
+  {
+   "n": 132,
+   "part": "eyes"
+  },
+  {
+   "n": 133,
+   "part": "other-subject"
+  },
+  {
+   "n": 134,
+   "part": "background"
+  },
+  {
+   "n": 135,
+   "part": "other-subject"
+  },
+  {
+   "n": 136,
+   "part": "other-subject"
+  },
+  {
+   "n": 137,
+   "part": "other-subject"
+  },
+  {
+   "n": 138,
+   "part": "other-subject"
+  },
+  {
+   "n": 139,
+   "part": "background"
+  },
+  {
+   "n": 140,
+   "part": "other-subject"
+  },
+  {
+   "n": 141,
+   "part": "other-subject"
+  },
+  {
+   "n": 142,
+   "part": "other-subject"
+  },
+  {
+   "n": 143,
+   "part": "other-subject"
+  },
+  {
+   "n": 144,
+   "part": "other-subject"
+  },
+  {
+   "n": 145,
+   "part": "other-subject"
+  },
+  {
+   "n": 146,
+   "part": "arms"
+  },
+  {
+   "n": 147,
+   "part": "other-subject"
+  },
+  {
+   "n": 148,
+   "part": "other-subject"
+  },
+  {
+   "n": 149,
+   "part": "suit"
+  },
+  {
+   "n": 150,
+   "part": "other-subject"
+  },
+  {
+   "n": 151,
+   "part": "hat-crown"
+  },
+  {
+   "n": 152,
+   "part": "suit"
+  },
+  {
+   "n": 153,
+   "part": "arms"
+  },
+  {
+   "n": 154,
+   "part": "other-subject"
+  },
+  {
+   "n": 155,
+   "part": "other-subject"
+  },
+  {
+   "n": 156,
+   "part": "other-subject"
+  },
+  {
+   "n": 157,
+   "part": "other-subject"
+  },
+  {
+   "n": 158,
+   "part": "other-subject"
+  },
+  {
+   "n": 159,
+   "part": "arms"
+  },
+  {
+   "n": 160,
+   "part": "other-subject"
+  },
+  {
+   "n": 161,
+   "part": "background"
+  },
+  {
+   "n": 162,
+   "part": "background"
+  },
+  {
+   "n": 163,
+   "part": "other-subject"
+  },
+  {
+   "n": 164,
+   "part": "other-subject"
+  },
+  {
+   "n": 165,
+   "part": "hat-brim"
+  },
+  {
+   "n": 166,
+   "part": "arms"
+  },
+  {
+   "n": 167,
+   "part": "background"
+  },
+  {
+   "n": 168,
+   "part": "other-subject"
+  },
+  {
+   "n": 169,
+   "part": "other-subject"
+  },
+  {
+   "n": 170,
+   "part": "other-subject"
+  }
+ ]
+}

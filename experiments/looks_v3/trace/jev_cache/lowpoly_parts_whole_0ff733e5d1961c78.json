@@ -1,0 +1,139 @@
+{
+ "tag": "lowpoly_parts_whole",
+ "answers": {
+  "boy": {
+   "type": "box",
+   "box": {
+    "top": 0.29,
+    "bottom": 0.88,
+    "left": 0.02,
+    "right": 0.6
+   },
+   "confidence": 0.69
+  },
+  "head": {
+   "type": "box",
+   "box": {
+    "top": 0.3,
+    "bottom": 0.51,
+    "left": 0.14,
+    "right": 0.54
+   },
+   "confidence": 0.82
+  },
+  "hair": {
+   "type": "box",
+   "box": {
+    "top": 0.3,
+    "bottom": 0.45,
+    "left": 0.13,
+    "right": 0.54
+   },
+   "confidence": 0.7
+  },
+  "glasses": {
+   "type": "box",
+   "box": {
+    "top": 0.4,
+    "bottom": 0.49,
+    "left": 0.21,
+    "right": 0.53
+   },
+   "confidence": 0.86
+  },
+  "jacket": {
+   "type": "box",
+   "box": {
+    "top": 0.47,
+    "bottom": 0.73,
+    "left": 0.12,
+    "right": 0.61
+   },
+   "confidence": 0.75
+  },
+  "legs": {
+   "type": "box",
+   "box": {
+    "top": 0.65,
+    "bottom": 0.88,
+    "left": 0.02,
+    "right": 0.48
+   },
+   "confidence": 0.62
+  },
+  "laptop": {
+   "type": "box",
+   "box": {
+    "top": 0.54,
+    "bottom": 0.69,
+    "left": 0.0,
+    "right": 0.49
+   },
+   "confidence": 0.86
+  },
+  "creature": {
+   "type": "box",
+   "box": {
+    "top": 0.51,
+    "bottom": 0.69,
+    "left": 0.61,
+    "right": 0.98
+   },
+   "confidence": 0.79
+  },
+  "log": {
+   "type": "box",
+   "box": {
+    "top": 0.66,
+    "bottom": 0.89,
+    "left": 0.08,
+    "right": 0.79
+   },
+   "confidence": 0.31
+  },
+  "tent": {
+   "type": "box",
+   "box": {
+    "top": 0.4,
+    "bottom": 0.58,
+    "left": 0.65,
+    "right": 1.0
+   },
+   "confidence": 0.88
+  },
+  "fire": {
+   "type": "box",
+   "box": {
+    "top": 0.71,
+    "bottom": 0.93,
+    "left": 0.0,
+    "right": 0.19
+   },
+   "confidence": 0.84
+  },
+  "moon": {
+   "type": "box",
+   "box": {
+    "top": 0.27,
+    "bottom": 0.36,
+    "left": 0.73,
+    "right": 0.87
+   },
+   "confidence": 0.88
+  }
+ },
+ "latency_s": 0.46,
+ "usage": {
+  "input_tokens": 3748,
+  "output_tokens": 201
+ },
+ "image_size": [
+  805,
+  1568
+ ],
+ "questions": 12,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

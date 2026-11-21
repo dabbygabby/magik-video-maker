@@ -1,0 +1,37 @@
+{
+ "hidden": 0.2814,
+ "covered": 0.2812,
+ "seen_through": 0.0002,
+ "open": 0.0,
+ "filled": 1.0,
+ "cut": 0.0164,
+ "chord": 0.1656,
+ "line": "28% was behind the blue gas cylinder with valve and the inflated red balloon",
+ "flag": null,
+ "by": [
+  {
+   "id": "r5-gas-tank",
+   "name": "the blue gas cylinder with valve",
+   "share": 0.158
+  },
+  {
+   "id": "r5-balloon",
+   "name": "the inflated red balloon",
+   "share": 0.1232
+  }
+ ],
+ "parts": {
+  "coat": 0.5523,
+  "arms": 0.3338,
+  "ruff": 0.0001
+ },
+ "diff_before_all": 0.129,
+ "diff_after_all": 0.1326,
+ "diff_before_comparable": 0.0869,
+ "diff_after_comparable": 0.0896,
+ "outline_drawn_before": 0.7186,
+ "outline_drawn_after": 0.9993,
+ "shapes": 50,
+ "guessed_shapes": 6,
+ "seconds": 15.5
+}

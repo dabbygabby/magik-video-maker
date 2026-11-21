@@ -290,8 +290,10 @@ def script(
     bible: Path = typer.Option(..., "--bible", help="bible.json whose characters the script should use."),
     story: str = typer.Option(..., "--story", help="Story id: output goes to work/<story>/script.json + script.md."),
     model: Optional[str] = typer.Option(None, "--model", help="haiku | sonnet | opus | <model id> (default: model_script/model_compose)."),
+    parts: int = typer.Option(3, "--parts", min=1, max=5, help="How many parts: 3 = a series, 1 = one standalone reel."),
 ) -> None:
-    """Script-first mode: adapt the whole story into a 3-part series script (easy Hinglish + storyboard)."""
+    """Script-first mode: adapt the whole story into a 3-part series script (easy Hinglish + storyboard), or one
+    standalone reel with --parts 1."""
     load_env()
     cfg = load_config()
     console = Console()
@@ -303,7 +305,7 @@ def script(
             if not p.exists():
                 raise StageError(f"not found: {p}")
         t0 = time.time()
-        out = make_script(transcript, bible, story, cfg)
+        out = make_script(transcript, bible, story, cfg, parts)
         data = __import__("json").loads(out.read_text())
         for p in data["parts"]:
             console.print(f"Part {p['part']}: {p['title']} · {len(p['scenes'])} scenes · {part_words(p)} words",
@@ -668,6 +670,93 @@ def _print_render(j: Job, console: Console) -> None:
     p = j.path("render.json")
     if p.exists():
         console.print(f"output: [bold]{json.loads(p.read_text())['output']}[/bold]", highlight=False)
+
+
+library_app = typer.Typer(help="The shared library of cast, sets, props, looks, voices and sounds.")
+app.add_typer(library_app, name="library")
+
+
+@library_app.command("harvest")
+def library_harvest() -> None:
+    """Collect cast, sets, props, looks, voices and sounds from every job into library/."""
+    from reelgen.studio.library import harvest
+
+    console = Console()
+    summary = harvest()
+    table = Table("kind", "count")
+    for k in summary.kinds:
+        table.add_row(k.label, str(k.count))
+    console.print(table)
+
+
+@app.command()
+def studio(web_port: int = 4100, api_port: int = 4101) -> None:
+    """Run ReelGen studio: the FastAPI backend and the web UI."""
+    import signal
+    import subprocess
+    import sys
+
+    from reelgen.config import ROOT
+    from reelgen.studio.library import harvest
+
+    console = Console()
+    web = ROOT / "studio"
+    if not (web / "node_modules").exists():
+        subprocess.run(["pnpm", "install"], cwd=web, check=True)
+    if not (ROOT / "library" / "index.json").exists():
+        console.print("harvesting the library first...")
+        harvest()
+    api = subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "reelgen.studio.server:app", "--port", str(api_port),
+         "--reload", "--reload-dir", "reelgen"], cwd=ROOT)
+    ui = subprocess.Popen(
+        ["pnpm", "dev", "--port", str(web_port)], cwd=web,
+        env={**os.environ, "REELGEN_API": f"http://127.0.0.1:{api_port}"})
+    console.print(f"Studio: http://localhost:{web_port}")
+    procs = (api, ui)
+
+    def _stop(*_: object) -> None:
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, _stop)
+    try:
+        while all(p.poll() is None for p in procs):
+            time.sleep(0.5)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        for p in procs:
+            if p.poll() is None:
+                p.terminate()
+        for p in procs:
+            try:
+                p.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                p.kill()
+
+
+@app.command()
+def rig(
+    ids: Optional[list[str]] = typer.Argument(None, help="Library character ids (folders in library/cast)."),
+    all_: bool = typer.Option(False, "--all", help="Every character in library/cast."),
+    force: bool = typer.Option(False, "--force", help="Redo characters this command rigged before."),
+) -> None:
+    """Rig library characters for the rubber-hose runtime by measuring their drawing (no LLM calls).
+
+    Writes library/cast/<id>/hose.json (only when the rig passes its checks), rig_sheet.png and rig_report.json.
+    A hand-made hose.json is never overwritten."""
+    from reelgen import rig_convert
+    from reelgen.config import ROOT as root
+
+    console = Console()
+    cast = root / "library/cast"
+    names = sorted(d.name for d in cast.iterdir() if d.is_dir()) if all_ else list(ids or [])
+    if not names:
+        console.print("Give character ids or --all.")
+        raise typer.Exit(2)
+    reports = rig_convert.rig_library(names, load_config(), force=force, log=lambda m: console.print(m, highlight=False))
+    done = sum(1 for r in reports.values() if r.get("ok") and not r.get("skipped"))
+    console.print(f"{done} of {len(reports)} rigged; see library/cast/<id>/rig_report.json for the reasons.")
 
 
 if __name__ == "__main__":

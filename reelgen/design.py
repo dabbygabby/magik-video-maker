@@ -414,7 +414,8 @@ def _set_front(bible_path: Path, cid: str, svg: str, m: dict) -> None:
 
 
 # --------------------------------------------------------------------------- 2. three-quarter views
-def ensure_views(bible_path, cfg: dict, characters=None, force: bool = False) -> dict:
+def ensure_views(bible_path, cfg: dict, characters=None, force: bool = False, notes: dict | None = None) -> dict:
+    """notes: {character id: the creator's change request for that redraw}."""
     say = Console().print
     bible_path = Path(bible_path).resolve()
     bdir = bible_path.parent
@@ -435,6 +436,8 @@ def ensure_views(bible_path, cfg: dict, characters=None, force: bool = False) ->
         cid = c["id"]
         front = (bdir / c["svg"]).read_text(encoding="utf-8")
         info = {k: v for k, v in c.items() if k not in ("svg", "rig", "poses", "views")}
+        if (notes or {}).get(cid):
+            info["change_request"] = notes[cid]
 
         def check(svg):
             probs = validate_svg(svg, CHAR_VB) + validate_rig_extras(svg, CHAR_VB)

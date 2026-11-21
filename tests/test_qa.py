@@ -776,3 +776,15 @@ def test_snapshot_round_keeps_every_creative_part():
     creative = {"shots": [{"id": "a", "props": "P", "fg": "G", "fx": "X", "js": "J"}]}
     snap = s7_qa.snapshot_round(0, plan, creative, [], [])
     assert snap["shots"]["a"]["creative"] == {"id": "a", "props": "P", "fg": "G", "fx": "X", "js": "J"}
+
+
+def test_card_captions_skip_the_bright_background_check():
+    # card captions (cartoon_stage) carry their own white card, so a bright floor behind them is fine
+    plan = mkplan()
+    times = [0.0, 1.5, 4.5, 7.0, 10.0, 11.9]
+    lumas = [(0.3, 0.1)] * len(times)
+    bands = [0.1, 0.1, 0.5, 0.1, 0.1, 0.1]
+    card = dict(BIBLE, style=dict(BIBLE.get("style") or {}, direction="cartoon_stage"))
+    names = {f["flag"] for f in s7_qa.compute_auto(plan, card, {}, times, lumas, bands)["flags"]}
+    assert "bright_caption_background" not in names
+    assert "bright" in s7_qa.caption_rule(BIBLE) and "NOT a problem" in s7_qa.caption_rule(card)

@@ -1,0 +1,378 @@
+{
+ "look": "paper_editorial",
+ "brief": {
+  "id": "chintu",
+  "name": "Chintu",
+  "role": "curious kid",
+  "age": 10,
+  "look": "small and skinny, big round eyes, short messy black hair, red t-shirt",
+  "palette": [
+   "#D23B2E",
+   "#1E1A1A",
+   "#C98B5E",
+   "#2F5DA8"
+  ],
+  "personality": "restless, wide-eyed, grins a lot"
+ },
+ "seconds_recipes": 0.0,
+ "jev_requests": 0,
+ "candidates": [
+  {
+   "id": "a",
+   "idea": "r1-presenter: the cap crown becomes short black hair and the brim becomes a trimmed black fringe. The badge, beard and glasses go. The green jacket turns into a red t-shirt. The head gets bigger, the eyes rounder and the body narrower for a 10-year-old.",
+   "base": "r1-presenter",
+   "problems": [
+    "head tilt: a gap opens inside the figure (0.2% of it)"
+   ],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed",
+    "head_top": "covered"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 34778,
+    "paths": 55,
+    "points": 3473,
+    "tolerance": 0.5,
+    "smooth": 4.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.6566,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      288.0,
+      575.3
+     ],
+     "arm-l": [
+      141.9,
+      632.7
+     ],
+     "arm-r": [
+      412.7,
+      630.1
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       141.9,
+       632.7
+      ],
+      "hand": [
+       107.3,
+       856.5
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       412.7,
+       630.1
+      ],
+      "hand": [
+       444.7,
+       857.8
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "a (from r1-presenter)",
+    "same_artist": 0.5,
+    "same_person": 0.1,
+    "logo": 0.03
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "b",
+   "idea": "r2-presenter: the cap crown is mirrored and squashed into black hair, and the brim, badge, beard and glasses are dropped. The jacket becomes a blue open shirt over a red t-shirt. The head is round and enlarged on a skinny body.",
+   "base": "r2-presenter",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed",
+    "head_top": "covered"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 34808,
+    "paths": 52,
+    "points": 3553,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.5846,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      302.4,
+      648.9
+     ],
+     "arm-l": [
+      184.4,
+      695.1
+     ],
+     "arm-r": [
+      420.3,
+      697.5
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       184.4,
+       695.1
+      ],
+      "hand": [
+       156.6,
+       862.0
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       420.3,
+       697.5
+      ],
+      "hand": [
+       446.9,
+       863.2
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "b (from r2-presenter)",
+    "same_artist": 0.64,
+    "same_person": 0.1,
+    "logo": 0.03
+   },
+   "acting_sheet": true
+  },
+  {
+   "id": "c",
+   "idea": "r3-avatar: its own cap crown becomes black hair, and a full, slightly tilted r1 brim adds a messy black fringe. The badge, beard and glasses go. The jacket and shirt both turn red to make one t-shirt, with a big-eyed child head on a narrow body.",
+   "base": "r3-avatar",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed",
+    "head_top": "covered"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 36970,
+    "paths": 54,
+    "points": 3636,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.5591,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      309.9,
+      639.4
+     ],
+     "arm-l": [
+      182.9,
+      691.1
+     ],
+     "arm-r": [
+      417.3,
+      688.9
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       182.9,
+       691.1
+      ],
+      "hand": [
+       153.7,
+       862.0
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       417.3,
+       688.9
+      ],
+      "hand": [
+       444.5,
+       862.0
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "c (from r3-avatar)",
+    "same_artist": 0.47,
+    "same_person": 0.12,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "d",
+   "idea": "r1-presenter: r2's cap crown and brim are recoloured as black hair, with the brim tilted slightly so the fringe looks messy. The badge, beard and glasses go. The jacket becomes a red t-shirt and the inner tee goes dark blue as a neckline. The head is wide and big, with large, widely set eyes.",
+   "base": "r1-presenter",
+   "problems": [
+    "at rest the figure is in 2 separate pieces: something floats free of the body",
+    "the top of the head is a straight cut: the donor's head was never drawn under its hat. Cover it with hair or headwear that sits down on the head"
+   ],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed",
+    "head_top": "cut"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 38295,
+    "paths": 55,
+    "points": 3959,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.5208,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      317.5,
+      636.5
+     ],
+     "arm-l": [
+      208.3,
+      684.8
+     ],
+     "arm-r": [
+      409.1,
+      682.7
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       208.3,
+       684.8
+      ],
+      "hand": [
+       183.0,
+       862.3
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       409.1,
+       682.7
+      ],
+      "hand": [
+       432.6,
+       863.3
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "d (from r1-presenter)",
+    "same_artist": 0.61,
+    "same_person": 0.11,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  }
+ ]
+}

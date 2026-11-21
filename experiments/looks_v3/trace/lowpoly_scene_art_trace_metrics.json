@@ -1,0 +1,280 @@
+{
+ "size": [
+  1170,
+  2280
+ ],
+ "palette": [
+  "#e4a05d",
+  "#ba6842",
+  "#7e3c22",
+  "#6b4e60",
+  "#4c2415",
+  "#24274c",
+  "#0a122f",
+  "#1f0e0c"
+ ],
+ "levels": {
+  "fine": {
+   "trace_s": 2.68,
+   "render_s": 1.31,
+   "paths": 11036,
+   "svg_kb": 5083.0,
+   "fills": 10605,
+   "diff_full": 0.01475,
+   "diff_map_clean": 0.01239,
+   "hot": [],
+   "diff_map_original_masked": 0.0111,
+   "colour_masses": [
+    {
+     "hex": "#1f0e0c",
+     "reference": 0.1407689057879172,
+     "ours": 0.1308618504435995
+    },
+    {
+     "hex": "#4c2415",
+     "reference": 0.11794817631319532,
+     "ours": 0.12608787494719054
+    },
+    {
+     "hex": "#ba6842",
+     "reference": 0.08074919025489367,
+     "ours": 0.08582594000844951
+    },
+    {
+     "hex": "#6b4e60",
+     "reference": 0.06685678073510773,
+     "ours": 0.06255456977890438
+    },
+    {
+     "hex": "#7e3c22",
+     "reference": 0.0796085058442473,
+     "ours": 0.08343895226024503
+    },
+    {
+     "hex": "#e4a05d",
+     "reference": 0.048345303478383325,
+     "ours": 0.04475425996338544
+    },
+    {
+     "hex": "#24274c",
+     "reference": 0.10914659907055345,
+     "ours": 0.11213209407125757
+    },
+    {
+     "hex": "#0a122f",
+     "reference": 0.35657653851570204,
+     "ours": 0.35434445852696805
+    }
+   ]
+  },
+  "medium": {
+   "trace_s": 2.27,
+   "render_s": 0.31,
+   "paths": 1518,
+   "svg_kb": 1698.4,
+   "fills": 1508,
+   "diff_full": 0.02056,
+   "diff_map_clean": 0.01642,
+   "hot": [],
+   "diff_map_original_masked": 0.0157,
+   "colour_masses": [
+    {
+     "hex": "#0a122f",
+     "reference": 0.35657653851570204,
+     "ours": 0.3726799042388396
+    },
+    {
+     "hex": "#24274c",
+     "reference": 0.10914659907055345,
+     "ours": 0.0957752429235319
+    },
+    {
+     "hex": "#1f0e0c",
+     "reference": 0.1407689057879172,
+     "ours": 0.12744683847345445
+    },
+    {
+     "hex": "#7e3c22",
+     "reference": 0.0796085058442473,
+     "ours": 0.08678355161244895
+    },
+    {
+     "hex": "#4c2415",
+     "reference": 0.11794817631319532,
+     "ours": 0.12412336290663287
+    },
+    {
+     "hex": "#6b4e60",
+     "reference": 0.06685678073510773,
+     "ours": 0.06331502605266864
+    },
+    {
+     "hex": "#ba6842",
+     "reference": 0.08074919025489367,
+     "ours": 0.08355161244895085
+    },
+    {
+     "hex": "#e4a05d",
+     "reference": 0.048345303478383325,
+     "ours": 0.04632446134347275
+    }
+   ]
+  },
+  "coarse": {
+   "trace_s": 2.1,
+   "render_s": 0.25,
+   "paths": 314,
+   "svg_kb": 720.4,
+   "fills": 314,
+   "diff_full": 0.02971,
+   "diff_map_clean": 0.02479,
+   "hot": [],
+   "diff_map_original_masked": 0.02492,
+   "colour_masses": [
+    {
+     "hex": "#1f0e0c",
+     "reference": 0.1407689057879172,
+     "ours": 0.09425433037600338
+    },
+    {
+     "hex": "#0a122f",
+     "reference": 0.35657653851570204,
+     "ours": 0.38297422898183353
+    },
+    {
+     "hex": "#4c2415",
+     "reference": 0.11794817631319532,
+     "ours": 0.13923391071680044
+    },
+    {
+     "hex": "#ba6842",
+     "reference": 0.08074919025489367,
+     "ours": 0.09269117025771018
+    },
+    {
+     "hex": "#6b4e60",
+     "reference": 0.06685678073510773,
+     "ours": 0.05911139276158288
+    },
+    {
+     "hex": "#e4a05d",
+     "reference": 0.048345303478383325,
+     "ours": 0.044888043937473594
+    },
+    {
+     "hex": "#24274c",
+     "reference": 0.10914659907055345,
+     "ours": 0.10601323757217293
+    },
+    {
+     "hex": "#7e3c22",
+     "reference": 0.0796085058442473,
+     "ours": 0.08083368539642304
+    }
+   ]
+  }
+ },
+ "variants": {
+  "vtracer_defaults": {
+   "trace_s": 0.26,
+   "render_s": 0.25,
+   "paths": 2290,
+   "svg_kb": 752.0,
+   "fills": 2276,
+   "diff_full": 0.11522,
+   "diff_map_clean": 0.12847,
+   "hot": [
+    {
+     "box": [
+      0,
+      1684,
+      180,
+      1894
+     ],
+     "amount": 0.3886
+    },
+    {
+     "box": [
+      540,
+      1894,
+      720,
+      2105
+     ],
+     "amount": 0.303
+    },
+    {
+     "box": [
+      360,
+      1894,
+      540,
+      2105
+     ],
+     "amount": 0.2776
+    },
+    {
+     "box": [
+      720,
+      1052,
+      900,
+      1263
+     ],
+     "amount": 0.2308
+    },
+    {
+     "box": [
+      720,
+      1894,
+      900,
+      2105
+     ],
+     "amount": 0.2211
+    }
+   ],
+   "diff_map_original_masked": 0.12135
+  },
+  "medium_simplified": {
+   "trace_s": 2.25,
+   "render_s": 0.3,
+   "paths": 1518,
+   "svg_kb": 689.2,
+   "fills": 1508,
+   "diff_full": 0.02065,
+   "diff_map_clean": 0.01646,
+   "hot": [],
+   "diff_map_original_masked": 0.01575
+  },
+  "medium_polygon": {
+   "trace_s": 2.26,
+   "render_s": 0.3,
+   "paths": 1518,
+   "svg_kb": 335.8,
+   "fills": 1508,
+   "diff_full": 0.0206,
+   "diff_map_clean": 0.01642,
+   "hot": [],
+   "diff_map_original_masked": 0.01569
+  },
+  "medium_cutout": {
+   "trace_s": 2.14,
+   "render_s": 0.31,
+   "paths": 1203,
+   "svg_kb": 1342.4,
+   "fills": 1176,
+   "diff_full": 0.02196,
+   "diff_map_clean": 0.01817,
+   "hot": [],
+   "diff_map_original_masked": 0.01771
+  },
+  "medium_24_colours": {
+   "trace_s": 2.32,
+   "render_s": 0.3,
+   "paths": 1429,
+   "svg_kb": 1694.3,
+   "fills": 24,
+   "diff_full": 0.04372,
+   "diff_map_clean": 0.04046,
+   "hot": [],
+   "diff_map_original_masked": 0.0401
+  }
+ }
+}

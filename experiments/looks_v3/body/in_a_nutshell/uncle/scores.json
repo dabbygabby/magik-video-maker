@@ -1,0 +1,17 @@
+{
+ "a": {
+  "same_artist": 0.47,
+  "same_person": 0.4,
+  "same_as_bust": 0.88
+ },
+ "b": {
+  "same_artist": 0.46,
+  "same_person": 0.14,
+  "same_as_bust": 0.85
+ },
+ "c": {
+  "same_artist": 0.48,
+  "same_person": 0.39,
+  "same_as_bust": 0.91
+ }
+}

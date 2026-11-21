@@ -1,0 +1,23 @@
+{
+ "subject": "r2-girl",
+ "overlap": {
+  "head": 0.9801,
+  "eyes": 0.9888,
+  "brows": 0.9906,
+  "cheeks": 0.9872,
+  "mouth": 0.984,
+  "hair": 0.9814,
+  "nose": 0.9897,
+  "pigtails": 0.9054
+ },
+ "ok": true,
+ "wanted": 0.95,
+ "groups": [
+  "head",
+  "eyes",
+  "brows",
+  "cheeks",
+  "mouth",
+  "hair"
+ ]
+}

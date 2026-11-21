@@ -1,0 +1,422 @@
+[
+ {
+  "id": "a",
+  "idea": "r1-presenter with glasses, beard, brim and patch dropped; the cream cap crown recoloured black becomes swept-back hair; a beard cheek-piece turned and stretched becomes the braid over her shoulder; jacket and t-shirt recoloured mustard as a kurta; a tiny mouth piece becomes a red bindi.",
+  "base": "r1-presenter",
+  "drop": [
+   "glasses",
+   "beard",
+   "cap-brim",
+   "cap-badge"
+  ],
+  "use": [
+   {
+    "from": "r1-presenter/cap-crown",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -15.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/beard#3",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "jacket",
+    "under": "",
+    "keep": [],
+    "scale": 1.5,
+    "rotate": 10.0,
+    "move_x": 2.0,
+    "move_y": 40.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/mouth#2",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "brows",
+    "under": "",
+    "keep": [
+     0.35,
+     0.1,
+     0.65,
+     0.9
+    ],
+    "scale": 0.2,
+    "rotate": 0.0,
+    "move_x": -3.0,
+    "move_y": -47.0,
+    "mirror": false
+   }
+  ],
+  "edits": [],
+  "recolour": [
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "hair",
+    "to": "#2B2523"
+   },
+   {
+    "part": "brows",
+    "to": "#2B2523"
+   },
+   {
+    "part": "jacket",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "tshirt",
+    "to": "#B8861A"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   }
+  ],
+  "mouths": {
+   "closed": "r1-presenter/mouth",
+   "half": "r3-avatar/mouth",
+   "open": "r2-presenter/mouth"
+  },
+  "handles": {
+   "head_size": 0.95,
+   "head_width": 0.88,
+   "head_height": 1.03,
+   "hair_volume": 1.0,
+   "eye_distance": 1.0,
+   "eye_size": 1.1,
+   "body_width": 0.85,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "b",
+  "idea": "r2-presenter with cap, glasses and beard dropped; r3's cap crown recoloured black as hair; r2's long narrow brim band turned upright as a thin braid down the shoulder; jacket dropped and the t-shirt recoloured mustard as a slim kurta; red bindi.",
+  "base": "r2-presenter",
+  "drop": [
+   "glasses",
+   "beard",
+   "cap-crown",
+   "cap-brim",
+   "cap-badge",
+   "jacket"
+  ],
+  "use": [
+   {
+    "from": "r3-avatar/cap-crown",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -12.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-presenter/cap-brim#3",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "t-shirt",
+    "under": "",
+    "keep": [],
+    "scale": 1.2,
+    "rotate": 80.0,
+    "move_x": 32.0,
+    "move_y": 80.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-presenter/mouth#2",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "brows",
+    "under": "",
+    "keep": [
+     0.35,
+     0.1,
+     0.65,
+     0.9
+    ],
+    "scale": 0.2,
+    "rotate": 0.0,
+    "move_x": -6.0,
+    "move_y": -46.0,
+    "mirror": false
+   }
+  ],
+  "edits": [],
+  "recolour": [
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "hair",
+    "to": "#2B2523"
+   },
+   {
+    "part": "brows",
+    "to": "#2B2523"
+   },
+   {
+    "part": "t-shirt",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   }
+  ],
+  "mouths": {
+   "closed": "r1-presenter/mouth",
+   "half": "r3-avatar/mouth",
+   "open": "r2-presenter/mouth"
+  },
+  "handles": {
+   "head_size": 0.95,
+   "head_width": 0.9,
+   "head_height": 1.02,
+   "hair_volume": 1.05,
+   "eye_distance": 1.02,
+   "eye_size": 1.1,
+   "body_width": 1.15,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "c",
+  "idea": "r3-avatar with glasses, beard, brim and patch dropped; its own cap crown lifted and recoloured black as hair; the beard's cheek band stretched into a braid over the shoulder; shirt recoloured mustard as the kurta with the jacket recoloured to a deeper mustard-ochre overlayer; red bindi.",
+  "base": "r3-avatar",
+  "drop": [
+   "glasses",
+   "beard",
+   "cap-brim",
+   "cap-badge"
+  ],
+  "use": [
+   {
+    "from": "r3-avatar/cap-crown",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -10.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-avatar/beard#3",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "jacket",
+    "under": "",
+    "keep": [],
+    "scale": 1.4,
+    "rotate": 8.0,
+    "move_x": 2.0,
+    "move_y": 42.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-avatar/mouth#2",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "brows",
+    "under": "",
+    "keep": [
+     0.35,
+     0.1,
+     0.65,
+     0.9
+    ],
+    "scale": 0.2,
+    "rotate": 0.0,
+    "move_x": -2.5,
+    "move_y": -46.0,
+    "mirror": false
+   }
+  ],
+  "edits": [],
+  "recolour": [
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "hair",
+    "to": "#2B2523"
+   },
+   {
+    "part": "brows",
+    "to": "#2B2523"
+   },
+   {
+    "part": "shirt",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "jacket",
+    "to": "#B8861A"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   }
+  ],
+  "mouths": {
+   "closed": "r1-presenter/mouth",
+   "half": "r3-avatar/mouth",
+   "open": "r2-presenter/mouth"
+  },
+  "handles": {
+   "head_size": 0.95,
+   "head_width": 0.87,
+   "head_height": 1.05,
+   "hair_volume": 1.0,
+   "eye_distance": 1.0,
+   "eye_size": 1.12,
+   "body_width": 0.85,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "d",
+  "idea": "r1-presenter with cap, glasses and beard dropped; r2's cap crown recoloured black as hair; r1's own green brim turned near-upright and recoloured as a long braid hanging down the chest; jacket dropped and the t-shirt widened and recoloured mustard as the kurta; red bindi.",
+  "base": "r1-presenter",
+  "drop": [
+   "glasses",
+   "beard",
+   "cap-crown",
+   "cap-brim",
+   "cap-badge",
+   "jacket"
+  ],
+  "use": [
+   {
+    "from": "r2-presenter/cap-crown",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -12.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/cap-brim#1",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "tshirt",
+    "under": "",
+    "keep": [],
+    "scale": 0.85,
+    "rotate": 75.0,
+    "move_x": 38.0,
+    "move_y": 90.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/mouth#2",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "brows",
+    "under": "",
+    "keep": [
+     0.35,
+     0.1,
+     0.65,
+     0.9
+    ],
+    "scale": 0.2,
+    "rotate": 0.0,
+    "move_x": -3.0,
+    "move_y": -47.0,
+    "mirror": false
+   }
+  ],
+  "edits": [],
+  "recolour": [
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "hair",
+    "to": "#2B2523"
+   },
+   {
+    "part": "brows",
+    "to": "#2B2523"
+   },
+   {
+    "part": "tshirt",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   }
+  ],
+  "mouths": {
+   "closed": "r1-presenter/mouth",
+   "half": "r3-avatar/mouth",
+   "open": "r2-presenter/mouth"
+  },
+  "handles": {
+   "head_size": 0.93,
+   "head_width": 0.9,
+   "head_height": 1.02,
+   "hair_volume": 1.08,
+   "eye_distance": 1.03,
+   "eye_size": 1.08,
+   "body_width": 1.2,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ }
+]

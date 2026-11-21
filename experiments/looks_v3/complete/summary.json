@@ -1,0 +1,168 @@
+{
+ "r5-clown": {
+  "hidden": 0.2814,
+  "covered": 0.2812,
+  "seen_through": 0.0002,
+  "open": 0.0,
+  "filled": 1.0,
+  "cut": 0.0164,
+  "chord": 0.1656,
+  "line": "28% was behind the blue gas cylinder with valve and the inflated red balloon",
+  "flag": null,
+  "by": [
+   {
+    "id": "r5-gas-tank",
+    "name": "the blue gas cylinder with valve",
+    "share": 0.158
+   },
+   {
+    "id": "r5-balloon",
+    "name": "the inflated red balloon",
+    "share": 0.1232
+   }
+  ],
+  "parts": {
+   "coat": 0.5523,
+   "arms": 0.3338,
+   "ruff": 0.0001
+  },
+  "diff_before_all": 0.129,
+  "diff_after_all": 0.1326,
+  "diff_before_comparable": 0.0869,
+  "diff_after_comparable": 0.0896,
+  "outline_drawn_before": 0.7186,
+  "outline_drawn_after": 0.9993,
+  "shapes": 50,
+  "guessed_shapes": 6,
+  "seconds": 15.5
+ },
+ "r5-gas-tank": {
+  "hidden": 0.1216,
+  "covered": 0.1213,
+  "seen_through": 0.0003,
+  "open": 0.0,
+  "filled": 1.0,
+  "cut": 0.008,
+  "chord": 0.0951,
+  "line": "12% was behind the white-faced clown in a dark top hat",
+  "flag": null,
+  "by": [
+   {
+    "id": "r5-clown",
+    "name": "the white-faced clown in a dark top hat",
+    "share": 0.1198
+   }
+  ],
+  "parts": {
+   "tank-body": 0.1315
+  },
+  "diff_before_all": 0.1617,
+  "diff_after_all": 0.1815,
+  "diff_before_comparable": 0.1536,
+  "diff_after_comparable": 0.1528,
+  "outline_drawn_before": 0.8784,
+  "outline_drawn_after": 0.9998,
+  "shapes": 15,
+  "guessed_shapes": 1,
+  "seconds": 2.0
+ },
+ "r1-creature": {
+  "hidden": 0.4109,
+  "covered": 0.0549,
+  "seen_through": 0.3559,
+  "open": 0.0,
+  "filled": 1.0,
+  "cut": 0.0329,
+  "chord": 0.1473,
+  "line": "41% was behind the layered purple and blue cartoon clouds",
+  "flag": "too hidden: only 59% of it is seen in the clear",
+  "by": [
+   {
+    "id": "r1-clouds",
+    "name": "the layered purple and blue cartoon clouds",
+    "share": 0.4104
+   }
+  ],
+  "parts": {
+   "body": 0.3929,
+   "arms": 0.9735
+  },
+  "diff_before_all": 0.1605,
+  "diff_after_all": 0.2058,
+  "diff_before_comparable": 0.0661,
+  "diff_after_comparable": 0.0661,
+  "outline_drawn_before": 0.5891,
+  "outline_drawn_after": 0.9995,
+  "shapes": 23,
+  "guessed_shapes": 5,
+  "seconds": 8.3
+ },
+ "r4-chicken": {
+  "hidden": 0.2097,
+  "covered": 0.2094,
+  "seen_through": 0.0003,
+  "open": 0.0,
+  "filled": 1.0,
+  "cut": 0.0035,
+  "chord": 0.0161,
+  "line": "21% was behind the white blocky headline with black outline and the dark green italic mission caption",
+  "flag": null,
+  "by": [
+   {
+    "id": "r4-headline",
+    "name": "the white blocky headline with black outline",
+    "share": 0.2057
+   },
+   {
+    "id": "r4-subtitle",
+    "name": "the dark green italic mission caption",
+    "share": 0.0036
+   }
+  ],
+  "parts": {
+   "body": 0.2926,
+   "wing": 0.2181
+  },
+  "diff_before_all": 0.2716,
+  "diff_after_all": 0.2611,
+  "diff_before_comparable": 0.2334,
+  "diff_after_comparable": 0.2342,
+  "outline_drawn_before": 0.7903,
+  "outline_drawn_after": 0.9999,
+  "shapes": 41,
+  "guessed_shapes": 5,
+  "seconds": 22.0
+ },
+ "r3-phone": {
+  "hidden": 0.1966,
+  "covered": 0.1965,
+  "seen_through": 0.0,
+  "open": 0.0,
+  "filled": 1.0,
+  "cut": 0.0156,
+  "chord": 0.3664,
+  "line": "20% was behind the white framed video of capped man",
+  "flag": "cut off: 37% of its outline is a straight guess across the white framed video of capped man; a corner or a side of it is lost there",
+  "by": [
+   {
+    "id": "r3-video-inset",
+    "name": "the white framed video of capped man",
+    "share": 0.1966
+   }
+  ],
+  "parts": {
+   "shadow": 0.2095,
+   "body": 0.0825,
+   "screen": 0.2725
+  },
+  "diff_before_all": 0.2417,
+  "diff_after_all": 0.1943,
+  "diff_before_comparable": 0.0376,
+  "diff_after_comparable": 0.0371,
+  "outline_drawn_before": 0.8034,
+  "outline_drawn_after": 0.9997,
+  "shapes": 24,
+  "guessed_shapes": 3,
+  "seconds": 15.8
+ }
+}

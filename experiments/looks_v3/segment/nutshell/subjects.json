@@ -1,0 +1,209 @@
+[
+ {
+  "id": "backdrop",
+  "name": "the magenta gradient backdrop with pink circle",
+  "kind": "background",
+  "ref": null,
+  "box": [
+   0,
+   0,
+   1080,
+   2104
+  ],
+  "confidence": 0.4,
+  "parts": [
+   {
+    "id": "gradient",
+    "name": "the purple to pink gradient surface",
+    "kind": "surface",
+    "thin": false
+   },
+   {
+    "id": "circle",
+    "name": "the large light pink circle",
+    "kind": "other",
+    "thin": false
+   }
+  ]
+ },
+ {
+  "id": "headline",
+  "name": "the white headline with pink outline",
+  "kind": "type",
+  "ref": null,
+  "box": [
+   162,
+   316,
+   929,
+   694
+  ],
+  "confidence": 0.85,
+  "parts": [
+   {
+    "id": "words",
+    "name": "the white bold outlined lettering",
+    "kind": "text",
+    "thin": false
+   }
+  ]
+ },
+ {
+  "id": "clown",
+  "name": "the white-faced clown in a dark top hat",
+  "kind": "character",
+  "ref": null,
+  "box": [
+   22,
+   652,
+   734,
+   2104
+  ],
+  "confidence": 0.28,
+  "parts": [
+   {
+    "id": "suit",
+    "name": "the dark purple suit body",
+    "kind": "clothing",
+    "thin": false
+   },
+   {
+    "id": "arms",
+    "name": "the dark purple suit sleeves",
+    "kind": "arm",
+    "thin": false
+   },
+   {
+    "id": "collar",
+    "name": "the purple ruffled collar",
+    "kind": "clothing",
+    "thin": false
+   },
+   {
+    "id": "ears",
+    "name": "the white round ears",
+    "kind": "ears",
+    "thin": false
+   },
+   {
+    "id": "face",
+    "name": "the white clown face",
+    "kind": "skin",
+    "thin": false
+   },
+   {
+    "id": "mouth",
+    "name": "the purple outlined smiling mouth",
+    "kind": "mouth",
+    "thin": true
+   },
+   {
+    "id": "nose",
+    "name": "the round magenta clown nose",
+    "kind": "nose",
+    "thin": false
+   },
+   {
+    "id": "eyes",
+    "name": "the dark oval eyes",
+    "kind": "eyes",
+    "thin": true
+   },
+   {
+    "id": "brows",
+    "name": "the purple arched eyebrows",
+    "kind": "brows",
+    "thin": true
+   },
+   {
+    "id": "hat-crown",
+    "name": "the dark purple top hat crown",
+    "kind": "headwear",
+    "thin": false
+   },
+   {
+    "id": "hat-brim",
+    "name": "the dark purple hat brim",
+    "kind": "headwear",
+    "thin": false
+   },
+   {
+    "id": "pompom",
+    "name": "the yellow bobbled hat decoration",
+    "kind": "headwear",
+    "thin": false
+   },
+   {
+    "id": "hands",
+    "name": "the white cartoon gloved hands",
+    "kind": "hand",
+    "thin": false
+   }
+  ]
+ },
+ {
+  "id": "balloon",
+  "name": "the red inflated balloon",
+  "kind": "prop",
+  "ref": null,
+  "box": [
+   313,
+   947,
+   756,
+   1389
+  ],
+  "confidence": 0.88,
+  "parts": [
+   {
+    "id": "body",
+    "name": "the red round balloon body",
+    "kind": "surface",
+    "thin": false
+   },
+   {
+    "id": "highlight",
+    "name": "the pale pink round highlight",
+    "kind": "other",
+    "thin": false
+   }
+  ]
+ },
+ {
+  "id": "gas-tank",
+  "name": "the blue gas cylinder with valve",
+  "kind": "prop",
+  "ref": null,
+  "box": [
+   216,
+   1347,
+   616,
+   1936
+  ],
+  "confidence": 0.63,
+  "parts": [
+   {
+    "id": "cylinder",
+    "name": "the blue cylinder body",
+    "kind": "surface",
+    "thin": false
+   },
+   {
+    "id": "bands",
+    "name": "the dark blue cylinder rings",
+    "kind": "other",
+    "thin": true
+   },
+   {
+    "id": "valve",
+    "name": "the light blue valve nozzle",
+    "kind": "other",
+    "thin": false
+   },
+   {
+    "id": "wheel",
+    "name": "the yellow round valve wheel",
+    "kind": "other",
+    "thin": false
+   }
+  ]
+ }
+]

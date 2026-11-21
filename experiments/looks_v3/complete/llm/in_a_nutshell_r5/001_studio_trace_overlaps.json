@@ -1,0 +1,102 @@
+{
+  "name": "studio_trace_overlaps",
+  "attempt": 1,
+  "model": "claude-opus-5-5",
+  "served_by": "claude-opus-5-5",
+  "effort": "medium",
+  "max_tokens": 8000,
+  "system": null,
+  "prompt": "You are looking at one frame of an illustrator's work that has been cut into the things drawn in it, called subjects. A studio traces each subject as a drawing of its own. Where two subjects overlap, the one behind has a hole in it, so the studio must know which of the two is in front.\n\nPicture 1 is the frame. Picture 2 is the same frame with every subject's box drawn in cyan and its id written at the top-left corner of the box.\n\n## The subjects\n\n- `r5-headline` (type): the white headline with pink outline. Box x 15-86%, y 14-31%. Parts: `words`\n- `r5-clown` (character): the white-faced clown in a dark top hat. Box x 2-68%, y 31-100%. Parts: `legs`, `coat`, `arms`, `ruff`, `ears`, `face`, `mouth`, `nose`, `eyes`, `brows`, `hat-crown`, `hat-brim`, `pompom`, `gloves`\n- `r5-gas-tank` (prop): the blue gas cylinder with valve. Box x 20-58%, y 66-88%. Parts: `tank-body`, `valve`, `gauge`\n- `r5-balloon` (prop): the inflated red balloon. Box x 29-71%, y 45-65%. Parts: `balloon-body`, `balloon-neck`\n\n## The pairs\n\nThe boxes of these 4 pairs meet. For each pair, look in picture 1 at the place where the two meet:\n\n- `r5-headline` and `r5-clown`\n- `r5-clown` and `r5-gas-tank`\n- `r5-clown` and `r5-balloon`\n- `r5-gas-tank` and `r5-balloon`\n\nAnswer each pair with:\n\n- `a`, `b`: the two ids, as given.\n- `front`: the id of the subject that is in front where the two overlap: the one whose own pixels you see there, while the other one carries on unseen behind it. `none` when the two do not overlap at all: they are side by side, or one is only near the other, and neither hides any of the other.\n  - Judge the pair as a whole. When most of the overlap shows A, A is in front, even if a small piece of B (a hand closed around A) lies over A.\n  - Something that is held, carried or worn is normally in front of the body that holds it.\n  - Lettering laid over a drawing is in front of the drawing.\n  - Something translucent (a cloud, glass, smoke, a glow) through which the other subject shows is in front of it.\n- `front_parts`: part ids of the subject that is **behind** which nevertheless lie in front of the other subject: the hand or glove closed around the thing it holds, an arm reaching round it, a strap over it. Use only part ids listed for that subject. Usually empty.\n- `held_by`: the id of the subject that holds, carries or wears the other one, `none` when neither does.\n- `why`: what you see, in at most 12 words.\n\nEvery pair gets exactly one answer.\n\nReturn JSON: `{\"pairs\": [{\"a\", \"b\", \"front\", \"held_by\", \"front_parts\": [], \"why\"}]}`.\n",
+  "images": [
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/reelgen-trace-jj429hdf/picture.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/reelgen-trace-jj429hdf/boxes.png"
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "pairs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "a": {
+              "type": "string"
+            },
+            "b": {
+              "type": "string"
+            },
+            "front": {
+              "type": "string"
+            },
+            "held_by": {
+              "type": "string"
+            },
+            "front_parts": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "why": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "a",
+            "b",
+            "front",
+            "held_by",
+            "front_parts",
+            "why"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "pairs"
+    ],
+    "additionalProperties": false
+  },
+  "response_text": "{\"pairs\": [{\"a\": \"r5-headline\", \"b\": \"r5-clown\", \"front\": \"none\", \"held_by\": \"none\", \"front_parts\": [], \"why\": \"Headline text sits beside the hat tip without overlapping.\"}, {\"a\": \"r5-clown\", \"b\": \"r5-gas-tank\", \"front\": \"r5-gas-tank\", \"held_by\": \"r5-clown\", \"front_parts\": [\"gloves\"], \"why\": \"Tank held across the coat; glove wraps over the tank.\"}, {\"a\": \"r5-clown\", \"b\": \"r5-balloon\", \"front\": \"r5-balloon\", \"held_by\": \"none\", \"front_parts\": [], \"why\": \"Balloon covers the clown's dark arm and coat.\"}, {\"a\": \"r5-gas-tank\", \"b\": \"r5-balloon\", \"front\": \"r5-balloon\", \"held_by\": \"none\", \"front_parts\": [], \"why\": \"Balloon neck stretches over the valve nozzle.\"}]}",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 5374,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 876,
+    "output_tokens_details": {
+      "thinking_tokens": 538
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5374,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 876,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 5374,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5374
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "request_id": "23af85e4-da41-4acc-a976-8a8f856c7630",
+  "seconds": 11.5,
+  "error": null,
+  "backend": "claude_code",
+  "list_cost_usd": 0.060520000000000004
+}

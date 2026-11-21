@@ -1,0 +1,684 @@
+{
+ "regions": [
+  {
+   "n": 1,
+   "part": "background"
+  },
+  {
+   "n": 2,
+   "part": "jacket"
+  },
+  {
+   "n": 3,
+   "part": "jacket"
+  },
+  {
+   "n": 4,
+   "part": "t-shirt"
+  },
+  {
+   "n": 5,
+   "part": "background"
+  },
+  {
+   "n": 6,
+   "part": "background"
+  },
+  {
+   "n": 7,
+   "part": "beard"
+  },
+  {
+   "n": 8,
+   "part": "face-skin"
+  },
+  {
+   "n": 9,
+   "part": "neck"
+  },
+  {
+   "n": 10,
+   "part": "cap-crown"
+  },
+  {
+   "n": 11,
+   "part": "cap-crown"
+  },
+  {
+   "n": 12,
+   "part": "cap-badge"
+  },
+  {
+   "n": 13,
+   "part": "cap-badge"
+  },
+  {
+   "n": 14,
+   "part": "background"
+  },
+  {
+   "n": 15,
+   "part": "shadow"
+  },
+  {
+   "n": 16,
+   "part": "face-skin"
+  },
+  {
+   "n": 17,
+   "part": "cap-brim"
+  },
+  {
+   "n": 18,
+   "part": "face-skin"
+  },
+  {
+   "n": 19,
+   "part": "face-skin"
+  },
+  {
+   "n": 20,
+   "part": "background"
+  },
+  {
+   "n": 21,
+   "part": "beard"
+  },
+  {
+   "n": 22,
+   "part": "cap-badge"
+  },
+  {
+   "n": 23,
+   "part": "beard"
+  },
+  {
+   "n": 24,
+   "part": "face-skin"
+  },
+  {
+   "n": 25,
+   "part": "jacket"
+  },
+  {
+   "n": 26,
+   "part": "shadow"
+  },
+  {
+   "n": 27,
+   "part": "face-skin"
+  },
+  {
+   "n": 28,
+   "part": "jacket"
+  },
+  {
+   "n": 29,
+   "part": "shadow"
+  },
+  {
+   "n": 30,
+   "part": "ears"
+  },
+  {
+   "n": 31,
+   "part": "shadow"
+  },
+  {
+   "n": 32,
+   "part": "nose"
+  },
+  {
+   "n": 33,
+   "part": "cap-crown"
+  },
+  {
+   "n": 34,
+   "part": "brows"
+  },
+  {
+   "n": 35,
+   "part": "brows"
+  },
+  {
+   "n": 36,
+   "part": "jacket"
+  },
+  {
+   "n": 37,
+   "part": "cap-crown"
+  },
+  {
+   "n": 38,
+   "part": "cap-badge"
+  },
+  {
+   "n": 39,
+   "part": "neck"
+  },
+  {
+   "n": 40,
+   "part": "background"
+  },
+  {
+   "n": 41,
+   "part": "cap-badge"
+  },
+  {
+   "n": 42,
+   "part": "ears"
+  },
+  {
+   "n": 43,
+   "part": "jacket"
+  },
+  {
+   "n": 44,
+   "part": "cap-brim"
+  },
+  {
+   "n": 45,
+   "part": "glasses"
+  },
+  {
+   "n": 46,
+   "part": "glasses"
+  },
+  {
+   "n": 47,
+   "part": "cap-brim"
+  },
+  {
+   "n": 48,
+   "part": "background"
+  },
+  {
+   "n": 49,
+   "part": "mouth"
+  },
+  {
+   "n": 50,
+   "part": "cap-badge"
+  },
+  {
+   "n": 51,
+   "part": "cap-badge"
+  },
+  {
+   "n": 52,
+   "part": "background"
+  },
+  {
+   "n": 53,
+   "part": "beard"
+  },
+  {
+   "n": 54,
+   "part": "jacket"
+  },
+  {
+   "n": 55,
+   "part": "ears"
+  },
+  {
+   "n": 56,
+   "part": "mouth"
+  },
+  {
+   "n": 57,
+   "part": "cap-badge"
+  },
+  {
+   "n": 58,
+   "part": "background"
+  },
+  {
+   "n": 59,
+   "part": "jacket"
+  },
+  {
+   "n": 60,
+   "part": "background"
+  },
+  {
+   "n": 61,
+   "part": "glasses"
+  },
+  {
+   "n": 62,
+   "part": "cap-badge"
+  },
+  {
+   "n": 63,
+   "part": "jacket"
+  },
+  {
+   "n": 64,
+   "part": "ears"
+  },
+  {
+   "n": 65,
+   "part": "cap-brim"
+  },
+  {
+   "n": 66,
+   "part": "shadow"
+  },
+  {
+   "n": 67,
+   "part": "glasses"
+  },
+  {
+   "n": 68,
+   "part": "shadow"
+  },
+  {
+   "n": 69,
+   "part": "cap-badge"
+  },
+  {
+   "n": 70,
+   "part": "cap-badge"
+  },
+  {
+   "n": 71,
+   "part": "eyes"
+  },
+  {
+   "n": 72,
+   "part": "jacket"
+  },
+  {
+   "n": 73,
+   "part": "jacket"
+  },
+  {
+   "n": 74,
+   "part": "glasses"
+  },
+  {
+   "n": 75,
+   "part": "cap-crown"
+  },
+  {
+   "n": 76,
+   "part": "cap-brim"
+  },
+  {
+   "n": 77,
+   "part": "background"
+  },
+  {
+   "n": 78,
+   "part": "glasses"
+  },
+  {
+   "n": 79,
+   "part": "cap-badge"
+  },
+  {
+   "n": 80,
+   "part": "ears"
+  },
+  {
+   "n": 81,
+   "part": "eyes"
+  },
+  {
+   "n": 82,
+   "part": "shadow"
+  },
+  {
+   "n": 83,
+   "part": "glasses"
+  },
+  {
+   "n": 84,
+   "part": "background"
+  },
+  {
+   "n": 85,
+   "part": "beard"
+  },
+  {
+   "n": 86,
+   "part": "face-skin"
+  },
+  {
+   "n": 87,
+   "part": "jacket"
+  },
+  {
+   "n": 88,
+   "part": "background"
+  },
+  {
+   "n": 89,
+   "part": "cap-badge"
+  },
+  {
+   "n": 90,
+   "part": "mouth"
+  },
+  {
+   "n": 91,
+   "part": "glasses"
+  },
+  {
+   "n": 92,
+   "part": "background"
+  },
+  {
+   "n": 93,
+   "part": "glasses"
+  },
+  {
+   "n": 94,
+   "part": "cap-badge"
+  },
+  {
+   "n": 95,
+   "part": "shadow"
+  },
+  {
+   "n": 96,
+   "part": "glasses"
+  },
+  {
+   "n": 97,
+   "part": "background"
+  },
+  {
+   "n": 98,
+   "part": "glasses"
+  },
+  {
+   "n": 99,
+   "part": "face-skin"
+  },
+  {
+   "n": 100,
+   "part": "jacket"
+  },
+  {
+   "n": 101,
+   "part": "eyes"
+  },
+  {
+   "n": 102,
+   "part": "shadow"
+  },
+  {
+   "n": 103,
+   "part": "beard"
+  },
+  {
+   "n": 104,
+   "part": "glasses"
+  },
+  {
+   "n": 105,
+   "part": "shadow"
+  },
+  {
+   "n": 106,
+   "part": "background"
+  },
+  {
+   "n": 107,
+   "part": "cap-crown"
+  },
+  {
+   "n": 108,
+   "part": "cap-badge"
+  },
+  {
+   "n": 109,
+   "part": "face-skin"
+  },
+  {
+   "n": 110,
+   "part": "background"
+  },
+  {
+   "n": 111,
+   "part": "face-skin"
+  },
+  {
+   "n": 112,
+   "part": "background"
+  },
+  {
+   "n": 113,
+   "part": "jacket"
+  },
+  {
+   "n": 114,
+   "part": "glasses"
+  },
+  {
+   "n": 115,
+   "part": "face-skin"
+  },
+  {
+   "n": 116,
+   "part": "eyes"
+  },
+  {
+   "n": 117,
+   "part": "glasses"
+  },
+  {
+   "n": 118,
+   "part": "background"
+  },
+  {
+   "n": 119,
+   "part": "glasses"
+  },
+  {
+   "n": 120,
+   "part": "jacket"
+  },
+  {
+   "n": 121,
+   "part": "glasses"
+  },
+  {
+   "n": 122,
+   "part": "glasses"
+  },
+  {
+   "n": 123,
+   "part": "shadow"
+  },
+  {
+   "n": 124,
+   "part": "ears"
+  },
+  {
+   "n": 125,
+   "part": "glasses"
+  },
+  {
+   "n": 126,
+   "part": "t-shirt"
+  },
+  {
+   "n": 127,
+   "part": "shadow"
+  },
+  {
+   "n": 128,
+   "part": "shadow"
+  },
+  {
+   "n": 129,
+   "part": "t-shirt"
+  },
+  {
+   "n": 130,
+   "part": "shadow"
+  },
+  {
+   "n": 131,
+   "part": "jacket"
+  },
+  {
+   "n": 132,
+   "part": "glasses"
+  },
+  {
+   "n": 133,
+   "part": "cap-crown"
+  },
+  {
+   "n": 134,
+   "part": "face-skin"
+  },
+  {
+   "n": 135,
+   "part": "glasses"
+  },
+  {
+   "n": 136,
+   "part": "shadow"
+  },
+  {
+   "n": 137,
+   "part": "cap-badge"
+  },
+  {
+   "n": 138,
+   "part": "glasses"
+  },
+  {
+   "n": 139,
+   "part": "shadow"
+  },
+  {
+   "n": 140,
+   "part": "cap-badge"
+  },
+  {
+   "n": 141,
+   "part": "glasses"
+  },
+  {
+   "n": 142,
+   "part": "beard"
+  },
+  {
+   "n": 143,
+   "part": "beard"
+  },
+  {
+   "n": 144,
+   "part": "shadow"
+  },
+  {
+   "n": 145,
+   "part": "eyes"
+  },
+  {
+   "n": 146,
+   "part": "mouth"
+  },
+  {
+   "n": 147,
+   "part": "glasses"
+  },
+  {
+   "n": 148,
+   "part": "glasses"
+  },
+  {
+   "n": 149,
+   "part": "background"
+  },
+  {
+   "n": 150,
+   "part": "shadow"
+  },
+  {
+   "n": 151,
+   "part": "cap-badge"
+  },
+  {
+   "n": 152,
+   "part": "background"
+  },
+  {
+   "n": 153,
+   "part": "ears"
+  },
+  {
+   "n": 154,
+   "part": "jacket"
+  },
+  {
+   "n": 155,
+   "part": "background"
+  },
+  {
+   "n": 156,
+   "part": "cap-badge"
+  },
+  {
+   "n": 157,
+   "part": "jacket"
+  },
+  {
+   "n": 158,
+   "part": "jacket"
+  },
+  {
+   "n": 159,
+   "part": "background"
+  },
+  {
+   "n": 160,
+   "part": "glasses"
+  },
+  {
+   "n": 161,
+   "part": "jacket"
+  },
+  {
+   "n": 162,
+   "part": "cap-badge"
+  },
+  {
+   "n": 163,
+   "part": "ears"
+  },
+  {
+   "n": 164,
+   "part": "glasses"
+  },
+  {
+   "n": 165,
+   "part": "glasses"
+  },
+  {
+   "n": 166,
+   "part": "glasses"
+  },
+  {
+   "n": 167,
+   "part": "glasses"
+  },
+  {
+   "n": 168,
+   "part": "cap-brim"
+  },
+  {
+   "n": 169,
+   "part": "glasses"
+  },
+  {
+   "n": 170,
+   "part": "glasses"
+  }
+ ]
+}

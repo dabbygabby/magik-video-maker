@@ -1,0 +1,25 @@
+{
+ "counts": {
+  "shadow": 637,
+  "neck": 44,
+  "tshirt": 17,
+  "jacket": 33,
+  "collar": 28,
+  "ears": 47,
+  "earring": 3,
+  "face_skin": 374,
+  "beard": 92,
+  "mouth": 15,
+  "nose": 30,
+  "eyes": 40,
+  "brows": 11,
+  "glasses": 67,
+  "cap": 82,
+  "cap_brim": 37,
+  "cap_badge": 243,
+  "paper (dropped)": 32
+ },
+ "shapes": 1832,
+ "overrides": 0,
+ "seconds": 2.6
+}

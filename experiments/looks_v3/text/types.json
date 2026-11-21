@@ -1,0 +1,870 @@
+[
+ {
+  "look": "in_a_nutshell",
+  "id": "r1-headline",
+  "found": true,
+  "text": "Silent Killer\nOn The Moon!",
+  "case": "title",
+  "align": "center",
+  "slant": 0.0,
+  "letter_height": 57,
+  "line_height": 95.0,
+  "outline": null,
+  "soft_edge": 4,
+  "diff": 0.0634,
+  "drawn_by": "browser",
+  "seconds": 1.6,
+  "styles": [
+   {
+    "text": "Silent On The Moon!",
+    "fill": "#fefdfe",
+    "font": "Outfit 700",
+    "pick": {
+     "family": "Outfit",
+     "weight": 700,
+     "italic": false
+    },
+    "score": 0.6932,
+    "margin": 0.0431,
+    "match": "fair",
+    "tried": [
+     "Outfit 700: 0.69",
+     "M PLUS Rounded 1c 800: 0.65",
+     "Nunito 900: 0.64",
+     "Baloo 2 800: 0.63",
+     "Fredoka 700: 0.61",
+     "Montserrat 800i: 0.57",
+     "Poppins 800: 0.56",
+     "Manrope 600: 0.52",
+     "Montserrat 500: 0.45",
+     "Varela Round 400: 0.44"
+    ],
+    "first_pass": "Nunito 900 (0.6356)"
+   },
+   {
+    "text": "Killer",
+    "fill": "#fb2579",
+    "font": "Outfit 700",
+    "pick": {
+     "family": "Outfit",
+     "weight": 700,
+     "italic": false
+    },
+    "score": 0.7518,
+    "margin": 0.0249,
+    "match": "fair",
+    "tried": [
+     "Outfit 700: 0.75",
+     "M PLUS Rounded 1c 800: 0.73",
+     "Fredoka 700: 0.70",
+     "Nunito 900: 0.69",
+     "Baloo 2 800: 0.68",
+     "Poppins 800: 0.64",
+     "Montserrat 800i: 0.54",
+     "Manrope 600: 0.53",
+     "Montserrat 500: 0.50",
+     "Varela Round 400: 0.46"
+    ],
+    "first_pass": "Fredoka 700 (0.6976)"
+   }
+  ]
+ },
+ {
+  "look": "in_a_nutshell",
+  "id": "r1-caption",
+  "found": true,
+  "text": "Our Moon has",
+  "case": "sentence",
+  "align": "center",
+  "slant": 0.0,
+  "letter_height": 27,
+  "line_height": null,
+  "outline": {
+   "color": "#080d17",
+   "width": 3
+  },
+  "soft_edge": 4,
+  "diff": 0.1038,
+  "drawn_by": "browser",
+  "seconds": 0.7,
+  "styles": [
+   {
+    "text": "Our Moon has",
+    "fill": "#fdfdfb",
+    "font": "Montserrat 500",
+    "pick": {
+     "family": "Montserrat",
+     "weight": 500,
+     "italic": false
+    },
+    "score": 0.5816,
+    "margin": 0.0634,
+    "match": "fair",
+    "tried": [
+     "Montserrat 500: 0.58",
+     "Nunito 900: 0.52",
+     "Outfit 700: 0.51",
+     "Lexend 700: 0.49",
+     "M PLUS Rounded 1c 800: 0.47",
+     "Urbanist 800: 0.44",
+     "Fredoka 700: 0.43",
+     "Montserrat 800i: 0.40",
+     "Questrial 400: 0.39",
+     "Poppins 700: 0.38",
+     "Manrope 600: 0.34"
+    ],
+    "first_pass": "Outfit 700 (0.5081)"
+   }
+  ]
+ },
+ {
+  "look": "in_a_nutshell",
+  "id": "r2-caption",
+  "found": true,
+  "text": "teeth?",
+  "case": "lower",
+  "align": "center",
+  "slant": 0.0,
+  "letter_height": 27,
+  "line_height": null,
+  "outline": {
+   "color": "#322920",
+   "width": 4
+  },
+  "soft_edge": 4,
+  "diff": 0.082,
+  "drawn_by": "browser",
+  "seconds": 0.5,
+  "styles": [
+   {
+    "text": "teeth?",
+    "fill": "#faf6f5",
+    "font": "Montserrat 500",
+    "pick": {
+     "family": "Montserrat",
+     "weight": 500,
+     "italic": false
+    },
+    "score": 0.6313,
+    "margin": 0.1179,
+    "match": "fair",
+    "tried": [
+     "Montserrat 500: 0.63",
+     "Montserrat 700: 0.52",
+     "Figtree 700: 0.51",
+     "Poppins 700: 0.49",
+     "Montserrat 800i: 0.48",
+     "Montserrat 800: 0.47",
+     "M PLUS Rounded 1c 800: 0.47",
+     "Nunito 900: 0.42",
+     "Nunito Sans 800: 0.41",
+     "Manrope 600: 0.40",
+     "Outfit 700: 0.33",
+     "Fredoka 700: 0.30"
+    ],
+    "first_pass": "Montserrat 500 (0.6313)"
+   }
+  ]
+ },
+ {
+  "look": "in_a_nutshell",
+  "id": "r3-caption",
+  "found": true,
+  "text": "How long",
+  "case": "sentence",
+  "align": "center",
+  "slant": 0.0,
+  "letter_height": 29,
+  "line_height": null,
+  "outline": {
+   "color": "#191513",
+   "width": 3
+  },
+  "soft_edge": 6,
+  "diff": 0.0976,
+  "drawn_by": "browser",
+  "seconds": 0.8,
+  "styles": [
+   {
+    "text": "How long",
+    "fill": "#fdfdfc",
+    "font": "Manrope 600",
+    "pick": {
+     "family": "Manrope",
+     "weight": 600,
+     "italic": false
+    },
+    "score": 0.5995,
+    "margin": 0.0486,
+    "match": "fair",
+    "tried": [
+     "Manrope 600: 0.60",
+     "Manrope 700: 0.59",
+     "Outfit 600: 0.55",
+     "Manrope 500: 0.51",
+     "Plus Jakarta Sans 700: 0.50",
+     "DM Sans 700: 0.49",
+     "Outfit 700: 0.48",
+     "Figtree 700: 0.47",
+     "Fredoka 700: 0.46",
+     "M PLUS Rounded 1c 800: 0.41",
+     "Nunito 900: 0.35",
+     "Montserrat 500: 0.35",
+     "Montserrat 800i: 0.27"
+    ],
+    "first_pass": "Manrope 600 (0.5995)"
+   }
+  ]
+ },
+ {
+  "look": "in_a_nutshell",
+  "id": "r4-headline",
+  "found": true,
+  "text": "you aRe\na chicken\nwith biRd flu",
+  "case": "mixed",
+  "align": "left",
+  "slant": 0.0,
+  "letter_height": 64,
+  "line_height": 73.5,
+  "outline": {
+   "color": "#030202",
+   "width": 10
+  },
+  "soft_edge": 5,
+  "diff": 0.2206,
+  "drawn_by": "browser",
+  "seconds": 3.9,
+  "styles": [
+   {
+    "text": "you aRe a chicken with biRd flu",
+    "fill": "#fdfdfd",
+    "font": "Bowlby One 400",
+    "pick": {
+     "family": "Bowlby One",
+     "weight": 400,
+     "italic": false
+    },
+    "score": 0.4519,
+    "margin": 0.0122,
+    "match": "poor",
+    "tried": [
+     "Bowlby One 400: 0.45",
+     "Fredoka 700: 0.44",
+     "M PLUS Rounded 1c 800: 0.41",
+     "Anton 400: 0.40",
+     "Bungee 400: 0.39",
+     "Outfit 700: 0.39",
+     "Nunito 900: 0.39",
+     "Russo One 400: 0.38",
+     "Black Ops One 400: 0.38",
+     "Montserrat 800i: 0.36",
+     "Manrope 600: 0.35",
+     "Montserrat 500: 0.25",
+     "Bowlby One 300: 0.00 (not available from Google Fonts)"
+    ],
+    "first_pass": "Bowlby One 400 (0.4519)"
+   }
+  ]
+ },
+ {
+  "look": "in_a_nutshell",
+  "id": "r4-subtitle",
+  "found": true,
+  "text": "MISSION: INFECT EVERYONE",
+  "case": "upper",
+  "align": "left",
+  "slant": 10.0,
+  "letter_height": 28,
+  "line_height": null,
+  "outline": null,
+  "soft_edge": 5,
+  "diff": 0.0602,
+  "drawn_by": "browser",
+  "seconds": 1.0,
+  "styles": [
+   {
+    "text": "MISSION: INFECT EVERYONE",
+    "fill": "#13381a",
+    "font": "Montserrat 800 italic",
+    "pick": {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": true
+    },
+    "score": 0.7077,
+    "margin": 0.0476,
+    "match": "good",
+    "tried": [
+     "Montserrat 800i: 0.71",
+     "Montserrat 900i: 0.69",
+     "Nunito Sans 900i: 0.66",
+     "Nunito 900: 0.57",
+     "Poppins 800i: 0.52",
+     "Raleway 900i: 0.48",
+     "Outfit 700: 0.43",
+     "Montserrat 500: 0.41",
+     "Fredoka 700: 0.38",
+     "M PLUS Rounded 1c 800: 0.28",
+     "Manrope 600: 0.20"
+    ],
+    "first_pass": "Montserrat 800 italic (0.7077)"
+   }
+  ]
+ },
+ {
+  "look": "in_a_nutshell",
+  "id": "r5-headline",
+  "found": true,
+  "text": "Why\nLaughing Gas\nFeels So\nGood",
+  "case": "title",
+  "align": "center",
+  "slant": 0.0,
+  "letter_height": 46,
+  "line_height": 67.0,
+  "outline": {
+   "color": "#e7326e",
+   "width": 8
+  },
+  "soft_edge": 4,
+  "diff": 0.0512,
+  "drawn_by": "browser",
+  "seconds": 2.4,
+  "styles": [
+   {
+    "text": "Why Laughing Gas Feels So Good",
+    "fill": "#fffcfe",
+    "font": "Fredoka 700",
+    "pick": {
+     "family": "Fredoka",
+     "weight": 700,
+     "italic": false
+    },
+    "score": 0.6855,
+    "margin": 0.0216,
+    "match": "fair",
+    "tried": [
+     "Fredoka 700: 0.69",
+     "Fredoka 600: 0.67",
+     "Outfit 700: 0.66",
+     "M PLUS Rounded 1c 800: 0.65",
+     "Baloo 2 800: 0.63",
+     "Nunito 900: 0.63",
+     "Quicksand 700: 0.59",
+     "Montserrat 800i: 0.56",
+     "Manrope 600: 0.50",
+     "Montserrat 500: 0.48",
+     "Varela Round 400: 0.48"
+    ],
+    "first_pass": "M PLUS Rounded 1c 800 (0.6523)"
+   }
+  ]
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r1-section-label",
+  "found": true,
+  "text": "// 01 — hook",
+  "case": "lower",
+  "align": "left",
+  "slant": 0.0,
+  "letter_height": 21,
+  "line_height": null,
+  "outline": null,
+  "soft_edge": 3,
+  "diff": 0.0135,
+  "drawn_by": "browser",
+  "seconds": 0.6,
+  "styles": [
+   {
+    "text": "// 01 — hook",
+    "fill": "#7c7b76",
+    "font": "JetBrains Mono 600",
+    "pick": {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false
+    },
+    "score": 0.7402,
+    "margin": 0.156,
+    "match": "good",
+    "tried": [
+     "JetBrains Mono 600: 0.74",
+     "JetBrains Mono 500: 0.70",
+     "Fira Code 600: 0.58",
+     "IBM Plex Mono 500: 0.54",
+     "IBM Plex Mono 600: 0.54",
+     "DM Mono 500: 0.51",
+     "Roboto Mono 600: 0.45",
+     "Roboto Mono 500: 0.36",
+     "Plus Jakarta Sans 600: 0.21",
+     "DM Sans 500: 0.18",
+     "Space Grotesk 500: 0.16",
+     "Instrument Serif 400i: 0.05"
+    ],
+    "first_pass": "JetBrains Mono 600 (0.7402)"
+   }
+  ]
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r1-corner-label",
+  "found": true,
+  "text": "WHO IT CAN CALL 0",
+  "case": "upper",
+  "align": "right",
+  "slant": 0.0,
+  "letter_height": 22,
+  "line_height": null,
+  "outline": null,
+  "soft_edge": 3,
+  "diff": 0.024,
+  "drawn_by": "browser",
+  "seconds": 1.0,
+  "styles": [
+   {
+    "text": "WHO IT CAN CALL 0",
+    "fill": "#7c7a76",
+    "font": "Roboto Mono 500",
+    "pick": {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false
+    },
+    "score": 0.5957,
+    "margin": 0.0148,
+    "match": "fair",
+    "tried": [
+     "Roboto Mono 500: 0.60",
+     "JetBrains Mono 600: 0.58",
+     "IBM Plex Mono 600: 0.57",
+     "JetBrains Mono 500: 0.57",
+     "IBM Plex Mono 500: 0.57",
+     "DM Mono 500: 0.49",
+     "Space Mono 400: 0.43",
+     "Space Grotesk 500: 0.20",
+     "DM Sans 500: 0.16",
+     "Plus Jakarta Sans 600: 0.15",
+     "Instrument Serif 400i: 0.07"
+    ],
+    "first_pass": "Roboto Mono 500 (0.5957)"
+   }
+  ]
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r1-headline",
+  "found": true,
+  "text": "its own phone",
+  "case": "lower",
+  "align": "left",
+  "slant": 11.0,
+  "letter_height": 69,
+  "line_height": null,
+  "outline": null,
+  "soft_edge": 3,
+  "diff": 0.0272,
+  "drawn_by": "browser",
+  "seconds": 2.6,
+  "styles": [
+   {
+    "text": "its own",
+    "fill": "#0f0d0a",
+    "font": "Space Grotesk 500",
+    "pick": {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false
+    },
+    "score": 0.8495,
+    "margin": 0.1109,
+    "match": "good",
+    "tried": [
+     "Space Grotesk 500: 0.85",
+     "DM Sans 500: 0.74",
+     "Figtree 500: 0.71",
+     "Manrope 600: 0.67",
+     "Plus Jakarta Sans 600: 0.65",
+     "Inter Tight 500: 0.63",
+     "Inter 500: 0.60",
+     "JetBrains Mono 600: 0.22",
+     "JetBrains Mono 500: 0.21",
+     "IBM Plex Mono 600: 0.21",
+     "Roboto Mono 500: 0.20",
+     "IBM Plex Mono 500: 0.19",
+     "Instrument Serif 400i: 0.14"
+    ],
+    "first_pass": "DM Sans 500 (0.7386)"
+   },
+   {
+    "text": "phone",
+    "fill": "#e0a290",
+    "font": "Instrument Serif 400 italic",
+    "pick": {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true
+    },
+    "score": 0.2686,
+    "margin": 0.0245,
+    "match": "poor",
+    "tried": [
+     "Instrument Serif 400i: 0.27",
+     "Source Serif 4 400i: 0.24",
+     "Plus Jakarta Sans 600: 0.24",
+     "Roboto Mono 500: 0.24",
+     "JetBrains Mono 600: 0.24",
+     "IBM Plex Mono 600: 0.24",
+     "JetBrains Mono 500: 0.23",
+     "DM Sans 500: 0.23",
+     "Space Grotesk 500: 0.22",
+     "IBM Plex Mono 500: 0.22",
+     "Newsreader 400i: 0.20",
+     "Libre Caslon Text 400i: 0.17",
+     "EB Garamond 400i: 0.15",
+     "Instrument Serif 500i: 0.00 (not available from Google Fonts)"
+    ],
+    "first_pass": "Instrument Serif 400 italic (0.2686)"
+   }
+  ]
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r2-section-label",
+  "found": true,
+  "text": "// 03 — the errand",
+  "case": "lower",
+  "align": "left",
+  "slant": 0.0,
+  "letter_height": 21,
+  "line_height": null,
+  "outline": null,
+  "soft_edge": 3,
+  "diff": 0.0141,
+  "drawn_by": "browser",
+  "seconds": 1.2,
+  "styles": [
+   {
+    "text": "// 03 — the errand",
+    "fill": "#7c7a76",
+    "font": "JetBrains Mono 600",
+    "pick": {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false
+    },
+    "score": 0.8292,
+    "margin": 0.2506,
+    "match": "good",
+    "tried": [
+     "JetBrains Mono 600: 0.83",
+     "JetBrains Mono 500: 0.81",
+     "IBM Plex Mono 600: 0.58",
+     "IBM Plex Mono 500: 0.56",
+     "DM Mono 500: 0.50",
+     "Roboto Mono 500: 0.47",
+     "Space Mono 400: 0.45",
+     "Plus Jakarta Sans 600: 0.23",
+     "DM Sans 500: 0.20",
+     "Space Grotesk 500: 0.13",
+     "Instrument Serif 400i: 0.01"
+    ],
+    "first_pass": "JetBrains Mono 500 (0.8062)"
+   }
+  ]
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r2-counter-label",
+  "found": true,
+  "text": "WHO IT CAN CALL 3",
+  "case": "upper",
+  "align": "right",
+  "slant": 0.0,
+  "letter_height": 20,
+  "line_height": null,
+  "outline": null,
+  "soft_edge": 3,
+  "diff": 0.0193,
+  "drawn_by": "browser",
+  "seconds": 1.6,
+  "styles": [
+   {
+    "text": "WHO IT CAN CALL",
+    "fill": "#7c7a76",
+    "font": "IBM Plex Mono 600",
+    "pick": {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false
+    },
+    "score": 0.6877,
+    "margin": 0.0267,
+    "match": "fair",
+    "tried": [
+     "IBM Plex Mono 600: 0.69",
+     "Roboto Mono 700: 0.66",
+     "DM Mono 500: 0.65",
+     "IBM Plex Mono 500: 0.63",
+     "JetBrains Mono 600: 0.61",
+     "JetBrains Mono 700: 0.61",
+     "Roboto Mono 500: 0.61",
+     "JetBrains Mono 500: 0.60",
+     "Space Mono 700: 0.58",
+     "Space Grotesk 500: 0.25",
+     "DM Sans 500: 0.23",
+     "Plus Jakarta Sans 600: 0.17",
+     "Instrument Serif 400i: 0.10"
+    ],
+    "first_pass": "IBM Plex Mono 600 (0.6877)"
+   },
+   {
+    "text": "3",
+    "fill": "#be5639",
+    "font": "JetBrains Mono 500",
+    "pick": {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false
+    },
+    "score": 0.6882,
+    "margin": 0.0963,
+    "match": "fair",
+    "tried": [
+     "JetBrains Mono 500: 0.69",
+     "JetBrains Mono 400: 0.67",
+     "JetBrains Mono 600: 0.66",
+     "JetBrains Mono 700: 0.61",
+     "Plus Jakarta Sans 600: 0.59",
+     "Space Grotesk 500: 0.57",
+     "Space Mono 700: 0.48",
+     "IBM Plex Mono 500: 0.46",
+     "DM Mono 500: 0.46",
+     "DM Sans 500: 0.45",
+     "IBM Plex Mono 600: 0.45",
+     "Roboto Mono 700: 0.44",
+     "Roboto Mono 500: 0.41",
+     "Instrument Serif 400i: 0.31"
+    ],
+    "first_pass": "JetBrains Mono 500 (0.6882)"
+   }
+  ]
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r2-headline",
+  "found": true,
+  "text": "Hey Claude, I’ve got\nto run",
+  "case": "sentence",
+  "align": "left",
+  "slant": 0.0,
+  "letter_height": 70,
+  "line_height": 114.0,
+  "outline": null,
+  "soft_edge": 3,
+  "diff": 0.0223,
+  "drawn_by": "browser",
+  "seconds": 2.7,
+  "styles": [
+   {
+    "text": "Hey Claude, I’ve got to run",
+    "fill": "#0f0d0b",
+    "font": "Space Grotesk 500",
+    "pick": {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false
+    },
+    "score": 0.7749,
+    "margin": 0.2292,
+    "match": "good",
+    "tried": [
+     "Space Grotesk 500: 0.77",
+     "Plus Jakarta Sans 600: 0.55",
+     "Inter Tight 500: 0.45",
+     "Schibsted Grotesk 500: 0.39",
+     "Hanken Grotesk 500: 0.38",
+     "DM Sans 500: 0.36",
+     "Familjen Grotesk 500: 0.32",
+     "IBM Plex Mono 600: 0.26",
+     "IBM Plex Mono 500: 0.25",
+     "Roboto Mono 500: 0.25",
+     "JetBrains Mono 600: 0.23",
+     "JetBrains Mono 500: 0.22",
+     "Instrument Serif 400i: 0.14"
+    ],
+    "first_pass": "Space Grotesk 500 (0.7749)"
+   }
+  ]
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r3-section-label",
+  "found": true,
+  "text": "// 04 — the call",
+  "case": "lower",
+  "align": "left",
+  "slant": 0.0,
+  "letter_height": 22,
+  "line_height": null,
+  "outline": null,
+  "soft_edge": 3,
+  "diff": 0.0465,
+  "drawn_by": "browser",
+  "seconds": 0.8,
+  "styles": [
+   {
+    "text": "// 04 — the call",
+    "fill": "#7d7b76",
+    "font": "Space Mono 700",
+    "pick": {
+     "family": "Space Mono",
+     "weight": 700,
+     "italic": false
+    },
+    "score": 0.2949,
+    "margin": 0.022,
+    "match": "poor",
+    "tried": [
+     "Space Mono 700: 0.29",
+     "JetBrains Mono 700: 0.27",
+     "IBM Plex Mono 700: 0.27",
+     "JetBrains Mono 500: 0.27",
+     "DM Mono 500: 0.26",
+     "IBM Plex Mono 500: 0.26",
+     "JetBrains Mono 600: 0.26",
+     "IBM Plex Mono 600: 0.25",
+     "DM Sans 500: 0.24",
+     "Roboto Mono 500: 0.23",
+     "Plus Jakarta Sans 600: 0.21",
+     "Roboto Mono 700: 0.21",
+     "Space Grotesk 500: 0.19",
+     "Instrument Serif 400i: 0.10",
+     "Space Mono 600: 0.00 (not available from Google Fonts)"
+    ],
+    "first_pass": "Space Mono 700 (0.2949)"
+   }
+  ]
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r3-counter-label",
+  "found": true,
+  "text": "DECISIONS MADE 0",
+  "case": "upper",
+  "align": "right",
+  "slant": 0.0,
+  "letter_height": 22,
+  "line_height": null,
+  "outline": null,
+  "soft_edge": 3,
+  "diff": 0.0376,
+  "drawn_by": "browser",
+  "seconds": 0.6,
+  "styles": [
+   {
+    "text": "DECISIONS MADE 0",
+    "fill": "#7c7b76",
+    "font": "IBM Plex Mono 500",
+    "pick": {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false
+    },
+    "score": 0.5134,
+    "margin": 0.0274,
+    "match": "fair",
+    "tried": [
+     "IBM Plex Mono 500: 0.51",
+     "IBM Plex Mono 600: 0.49",
+     "JetBrains Mono 500: 0.49",
+     "JetBrains Mono 600: 0.46",
+     "DM Mono 500: 0.45",
+     "Roboto Mono 500: 0.44",
+     "Space Mono 400: 0.36",
+     "DM Sans 500: 0.23",
+     "Plus Jakarta Sans 600: 0.20",
+     "Space Grotesk 500: 0.19",
+     "Instrument Serif 400i: 0.04"
+    ],
+    "first_pass": "IBM Plex Mono 500 (0.5134)"
+   }
+  ]
+ },
+ {
+  "look": "paper_editorial",
+  "id": "r3-headline",
+  "found": true,
+  "text": "Hey Christian,",
+  "case": "title",
+  "align": "left",
+  "slant": 11.0,
+  "letter_height": 88,
+  "line_height": null,
+  "outline": null,
+  "soft_edge": 4,
+  "diff": 0.0168,
+  "drawn_by": "browser",
+  "seconds": 2.2,
+  "styles": [
+   {
+    "text": "Hey",
+    "fill": "#ad6244",
+    "font": "Space Grotesk 500",
+    "pick": {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false
+    },
+    "score": 0.884,
+    "margin": 0.367,
+    "match": "good",
+    "tried": [
+     "Space Grotesk 500: 0.88",
+     "Plus Jakarta Sans 600: 0.52",
+     "Plus Jakarta Sans 700: 0.51",
+     "DM Sans 500: 0.49",
+     "IBM Plex Mono 600: 0.48",
+     "Urbanist 700: 0.48",
+     "IBM Plex Mono 500: 0.47",
+     "Outfit 600: 0.46",
+     "Roboto Mono 500: 0.45",
+     "Red Hat Display 700: 0.44",
+     "JetBrains Mono 500: 0.43",
+     "Lexend 600: 0.43",
+     "JetBrains Mono 600: 0.43",
+     "Instrument Serif 400i: 0.09"
+    ],
+    "first_pass": "Plus Jakarta Sans 600 (0.517)"
+   },
+   {
+    "text": "Christian,",
+    "fill": "#aa6246",
+    "font": "Instrument Serif 400 italic",
+    "pick": {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true
+    },
+    "score": 0.8109,
+    "margin": 0.5808,
+    "match": "good",
+    "tried": [
+     "Instrument Serif 400i: 0.81",
+     "Crimson Pro 400i: 0.23",
+     "Plus Jakarta Sans 600: 0.22",
+     "Space Grotesk 500: 0.22",
+     "DM Sans 500: 0.18",
+     "EB Garamond 400i: 0.18",
+     "IBM Plex Mono 600: 0.17",
+     "JetBrains Mono 600: 0.17",
+     "Libre Caslon Text 400i: 0.17",
+     "Roboto Mono 500: 0.17",
+     "IBM Plex Mono 500: 0.17",
+     "JetBrains Mono 500: 0.16",
+     "Playfair Display 400i: 0.16"
+    ],
+    "first_pass": "Instrument Serif 400 italic (0.8109)"
+   }
+  ]
+ }
+]

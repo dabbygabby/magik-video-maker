@@ -1,0 +1,43 @@
+{
+ "lines": [
+  "// 01 — hook"
+ ],
+ "styles": [
+  {
+   "look": "semibold monospace with dotted zero, warm grey",
+   "fonts": [
+    {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false
+    },
+    {
+     "family": "Fira Code",
+     "weight": 600,
+     "italic": false
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 600,
+     "italic": false
+    },
+    {
+     "family": "DM Mono",
+     "weight": 500,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "// 01 — hook",
+   "style": 0
+  }
+ ]
+}

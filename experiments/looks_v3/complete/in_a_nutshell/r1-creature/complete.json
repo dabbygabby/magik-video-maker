@@ -1,0 +1,22 @@
+{
+ "hidden": 0.4109,
+ "covered": 0.0549,
+ "seen_through": 0.3559,
+ "open": 0.0,
+ "filled": 1.0,
+ "by": [
+  {
+   "id": "r1-clouds",
+   "name": "the layered purple and blue cartoon clouds",
+   "share": 0.4104
+  }
+ ],
+ "parts": {
+  "body": 0.3929,
+  "arms": 0.9735
+ },
+ "cut": 0.0329,
+ "chord": 0.1473,
+ "line": "41% was behind the layered purple and blue cartoon clouds",
+ "flag": "too hidden: only 59% of it is seen in the clear"
+}

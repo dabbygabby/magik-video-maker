@@ -1,0 +1,267 @@
+{
+ "id": "r2-headline",
+ "found": true,
+ "text": "Hey Claude, I’ve got\nto run",
+ "lines": [
+  "Hey Claude, I’ve got",
+  "to run"
+ ],
+ "case": "sentence",
+ "box": [
+  97,
+  317,
+  1001,
+  506
+ ],
+ "align": "left",
+ "slant": 0.0,
+ "letter_height": 70,
+ "x_height": 50,
+ "glyph_height": 51.0,
+ "stroke": 14.0,
+ "line_height": 114.0,
+ "fill": "#0f0d0b",
+ "outline": null,
+ "soft_edge": 3,
+ "shadow": null,
+ "font": {
+  "family": "Space Grotesk",
+  "weight": 500,
+  "italic": false,
+  "file": "assets/fonts/google/SpaceGrotesk-500.ttf",
+  "source": "https://fonts.google.com/specimen/Space+Grotesk",
+  "score": 0.7749,
+  "margin": 0.2292,
+  "match": "good"
+ },
+ "match": "good",
+ "styles": [
+  {
+   "look": "medium grotesque sans, near-black",
+   "text": "Hey Claude, I’ve got to run",
+   "fill": "#0f0d0b",
+   "candidates": [
+    {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.7749,
+     "iou": 0.7788,
+     "tracking": -0.0265,
+     "stroke_ratio": 0.938
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 600,
+     "italic": false,
+     "score": 0.5457,
+     "iou": 0.5457,
+     "tracking": -0.0027,
+     "stroke_ratio": 0.863
+    },
+    {
+     "family": "Inter Tight",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4453,
+     "iou": 0.4531,
+     "tracking": 0.033,
+     "stroke_ratio": 0.945
+    },
+    {
+     "family": "Schibsted Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.3935,
+     "iou": 0.3935,
+     "tracking": -0.008,
+     "stroke_ratio": 0.974
+    },
+    {
+     "family": "Hanken Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.375,
+     "iou": 0.375,
+     "tracking": 0.0101,
+     "stroke_ratio": 0.978
+    },
+    {
+     "family": "DM Sans",
+     "weight": 500,
+     "italic": false,
+     "score": 0.3631,
+     "iou": 0.3631,
+     "tracking": -0.0038,
+     "stroke_ratio": 0.976
+    },
+    {
+     "family": "Familjen Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.3181,
+     "iou": 0.3181,
+     "tracking": 0.0003,
+     "stroke_ratio": 0.827
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.2606,
+     "iou": 0.3206,
+     "tracking": -0.1199,
+     "stroke_ratio": 0.833
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2476,
+     "iou": 0.3076,
+     "tracking": -0.1199,
+     "stroke_ratio": 0.955
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2471,
+     "iou": 0.307,
+     "tracking": -0.1199,
+     "stroke_ratio": 0.894
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.2302,
+     "iou": 0.2903,
+     "tracking": -0.1202,
+     "stroke_ratio": 0.893
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2211,
+     "iou": 0.2812,
+     "tracking": -0.1202,
+     "stroke_ratio": 0.965
+    },
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true,
+     "score": 0.1416,
+     "iou": 0.1992,
+     "tracking": 0.116,
+     "stroke_ratio": 1.679
+    }
+   ],
+   "size": 100.0,
+   "cap_height": 70,
+   "x_height": 50,
+   "font": {
+    "family": "Space Grotesk",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/SpaceGrotesk-500.ttf",
+    "source": "https://fonts.google.com/specimen/Space+Grotesk",
+    "score": 0.7749,
+    "margin": 0.2292,
+    "match": "good"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "Hey Claude, I’ve got",
+   "fill": "#0f0d0a",
+   "box": [
+    105,
+    320,
+    998,
+    412
+   ],
+   "size": 100.0,
+   "tracking": -2.47,
+   "x": 98.0,
+   "baseline": 392.0
+  },
+  {
+   "line": 1,
+   "style": 0,
+   "text": "to run",
+   "fill": "#0f0d0b",
+   "box": [
+    100,
+    434,
+    372,
+    503
+   ],
+   "size": 100.0,
+   "tracking": -2.2,
+   "x": 97.0,
+   "baseline": 501.0
+  }
+ ],
+ "picture": [
+  1170,
+  2275
+ ],
+ "reading": {
+  "lines": [
+   "Hey Claude, I’ve got",
+   "to run"
+  ],
+  "styles": [
+   {
+    "look": "medium grotesque sans, near-black",
+    "fonts": [
+     {
+      "family": "Space Grotesk",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "Schibsted Grotesk",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "Familjen Grotesk",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "Hanken Grotesk",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "Inter Tight",
+      "weight": 500,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "Hey Claude, I’ve got",
+    "style": 0
+   },
+   {
+    "text": "to run",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"98.0\" y=\"392.0\" font-family=\"&apos;Space Grotesk&apos;\" font-weight=\"500\" font-style=\"normal\" font-size=\"100.0\" letter-spacing=\"-2.47\" fill=\"#0f0d0a\" xml:space=\"preserve\">Hey Claude, I’ve got</text>\n<text x=\"97.0\" y=\"501.0\" font-family=\"&apos;Space Grotesk&apos;\" font-weight=\"500\" font-style=\"normal\" font-size=\"100.0\" letter-spacing=\"-2.20\" fill=\"#0f0d0b\" xml:space=\"preserve\">to run</text>",
+ "drawn_by": "browser",
+ "diff": 0.0223,
+ "seconds": 2.7
+}

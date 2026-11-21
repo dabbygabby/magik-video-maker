@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "updated": "2026-11-20",
+  "source": "Instagram retention curves of 9 SpeakEZ reels (They Did It 1-3, Build It Bin It 1-3, Ramp 1-3), read 20 Nov 2026; analysis in performance/curves/2026-11-20/ (local, gitignored)",
+  "summary": [
+    "The biggest loss the script controls is between 3 s and 10 s: every reel lost 15-31 points there.",
+    "The one reel whose second line answered its hook with the concrete how, what or result (the proof) lost 22% of its 3-second viewers by 10 s; reels whose second line repeated the hook, added more pain or started backstory lost 41-53%.",
+    "Hooks that name a loss the viewer has felt (money lost, time wasted, an everyday annoyance) were skipped less (27-34%) than claims about how fast work gets done (37-54%).",
+    "Naming the AI, agent or app between 3 s and 10 s, before showing what it did, cost the most of any line.",
+    "30-36 s parts kept 24-36% of viewers until the ask; 60 s parts kept 4-22%."
+  ],
+  "labels": {
+    "proof_label": {
+      "question": "What the first line after the hook does",
+      "about": "after_hook",
+      "values": {
+        "answers": "the concrete how, what or result the hook promised",
+        "restates_hook": "says the hook again in other words",
+        "more_pain": "more of the problem, who or where",
+        "backstory": "setup, intro or flashback",
+        "off_topic": "something else",
+        "missing": "there is no line there"
+      }
+    },
+    "hook_kind": {
+      "question": "What kind of claim the hook makes",
+      "about": "hook",
+      "values": {
+        "felt_loss": "a loss the viewer has felt: money lost, time wasted, an everyday annoyance",
+        "work_speed_claim": "how fast some work gets done",
+        "product_claim": "what a product or tool can do",
+        "vague": "no clear claim"
+      }
+    },
+    "tool_line": {
+      "question": "The key of the first line that names the AI, agent, app or tool (by name or as \"AI\", \"app\", \"agent\"); \"\" when no line does",
+      "line": true
+    }
+  },
+  "rules": [
+    {
+      "id": "R1", "title": "The proof comes right after the hook", "kind": "beat_after_hook",
+      "params": {"beat": "proof", "by_s": 4.5}, "broken": "fail", "confidence": "medium",
+      "why": "The reel that answered its hook in line two (Ramp 1, proof at 3.3 s) lost 22% of its 3-second viewers by 10 s; reels without a proof there lost 41-53%.",
+      "fix": "make the line right after the hook the proof: the concrete how, what or result the hook promised, spoken by 4.5 s"
+    },
+    {
+      "id": "R2", "title": "The proof answers the hook", "kind": "label",
+      "params": {"label": "proof_label", "pass": ["answers"]}, "broken": "warn", "confidence": "low",
+      "why": "Ramp 1's proof answered the hook and lost 22%; proofs that added more pain lost 36-40%, backstory or a repeated hook 41-53%.",
+      "fix": "rewrite the line after the hook so it answers the hook with the concrete how, what or result, not more of the problem"
+    },
+    {
+      "id": "R3", "title": "No backstory before 15 s", "kind": "no_patterns_before",
+      "params": {"before_s": 15, "patterns": ["\\bhua ye ki\\b", "\\bmain [a-z]+\\b.*\\bchalata\\b", "\\b(\\d+|ek|do|teen|chhe)\\s+(mahine|saal|hafte)\\s+pehle\\b", "\\bteam ne\\b", "\\bek din\\b", "\\bnaam ki\\b.*\\bcompany\\b"]},
+      "broken": "fail", "confidence": "medium",
+      "why": "Setup lines before 15 s ('Hua ye ki...', 'Team ne teen mahine...') cost 16-18 points each, the steepest mid-reel drops; after 20 s backstory was harmless.",
+      "fix": "move the setup after 15 s or drop it, keeping the line's place and beat"
+    },
+    {
+      "id": "R4", "title": "Line two doesn't repeat the hook", "kind": "label",
+      "params": {"label": "proof_label", "pass": ["answers", "more_pain", "backstory", "off_topic", "missing"]}, "broken": "warn", "confidence": "low",
+      "why": "Repeating the hook right after it ('...poora clone, sirf dedh ghante mein!') lost 20 points at 3.4x the normal pace.",
+      "fix": "make line two move the story forward instead of saying the hook again"
+    },
+    {
+      "id": "R5", "title": "The hook is a loss the viewer has felt", "kind": "label",
+      "params": {"label": "hook_kind", "pass": ["felt_loss"]}, "broken": "fail", "confidence": "medium",
+      "why": "Felt-loss hooks were skipped 27-34% of the time; speed-of-work and product claims 37-54%.",
+      "fix": "turn the hook into a loss the viewer has felt (money lost, time wasted, an everyday annoyance), at most 9 words; every number on the hook card must still be spoken"
+    },
+    {
+      "id": "R6", "title": "The part is 30-36 s long", "kind": "length_range",
+      "params": {"min_s": 30, "max_s": 36, "under": "warn"}, "broken": "fail", "confidence": "medium",
+      "why": "30-36 s parts kept 24-36% of viewers until the ask; 60 s parts kept 4-22%. Nothing shorter than 30 s has been tested.",
+      "fix": "only for a part longer than 36 s: shorten or merge wording in the lines that carry the least; never cut the hook, the proof, a turn word, the reveal or the ask, and never add words to reach a minimum length"
+    },
+    {
+      "id": "R7", "title": "The tool is named after its result", "kind": "label_line_outside",
+      "params": {"label": "tool_line", "not_in_s": [3, 10]}, "broken": "warn", "confidence": "low",
+      "why": "'Ek developer ne AI se bola...' at 4.3 s was the worst 3-10 s loss (53%).",
+      "fix": "show what the tool did before naming it; move the name after 10 s"
+    },
+    {
+      "id": "R8", "title": "The ask is short", "kind": "max_beat_length",
+      "params": {"beat": "cta", "max_s": 3.0}, "broken": "warn", "confidence": "low",
+      "why": "Every reel lost 28-56% of its remaining viewers in the last 2 s; a short ask finishes before they go (an experiment).",
+      "fix": "keep the ask's one request and the named friend in 8 words or fewer"
+    },
+    {
+      "id": "R9", "title": "The reveal is the last story line", "kind": "last_body_beat",
+      "params": {"beat": "reveal"}, "broken": "fail", "confidence": "medium",
+      "why": "Viewers who reach a reveal stay through it (0.4-0.6x the normal leaving pace).",
+      "fix": ""
+    },
+    {
+      "id": "R10", "title": "No re-hook after 8 s", "kind": "no_beat_after",
+      "params": {"beat": "rehook", "after_s": 8}, "broken": "warn", "confidence": "low",
+      "why": "By 20 s the people a re-hook is for have already left.",
+      "fix": ""
+    },
+    {
+      "id": "R11", "title": "A turn at least every 8 s", "kind": "max_beat_gap",
+      "params": {"beat": "turn", "max_s": 8}, "broken": "warn", "confidence": "low",
+      "why": "Turns are neutral in the curves, but long flat stretches are where viewers drift.",
+      "fix": ""
+    }
+  ],
+  "history": [
+    {"version": 1, "date": "2026-11-20", "change": "First rules, from the Instagram curves of 9 reels (They Did It, Build It Bin It, Ramp)."}
+  ]
+}

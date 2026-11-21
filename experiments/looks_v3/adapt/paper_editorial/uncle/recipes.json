@@ -1,0 +1,433 @@
+[
+ {
+  "id": "a",
+  "idea": "r1-presenter: the cap dome becomes thin grey hair, the glasses and badge go, a thick grey moustache is cut from the top of the beard, and the t-shirt and jacket become a cream kurta under a brown waistcoat on a wider body.",
+  "base": "r1-presenter",
+  "drop": [
+   "glasses",
+   "cap-badge",
+   "cap-brim",
+   "beard"
+  ],
+  "use": [
+   {
+    "from": "r1-presenter/cap-crown#1",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 3.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.18,
+     0.22,
+     0.82,
+     0.55
+    ],
+    "scale": 1.1,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "brows",
+    "scale_x": 1.1,
+    "scale_y": 1.3,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:r",
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "rotate": -8.0,
+    "move_x": 0.0,
+    "move_y": -1.5,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "skin",
+    "to": "#C48D5C"
+   },
+   {
+    "part": "hair",
+    "to": "#A3A3A0"
+   },
+   {
+    "part": "moustache",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "brows",
+    "to": "#8E8E8B"
+   },
+   {
+    "part": "tshirt",
+    "to": "#F2E6CF"
+   },
+   {
+    "part": "jacket",
+    "to": "#7A4B2A"
+   }
+  ],
+  "mouths": {
+   "closed": "r1-presenter/mouth",
+   "half": "r3-avatar/mouth",
+   "open": "r2-presenter/mouth"
+  },
+  "handles": {
+   "head_size": 1.05,
+   "head_width": 1.12,
+   "head_height": 0.95,
+   "hair_volume": 0.85,
+   "eye_distance": 1.0,
+   "eye_size": 0.9,
+   "body_width": 1.3,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "b",
+  "idea": "r2-presenter with its own cap dome shrunk lower to make grey thinning hair, no glasses, a wide moustache from the beard's top band, a cream kurta under a brown waistcoat, and a tilted head with one cocked brow.",
+  "base": "r2-presenter",
+  "drop": [
+   "glasses",
+   "cap-badge",
+   "cap-brim",
+   "beard"
+  ],
+  "use": [
+   {
+    "from": "r2-presenter/cap-crown#1",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 4.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-presenter/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.15,
+     0.25,
+     0.85,
+     0.55
+    ],
+    "scale": 1.15,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "brows:l",
+    "scale_x": 1.1,
+    "scale_y": 1.3,
+    "rotate": 6.0,
+    "move_x": 0.0,
+    "move_y": -3.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:r",
+    "scale_x": 1.1,
+    "scale_y": 1.3,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -1.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "skin",
+    "to": "#BF8858"
+   },
+   {
+    "part": "hair",
+    "to": "#ABABA8"
+   },
+   {
+    "part": "moustache",
+    "to": "#949494"
+   },
+   {
+    "part": "brows",
+    "to": "#8A8A88"
+   },
+   {
+    "part": "t-shirt",
+    "to": "#EFE2C8"
+   },
+   {
+    "part": "jacket",
+    "to": "#7A4B2A"
+   }
+  ],
+  "mouths": {
+   "closed": "r1-presenter/mouth",
+   "half": "r3-avatar/mouth",
+   "open": "r2-presenter/mouth"
+  },
+  "handles": {
+   "head_size": 1.0,
+   "head_width": 1.18,
+   "head_height": 0.92,
+   "hair_volume": 0.8,
+   "eye_distance": 1.05,
+   "eye_size": 0.9,
+   "body_width": 1.35,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "c",
+  "idea": "r3-avatar with the cap dome kept whole but recoloured silver as a low hairline, glasses and patch removed, a very thick moustache from the beard, and the shirt and jacket recoloured to a kurta and waistcoat on a stout body.",
+  "base": "r3-avatar",
+  "drop": [
+   "glasses",
+   "cap-badge",
+   "cap-brim",
+   "beard"
+  ],
+  "use": [
+   {
+    "from": "r3-avatar/cap-crown#1",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 3.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-avatar/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.15,
+     0.22,
+     0.85,
+     0.56
+    ],
+    "scale": 1.2,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -0.5,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "brows",
+    "scale_x": 1.15,
+    "scale_y": 1.4,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -2.5,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "skin",
+    "to": "#C28A59"
+   },
+   {
+    "part": "hair",
+    "to": "#B4B4B0"
+   },
+   {
+    "part": "moustache",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "brows",
+    "to": "#909090"
+   },
+   {
+    "part": "shirt",
+    "to": "#F2E6CF"
+   },
+   {
+    "part": "jacket",
+    "to": "#6E4326"
+   }
+  ],
+  "mouths": {
+   "closed": "r1-presenter/mouth",
+   "half": "r3-avatar/mouth",
+   "open": "r2-presenter/mouth"
+  },
+  "handles": {
+   "head_size": 1.08,
+   "head_width": 1.15,
+   "head_height": 0.9,
+   "hair_volume": 0.75,
+   "eye_distance": 1.0,
+   "eye_size": 0.85,
+   "body_width": 1.4,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "d",
+  "idea": "r1-presenter wearing r3's rounder cap dome as grey hair, no glasses, r2's beard top band as the moustache, a cream kurta and darker brown waistcoat, a broad head and a sly tilt of the brows.",
+  "base": "r1-presenter",
+  "drop": [
+   "glasses",
+   "cap-badge",
+   "cap-brim",
+   "beard"
+  ],
+  "use": [
+   {
+    "from": "r3-avatar/cap-crown#1",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 3.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-presenter/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.15,
+     0.25,
+     0.85,
+     0.55
+    ],
+    "scale": 1.1,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "brows:r",
+    "scale_x": 1.1,
+    "scale_y": 1.3,
+    "rotate": -7.0,
+    "move_x": 0.0,
+    "move_y": -3.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:l",
+    "scale_x": 1.1,
+    "scale_y": 1.3,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -1.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "skin",
+    "to": "#B9824F"
+   },
+   {
+    "part": "hair",
+    "to": "#9E9E9C"
+   },
+   {
+    "part": "moustache",
+    "to": "#8C8C8A"
+   },
+   {
+    "part": "brows",
+    "to": "#8C8C8A"
+   },
+   {
+    "part": "tshirt",
+    "to": "#F2E6CF"
+   },
+   {
+    "part": "jacket",
+    "to": "#7A4B2A"
+   }
+  ],
+  "mouths": {
+   "closed": "r1-presenter/mouth",
+   "half": "r3-avatar/mouth",
+   "open": "r2-presenter/mouth"
+  },
+  "handles": {
+   "head_size": 1.05,
+   "head_width": 1.2,
+   "head_height": 0.93,
+   "hair_volume": 0.8,
+   "eye_distance": 1.05,
+   "eye_size": 0.9,
+   "body_width": 1.3,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ }
+]

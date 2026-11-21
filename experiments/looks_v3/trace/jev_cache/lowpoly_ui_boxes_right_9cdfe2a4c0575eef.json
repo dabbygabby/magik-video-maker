@@ -1,0 +1,79 @@
+{
+ "tag": "lowpoly_ui_boxes_right",
+ "answers": {
+  "like": {
+   "type": "box",
+   "box": {
+    "top": 0.09,
+    "bottom": 0.18,
+    "left": 0.54,
+    "right": 0.81
+   },
+   "confidence": 0.95
+  },
+  "comment": {
+   "type": "box",
+   "box": {
+    "top": 0.27,
+    "bottom": 0.37,
+    "left": 0.56,
+    "right": 0.8
+   },
+   "confidence": 0.91
+  },
+  "repost": {
+   "type": "box",
+   "box": {
+    "top": 0.46,
+    "bottom": 0.51,
+    "left": 0.58,
+    "right": 0.8
+   },
+   "confidence": 0.79
+  },
+  "send": {
+   "type": "box",
+   "box": {
+    "top": 0.58,
+    "bottom": 0.67,
+    "left": 0.56,
+    "right": 0.8
+   },
+   "confidence": 0.77
+  },
+  "save": {
+   "type": "box",
+   "box": {
+    "top": 0.76,
+    "bottom": 0.83,
+    "left": 0.58,
+    "right": 0.8
+   },
+   "confidence": 0.82
+  },
+  "more": {
+   "type": "box",
+   "box": {
+    "top": 0.89,
+    "bottom": 0.93,
+    "left": 0.56,
+    "right": 0.78
+   },
+   "confidence": 0.91
+  }
+ },
+ "latency_s": 0.54,
+ "usage": {
+  "input_tokens": 1396,
+  "output_tokens": 101
+ },
+ "image_size": [
+  291,
+  1164
+ ],
+ "questions": 6,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

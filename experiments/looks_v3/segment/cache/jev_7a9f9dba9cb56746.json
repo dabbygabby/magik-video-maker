@@ -1,0 +1,109 @@
+{
+ "model": "jev-1.14.0",
+ "answers": {
+  "q0": {
+   "type": "box",
+   "box": {
+    "top": 0.04,
+    "bottom": 0.96,
+    "left": 0.02,
+    "right": 0.95
+   },
+   "confidence": 0.26
+  },
+  "q1": {
+   "type": "box",
+   "box": {
+    "top": 0.21,
+    "bottom": 0.42,
+    "left": 0.03,
+    "right": 0.09
+   },
+   "confidence": 0.51
+  },
+  "q2": {
+   "type": "box",
+   "box": {
+    "top": 0.07,
+    "bottom": 0.95,
+    "left": 0.04,
+    "right": 0.95
+   },
+   "confidence": 0.77
+  },
+  "q3": {
+   "type": "box",
+   "box": {
+    "top": 0.08,
+    "bottom": 0.92,
+    "left": 0.09,
+    "right": 0.9
+   },
+   "confidence": 0.89
+  },
+  "q4": {
+   "type": "box",
+   "box": {
+    "top": 0.1,
+    "bottom": 0.91,
+    "left": 0.12,
+    "right": 0.9
+   },
+   "confidence": 0.29
+  },
+  "q5": {
+   "type": "box",
+   "box": {
+    "top": 0.18,
+    "bottom": 0.24,
+    "left": 0.24,
+    "right": 0.74
+   },
+   "confidence": 0.89
+  },
+  "q6": {
+   "type": "box",
+   "box": {
+    "top": 0.34,
+    "bottom": 0.5,
+    "left": 0.33,
+    "right": 0.66
+   },
+   "confidence": 0.91
+  },
+  "q7": {
+   "type": "box",
+   "box": {
+    "top": 0.62,
+    "bottom": 0.75,
+    "left": 0.24,
+    "right": 0.37
+   },
+   "confidence": 0.74
+  },
+  "q8": {
+   "type": "box",
+   "box": {
+    "top": 0.74,
+    "bottom": 0.82,
+    "left": 0.18,
+    "right": 0.8
+   },
+   "confidence": 0.68
+  },
+  "q9": {
+   "type": "box",
+   "box": {
+    "top": 0.88,
+    "bottom": 0.9,
+    "left": 0.36,
+    "right": 0.63
+   },
+   "confidence": 0.96
+  }
+ },
+ "usage": {
+  "input_tokens": 3576,
+  "output_tokens": 174
+ }
+}

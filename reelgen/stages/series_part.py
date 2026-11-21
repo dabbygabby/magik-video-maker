@@ -47,11 +47,14 @@ def run(job: Job, cfg: dict) -> None:
     part["story"] = story
     if script.get("voice_id"):          # a story can be narrated by a different voice than config's narrator
         part["voice_id"] = script["voice_id"]
+    if script.get("voices"):            # {character id: voice id}: characters who speak in their own voice
+        part["voices"] = script["voices"]
     part["series_title"] = script.get("title", story)
     job.write_json("part.json", part)
     job.write_json("select.json", {
         "mode": "series", "start": 0, "end": None, "duration": None,
-        "title": script.get("title", story), "part_label": f"PART {int(part_no)}",
+        "title": script.get("title", story),
+        "part_label": f"PART {int(part_no)}" if len(script.get("parts") or []) > 1 else "",   # a one-off reel has no part
         "hook": part.get("hook", ""), "reason": "script", "segments": [],
     })
     job.write_json("transcript.json", {"segments": []})

@@ -1,4 +1,4 @@
-You are a voice director and dialogue writer for a Hindi storytelling channel on Instagram Reels. The 3-part series script below is final in content: the scenes, the beats, the pictures, the hook lines and the CTAs stay. But when it was voiced, the narration sounded **unnatural**: choppy, list-like, like someone reading notes instead of telling a story. Rewrite the **wording** of every line so it sounds like a charismatic friend telling this story out loud, and listeners can't stop listening.
+You are a voice director and dialogue writer for a Hindi storytelling channel on Instagram Reels. The {{series}} script below is final in content: the scenes, the beats, the pictures, the hook lines and the CTAs stay. But when it was voiced, the narration sounded **unnatural**: choppy, list-like, like someone reading notes instead of telling a story. Rewrite the **wording** of every line so it sounds like a charismatic friend telling this story out loud, and listeners can't stop listening.
 
 Genre: {{genre}}. Mood: {{mood}}.
 

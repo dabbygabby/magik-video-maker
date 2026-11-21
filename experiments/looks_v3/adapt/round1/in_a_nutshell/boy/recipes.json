@@ -1,0 +1,446 @@
+[
+ {
+  "id": "a",
+  "idea": "r2-girl as base: drop the pigtails, cut her bob down to a short black cap of hair, turn the dental bib into a red t-shirt (shirt and collar dropped), warm brown skin, bigger head and eyes on a narrower body.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails",
+   "shirt",
+   "collar"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/hair",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "hair",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [
+     0.0,
+     0.0,
+     1.0,
+     0.8
+    ],
+    "scale": 0.95,
+    "rotate": -3.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "bib",
+    "scale_x": 0.92,
+    "scale_y": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#2A2222"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "cheeks",
+    "to": "#B87650"
+   },
+   {
+    "part": "bib",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "arms",
+    "to": "#B8342A"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "r3-wizard/mouth",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.1,
+   "head_width": 0.95,
+   "head_height": 1.0,
+   "hair_volume": 0.85,
+   "eye_distance": 1.05,
+   "eye_size": 1.25,
+   "body_width": 0.8,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "b",
+  "idea": "r2-girl as base: short cropped black hair with the chicken's comb laid on top in black for messy spikes, red t-shirt under an open blue overshirt made from the bib, no pigtails, brown skin, wide eyes.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/hair",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "hair",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [
+     0.0,
+     0.0,
+     1.0,
+     0.65
+    ],
+    "scale": 0.92,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -3.0,
+    "mirror": false
+   },
+   {
+    "from": "r4-chicken/comb",
+    "as": "hair-spikes",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "hair",
+    "keep": [],
+    "scale": 0.8,
+    "rotate": -10.0,
+    "move_x": -4.0,
+    "move_y": 4.0,
+    "mirror": true
+   }
+  ],
+  "edits": [
+   {
+    "part": "brows",
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -1.5,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#2A2222"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "cheeks",
+    "to": "#B87650"
+   },
+   {
+    "part": "bib",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "shirt",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "collar",
+    "to": "#A82E24"
+   },
+   {
+    "part": "arms",
+    "to": "#2A5297"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "r3-wizard/mouth",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.15,
+   "head_width": 0.92,
+   "head_height": 1.02,
+   "hair_volume": 0.9,
+   "eye_distance": 1.1,
+   "eye_size": 1.3,
+   "body_width": 0.78,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "c",
+  "idea": "r5-clown as base for a full skinny figure: drop the top hat, plume and loose gloves, swap the clown nose for the girl's small nose, give him the girl's hair cropped short and black, ruff shrunk into a red t-shirt neckband, coat recoloured into a red t-shirt, blue trousers, brown skin.",
+  "base": "r5-clown",
+  "drop": [
+   "hat-crown",
+   "hat-brim",
+   "pompom",
+   "gloves"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/hair",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [
+     0.0,
+     0.0,
+     1.0,
+     0.7
+    ],
+    "scale": 0.95,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-girl/nose",
+    "as": "nose",
+    "kind": "nose",
+    "replace": "nose",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "brows",
+    "scale_x": 0.9,
+    "scale_y": 0.8,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -1.0,
+    "mirror": false
+   },
+   {
+    "part": "ruff",
+    "scale_x": 0.9,
+    "scale_y": 0.85,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "mouth",
+    "to": "#8E3A2E"
+   },
+   {
+    "part": "ruff",
+    "to": "#A82E24"
+   },
+   {
+    "part": "coat",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "arms",
+    "to": "#B8342A"
+   },
+   {
+    "part": "legs",
+    "to": "#2F5DA8"
+   }
+  ],
+  "mouths": {
+   "closed": "r5-clown/mouth",
+   "half": "r3-wizard/mouth",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.2,
+   "head_width": 1.15,
+   "head_height": 0.85,
+   "hair_volume": 0.9,
+   "eye_distance": 1.1,
+   "eye_size": 1.4,
+   "body_width": 0.8,
+   "limb_length": 0.9
+  },
+  "shadow": true
+ },
+ {
+  "id": "d",
+  "idea": "r3-wizard as base: drop beard, hat, symbols, white hair, eight ball and trim, add the girl's hair as a short black mop, her big round eyes and open grin, robe recoloured to a red t-shirt with a blue collar, slim body and big head.",
+  "base": "r3-wizard",
+  "drop": [
+   "beard",
+   "hat",
+   "hat-symbols",
+   "hair",
+   "eight-ball",
+   "robe-trim",
+   "buttons"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/hair",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [
+     0.0,
+     0.0,
+     1.0,
+     0.72
+    ],
+    "scale": 1.0,
+    "rotate": 4.0,
+    "move_x": 0.0,
+    "move_y": -1.0,
+    "mirror": true
+   },
+   {
+    "from": "r2-girl/eyes",
+    "as": "eyes",
+    "kind": "eyes",
+    "replace": "eyes",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.1,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-girl/mouth",
+    "as": "mouth",
+    "kind": "mouth",
+    "replace": "mouth",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 0.9,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 1.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "collar",
+    "scale_x": 0.8,
+    "scale_y": 0.6,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -3.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#2A2222"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "robe",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "collar",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "sleeve-cuffs",
+    "to": "#A82E24"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "r3-wizard/mouth",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.25,
+   "head_width": 1.05,
+   "head_height": 0.95,
+   "hair_volume": 0.9,
+   "eye_distance": 1.1,
+   "eye_size": 1.2,
+   "body_width": 0.75,
+   "limb_length": 0.9
+  },
+  "shadow": true
+ }
+]

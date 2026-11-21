@@ -1,0 +1,74 @@
+{
+ "overlaps": [
+  {
+   "front": "r3-video-inset",
+   "behind": "r3-phone",
+   "see_through": false,
+   "held_by": null,
+   "front_parts": [],
+   "why": "Video inset frame covers lower-left of phone body and screen."
+  }
+ ],
+ "relations": {
+  "r3-backdrop": {
+   "in_front_of": [],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r3-section-label": {
+   "in_front_of": [],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r3-counter-label": {
+   "in_front_of": [],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r3-headline": {
+   "in_front_of": [],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r3-phone": {
+   "in_front_of": [],
+   "behind": [
+    "r3-video-inset"
+   ],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r3-caller-card": {
+   "in_front_of": [],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r3-video-inset": {
+   "in_front_of": [
+    "r3-phone"
+   ],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r3-avatar": {
+   "in_front_of": [],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  }
+ }
+}

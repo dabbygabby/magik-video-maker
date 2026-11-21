@@ -1,0 +1,358 @@
+[
+ {
+  "id": "a",
+  "idea": "Girl base: drop the pigtails and recolour her hair grey with the wizard's side tufts added, take a moustache from the top band of the wizard's beard, make her shirt a cream kurta and her vest a brown waistcoat, and give her a wider, older build.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails"
+  ],
+  "use": [
+   {
+    "from": "r3-wizard/hair",
+    "as": "side-hair",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.1,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-wizard/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.12,
+     0.25,
+     0.88,
+     0.5
+    ],
+    "scale": 1.2,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "hair",
+    "scale_x": 1.0,
+    "scale_y": 0.95,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 1.0,
+    "mirror": false
+   },
+   {
+    "part": "brows",
+    "scale_x": 1.15,
+    "scale_y": 1.3,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -1.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:r",
+    "scale_x": 1.0,
+    "scale_y": 1.0,
+    "rotate": -8.0,
+    "move_x": 0.0,
+    "move_y": -1.5,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "moustache",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "brows",
+    "to": "#8A8A8A"
+   },
+   {
+    "part": "skin",
+    "to": "#B9824F"
+   },
+   {
+    "part": "shirt",
+    "to": "#F2E6CF"
+   },
+   {
+    "part": "sleeves",
+    "to": "#E8DCC2"
+   },
+   {
+    "part": "vest",
+    "to": "#7A4B2A"
+   },
+   {
+    "part": "collar",
+    "to": "#6A3F22"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 0.95,
+   "head_width": 1.05,
+   "head_height": 1.0,
+   "hair_volume": 0.9,
+   "eye_distance": 1.0,
+   "eye_size": 0.85,
+   "body_width": 1.15,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "b",
+  "idea": "Wizard base: put the girl's hair, recoloured grey, in place of the hat, cut the full beard down to a thick moustache, drop the eight ball and cuffs, and recolour the robe as a brown waistcoat over a cream kurta collar.",
+  "base": "r3-wizard",
+  "drop": [
+   "eight-ball",
+   "sleeve-cuffs"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/hair",
+    "as": "grey-hair",
+    "kind": "hair",
+    "replace": "hat",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 0.95,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 3.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-wizard/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "beard",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.1,
+     0.22,
+     0.9,
+     0.5
+    ],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "brows:l",
+    "scale_x": 1.1,
+    "scale_y": 1.3,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -1.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:r",
+    "scale_x": 1.1,
+    "scale_y": 1.3,
+    "rotate": -8.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "grey-hair",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "hair",
+    "to": "#A8A8A8"
+   },
+   {
+    "part": "moustache",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "brows",
+    "to": "#8E8E8E"
+   },
+   {
+    "part": "skin",
+    "to": "#B9824F"
+   },
+   {
+    "part": "robe",
+    "to": "#7A4B2A"
+   },
+   {
+    "part": "collar",
+    "to": "#F2E6CF"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 1.05,
+   "head_width": 1.12,
+   "head_height": 0.95,
+   "hair_volume": 0.8,
+   "eye_distance": 1.0,
+   "eye_size": 1.0,
+   "body_width": 1.2,
+   "limb_length": 0.9
+  },
+  "shadow": true
+ },
+ {
+  "id": "c",
+  "idea": "Wizard base: keep only the lower band of the hat and recolour it grey as a low, thinning cap of hair, trim the beard to a moustache, and turn the robe into a cream kurta with a brown waistcoat collar.",
+  "base": "r3-wizard",
+  "drop": [
+   "eight-ball"
+  ],
+  "use": [
+   {
+    "from": "r3-wizard/hat",
+    "as": "hair-cap",
+    "kind": "hair",
+    "replace": "hat",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [
+     0.0,
+     0.55,
+     1.0,
+     1.0
+    ],
+    "scale": 1.05,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-wizard/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "beard",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.1,
+     0.22,
+     0.9,
+     0.5
+    ],
+    "scale": 1.1,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "hair-cap",
+    "scale_x": 1.1,
+    "scale_y": 0.8,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 1.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:r",
+    "scale_x": 1.1,
+    "scale_y": 1.2,
+    "rotate": -8.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair-cap",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "hair",
+    "to": "#A6A6A6"
+   },
+   {
+    "part": "moustache",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "brows",
+    "to": "#8E8E8E"
+   },
+   {
+    "part": "skin",
+    "to": "#B9824F"
+   },
+   {
+    "part": "robe",
+    "to": "#F2E6CF"
+   },
+   {
+    "part": "sleeve-cuffs",
+    "to": "#B9824F"
+   },
+   {
+    "part": "collar",
+    "to": "#7A4B2A"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 1.0,
+   "head_width": 1.15,
+   "head_height": 0.92,
+   "hair_volume": 1.0,
+   "eye_distance": 1.05,
+   "eye_size": 1.0,
+   "body_width": 1.25,
+   "limb_length": 0.9
+  },
+  "shadow": true
+ }
+]

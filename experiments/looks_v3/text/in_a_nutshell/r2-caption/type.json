@@ -1,0 +1,239 @@
+{
+ "id": "r2-caption",
+ "found": true,
+ "text": "teeth?",
+ "lines": [
+  "teeth?"
+ ],
+ "case": "lower",
+ "box": [
+  298,
+  1109,
+  441,
+  1153
+ ],
+ "align": "center",
+ "slant": 0.0,
+ "letter_height": 27,
+ "x_height": 20,
+ "glyph_height": 20.0,
+ "stroke": 6.0,
+ "line_height": null,
+ "fill": "#faf6f5",
+ "outline": {
+  "color": "#322920",
+  "width": 4
+ },
+ "soft_edge": 4,
+ "shadow": null,
+ "font": {
+  "family": "Montserrat",
+  "weight": 500,
+  "italic": false,
+  "file": "assets/fonts/google/Montserrat-500.ttf",
+  "source": "https://fonts.google.com/specimen/Montserrat",
+  "score": 0.6313,
+  "margin": 0.1179,
+  "match": "fair"
+ },
+ "match": "fair",
+ "styles": [
+  {
+   "look": "bold geometric sans, white with dark outline",
+   "text": "teeth?",
+   "fill": "#faf6f5",
+   "candidates": [
+    {
+     "family": "Montserrat",
+     "weight": 500,
+     "italic": false,
+     "score": 0.6313,
+     "iou": 0.6351,
+     "tracking": 0.0263,
+     "stroke_ratio": 0.901
+    },
+    {
+     "family": "Montserrat",
+     "weight": 700,
+     "italic": false,
+     "score": 0.5193,
+     "iou": 0.5193,
+     "tracking": 0.0162,
+     "stroke_ratio": 0.627
+    },
+    {
+     "family": "Figtree",
+     "weight": 700,
+     "italic": false,
+     "score": 0.5134,
+     "iou": 0.5488,
+     "tracking": 0.0789,
+     "stroke_ratio": 0.662
+    },
+    {
+     "family": "Poppins",
+     "weight": 700,
+     "italic": false,
+     "score": 0.4947,
+     "iou": 0.5086,
+     "tracking": 0.0432,
+     "stroke_ratio": 0.564
+    },
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": true,
+     "score": 0.4761,
+     "iou": 0.4761,
+     "tracking": 0.0,
+     "stroke_ratio": 0.547
+    },
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": false,
+     "score": 0.4745,
+     "iou": 0.4745,
+     "tracking": 0.0,
+     "stroke_ratio": 0.553
+    },
+    {
+     "family": "M PLUS Rounded 1c",
+     "weight": 800,
+     "italic": false,
+     "score": 0.468,
+     "iou": 0.468,
+     "tracking": 0.0108,
+     "stroke_ratio": 0.614
+    },
+    {
+     "family": "Nunito",
+     "weight": 900,
+     "italic": false,
+     "score": 0.4244,
+     "iou": 0.437,
+     "tracking": 0.041,
+     "stroke_ratio": 0.563
+    },
+    {
+     "family": "Nunito Sans",
+     "weight": 800,
+     "italic": false,
+     "score": 0.4065,
+     "iou": 0.4314,
+     "tracking": 0.0615,
+     "stroke_ratio": 0.64
+    },
+    {
+     "family": "Manrope",
+     "weight": 600,
+     "italic": false,
+     "score": 0.398,
+     "iou": 0.4282,
+     "tracking": 0.0703,
+     "stroke_ratio": 0.852
+    },
+    {
+     "family": "Outfit",
+     "weight": 700,
+     "italic": false,
+     "score": 0.3329,
+     "iou": 0.3858,
+     "tracking": 0.1081,
+     "stroke_ratio": 0.621
+    },
+    {
+     "family": "Fredoka",
+     "weight": 700,
+     "italic": false,
+     "score": 0.304,
+     "iou": 0.3536,
+     "tracking": 0.1027,
+     "stroke_ratio": 0.51
+    }
+   ],
+   "size": 38.0,
+   "cap_height": 27,
+   "x_height": 20,
+   "font": {
+    "family": "Montserrat",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/Montserrat-500.ttf",
+    "source": "https://fonts.google.com/specimen/Montserrat",
+    "score": 0.6313,
+    "margin": 0.1179,
+    "match": "fair"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "teeth?",
+   "fill": "#fdfaf8",
+   "box": [
+    306,
+    1117,
+    433,
+    1145
+   ],
+   "size": 38.0,
+   "tracking": 1.0,
+   "x": 306.0,
+   "baseline": 1145.0
+  }
+ ],
+ "picture": [
+  739,
+  1438
+ ],
+ "reading": {
+  "lines": [
+   "teeth?"
+  ],
+  "styles": [
+   {
+    "look": "bold geometric sans, white with dark outline",
+    "fonts": [
+     {
+      "family": "Montserrat",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Poppins",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Nunito Sans",
+      "weight": 800,
+      "italic": false
+     },
+     {
+      "family": "Figtree",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Montserrat",
+      "weight": 800,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "teeth?",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"306.0\" y=\"1145.0\" font-family=\"&apos;Montserrat&apos;\" font-weight=\"500\" font-style=\"normal\" font-size=\"38.0\" letter-spacing=\"1.00\" fill=\"#fdfaf8\" stroke=\"#322920\" stroke-width=\"8.0\" stroke-linejoin=\"round\" paint-order=\"stroke\" xml:space=\"preserve\">teeth?</text>",
+ "drawn_by": "browser",
+ "diff": 0.082,
+ "seconds": 0.5
+}

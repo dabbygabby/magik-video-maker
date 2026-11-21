@@ -1,0 +1,305 @@
+{
+ "subjects": [
+  {
+   "name": "Backdrop",
+   "describe": "the pale cream textured background with soft glow",
+   "kind": "background",
+   "box": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 1,
+    "y1": 1
+   },
+   "parts": [
+    {
+     "name": "Paper surface",
+     "describe": "the pale cream grainy paper surface",
+     "kind": "surface",
+     "thin": false
+    },
+    {
+     "name": "Orange glow",
+     "describe": "the soft orange dotted glow behind phone",
+     "kind": "other",
+     "thin": false
+    }
+   ]
+  },
+  {
+   "name": "Section label",
+   "describe": "the small gray monospace label at top left",
+   "kind": "type",
+   "box": {
+    "x0": 0.084,
+    "y0": 0.065,
+    "x1": 0.263,
+    "y1": 0.082
+   },
+   "parts": [
+    {
+     "name": "Label text",
+     "describe": "the small gray monospace words",
+     "kind": "text",
+     "thin": true
+    }
+   ]
+  },
+  {
+   "name": "Corner label",
+   "describe": "the small gray uppercase monospace label top right",
+   "kind": "type",
+   "box": {
+    "x0": 0.63,
+    "y0": 0.065,
+    "x1": 0.92,
+    "y1": 0.082
+   },
+   "parts": [
+    {
+     "name": "Label text",
+     "describe": "the gray uppercase monospace words",
+     "kind": "text",
+     "thin": true
+    }
+   ]
+  },
+  {
+   "name": "Headline",
+   "describe": "the large black headline with orange script word",
+   "kind": "type",
+   "box": {
+    "x0": 0.082,
+    "y0": 0.133,
+    "x1": 0.613,
+    "y1": 0.19
+   },
+   "parts": [
+    {
+     "name": "Plain words",
+     "describe": "the bold black sans serif words",
+     "kind": "text",
+     "thin": false
+    },
+    {
+     "name": "Accent word",
+     "describe": "the orange italic serif word",
+     "kind": "text",
+     "thin": false
+    }
+   ]
+  },
+  {
+   "name": "Note card",
+   "describe": "the white note card held by orange tape",
+   "kind": "prop",
+   "box": {
+    "x0": 0.028,
+    "y0": 0.318,
+    "x1": 0.546,
+    "y1": 0.513
+   },
+   "parts": [
+    {
+     "name": "Card shadow",
+     "describe": "the gray dotted shadow under the card",
+     "kind": "shadow",
+     "thin": false
+    },
+    {
+     "name": "Card",
+     "describe": "the white card with black outline",
+     "kind": "surface",
+     "thin": false
+    },
+    {
+     "name": "Card lettering",
+     "describe": "the bold black uppercase lettering",
+     "kind": "text",
+     "thin": false
+    },
+    {
+     "name": "Underlines",
+     "describe": "the orange hand-drawn underlines",
+     "kind": "other",
+     "thin": true
+    },
+    {
+     "name": "Tape strips",
+     "describe": "the orange tape strips on top corners",
+     "kind": "accessory",
+     "thin": false
+    }
+   ]
+  },
+  {
+   "name": "Phone",
+   "describe": "the orange smartphone showing an incoming call",
+   "kind": "prop",
+   "box": {
+    "x0": 0.553,
+    "y0": 0.274,
+    "x1": 0.958,
+    "y1": 0.68
+   },
+   "parts": [
+    {
+     "name": "Dotted shadow",
+     "describe": "the dark dotted shadow beside the phone",
+     "kind": "shadow",
+     "thin": false
+    },
+    {
+     "name": "Phone body",
+     "describe": "the orange phone frame with side buttons",
+     "kind": "surface",
+     "thin": false
+    },
+    {
+     "name": "Screen",
+     "describe": "the dark brown call screen",
+     "kind": "surface",
+     "thin": false
+    },
+    {
+     "name": "Status bar",
+     "describe": "the white time and signal icons",
+     "kind": "other",
+     "thin": true
+    },
+    {
+     "name": "Caller text",
+     "describe": "the white caller name lettering",
+     "kind": "text",
+     "thin": false
+    },
+    {
+     "name": "Caller avatar",
+     "describe": "the round avatar with orange starburst",
+     "kind": "other",
+     "thin": false
+    },
+    {
+     "name": "Call buttons",
+     "describe": "the round reminder and message buttons",
+     "kind": "other",
+     "thin": false
+    },
+    {
+     "name": "Answer slider",
+     "describe": "the dark slider with green phone button",
+     "kind": "other",
+     "thin": false
+    },
+    {
+     "name": "Home bar",
+     "describe": "the white home indicator line",
+     "kind": "other",
+     "thin": true
+    }
+   ]
+  },
+  {
+   "name": "Presenter",
+   "describe": "the man in a cream cap and green jacket",
+   "kind": "character",
+   "box": {
+    "x0": 0.565,
+    "y0": 0.725,
+    "x1": 0.99,
+    "y1": 1
+   },
+   "parts": [
+    {
+     "name": "Dotted shadow",
+     "describe": "the black dotted shadow behind the man",
+     "kind": "shadow",
+     "thin": false
+    },
+    {
+     "name": "Neck",
+     "describe": "the tan skin of the neck",
+     "kind": "neck",
+     "thin": false
+    },
+    {
+     "name": "T-shirt",
+     "describe": "the black crew neck t-shirt",
+     "kind": "clothing",
+     "thin": false
+    },
+    {
+     "name": "Jacket",
+     "describe": "the dark green open jacket",
+     "kind": "clothing",
+     "thin": false
+    },
+    {
+     "name": "Ears",
+     "describe": "the tan ears beside the glasses",
+     "kind": "ears",
+     "thin": false
+    },
+    {
+     "name": "Face skin",
+     "describe": "the tan skin of the face",
+     "kind": "skin",
+     "thin": false
+    },
+    {
+     "name": "Beard",
+     "describe": "the short ginger beard and mustache",
+     "kind": "facial-hair",
+     "thin": false
+    },
+    {
+     "name": "Mouth",
+     "describe": "the smiling open mouth",
+     "kind": "mouth",
+     "thin": true
+    },
+    {
+     "name": "Nose",
+     "describe": "the rounded tan nose",
+     "kind": "nose",
+     "thin": true
+    },
+    {
+     "name": "Eyes",
+     "describe": "the brown eyes looking sideways",
+     "kind": "eyes",
+     "thin": true
+    },
+    {
+     "name": "Brows",
+     "describe": "the ginger eyebrows",
+     "kind": "brows",
+     "thin": true
+    },
+    {
+     "name": "Glasses",
+     "describe": "the black rectangular glasses frame",
+     "kind": "glasses",
+     "thin": true
+    },
+    {
+     "name": "Cap crown",
+     "describe": "the cream trucker cap crown",
+     "kind": "headwear",
+     "thin": false
+    },
+    {
+     "name": "Cap brim",
+     "describe": "the dark green cap brim",
+     "kind": "headwear",
+     "thin": false
+    },
+    {
+     "name": "Cap badge",
+     "describe": "the green-bordered dog patch on cap",
+     "kind": "headwear",
+     "thin": false
+    }
+   ]
+  }
+ ]
+}

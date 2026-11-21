@@ -1,0 +1,43 @@
+{
+ "lines": [
+  "teeth?"
+ ],
+ "styles": [
+  {
+   "look": "bold geometric sans, white with dark outline",
+   "fonts": [
+    {
+     "family": "Montserrat",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Poppins",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Nunito Sans",
+     "weight": 800,
+     "italic": false
+    },
+    {
+     "family": "Figtree",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "teeth?",
+   "style": 0
+  }
+ ]
+}

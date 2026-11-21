@@ -1,0 +1,655 @@
+{
+ "ALL": {
+  "shapes": 1182,
+  "area_share": 1.0,
+  "palette": [
+   [
+    "#efece7",
+    0.4641
+   ],
+   [
+    "#272620",
+    0.1845
+   ],
+   [
+    "#d2cbc3",
+    0.1736
+   ],
+   [
+    "#e4ddd6",
+    0.1286
+   ],
+   [
+    "#b58367",
+    0.0469
+   ]
+  ],
+  "tones": 9,
+  "area_median": 136.0,
+  "area_p10": 72.7,
+  "area_p90": 742.5,
+  "area_spread": 10.2,
+  "half_area_size": 186799.0,
+  "speck_share": 0.5533,
+  "tri_quad_area_share": 0.104,
+  "joints": 43770,
+  "sharp_share": 0.5091,
+  "straight_share": 0.5543,
+  "facet_shapes": 1182,
+  "tri_share": 0.0042,
+  "quad_share": 0.0601,
+  "tri_quad_share": 0.0643,
+  "facet_median_area": 88.3,
+  "facet_median_edge": 9.4
+ },
+ "rest": {
+  "shapes": 232,
+  "area_share": 0.6489,
+  "palette": [
+   [
+    "#efece7",
+    0.612
+   ],
+   [
+    "#dad7d2",
+    0.2837
+   ],
+   [
+    "#bdb0aa",
+    0.0669
+   ],
+   [
+    "#ecdfd8",
+    0.035
+   ]
+  ],
+  "tones": 3,
+  "area_median": 142.0,
+  "area_p10": 75.2,
+  "area_p90": 741.3,
+  "area_spread": 9.9,
+  "half_area_size": 1057333.0,
+  "speck_share": 0.5216,
+  "tri_quad_area_share": 0.0006,
+  "joints": 16759,
+  "sharp_share": 0.6724,
+  "straight_share": 0.5313,
+  "facet_shapes": 232,
+  "tri_share": 0.0,
+  "quad_share": 0.0172,
+  "tri_quad_share": 0.0172,
+  "facet_median_area": 105.1,
+  "facet_median_edge": 10.3
+ },
+ "label_right": {
+  "shapes": 27,
+  "area_share": 0.0013,
+  "palette": [
+   [
+    "#85837e",
+    0.3191
+   ],
+   [
+    "#c8c7c2",
+    0.2422
+   ],
+   [
+    "#8e8c87",
+    0.1665
+   ],
+   [
+    "#d4d2cd",
+    0.1654
+   ],
+   [
+    "#7d7c77",
+    0.0657
+   ],
+   [
+    "#b1afaa",
+    0.0411
+   ]
+  ],
+  "tones": 3,
+  "area_median": 94.5,
+  "area_p10": 73.1,
+  "area_p90": 215.3,
+  "area_spread": 2.9,
+  "half_area_size": 146.0,
+  "speck_share": 0.7407,
+  "tri_quad_area_share": 0.0244,
+  "joints": 415,
+  "sharp_share": 0.7398,
+  "straight_share": 0.554,
+  "facet_shapes": 27,
+  "tri_share": 0.0,
+  "quad_share": 0.037,
+  "tri_quad_share": 0.037,
+  "facet_median_area": 87.1,
+  "facet_median_edge": 9.3
+ },
+ "headline": {
+  "shapes": 83,
+  "area_share": 0.01,
+  "palette": [
+   [
+    "#efebe6",
+    0.2908
+   ],
+   [
+    "#191714",
+    0.2862
+   ],
+   [
+    "#dca595",
+    0.2008
+   ],
+   [
+    "#e4d9d3",
+    0.134
+   ],
+   [
+    "#d1c1ba",
+    0.0801
+   ]
+  ],
+  "tones": 6,
+  "area_median": 120.1,
+  "area_p10": 71.2,
+  "area_p90": 765.2,
+  "area_spread": 10.7,
+  "half_area_size": 855.0,
+  "speck_share": 0.5663,
+  "tri_quad_area_share": 0.0242,
+  "joints": 1711,
+  "sharp_share": 0.5219,
+  "straight_share": 0.4315,
+  "facet_shapes": 83,
+  "tri_share": 0.0,
+  "quad_share": 0.0361,
+  "tri_quad_share": 0.0361,
+  "facet_median_area": 78.4,
+  "facet_median_edge": 8.9
+ },
+ "label_left": {
+  "shapes": 13,
+  "area_share": 0.0006,
+  "palette": [
+   [
+    "#888782",
+    0.2466
+   ],
+   [
+    "#9b9994",
+    0.2332
+   ],
+   [
+    "#817f7a",
+    0.1941
+   ],
+   [
+    "#c9c8c3",
+    0.1593
+   ],
+   [
+    "#b1b0ab",
+    0.0934
+   ],
+   [
+    "#908f8a",
+    0.0733
+   ]
+  ],
+  "tones": 4,
+  "area_median": 126.4,
+  "area_p10": 68.7,
+  "area_p90": 176.4,
+  "area_spread": 2.6,
+  "half_area_size": 135.0,
+  "speck_share": 0.7692,
+  "tri_quad_area_share": 0.0745,
+  "joints": 147,
+  "sharp_share": 0.7007,
+  "straight_share": 0.534,
+  "facet_shapes": 13,
+  "tri_share": 0.0,
+  "quad_share": 0.0769,
+  "tri_quad_share": 0.0769,
+  "facet_median_area": 121.7,
+  "facet_median_edge": 11.0
+ },
+ "note_card": {
+  "shapes": 239,
+  "area_share": 0.085,
+  "palette": [
+   [
+    "#efece7",
+    0.7679
+   ],
+   [
+    "#2a2724",
+    0.1226
+   ],
+   [
+    "#d96a4c",
+    0.0394
+   ],
+   [
+    "#dad0c8",
+    0.0387
+   ],
+   [
+    "#af9f96",
+    0.03
+   ]
+  ],
+  "tones": 6,
+  "area_median": 148.0,
+  "area_p10": 74.0,
+  "area_p90": 502.0,
+  "area_spread": 6.8,
+  "half_area_size": 170445.0,
+  "speck_share": 0.5146,
+  "tri_quad_area_share": 0.0127,
+  "joints": 6464,
+  "sharp_share": 0.3351,
+  "straight_share": 0.5476,
+  "facet_shapes": 239,
+  "tri_share": 0.0084,
+  "quad_share": 0.0669,
+  "tri_quad_share": 0.0753,
+  "facet_median_area": 150.8,
+  "facet_median_edge": 12.3
+ },
+ "phone": {
+  "shapes": 313,
+  "area_share": 0.168,
+  "palette": [
+   [
+    "#1f1a17",
+    0.607
+   ],
+   [
+    "#e2d4cc",
+    0.1254
+   ],
+   [
+    "#b17a62",
+    0.0961
+   ],
+   [
+    "#352b27",
+    0.0922
+   ],
+   [
+    "#433b37",
+    0.0457
+   ],
+   [
+    "#0f0c0b",
+    0.0336
+   ]
+  ],
+  "tones": 7,
+  "area_median": 124.1,
+  "area_p10": 72.2,
+  "area_p90": 945.7,
+  "area_spread": 13.1,
+  "half_area_size": 265970.0,
+  "speck_share": 0.5591,
+  "tri_quad_area_share": 0.6059,
+  "joints": 10726,
+  "sharp_share": 0.4037,
+  "straight_share": 0.6568,
+  "facet_shapes": 313,
+  "tri_share": 0.0032,
+  "quad_share": 0.1214,
+  "tri_quad_share": 0.1246,
+  "facet_median_area": 81.1,
+  "facet_median_edge": 9.0
+ },
+ "cap_badge": {
+  "shapes": 53,
+  "area_share": 0.0076,
+  "palette": [
+   [
+    "#f4e1c6",
+    0.2919
+   ],
+   [
+    "#4d553a",
+    0.2082
+   ],
+   [
+    "#f9f2e7",
+    0.2018
+   ],
+   [
+    "#75654c",
+    0.1302
+   ],
+   [
+    "#dcd2ba",
+    0.1301
+   ],
+   [
+    "#aa9980",
+    0.0377
+   ]
+  ],
+  "tones": 9,
+  "area_median": 139.1,
+  "area_p10": 79.9,
+  "area_p90": 852.3,
+  "area_spread": 10.7,
+  "half_area_size": 1045.0,
+  "speck_share": 0.5283,
+  "tri_quad_area_share": 0.004,
+  "joints": 1296,
+  "sharp_share": 0.3935,
+  "straight_share": 0.439,
+  "facet_shapes": 53,
+  "tri_share": 0.0,
+  "quad_share": 0.0189,
+  "tri_quad_share": 0.0189,
+  "facet_median_area": 80.1,
+  "facet_median_edge": 8.9
+ },
+ "cap": {
+  "shapes": 35,
+  "area_share": 0.0065,
+  "palette": [
+   [
+    "#f7e2c4",
+    0.3856
+   ],
+   [
+    "#f5e1c5",
+    0.3172
+   ],
+   [
+    "#d2bd94",
+    0.1158
+   ],
+   [
+    "#91897f",
+    0.0738
+   ],
+   [
+    "#484740",
+    0.0623
+   ],
+   [
+    "#d0cbc1",
+    0.0454
+   ]
+  ],
+  "tones": 11,
+  "area_median": 110.2,
+  "area_p10": 67.7,
+  "area_p90": 391.3,
+  "area_spread": 5.8,
+  "half_area_size": 5349.0,
+  "speck_share": 0.7429,
+  "tri_quad_area_share": 0.0054,
+  "joints": 678,
+  "sharp_share": 0.5221,
+  "straight_share": 0.4756,
+  "facet_shapes": 35,
+  "tri_share": 0.0,
+  "quad_share": 0.0286,
+  "tri_quad_share": 0.0286,
+  "facet_median_area": 93.0,
+  "facet_median_edge": 9.6
+ },
+ "glasses": {
+  "shapes": 74,
+  "area_share": 0.0158,
+  "palette": [
+   [
+    "#ebbf95",
+    0.4609
+   ],
+   [
+    "#2f3629",
+    0.1908
+   ],
+   [
+    "#d3a57c",
+    0.1613
+   ],
+   [
+    "#484e3e",
+    0.0891
+   ],
+   [
+    "#a97951",
+    0.0731
+   ],
+   [
+    "#eddece",
+    0.0248
+   ]
+  ],
+  "tones": 7,
+  "area_median": 131.5,
+  "area_p10": 74.0,
+  "area_p90": 1404.3,
+  "area_spread": 19.0,
+  "half_area_size": 2269.0,
+  "speck_share": 0.5676,
+  "tri_quad_area_share": 0.0078,
+  "joints": 1946,
+  "sharp_share": 0.3114,
+  "straight_share": 0.3733,
+  "facet_shapes": 74,
+  "tri_share": 0.027,
+  "quad_share": 0.027,
+  "tri_quad_share": 0.0541,
+  "facet_median_area": 80.1,
+  "facet_median_edge": 8.9
+ },
+ "presenter": {
+  "shapes": 9,
+  "area_share": 0.005,
+  "palette": [
+   [
+    "#dad8d3",
+    0.8936
+   ],
+   [
+    "#e5e2de",
+    0.0278
+   ],
+   [
+    "#e0deda",
+    0.0248
+   ],
+   [
+    "#7a7874",
+    0.0245
+   ]
+  ],
+  "tones": 3,
+  "area_median": 149.7,
+  "area_p10": 93.0,
+  "area_p90": 2682.5,
+  "area_spread": 28.8,
+  "half_area_size": 11895.0,
+  "speck_share": 0.5556,
+  "tri_quad_area_share": 0.0,
+  "joints": 362,
+  "sharp_share": 0.6851,
+  "straight_share": 0.4973,
+  "facet_shapes": 9,
+  "tri_share": 0.0,
+  "quad_share": 0.0,
+  "tri_quad_share": 0.0,
+  "facet_median_area": 0.0,
+  "facet_median_edge": 0.0
+ },
+ "face": {
+  "shapes": 23,
+  "area_share": 0.0036,
+  "palette": [
+   [
+    "#e6e3de",
+    0.5096
+   ],
+   [
+    "#d9bca0",
+    0.2659
+   ],
+   [
+    "#93887e",
+    0.1031
+   ],
+   [
+    "#38312c",
+    0.0923
+   ],
+   [
+    "#e6e3dd",
+    0.0272
+   ]
+  ],
+  "tones": 11,
+  "area_median": 114.0,
+  "area_p10": 73.3,
+  "area_p90": 551.2,
+  "area_spread": 7.5,
+  "half_area_size": 5146.0,
+  "speck_share": 0.6087,
+  "tri_quad_area_share": 0.0086,
+  "joints": 653,
+  "sharp_share": 0.6126,
+  "straight_share": 0.4092,
+  "facet_shapes": 23,
+  "tri_share": 0.0,
+  "quad_share": 0.0435,
+  "tri_quad_share": 0.0435,
+  "facet_median_area": 82.6,
+  "facet_median_edge": 9.1
+ },
+ "beard": {
+  "shapes": 33,
+  "area_share": 0.0091,
+  "palette": [
+   [
+    "#c38959",
+    0.4205
+   ],
+   [
+    "#a77148",
+    0.2496
+   ],
+   [
+    "#e7bd96",
+    0.1826
+   ],
+   [
+    "#c69b77",
+    0.084
+   ],
+   [
+    "#3f4337",
+    0.0355
+   ],
+   [
+    "#b37b4d",
+    0.0278
+   ]
+  ],
+  "tones": 8,
+  "area_median": 121.2,
+  "area_p10": 75.5,
+  "area_p90": 2236.1,
+  "area_spread": 29.6,
+  "half_area_size": 3822.0,
+  "speck_share": 0.5455,
+  "tri_quad_area_share": 0.0,
+  "joints": 921,
+  "sharp_share": 0.3985,
+  "straight_share": 0.3923,
+  "facet_shapes": 33,
+  "tri_share": 0.0,
+  "quad_share": 0.0,
+  "tri_quad_share": 0.0,
+  "facet_median_area": 0.0,
+  "facet_median_edge": 0.0
+ },
+ "jacket": {
+  "shapes": 40,
+  "area_share": 0.027,
+  "palette": [
+   [
+    "#394f3c",
+    0.3966
+   ],
+   [
+    "#374c3a",
+    0.3938
+   ],
+   [
+    "#d2cfcb",
+    0.1377
+   ],
+   [
+    "#2c422f",
+    0.0399
+   ],
+   [
+    "#8c8e88",
+    0.0257
+   ]
+  ],
+  "tones": 4,
+  "area_median": 145.7,
+  "area_p10": 76.4,
+  "area_p90": 1438.4,
+  "area_spread": 18.8,
+  "half_area_size": 27943.0,
+  "speck_share": 0.525,
+  "tri_quad_area_share": 0.006,
+  "joints": 1406,
+  "sharp_share": 0.4801,
+  "straight_share": 0.4764,
+  "facet_shapes": 40,
+  "tri_share": 0.0,
+  "quad_share": 0.075,
+  "tri_quad_share": 0.075,
+  "facet_median_area": 103.9,
+  "facet_median_edge": 10.2
+ },
+ "tshirt": {
+  "shapes": 8,
+  "area_share": 0.0116,
+  "palette": [
+   [
+    "#262923",
+    0.7088
+   ],
+   [
+    "#d4ab84",
+    0.2616
+   ]
+  ],
+  "tones": 3,
+  "area_median": 162.2,
+  "area_p10": 87.8,
+  "area_p90": 12234.8,
+  "area_spread": 139.3,
+  "half_area_size": 21890.0,
+  "speck_share": 0.5,
+  "tri_quad_area_share": 0.0,
+  "joints": 286,
+  "sharp_share": 0.2028,
+  "straight_share": 0.4375,
+  "facet_shapes": 8,
+  "tri_share": 0.0,
+  "quad_share": 0.0,
+  "tri_quad_share": 0.0,
+  "facet_median_area": 0.0,
+  "facet_median_edge": 0.0
+ }
+}

@@ -59,6 +59,17 @@ def test_part_over_the_word_cap_is_rejected():
         _check(_hooks(), max_words=60)
 
 
+def test_send_cta_without_named_friend_or_generic_share_or_part_ref():
+    with pytest.raises(ValueError, match="specific friend"):
+        _check(_hooks(cta=_ln("Ye video apne dost ko bhejo yaar abhi")))
+    with pytest.raises(ValueError, match="specific friend"):
+        _check(_hooks(cta=_ln("Pasand aaya toh isko share karo yaar bas"), cta_kind="question"))
+    with pytest.raises(ValueError, match="Part N"):
+        _check(_hooks(cta=_ln("Part 3 mein dekho, us dost ko bhejo jo jhelta hai")))
+    with pytest.raises(ValueError, match="Part N"):
+        _check(_hooks(cta_text="PART 3 DEKHO"))
+
+
 def test_apply_hooks_marks_beats_and_cta_kind():
     p = apply_hooks(_script(), _hooks())["parts"][0]
     s0 = p["scenes"][0]

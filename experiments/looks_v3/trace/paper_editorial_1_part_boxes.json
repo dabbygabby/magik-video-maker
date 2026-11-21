@@ -1,0 +1,575 @@
+{
+ "size": [
+  1170,
+  2276
+ ],
+ "parts": {
+  "headline": {
+   "parent": null,
+   "whole": [
+    94,
+    296,
+    679,
+    432
+   ],
+   "whole_confidence": 0.74,
+   "source": "whole",
+   "box": [
+    94,
+    296,
+    679,
+    432
+   ],
+   "confidence": 0.74
+  },
+  "label_left": {
+   "parent": null,
+   "whole": [
+    94,
+    159,
+    316,
+    250
+   ],
+   "whole_confidence": 0.88,
+   "source": "whole",
+   "box": [
+    94,
+    159,
+    316,
+    250
+   ],
+   "confidence": 0.88
+  },
+  "label_right": {
+   "parent": null,
+   "whole": [
+    714,
+    159,
+    1076,
+    228
+   ],
+   "whole_confidence": 0.56,
+   "source": "whole",
+   "box": [
+    714,
+    159,
+    1076,
+    228
+   ],
+   "confidence": 0.56
+  },
+  "note_card": {
+   "parent": null,
+   "whole": [
+    35,
+    751,
+    620,
+    1161
+   ],
+   "whole_confidence": 0.81,
+   "source": "whole",
+   "box": [
+    35,
+    751,
+    620,
+    1161
+   ],
+   "confidence": 0.81
+  },
+  "phone": {
+   "parent": null,
+   "whole": [
+    655,
+    615,
+    1100,
+    1548
+   ],
+   "whole_confidence": 0.78,
+   "source": "whole",
+   "box": [
+    655,
+    615,
+    1100,
+    1548
+   ],
+   "confidence": 0.78
+  },
+  "presenter": {
+   "parent": null,
+   "whole": [
+    667,
+    1684,
+    1135,
+    2276
+   ],
+   "whole_confidence": 0.93,
+   "source": "whole",
+   "box": [
+    667,
+    1684,
+    1135,
+    2276
+   ],
+   "confidence": 0.93
+  },
+  "cap": {
+   "parent": "presenter",
+   "whole": [
+    725,
+    1661,
+    1076,
+    1866
+   ],
+   "whole_confidence": 0.92,
+   "inner": [
+    733,
+    1656,
+    1040,
+    1841
+   ],
+   "inner_confidence": 0.76,
+   "inner_crop": [
+    630,
+    1637,
+    1170,
+    2276
+   ],
+   "source": "whole",
+   "box": [
+    725,
+    1661,
+    1076,
+    1866
+   ],
+   "confidence": 0.92
+  },
+  "cap_badge": {
+   "parent": "presenter",
+   "whole": [
+    819,
+    1661,
+    994,
+    1821
+   ],
+   "whole_confidence": 0.9,
+   "inner": [
+    830,
+    1669,
+    976,
+    1797
+   ],
+   "inner_confidence": 0.88,
+   "inner_crop": [
+    630,
+    1637,
+    1170,
+    2276
+   ],
+   "source": "whole",
+   "box": [
+    819,
+    1661,
+    994,
+    1821
+   ],
+   "confidence": 0.9
+  },
+  "face": {
+   "parent": "presenter",
+   "whole": [
+    737,
+    1684,
+    1076,
+    2071
+   ],
+   "whole_confidence": 0.9,
+   "inner": [
+    754,
+    1835,
+    1067,
+    2065
+   ],
+   "inner_confidence": 0.38,
+   "inner_crop": [
+    630,
+    1637,
+    1170,
+    2276
+   ],
+   "source": "whole",
+   "box": [
+    737,
+    1684,
+    1076,
+    2071
+   ],
+   "confidence": 0.9
+  },
+  "glasses": {
+   "parent": "presenter",
+   "whole": [
+    760,
+    1775,
+    1053,
+    1935
+   ],
+   "whole_confidence": 0.93,
+   "inner": [
+    770,
+    1841,
+    1046,
+    1931
+   ],
+   "inner_confidence": 0.79,
+   "inner_crop": [
+    630,
+    1637,
+    1170,
+    2276
+   ],
+   "source": "whole",
+   "box": [
+    760,
+    1775,
+    1053,
+    1935
+   ],
+   "confidence": 0.93
+  },
+  "beard": {
+   "parent": "presenter",
+   "whole": [
+    772,
+    1821,
+    1030,
+    2094
+   ],
+   "whole_confidence": 0.84,
+   "inner": [
+    846,
+    1937,
+    981,
+    2046
+   ],
+   "inner_confidence": 0.68,
+   "inner_crop": [
+    630,
+    1637,
+    1170,
+    2276
+   ],
+   "source": "whole",
+   "box": [
+    772,
+    1821,
+    1030,
+    2094
+   ],
+   "confidence": 0.84
+  },
+  "jacket": {
+   "parent": "presenter",
+   "whole": [
+    679,
+    2003,
+    1135,
+    2208
+   ],
+   "whole_confidence": 0.81,
+   "inner": [
+    662,
+    2020,
+    1132,
+    2276
+   ],
+   "inner_confidence": 0.84,
+   "inner_crop": [
+    630,
+    1637,
+    1170,
+    2276
+   ],
+   "source": "inner",
+   "box": [
+    662,
+    2020,
+    1132,
+    2276
+   ],
+   "confidence": 0.84
+  },
+  "tshirt": {
+   "parent": "presenter",
+   "whole": [
+    772,
+    2003,
+    948,
+    2185
+   ],
+   "whole_confidence": 0.64,
+   "inner": [
+    819,
+    2072,
+    981,
+    2263
+   ],
+   "inner_confidence": 0.75,
+   "inner_crop": [
+    630,
+    1637,
+    1170,
+    2276
+   ],
+   "source": "inner",
+   "box": [
+    819,
+    2072,
+    981,
+    2263
+   ],
+   "confidence": 0.75
+  }
+ },
+ "requests": [
+  {
+   "tag": "paper_parts_whole",
+   "latency_s": 0.4,
+   "usage": {
+    "input_tokens": 3800,
+    "output_tokens": 224
+   },
+   "questions": 13,
+   "image_size": [
+    806,
+    1568
+   ]
+  },
+  {
+   "tag": "paper_parts_inner",
+   "latency_s": 0.35,
+   "usage": {
+    "input_tokens": 1366,
+    "output_tokens": 124
+   },
+   "questions": 7,
+   "image_size": [
+    540,
+    639
+   ]
+  }
+ ],
+ "sorting": {
+  "mode": "stacked",
+  "order": [
+   "rest",
+   "phone",
+   "presenter",
+   "jacket",
+   "headline",
+   "note_card",
+   "glasses",
+   "tshirt",
+   "cap_badge",
+   "cap",
+   "face",
+   "beard",
+   "label_right",
+   "label_left"
+  ],
+  "groups": {
+   "rest": {
+    "shapes": 272,
+    "visible_px": 2662920
+   },
+   "phone": {
+    "shapes": 342,
+    "visible_px": 479207,
+    "spill": 0.149,
+    "box_fill": 0.982
+   },
+   "presenter": {
+    "shapes": 14,
+    "visible_px": 237425,
+    "spill": 0.098,
+    "box_fill": 0.773
+   },
+   "jacket": {
+    "shapes": 41,
+    "visible_px": 97932,
+    "spill": 0.024,
+    "box_fill": 0.794
+   },
+   "headline": {
+    "shapes": 107,
+    "visible_px": 45408,
+    "spill": 0.121,
+    "box_fill": 0.502
+   },
+   "note_card": {
+    "shapes": 252,
+    "visible_px": 75554,
+    "spill": 0.186,
+    "box_fill": 0.256
+   },
+   "glasses": {
+    "shapes": 94,
+    "visible_px": 45423,
+    "spill": 0.167,
+    "box_fill": 0.807
+   },
+   "tshirt": {
+    "shapes": 9,
+    "visible_px": 31397,
+    "spill": 0.126,
+    "box_fill": 0.887
+   },
+   "cap_badge": {
+    "shapes": 59,
+    "visible_px": 32998,
+    "spill": 0.331,
+    "box_fill": 0.788
+   },
+   "cap": {
+    "shapes": 39,
+    "visible_px": 22031,
+    "spill": 0.031,
+    "box_fill": 0.297
+   },
+   "face": {
+    "shapes": 24,
+    "visible_px": 14953,
+    "spill": 0.217,
+    "box_fill": 0.089
+   },
+   "beard": {
+    "shapes": 37,
+    "visible_px": 16245,
+    "spill": 0.039,
+    "box_fill": 0.222
+   },
+   "label_right": {
+    "shapes": 33,
+    "visible_px": 5196,
+    "spill": 0.211,
+    "box_fill": 0.164
+   },
+   "label_left": {
+    "shapes": 21,
+    "visible_px": 3079,
+    "spill": 0.263,
+    "box_fill": 0.112
+   }
+  },
+  "shapes": 1344,
+  "guard_moved": 11,
+  "guard_area_share": 1.508,
+  "regroup_changed_px": 0.0239
+ },
+ "sorting_cutout": {
+  "mode": "cutout",
+  "order": [
+   "rest",
+   "label_right",
+   "headline",
+   "label_left",
+   "note_card",
+   "phone",
+   "cap_badge",
+   "cap",
+   "glasses",
+   "presenter",
+   "face",
+   "beard",
+   "jacket",
+   "tshirt"
+  ],
+  "groups": {
+   "rest": {
+    "shapes": 232,
+    "visible_px": 1728089
+   },
+   "label_right": {
+    "shapes": 27,
+    "visible_px": 3579,
+    "spill": 0.132,
+    "box_fill": 0.124
+   },
+   "headline": {
+    "shapes": 83,
+    "visible_px": 26595,
+    "spill": 0.022,
+    "box_fill": 0.327
+   },
+   "label_left": {
+    "shapes": 13,
+    "visible_px": 1638,
+    "spill": 0.065,
+    "box_fill": 0.076
+   },
+   "note_card": {
+    "shapes": 239,
+    "visible_px": 226351,
+    "spill": 0.007,
+    "box_fill": 0.937
+   },
+   "phone": {
+    "shapes": 313,
+    "visible_px": 447441,
+    "spill": 0.096,
+    "box_fill": 0.975
+   },
+   "cap_badge": {
+    "shapes": 53,
+    "visible_px": 20260,
+    "spill": 0.008,
+    "box_fill": 0.718
+   },
+   "cap": {
+    "shapes": 35,
+    "visible_px": 17240,
+    "spill": 0.002,
+    "box_fill": 0.239
+   },
+   "glasses": {
+    "shapes": 74,
+    "visible_px": 42026,
+    "spill": 0.142,
+    "box_fill": 0.769
+   },
+   "presenter": {
+    "shapes": 9,
+    "visible_px": 13283,
+    "spill": 0.264,
+    "box_fill": 0.035
+   },
+   "face": {
+    "shapes": 23,
+    "visible_px": 9531,
+    "spill": 0.226,
+    "box_fill": 0.056
+   },
+   "beard": {
+    "shapes": 33,
+    "visible_px": 24230,
+    "spill": 0.031,
+    "box_fill": 0.333
+   },
+   "jacket": {
+    "shapes": 40,
+    "visible_px": 72016,
+    "spill": 0.015,
+    "box_fill": 0.59
+   },
+   "tshirt": {
+    "shapes": 8,
+    "visible_px": 30868,
+    "spill": 0.12,
+    "box_fill": 0.878
+   }
+  },
+  "shapes": 1182,
+  "guard_moved": 10,
+  "guard_area_share": 0.001,
+  "regroup_changed_px": 0.0006
+ }
+}

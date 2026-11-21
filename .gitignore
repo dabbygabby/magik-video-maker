@@ -24,3 +24,17 @@ performance/*
 
 .DS_Store
 .pytest_cache/
+
+# studio (Next.js) + shared asset library
+studio/.next/
+library/*
+!library/.gitkeep
+.claude/state/
+
+# experiment outputs: pictures, videos and traced drawings stay on this machine (about 450 MB), not in git
+experiments/**/*.png
+experiments/**/*.jpg
+experiments/**/*.jpeg
+experiments/**/*.mp4
+experiments/**/*.svg
+experiments/**/*.log

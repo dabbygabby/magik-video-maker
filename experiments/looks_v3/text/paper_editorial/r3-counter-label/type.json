@@ -1,0 +1,227 @@
+{
+ "id": "r3-counter-label",
+ "found": true,
+ "text": "DECISIONS MADE 0",
+ "lines": [
+  "DECISIONS MADE 0"
+ ],
+ "case": "upper",
+ "box": [
+  761,
+  152,
+  1074,
+  181
+ ],
+ "align": "right",
+ "slant": 0.0,
+ "letter_height": 22,
+ "x_height": 17,
+ "glyph_height": 21.0,
+ "stroke": 6.0,
+ "line_height": null,
+ "fill": "#7c7b76",
+ "outline": null,
+ "soft_edge": 3,
+ "shadow": null,
+ "font": {
+  "family": "IBM Plex Mono",
+  "weight": 500,
+  "italic": false,
+  "file": "assets/fonts/google/IBMPlexMono-500.ttf",
+  "source": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+  "score": 0.5134,
+  "margin": 0.0274,
+  "match": "fair"
+ },
+ "match": "fair",
+ "styles": [
+  {
+   "look": "medium monospace sans, warm grey",
+   "text": "DECISIONS MADE 0",
+   "fill": "#7c7b76",
+   "candidates": [
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.5134,
+     "iou": 0.5134,
+     "tracking": 0.0084,
+     "stroke_ratio": 1.027
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.4909,
+     "iou": 0.4909,
+     "tracking": 0.0063,
+     "stroke_ratio": 0.876
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.486,
+     "iou": 0.4934,
+     "tracking": 0.0323,
+     "stroke_ratio": 1.081
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.4617,
+     "iou": 0.4677,
+     "tracking": 0.03,
+     "stroke_ratio": 0.952
+    },
+    {
+     "family": "DM Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4503,
+     "iou": 0.4503,
+     "tracking": 0.0063,
+     "stroke_ratio": 0.984
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.439,
+     "iou": 0.445,
+     "tracking": 0.03,
+     "stroke_ratio": 0.94
+    },
+    {
+     "family": "Space Mono",
+     "weight": 400,
+     "italic": false,
+     "score": 0.3608,
+     "iou": 0.3608,
+     "tracking": -0.0063,
+     "stroke_ratio": 1.263
+    },
+    {
+     "family": "DM Sans",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2277,
+     "iou": 0.2395,
+     "tracking": 0.0397,
+     "stroke_ratio": 1.049
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 600,
+     "italic": false,
+     "score": 0.2001,
+     "iou": 0.2201,
+     "tracking": 0.0533,
+     "stroke_ratio": 0.922
+    },
+    {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1942,
+     "iou": 0.23,
+     "tracking": 0.0797,
+     "stroke_ratio": 1.081
+    },
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true,
+     "score": 0.042,
+     "iou": 0.1512,
+     "tracking": 0.2019,
+     "stroke_ratio": 1.566
+    }
+   ],
+   "size": 32.0,
+   "cap_height": 22,
+   "x_height": 17,
+   "font": {
+    "family": "IBM Plex Mono",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/IBMPlexMono-500.ttf",
+    "source": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+    "score": 0.5134,
+    "margin": 0.0274,
+    "match": "fair"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "DECISIONS MADE 0",
+   "fill": "#7b7974",
+   "box": [
+    764,
+    155,
+    1071,
+    178
+   ],
+   "size": 32.0,
+   "tracking": 0.27,
+   "x": 761.0,
+   "baseline": 177.5
+  }
+ ],
+ "picture": [
+  1170,
+  2275
+ ],
+ "reading": {
+  "lines": [
+   "DECISIONS MADE 0"
+  ],
+  "styles": [
+   {
+    "look": "medium monospace sans, warm grey",
+    "fonts": [
+     {
+      "family": "JetBrains Mono",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "IBM Plex Mono",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "Roboto Mono",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "Space Mono",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "family": "DM Mono",
+      "weight": 500,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "DECISIONS MADE 0",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"761.0\" y=\"177.5\" font-family=\"&apos;IBM Plex Mono&apos;\" font-weight=\"500\" font-style=\"normal\" font-size=\"32.0\" letter-spacing=\"0.27\" fill=\"#7b7974\" xml:space=\"preserve\">DECISIONS MADE 0</text>",
+ "drawn_by": "browser",
+ "diff": 0.0376,
+ "seconds": 0.6
+}

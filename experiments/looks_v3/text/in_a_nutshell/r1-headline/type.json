@@ -1,0 +1,400 @@
+{
+ "id": "r1-headline",
+ "found": true,
+ "text": "Silent Killer\nOn The Moon!",
+ "lines": [
+  "Silent Killer",
+  "On The Moon!"
+ ],
+ "case": "title",
+ "box": [
+  112,
+  228,
+  625,
+  390
+ ],
+ "align": "center",
+ "slant": 0.0,
+ "letter_height": 57,
+ "x_height": 39,
+ "glyph_height": 50.0,
+ "stroke": 18.0,
+ "line_height": 95.0,
+ "fill": "#fefdfe",
+ "outline": null,
+ "soft_edge": 4,
+ "shadow": null,
+ "font": {
+  "family": "Outfit",
+  "weight": 700,
+  "italic": false,
+  "file": "assets/fonts/google/Outfit-700.ttf",
+  "source": "https://fonts.google.com/specimen/Outfit",
+  "score": 0.6932,
+  "margin": 0.0431,
+  "match": "fair"
+ },
+ "match": "fair",
+ "styles": [
+  {
+   "look": "heavy rounded geometric sans, white",
+   "text": "Silent On The Moon!",
+   "fill": "#fefdfe",
+   "candidates": [
+    {
+     "family": "Outfit",
+     "weight": 700,
+     "italic": false,
+     "score": 0.6932,
+     "iou": 0.6942,
+     "tracking": 0.0217,
+     "stroke_ratio": 1.043
+    },
+    {
+     "family": "M PLUS Rounded 1c",
+     "weight": 800,
+     "italic": false,
+     "score": 0.6501,
+     "iou": 0.6501,
+     "tracking": -0.0088,
+     "stroke_ratio": 1.039
+    },
+    {
+     "family": "Nunito",
+     "weight": 900,
+     "italic": false,
+     "score": 0.6356,
+     "iou": 0.6356,
+     "tracking": -0.0199,
+     "stroke_ratio": 0.934
+    },
+    {
+     "family": "Baloo 2",
+     "weight": 800,
+     "italic": false,
+     "score": 0.6311,
+     "iou": 0.6311,
+     "tracking": -0.0033,
+     "stroke_ratio": 0.922
+    },
+    {
+     "family": "Fredoka",
+     "weight": 700,
+     "italic": false,
+     "score": 0.6117,
+     "iou": 0.619,
+     "tracking": 0.0321,
+     "stroke_ratio": 0.861
+    },
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": true,
+     "score": 0.5713,
+     "iou": 0.5879,
+     "tracking": -0.0476,
+     "stroke_ratio": 0.912
+    },
+    {
+     "family": "Poppins",
+     "weight": 800,
+     "italic": false,
+     "score": 0.5608,
+     "iou": 0.5608,
+     "tracking": -0.0074,
+     "stroke_ratio": 0.903
+    },
+    {
+     "family": "Manrope",
+     "weight": 600,
+     "italic": false,
+     "score": 0.5216,
+     "iou": 0.5216,
+     "tracking": 0.0104,
+     "stroke_ratio": 1.436
+    },
+    {
+     "family": "Montserrat",
+     "weight": 500,
+     "italic": false,
+     "score": 0.45,
+     "iou": 0.4551,
+     "tracking": -0.0285,
+     "stroke_ratio": 1.598
+    },
+    {
+     "family": "Varela Round",
+     "weight": 400,
+     "italic": false,
+     "score": 0.4407,
+     "iou": 0.4407,
+     "tracking": 0.0001,
+     "stroke_ratio": 1.646
+    }
+   ],
+   "size": 80.0,
+   "cap_height": 57,
+   "x_height": 39,
+   "font": {
+    "family": "Outfit",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/Outfit-700.ttf",
+    "source": "https://fonts.google.com/specimen/Outfit",
+    "score": 0.6932,
+    "margin": 0.0431,
+    "match": "fair"
+   }
+  },
+  {
+   "look": "heavy rounded geometric sans, pink",
+   "text": "Killer",
+   "fill": "#fb2579",
+   "candidates": [
+    {
+     "family": "Outfit",
+     "weight": 700,
+     "italic": false,
+     "score": 0.7518,
+     "iou": 0.7524,
+     "tracking": 0.0211,
+     "stroke_ratio": 1.077
+    },
+    {
+     "family": "M PLUS Rounded 1c",
+     "weight": 800,
+     "italic": false,
+     "score": 0.7269,
+     "iou": 0.7269,
+     "tracking": -0.0054,
+     "stroke_ratio": 1.059
+    },
+    {
+     "family": "Fredoka",
+     "weight": 700,
+     "italic": false,
+     "score": 0.6976,
+     "iou": 0.7096,
+     "tracking": 0.04,
+     "stroke_ratio": 0.875
+    },
+    {
+     "family": "Nunito",
+     "weight": 900,
+     "italic": false,
+     "score": 0.688,
+     "iou": 0.688,
+     "tracking": -0.0135,
+     "stroke_ratio": 0.981
+    },
+    {
+     "family": "Baloo 2",
+     "weight": 800,
+     "italic": false,
+     "score": 0.6803,
+     "iou": 0.6839,
+     "tracking": 0.026,
+     "stroke_ratio": 0.948
+    },
+    {
+     "family": "Poppins",
+     "weight": 800,
+     "italic": false,
+     "score": 0.6367,
+     "iou": 0.6441,
+     "tracking": 0.0324,
+     "stroke_ratio": 0.975
+    },
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": true,
+     "score": 0.5437,
+     "iou": 0.5437,
+     "tracking": -0.0058,
+     "stroke_ratio": 1.001
+    },
+    {
+     "family": "Manrope",
+     "weight": 600,
+     "italic": false,
+     "score": 0.5284,
+     "iou": 0.5452,
+     "tracking": 0.048,
+     "stroke_ratio": 1.473
+    },
+    {
+     "family": "Montserrat",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4979,
+     "iou": 0.5037,
+     "tracking": 0.0297,
+     "stroke_ratio": 1.641
+    },
+    {
+     "family": "Varela Round",
+     "weight": 400,
+     "italic": false,
+     "score": 0.4604,
+     "iou": 0.4911,
+     "tracking": 0.0712,
+     "stroke_ratio": 1.735
+    }
+   ],
+   "size": 76.0,
+   "cap_height": 55,
+   "x_height": 37,
+   "font": {
+    "family": "Outfit",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/Outfit-700.ttf",
+    "source": "https://fonts.google.com/specimen/Outfit",
+    "score": 0.7518,
+    "margin": 0.0249,
+    "match": "fair"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "Silent",
+   "fill": "#fefdfe",
+   "box": [
+    157,
+    238,
+    368,
+    292
+   ],
+   "size": 80.0,
+   "tracking": 0.6,
+   "x": 156.0,
+   "baseline": 293.5
+  },
+  {
+   "line": 0,
+   "style": 1,
+   "text": "Killer",
+   "fill": "#fd247a",
+   "box": [
+    393,
+    232,
+    584,
+    288
+   ],
+   "size": 76.0,
+   "tracking": 1.6,
+   "x": 388.0,
+   "baseline": 287.0
+  },
+  {
+   "line": 1,
+   "style": 0,
+   "text": "On The Moon!",
+   "fill": "#fefefe",
+   "box": [
+    116,
+    327,
+    621,
+    386
+   ],
+   "size": 80.0,
+   "tracking": 0.18,
+   "x": 113.0,
+   "baseline": 384.5
+  }
+ ],
+ "picture": [
+  739,
+  1438
+ ],
+ "reading": {
+  "lines": [
+   "Silent Killer",
+   "On The Moon!"
+  ],
+  "styles": [
+   {
+    "look": "heavy rounded geometric sans, white",
+    "fonts": [
+     {
+      "family": "Fredoka",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Nunito",
+      "weight": 900,
+      "italic": false
+     },
+     {
+      "family": "Poppins",
+      "weight": 800,
+      "italic": false
+     },
+     {
+      "family": "Varela Round",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "family": "Baloo 2",
+      "weight": 800,
+      "italic": false
+     }
+    ]
+   },
+   {
+    "look": "heavy rounded geometric sans, pink",
+    "fonts": [
+     {
+      "family": "Fredoka",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Nunito",
+      "weight": 900,
+      "italic": false
+     },
+     {
+      "family": "Poppins",
+      "weight": 800,
+      "italic": false
+     },
+     {
+      "family": "Varela Round",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "family": "Baloo 2",
+      "weight": 800,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "Silent ",
+    "style": 0
+   },
+   {
+    "text": "Killer",
+    "style": 1
+   },
+   {
+    "text": "On The Moon!",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"156.0\" y=\"293.5\" font-family=\"&apos;Outfit&apos;\" font-weight=\"700\" font-style=\"normal\" font-size=\"80.0\" letter-spacing=\"0.60\" fill=\"#fefdfe\" xml:space=\"preserve\">Silent</text>\n<text x=\"388.0\" y=\"287.0\" font-family=\"&apos;Outfit&apos;\" font-weight=\"700\" font-style=\"normal\" font-size=\"76.0\" letter-spacing=\"1.60\" fill=\"#fd247a\" xml:space=\"preserve\">Killer</text>\n<text x=\"113.0\" y=\"384.5\" font-family=\"&apos;Outfit&apos;\" font-weight=\"700\" font-style=\"normal\" font-size=\"80.0\" letter-spacing=\"0.18\" fill=\"#fefefe\" xml:space=\"preserve\">On The Moon!</text>",
+ "drawn_by": "browser",
+ "diff": 0.0634,
+ "seconds": 1.6
+}

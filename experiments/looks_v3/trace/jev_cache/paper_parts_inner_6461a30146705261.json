@@ -1,0 +1,89 @@
+{
+ "tag": "paper_parts_inner",
+ "answers": {
+  "cap": {
+   "type": "box",
+   "box": {
+    "top": 0.03,
+    "bottom": 0.32,
+    "left": 0.19,
+    "right": 0.76
+   },
+   "confidence": 0.76
+  },
+  "cap_badge": {
+   "type": "box",
+   "box": {
+    "top": 0.05,
+    "bottom": 0.25,
+    "left": 0.37,
+    "right": 0.64
+   },
+   "confidence": 0.88
+  },
+  "face": {
+   "type": "box",
+   "box": {
+    "top": 0.31,
+    "bottom": 0.67,
+    "left": 0.23,
+    "right": 0.81
+   },
+   "confidence": 0.38
+  },
+  "glasses": {
+   "type": "box",
+   "box": {
+    "top": 0.32,
+    "bottom": 0.46,
+    "left": 0.26,
+    "right": 0.77
+   },
+   "confidence": 0.79
+  },
+  "beard": {
+   "type": "box",
+   "box": {
+    "top": 0.47,
+    "bottom": 0.64,
+    "left": 0.4,
+    "right": 0.65
+   },
+   "confidence": 0.68
+  },
+  "jacket": {
+   "type": "box",
+   "box": {
+    "top": 0.6,
+    "bottom": 1.0,
+    "left": 0.06,
+    "right": 0.93
+   },
+   "confidence": 0.84
+  },
+  "tshirt": {
+   "type": "box",
+   "box": {
+    "top": 0.68,
+    "bottom": 0.98,
+    "left": 0.35,
+    "right": 0.65
+   },
+   "confidence": 0.75
+  }
+ },
+ "latency_s": 0.35,
+ "usage": {
+  "input_tokens": 1366,
+  "output_tokens": 124
+ },
+ "image_size": [
+  540,
+  639
+ ],
+ "questions": 7,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

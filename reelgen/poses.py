@@ -43,15 +43,34 @@ def _rig(svg: str, m: dict) -> dict:
             "head_bbox": (m.get("parts") or {}).get("head"), "accessories": info.get("accessories")}
 
 
+def _merge(bible_path: Path, chars: list[dict], previews: dict | None = None) -> None:
+    """Write these characters' poses (and pose-sheet previews) into bible.json under the design kit's lock, so set
+    angles, props and views drawn at the same time aren't overwritten."""
+    from reelgen import design   # design doesn't import this module; imported late to keep startup light
+
+    by_id = {c["id"]: c for c in chars}
+
+    def fn(b: dict) -> None:
+        for x in b["characters"]:
+            if x["id"] in by_id:
+                x["poses"] = by_id[x["id"]]["poses"]
+        if previews:
+            b.setdefault("previews", {}).update(previews)
+
+    design._update(bible_path, fn)
+
+
 def _pose_order(names) -> list[str]:
     order = list(POSES)
     return sorted(names, key=lambda n: order.index(n) if n in order else 99)
 
 
-def ensure_poses(bible_path: Path, cfg: dict, poses=DEFAULT_POSES, characters=None, force: bool = False) -> dict:
+def ensure_poses(bible_path: Path, cfg: dict, poses=DEFAULT_POSES, characters=None, force: bool = False,
+                 briefs: dict | None = None) -> dict:
     """Draw the missing pose SVGs for the given characters, write them next to the bible, record them in
     bible.json and render one pose sheet per character. Returns {"added": [(cid, pose)], "failed":
-    [(cid, pose, problems)], "sheets": {cid: Path}}."""
+    [(cid, pose, problems)], "sheets": {cid: Path}}. `briefs` ({pose: brief}) replaces POSES[pose]["brief"] for
+    this call (an armchair for one story, a hospital bed for another)."""
     console = Console()
     say = console.print
     bible_path = Path(bible_path).resolve()
@@ -114,7 +133,7 @@ def ensure_poses(bible_path: Path, cfg: dict, poses=DEFAULT_POSES, characters=No
         try:
             data = llm.ask("s4_pose_svg", {
                 "character": char_info, "standing_svg": standing_txt[c["id"]], "pose": pose,
-                "pose_brief": spec["brief"], "viewbox": f"0 0 {vb[0]} {vb[1]}", "ground": f"{gr[0]} {gr[1]}",
+                "pose_brief": (briefs or {}).get(pose) or spec["brief"], "viewbox": f"0 0 {vb[0]} {vb[1]}", "ground": f"{gr[0]} {gr[1]}",
             }, schema=SVG_SCHEMA, model=model, effort="high", max_tokens=64000, validate=validate, retries=2)
         except StageError as e:
             say(f"[red]✗ {c['id']} {pose}[/red]  {e}", highlight=False)
@@ -136,7 +155,7 @@ def ensure_poses(bible_path: Path, cfg: dict, poses=DEFAULT_POSES, characters=No
             list(ex.map(one, tasks))
     for c in chars:  # keep a stable order
         c["poses"] = {k: c["poses"][k] for k in _pose_order(c["poses"])}
-    _save(bible_path, bible)
+    _merge(bible_path, chars)
 
     sheets: dict[str, Path] = {}
     draw = {}
@@ -146,8 +165,5 @@ def ensure_poses(bible_path: Path, cfg: dict, poses=DEFAULT_POSES, characters=No
                              for k, v in c["poses"].items()}
     if draw:
         sheets = render_pose_sheets(cfg, bible, draw, cdir)
-        bible.setdefault("previews", {})
-        for cid, path in sheets.items():
-            bible["previews"][f"poses_{cid}"] = f"characters/{Path(path).name}"
-        _save(bible_path, bible)
+        _merge(bible_path, chars, {f"poses_{cid}": f"characters/{Path(path).name}" for cid, path in sheets.items()})
     return {"added": added, "failed": failed, "sheets": sheets}

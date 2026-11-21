@@ -1,0 +1,2195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reel rulebook game</title>
+<style>
+:root {
+  --bg: #fafaf8; --card: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --border: #dedcd6; --soft: #f1f0ec;
+  --accent: #2f5fd0; --green: #1a7f45; --red: #c23030; --grey: #8a8a85; --orange: #c46a12; --slate: #51627a;
+  --green-bg: #e1f3e8; --red-bg: #fbe4e4; --grey-bg: #ebebe8; --orange-bg: #fdecd6; --slate-bg: #e4e9f0; --accent-bg: #e5ecfb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111110; --card: #1a1a18; --text: #ecece8; --muted: #9a9a94; --border: #34342f; --soft: #232321;
+    --accent: #7fa3f5; --green: #5cc88a; --red: #f08080; --grey: #9a9a94; --orange: #f0a35c; --slate: #9db0cc;
+    --green-bg: #17301f; --red-bg: #371a1a; --grey-bg: #2a2a27; --orange-bg: #382711; --slate-bg: #222b38; --accent-bg: #1c2740;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow-x: hidden; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+header.top { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: flex-start; }
+header.top h1 { margin: 0; font-size: 22px; }
+.pill.job-ready { background: var(--accent-bg); color: var(--accent); }
+.pill.job-running { background: var(--orange-bg); color: var(--orange); }
+.pill.job-done { background: var(--green-bg); color: var(--green); }
+.pill.job-failed { background: var(--red-bg); color: var(--red); }
+.pill.job-queued { background: var(--slate-bg); color: var(--slate); }
+.pill.job-waiting { background: var(--orange-bg); color: var(--orange); }
+.pill.job-cancelled { background: var(--grey-bg); color: var(--muted); }
+.drop { border: 2px dashed var(--border); border-radius: 10px; padding: 16px; text-align: center; color: var(--muted); }
+.drop.over { border-color: var(--accent); background: var(--accent-bg); }
+.formgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 16px; margin: 16px 0; }
+.formgrid label { display: block; font-size: 12px; color: var(--muted); }
+.formgrid input, .formgrid select { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); }
+.bar { height: 6px; border-radius: 999px; background: var(--grey-bg); overflow: hidden; margin-top: 4px; }
+.bar > i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+.spin { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--orange-bg); border-top-color: var(--orange); animation: spin 0.9s linear infinite; vertical-align: -2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 50% { opacity: .35; } }
+.stages { list-style: none; margin: 8px 0; padding: 0; }
+.stages li { display: grid; grid-template-columns: 90px 1fr; gap: 4px 16px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.stages li:last-child { border-bottom: 0; }
+.stages .pill { text-align: center; }
+.grid { display: grid; gap: 4px; align-items: center; font-size: 12px; color: var(--muted); min-width: max-content; }
+.cell { width: 20px; height: 20px; border-radius: 4px; background: var(--grey-bg); justify-self: center; }
+.cell.running { background: var(--orange); animation: pulse 1.2s ease-in-out infinite; }
+.cell.done { background: var(--green); }
+.cell.failed { background: var(--red); }
+.logbox { font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; background: var(--soft); border-radius: 8px; padding: 8px 12px; max-height: 220px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+video.player { width: 100%; max-width: 360px; border-radius: 10px; background: #000; display: block; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+button.btn { font: inherit; font-size: 13px; padding: 6px 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); border-radius: 8px; cursor: pointer; }
+button.btn:disabled { opacity: .6; cursor: default; }
+.tabs { display: flex; gap: 8px; margin: 16px 0; border-bottom: 1px solid var(--border); }
+.tabs a { padding: 8px 14px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a.on { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.tabs a:hover { text-decoration: none; color: var(--text); }
+h2 { font-size: 18px; margin: 24px 0 8px; }
+h3 { font-size: 15px; margin: 16px 0 8px; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 16px 0; }
+.notice { background: var(--accent-bg); border: 1px solid var(--border); border-radius: 10px; padding: 8px 16px; margin: 8px 0 16px; }
+.err { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); border-radius: 10px; padding: 16px; margin: 16px 0; }
+.loading { color: var(--muted); padding: 24px 0; }
+.tw { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--card); margin: 8px 0 16px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 14px; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+tr.link { cursor: pointer; }
+tr.link:hover td { background: var(--soft); }
+td.num, th.num { text-align: right; white-space: nowrap; }
+td.wrapcell { min-width: 220px; overflow-wrap: anywhere; }
+.pos { color: var(--green); } .neg { color: var(--red); } .zero { color: var(--grey); }
+.pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--grey-bg); color: var(--muted); white-space: nowrap; border: 1px solid transparent; }
+.pill.win, .pill.scored { background: var(--green-bg); color: var(--green); }
+.pill.loss { background: var(--red-bg); color: var(--red); }
+.pill.obvious { background: var(--grey-bg); color: var(--grey); }
+.pill.shared_miss, .pill.dealt { background: var(--orange-bg); color: var(--orange); }
+.pill.cannot_tell { background: var(--slate-bg); color: var(--slate); }
+.pill.not_counted { background: transparent; border: 1px dashed var(--muted); color: var(--muted); }
+.pill.in_play { background: var(--accent-bg); color: var(--accent); }
+.pill.conf { background: var(--accent-bg); color: var(--accent); font-variant-numeric: tabular-nums; }
+.badge { font-weight: 600; font-variant-numeric: tabular-nums; padding: 2px 10px; border-radius: 999px; font-size: 13px; }
+.badge.pos { background: var(--green-bg); } .badge.neg { background: var(--red-bg); } .badge.zero { background: var(--grey-bg); }
+.cardhead { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.cardhead h3 { margin: 0; font-size: 16px; }
+.cardhead .meta { display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+blockquote { margin: 8px 0; padding: 8px 16px; border-left: 3px solid var(--border); background: var(--soft); border-radius: 0 8px 8px 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+pre.notes { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); padding: 16px; border-radius: 8px; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; margin: 8px 0 0; }
+details { margin: 8px 0; }
+summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.shots { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.shot { display: block; text-align: center; font-size: 12px; color: var(--muted); }
+.shot img { width: 110px; border-radius: 8px; display: block; border: 1px solid var(--border); background: var(--soft); min-height: 60px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+.col { border: 1px solid var(--border); border-radius: 10px; padding: 8px 16px 16px; min-width: 0; }
+.col h4 { margin: 8px 0; font-size: 14px; }
+.cand { padding: 8px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.cand:last-of-type { border-bottom: 0; }
+.cand .said { font-size: 16px; font-weight: 600; margin: 4px 0; }
+.chips { display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: center; margin: 4px 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.chip { background: var(--soft); border-radius: 6px; padding: 0 8px; }
+.note { color: var(--muted); font-style: italic; font-size: 13px; }
+.fair { color: var(--muted); font-size: 12px; margin-top: 16px; overflow-wrap: anywhere; }
+.fair .bad { color: var(--red); font-weight: 600; }
+ul.plain { margin: 4px 0 8px; padding-left: 20px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; }
+.chipbtn { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer; }
+.chipbtn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+input.search { font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); min-width: 200px; flex: 1; max-width: 360px; }
+.row { display: grid; grid-template-columns: 56px 1fr auto auto auto; gap: 8px 16px; align-items: start; padding: 8px 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.row:last-child { border-bottom: 0; }
+.row:hover { background: var(--soft); }
+.row .id { font-weight: 700; }
+.row .st { overflow-wrap: anywhere; }
+.row .tags { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; max-width: 300px; }
+.tag { font-size: 12px; padding: 0 8px; border-radius: 6px; background: var(--soft); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+@media (max-width: 760px) { .row { grid-template-columns: 48px 1fr; } .row .tags { justify-content: flex-start; max-width: none; grid-column: 2; } .row .netc, .row .rc { grid-column: 2; } }
+.section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin: 8px 0 16px; overflow: hidden; }
+.section .none { padding: 8px 16px; color: var(--muted); }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); flex-wrap: wrap; margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+.facts { color: var(--muted); font-size: 14px; margin: 4px 0 16px; }
+.bigstate { font-size: 20px; line-height: 1.4; margin: 8px 0 16px; overflow-wrap: anywhere; }
+.factlist { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 8px 0 16px; font-size: 14px; }
+.factlist dt { color: var(--muted); } .factlist dd { margin: 0; overflow-wrap: anywhere; }
+.sur { margin: 4px 0; }
+.sur b { font-size: 13px; }
+.beat { border: 1px solid var(--border); border-radius: 10px; padding: 8px 16px; background: var(--card); min-width: 0; overflow-wrap: anywhere; }
+.beat.empty { border-style: dashed; background: transparent; color: var(--muted); }
+.beat.diff { border-left: 3px solid var(--orange); background: var(--orange-bg); }
+.beat .said { font-size: 17px; font-weight: 600; margin: 4px 0; }
+.beat .bnotes { font-size: 13px; margin: 8px 0 4px; }
+.beat .lbl { display: none; font-size: 12px; color: var(--muted); }
+@media (max-width: 760px) { .beat .lbl { display: inline; } .beat.empty { display: none; } }
+.pill.rid { background: var(--slate-bg); color: var(--slate); }
+.pill.rid.strong { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.warn { background: var(--orange-bg); color: var(--orange); border: 1px solid var(--orange); border-radius: 8px; padding: 8px 16px; margin: 8px 0; font-size: 13px; }
+.warn ul { margin: 4px 0 0; padding-left: 20px; }
+textarea.big { display: block; width: 100%; min-height: 140px; margin-top: 4px; font: inherit; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); resize: vertical; }
+.formgrid textarea, .formgrid input[type=text] { display: block; width: 100%; margin-top: 4px; font: inherit; font-size: 14px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); }
+.pickrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.pickrow select { font: inherit; font-size: 14px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); }
+.chipbtn .pill { margin-left: 4px; }
+.qstrip { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; margin: 16px 0; padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); font-size: 14px; }
+.qstrip b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.linkbox { display: block; width: 100%; min-height: 96px; margin-top: 8px; font: inherit; font-size: 14px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); resize: vertical; }
+.statstrip { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 8px 0; }
+.statstrip div { min-width: 64px; }
+.statstrip b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.statstrip span { font-size: 12px; color: var(--muted); }
+.statstrip.small b { font-size: 15px; }
+.pbline { padding: 4px 0; overflow-wrap: anywhere; }
+.pat { border: 1px solid var(--border); border-radius: 10px; padding: 8px 16px; margin: 8px 0; background: var(--card); overflow-wrap: anywhere; }
+.pill.against { background: var(--red-bg); color: var(--red); }
+.hbar { display: grid; grid-template-columns: 160px 1fr 90px; gap: 8px; align-items: center; font-size: 13px; padding: 2px 0; }
+.hbar .track { height: 10px; background: var(--grey-bg); border-radius: 999px; overflow: hidden; }
+.hbar .track > i { display: block; height: 100%; background: var(--accent); }
+.tl { position: relative; margin: 8px 0 0; }
+.tl .marks { position: relative; height: 18px; font-size: 12px; line-height: 18px; }
+.tl .marks span { position: absolute; transform: translateX(-50%); cursor: default; }
+.tl .tbar { position: relative; height: 24px; border-radius: 6px; background: var(--grey-bg); overflow: hidden; }
+.tl .tbar i { position: absolute; top: 0; bottom: 0; border-right: 1px solid var(--card); }
+.tl .ticks { position: relative; height: 18px; font-size: 11px; color: var(--muted); }
+.tl .ticks span { position: absolute; transform: translateX(-50%); }
+.hookbox { border-left: 3px solid var(--accent); background: var(--soft); border-radius: 0 8px 8px 0; padding: 8px 16px; margin: 8px 0; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Reel rulebook game</h1>
+      <div class="sub" id="hdrline">Loading…</div>
+    </div>
+    <div class="right">
+      <span class="small muted" id="builtat"></span>
+      <button class="btn" id="refresh" type="button">Refresh</button>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"></main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- helpers ---------- */
+  var MINUS = "−";
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    if (attrs) {
+      for (var k in attrs) {
+        var v = attrs[k];
+        if (v == null || v === false) continue;
+        if (k === "class") el.className = v;
+        else if (k === "text") el.textContent = v;
+        else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, v === true ? "" : v);
+      }
+    }
+    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    return el;
+  }
+  function add(el, c) {
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { add(el, x); }); return; }
+    if (typeof c === "string" || typeof c === "number") el.appendChild(document.createTextNode(String(c)));
+    else el.appendChild(c);
+  }
+  function isNum(v) { return typeof v === "number" && isFinite(v); }
+  function f2(v) { return isNum(v) ? v.toFixed(2) : "—"; }
+  function sgn(v) {
+    if (!isNum(v)) return "—";
+    var s = Math.abs(v).toFixed(2);
+    if (v > 0.05 || (v > 0 && s !== "0.00")) return "+" + s;
+    if (v < 0 && s !== "0.00") return MINUS + s;
+    return s;
+  }
+  function cls(v) { return !isNum(v) ? "zero" : v > 0.05 ? "pos" : v < -0.05 ? "neg" : "zero"; }
+  function lead(v) { return h("span", { class: cls(v), text: sgn(v) }); }
+  function tm(v) {
+    if (!isNum(v)) return "—";
+    var s = Math.round(v), m = Math.floor(s / 60), r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+  function tmAny(v) { return isNum(v) ? tm(v) : (v == null || v === "" ? "—" : String(v)); }
+  function views(v) { return isNum(v) ? v.toLocaleString("en-US") : "—"; }
+  function rate1(v) { return isNum(v) ? v.toFixed(1) : "—"; }
+  function statItems(items) {
+    return h("div", { class: "statstrip" }, items.map(function (it) {
+      return h("div", {}, h("b", { text: it[1] }), h("span", { text: it[0] }));
+    }));
+  }
+  function txt(v) { return v == null || v === "" ? "—" : String(v); }
+  function dateOnly(v) { return v ? String(v).slice(0, 10) : "—"; }
+  function readable(v) {
+    if (!v) return "—";
+    var d = new Date(v);
+    if (isNaN(d.getTime())) return String(v);
+    return d.toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  }
+  function clockOf(v) {
+    var d = new Date(v);
+    return isNaN(d.getTime()) ? String(v || "") : d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  }
+  function enc(s) { return encodeURIComponent(String(s)); }
+  function link(href, text) { return h("a", { href: href, text: text }); }
+  var RESULT = { win: "Win", obvious: "Obvious", loss: "Loss", shared_miss: "Shared miss", cannot_tell: "Can't tell", not_counted: "Not counted" };
+  function resultPill(r) { return h("span", { class: "pill " + (RESULT[r] ? r : ""), text: RESULT[r] || txt(r) }); }
+  var STATUS = { scored: "Scored", in_play: "Being played", dealt: "Dealt" };
+  function statusPill(s) { return h("span", { class: "pill " + s, text: STATUS[s] || txt(s) }); }
+  var RANKS = { core_rule: "Core rule", rule: "Rule", hypothesis: "Hypothesis" };
+  var STATES = { core_rule: "core rule", rule: "rule", hypothesis: "hypothesis", bench: "on the bench", common_sense: "common sense", technique: "technique", retired: "retired", active: "active" };
+  function stateName(s) { return STATES[s] || (s == null ? "—" : String(s)); }
+  function entryStatusLabel(e) {
+    if (e.status === "active") return RANKS[e.rank] || txt(e.rank);
+    return stateName(e.status);
+  }
+  var ROLES = { book: "with the rulebook", twin: "without it", judge: "judge", briefer: "note-taker" };
+  function wrap(table) { return h("div", { class: "tw" }, table); }
+  function th(t, c) { return h("th", { class: c || "", text: t }); }
+  function td(content, c) { return h("td", { class: c || "" }, content); }
+
+  /* ---------- api ---------- */
+  var SERVER_HINT = " — is the server running? Start it with: python game/server.py";
+  function api(path, opts) {
+    return fetch(path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error((j && j.error) || ("HTTP " + r.status));
+        return j;
+      });
+    });
+  }
+  function failBox(what, e) {
+    return h("div", { class: "err" }, "Could not load " + what + SERVER_HINT + (e && e.message ? " (" + e.message + ")" : ""));
+  }
+
+  /* ---------- state ---------- */
+  var overview = null;
+  var viewEl = document.getElementById("view");
+  var token = 0;
+  var entryFilter = "active";
+  var entrySearch = "";
+  var entriesCache = null;
+
+  /* ---------- header ---------- */
+  function renderHeader(route) {
+    var line = document.getElementById("hdrline");
+    var built = document.getElementById("builtat");
+    if (overview) {
+      var m = overview.meta || {}, c = overview.counts || {};
+      line.textContent = "Rulebook version " + txt(m.rulebook_version) + " · updated " + dateOnly(m.rulebook_updated) +
+        " · " + txt(c.reels_scored) + (c.reels_scored === 1 ? " reel played · " : " reels played · ") +
+        txt(c.active) + (c.active === 1 ? " active belief" : " active beliefs");
+      built.textContent = m.built_at ? "data from " + clockOf(m.built_at) : "";
+    } else {
+      line.textContent = "Loading…";
+      built.textContent = "";
+    }
+    var tabs = document.getElementById("tabs");
+    tabs.textContent = "";
+    tabs.appendChild(h("a", { href: "#/reels", class: route.tab === "reels" ? "on" : "", text: "Reels" }));
+    tabs.appendChild(h("a", { href: "#/rulebook", class: route.tab === "rulebook" ? "on" : "", text: "Rulebook" }));
+    tabs.appendChild(h("a", { href: "#/playbook", class: route.tab === "playbook" ? "on" : "", text: "Playbook" }));
+    tabs.appendChild(h("a", { href: "#/play", class: route.tab === "play" ? "on" : "", text: "Play a reel" }));
+    tabs.appendChild(h("a", { href: "#/write", class: route.tab === "write" ? "on" : "", text: "Write a script" }));
+  }
+
+  document.getElementById("refresh").addEventListener("click", function () {
+    var b = this;
+    b.disabled = true; b.textContent = "Updating…";
+    api("/api/sync", { method: "POST" }).then(function (j) {
+      if (j && j.ok === false) throw new Error(j.error || "sync failed");
+      entriesCache = null;
+      b.disabled = false; b.textContent = "Refresh";
+      route();
+    }).catch(function (e) {
+      b.disabled = false; b.textContent = "Refresh";
+      viewEl.insertBefore(h("div", { class: "err" }, "Could not update" + SERVER_HINT + " (" + e.message + ")"), viewEl.firstChild);
+    });
+  });
+
+  /* ---------- routing ---------- */
+  function parse() {
+    var p = (location.hash || "#/reels").replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+    if (p[0] === "playbook") return { tab: "playbook", view: "playbook", format: p[1] || "" };
+    if (p[0] === "play") return p[1] ? { tab: "play", view: "job", id: p[1] } : { tab: "play", view: "play" };
+    if (p[0] === "write") {
+      if (p[1] && p[2] === "compare" && p[3] && p[4]) return { tab: "write", view: "compare", id: p[1], a: Number(p[3]), b: Number(p[4]) };
+      return p[1] ? { tab: "write", view: "script", id: p[1] } : { tab: "write", view: "write" };
+    }
+    if (p[0] === "rulebook" && p[1] === "performance") return { tab: "rulebook", view: "performance" };
+    if (p[0] === "rulebook") return p[1] ? { tab: "rulebook", view: "belief", id: p[1] } : { tab: "rulebook", view: "rulebook" };
+    if (p[0] === "reels" && p[1]) return { tab: "reels", view: "reel", id: p[1] };
+    return { tab: "reels", view: "reels" };
+  }
+  function route() {
+    var r = parse();
+    var my = ++token;
+    stopPoll();
+    renderHeader(r);
+    viewEl.textContent = "";
+    viewEl.appendChild(h("div", { class: "loading", text: "Loading…" }));
+    window.scrollTo(0, 0);
+    api("/api/overview").then(function (ov) {
+      overview = ov;
+      if (my !== token) return;
+      renderHeader(r);
+      var what = r.view === "reel" ? "reel " + r.id : r.view === "belief" ? "belief " + r.id : r.view === "rulebook" ? "the rulebook" : r.view === "performance" ? "what goes with doing well" : r.view === "job" ? "this game" : r.view === "play" ? "the games" : r.view === "write" ? "the scripts" : r.view === "playbook" ? "the playbook" : r.view === "script" || r.view === "compare" ? "this script" : "the reels";
+      var p;
+      if (r.view === "reels") p = Promise.resolve(viewReels());
+      else if (r.view === "play") p = api("/api/jobs").then(viewPlay);
+      else if (r.view === "playbook") p = api("/api/playbook" + (r.format ? "?format=" + enc(r.format) : "")).then(function (d) { return viewPlaybook(d, my, r.format); });
+      else if (r.view === "write") p = api("/api/scripts").then(viewWrite);
+      else if (r.view === "script") p = api("/api/scripts/" + enc(r.id)).then(function (d) { return viewScript(d, my, r); });
+      else if (r.view === "compare") p = api("/api/scripts/" + enc(r.id)).then(function (d) { return viewCompare(d, r); });
+      else if (r.view === "job") p = api("/api/jobs/" + enc(r.id)).then(function (j) { return viewJob(j, my, r); });
+      else if (r.view === "reel") p = api("/api/reels/" + enc(r.id)).then(viewReel);
+      else if (r.view === "performance") p = api("/api/performance?metric=" + enc(perfMetric)).then(viewPerformance);
+      else if (r.view === "rulebook") p = (entriesCache ? Promise.resolve(entriesCache) : api("/api/entries")).then(function (e) { entriesCache = e; return viewRulebook(e); });
+      else p = api("/api/entries/" + enc(r.id)).then(viewBelief);
+      return p.then(function (node) {
+        if (my !== token) return;
+        viewEl.textContent = "";
+        viewEl.appendChild(node);
+      }).catch(function (e) {
+        if (my !== token) return;
+        viewEl.textContent = "";
+        viewEl.appendChild(failBox(what, e));
+      });
+    }).catch(function (e) {
+      if (my !== token) return;
+      viewEl.textContent = "";
+      viewEl.appendChild(failBox("the data", e));
+    });
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ---------- Reels view ---------- */
+  function chart(reels) {
+    var NS = "http://www.w3.org/2000/svg";
+    function s(tag, a) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); return e; }
+    var list = reels.filter(function (r) { return r.status === "scored" && isNum(r.lead); }).slice().reverse();
+    if (!list.length) return null;
+    var groupW = 90, padL = 36, padR = 12, top = 12, bot = 28;
+    var W = padL + padR + list.length * groupW, H = 200;
+    var vals = [];
+    list.forEach(function (r) { vals.push(r.lead); if (isNum(r.hook_lead)) vals.push(r.hook_lead); });
+    var mx = Math.max.apply(null, vals.concat([1])), mn = Math.min.apply(null, vals.concat([-1]));
+    mx = Math.ceil(mx); mn = Math.floor(mn);
+    var plotH = H - top - bot;
+    function y(v) { return top + (mx - v) / (mx - mn) * plotH; }
+    var svg = s("svg", { viewBox: "0 0 " + W + " " + H, width: W, height: H, role: "img", "aria-label": "Lead per reel" });
+    for (var t = mn; t <= mx; t++) {
+      svg.appendChild(s("line", { x1: padL, x2: W - padR, y1: y(t), y2: y(t), stroke: t === 0 ? "var(--muted)" : "var(--border)", "stroke-width": t === 0 ? 1.5 : 1 }));
+      var lab = s("text", { x: padL - 6, y: y(t) + 4, "text-anchor": "end", "font-size": 10, fill: "var(--muted)" });
+      lab.textContent = String(t); svg.appendChild(lab);
+    }
+    list.forEach(function (r, i) {
+      var gx = padL + i * groupW + groupW / 2;
+      [["Lead", r.lead, -24], ["Hook lead", r.hook_lead, 4]].forEach(function (b) {
+        if (!isNum(b[1])) return;
+        var y0 = y(0), y1 = y(b[1]);
+        var rect = s("rect", { x: gx + b[2], y: Math.min(y0, y1), width: 20, height: Math.max(1, Math.abs(y1 - y0)), rx: 3, fill: b[1] >= 0 ? "var(--green)" : "var(--red)", opacity: b[0] === "Lead" ? 1 : 0.55 });
+        var ti = s("title", {}); ti.textContent = r.id + " · " + b[0] + " " + sgn(b[1]); rect.appendChild(ti);
+        svg.appendChild(rect);
+      });
+      var l = s("text", { x: gx, y: H - 10, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" });
+      l.textContent = r.id; svg.appendChild(l);
+    });
+    var box = h("div", { class: "tw" }, h("div", { style: "padding:8px 16px" }, svg));
+    var leg = h("div", { class: "legend" },
+      h("span", {}, h("i", { style: "background:var(--green)" }), "Lead (solid)"),
+      h("span", {}, h("i", { style: "background:var(--green);opacity:.55" }), "Hook lead (lighter)"),
+      h("span", {}, h("i", { style: "background:var(--red)" }), "Red means below zero"));
+    return h("div", {}, box, leg);
+  }
+
+  function viewReels() {
+    var reels = overview.reels || [];
+    var root = h("div");
+    reels.filter(function (r) { return r.status === "in_play"; }).forEach(function (r) {
+      root.appendChild(h("div", { class: "notice", text: r.id + " is being played: its details stay hidden until the guesses are locked." }));
+    });
+    root.appendChild(h("h2", { text: "How the rulebook did" }));
+    var c = chart(reels);
+    if (c) {
+      root.appendChild(c);
+      root.appendChild(h("p", { class: "muted small", text: "How much better the guess with the rulebook did than the guess without it (points out of 12)." }));
+    } else root.appendChild(h("p", { class: "muted", text: "No reel has been scored yet." }));
+    root.appendChild(h("h2", { text: "All reels" }));
+    if (!reels.length) { root.appendChild(h("p", { class: "muted", text: "No reels yet." })); return root; }
+    var heads = ["Reel", "Video", "Creator", "Views", "Shares", "Share rate", "Views/day", "Followers", "Format", "Length", "Played", "Rounds", "With the rulebook", "Without it", "Lead", "Hook lead", "Status"];
+    var numc = { Views: 1, Shares: 1, "Share rate": 1, "Views/day": 1, Followers: 1, Length: 1, Rounds: 1, "With the rulebook": 1, "Without it": 1, Lead: 1, "Hook lead": 1 };
+    var tr0 = h("tr", {}, heads.map(function (x) {
+      var c = th(x, numc[x] ? "num" : "");
+      if (x === "Share rate") c.setAttribute("title", "shares per 1,000 views");
+      return c;
+    }));
+    var body = h("tbody");
+    reels.forEach(function (r) {
+      var tr = h("tr", { class: "link", onclick: function () { location.hash = "#/reels/" + enc(r.id); } },
+        td(h("b", {}, link("#/reels/" + enc(r.id), r.id))),
+        td(txt(r.source)), td(txt(r.creator)), td(views(r.views), "num"),
+        td(views(r.shares), "num"), td(rate1(r.share_rate), "num"), td(views(r.views_per_day), "num"), td(views(r.followers), "num"),
+        td(txt(r.format)),
+        td(isNum(r.duration) ? tm(r.duration) : "—", "num"), td(dateOnly(r.played)),
+        td(txt(r.rounds), "num"), td(f2(r.book_total), "num"), td(f2(r.twin_total), "num"),
+        td(lead(r.lead), "num"), td(lead(r.hook_lead), "num"), td(statusPill(r.status)));
+      body.appendChild(tr);
+    });
+    root.appendChild(wrap(h("table", {}, h("thead", {}, tr0), body)));
+    return root;
+  }
+
+  /* ---------- Reel view ---------- */
+  var LAYERS = [["job", "The line's job"], ["shape", "Shape and pace"], ["picture", "Picture"], ["topic", "Topic"]];
+
+  function scoreTable(d) {
+    var r = d.reel, L = d.layers;
+    var body = h("tbody");
+    function row(name, a, b, strong) {
+      var l = isNum(a) && isNum(b) ? a - b : null;
+      var tr = h("tr", {}, td(strong ? h("b", { text: name }) : name), td(f2(a), "num"), td(f2(b), "num"), td(lead(l), "num"));
+      body.appendChild(tr);
+    }
+    LAYERS.forEach(function (x) { row(x[1], L.book[x[0]], L.twin[x[0]]); });
+    row("Total of 12", r.book_total, r.twin_total, true);
+    row("Called the ending right", r.book_ends, r.twin_ends);
+    if (isNum(r.hook_book) || isNum(r.hook_twin)) row("Hook round alone", r.hook_book, r.hook_twin);
+    return wrap(h("table", {}, h("thead", {}, h("tr", {}, th("Layer"), th("With the rulebook", "num"), th("Without it", "num"), th("Lead", "num"))), body));
+  }
+
+  function candBlock(cands) {
+    var box = h("div");
+    if (!cands || !cands.length) { box.appendChild(h("p", { class: "muted", text: "No guesses." })); return box; }
+    cands.forEach(function (c) {
+      var d = h("div", { class: "cand" });
+      d.appendChild(h("span", { class: "pill conf", text: (isNum(c.confidence) ? c.confidence : "?") + "%" }));
+      d.appendChild(h("div", { class: "said", text: "“" + txt(c.said === "" ? null : c.said) + "”" }));
+      if (c.on_screen_text) d.appendChild(h("div", { text: "On screen: " + c.on_screen_text }));
+      if (c.shown) d.appendChild(h("div", { class: "muted small", text: "Shown: " + c.shown }));
+      d.appendChild(h("div", { class: "chips" },
+        h("span", { class: "chip", text: "Job " + txt(c.s_job) }), h("span", { class: "chip", text: "Shape " + txt(c.s_shape) }),
+        h("span", { class: "chip", text: "Picture " + txt(c.s_picture) }), h("span", { class: "chip", text: "Topic " + txt(c.s_topic) }),
+        h("b", { text: "= " + txt(c.total) + "/12" }),
+        h("span", { class: c.ends_right ? "pos" : "neg", text: "ending " + (c.ends_right ? "✓" : "✗") })));
+      if (c.note) d.appendChild(h("div", { class: "note", text: c.note }));
+      box.appendChild(d);
+    });
+    return box;
+  }
+
+  function claimsTable(claims) {
+    var body = h("tbody");
+    claims.forEach(function (c) {
+      body.appendChild(h("tr", {},
+        td(link("#/rulebook/" + enc(c.entry_id), c.entry_id), ""),
+        td([c.claim || "—", c.inverted ? h("div", { class: "muted small", text: "(the claim said the opposite of the belief)" }) : null], "wrapcell"),
+        td(txt(c.came_true)), td(c.twin_had_it == null ? "—" : c.twin_had_it ? "Yes" : "No"),
+        td(resultPill(c.result)), td(txt(c.why), "wrapcell")));
+    });
+    return wrap(h("table", {}, h("thead", {}, h("tr", {}, th("Belief"), th("Its claim"), th("Came true"), th("Other guess had it"), th("Result"), th("Why"))), body));
+  }
+
+  function auditText(a) {
+    var role = ROLES[a.role] || txt(a.role);
+    var out = Array.isArray(a.outside) ? a.outside : [];
+    if (out.length) return h("span", { class: "bad", text: role + ": LOOKED OUTSIDE: " + out.join(", ") });
+    return h("span", { text: role + ": read " + txt(a.files_read) + " file" + (a.files_read === 1 ? "" : "s") + ", all inside its folder" });
+  }
+
+  function roundCard(rd) {
+    var card = h("div", { class: "card" });
+    var title = rd.is_hook ? "Hook round · " + tm(rd.t0) + "–" + tm(rd.t1) : "Round " + rd.round + " · " + tm(rd.t0) + "–" + tm(rd.t1);
+    var meta = h("div", { class: "meta" }, h("span", { text: f2(rd.book_expected) + " vs " + f2(rd.twin_expected) }));
+    if (rd.scored === false) meta.appendChild(h("span", { class: "pill", text: "not scored yet" }));
+    else meta.appendChild(h("span", { class: "badge " + cls(rd.lead), text: sgn(rd.lead) }));
+    card.appendChild(h("div", { class: "cardhead" }, h("h3", { text: title }), meta));
+
+    if (rd.is_hook && rd.notes) {
+      card.appendChild(h("details", {}, h("summary", { text: "What the guessers were told" }), h("pre", { class: "notes", text: rd.notes })));
+    }
+    card.appendChild(h("h4", { text: "What really happened", style: "margin:16px 0 4px" }));
+    if (rd.actual_summary) card.appendChild(h("div", { text: rd.actual_summary, style: "overflow-wrap:anywhere" }));
+    if (rd.actual_said) card.appendChild(h("blockquote", { text: rd.actual_said }));
+    if (rd.shots && rd.shots.length) {
+      var sh = h("div", { class: "shots" });
+      rd.shots.forEach(function (s) {
+        sh.appendChild(h("a", { class: "shot", href: s.url, target: "_blank", rel: "noopener" },
+          h("img", { src: s.url, alt: "Screenshot at " + tm(s.t), loading: "lazy" }), tm(s.t)));
+      });
+      card.appendChild(sh);
+    }
+    var cands = rd.candidates || {};
+    function col(name, list, why) {
+      var c = h("div", { class: "col" }, h("h4", { text: name }), candBlock(list));
+      if (why) c.appendChild(h("details", {}, h("summary", { text: "Why it guessed this" }), h("div", { text: why, style: "white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-top:8px" })));
+      return c;
+    }
+    card.appendChild(h("div", { class: "cols" }, col("With the rulebook", cands.book, rd.book_reasoning), col("Without it", cands.twin, rd.twin_reasoning)));
+
+    if (rd.claims && rd.claims.length) {
+      card.appendChild(h("h4", { text: "Rulebook claims", style: "margin:8px 0 0" }));
+      card.appendChild(claimsTable(rd.claims));
+    }
+    var sur = rd.surprises || {};
+    var groups = [["both_missed", "Neither guess saw it coming"], ["only_book", "Only the guess with the rulebook got"], ["only_twin", "Only the guess without it got"]];
+    var any = groups.some(function (g) { return sur[g[0]] && sur[g[0]].length; });
+    if (any) {
+      card.appendChild(h("h4", { text: "Surprises", style: "margin:8px 0 4px" }));
+      groups.forEach(function (g) {
+        var items = sur[g[0]];
+        if (!items || !items.length) return;
+        card.appendChild(h("div", { class: "sur" }, h("b", { text: g[1] }), h("ul", { class: "plain" }, items.map(function (t) { return h("li", { text: t }); }))));
+      });
+    }
+    var fair = h("div", { class: "fair" });
+    var sha = function (s) { return s ? String(s).slice(0, 12) : "—"; };
+    fair.appendChild(document.createTextNode("Fair play: guesses locked " + readable(rd.locked_at) + " · reel sealed while guessing: " +
+      (rd.sealed_when_locked == null ? "—" : rd.sealed_when_locked ? "yes" : "no") +
+      " · fingerprints " + sha(rd.book_sha) + ", " + sha(rd.twin_sha)));
+    if (rd.audits && rd.audits.length) {
+      fair.appendChild(document.createTextNode(" · "));
+      rd.audits.forEach(function (a, i) {
+        if (i) fair.appendChild(document.createTextNode("; "));
+        fair.appendChild(auditText(a));
+      });
+    }
+    card.appendChild(fair);
+    return card;
+  }
+
+  function viewReel(d) {
+    var r = d.reel, root = h("div");
+    root.appendChild(h("p", {}, link("#/reels", "← All reels")));
+    root.appendChild(h("h2", { text: r.id + " · " + txt(r.source), style: "margin-top:8px", }));
+    var facts = [];
+    if (r.creator) facts.push("Creator: " + r.creator);
+    facts.push("Views: " + views(r.views));
+    facts.push("Format: " + txt(r.format));
+    facts.push("Length: " + (isNum(r.duration) ? tm(r.duration) : "—"));
+    facts.push("Played: " + dateOnly(r.played));
+    facts.push("Rulebook version " + txt(r.rulebook_version));
+    root.appendChild(h("div", { class: "facts", text: facts.join(" · ") }));
+    if (r.status === "scored" || r.status === "dealt") {
+      root.appendChild(statItems([["Views", views(r.views)], ["Likes", views(r.likes)], ["Comments", views(r.comments)],
+        ["Shares", views(r.shares)], ["Reposts", views(r.reposts)]]));
+      root.appendChild(h("div", { class: "facts", text: [
+        "Share rate: " + rate1(r.share_rate) + " per 1,000 views", "Like rate: " + rate1(r.like_rate) + " per 1,000 views",
+        "Views a day: " + views(r.views_per_day), "Views per follower: " + f2(r.views_per_follower),
+        "Followers: " + views(r.followers), "Posted: " + txt(r.posted), "Language: " + txt(r.language),
+        "Account: " + (((r.verified ? "verified " : "") + (r.account_type || "")).trim() || "—")].join(" · ") }));
+    }
+    if (r.url) root.appendChild(h("p", { class: "small" }, h("a", { href: /^https?:\/\//.test(r.url) ? r.url : "#", target: "_blank", rel: "noopener", text: r.url })));
+    if (r.status !== "in_play") { root.appendChild(anatomySlot(r.id)); root.appendChild(adviceSlot(r.id)); }
+    if (r.status !== "scored" || !d.layers) {
+      var msg = r.status === "in_play" ? "This reel is being played: its details stay hidden until the guesses are locked."
+        : "This reel has been dealt but not scored yet. Scores and rounds will appear here once it has been played.";
+      root.appendChild(h("div", { class: "notice" }, statusPill(r.status), " ", msg));
+      return root;
+    }
+    root.appendChild(h("h2", { text: "Scores" }));
+    root.appendChild(scoreTable(d));
+    root.appendChild(h("h2", { text: "Round by round" }));
+    if (!d.rounds || !d.rounds.length) root.appendChild(h("p", { class: "muted", text: "No rounds." }));
+    (d.rounds || []).forEach(function (rd) { root.appendChild(roundCard(rd)); });
+    return root;
+  }
+
+  /* ---------- Rulebook view ---------- */
+  var FILTERS = [["active", "Active"], ["bench", "On the bench"], ["common_sense", "Common sense"], ["technique", "Techniques"], ["waiting", "Waiting"], ["retired", "Retired"], ["all", "All"]];
+
+  function tally(e) {
+    var parts = [["Wins", e.wins], ["Obvious", e.obvious], ["Losses", e.losses], ["Shared misses", e.shared_misses]].filter(function (p) { return p[1]; });
+    var box = h("div", { class: "tags" });
+    if (!parts.length) box.appendChild(h("span", { class: "tag", text: "no claims yet" }));
+    parts.forEach(function (p) { box.appendChild(h("span", { class: "tag", text: p[0] + " " + p[1] })); });
+    return box;
+  }
+
+  function memberLinks(ids) {
+    var out = [];
+    (ids || []).forEach(function (id, i) { if (i) out.push(", "); out.push(ruleLink(id)); });
+    return out;
+  }
+  function entryRow(e) {
+    var st = h("div", { class: "st" }, e.statement || "—", " ", h("span", { class: "tag", text: "applies to: " + txt(e.applies_to) }));
+    if (e.waiting) st.appendChild(h("span", { class: "tag", style: "margin-left:4px", text: "waiting for a " + txt(e.applies_to) + " reel" }));
+    if (e.status === "technique" && e.technique) st.appendChild(h("div", { class: "muted small", text: e.technique }));
+    if (e.merged_into) st.appendChild(h("div", { class: "muted small" }, "→ family ", link("#/rulebook/" + enc(e.merged_into), e.merged_into)));
+    if (Array.isArray(e.family_of) && e.family_of.length) st.appendChild(h("div", { class: "muted small" }, "family of ", memberLinks(e.family_of)));
+    return h("div", { class: "row", onclick: function () { location.hash = "#/rulebook/" + enc(e.id); } },
+      h("div", { class: "id", text: e.id }),
+      st,
+      tally(e),
+      h("div", { class: "netc" }, h("span", { class: cls(e.net), text: sgn(e.net) })),
+      h("div", { class: "rc muted small", text: (e.reels_count || 0) + " reel" + (e.reels_count === 1 ? "" : "s") }));
+  }
+
+  function viewRulebook(entries) {
+    var root = h("div");
+    root.appendChild(h("p", { class: "muted", text: "Each belief starts as a hypothesis. It earns a win when its claim comes true and the guess without the rulebook missed it; a loss when its claim is wrong. Wins on several creators move it up to a rule and then a core rule; losses move it down or retire it." }));
+    root.appendChild(h("p", {}, link("#/rulebook/performance", "What goes with doing well →")));
+    var chips = h("div", { class: "filters" });
+    var search = h("input", { class: "search", type: "search", placeholder: "Search by id or statement", value: entrySearch });
+    var out = h("div");
+    function draw() {
+      chips.querySelectorAll("button").forEach(function (b) { b.className = "chipbtn" + (b.getAttribute("data-f") === entryFilter ? " on" : ""); });
+      out.textContent = "";
+      var q = entrySearch.trim().toLowerCase();
+      var list = entries.filter(function (e) { return !q || String(e.id).toLowerCase().indexOf(q) >= 0 || String(e.statement || "").toLowerCase().indexOf(q) >= 0; });
+      var secs = [["Core rules", function (e) { return e.status === "active" && e.rank === "core_rule"; }, "active"],
+        ["Rules", function (e) { return e.status === "active" && e.rank === "rule"; }, "active"],
+        ["Hypotheses", function (e) { return e.status === "active" && e.rank === "hypothesis"; }, "active"],
+        ["On the bench", function (e) { return e.status === "bench"; }, "bench"],
+        ["Common sense", function (e) { return e.status === "common_sense"; }, "common_sense"],
+        ["Techniques", function (e) { return e.status === "technique"; }, "technique"],
+        ["Waiting for a reel of their kind", function (e) { return !!e.waiting; }, "waiting"],
+        ["Retired", function (e) { return e.status === "retired"; }, "retired"]];
+      var shown = 0;
+      secs.forEach(function (s) {
+        if (entryFilter !== "all" && entryFilter !== s[2]) return;
+        if (s[2] === "waiting" && entryFilter !== "waiting") return;
+        var items = list.filter(s[1]);
+        shown++;
+        out.appendChild(h("h2", { text: s[0] + " (" + items.length + ")" }));
+        var box = h("div", { class: "section" });
+        if (!items.length) box.appendChild(h("div", { class: "none", text: "None." }));
+        items.forEach(function (e) { box.appendChild(entryRow(e)); });
+        out.appendChild(box);
+      });
+    }
+    FILTERS.forEach(function (f) {
+      chips.appendChild(h("button", { class: "chipbtn", type: "button", "data-f": f[0], text: f[1], onclick: function () { entryFilter = f[0]; draw(); } }));
+    });
+    search.addEventListener("input", function () { entrySearch = search.value; draw(); });
+    chips.appendChild(search);
+    root.appendChild(chips);
+    root.appendChild(out);
+    draw();
+
+    root.appendChild(h("h2", { text: "Latest moves" }));
+    var mv = overview.movements || [];
+    if (!mv.length) root.appendChild(h("p", { class: "muted", text: "None yet." }));
+    else {
+      var ul = h("ul", { class: "plain" });
+      mv.forEach(function (m) {
+        ul.appendChild(h("li", {}, dateOnly(m.date) + " · " + (m.reel ? m.reel : "by hand") + " · ",
+          link("#/rulebook/" + enc(m.entry_id), m.entry_id), " " + stateName(m.from_state) + " → " + stateName(m.to_state) + (m.why ? ": " + m.why : "")));
+      });
+      root.appendChild(ul);
+    }
+    return root;
+  }
+
+  /* ---------- What goes with doing well ---------- */
+  var perfMetric = "share_rate";
+  var PERF = { share_rate: "share rate", views_per_day: "views per day", views_per_follower: "views per follower" };
+  function pp(v) { return isNum(v) ? (v > 0 ? "+" : v < 0 ? MINUS : "") + Math.abs(Math.round(v * 100)) + " points" : "—"; }
+  function sideCell(s) {
+    if (!s || !s.scored) return "—";
+    return s.held + " of " + s.scored + ", " + s.reels + " reel" + (s.reels === 1 ? "" : "s");
+  }
+  function verdictPill(v) {
+    var c = v === "goes with doing well" ? "win" : v === "goes with doing worse" ? "loss" : "";
+    return h("span", { class: "pill " + c, text: v });
+  }
+  function viewPerformance(d) {
+    var root = h("div");
+    root.appendChild(h("p", {}, link("#/rulebook", "← Rulebook")));
+    root.appendChild(h("h2", { style: "margin-top:8px", text: "What goes with doing well" }));
+    root.appendChild(h("p", { class: "muted", text: "The game ranks beliefs by how well they predict winning reels, so it learns what winners have in common. This page splits the reels into the better and the worse half by the measure you pick, and shows how often each belief held on each half. A belief that holds mainly on the better reels is the kind worth putting into scripts." }));
+    var chips = h("div", { class: "filters" });
+    Object.keys(PERF).forEach(function (m) {
+      chips.appendChild(h("button", { class: "chipbtn" + (m === d.metric ? " on" : ""), type: "button", text: PERF[m].charAt(0).toUpperCase() + PERF[m].slice(1),
+        onclick: function () { perfMetric = m; route(); } }));
+    });
+    root.appendChild(chips);
+    var name = PERF[d.metric] || d.metric;
+    if (!d.enough_reels) {
+      root.appendChild(h("p", { text: "Needs at least 4 played reels with a " + name + " (now " + d.reels_with_metric + "). Add reels by link: their stats come in by themselves." }));
+      return root;
+    }
+    root.appendChild(h("p", { text: "Based on " + d.reels_with_metric + " of " + d.reels_scored + " played reels (the others have no " + name + " yet). Better half: " + name + " above " + txt(d.median) + "." }));
+    var rb = h("tbody");
+    (d.reels || []).forEach(function (r) {
+      rb.appendChild(h("tr", {}, td(link("#/reels/" + enc(r.id), r.id)), td(txt(r.creator)), td(txt(r.value), "num"),
+        td(h("span", { class: "pill " + (r.side === "better" ? "win" : ""), text: r.side === "better" ? "Better" : "Worse" })),
+        td(isNum(r.lead) ? sgn(r.lead) : "—", "num")));
+    });
+    root.appendChild(h("h2", { text: "Reels used" }));
+    root.appendChild(wrap(h("table", {}, h("thead", {}, h("tr", {}, th("Reel"), th("Creator"), th(PERF[d.metric] ? name.charAt(0).toUpperCase() + name.slice(1) : "Value", "num"), th("Half"), th("Rulebook's lead", "num"))), rb)));
+    var lb = d.lead_by_side || {};
+    root.appendChild(h("p", { class: "muted small", text: "The rulebook's lead on better reels: " + (isNum(lb.better) ? sgn(lb.better) : "—") + " · on worse reels: " + (isNum(lb.worse) ? sgn(lb.worse) : "—") }));
+    root.appendChild(h("h2", { text: "Beliefs" }));
+    var bb = h("tbody");
+    (d.beliefs || []).forEach(function (b) {
+      bb.appendChild(h("tr", {},
+        td(h("div", {}, h("b", {}, link("#/rulebook/" + enc(b.id), b.id)), " ", h("span", { class: "pill", text: b.status === "active" ? (RANKS[b.rank] || txt(b.rank)) : stateName(b.status) }), h("div", { text: txt(b.statement) })), "wrapcell"),
+        td(sideCell(b.better)), td(sideCell(b.worse)),
+        td(h("span", { class: cls(b.difference), text: pp(b.difference) }), "num"), td(verdictPill(b.verdict))));
+    });
+    root.appendChild(wrap(h("table", {}, h("thead", {}, h("tr", {}, th("Belief"), th("Held on better reels"), th("Held on worse reels"), th("Difference", "num"), th("Verdict"))), bb)));
+    return root;
+  }
+
+  /* ---------- Belief view ---------- */
+  function viewBelief(d) {
+    var e = d.entry, root = h("div");
+    root.appendChild(h("p", {}, link("#/rulebook", "← Rulebook")));
+    root.appendChild(h("h2", { style: "margin-top:8px" }, e.id + " ", h("span", { class: "pill " + (e.status === "active" ? "scored" : ""), text: entryStatusLabel(e) })));
+    root.appendChild(h("div", { class: "bigstate", text: e.statement || "—" }));
+    var dl = h("dl", { class: "factlist" });
+    function fact(k, v) { dl.appendChild(h("dt", { text: k })); dl.appendChild(h("dd", {}, v)); }
+    fact("Applies to", txt(e.applies_to));
+    fact("Added", dateOnly(e.added));
+    fact("Born from", e.born_from ? link("#/reels/" + enc(e.born_from), e.born_from) : "—");
+    fact("Source", txt(e.source));
+    fact("Note", txt(e.note));
+    if (e.technique) fact("Technique", e.technique);
+    if (e.merged_into) fact("Merged into", link("#/rulebook/" + enc(e.merged_into), "family " + e.merged_into));
+    if (Array.isArray(e.family_of) && e.family_of.length) fact("Family of", memberLinks(e.family_of));
+    if (e.waiting) fact("Waiting", "for a " + txt(e.applies_to) + " reel");
+    root.appendChild(dl);
+    var pts = [["Wins", e.wins], ["Obvious", e.obvious], ["Losses", e.losses], ["Shared misses", e.shared_misses], ["Can't tell", e.cannot_tell]];
+    root.appendChild(h("p", {}, pts.map(function (p) { return p[0] + " " + (p[1] || 0); }).join(" · ") + " · net ", h("span", { class: cls(e.net), text: sgn(e.net) }), " · " + (e.reels_count || 0) + " reel" + (e.reels_count === 1 ? "" : "s")));
+
+    var perfLine = h("p", { class: "muted small" });
+    root.appendChild(perfLine);
+    api("/api/performance?metric=share_rate").then(function (pd) {
+      var b = (pd.beliefs || []).filter(function (x) { return x.id === e.id; })[0];
+      if (!b || !isNum(b.better.held_rate) || !isNum(b.worse.held_rate)) return;
+      perfLine.appendChild(link("#/rulebook/performance", "Share rate"));
+      perfLine.appendChild(document.createTextNode(": held on " + Math.round(b.better.held_rate * 100) + "% of claims on the better-shared reels and " + Math.round(b.worse.held_rate * 100) + "% on the less-shared ones"));
+    }).catch(function () {});
+    root.appendChild(h("h2", { text: "Every claim it made" }));
+    if (!d.log || !d.log.length) root.appendChild(h("p", { class: "muted", text: "No claims yet." }));
+    else {
+      var body = h("tbody");
+      d.log.forEach(function (l) {
+        body.appendChild(h("tr", {},
+          td(l.reel ? link("#/reels/" + enc(l.reel), l.reel) : "—"),
+          td(l.round === 0 ? "Hook" : txt(l.round)), td(tmAny(l.t)), td(txt(l.claim), "wrapcell"), td(resultPill(l.result)), td(txt(l.why), "wrapcell")));
+      });
+      root.appendChild(wrap(h("table", {}, h("thead", {}, h("tr", {}, th("Reel"), th("Round"), th("Time"), th("Claim"), th("Result"), th("Why"))), body)));
+    }
+    root.appendChild(h("h2", { text: "Moves" }));
+    if (!d.history || !d.history.length) root.appendChild(h("p", { class: "muted", text: "Never moved." }));
+    else {
+      var ul = h("ul", { class: "plain" });
+      d.history.forEach(function (m) {
+        ul.appendChild(h("li", {}, dateOnly(m.date) + " · ", m.reel ? link("#/reels/" + enc(m.reel), m.reel) : "by hand",
+          " · " + stateName(m.from_state) + " → " + stateName(m.to_state) + (m.why ? ": " + m.why : "")));
+      });
+      root.appendChild(ul);
+    }
+    return root;
+  }
+
+  /* ---------- Play a reel ---------- */
+  var pollTimer = null;
+  function stopPoll() { if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; } }
+  var JSTATUS = { ready: "Ready", queued: "Queued", waiting: "Waiting", running: "Playing", done: "Done", failed: "Failed", cancelled: "Cancelled" };
+  var ACTIVE = { queued: 1, waiting: 1, running: 1 };
+  function isLink(j) { return !!(j && j.source && j.source.kind === "link"); }
+  function handle(c) { return c ? "@" + String(c).replace(/^@/, "") : ""; }
+  function reelName(j) {
+    var m = j.meta || {};
+    if (m.creator) return handle(m.creator);
+    return (j.video && j.video.original_name) || (isLink(j) ? "Instagram reel" : "Reel");
+  }
+  function typeText(m) { return !m || !m.format || m.format === "auto" ? "deciding…" : String(m.format); }
+  function jobPill(st) { return h("span", { class: "pill job-" + (JSTATUS[st] ? st : "ready"), text: JSTATUS[st] || txt(st) }); }
+  function leadBadge(v) { return h("span", { class: "badge " + cls(v), text: sgn(v) }); }
+
+  function addCard(onAdded) {
+    var card = h("div", { class: "card" });
+    card.appendChild(h("h3", { text: "Add reels", style: "margin-top:0" }));
+    var ta = h("textarea", { class: "linkbox", placeholder: "https://www.instagram.com/reel/…", "aria-label": "Paste Instagram reel links (one or many)" });
+    card.appendChild(h("label", { class: "small muted", text: "Paste Instagram reel links (one or many)" }));
+    card.appendChild(ta);
+    var msg = h("div");
+    var btn = h("button", { class: "btn", type: "button", text: "Add to queue" });
+    btn.addEventListener("click", function () {
+      msg.textContent = "";
+      if (!ta.value.trim()) { msg.appendChild(h("div", { class: "err", text: "Paste at least one link first." })); return; }
+      btn.disabled = true;
+      api("/api/links", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ links: ta.value }) }).then(function (j) {
+        btn.disabled = false;
+        var sk = j.skipped || [], ad = j.added || [];
+        var why = {};
+        sk.forEach(function (x) { why[String(x.why || "").replace(/\s*\(.*$/, "")] = 1; });
+        var reasons = Object.keys(why);
+        msg.appendChild(h("div", { class: "notice", text: "Added " + ad.length + (sk.length ? " · skipped " + sk.length + (reasons.length ? " (" + reasons.join(", ") + ")" : "") : "") }));
+        if (sk.length) msg.appendChild(h("ul", { class: "plain" }, sk.map(function (x) { return h("li", { class: "small muted", text: txt(x.url) + " — " + txt(x.why) }); })));
+        ta.value = "";
+        onAdded();
+      }).catch(function (e) {
+        btn.disabled = false;
+        msg.appendChild(h("div", { class: "err", text: "That did not work: " + e.message }));
+      });
+    });
+    card.appendChild(h("div", { class: "right", style: "margin-top:8px" }, btn));
+    card.appendChild(h("p", { class: "muted small", text: "Each reel is downloaded with your Instagram login in Edge, then played one at a time in the order you added them. You can keep adding while others play." }));
+    card.appendChild(msg);
+    return card;
+  }
+
+  function uploadCard() {
+    var card = h("div", { class: "card" });
+    card.appendChild(h("p", { class: "muted", style: "margin-top:0", text: "Choose a video of a reel (up to 300 MB). The game guesses it round by round without seeing it, then checks the guesses against what was really said and shown." }));
+    var file = h("input", { type: "file", accept: "video/*,.mp4,.mov,.m4v,.webm,.mkv" });
+    var chosen = h("div", { class: "small muted", text: "No video chosen yet." });
+    var drop = h("div", { class: "drop" }, h("div", { text: "Drop a video here, or pick one:" }), file, chosen);
+    var picked = null;
+    function pick(f) {
+      if (f && !/\.(mp4|mov|m4v|webm|mkv)$/i.test(f.name)) { chosen.textContent = "That is not a video file."; picked = null; return; }
+      picked = f || null;
+      chosen.textContent = f ? f.name + " (" + (f.size / 1048576).toFixed(1) + " MB)" : "No video chosen yet.";
+    }
+    file.addEventListener("change", function () { pick(file.files[0]); });
+    ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+    ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+    drop.addEventListener("drop", function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) pick(f); });
+    card.appendChild(drop);
+    var creator = h("input", { type: "text", placeholder: "Who made it" });
+    var vw = h("input", { type: "number", min: "0", step: "1", placeholder: "How many views" });
+    var fmt = h("select", {}, [["auto", "Let the game decide"], ["list", "list"], ["story", "story"], ["explainer", "explainer"], ["demo", "demo"], ["skit", "skit"], ["other", "other"]].map(function (o) { return h("option", { value: o[0], text: o[1] }); }));
+    var url = h("input", { type: "url", placeholder: "https://…" });
+    card.appendChild(h("div", { class: "formgrid" },
+      h("label", {}, "Creator", creator), h("label", {}, "Views", vw), h("label", {}, "Format", fmt), h("label", {}, "Link (optional)", url)));
+    var bar = h("i"), barBox = h("div", { class: "bar", style: "display:none" }, bar);
+    var pct = h("span", { class: "small muted" });
+    var msg = h("div");
+    var btn = h("button", { class: "btn", type: "button", text: "Upload" });
+    btn.addEventListener("click", function () {
+      msg.textContent = "";
+      if (!picked) { msg.appendChild(h("div", { class: "err", text: "Choose a video first." })); return; }
+      var qs = "filename=" + enc(picked.name) + "&creator=" + enc(creator.value.trim()) + "&views=" + enc(vw.value.trim()) +
+        "&format=" + enc(fmt.value) + "&url=" + enc(url.value.trim());
+      var xhr = new XMLHttpRequest();
+      btn.disabled = true; barBox.style.display = "block"; bar.style.width = "0";
+      xhr.upload.onprogress = function (e) {
+        if (!e.lengthComputable) return;
+        var p = Math.round(e.loaded / e.total * 100);
+        bar.style.width = p + "%"; pct.textContent = "Uploading… " + p + "%";
+      };
+      xhr.onload = function () {
+        var j = {};
+        try { j = JSON.parse(xhr.responseText); } catch (e) { j = {}; }
+        btn.disabled = false;
+        if (xhr.status >= 200 && xhr.status < 300 && j.id) { location.hash = "#/play/" + enc(j.id); return; }
+        barBox.style.display = "none"; pct.textContent = "";
+        msg.appendChild(h("div", { class: "err", text: "The upload did not work: " + (j.error || "HTTP " + xhr.status) }));
+      };
+      xhr.onerror = function () {
+        btn.disabled = false; barBox.style.display = "none"; pct.textContent = "";
+        msg.appendChild(h("div", { class: "err", text: "The upload did not work" + SERVER_HINT }));
+      };
+      xhr.open("POST", "/api/upload?" + qs);
+      xhr.send(picked);
+    });
+    card.appendChild(h("div", { class: "right" }, btn, pct));
+    card.appendChild(barBox);
+    card.appendChild(msg);
+    return h("details", {}, h("summary", { text: "Or upload a video file" }), card);
+  }
+
+  function jobsTable(jobs) {
+    if (!jobs.length) return h("p", { class: "muted", text: "Nothing yet. Paste a reel link above." });
+    var tr0 = h("tr", {}, [th("Added"), th("Reel"), th("Likes", "num"), th("Shares", "num"), th("Views", "num"), th("Type"), th("Status"), th("Rounds judged", "num"), th("Lead", "num")]);
+    var body = h("tbody");
+    jobs.forEach(function (j) {
+      var m = j.meta || {}, total = j.estimate && isNum(j.estimate.rounds) ? j.estimate.rounds + 1 : null;
+      var done = j.status === "done" && j.result ? j.result.lead : null;
+      body.appendChild(h("tr", { class: "link", onclick: function () { location.hash = "#/play/" + enc(j.id); } },
+        td(readable(j.created)), td(link("#/play/" + enc(j.id), reelName(j)), "wrapcell"),
+        td(views(m.likes), "num"), td(views(m.shares), "num"), td(views(m.views), "num"), td(typeText(m)),
+        td(jobPill(j.status)), td(total == null ? "—" : (j.rounds_done || 0) + " / " + total, "num"), td(isNum(done) ? lead(done) : "—", "num")));
+    });
+    return wrap(h("table", {}, h("thead", {}, tr0), body));
+  }
+
+  function queueStrip(q, jobs) {
+    var box = h("div", { class: "qstrip" });
+    var playing = q && q.playing ? jobs.filter(function (j) { return j.id === q.playing; })[0] : null;
+    if (!q) { box.appendChild(h("span", { class: "muted", text: "Checking the queue…" })); return box; }
+    if (!q.playing && !q.queued && !q.waiting) { box.appendChild(h("span", { class: "muted", text: "Nothing is queued or playing." })); return box; }
+    box.appendChild(h("span", {}, "Playing: ", playing ? link("#/play/" + enc(playing.id), reelName(playing)) : h("b", { text: q.playing ? "a reel" : "nothing yet" })));
+    box.appendChild(h("span", {}, "Downloading: ", h("b", { text: String(q.queued || 0) })));
+    box.appendChild(h("span", {}, "Waiting: ", h("b", { text: String(q.waiting || 0) })));
+    return box;
+  }
+
+  function viewPlay(jobs) {
+    var my = token;
+    var root = h("div");
+    var strip = h("div"), tableBox = h("div");
+    function paint(q, js) {
+      strip.textContent = ""; strip.appendChild(queueStrip(q, js));
+      tableBox.textContent = ""; tableBox.appendChild(jobsTable(js));
+    }
+    function tick() {
+      stopPoll();
+      pollTimer = setTimeout(function () {
+        pollTimer = null;
+        if (my !== token) return;
+        Promise.all([api("/api/queue"), api("/api/jobs")]).then(function (r) {
+          if (my !== token) return;
+          paint(r[0], r[1]);
+          if (r[1].some(function (j) { return ACTIVE[j.status]; }) || r[0].queued || r[0].waiting || r[0].playing) tick();
+        }).catch(function () { if (my === token) tick(); });
+      }, 3000);
+    }
+    function refresh() {
+      Promise.all([api("/api/queue"), api("/api/jobs")]).then(function (r) {
+        if (my !== token) return;
+        paint(r[0], r[1]); tick();
+      }).catch(function () {});
+    }
+    var wantedBox = h("div");
+    root.appendChild(wantedBox);
+    api("/api/wanted").then(function (w) {
+      if (my !== token || !Array.isArray(w) || !w.length) return;
+      var wc = h("div", { class: "card", style: "margin:8px 0" }, h("h3", { text: "Reels wanted", style: "margin-top:0" }));
+      w.forEach(function (x) { wc.appendChild(h("div", { class: "pbline", text: txt(x.format) + " reels: " + txt(x.why) })); });
+      wantedBox.appendChild(wc);
+    }).catch(function () {});
+    root.appendChild(addCard(refresh));
+    root.appendChild(strip);
+    root.appendChild(h("h2", { text: "Reels played from here" }));
+    root.appendChild(tableBox);
+    root.appendChild(uploadCard());
+    paint(null, jobs);
+    api("/api/queue").then(function (q) {
+      if (my !== token) return;
+      paint(q, jobs);
+      if (jobs.some(function (j) { return ACTIVE[j.status]; }) || q.queued || q.waiting || q.playing) tick();
+    }).catch(function () {});
+    return root;
+  }
+
+  function stageRow(st) {
+    var state = st.status === "running" ? "running" : st.status === "done" ? "done" : st.status === "failed" ? "failed" : "waiting";
+    var pill = state === "running" ? h("span", { class: "pill job-running" }, h("span", { class: "spin" }), " running")
+      : state === "done" ? h("span", { class: "pill job-done", text: "done ✓" })
+      : state === "failed" ? h("span", { class: "pill job-failed", text: "failed ✗" })
+      : h("span", { class: "pill", text: "waiting" });
+    var right = h("div", {}, h("span", { text: txt(st.label) }));
+    if (isNum(st.total) && st.total > 1) {
+      var d = isNum(st.done) ? st.done : 0;
+      right.appendChild(h("span", { class: "muted small", text: "  " + d + "/" + st.total }));
+      var fill = h("i"); fill.style.width = Math.min(100, Math.round(d / st.total * 100)) + "%";
+      right.appendChild(h("div", { class: "bar" }, fill));
+    }
+    return h("li", {}, pill, right);
+  }
+
+  function roundsGrid(rounds) {
+    var rows = [["book", "With the rulebook"], ["twin", "Without it"], ["judge", "Judge"]];
+    var g = h("div", { class: "grid", style: "grid-template-columns: 130px repeat(" + rounds.length + ", 28px)" });
+    g.appendChild(h("div"));
+    rounds.forEach(function (r) { g.appendChild(h("div", { style: "text-align:center", text: r.hook ? "Hook" : String(r.round) })); });
+    rows.forEach(function (row) {
+      g.appendChild(h("div", { text: row[1] }));
+      rounds.forEach(function (r) {
+        var st = r[row[0]] || "pending";
+        g.appendChild(h("div", { class: "cell " + st, title: row[1] + ": " + st }));
+      });
+    });
+    return h("div", { class: "tw", style: "padding:16px" }, g);
+  }
+
+  function jobRoundCard(r) {
+    var card = h("div", { class: "card", style: "margin:8px 0" });
+    var title = (r.hook ? "Hook round" : "Round " + r.round) + " · " + tm(r.t0) + "–" + tm(r.t1);
+    var meta = h("div", { class: "meta" });
+    if (r.judge === "done" && isNum(r.lead)) {
+      meta.appendChild(h("span", { text: f2(r.book_total) + " vs " + f2(r.twin_total) }));
+      meta.appendChild(leadBadge(r.lead));
+    } else meta.appendChild(h("span", { class: "pill", text: "not judged yet" }));
+    card.appendChild(h("div", { class: "cardhead" }, h("h3", { text: title }), meta));
+    card.appendChild(h("div", { style: "overflow-wrap:anywhere;margin-top:8px", text: "With the rulebook: “" + txt(r.book_said) + "”" }));
+    card.appendChild(h("div", { style: "overflow-wrap:anywhere", text: "Without it: “" + txt(r.twin_said) + "”" }));
+    if (r.judge === "done" && r.actual_said != null) card.appendChild(h("blockquote", { text: "What was really said: “" + r.actual_said + "”" }));
+    return card;
+  }
+
+  function resultCard(job) {
+    var res = job.result || {};
+    var card = h("div", { class: "card" });
+    card.appendChild(h("h3", { text: "The result", style: "margin-top:0" }));
+    card.appendChild(h("p", {}, "Lead: ", leadBadge(res.lead), "   Hook lead: ", leadBadge(res.hook_lead),
+      h("span", { class: "muted small", text: "   (above zero means the guess with the rulebook did better)" })));
+    var mv = res.movements || [];
+    card.appendChild(h("h4", { text: "Beliefs that moved", style: "margin:16px 0 4px" }));
+    if (!mv.length) card.appendChild(h("p", { class: "muted", text: "No belief moved this time." }));
+    else {
+      var ul = h("ul", { class: "plain" });
+      mv.forEach(function (m) {
+        var id = m.entry_id || m.id, from = m.from_state || m.from, to = m.to_state || m.to;
+        ul.appendChild(h("li", {}, id ? link("#/rulebook/" + enc(id), id) : "—", " " + stateName(from) + " → " + stateName(to) + (m.why ? ": " + m.why : "")));
+      });
+      card.appendChild(ul);
+    }
+    var ne = res.new_entries || [];
+    card.appendChild(h("h4", { text: "New hypotheses", style: "margin:16px 0 4px" }));
+    if (!ne.length) card.appendChild(h("p", { class: "muted", text: "No new hypotheses." }));
+    else {
+      var ul2 = h("ul", { class: "plain" });
+      ne.forEach(function (e) { ul2.appendChild(h("li", {}, link("#/rulebook/" + enc(e.id), e.id), " " + txt(e.statement))); });
+      card.appendChild(ul2);
+    }
+    if (job.reel) card.appendChild(h("p", {}, h("a", { class: "btn", style: "display:inline-block;padding:6px 12px;border:1px solid var(--border);border-radius:8px", href: "#/reels/" + enc(job.reel), text: "See every round" })));
+    return card;
+  }
+
+  function viewJob(first, my, r) {
+    var root = h("div");
+    var box = h("div");
+    var current = first;
+    var logPinned = true;
+    var editing = false;
+    var ahead = null;
+
+    function post(action, okFn) {
+      return api("/api/jobs/" + enc(current.id) + "/" + action, { method: "POST" }).then(function (j) {
+        if (my !== token) return;
+        okFn ? okFn(j) : draw(j);
+        schedule();
+      }).catch(function (e) {
+        if (my !== token) return;
+        box.insertBefore(h("div", { class: "err", text: "That did not work: " + e.message }), box.firstChild);
+      });
+    }
+
+    function detailsForm(job) {
+      var m = job.meta || {};
+      var wrapBox = h("div", { style: "margin:8px 0" });
+      function closed() {
+        wrapBox.textContent = "";
+        wrapBox.appendChild(h("button", { class: "btn", type: "button", text: "Edit details", onclick: function () { editing = true; opened(); } }));
+      }
+      function opened() {
+        wrapBox.textContent = "";
+        var cr = h("input", { type: "text", maxlength: "60", value: m.creator || "", placeholder: "account name" });
+        var vw = h("input", { type: "number", min: "0", step: "1", value: isNum(m.views) ? String(m.views) : "", placeholder: "How many views" });
+        var fo = h("input", { type: "text", inputmode: "numeric", value: isNum(m.followers) ? String(m.followers) : "", placeholder: "How many followers" });
+        var ur = h("input", { type: "url", value: m.url || (job.source && job.source.url) || "", placeholder: "https://…" });
+        var ty = h("input", { type: "text", maxlength: "40", value: m.format && m.format !== "auto" ? m.format : "", placeholder: "let the game decide" });
+        var err = h("div");
+        var save = h("button", { class: "btn", type: "button", text: "Save", onclick: function () {
+          err.textContent = "";
+          var body = { creator: cr.value.trim().replace(/^@/, ""), views: vw.value.trim() === "" ? null : Number(vw.value), url: ur.value.trim(), format: ty.value.trim() || "auto" };
+          if (m.creator || cr.value.trim()) body.followers = fo.value.trim();
+          api("/api/jobs/" + enc(job.id) + "/details", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (j) {
+            if (my !== token) return;
+            editing = false; draw(j); schedule();
+          }).catch(function (e) { err.appendChild(h("div", { class: "err", text: "That did not work: " + e.message })); });
+        } });
+        var cancel = h("button", { class: "btn", type: "button", text: "Cancel", onclick: function () { editing = false; closed(); } });
+        wrapBox.appendChild(h("div", { class: "card" },
+          h("div", { class: "formgrid" }, h("label", {}, "Creator", cr), h("label", {}, "Views", vw), h("label", {}, "Followers", fo, h("div", { class: "muted small", text: "Saved for every reel by " + handle(cr.value.trim() || m.creator || "this account") })), h("label", {}, "Link", ur), h("label", {}, "Type", ty)),
+          h("div", { class: "right" }, save, cancel), err));
+      }
+      closed();
+      return wrapBox;
+    }
+
+    function statsCard(job) {
+      var m = job.meta || {};
+      var hist = Array.isArray(job.stats_history) ? job.stats_history : [];
+      var hasLink = !!((job.source && job.source.url) || /instagram\.com/.test(m.url || ""));
+      if (!hasLink && !hist.length && !isNum(m.shares)) return h("div");
+      var card = h("div", { class: "card", style: "margin:8px 0" });
+      card.appendChild(h("h3", { text: "Stats from Instagram", style: "margin-top:0" }));
+      card.appendChild(statItems([["Views", views(m.views)], ["Likes", views(m.likes)], ["Comments", views(m.comments)],
+        ["Shares", views(m.shares)], ["Reposts", views(m.reposts)]]));
+      card.appendChild(statItems([["Share rate per 1,000 views", rate1(m.share_rate)], ["Like rate per 1,000 views", rate1(m.like_rate)],
+        ["Views a day", views(m.views_per_day)], ["Views per follower", f2(m.views_per_follower)], ["Followers", views(m.followers)]]));
+      var bits = [];
+      if (m.posted) bits.push("Posted: " + m.posted);
+      if (m.language) bits.push("Language: " + m.language);
+      if (m.verified) bits.push("Verified account");
+      if (m.account_type) bits.push("Account: " + m.account_type);
+      if (m.counts_hidden) bits.push("The creator hides like and view counts");
+      var au = m.audio;
+      if (au && typeof au === "object" && (au.kind || au.title)) {
+        var a = "Audio: " + (au.kind === "original" ? "original audio" : au.kind === "music" ? "music" : txt(au.kind));
+        if (au.title) a += " “" + au.title + "”";
+        if (au.artist) a += " by " + au.artist;
+        if (isNum(au.reels_using_it)) a += ", used in " + views(au.reels_using_it) + " reels";
+        if (isNum(au.trend_rank)) a += ", trend rank " + au.trend_rank;
+        bits.push(a);
+      }
+      if (Array.isArray(m.collab_with) && m.collab_with.length) bits.push("Collab with " + m.collab_with.map(handle).join(", "));
+      if (m.paid_partnership) bits.push("Paid partnership");
+      if (m.ai_label) bits.push("AI label: " + m.ai_label);
+      if (bits.length) card.appendChild(h("div", { class: "facts", style: "margin:8px 0", text: bits.join(" · ") }));
+      var upd = m.stats_fetched_at || (hist.length ? hist[hist.length - 1].fetched_at : null);
+      card.appendChild(h("div", { class: "muted small", text: upd ? "Updated " + readable(upd) : "Not read from Instagram yet" }));
+      if (job.refresh_error) card.appendChild(h("div", { class: "err", text: job.refresh_error }));
+      if (hasLink) {
+        var busy = !!job.refreshing;
+        card.appendChild(h("div", { style: "margin:8px 0" }, busy
+          ? h("span", {}, h("span", { class: "spin" }), " Reading Instagram…")
+          : h("button", { class: "btn", type: "button", text: "Refresh stats", onclick: function () { post("refresh"); } })));
+      }
+      if (hist.length >= 2) {
+        var first = hist[0];
+        function chg(a, b) { return isNum(a) && isNum(b) ? (b - a > 0 ? "+" : b - a < 0 ? MINUS : "") + Math.abs(b - a).toLocaleString("en-US") : "—"; }
+        var cols = [["views", "Views"], ["likes", "Likes"], ["comments", "Comments"], ["shares", "Shares"]];
+        var tr0 = h("tr", {}, [th("When")].concat(cols.map(function (c) { return th(c[1], "num"); })));
+        var body = h("tbody");
+        hist.forEach(function (sn, i) {
+          body.appendChild(h("tr", {}, [td(readable(sn.fetched_at))].concat(cols.map(function (c) {
+            var t = views(sn[c[0]]);
+            if (i > 0) t += "  (" + chg(first[c[0]], sn[c[0]]) + ")";
+            return td(t, "num");
+          }))));
+        });
+        card.appendChild(wrap(h("table", {}, h("thead", {}, tr0), body)));
+        card.appendChild(h("div", { class: "muted small", text: "Numbers in brackets are the change since the first reading." }));
+      }
+      return card;
+    }
+
+    function draw(job) {
+      var was = current.status;
+      current = job;
+      box.textContent = "";
+      var v = job.video || {}, m = job.meta || {};
+      box.appendChild(h("p", {}, link("#/play", "← Reels played from here")));
+      box.appendChild(h("div", { class: "cardhead" }, h("h2", { text: reelName(job), style: "margin:8px 0" }), jobPill(job.status)));
+      var facts = [];
+      if (m.creator) facts.push("Creator: " + handle(m.creator) + (m.creator_name ? " (" + m.creator_name + ")" : ""));
+      if (isNum(m.likes)) facts.push("Likes: " + views(m.likes));
+      if (isNum(m.comments)) facts.push("Comments: " + views(m.comments));
+      if (isNum(m.shares)) facts.push("Shares: " + views(m.shares));
+      facts.push("Views: " + views(m.views));
+      if (m.posted) facts.push("Posted: " + m.posted);
+      facts.push("Type: " + typeText(m));
+      if (isNum(v.duration)) facts.push("Length: " + tm(v.duration));
+      box.appendChild(h("div", { class: "facts", text: facts.join(" · ") }));
+      var srcUrl = (job.source && job.source.url) || m.url;
+      if (/^https?:\/\//.test(srcUrl || "")) box.appendChild(h("p", {}, h("a", { href: srcUrl, target: "_blank", rel: "noopener noreferrer", text: "Open the reel on Instagram" })));
+      if (m.caption) box.appendChild(h("details", {}, h("summary", { text: "Caption (the game never sees it)" }), h("div", { text: m.caption, style: "white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-top:8px" })));
+      box.appendChild(statsCard(job));
+      box.appendChild(detailsForm(job));
+      if (job.status === "queued") box.appendChild(h("div", { class: "notice" }, h("span", { class: "spin" }), " Downloading from Instagram…"));
+      if (job.status === "waiting") box.appendChild(h("div", { class: "notice", text: "Waiting for its turn" + (isNum(ahead) ? " (" + ahead + " ahead)" : "") }));
+
+      var est = job.estimate || {};
+      if (job.status === "ready") {
+        var c = h("div", { class: "card" });
+        c.appendChild(h("p", { style: "margin-top:0", text: "This reel is " + tm(v.duration) + " long: " + txt(est.rounds) + " rounds plus the hook round, about " +
+          txt(est.calls) + " Claude runs (Opus, on your Claude subscription) for the notes, the guesses and re-checking unsure claims" +
+          (isNum(est.jev_requests) ? ", plus " + txt(est.jev_requests) + " Jev judging requests (a fraction of a cent in all)" : "") +
+          ", and roughly " + txt(est.minutes) + " minutes." }));
+        c.appendChild(h("div", { class: "right" },
+          h("button", { class: "btn", type: "button", text: "Add to queue", onclick: function () { post("start"); } }),
+          h("button", { class: "btn", type: "button", text: "Discard", onclick: function () {
+            if (!confirm("Throw this video away?")) return;
+            post("discard", function () { location.hash = "#/play"; });
+          } })));
+        box.appendChild(c);
+      }
+      if (job.status === "running") {
+        var rc = h("div", { class: "card" });
+        var stopMsg = h("span", { class: "muted small" });
+        rc.appendChild(h("div", { class: "right" },
+          h("button", { class: "btn", type: "button", text: "Stop", onclick: function () {
+            if (!confirm("Stop playing this reel? It can be resumed later.")) return;
+            stopMsg.textContent = "Stopping after the calls already running…";
+            post("cancel", function () {});
+          } }), stopMsg));
+        box.appendChild(rc);
+      }
+      if (job.status === "failed" || job.status === "cancelled") {
+        if (job.error) box.appendChild(h("div", { class: "err", text: job.error }));
+        else if (job.status === "cancelled") box.appendChild(h("div", { class: "notice", text: "This game was stopped. You can pick it up where it left off." }));
+        box.appendChild(h("p", {}, h("button", { class: "btn", type: "button", text: job.status === "failed" && isLink(job) ? "Try again" : "Resume", onclick: function () { post("start"); } })));
+      }
+      if (job.status === "done") {
+        box.appendChild(resultCard(job));
+        if (job.cleaned && !job.cleaned.dry_run) {
+          box.appendChild(h("p", { class: "muted", text: "The video and spare screenshots were deleted after the game to save space (" +
+            txt(job.cleaned.freed_mb) + " MB). Every round's guesses, verdicts and screenshots are kept." }));
+        } else {
+          box.appendChild(h("video", { class: "player", controls: true, preload: "metadata", src: "/videos/" + enc(job.id) }));
+        }
+      }
+
+      var stages = job.stages || [];
+      if (stages.length) {
+        box.appendChild(h("h2", { text: "Steps" }));
+        box.appendChild(h("div", { class: "card", style: "margin:8px 0 16px" }, h("ul", { class: "stages" }, stages.map(stageRow))));
+      }
+      box.appendChild(h("p", { class: "muted", text: txt(job.calls_made || 0) + " of about " + txt(est.calls) + " Claude runs" + (isNum(job.cost_usd) && job.cost_usd > 0 ? " · worth $" + job.cost_usd.toFixed(2) + " at API prices (it runs on your subscription, so this is usage, not a bill)" : "") +
+        (job.jev_requests ? " · " + txt(job.jev_requests) + " Jev judging requests, $" + Number(job.jev_cost_usd || 0).toFixed(4) : "") }));
+
+      var rounds = job.rounds || [];
+      if (rounds.length) {
+        box.appendChild(h("h2", { text: "Rounds" }));
+        box.appendChild(roundsGrid(rounds));
+        box.appendChild(h("p", { class: "muted small", text: "You can watch the guesses come in; the guessers themselves never see each other or the reel's future." }));
+        rounds.filter(function (x) { return x.book_said != null || x.twin_said != null; }).slice().reverse().forEach(function (x) { box.appendChild(jobRoundCard(x)); });
+      }
+
+      var log = (job.log || []).slice(-30);
+      box.appendChild(h("h2", { text: "Log" }));
+      var lb = h("div", { class: "logbox" }, log.length ? log.map(function (l) { return h("div", { text: clockOf(l.t) + "  " + txt(l.text) }); }) : h("div", { class: "muted", text: "Nothing yet." }));
+      box.appendChild(lb);
+      lb.scrollTop = lb.scrollHeight;
+      requestAnimationFrame(function () { lb.scrollTop = lb.scrollHeight; });
+
+      if (was === "running" && job.status !== "running") {
+        api("/api/overview").then(function (ov) { overview = ov; entriesCache = null; if (my === token) renderHeader(r); }).catch(function () {});
+      }
+    }
+
+    function schedule() {
+      stopPoll();
+      if (my !== token || !(ACTIVE[current.status] || current.refreshing)) return;
+      pollTimer = setTimeout(function () {
+        pollTimer = null;
+        if (my !== token) return;
+        Promise.all([api("/api/jobs/" + enc(current.id)), current.status === "waiting" ? api("/api/jobs") : Promise.resolve(null)]).then(function (res) {
+          if (my !== token) return;
+          var j = res[0];
+          if (res[1]) {
+            ahead = res[1].filter(function (x) { return x.id !== j.id && (x.status === "running" || (x.status === "waiting" && String(x.created) < String(j.created))); }).length;
+          }
+          if (editing) { current = j; schedule(); return; }
+          draw(j);
+          schedule();
+        }).catch(function (e) {
+          if (my !== token) return;
+          if (e && /no such job/.test(e.message || "")) {   // deleted: stop asking for it
+            box.appendChild(h("div", { class: "err" }, "This reel's job no longer exists."));
+            return;
+          }
+          schedule();   // the server may be restarting: keep trying
+        });
+      }, 2000);
+    }
+
+    root.appendChild(box);
+    draw(first);
+    current = first;
+    schedule();
+    return root;
+  }
+
+  /* ---------- Playbook ---------- */
+  function ruleLink(id) {
+    id = String(id);
+    if (/^E/.test(id)) return link("#/rulebook/" + enc(id), id);
+    if (/^P/.test(id)) return link("#/playbook", id);
+    return h("span", { text: id });
+  }
+  function numVal(v, unit) {
+    if (!isNum(v)) return "—";
+    if (unit === "s") return (Math.round(v * 100) / 100).toFixed(2) + " s";
+    if (unit === "%") return Math.round(100 * v) + "%";
+    return String(Math.round(v * 100) / 100);
+  }
+  var advBacking = {};
+  function creatorsTag(id) {
+    var ids = advBacking && advBacking[id];
+    if (!Array.isArray(ids) || !ids.length) return null;
+    return h("span", { class: "tag", style: "margin-left:4px", title: ids.join(", "), text: "creators say so too (" + ids.length + ")" });
+  }
+  function entryLine(e) {
+    return h("div", { class: "pbline" }, h("b", {}, ruleLink(e.id)), " ", h("span", { class: "muted", text: "[" + txt(e.applies_to) + "]" }), " " + txt(e.statement), creatorsTag(e.id));
+  }
+  var ADV_STATUS = { backs: "backs what we have", clashes: "clashes with what we have", "new": "new lead", off_screen: "off-screen" };
+  function adviceIdList(ids) {
+    var out = [];
+    (ids || []).forEach(function (id, i) { if (i) out.push(", "); out.push(ruleLink(id)); });
+    return out;
+  }
+  function adviceVerdict(v) {
+    if (!v) return h("span", { class: "tag", text: "waiting for the research pass" });
+    var vd = v.verdict, label;
+    if (vd === "pattern") label = h("span", { class: "tag", text: "now a pattern" });
+    else if (vd === "hypothesis") label = h("span", { class: "tag" }, "being tested as ", v.hypothesis ? ruleLink(v.hypothesis) : "a hypothesis");
+    else if (vd === "not_seen") label = h("span", { class: "tag", text: "winners don't show it" });
+    else label = h("span", { class: "tag", text: txt(vd) });
+    return h("span", {}, label, v.why ? h("span", { class: "muted small", text: " " + v.why }) : null);
+  }
+  /* one line of advice; opts: {reelLink, secondT, status, verdict} */
+  function adviceItem(it, opts) {
+    opts = opts || {};
+    var box = h("div", { class: "pbline" });
+    box.appendChild(h("b", { text: txt(it.id) }));
+    box.appendChild(document.createTextNode(" " + txt(it.advice) + " "));
+    if (it.aspect) box.appendChild(h("span", { class: "tag", text: String(it.aspect) }));
+    if (it.platform) box.appendChild(h("span", { class: "tag", style: "margin-left:4px", text: String(it.platform) }));
+    if (opts.status) box.appendChild(h("span", { class: "tag", style: "margin-left:4px", text: ADV_STATUS[it.status] || txt(it.status) }));
+    var q = h("div", { class: "muted small" });
+    q.appendChild(document.createTextNode("“" + txt(it.quote) + "”"));
+    if (opts.secondT && isNum(it.t)) q.appendChild(document.createTextNode(" (at " + it.t + " s)"));
+    if (opts.reelLink && it.reel) { q.appendChild(document.createTextNode(" ")); q.appendChild(link("#/reels/" + enc(it.reel), it.reel)); }
+    box.appendChild(q);
+    var rel = h("div", { class: "small" });
+    var agrees = it.agrees || [], contra = it.contradicts || [];
+    if (it.status === "backs" && agrees.length) add(rel, ["backs ", adviceIdList(agrees), " · "]);
+    else if (it.status === "clashes") {
+      if (contra.length) add(rel, ["clashes with ", adviceIdList(contra), " · "]);
+      if (agrees.length) add(rel, ["also backs ", adviceIdList(agrees), " · "]);
+    }
+    rel.appendChild(document.createTextNode("the reel follows it: " + txt(it.followed_here)));
+    box.appendChild(rel);
+    if (opts.verdict && (it.status === "clashes" || it.status === "new")) {
+      box.appendChild(h("div", { class: "small" }, adviceVerdict(it.verdict)));
+    }
+    return box;
+  }
+  function reelChips(ids, against) {
+    return (ids || []).map(function (id) {
+      return h("a", { class: "pill" + (against ? " against" : ""), href: "#/reels/" + enc(id), text: id, style: "margin-right:4px" });
+    });
+  }
+  function patternCard(p) {
+    var card = h("div", { class: "pat" });
+    card.appendChild(h("div", {}, h("b", { text: txt(p.id) }), " ", h("span", { class: "muted", text: "[" + txt(p.applies_to) + "]" }), " " + txt(p.statement), creatorsTag(p.id)));
+    if (p.number) card.appendChild(h("div", { class: "small", text: "Target: " + p.number }));
+    var ev = p.evidence || [];
+    var line = h("div", { class: "chips" }, h("span", { class: "pill conf", text: txt(p.strength) + " · " + ev.length + " of " + txt(p.scope_reels) + " reels" }), reelChips(ev, false));
+    if ((p.against || []).length) line.appendChild(h("span", { class: "muted", text: "against:" }));
+    add(line, reelChips(p.against, true));
+    card.appendChild(line);
+    return card;
+  }
+  function numbersTable(d, showAll) {
+    var nums = d.numbers || {}, rows = nums.rows || [];
+    var allRows = (d.numbers_all && d.numbers_all.rows) || [];
+    var heads = [th("Measure"), th("Median", "num"), th("Middle half", "num"), th("Range", "num")];
+    if (showAll) heads.push(th("All reels (median)", "num"));
+    var body = h("tbody");
+    rows.forEach(function (x, i) {
+      var none = !x.n;
+      var tr = h("tr", {}, td(txt(x.label)),
+        td(none ? "—" : numVal(x.median, x.unit), "num"),
+        td(none ? "—" : numVal(x.low, x.unit) + " to " + numVal(x.high, x.unit), "num"),
+        td(none ? "—" : numVal(x.min, x.unit) + " to " + numVal(x.max, x.unit), "num"));
+      if (showAll) {
+        var a = null;
+        allRows.forEach(function (y) { if (y.id === x.id) a = y; });
+        tr.appendChild(td(a && a.n ? numVal(a.median, a.unit) : "—", "num"));
+      }
+      body.appendChild(tr);
+    });
+    return wrap(h("table", {}, h("thead", {}, h("tr", {}, heads)), body));
+  }
+
+  function viewPlaybook(first, my, fmt) {
+    var root = h("div");
+    var msgBox = h("div"), box = h("div");
+    var current = first;
+    var q = fmt ? "?format=" + enc(fmt) : "";
+    var asked = null;
+
+    function start(path, label) {
+      msgBox.textContent = "";
+      api(path, { method: "POST" }).then(function () {
+        if (my !== token) return;
+        msgBox.appendChild(h("div", { class: "notice", text: label + " started." }));
+        refetch();
+      }).catch(function (e) {
+        if (my !== token) return;
+        msgBox.appendChild(h("div", { class: "err", text: e.message }));
+      });
+    }
+    function refetch() {
+      api("/api/playbook" + q).then(function (d) {
+        if (my !== token) return;
+        current = d; draw(d); schedule();
+      }).catch(function () { if (my === token) schedule(); });
+    }
+    function schedule() {
+      stopPoll();
+      var rs = current.research || {}, an = current.anatomy || {}, av = current.advice || {};
+      if (my !== token || !(rs.running || an.running || av.running)) return;
+      pollTimer = setTimeout(function () { pollTimer = null; if (my === token) refetch(); }, 5000);
+    }
+
+    function draw(d) {
+      box.textContent = "";
+      advBacking = (d.advice && d.advice.backing) || {};
+      var rs = d.research || {}, an = d.anatomy || {}, adv = d.advice || null;
+      var missing = an.missing || [];
+      var line = "Playbook version " + txt(d.version) + " · " + txt(d.reels) + " reels taken apart · a research pass every " + txt(rs.every) + " reels";
+      line += rs.due ? " (one is due)" : " (next after " + txt(rs.wait_for) + " more)";
+      box.appendChild(h("p", { class: "muted", text: line }));
+      var rbtn = h("button", { class: "btn", type: "button", disabled: !!rs.running, text: "Run a research pass now", onclick: function () { start("/api/research", "Research pass"); } });
+      var bar = h("div", { class: "right" }, rbtn);
+      if (missing.length) bar.appendChild(h("button", { class: "btn", type: "button", disabled: !!an.running, text: "Make missing anatomies (" + missing.length + ")", onclick: function () { start("/api/anatomy", "Making anatomies"); } }));
+      var advMissing = (adv && adv.missing) || [];
+      if (advMissing.length) bar.appendChild(h("button", { class: "btn", type: "button", disabled: !!adv.running, text: "Check " + advMissing.length + " reels for advice", onclick: function () { start("/api/advice", "Checking reels for advice"); } }));
+      box.appendChild(bar);
+      var wanted = Array.isArray(d.wanted) ? d.wanted : [];
+      if (wanted.length) {
+        var wc = h("div", { class: "card", style: "margin:8px 0" }, h("h3", { text: "Reels wanted", style: "margin-top:0" }));
+        wanted.forEach(function (w) {
+          var ln = h("div", { class: "pbline" }, h("b", { text: txt(w.format) }), " " + txt(w.why));
+          if (Array.isArray(w.waiting) && w.waiting.length) ln.appendChild(h("span", { class: "muted small" }, " Waiting: ", memberLinks(w.waiting)));
+          wc.appendChild(ln);
+        });
+        box.appendChild(wc);
+      }
+      if (rs.running) box.appendChild(h("div", { class: "notice" }, h("span", { class: "spin" }), " Research pass running since " + clockOf(rs.running.started)));
+      if (an.running) box.appendChild(h("div", { class: "notice" }, h("span", { class: "spin" }), " Making anatomies since " + clockOf(an.running.started)));
+      if (adv && adv.running) box.appendChild(h("div", { class: "notice" }, h("span", { class: "spin" }), " Checking reels for advice since " + clockOf(adv.running.started)));
+
+      var chips = h("div", { class: "filters" });
+      chips.appendChild(h("a", { class: "chipbtn" + (!fmt ? " on" : ""), href: "#/playbook", text: "All" }));
+      (d.formats || []).forEach(function (f) {
+        chips.appendChild(h("a", { class: "chipbtn" + (fmt === f.format ? " on" : ""), href: "#/playbook/" + enc(f.format), text: f.format + " " + f.reels }));
+      });
+      box.appendChild(chips);
+      if (fmt) box.appendChild(h("p", { class: "muted small", text: "Numbers are shown for the " + fmt + " format only when it has at least " + txt(d.min_format_reels) + " reels." }));
+
+      /* 1 */
+      box.appendChild(h("h2", { text: "1. Proven rules" }));
+      var pv = d.proven || [];
+      if (!pv.length) box.appendChild(h("p", { class: "muted", text: "None yet: no belief has passed the game's test." }));
+      else box.appendChild(h("div", { class: "card", style: "margin:8px 0" }, pv.map(entryLine)));
+
+      /* 2 */
+      box.appendChild(h("h2", { text: "2. What good reels do" }));
+      box.appendChild(h("h3", { text: "Patterns found across the reels" }));
+      var pats = d.patterns || [];
+      if (!pats.length) box.appendChild(h("p", { class: "muted", text: "No patterns yet: the first research pass has not run." }));
+      else {
+        var seen = {};
+        (rs.aspects || []).forEach(function (a) {
+          var list = pats.filter(function (p) { return p.aspect === a[0]; });
+          seen[a[0]] = 1;
+          if (!list.length) return;
+          box.appendChild(h("h4", { text: String(a[1] || a[0]).split(":")[0], style: "margin:16px 0 4px" }));
+          list.forEach(function (p) { box.appendChild(patternCard(p)); });
+        });
+        var rest = pats.filter(function (p) { return !seen[p.aspect]; });
+        if (rest.length) {
+          box.appendChild(h("h4", { text: "Other", style: "margin:16px 0 4px" }));
+          rest.forEach(function (p) { box.appendChild(patternCard(p)); });
+        }
+      }
+
+      box.appendChild(h("h3", { text: "Confirmed by the game" }));
+      var cf = d.confirmed || [];
+      if (!cf.length) box.appendChild(h("p", { class: "muted", text: "None yet." }));
+      else box.appendChild(h("div", { class: "card", style: "margin:8px 0" }, cf.map(function (e) {
+        return h("div", { class: "pbline" }, h("b", {}, ruleLink(e.id)), " ", h("span", { class: "muted", text: "[" + txt(e.applies_to) + "]" }), " " + txt(e.statement) +
+          " — held in " + (isNum(e.held_share) ? Math.round(100 * e.held_share) : "—") + "% of " + txt(e.checks) + " checks ",
+          h("span", { class: "tag", text: e.status === "common_sense" ? "common sense" : e.status === "retired" ? "retired" : txt(e.status) }), creatorsTag(e.id));
+      })));
+
+      var nums = d.numbers || {};
+      box.appendChild(h("h3", { text: "Numbers measured on " + txt(nums.reels) + " reels" }));
+      if (!(nums.rows || []).length) box.appendChild(h("p", { class: "muted", text: "No numbers yet." }));
+      else box.appendChild(numbersTable(d, !!fmt && nums.scope && nums.scope !== "all"));
+
+      box.appendChild(h("h3", { text: "Most common choices" }));
+      var ch = d.choices || [];
+      if (!ch.length) box.appendChild(h("p", { class: "muted", text: "None yet." }));
+      ch.forEach(function (c) {
+        var card = h("div", { class: "card", style: "margin:8px 0" }, h("b", { text: txt(c.label) }));
+        (c.counts || []).forEach(function (kv) {
+          var w = c.reels ? Math.min(100, Math.round(100 * kv[1] / c.reels)) : 0;
+          var fill = h("i"); fill.style.width = w + "%";
+          card.appendChild(h("div", { class: "hbar" }, h("span", { text: txt(kv[0]) }), h("div", { class: "track" }, fill), h("span", { class: "muted", text: kv[1] + " of " + txt(c.reels) })));
+        });
+        box.appendChild(card);
+      });
+
+      /* 3 */
+      box.appendChild(h("h2", { text: "3. Techniques seen in winning reels (ideas, not rules)" }));
+      var techs = d.techniques || [];
+      if (!techs.length) box.appendChild(h("p", { class: "muted", text: "None yet." }));
+      else {
+        var groups = {}, order = [];
+        techs.forEach(function (t) {
+          var k = t.applies_to == null || t.applies_to === "" ? "other" : String(t.applies_to);
+          if (!groups[k]) { groups[k] = []; order.push(k); }
+          groups[k].push(t);
+        });
+        order.forEach(function (k) {
+          box.appendChild(h("h4", { text: k, style: "margin:16px 0 4px" }));
+          box.appendChild(h("div", { class: "card", style: "margin:8px 0" }, groups[k].map(function (t) {
+            var ln = h("div", { class: "pbline" }, h("b", {}, ruleLink(t.id)), " " + txt(t.technique));
+            if (t.born_from && /^reel-/.test(String(t.born_from))) ln.appendChild(h("span", { class: "muted small" }, " from ", link("#/reels/" + enc(t.born_from), t.born_from)));
+            if (t.merged_into) ln.appendChild(h("span", { class: "muted small" }, " → family ", ruleLink(t.merged_into)));
+            return ln;
+          })));
+        });
+      }
+
+      /* 4 */
+      box.appendChild(h("h2", { text: "4. Being tested" }));
+      var ts = d.testing || [];
+      var nWait = ts.filter(function (x) { return x.waiting; }).length;
+      box.appendChild(h("details", {}, h("summary", { text: ts.length + " hypotheses still being tested" + (nWait ? " (" + nWait + " waiting for a reel of their kind)" : "") }),
+        ts.map(function (e) {
+          var ln = entryLine(e);
+          if (e.waiting) ln.appendChild(h("span", { class: "tag", style: "margin-left:4px", text: "waiting for a " + txt(e.applies_to) + " reel" }));
+          return ln;
+        })));
+      var fams = d.families || [];
+      if (fams.length) {
+        box.appendChild(h("h4", { text: "Families (tested in place of their members)", style: "margin:16px 0 4px" }));
+        box.appendChild(h("div", { class: "card", style: "margin:8px 0" }, fams.map(function (f) {
+          return h("div", { class: "pbline" }, h("b", {}, ruleLink(f.id)), " " + txt(f.statement), h("span", { class: "muted small" }, " family of ", memberLinks(f.family_of)));
+        })));
+      }
+
+      /* creator advice */
+      box.appendChild(h("h2", { text: "What creators teach" }));
+      if (!adv) box.appendChild(h("p", { class: "muted", text: "No advice check yet." }));
+      else {
+        var teaching = adv.teaching || [], aitems = adv.items || [];
+        var tl2 = h("p", { class: "muted" }, txt(adv.checked) + " reels checked; " + teaching.length + " teach content creation" + (teaching.length ? ": " : "."));
+        teaching.forEach(function (t, i) {
+          if (i) tl2.appendChild(document.createTextNode(", "));
+          tl2.appendChild(link("#/reels/" + enc(t.reel), t.reel));
+          tl2.appendChild(document.createTextNode(" (" + (isNum(t.teaches_p) ? Math.round(100 * t.teaches_p) : "—") + "%, " + (isNum(t.items) ? t.items : Array.isArray(t.items) ? t.items.length : "—") + " pieces of advice)"));
+        });
+        box.appendChild(tl2);
+        if (!teaching.length) box.appendChild(h("p", { class: "muted", text: "No reel so far teaches content creation." }));
+        var groupsA = [["backs", "Backs what we have"], ["clashes", "Clashes with what we have"], ["new", "New leads"]];
+        groupsA.forEach(function (g) {
+          var list = aitems.filter(function (x) { return x.status === g[0]; });
+          if (!list.length) return;
+          box.appendChild(h("h4", { text: g[1] + " (" + list.length + ")", style: "margin:16px 0 4px" }));
+          box.appendChild(h("div", { class: "card", style: "margin:8px 0" }, list.map(function (x) { return adviceItem(x, { reelLink: true, verdict: true }); })));
+        });
+        var off = aitems.filter(function (x) { return x.status === "off_screen"; });
+        if (off.length) box.appendChild(h("details", {}, h("summary", { text: "Off-screen advice (not checked; kept to read) (" + off.length + ")" }),
+          h("div", { class: "card", style: "margin:8px 0" }, off.map(function (x) { return adviceItem(x, { reelLink: true }); }))));
+      }
+
+      /* passes */
+      box.appendChild(h("h2", { text: "Research passes" }));
+      var ps = d.passes || [];
+      if (!ps.length) box.appendChild(h("p", { class: "muted", text: "No research pass yet." }));
+      ps.forEach(function (p) {
+        var card = h("div", { class: "card", style: "margin:8px 0" });
+        var hyp = p.hypotheses || [];
+        var head = h("div", {}, "Pass " + txt(p.n) + " · " + readable(p.at) + " · " + (p.reels || []).length + " reels · " + (p.new || []).length + " new, " + (p.changed || []).length + " changed, " +
+          (p.kept || []).length + " kept, " + (p.dropped || []).length + " dropped · hypotheses for the game: ");
+        if (!hyp.length) head.appendChild(document.createTextNode("none"));
+        hyp.forEach(function (id, i) { if (i) head.appendChild(document.createTextNode(", ")); head.appendChild(ruleLink(id)); });
+        card.appendChild(head);
+        var pa = p.advice;
+        if (pa && typeof pa === "object") {
+          var pap = pa.pattern || [], pah = pa.hypothesis || [], pan = pa.not_seen || [];
+          if (pap.length || pah.length || pan.length) card.appendChild(h("div", { style: "margin-top:4px" }, "Creator advice: " + pap.length + " became patterns, " + pah.length + " are being tested, " + pan.length + " not seen in winners"));
+        }
+        var cp = p.compress;
+        if (cp && typeof cp === "object") {
+          var cf2 = cp.families || [], ct = cp.techniques || [], ck = cp.kept || [], cl = cp.left_out || [];
+          var cline = h("div", { style: "margin-top:4px" }, "Compressed one-reel hypotheses: " + cf2.length + " families (");
+          cf2.forEach(function (f, i) { if (i) cline.appendChild(document.createTextNode(", ")); cline.appendChild(ruleLink(f && f.id != null ? f.id : f)); });
+          cline.appendChild(document.createTextNode("), " + ct.length + " kept as techniques, " + ck.length + " kept in the game"));
+          card.appendChild(cline);
+          if (cl.length) card.appendChild(h("div", { class: "muted small" }, cl.length + " left as they were",
+            h("details", {}, h("summary", { text: "Show them" }), h("ul", { class: "plain" }, cl.map(function (x) { return h("li", { text: typeof x === "string" ? x : JSON.stringify(x) }); })))));
+        }
+        var fd = p.findings || [];
+        if (fd.length) card.appendChild(h("details", {}, h("summary", { text: "Findings by aspect" }), h("ul", { class: "plain" }, fd.map(function (f) { return h("li", {}, h("b", { text: txt(f.aspect) + ": " }), txt(f.finding)); }))));
+        var lo = p.left_out || [];
+        if (lo.length) card.appendChild(h("div", { class: "muted small" }, lo.length + " parts were left out (still wrong after " + txt(p.attempts) + " tries)",
+          h("details", {}, h("summary", { text: "Show them" }), h("ul", { class: "plain" }, lo.map(function (x) { return h("li", { text: String(x) }); })))));
+        box.appendChild(card);
+      });
+
+      box.appendChild(h("h2", { text: "What the writer gets" }));
+      box.appendChild(h("details", {}, h("summary", { text: "The playbook text a script is written with" }), h("pre", { class: "notes", text: d.writer_view || "—" })));
+
+      var dr = d.dropped || [];
+      if (dr.length) {
+        box.appendChild(h("details", {}, h("summary", { text: "Dropped patterns (" + dr.length + ")" }), dr.map(function (p) {
+          var hist = p.history || [], last = hist.length ? hist[hist.length - 1] : {};
+          return h("div", { class: "pbline" }, h("b", { text: txt(p.id) }), " " + txt(p.statement), last.why ? h("div", { class: "muted small", text: "Why: " + last.why }) : null);
+        })));
+      }
+    }
+
+    root.appendChild(msgBox);
+    root.appendChild(box);
+    draw(first);
+    schedule();
+    return root;
+  }
+
+  /* ---------- Reel anatomy card ---------- */
+  var ROLE_COLORS = { hook: "#c0504d", promise: "#d98a3d", proof: "#8a9a3f", list_item: "#4f9d7a", turn: "#3f8fa6", explain: "#5a78b8", story: "#8268b0", payoff: "#b0689a", ask: "#a07a5a", other: "#8a8a85" };
+  function pctOf(t, total) { return Math.max(0, Math.min(100, 100 * t / total)); }
+  function anatomyTimeline(a) {
+    var read = a.read || {}, total = a.measured && a.measured.duration_s;
+    var tl = h("div", { class: "tl" });
+    if (!isNum(total) || total <= 0) return tl;
+    var marks = h("div", { class: "marks" });
+    (read.turns || []).forEach(function (t) {
+      if (isNum(t.t)) marks.appendChild(h("span", { style: "left:" + pctOf(t.t, total) + "%;color:var(--accent)", title: txt(t.kind) + ": " + txt(t.what), text: "▲" }));
+    });
+    if (read.payoff && isNum(read.payoff.t)) marks.appendChild(h("span", { style: "left:" + pctOf(read.payoff.t, total) + "%;color:var(--orange)", title: "Payoff: " + txt(read.payoff.what), text: "★" }));
+    if (read.first_proof && isNum(read.first_proof.t)) marks.appendChild(h("span", { style: "left:" + pctOf(read.first_proof.t, total) + "%;color:var(--green)", title: "First proof: " + txt(read.first_proof.what), text: "●" }));
+    tl.appendChild(marks);
+    var bar = h("div", { class: "tbar" });
+    var roles = {};
+    (read.beats || []).forEach(function (b) {
+      if (!isNum(b.t0) || !isNum(b.t1)) return;
+      roles[b.role] = 1;
+      var l = pctOf(b.t0, total), w = Math.max(0.5, pctOf(b.t1, total) - l);
+      bar.appendChild(h("i", { style: "left:" + l + "%;width:" + w + "%;background:" + (ROLE_COLORS[b.role] || ROLE_COLORS.other), title: b.t0 + "-" + b.t1 + " s " + txt(b.role) + ": " + txt(b.what) }));
+    });
+    tl.appendChild(bar);
+    var ticks = h("div", { class: "ticks" });
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (f) {
+      var s = h("span", { style: "left:" + (f * 100) + "%", text: (Math.round(total * f * 10) / 10) + " s" });
+      if (f === 0) s.style.transform = "none"; else if (f === 1) s.style.transform = "translateX(-100%)";
+      ticks.appendChild(s);
+    });
+    tl.appendChild(ticks);
+    var keys = Object.keys(roles);
+    if (keys.length) tl.appendChild(h("div", { class: "legend" }, keys.map(function (k) { return h("span", {}, h("i", { style: "background:" + (ROLE_COLORS[k] || ROLE_COLORS.other) }), k); }),
+      h("span", { text: "▲ turn  ★ payoff  ● first proof" })));
+    return tl;
+  }
+  function anatomyCard(a) {
+    var read = a.read || {}, m = a.measured || {}, dv = a.derived || {}, hk = read.hook || {};
+    var card = h("div", { class: "card" });
+    card.appendChild(h("h3", { text: "Anatomy (how the whole reel is built)", style: "margin-top:0" }));
+    card.appendChild(h("p", { text: txt(read.format) + (read.format_detail ? " (" + read.format_detail + ")" : "") + " · " + txt(read.production) + " · topic: " + txt(read.topic) }));
+    card.appendChild(h("div", { class: "hookbox" },
+      h("div", {}, h("span", { class: "pill conf", text: txt(hk.type) })),
+      h("div", {}, h("b", { text: "Said: " }), txt(hk.said)),
+      h("div", {}, h("b", { text: "On screen: " }), txt(hk.on_screen)),
+      h("div", {}, h("b", { text: "Promise: " }), txt(hk.promise) + (isNum(hk.promise_clear_at) ? " (clear at " + hk.promise_clear_at + " s)" : ""))));
+    function sec(v) { return isNum(v) ? String(v) + " s" : "—"; }
+    function pc(v) { return isNum(v) ? Math.round(100 * v) + "%" : "—"; }
+    function nn(v) { return isNum(v) ? String(v) : "—"; }
+    card.appendChild(statItems([["First word", sec(m.first_word_s)], ["Words/s", nn(m.words_per_second)], ["Turns/min", nn(dv.turns_per_min)],
+      ["Face on screen", pc(dv.face_share)], ["Text on screen", pc(dv.text_share)], ["Picture changes/10 s", nn(m.picture && m.picture.changes_per_10s)],
+      ["First proof", sec(dv.first_proof_s)], ["Payoff at", pc(dv.payoff_position)]]));
+    card.appendChild(anatomyTimeline(a));
+
+    var beats = read.beats || [], turns = read.turns || [], devs = read.retention_devices || [];
+    card.appendChild(h("details", {}, h("summary", { text: "Beats (" + beats.length + ")" }), h("ul", { class: "plain" }, beats.map(function (b) {
+      return h("li", {}, h("b", { text: txt(b.t0) + "–" + txt(b.t1) + " s " + txt(b.role) + ": " }), txt(b.what), b.picture ? h("span", { class: "muted", text: " (picture: " + b.picture + ")" }) : null);
+    }))));
+    card.appendChild(h("details", {}, h("summary", { text: "Turns (" + turns.length + ")" }), h("ul", { class: "plain" }, turns.map(function (t) {
+      return h("li", {}, h("b", { text: txt(t.t) + " s " + txt(t.kind) + ": " }), txt(t.what));
+    }))));
+    card.appendChild(h("details", {}, h("summary", { text: "Retention devices (" + devs.length + ")" }), h("ul", { class: "plain" }, devs.map(function (t) {
+      return h("li", {}, h("b", { text: txt(t.t) + " s " + txt(t.device) + ": " }), txt(t.what));
+    }))));
+
+    var en = read.ending || {};
+    card.appendChild(h("p", {}, h("b", { text: "Ending: " }), txt(en.type) + ", ask " + txt(en.ask) + (en.ask_text ? " “" + en.ask_text + "”" : "") +
+      ", last line “" + txt(en.last_line) + "”" + (en.loops ? ", loops back" : "")));
+    card.appendChild(h("p", {}, h("b", { text: "Emotions: " }), (read.emotions || []).join(", ") || "—"));
+    card.appendChild(h("p", {}, h("b", { text: "Structure: " }), txt(read.structure)));
+    var nt = read.notable || [];
+    if (nt.length) card.appendChild(h("div", {}, h("b", { text: "Notable" }), h("ul", { class: "plain" }, nt.map(function (x) { return h("li", { text: String(x) }); }))));
+    return card;
+  }
+  function anatomySlot(id) {
+    var slot = h("div");
+    api("/api/reels/" + enc(id) + "/anatomy").then(function (a) {
+      slot.appendChild(anatomyCard(a));
+    }).catch(function (e) {
+      var nf = /no anatomy|404/.test(e && e.message || "");
+      slot.appendChild(h("div", { class: "card" }, nf ? "Anatomy: not made yet." : "Could not load the anatomy (" + (e && e.message) + ")."));
+    });
+    return slot;
+  }
+
+  function adviceSlot(id) {
+    var slot = h("div");
+    api("/api/reels/" + enc(id) + "/advice").then(function (a) {
+      var pc = isNum(a.teaches_p) ? Math.round(100 * a.teaches_p) : "—";
+      if (!a.teaches) { slot.appendChild(h("p", { class: "muted small", text: "Does not teach content creation (Jev: " + pc + "%)." })); return; }
+      var card = h("div", { class: "card" }, h("h3", { text: "Advice in this reel (" + pc + "% sure it teaches content creation)", style: "margin-top:0" }));
+      var items = a.items || [];
+      if (!items.length) card.appendChild(h("p", { class: "muted", text: "No pieces of advice written down." }));
+      items.forEach(function (x) { card.appendChild(adviceItem(x, { secondT: true, status: true })); });
+      slot.appendChild(card);
+    }).catch(function () { /* 404 or error: show nothing */ });
+    return slot;
+  }
+
+  /* ---------- Write a script ---------- */
+  var LANGS = [["hinglish", "Hinglish"], ["english", "English"], ["hindi", "Hindi"]];
+  var FORMATS = [["auto", "Let it choose"], ["list", "List"], ["story", "Story"], ["explainer", "Explainer"], ["demo", "Demo"], ["opinion", "Opinion"], ["news", "News"], ["skit", "Skit"]];
+  var PRODUCTIONS = [["any", "Any"], ["talking head", "Talking head"], ["2D animation", "2D animation"], ["screen recording", "Screen recording"], ["b-roll and voiceover", "B-roll and voiceover"]];
+  var VSTATUS = { writing: "Writing", done: "Done", failed: "Failed" };
+  var JOBNAMES = { hook: "Hook", promise: "Promise", proof: "Proof", list_item: "List item", turn: "Turn", explain: "Explain", story: "Story", payoff: "Payoff", ask: "Ask", other: "Other" };
+
+  function vPill(st) {
+    if (st === "writing") return h("span", { class: "pill job-running" }, h("span", { class: "spin" }), " writing");
+    return h("span", { class: "pill job-" + (st === "done" ? "done" : st === "failed" ? "failed" : "ready"), text: VSTATUS[st] || txt(st) });
+  }
+  function labelOf(list, v) { for (var i = 0; i < list.length; i++) if (list[i][0] === v) return list[i][1]; return txt(v); }
+  function selectEl(options, current) {
+    var opts = options.slice();
+    if (current != null && current !== "" && !opts.some(function (o) { return o[0] === current; })) opts.push([current, current]);
+    var s = h("select", {}, opts.map(function (o) { return h("option", { value: o[0], text: o[1] }); }));
+    if (current != null && current !== "") s.value = current;
+    return s;
+  }
+  function trSec(v) { return isNum(v) ? (Math.round(v * 10) / 10) + "s" : "—"; }
+  function span(t0, t1) { return tm(t0) + "–" + tm(t1); }
+  function firstWords(s, n) { var w = String(s || "").trim().split(/\s+/); return w.slice(0, n).join(" ") + (w.length > n ? "…" : ""); }
+  function scriptTitle(req, ver) {
+    if (req && req.title) return req.title;
+    var s = ver && (ver.with_rules || ver.without_rules);
+    return s && s.title ? s.title : "Untitled";
+  }
+  function halves(ver) { return [["with_rules", "With the playbook"], ["without_rules", "Without it"]]; }
+  function cites(script) {
+    var out = {};
+    ((script && script.beats) || []).forEach(function (b) { (b.rules || []).forEach(function (id) { out[id] = (out[id] || 0) + 1; }); });
+    return out;
+  }
+  function citedBeats(script) {
+    return ((script && script.beats) || []).filter(function (b) { return b.rules && b.rules.length; }).length;
+  }
+  function topCited(map, n) {
+    return Object.keys(map).map(function (k) { return [k, map[k]]; }).sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); }).slice(0, n);
+  }
+  function rulePill(id, ver) {
+    var strong = ver && (ver.rulebook_rules || []).indexOf(id) >= 0;
+    id = String(id);
+    if (/^N/.test(id)) return h("span", { class: "pill rid", text: id, title: "A measured number" });
+    var href = /^P/.test(id) ? "#/playbook" : "#/rulebook/" + enc(id);
+    return h("a", { class: "pill rid" + (strong ? " strong" : ""), href: href, text: id, title: /^P/.test(id) ? "A playbook pattern" : strong ? "A rule" : "A belief" });
+  }
+
+  /* the request form, used for a new script and for "Change and rewrite" */
+  function requestForm(req, buttonText, onSubmit) {
+    req = req || {};
+    var material = h("textarea", { class: "big", placeholder: "What is the reel about?" });
+    material.value = req.material || "";
+    var language = selectEl(LANGS, req.language || "hinglish");
+    var seconds = h("input", { type: "number", min: "10", max: "180", step: "1" });
+    seconds.value = isNum(req.seconds) ? req.seconds : 40;
+    var format = selectEl(FORMATS, req.format || "auto");
+    var production = selectEl(PRODUCTIONS, req.production || "any");
+    var audience = h("input", { type: "text", placeholder: "Optional" }); audience.value = req.audience || "";
+    var notes = h("input", { type: "text", placeholder: "Optional" }); notes.value = req.notes || "";
+    var msg = h("div");
+    var btn = h("button", { class: "btn", type: "button", text: buttonText });
+    function values() {
+      return { material: material.value, language: language.value, seconds: Number(seconds.value), format: format.value,
+        production: production.value, audience: audience.value.trim(), notes: notes.value.trim() };
+    }
+    btn.addEventListener("click", function () {
+      msg.textContent = "";
+      var v = values();
+      if (!isNum(v.seconds) || v.seconds < 10 || v.seconds > 180) { msg.appendChild(h("div", { class: "err", text: "Length must be between 10 and 180 seconds." })); return; }
+      btn.disabled = true;
+      onSubmit(v, function (err) {
+        btn.disabled = false;
+        if (err) msg.appendChild(h("div", { class: "err", text: err }));
+      });
+    });
+    var node = h("div", {},
+      h("label", { class: "small muted" }, "What is the reel about?", material),
+      h("div", { class: "sub", text: "Anything: a topic, your notes, an article, a story, a transcript. The script only uses what you give it, plus common knowledge." }),
+      h("div", { class: "formgrid" },
+        h("label", {}, "Language", language), h("label", {}, "Length in seconds", seconds),
+        h("label", {}, "Format", format), h("label", {}, "Kind of video", production),
+        h("label", {}, "Audience", audience), h("label", {}, "Notes for the writer", notes)),
+      h("div", { class: "right" }, btn), msg);
+    return { node: node, values: values };
+  }
+
+  function postJson(path, body) {
+    return api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+  }
+
+  function viewWrite(list) {
+    var root = h("div");
+    var card = h("div", { class: "card" });
+    card.appendChild(h("h3", { text: "Write a reel script", style: "margin-top:0" }));
+    var form = requestForm(null, "Write it", function (v, done) {
+      postJson("/api/scripts", v).then(function (j) {
+        var id = j && j.request && j.request.id;
+        if (!id) { done("The script was started but the page could not find it. Look in the list below."); return; }
+        location.hash = "#/write/" + enc(id);
+      }).catch(function (e) { done("That did not work: " + e.message); });
+    });
+    card.appendChild(form.node);
+    card.appendChild(h("div", { class: "sub", text: "Opus writes two versions, one with the current playbook and one without, so you can see what the rules change. About a minute." }));
+    root.appendChild(card);
+
+    root.appendChild(h("h2", { text: "Scripts written here" }));
+    if (!list.length) { root.appendChild(h("p", { class: "muted", text: "Nothing yet. Write one above." })); return root; }
+    var tr0 = h("tr", {}, [th("Created"), th("Title"), th("Language"), th("Length", "num"), th("Versions", "num"), th("Latest"), th("Rulebook", "num")]);
+    var body = h("tbody");
+    list.forEach(function (s) {
+      var lt = s.latest || {};
+      var href = "#/write/" + enc(s.id);
+      body.appendChild(h("tr", { class: "link", onclick: function () { location.hash = href; } },
+        td(link(href, readable(s.created))), td(txt(s.title || "Untitled"), "wrapcell"), td(labelOf(LANGS, s.language)),
+        td(isNum(s.seconds) ? s.seconds + "s" : "—", "num"), td(txt(s.versions), "num"),
+        td(lt.status ? vPill(lt.status) : "—"), td(lt.rulebook_version == null ? "—" : "v" + lt.rulebook_version, "num")));
+    });
+    root.appendChild(wrap(h("table", {}, h("thead", {}, tr0), body)));
+    return root;
+  }
+
+  function metricsStrip(m) {
+    var box = h("div");
+    if (!m) return box;
+    box.appendChild(h("div", { class: "chips" },
+      h("span", { class: "chip", text: txt(m.beats) + " beats" }),
+      h("span", { class: "chip", text: txt(m.words) + " words" }),
+      h("span", { class: "chip", text: "length " + trSec(m.seconds) + " · spoken " + trSec(m.spoken_seconds) }),
+      h("span", { class: "chip", text: (isNum(m.words_per_second) ? m.words_per_second.toFixed(1) : "—") + " words a second" })));
+    if (m.problems && m.problems.length) {
+      box.appendChild(h("div", { class: "warn" }, "Things to check:", h("ul", {}, m.problems.map(function (x) { return h("li", { text: x }); }))));
+    }
+    return box;
+  }
+
+  function beatCard(b, ver, withRules, lang, label) {
+    if (!b) return h("div", { class: "beat empty", text: "No beat here." });
+    var c = h("div", { class: "beat" });
+    c.appendChild(h("div", { class: "chips" },
+      h("span", { class: "lbl", text: label + " ·" }),
+      h("b", { text: span(b.t0, b.t1) }),
+      h("span", { class: "pill", text: JOBNAMES[b.job] || txt(b.job) })));
+    c.appendChild(h("div", { class: "said", text: b.said ? "“" + b.said + "”" : "(nothing said)" }));
+    if (lang === "hindi" && b.said_roman) c.appendChild(h("div", { class: "muted small", text: b.said_roman }));
+    if (b.on_screen) c.appendChild(h("div", { text: "On screen: " + b.on_screen }));
+    var dl = h("dl", { class: "factlist bnotes" });
+    [["Picture", b.picture], ["Camera", b.camera], ["Sound", b.sound], ["Delivery", b.delivery]].forEach(function (p) {
+      if (p[1]) { dl.appendChild(h("dt", { text: p[0] })); dl.appendChild(h("dd", { text: p[1] })); }
+    });
+    if (dl.firstChild) c.appendChild(dl);
+    if (b.note) c.appendChild(h("div", { class: "note", text: b.note }));
+    if (withRules && b.rules && b.rules.length) {
+      c.appendChild(h("div", { class: "chips" }, b.rules.map(function (id) { return rulePill(id, ver); })));
+    }
+    return c;
+  }
+
+  function scriptHead(s, m, label) {
+    var box = h("div", { class: "col" });
+    box.appendChild(h("h4", { text: label }));
+    if (!s) { box.appendChild(h("p", { class: "muted", text: "This half did not finish." })); return box; }
+    box.appendChild(h("div", { style: "font-weight:600;font-size:16px;overflow-wrap:anywhere", text: txt(s.title) }));
+    if (s.logline) box.appendChild(h("div", { style: "overflow-wrap:anywhere", text: s.logline }));
+    if (s.cover_text) box.appendChild(h("div", { class: "muted small", text: "Cover: " + s.cover_text }));
+    box.appendChild(metricsStrip(m));
+    return box;
+  }
+
+  function changedBox(ver) {
+    var w = ver.with_rules, o = ver.without_rules;
+    var mw = (ver.metrics || {}).with_rules, mo = (ver.metrics || {}).without_rules;
+    var card = h("div", { class: "card" });
+    card.appendChild(h("h3", { text: "What the playbook changed", style: "margin-top:0" }));
+    function side(s, m, name) {
+      var n = s && s.beats ? s.beats.length : 0;
+      return h("div", { class: "col" }, h("h4", { text: name }),
+        h("div", { text: n + " beats, " + (m && isNum(m.seconds) ? trSec(m.seconds) : (n ? trSec(s.beats[n - 1].t1) : "—")) + " long" }),
+        name === "With the playbook" ? h("div", { text: citedBeats(s) + " of " + n + " beats cite a belief" }) : null,
+        h("div", { class: "muted small", style: "margin-top:8px", text: "First spoken line" }),
+        h("div", { style: "font-weight:600;overflow-wrap:anywhere", text: s && s.beats && s.beats.length ? "“" + txt(s.beats[0].said) + "”" : "—" }));
+    }
+    card.appendChild(h("div", { class: "cols", style: "margin:8px 0" }, side(w, mw, "With the playbook"), side(o, mo, "Without it")));
+    var top = topCited(cites(w), 5);
+    if (top.length) {
+      card.appendChild(h("div", { class: "muted small", text: "Most-cited beliefs" }));
+      card.appendChild(h("div", { class: "chips" }, top.map(function (t) { return h("span", {}, rulePill(t[0], ver), " ×" + t[1] + "  "); })));
+    }
+    return card;
+  }
+
+  function alignedBeats(ver, lang) {
+    var w = ver.with_rules, o = ver.without_rules;
+    var wb = (w && w.beats) || [], ob = (o && o.beats) || [];
+    var box = h("div");
+    var n = Math.max(wb.length, ob.length);
+    for (var i = 0; i < n; i++) {
+      box.appendChild(h("div", { class: "cols", style: "margin:8px 0" },
+        beatCard(wb[i], ver, true, lang, "With the playbook"), beatCard(ob[i], ver, false, lang, "Without it")));
+    }
+    return box;
+  }
+
+  function notesBlock(ver) {
+    var w = ver.with_rules, o = ver.without_rules;
+    function dn(s, name) {
+      var c = h("div", { class: "col" }, h("h4", { text: name }));
+      c.appendChild(h("h4", { text: "Director's notes", style: "font-weight:400;color:var(--muted)" }));
+      c.appendChild(h("blockquote", { text: s && s.director_notes ? s.director_notes : "—" }));
+      return c;
+    }
+    var box = h("div");
+    box.appendChild(h("div", { class: "cols" }, dn(w, "With the playbook"), dn(o, "Without it")));
+    if (w && ((w.rules_followed && w.rules_followed.length) || (w.rules_not_followed && w.rules_not_followed.length))) {
+      var card = h("div", { class: "card" });
+      card.appendChild(h("h3", { text: "Rules used", style: "margin-top:0" }));
+      if (!w.rules_followed || !w.rules_followed.length) card.appendChild(h("p", { class: "muted", text: "None listed." }));
+      else card.appendChild(h("ul", { class: "plain" }, w.rules_followed.map(function (x) { return h("li", {}, rulePill(x.id, ver), " " + txt(x.how)); })));
+      card.appendChild(h("h3", { text: "Rules it chose not to follow" }));
+      if (!w.rules_not_followed || !w.rules_not_followed.length) card.appendChild(h("p", { class: "muted", text: "None." }));
+      else card.appendChild(h("ul", { class: "plain" }, w.rules_not_followed.map(function (x) { return h("li", {}, rulePill(x.id, ver), " " + txt(x.why)); })));
+      box.appendChild(card);
+    }
+    return box;
+  }
+
+  function pbText(v) { return v.playbook_version == null ? "" : "playbook v" + v.playbook_version + " (" + txt(v.playbook_reels) + " reels)"; }
+  function checksTable(ver, half) {
+    var ck = ver.checks;
+    if (!ck || !ck[half]) return null;
+    var body = h("tbody");
+    ck[half].forEach(function (c) {
+      body.appendChild(h("tr", {}, td(txt(c.label)), td(txt(c.script), "num"), td(txt(c.winners), "num"),
+        td(h("span", { class: c.ok ? "pos" : "neg", text: c.ok ? "✓" : "✗" }), ""), td(txt(c.verdict))));
+    });
+    var notes = [];
+    if (ck.pace_note && /not checked/.test(ck.pace_note)) notes.push(h("p", { class: "muted small", text: "Words a second: " + ck.pace_note + "." }));
+    var rt = half === "with_rules" ? ck.retry : null;
+    if (rt) {
+      var before = (rt.missed_before || []).length;
+      var msg = "Missed " + before + " number" + (before === 1 ? "" : "s") + " (" + (rt.missed_before || []).join(", ") + "), so it was sent back once to rewrite. ";
+      if (rt.kept === "rewrite") msg += "The rewrite misses " + (rt.missed_after || []).length + " and was kept.";
+      else if (rt.missed_after == null) msg += "The rewrite broke the timing or language checks, so the first script was kept.";
+      else msg += "The rewrite missed " + rt.missed_after.length + ", no fewer, so the first script was kept.";
+      notes.push(h("p", { class: "muted small", text: msg }));
+    }
+    return h("div", {}, h("h4", { text: "Against the winners' numbers (" + txt(ck.scope) + ", " + txt(ck.reels) + " reels)", style: "margin:8px 0 0" }),
+      notes, wrap(h("table", {}, h("thead", {}, h("tr", {}, th("Measure"), th("This script", "num"), th("Winners (middle half)", "num"), th("✓/✗"), th("Verdict"))), body)));
+  }
+
+  function versionBody(ver, lang) {
+    var box = h("div");
+    if (ver.status === "writing") {
+      box.appendChild(h("div", { class: "card" }, h("span", { class: "spin" }), " Opus is writing both versions…",
+        h("div", { class: "sub", text: "This takes about a minute. The page updates by itself." })));
+      return box;
+    }
+    if (ver.status === "failed") {
+      box.appendChild(h("div", { class: "err", text: ver.error || "This version did not finish." }));
+      if (!ver.with_rules && !ver.without_rules) return box;
+    }
+    var meta = ver.metrics || {};
+    box.appendChild(changedBox(ver));
+    box.appendChild(h("div", { class: "cols" }, scriptHead(ver.with_rules, meta.with_rules, "With the playbook"), scriptHead(ver.without_rules, meta.without_rules, "Without it")));
+    box.appendChild(h("div", { class: "cols" }, checksTable(ver, "with_rules") || h("div"), checksTable(ver, "without_rules") || h("div")));
+    box.appendChild(alignedBeats(ver, lang));
+    box.appendChild(notesBlock(ver));
+    var foot = [];
+    if (isNum(ver.seconds)) foot.push("took " + Math.round(ver.seconds) + " s");
+    if (isNum(ver.cost_usd) && ver.cost_usd > 0) foot.push("worth $" + ver.cost_usd.toFixed(2) + " at API prices (it runs on your subscription, so this is usage, not a bill)");
+    if (foot.length) box.appendChild(h("p", { class: "muted small", text: foot.join(" · ") }));
+    return box;
+  }
+
+  function viewScript(first, my, r) {
+    var root = h("div");
+    var headBox = h("div"), formBox = h("div"), bodyBox = h("div");
+    root.appendChild(headBox); root.appendChild(formBox); root.appendChild(bodyBox);
+    var data = first, sel = null, formOpen = false, lastSig = null, busy = false;
+
+    function versions() { return data.versions || []; }
+    function pick() {
+      var vs = versions();
+      for (var i = 0; i < vs.length; i++) if (vs[i].version === sel) return vs[i];
+      return vs.length ? vs[vs.length - 1] : null;
+    }
+    function anyWriting() { return versions().some(function (v) { return v.status === "writing"; }); }
+
+    function startVersion(changes, done) {
+      postJson("/api/scripts/" + enc(data.request.id) + "/versions", changes).then(function (j) {
+        if (my !== token) return;
+        data = j; sel = null; formOpen = false; formBox.textContent = "";
+        draw(true); schedule();
+        if (done) done();
+      }).catch(function (e) {
+        if (my !== token) return;
+        if (done) done("That did not work: " + e.message);
+        else bodyBox.insertBefore(h("div", { class: "err", text: "That did not work: " + e.message }), bodyBox.firstChild);
+      });
+    }
+
+    function drawForm() {
+      formBox.textContent = "";
+      if (!formOpen) return;
+      var req = data.request || {};
+      var card = h("div", { class: "card" });
+      card.appendChild(h("h3", { text: "Change and rewrite", style: "margin-top:0" }));
+      var form = requestForm(req, "Rewrite", function (v, done) {
+        var changes = {};
+        Object.keys(v).forEach(function (k) {
+          var was = req[k]; if (was == null) was = (k === "seconds" ? 40 : "");
+          if (String(v[k]) !== String(was)) changes[k] = v[k];
+        });
+        startVersion(changes, done);
+      });
+      card.appendChild(form.node);
+      formBox.appendChild(card);
+    }
+
+    function drawHead() {
+      var req = data.request || {}, vs = versions(), cur = pick();
+      headBox.textContent = "";
+      headBox.appendChild(h("p", {}, link("#/write", "← Scripts written here")));
+      headBox.appendChild(h("h2", { text: scriptTitle(req, cur), style: "margin:8px 0" }));
+      headBox.appendChild(h("div", { class: "facts", text: [labelOf(LANGS, req.language), (req.seconds || "—") + " s", labelOf(FORMATS, req.format), req.production && req.production !== "any" ? req.production : "any kind of video"].join(" · ") +
+        (req.audience ? " · for " + req.audience : "") }));
+      headBox.appendChild(h("details", {}, h("summary", { text: "What you gave it" }),
+        h("blockquote", { text: txt(req.material) }),
+        req.notes ? h("div", { class: "muted small", text: "Notes for the writer: " + req.notes }) : null));
+      var writing = anyWriting();
+      headBox.appendChild(h("div", { class: "right", style: "margin:8px 0" },
+        h("button", { class: "btn", type: "button", disabled: writing, text: "Write it again", onclick: function () { startVersion({}); } }),
+        h("button", { class: "btn", type: "button", disabled: writing, text: "Change and rewrite", onclick: function () { formOpen = !formOpen; drawForm(); } })));
+      var done = vs.filter(function (v) { return v.status === "done"; });
+      if (done.length >= 2) {
+        var a = h("select", {}, done.map(function (v) { return h("option", { value: v.version, text: "Version " + v.version }); }));
+        var b = h("select", {}, done.map(function (v) { return h("option", { value: v.version, text: "Version " + v.version }); }));
+        a.value = String(done[done.length - 2].version); b.value = String(done[done.length - 1].version);
+        headBox.appendChild(h("div", { class: "pickrow" }, h("span", { class: "muted small", text: "Compare two versions:" }), a, h("span", { text: "and" }), b,
+          h("button", { class: "btn", type: "button", text: "Compare", onclick: function () {
+            if (a.value === b.value) return;
+            location.hash = "#/write/" + enc(req.id) + "/compare/" + enc(a.value) + "/" + enc(b.value);
+          } })));
+      }
+      var pills = h("div", { class: "filters", style: "margin:8px 0" });
+      vs.slice().reverse().forEach(function (v) {
+        var on = cur && v.version === cur.version;
+        pills.appendChild(h("button", { class: "chipbtn" + (on ? " on" : ""), type: "button",
+          text: "Version " + v.version + " · rulebook " + (v.rulebook_version == null ? "—" : "v" + v.rulebook_version) + (v.playbook_version == null ? "" : " · " + pbText(v)) + " · " + readable(v.created),
+          onclick: function () { sel = v.version; draw(true); } }, " ", vPill(v.status)));
+      });
+      headBox.appendChild(pills);
+    }
+
+    function draw(force) {
+      var cur = pick();
+      var sig = JSON.stringify([versions().map(function (v) { return [v.version, v.status]; }), sel, cur && cur.version]);
+      if (force || sig !== lastSig) { drawHead(); lastSig = sig; }
+      bodyBox.textContent = "";
+      if (cur) bodyBox.appendChild(versionBody(cur, (data.request || {}).language));
+      else bodyBox.appendChild(h("p", { class: "muted", text: "No versions yet." }));
+    }
+
+    function schedule() {
+      stopPoll();
+      if (my !== token || !anyWriting()) return;
+      pollTimer = setTimeout(function () {
+        pollTimer = null;
+        if (my !== token) return;
+        api("/api/scripts/" + enc(data.request.id)).then(function (d) {
+          if (my !== token) return;
+          data = d; draw(false); schedule();
+        }).catch(function () { if (my === token) schedule(); });
+      }, 3000);
+    }
+
+    draw(true);
+    schedule();
+    return root;
+  }
+
+  function viewCompare(d, r) {
+    var root = h("div");
+    var req = d.request || {};
+    var va = null, vb = null;
+    (d.versions || []).forEach(function (v) { if (v.version === r.a) va = v; if (v.version === r.b) vb = v; });
+    root.appendChild(h("p", {}, link("#/write/" + enc(r.id), "← Back to the script")));
+    root.appendChild(h("h2", { text: "Compare versions " + r.a + " and " + r.b, style: "margin:8px 0" }));
+    if (!va || !vb) { root.appendChild(h("div", { class: "err", text: "One of those versions does not exist." })); return root; }
+    var half = "with_rules";
+    var out = h("div"), tog = h("div", { class: "filters" });
+    var lang = req.language;
+
+    function draw() {
+      tog.textContent = "";
+      [["with_rules", "With the playbook"], ["without_rules", "Without it"]].forEach(function (x) {
+        tog.appendChild(h("button", { class: "chipbtn" + (half === x[0] ? " on" : ""), type: "button", text: x[1], onclick: function () { half = x[0]; draw(); } }));
+      });
+      out.textContent = "";
+      var sa = va[half], sb = vb[half];
+      function head(v) {
+        return h("div", { class: "col" }, h("b", { text: "Version " + v.version }),
+          h("div", { class: "muted small", text: "rulebook " + (v.rulebook_version == null ? "—" : "v" + v.rulebook_version) + (v.playbook_version == null ? "" : " · " + pbText(v)) + " · " + readable(v.created) }),
+          vPill(v.status));
+      }
+      out.appendChild(h("div", { class: "cols" }, head(va), head(vb)));
+      if (!sa || !sb) {
+        out.appendChild(h("p", { class: "muted", text: "One of the two versions has no script for this half." }));
+        return;
+      }
+      var ba = sa.beats || [], bb = sb.beats || [], n = Math.max(ba.length, bb.length);
+      for (var i = 0; i < n; i++) {
+        var x = ba[i], y = bb[i];
+        var diff = !x || !y || String(x.said || "").trim() !== String(y.said || "").trim();
+        var ca = beatCard(x, va, half === "with_rules", lang, "Version " + va.version);
+        var cb = beatCard(y, vb, half === "with_rules", lang, "Version " + vb.version);
+        if (diff && x) ca.classList.add("diff");
+        if (diff && y) cb.classList.add("diff");
+        out.appendChild(h("div", { class: "cols", style: "margin:8px 0" }, ca, cb));
+      }
+      if (half === "with_rules") {
+        var ma = cites(sa), mb = cites(sb);
+        function citeCol(m, v) {
+          var list = topCited(m, 1000);
+          return h("div", { class: "col" }, h("h4", { text: "Beliefs cited in version " + v.version }),
+            list.length ? h("div", { class: "chips" }, list.map(function (t) { return h("span", {}, rulePill(t[0], v), " ×" + t[1] + "  "); })) : h("p", { class: "muted", text: "None." }));
+        }
+        out.appendChild(h("h2", { text: "Rules cited" }));
+        out.appendChild(h("div", { class: "cols" }, citeCol(ma, va), citeCol(mb, vb)));
+        function only(m, other) { return Object.keys(m).filter(function (k) { return !(k in other); }).sort(); }
+        var oa = only(ma, mb), ob = only(mb, ma);
+        function onlyCol(ids, v, other) {
+          return h("div", { class: "col" }, h("h4", { text: "Only in version " + v.version }),
+            ids.length ? h("div", { class: "chips" }, ids.map(function (id) { return rulePill(id, v); })) : h("p", { class: "muted", text: "Nothing that the other version did not also cite." }));
+        }
+        out.appendChild(h("div", { class: "cols" }, onlyCol(oa, va), onlyCol(ob, vb)));
+      }
+    }
+    root.appendChild(tog);
+    root.appendChild(out);
+    draw();
+    return root;
+  }
+
+  route();
+})();
+</script>
+</body>
+</html>

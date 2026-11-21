@@ -1,0 +1,548 @@
+[
+ {
+  "id": "a",
+  "idea": "r1 without glasses, beard and patch; the cap crown and brim become black hair with a low hairline, a beard side piece becomes the braid over the right shoulder, and the jacket and t-shirt become a mustard kurta with a small red bindi.",
+  "base": "r1-presenter",
+  "drop": [
+   "glasses",
+   "beard",
+   "cap-badge"
+  ],
+  "use": [
+   {
+    "from": "r1-presenter/cap-crown",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/cap-brim",
+    "as": "hairline",
+    "kind": "hair",
+    "replace": "cap-brim",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/beard#3",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "jacket",
+    "under": "",
+    "keep": [],
+    "scale": 1.4,
+    "rotate": -12.0,
+    "move_x": 2.0,
+    "move_y": 55.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/mouth#2",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "face",
+    "under": "",
+    "keep": [],
+    "scale": 0.22,
+    "rotate": 0.0,
+    "move_x": -5.0,
+    "move_y": -44.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "hairline",
+    "scale_x": 1.0,
+    "scale_y": 0.7,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   },
+   {
+    "part": "mouth",
+    "scale_x": 0.8,
+    "scale_y": 0.75,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "part": "braid",
+    "scale_x": 0.6,
+    "scale_y": 1.3,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#2A2322"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "jacket",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "tshirt",
+    "to": "#B8861A"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "brows",
+    "to": "#2A2322"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 0.95,
+   "head_width": 0.88,
+   "head_height": 1.05,
+   "hair_volume": 1.05,
+   "eye_distance": 1.0,
+   "eye_size": 1.1,
+   "body_width": 0.82,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "b",
+  "idea": "r2 without glasses, beard and patch; the crown becomes black hair, the long cap brim is turned upright into a braid down the right shoulder, and the clothes become a mustard kurta with a red bindi.",
+  "base": "r2-presenter",
+  "drop": [
+   "glasses",
+   "beard",
+   "cap-badge",
+   "cap-brim"
+  ],
+  "use": [
+   {
+    "from": "r2-presenter/cap-crown",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.05,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 2.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-presenter/cap-brim",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "jacket",
+    "under": "",
+    "keep": [],
+    "scale": 0.8,
+    "rotate": 78.0,
+    "move_x": 42.0,
+    "move_y": 60.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-presenter/mouth#2",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "face",
+    "under": "",
+    "keep": [],
+    "scale": 0.2,
+    "rotate": 0.0,
+    "move_x": -2.0,
+    "move_y": -38.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "mouth",
+    "scale_x": 0.8,
+    "scale_y": 0.7,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "part": "braid",
+    "scale_x": 1.0,
+    "scale_y": 0.55,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#2A2322"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "jacket",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "t-shirt",
+    "to": "#C08E1E"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "brows",
+    "to": "#2A2322"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 0.95,
+   "head_width": 0.86,
+   "head_height": 1.06,
+   "hair_volume": 1.1,
+   "eye_distance": 1.0,
+   "eye_size": 1.1,
+   "body_width": 0.8,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "c",
+  "idea": "r3 without glasses, beard and patch; the crown and the thinned brim become black hair, a narrow side strip cut from the beard becomes a braid, and the jacket becomes a mustard kurta over a red-brown inner neckline, with a bindi.",
+  "base": "r3-avatar",
+  "drop": [
+   "glasses",
+   "beard",
+   "cap-badge"
+  ],
+  "use": [
+   {
+    "from": "r3-avatar/cap-crown",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "cap-crown",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-avatar/cap-brim",
+    "as": "hairline",
+    "kind": "hair",
+    "replace": "cap-brim",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 0.95,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -1.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-avatar/beard",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "jacket",
+    "under": "",
+    "keep": [
+     0.75,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "scale": 1.3,
+    "rotate": -10.0,
+    "move_x": -2.0,
+    "move_y": 50.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-avatar/mouth#2",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "face",
+    "under": "",
+    "keep": [],
+    "scale": 0.2,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -40.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "hairline",
+    "scale_x": 1.0,
+    "scale_y": 0.65,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "part": "mouth",
+    "scale_x": 0.78,
+    "scale_y": 0.7,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#2A2322"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "jacket",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "shirt",
+    "to": "#9E3A2E"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "brows",
+    "to": "#2A2322"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 0.93,
+   "head_width": 0.87,
+   "head_height": 1.04,
+   "hair_volume": 1.08,
+   "eye_distance": 1.02,
+   "eye_size": 1.12,
+   "body_width": 0.8,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "d",
+  "idea": "r1 base with r3's rounder cap crown as fuller black hair, r1's thinned brim as the hairline, the brim's inner band turned into a long braid on the left shoulder, a mustard kurta and a bindi.",
+  "base": "r1-presenter",
+  "drop": [
+   "glasses",
+   "beard",
+   "cap-badge",
+   "cap-crown"
+  ],
+  "use": [
+   {
+    "from": "r3-avatar/cap-crown",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.05,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 1.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/cap-brim",
+    "as": "hairline",
+    "kind": "hair",
+    "replace": "cap-brim",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/cap-brim#2",
+    "as": "braid",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "jacket",
+    "under": "",
+    "keep": [],
+    "scale": 0.75,
+    "rotate": -80.0,
+    "move_x": -30.0,
+    "move_y": 62.0,
+    "mirror": false
+   },
+   {
+    "from": "r1-presenter/mouth#2",
+    "as": "bindi",
+    "kind": "accessory",
+    "replace": "",
+    "on": "",
+    "over": "face",
+    "under": "",
+    "keep": [],
+    "scale": 0.22,
+    "rotate": 0.0,
+    "move_x": -5.0,
+    "move_y": -44.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "hairline",
+    "scale_x": 1.0,
+    "scale_y": 0.7,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   },
+   {
+    "part": "braid",
+    "scale_x": 1.0,
+    "scale_y": 0.55,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "part": "mouth",
+    "scale_x": 0.8,
+    "scale_y": 0.72,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#2A2322"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "jacket",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "tshirt",
+    "to": "#D9A21B"
+   },
+   {
+    "part": "bindi",
+    "to": "#B03A2E"
+   },
+   {
+    "part": "brows",
+    "to": "#2A2322"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 0.96,
+   "head_width": 0.9,
+   "head_height": 1.03,
+   "hair_volume": 1.15,
+   "eye_distance": 1.0,
+   "eye_size": 1.08,
+   "body_width": 0.84,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ }
+]

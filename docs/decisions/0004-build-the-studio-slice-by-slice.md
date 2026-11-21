@@ -1,0 +1,2 @@
+**Decision:** one slice at a time, each tried by the user before the next: 1 skeleton + library browser, 2 library editing, 3 new story + script (source/script/hooks/polish gates), 4 look and cast, 5 voice and sound, 6 storyboard, 7 animate (in-browser player), 8 QA/render/publish, 9 a full pass on one new story. New looks come after the full pass.
+**Planned for slice 3:** every pipeline step runs in its own subprocess writing `work/<job>/events.jsonl`; the API streams it. A crash never takes the server down, and code/prompt edits apply on the next step.

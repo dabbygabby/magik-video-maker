@@ -1,0 +1,350 @@
+{
+ "brief": {
+  "id": "meera",
+  "name": "Meera",
+  "role": "young schoolteacher",
+  "age": 25,
+  "look": "slim, long black hair in one braid over her shoulder, small red bindi, mustard yellow kurta",
+  "palette": [
+   "#D9A21B",
+   "#1E1A1A",
+   "#C98B5E",
+   "#B03A2E"
+  ],
+  "personality": "calm and observant, small smiles"
+ },
+ "seconds": 12.1,
+ "candidates": [
+  {
+   "id": "a",
+   "problems": [],
+   "notes": [
+    "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down"
+   ],
+   "recipe": {
+    "skin": "#E2A97C",
+    "hair": "#3A2F2D",
+    "eyes": "#4E3B2A",
+    "top": "dome",
+    "fringe": "notch",
+    "notch_at": -0.12,
+    "sides": "long",
+    "volume": 1.0,
+    "extras": [
+     "braid"
+    ],
+    "eye_size": 1.0,
+    "eye_gap": 1.0,
+    "brow_tilt": 0.0,
+    "brow_lift": 0.0,
+    "mouth_size": 0.92,
+    "mouth_dx": 0.0,
+    "facial_hair": "none",
+    "facial_hair_colour": "",
+    "glasses": false,
+    "bindi": "#B03A2E",
+    "cap": "",
+    "own": false,
+    "id": "a",
+    "idea": "Meera in class: side-parted hair with her braid over the shoulder, a long-sleeved mustard kurta with a red dupatta edge at the neck and cream leggings.",
+    "outfit": {
+     "top": {
+      "colour": "#D9A21B",
+      "length": "knee",
+      "sleeves": "long",
+      "sleeve_colour": "",
+      "cuff_colour": ""
+     },
+     "bottom": {
+      "kind": "trousers",
+      "colour": "#EADBC0"
+     },
+     "shoes": {
+      "colour": "#7A4A2E"
+     },
+     "collar": {
+      "style": "round",
+      "colour": "#B03A2E"
+     }
+    },
+    "build": {
+     "body_width": 0.9,
+     "limb_length": 1.04
+    }
+   },
+   "layout": {
+    "scale": 238.212,
+    "unit": 284.59,
+    "head_share": 0.4,
+    "height": 850.0,
+    "chin_y": 370.0,
+    "shoulder_half": 121.7,
+    "s_dx": 100.9,
+    "arm_len": 237.1,
+    "arm_natural": 232.5,
+    "hip_y": 623.7,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      256.4,
+      623.7
+     ],
+     "leg-r": [
+      343.6,
+      623.7
+     ],
+     "arm-l": [
+      199.1,
+      416.8
+     ],
+     "arm-r": [
+      400.9,
+      416.8
+     ],
+     "head": [
+      300,
+      346.2
+     ]
+    },
+    "hands": {
+     "l": [
+      150.9,
+      678.5
+     ],
+     "r": [
+      449.1,
+      678.5
+     ]
+    },
+    "age": 25.0
+   },
+   "bytes": 8723,
+   "rest_diff": 0.00143,
+   "rigged": true
+  },
+  {
+   "id": "b",
+   "problems": [],
+   "notes": [
+    "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down"
+   ],
+   "recipe": {
+    "skin": "#E2A97C",
+    "hair": "#3A2F2D",
+    "eyes": "#4E3B2A",
+    "top": "dome",
+    "fringe": "arc",
+    "notch_at": 0.0,
+    "sides": "ear",
+    "volume": 0.97,
+    "extras": [
+     "braid"
+    ],
+    "eye_size": 0.98,
+    "eye_gap": 1.0,
+    "brow_tilt": 0.0,
+    "brow_lift": 0.005,
+    "mouth_size": 0.9,
+    "mouth_dx": 0.0,
+    "facial_hair": "none",
+    "facial_hair_colour": "",
+    "glasses": true,
+    "bindi": "#B03A2E",
+    "cap": "",
+    "own": false,
+    "id": "b",
+    "idea": "Meera grading papers: a straight fringe and round glasses, a short-sleeved mustard kurta with a V neckline over maroon trousers.",
+    "outfit": {
+     "top": {
+      "colour": "#D9A21B",
+      "length": "knee",
+      "sleeves": "short",
+      "sleeve_colour": "",
+      "cuff_colour": ""
+     },
+     "bottom": {
+      "kind": "trousers",
+      "colour": "#7E3530"
+     },
+     "shoes": {
+      "colour": "#C9A27A"
+     },
+     "collar": {
+      "style": "v",
+      "colour": ""
+     }
+    },
+    "build": {
+     "body_width": 0.88,
+     "limb_length": 1.02
+    }
+   },
+   "layout": {
+    "scale": 235.2527,
+    "unit": 281.06,
+    "head_share": 0.4,
+    "height": 850.0,
+    "chin_y": 376.3,
+    "shoulder_half": 117.5,
+    "s_dx": 97.2,
+    "arm_len": 236.7,
+    "arm_natural": 234.4,
+    "hip_y": 631.7,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      257.3,
+      631.7
+     ],
+     "leg-r": [
+      342.7,
+      631.7
+     ],
+     "arm-l": [
+      202.8,
+      422.2
+     ],
+     "arm-r": [
+      397.2,
+      422.2
+     ],
+     "head": [
+      300,
+      352.8
+     ]
+    },
+    "hands": {
+     "l": [
+      156.2,
+      683.8
+     ],
+     "r": [
+      443.8,
+      683.8
+     ]
+    },
+    "age": 25.0
+   },
+   "bytes": 9631,
+   "rest_diff": 0.00156,
+   "rigged": true
+  },
+  {
+   "id": "c",
+   "problems": [],
+   "notes": [
+    "when the head tilts, a pocket of background shows between the hair and the shoulders (0.2 % of the figure)",
+    "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down"
+   ],
+   "recipe": {
+    "skin": "#E2A97C",
+    "hair": "#3A2F2D",
+    "eyes": "#4E3B2A",
+    "top": "dome",
+    "fringe": "high",
+    "notch_at": 0.0,
+    "sides": "long",
+    "volume": 0.95,
+    "extras": [
+     "braid"
+    ],
+    "eye_size": 1.02,
+    "eye_gap": 1.0,
+    "brow_tilt": 1.0,
+    "brow_lift": 0.0,
+    "mouth_size": 0.93,
+    "mouth_dx": 0.0,
+    "facial_hair": "none",
+    "facial_hair_colour": "",
+    "glasses": false,
+    "bindi": "#B03A2E",
+    "cap": "",
+    "own": false,
+    "id": "c",
+    "idea": "Meera on a school trip: hair swept back from a bare forehead into her braid, a mustard kurta with red cuffs over slate-blue leggings.",
+    "outfit": {
+     "top": {
+      "colour": "#D9A21B",
+      "length": "knee",
+      "sleeves": "long",
+      "sleeve_colour": "",
+      "cuff_colour": "#B03A2E"
+     },
+     "bottom": {
+      "kind": "trousers",
+      "colour": "#4A5568"
+     },
+     "shoes": {
+      "colour": "#B0703F"
+     },
+     "collar": {
+      "style": "round",
+      "colour": ""
+     }
+    },
+    "build": {
+     "body_width": 0.92,
+     "limb_length": 1.05
+    }
+   },
+   "layout": {
+    "scale": 238.212,
+    "unit": 284.59,
+    "head_share": 0.4,
+    "height": 850.0,
+    "chin_y": 370.0,
+    "shoulder_half": 124.4,
+    "s_dx": 103.3,
+    "arm_len": 235.7,
+    "arm_natural": 230.0,
+    "hip_y": 621.2,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      256.0,
+      621.2
+     ],
+     "leg-r": [
+      344.0,
+      621.2
+     ],
+     "arm-l": [
+      196.7,
+      417.1
+     ],
+     "arm-r": [
+      403.3,
+      417.1
+     ],
+     "head": [
+      300,
+      346.2
+     ]
+    },
+    "hands": {
+     "l": [
+      147.6,
+      677.2
+     ],
+     "r": [
+      452.4,
+      677.2
+     ]
+    },
+    "age": 25.0
+   },
+   "bytes": 8937,
+   "rest_diff": 0.00143,
+   "rigged": true
+  }
+ ]
+}

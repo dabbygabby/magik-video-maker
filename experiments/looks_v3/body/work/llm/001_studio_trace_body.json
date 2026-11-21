@@ -1,0 +1,260 @@
+{
+  "name": "studio_trace_body",
+  "attempt": 1,
+  "model": "claude-opus-5-5",
+  "served_by": "claude-opus-5-5",
+  "effort": "medium",
+  "max_tokens": 6000,
+  "system": null,
+  "prompt": "You are measuring how an illustrator builds a standing person. Code will draw plain bodies (a torso, arm and leg tubes, mitten hands, shoes) under heads traced from this illustrator's pictures, and it needs the proportions as numbers. You do not draw anything: you look and you answer with numbers.\n\nThe 5 attached pictures are frames of the illustrator's work. Look at every figure in them, also the ones a frame crops at the chest. Notes written earlier about this look:\n\n- **Flat vector, no outlines at all.** Every form is a solid filled shape with soft rounded corners (8–24 px radius on boxes, pill limbs, circle and oval heads). Volume comes from **two-tone cel shading made of flat shapes**: each object has a base fill, one darker shadow shape on the side away from the light (about 0.8× the base colour) and one small lighter highlight shape or crescent on the lit side (about 1.15× the base). Glossy objects (a balloon, a bottle, a ball) get one small white oval highlight at 60–80% opacity.\n- **Palette family:** deep night purple `#1c0b2e`, royal violet `#6a2fb8`, bright purple `#8f4fe0`, lavender `#c08ae6`, hot magenta `#e8238a`, punch pink `#ff4f8b`, periwinkle `#5a55c8`, pale ice blue `#c8d6f2`, warm peach skin `#f9c49a`, plus a warm alternate family for cosy scenes: cocoa `#6e3b2c`, terracotta `#c96a3c`, sage `#a9b07a`, cream glow `#fbe7c0`. Pick 5–7 per story. Hot magenta/pink is the accent, kept for the punch word, glowing eyes and the key object of a scene.\n- **Monochrome-led frames:** each scene is mostly **one hue family** (all violets, or all browns, or all magentas) with the subject and accent picked out in a complementary colour (an orange, green or blue prop on a purple room). Backgrounds are lighter or darker versions of the same hue, never neutral grey.\n- **Characters:** Indian everyday people as chunky, cute cartoons. The head is big, about **40–45% of body height**: a rounded square or wide oval. Eyes are **solid dark ovals** (`#3a2a3a` or deep olive) or white ovals with a dark pupil. Brows are thick short arcs, the nose is a tiny rounded bump in a slightly darker skin tone, and the mouth is a simple open shape with a flat tooth strip. Each cheek gets a soft blush circle (`#f08a7a` at 60%). Hair is one big silhouette shape (a fringe, plaits, a bun, a simple side part). The body is a short rounded trapezoid. Arms are tubes and hands are mittens with 3–4 rounded fingers. Clothes are clean colour blocks with one darker shadow panel. No outlines and no texture on characters.\n- **Non-human characters** (a germ, a talking atom, a moon creature, an animal) use the same shapes. Menace comes from silhouette and colour: a near-black body with a thin magenta **rim-light edge** and two glowing pink dot eyes, never gore or realistic detail.\n- **Lighting:** flat fills plus three tricks: (1) a large soft **halo disc** behind the subject, a circle 1.2–1.6× the subject's width in a lighter tint of the ground; (2) **rim light**, a thin 4–8 px lighter edge shape along one side of dark silhouettes; (3) light sources (lamps, screens, eyes) drawn as a bright core with one or two soft larger rings at low opacity.\n- **Texture:** almost clean, with a very fine grain/paper noise over the whole frame at low strength, so the flat fills feel printed rather than digital. No hatching, no brush strokes.\n- **Mood follows the story:** a curious or funny story uses bright violets, magentas and pinks with warm peach skin; a scary or dark fact goes to the near-black purple ground with magenta glows and rim-lit silhouettes; a cosy personal story uses the cocoa, terracotta and cream glow family.\n- **Never** draw real people, celebrities, logos, brand names or copyrighted characters (no wizard-school crests, no game-title typography). If a story names a real place, draw a generic version of it.\n\n## How to measure\n\n- **Head height** runs from the top of the skull or hair (not a hat, not a bun on top) to the chin. **Head width** is the skull at its widest (not ears, pigtails or hair that sticks out sideways).\n- The unit for every body length is the **head size**: the square root of (head width × head height). A body part \"0.7 wide\" is 0.7 head sizes wide.\n- Where the pictures only show a figure down to the chest, estimate what this same illustrator would draw below it: keep the relation of head to shoulders that you can see and finish the figure in the same spirit (a chunky cartoon stays chunky with short limbs, a naturalistic bust gets naturalistic legs). Do not fall back on textbook human proportions unless the drawings are naturalistic.\n- Three ages are asked for where a number changes with age: `child` (about 8 to 12), `adult` (about 20 to 45), `elder` (60 and over). If the pictures show only one age, derive the others the way this illustrator would: a child has a bigger head for its height and narrower shoulders, an elder is a little wider and shorter than an adult.\n\n## The numbers (allowed range)\n\n- `head_share`: head height as a share of the whole standing height, top of the skull to the floor.\n- `shoulders`: width across both shoulders, without the arms.\n- `hips`: width of the body at the hips.\n- `torso_length`: shoulder line to hip line (where the legs begin), as a share of shoulder line to floor.\n- `torso_round`: 0 = square shoulders, 1 = fully round shoulders.\n- `neck.length`: chin to shoulder line. 0 when the head sits straight on the shoulders with no neck in view. `neck.width` in head sizes.\n- `arm.width`: thickness of the upper arm. `arm.taper`: thickness at the wrist divided by thickness at the shoulder. `arm.angle`: how many degrees a relaxed arm leans away from the body.\n- `leg.width`: thickness of the thigh. `leg.taper`: thickness at the ankle divided by thickness at the hip. `leg.gap`: space between the two legs at the hip.\n- `hand.size`: width of a hand. `hand.style`: `mitten` (a plain rounded hand) unless the pictures show carefully drawn fingers on relaxed hands (`traced`).\n- `shoe.length`: how long a foot is seen from the front, toe pointing a little outwards. `shoe.height`: its height.\n- `shade.side`: the side of a body where this illustrator puts a darker panel of the same colour (`left` or `right` as you look at the picture), or `none`. `shade.strength`: how much darker that panel is, 0 to 0.3 (0.12 = 12 % darker).\n\nRanges:\n- `head_share`: 0.12 to 0.55\n- `shoulders`: 0.4 to 2.2\n- `hips`: 0.4 to 2.2\n- `torso_length`: 0.3 to 0.6\n- `torso_round`: 0 to 1\n- `neck.length`: 0 to 0.5\n- `neck.width`: 0.15 to 0.7\n- `arm.width`: 0.06 to 0.4\n- `arm.taper`: 0.6 to 1\n- `arm.angle`: 3 to 20\n- `leg.width`: 0.08 to 0.5\n- `leg.taper`: 0.6 to 1\n- `leg.gap`: 0 to 0.3\n- `hand.size`: 0.1 to 0.45\n- `shoe.length`: 0.15 to 0.7\n- `shoe.height`: 0.05 to 0.3\n- `shade.strength`: 0 to 0.3\n\nReturn JSON in exactly this shape, every key present, `why` being one sentence on what you saw that decided the proportions:\n\n```\n{\n \"why\": \"one sentence\",\n \"head_share\": {\n  \"child\": 0.44,\n  \"adult\": 0.36,\n  \"elder\": 0.38\n },\n \"shoulders\": {\n  \"child\": 0.62,\n  \"adult\": 0.78,\n  \"elder\": 0.8\n },\n \"hips\": {\n  \"child\": 0.66,\n  \"adult\": 0.74,\n  \"elder\": 0.84\n },\n \"torso_length\": 0.46,\n \"torso_round\": 0.6,\n \"neck\": {\n  \"length\": 0.0,\n  \"width\": 0.3\n },\n \"arm\": {\n  \"width\": 0.15,\n  \"taper\": 0.85,\n  \"angle\": 8.0\n },\n \"leg\": {\n  \"width\": 0.19,\n  \"taper\": 0.85,\n  \"gap\": 0.04\n },\n \"hand\": {\n  \"style\": \"mitten\",\n  \"size\": 0.17\n },\n \"shoe\": {\n  \"length\": 0.3,\n  \"height\": 0.11\n },\n \"shade\": {\n  \"side\": \"right\",\n  \"strength\": 0.12\n }\n}\n```\n",
+  "images": [
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmphr5ce9bi/0.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmphr5ce9bi/1.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmphr5ce9bi/2.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmphr5ce9bi/3.png",
+    "/var/folders/lw/0v8qmw9x0jq10chn8qm4wt600000gn/T/tmphr5ce9bi/4.png"
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "why": {
+        "type": "string"
+      },
+      "head_share": {
+        "type": "object",
+        "properties": {
+          "child": {
+            "type": "number"
+          },
+          "adult": {
+            "type": "number"
+          },
+          "elder": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "child",
+          "adult",
+          "elder"
+        ],
+        "additionalProperties": false
+      },
+      "shoulders": {
+        "type": "object",
+        "properties": {
+          "child": {
+            "type": "number"
+          },
+          "adult": {
+            "type": "number"
+          },
+          "elder": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "child",
+          "adult",
+          "elder"
+        ],
+        "additionalProperties": false
+      },
+      "hips": {
+        "type": "object",
+        "properties": {
+          "child": {
+            "type": "number"
+          },
+          "adult": {
+            "type": "number"
+          },
+          "elder": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "child",
+          "adult",
+          "elder"
+        ],
+        "additionalProperties": false
+      },
+      "torso_length": {
+        "type": "number"
+      },
+      "torso_round": {
+        "type": "number"
+      },
+      "neck": {
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "number"
+          },
+          "width": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "length",
+          "width"
+        ],
+        "additionalProperties": false
+      },
+      "arm": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "number"
+          },
+          "taper": {
+            "type": "number"
+          },
+          "angle": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "taper",
+          "angle"
+        ],
+        "additionalProperties": false
+      },
+      "leg": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "number"
+          },
+          "taper": {
+            "type": "number"
+          },
+          "gap": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "width",
+          "taper",
+          "gap"
+        ],
+        "additionalProperties": false
+      },
+      "hand": {
+        "type": "object",
+        "properties": {
+          "style": {
+            "type": "string",
+            "enum": [
+              "mitten",
+              "traced"
+            ]
+          },
+          "size": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "style",
+          "size"
+        ],
+        "additionalProperties": false
+      },
+      "shoe": {
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "number"
+          },
+          "height": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "length",
+          "height"
+        ],
+        "additionalProperties": false
+      },
+      "shade": {
+        "type": "object",
+        "properties": {
+          "side": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right",
+              "none"
+            ]
+          },
+          "strength": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "side",
+          "strength"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "why",
+      "head_share",
+      "shoulders",
+      "hips",
+      "torso_length",
+      "torso_round",
+      "neck",
+      "arm",
+      "leg",
+      "hand",
+      "shoe",
+      "shade"
+    ],
+    "additionalProperties": false
+  },
+  "response_text": "{\"why\": \"The heads are big and set on short, wide bodies with almost no neck: the girl's coat and scarf are about one head size wide and the clown and wizard have broad robes and torsos. The limbs are thick, plain tubes ending in large rounded glove-like hands, and each colour block has one darker panel on the right side.\", \"head_share\": {\"child\": 0.37, \"adult\": 0.3, \"elder\": 0.32}, \"shoulders\": {\"child\": 1, \"adult\": 1.2, \"elder\": 1.25}, \"hips\": {\"child\": 0.95, \"adult\": 1.1, \"elder\": 1.2}, \"torso_length\": 0.5, \"torso_round\": 0.65, \"neck\": {\"length\": 0.06, \"width\": 0.35}, \"arm\": {\"width\": 0.22, \"taper\": 0.85, \"angle\": 9}, \"leg\": {\"width\": 0.26, \"taper\": 0.85, \"gap\": 0.06}, \"hand\": {\"style\": \"mitten\", \"size\": 0.28}, \"shoe\": {\"length\": 0.38, \"height\": 0.13}, \"shade\": {\"side\": \"right\", \"strength\": 0.15}}",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 7781,
+    "cache_read_input_tokens": 0,
+    "output_tokens": 1163,
+    "output_tokens_details": {
+      "thinking_tokens": 567
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 7781,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1163,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 7781,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 7781
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "request_id": "c20f4b78-567f-4e74-940e-80acaad10028",
+  "seconds": 14.62,
+  "error": null,
+  "backend": "claude_code",
+  "list_cost_usd": 0.085516
+}

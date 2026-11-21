@@ -1,0 +1,227 @@
+{
+ "id": "r4-subtitle",
+ "found": true,
+ "text": "MISSION: INFECT EVERYONE",
+ "lines": [
+  "MISSION: INFECT EVERYONE"
+ ],
+ "case": "upper",
+ "box": [
+  22,
+  909,
+  637,
+  948
+ ],
+ "align": "left",
+ "slant": 10.0,
+ "letter_height": 28,
+ "x_height": 22,
+ "glyph_height": 27.0,
+ "stroke": 10.0,
+ "line_height": null,
+ "fill": "#13381a",
+ "outline": null,
+ "soft_edge": 5,
+ "shadow": null,
+ "font": {
+  "family": "Montserrat",
+  "weight": 800,
+  "italic": true,
+  "file": "assets/fonts/google/Montserrat-800i.ttf",
+  "source": "https://fonts.google.com/specimen/Montserrat",
+  "score": 0.7077,
+  "margin": 0.0476,
+  "match": "good"
+ },
+ "match": "good",
+ "styles": [
+  {
+   "look": "extra-bold italic geometric sans caps, dark green",
+   "text": "MISSION: INFECT EVERYONE",
+   "fill": "#13381a",
+   "candidates": [
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": true,
+     "score": 0.7077,
+     "iou": 0.7077,
+     "tracking": 0.0022,
+     "stroke_ratio": 0.917
+    },
+    {
+     "family": "Montserrat",
+     "weight": 900,
+     "italic": true,
+     "score": 0.685,
+     "iou": 0.685,
+     "tracking": -0.0065,
+     "stroke_ratio": 0.799
+    },
+    {
+     "family": "Nunito Sans",
+     "weight": 900,
+     "italic": true,
+     "score": 0.6601,
+     "iou": 0.6709,
+     "tracking": 0.038,
+     "stroke_ratio": 1.024
+    },
+    {
+     "family": "Nunito",
+     "weight": 900,
+     "italic": false,
+     "score": 0.5746,
+     "iou": 0.5874,
+     "tracking": 0.0412,
+     "stroke_ratio": 1.0
+    },
+    {
+     "family": "Poppins",
+     "weight": 800,
+     "italic": true,
+     "score": 0.5242,
+     "iou": 0.5428,
+     "tracking": 0.051,
+     "stroke_ratio": 0.894
+    },
+    {
+     "family": "Raleway",
+     "weight": 900,
+     "italic": true,
+     "score": 0.483,
+     "iou": 0.5179,
+     "tracking": 0.0783,
+     "stroke_ratio": 0.906
+    },
+    {
+     "family": "Outfit",
+     "weight": 700,
+     "italic": false,
+     "score": 0.4338,
+     "iou": 0.4733,
+     "tracking": 0.0859,
+     "stroke_ratio": 1.104
+    },
+    {
+     "family": "Montserrat",
+     "weight": 500,
+     "italic": false,
+     "score": 0.415,
+     "iou": 0.42,
+     "tracking": 0.0282,
+     "stroke_ratio": 1.619
+    },
+    {
+     "family": "Fredoka",
+     "weight": 700,
+     "italic": false,
+     "score": 0.3759,
+     "iou": 0.42,
+     "tracking": 0.0935,
+     "stroke_ratio": 0.895
+    },
+    {
+     "family": "M PLUS Rounded 1c",
+     "weight": 800,
+     "italic": false,
+     "score": 0.2833,
+     "iou": 0.3155,
+     "tracking": 0.0736,
+     "stroke_ratio": 1.052
+    },
+    {
+     "family": "Manrope",
+     "weight": 600,
+     "italic": false,
+     "score": 0.2,
+     "iou": 0.2843,
+     "tracking": 0.1606,
+     "stroke_ratio": 1.623
+    }
+   ],
+   "size": 40.0,
+   "cap_height": 28,
+   "x_height": 22,
+   "font": {
+    "family": "Montserrat",
+    "weight": 800,
+    "italic": true,
+    "file": "assets/fonts/google/Montserrat-800i.ttf",
+    "source": "https://fonts.google.com/specimen/Montserrat",
+    "score": 0.7077,
+    "margin": 0.0476,
+    "match": "good"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "MISSION: INFECT EVERYONE",
+   "fill": "#10391c",
+   "box": [
+    27,
+    914,
+    632,
+    943
+   ],
+   "size": 40.0,
+   "tracking": 0.09,
+   "x": 26.0,
+   "baseline": 942.5
+  }
+ ],
+ "picture": [
+  739,
+  1438
+ ],
+ "reading": {
+  "lines": [
+   "MISSION: INFECT EVERYONE"
+  ],
+  "styles": [
+   {
+    "look": "extra-bold italic geometric sans caps, dark green",
+    "fonts": [
+     {
+      "family": "Montserrat",
+      "weight": 800,
+      "italic": true
+     },
+     {
+      "family": "Poppins",
+      "weight": 800,
+      "italic": true
+     },
+     {
+      "family": "Montserrat",
+      "weight": 900,
+      "italic": true
+     },
+     {
+      "family": "Raleway",
+      "weight": 900,
+      "italic": true
+     },
+     {
+      "family": "Nunito Sans",
+      "weight": 900,
+      "italic": true
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "MISSION: INFECT EVERYONE",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"26.0\" y=\"942.5\" font-family=\"&apos;Montserrat&apos;\" font-weight=\"800\" font-style=\"italic\" font-size=\"40.0\" letter-spacing=\"0.09\" fill=\"#10391c\" xml:space=\"preserve\">MISSION: INFECT EVERYONE</text>",
+ "drawn_by": "browser",
+ "diff": 0.0602,
+ "seconds": 1.0
+}

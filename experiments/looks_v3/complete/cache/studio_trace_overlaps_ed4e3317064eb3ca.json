@@ -1,0 +1,38 @@
+{
+ "pairs": [
+  {
+   "a": "r5-headline",
+   "b": "r5-clown",
+   "front": "none",
+   "held_by": "none",
+   "front_parts": [],
+   "why": "Headline text sits beside the hat tip without overlapping."
+  },
+  {
+   "a": "r5-clown",
+   "b": "r5-gas-tank",
+   "front": "r5-gas-tank",
+   "held_by": "r5-clown",
+   "front_parts": [
+    "gloves"
+   ],
+   "why": "Tank held across the coat; glove wraps over the tank."
+  },
+  {
+   "a": "r5-clown",
+   "b": "r5-balloon",
+   "front": "r5-balloon",
+   "held_by": "none",
+   "front_parts": [],
+   "why": "Balloon covers the clown's dark arm and coat."
+  },
+  {
+   "a": "r5-gas-tank",
+   "b": "r5-balloon",
+   "front": "r5-balloon",
+   "held_by": "none",
+   "front_parts": [],
+   "why": "Balloon neck stretches over the valve nozzle."
+  }
+ ]
+}

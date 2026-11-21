@@ -1,0 +1,65 @@
+{
+ "overlaps": [
+  {
+   "front": "r1-clouds",
+   "behind": "r1-creature",
+   "see_through": true,
+   "held_by": null,
+   "front_parts": [],
+   "why": "Translucent purple clouds cover the creature's lower body; legs show tinted through them"
+  },
+  {
+   "front": "r1-caption",
+   "behind": "r1-clouds",
+   "see_through": false,
+   "held_by": null,
+   "front_parts": [],
+   "why": "Subtitle lettering is laid over the blue clouds"
+  }
+ ],
+ "relations": {
+  "r1-backdrop": {
+   "in_front_of": [],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r1-creature": {
+   "in_front_of": [],
+   "behind": [
+    "r1-clouds"
+   ],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r1-clouds": {
+   "in_front_of": [
+    "r1-creature"
+   ],
+   "behind": [
+    "r1-caption"
+   ],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r1-headline": {
+   "in_front_of": [],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  },
+  "r1-caption": {
+   "in_front_of": [
+    "r1-clouds"
+   ],
+   "behind": [],
+   "held_by": null,
+   "held_with": [],
+   "holds": []
+  }
+ }
+}

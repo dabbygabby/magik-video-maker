@@ -1,15 +1,28 @@
-"""Style directions (bang-motion style families mapped onto our pipeline).
+"""Style directions (looks): the built-in ones and the ones made in the studio.
 
-Each direction has prose for the prompts in `prompts/styles/<name>.md` ("## House style" goes into the bible prompt,
-"## Sets" into the set-angle prompt) and render tokens here that the composer applies (grain, vignette, dust,
-caption treatment). A story picks its direction when its bible is made (`scripts/new_story_bible.py --style`);
-the bible records it as `style.direction`.
+A built-in direction has prose for the prompts in `prompts/styles/<name>.md` ("## House style" goes into the bible
+prompt, "## Sets" into the set-angle prompt, "## Motion" into the compose prompt) and render tokens in `RENDER` that the
+composer applies (grain, vignette, dust, caption treatment, texture). A look made in the studio (Library → Looks →
+New look) lives in `library/looks/<id>/`: `look.md` (the same three sections), `render.json` (render tokens, merged over
+the defaults), `look.json` (`{"status": "draft" | "ready", ...}`) and `style.json` (the bible style block the drawing
+prompts read). Only ready looks can be picked for a story; drafts can be read (to draw their sample sheet).
+A story picks its direction when its bible is made; the bible records it as `style.direction`.
 """
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
 from reelgen.config import ROOT
+
+LIB_LOOKS = ROOT / "library" / "looks"   # studio-made looks (tests point this at a temp folder)
+
+# code-made textures the composer can lay over the frame (see composer.texture_layer)
+TEXTURES = ("none", "paper", "halftone", "hatch", "riso")
+TEXTURE_BLENDS = ("multiply", "overlay", "soft-light", "screen")
+DEFAULT_TEXTURE = {"kind": "none", "strength": 0.0, "scale": 1.0, "blend": "multiply"}
+CAPTIONS = ("scrim", "card")
 
 DEFAULT = "dark_storybook"
 
@@ -21,19 +34,43 @@ RENDER = {
 }
 
 
-def names() -> list[str]:
+def _builtin() -> list[str]:
     return sorted(p.stem for p in (ROOT / "prompts" / "styles").glob("*.md"))
 
 
-def section(name: str, title: str) -> str:
-    """The text under '## <title>' in prompts/styles/<name>.md."""
+def studio_status(name: str) -> str | None:
+    """"draft" or "ready" for a look made in the studio; None for a built-in or unknown look."""
+    if not (LIB_LOOKS / name / "look.md").is_file():
+        return None
+    try:
+        meta = json.loads((LIB_LOOKS / name / "look.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "draft"
+    return "ready" if isinstance(meta, dict) and meta.get("status") == "ready" else "draft"
+
+
+def names(include_drafts: bool = False) -> list[str]:
+    """Looks a story can use: the built-ins plus the studio's ready looks (and its drafts, when asked)."""
+    built = _builtin()
+    folders = [md.parent.name for md in LIB_LOOKS.glob("*/look.md")]
+    studio = [n for n in folders if n not in built and (include_drafts or studio_status(n) == "ready")]
+    return built + sorted(studio)
+
+
+def _prose(name: str) -> Path:
     path = ROOT / "prompts" / "styles" / f"{name}.md"
+    return path if path.exists() else LIB_LOOKS / name / "look.md"
+
+
+def section(name: str, title: str) -> str:
+    """The text under '## <title>' in the look's prose (prompts/styles/<name>.md, or a studio look's look.md)."""
+    path = _prose(name)
     if not path.exists():
         raise ValueError(f"unknown style direction {name!r}; choose from {', '.join(names())}")
     text = path.read_text(encoding="utf-8")
     m = re.search(rf"^## {re.escape(title)}\s*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
     if not m:
-        raise ValueError(f"prompts/styles/{name}.md has no '## {title}' section")
+        raise ValueError(f"the {name} look has no '## {title}' section")
     return m.group(1).strip()
 
 
@@ -42,4 +79,20 @@ def direction(bible: dict | None) -> str:
 
 
 def render_tokens(bible: dict | None) -> dict:
-    return dict(RENDER.get(direction(bible), RENDER[DEFAULT]))
+    """The composer's switches for the bible's look: grain, vignette, dust, caption ("scrim" | "card"),
+    caption_band_dark and texture ({kind, strength, scale, blend}; kind "none" adds nothing)."""
+    return look_tokens(direction(bible))
+
+
+def look_tokens(name: str) -> dict:
+    out = dict(RENDER.get(name, RENDER[DEFAULT]))
+    out["texture"] = dict(DEFAULT_TEXTURE)
+    try:
+        own = json.loads((LIB_LOOKS / name / "render.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        own = None
+    if isinstance(own, dict):
+        tex = own.get("texture") if isinstance(own.get("texture"), dict) else {}
+        out.update({k: v for k, v in own.items() if k in out and k != "texture"})
+        out["texture"].update({k: v for k, v in tex.items() if k in DEFAULT_TEXTURE})
+    return out

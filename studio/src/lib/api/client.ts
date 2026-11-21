@@ -1,0 +1,170 @@
+import type {
+  AddSoundRequest,
+  AddVoiceRequest,
+  ChooseSoundRequest,
+  DesignVoiceRequest,
+  KeepVoiceRequest,
+  SetLanguageRequest,
+  SetVoiceRequest,
+  StorySound,
+  StoryRetention,
+  StoryVoices,
+  StoryStoryboard,
+  StoryAnimation,
+  DrawCharacterRequest,
+  FreesoundSearch,
+  ItemPatch,
+  LibraryItem,
+  LibraryKind,
+  NewLookRequest,
+  ApproveRecreationRequest,
+  LookRecreation,
+  CastSwitchRequest,
+  AddLookRefsRequest,
+  LookTrace,
+  RecreateLookRequest,
+  RedoLookRequest,
+  LibrarySummary,
+  RedrawCharacterRequest,
+  CreateStoryRequest,
+  LineEdit,
+  RunStepRequest,
+  SourceFile,
+  StepName,
+  Story,
+  StoryBible,
+  StoryDesign,
+  StoryScript,
+  StorySummary,
+  SwapCharacterRequest,
+  Task,
+  PlaybookTrial,
+  PlaybookTrialRequest,
+  PlaybookVersion,
+  PublishPlaybookRequest,
+  ScriptImprovements,
+  SetPlaybookItemRequest,
+  UploadTranscriptRequest,
+  VoiceSampleRequest,
+} from "@/lib/api/types";
+
+/** The backend sends `{"detail": "message"}`; 422s carry a list of `{msg}` objects. */
+async function errorMessage(res: Response): Promise<string> {
+  const fallback = `${res.status} ${res.statusText || "Request failed"}`.trim();
+  try {
+    const body = (await res.json()) as { detail?: unknown };
+    const { detail } = body;
+    if (typeof detail === "string" && detail) return detail;
+    if (Array.isArray(detail)) {
+      const msgs = detail.map((d) => (typeof d === "string" ? d : (d as { msg?: string })?.msg)).filter(Boolean);
+      if (msgs.length) return msgs.join("; ");
+    }
+  } catch {
+    // not JSON: fall through
+  }
+  return fallback;
+}
+
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(path, init);
+  if (!res.ok) throw new Error(await errorMessage(res));
+  return (await res.json()) as T;
+}
+
+const send = (method: string, body?: unknown): RequestInit => ({
+  method,
+  headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+  body: body === undefined ? undefined : JSON.stringify(body),
+});
+
+export const api = {
+  librarySummary: () => request<LibrarySummary>("/api/library"),
+  libraryItems: (kind: LibraryKind, includeRetired = false) =>
+    request<LibraryItem[]>(`/api/library/${kind}?include_retired=${includeRetired}`),
+  harvestLibrary: () => request<LibrarySummary>("/api/library/harvest", { method: "POST" }),
+  patchItem: (kind: LibraryKind, id: string, patch: ItemPatch) =>
+    request<LibraryItem>(`/api/library/${kind}/${encodeURIComponent(id)}`, send("PATCH", patch)),
+
+  drawCharacter: (body: DrawCharacterRequest) => request<Task>("/api/library/cast/draw", send("POST", body)),
+  redrawCharacter: (id: string, body: RedrawCharacterRequest) =>
+    request<Task>(`/api/library/cast/${encodeURIComponent(id)}/redraw`, send("POST", body)),
+  createLook: (body: NewLookRequest) => request<Task>("/api/library/looks", send("POST", body)),
+  redoLook: (id: string, body: RedoLookRequest) =>
+    request<Task>(`/api/library/looks/${encodeURIComponent(id)}/redo`, send("POST", body)),
+  getLookRecreation: (id: string) => request<LookRecreation>(`/api/library/looks/${encodeURIComponent(id)}/recreation`),
+  recreateLook: (id: string, body: RecreateLookRequest) =>
+    request<Task>(`/api/library/looks/${encodeURIComponent(id)}/recreate`, send("POST", body)),
+  approveRecreation: (id: string, body: ApproveRecreationRequest) =>
+    request<LookRecreation>(`/api/library/looks/${encodeURIComponent(id)}/recreation/approve`, send("POST", body)),
+  getLookTrace: (id: string) => request<LookTrace>(`/api/library/looks/${encodeURIComponent(id)}/trace`),
+  traceLook: (id: string, body: { fresh: boolean }) =>
+    request<Task>(`/api/library/looks/${encodeURIComponent(id)}/trace`, send("POST", body)),
+  addLookRefs: (id: string, body: AddLookRefsRequest) =>
+    request<Task>(`/api/library/looks/${encodeURIComponent(id)}/refs`, send("POST", body)),
+  setLookTraceCast: (id: string, body: CastSwitchRequest) => request<LookTrace>(`/api/library/looks/${encodeURIComponent(id)}/trace/cast`, send("POST", body)),
+  approveLookTrace: (id: string) => request<LookTrace>(`/api/library/looks/${encodeURIComponent(id)}/trace/approve`, send("POST")),
+  approveLook: (id: string) => request<LibraryItem>(`/api/library/looks/${encodeURIComponent(id)}/approve`, send("POST")),
+  deleteLook: (id: string) => request<{ ok: boolean }>(`/api/library/looks/${encodeURIComponent(id)}`, send("DELETE")),
+  tasks: () => request<Task[]>("/api/tasks"),
+  task: (id: string) => request<Task>(`/api/tasks/${encodeURIComponent(id)}`),
+
+  addVoice: (body: AddVoiceRequest) => request<LibraryItem>("/api/library/voices", send("POST", body)),
+  voiceSample: (id: string, body: VoiceSampleRequest) =>
+    request<LibraryItem>(`/api/library/voices/${encodeURIComponent(id)}/sample`, send("POST", body)),
+
+  freesoundSearch: (q: string, page: number) =>
+    request<FreesoundSearch>(`/api/freesound/search?q=${encodeURIComponent(q)}&page=${page}`),
+  addSound: (body: AddSoundRequest) => request<LibraryItem>("/api/library/sounds", send("POST", body)),
+
+  sources: () => request<SourceFile[]>("/api/sources"),
+  uploadSource: (body: UploadTranscriptRequest) => request<SourceFile>("/api/sources", send("POST", body)),
+
+  stories: () => request<StorySummary[]>("/api/stories"),
+  story: (id: string) => request<Story>(`/api/stories/${encodeURIComponent(id)}`),
+  createStory: (body: CreateStoryRequest) => request<Story>("/api/stories", send("POST", body)),
+  setStoryLanguage: (id: string, body: SetLanguageRequest) =>
+    request<Story>(`/api/stories/${encodeURIComponent(id)}/language`, send("PUT", body)),
+  runStep: (id: string, step: StepName, body: RunStepRequest = {}) =>
+    request<Task>(`/api/stories/${encodeURIComponent(id)}/steps/${step}/run`, send("POST", body)),
+  approveStep: (id: string, step: StepName) =>
+    request<Story>(`/api/stories/${encodeURIComponent(id)}/steps/${step}/approve`, send("POST")),
+  storyBible: (id: string) => request<StoryBible>(`/api/stories/${encodeURIComponent(id)}/bible`),
+  swapCharacter: (id: string, characterId: string, body: SwapCharacterRequest) =>
+    request<StoryBible>(
+      `/api/stories/${encodeURIComponent(id)}/bible/characters/${encodeURIComponent(characterId)}/swap`,
+      send("POST", body),
+    ),
+  storyDesign: (id: string) => request<StoryDesign>(`/api/stories/${encodeURIComponent(id)}/design`),
+  storyScript: (id: string) => request<StoryScript>(`/api/stories/${encodeURIComponent(id)}/script`),
+  editLine: (id: string, body: LineEdit) =>
+    request<StoryScript>(`/api/stories/${encodeURIComponent(id)}/script/lines`, send("PATCH", body)),
+
+  storyStoryboard: (id: string) => request<StoryStoryboard>(`/api/stories/${encodeURIComponent(id)}/storyboard`),
+  storyAnimation: (id: string) => request<StoryAnimation>(`/api/stories/${encodeURIComponent(id)}/animation`),
+  storyVoices: (id: string) => request<StoryVoices>(`/api/stories/${encodeURIComponent(id)}/voices`),
+  setNarrator: (id: string, body: SetVoiceRequest) =>
+    request<StoryVoices>(`/api/stories/${encodeURIComponent(id)}/voices/narrator`, send("PUT", body)),
+  setCharacterVoice: (id: string, characterId: string, body: SetVoiceRequest) =>
+    request<StoryVoices>(`/api/stories/${encodeURIComponent(id)}/voices/characters/${encodeURIComponent(characterId)}`, send("PUT", body)),
+  designVoice: (id: string, characterId: string, body: DesignVoiceRequest) =>
+    request<Task>(`/api/stories/${encodeURIComponent(id)}/voices/characters/${encodeURIComponent(characterId)}/design`, send("POST", body)),
+  keepVoice: (id: string, characterId: string, body: KeepVoiceRequest) =>
+    request<StoryVoices>(`/api/stories/${encodeURIComponent(id)}/voices/characters/${encodeURIComponent(characterId)}/keep`, send("POST", body)),
+  storyRetention: (id: string) => request<StoryRetention>(`/api/stories/${encodeURIComponent(id)}/retention`),
+  skipStep: (id: string, step: StepName) =>
+    request<Story>(`/api/stories/${encodeURIComponent(id)}/steps/${step}/skip`, send("POST")),
+  storySound: (id: string) => request<StorySound>(`/api/stories/${encodeURIComponent(id)}/sound`),
+  chooseSound: (id: string, slotId: string, body: ChooseSoundRequest) =>
+    request<StorySound>(`/api/stories/${encodeURIComponent(id)}/sound/slots/${encodeURIComponent(slotId)}`, send("PUT", body)),
+
+  scriptImprovements: () => request<ScriptImprovements>("/api/script-improvements"),
+  refreshImprovements: () => request<ScriptImprovements>("/api/script-improvements/refresh", send("POST")),
+  suggestMarks: () => request<Task>("/api/script-improvements/marks", send("POST")),
+  setPlaybookItem: (id: string, body: SetPlaybookItemRequest) =>
+    request<ScriptImprovements>(`/api/script-improvements/items/${encodeURIComponent(id)}`, send("PATCH", body)),
+  publishPlaybook: (body: PublishPlaybookRequest) =>
+    request<ScriptImprovements>("/api/script-improvements/publish", send("POST", body)),
+  playbookVersion: (n: number) => request<PlaybookVersion>(`/api/script-improvements/versions/${n}`),
+  startTrial: (body: PlaybookTrialRequest) => request<Task>("/api/script-improvements/trials", send("POST", body)),
+  playbookTrial: (id: string) => request<PlaybookTrial>(`/api/script-improvements/trials/${encodeURIComponent(id)}`),
+};

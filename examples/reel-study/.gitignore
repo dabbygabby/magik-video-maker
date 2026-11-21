@@ -1,0 +1,10 @@
+input/*
+!input/.gitkeep
+out/
+game/game.db
+game/game.db*.tmp
+jobs/
+runs/
+scripts/
+game/research/*.pid.json
+game/research/*.log

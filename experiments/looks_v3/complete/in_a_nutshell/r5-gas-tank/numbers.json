@@ -1,0 +1,30 @@
+{
+ "hidden": 0.1216,
+ "covered": 0.1213,
+ "seen_through": 0.0003,
+ "open": 0.0,
+ "filled": 1.0,
+ "cut": 0.008,
+ "chord": 0.0951,
+ "line": "12% was behind the white-faced clown in a dark top hat",
+ "flag": null,
+ "by": [
+  {
+   "id": "r5-clown",
+   "name": "the white-faced clown in a dark top hat",
+   "share": 0.1198
+  }
+ ],
+ "parts": {
+  "tank-body": 0.1315
+ },
+ "diff_before_all": 0.1617,
+ "diff_after_all": 0.1815,
+ "diff_before_comparable": 0.1536,
+ "diff_after_comparable": 0.1528,
+ "outline_drawn_before": 0.8784,
+ "outline_drawn_after": 0.9998,
+ "shapes": 15,
+ "guessed_shapes": 1,
+ "seconds": 2.0
+}

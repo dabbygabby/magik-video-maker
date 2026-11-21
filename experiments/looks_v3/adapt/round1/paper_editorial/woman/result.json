@@ -1,0 +1,369 @@
+{
+ "look": "paper_editorial",
+ "brief": {
+  "id": "meera",
+  "name": "Meera",
+  "role": "young schoolteacher",
+  "age": 25,
+  "look": "slim, long black hair in one braid over her shoulder, small red bindi, mustard yellow kurta",
+  "palette": [
+   "#D9A21B",
+   "#1E1A1A",
+   "#C98B5E",
+   "#B03A2E"
+  ],
+  "personality": "calm and observant, small smiles"
+ },
+ "seconds_recipes": 89.7,
+ "jev_requests": 4,
+ "candidates": [
+  {
+   "id": "a",
+   "idea": "r1-presenter with glasses, beard, brim and patch dropped; the cream cap crown recoloured black becomes swept-back hair; a beard cheek-piece turned and stretched becomes the braid over her shoulder; jacket and t-shirt recoloured mustard as a kurta; a tiny mouth piece becomes a red bindi.",
+   "base": "r1-presenter",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 36142,
+    "paths": 54,
+    "points": 3644,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.6489,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      300.5,
+      583.7
+     ],
+     "arm-l": [
+      139.2,
+      635.0
+     ],
+     "arm-r": [
+      440.3,
+      633.7
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       139.2,
+       635.0
+      ],
+      "hand": [
+       99.9,
+       857.5
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       440.3,
+       633.7
+      ],
+      "hand": [
+       477.0,
+       858.8
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "a (from r1-presenter)",
+    "same_artist": 0.62,
+    "same_person": 0.08,
+    "logo": 0.03
+   },
+   "acting_sheet": true
+  },
+  {
+   "id": "b",
+   "idea": "r2-presenter with cap, glasses and beard dropped; r3's cap crown recoloured black as hair; r2's long narrow brim band turned upright as a thin braid down the shoulder; jacket dropped and the t-shirt recoloured mustard as a slim kurta; red bindi.",
+   "base": "r2-presenter",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 25996,
+    "paths": 47,
+    "points": 2536,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.6658,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      290.7,
+      622.0
+     ],
+     "arm-l": [
+      208.8,
+      723.9
+     ],
+     "arm-r": [
+      377.7,
+      721.3
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       208.8,
+       723.9
+      ],
+      "hand": [
+       190.6,
+       865.2
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       377.7,
+       721.3
+      ],
+      "hand": [
+       391.9,
+       865.2
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "b (from r2-presenter)",
+    "same_artist": 0.49,
+    "same_person": 0.07,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "c",
+   "idea": "r3-avatar with glasses, beard, brim and patch dropped; its own cap crown lifted and recoloured black as hair; the beard's cheek band stretched into a braid over the shoulder; shirt recoloured mustard as the kurta with the jacket recoloured to a deeper mustard-ochre overlayer; red bindi.",
+   "base": "r3-avatar",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 34473,
+    "paths": 53,
+    "points": 3246,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.6449,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      301.4,
+      608.9
+     ],
+     "arm-l": [
+      137.7,
+      662.0
+     ],
+     "arm-r": [
+      442.7,
+      659.4
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       137.7,
+       662.0
+      ],
+      "hand": [
+       99.1,
+       859.1
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       442.7,
+       659.4
+      ],
+      "hand": [
+       478.9,
+       859.1
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "c (from r3-avatar)",
+    "same_artist": 0.55,
+    "same_person": 0.13,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "d",
+   "idea": "r1-presenter with cap, glasses and beard dropped; r2's cap crown recoloured black as hair; r1's own green brim turned near-upright and recoloured as a long braid hanging down the chest; jacket dropped and the t-shirt widened and recoloured mustard as the kurta; red bindi.",
+   "base": "r1-presenter",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 26937,
+    "paths": 47,
+    "points": 2595,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.6532,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      289.1,
+      582.6
+     ],
+     "arm-l": [
+      195.7,
+      685.8
+     ],
+     "arm-r": [
+      369.9,
+      680.6
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       195.7,
+       685.8
+      ],
+      "hand": [
+       177.8,
+       862.6
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       369.9,
+       680.6
+      ],
+      "hand": [
+       382.8,
+       862.6
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "d (from r1-presenter)",
+    "same_artist": 0.5,
+    "same_person": 0.1,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  }
+ ]
+}

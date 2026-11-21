@@ -1,0 +1,684 @@
+{
+ "regions": [
+  {
+   "n": 1,
+   "part": "body"
+  },
+  {
+   "n": 2,
+   "part": "wing"
+  },
+  {
+   "n": 3,
+   "part": "body"
+  },
+  {
+   "n": 4,
+   "part": "body"
+  },
+  {
+   "n": 5,
+   "part": "wing"
+  },
+  {
+   "n": 6,
+   "part": "background"
+  },
+  {
+   "n": 7,
+   "part": "body"
+  },
+  {
+   "n": 8,
+   "part": "background"
+  },
+  {
+   "n": 9,
+   "part": "head"
+  },
+  {
+   "n": 10,
+   "part": "comb"
+  },
+  {
+   "n": 11,
+   "part": "background"
+  },
+  {
+   "n": 12,
+   "part": "background"
+  },
+  {
+   "n": 13,
+   "part": "body"
+  },
+  {
+   "n": 14,
+   "part": "body"
+  },
+  {
+   "n": 15,
+   "part": "background"
+  },
+  {
+   "n": 16,
+   "part": "comb"
+  },
+  {
+   "n": 17,
+   "part": "background"
+  },
+  {
+   "n": 18,
+   "part": "background"
+  },
+  {
+   "n": 19,
+   "part": "body"
+  },
+  {
+   "n": 20,
+   "part": "body"
+  },
+  {
+   "n": 21,
+   "part": "background"
+  },
+  {
+   "n": 22,
+   "part": "background"
+  },
+  {
+   "n": 23,
+   "part": "wattle"
+  },
+  {
+   "n": 24,
+   "part": "background"
+  },
+  {
+   "n": 25,
+   "part": "wing"
+  },
+  {
+   "n": 26,
+   "part": "background"
+  },
+  {
+   "n": 27,
+   "part": "background"
+  },
+  {
+   "n": 28,
+   "part": "wing"
+  },
+  {
+   "n": 29,
+   "part": "background"
+  },
+  {
+   "n": 30,
+   "part": "body"
+  },
+  {
+   "n": 31,
+   "part": "background"
+  },
+  {
+   "n": 32,
+   "part": "background"
+  },
+  {
+   "n": 33,
+   "part": "background"
+  },
+  {
+   "n": 34,
+   "part": "background"
+  },
+  {
+   "n": 35,
+   "part": "background"
+  },
+  {
+   "n": 36,
+   "part": "beak"
+  },
+  {
+   "n": 37,
+   "part": "background"
+  },
+  {
+   "n": 38,
+   "part": "head"
+  },
+  {
+   "n": 39,
+   "part": "head"
+  },
+  {
+   "n": 40,
+   "part": "background"
+  },
+  {
+   "n": 41,
+   "part": "background"
+  },
+  {
+   "n": 42,
+   "part": "background"
+  },
+  {
+   "n": 43,
+   "part": "background"
+  },
+  {
+   "n": 44,
+   "part": "background"
+  },
+  {
+   "n": 45,
+   "part": "beak"
+  },
+  {
+   "n": 46,
+   "part": "background"
+  },
+  {
+   "n": 47,
+   "part": "background"
+  },
+  {
+   "n": 48,
+   "part": "brows"
+  },
+  {
+   "n": 49,
+   "part": "head"
+  },
+  {
+   "n": 50,
+   "part": "body"
+  },
+  {
+   "n": 51,
+   "part": "background"
+  },
+  {
+   "n": 52,
+   "part": "background"
+  },
+  {
+   "n": 53,
+   "part": "background"
+  },
+  {
+   "n": 54,
+   "part": "brows"
+  },
+  {
+   "n": 55,
+   "part": "eyes"
+  },
+  {
+   "n": 56,
+   "part": "background"
+  },
+  {
+   "n": 57,
+   "part": "background"
+  },
+  {
+   "n": 58,
+   "part": "background"
+  },
+  {
+   "n": 59,
+   "part": "background"
+  },
+  {
+   "n": 60,
+   "part": "background"
+  },
+  {
+   "n": 61,
+   "part": "eyes"
+  },
+  {
+   "n": 62,
+   "part": "background"
+  },
+  {
+   "n": 63,
+   "part": "background"
+  },
+  {
+   "n": 64,
+   "part": "background"
+  },
+  {
+   "n": 65,
+   "part": "eyes"
+  },
+  {
+   "n": 66,
+   "part": "wing"
+  },
+  {
+   "n": 67,
+   "part": "wattle"
+  },
+  {
+   "n": 68,
+   "part": "background"
+  },
+  {
+   "n": 69,
+   "part": "eyes"
+  },
+  {
+   "n": 70,
+   "part": "brows"
+  },
+  {
+   "n": 71,
+   "part": "wing"
+  },
+  {
+   "n": 72,
+   "part": "background"
+  },
+  {
+   "n": 73,
+   "part": "background"
+  },
+  {
+   "n": 74,
+   "part": "background"
+  },
+  {
+   "n": 75,
+   "part": "background"
+  },
+  {
+   "n": 76,
+   "part": "background"
+  },
+  {
+   "n": 77,
+   "part": "background"
+  },
+  {
+   "n": 78,
+   "part": "background"
+  },
+  {
+   "n": 79,
+   "part": "beak"
+  },
+  {
+   "n": 80,
+   "part": "brows"
+  },
+  {
+   "n": 81,
+   "part": "background"
+  },
+  {
+   "n": 82,
+   "part": "background"
+  },
+  {
+   "n": 83,
+   "part": "body"
+  },
+  {
+   "n": 84,
+   "part": "background"
+  },
+  {
+   "n": 85,
+   "part": "background"
+  },
+  {
+   "n": 86,
+   "part": "background"
+  },
+  {
+   "n": 87,
+   "part": "background"
+  },
+  {
+   "n": 88,
+   "part": "legs"
+  },
+  {
+   "n": 89,
+   "part": "background"
+  },
+  {
+   "n": 90,
+   "part": "background"
+  },
+  {
+   "n": 91,
+   "part": "background"
+  },
+  {
+   "n": 92,
+   "part": "background"
+  },
+  {
+   "n": 93,
+   "part": "background"
+  },
+  {
+   "n": 94,
+   "part": "background"
+  },
+  {
+   "n": 95,
+   "part": "background"
+  },
+  {
+   "n": 96,
+   "part": "background"
+  },
+  {
+   "n": 97,
+   "part": "background"
+  },
+  {
+   "n": 98,
+   "part": "background"
+  },
+  {
+   "n": 99,
+   "part": "background"
+  },
+  {
+   "n": 100,
+   "part": "background"
+  },
+  {
+   "n": 101,
+   "part": "background"
+  },
+  {
+   "n": 102,
+   "part": "background"
+  },
+  {
+   "n": 103,
+   "part": "background"
+  },
+  {
+   "n": 104,
+   "part": "background"
+  },
+  {
+   "n": 105,
+   "part": "background"
+  },
+  {
+   "n": 106,
+   "part": "beak"
+  },
+  {
+   "n": 107,
+   "part": "background"
+  },
+  {
+   "n": 108,
+   "part": "body"
+  },
+  {
+   "n": 109,
+   "part": "eyes"
+  },
+  {
+   "n": 110,
+   "part": "background"
+  },
+  {
+   "n": 111,
+   "part": "eyes"
+  },
+  {
+   "n": 112,
+   "part": "eyes"
+  },
+  {
+   "n": 113,
+   "part": "background"
+  },
+  {
+   "n": 114,
+   "part": "body"
+  },
+  {
+   "n": 115,
+   "part": "background"
+  },
+  {
+   "n": 116,
+   "part": "background"
+  },
+  {
+   "n": 117,
+   "part": "head"
+  },
+  {
+   "n": 118,
+   "part": "eyes"
+  },
+  {
+   "n": 119,
+   "part": "background"
+  },
+  {
+   "n": 120,
+   "part": "body"
+  },
+  {
+   "n": 121,
+   "part": "background"
+  },
+  {
+   "n": 122,
+   "part": "background"
+  },
+  {
+   "n": 123,
+   "part": "background"
+  },
+  {
+   "n": 124,
+   "part": "eyes"
+  },
+  {
+   "n": 125,
+   "part": "legs"
+  },
+  {
+   "n": 126,
+   "part": "background"
+  },
+  {
+   "n": 127,
+   "part": "background"
+  },
+  {
+   "n": 128,
+   "part": "eyes"
+  },
+  {
+   "n": 129,
+   "part": "eyes"
+  },
+  {
+   "n": 130,
+   "part": "body"
+  },
+  {
+   "n": 131,
+   "part": "body"
+  },
+  {
+   "n": 132,
+   "part": "eyes"
+  },
+  {
+   "n": 133,
+   "part": "background"
+  },
+  {
+   "n": 134,
+   "part": "background"
+  },
+  {
+   "n": 135,
+   "part": "background"
+  },
+  {
+   "n": 136,
+   "part": "background"
+  },
+  {
+   "n": 137,
+   "part": "background"
+  },
+  {
+   "n": 138,
+   "part": "body"
+  },
+  {
+   "n": 139,
+   "part": "head"
+  },
+  {
+   "n": 140,
+   "part": "background"
+  },
+  {
+   "n": 141,
+   "part": "background"
+  },
+  {
+   "n": 142,
+   "part": "wattle"
+  },
+  {
+   "n": 143,
+   "part": "head"
+  },
+  {
+   "n": 144,
+   "part": "eyes"
+  },
+  {
+   "n": 145,
+   "part": "beak"
+  },
+  {
+   "n": 146,
+   "part": "background"
+  },
+  {
+   "n": 147,
+   "part": "head"
+  },
+  {
+   "n": 148,
+   "part": "background"
+  },
+  {
+   "n": 149,
+   "part": "background"
+  },
+  {
+   "n": 150,
+   "part": "eyes"
+  },
+  {
+   "n": 151,
+   "part": "background"
+  },
+  {
+   "n": 152,
+   "part": "body"
+  },
+  {
+   "n": 153,
+   "part": "background"
+  },
+  {
+   "n": 154,
+   "part": "body"
+  },
+  {
+   "n": 155,
+   "part": "background"
+  },
+  {
+   "n": 156,
+   "part": "background"
+  },
+  {
+   "n": 157,
+   "part": "body"
+  },
+  {
+   "n": 158,
+   "part": "wing"
+  },
+  {
+   "n": 159,
+   "part": "eyes"
+  },
+  {
+   "n": 160,
+   "part": "eyes"
+  },
+  {
+   "n": 161,
+   "part": "background"
+  },
+  {
+   "n": 162,
+   "part": "eyes"
+  },
+  {
+   "n": 163,
+   "part": "eyes"
+  },
+  {
+   "n": 164,
+   "part": "body"
+  },
+  {
+   "n": 165,
+   "part": "background"
+  },
+  {
+   "n": 166,
+   "part": "beak"
+  },
+  {
+   "n": 167,
+   "part": "body"
+  },
+  {
+   "n": 168,
+   "part": "head"
+  },
+  {
+   "n": 169,
+   "part": "comb"
+  },
+  {
+   "n": 170,
+   "part": "background"
+  }
+ ]
+}

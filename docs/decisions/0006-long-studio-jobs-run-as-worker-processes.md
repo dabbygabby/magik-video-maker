@@ -1,0 +1,3 @@
+**Decision:** anything slower than a few seconds (drawing a character now; pipeline steps from slice 3) runs as `python -m reelgen.studio.worker <task_id>` in its own session, with its state in `library/.tasks/<id>/task.json` (+ log.txt, llm/). The API starts tasks and reads their state; the UI polls `/api/tasks` every 2 s while any run. A task whose process died is marked failed on read.
+**Why:** the API runs under `uvicorn --reload`, which would kill in-process threads on every code change; separate processes also keep the server up when a job crashes, and pick up code/prompt edits on the next job.
+**Quick calls** (an ElevenLabs sample, a Freesound search or download) stay synchronous in the request.

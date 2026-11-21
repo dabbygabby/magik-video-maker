@@ -1,0 +1,397 @@
+{
+ "look": "in_a_nutshell",
+ "brief": {
+  "id": "chintu",
+  "name": "Chintu",
+  "role": "curious kid",
+  "age": 10,
+  "look": "small and skinny, big round eyes, short messy black hair, red t-shirt",
+  "palette": [
+   "#D23B2E",
+   "#1E1A1A",
+   "#C98B5E",
+   "#2F5DA8"
+  ],
+  "personality": "restless, wide-eyed, grins a lot"
+ },
+ "seconds": 16.2,
+ "spec": {
+  "head_share": {
+   "child": 0.44,
+   "adult": 0.4,
+   "elder": 0.41
+  },
+  "shoulders": {
+   "child": 0.9,
+   "adult": 0.95,
+   "elder": 1.0
+  },
+  "hips": {
+   "child": 0.85,
+   "adult": 0.9,
+   "elder": 0.95
+  },
+  "torso_length": 0.5,
+  "torso_round": 0.65,
+  "neck": {
+   "length": 0.06,
+   "width": 0.35
+  },
+  "arm": {
+   "width": 0.22,
+   "taper": 0.85,
+   "angle": 9.0
+  },
+  "leg": {
+   "width": 0.26,
+   "taper": 0.85,
+   "gap": 0.06
+  },
+  "hand": {
+   "style": "mitten",
+   "size": 0.28
+  },
+  "shoe": {
+   "length": 0.38,
+   "height": 0.13
+  },
+  "shade": {
+   "side": "right",
+   "strength": 0.15
+  }
+ },
+ "candidates": [
+  {
+   "id": "a",
+   "base": "r2-girl",
+   "idea": "The girl becomes Chintu: drop the pigtails, collar and sleeves, cut her hair down to a short black mop, turn the shirt and vest together into one red t-shirt, warm the skin and enlarge the dark eyes.",
+   "problems": [],
+   "notes": [
+    "mouth-closed is the open mouth squashed to 0.28 of its height",
+    "mouth-half is the open mouth squashed to 0.6 of its height",
+    "the look's hands would be 99 units wide; they are drawn 58 wide, because the rig's own hand shapes (fist, point, open) stop at about 50 and a bigger resting hand would shrink whenever it gestures",
+    "shirt runs off the donor's picture: only the piece above where it narrows was kept",
+    "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap",
+    "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down"
+   ],
+   "scores": {
+    "same_artist": 0.75,
+    "same_person": 0.11,
+    "same_as_bust": 0.86
+   },
+   "outfit": {
+    "top": {
+     "colour": "#A83A32",
+     "length": "hip",
+     "sleeves": "short",
+     "sleeve_colour": "",
+     "cuff_colour": ""
+    },
+    "bottom": {
+     "kind": "shorts",
+     "colour": "#2F5DA8"
+    },
+    "shoes": {
+     "colour": "#1E1A1A"
+    },
+    "keep": [
+     "shirt"
+    ]
+   },
+   "layout": {
+    "scale": 0.33,
+    "unit": 354.61,
+    "head_share": 0.44,
+    "height": 850.0,
+    "chin_y": 404.0,
+    "shoulder_y": 425.28,
+    "hip_y": 652.64,
+    "leg_len": 227.36,
+    "arm_w": 69.78,
+    "leg_w": 82.47,
+    "gap": 21.28,
+    "shoulder_half": 127.66,
+    "hip_half": 120.57,
+    "shoe_h": 46.1,
+    "shoe_len": 134.75,
+    "hand_w": 58.0,
+    "hand_len": 63.8,
+    "s_y": 460.17,
+    "s_dx": 103.24,
+    "angle": 13.23,
+    "neck_traced": false,
+    "arm_len": 215.21,
+    "arm_natural": 215.21,
+    "arm_reach": 210.37,
+    "palm": 31.9,
+    "ear_half": 153.51,
+    "eye_y": 260.23,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      248.1,
+      652.6
+     ],
+     "leg-r": [
+      351.9,
+      652.6
+     ],
+     "arm-l": [
+      196.8,
+      460.2
+     ],
+     "arm-r": [
+      403.2,
+      460.2
+     ],
+     "head": [
+      300,
+      391.5
+     ]
+    },
+    "hands": {
+     "l": [
+      140.2,
+      700.7
+     ],
+     "r": [
+      459.8,
+      700.7
+     ]
+    },
+    "waist_y": 587.2,
+    "hem_y": 680.4,
+    "age": 10.0,
+    "body_width": 0.8,
+    "limb_length": 1.0
+   },
+   "rigged": true,
+   "rest_diff": 0.00274,
+   "bytes": 15734
+  },
+  {
+   "id": "b",
+   "base": "r2-girl",
+   "idea": "Girl base with a messy look: drop the pigtails, collar and sleeves, add the chicken's spiky comb as a black tuft over the black hair, red t-shirt under a blue open overshirt made from the vest.",
+   "problems": [],
+   "notes": [
+    "mouth-closed is the open mouth squashed to 0.28 of its height",
+    "mouth-half is the open mouth squashed to 0.6 of its height",
+    "the look's hands would be 96 units wide; they are drawn 58 wide, because the rig's own hand shapes (fist, point, open) stop at about 50 and a bigger resting hand would shrink whenever it gestures",
+    "shirt runs off the donor's picture: only the piece above where it narrows was kept",
+    "the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap",
+    "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down"
+   ],
+   "scores": {
+    "same_artist": 0.61,
+    "same_person": 0.05,
+    "same_as_bust": 0.88
+   },
+   "outfit": {
+    "top": {
+     "colour": "#365C9A",
+     "length": "hip",
+     "sleeves": "short",
+     "sleeve_colour": "",
+     "cuff_colour": ""
+    },
+    "bottom": {
+     "kind": "shorts",
+     "colour": "#1E1A1A"
+    },
+    "shoes": {
+     "colour": "#D23B2E"
+    },
+    "keep": [
+     "shirt"
+    ]
+   },
+   "layout": {
+    "scale": 0.31,
+    "unit": 341.53,
+    "head_share": 0.44,
+    "height": 850.0,
+    "chin_y": 404.0,
+    "shoulder_y": 424.49,
+    "hip_y": 652.25,
+    "leg_len": 227.75,
+    "arm_w": 67.2,
+    "leg_w": 79.42,
+    "gap": 20.49,
+    "shoulder_half": 122.95,
+    "hip_half": 116.12,
+    "shoe_h": 44.4,
+    "shoe_len": 129.78,
+    "hand_w": 58.0,
+    "hand_len": 63.8,
+    "s_y": 458.09,
+    "s_dx": 99.43,
+    "angle": 12.65,
+    "neck_traced": false,
+    "arm_len": 216.93,
+    "arm_natural": 216.93,
+    "arm_reach": 195.78,
+    "palm": 31.9,
+    "ear_half": 142.33,
+    "eye_y": 270.64,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      250.0,
+      652.2
+     ],
+     "leg-r": [
+      350.0,
+      652.2
+     ],
+     "arm-l": [
+      200.6,
+      458.1
+     ],
+     "arm-r": [
+      399.4,
+      458.1
+     ],
+     "head": [
+      300,
+      392.4
+     ]
+    },
+    "hands": {
+     "l": [
+      146.1,
+      700.9
+     ],
+     "r": [
+      453.9,
+      700.9
+     ]
+    },
+    "waist_y": 586.2,
+    "hem_y": 679.1,
+    "age": 10.0,
+    "body_width": 0.8,
+    "limb_length": 1.0
+   },
+   "rigged": true,
+   "rest_diff": 0.00369,
+   "bytes": 17513
+  },
+  {
+   "id": "d",
+   "base": "r3-wizard",
+   "idea": "The wizard turned young: drop the beard, side hair, cuffs and eight ball, swap the hat for the girl's hair in short black, make the robe a red t-shirt with a blue collar, darken the brows, and give him a big child's head on a narrow body.",
+   "problems": [],
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height",
+    "mouth-open is the half mouth stretched to 1.7 of its height",
+    "the look's hands would be 88 units wide; they are drawn 58 wide, because the rig's own hand shapes (fist, point, open) stop at about 50 and a bigger resting hand would shrink whenever it gestures",
+    "the kept neckline pieces (collar) were shrunk to 92 % to fit the new shoulders",
+    "the arms do not reach the top of the head: \"hands on head\" holds the sides of the head, lower down"
+   ],
+   "scores": {
+    "same_artist": 0.47,
+    "same_person": 0.03,
+    "same_as_bust": 0.89
+   },
+   "outfit": {
+    "top": {
+     "colour": "#D23B2E",
+     "length": "hip",
+     "sleeves": "short",
+     "sleeve_colour": "",
+     "cuff_colour": ""
+    },
+    "bottom": {
+     "kind": "shorts",
+     "colour": "#2F5DA8"
+    },
+    "shoes": {
+     "colour": "#1E1A1A"
+    },
+    "keep": [
+     "collar"
+    ]
+   },
+   "layout": {
+    "scale": 0.51,
+    "unit": 315.94,
+    "head_share": 0.44,
+    "height": 850.0,
+    "chin_y": 404.0,
+    "shoulder_y": 422.96,
+    "hip_y": 674.33,
+    "leg_len": 205.67,
+    "arm_w": 60.19,
+    "leg_w": 71.14,
+    "gap": 18.96,
+    "shoulder_half": 106.63,
+    "hip_half": 100.71,
+    "shoe_h": 41.07,
+    "shoe_len": 120.06,
+    "hand_w": 58.0,
+    "hand_len": 63.8,
+    "s_y": 453.05,
+    "s_dx": 85.56,
+    "angle": 10.05,
+    "neck_traced": false,
+    "arm_len": 241.88,
+    "arm_natural": 241.84,
+    "arm_reach": 273.78,
+    "palm": 31.9,
+    "ear_half": 132.87,
+    "eye_y": 190.64,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "leg-l": [
+      255.0,
+      674.3
+     ],
+     "leg-r": [
+      345.0,
+      674.3
+     ],
+     "arm-l": [
+      214.4,
+      453.1
+     ],
+     "arm-r": [
+      385.6,
+      453.1
+     ],
+     "head": [
+      300,
+      392.3
+     ]
+    },
+    "hands": {
+     "l": [
+      166.7,
+      722.6
+     ],
+     "r": [
+      433.3,
+      722.6
+     ]
+    },
+    "waist_y": 599.1,
+    "hem_y": 698.7,
+    "age": 10.0,
+    "body_width": 0.75,
+    "limb_length": 0.9
+   },
+   "rigged": true,
+   "rest_diff": 0.00274,
+   "bytes": 16707
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "tag": "lowpoly_ui_boxes_bottom",
+ "answers": {
+  "avatar": {
+   "type": "box",
+   "box": {
+    "top": 0.49,
+    "bottom": 0.76,
+    "left": 0.06,
+    "right": 0.17
+   },
+   "confidence": 0.83
+  },
+  "account_text": {
+   "type": "box",
+   "box": {
+    "top": 0.35,
+    "bottom": 0.74,
+    "left": 0.11,
+    "right": 0.24
+   },
+   "confidence": 0.23
+  },
+  "follow_button": {
+   "type": "box",
+   "box": {
+    "top": 0.4,
+    "bottom": 0.62,
+    "left": 0.72,
+    "right": 0.91
+   },
+   "confidence": 0.76
+  },
+  "post_caption": {
+   "type": "box",
+   "box": {
+    "top": 0.68,
+    "bottom": 0.76,
+    "left": 0.2,
+    "right": 0.63
+   },
+   "confidence": 0.41
+  }
+ },
+ "latency_s": 0.52,
+ "usage": {
+  "input_tokens": 1096,
+  "output_tokens": 71
+ },
+ "image_size": [
+  842,
+  298
+ ],
+ "questions": 4,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

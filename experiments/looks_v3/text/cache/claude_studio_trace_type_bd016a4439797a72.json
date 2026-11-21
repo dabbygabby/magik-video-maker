@@ -1,0 +1,43 @@
+{
+ "lines": [
+  "WHO IT CAN CALL 0"
+ ],
+ "styles": [
+  {
+   "look": "medium monospace sans, grey",
+   "fonts": [
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "Space Mono",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "family": "DM Mono",
+     "weight": 500,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "WHO IT CAN CALL 0",
+   "style": 0
+  }
+ ]
+}

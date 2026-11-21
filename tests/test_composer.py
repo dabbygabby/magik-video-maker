@@ -88,7 +88,7 @@ def test_static_problems_catches(field, text, needle):
 
 
 def test_static_problems_url_hash_ok_and_css_banned():
-    assert composer.static_problems(_with(fg='<rect fill="url(#g)"/>'), PLAN) == []
+    assert composer.static_problems(_with(fg='<rect class="leaf" fill="url(#g)"/>'), PLAN) == []
     c = copy.deepcopy(CREATIVE)
     c["settings"][0]["css"] += " @import 'x.css';"
     assert any("@import" in p for p in composer.static_problems(c, PLAN))
@@ -118,7 +118,8 @@ def test_part_problems_clean_fixture_parts():
     for st in CREATIVE["settings"]:
         assert composer.part_problems("setting", st["id"], st) == []
     for sh in CREATIVE["shots"]:
-        assert composer.part_problems("shot", sh["id"], sh) == []
+        ctx = composer.shot_context(PLAN, CREATIVE["settings"], sh["id"])
+        assert composer.part_problems("shot", sh["id"], sh, **ctx) == []
 
 
 def test_part_problems_shot():
@@ -901,3 +902,180 @@ def test_hud_markup_only_with_hud():
     assert composer._hud_html({}) == ""
     h = composer._hud_html({"hud": {"label": "A<B", "total": 2, "ticks": [1, 2]}})
     assert 'id="hud"' in h and "A&lt;B" in h and h.count("<b>") == 3 and "/2" in h
+
+
+# ================================================================ hardening: origins, placeholders, selectors, text
+def _hard_probs(**part):
+    return composer.part_problems("shot", "s1", {"js": "", **part})
+
+
+@pytest.mark.parametrize("js", [
+    "tl.fromTo(e, {scale: 0, svgOrigin: null}, {scale: 1, duration: 1}, 1);",
+    "tl.to(e, {rotation: 5, transformOrigin: ''}, 1);",
+    "tl.to(e, {rotation: 5, 'svgOrigin': undefined}, 1);",
+])
+def test_part_problems_rejects_null_origins(js):
+    probs = _hard_probs(js=js)
+    assert any("shot s1 js" in p and "Origin" in p and "'50% 50%'" in p for p in probs), probs
+
+
+def test_part_problems_accepts_valid_origins():
+    js = "tl.fromTo(e, {rotation: 0, svgOrigin: '238 312'}, {rotation: 5, transformOrigin: '50% 100%', duration: 1}, 1);"
+    assert _hard_probs(js=js) == []
+
+
+@pytest.mark.parametrize("field,text", [("fx", "PLACEHOLDER"), ("props", "TODO"), ("fg", "..."), ("fx", "(see above)"),
+                                        ("css", "/* PLACEHOLDER */ .a{}")])
+def test_part_problems_rejects_placeholders(field, text):
+    probs = _hard_probs(**{field: text})
+    assert any(f"shot s1 {field}: is a placeholder" in p for p in probs), probs
+
+
+def test_part_problems_rejects_placeholder_setting():
+    probs = composer.part_problems("setting", "dark_room", {"html": "PLACEHOLDER", "css": ""})
+    assert any("setting 'dark_room' html: is a placeholder" in p for p in probs)
+
+
+def test_part_problems_missing_literal_selector():
+    probs = _hard_probs(fx='<div class="a"></div>', js="var r = k.el('.ripple'); var q = k.all(\".a\"); k.m.pop('#nope', 1);")
+    assert any("'.ripple'" in p and "finds nothing" in p for p in probs), probs
+    assert any("'#nope'" in p for p in probs)
+    assert not any("'.a'" in p for p in probs)
+
+
+def test_part_problems_selector_checks_skip_dynamic_and_kit_elements():
+    fx = '<div class="p-e0"></div><div id="tag" class="card"></div>'
+    js = ("for (var j = 0; j < 3; j++) { var e = k.el('.p-e' + j); }\n"
+          "var c = k.el('.card'); var t = k.el('#tag'); var s = k.el('.set .fog'); var w = k.all('.card .w');\n"
+          "var a = k.el(`.x${j}`);")
+    assert _hard_probs(fx=fx, js=js) == []
+    # JS that builds elements itself is not judged
+    assert _hard_probs(js="var d = document.createElement('div'); d.className = 'z'; k.fx.appendChild(d); k.el('.z');") == []
+
+
+def test_part_problems_text_rule():
+    ok = '<div class="card"><b>3 DAYS</b> <i>MRR · 872 PAYING</i></div><svg><path d="M0 0"/></svg>'
+    assert _hard_probs(fx=ok) == []
+    probs = _hard_probs(fx='<div class="card">your account is gone now</div>')
+    assert any("shot s1 fx" in p and "at most 3 words" in p for p in probs), probs
+    assert any("<text>" in p for p in _hard_probs(fx='<svg><text>hi</text></svg>'))
+
+
+def test_part_problems_rupee_round0_regressions():
+    c = json.loads((ROOT / "work/1-rupee-p1/creative_r0.json").read_text()) if (ROOT / "work/1-rupee-p1/creative_r0.json").exists() else None
+    if not c:
+        pytest.skip("work/1-rupee-p1 not present")
+    flagged = {s["id"] for s in c["shots"] if any(
+        n in p for p in composer.part_problems("shot", s["id"], s) for n in ("is a placeholder", "finds nothing", "crashes GSAP"))}
+    assert flagged == {"p1s1_c", "p1s1_d"}
+
+
+def test_kit_safe_timeline_drops_null_origins_in_node():
+    """Run the kit's own tween-var sanitiser (extracted from the source) against a fake timeline."""
+    import shutil
+    import subprocess
+    if not shutil.which("node"):
+        pytest.skip("node not installed")
+    js = (ROOT / "assets/kit/kit.js").read_text()
+    block = re.search(r"  var ORIGIN_KEYS = .*?\n(?=  function build\()", js, re.S).group(0)
+    script = block + """
+    const calls = [];
+    const tl = {}; ["to", "from", "fromTo", "set", "add"].forEach(n => tl[n] = function () { calls.push([n, [...arguments]]); return this; });
+    const s = safeTl(tl);
+    s.fromTo("e", {scale: 0, svgOrigin: null, transformOrigin: "50% 50%"}, {scale: 1, svgOrigin: undefined, transformOrigin: ""}, 1)
+     .to("e", {x: 1, svgOrigin: "10 20"}, 2).from("e", {y: 1, svgOrigin: ""}).set("e", {transformOrigin: null});
+    console.log(JSON.stringify(calls.map(c => c[1].filter(a => a && typeof a === "object")).map(a => a.map(o => Object.keys(o).sort()))));
+    console.log(JSON.stringify(calls[1][1][1]));
+    """
+    r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+    lines = r.stdout.strip().splitlines()
+    assert json.loads(lines[0]) == [[["scale", "transformOrigin"], ["scale"]], [["svgOrigin", "x"]], [["y"]], [[]]]
+    assert json.loads(lines[1]) == {"x": 1, "svgOrigin": "10 20"}
+
+
+def test_kit_attributes_shot_errors():
+    js = (ROOT / "assets/kit/kit.js").read_text()
+    assert 'var msg = "shot " + sid + ": "' in js
+    assert 'throw new Error(shotErrors.join(" | "))' in js
+
+
+# ---------------------------------------------------------------- code-made textures
+import io as _io
+import struct as _struct
+import zlib as _zlib
+
+import numpy as _np
+
+from reelgen import styles as _styles
+
+
+def _decode_png(b: bytes) -> _np.ndarray:
+    assert b[:8] == b"\x89PNG\r\n\x1a\n"
+    pos, idat, w, h, ct = 8, b"", 0, 0, 0
+    while pos < len(b):
+        n, tag = _struct.unpack(">I4s", b[pos:pos + 8])
+        data = b[pos + 8:pos + 8 + n]
+        if tag == b"IHDR":
+            w, h, _, ct = _struct.unpack(">IIBB", data[:10])
+        elif tag == b"IDAT":
+            idat += data
+        pos += 12 + n
+    ch = 1 if ct == 0 else 2
+    raw = _np.frombuffer(_zlib.decompress(idat), _np.uint8).reshape(h, 1 + w * ch)
+    assert (raw[:, 0] == 0).all()
+    return raw[:, 1:].reshape(h, w, ch).astype(float)
+
+
+@pytest.mark.parametrize("kind", ["paper", "halftone", "hatch", "riso"])
+def test_texture_png_valid_deterministic_and_tiles(kind):
+    a = composer.texture_png(kind)
+    assert a == composer.texture_png(kind)
+    px = _decode_png(a)
+    assert px.shape[:2] == (512, 512)
+    assert composer.texture_png(kind, size=128).__len__() > 0 and _decode_png(composer.texture_png(kind, size=128)).shape[:2] == (128, 128)
+    v = px[..., -1] if px.shape[2] == 2 else px[..., 0]   # alpha for LA tiles, grey for paper
+    seam = (_np.abs(v[:, 0] - v[:, -1]).mean() + _np.abs(v[0] - v[-1]).mean()) / 2
+    typical = (_np.abs(_np.diff(v, axis=1)).mean() + _np.abs(_np.diff(v, axis=0)).mean()) / 2
+    assert seam <= typical * 2 + 3   # the wrap edge is no rougher than any neighbouring columns
+
+
+def test_texture_png_unknown_kind():
+    with pytest.raises(ValueError):
+        composer.texture_png("sparkle")
+
+
+def test_texture_layer_none_and_zero_strength():
+    assert composer.texture_layer({}) == ("", "", {})
+    assert composer.texture_layer({"texture": {"kind": "none", "strength": 0.5}}) == ("", "", {})
+    assert composer.texture_layer({"texture": {"kind": "paper", "strength": 0}}) == ("", "", {})
+
+
+def test_texture_layer_css_and_files():
+    html_, css, files = composer.texture_layer({"texture": {"kind": "halftone", "strength": 0.3, "scale": 1.5, "blend": "overlay"}})
+    assert html_ == '<div id="texture" data-layout-ignore></div>'
+    assert 'url("assets/textures/halftone.png")' in css and "768px 768px" in css
+    assert "opacity:0.3" in css and "mix-blend-mode:overlay" in css and "pointer-events:none" in css
+    assert list(files) == ["assets/textures/halftone.png"] and files["assets/textures/halftone.png"][:4] == b"\x89PNG"
+    bad = composer.texture_layer({"texture": {"kind": "hatch", "strength": 9, "scale": 99, "blend": "bogus"}})[1]
+    assert "mix-blend-mode:multiply" in bad and "opacity:1;" in bad and "2048px" in bad
+
+
+def test_assemble_texture_from_look_and_builtin_has_none(tmp_path, monkeypatch):
+    job = Job.load("lucknow-p1")
+    cfg, bible = load_config(), copy.deepcopy(job.read_json("bible.json"))
+    plain = composer.assemble(job, cfg, PLAN, bible, CREATIVE, tmp_path / "plain")
+    assert 'id="texture"' not in (plain / "index.html").read_text()
+    assert not (plain / "assets/textures/paper.png").exists()
+
+    look = tmp_path / "looks" / "papery"
+    look.mkdir(parents=True)
+    (look / "look.md").write_text("## Render\nx\n")
+    (look / "look.json").write_text('{"status": "ready"}')
+    (look / "render.json").write_text('{"texture": {"kind": "paper", "strength": 0.4, "scale": 1, "blend": "multiply"}}')
+    monkeypatch.setattr(_styles, "LIB_LOOKS", tmp_path / "looks")
+    monkeypatch.setattr(_styles, "direction", lambda b: "papery")
+    out = composer.assemble(job, cfg, PLAN, bible, CREATIVE, tmp_path / "paper")
+    page = (out / "index.html").read_text()
+    assert (out / "assets/textures/paper.png").read_bytes()[:4] == b"\x89PNG"
+    assert '<div id="texture" data-layout-ignore></div>' in page and "#texture {" in page
+    assert page.index('id="texture"') < page.index('id="captions"')

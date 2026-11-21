@@ -1,0 +1,332 @@
+[
+ {
+  "id": "a",
+  "idea": "r2-girl as a boy: drop the pigtails, keep the bib but recolour it as a red t-shirt, shrink the bob into short black hair, warm brown skin, bigger head and eyes on a narrower body.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails"
+  ],
+  "use": [],
+  "edits": [
+   {
+    "part": "hair",
+    "scale_x": 0.95,
+    "scale_y": 0.9,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 2.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "cheeks",
+    "to": "#C47A55"
+   },
+   {
+    "part": "bib",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "shirt",
+    "to": "#C9473A"
+   },
+   {
+    "part": "collar",
+    "to": "#A83528"
+   },
+   {
+    "part": "arms",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "eyes",
+    "to": "#2A2222"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 1.1,
+   "head_width": 0.95,
+   "head_height": 1.0,
+   "hair_volume": 0.85,
+   "eye_distance": 1.05,
+   "eye_size": 1.3,
+   "body_width": 0.8,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "b",
+  "idea": "r2-girl with messy hair: drop the pigtails, keep the bob recoloured black and add the chicken comb recoloured black on top as spiky tufts, bib recoloured as a red t-shirt, blue sleeves.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails"
+  ],
+  "use": [
+   {
+    "from": "r4-chicken/comb",
+    "as": "hair-tufts",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "hair",
+    "under": "",
+    "keep": [],
+    "scale": 0.8,
+    "rotate": -8.0,
+    "move_x": -4.0,
+    "move_y": 8.0,
+    "mirror": true
+   }
+  ],
+  "edits": [
+   {
+    "part": "hair",
+    "scale_x": 1.0,
+    "scale_y": 0.92,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 1.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "cheeks",
+    "to": "#C47A55"
+   },
+   {
+    "part": "bib",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "shirt",
+    "to": "#B8372B"
+   },
+   {
+    "part": "collar",
+    "to": "#A8322A"
+   },
+   {
+    "part": "arms",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "eyes",
+    "to": "#2A2222"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 1.15,
+   "head_width": 0.92,
+   "head_height": 1.05,
+   "hair_volume": 0.9,
+   "eye_distance": 1.1,
+   "eye_size": 1.35,
+   "body_width": 0.75,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "c",
+  "idea": "r3-wizard turned into a kid: drop beard, hat symbols, ball and cuffs, replace the hat with the girl's bob recoloured black and set down over the head cut, red robe as a t-shirt, blue collar, big head and eyes.",
+  "base": "r3-wizard",
+  "drop": [
+   "beard",
+   "hat-symbols",
+   "eight-ball",
+   "sleeve-cuffs",
+   "robe-trim"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/hair",
+    "as": "kid-hair",
+    "kind": "hair",
+    "replace": "hat",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.15,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 8.0,
+    "mirror": false
+   }
+  ],
+  "edits": [],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "robe",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "collar",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "buttons",
+    "to": "#1E1A1A"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 1.3,
+   "head_width": 1.0,
+   "head_height": 1.0,
+   "hair_volume": 1.0,
+   "eye_distance": 1.1,
+   "eye_size": 1.4,
+   "body_width": 0.75,
+   "limb_length": 0.9
+  },
+  "shadow": true
+ },
+ {
+  "id": "d",
+  "idea": "r3-wizard with the green hat squashed down into a black cap of messy hair, beard and symbols dropped, robe recoloured red with blue collar, child proportions.",
+  "base": "r3-wizard",
+  "drop": [
+   "beard",
+   "hat-symbols",
+   "eight-ball",
+   "robe-trim"
+  ],
+  "use": [
+   {
+    "from": "r3-wizard/hat",
+    "as": "short-hair",
+    "kind": "hair",
+    "replace": "hat",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "short-hair",
+    "scale_x": 1.08,
+    "scale_y": 0.5,
+    "rotate": -6.0,
+    "move_x": 0.0,
+    "move_y": 24.0,
+    "mirror": false
+   },
+   {
+    "part": "collar",
+    "scale_x": 0.85,
+    "scale_y": 0.8,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "robe",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "sleeve-cuffs",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "collar",
+    "to": "#2F5DA8"
+   },
+   {
+    "part": "buttons",
+    "to": "#1E1A1A"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 1.25,
+   "head_width": 0.95,
+   "head_height": 1.05,
+   "hair_volume": 1.0,
+   "eye_distance": 1.15,
+   "eye_size": 1.45,
+   "body_width": 0.72,
+   "limb_length": 0.9
+  },
+  "shadow": true
+ }
+]

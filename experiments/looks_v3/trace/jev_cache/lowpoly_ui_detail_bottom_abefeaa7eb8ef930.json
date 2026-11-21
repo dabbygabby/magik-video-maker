@@ -1,0 +1,103 @@
+{
+ "tag": "lowpoly_ui_detail_bottom",
+ "answers": {
+  "has_avatar": {
+   "type": "noul",
+   "noul": 0.99
+  },
+  "avatar": {
+   "type": "box",
+   "box": {
+    "top": 0.48,
+    "bottom": 0.74,
+    "left": 0.06,
+    "right": 0.17
+   },
+   "confidence": 0.65
+  },
+  "has_account_name": {
+   "type": "noul",
+   "noul": 0.95
+  },
+  "account_name": {
+   "type": "box",
+   "box": {
+    "top": 0.36,
+    "bottom": 0.64,
+    "left": 0.2,
+    "right": 0.65
+   },
+   "confidence": 0.53
+  },
+  "has_verified_badge": {
+   "type": "noul",
+   "noul": 0.08
+  },
+  "verified_badge": {
+   "type": "box",
+   "box": {
+    "top": 0.44,
+    "bottom": 0.58,
+    "left": 0.11,
+    "right": 0.22
+   },
+   "confidence": 0.12
+  },
+  "has_follow_button": {
+   "type": "noul",
+   "noul": 0.95
+  },
+  "follow_button": {
+   "type": "box",
+   "box": {
+    "top": 0.4,
+    "bottom": 0.63,
+    "left": 0.71,
+    "right": 0.92
+   },
+   "confidence": 0.81
+  },
+  "has_small_label": {
+   "type": "noul",
+   "noul": 0.96
+  },
+  "small_label": {
+   "type": "box",
+   "box": {
+    "top": 0.66,
+    "bottom": 0.76,
+    "left": 0.2,
+    "right": 0.44
+   },
+   "confidence": 0.56
+  },
+  "has_post_caption": {
+   "type": "noul",
+   "noul": 0.78
+  },
+  "post_caption": {
+   "type": "box",
+   "box": {
+    "top": 0.66,
+    "bottom": 0.77,
+    "left": 0.2,
+    "right": 0.43
+   },
+   "confidence": 0.59
+  }
+ },
+ "latency_s": 0.35,
+ "usage": {
+  "input_tokens": 1308,
+  "output_tokens": 216
+ },
+ "image_size": [
+  842,
+  298
+ ],
+ "questions": 12,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

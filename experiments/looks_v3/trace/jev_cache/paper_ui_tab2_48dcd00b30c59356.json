@@ -1,0 +1,43 @@
+{
+ "tag": "paper_ui_tab2",
+ "answers": {
+  "has_second": {
+   "type": "noul",
+   "noul": 0.88
+  },
+  "second": {
+   "type": "box",
+   "box": {
+    "top": 0.24,
+    "bottom": 0.64,
+    "left": 0.05,
+    "right": 0.35
+   },
+   "confidence": 0.09
+  },
+  "first": {
+   "type": "box",
+   "box": {
+    "top": 0.35,
+    "bottom": 0.63,
+    "left": 0.05,
+    "right": 0.35
+   },
+   "confidence": 0.63
+  }
+ },
+ "latency_s": 0.41,
+ "usage": {
+  "input_tokens": 1061,
+  "output_tokens": 53
+ },
+ "image_size": [
+  944,
+  280
+ ],
+ "questions": 3,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

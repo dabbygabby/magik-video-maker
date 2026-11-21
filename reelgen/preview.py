@@ -557,9 +557,11 @@ def band_luma(cfg: dict, svg: str, viewbox: tuple, band: tuple, k: float = 0.5) 
     return _canvas_run(cfg, [{"kind": "band", "key": "b", "w": w, "h": h, "a": _data_url(svg, w, h), "band": b}])["b"]["luma"]
 
 
-def render_html_sheets(cfg: dict, bible: dict, sheets: dict[str, str], out_dir: Path, extra_css: str = "") -> dict[str, Path]:
+def render_html_sheets(cfg: dict, bible: dict, sheets: dict[str, str], out_dir: Path, extra_css: str = "",
+                       fonts: list[Path] | None = None) -> dict[str, Path]:
     """sheets: {name: inner HTML (absolutely positioned in a 1080x1920 .sheet)} -> {name: out_dir/<name>.png},
-    all in one HyperFrames snapshot call. The standard sheet CSS (.title .sub .lbl .floor .vig, caption font) applies."""
+    all in one HyperFrames snapshot call. The standard sheet CSS (.title .sub .lbl .floor .vig, caption font) applies.
+    `fonts`: extra font files copied to assets/fonts/ (the caller's extra_css declares their @font-face)."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     proj, snap = out_dir / "_sheets_project", out_dir / "_sheets_snap"
@@ -570,6 +572,8 @@ def render_html_sheets(cfg: dict, bible: dict, sheets: dict[str, str], out_dir: 
     shutil.copy(ROOT / "assets/vendor/gsap.min.js", proj / "assets/vendor/gsap.min.js")
     font = ROOT / cfg["fonts"]["caption_roman"]
     shutil.copy(font, proj / "assets/fonts" / font.name)
+    for extra in fonts or []:
+        shutil.copy(extra, proj / "assets/fonts" / Path(extra).name)
     ground = (bible.get("style") or {}).get("ground") or "#120b07"
     names = list(sheets)
     body = "\n".join(

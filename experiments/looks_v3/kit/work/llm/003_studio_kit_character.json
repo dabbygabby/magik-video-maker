@@ -1,0 +1,311 @@
+{
+  "name": "studio_kit_character",
+  "attempt": 1,
+  "model": "claude-opus-5-5",
+  "served_by": "claude-opus-5-5",
+  "effort": "medium",
+  "max_tokens": 8000,
+  "system": null,
+  "prompt": "You are casting a new character for an animated reel in an illustrator's style. The style was measured from the illustrator's own drawings: how the head is built (a stadium shape, eyes as circles of a fixed size and spacing, brows, nose, a round mouth, a soft blush, hair as a big circle standing off the head with a fringe cut along an arc), and how the body is built (rounded blocks, tube limbs, round hands). Code draws every shape from those measurements. You do not draw and you do not move the features: you choose colours, a hairstyle from a fixed set, a few small numbers and an outfit. Write 3 recipes.\n\n## The character\n\n{\n \"id\": \"chintu\",\n \"name\": \"Chintu\",\n \"role\": \"curious kid\",\n \"age\": 10,\n \"look\": \"small and skinny, big round eyes, short messy black hair, red t-shirt\",\n \"palette\": [\n  \"#D23B2E\",\n  \"#1E1A1A\",\n  \"#C98B5E\",\n  \"#2F5DA8\"\n ],\n \"personality\": \"restless, wide-eyed, grins a lot\"\n}\n\n## What was measured on the illustrator's own character\n\n{\"skin\": \"#FFCA9E\", \"hair\": \"#8E4920\", \"eyes\": \"#816E40\", \"has\": [\"ear\", \"cheek\", \"brow\", \"nose\", \"hair\", \"pigtail\"]}\n\nTone rules of the look (channel ratios; code applies them, you only pick base colours): {\"skin_shade\": [0.898, 0.802, 0.741], \"blush\": [0.961, 0.886, 0.842], \"hair_shade\": [0.831, 0.808, 0.719], \"brow\": [0.88, 0.863, 0.656], \"shade_side\": \"left\", \"soft_blush\": true}\n\n## A recipe\n\n```\n{\"id\": \"a\", \"idea\": \"one sentence: who this is and what makes this version different from the others\",\n \"skin\": \"#rrggbb\", \"hair\": \"#rrggbb\", \"eyes\": \"#rrggbb\",\n \"top\": \"dome | horseshoe | bald\", \"fringe\": \"arc | notch | high\", \"notch_at\": -0.19, \"sides\": \"ear | short | long\",\n \"volume\": 1, \"extras\": [],\n \"eye_size\": 1, \"eye_gap\": 1, \"brow_tilt\": 0, \"brow_lift\": 0, \"mouth_size\": 1,\n \"facial_hair\": \"none | moustache | beard | both\", \"facial_hair_colour\": \"\", \"glasses\": false, \"bindi\": \"\", \"cap\": \"\",\n \"outfit\": {\"top\": {\"colour\": \"#rrggbb\", \"length\": \"waist | hip | thigh | knee | ankle\", \"sleeves\": \"none | short | long\",\n                    \"sleeve_colour\": \"\", \"cuff_colour\": \"\"},\n            \"bottom\": {\"kind\": \"trousers | shorts | skirt | none\", \"colour\": \"#rrggbb\"},\n            \"shoes\": {\"colour\": \"#rrggbb\"},\n            \"collar\": {\"style\": \"none | round | v\", \"colour\": \"\"}},\n \"build\": {\"body_width\": 1, \"limb_length\": 1}}\n```\n\n- `skin`, `hair`, `eyes`: base colours. Take them from the brief's palette, moved towards the measured character's range of lightness and saturation so the new person belongs in the same pictures (this look's skin is a light warm peach, its eyes a muted dark colour, its hair a flat mid-tone). Hair must differ clearly from skin, eyes from skin.\n- `top`: `dome` is a full head of hair (the big circle over the head). `horseshoe` is hair only at the sides, the top of the head bare (a balding man). `bald` is no hair.\n- `fringe` (only with `dome`): `arc` is a fringe cut straight across the forehead; `notch` is the same with a parting, a thin wedge of forehead showing at `notch_at` (position across the head: -0.3 is far left, 0 the middle, 0.3 far right); `high` is a high hairline with the forehead bare.\n- `sides` (only with `dome`): `ear` brings the hair down to the ears, `short` stops above them (a short haircut), `long` lets it hang past the jaw.\n- `volume`: how big the hair stands, 1 = as measured.\n- `extras`: zero, one or two of `pigtails` (a teardrop behind each ear), `bun` (a ball on top), `side_buns` (two balls), `braid` (one braid hanging in front of a shoulder).\n- `eye_size`, `eye_gap`, `brow_tilt` (degrees, positive lifts the inner ends: worried; negative lowers them: stern), `brow_lift`, `mouth_size`: stay close to 1 and 0. These are the only changes to the face, and they are small on purpose: the face is the illustrator's construction. An older or sterner person gets slightly smaller eyes and a brow tilt; a child gets slightly bigger eyes.\n- `facial_hair`: `moustache` is two short bars under the nose, `beard` covers the jaw, `both` is both. `facial_hair_colour` `\"\"` = the hair colour (give grey here for a man whose hair is gone).\n- `glasses`: round rims. `bindi`: a colour for a small dot between the brows, `\"\"` for none. `cap`: a colour for a cap with a brim, `\"\"` for none.\n- `outfit.top`: the garment on the torso. `length` is where the hem falls: a shirt or T-shirt `hip`, a short jacket `waist`, a kurta or tunic `knee`, a long dress or robe `ankle`. `sleeves`: `long` to the wrist, `short` to the elbow, `none` bare arms. `sleeve_colour` only when the sleeves differ from the body of the top (a waistcoat over a shirt), else `\"\"`. `cuff_colour`: a band at the wrist, only with long sleeves, else `\"\"`.\n- `outfit.bottom`: `trousers` to the ankle (also pyjama or leggings under a kurta), `shorts` above the knee, `skirt` to the knee, `none` only under a top of `knee` or `ankle` length. Its colour must differ clearly from the top's.\n- `outfit.shoes`: one colour, clearly different from the trousers.\n- `outfit.collar`: `round` is a band of another colour round the neck (a scarf, a neckline, a dupatta's edge), `v` shows a wedge of skin, `none` nothing. `colour` `\"\"` lets code pick a darker shade of the top.\n- `build.body_width`: 1 = the look's usual body for this age; a stout person up to 1.3, a skinny one down to 0.8. `build.limb_length`: 0.85 to 1.15.\n\nNumbers must stay inside these ranges:\n- `eye_size`: 0.9 to 1.1\n- `eye_gap`: 0.95 to 1.05\n- `brow_tilt`: -8 to 8\n- `brow_lift`: -0.02 to 0.02\n- `mouth_size`: 0.85 to 1.1\n- `volume`: 0.94 to 1.06\n- `notch_at`: -0.3 to 0.3\n\n## What makes a recipe good\n\n1. **The brief first.** Age, build and the two or three things the brief's look names (a moustache, a braid, a kurta, grey hair thinning on top) must be readable from the choices. Use the palette the brief gives.\n2. **Stay inside the look.** Flat mid-tones, no pure black or pure white areas, colours that sit together the way the measured character's do. One accent colour at most.\n3. **Generic.** Never a real person, a brand or a logo.\n4. **Readable as flat shapes.** Hair against skin, top against bottom, shoes against trousers, hands against sleeves must each be clearly different colours.\n5. **Three real alternatives.** The 3 recipes must differ in ways a viewer sees at once: another hairstyle, another outfit colour scheme, with or without glasses or a cap. Not three shades of one idea.\n\nReturn JSON: `{\"recipes\": [ ... ]}` with exactly 3 recipes, every key present in each.\n",
+  "images": [],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "recipes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "idea": {
+              "type": "string"
+            },
+            "skin": {
+              "type": "string"
+            },
+            "hair": {
+              "type": "string"
+            },
+            "eyes": {
+              "type": "string"
+            },
+            "top": {
+              "type": "string",
+              "enum": [
+                "dome",
+                "horseshoe",
+                "bald"
+              ]
+            },
+            "fringe": {
+              "type": "string",
+              "enum": [
+                "arc",
+                "notch",
+                "high"
+              ]
+            },
+            "notch_at": {
+              "type": "number"
+            },
+            "sides": {
+              "type": "string",
+              "enum": [
+                "ear",
+                "short",
+                "long"
+              ]
+            },
+            "volume": {
+              "type": "number"
+            },
+            "extras": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "pigtails",
+                  "bun",
+                  "braid",
+                  "side_buns"
+                ]
+              }
+            },
+            "eye_size": {
+              "type": "number"
+            },
+            "eye_gap": {
+              "type": "number"
+            },
+            "brow_tilt": {
+              "type": "number"
+            },
+            "brow_lift": {
+              "type": "number"
+            },
+            "mouth_size": {
+              "type": "number"
+            },
+            "facial_hair": {
+              "type": "string",
+              "enum": [
+                "none",
+                "moustache",
+                "beard",
+                "both"
+              ]
+            },
+            "facial_hair_colour": {
+              "type": "string"
+            },
+            "glasses": {
+              "type": "boolean"
+            },
+            "bindi": {
+              "type": "string"
+            },
+            "cap": {
+              "type": "string"
+            },
+            "outfit": {
+              "type": "object",
+              "properties": {
+                "top": {
+                  "type": "object",
+                  "properties": {
+                    "colour": {
+                      "type": "string"
+                    },
+                    "length": {
+                      "type": "string",
+                      "enum": [
+                        "waist",
+                        "hip",
+                        "thigh",
+                        "knee",
+                        "ankle"
+                      ]
+                    },
+                    "sleeves": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "short",
+                        "long"
+                      ]
+                    },
+                    "sleeve_colour": {
+                      "type": "string"
+                    },
+                    "cuff_colour": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "colour",
+                    "length",
+                    "sleeves",
+                    "sleeve_colour",
+                    "cuff_colour"
+                  ],
+                  "additionalProperties": false
+                },
+                "bottom": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "trousers",
+                        "shorts",
+                        "skirt",
+                        "none"
+                      ]
+                    },
+                    "colour": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "colour"
+                  ],
+                  "additionalProperties": false
+                },
+                "shoes": {
+                  "type": "object",
+                  "properties": {
+                    "colour": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "colour"
+                  ],
+                  "additionalProperties": false
+                },
+                "collar": {
+                  "type": "object",
+                  "properties": {
+                    "style": {
+                      "type": "string",
+                      "enum": [
+                        "none",
+                        "round",
+                        "v"
+                      ]
+                    },
+                    "colour": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "style",
+                    "colour"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "top",
+                "bottom",
+                "shoes",
+                "collar"
+              ],
+              "additionalProperties": false
+            },
+            "build": {
+              "type": "object",
+              "properties": {
+                "body_width": {
+                  "type": "number"
+                },
+                "limb_length": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "body_width",
+                "limb_length"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "idea",
+            "skin",
+            "hair",
+            "eyes",
+            "top",
+            "fringe",
+            "notch_at",
+            "sides",
+            "volume",
+            "extras",
+            "eye_size",
+            "eye_gap",
+            "brow_tilt",
+            "brow_lift",
+            "mouth_size",
+            "facial_hair",
+            "facial_hair_colour",
+            "glasses",
+            "bindi",
+            "cap",
+            "outfit",
+            "build"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "recipes"
+    ],
+    "additionalProperties": false
+  },
+  "response_text": "{\"recipes\": [{\"id\": \"a\", \"idea\": \"Classic Chintu: short messy black hair with an off-centre parting, red T-shirt and blue shorts, a skinny restless kid with big eyes and a wide grin.\", \"skin\": \"#E4AA7E\", \"hair\": \"#3B302D\", \"eyes\": \"#4A3A2C\", \"top\": \"dome\", \"fringe\": \"notch\", \"notch_at\": 0.14, \"sides\": \"short\", \"volume\": 1.04, \"extras\": [], \"eye_size\": 1.1, \"eye_gap\": 1, \"brow_tilt\": 2, \"brow_lift\": 0.015, \"mouth_size\": 1.08, \"facial_hair\": \"none\", \"facial_hair_colour\": \"\", \"glasses\": false, \"bindi\": \"\", \"cap\": \"\", \"outfit\": {\"top\": {\"colour\": \"#CC4536\", \"length\": \"hip\", \"sleeves\": \"short\", \"sleeve_colour\": \"\", \"cuff_colour\": \"\"}, \"bottom\": {\"kind\": \"shorts\", \"colour\": \"#3A62A6\"}, \"shoes\": {\"colour\": \"#E8DCC8\"}, \"collar\": {\"style\": \"round\", \"colour\": \"\"}}, \"build\": {\"body_width\": 0.84, \"limb_length\": 1}}, {\"id\": \"b\", \"idea\": \"Explorer Chintu: a blue cap pulled over a straight-cut fringe, red T-shirt with long khaki trousers, the curious kid out on an adventure.\", \"skin\": \"#E4AA7E\", \"hair\": \"#3B302D\", \"eyes\": \"#4A3A2C\", \"top\": \"dome\", \"fringe\": \"arc\", \"notch_at\": 0, \"sides\": \"ear\", \"volume\": 0.98, \"extras\": [], \"eye_size\": 1.08, \"eye_gap\": 1.02, \"brow_tilt\": 0, \"brow_lift\": 0.01, \"mouth_size\": 1.05, \"facial_hair\": \"none\", \"facial_hair_colour\": \"\", \"glasses\": false, \"bindi\": \"\", \"cap\": \"#3A62A6\", \"outfit\": {\"top\": {\"colour\": \"#CC4536\", \"length\": \"hip\", \"sleeves\": \"short\", \"sleeve_colour\": \"\", \"cuff_colour\": \"\"}, \"bottom\": {\"kind\": \"trousers\", \"colour\": \"#B89A6E\"}, \"shoes\": {\"colour\": \"#4A3F3A\"}, \"collar\": {\"style\": \"none\", \"colour\": \"\"}}, \"build\": {\"body_width\": 0.82, \"limb_length\": 1.03}}, {\"id\": \"c\", \"idea\": \"Bookish Chintu: round glasses, a big tousled mop of black hair with a high forehead, a red long-sleeved top with blue cuffs and dark grey shorts.\", \"skin\": \"#E4AA7E\", \"hair\": \"#3B302D\", \"eyes\": \"#4A3A2C\", \"top\": \"dome\", \"fringe\": \"high\", \"notch_at\": 0, \"sides\": \"short\", \"volume\": 1.06, \"extras\": [], \"eye_size\": 1.1, \"eye_gap\": 0.98, \"brow_tilt\": 3, \"brow_lift\": 0.02, \"mouth_size\": 1.1, \"facial_hair\": \"none\", \"facial_hair_colour\": \"\", \"glasses\": true, \"bindi\": \"\", \"cap\": \"\", \"outfit\": {\"top\": {\"colour\": \"#CC4536\", \"length\": \"hip\", \"sleeves\": \"long\", \"sleeve_colour\": \"\", \"cuff_colour\": \"#3A62A6\"}, \"bottom\": {\"kind\": \"shorts\", \"colour\": \"#5A5550\"}, \"shoes\": {\"colour\": \"#3A62A6\"}, \"collar\": {\"style\": \"round\", \"colour\": \"#3A62A6\"}}, \"build\": {\"body_width\": 0.8, \"limb_length\": 1.05}}]}",
+  "stop_reason": "end_turn",
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 3584,
+    "cache_read_input_tokens": 1608,
+    "output_tokens": 1476,
+    "output_tokens_details": {
+      "thinking_tokens": 270
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 3584,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1476,
+        "cache_read_input_tokens": 1608,
+        "cache_creation_input_tokens": 3584,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3584
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "request_id": "00f22ce3-e84e-4e4e-b704-155ea3b55919",
+  "seconds": 17.67,
+  "error": null,
+  "backend": "claude_code",
+  "list_cost_usd": 0.05852160000000001
+}

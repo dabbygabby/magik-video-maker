@@ -1,0 +1,219 @@
+[
+ {
+  "id": "a",
+  "idea": "The girl becomes Chintu: drop the pigtails, collar and sleeves, cut her hair down to a short black mop, turn the shirt and vest together into one red t-shirt, warm the skin and enlarge the dark eyes.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails",
+   "collar",
+   "sleeves"
+  ],
+  "use": [],
+  "edits": [
+   {
+    "part": "hair",
+    "scale_x": 1.0,
+    "scale_y": 0.92,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 2.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#2A2222"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "cheeks",
+    "to": "#BE7E55"
+   },
+   {
+    "part": "shirt",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "vest",
+    "to": "#B8342A"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.1,
+   "head_width": 0.95,
+   "head_height": 1.0,
+   "hair_volume": 0.85,
+   "eye_distance": 1.05,
+   "eye_size": 1.25,
+   "body_width": 0.8,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "b",
+  "idea": "Girl base with a messy look: drop the pigtails, collar and sleeves, add the chicken's spiky comb as a black tuft over the black hair, red t-shirt under a blue open overshirt made from the vest.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails",
+   "collar",
+   "sleeves"
+  ],
+  "use": [
+   {
+    "from": "r4-chicken/comb",
+    "as": "hair-tuft",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "hair",
+    "under": "",
+    "keep": [],
+    "scale": 0.7,
+    "rotate": -10.0,
+    "move_x": -4.0,
+    "move_y": 8.0,
+    "mirror": false
+   }
+  ],
+  "edits": [],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "hair-tuft",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#2A2222"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "cheeks",
+    "to": "#BE7E55"
+   },
+   {
+    "part": "shirt",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "vest",
+    "to": "#2F5DA8"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 1.1,
+   "head_width": 0.95,
+   "head_height": 1.0,
+   "hair_volume": 0.9,
+   "eye_distance": 1.05,
+   "eye_size": 1.2,
+   "body_width": 0.8,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "d",
+  "idea": "The wizard turned young: drop the beard, side hair, cuffs and eight ball, swap the hat for the girl's hair in short black, make the robe a red t-shirt with a blue collar, darken the brows, and give him a big child's head on a narrow body.",
+  "base": "r3-wizard",
+  "drop": [
+   "beard",
+   "hair",
+   "sleeve-cuffs",
+   "eight-ball"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/hair",
+    "as": "hair",
+    "kind": "hair",
+    "replace": "hat",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [],
+  "recolour": [
+   {
+    "part": "hair",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "brows",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "eyes",
+    "to": "#1E1A1A"
+   },
+   {
+    "part": "skin",
+    "to": "#C98B5E"
+   },
+   {
+    "part": "robe",
+    "to": "#D23B2E"
+   },
+   {
+    "part": "collar",
+    "to": "#2F5DA8"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": ""
+  },
+  "handles": {
+   "head_size": 1.4,
+   "head_width": 1.05,
+   "head_height": 0.9,
+   "hair_volume": 0.9,
+   "eye_distance": 1.1,
+   "eye_size": 1.4,
+   "body_width": 0.75,
+   "limb_length": 0.9
+  },
+  "shadow": true
+ }
+]

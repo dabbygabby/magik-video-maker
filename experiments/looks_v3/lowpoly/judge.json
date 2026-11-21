@@ -1,0 +1,112 @@
+[
+  {
+    "early": "iter_1.png",
+    "late": "iter_7.png",
+    "early_shown_first": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.76,
+      "probabilities": {
+        "a": 0.12,
+        "b": 0.88
+      }
+    },
+    "late_shown_first": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.72,
+      "probabilities": {
+        "a": 0.86,
+        "b": 0.14
+      }
+    }
+  },
+  {
+    "early": "iter_1.png",
+    "late": "iter_4.png",
+    "early_shown_first": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.58,
+      "probabilities": {
+        "a": 0.21,
+        "b": 0.79
+      }
+    },
+    "late_shown_first": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.62,
+      "probabilities": {
+        "a": 0.81,
+        "b": 0.19
+      }
+    }
+  },
+  {
+    "early": "iter_3.png",
+    "late": "iter_7.png",
+    "early_shown_first": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.28,
+      "probabilities": {
+        "a": 0.36,
+        "b": 0.64
+      }
+    },
+    "late_shown_first": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.06,
+      "probabilities": {
+        "a": 0.53,
+        "b": 0.47
+      }
+    }
+  },
+  {
+    "early": "iter_4.png",
+    "late": "iter_7.png",
+    "early_shown_first": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.44,
+      "probabilities": {
+        "a": 0.28,
+        "b": 0.72
+      }
+    },
+    "late_shown_first": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.3,
+      "probabilities": {
+        "a": 0.65,
+        "b": 0.35
+      }
+    }
+  },
+  {
+    "early": "iter_5.png",
+    "late": "iter_7.png",
+    "early_shown_first": {
+      "type": "choice",
+      "choice": "b",
+      "confidence": 0.44,
+      "probabilities": {
+        "a": 0.28,
+        "b": 0.72
+      }
+    },
+    "late_shown_first": {
+      "type": "choice",
+      "choice": "a",
+      "confidence": 0.26,
+      "probabilities": {
+        "a": 0.63,
+        "b": 0.37
+      }
+    }
+  }
+]

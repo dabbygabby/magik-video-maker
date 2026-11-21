@@ -1,0 +1,4071 @@
+{
+  "rechecks": [
+    {
+      "reel": "reel-003",
+      "round": 20,
+      "claims": [
+        {
+          "id": "E16",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "11 words were spoken, with a pause of about 0.8s after 'anyway', so it was not 8-10 words without a pause; the twin's 11-word guess doesn't fit the claim either.",
+          "sonnet_why": "Speech is continuous but 11 words are spoken (things through it), outside 8 to 10; the twin's guess is also 11 words."
+        },
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "cannot_tell",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The new point starts at 61.24 with no visible change at 1:01, and sparkles only show at 1:02, so the timing is unclear; the twin predicted a cut along with its next point.",
+          "sonnet_why": "'You dip their beaks' starts at 1:01 but the 1:01 frame shows nothing new. Bubbles only appear at 1:02. The twin's guess of a cut or new scene for the next tip is a loose match."
+        },
+        {
+          "id": "E18",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "'You dip their beaks once, and they get it' is a calm explanation, not a problem; the twin's guess is a calm benefit.",
+          "sonnet_why": "The line is a calm tip (dip beaks once and they get it) over a calm scene of chicks at a waterer, with no problem or consequence. The twin's guess is a benefit payoff."
+        },
+        {
+          "id": "E12",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The video did not end in these seconds; the twin said only that it does not end.",
+          "sonnet_why": "The video continues after 1:03, so there is no ending to judge. The twin also said it does not end."
+        },
+        {
+          "id": "E07",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "There was no ask and these were not the final seconds; the twin said nothing about an ask.",
+          "sonnet_why": "No ask is made in these seconds and the video continues, so the claim isn't shown either way. The twin predicts no ask."
+        },
+        {
+          "id": "E14",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No 'but wait' and no repeated promise; the twin's guess has neither.",
+          "sonnet_why": "The words contain no 'but wait' or restated promise. The twin's text also has none."
+        },
+        {
+          "id": "E19",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No reference to another part or video; the same for the twin.",
+          "sonnet_why": "No mention of part 2 or another video in the words. The twin's text has none either."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 11.6,
+      "opus_seconds": 12.75,
+      "sonnet_cost": 0.0168617,
+      "opus_cost": 0.061567300000000005
+    },
+    {
+      "reel": "reel-004",
+      "round": 4,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "obvious",
+          "came_true": [
+            "cannot_tell",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The first item starts with 'One is' at about 0:12. The three-robot scene is already up and nothing earlier is shown, so we can't tell if it is new; the $100M Offers book only arrives at 0:14.",
+          "sonnet_why": "At 0:14 a new $100M Offers card appears in the first slot as the item is being described; the twin also predicted new visual elements (cards) appearing."
+        },
+        {
+          "id": "E05",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Only the first item (the board) appears in these seconds, so there is nothing to compare it with.",
+          "sonnet_why": "Only the first item card appears; later items and their strength are not shown in these seconds."
+        },
+        {
+          "id": "E18",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "'It judges your idea with lessons from Hormozi' is a calm explanation, with no problem, cost or surprise.",
+          "sonnet_why": "The beat is a calm explanation of what the board does, with no conflict or consequence shown."
+        },
+        {
+          "id": "E26",
+          "opus": "win",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The voice says 'board' and 'Hormozi', while the screen adds the 'Offers', 'Monopoly' and 'Product' labels and the '$100M Offers' book, none of which are spoken. The twin's guess has the voice say the specifics (Hormozi, Thiel and Jobs) and the on-screen text repeat the speech.",
+          "sonnet_why": "Voice describes the board while labels (Offers, Monopoly, Product) and a $100M Offers card carry specifics."
+        },
+        {
+          "id": "E07",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No request is spoken. The speech only describes the board, and the twin's guess has no ask either.",
+          "sonnet_why": "The words are a description of the board, with no ask; the twin guess also has no ask."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 4.9,
+      "opus_seconds": 11.52,
+      "sonnet_cost": 0.025036,
+      "opus_cost": 0.0730517
+    },
+    {
+      "reel": "reel-005",
+      "round": 12,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "shared_miss",
+          "sonnet": "obvious",
+          "came_true": [
+            "no",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No new demo item comes up: the top panel switches from the push-up counter to a Claude usage meter (72%→87%) for a closing joke. The other player predicted a new Swing demo.",
+          "sonnet_why": "At 0:37 the top panel changes to a new element (Claude weekly usage screen) as a new point starts; the twin also predicted a new top panel demo in the same second."
+        },
+        {
+          "id": "E05",
+          "opus": "shared_miss",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "no",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            true,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "There is no next item, only a joke about maxing out Claude usage, so nothing tops the push-up counter. The other player expected a bigger final item, a swing analyzer.",
+          "sonnet_why": "The next item is a usage-limit screen with a punchline, not a build; its impressiveness relative to the push-up counter isn't comparable. The twin predicted a swing analyzer, not clearly stating relative strength."
+        },
+        {
+          "id": "E17",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "yes",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            false
+          ],
+          "inverted": [
+            true,
+            false
+          ],
+          "opus_why": "The line about maxing out Claude usage is a joke, not a usable takeaway like a free tool, a saving or a trick. The other player's guess has no takeaway either.",
+          "sonnet_why": "The line 'I guess I know what I'm working on when I max out my Claude usage' is a punchline, but not a usable takeaway like a free alternative or saving; arguably no takeaway is delivered. The twin predicted another list item, which also has no takeaway, so it says nothing explicit."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 5.2,
+      "opus_seconds": 9.48,
+      "sonnet_cost": 0.023636,
+      "opus_cost": 0.0609286
+    },
+    {
+      "reel": "reel-006",
+      "round": 20,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No new 'per' item is spoken or added in 1:00–1:03. The 'per email' card is already showing at 1:00, then the screen switches to the 'zero sales' caption, so the window can't confirm or rule out the claim.",
+          "sonnet_why": "These seconds show no new 'per' item starting; the three cards are already on screen at 1:00 and the scene moves to the 'zero' line, so the claim isn't shown either way. The twin predicted new cards sliding in with new items."
+        },
+        {
+          "id": "E05",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The last card, 'per email', shows a five-figure amount that is still ticking (around $4x,x00). That beats both €100 and $5,000, so the last item has the largest amount. The other player also put the biggest figure last ($150,000 per image).",
+          "sonnet_why": "The last card, 'per email', shows a five-digit figure (about $4x,x00 and still ticking) that is larger than €100 and $5,000. The twin's last item, 'per image' at $150,000, is also the largest."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 7.4,
+      "opus_seconds": 8.93,
+      "sonnet_cost": 0.02635,
+      "opus_cost": 0.056296900000000004
+    },
+    {
+      "reel": "reel-007",
+      "round": 0,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The opening line is still being spoken at 0:03 and item 1 hasn't started, so we can't see whether a card appears with it.",
+          "sonnet_why": "The opening line is still running at 0:03, so the handoff to item 1 isn't in these seconds."
+        },
+        {
+          "id": "E01",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Only the opening line is heard in these 3 seconds, so the next line isn't shown.",
+          "sonnet_why": "Only the opening line is heard; the next line isn't shown. The other guess is a hook and says nothing about item 1."
+        },
+        {
+          "id": "E15",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No hard number is spoken in 0-3s ('A16Z' is a name, not a number), so 'not earlier' holds so far, but whether one comes by 9s isn't shown; the twin's spoken 'five' would likely fall near 2s, so its timing doesn't clearly match.",
+          "sonnet_why": "No number is spoken in 0-3s, which fits 'not earlier', but whether one comes by 9s isn't shown. The other guess has 'five' in its opening line."
+        },
+        {
+          "id": "E26",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The title 'Building a Startup? (5 playbooks you need)' is on screen from 0:00 under the logo row; the twin also predicted a promise title.",
+          "sonnet_why": "The 'Building a Startup? (5 playbooks you need)' title card with logos is on screen from 0:00. The other guess also has a logo row with a title."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.9,
+      "opus_seconds": 10.24,
+      "sonnet_cost": 0.027528,
+      "opus_cost": 0.10460000000000001
+    },
+    {
+      "reel": "reel-008",
+      "round": 2,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "yes",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            true,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The punchline starts at 7.64s (\"Last night. Somewhere between alert four thousand…\"). In that same second a new caption appears and the shot is reframed on the man, and the line before it also brought a cut to him; the other player also predicted a new caption arriving with the punchline.",
+          "sonnet_why": "The punchline's start (\"There was an alert about that.\") falls before 0:06. The shot cut to \"When?!\" at 0:07 and a new caption followed at 0:08, but which line counts as the punchline is unclear."
+        },
+        {
+          "id": "E01",
+          "opus": "obvious",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "yes",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            true,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The lines that follow give concrete facts, \"last night\" and \"between alert four thousand and alert five thousand\", rather than repeating the opening. This is the closest call: the line right after \"There was an alert about that\" is only \"When?\". The other player's \"I muted it\" was also a concrete result.",
+          "sonnet_why": "The line right after the opening, due by about 5s, is outside these seconds. The alert numbers at 0:08 come later, so they don't settle it."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 8.8,
+      "opus_seconds": 10.73,
+      "sonnet_cost": 0.028938,
+      "opus_cost": 0.1039268
+    },
+    {
+      "reel": "reel-009",
+      "round": 17,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "obvious",
+          "came_true": [
+            "cannot_tell",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No next part of the fix starts here: the speech finishes the swap ('instead of the link') and moves to the 'day seven' outro, so the claim's trigger never happens, though the twin predicted a new code card arriving with the next step.",
+          "sonnet_why": "A new section starts at 52.3 (\"This is day seven...\") with a strikethrough appearing at 0:52 and a new scene at 0:53; the twin also predicts a new code card appearing."
+        },
+        {
+          "id": "E13",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Supabase is never said aloud in these seconds; the twin's guess puts 'supabase.auth.verifyOtp' on screen, which names it again.",
+          "sonnet_why": "Supabase is not spoken in these seconds; only the existing on-screen title remains. The twin's guess shows supabase.auth.verifyOtp code, naming it."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 8.9,
+      "opus_seconds": 10.99,
+      "sonnet_cost": 0.032235,
+      "opus_cost": 0.0981313
+    },
+    {
+      "reel": "reel-010",
+      "round": 1,
+      "claims": [
+        {
+          "id": "E01",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The line 'using this circle, and you can use it' finishes the opening sentence and gives no step one or other concrete item; the other player's guess also just names the circle.",
+          "sonnet_why": "Through 0:06 the speech only names the circle and starts 'you can use it to'; no first concrete item or step one is given."
+        },
+        {
+          "id": "E10",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "At 0:04, as 'using this circle' is said, the story-circle diagram replaces the top image; the other player predicted the same split screen with only a caption change.",
+          "sonnet_why": "As 'using this circle' is said, the screen cuts to the story circle diagram at 0:04. The twin predicted only a caption change on the same split screen."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 7.4,
+      "opus_seconds": 5.84,
+      "sonnet_cost": 0.023218,
+      "opus_cost": 0.09254459999999999
+    },
+    {
+      "reel": "reel-011",
+      "round": 11,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The analogy starts at 0:33 ('it's kind of like') with no new element on screen; the menu photo only appears at 0:34, a second later.",
+          "sonnet_why": "The analogy begins at 0:33 ('kind of like staring...') with no new element in that frame; the menu photo only arrives at 0:34. The twin predicted a menu/choice visual replacing the meme, i.e. a change with the analogy."
+        },
+        {
+          "id": "E28",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "What follows is an illustrative photo of someone holding a menu, not a screenshot of a real post; the other player guessed a menu meme, also not a screenshot of a real post.",
+          "sonnet_why": "The only new visual is a stock-style menu photo illustrating the analogy, not a screenshot of a real post someone used as an example. The twin predicted a menu meme, not a screenshot example."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.7,
+      "opus_seconds": 8.6,
+      "sonnet_cost": 0.02575,
+      "opus_cost": 0.09238129999999999
+    },
+    {
+      "reel": "reel-012",
+      "round": 21,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The candy analogy starts at 1:03.58 ('Just like eating'), and at 1:04 the shot cuts to a wider frame with him holding up a candy wrapper, so a new visual arrives in the same second; the other player expected the same tight shot with only the captions changing.",
+          "sonnet_why": "At 1:04 the analogy 'just like eating more candy' starts, and the shot changes: the framing is wider and he holds up a candy wrapper. The twin predicted only caption changes in the same framing."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.3,
+      "opus_seconds": 5.28,
+      "sonnet_cost": 0.021568,
+      "opus_cost": 0.08351599999999999
+    },
+    {
+      "reel": "reel-013",
+      "round": 1,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "When the reply 'That's great' starts at 0:04, the shot cuts to the orange assistant and a new 'That's great!' caption appears in that same second.",
+          "sonnet_why": "The line turns at 'That's great' and the caption changes in the same second, from 'Claude. The client said it's great.' to 'That's great!' with a cut to the creature."
+        },
+        {
+          "id": "E44",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Only 'That's great. I didn't build it.' is spoken, with no link, keyword or website, and the other player's guessed line has none either.",
+          "sonnet_why": "The spoken words are only 'That's great. I didn't build it.' No link, keyword or website is mentioned, and the viewer isn't asked to do anything. The twin's line has no ask either."
+        },
+        {
+          "id": "E43",
+          "opus": "obvious",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "yes",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The assistant only says 'That's great'. After a pause, the shot cuts back to the girl, so 'I didn't build it' looks like her line, not the assistant denying anything. The other player's guess has no assistant excuse either.",
+          "sonnet_why": "'I didn't build it' is a denial or excuse spoken in these seconds, so the claim is false. The twin's line has no excuse, so it made the same wrong prediction."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 9.0,
+      "opus_seconds": 14.47,
+      "sonnet_cost": 0.029634,
+      "opus_cost": 0.11072299999999999
+    },
+    {
+      "reel": "reel-014",
+      "round": 16,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "As the question 'What if he says the kitchen's closed?' starts (~48.7s), the shot cuts from the orange blob to a close-up of the girl with a new caption, both visible by 0:49.",
+          "sonnet_why": "The new question begins at about 48.7s, with a cut from the orange blob (0:48) to the girl in glasses and a new caption (0:49). The twin's guess also predicts a cut and a caption change at the new question."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.7,
+      "opus_seconds": 6.53,
+      "sonnet_cost": 0.019768,
+      "opus_cost": 0.0860734
+    },
+    {
+      "reel": "reel-015",
+      "round": 6,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The sentence just keeps going. The only visual change is the screenshot overlays disappearing at 0:19; nothing new arrives when 'including scripts' starts, and the other player predicted only caption changes.",
+          "sonnet_why": "The sentence continues with no new point; the collage cards vanish at 0:19 and only one-word captions change, so no new element arrives with a new point."
+        },
+        {
+          "id": "E13",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No tool or app is named in 'unoriginal content heavily, including scripts', and the other player's guessed line names none either.",
+          "sonnet_why": "No tool or app is named in 'unoriginal content heavily, including scripts'; the twin's guess names none either."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 7.2,
+      "opus_seconds": 7.94,
+      "sonnet_cost": 0.0257709,
+      "opus_cost": 0.1398114
+    },
+    {
+      "reel": "reel-016",
+      "round": 2,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "At 0:07, as 'ten dollars a day' is said, the Ad set node is highlighted in red and a new 'Ad set: Coffee with Jake / Daily budget $10.00' panel appears; the twin also predicted the view moving to the highlighted Ad set node.",
+          "sonnet_why": "At 0:07 the ad set node is highlighted and a new 'Ad set: Coffee with Jake' $10 budget panel and '$10 a day' caption appear. The other guess also has the view move to the Ad set node as the next step starts."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 4.9,
+      "opus_seconds": 5.11,
+      "sonnet_cost": 0.02013,
+      "opus_cost": 0.0845257
+    },
+    {
+      "reel": "reel-017",
+      "round": 2,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "\"Soon\" is said at 7.22, and by 0:08 a new \"SOON.\" caption and a PAUSE overlay have replaced the question caption; the other player predicted a meme image appearing when the answer lands.",
+          "sonnet_why": "At 0:08 'SOON.' appears as a big caption as the answer word 'Soon.' is said (7.22s, caption by 0:08); the twin predicted a new meme overlay when the answer lands."
+        },
+        {
+          "id": "E16",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Only 5 words are spoken, with a gap of about 1.3 seconds between 7.22 and 8.56; the other player's guess also has only about 5 words.",
+          "sonnet_why": "Only about 5 words are said (it, launches, Soon, Been, soon) with a gap between 7.22 and 8.56, so not 8-10 words."
+        },
+        {
+          "id": "E15",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No number is spoken (\"it launches? Soon. Been 'soon'\"), and the other player's guess has no number either.",
+          "sonnet_why": "No number is spoken; words are 'it launches? Soon. Been soon'."
+        },
+        {
+          "id": "E70",
+          "opus": "win",
+          "sonnet": "loss",
+          "came_true": [
+            "yes",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The window stays on the launch question, answering \"Soon\" and expanding with \"Been 'soon'\"; the other player's guess moves on to a new \"Ask me\" item.",
+          "sonnet_why": "The window delivers the punchline 'Soon.' of the same joke and then repeats it; there's no concrete example of an item, and the twin predicted moving to a new 'Ask me' beat."
+        },
+        {
+          "id": "E13",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No tool, app or AI is named, only \"it\"; the other player's guess names none either.",
+          "sonnet_why": "No tool, app or AI is named in the words; only 'launches' and 'soon'. The twin's guess names none either."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 5.3,
+      "opus_seconds": 12.3,
+      "sonnet_cost": 0.025428,
+      "opus_cost": 0.1068981
+    },
+    {
+      "reel": "reel-018",
+      "round": 27,
+      "claims": [
+        {
+          "id": "E16",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Eight words (stops, nearby, Two, men, get, out, Ben, struggles) with only short gaps; the other player's guess also has 9 words of continuous narration.",
+          "sonnet_why": "Eight words (stops through struggles) spread across the 3 seconds, with only sub-second gaps and no silent stretch."
+        },
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "\"Two men get out\" starts at 1:22 as the picture cuts to the bright rear shot of the car, and at 1:23 the men appear as the next sentence starts; the other player also predicted a new shot with the new sentence.",
+          "sonnet_why": "\"Two men get out\" starts at 82.24, and the picture switches in that second from the dark skid shot to the bright car shot, with the men appearing next."
+        },
+        {
+          "id": "E70",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The window stays on the same car from the near miss, which stops while two men get out, a visible consequence; the other player also stayed on the incident, with the car speeding off.",
+          "sonnet_why": "The window stays on the car scene from the near miss and shows the consequence: the car stops and two men get out. The twin's guess also stays on the car and its aftermath."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 8.2,
+      "opus_seconds": 8.97,
+      "sonnet_cost": 0.028356,
+      "opus_cost": 0.0945675
+    },
+    {
+      "reel": "reel-019",
+      "round": 26,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No backend tool is named in these seconds. The new 'infrastructure behind your app' pill goes with a general line, not with naming a tool.",
+          "sonnet_why": "A pill appears at 1:19 but the line only says 'infrastructure' and 'user authentication'; no backend tool is named in these seconds. Twin predicted a logo overlay as the tool is named."
+        },
+        {
+          "id": "E72",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No brand is named and no logo or app screen is shown. The other player predicted Supabase with logos.",
+          "sonnet_why": "No brand is named and no logo or UI is added; the phone mockup was already on the monitor. Twin predicted Supabase with on-screen text."
+        },
+        {
+          "id": "E74",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Nobody says a step number; '4' only appears on screen. The other player's guess has no number said aloud either.",
+          "sonnet_why": "The words go from 'working' into infrastructure and authentication, with no step number said. Twin's text has no number either."
+        },
+        {
+          "id": "E13",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No tool is named at all, so none is named before its result. The other player had Supabase and Firebase named before any result is shown.",
+          "sonnet_why": "No tool is named in these words, so none is named before its result. Twin names Supabase/Firebase with no result shown."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 7.5,
+      "opus_seconds": 8.44,
+      "sonnet_cost": 0.027762,
+      "opus_cost": 0.0933575
+    },
+    {
+      "reel": "reel-020",
+      "round": 2,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Claude's reply never starts in 0:06-0:09. The same character keeps talking ('It went live this morning'), so these seconds can't show whether a reply would bring a new element.",
+          "sonnet_why": "Only the complaining character speaks in these seconds; the caption changes at 0:08 but to the same speaker's line, so Claude's reply start isn't shown. The twin predicted a caption change with Claude's reply."
+        },
+        {
+          "id": "E77",
+          "opus": "loss",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "no",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No short challenge and no concrete answer to one: the same character just keeps going with 'It went live this morning.' The twin had Claude calming them and asking a question, with no concrete answer after it.",
+          "sonnet_why": "No short challenge or concrete answer occurs here; the longer line is still being finished. The twin predicts a calm reply, not a 1-4 word challenge."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 5.9,
+      "opus_seconds": 7.77,
+      "sonnet_cost": 0.024894,
+      "opus_cost": 0.0952826
+    },
+    {
+      "reel": "reel-003",
+      "round": 15,
+      "claims": [
+        {
+          "id": "E16",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "About 11 words run almost without a break, with only a short gap after 'thirsty'. That is close enough to 8 to 10 words with no real pause; the other player's 9 continuous words predict the same.",
+          "sonnet_why": "Narration runs through the window (11 words, only a short sentence-end gap), so no real pause; the twin's 8-word line also continues speech."
+        },
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "As the new point 'the food makes them thirsty' starts, the picture zooms in on the chicks and water-drop icons appear; the other player also predicted a new element (a waterer) arriving.",
+          "sonnet_why": "New point about thirst arrives with a zoom, new caption and water-drop icons; twin predicts a waterer appearing."
+        },
+        {
+          "id": "E11",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The video goes on past 0:48, so it had not ended by 45 seconds; the other player also predicted it would not end.",
+          "sonnet_why": "Video continued after 0:48, so it had not ended by 45s."
+        },
+        {
+          "id": "E12",
+          "opus": "cannot_tell",
+          "sonnet": "loss",
+          "came_true": [
+            "cannot_tell",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The video does not end in these seconds, so how it ends is not shown; the other player says nothing about the ending.",
+          "sonnet_why": "Speech is mid-sentence and the video continues; it does not stop here. Twin also says it continues."
+        },
+        {
+          "id": "E19",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Nothing refers to another part or video, and neither does the other player's guess.",
+          "sonnet_why": "No mention of another part or video in the words."
+        },
+        {
+          "id": "E18",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "'But the food makes them thirsty' is a problem or consequence; the other player predicted a calm list item.",
+          "sonnet_why": "The food makes chicks thirsty, shown with water drops: a consequence. Twin predicts a calm next list item."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 9.2,
+      "opus_seconds": 9.94,
+      "sonnet_cost": 0.028512,
+      "opus_cost": 0.0547495
+    },
+    {
+      "reel": "reel-004",
+      "round": 2,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "At 0:07 the new point 'It's called Founder' begins and the GitHub repo screenshot appears in that same second; the other player's guess also has a profile card appearing as a new point starts.",
+          "sonnet_why": "At 0:07 the new point (it's called Founder) arrives with a new GitHub screenshot; at 0:08 a FREE sticker appears. The twin also predicted a new profile card appearing."
+        },
+        {
+          "id": "E18",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "These seconds calmly introduce the tool ('called Founder, completely free') with no problem, cost or conflict; the other player's guess was also a calm explanation.",
+          "sonnet_why": "The beat names the tool and says it's free, showing a GitHub page and a FREE badge. That is a calm explanation, not a conflict or consequence. The twin's guess is a calm explanation of the fake customers."
+        },
+        {
+          "id": "E27",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No audience number or money result is spoken; the creator names the tool and says it is free. The other player's guess has neither.",
+          "sonnet_why": "The words only name the tool Founder and say it's free; no audience number or money result is stated. The twin didn't predict one either."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 4.5,
+      "opus_seconds": 6.52,
+      "sonnet_cost": 0.023194,
+      "opus_cost": 0.0590383
+    },
+    {
+      "reel": "reel-005",
+      "round": 18,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Each new sensor item gets its own visual in the same second: a weight sensor with a keg alert at 0:55 and a microphone with a smoke-alarm alert at 0:56.",
+          "sonnet_why": "Each new sensor (temperature, weight sensor, microphone) arrives with a new top-panel sensor image and caption in the same second; the twin also predicted the top panel swapping to a sensor visual."
+        },
+        {
+          "id": "E07",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No request is spoken here, only the list of sensors, and the video keeps going after 0:57; the other guess also has no ask and no ending.",
+          "sonnet_why": "Only the sensor list is spoken, with no ask, and the video continues past 0:57; the twin's guess has no ask and says ends false."
+        },
+        {
+          "id": "E05",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The camera use case comes before these seconds, so these 3 seconds don't show whether the temperature item is at least as strong; the other guess says nothing about strength.",
+          "sonnet_why": "The camera use case isn't in these seconds, so the relative strength of the temperature item can't be judged; the twin's guess says nothing about escalation."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.5,
+      "opus_seconds": 6.69,
+      "sonnet_cost": 0.02635,
+      "opus_cost": 0.055078
+    },
+    {
+      "reel": "reel-006",
+      "round": 13,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "At 0:40 the 'renewal terms?' tag fills the empty box as those words are said, and at 0:41 a California B&P § 17600 badge appears as 'so in California' starts the new point. The other player also predicted a new tag on the checkout card.",
+          "sonnet_why": "At 0:40 'renewal terms?' fills the dashed box, and at 0:41 a new California B&P card appears as 'so in California' starts. The twin also predicted a new element appearing."
+        },
+        {
+          "id": "E26",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The badge shows 'B&P § 17600' and 'automatic renewal law', which the voice never says. The other player's added tag only repeats what is spoken ('auto-renewal terms', 'missing').",
+          "sonnet_why": "The California card shows 'B&P § 17603' and 'automatic renewal law', which the voice never says. The twin's card only repeats the spoken 'auto-renewal terms'."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.3,
+      "opus_seconds": 6.92,
+      "sonnet_cost": 0.02499,
+      "opus_cost": 0.0597059
+    },
+    {
+      "reel": "reel-007",
+      "round": 1,
+      "claims": [
+        {
+          "id": "E15",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The words from 0:03 to 0:06 are 'read Sam Altman's Start a Playbook that covers idea' and never say 'five'; the other player's guess did say 'five playbooks'.",
+          "sonnet_why": "The words in 3-6s (read Sam Altman's Startup Playbook that covers idea) contain no spoken number; 'five' only appears in the on-screen title. The twin guessed 'five playbooks' spoken."
+        },
+        {
+          "id": "E26",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "At 0:04 and 0:05 the logo banner and title card are gone, replaced by the Startup Playbook card; the other player guessed the title would stay.",
+          "sonnet_why": "The title card is visible at 0:03 but replaced by the Startup Playbook card from 0:04 on. The twin kept the banner and title on screen."
+        },
+        {
+          "id": "E10",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The first item starts with 'read Sam Altman's' (from 3.54) and the 1/5 Startup Playbook card is on screen by 0:04; the other player only predicted the caption changing.",
+          "sonnet_why": "The first item (Sam Altman's Startup Playbook) starts around 0:04, when the 1/5 item card appears. The twin predicted only caption changes."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.2,
+      "opus_seconds": 8.04,
+      "sonnet_cost": 0.025788,
+      "opus_cost": 0.0988237
+    },
+    {
+      "reel": "reel-008",
+      "round": 19,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The new line 'Replay last night.' starts at 58.10, and in the same second the picture cuts from the terminal to a character close-up with a caption; the other player also predicted a cut with the new line.",
+          "sonnet_why": "New line 'Replay last night.' starts at ~58.1s and the screen cuts from the terminal to the cartoon character with caption in the same second; the twin also predicted a cut to a new scene."
+        },
+        {
+          "id": "E38",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "These seconds contain no call to action and the video keeps going past 1:00; the other player predicted a link-in-bio ask, not a comment-a-word ask.",
+          "sonnet_why": "Only 'Replay last night.' is heard; no closing call to action appears in these 3 seconds. The twin predicted a link-in-bio ask, not a comment-a-word ask."
+        },
+        {
+          "id": "E34",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The only words spoken are 'Replay last night.', so no 'One warning:' caution is given; the other player also predicted no warning.",
+          "sonnet_why": "The spoken words are 'Replay last night.', not a 'One warning:' caution. The twin's guess does not predict a warning."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 3.9,
+      "opus_seconds": 7.05,
+      "sonnet_cost": 0.02377,
+      "opus_cost": 0.0999583
+    },
+    {
+      "reel": "reel-009",
+      "round": 3,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Each step lights up on the overlay card, and the phone screen changes, within about a second of being said: step 2 ('get the email') and step 3 ('click the link') are lit by 0:10, and step 4 ('come back') is lit at 0:11.",
+          "sonnet_why": "Each step is said, then highlighted within about a second: the email screen and steps 2 and 3 are lit at 0:10, and the 'Email confirmed' screen with step 4 at 0:11. The other player also predicted steps highlighted as he says them."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 5.4,
+      "opus_seconds": 7.82,
+      "sonnet_cost": 0.02045,
+      "opus_cost": 0.0902955
+    },
+    {
+      "reel": "reel-010",
+      "round": 4,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "'Chaos' is spoken at 12.94, and the 0:13 frame adds the CHAOS label under the circle plus the yellow 'IS CHAOS' caption, so a new element arrives with the word. The other player also predicted a CHAOS-labelled bottom half appearing.",
+          "sonnet_why": "\"chaos\" is spoken at ~12.94 and the CHAOS label and \"IS CHAOS\" caption appear in the 0:13 frame, so a new element arrives with the word. The other player also predicted a CHAOS label arriving with it."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 5.6,
+      "opus_seconds": 6.0,
+      "sonnet_cost": 0.020522,
+      "opus_cost": 0.0870773
+    },
+    {
+      "reel": "reel-011",
+      "round": 21,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "A new point starts at 1:04 ('And on launch day'), and in that same second the background cuts to the speaker's room and the page scrolls to a new 'Your numbers stay yours / Questions' section; the twin's guess has no new point.",
+          "sonnet_why": "A new point starts at 'And on launch day' (~64s), and the picture changes then, with a cut to the speaker and a new landing-page overlay by 1:05. The twin guess only has the same overlay staying up and a caption change."
+        },
+        {
+          "id": "E13",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "'nessiemoneyplanner.com' is said at 1:05, after the Nessie app and landing page had already been shown; the twin's guess never names the app, so it says nothing about this.",
+          "sonnet_why": "The domain nessiemoneyplanner.com names the app, but the app's screens and landing page were already on screen at 1:03, so its result had been shown. The twin's spoken guess doesn't name the app."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 7.5,
+      "opus_seconds": 8.13,
+      "sonnet_cost": 0.024430399999999998,
+      "opus_cost": 0.0923429
+    },
+    {
+      "reel": "reel-012",
+      "round": 24,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The turn to views and followers comes at 1:13, but the shot stays the same wide frame with no cut and no new graphic; only the word-by-word caption updates as usual. The other player also predicted a cut at the turn.",
+          "sonnet_why": "The line turns to the content point at \"just because you're getting more views\", but the shot stays the same wide framing of the man at the table with no new element or cut. Only the caption words change. The other player's guess predicted cuts between wide and close shots, so it also predicted a picture change."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.6,
+      "opus_seconds": 6.24,
+      "sonnet_cost": 0.021994,
+      "opus_cost": 0.08634349999999999
+    },
+    {
+      "reel": "reel-013",
+      "round": 10,
+      "claims": [
+        {
+          "id": "E43",
+          "opus": "obvious",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "yes",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            true,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The assistant calmly explains its blunder with a precise time and detail: 'You said no at 1 AM. To a blue.' The other player's guess has the same line.",
+          "sonnet_why": "The line gives a precise time (1 AM, blue button), but without the human's earlier objection it's unclear it is handed back as the calm reason."
+        },
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The new line 'It was the wrong' starts at 32.14, and in that same second the shot cuts from the creature to a close-up of the girl. The other player also guessed a visible change when the next line starts.",
+          "sonnet_why": "The new line 'It was the wrong' starts at 0:32 and the shot cuts to the girl close-up in the same second; the twin also predicted a caption switch or cut."
+        },
+        {
+          "id": "E45",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The video goes on past 0:33 and there is no callback refusal in these seconds. The other player also guessed the video would not end.",
+          "sonnet_why": "The video continues after 0:33 and there is no callback refusal in this window; the twin also said it does not end."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 9.1,
+      "opus_seconds": 7.82,
+      "sonnet_cost": 0.029996000000000002,
+      "opus_cost": 0.09963330000000001
+    },
+    {
+      "reel": "reel-014",
+      "round": 1,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Claude's answer starts at 3.90, and by 0:04 a new caption reading \"Easy! It's an interface...\" has replaced the question; the other player also predicted a caption change and a new drawing.",
+          "sonnet_why": "The caption changes to \"Easy! It's an interface that lets two systems\" at 0:04, and the word \"interface\" is written on the whiteboard at 0:05, so new elements arrive as the answer starts."
+        },
+        {
+          "id": "E13",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The on-screen caption at 0:03 still says \"Claude. Explain an API...\", so the AI is named before any of its answer has been shown; the other player's guess names no tool either, so it makes the same claim.",
+          "sonnet_why": "The 0:03 caption reads \"Claude. Explain an API like I'm five.\", so Claude is named on screen before any result is shown. The other player's guess has no such naming in its words or on-screen text, so it predicts the claim as written."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 7.2,
+      "opus_seconds": 9.59,
+      "sonnet_cost": 0.0238504,
+      "opus_cost": 0.0945
+    },
+    {
+      "reel": "reel-015",
+      "round": 19,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "obvious",
+          "came_true": [
+            "cannot_tell",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The words 'comment hook for this AI clickbait content' seem to continue the sentence that was already running, with no clear turn or new point, so the trigger never happens; only the one-word captions change. The twin predicted only caption changes and no cut, which goes against the claim.",
+          "sonnet_why": "A new point starts with \"comment hook\" around 57-58s, and the one-word caption changes in that same second (\"on\" to \"hook\", then \"AI\"). The other guess also has a caption word changing each beat."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.2,
+      "opus_seconds": 8.55,
+      "sonnet_cost": 0.021294,
+      "opus_cost": 0.1376752
+    },
+    {
+      "reel": "reel-016",
+      "round": 26,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "When 'That's a twenty-six' starts at 1:20, no new element appears; the '$1 on ads = $26 at the bar' line was already on screen, and the only new element ('1 month') came at 1:19.",
+          "sonnet_why": "The $1=$26 ratio was already on screen at 1:18; at 1:20 when \"That's a twenty-six\" starts, nothing new appears (only \"1 month\" appeared earlier, at 1:19). The twin predicted a new 26x badge."
+        },
+        {
+          "id": "E39",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "After the cost comparison comes 'That's a twenty-six…', which is a multiplier line; the other player also predicted a '26 times cheaper' multiplier.",
+          "sonnet_why": "After the price/time beat, \"That's a twenty-six...\" adds a multiplier line. The twin also predicted a 26x multiplier line, so it did not predict none."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 7.7,
+      "opus_seconds": 7.98,
+      "sonnet_cost": 0.0274,
+      "opus_cost": 0.09278600000000001
+    },
+    {
+      "reel": "reel-017",
+      "round": 1,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The answer 'Patience.' comes in with a new 'patience.' caption and a meditation image in the 0:04–0:05 stretch.",
+          "sonnet_why": "The 'Patience.' answer comes with a new caption and a new meditation image by 0:05."
+        },
+        {
+          "id": "E16",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Only 8 words are spoken, with a gap of about 1.4 s between 'Patience' (4.24) and 'Ask' (5.62), so there is a pause; the twin guessed 6 words.",
+          "sonnet_why": "There are 8 words, but a gap of about 1.4s sits between 'Patience.' (4.24) and 'Ask' (5.62), so speech does pause. The other player's guess has only about 6 words."
+        },
+        {
+          "id": "E01",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The line is a joke punchline ('Patience'), not a concrete result or number.",
+          "sonnet_why": "The line is 'Ask me for a demo? Patience.', a joke deflection with no concrete result or number. The other player's guess is also a punchline."
+        },
+        {
+          "id": "E70",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The topic moves to asking for a demo instead of showing what agents do; the twin's guess stayed on agents and what they do.",
+          "sonnet_why": "The window is about asking for a demo and being told to be patient, not a concrete example of what agents do. The other player's guess ('what they do? More agents') does predict an agent example."
+        },
+        {
+          "id": "E13",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No tool or AI brand is named in these words; the twin named none either.",
+          "sonnet_why": "No tool or AI brand is named in the words or on screen. The other player's guess names none either."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 10.3,
+      "opus_seconds": 9.5,
+      "sonnet_cost": 0.031208,
+      "opus_cost": 0.10261239999999999
+    },
+    {
+      "reel": "reel-018",
+      "round": 14,
+      "claims": [
+        {
+          "id": "E16",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Nine words are spoken back to back from 42.54 to about 44.6 with no pause, and the twin's line is also nine continuous words.",
+          "sonnet_why": "Nine words (Ben scans the lot as you approach your car) run continuously from 42.54 to about 44.7 with no pause; the twin's line has about nine words too."
+        },
+        {
+          "id": "E10",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The line turns to 'as you approach your car' at 0:44, and in that same second the picture cuts to the two characters beside the car; the twin predicts the time card fading but ties no change to a new beat.",
+          "sonnet_why": "When 'as you approach your car' starts at about 44, the picture cuts to the two characters walking up to the car. The twin predicted only a time card fade and a possible push-in."
+        },
+        {
+          "id": "E70",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "All three seconds stay in the wet diner parking lot, ending close up on characters at the car; the twin also keeps the same lot and diner.",
+          "sonnet_why": "The window stays in the wet parking lot with the diner, and 0:44 adds characters approaching a car. The twin also predicted the same lot and diner scene."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 8.3,
+      "opus_seconds": 9.9,
+      "sonnet_cost": 0.0257108,
+      "opus_cost": 0.09404900000000001
+    },
+    {
+      "reel": "reel-019",
+      "round": 2,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The 'step 01 / 1 validate your idea' caption appears at 0:06, the same second 'validate' is spoken, and the other player also predicted a step-1 caption arriving.",
+          "sonnet_why": "At 0:06 the 'step 01 / 1 validate your idea' caption appears as the first step starts; the twin also predicted a step-1 caption replacing the headline."
+        },
+        {
+          "id": "E01",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The line delivers step 1, 'validate your idea', which is a concrete step and not backstory; the other player's guess was also a first step.",
+          "sonnet_why": "The line 'validate your idea. You can build something that solves a problem you personally...' is the first concrete step; the twin also predicted a step-1 workflow item."
+        },
+        {
+          "id": "E13",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No tool or app is named in these seconds, while the other player named Claude before any result was shown.",
+          "sonnet_why": "No tool or app is named in these words; the screen shows an app but nothing is named. The twin names Claude in its on-screen text, so it predicts otherwise."
+        },
+        {
+          "id": "E72",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No tool brand is named or shown as part of the step; the other player named Claude, which is the obvious leader, not a lesser-known brand.",
+          "sonnet_why": "No tool brand is named and no logo is shown; the screen shows a monitor with an app but no specific tool is named. The twin names Claude, a category leader, not a lesser-known brand."
+        },
+        {
+          "id": "E74",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Only the caption shows '1'; he goes straight to saying 'validate your idea', and the other player's line also skips any spoken number.",
+          "sonnet_why": "The spoken words contain no number word such as 'one'; the number appears only on screen. The twin's said text also has no spoken number and goes straight to content."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 5.6,
+      "opus_seconds": 9.09,
+      "sonnet_cost": 0.025703999999999998,
+      "opus_cost": 0.1022437
+    },
+    {
+      "reel": "reel-020",
+      "round": 18,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "At 0:55.7 the new question 'Does it stop everything?' begins, and in the 0:56 shot the picture cuts to a close-up of the girl with a new caption.",
+          "sonnet_why": "A new point starts at 'Does it stop everything?' (~0:55.7), and at 0:56 a new caption and a close-up of the girl appear."
+        },
+        {
+          "id": "E77",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The girl answers the bot's reassurance with a 4-word challenge, 'Does it stop everything?'. The other player predicted the reel would end with no reply.",
+          "sonnet_why": "The girl answers with a 4-word challenge question, 'Does it stop everything?'. The other guess has no such line and ends the video."
+        },
+        {
+          "id": "E13",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No tool, app or AI is named in these seconds, and the other player's guess doesn't name one either.",
+          "sonnet_why": "No tool, app or AI is named in these words or screenshots. The other guess also has only the finished caption line with no new naming."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.2,
+      "opus_seconds": 6.53,
+      "sonnet_cost": 0.025654,
+      "opus_cost": 0.0898902
+    },
+    {
+      "reel": "reel-003",
+      "round": 8,
+      "claims": [
+        {
+          "id": "E16",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "11 words were spoken between 24.40 and 26.94, which is more than 8 to 10; the other player's line has 10 words, so it predicted the 8 to 10 range.",
+          "sonnet_why": "The line has 11 words (24.40 to 26.94), over the 8 to 10 claimed; the twin's 10-word line fits the claim."
+        },
+        {
+          "id": "E11",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The video kept going after 0:27, and the other player also predicted that it would not end.",
+          "sonnet_why": "The video continues past 0:27; the twin says ends false."
+        },
+        {
+          "id": "E18",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The chicks panting at the edges is a consequence of overheating, and the other player also framed this beat as the mistake and its effect.",
+          "sonnet_why": "Chicks run to the edges and pant from the heat, which is a problem. The twin has them with nowhere to cool down."
+        },
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "loss",
+          "came_true": [
+            "yes",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "As the line about the chicks running starts, the picture changes: the cluster breaks up and the chicks spread to the walls. The other player predicted the same spreading.",
+          "sonnet_why": "The same chicks and lamp are on screen throughout, and the chicks only move. No new element arrives. The twin only guesses chicks spreading, with possible heat marks."
+        },
+        {
+          "id": "E14",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Nothing like 'but wait' or a restated promise is said, and the other player's line has none either.",
+          "sonnet_why": "The words describe the chicks panting, with no 'but wait' or restated promise. The twin's line has none either."
+        },
+        {
+          "id": "E19",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "There is no mention of another part or video, and the other player's line has none either.",
+          "sonnet_why": "Nothing refers to another part or video, and the twin's line has no reference either."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 8.1,
+      "opus_seconds": 8.26,
+      "sonnet_cost": 0.028006,
+      "opus_cost": 0.0516542
+    },
+    {
+      "reel": "reel-004",
+      "round": 11,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "As the line turns to 'counts who buys', a green 'Buys' tally label appears in the same second (0:34), and 'Walks away' follows at 0:35; the twin also predicted reaction icons appearing with the verdict.",
+          "sonnet_why": "At 0:34 a green 'Buys' label appears and at 0:35 a 'Walks away' label, new elements arriving as the line turns to the verdict; the twin also predicted reaction icons appearing."
+        },
+        {
+          "id": "E18",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The beat calmly explains how the tool works, splitting the crowd into Buys and Walks away; it is not shown as a conflict or a problem, and the twin also framed it as an explanation.",
+          "sonnet_why": "The beat is a neutral tally splitting the crowd into Buys and Walks away, with no explicit rejection or doubt; it reads as calm explanation."
+        },
+        {
+          "id": "E05",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "These seconds don't show a list of items that puts the consumer panel last or biggest; the twin's guess doesn't address this either.",
+          "sonnet_why": "No consumer panel is shown as a list item or as the last or biggest item in these seconds."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 4.1,
+      "opus_seconds": 7.98,
+      "sonnet_cost": 0.023182,
+      "opus_cost": 0.063733
+    },
+    {
+      "reel": "reel-005",
+      "round": 14,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "loss",
+          "came_true": [
+            "cannot_tell",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The speech keeps explaining the same mood tracker, and the 'And' at 44.94 comes too late to show whether a new point brings a new element.",
+          "sonnet_why": "The words continue the mood tracker point ('It'll log how happy or tired I am'); no new point starts and no new element appears, only captions and the score change."
+        },
+        {
+          "id": "E05",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No next list item starts; these seconds only describe the mood tracker further.",
+          "sonnet_why": "No next list item appears in these 3 seconds; the mood tracker is still being described."
+        },
+        {
+          "id": "E17",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "'It'll log how happy or tired I am' describes a feature, not a takeaway like a cost or trick; the other player's guess is a joke, not a takeaway.",
+          "sonnet_why": "The speaker only describes the mood logging; no screenshot-worthy takeaway like a cost or trick is delivered."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 3.9,
+      "opus_seconds": 6.97,
+      "sonnet_cost": 0.019854800000000002,
+      "opus_cost": 0.0557646
+    },
+    {
+      "reel": "reel-006",
+      "round": 4,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "As 'is $53,000' begins, the LIABILITY counter jumps from $0 to $53,000 and a big $53,000 figure appears; a COPPA card follows at 0:14.",
+          "sonnet_why": "The consequence clause starts at 12.14 ('is $53,000'). The counter changes from $0 to $53,000 and a big $53,000 appears, with a COPPA law card by 0:14. The twin predicted a COPPA label and a rising counter."
+        },
+        {
+          "id": "E13",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Only the law COPPA and fonts are mentioned, and neither is a tool, app or AI. The other player's guess also names no tool.",
+          "sonnet_why": "Only COPPA (a law) and fonts are mentioned in these seconds. No tool, app or AI is named. The twin's guess names none either."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.2,
+      "opus_seconds": 6.37,
+      "sonnet_cost": 0.022644400000000002,
+      "opus_cost": 0.0577234
+    },
+    {
+      "reel": "reel-007",
+      "round": 3,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "obvious",
+          "came_true": [
+            "cannot_tell",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The 2/5 Zero to One card is already up at 0:09, and 'Zero' was said before the window, so these seconds can't show whether the card arrived in the same second the item began. The other guess predicted the same switch to 2/5 Zero to One.",
+          "sonnet_why": "The 2/5 Zero to One card is on screen at 0:09 as the Zero to One item is being introduced (caption 'Zero to One'), and the next card, 3/5, arrives with the next item at 0:11. The other player also predicted a 2/5 Zero to One overlay."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 5.5,
+      "opus_seconds": 8.16,
+      "sonnet_cost": 0.020728,
+      "opus_cost": 0.0900096
+    },
+    {
+      "reel": "reel-008",
+      "round": 20,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "As 'Five thousand alerts' starts at 1:00, the replay panel with its alert counter appears, and the incident cards appear at 'three incidents'; the other player also predicted a new shot.",
+          "sonnet_why": "At 1:00 the new line starts with a fresh caption and a new replay panel, then cards appear; the twin also predicted a new shot."
+        },
+        {
+          "id": "E38",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "These seconds contain no ask to follow and no call to action of any kind; the other player's guess says nothing about calls to action.",
+          "sonnet_why": "No follow ask or any call to action in these seconds; the twin's guess says nothing about it."
+        },
+        {
+          "id": "E13",
+          "opus": "win",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No new tool name is spoken ('Romania' is a place, not a tool); the other player's guess doesn't address tool naming.",
+          "sonnet_why": "No tool is named in the spoken words; the twin's line also names none."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 7.3,
+      "opus_seconds": 8.71,
+      "sonnet_cost": 0.027878,
+      "opus_cost": 0.0962671
+    },
+    {
+      "reel": "reel-009",
+      "round": 10,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The new point ('and if that email ends up landing in spam') starts at 0:30 just as the phone overlay showing the Junk folder slides in (still faded and moving at 0:30), and new captions follow.",
+          "sonnet_why": "The new point about landing in spam arrives with the phone Junk-folder overlay at 0:30, and a new 'it landed in Junk' caption appears at 0:32. The twin also predicted a new caption on the turn."
+        },
+        {
+          "id": "E13",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Nothing is named in the speech; CleanPlate shows up only inside the Junk folder screenshot, which is the result itself. The twin's line names no tool either.",
+          "sonnet_why": "No tool is spoken in these seconds. The Junk screen already shows the CleanPlate emails, so any app visible has its result on screen. The twin's guess names no tool either."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 7.0,
+      "opus_seconds": 8.25,
+      "sonnet_cost": 0.0229724,
+      "opus_cost": 0.09203360000000001
+    },
+    {
+      "reel": "reel-010",
+      "round": 10,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Step six starts with the word 'Six' at 31.14, and the 0:32 frame shows both the new 6 badge and a new clip (the flies), so they arrive together; the other player also predicted the number moving to 6 with a scene change.",
+          "sonnet_why": "The badge changes from 5 to 6 at 0:32 and the clip changes to a new insect scene in that same second, as step six starts. The twin also predicted the number and clip changing."
+        },
+        {
+          "id": "E41",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "'what they were after. Six, but it costs them' goes straight to the next item with no 'next' or praise line; the other player's guess does the same.",
+          "sonnet_why": "Step 5 flows straight into 'Six, but it costs them something' with no spoken 'next' or praise line. The spoken 'Six' is only a number word, and the claim names just 'next' and praise. The twin's guess likewise has no 'next' or praise line."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 7.7,
+      "opus_seconds": 7.91,
+      "sonnet_cost": 0.02762,
+      "opus_cost": 0.0922013
+    },
+    {
+      "reel": "reel-011",
+      "round": 23,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The new point ('make it easy to trust') starts at 1:10, but that frame shows only the usual plain caption. The new styled top-left text with the yellow 'e' only appears at 1:11, a second later.",
+          "sonnet_why": "The line \"make it easy to trust and easy to say yes\" continues the sentence, and 1:10 shows only the plain caption \"make it\". The only change is a caption restyle at 1:11, not a new element arriving with an ask. The twin predicted a keyword overlay with the CTA, so it made the same claim."
+        },
+        {
+          "id": "E13",
+          "opus": "win",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No tool, app or AI is named in these seconds ('your own app' is generic), so nothing is named ahead of its result. The other player's guess names no tool either and doesn't speak to this.",
+          "sonnet_why": "No tool, app or AI is named in these words, so no tool is named before its result. The twin's guess names none either."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 8.0,
+      "opus_seconds": 10.71,
+      "sonnet_cost": 0.0247044,
+      "opus_cost": 0.0951788
+    },
+    {
+      "reel": "reel-012",
+      "round": 6,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The brand-strategist side never starts in these seconds. The speech is still finishing the 'double down on anything that gets a lot of views' point, ending on 'They're', so the claim's trigger never happens. The other player's guess only hedges that the camera 'may punch in', which is not a clear prediction of a new element.",
+          "sonnet_why": "Only the content-strategist line ends here; the brand-strategist side hasn't clearly begun (at most \"They're\" at 20.78), and the screenshots show no picture change. The other guess only hedges that the camera \"may punch in\"."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.4,
+      "opus_seconds": 6.2,
+      "sonnet_cost": 0.022118,
+      "opus_cost": 0.08651479999999999
+    },
+    {
+      "reel": "reel-013",
+      "round": 2,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The next line, 'I wrote four thousand lines', starts at 7.58, and by 0:08 there is a cut to the orange creature with a new caption; the other player's guess also had the caption changing when the new line arrived.",
+          "sonnet_why": "The new line \"I wrote four thousand lines\" starts at about 7.58s. By the 0:08 frame the picture has cut to the orange creature and the caption has changed, so a new element arrived with the line."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.2,
+      "opus_seconds": 6.7,
+      "sonnet_cost": 0.021282000000000002,
+      "opus_cost": 0.0870937
+    },
+    {
+      "reel": "reel-014",
+      "round": 7,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "As the new point 'the food is in the kitchen' is spoken (around 0:21.7), a KITCHEN box shows up on the whiteboard at 0:22 and the pointer swings to it. The other player described the board without it and only hedged about a possible camera cut.",
+          "sonnet_why": "The new point \"You're not allowed in the kitchen\" starts at about 22.4s, and the 0:22 frame shows a new KITCHEN box and label on the whiteboard. The twin guessed only a possible camera cut and no new element."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 4.2,
+      "opus_seconds": 6.98,
+      "sonnet_cost": 0.019718,
+      "opus_cost": 0.0892463
+    },
+    {
+      "reel": "reel-015",
+      "round": 12,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "A new point starts at 37.38 ('So as I've been preaching'), but nothing new appears on screen. It's the same talking-head shot, and the word-by-word caption just keeps going. The other player's guess has no new point in this window, so it says nothing about this.",
+          "sonnet_why": "A new point starts at \"So as I've been preaching\" (~37.4s), but the only change is the usual word-by-word caption and a slight reframing. No new on-screen element such as a graphic or b-roll appears. The other player's guess has no new point or new element."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.3,
+      "opus_seconds": 7.51,
+      "sonnet_cost": 0.02118,
+      "opus_cost": 0.13811679999999998
+    },
+    {
+      "reel": "reel-016",
+      "round": 7,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "As the narration reaches the form at 0:21–0:22 ('opens. Question one'), a new form card ('Question 1 of 3') and the 'Something serious?' node appear in that same second; the other player also predicted a form card sliding up as the form is introduced.",
+          "sonnet_why": "The form point starts at 0:21 with the Instant form node and the caption \"a form opens.\" Right after, at 0:22, the new point \"Question one\" starts as the Question 1 of 3 card appears. A new element arrives with the point each time. The twin also predicted a form card appearing with the form starting."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.2,
+      "opus_seconds": 6.75,
+      "sonnet_cost": 0.021150000000000002,
+      "opus_cost": 0.0865856
+    },
+    {
+      "reel": "reel-017",
+      "round": 10,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The MRR joke starts around 0:30–0:31 and the scene cuts to dad's apartment with new labels: 'MRR = Monthly Recurring Rent' and 'dad's apartment'. The twin also predicted an updated caption, and possibly a new scene, at the next line.",
+          "sonnet_why": "At 0:31 the scene cuts to the apartment with new labels 'MRR = Monthly Recurring Rent' and 'dad's apartment'; the twin predicted a caption update and a new scene."
+        },
+        {
+          "id": "E16",
+          "opus": "win",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "About 9 words are spoken without a pause (MRR, monthly, recurring, rent, dad, pays, he, believes, Shipped). The twin's line is only about 6–7 words.",
+          "sonnet_why": "The words run from 30.04 to 32.60+: about 11 words in 3 seconds, no silent stretch. The twin's line of about 8 words is continuous speech too."
+        },
+        {
+          "id": "E70",
+          "opus": "shared_miss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The speech leaves the investors item and moves to a new joke, MRR as rent, so the window does not stay on it. The twin had the investor bit going on with Grandma and a valuation.",
+          "sonnet_why": "The window moves from the investor item (Uncle Steve) to a new MRR/dad's rent joke. It doesn't stay on the investors. The twin predicted the list continuing, not a move on."
+        },
+        {
+          "id": "E17",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The MRR label is a satirical punchline, not a usable takeaway like a saving or a trick. The twin's valuation line isn't a takeaway either.",
+          "sonnet_why": "'Dad pays. He believes.' is a joke punchline, not a usable takeaway such as a saving or a trick. The twin predicted a valuation joke, not a takeaway."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 5.0,
+      "opus_seconds": 10.8,
+      "sonnet_cost": 0.024716000000000002,
+      "opus_cost": 0.1001775
+    },
+    {
+      "reel": "reel-018",
+      "round": 4,
+      "claims": [
+        {
+          "id": "E16",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Ten words are spoken, 'the cash, I brought one bag. It's in my car,' and the only gap is short (about 0.6 s). The other guess also has 8 words of continuous speech.",
+          "sonnet_why": "Ten words spoken (the cash I brought one bag It's in my car) with only small gaps; the twin's guess is also about 9 words."
+        },
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "cannot_tell",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The dialogue starts at about 12.8 s, but the 'ONE BAG.' box only appears at 0:14 and the shot never changes, so it is unclear if the new element arrived in the same second. The other guess predicted a cut when the lure line starts.",
+          "sonnet_why": "The dialogue starts around 12.8s, but the shot stays the same and the \"ONE BAG.\" box only appears at 0:14. The twin predicted a cut and new text with the line."
+        },
+        {
+          "id": "E70",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The window stays on the lure: the character says the cash is in his car to get Ben outside, so the choice is carried out on screen. The other guess also has the lure-outside branch moving forward.",
+          "sonnet_why": "The window stays in the same scene on the lure, with the cash and the bag in the car as concrete follow-up. The twin also stays on the lure branch."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 10.9,
+      "opus_seconds": 13.3,
+      "sonnet_cost": 0.028712800000000004,
+      "opus_cost": 0.1034343
+    },
+    {
+      "reel": "reel-019",
+      "round": 19,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Mobbin is said at 58.40. The connector line starts drawing at 0:58 and the Mobbin logo card is up by 0:59, so a new element arrives as the tool is named; the twin expected little change.",
+          "sonnet_why": "Mobbin is said at ~58.4s and the Mobbin logo card appears in the 0:59 frame, along with the connecting line. The twin predicted little change, with only a possible cut to a closer screen recording and no new element."
+        },
+        {
+          "id": "E72",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Mobbin, a niche design-reference brand, is named and its logo card is shown on screen. The twin named Mobbin but predicted no logo or new graphic.",
+          "sonnet_why": "Mobbin is named and its logo is shown on screen at 0:59. The twin named Mobbin but predicted only the same wide shot of the screen mockups, with no logo."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 3.7,
+      "opus_seconds": 9.37,
+      "sonnet_cost": 0.021968,
+      "opus_cost": 0.1004036
+    },
+    {
+      "reel": "reel-020",
+      "round": 1,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Claude's 'Cloned?' at 3.36 arrives with a cut to the App Store comparison screen and a new 'Cloned?' caption at 0:04; the twin guessed the developer kept talking in the same close-up, with no cut.",
+          "sonnet_why": "Claude's reply 'Cloned?' starts at 3.36 and the shot cuts to an app-store overlay with a new 'Cloned?' caption by 0:04."
+        },
+        {
+          "id": "E13",
+          "opus": "obvious",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "yes",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Nothing is newly named in the speech; the FocusFlow and FocusFlo labels appear only on the comparison screen that is itself the result, and the twin's guess names no tool either.",
+          "sonnet_why": "A new app, FocusFlo, is named on screen at 0:04 with no result shown. Claude was already named earlier. The twin's guess names nothing new."
+        },
+        {
+          "id": "E77",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The longer line 'Someone cloned our whole app last night!' is answered with the one-word challenge 'Cloned?'; the twin had the human continue instead, with no challenge.",
+          "sonnet_why": "Claude answers the longer line with the one-word challenge 'Cloned?'. The twin has the developer continuing instead."
+        },
+        {
+          "id": "E75",
+          "opus": "cannot_tell",
+          "sonnet": "loss",
+          "came_true": [
+            "cannot_tell",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The video continues past 0:06, so the ending isn't in these seconds, and the twin's guess says nothing about how the skit ends.",
+          "sonnet_why": "The video continues past 0:06 and the developer is still talking, so the skit does not end here. The twin also says it does not end."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 10.2,
+      "opus_seconds": 9.59,
+      "sonnet_cost": 0.031588,
+      "opus_cost": 0.10380220000000001
+    },
+    {
+      "reel": "reel-003",
+      "round": 42,
+      "claims": [
+        {
+          "id": "E16",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Nine words are spoken. The only gap is a short break between sentences, not a silent stretch. The other guess also has 8 words of continuous speech.",
+          "sonnet_why": "Nine words (against…side) spoken from 126.16 to 128.66 with only short gaps, no real pause."
+        },
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "At 2:07, the second 'too hot' is said, the shot cuts to a new layout with the chicks pushed out to the edges. The other guess predicted that same shift to the edges.",
+          "sonnet_why": "'too hot' starts at 127.2 and the shot changes angle at 2:07, showing chicks at the edges, away from the lamp."
+        },
+        {
+          "id": "E14",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Only the heat-check explanation is spoken, with no 'but wait' or restated promise. The other guess has none either.",
+          "sonnet_why": "The words are plain narration; there is no 'but wait' or restated promise."
+        },
+        {
+          "id": "E19",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Nothing refers to another part or video. The other guess has no such reference either.",
+          "sonnet_why": "No mention of another part or video in these words."
+        },
+        {
+          "id": "E18",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The chicks press against the edges because it is too hot, which is a problem. The other guess also names the too-hot problem.",
+          "sonnet_why": "The narration says the chicks are too hot and crowded at the edges, which is a problem."
+        },
+        {
+          "id": "E12",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The video keeps going past 2:09 and the speech stops mid-sentence at 'All on one side,'. The other guess also said the video does not end here.",
+          "sonnet_why": "The video continues after 2:09 and the sentence ('All on one side,') is unfinished."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 8.7,
+      "opus_seconds": 10.1,
+      "sonnet_cost": 0.028198,
+      "opus_cost": 0.054697100000000005
+    },
+    {
+      "reel": "reel-004",
+      "round": 8,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The next item ('But the craziest one...') starts at 24.66, and the scene cuts to the new Consumer Panel door in the 0:25 screenshot. The other player also said the scene may cut as the next item begins.",
+          "sonnet_why": "The new point (consumer panel) starts at ~0:25 and the scene changes to a Consumer Panel door in the same second. The twin said the scene may cut to a fourth visual."
+        },
+        {
+          "id": "E05",
+          "opus": "win",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "yes",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The next item is called 'the craziest one', which makes it stronger than the launch planner. The other player's guess says nothing about how strong the items are.",
+          "sonnet_why": "Only the 'craziest' framing is heard. The item itself isn't shown yet, so its strength vs launch day can't be compared. The twin says nothing about strength."
+        },
+        {
+          "id": "E25",
+          "opus": "cannot_tell",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "cannot_tell",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The video keeps going past 0:27 while the consumer panel item is only starting, so these seconds don't show where it ends. The other player only predicted it would not end here.",
+          "sonnet_why": "The video continues after 0:27 and the consumer panel item is just starting, so it doesn't end here. The twin said ends false."
+        },
+        {
+          "id": "E26",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The voice only says 'day by day', but the calendar shows the specifics: the 'Pop-up test' and 'Ads go live' labels and the checked-off days. The other player also predicted the calendar would stay up with days checked off.",
+          "sonnet_why": "The calendar card showed specifics (Pop-up test, Ads go live, day numbers) the voice did not say. The twin predicted the calendar staying up."
+        },
+        {
+          "id": "E18",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "These seconds just finish one list item and hype up the next. There is no problem, cost or surprise shown, and the other player also predicted a calm list item.",
+          "sonnet_why": "The beat is a calm explanation: the calendar with checkmarks, then a door labelled Consumer Panel. There is no conflict or consequence. The twin predicted calm calendar progress, so it doesn't say conflict."
+        },
+        {
+          "id": "E19",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Neither the voice nor the screen mentions another part or another video, and the other player's guess doesn't either.",
+          "sonnet_why": "The words contain no reference to another part or video. The twin's guess also has none."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 5.7,
+      "opus_seconds": 11.95,
+      "sonnet_cost": 0.026576,
+      "opus_cost": 0.0753497
+    },
+    {
+      "reel": "reel-005",
+      "round": 17,
+      "claims": [
+        {
+          "id": "E07",
+          "opus": "shared_miss",
+          "sonnet": "shared_miss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No ask is made here: he says 'it goes way beyond just cameras' and starts the next step with 'Add a temperature'. The other player guessed one short 'follow along' ask.",
+          "sonnet_why": "Speaker says 'goes way beyond just cameras. Add a temperature' - no ask; video continues. Twin guessed a follow CTA, which predicts an ask."
+        },
+        {
+          "id": "E10",
+          "opus": "shared_miss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            true,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The new point 'Add a temperature' starts at 53.26, but the 0:53 frame keeps the same desk B-roll and split screen; only the word-by-word caption moves on. The other player guessed the B-roll or framing would change for the next beat.",
+          "sonnet_why": "A new point starts ('Add a temperature') but visuals stay the same split screen with only caption changes; no new element. Twin guessed possible switch but hedged."
+        },
+        {
+          "id": "E17",
+          "opus": "win",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "yes",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "No money or saving figure is spoken or shown in these seconds. The other player's guess says nothing about figures or the reveal.",
+          "sonnet_why": "No money or saving figure appears in these seconds, though the claim also references an earlier $0 vs $216 frame that can't be checked here."
+        },
+        {
+          "id": "E29",
+          "opus": "loss",
+          "sonnet": "loss",
+          "came_true": [
+            "no",
+            "no"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "There is no ask to comment a word for a download, and the video keeps going after 0:54. The other player guessed an ending, but with a follow ask, not a comment-word ask.",
+          "sonnet_why": "Video continues past 0:54 and no comment-word ask is spoken; twin predicted a follow CTA, not a comment-word download."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 4.5,
+      "opus_seconds": 10.22,
+      "sonnet_cost": 0.024184,
+      "opus_cost": 0.0684445
+    },
+    {
+      "reel": "reel-006",
+      "round": 19,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The new line \"It's per visitor\" starts at 57.9s, and a new \"per\" text appears at 0:58; the other player also predicted new 'per' lines appearing.",
+          "sonnet_why": "The new line starts at 57.9 ('It's per visitor'); by 0:58 a new 'per' text element replaces the old headline, then the per visitor/session cards arrive. The twin also predicted new 'per image / per violation' lines appearing."
+        },
+        {
+          "id": "E26",
+          "opus": "win",
+          "sonnet": "win",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            false,
+            false
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The cards show 'gdpr · munich', '€100', 'cipa · california' and a dollar amount, none of which the voice says; the other player's on-screen text only repeats the spoken words.",
+          "sonnet_why": "The cards show 'gdpr · munich', 'cipa · california', €100 and a dollar amount, none of which the voice says. The twin's guess has only the spoken words on screen, with no extra specifics."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 5.8,
+      "opus_seconds": 5.99,
+      "sonnet_cost": 0.0220104,
+      "opus_cost": 0.05161640000000001
+    },
+    {
+      "reel": "reel-007",
+      "round": 6,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Item 5 starts with 'And Paul Graham's' at 19.64–20.02, and the 5/5 essay card is showing by the 0:20 screenshot, so they line up.",
+          "sonnet_why": "At 0:20, as the speaker moves to Paul Graham's essay, the card changes from 4/5 to a new 5/5 card with the essay in the same second."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 3.5,
+      "opus_seconds": 5.65,
+      "sonnet_cost": 0.017764000000000002,
+      "opus_cost": 0.0851345
+    },
+    {
+      "reel": "reel-008",
+      "round": 11,
+      "claims": [
+        {
+          "id": "E10",
+          "opus": "cannot_tell",
+          "sonnet": "cannot_tell",
+          "came_true": [
+            "cannot_tell",
+            "cannot_tell"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The only line here finishes the current sentence and no new sentence starts before 0:36, so the claim can't be checked; the other player's guess has a new caption arrive alongside the verdicts.",
+          "sonnet_why": "The next sentence doesn't start in 0:33-0:36; the current sentence just finishes, and the caption stays the same. The scene cut at 0:35 is mid-sentence. The twin predicts a new caption starting, so it makes the same claim."
+        },
+        {
+          "id": "E13",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "The SOC tool isn't named again here, only 'an AI agent'; the other player's guess doesn't name it either.",
+          "sonnet_why": "The words ('an AI agent investigates each one') name no tool, and the twin's spoken text doesn't name one either."
+        },
+        {
+          "id": "E38",
+          "opus": "obvious",
+          "sonnet": "obvious",
+          "came_true": [
+            "yes",
+            "yes"
+          ],
+          "twin_had_it": [
+            true,
+            true
+          ],
+          "inverted": [
+            false,
+            false
+          ],
+          "opus_why": "Nobody asks viewers to follow in these 3 seconds, and the other player's guess includes no follow request either.",
+          "sonnet_why": "No follow request is spoken or shown in these seconds, and the twin's guess has none either."
+        }
+      ],
+      "sonnet_model": "claude-sonnet-5-5",
+      "sonnet_seconds": 6.4,
+      "opus_seconds": 7.6,
+      "sonnet_cost": 0.026917999999999997,
+      "opus_cost": 0.09980280000000001
+    }
+  ],
+  "anatomies": [
+    {
+      "reel": "reel-007",
+      "numbers": {
+        "beats": [
+          8,
+          8
+        ],
+        "beat_length_s": [
+          3.66,
+          3.66
+        ],
+        "turns_per_min": [
+          6.14,
+          10.23
+        ],
+        "devices_per_min": [
+          18.41,
+          14.32
+        ],
+        "face_share": [
+          1.0,
+          1.0
+        ],
+        "text_share": [
+          0.93,
+          0.93
+        ],
+        "payoff_position": [
+          0.8,
+          0.8
+        ],
+        "first_proof_s": [
+          4,
+          3.5
+        ],
+        "promise_clear_s": [
+          1,
+          1
+        ]
+      },
+      "labels": {
+        "format": [
+          "list",
+          "list"
+        ],
+        "production": [
+          "talking_head",
+          "talking_head"
+        ],
+        "hook type": [
+          "direct_you",
+          "direct_you"
+        ],
+        "ending": [
+          "ask",
+          "ask"
+        ],
+        "ask": [
+          "comment_keyword",
+          "comment_keyword"
+        ],
+        "text style": [
+          "mixed",
+          "mixed"
+        ]
+      },
+      "frames": 30,
+      "face_agree": 1.0,
+      "text_agree": 1.0,
+      "opus_seconds": 27.4,
+      "sonnet_seconds": 18.2
+    },
+    {
+      "reel": "reel-013",
+      "numbers": {
+        "beats": [
+          13,
+          10
+        ],
+        "beat_length_s": [
+          3.75,
+          4.87
+        ],
+        "turns_per_min": [
+          6.16,
+          8.62
+        ],
+        "devices_per_min": [
+          7.39,
+          7.39
+        ],
+        "face_share": [
+          0.67,
+          0.55
+        ],
+        "text_share": [
+          0.84,
+          0.84
+        ],
+        "payoff_position": [
+          0.94,
+          0.86
+        ],
+        "first_proof_s": [
+          7.6,
+          9.4
+        ],
+        "promise_clear_s": [
+          6.9,
+          6.6
+        ]
+      },
+      "labels": {
+        "format": [
+          "skit",
+          "skit"
+        ],
+        "production": [
+          "animation",
+          "animation"
+        ],
+        "hook type": [
+          "story_in_motion",
+          "story_in_motion"
+        ],
+        "ending": [
+          "punchline",
+          "punchline"
+        ],
+        "ask": [
+          "none",
+          "none"
+        ],
+        "text style": [
+          "sentence_captions",
+          "sentence_captions"
+        ]
+      },
+      "frames": 49,
+      "face_agree": 0.88,
+      "text_agree": 1.0,
+      "opus_seconds": 36.8,
+      "sonnet_seconds": 81.8
+    },
+    {
+      "reel": "reel-015",
+      "numbers": {
+        "beats": [
+          8,
+          7
+        ],
+        "beat_length_s": [
+          8.51,
+          9.76
+        ],
+        "turns_per_min": [
+          4.36,
+          2.62
+        ],
+        "devices_per_min": [
+          5.23,
+          4.36
+        ],
+        "face_share": [
+          0.99,
+          0.99
+        ],
+        "text_share": [
+          1.0,
+          1.0
+        ],
+        "payoff_position": [
+          0.94,
+          0.94
+        ],
+        "first_proof_s": [
+          16.5,
+          0
+        ],
+        "promise_clear_s": [
+          7.8,
+          7.8
+        ]
+      },
+      "labels": {
+        "format": [
+          "opinion",
+          "opinion"
+        ],
+        "production": [
+          "talking_head",
+          "talking_head"
+        ],
+        "hook type": [
+          "bold_claim",
+          "bold_claim"
+        ],
+        "ending": [
+          "punchline",
+          "punchline"
+        ],
+        "ask": [
+          "share_send",
+          "none"
+        ],
+        "text style": [
+          "mixed",
+          "mixed"
+        ]
+      },
+      "frames": 69,
+      "face_agree": 1.0,
+      "text_agree": 1.0,
+      "opus_seconds": 74.2,
+      "sonnet_seconds": 26.4
+    },
+    {
+      "reel": "reel-004",
+      "numbers": {
+        "beats": [
+          17,
+          14
+        ],
+        "beat_length_s": [
+          3.55,
+          4.16
+        ],
+        "turns_per_min": [
+          5.97,
+          5.97
+        ],
+        "devices_per_min": [
+          6.97,
+          7.96
+        ],
+        "face_share": [
+          1.0,
+          1.0
+        ],
+        "text_share": [
+          1.0,
+          0.98
+        ],
+        "payoff_position": [
+          0.71,
+          0.85
+        ],
+        "first_proof_s": [
+          7,
+          2
+        ],
+        "promise_clear_s": [
+          6.3,
+          3.5
+        ]
+      },
+      "labels": {
+        "format": [
+          "explainer",
+          "explainer"
+        ],
+        "production": [
+          "animation",
+          "animation"
+        ],
+        "hook type": [
+          "bold_claim",
+          "bold_claim"
+        ],
+        "ending": [
+          "ask",
+          "ask"
+        ],
+        "ask": [
+          "comment_keyword",
+          "comment_keyword"
+        ],
+        "text style": [
+          "mixed",
+          "sentence_captions"
+        ]
+      },
+      "frames": 61,
+      "face_agree": 1.0,
+      "text_agree": 0.98,
+      "opus_seconds": 45.5,
+      "sonnet_seconds": 33.0
+    }
+  ],
+  "errors": []
+}

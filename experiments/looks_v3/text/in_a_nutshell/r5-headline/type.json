@@ -1,0 +1,296 @@
+{
+ "id": "r5-headline",
+ "found": true,
+ "text": "Why\nLaughing Gas\nFeels So\nGood",
+ "lines": [
+  "Why",
+  "Laughing Gas",
+  "Feels So",
+  "Good"
+ ],
+ "case": "title",
+ "box": [
+  106,
+  201,
+  635,
+  492
+ ],
+ "align": "center",
+ "slant": 0.0,
+ "letter_height": 46,
+ "x_height": 34,
+ "glyph_height": 45.0,
+ "stroke": 16.0,
+ "line_height": 67.0,
+ "fill": "#fffcfe",
+ "outline": {
+  "color": "#e7326e",
+  "width": 8
+ },
+ "soft_edge": 4,
+ "shadow": null,
+ "font": {
+  "family": "Fredoka",
+  "weight": 700,
+  "italic": false,
+  "file": "assets/fonts/google/Fredoka-700.ttf",
+  "source": "https://fonts.google.com/specimen/Fredoka",
+  "score": 0.6855,
+  "margin": 0.0216,
+  "match": "fair"
+ },
+ "match": "fair",
+ "styles": [
+  {
+   "look": "heavy rounded geometric sans, white with pink outline",
+   "text": "Why Laughing Gas Feels So Good",
+   "fill": "#fffcfe",
+   "candidates": [
+    {
+     "family": "Fredoka",
+     "weight": 700,
+     "italic": false,
+     "score": 0.6855,
+     "iou": 0.7054,
+     "tracking": 0.0531,
+     "stroke_ratio": 0.816
+    },
+    {
+     "family": "Fredoka",
+     "weight": 600,
+     "italic": false,
+     "score": 0.6678,
+     "iou": 0.687,
+     "tracking": 0.052,
+     "stroke_ratio": 0.967
+    },
+    {
+     "family": "Outfit",
+     "weight": 700,
+     "italic": false,
+     "score": 0.6639,
+     "iou": 0.672,
+     "tracking": 0.0335,
+     "stroke_ratio": 0.998
+    },
+    {
+     "family": "M PLUS Rounded 1c",
+     "weight": 800,
+     "italic": false,
+     "score": 0.6523,
+     "iou": 0.6551,
+     "tracking": 0.0247,
+     "stroke_ratio": 1.025
+    },
+    {
+     "family": "Baloo 2",
+     "weight": 800,
+     "italic": false,
+     "score": 0.6272,
+     "iou": 0.6272,
+     "tracking": 0.0149,
+     "stroke_ratio": 0.897
+    },
+    {
+     "family": "Nunito",
+     "weight": 900,
+     "italic": false,
+     "score": 0.6261,
+     "iou": 0.6261,
+     "tracking": -0.0031,
+     "stroke_ratio": 0.931
+    },
+    {
+     "family": "Quicksand",
+     "weight": 700,
+     "italic": false,
+     "score": 0.5938,
+     "iou": 0.5938,
+     "tracking": 0.0142,
+     "stroke_ratio": 1.198
+    },
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": true,
+     "score": 0.5601,
+     "iou": 0.5743,
+     "tracking": -0.0437,
+     "stroke_ratio": 0.89
+    },
+    {
+     "family": "Manrope",
+     "weight": 600,
+     "italic": false,
+     "score": 0.4973,
+     "iou": 0.5089,
+     "tracking": 0.0393,
+     "stroke_ratio": 1.394
+    },
+    {
+     "family": "Montserrat",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4809,
+     "iou": 0.4809,
+     "tracking": -0.0173,
+     "stroke_ratio": 1.573
+    },
+    {
+     "family": "Varela Round",
+     "weight": 400,
+     "italic": false,
+     "score": 0.4791,
+     "iou": 0.4836,
+     "tracking": 0.0276,
+     "stroke_ratio": 1.616
+    }
+   ],
+   "size": 65.0,
+   "cap_height": 46,
+   "x_height": 34,
+   "font": {
+    "family": "Fredoka",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/Fredoka-700.ttf",
+    "source": "https://fonts.google.com/specimen/Fredoka",
+    "score": 0.6855,
+    "margin": 0.0216,
+    "match": "fair"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "Why",
+   "fill": "#fefdfe",
+   "box": [
+    294,
+    213,
+    443,
+    273
+   ],
+   "size": 65.0,
+   "tracking": 7.5,
+   "x": 293.0,
+   "baseline": 259.0
+  },
+  {
+   "line": 1,
+   "style": 0,
+   "text": "Laughing Gas",
+   "fill": "#fefdfe",
+   "box": [
+    118,
+    280,
+    623,
+    355
+   ],
+   "size": 65.0,
+   "tracking": 10.0,
+   "x": 115.0,
+   "baseline": 334.0
+  },
+  {
+   "line": 2,
+   "style": 0,
+   "text": "Feels So",
+   "fill": "#fefdfe",
+   "box": [
+    236,
+    367,
+    505,
+    415
+   ],
+   "size": 65.0,
+   "tracking": 4.43,
+   "x": 234.0,
+   "baseline": 413.5
+  },
+  {
+   "line": 3,
+   "style": 0,
+   "text": "Good",
+   "fill": "#fefdff",
+   "box": [
+    283,
+    431,
+    453,
+    480
+   ],
+   "size": 65.0,
+   "tracking": 6.33,
+   "x": 281.0,
+   "baseline": 478.0
+  }
+ ],
+ "picture": [
+  739,
+  1439
+ ],
+ "reading": {
+  "lines": [
+   "Why",
+   "Laughing Gas",
+   "Feels So",
+   "Good"
+  ],
+  "styles": [
+   {
+    "look": "heavy rounded geometric sans, white with pink outline",
+    "fonts": [
+     {
+      "family": "Nunito",
+      "weight": 900,
+      "italic": false
+     },
+     {
+      "family": "Varela Round",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "family": "M PLUS Rounded 1c",
+      "weight": 800,
+      "italic": false
+     },
+     {
+      "family": "Quicksand",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Baloo 2",
+      "weight": 800,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "Why",
+    "style": 0
+   },
+   {
+    "text": "Laughing Gas",
+    "style": 0
+   },
+   {
+    "text": "Feels So",
+    "style": 0
+   },
+   {
+    "text": "Good",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"293.0\" y=\"259.0\" font-family=\"&apos;Fredoka&apos;\" font-weight=\"700\" font-style=\"normal\" font-size=\"65.0\" letter-spacing=\"7.50\" fill=\"#fefdfe\" stroke=\"#e7326e\" stroke-width=\"16.0\" stroke-linejoin=\"round\" paint-order=\"stroke\" xml:space=\"preserve\">Why</text>\n<text x=\"115.0\" y=\"334.0\" font-family=\"&apos;Fredoka&apos;\" font-weight=\"700\" font-style=\"normal\" font-size=\"65.0\" letter-spacing=\"10.00\" fill=\"#fefdfe\" stroke=\"#e7326e\" stroke-width=\"16.0\" stroke-linejoin=\"round\" paint-order=\"stroke\" xml:space=\"preserve\">Laughing Gas</text>\n<text x=\"234.0\" y=\"413.5\" font-family=\"&apos;Fredoka&apos;\" font-weight=\"700\" font-style=\"normal\" font-size=\"65.0\" letter-spacing=\"4.43\" fill=\"#fefdfe\" stroke=\"#e7326e\" stroke-width=\"16.0\" stroke-linejoin=\"round\" paint-order=\"stroke\" xml:space=\"preserve\">Feels So</text>\n<text x=\"281.0\" y=\"478.0\" font-family=\"&apos;Fredoka&apos;\" font-weight=\"700\" font-style=\"normal\" font-size=\"65.0\" letter-spacing=\"6.33\" fill=\"#fefdff\" stroke=\"#e7326e\" stroke-width=\"16.0\" stroke-linejoin=\"round\" paint-order=\"stroke\" xml:space=\"preserve\">Good</text>",
+ "drawn_by": "browser",
+ "diff": 0.0512,
+ "seconds": 2.4
+}

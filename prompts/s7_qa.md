@@ -20,7 +20,7 @@ Automatic findings (verified by code; report each one as an issue with a fix, an
 1. **Broken or missing:** a black or blank frame, a character that didn't render (empty space where the plan puts them), shapes in obviously wrong places, a setting that didn't draw.
 2. **Wrong characters:** each frame shows exactly the characters the plan lists for that shot, recognisable as themselves.
 3. **Clipped:** a character's head or face cut off by a frame edge (feet or legs below the bottom edge in a close-up are fine and intended).
-4. **Captions:** the caption must be readable at phone size: nothing bright or busy behind it, no face behind it, and no prop or foreground shape over it. It sits inside the safe zone: nothing important in the top 8% (status bar) or the bottom 15% (platform buttons).
+4. **Captions:** {{caption_rule}} It sits inside the safe zone: nothing important in the top 8% (status bar) or the bottom 15% (platform buttons).
 5. **Readability of the story:** the hero of each shot reads in one second on a phone. A character the shot is about that is too small, too dark against the ground, or lost in clutter is a problem. A deliberately small figure in a wide establishing shot is fine.
 
 Severity: `major` = a viewer would notice something is wrong or can't read the shot (items 1–4, and item 5 when the hero is unreadable). `minor` = taste or polish. Report only real problems; an empty list is a good answer. Don't report things the measurements say are fine.

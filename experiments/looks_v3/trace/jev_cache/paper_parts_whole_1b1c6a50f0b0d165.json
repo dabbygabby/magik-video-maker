@@ -1,0 +1,149 @@
+{
+ "tag": "paper_parts_whole",
+ "answers": {
+  "headline": {
+   "type": "box",
+   "box": {
+    "top": 0.13,
+    "bottom": 0.19,
+    "left": 0.08,
+    "right": 0.58
+   },
+   "confidence": 0.74
+  },
+  "label_left": {
+   "type": "box",
+   "box": {
+    "top": 0.07,
+    "bottom": 0.11,
+    "left": 0.08,
+    "right": 0.27
+   },
+   "confidence": 0.88
+  },
+  "label_right": {
+   "type": "box",
+   "box": {
+    "top": 0.07,
+    "bottom": 0.1,
+    "left": 0.61,
+    "right": 0.92
+   },
+   "confidence": 0.56
+  },
+  "note_card": {
+   "type": "box",
+   "box": {
+    "top": 0.33,
+    "bottom": 0.51,
+    "left": 0.03,
+    "right": 0.53
+   },
+   "confidence": 0.81
+  },
+  "phone": {
+   "type": "box",
+   "box": {
+    "top": 0.27,
+    "bottom": 0.68,
+    "left": 0.56,
+    "right": 0.94
+   },
+   "confidence": 0.78
+  },
+  "presenter": {
+   "type": "box",
+   "box": {
+    "top": 0.74,
+    "bottom": 1.0,
+    "left": 0.57,
+    "right": 0.97
+   },
+   "confidence": 0.93
+  },
+  "cap": {
+   "type": "box",
+   "box": {
+    "top": 0.73,
+    "bottom": 0.82,
+    "left": 0.62,
+    "right": 0.92
+   },
+   "confidence": 0.92
+  },
+  "cap_badge": {
+   "type": "box",
+   "box": {
+    "top": 0.73,
+    "bottom": 0.8,
+    "left": 0.7,
+    "right": 0.85
+   },
+   "confidence": 0.9
+  },
+  "face": {
+   "type": "box",
+   "box": {
+    "top": 0.74,
+    "bottom": 0.91,
+    "left": 0.63,
+    "right": 0.92
+   },
+   "confidence": 0.9
+  },
+  "glasses": {
+   "type": "box",
+   "box": {
+    "top": 0.78,
+    "bottom": 0.85,
+    "left": 0.65,
+    "right": 0.9
+   },
+   "confidence": 0.93
+  },
+  "beard": {
+   "type": "box",
+   "box": {
+    "top": 0.8,
+    "bottom": 0.92,
+    "left": 0.66,
+    "right": 0.88
+   },
+   "confidence": 0.84
+  },
+  "jacket": {
+   "type": "box",
+   "box": {
+    "top": 0.88,
+    "bottom": 0.97,
+    "left": 0.58,
+    "right": 0.97
+   },
+   "confidence": 0.81
+  },
+  "tshirt": {
+   "type": "box",
+   "box": {
+    "top": 0.88,
+    "bottom": 0.96,
+    "left": 0.66,
+    "right": 0.81
+   },
+   "confidence": 0.64
+  }
+ },
+ "latency_s": 0.4,
+ "usage": {
+  "input_tokens": 3800,
+  "output_tokens": 224
+ },
+ "image_size": [
+  806,
+  1568
+ ],
+ "questions": 13,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

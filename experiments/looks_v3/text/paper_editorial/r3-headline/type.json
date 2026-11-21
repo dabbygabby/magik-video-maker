@@ -1,0 +1,441 @@
+{
+ "id": "r3-headline",
+ "found": true,
+ "text": "Hey Christian,",
+ "lines": [
+  "Hey Christian,"
+ ],
+ "case": "title",
+ "box": [
+  100,
+  298,
+  735,
+  416
+ ],
+ "align": "left",
+ "slant": 11.0,
+ "letter_height": 88,
+ "x_height": 63,
+ "glyph_height": 62.0,
+ "stroke": 10.0,
+ "line_height": null,
+ "fill": "#aa6246",
+ "outline": null,
+ "soft_edge": 4,
+ "shadow": null,
+ "font": {
+  "family": "Instrument Serif",
+  "weight": 400,
+  "italic": true,
+  "file": "assets/fonts/google/InstrumentSerif-400i.ttf",
+  "source": "https://fonts.google.com/specimen/Instrument+Serif",
+  "score": 0.8109,
+  "margin": 0.5808,
+  "match": "good"
+ },
+ "match": "good",
+ "styles": [
+  {
+   "look": "bold geometric sans, terracotta",
+   "text": "Hey",
+   "fill": "#ad6244",
+   "candidates": [
+    {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.884,
+     "iou": 0.8898,
+     "tracking": -0.0297,
+     "stroke_ratio": 1.009
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 600,
+     "italic": false,
+     "score": 0.517,
+     "iou": 0.5241,
+     "tracking": -0.0319,
+     "stroke_ratio": 0.93
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 700,
+     "italic": false,
+     "score": 0.5128,
+     "iou": 0.5199,
+     "tracking": -0.0319,
+     "stroke_ratio": 0.82
+    },
+    {
+     "family": "DM Sans",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4856,
+     "iou": 0.4948,
+     "tracking": -0.0354,
+     "stroke_ratio": 1.029
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.4813,
+     "iou": 0.4871,
+     "tracking": -0.0297,
+     "stroke_ratio": 0.845
+    },
+    {
+     "family": "Urbanist",
+     "weight": 700,
+     "italic": false,
+     "score": 0.4787,
+     "iou": 0.4823,
+     "tracking": 0.026,
+     "stroke_ratio": 0.842
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4727,
+     "iou": 0.4756,
+     "tracking": -0.0248,
+     "stroke_ratio": 0.959
+    },
+    {
+     "family": "Outfit",
+     "weight": 600,
+     "italic": false,
+     "score": 0.4626,
+     "iou": 0.4684,
+     "tracking": -0.0297,
+     "stroke_ratio": 0.777
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4503,
+     "iou": 0.4503,
+     "tracking": -0.0153,
+     "stroke_ratio": 0.898
+    },
+    {
+     "family": "Red Hat Display",
+     "weight": 700,
+     "italic": false,
+     "score": 0.4412,
+     "iou": 0.4625,
+     "tracking": -0.0556,
+     "stroke_ratio": 0.865
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4295,
+     "iou": 0.4295,
+     "tracking": -0.005,
+     "stroke_ratio": 0.947
+    },
+    {
+     "family": "Lexend",
+     "weight": 600,
+     "italic": false,
+     "score": 0.4285,
+     "iou": 0.4685,
+     "tracking": -0.0867,
+     "stroke_ratio": 0.737
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.4264,
+     "iou": 0.4264,
+     "tracking": -0.01,
+     "stroke_ratio": 0.89
+    },
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true,
+     "score": 0.0853,
+     "iou": 0.1866,
+     "tracking": 0.1888,
+     "stroke_ratio": 1.819
+    }
+   ],
+   "size": 101.0,
+   "cap_height": 70,
+   "x_height": 50,
+   "font": {
+    "family": "Space Grotesk",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/SpaceGrotesk-500.ttf",
+    "source": "https://fonts.google.com/specimen/Space+Grotesk",
+    "score": 0.884,
+    "margin": 0.367,
+    "match": "good"
+   }
+  },
+  {
+   "look": "italic transitional serif, terracotta",
+   "text": "Christian,",
+   "fill": "#aa6246",
+   "candidates": [
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true,
+     "score": 0.8109,
+     "iou": 0.8109,
+     "tracking": -0.0009,
+     "stroke_ratio": 0.896
+    },
+    {
+     "family": "Crimson Pro",
+     "weight": 400,
+     "italic": true,
+     "score": 0.2301,
+     "iou": 0.2398,
+     "tracking": -0.0362,
+     "stroke_ratio": 0.694
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 600,
+     "italic": false,
+     "score": 0.2236,
+     "iou": 0.2715,
+     "tracking": -0.0999,
+     "stroke_ratio": 0.462
+    },
+    {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.2225,
+     "iou": 0.2827,
+     "tracking": -0.1203,
+     "stroke_ratio": 0.481
+    },
+    {
+     "family": "DM Sans",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1847,
+     "iou": 0.2399,
+     "tracking": -0.112,
+     "stroke_ratio": 0.494
+    },
+    {
+     "family": "EB Garamond",
+     "weight": 400,
+     "italic": true,
+     "score": 0.1785,
+     "iou": 0.1934,
+     "tracking": -0.0448,
+     "stroke_ratio": 0.821
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.1732,
+     "iou": 0.2332,
+     "tracking": -0.12,
+     "stroke_ratio": 0.45
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.1697,
+     "iou": 0.2299,
+     "tracking": -0.1203,
+     "stroke_ratio": 0.502
+    },
+    {
+     "family": "Libre Caslon Text",
+     "weight": 400,
+     "italic": true,
+     "score": 0.1675,
+     "iou": 0.1941,
+     "tracking": -0.0644,
+     "stroke_ratio": 0.706
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1665,
+     "iou": 0.2264,
+     "tracking": -0.1199,
+     "stroke_ratio": 0.513
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1657,
+     "iou": 0.2255,
+     "tracking": -0.1197,
+     "stroke_ratio": 0.509
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1601,
+     "iou": 0.22,
+     "tracking": -0.1198,
+     "stroke_ratio": 0.542
+    },
+    {
+     "family": "Playfair Display",
+     "weight": 400,
+     "italic": true,
+     "score": 0.1579,
+     "iou": 0.1775,
+     "tracking": -0.0527,
+     "stroke_ratio": 0.839
+    }
+   ],
+   "size": 119.0,
+   "cap_height": 88,
+   "x_height": 63,
+   "font": {
+    "family": "Instrument Serif",
+    "weight": 400,
+    "italic": true,
+    "file": "assets/fonts/google/InstrumentSerif-400i.ttf",
+    "source": "https://fonts.google.com/specimen/Instrument+Serif",
+    "score": 0.8109,
+    "margin": 0.5808,
+    "match": "good"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "Hey",
+   "fill": "#ad6244",
+   "box": [
+    104,
+    321,
+    270,
+    412
+   ],
+   "size": 101.0,
+   "tracking": -3.0,
+   "x": 97.0,
+   "baseline": 391.5
+  },
+  {
+   "line": 0,
+   "style": 1,
+   "text": "Christian,",
+   "fill": "#ac6144",
+   "box": [
+    306,
+    302,
+    731,
+    410
+   ],
+   "size": 119.0,
+   "tracking": 0.56,
+   "x": 300.0,
+   "baseline": 391.0
+  }
+ ],
+ "picture": [
+  1170,
+  2275
+ ],
+ "reading": {
+  "lines": [
+   "Hey Christian,"
+  ],
+  "styles": [
+   {
+    "look": "bold geometric sans, terracotta",
+    "fonts": [
+     {
+      "family": "Outfit",
+      "weight": 600,
+      "italic": false
+     },
+     {
+      "family": "Lexend",
+      "weight": 600,
+      "italic": false
+     },
+     {
+      "family": "Urbanist",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Plus Jakarta Sans",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Red Hat Display",
+      "weight": 700,
+      "italic": false
+     }
+    ]
+   },
+   {
+    "look": "italic transitional serif, terracotta",
+    "fonts": [
+     {
+      "family": "Instrument Serif",
+      "weight": 400,
+      "italic": true
+     },
+     {
+      "family": "Libre Caslon Text",
+      "weight": 400,
+      "italic": true
+     },
+     {
+      "family": "Playfair Display",
+      "weight": 400,
+      "italic": true
+     },
+     {
+      "family": "Crimson Pro",
+      "weight": 400,
+      "italic": true
+     },
+     {
+      "family": "EB Garamond",
+      "weight": 400,
+      "italic": true
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "Hey ",
+    "style": 0
+   },
+   {
+    "text": "Christian,",
+    "style": 1
+   }
+  ]
+ },
+ "svg": "<text x=\"97.0\" y=\"391.5\" font-family=\"&apos;Space Grotesk&apos;\" font-weight=\"500\" font-style=\"normal\" font-size=\"101.0\" letter-spacing=\"-3.00\" fill=\"#ad6244\" xml:space=\"preserve\">Hey</text>\n<text x=\"300.0\" y=\"391.0\" font-family=\"&apos;Instrument Serif&apos;\" font-weight=\"400\" font-style=\"italic\" font-size=\"119.0\" letter-spacing=\"0.56\" fill=\"#ac6144\" xml:space=\"preserve\">Christian,</text>",
+ "drawn_by": "browser",
+ "diff": 0.0168,
+ "seconds": 2.2
+}

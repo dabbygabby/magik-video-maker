@@ -1,0 +1,431 @@
+{
+ "look": "in_a_nutshell",
+ "brief": {
+  "id": "sharma_uncle",
+  "name": "Sharma uncle",
+  "role": "kirana shopkeeper",
+  "age": 60,
+  "look": "stout, grey hair thinning on top, thick grey moustache, cream kurta under a brown waistcoat",
+  "palette": [
+   "#F2E6CF",
+   "#7A4B2A",
+   "#9A9A9A",
+   "#B9824F"
+  ],
+  "personality": "warm, talkative, a little sly: raised brows and a tilted head"
+ },
+ "seconds_recipes": 81.6,
+ "jev_requests": 4,
+ "candidates": [
+  {
+   "id": "a",
+   "idea": "Wizard base: drop the hat, eight ball and gold trims, cut a thick moustache from the top band of the beard, turn the robe into a cream kurta and the blue collar into a brown waistcoat, grey the side hair and give him a wider head and body.",
+   "base": "r3-wizard",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height"
+   ],
+   "stats": {
+    "bytes": 24201,
+    "paths": 50,
+    "points": 2767,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.3224,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      273.8,
+      729.7
+     ],
+     "arm-l": [
+      99.8,
+      767.9
+     ],
+     "arm-r": [
+      498.3,
+      671.6
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "wrist",
+      "wrist": [
+       99.8,
+       767.9
+      ],
+      "hand": [
+       71.4,
+       776.7
+      ]
+     },
+     "r": {
+      "joint": "wrist",
+      "wrist": [
+       498.3,
+       671.6
+      ],
+      "hand": [
+       522.6,
+       660.8
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "a (from r3-wizard)",
+    "same_artist": 0.67,
+    "same_person": 0.54,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "b",
+   "idea": "Wizard base with the girl's open dental bib brought in as a brown waistcoat over a cream kurta robe, a bushy moustache from the beard, grey side hair and a bald crown.",
+   "base": "r3-wizard",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "mouth-closed is the half mouth squashed to 0.45 of its height"
+   ],
+   "stats": {
+    "bytes": 25522,
+    "paths": 47,
+    "points": 3001,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.2985,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      275.6,
+      741.3
+     ],
+     "arm-l": [
+      100.5,
+      776.2
+     ],
+     "arm-r": [
+      497.2,
+      686.6
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "wrist",
+      "wrist": [
+       100.5,
+       776.2
+      ],
+      "hand": [
+       74.2,
+       784.3
+      ]
+     },
+     "r": {
+      "joint": "wrist",
+      "wrist": [
+       497.2,
+       686.6
+      ],
+      "hand": [
+       519.9,
+       677.0
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "b (from r3-wizard)",
+    "same_artist": 0.62,
+    "same_person": 0.23,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "c",
+   "idea": "Girl base: drop the pigtails, replace her bob with the wizard's side hair in grey for a bald crown, add the wizard's moustache, recolour shirt and collar cream as a kurta and the bib brown as a waistcoat, and widen him.",
+   "base": "r2-girl",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "none",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "mouth-closed is the open mouth squashed to 0.28 of its height",
+    "mouth-half is the open mouth squashed to 0.6 of its height"
+   ],
+   "stats": {
+    "bytes": 33805,
+    "paths": 53,
+    "points": 3921,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.3218,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      315.3,
+      533.8
+     ],
+     "arm-l": [
+      108.2,
+      638.1
+     ],
+     "arm-r": [
+      494.0,
+      641.9
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       108.2,
+       638.1
+      ],
+      "elbow": [
+       71.9,
+       718.8
+      ],
+      "wrist": [
+       51.9,
+       804.6
+      ],
+      "hand": [
+       104.9,
+       838.7
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       494.0,
+       641.9
+      ],
+      "elbow": [
+       529.3,
+       712.1
+      ],
+      "wrist": [
+       535.4,
+       790.0
+      ],
+      "hand": [
+       418.1,
+       839.0
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "c (from r2-girl)",
+    "same_artist": 0.76,
+    "same_person": 0.48,
+    "logo": 0.06
+   },
+   "acting_sheet": true
+  },
+  {
+   "id": "d",
+   "idea": "Clown base as a full standing shopkeeper: drop the top hat and plume, keep the ruff recoloured cream as the kurta collar so the head stays joined, add grey side hair and a moustache from the wizard, skin-tone face and hands, brown coat as waistcoat with cream kurta sleeves.",
+   "base": "r5-clown",
+   "problems": [
+    "at rest the figure is in 2 separate pieces: something floats free of the body",
+    "arm raise left: a gap opens inside the figure (0.3% of it)"
+   ],
+   "changes": {
+    "hair": "added",
+    "headwear": "removed",
+    "glasses": "none",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "mouth-half is the open mouth squashed to 0.6 of its height"
+   ],
+   "stats": {
+    "bytes": 28311,
+    "paths": 49,
+    "points": 3246,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.4966,
+    "bust": false,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      232.4,
+      250.1
+     ],
+     "arm-l": [
+      203.9,
+      322.0
+     ],
+     "arm-r": [
+      384.4,
+      384.1
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       203.9,
+       322.0
+      ],
+      "elbow": [
+       94.7,
+       445.2
+      ],
+      "wrist": [
+       183.9,
+       581.9
+      ],
+      "hand": [
+       201.4,
+       350.2
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       384.4,
+       384.1
+      ],
+      "elbow": [
+       473.2,
+       387.7
+      ],
+      "wrist": [
+       546.4,
+       338.0
+      ],
+      "hand": [
+       229.1,
+       410.8
+      ]
+     }
+    },
+    "legs": {
+     "l": {
+      "hip": [
+       77.1,
+       818.7
+      ],
+      "ankle": [
+       75.1,
+       842.5
+      ],
+      "foot": [
+       75.1,
+       842.5
+      ]
+     },
+     "r": {
+      "hip": [
+       194.0,
+       794.6
+      ],
+      "ankle": [
+       307.5,
+       877.0
+      ],
+      "foot": [
+       307.5,
+       877.0
+      ]
+     }
+    },
+    "waist": 791.6
+   },
+   "jev": {
+    "name": "d (from r5-clown)",
+    "same_artist": 0.64,
+    "same_person": 0.21,
+    "logo": 0.06
+   },
+   "acting_sheet": false
+  }
+ ]
+}

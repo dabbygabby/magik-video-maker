@@ -1,0 +1,48 @@
+{
+ "lines": [
+  "Hey Claude, I’ve got",
+  "to run"
+ ],
+ "styles": [
+  {
+   "look": "medium grotesque sans, near-black",
+   "fonts": [
+    {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "Schibsted Grotesk",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "Familjen Grotesk",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "Hanken Grotesk",
+     "weight": 500,
+     "italic": false
+    },
+    {
+     "family": "Inter Tight",
+     "weight": 500,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "Hey Claude, I’ve got",
+   "style": 0
+  },
+  {
+   "text": "to run",
+   "style": 0
+  }
+ ]
+}

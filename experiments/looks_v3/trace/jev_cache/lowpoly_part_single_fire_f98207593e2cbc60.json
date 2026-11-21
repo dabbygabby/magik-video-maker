@@ -1,0 +1,29 @@
+{
+ "tag": "lowpoly_part_single_fire",
+ "answers": {
+  "fire": {
+   "type": "box",
+   "box": {
+    "top": 0.71,
+    "bottom": 0.93,
+    "left": 0.0,
+    "right": 0.19
+   },
+   "confidence": 0.84
+  }
+ },
+ "latency_s": 0.6,
+ "usage": {
+  "input_tokens": 3542,
+  "output_tokens": 20
+ },
+ "image_size": [
+  805,
+  1568
+ ],
+ "questions": 1,
+ "raw_keys": [
+  "model",
+  "usage"
+ ]
+}

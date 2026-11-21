@@ -1,0 +1,371 @@
+{
+ "look": "paper_editorial",
+ "brief": {
+  "id": "sharma_uncle",
+  "name": "Sharma uncle",
+  "role": "kirana shopkeeper",
+  "age": 60,
+  "look": "stout, grey hair thinning on top, thick grey moustache, cream kurta under a brown waistcoat",
+  "palette": [
+   "#F2E6CF",
+   "#7A4B2A",
+   "#9A9A9A",
+   "#B9824F"
+  ],
+  "personality": "warm, talkative, a little sly: raised brows and a tilted head"
+ },
+ "seconds_recipes": 0.0,
+ "jev_requests": 4,
+ "candidates": [
+  {
+   "id": "a",
+   "idea": "r1-presenter with cap, patch and glasses dropped; the cap crown's lower band becomes thin grey hair, the top band of the beard becomes a thick grey moustache, the t-shirt turns into a cream kurta and the jacket into a brown waistcoat on a wider body.",
+   "base": "r1-presenter",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 28367,
+    "paths": 53,
+    "points": 2820,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.4345,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      300.4,
+      682.2
+     ],
+     "arm-l": [
+      140.5,
+      716.0
+     ],
+     "arm-r": [
+      445.4,
+      715.1
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       140.5,
+       716.0
+      ],
+      "hand": [
+       99.2,
+       865.0
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       445.4,
+       715.1
+      ],
+      "hand": [
+       484.9,
+       865.8
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "a (from r1-presenter)",
+    "same_artist": 0.8,
+    "same_person": 0.21,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "b",
+   "idea": "r2-presenter (the talkative tilted pose) made bald on top: the cap is dropped and the crown's side-shade piece, used once as it is and once mirrored, gives two grey side tufts above the ears; a moustache is cut from the beard's top band, plus the cream kurta and brown waistcoat.",
+   "base": "r2-presenter",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 27104,
+    "paths": 52,
+    "points": 2636,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.4239,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      292.2,
+      715.8
+     ],
+     "arm-l": [
+      140.7,
+      746.0
+     ],
+     "arm-r": [
+      443.8,
+      745.2
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       140.7,
+       746.0
+      ],
+      "hand": [
+       102.4,
+       867.0
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       443.8,
+       745.2
+      ],
+      "hand": [
+       481.4,
+       867.9
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "b (from r2-presenter)",
+    "same_artist": 0.85,
+    "same_person": 0.26,
+    "logo": 0.03
+   },
+   "acting_sheet": true
+  },
+  {
+   "id": "c",
+   "idea": "r3-avatar with the cap dropped and its crown cut down to a low grey band of thinning hair, the glasses kept but made smaller and recoloured brown as a shopkeeper's reading pair, a thick grey moustache cut from the beard, and a cream kurta under a brown waistcoat.",
+   "base": "r3-avatar",
+   "problems": [],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "changed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 30978,
+    "paths": 55,
+    "points": 3113,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.4273,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      300.9,
+      700.3
+     ],
+     "arm-l": [
+      140.8,
+      735.5
+     ],
+     "arm-r": [
+      446.2,
+      732.9
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       140.8,
+       735.5
+      ],
+      "hand": [
+       100.4,
+       866.1
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       446.2,
+       732.9
+      ],
+      "hand": [
+       484.7,
+       866.1
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "c (from r3-avatar)",
+    "same_artist": 0.6,
+    "same_person": 0.26,
+    "logo": 0.02
+   },
+   "acting_sheet": false
+  },
+  {
+   "id": "d",
+   "idea": "r1-presenter with the cap dropped; r2's beard is turned upside down and set on the head as a grey horseshoe of hair round a bald crown, r1's beard is trimmed to a thick grey moustache, and the t-shirt and jacket become a cream kurta and a brown waistcoat.",
+   "base": "r1-presenter",
+   "problems": [
+    "head tilt: a gap opens inside the figure (0.8% of it)"
+   ],
+   "changes": {
+    "hair": "changed",
+    "headwear": "removed",
+    "glasses": "removed",
+    "clothes": "changed",
+    "skin": "changed"
+   },
+   "notes": [
+    "arm-l is the shoulder and sleeve cut from the torso: the donor has no arm on that side",
+    "arm-r is the shoulder and sleeve cut from the torso: the donor has no arm on that side"
+   ],
+   "stats": {
+    "bytes": 31592,
+    "paths": 53,
+    "points": 3151,
+    "tolerance": 0.4,
+    "smooth": 3.0,
+    "decimals": 1
+   },
+   "rig": {
+    "viewbox": [
+     600,
+     900
+    ],
+    "ground": [
+     300,
+     880
+    ],
+    "scale": 0.4345,
+    "bust": true,
+    "pivots": {
+     "body": [
+      300,
+      880
+     ],
+     "head": [
+      300.4,
+      681.0
+     ],
+     "arm-l": [
+      140.5,
+      716.0
+     ],
+     "arm-r": [
+      445.4,
+      715.1
+     ]
+    },
+    "arms": {
+     "l": {
+      "joint": "shoulder",
+      "shoulder": [
+       140.5,
+       716.0
+      ],
+      "hand": [
+       99.2,
+       865.0
+      ]
+     },
+     "r": {
+      "joint": "shoulder",
+      "shoulder": [
+       445.4,
+       715.1
+      ],
+      "hand": [
+       484.9,
+       865.8
+      ]
+     }
+    },
+    "legs": {}
+   },
+   "jev": {
+    "name": "d (from r1-presenter)",
+    "same_artist": 0.72,
+    "same_person": 0.17,
+    "logo": 0.2
+   },
+   "acting_sheet": false
+  }
+ ]
+}

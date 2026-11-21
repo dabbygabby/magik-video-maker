@@ -1,0 +1,447 @@
+[
+ {
+  "id": "a",
+  "idea": "Wizard base: drop the hat, eight ball and gold trims, cut a thick moustache from the top band of the beard, turn the robe into a cream kurta and the blue collar into a brown waistcoat, grey the side hair and give him a wider head and body.",
+  "base": "r3-wizard",
+  "drop": [
+   "hat",
+   "hat-symbols",
+   "eight-ball",
+   "sleeve-cuffs",
+   "robe-trim"
+  ],
+  "use": [
+   {
+    "from": "r3-wizard/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "beard",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.12,
+     0.3,
+     0.88,
+     0.56
+    ],
+    "scale": 1.15,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "brows:l",
+    "scale_x": 1.1,
+    "scale_y": 1.2,
+    "rotate": -8.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:r",
+    "scale_x": 1.1,
+    "scale_y": 1.2,
+    "rotate": 4.0,
+    "move_x": 0.0,
+    "move_y": -1.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "robe",
+    "to": "#F2E6CF"
+   },
+   {
+    "part": "collar",
+    "to": "#7A4B2A"
+   },
+   {
+    "part": "buttons",
+    "to": "#B9824F"
+   },
+   {
+    "part": "hair",
+    "to": "#A9A6AD"
+   },
+   {
+    "part": "moustache",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "brows",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "skin",
+    "to": "#D9935F"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": "r3-wizard/mouth"
+  },
+  "handles": {
+   "head_size": 1.05,
+   "head_width": 1.15,
+   "head_height": 0.95,
+   "hair_volume": 1.1,
+   "eye_distance": 1.0,
+   "eye_size": 1.0,
+   "body_width": 1.25,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "b",
+  "idea": "Wizard base with the girl's open dental bib brought in as a brown waistcoat over a cream kurta robe, a bushy moustache from the beard, grey side hair and a bald crown.",
+  "base": "r3-wizard",
+  "drop": [
+   "hat",
+   "hat-symbols",
+   "eight-ball",
+   "sleeve-cuffs",
+   "robe-trim",
+   "buttons"
+  ],
+  "use": [
+   {
+    "from": "r2-girl/bib",
+    "as": "waistcoat",
+    "kind": "clothing",
+    "replace": "collar",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.8,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-wizard/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "beard",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.1,
+     0.32,
+     0.9,
+     0.58
+    ],
+    "scale": 1.25,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "brows:l",
+    "scale_x": 1.0,
+    "scale_y": 1.2,
+    "rotate": -6.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "robe",
+    "to": "#F2E6CF"
+   },
+   {
+    "part": "waistcoat",
+    "to": "#7A4B2A"
+   },
+   {
+    "part": "hair",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "moustache",
+    "to": "#8E8E8E"
+   },
+   {
+    "part": "brows",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "skin",
+    "to": "#C98A58"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": "r3-wizard/mouth"
+  },
+  "handles": {
+   "head_size": 1.0,
+   "head_width": 1.2,
+   "head_height": 0.9,
+   "hair_volume": 0.9,
+   "eye_distance": 1.05,
+   "eye_size": 1.0,
+   "body_width": 1.35,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "c",
+  "idea": "Girl base: drop the pigtails, replace her bob with the wizard's side hair in grey for a bald crown, add the wizard's moustache, recolour shirt and collar cream as a kurta and the bib brown as a waistcoat, and widen him.",
+  "base": "r2-girl",
+  "drop": [
+   "pigtails"
+  ],
+  "use": [
+   {
+    "from": "r3-wizard/hair",
+    "as": "side-hair",
+    "kind": "hair",
+    "replace": "hair",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-wizard/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.1,
+     0.3,
+     0.9,
+     0.56
+    ],
+    "scale": 1.1,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 3.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "mouth",
+    "scale_x": 0.8,
+    "scale_y": 0.75,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 1.0,
+    "mirror": false
+   },
+   {
+    "part": "brows:l",
+    "scale_x": 1.1,
+    "scale_y": 1.3,
+    "rotate": -8.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "shirt",
+    "to": "#F2E6CF"
+   },
+   {
+    "part": "collar",
+    "to": "#E6D8BC"
+   },
+   {
+    "part": "bib",
+    "to": "#7A4B2A"
+   },
+   {
+    "part": "arms",
+    "to": "#EADCC2"
+   },
+   {
+    "part": "side-hair",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "moustache",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "brows",
+    "to": "#8A8A8A"
+   },
+   {
+    "part": "skin",
+    "to": "#E2AA7E"
+   }
+  ],
+  "mouths": {
+   "closed": "",
+   "half": "",
+   "open": "r2-girl/mouth"
+  },
+  "handles": {
+   "head_size": 0.9,
+   "head_width": 1.1,
+   "head_height": 1.0,
+   "hair_volume": 1.1,
+   "eye_distance": 1.0,
+   "eye_size": 0.8,
+   "body_width": 1.3,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ },
+ {
+  "id": "d",
+  "idea": "Clown base as a full standing shopkeeper: drop the top hat and plume, keep the ruff recoloured cream as the kurta collar so the head stays joined, add grey side hair and a moustache from the wizard, skin-tone face and hands, brown coat as waistcoat with cream kurta sleeves.",
+  "base": "r5-clown",
+  "drop": [
+   "hat-crown",
+   "hat-brim",
+   "pompom"
+  ],
+  "use": [
+   {
+    "from": "r3-wizard/hair",
+    "as": "side-hair",
+    "kind": "hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.0,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r3-wizard/beard",
+    "as": "moustache",
+    "kind": "facial-hair",
+    "replace": "",
+    "on": "",
+    "over": "",
+    "under": "mouth",
+    "keep": [
+     0.1,
+     0.3,
+     0.9,
+     0.56
+    ],
+    "scale": 1.1,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   },
+   {
+    "from": "r2-girl/nose",
+    "as": "nose",
+    "kind": "nose",
+    "replace": "nose",
+    "on": "",
+    "over": "",
+    "under": "",
+    "keep": [],
+    "scale": 1.3,
+    "rotate": 0.0,
+    "move_x": 0.0,
+    "move_y": 0.0,
+    "mirror": false
+   }
+  ],
+  "edits": [
+   {
+    "part": "brows:r",
+    "scale_x": 1.0,
+    "scale_y": 1.1,
+    "rotate": 8.0,
+    "move_x": 0.0,
+    "move_y": -2.0,
+    "mirror": false
+   }
+  ],
+  "recolour": [
+   {
+    "part": "coat",
+    "to": "#7A4B2A"
+   },
+   {
+    "part": "ruff",
+    "to": "#E9DCC0"
+   },
+   {
+    "part": "arms",
+    "to": "#F2E6CF"
+   },
+   {
+    "part": "legs",
+    "to": "#E4D6BC"
+   },
+   {
+    "part": "side-hair",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "moustache",
+    "to": "#9A9A9A"
+   },
+   {
+    "part": "brows",
+    "to": "#7E7E7E"
+   },
+   {
+    "part": "skin",
+    "to": "#C98A58"
+   },
+   {
+    "part": "gloves",
+    "to": "#C98A58"
+   }
+  ],
+  "mouths": {
+   "closed": "r5-clown/mouth",
+   "half": "",
+   "open": "r3-wizard/mouth"
+  },
+  "handles": {
+   "head_size": 1.05,
+   "head_width": 1.2,
+   "head_height": 0.95,
+   "hair_volume": 1.0,
+   "eye_distance": 1.05,
+   "eye_size": 0.9,
+   "body_width": 1.25,
+   "limb_length": 1.0
+  },
+  "shadow": true
+ }
+]

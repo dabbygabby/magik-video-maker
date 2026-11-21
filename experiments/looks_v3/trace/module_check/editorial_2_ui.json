@@ -1,0 +1,391 @@
+{
+ "art_box": [
+  0,
+  0,
+  1170,
+  2275
+ ],
+ "boxes": [
+  {
+   "id": "status_band",
+   "mode": "box",
+   "source": "layout",
+   "box": [
+    0,
+    50,
+    1170,
+    115
+   ],
+   "repainted": true
+  },
+  {
+   "id": "tabs_band",
+   "mode": "box",
+   "source": "layout",
+   "box": [
+    327,
+    177,
+    843,
+    265
+   ],
+   "repainted": true
+  },
+  {
+   "id": "account_band",
+   "mode": "box",
+   "source": "layout",
+   "box": [
+    48,
+    2015,
+    700,
+    2147
+   ],
+   "repainted": true
+  },
+  {
+   "id": "clock",
+   "mode": "band",
+   "source": "jev",
+   "box": [
+    105,
+    62,
+    234,
+    99
+   ],
+   "repainted": true,
+   "presence": 0.94,
+   "confidence": 0.9
+  },
+  {
+   "id": "status_icons",
+   "mode": "band",
+   "source": "jev",
+   "box": [
+    854,
+    62,
+    1112,
+    103
+   ],
+   "repainted": true,
+   "presence": 0.91,
+   "confidence": 0.64
+  },
+  {
+   "id": "back_arrow",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    82,
+    189,
+    129,
+    254
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.87,
+   "confidence": 0.87
+  },
+  {
+   "id": "plus_icon",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1053,
+    182,
+    1135,
+    244
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.85,
+   "confidence": 0.44
+  },
+  {
+   "id": "tab_word_1",
+   "mode": "band",
+   "source": "jev",
+   "box": [
+    339,
+    189,
+    526,
+    254
+   ],
+   "repainted": true,
+   "presence": 0.84,
+   "confidence": 0.69
+  },
+  {
+   "id": "tab_word_2",
+   "mode": "band",
+   "source": "jev",
+   "box": [
+    374,
+    185,
+    526,
+    257
+   ],
+   "repainted": true,
+   "presence": 0.9,
+   "confidence": 0.5
+  },
+  {
+   "id": "like",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1033,
+    1054,
+    1118,
+    1145
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.64,
+   "confidence": 0.89
+  },
+  {
+   "id": "like_count",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1033,
+    1119,
+    1115,
+    1223
+   ],
+   "repainted": true,
+   "coverage": 0.69,
+   "presence": 0.68,
+   "confidence": 0.93
+  },
+  {
+   "id": "comment",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1037,
+    1249,
+    1115,
+    1340
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.58,
+   "confidence": 0.77
+  },
+  {
+   "id": "comment_count",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1030,
+    1288,
+    1115,
+    1405
+   ],
+   "repainted": true,
+   "coverage": 0.83,
+   "presence": 0.68,
+   "confidence": 0.88
+  },
+  {
+   "id": "repost",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1040,
+    1470,
+    1111,
+    1574
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.74,
+   "confidence": 0.76
+  },
+  {
+   "id": "repost_count",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1040,
+    1561,
+    1111,
+    1626
+   ],
+   "repainted": true,
+   "coverage": 0.46,
+   "presence": 0.75,
+   "confidence": 0.68
+  },
+  {
+   "id": "send",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1037,
+    1716,
+    1115,
+    1794
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.68,
+   "confidence": 0.5
+  },
+  {
+   "id": "send_count",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1033,
+    1794,
+    1115,
+    1885
+   ],
+   "repainted": true,
+   "coverage": 0.93,
+   "presence": 0.78,
+   "confidence": 0.7
+  },
+  {
+   "id": "save",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1043,
+    1924,
+    1111,
+    2028
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.76,
+   "confidence": 0.66
+  },
+  {
+   "id": "save_count",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1033,
+    1989,
+    1118,
+    2093
+   ],
+   "repainted": true,
+   "coverage": 0.73,
+   "presence": 0.82,
+   "confidence": 0.8
+  },
+  {
+   "id": "more",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    1040,
+    2145,
+    1108,
+    2223
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.79,
+   "confidence": 0.72
+  },
+  {
+   "id": "avatar",
+   "mode": "band",
+   "source": "jev",
+   "box": [
+    54,
+    2031,
+    144,
+    2131
+   ],
+   "repainted": true,
+   "presence": 0.79,
+   "confidence": 0.89
+  },
+  {
+   "id": "account_name",
+   "mode": "band",
+   "source": "jev",
+   "box": [
+    171,
+    2052,
+    441,
+    2107
+   ],
+   "repainted": true,
+   "presence": 0.66,
+   "confidence": 0.71
+  },
+  {
+   "id": "verified_badge",
+   "mode": "band",
+   "source": "jev",
+   "box": [
+    432,
+    2055,
+    469,
+    2110
+   ],
+   "repainted": true,
+   "presence": 0.65,
+   "confidence": 0.54
+  },
+  {
+   "id": "follow_button",
+   "mode": "band",
+   "source": "jev",
+   "box": [
+    514,
+    2042,
+    694,
+    2110
+   ],
+   "repainted": true,
+   "presence": 0.54,
+   "confidence": 0.57
+  },
+  {
+   "id": "post_caption",
+   "mode": "glyph",
+   "source": "jev",
+   "box": [
+    45,
+    2169,
+    856,
+    2210
+   ],
+   "repainted": true,
+   "coverage": 1.0,
+   "presence": 0.59,
+   "confidence": 0.58
+  },
+  {
+   "id": "video_caption",
+   "mode": "none",
+   "source": "jev",
+   "box": [
+    94,
+    319,
+    1018,
+    500
+   ],
+   "repainted": false,
+   "presence": 0.86,
+   "confidence": 0.85,
+   "why": "burned into the video: part of the reel, not the app's interface"
+  }
+ ],
+ "repainted": 0.1076,
+ "interface": true,
+ "missed": [],
+ "requests": 4,
+ "tokens": 11206,
+ "seconds": 1.88,
+ "jev_seconds": 0.02,
+ "source": "paper_editorial_2.png"
+}

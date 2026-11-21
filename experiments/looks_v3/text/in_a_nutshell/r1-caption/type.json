@@ -1,0 +1,230 @@
+{
+ "id": "r1-caption",
+ "found": true,
+ "text": "Our Moon has",
+ "lines": [
+  "Our Moon has"
+ ],
+ "case": "sentence",
+ "box": [
+  226,
+  1109,
+  513,
+  1152
+ ],
+ "align": "center",
+ "slant": 0.0,
+ "letter_height": 27,
+ "x_height": 21,
+ "glyph_height": 21.0,
+ "stroke": 6.0,
+ "line_height": null,
+ "fill": "#fdfdfb",
+ "outline": {
+  "color": "#080d17",
+  "width": 3
+ },
+ "soft_edge": 4,
+ "shadow": null,
+ "font": {
+  "family": "Montserrat",
+  "weight": 500,
+  "italic": false,
+  "file": "assets/fonts/google/Montserrat-500.ttf",
+  "source": "https://fonts.google.com/specimen/Montserrat",
+  "score": 0.5816,
+  "margin": 0.0634,
+  "match": "fair"
+ },
+ "match": "fair",
+ "styles": [
+  {
+   "look": "bold geometric rounded sans, white with dark outline",
+   "text": "Our Moon has",
+   "fill": "#fdfdfb",
+   "candidates": [
+    {
+     "family": "Montserrat",
+     "weight": 500,
+     "italic": false,
+     "score": 0.5816,
+     "iou": 0.5816,
+     "tracking": -0.0046,
+     "stroke_ratio": 0.966
+    },
+    {
+     "family": "Nunito",
+     "weight": 900,
+     "italic": false,
+     "score": 0.5182,
+     "iou": 0.5182,
+     "tracking": 0.0112,
+     "stroke_ratio": 0.586
+    },
+    {
+     "family": "Outfit",
+     "weight": 700,
+     "italic": false,
+     "score": 0.5081,
+     "iou": 0.5324,
+     "tracking": 0.0605,
+     "stroke_ratio": 0.631
+    },
+    {
+     "family": "Lexend",
+     "weight": 700,
+     "italic": false,
+     "score": 0.4927,
+     "iou": 0.4927,
+     "tracking": 0.0118,
+     "stroke_ratio": 0.628
+    },
+    {
+     "family": "M PLUS Rounded 1c",
+     "weight": 800,
+     "italic": false,
+     "score": 0.4696,
+     "iou": 0.4821,
+     "tracking": 0.0408,
+     "stroke_ratio": 0.649
+    },
+    {
+     "family": "Urbanist",
+     "weight": 800,
+     "italic": false,
+     "score": 0.4424,
+     "iou": 0.4652,
+     "tracking": 0.0581,
+     "stroke_ratio": 0.72
+    },
+    {
+     "family": "Fredoka",
+     "weight": 700,
+     "italic": false,
+     "score": 0.431,
+     "iou": 0.4624,
+     "tracking": 0.0723,
+     "stroke_ratio": 0.518
+    },
+    {
+     "family": "Montserrat",
+     "weight": 800,
+     "italic": true,
+     "score": 0.4032,
+     "iou": 0.4041,
+     "tracking": -0.0216,
+     "stroke_ratio": 0.554
+    },
+    {
+     "family": "Questrial",
+     "weight": 400,
+     "italic": false,
+     "score": 0.3876,
+     "iou": 0.4036,
+     "tracking": 0.0466,
+     "stroke_ratio": 1.149
+    },
+    {
+     "family": "Poppins",
+     "weight": 700,
+     "italic": false,
+     "score": 0.3779,
+     "iou": 0.3779,
+     "tracking": -0.0023,
+     "stroke_ratio": 0.581
+    },
+    {
+     "family": "Manrope",
+     "weight": 600,
+     "italic": false,
+     "score": 0.3429,
+     "iou": 0.3916,
+     "tracking": 0.1011,
+     "stroke_ratio": 0.959
+    }
+   ],
+   "size": 39.0,
+   "cap_height": 27,
+   "x_height": 21,
+   "font": {
+    "family": "Montserrat",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/Montserrat-500.ttf",
+    "source": "https://fonts.google.com/specimen/Montserrat",
+    "score": 0.5816,
+    "margin": 0.0634,
+    "match": "fair"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "Our Moon has",
+   "fill": "#fefdfd",
+   "box": [
+    233,
+    1116,
+    506,
+    1145
+   ],
+   "size": 39.0,
+   "tracking": -0.18,
+   "x": 231.0,
+   "baseline": 1145.0
+  }
+ ],
+ "picture": [
+  739,
+  1438
+ ],
+ "reading": {
+  "lines": [
+   "Our Moon has"
+  ],
+  "styles": [
+   {
+    "look": "bold geometric rounded sans, white with dark outline",
+    "fonts": [
+     {
+      "family": "Lexend",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Urbanist",
+      "weight": 800,
+      "italic": false
+     },
+     {
+      "family": "Outfit",
+      "weight": 700,
+      "italic": false
+     },
+     {
+      "family": "Questrial",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "family": "Poppins",
+      "weight": 700,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "Our Moon has",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"231.0\" y=\"1145.0\" font-family=\"&apos;Montserrat&apos;\" font-weight=\"500\" font-style=\"normal\" font-size=\"39.0\" letter-spacing=\"-0.18\" fill=\"#fefdfd\" stroke=\"#080d17\" stroke-width=\"6.0\" stroke-linejoin=\"round\" paint-order=\"stroke\" xml:space=\"preserve\">Our Moon has</text>",
+ "drawn_by": "browser",
+ "diff": 0.1038,
+ "seconds": 0.7
+}

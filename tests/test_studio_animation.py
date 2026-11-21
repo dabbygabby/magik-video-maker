@@ -1,0 +1,193 @@
+"""Studio animation step: the view and animating parts / reanimating a shot (no network, no renderer)."""
+from __future__ import annotations
+
+import json
+from types import SimpleNamespace
+
+import pytest
+from fastapi.testclient import TestClient
+from test_studio_stories import env, new_story  # noqa: F401 - env is a fixture
+
+from reelgen import composer, job as jobmod, pipeline, render
+from reelgen.job import Job, StageError
+from reelgen.stages import s7_qa
+from reelgen.studio import server, stories, story_animation as sa
+
+PLAN = {"duration": 6.0, "shots": [
+    {"id": "a", "start": 0.0, "end": 3.0, "framing": "wide", "beat": "one"},
+    {"id": "b", "start": 3.0, "end": 6.0, "framing": "close", "beat": "two"}]}
+OUTS = {"compose": ["composition/index.html", "compose.json"], "qa": ["qa/qa.json"], "render": ["render.json"]}
+
+
+def script(parts=1):
+    return {"title": "T", "parts": [{"part": n, "title": f"Part {n}", "scenes": []} for n in range(1, parts + 1)]}
+
+
+def make_part(work, sid, n):
+    pdir = work / f"{sid}-p{n}"
+    pdir.mkdir()
+    (pdir / "plan.json").write_text(json.dumps(PLAN))
+    (pdir / "bible.json").write_text("{}")
+    (pdir / "envelope.json").write_text(json.dumps({"duration": 6.0}))
+    (pdir / "audio_voice.wav").write_bytes(b"v")
+    Job(id=f"{sid}-p{n}").save()
+    return pdir
+
+
+@pytest.fixture()
+def story(env, monkeypatch):  # noqa: F811
+    work = env / "work"
+    monkeypatch.setattr(jobmod, "WORK", work)
+    s = new_story()
+    (work / s.id).mkdir(exist_ok=True)
+    (work / s.id / "script.json").write_text(json.dumps(script()))
+    return SimpleNamespace(id=s.id, work=work, pdir=make_part(work, s.id, 1))
+
+
+def raw_of(story):
+    return stories.load_raw(story.id)
+
+
+def animate(pdir, errors=0, rounds=1):
+    (pdir / "composition").mkdir(exist_ok=True)
+    (pdir / "composition" / "index.html").write_text("<html/>")
+    (pdir / "compose.json").write_text(json.dumps({"rounds": rounds, "errors": [{}] * errors, "warnings": [{}, {}]}))
+
+
+def test_view_before_and_after(story):
+    p = sa.animation_view(story.id).parts[0]
+    assert p.src is None and (p.rounds, p.errors, p.warnings) == (0, 0, 0)
+    assert [s.id for s in p.shots] == ["a", "b"] and p.shots[1].framing == "close" and p.duration == 6.0
+    animate(story.pdir, errors=1, rounds=2)
+    p = sa.animation_view(story.id).parts[0]
+    assert p.src.startswith(f"/files/work/{story.id}-p1/composition/index.html?v=")
+    assert (p.rounds, p.errors, p.warnings) == (2, 1, 2) and "audio_voice.wav" in p.audio
+
+
+@pytest.fixture()
+def composer_calls(story, monkeypatch):
+    calls = []
+
+    def stage(job, name):
+        def run(j, cfg):
+            calls.append((name, j.id, j.extra.get("compose_note"), cfg.get("compose_workers")))
+            animate(j.dir)
+        return SimpleNamespace(run=run, OUTPUTS=OUTS.get(name, []))
+    monkeypatch.setattr(pipeline, "stage_module", stage)
+    return calls
+
+
+def add_part2(story):
+    (story.work / story.id / "script.json").write_text(json.dumps(script(2)))
+    return make_part(story.work, story.id, 2)
+
+
+def test_animates_all_parts(story, composer_calls):
+    p2 = add_part2(story)
+    for d in (story.pdir, p2):
+        (d / "qa").mkdir()
+        (d / "qa" / "qa.json").write_text("{}")
+        (d / "render.json").write_text("{}")
+    steps = []
+    sa.run_animation(raw_of(story), {"compose_workers": 12}, " more motion ", None, steps.append)
+    assert sorted(c[1:] for c in composer_calls) == [(f"{story.id}-p1", "more motion", 6), (f"{story.id}-p2", "more motion", 6)]
+    assert steps[0] == "Animating 2 part(s)" and "Animated part 1" in steps and "Animated part 2" in steps
+    for d in (story.pdir, p2):
+        assert "compose_note" not in Job.load(d.name).extra
+        assert not (d / "qa" / "qa.json").exists() and not (d / "render.json").exists()
+
+
+def test_part_item_only_that_part(story, composer_calls):
+    add_part2(story)
+    sa.run_animation(raw_of(story), {"compose_workers": 12}, None, {"kind": "part", "part": 2}, lambda s: None)
+    assert [(c[1], c[2], c[3]) for c in composer_calls] == [(f"{story.id}-p2", None, 12)]
+
+
+def test_part_failure_reported(story, monkeypatch):
+    def stage(job, name):
+        def run(j, cfg):
+            raise StageError("boom")
+        return SimpleNamespace(run=run, OUTPUTS=[])
+    monkeypatch.setattr(pipeline, "stage_module", stage)
+    with pytest.raises(StageError, match="Couldn't animate part 1: boom"):
+        sa.run_animation(raw_of(story), {}, None, None, lambda s: None)
+
+
+def test_storyboard_missing(story):
+    (story.pdir / "plan.json").unlink()
+    with pytest.raises(ValueError, match="Plan the storyboard first"):
+        sa.run_animation(raw_of(story), {}, None, None, lambda s: None)
+
+
+def test_shot_item_validation(story):
+    item = {"kind": "shot", "part": 1, "id": "a"}
+    with pytest.raises(KeyError):
+        sa.run_animation(raw_of(story), {}, "x", {**item, "id": "zz"}, lambda s: None)
+    with pytest.raises(ValueError, match="Say what to change"):
+        sa.run_animation(raw_of(story), {}, None, item, lambda s: None)
+    with pytest.raises(ValueError, match="Animate the part first"):
+        sa.run_animation(raw_of(story), {}, "x", item, lambda s: None)
+
+
+@pytest.fixture()
+def shot_env(story, monkeypatch):
+    animate(story.pdir)
+    (story.pdir / "creative_r0.json").write_text(json.dumps({"v": "orig"}))
+    (story.pdir / "qa").mkdir()
+    (story.pdir / "qa" / "qa.json").write_text("{}")
+    monkeypatch.setattr(pipeline, "stage_module", lambda job, name: SimpleNamespace(run=None, OUTPUTS=OUTS.get(name, [])))
+    monkeypatch.setattr(sa, "LLM", lambda cfg, d: object())
+    st = SimpleNamespace(redo=[], assembled=[], checks=[], reports=[])
+
+    def redo_parts(llm, cfg, kit, creative, groups):
+        st.redo.append(groups)
+        return {"v": f"new{len(st.redo)}"}, list(groups), []
+    monkeypatch.setattr(s7_qa, "redo_parts", redo_parts)
+    monkeypatch.setattr(composer, "assemble", lambda job, cfg, plan, bible, creative, project: st.assembled.append(creative))
+
+    def check(cfg, project, timeout=None):
+        st.checks.append(1)
+        return st.reports.pop(0) if st.reports else {}
+    monkeypatch.setattr(render, "check", check)
+    monkeypatch.setattr(render, "findings", lambda rep: (rep.get("e", []), rep.get("w", [])))
+    return st
+
+
+ITEM = {"kind": "shot", "part": 1, "id": "a"}
+ERR = {"code": "X", "selector": "#s", "message": "bad"}
+
+
+def test_shot_redo_success(story, shot_env):
+    steps = []
+    shot_env.reports = [{"w": [{"code": "W", "message": "m"}]}]
+    sa.run_animation(raw_of(story), {}, "slower", ITEM, steps.append)
+    assert steps == ["Reanimating shot a"]
+    assert shot_env.redo == [{"shot a": ["The creator asks for this change: slower"]}]
+    assert shot_env.assembled == [{"v": "new1"}]
+    assert json.loads((story.pdir / "creative_qa1.json").read_text()) == {"v": "new1"}
+    comp = json.loads((story.pdir / "compose.json").read_text())
+    assert comp["edits"] == [{"shot": "a", "note": "slower"}] and comp["errors"] == [] and len(comp["warnings"]) == 1
+    assert not (story.pdir / "qa" / "qa.json").exists()
+
+
+def test_shot_redo_fixed_in_one_pass(story, shot_env):
+    shot_env.reports = [{"e": [ERR]}, {}]
+    sa.run_animation(raw_of(story), {}, "slower", ITEM, lambda s: None)
+    assert len(shot_env.redo) == 2 and "[X]" in shot_env.redo[1]["shot a"][0]
+    assert (story.pdir / "creative_qa1.json").is_file()
+
+
+def test_shot_redo_still_failing(story, shot_env):
+    shot_env.reports = [{"e": [ERR]}, {"e": [ERR]}]
+    with pytest.raises(StageError, match="Shot a still fails the HyperFrames check"):
+        sa.run_animation(raw_of(story), {}, "slower", ITEM, lambda s: None)
+    assert len(shot_env.redo) == 2 and len(shot_env.checks) == 2
+    assert shot_env.assembled[-1] == {"v": "orig"} and len(shot_env.assembled) == 3
+    assert not list(story.pdir.glob("creative_qa*.json"))
+    assert (story.pdir / "qa" / "qa.json").exists()
+
+
+def test_route(story):
+    animate(story.pdir)
+    r = TestClient(server.app).get(f"/api/stories/{story.id}/animation")
+    assert r.status_code == 200 and r.json()["parts"][0]["warnings"] == 2

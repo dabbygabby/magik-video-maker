@@ -9,6 +9,7 @@ import math
 import os
 import re
 import subprocess
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -25,6 +26,8 @@ FIELDS = "id,name,username,license,duration,previews,avg_rating,num_downloads,ta
 
 VOICE_LUFS = -16.0
 AMBIENCE_DB = -20.0
+MUSIC_DB = -24.0          # a music bed sits under the ambience; it ducks with it while the voice speaks
+MUSIC_FADE_IN, MUSIC_FADE_OUT = 1.0, 1.5
 SFX_DB = -8.0
 DUCK_DB = 4.0
 DUCK_RAMP = 0.15
@@ -142,14 +145,24 @@ def _search(query: str, filt: str, page_size: int = 15) -> list[dict]:
     qs = urllib.parse.urlencode({"query": query, "filter": filt, "fields": FIELDS, "sort": "score",
                                  "page_size": page_size})
     req = urllib.request.Request(f"{SEARCH_URL}?{qs}", headers={"Authorization": f"Token {_token()}"})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.loads(r.read()).get("results", [])
-    except urllib.error.HTTPError as e:
-        hint = " (check FREESOUND_API_KEY)" if e.code in (401, 403) else ""
-        raise StageError(f"Freesound search failed: HTTP {e.code}{hint}") from e
-    except urllib.error.URLError as e:
-        raise StageError(f"can't reach Freesound: {e.reason}") from e
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read()).get("results", [])
+        except urllib.error.HTTPError as e:
+            # Freesound allows 60 requests a minute: wait out a 429 (the studio searches many slots at once)
+            if e.code in (429, 502, 503) and attempt < 4:
+                wait = e.headers.get("Retry-After") if e.headers else None
+                time.sleep(float(wait) if wait and wait.replace(".", "", 1).isdigit() else 5.0 * (attempt + 1))
+                continue
+            hint = " (check FREESOUND_API_KEY)" if e.code in (401, 403) else ""
+            raise StageError(f"Freesound search failed: HTTP {e.code}{hint}") from e
+        except urllib.error.URLError as e:
+            if attempt < 2:
+                time.sleep(2.0 * (attempt + 1))
+                continue
+            raise StageError(f"can't reach Freesound: {e.reason}") from e
+    raise StageError("Freesound search failed: still rate-limited after retries")
 
 
 def _download(url: str, dest: Path) -> None:
@@ -497,7 +510,11 @@ def mix(job: Job, cfg: dict, part: dict, lines: list[dict], sounds: list[dict]) 
     for s in sounds:
         f = job.path(s["file"])
         lufs, peak = measure(f)
-        if s["role"] == "ambience":
+        if s["role"] == "music":       # one bed under the whole part, looped, faded at both ends
+            ambs.append({"file": str(f), "start": 0.0, "end": total, "fade_in": MUSIC_FADE_IN,
+                         "fade_out": MUSIC_FADE_OUT, "applied_db": applied_gain(s["gain_db"], lufs, peak),
+                         "scene": None, "freesound_id": s["freesound_id"], "music": True})
+        elif s["role"] == "ambience":
             w = awins.get(s["scene"], {"start": s["start"], "end": s["end"], "fade_in": EDGE_FADE, "fade_out": EDGE_FADE})
             ambs.append({"file": str(f), "start": w["start"], "end": w["end"], "fade_in": w["fade_in"],
                          "fade_out": w["fade_out"], "applied_db": applied_gain(s["gain_db"], lufs, peak),

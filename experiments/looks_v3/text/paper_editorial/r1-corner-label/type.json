@@ -1,0 +1,227 @@
+{
+ "id": "r1-corner-label",
+ "found": true,
+ "text": "WHO IT CAN CALL 0",
+ "lines": [
+  "WHO IT CAN CALL 0"
+ ],
+ "case": "upper",
+ "box": [
+  739,
+  152,
+  1074,
+  181
+ ],
+ "align": "right",
+ "slant": 0.0,
+ "letter_height": 22,
+ "x_height": 17,
+ "glyph_height": 21.0,
+ "stroke": 6.0,
+ "line_height": null,
+ "fill": "#7c7a76",
+ "outline": null,
+ "soft_edge": 3,
+ "shadow": null,
+ "font": {
+  "family": "Roboto Mono",
+  "weight": 500,
+  "italic": false,
+  "file": "assets/fonts/google/RobotoMono-500.ttf",
+  "source": "https://fonts.google.com/specimen/Roboto+Mono",
+  "score": 0.5957,
+  "margin": 0.0148,
+  "match": "fair"
+ },
+ "match": "fair",
+ "styles": [
+  {
+   "look": "medium monospace sans, grey",
+   "text": "WHO IT CAN CALL 0",
+   "fill": "#7c7a76",
+   "candidates": [
+    {
+     "family": "Roboto Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.5957,
+     "iou": 0.6031,
+     "tracking": 0.0323,
+     "stroke_ratio": 0.93
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.5809,
+     "iou": 0.5871,
+     "tracking": 0.0303,
+     "stroke_ratio": 0.947
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 600,
+     "italic": false,
+     "score": 0.5699,
+     "iou": 0.5699,
+     "tracking": 0.0097,
+     "stroke_ratio": 0.887
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.5698,
+     "iou": 0.576,
+     "tracking": 0.0303,
+     "stroke_ratio": 1.08
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.5654,
+     "iou": 0.5654,
+     "tracking": 0.0097,
+     "stroke_ratio": 0.979
+    },
+    {
+     "family": "DM Mono",
+     "weight": 500,
+     "italic": false,
+     "score": 0.4871,
+     "iou": 0.4871,
+     "tracking": 0.0078,
+     "stroke_ratio": 0.982
+    },
+    {
+     "family": "Space Mono",
+     "weight": 400,
+     "italic": false,
+     "score": 0.4328,
+     "iou": 0.4328,
+     "tracking": -0.0037,
+     "stroke_ratio": 1.22
+    },
+    {
+     "family": "Space Grotesk",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1954,
+     "iou": 0.2488,
+     "tracking": 0.109,
+     "stroke_ratio": 1.07
+    },
+    {
+     "family": "DM Sans",
+     "weight": 500,
+     "italic": false,
+     "score": 0.1559,
+     "iou": 0.1756,
+     "tracking": 0.0528,
+     "stroke_ratio": 1.041
+    },
+    {
+     "family": "Plus Jakarta Sans",
+     "weight": 600,
+     "italic": false,
+     "score": 0.1475,
+     "iou": 0.1893,
+     "tracking": 0.0897,
+     "stroke_ratio": 0.903
+    },
+    {
+     "family": "Instrument Serif",
+     "weight": 400,
+     "italic": true,
+     "score": 0.0715,
+     "iou": 0.1807,
+     "tracking": 0.2019,
+     "stroke_ratio": 1.587
+    }
+   ],
+   "size": 31.0,
+   "cap_height": 22,
+   "x_height": 17,
+   "font": {
+    "family": "Roboto Mono",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/RobotoMono-500.ttf",
+    "source": "https://fonts.google.com/specimen/Roboto+Mono",
+    "score": 0.5957,
+    "margin": 0.0148,
+    "match": "fair"
+   }
+  }
+ ],
+ "runs": [
+  {
+   "line": 0,
+   "style": 0,
+   "text": "WHO IT CAN CALL 0",
+   "fill": "#7b7974",
+   "box": [
+    742,
+    155,
+    1071,
+    178
+   ],
+   "size": 31.0,
+   "tracking": 1.0,
+   "x": 741.0,
+   "baseline": 177.5
+  }
+ ],
+ "picture": [
+  1170,
+  2275
+ ],
+ "reading": {
+  "lines": [
+   "WHO IT CAN CALL 0"
+  ],
+  "styles": [
+   {
+    "look": "medium monospace sans, grey",
+    "fonts": [
+     {
+      "family": "JetBrains Mono",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "IBM Plex Mono",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "Roboto Mono",
+      "weight": 500,
+      "italic": false
+     },
+     {
+      "family": "Space Mono",
+      "weight": 400,
+      "italic": false
+     },
+     {
+      "family": "DM Mono",
+      "weight": 500,
+      "italic": false
+     }
+    ]
+   }
+  ],
+  "runs": [
+   {
+    "text": "WHO IT CAN CALL 0",
+    "style": 0
+   }
+  ]
+ },
+ "svg": "<text x=\"741.0\" y=\"177.5\" font-family=\"&apos;Roboto Mono&apos;\" font-weight=\"500\" font-style=\"normal\" font-size=\"31.0\" letter-spacing=\"1.00\" fill=\"#7b7974\" xml:space=\"preserve\">WHO IT CAN CALL 0</text>",
+ "drawn_by": "browser",
+ "diff": 0.024,
+ "seconds": 1.0
+}

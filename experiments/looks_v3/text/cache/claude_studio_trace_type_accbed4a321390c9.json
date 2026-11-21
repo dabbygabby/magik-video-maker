@@ -1,0 +1,43 @@
+{
+ "lines": [
+  "WHO IT CAN CALL"
+ ],
+ "styles": [
+  {
+   "look": "bold monospace sans, grey",
+   "fonts": [
+    {
+     "family": "JetBrains Mono",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "IBM Plex Mono",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Roboto Mono",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Space Mono",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "family": "Source Code Pro",
+     "weight": 700,
+     "italic": false
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "text": "WHO IT CAN CALL",
+   "style": 0
+  }
+ ]
+}

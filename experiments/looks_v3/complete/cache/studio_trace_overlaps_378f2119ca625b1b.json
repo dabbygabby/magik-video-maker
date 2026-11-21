@@ -1,0 +1,20 @@
+{
+ "pairs": [
+  {
+   "a": "r1-creature",
+   "b": "r1-clouds",
+   "front": "r1-clouds",
+   "held_by": "none",
+   "front_parts": [],
+   "why": "Translucent purple clouds cover the creature's lower body and legs."
+  },
+  {
+   "a": "r1-clouds",
+   "b": "r1-caption",
+   "front": "r1-caption",
+   "held_by": "none",
+   "front_parts": [],
+   "why": "The caption text sits on top of the clouds."
+  }
+ ]
+}
