@@ -53,6 +53,21 @@ def part_cache_key(cfg: dict, prompt: str) -> str:
                                     prompt]).encode()).hexdigest()
 
 
+MARKUP_FIELDS = ("props", "fg", "fx", "html")
+
+
+def _keep_markup(new: dict, previous: dict | None) -> None:
+    """A fix call that answers a markup field with a placeholder ("See the fx markup above.", "\\") instead of the
+    markup loses every element in it (seen twice in a row on one shot, although the prompt forbids it). A non-empty
+    markup field with no tag in it is a placeholder: keep the previous markup there. An empty field stays empty."""
+    if not previous:
+        return
+    for k in MARKUP_FIELDS:
+        old, cur = previous.get(k), new.get(k)
+        if isinstance(old, str) and "<" in old and isinstance(cur, str) and cur.strip() and "<" not in cur:
+            new[k] = old
+
+
 def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kind: str,
               part_id: str, part_problems, cache_dir: Path | None = None, note: str | None = None) -> tuple[dict, dict]:
     """One part call. Returns (data, {"seconds", "attempts"}). With `cache_dir`, a part already answered for
@@ -68,9 +83,11 @@ def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kin
         if hit and hit.get("key") == key and not part_problems(kind, part_id, hit["data"]):
             return hit["data"], {"seconds": 0, "attempts": 0, "cached": True}
     attempts = [0]
+    previous = variables.get("previous") if isinstance(variables.get("previous"), dict) else None
 
     def validate(d):
         attempts[0] += 1
+        _keep_markup(d, previous)
         probs = part_problems(kind, part_id, d)
         if probs:
             raise ValueError("\n".join(probs))
