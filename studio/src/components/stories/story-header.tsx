@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { OptionSelect } from "@/components/library/option-select";
 import { useSetStoryKind, useSetStoryLanguage, useSetStoryLength } from "@/features/stories/hooks";
 import { LANGUAGES, languageLabel } from "@/features/stories/languages";
-import { FORMATS, LENGTHS, PRODUCTIONS, formatLabel, lengthLabel, productionLabel } from "@/lib/kinds";
+import { AUTO_LENGTH, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, lengthFromValue, lengthLabel, productionLabel } from "@/lib/kinds";
 import { humanize } from "@/lib/format";
 import type { Story, StoryLanguage } from "@/lib/api/types";
 
@@ -30,7 +30,7 @@ export function StoryHeader({ story }: { story: Story }) {
   const setLanguage = useSetStoryLanguage(story.id);
   const setKind = useSetStoryKind(story.id);
   const setLength = useSetStoryLength(story.id);
-  const [pendingLength, setPendingLength] = useState<number | null>(null);
+  const [pendingLength, setPendingLength] = useState<number | null | undefined>(undefined);
   const [pending, setPending] = useState<StoryLanguage | null>(null);
   const [pendingKind, setPendingKind] = useState<Kind | null>(null);
   const running = story.steps.some((s) => s.status === "running");
@@ -56,16 +56,17 @@ export function StoryHeader({ story }: { story: Story }) {
     if (scriptStarted) setPendingKind(kind);
     else applyKind(kind);
   };
-  const applyLength = (length: number) => {
-    setPendingLength(null);
+  const applyLength = (length: number | null) => {
+    setPendingLength(undefined);
     setLength.mutate(length);
   };
   const chooseLength = (value: string) => {
-    const length = Number(value);
+    const length = lengthFromValue(value);
     if (length === story.length_s) return;
     if (scriptStarted) setPendingLength(length);
     else applyLength(length);
   };
+  const lengthValue = story.length_s == null ? AUTO_LENGTH : String(story.length_s);
   const error = setLanguage.error ?? setKind.error ?? setLength.error;
 
   return (
@@ -76,7 +77,7 @@ export function StoryHeader({ story }: { story: Story }) {
           <Badge variant="outline">{humanize(story.look)}</Badge>
           <Badge variant="secondary">{languageLabel(story.language)}</Badge>
           <Badge variant="secondary">{formatLabel(story.format)} · {productionLabel(story.production)}</Badge>
-          <Badge variant="secondary">{lengthLabel(story.length_s)}</Badge>
+          <Badge variant="secondary">{lengthLabel(story.length_s, story.length_chosen)}</Badge>
           <span className="text-sm text-muted-foreground">{story.parts === 1 ? "1 reel" : `${story.parts} parts`}</span>
           <span className="text-xs text-muted-foreground">{story.id}</span>
           <OptionSelect
@@ -87,11 +88,11 @@ export function StoryHeader({ story }: { story: Story }) {
             className="ml-auto h-7 w-32 text-xs"
           />
           <OptionSelect
-            items={LENGTHS.some((l) => l.value === String(story.length_s)) ? LENGTHS : [{ value: String(story.length_s), label: lengthLabel(story.length_s) }, ...LENGTHS]}
-            value={String(story.length_s)}
+            items={lengthValue === AUTO_LENGTH || LENGTH_OPTIONS.some((l) => l.value === lengthValue) ? LENGTH_OPTIONS : [{ value: lengthValue, label: lengthLabel(story.length_s) }, ...LENGTH_OPTIONS]}
+            value={lengthValue}
             onValueChange={chooseLength}
             disabled={running || setLength.isPending}
-            className="h-7 w-24 text-xs"
+            className="h-7 w-32 text-xs"
           />
           <OptionSelect
             items={FORMATS}
@@ -137,7 +138,7 @@ export function StoryHeader({ story }: { story: Story }) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-      <AlertDialog open={pendingLength !== null} onOpenChange={(open) => !open && setPendingLength(null)}>
+      <AlertDialog open={pendingLength !== undefined} onOpenChange={(open) => !open && setPendingLength(undefined)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Change the length?</AlertDialogTitle>
@@ -148,7 +149,7 @@ export function StoryHeader({ story }: { story: Story }) {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={() => pendingLength !== null && applyLength(pendingLength)}>Change length</AlertDialogAction>
+            <AlertDialogAction onClick={() => pendingLength !== undefined && applyLength(pendingLength)}>Change length</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

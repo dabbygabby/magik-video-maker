@@ -55,6 +55,21 @@ compose_effort: medium         # S6: reasoning effort per part call
 script_effort: high            # the script and hooks writers think harder (quality over cost, decided 22 Nov)
 editor_effort: high            # the story editor that reads every script like a viewer (decision 0022)
 editor_rounds: 2               # rewrites from the editor's notes before the creator sees the script
+
+# The writers' room (decision 0024, docs/writers-room.md): who does what, and how hard each judges
+room_model_research: claude-sonnet-5-5   # research with web search
+room_research_effort: medium
+room_model_write: claude-opus-5-5        # takes, the words, punch-up, direction
+room_write_effort: high
+room_model_judge: claude-opus-5-5        # the viewer reads, next to the winner, the punch-up pick
+room_judge_effort: medium
+room_viewer_reads: 2           # fresh viewer reads per round (one read swings by about a point)
+room_rounds: 2                 # rewrites from the judges' notes at most
+room_pass_score: 8             # a round passes when the viewers average this and nobody swiped (7 read as 'meh')
+room_punchup_options: 6        # alternatives per key moment (opening, point, punchline)
+room_model_candidates: 12      # study reels offered when picking the model reel
+research_max_searches: 8       # API backend only: web searches per research call
+audience: "a 21-year-old engineering student in India who codes with AI tools (Claude, ChatGPT, Cursor), scrolls Instagram Reels late at night and talks in Hinglish."
 compose_fix_rounds: 2         # S6: max model fix rounds after HyperFrames check errors
 
 # S5 long-form (episodes longer than plan_act_max s are planned act by act)

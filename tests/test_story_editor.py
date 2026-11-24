@@ -60,7 +60,7 @@ def test_prompt_renders_with_its_variables(tmp_path):
     llm = LLM({"model_default": "m"}, tmp_path)
     text = llm.render_prompt("studio_story_editor", {
         "title": "T", "kind": "story", "genre": "g", "mood": "m", "length": "40 s", "characters": [], "source": "s",
-        "script": "SCRIPT"})
+        "script": "SCRIPT", "voice_examples": "EXAMPLES"})
     assert "SCRIPT" in text and "{{" not in text
 
 

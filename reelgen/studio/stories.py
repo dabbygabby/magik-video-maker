@@ -35,10 +35,18 @@ INPUT = ROOT / "input"
 # (on estimated timing; re-timed when the voice exists), the voice, the sound and the animation. Polish left the
 # flow (its code stays: reelgen polish).
 STEPS = ["source", "bible", "outline", "script", "hooks", "retention", "cast", "kit", "storyboard", "voices", "sound", "animate"]
-STEP_LABELS = {"source": "Source", "bible": "Story bible", "outline": "Outline", "script": "Script", "hooks": "Hooks and CTA",
+# The writers' room (decision 0024) writes the story first and makes the cast from it: Story (key "outline") before Bible
+ROOM_STEPS = ["source", "outline", "bible", *STEPS[3:]]
+
+
+def order(raw: dict[str, Any]) -> list[str]:
+    """This story's steps in the order they run."""
+    return ROOM_STEPS if raw.get("writer") == "room" else STEPS
+STEP_LABELS = {"source": "Source", "bible": "Story bible", "outline": "Story", "script": "Script", "hooks": "Hooks and CTA",
                "cast": "Cast drawings", "kit": "Sets and props", "voices": "Voices",
                "retention": "Retention check", "sound": "Sound", "storyboard": "Storyboard",
                "animate": "Animation"}
+NOT_USED = "Not used: the writers' room's judges read the script"   # approved, never stale, no gate
 OPTIONAL_STEPS = ("retention",)   # can be skipped: marked approved without running
 CHECK_ONLY = ("retention",)       # running it without an item only reads, so later steps stay as they are
 # later steps a step's changes can't affect: retention rewrites change wording, never the drawings
@@ -190,10 +198,16 @@ def create_story(req: CreateStoryRequest) -> Story:
     stamp = now()
     steps = {name: _blank_step() for name in STEPS}
     steps["source"].update(status="approved", updated_at=stamp, approved_at=stamp)
-    if source.kind != "brief":   # only a brief gets an outline
+    room = (req.writer or ("room" if req.parts == 1 else "classic")) == "room"   # one part: the writers' room (0024)
+    if room and req.parts != 1:
+        raise ValueError("The writers' room writes one-part reels for now; use the classic writer for a series")
+    if source.kind != "brief" and not room:   # the classic writer outlines only a brief
         steps["outline"].update(status="approved", note="Skipped", updated_at=stamp, approved_at=stamp)
+    if room:                                   # the room's judges read the script: no retention rewrites
+        steps["retention"].update(status="approved", note=NOT_USED, updated_at=stamp, approved_at=stamp)
     raw = {"id": story_id, "title": title, "look": req.look, "parts": req.parts, "language": req.language,
-           "length_s": req.length_s or sl.DEFAULT_S,
+           "writer": "room" if room else "classic", "telling": req.telling.strip(),
+           "length_s": req.length_s, "length_auto": req.length_s is None,   # None: Claude decides (decision 0023)
            "kind": {"format": req.format, "production": req.production}, "created_at": stamp,
            "updated_at": stamp, "origin": "studio", "bible": rel_path(WORK / f"{story_id}-design" / "bible.json"),
            "source": {"kind": source.kind, "transcript": transcript, "brief": brief}, "steps": steps}
@@ -283,10 +297,23 @@ def reel_kind(raw: dict[str, Any]) -> dict[str, str]:
     return rulebook.kind_of(k.get("format"), k.get("production"), raw.get("language"))
 
 
-def story_length(raw: dict[str, Any]) -> int:
-    """The story's length in seconds. Stories made before lengths existed use the rulebook's `part_seconds`."""
+def chosen_length(raw: dict[str, Any]) -> int | None:
+    """The length the script writer chose (the longest part's `seconds`) for a story whose length Claude decides;
+    None before the script is written or when the story has its own length."""
+    if not raw.get("length_auto"):
+        return None
+    script = read_json(story_dir(raw["id"]) / "script.json")
+    secs = [p.get("seconds") for p in (script or {}).get("parts") or [] if isinstance(p.get("seconds"), int)]
+    return max(secs) if secs else None
+
+
+def story_length(raw: dict[str, Any]) -> int | None:
+    """The story's length in seconds: the creator's, else (Claude decides) the one the script chose, None before
+    the script. Stories made before lengths existed use the rulebook's `part_seconds`."""
     if raw.get("length_s"):
         return int(raw["length_s"])
+    if raw.get("length_auto"):
+        return chosen_length(raw)
     try:
         return int(rulebook.settings(kind=reel_kind(raw)).get("part_seconds", sl.DEFAULT_S))
     except FileNotFoundError:
@@ -294,8 +321,14 @@ def story_length(raw: dict[str, Any]) -> int:
 
 
 def story_cfg(cfg: dict, raw: dict[str, Any]) -> dict:
-    """The config for one story: its kind's rule numbers, scaled to its length."""
+    """The config for one story: its kind's rule numbers, scaled to its length. When Claude decides the length
+    (`length_auto`), the writer picks each part's `seconds` and the numbers follow the length it chose."""
     cfg = rulebook.for_kind(cfg, reel_kind(raw))
+    if raw.get("length_auto") and not raw.get("length_s"):
+        chosen = chosen_length(raw)
+        out = sl.scale(cfg, chosen) if chosen else dict(cfg)
+        out["length_auto"] = True
+        return out
     return sl.scale(cfg, raw.get("length_s") or int(cfg.get("part_seconds") or sl.DEFAULT_S))
 
 
@@ -359,27 +392,38 @@ def set_kind(story_id: str, format: str, production: str) -> Story:
                              (format, production) == (k["format"], k["production"]))
 
 
-def set_length(story_id: str, length_s: int) -> Story:
-    """Change a story's length; same staleness rules as the language."""
-    if not sl.MIN_S <= length_s <= sl.MAX_S:
+def set_length(story_id: str, length_s: int | None) -> Story:
+    """Change a story's length (None: Claude decides); same staleness rules as the language."""
+    if length_s is not None and not sl.MIN_S <= length_s <= sl.MAX_S:
         raise ValueError(f"The length must be {sl.MIN_S} to {sl.MAX_S} seconds")
-    return _change_and_stale(story_id, "length", lambda raw: raw.__setitem__("length_s", length_s),
-                             length_s == story_length(load_raw(story_id)))
+    raw = load_raw(story_id)
+    same = (raw.get("length_auto") and not raw.get("length_s")) if length_s is None else raw.get("length_s") == length_s
+
+    def change(r: dict[str, Any]) -> None:
+        r["length_s"], r["length_auto"] = length_s, length_s is None
+    return _change_and_stale(story_id, "length", change, bool(same))
 
 
 def gate_step(raw: dict[str, Any], step: str) -> str:
     """The step that has to be approved before `step` can run: the one before it, looking past a skipped outline
     (a transcript story has none)."""
-    i = STEPS.index(step) - 1
-    while i > 0 and STEPS[i] == "outline" and raw["steps"]["outline"].get("note") == "Skipped":
+    steps = order(raw)
+    i = steps.index(step) - 1
+    while i > 0 and _passed_over(raw, steps[i]):
         i -= 1
-    return STEPS[i]
+    return steps[i]
+
+
+def _passed_over(raw: dict[str, Any], name: str) -> bool:
+    """A step this story doesn't use: an outline a transcript story skipped, or a step the writers' room replaces."""
+    note = (raw["steps"].get(name) or {}).get("note")
+    return (name == "outline" and note == "Skipped") or note == NOT_USED
 
 
 def mark_stale(raw: dict[str, Any], steps: list[str]) -> None:
     for name in steps:
         st = raw["steps"].get(name)
-        if st and name == "outline" and st.get("note") == "Skipped":   # a transcript story never has an outline
+        if st and _passed_over(raw, name):   # a skipped outline, a step the room doesn't use
             continue
         if st and st["status"] not in ("not_started", "running"):
             st["status"] = "stale"
@@ -403,17 +447,20 @@ def _title(raw: dict[str, Any]) -> str:
 
 def _step_states(raw: dict[str, Any]) -> list[StepState]:
     return [StepState(name=n, label=STEP_LABELS[n], **{k: raw["steps"][n].get(k) for k in
-            ("status", "task_id", "error", "note", "updated_at", "approved_at")}) for n in STEPS]
+            ("status", "task_id", "error", "note", "updated_at", "approved_at")}) for n in order(raw)]
 
 
 def current_step(raw: dict[str, Any]) -> str:
-    return next((n for n in STEPS if raw["steps"][n]["status"] != "approved"), STEPS[-1])
+    return next((n for n in order(raw) if raw["steps"][n]["status"] != "approved"), STEPS[-1])
 
 
 def _summary_fields(raw: dict[str, Any]) -> dict[str, Any]:
     cur = current_step(raw)
     return {"id": raw["id"], "title": _title(raw), "look": raw["look"], "parts": raw["parts"],
-            "language": raw.get("language") or "hinglish", "length_s": story_length(raw),
+            "language": raw.get("language") or "hinglish",
+            "length_s": None if raw.get("length_auto") and not raw.get("length_s") else story_length(raw),
+            "length_chosen": chosen_length(raw),
+            "writer": "room" if raw.get("writer") == "room" else "classic", "telling": raw.get("telling") or "",
             "format": reel_kind(raw)["format"], "production": reel_kind(raw)["production"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
             "updated_at": raw["updated_at"], "steps": _step_states(raw)}
 
@@ -472,7 +519,8 @@ def run_step(story_id: str, step: str, note: str | None = None, item: dict[str, 
     raw["steps"][step].update(status="running", task_id=None, note=note, error=None, updated_at=now(),
                               approved_at=None)
     if not (step in CHECK_ONLY and item is None):
-        mark_stale(raw, [n for n in STEPS[STEPS.index(step) + 1:] if n not in UNAFFECTED.get(step, set())])
+        steps = order(raw)
+        mark_stale(raw, [n for n in steps[steps.index(step) + 1:] if n not in UNAFFECTED.get(step, set())])
     save_raw(raw)
     title = _title(raw)
     label = f"{item_label(item, step)} · {title}" if item else f"{STEP_LABELS[step]} · {title}"

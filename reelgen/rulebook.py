@@ -212,7 +212,7 @@ def _weighed(text: str, strength: str) -> str:
 def section_text(book: dict, section: str, kind: dict | None = None) -> str:
     sections = book.get("sections") or {}
     if section not in sections:
-        raise KeyError(f"no rulebook section {section!r}")
+        return ""     # a slot newer than this version (the prompts follow the draft; a test checks the slots)
     placed = sorted(((p.get("order", 0), r["id"], _weighed(p["text"], r.get("strength", "must")))
                      for r in active(book, kind)
                      for p in r.get("placements") or [] if p["section"] == section))

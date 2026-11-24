@@ -1,0 +1,189 @@
+"""Writers' room, direction pass (docs/writers-room.md, stage 9): the words are final; the director groups the lines
+into scenes and gives every line its voice text, delivery and picture. Output: script.json, hooks.json,
+script_before_hooks.json and script.md, shaped so scriptgen.apply_hooks(before, hooks) rebuilds the script."""
+from __future__ import annotations
+
+import copy
+import json
+import re
+
+from reelgen import language as lang
+from reelgen import scriptgen
+from reelgen.room import common
+from reelgen.scriptgen import SEND_REASONS, TRANSITIONS
+
+BEAT_MAP = {"": "", "hook": "hook", "turn": "turn", "rehook": "rehook", "item": "item", "point": "",
+            "punchline": "reveal", "ask": "cta"}
+_DEVANAGARI = re.compile("[ऀ-ॿ]")
+
+_LINE = {"type": "object", "additionalProperties": False, "required": ["i", "devanagari", "delivery", "picture"],
+         "properties": {"i": {"type": "integer"}, "devanagari": {"type": "string"}, "delivery": {"type": "string"},
+                        "picture": {"type": "string"}}}
+SCHEMA = {"type": "object", "additionalProperties": False,
+          "required": ["scenes", "openings", "send_reason", "takeaway", "promise", "pull", "hud"],
+          "properties": {
+              "scenes": {"type": "array", "items": {
+                  "type": "object", "additionalProperties": False,
+                  "required": ["id", "place", "characters", "transition_in", "ambience", "sfx", "lines"],
+                  "properties": {
+                      "id": {"type": "string"}, "place": {"type": "string"},
+                      "characters": {"type": "array", "items": {"type": "string"}},
+                      "transition_in": {"type": "string", "enum": TRANSITIONS},
+                      "ambience": {"type": "string"},
+                      "sfx": {"type": "array", "items": {
+                          "type": "object", "additionalProperties": False, "required": ["line", "sound"],
+                          "properties": {"line": {"type": "integer"}, "sound": {"type": "string"}}}},
+                      "lines": {"type": "array", "items": _LINE}}}},
+              "openings": {"type": "array", "items": _LINE},
+              "send_reason": {"type": "string", "enum": SEND_REASONS},
+              "takeaway": {"type": "string"}, "promise": {"type": "string"}, "pull": {"type": "string"},
+              "hud": {"type": "object", "additionalProperties": False, "required": ["label", "total"],
+                      "properties": {"label": {"type": "string"}, "total": {"type": "integer"}}}}}
+
+
+def _voice_ok(text: str, language: str) -> bool:
+    return bool(str(text or "").strip()) and (language == "english" or bool(_DEVANAGARI.search(text)))
+
+
+def validate(answer: dict, words: dict, cast_ids: set[str], language: str) -> None:
+    problems: list[str] = []
+    scenes = answer.get("scenes") or []
+    n = len(words.get("lines") or [])
+    nums = [ln.get("i") for sc in scenes for ln in sc.get("lines") or []]
+    if nums != list(range(1, n + 1)):
+        problems.append(f"the scenes' line numbers must be exactly 1..{n}, in order, each once (got {nums})")
+    ids = [sc.get("id") for sc in scenes]
+    if len(set(ids)) != len(ids):
+        problems.append("scene ids must be unique")
+    for k, sc in enumerate(scenes, 1):
+        if not sc.get("lines"):
+            problems.append(f"scene {k} has no lines")
+        bad = [c for c in sc.get("characters") or [] if c not in cast_ids]
+        if bad:
+            problems.append(f"scene {k}: characters {bad} are not in the cast {sorted(cast_ids)}")
+        sfx = sc.get("sfx") or []
+        if len(sfx) > 3:
+            problems.append(f"scene {k}: at most 3 sfx")
+        for f in sfx:
+            if not isinstance(f.get("line"), int) or not 0 <= f["line"] < len(sc.get("lines") or []):
+                problems.append(f"scene {k}: sfx line {f.get('line')} is not a line position inside the scene (from 0)")
+    opens = answer.get("openings") or []
+    want = len(words.get("openings") or [])
+    if [o.get("i") for o in opens] != list(range(1, want + 1)):
+        problems.append(f"openings must be numbered exactly 1..{want}")
+    for ln in [ln for sc in scenes for ln in sc.get("lines") or []] + list(opens):
+        if not _voice_ok(ln.get("devanagari"), language):
+            problems.append(f"line/opening {ln.get('i')}: the voice text is empty or has no Devanagari")
+        if not str(ln.get("delivery") or "").strip() or not str(ln.get("picture") or "").strip():
+            problems.append(f"line/opening {ln.get('i')}: delivery and picture are required")
+    items = sum(1 for ln in words.get("lines") or [] if ln.get("beat") == "item")
+    total = int((answer.get("hud") or {}).get("total") or 0)
+    if total != items:
+        problems.append(f"hud.total must be {items} (the number of item lines), got {total}")
+    if problems:
+        raise ValueError("; ".join(problems))
+
+
+def _script_line(w: dict, a: dict) -> dict:
+    return {"speaker": w["speaker"], "hinglish": w["text"], "devanagari": a["devanagari"],
+            "delivery": a["delivery"], "picture": a["picture"], "beat": BEAT_MAP.get(w.get("beat", ""), ""),
+            "room_beat": w.get("beat", "")}
+
+
+def _before(script: dict, ask_at: int | None) -> tuple[dict, dict | None]:
+    """The script without its first line and its ask line; returns it and the cta_after position."""
+    b = copy.deepcopy(script)
+    part = b["parts"][0]
+    for k in ("hook_text", "cta_text", "cta_kind"):
+        part.pop(k, None)
+    kept, pos, flat = [], None, 0
+    for sc in part["scenes"]:
+        lines, sfx_map = [], {}
+        for j, ln in enumerate(sc["lines"]):
+            if flat == 0 or flat == ask_at:
+                flat += 1
+                continue
+            sfx_map[j] = len(lines)
+            lines.append(ln)
+            pos = (len(kept), len(lines) - 1)
+            flat += 1
+        sc["sfx"] = [dict(f, line=sfx_map[f["line"]]) for f in sc["sfx"] if f["line"] in sfx_map]
+        sc["lines"] = lines
+        if lines:
+            kept.append(sc)
+    part["scenes"] = kept
+    return b, None if pos is None else {"scene": pos[0], "line": pos[1]}
+
+
+def build(words: dict, answer: dict, take: dict, inp: dict, language: str) -> tuple[dict, dict, dict]:
+    wl = words["lines"]
+    scenes = []
+    for k, sc in enumerate(answer["scenes"], 1):
+        scenes.append({"id": f"p1s{k}", "place": sc["place"], "characters": list(sc["characters"]),
+                       "transition_in": sc["transition_in"], "ambience": sc["ambience"],
+                       "sfx": [dict(f) for f in sc["sfx"]],
+                       "lines": [_script_line(wl[ln["i"] - 1], ln) for ln in sc["lines"]]})
+    openings = words["openings"]
+    part = {"part": 1, "title": words["title"], "seconds": words["seconds"], "seconds_why": words.get("seconds_why", ""),
+            "plan": {"promise": answer["promise"], "value": take.get("value", ""), "pull": answer["pull"],
+                     "rehooks": [w["text"] for w in wl if w.get("beat") == "rehook"]},
+            "hook": wl[0]["text"], "cliffhanger": "", "send_to": words.get("send_to", ""),
+            "send_reason": answer["send_reason"], "takeaway": answer["takeaway"], "hud": answer["hud"],
+            "hook_text": openings[0]["card"], "cta_text": words.get("end_card", ""), "cta_kind": "send",
+            "scenes": scenes}
+    script = {"title": words["title"], "logline": take.get("point", ""), "language": language,
+              "reel_kind": inp.get("kind"), "room": {"take": take.get("title", "")}, "parts": [part]}
+
+    ask_at = next((i for i, w in enumerate(wl) if w.get("beat") == "ask"), None)
+    flat = [ln for sc in scenes for ln in sc["lines"]]
+    before, cta_after = _before(script, ask_at)
+    cta = None
+    if ask_at is not None:
+        cta = {k: v for k, v in flat[ask_at].items() if k not in ("beat", "room_beat")}
+    else:
+        cta_after = None
+    ans_open = {o["i"]: o for o in answer["openings"]}
+    variants = []
+    for n, o in enumerate(openings, 1):
+        a = ans_open[n]
+        variants.append({"angle": o["angle"], "replace_first": 0, "opening": [
+            {"speaker": wl[0]["speaker"], "hinglish": o["line"], "devanagari": a["devanagari"],
+             "delivery": a["delivery"], "picture": a["picture"]}], "hook_text": o["card"], "why": ""})
+    hooks = {"parts": [{"part": 1, "variants": variants, "main": 0, "claude_main": 0, "replace_first": 0,
+                        "opening": variants[0]["opening"], "hook_text": variants[0]["hook_text"], "why": "",
+                        "cta": cta, "cta_after": cta_after, "cta_kind": "send", "cta_text": words.get("end_card", "")}]}
+    return script, hooks, before
+
+
+def save(story: str, built: tuple[dict, dict, dict] | dict) -> None:
+    script, hooks, before = (built["script"], built["hooks"], built["before"]) if isinstance(built, dict) else built
+    d = common.WORK / story
+    d.mkdir(parents=True, exist_ok=True)
+    for name, data in (("script.json", script), ("hooks.json", hooks), ("script_before_hooks.json", before)):
+        (d / name).write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    (d / "script.md").write_text(scriptgen.to_markdown(script), encoding="utf-8")
+
+
+def _bible_text(bible: dict | None) -> str:
+    b = bible or {}
+    out = [f"- {c['id']}: {c.get('name', '')}, {c.get('role', '')}. {c.get('look', '')}" for c in b.get("characters") or []]
+    out += [f"- {s['id']}: {s.get('name', '')}, {s.get('description', '')}" for s in b.get("settings") or []]
+    return "\n".join(out) or "(none)"
+
+
+def run(story: str, cfg: dict, inp: dict, words: dict, bible: dict | None, take: dict) -> dict:
+    language = lang.normalise((inp.get("kind") or {}).get("language"))
+    names = common.speaker_names(words)
+    first = names.get(words["lines"][0]["speaker"], words["lines"][0]["speaker"]).upper()
+    openings = "\n".join(f"{n}. {first}: {o['line']} ({o['angle']})" for n, o in enumerate(words["openings"], 1))
+    cast = {c["id"] for c in (bible or {}).get("characters") or []}
+    variables = {"lines": common.lines_text(words, beats=True), "openings": openings, "bible": _bible_text(bible),
+                 "kind": common.kind_text(inp.get("kind")), "point": take.get("point", ""),
+                 "transitions": ", ".join(TRANSITIONS), "line_fields": lang.prompt_vars(language)["line_fields"]}
+    model, effort = common.model_for(cfg, "write")
+    answer = common.llm(cfg, story).ask(
+        "room_direct", variables, schema=SCHEMA, model=model, effort=effort, max_tokens=24000, retries=2,
+        validate=lambda a: validate(a, words, cast, language))
+    script, hooks, before = build(words, answer, take, inp, language)
+    save(story, (script, hooks, before))
+    return {"script": script, "hooks": hooks, "before": before}

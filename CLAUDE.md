@@ -118,6 +118,22 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > video); ReelGen measures its own voices, mix and captions the same way; 74 caption/mix/motion numbers left the code
 > for the rulebook. Next stage: the creator's own reels as evidence. Design for many kinds of reel.
 
+> Decided 2026-11-22 (scripts that speak, ADR 0023): the script writer, hooks step and story editor read the reel study's
+> best reels of the same kind word for word (`reelgen/voice_examples.py`) and scripts are checked for whole spoken
+> sentences (≤20% fragments, except skits) and invented numbers (≤4 a minute not in the source). The turn-every-22-words
+> chain, exact non-round numbers and proof-by-word-12 are retired or loosened. **The length follows the story** (this
+> replaces "~40 s parts"): by default Claude sets each part's `seconds` (20-120 s) with a reason, the creator can set one.
+> Each part plans its retention (promise, value, pull, re-hooks); the send line goes mid-part (`cta_after`) with a
+> silent end card. Every new check runs only while its rule is published (`scriptgen.rule_on`).
+
+> Decided 2026-11-24 (the writers' room, ADR 0024, docs/writers-room.md): one-part studio stories are written by
+> `reelgen/room/`: web research → the closest winning reel's shape → three takes the creator picks (or edits; their rough
+> telling leads) → the cast from the take → the words alone by one writer (5 openings, an end card), key moments punched
+> up → judged by fresh viewer reads and an editor next to the winner, rewritten at most twice, the best round kept →
+> directed with the words locked. Rules start from zero (`room_*` sections); the creator's keep/meh/bad ratings are the
+> measure. Retention isn't used for these stories; series and older stories keep the classic writer. `reelgen room`,
+> `scripts/room_bench.py`. Don't tune it to one trial: test on varied inputs.
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.

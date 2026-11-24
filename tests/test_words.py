@@ -279,10 +279,10 @@ def test_session_failure_falls_back_to_the_api(monkeypatch, tmp_path):
     monkeypatch.setenv("ANTHROPIC_API_KEY", "k")
     L = LLM({"model_default": "m"}, tmp_path)
 
-    def cc(*a):
+    def cc(*a, **k):
         raise LLMError("usage limit reached")
     monkeypatch.setattr(L, "_call_cc", cc)
-    monkeypatch.setattr(L, "_call_api", lambda *a: {"text": "hi", "stop_reason": "end_turn", "usage": None,
+    monkeypatch.setattr(L, "_call_api", lambda *a, **k: {"text": "hi", "stop_reason": "end_turn", "usage": None,
                                                      "served_by": "m", "request_id": None})
     (tmp_path / "p").mkdir()
     monkeypatch.setattr(llm_mod, "ROOT", tmp_path / "p")
@@ -324,7 +324,7 @@ def test_token_only_waits_for_a_new_token_after_a_limit(monkeypatch, tmp_path):
     L = LLM({"model_default": "m", "claude_token_wait": 5}, tmp_path)
     calls = []
 
-    def cc(*a):
+    def cc(*a, **k):
         calls.append(tokens["t"])
         if tokens["t"] == "old":
             llm_mod._CC_DOWN.update(reason="usage limit reached", token="old")
@@ -365,7 +365,7 @@ def test_token_only_retries_the_same_token_after_a_reset(monkeypatch, tmp_path):
     L = LLM({"model_default": "m", "claude_token_wait": 100, "claude_token_retry": 0}, tmp_path)
     state = {"n": 0}
 
-    def cc(*a):
+    def cc(*a, **k):
         state["n"] += 1
         if state["n"] == 1:                       # limit hit, then the user resets it: same token works on the retry
             llm_mod._CC_DOWN.update(reason="You've hit your session limit", token="same")

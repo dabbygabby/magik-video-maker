@@ -1,0 +1,78 @@
+"""Writers' room stage 3: three takes on the story; the creator chooses (and may edit) one."""
+from __future__ import annotations
+
+from reelgen import language
+from reelgen.room import common
+
+_S = {"type": "string"}
+_FIELDS = ["title", "angle", "tone", "story", "point", "value", "send_to", "uses", "shape"]
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "takes": {"type": "array", "items": {
+            "type": "object",
+            "properties": {**{k: _S for k in _FIELDS}, "uses": {"type": "array", "items": _S}},
+            "required": _FIELDS, "additionalProperties": False}},
+        "recommended": {"type": "integer"},
+        "why": _S,
+    },
+    "required": ["takes", "recommended", "why"],
+    "additionalProperties": False,
+}
+
+
+def validate(data: dict) -> None:
+    errs = []
+    takes = data.get("takes") or []
+    if len(takes) != 3:
+        errs.append(f"give exactly 3 takes, got {len(takes)}")
+    titles = [str(t.get("title", "")).strip().lower() for t in takes]
+    if len(set(titles)) != len(titles):
+        errs.append("the takes need different titles")
+    for i, t in enumerate(takes, 1):
+        for k in _FIELDS:
+            if k == "uses":
+                if not [u for u in t.get("uses") or [] if str(u).strip()]:
+                    errs.append(f"take {i}: uses is empty")
+            elif not str(t.get(k, "")).strip():
+                errs.append(f"take {i}: {k} is empty")
+    r = data.get("recommended")
+    if not isinstance(r, int) or isinstance(r, bool) or not 0 <= r <= 2:
+        errs.append("recommended must be 0, 1 or 2")
+    if not str(data.get("why", "")).strip():
+        errs.append("why is empty")
+    if errs:
+        raise ValueError("\n".join(errs))
+
+
+def run(story: str, cfg: dict, inp: dict, research: dict, model: dict, note: str | None = None,
+        previous=None) -> dict:
+    variables = {
+        "source_kind": inp["source_kind"],
+        "source": inp["source"][:12000],
+        "telling": inp.get("telling") or "(none)",
+        "audience": common.audience(cfg, inp),
+        "kind": common.kind_text(inp["kind"]),
+        "language": language.normalise(inp["kind"].get("language")),
+        "length": common.length_text(cfg, inp.get("length_s")),
+        "research": common.research_text(research),
+        "model": common.model_text(model),
+    }
+    m, effort = common.model_for(cfg, "write")
+    ans = common.llm(cfg, story).ask("room_takes", variables, schema=SCHEMA, model=m, effort=effort,
+                                     max_tokens=12000, validate=validate, retries=2, note=note, previous=previous)
+    data = {**ans, "chosen": None, "edited": None}
+    common.write(story, "takes.json", data)
+    return data
+
+
+def choose(story: str, index: int, edited: str | None = None) -> dict:
+    data = common.read(story, "takes.json")
+    if not data:
+        raise ValueError("there are no takes yet")
+    if not isinstance(index, int) or not 0 <= index < len(data["takes"]):
+        raise ValueError(f"take {index} does not exist")
+    data["chosen"] = index
+    data["edited"] = (edited or "").strip() or None
+    common.write(story, "takes.json", data)
+    return data

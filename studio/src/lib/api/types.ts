@@ -244,6 +244,8 @@ export interface Task {
     | "story_storyboard"
     | "story_animate"
     | "design_voice"
+    | "story_variant"
+    | "story_render"
   label: string; // e.g. "Drawing Riya"
   status: TaskStatus;
   step: string; // what it is doing now, e.g. "Writing the character sheet", "Drawing", "Checking the drawing"
@@ -353,12 +355,15 @@ export interface StorySource {
 export type StoryLanguage = "hinglish" | "english" | "hindi";
 
 export interface StorySummary {
+  writer: "room" | "classic"; // one-part stories are written by the writers' room
+  telling: string; // the creator's own telling of the story (may be empty)
   id: string; // also the work/ folder name; the bible lives in work/<id>-design/
   title: string;
   look: string;
   parts: number;
   language: StoryLanguage; // captions and voice language; script line fields keep their names
-  length_s: number; // the reel's length in seconds; the word budget, scenes and length check follow it
+  length_s: number | null; // the creator's own length in seconds, or null = Claude decides
+  length_chosen: number | null; // the length the script writer chose (seconds); null before the script
   format: string; // list, story, explainer, ...
   production: string; // animation, talking_head, ...
   origin: "studio" | "terminal"; // made here, or found in work/ from the command line
@@ -377,9 +382,10 @@ export interface CreateStoryRequest {
   look: string;
   parts: 1 | 3;
   language?: StoryLanguage; // default hinglish
-  length_s?: number; // default 40
+  length_s?: number | null; // omit or null = Claude decides
   format?: string; // default story
   production?: string; // default animation
+  telling?: string; // one-part stories: how the creator would tell it
   source: { kind: "transcript"; transcript: string } | { kind: "brief"; brief: string };
 }
 
@@ -391,12 +397,12 @@ export interface SetKindRequest {
 export type StorySourceRequest = CreateStoryRequest["source"];
 
 export interface SetLengthRequest {
-  length_s: number;
+  length_s: number | null; // null = back to Claude decides
 }
 
 export interface SuggestKindResponse {
   format: string;
-  length_s: number; // 30, 45, 60 or 90
+  length_s: number; // 30, 45, 60 or 90; only a hint, never fills the length field
   why: string;
 }
 
@@ -500,7 +506,7 @@ export interface SwapCharacterRequest {
 
 export interface ScriptLine {
   index: number; // position in its scene
-  beat: string; // hook | proof | turn | item | reveal | cta | ""
+  beat: string; // hook | proof | turn | rehook | item | reveal | cta | ""
   speaker: string; // "narrator" or a character id
   hinglish: string;
   devanagari: string; // what the voice reads
@@ -516,6 +522,14 @@ export interface ScriptScene {
   lines: ScriptLine[];
 }
 
+/** What keeps a viewer watching, planned before the lines. */
+export interface ScriptPlan {
+  promise: string;
+  value: string;
+  pull: string;
+  rehooks: string[];
+}
+
 export interface ScriptPart {
   part: number;
   title: string;
@@ -529,6 +543,9 @@ export interface ScriptPart {
   cliffhanger: string;
   words: number;
   seconds: number; // estimated voice length
+  target_seconds?: number | null; // the length this part was written for
+  seconds_why?: string; // why Claude chose it
+  plan?: ScriptPlan | null;
   checks: string[]; // rule problems; empty means every check passes
   scenes: ScriptScene[];
 }
@@ -591,6 +608,92 @@ export interface StoryOutline {
   why: string;
 }
 
+export interface RoomFact {
+  fact: string;
+  source: string;
+  use: string;
+}
+
+export interface RoomModel {
+  reel: string;
+  why: string;
+  format: string;
+  language: string;
+  views: number;
+  duration: number;
+  structure: string;
+}
+
+export interface RoomTake {
+  title: string;
+  angle: string;
+  tone: string;
+  story: string;
+  point: string;
+  value: string;
+  send_to: string;
+  uses: string[];
+  shape: string;
+}
+
+export interface RoomRound {
+  round: number;
+  mean: number;
+  swiped: boolean;
+  passed: boolean;
+  hold_up: string;
+}
+
+export interface RoomViewer {
+  score: number;
+  swiped_at: number | null;
+  remember: string;
+  send_to: string;
+  biggest_fix: string;
+  confusing: string[];
+}
+
+export type ScriptRating = "keep" | "meh" | "bad";
+
+export interface RoomRatingEntry {
+  at: string;
+  rating: ScriptRating;
+  why: string;
+  round: number | null;
+  title: string;
+}
+
+/** What the writers' room found, wrote and how its judges scored it. */
+export interface StoryRoom {
+  facts: RoomFact[];
+  situations: string[];
+  terms: string[];
+  risks: string[];
+  model: RoomModel | null;
+  takes: RoomTake[];
+  recommended: number;
+  why: string;
+  chosen: number | null;
+  edited: string | null;
+  rounds: RoomRound[];
+  best: number | null;
+  viewers: RoomViewer[];
+  vs_winner: string;
+  hold_up: string;
+  fixes: string[];
+  ratings: RoomRatingEntry[];
+}
+
+export interface TakeChoice {
+  chosen: number;
+  edited?: string | null;
+}
+
+export interface RatingRequest {
+  rating: ScriptRating;
+  why?: string;
+}
+
 export interface OutlineChoice {
   chosen: number;
   edited?: string | null;
@@ -604,6 +707,33 @@ export interface StoryScript {
   advice?: ScriptAdvice[] | null;
   rulebook_version?: number | null; // the published rulebook the script was written with
   hooks_rulebook_version?: number | null; // and the one the hooks and CTA were rewritten with
+}
+
+/** One of the five hooks of a part (angles: HookAngle). */
+export interface HookVariant {
+  index: number;
+  angle: HookAngle | ""; // "" for hooks written before variants
+  opening: { speaker: string; hinglish: string }[];
+  hook_text: string;
+  why: string;
+  advice: string[]; // "should" rules this hook doesn't meet
+}
+
+export interface HookPart {
+  part: number;
+  main: number; // the hook the story is built on
+  claude_main: number; // the hook Claude would post first
+  variants: HookVariant[];
+}
+
+export interface StoryHooks {
+  parts: HookPart[];
+}
+
+/** Edit one hook: new opening lines (an empty devanagari keeps the old one) and/or card text. */
+export interface HookVariantEdit {
+  opening?: { hinglish: string; devanagari?: string }[];
+  hook_text?: string;
 }
 
 export interface LineEdit {
@@ -938,6 +1068,48 @@ export interface AnimationPart {
 /** GET /api/stories/{id}/animation */
 export interface StoryAnimation {
   parts: AnimationPart[];
+}
+
+export type HookAngle = "pain" | "number" | "question" | "surprise" | "claim";
+
+export interface Render {
+  status: "rendering" | "done" | "failed";
+  url: string | null;
+  made_at: string | null;
+}
+
+export type VariantStatus = "not_made" | "making" | "made" | "failed" | "stale";
+
+export interface VariantHook {
+  index: number;
+  angle: string;
+  hook_text: string;
+}
+
+export interface HookVariant extends VariantHook {
+  opening_text: string;
+  status: VariantStatus;
+  error: string | null;
+  src: string | null;
+  audio: string | null;
+  render: Render | null;
+}
+
+export interface PartVariants {
+  part: number;
+  main: VariantHook & { render: Render | null };
+  variants: HookVariant[];
+}
+
+/** GET /api/stories/{id}/variants */
+export interface VariantsView {
+  parts: PartVariants[];
+}
+
+/** POST /api/stories/{id}/render (variant null = the main video) */
+export interface RenderVideoRequest {
+  part: number;
+  variant: number | null;
 }
 
 // ---- Reel study (examples/reel-study/game/web/api.md) ----

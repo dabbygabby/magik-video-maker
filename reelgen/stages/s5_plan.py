@@ -1443,16 +1443,26 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
     }
 
 
+END_CARD_S = 1.5    # a silent CTA card over the end of the last line when the ask was said mid-part
+
+
 def plan_cards(part: dict, lines: list[dict], duration: float) -> list[dict]:
     """On-screen Reels cards from the script's punch-up (reelgen hooks): the hook card over the opening (until the
-    first line ends, 2-3.5 s) and the CTA card from the last line (the CTA) to the end."""
+    first line ends, 2-3.5 s) and the CTA card to the end: from the CTA line when it is the last line, else (the send
+    line was said mid-part, decision 0023, or there is none and the card is the ask, `cta_silent`, decision 0024)
+    silently over the last `END_CARD_S` seconds."""
     cards = []
     ordered = sorted(lines, key=lambda ln: ln["start"])
     if part.get("hook_text") and ordered:
         end = min(3.5, max(2.0, float(ordered[0]["end"]) + 0.3))
         cards.append({"kind": "hook", "text": part["hook_text"], "start": 0.0, "end": round(min(end, duration), 3)})
     if part.get("cta_text") and ordered:
-        cards.append({"kind": "cta", "text": part["cta_text"], "start": round(float(ordered[-1]["start"]), 3),
+        last = ordered[-1]
+        start = float(last["start"])
+        said_mid = any(ln.get("beat") == "cta" for sc in part.get("scenes") or [] for ln in sc.get("lines") or [])
+        if (said_mid or part.get("cta_silent")) and _line_beat(part, last.get("scene"), last.get("i")) != "cta":
+            start = max(start, min(float(last["end"]), duration) - END_CARD_S)
+        cards.append({"kind": "cta", "text": part["cta_text"], "start": round(start, 3),
                       "end": round(duration, 3),
                       "icon": {"send": "➤", "question": "?", "vote": "✓"}.get(part.get("cta_kind"), "+")})
     return cards

@@ -696,7 +696,11 @@ def _mix_all(story_id: str, cfg: dict, script: dict[str, Any], plan: dict[str, A
 
 
 def _mix_part(story_id: str, n: int, cfg: dict, plan: dict[str, Any], pplan: dict[str, Any]) -> None:
-    job = Job.load(f"{story_id}-p{n}")
+    _mix_job(Job.load(f"{story_id}-p{n}"), cfg, plan, pplan)
+
+
+def _mix_job(job: Job, cfg: dict, plan: dict[str, Any], pplan: dict[str, Any]) -> None:
+    """Mix one job folder (a part, or a hook variant of it) from the story's sound plan."""
     part = job.read_json("part.json")
     lines = job.read_json("lines.json")
     by_line = {(ln["scene"], ln["i"]): ln for ln in lines}

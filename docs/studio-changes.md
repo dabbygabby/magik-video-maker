@@ -32,6 +32,35 @@ it; then the big tracks (rig, predicted curve, recording upload).
   Look at after the test: how the rules interact in a short part (too many hard rules at once; which are must-haves and
   which are nice-to-haves), the per-story length above, a "does this make sense as a story" read by Claude before the
   script is shown (cause and effect, nothing contradicts, one clear arc), and whether P13 should be softened.
+- [ ] **Order after the script pass (decided 22 Nov):** five hooks first, then the script refinement for invented
+  facts and side stories (They Did It drifted into an Excel story with rupee figures not in the source; likely pushed
+  by the exact-numbers rule; judge over several tries per story, single tries swing ±2 points).
+- [x] **Built 22 Nov (five hooks):** the Hooks step writes five variants (pain, number, question, surprise, claim; rule
+  `hooks.five-angles`, in the rules draft until published) and the creator picks the main; the Animation step makes each
+  other variant on request (`work/<story>-p<N>-h<i>/`: the new opening voiced, re-timed, its shots re-planned and
+  animated, every later shot reused from the main shifted in time by `REEL.shift`) and renders any of them to MP4.
+  Real test on a copy of Sitting on a desk (the surprise hook): 2 opening shots written, 11 reused, 0 fix rounds,
+  4 min 14 s to make and 24 s to render; the reused part matches the main frame for frame and the voice to 0 ms.
+  The test found and fixed: a hook that replaces fewer first lines than the main now puts the replaced original
+  line back (`variant_head`); fonts the renderer can't load are caught on the shot that names them
+  (`composer.font_problems`); a check error that names no shot goes to the variant's new opening shots.
+  Fixed the same day: shot writers are now told where the kit's cards sit and when (`kit_overlays`; rule
+  `animation.shot-clear-of-cards`); the remade surprise video has nothing under its hook card. Still open: a hook that
+  adds a line instead of replacing one makes that video longer (5 s here; within the word cap).
+- [x] **22 Nov, after watching the hook video ("the entire script is terrible"): scripts that speak (ADR 0023).** The
+  share ask came last, sentences were chopped ("no human speaks like that"), the script was stuffed with random
+  information, and we had never studied how the study's reels talk. Measured: theirs 10-18 words a sentence with
+  8-21% fragments (skits aside) and at most 7 written numbers a minute; ours 5-6 words, 23-64% fragments, 14-22 numbers
+  a minute. Built: the writer, hooks step and editor read winning reels of the same kind word for word; whole-sentence
+  and invented-number checks; turn chain, exact numbers, proof-by-word-12 and the "aur phir" ban loosened; Claude sets
+  each part's length (20-120 s) unless the creator sets one; a retention plan per part (promise, value, pull, re-hooks);
+  the send line mid-part with a silent end card. All in the rules draft until the creator publishes it.
+- [x] **24 Nov: the writers' room (ADR 0024, docs/writers-room.md).** After mapping the old script flow ("the script
+  writing still sucks, let us rethink this from scratch") and a by-hand trial (old script swiped at line 5, the room's
+  watched to the end; creator: "meh, but way better"), one-part stories are written by the room: research, a winning
+  reel's shape, three takes to pick, the cast from the take, the words alone, punch-up, viewer and editor judges with up
+  to two rewrites, direction with the words locked. Tested on a varied set (reports/room-test.md) for the creator to
+  rate. Next from the creator's ratings: what still reads "meh"; the room per part for series; sounding like the creator.
 - [ ] **One video, five hooks (new mechanism).** The creator: make the same video with different hooks, ideally 5; the
   rest of the video stays the same, only the hook rotates, and each variant is generated one by one, reusing most of
   what is already made. Points to settle when building it:

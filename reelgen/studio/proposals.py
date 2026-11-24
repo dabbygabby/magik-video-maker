@@ -507,7 +507,7 @@ def run_trial(task: dict, cfg: dict, step: Step) -> dict:
     step("Writing the part with the current rules and with the proposals")
 
     def one(book: dict, name: str) -> dict:
-        c = story_length.scale(rulebook.for_kind(cfg, kind, book), stories.story_length(raw))
+        c = story_length.scale(rulebook.for_kind(cfg, kind, book), stories.story_length(raw) or story_length.DEFAULT_S)
         data = draft_script(transcript, bible, c, 1, out / task["id"] / "llm" / name, language=kind["language"])
         return _side(data["parts"][0], c, book, kind)
     with ThreadPoolExecutor(2) as pool:

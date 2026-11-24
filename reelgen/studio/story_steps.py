@@ -11,7 +11,7 @@ from reelgen.llm import LLM
 from reelgen.scriptgen import make_script, polish_flow, punch_up
 from reelgen.stages.s4_bible import BIBLE_SCHEMA, _mmss, _transcript_text, validate_bible
 from reelgen.studio import (library, stories, story_animation, story_audio, story_design, story_outline, story_retention,
-                            story_storyboard)
+                            story_room, story_storyboard)
 from reelgen.transcript import load_transcript
 
 Step = Callable[[str], None]
@@ -98,10 +98,14 @@ def _run_bible(raw: dict[str, Any], cfg: dict, note: str | None) -> None:
     segs = load_transcript(_source_path(raw))
     title = raw.get("title") or _source_path(raw).stem
     first_words = " ".join(" ".join(s["text"] for s in segs).split()[:PART_TEXT_WORDS])
+    transcript = _transcript_text(segs)
+    if story_room.is_room(raw):          # the cast comes from the take the creator chose (decision 0024)
+        transcript = story_room.bible_source(story_id, transcript)
+        first_words = story_room.chosen_take(story_id).get("story", first_words)
     llm = LLM(cfg, stories.story_dir(story_id) / "llm")
     bible = llm.ask("s4_bible", {
         "house_style": styles.section(raw["look"], "House style"), "title": title,
-        "transcript": _transcript_text(segs), "part_label": "the whole story", "part_start": "00:00",
+        "transcript": transcript, "part_label": "the whole story", "part_start": "00:00",
         "part_end": _mmss(segs[-1]["end"]), "part_text": first_words,
     }, schema=BIBLE_SCHEMA, model=cfg.get("model_bible", cfg["model_compose"]), effort="high", max_tokens=32000,
         validate=validate_bible, retries=1, note=note, previous=_previous(raw, "bible") if note else None)
@@ -149,6 +153,18 @@ PIECE_RUNNERS = {"story_outline": story_outline.run_outline, "story_cast": story
 ACTIONS = (*RUNNERS, *PIECE_RUNNERS)
 
 
+def _room_hooks(raw: dict[str, Any], cfg: dict, note: str | None, item: dict | None, step: Step) -> None:
+    """A room story's openings come with its words: the Hooks step only lets the creator pick the main one."""
+    if not (stories.story_dir(raw["id"]) / "hooks.json").is_file():
+        raise ValueError("Write the script first: its five openings are the hooks")
+    if note:
+        step("A note on the hooks is a note on the words: redo the Script step with it")
+
+
+ROOM_RUNNERS = {"story_outline": story_room.run_story, "story_script": story_room.run_script,
+                "story_hooks": _room_hooks}
+
+
 LENGTH_NOTE_ACTIONS = ("story_script", "story_hooks")
 
 
@@ -156,9 +172,9 @@ def _apply_note_length(raw: dict[str, Any], step: str, note: str | None) -> None
     """A redo note that names a length ("make it 60 seconds") sets the story's length first; the other steps made
     from the script go out of date, the step being run does not."""
     length = story_length.length_from_note(note)
-    if length is None or length == stories.story_length(raw):
+    if length is None or (length == stories.story_length(raw) and not raw.get("length_auto")):
         return
-    raw["length_s"] = length
+    raw["length_s"], raw["length_auto"] = length, False     # a length in the note is the creator's override
     stories.mark_stale(raw, [s for s in stories.LANGUAGE_STEPS if s != step])
     stories.save_raw(raw)
 
@@ -176,7 +192,9 @@ def run_story_step(task: dict, cfg: dict, step_cb: Step) -> dict[str, Any]:
         if action in LENGTH_NOTE_ACTIONS:
             _apply_note_length(raw, step, note)
         cfg = stories.story_cfg(cfg, raw)   # this story's rules and numbers, scaled to its length (decision 0022)
-        if action in PIECE_RUNNERS:
+        if story_room.is_room(raw) and action in ROOM_RUNNERS:   # the writers' room (decision 0024)
+            ROOM_RUNNERS[action](raw, cfg, note, item, step_cb)
+        elif action in PIECE_RUNNERS:
             PIECE_RUNNERS[action](raw, cfg, note, item, step_cb)
         else:
             step_cb("Asking Claude")

@@ -64,7 +64,7 @@ def test_outline_skipped_for_transcripts_and_runs_for_briefs(env, fakes, outline
         stories.run_step(b.id, "script", None)
     run(b.id, "outline")
     assert outline_llm[0]["variables"]["brief"].startswith("A shopkeeper")
-    assert outline_llm[0]["variables"]["length"] == "40 seconds"
+    assert outline_llm[0]["variables"]["length"].startswith("as long as the story needs")   # Claude decides
     out = story_outline.get_outline(b.id)
     assert [a.title for a in out.angles] == ["Angle 0", "Angle 1", "Angle 2"] and out.chosen == 1 == out.recommended
     stories.approve_step(b.id, "outline")

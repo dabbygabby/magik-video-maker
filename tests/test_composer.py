@@ -1079,3 +1079,22 @@ def test_assemble_texture_from_look_and_builtin_has_none(tmp_path, monkeypatch):
     assert (out / "assets/textures/paper.png").read_bytes()[:4] == b"\x89PNG"
     assert '<div id="texture" data-layout-ignore></div>' in page and "#texture {" in page
     assert page.index('id="texture"') < page.index('id="captions"')
+
+
+def test_font_problems_name_only_fonts_the_render_cannot_load():
+    css = '#s1 .t{font-family:"Baloo 2","Arial Rounded MT Bold",sans-serif} #s1 .u{font-family:"ReelHead",sans-serif}'
+    probs = composer.font_problems("shot s1 css", css, "css")
+    assert [p.split("'")[1] for p in probs] == ["arial rounded mt bold", "baloo 2"]
+    assert composer.font_problems("x", 'font-family:"ReelHand",cursive !important;font-family:Nunito,Arial', "css") == []
+    html = """<div style="font-family:'BangHead';opacity:0">0 GB</div><style>#s1 b{font-family:"Comic Neue"}</style>"""
+    assert [p.split("'")[1] for p in composer.font_problems("shot s1 fg", html, "html")] == ["banghead", "comic neue"]
+    assert composer.font_problems("shot s1 fg", '<div class="t">font-family: Baloo</div>', "html") == []   # text, not style
+    js = 'k.el(".t").style.fontFamily = "Baloo 2, sans-serif"; tl.set(x, {fontFamily: "ReelCaption"}, k.start)'
+    assert [p.split("'")[1] for p in composer.font_problems("shot s1 js", js, "js")] == ["baloo 2"]
+    assert composer.font_problems("x", "font-family: var(--f, Baloo)", "css") == []
+
+
+def test_part_problems_reports_a_shots_unloadable_font():
+    shot = {"props": "", "fg": "", "fx": "", "js": "", "css": '#s1 .t{font-family:"Baloo 2",sans-serif}'}
+    probs = composer.part_problems("shot", "s1", shot, check_selectors=False)
+    assert any(p.startswith("shot s1 css: font 'baloo 2'") for p in probs)

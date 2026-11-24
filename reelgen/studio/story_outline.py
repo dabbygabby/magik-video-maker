@@ -47,6 +47,9 @@ def _path(story_id: str) -> Path:
 
 
 def _length(cfg: dict) -> str:
+    if cfg.get("length_auto") and not cfg.get("length_s"):
+        return (f"as long as the story needs ({cfg.get('length_auto_min_s', 20)}-{cfg.get('length_auto_max_s', 120)} "
+                "seconds; the writer decides)")
     return f"{cfg.get('length_s') or cfg.get('part_seconds') or 40} seconds"
 
 

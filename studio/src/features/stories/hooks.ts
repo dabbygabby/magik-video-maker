@@ -2,9 +2,9 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
 import { api } from "@/lib/api/client";
-import type { CreateStoryRequest, SetKindRequest, StorySourceRequest, DesignVoiceRequest, KeepVoiceRequest, LineEdit, OutlineChoice, RunStepRequest, StepItem, StepName, Story, StoryLanguage } from "@/lib/api/types";
+import type { CreateStoryRequest, SetKindRequest, StorySourceRequest, DesignVoiceRequest, HookVariantEdit, KeepVoiceRequest, LineEdit, OutlineChoice, RatingRequest, RunStepRequest, TakeChoice, StepItem, StepName, Story, StoryLanguage } from "@/lib/api/types";
 import { queryKeys } from "@/lib/query/keys";
-import { nextStep, stepConfig, storyHref } from "./steps";
+import { isPassedOver, nextStep, stepConfig, storyHref } from "./steps";
 
 export function useStories() {
   return useQuery({ queryKey: queryKeys.stories.list(), queryFn: api.stories });
@@ -47,6 +47,62 @@ export function useChooseOutline(id: string) {
     onSuccess: () => {
       invalidate();
       toast.success("Outline saved");
+    },
+    onError,
+  });
+}
+
+export function useStoryRoom(id: string, enabled = true) {
+  return useQuery({ queryKey: queryKeys.stories.room(id), queryFn: () => api.storyRoom(id), enabled, retry: false });
+}
+
+export function useChooseTake(id: string) {
+  const invalidate = useInvalidateStory();
+  return useMutation({
+    mutationFn: (body: TakeChoice) => api.chooseTake(id, body),
+    onSuccess: () => {
+      invalidate();
+      toast.success("Take saved");
+    },
+    onError,
+  });
+}
+
+export function useRateScript(id: string) {
+  const invalidate = useInvalidateStory();
+  return useMutation({
+    mutationFn: (body: RatingRequest) => api.rateScript(id, body),
+    onSuccess: () => {
+      invalidate();
+      toast.success("Rating saved");
+    },
+    onError,
+  });
+}
+
+export function useStoryHooks(id: string, enabled: boolean) {
+  return useQuery({ queryKey: queryKeys.stories.hooks(id), queryFn: () => api.storyHooks(id), enabled, retry: false });
+}
+
+export function useSetHookMain(id: string) {
+  const invalidate = useInvalidateStory();
+  return useMutation({
+    mutationFn: ({ part, index }: { part: number; index: number }) => api.setHookMain(id, part, index),
+    onSuccess: () => {
+      invalidate();
+      toast.success("Main hook changed");
+    },
+    onError,
+  });
+}
+
+export function useEditHook(id: string) {
+  const invalidate = useInvalidateStory();
+  return useMutation({
+    mutationFn: ({ part, index, body }: { part: number; index: number; body: HookVariantEdit }) => api.editHook(id, part, index, body),
+    onSuccess: () => {
+      invalidate();
+      toast.success("Hook saved");
     },
     onError,
   });
@@ -215,9 +271,9 @@ export function useApproveAndContinue(id: string) {
   return useMutation({
     mutationFn: async (step: StepName) => {
       const approved = await api.approveStep(id, step);
-      let next = nextStep(step);
-      // a step that was skipped (a transcript story has no outline) is passed over
-      while (next && approved.steps.find((s) => s.name === next?.name)?.note === "Skipped") next = nextStep(next.name);
+      let next = nextStep(step, approved);
+      // a step that was skipped or is not used (a transcript story has no outline) is passed over
+      while (next && isPassedOver(approved.steps.find((s) => s.name === next?.name)?.note)) next = nextStep(next.name, approved);
       if (next && !next.setup) await api.runStep(id, next.name);
       return next;
     },
@@ -350,7 +406,7 @@ export function useSetStoryLength(storyId: string) {
   const qc = useQueryClient();
   const invalidate = useInvalidateStory();
   return useMutation({
-    mutationFn: (length_s: number) => api.setStoryLength(storyId, { length_s }),
+    mutationFn: (length_s: number | null) => api.setStoryLength(storyId, { length_s }),
     onSuccess: (story) => {
       qc.setQueryData(queryKeys.stories.detail(storyId), story);
       invalidate();

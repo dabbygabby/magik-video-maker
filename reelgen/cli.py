@@ -373,6 +373,54 @@ def hooks(
 
 
 @app.command()
+def room(
+    story: str = typer.Option(..., "--story", help="Story id: files go to work/<story>/ (the room's in room/)."),
+    brief: Optional[str] = typer.Option(None, "--brief", help="What the reel is about, in a line or a paragraph."),
+    transcript: Optional[Path] = typer.Option(None, "--transcript", help="A transcript to make the reel from (.srt/.vtt/.json)."),
+    telling: str = typer.Option("", "--telling", help="Your rough telling of the story (optional)."),
+    format: str = typer.Option("story", "--format", help="list | story | explainer | demo | skit | opinion | news | other"),
+    language: str = typer.Option("hinglish", "--language", help="hinglish | english | hindi"),
+    length: Optional[int] = typer.Option(None, "--length", help="Seconds; leave out to let the story decide."),
+    take: Optional[int] = typer.Option(None, "--take", help="Which take to write (1-3); default: the recommended one."),
+    stage: str = typer.Option("all", "--stage", help="plan (research, model reel, takes) | write | all"),
+) -> None:
+    """The writers' room (decision 0024): research, a winning reel to model on, three takes, then the words written
+    alone, judged like a viewer and next to the winner, rewritten from their notes and directed. See docs/writers-room.md."""
+    import json
+    load_env()
+    cfg = load_config()
+    console = Console()
+    from reelgen import rulebook
+    from reelgen.room import common, run as room_run, takes as room_takes
+    from reelgen.transcript import load_transcript
+    kind = rulebook.kind_of(format, "animation", language)
+    cfg = rulebook.for_kind(cfg, kind)
+    say = lambda m: console.print(f"[dim]room[/dim] {m}", highlight=False)  # noqa: E731
+    try:
+        inp = common.read(story, "input.json")
+        if stage in ("plan", "all"):
+            if not (brief or transcript):
+                raise StageError("give --brief or --transcript")
+            source = brief or " ".join(s["text"] for s in load_transcript(transcript))
+            inp = room_run.room_input(story, source, "brief" if brief else "transcript", kind, telling, None, length)
+            out = room_run.plan_story(story, cfg, inp, say)
+            for n, tk in enumerate(out["takes"]["takes"], 1):
+                mark = " (recommended)" if n - 1 == out["takes"]["recommended"] else ""
+                console.print(f"[bold]Take {n}{mark}: {tk['title']}[/bold]\n{tk['story']}\n", highlight=False)
+        if stage in ("write", "all"):
+            if not inp:
+                raise StageError("plan the story first (--stage plan)")
+            if take:
+                room_takes.choose(story, take - 1)
+            res = room_run.write_script(story, cfg, inp, None, say)
+            console.print("\n" + common.lines_text(res["words"], beats=True), highlight=False)
+            console.print(f"\nrounds: {json.dumps(res['summary']['rounds'])}\nscript: work/{story}/script.json", highlight=False)
+    except (StageError, ValueError) as e:
+        console.print(f"[red]error:[/red] {e}", highlight=False, markup=True)
+        raise typer.Exit(1)
+
+
+@app.command()
 def polish(
     story: str = typer.Option(..., "--story", help="Story id (work/<story>/script.json)."),
     bible: Path = typer.Option(..., "--bible", help="The story's bible.json."),

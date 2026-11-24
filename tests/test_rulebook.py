@@ -81,7 +81,8 @@ def test_every_slot_has_a_section_and_every_section_a_slot():
     slots = set()
     for f in (ROOT / "prompts").glob("*.md"):
         slots |= set(rulebook.SLOT.findall(f.read_text(encoding="utf-8")))
-    assert slots == set(rulebook.current()["sections"])
+    assert slots == set(rulebook.draft()["sections"])            # the prompts follow the draft
+    assert set(rulebook.current()["sections"]) <= slots           # and still hold every published section
 
 
 def test_v1_rules_are_well_formed(v1):

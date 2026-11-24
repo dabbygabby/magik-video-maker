@@ -7,6 +7,7 @@ import { FormFooter } from "@/components/forms/form-footer";
 import { LibraryDialog } from "@/components/library/library-dialog";
 import { useRunStep } from "@/features/stories/hooks";
 import { redoSchema, type RedoValues } from "@/features/stories/schemas";
+import { useStory } from "@/features/stories/hooks";
 import { inSentence, stepConfig } from "@/features/stories/steps";
 import type { StepItem, StepName } from "@/lib/api/types";
 
@@ -85,7 +86,7 @@ interface Props {
 
 /** Run a step again, optionally with a note about what to change. */
 export function RedoDialog({ storyId, step, item, open, onOpenChange }: Props) {
-  const { label, redo } = stepConfig(step);
+  const { label, redo } = stepConfig(step, useStory(storyId).data?.writer);
   const animate = step === "animate";
   const verb = { scene: "Revoice", shot: animate ? "Reanimate" : "Replan", part: animate ? "Reanimate" : "Replan" }[item?.ref.kind as string] ?? "Redraw";
   return (

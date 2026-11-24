@@ -10,7 +10,7 @@ import { StepPanel } from "@/components/stories/step-panel";
 import { StepRail } from "@/components/stories/step-rail";
 import { StoryHeader } from "@/components/stories/story-header";
 import { useStory } from "@/features/stories/hooks";
-import { isStepName, STEPS } from "@/features/stories/steps";
+import { isNotUsed, isStepName, stepsFor } from "@/features/stories/steps";
 import type { StepName } from "@/lib/api/types";
 
 export const getServerSideProps: GetServerSideProps<{ id: string }> = async ({ params }) =>
@@ -57,9 +57,9 @@ function StoryWorkspace({ id }: { id: string }) {
   const selected: StepName = isStepName(query.step) ? query.step : data.current;
   const step = data.steps.find((s) => s.name === selected) ?? data.steps[0];
   // The furthest step that has run: the only one whose lines can still be edited.
-  const furthest = [...STEPS].reverse().find((s) => {
-    const status = data.steps.find((x) => x.name === s.name)?.status;
-    return status === "review" || status === "approved";
+  const furthest = [...stepsFor(data)].reverse().find((s) => {
+    const state = data.steps.find((x) => x.name === s.name);
+    return (state?.status === "review" || state?.status === "approved") && !isNotUsed(state.note);
   });
 
   return (

@@ -9,6 +9,7 @@ const BEAT_STYLES: Record<string, string> = {
   hook: "border-transparent bg-primary text-primary-foreground",
   proof: "border-transparent bg-secondary text-secondary-foreground",
   turn: "border-foreground/40 text-foreground",
+  rehook: "border-foreground/40 text-foreground",
   item: "border-transparent bg-accent text-accent-foreground",
   reveal: "border-transparent bg-destructive/10 text-destructive",
   cta: "border-dashed border-foreground/40 text-foreground",
@@ -18,7 +19,7 @@ export function BeatBadge({ beat }: { beat: string }) {
   if (!beat) return <span className="w-14 shrink-0" />;
   return (
     <Badge variant="outline" className={cn("w-14 shrink-0", BEAT_STYLES[beat])}>
-      {beat}
+      {beat === "rehook" ? "Re-hook" : beat}
     </Badge>
   );
 }

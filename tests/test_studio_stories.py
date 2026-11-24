@@ -57,7 +57,7 @@ def env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
 
 
 def new_story(**kw) -> stories.Story:
-    req = {"title": "My Coin", "look": "dark_storybook", "parts": 1,
+    req = {"title": "My Coin", "look": "dark_storybook", "parts": 1, "writer": "classic",   # room stories: test_story_room
            "source": {"kind": "transcript", "transcript": "input/talk.srt"}, **kw}
     return stories.create_story(CreateStoryRequest(**req))
 

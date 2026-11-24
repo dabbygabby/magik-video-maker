@@ -647,6 +647,26 @@
     return proxy;
   }
 
+  // A variant reuses a shot written for the main video's timeline: its code runs in the main's time coordinates and this
+  // proxy adds the shift d to every numeric position parameter (string positions and labels pass through).
+  var POS_ARG = { to: 2, from: 2, set: 2, call: 2, fromTo: 3, add: 1, addLabel: 1, addPause: 0 };
+  function shiftTl(tl, d) {
+    var proxy = new Proxy(tl, {
+      get: function (target, prop) {
+        var val = target[prop];
+        if (typeof val !== "function") return val;
+        return function () {
+          var args = Array.prototype.slice.call(arguments);
+          if (Object.prototype.hasOwnProperty.call(POS_ARG, prop) && typeof args[POS_ARG[prop]] === "number")
+            args[POS_ARG[prop]] = args[POS_ARG[prop]] + d;
+          var r = val.apply(target, args);
+          return r === target ? proxy : r;
+        };
+      }
+    });
+    return proxy;
+  }
+
   function build(tl, REEL, SHOTS) {
     SHOTS = SHOTS || {};
     SET = REEL.settings || {};
@@ -958,8 +978,9 @@
       if (typeof fn !== "function") return;
       var sid = shot.id, host = domOf(REEL, sid), root = $(host);
       var act = acts[sid];
+      var d = num(REEL.shift && REEL.shift[sid], 0);   // variant: this shot's code is the main's, written d seconds earlier
       var k = {
-        id: sid, host: host, start: shot.start, end: shot.end, dur: r3(shot.end - shot.start),
+        id: sid, host: host, start: r3(shot.start - d), end: r3(shot.end - d), dur: r3(shot.end - shot.start),
         el: function (sel) { return root.querySelector(sel); },
         all: function (sel) { return root.querySelectorAll(sel); },
         cam: $(host + "-cam"),
@@ -972,15 +993,15 @@
         prop: function (inst) { return $(propPrefix(host, inst, 0)); },
         // a character group, or a named group of a library prop (k.part("cow", "tail")); t picks the visible drawing
         part: function (cid, p, t) {
-          return act.part(cid, p, t) || $(propPrefix(host, cid, 0) + "-" + p);
+          return act.part(cid, p, t == null ? t : t + d) || $(propPrefix(host, cid, 0) + "-" + p);
         },
         pivot: function (cid, p, t) {
           var pp = REEL.props && REEL.props[host] && REEL.props[host][cid];
           if (pp && pp.pivots && pp.pivots[p]) return pp.pivots[p][0] + " " + pp.pivots[p][1];
-          return act.pivot(cid, p, t);
+          return act.pivot(cid, p, t == null ? t : t + d);
         },
         anchor: function (inst, name, t) {
-          t = num(t, shot.start);
+          t = t == null ? shot.start : t + d;
           var pp = REEL.props && REEL.props[host] && REEL.props[host][inst];
           var inf = pp && pp.held_by ? actorInfo(REEL, host, pp.held_by) : null;
           var marker = $(propPrefix(host, inst, variantIdx(inf, t)) + "-anchor-" + name);
@@ -1000,8 +1021,9 @@
         W: W, H: H,
         palette: REEL.palette
       };
-      k.m = window.kitMotion ? window.kitMotion(tl, k) : {};
-      try { fn(safeTl(tl), k); }
+      var stl = d ? shiftTl(tl, d) : tl;
+      k.m = window.kitMotion ? window.kitMotion(stl, k) : {};
+      try { fn(d ? shiftTl(safeTl(tl), d) : safeTl(tl), k); }
       catch (e) {
         var msg = "shot " + sid + ": " + (e && e.message ? e.message : e);
         console.error(msg);
@@ -1013,5 +1035,5 @@
     if (shotErrors.length) throw new Error(shotErrors.join(" | "));
   }
 
-  window.kit = { build: build };
+  window.kit = { build: build, shiftTl: shiftTl };
 })();

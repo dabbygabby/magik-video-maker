@@ -37,9 +37,13 @@ export const KIND_DIMENSIONS: { key: KindDimension; title: string; every: string
 ];
 
 /** Reel lengths in seconds; the word budget, scenes and length check follow the choice. */
+export const AUTO_LENGTH = "auto"; // the select value for "Claude decides" (length_s null)
 export const LENGTHS: KindOption[] = [30, 45, 60, 90].map((s) => ({ value: String(s), label: `${s} s` }));
-export const DEFAULT_LENGTH = 45; // the form's preset until Claude suggests one (the server uses 40 when none is sent)
-export const lengthLabel = (seconds: number) => `${seconds} s`;
+export const LENGTH_OPTIONS: KindOption[] = [{ value: AUTO_LENGTH, label: "Claude decides" }, ...LENGTHS];
+export const lengthLabel = (lengthS: number | null, chosen?: number | null) =>
+  lengthS != null ? `${lengthS} s` : chosen != null ? `${chosen} s · Claude` : "Claude decides";
+/** A select value back to length_s. */
+export const lengthFromValue = (value: string) => (value === AUTO_LENGTH ? null : Number(value));
 
 export const DEFAULT_FORMAT = "story";
 export const DEFAULT_PRODUCTION = "animation";

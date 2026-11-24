@@ -120,3 +120,65 @@ def test_flow_keeps_legacy_rehook_short_and_part_from_growing():
     assert part_words(script["parts"][0]) * 1.05 < part_words(script["parts"][0]) + 6
     with pytest.raises(ValueError, match="must stay short"):
         check(_flow_reply(script, grow))
+
+
+# --------------------------------------------------------------------------- five hooks per part
+ANGLES = ("pain", "number", "question", "surprise", "claim")
+
+
+def _variant(angle, **over):
+    v = {"angle": angle, "replace_first": 1, "opening": [_ln("PDF padhne ke liye login maanga yaar")],
+         "hook_text": "PDF KE LIYE LOGIN?!", "why": f"{angle} works"}
+    v.update(over)
+    return v
+
+
+def _five(main=1, **over_by_angle):
+    h = {"part": 1, "variants": [_variant(a, **over_by_angle.get(a, {})) for a in ANGLES], "main": main,
+         "cta": _ln("Ye video us dost ko bhejo jo roz yehi jhelta hai"), "cta_kind": "send", "cta_text": "BHEJO US DOST KO"}
+    return {"parts": [h]}
+
+
+def _checker(strengths=None, max_words=None):
+    return hooks_validator(_script(), {"arjun"}, max_words, False, strengths=strengths)
+
+
+def test_five_variants_pass_and_schema_asks_for_them():
+    from reelgen.scriptgen import HOOKS_SCHEMA
+    _checker()(_five())
+    part = HOOKS_SCHEMA["properties"]["parts"]["items"]
+    assert {"variants", "main", "cta"} <= set(part["required"]) and "opening" not in part["required"]
+    v = part["properties"]["variants"]["items"]["properties"]["angle"]
+    assert v["enum"] == list(ANGLES)
+    assert all("description" in part["properties"][k] for k in ("variants", "main"))
+
+
+def test_every_variant_is_checked_and_must_failures_are_sent_back():
+    bad = _five(surprise={"hook_text": "BAHUT SAARE APPS FREE"})
+    with pytest.raises(ValueError, match=r"Part 1 \(surprise hook\).*bahut saare"):
+        _checker()(bad)
+    with pytest.raises(ValueError, match="exactly 5 variants"):
+        _checker()({"parts": [dict(_five()["parts"][0], variants=_five()["parts"][0]["variants"][:4])]})
+    dup = _five()
+    dup["parts"][0]["variants"][4]["angle"] = "pain"
+    with pytest.raises(ValueError, match="one per angle"):
+        _checker()(dup)
+    with pytest.raises(ValueError, match="main"):
+        _checker()(_five(main=7))
+
+
+def test_should_failures_become_advice_per_variant():
+    check = _checker(strengths={"hooks.numbers-specific": "should"})
+    check(_five(number={"hook_text": "BAHUT SAARE APPS FREE"}))
+    assert [(a["variant"], a["rule"]) for a in check.advice] == [(1, "hooks.numbers-specific")]
+    assert "number hook" in check.advice[0]["problem"]
+
+
+def test_select_main_copies_main_variant_and_old_files_work():
+    from reelgen.scriptgen import select_main, variants_of
+    h = select_main(dict(_five(main=2, question={"hook_text": "LOGIN KYUN MAANGA?!"})["parts"][0]))
+    assert h["hook_text"] == "LOGIN KYUN MAANGA?!" and h["why"] == "question works" and h["replace_first"] == 1
+    assert apply_hooks(_script(), {"parts": [h]})["parts"][0]["hook_text"] == "LOGIN KYUN MAANGA?!"
+    old = _hooks()["parts"][0]
+    assert select_main(dict(old)) == old and len(variants_of(old)) == 1
+    assert apply_hooks(_script(), _hooks())["parts"][0]["hook_text"] == "PDF KE LIYE LOGIN?!"

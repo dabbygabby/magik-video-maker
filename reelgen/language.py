@@ -20,8 +20,8 @@ SPEC: dict[str, dict[str, str]] = {
     "hinglish": {
         "language_rules": (
             "**Language: easy, spoken Hinglish.** Write the way a young person in Lucknow tells a story to friends (a "
-            "scary one for horror, an excited \"you won't believe this\" one for a tech or real-life story): short "
-            "sentences, everyday Hindi words, English words where people naturally use them (\"phone\", \"torch\", "
+            "scary one for horror, an excited \"you won't believe this\" one for a tech or real-life story): whole "
+            "spoken sentences (complete thoughts, never chopped into notes), everyday Hindi words, English words where people naturally use them (\"phone\", \"torch\", "
             "\"light\", \"software\", \"PDF\", \"subscription\"). No difficult, literary or Sanskritised words "
             "(\"vyakti\", \"parantu\", \"atyant\", \"drishya\"): say \"aadmi\", \"lekin\", \"bahut\", \"dikha\". Read "
             "each line aloud in your head; if it sounds like a news anchor or a textbook, rewrite it."),
@@ -54,7 +54,7 @@ SPEC: dict[str, dict[str, str]] = {
         "language_rules": (
             "**Language: plain, spoken English.** Write the way a young Indian storyteller tells a story to friends "
             "in English (a scary one for horror, an excited \"you won't believe this\" one for a tech or real-life "
-            "story): short sentences, everyday words, contractions (it's, didn't, you'll). Never written or formal "
+            "story): whole spoken sentences (complete thoughts, never chopped into notes), everyday words, contractions (it's, didn't, you'll). Never written or formal "
             "English (\"utilise\", \"commence\", \"subsequently\", \"individual\"): say \"use\", \"start\", \"then\", "
             "\"person\". Read each line aloud in your head; if it sounds like a news anchor or a textbook, rewrite it."),
         "language_short": "Keep the language the script's: plain spoken English, never formal or written English.",
@@ -85,7 +85,7 @@ SPEC: dict[str, dict[str, str]] = {
         "language_rules": (
             "**Language: easy, spoken Hindi, written in Devanagari.** Write the way a young person in Lucknow tells a "
             "story to friends (a scary one for horror, an excited \"you won't believe this\" one for a tech or "
-            "real-life story): short sentences, everyday Hindi, and English words people really use written in "
+            "real-life story): whole spoken sentences (complete thoughts, never chopped into notes), everyday Hindi, and English words people really use written in "
             "Devanagari as they sound (फ़ोन, टॉर्च, सॉफ़्टवेयर, पीडीएफ़, सब्सक्रिप्शन). No difficult, literary or "
             "Sanskritised words (व्यक्ति, परंतु, अत्यंत, दृश्य): say आदमी, लेकिन, बहुत, दिखा. Read each line aloud in "
             "your head; if it sounds like a news anchor or a textbook, rewrite it."),

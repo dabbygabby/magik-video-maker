@@ -1,5 +1,5 @@
 import { BookOpen, ListTree, Circle, CircleCheck, CircleDot, CircleX, Clapperboard, FileText, History, Film, Gauge, LayoutPanelTop, Megaphone, Mic, Mountain, Users, Volume2, type LucideIcon } from "lucide-react";
-import type { StepName, StepStatus } from "@/lib/api/types";
+import type { StepName, StepStatus, Story, StorySummary } from "@/lib/api/types";
 
 export interface StepConfig {
   name: StepName;
@@ -115,13 +115,51 @@ export const STEPS: StepConfig[] = [
 
 const BY_NAME = Object.fromEntries(STEPS.map((s) => [s.name, s])) as Record<StepName, StepConfig>;
 
-export const stepConfig = (name: StepName): StepConfig => BY_NAME[name];
+type Writer = StorySummary["writer"] | undefined;
+
+/** Texts that change when the writers' room writes the story (one-part reels). */
+const ROOM: Partial<Record<StepName, Partial<StepConfig>>> = {
+  outline: {
+    label: "Story",
+    description: "Research, a winning reel to model on, and three takes; you pick one before the cast is made.",
+    willDo: "Researches your topic on the web, picks the winning reel closest to your story, and writes three very different takes. You choose one, or edit it.",
+    redo: "Three new takes replace these; with a note, the research stays and only the takes are rewritten.",
+  },
+  bible: { description: "The cast and places, made from the take you chose." },
+  script: {
+    description: "The words, written by one writer, judged like a viewer and next to the winning reel, then directed.",
+    willDo:
+      "Writes the words, writes alternatives for the key moments and keeps the best, has two viewers and an editor read it, rewrites from their notes (up to twice), keeps the best version and directs it. Takes a few minutes.",
+    redo: "A note goes to the same writer with the words you saw; without one you get a fresh script.",
+  },
+  hooks: {
+    description: "Pick which of the writer's five openings leads the reel.",
+    willDo: "Nothing to write: the five openings come with the script.",
+  },
+};
+
+export const stepConfig = (name: StepName, writer?: Writer): StepConfig =>
+  writer === "room" && ROOM[name] ? { ...BY_NAME[name], ...ROOM[name] } : BY_NAME[name];
+
+type StoryLike = Pick<Story, "steps" | "writer">;
+
+/** The story's steps in its own order (the writers' room puts the story before the cast), with its texts. */
+export const stepsFor = (story: StoryLike): StepConfig[] => story.steps.map((s) => stepConfig(s.name, story.writer));
+const stepAt = (name: StepName, story: StoryLike, offset: number): StepConfig | null => {
+  const steps = stepsFor(story);
+  return steps[steps.findIndex((s) => s.name === name) + offset] ?? null;
+};
+export const previousStep = (name: StepName, story: StoryLike): StepConfig | null => stepAt(name, story, -1);
+export const nextStep = (name: StepName, story: StoryLike): StepConfig | null => stepAt(name, story, 1);
+
+/** A step that was skipped, or that this story does not use (the writers' room's judges replace the retention check). */
+export const isSkipped = (note: string | null | undefined): boolean => note === "Skipped";
+export const isNotUsed = (note: string | null | undefined): boolean => !!note?.startsWith("Not used");
+export const isPassedOver = (note: string | null | undefined): boolean => isSkipped(note) || isNotUsed(note);
+
 /** A step label inside a sentence: "Hooks and CTA" → "hooks and CTA" (lowercasing everything gave "cta"). */
 export const inSentence = (label: string): string => label.charAt(0).toLowerCase() + label.slice(1);
 export const isStepName = (x: unknown): x is StepName => typeof x === "string" && x in BY_NAME;
-export const stepIndex = (name: StepName): number => STEPS.findIndex((s) => s.name === name);
-export const previousStep = (name: StepName): StepConfig | null => STEPS[stepIndex(name) - 1] ?? null;
-export const nextStep = (name: StepName): StepConfig | null => STEPS[stepIndex(name) + 1] ?? null;
 
 export interface StatusConfig {
   label: string;
