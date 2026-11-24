@@ -29,6 +29,8 @@ W, H = 1080.0, 1920.0
 HEAD_TOP, HEAD_BOT = 260.0, 990.0
 SIDE_MARGIN = 16.0
 BODY_VISIBLE = 0.85
+SCALE_MIN = 0.4        # the smallest scale a plan may use (s5_plan checks 0.4-3.0): staging never shrinks below it
+CLASH_REPORT = 0.2     # two upright bodies still overlapping by more than this share of the narrower one: a problem
 ZOOM_LIMIT = {"close_up": 1.8, "medium": 1.35}
 PUSH = 0.15                      # a framed push-in starts this much wider than it ends
 EPS = 1e-3
@@ -329,7 +331,7 @@ def _same_depth(group: list[dict], geo: Geo, tol: float = 0.04, margin: float = 
                     x["src"][1]["y"] = target
                     continue
                 f = s_max / x["scale"]
-                if f >= min_shrink:
+                if f >= min_shrink and all(_sources(group, c)[0]["scale"] * f >= SCALE_MIN for c in _cast(group)):
                     for c in _cast(group):
                         first = _sources(group, c)[0]
                         first["scale"] = round(first["scale"] * f, 3)
@@ -384,36 +386,36 @@ def _clear_lying(group: list[dict], geo: Geo, gap: float = 12.0) -> None:
             src["y"] = round(ls["y"] - 0.012, 4)
 
 
+def _clashes(group: list[dict], geo: Geo, keep: float):
+    """Yield ((a, state_a, body_a), (b, state_b, body_b), shot index) for two upright actors whose bodies overlap by
+    more than `keep` of the narrower one at the same moment."""
+    for si, s in enumerate(group):
+        ids = [c["id"] for c in s.get("characters", [])]
+        sims = {cid: [x for x in simulate(group, cid) if x["shot"] == si] for cid in ids}
+        for i, a in enumerate(ids):
+            for b in ids[i + 1:]:
+                for sa in sims[a]:
+                    sb = next((x for x in reversed(sims[b]) if x["t"] <= sa["t"] + EPS), sims[b][0] if sims[b] else None)
+                    if sb is None or "lying" in (sa["pose"], sb["pose"]):
+                        continue
+                    ga, gb = geo(a, sa["pose"], sa["view"]), geo(b, sb["pose"], sb["view"])
+                    ba, bb = frame_box(ga["body"], ga["ground"], sa), frame_box(gb["body"], gb["ground"], sb)
+                    over = min(ba[2], bb[2]) - max(ba[0], bb[0])
+                    narrow = min(ba[2] - ba[0], bb[2] - bb[0])
+                    if narrow > 0 and over > keep * narrow:
+                        yield (a, sa, ba), (b, sb, bb), si
+                        break
+
+
 def _separate(group: list[dict], geo: Geo, keep: float = 0.05) -> None:
     """Two upright actors (standing, kneeling, sitting) whose bodies overlap by more than `keep` of the narrower
     one at the same moment: slide one of them clear, to the side that has room. Someone kneeling (placed at a head)
     never moves; someone arriving from a walk moves their walk's end, so a later walk can't bring the overlap back;
-    when the two can't stand side by side in the frame, the wider one shrinks."""
+    when the two can't stand side by side in the frame, the wider one shrinks (never below SCALE_MIN: past that the
+    clash stays, and `problems` tells the planner)."""
     kneelers = {cid for cid in _cast(group) if any(x["pose"] == "kneeling" for x in simulate(group, cid))}
     for _ in range(24):
-        clash = None
-        for si, s in enumerate(group):
-            ids = [c["id"] for c in s.get("characters", [])]
-            sims = {cid: [x for x in simulate(group, cid) if x["shot"] == si] for cid in ids}
-            for i, a in enumerate(ids):
-                for b in ids[i + 1:]:
-                    for sa in sims[a]:
-                        sb = next((x for x in reversed(sims[b]) if x["t"] <= sa["t"] + EPS), sims[b][0] if sims[b] else None)
-                        if sb is None or "lying" in (sa["pose"], sb["pose"]):
-                            continue
-                        ga, gb = geo(a, sa["pose"], sa["view"]), geo(b, sb["pose"], sb["view"])
-                        ba, bb = frame_box(ga["body"], ga["ground"], sa), frame_box(gb["body"], gb["ground"], sb)
-                        over = min(ba[2], bb[2]) - max(ba[0], bb[0])
-                        narrow = min(ba[2] - ba[0], bb[2] - bb[0])
-                        if narrow > 0 and over > keep * narrow:
-                            clash = ((a, sa, ba), (b, sb, bb), si)
-                            break
-                    if clash:
-                        break
-                if clash:
-                    break
-            if clash:
-                break
+        clash = next(_clashes(group, geo, keep), None)
         if clash is None:
             return
         (a, sa, ba), (b, sb, bb), si = clash
@@ -463,10 +465,14 @@ def _separate(group: list[dict], geo: Geo, keep: float = 0.05) -> None:
                 return
             # no room beside the others: shrink the widest actor in the shot (all its entries in the group)
             wide = max(boxes, key=lambda c: boxes[c][2] - boxes[c][0])
+            changed = False
             for s in group:
                 e = next((c for c in s.get("characters", []) if c["id"] == wide), None)
-                if e is not None:
-                    e["scale"] = round(float(e["scale"]) * 0.88, 3)
+                if e is not None and float(e["scale"]) > SCALE_MIN:
+                    e["scale"] = round(max(SCALE_MIN, float(e["scale"]) * 0.88), 3)
+                    changed = True
+            if not changed:
+                return
             _sync_entries(group)
             continue
         stm, fits = pick
@@ -512,6 +518,11 @@ def problems(group: list[dict], geo: Geo) -> list[str]:
             out.append(f"{sid}: {cid} head at x {h[0]:.0f}-{h[2]:.0f} (t={st['t']:g}, zoom {cs[0]:.2f})")
         if _visible(b) < BODY_VISIBLE - 0.01:
             out.append(f"{sid}: {cid} body {100 * _visible(b):.0f}% in frame (t={st['t']:g})")
+    for (a, sa, ba), (b, sb, bb), si in _clashes(group, geo, CLASH_REPORT):
+        sid, t = group[si].get("id"), max(sa["t"], sb["t"])
+        out.append(f"{sid}: {a} and {b} overlap at t={t:g} ({ba[2] - ba[0]:.0f} and {bb[2] - bb[0]:.0f} px wide at "
+                   f"scales {sa['scale']:g} and {sb['scale']:g}; side by side they need more than the {W:.0f} px frame:"
+                   f" use smaller scales, fewer characters in the shot, or put one further back)")
     return out
 
 
@@ -602,7 +613,7 @@ def _relax(group: list[dict], geo: Geo) -> None:
             return
         for s in group:
             for c in s.get("characters", []):
-                c["scale"] = round(float(c["scale"]) * 0.92, 3)
+                c["scale"] = round(max(SCALE_MIN, float(c["scale"]) * 0.92), 3)
         _sync_entries(group)
         _fit_band(group, geo)
         _fit_sides(group, geo)

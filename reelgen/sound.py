@@ -9,6 +9,7 @@ import math
 import os
 import re
 import subprocess
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -154,19 +155,34 @@ def _token() -> str:
     return key
 
 
+SEARCH_GAP_S = 1.1      # Freesound allows 60 searches a minute: space them out across threads
+_search_lock = threading.Lock()
+_last_search = [0.0]
+
+
+def _throttle() -> None:
+    with _search_lock:
+        wait = _last_search[0] + SEARCH_GAP_S - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _last_search[0] = time.monotonic()
+
+
 def _search(query: str, filt: str, page_size: int = 15) -> list[dict]:
     qs = urllib.parse.urlencode({"query": query, "filter": filt, "fields": FIELDS, "sort": "score",
                                  "page_size": page_size})
     req = urllib.request.Request(f"{SEARCH_URL}?{qs}", headers={"Authorization": f"Token {_token()}"})
-    for attempt in range(5):
+    for attempt in range(6):
+        _throttle()
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read()).get("results", [])
         except urllib.error.HTTPError as e:
-            # Freesound allows 60 requests a minute: wait out a 429 (the studio searches many slots at once)
-            if e.code in (429, 502, 503) and attempt < 4:
+            # a 429 means the minute's 60 searches are used up (the studio searches many slots at once): wait for
+            # the window to pass (Retry-After when given), up to about three minutes in all
+            if e.code in (429, 502, 503) and attempt < 5:
                 wait = e.headers.get("Retry-After") if e.headers else None
-                time.sleep(float(wait) if wait and wait.replace(".", "", 1).isdigit() else 5.0 * (attempt + 1))
+                time.sleep(float(wait) if wait and wait.replace(".", "", 1).isdigit() else 12.0 * (attempt + 1))
                 continue
             hint = " (check FREESOUND_API_KEY)" if e.code in (401, 403) else ""
             raise StageError(f"Freesound search failed: HTTP {e.code}{hint}") from e
