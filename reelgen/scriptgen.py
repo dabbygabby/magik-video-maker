@@ -770,7 +770,8 @@ def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = No
 
     def cta_errs(p: dict, h: dict) -> Errs:
         n = p["part"]
-        errs = where_errs(p, h) if mid else Errs()
+        # hooks written before the send line moved mid-part have no `cta_after`: they keep the ask at the end
+        errs = where_errs(p, h) if mid and "cta_after" in h else Errs()
         kind = h["cta_kind"]
         ctext, cline = h["cta_text"], h["cta"]["hinglish"]
         if kind == "vote" and not allow_vote:

@@ -39,15 +39,20 @@ def test_view_lists_every_rule_with_its_steps(client):
     assert v["sections"]["s0_script.structure"]["step"] == "script"
 
 
+def _prompt(data: dict, name: str) -> str:
+    """One prompt of a step by name (the script step now holds the classic writer's and the writers' room's)."""
+    return next(x["text"] for x in data["prompts"] if x["name"] == name)
+
+
 def test_editing_a_rule_changes_the_draft_and_its_prompt(client):
     r = body(rule(client.get("/api/rules").json(), "script.proof-early"))
     r["placements"][0]["text"] = "- **Proof at once.** No waiting."
     r["settings"][0]["value"] = 8
     v = client.put("/api/rules/script.proof-early", json=r).json()
     assert v["changed"] == ["script.proof-early"] and rule(v, "script.proof-early")["state"] == "edited"
-    text = client.get("/api/rules/prompt/script").json()["prompts"][0]["text"]
+    text = _prompt(client.get("/api/rules/prompt/script").json(), "s0_script")
     assert "Proof at once." in text and "{{transcript}}" in text            # variables stay for the step to fill
-    assert rulebook.settings(rulebook.current())["proof_by_words"] == 12      # not published yet
+    assert rulebook.settings(rulebook.current())["proof_by_words"] == 20      # not published yet (v6: 20)
     assert client.put("/api/rules/script.no-cta", json=r).status_code == 400  # the id can't change
     r["placements"][0]["section"] = "nowhere"
     assert client.put("/api/rules/script.proof-early", json=r).status_code == 400
@@ -98,8 +103,8 @@ def test_tagging_a_rule_and_showing_the_prompt_for_a_kind(client):
     r["kinds"] = {"format": ["story"]}
     v = client.put("/api/rules/script.no-cta", json=r).json()
     assert rule(v, "script.no-cta")["kinds"] == {"format": ["story"]} and v["kind_values"]["format"][0] == "list"
-    as_list = client.get("/api/rules/prompt/script", params={"format": "list"}).json()["prompts"][0]["text"]
-    as_story = client.get("/api/rules/prompt/script", params={"format": "story"}).json()["prompts"][0]["text"]
+    as_list = _prompt(client.get("/api/rules/prompt/script", params={"format": "list"}).json(), "s0_script")
+    as_story = _prompt(client.get("/api/rules/prompt/script", params={"format": "story"}).json(), "s0_script")
     assert "**No CTA.**" not in as_list and "**No CTA.**" in as_story
     assert client.get("/api/rules/prompt/script", params={"format": "podcast"}).status_code == 400
     r["kinds"] = {"format": ["podcast"]}

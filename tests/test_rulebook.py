@@ -74,7 +74,8 @@ def test_v1_holds_the_rule_numbers_and_config_no_longer_does(v1):
     now = yaml.safe_load((ROOT / "config.yaml").read_text())
     assert not set(MOVED) & set(now)
     cfg = config.load_config()
-    assert all(cfg[k] == before[k] for k in MOVED)
+    current = rulebook.settings()                       # the config follows the newest published version's numbers
+    assert all(cfg[k] == current[k] for k in current)
 
 
 def test_every_slot_has_a_section_and_every_section_a_slot():
