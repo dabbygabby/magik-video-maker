@@ -1,6 +1,6 @@
 {
  "version": 1,
- "made": "2026-11-25T20:05:43+05:30",
+ "made": "2026-11-25T20:18:42+05:30",
  "fps": 12,
  "seconds": 57.0,
  "cuts": [
@@ -57,7 +57,9 @@
   {
    "t0": 30.0,
    "t1": 35.917,
-   "move": "static"
+   "move": "push_in",
+   "zoom": 0.032,
+   "rate": 0.006
   },
   {
    "t0": 35.917,
@@ -69,8 +71,8 @@
    "t1": 52.083,
    "move": "pan",
    "dir": "up",
-   "travel": 0.075,
-   "rate": 0.02
+   "travel": 0.073,
+   "rate": 0.019
   },
   {
    "t0": 52.083,
@@ -93,13 +95,25 @@
    ]
   },
   {
+   "move": "push_in",
+   "t0": 30.083,
+   "t1": 35.833,
+   "dur": 5.75,
+   "zoom": 0.032,
+   "rate": 0.006,
+   "shot": 7,
+   "serves": [
+    "turn"
+   ]
+  },
+  {
    "move": "pan",
    "t0": 48.167,
    "t1": 52.0,
    "dur": 3.833,
    "dir": "up",
-   "travel": 0.075,
-   "rate": 0.02,
+   "travel": 0.073,
+   "rate": 0.019,
    "shot": 9,
    "serves": []
   }
@@ -116,7 +130,8 @@
    "moves": {
     "cut": 4,
     "none": 2,
-    "pan": 1
+    "pan": 1,
+    "push_in": 1
    }
   },
   "reveal": {
@@ -147,15 +162,23 @@
    "static": {
     "n": 0,
     "per_10s": 0.0,
-    "shot_share": 0.818
+    "shot_share": 0.727
+   },
+   "push_in": {
+    "n": 1,
+    "per_10s": 0.18,
+    "shot_share": 0.091,
+    "dur_s": 5.75,
+    "zoom": 0.032,
+    "rate": 0.006
    },
    "pan": {
     "n": 2,
     "per_10s": 0.35,
     "shot_share": 0.182,
     "dur_s": 6.17,
-    "travel": 0.086,
-    "rate": 0.016
+    "travel": 0.085,
+    "rate": 0.015
    }
   }
  }

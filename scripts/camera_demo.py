@@ -51,18 +51,20 @@ def shot(sid: str, a: float, b: float, setting: str, chars: list[dict], cam: dic
 
 def clips(orbit_angle: str | None) -> dict[str, tuple[list[dict], list[tuple[float, float, str]]]]:
     """{name: (shots, [(start, end, label)])}."""
-    two = lambda: [ch("ammi", 0.34, 0.9, "camera_right"), ch("inaya", 0.68, 0.7, "camera_left")]  # noqa: E731
+    # a continuous shot keeps every actor of its group on stage; the characters it lists are the ones the camera
+    # frames (staging aims close-ups and mediums at them), as in a real storyboard
+    two = lambda: [ch("ammi", 0.34, 0.9, "camera_right"), ch("inaya", 0.68, 0.7, "camera")]  # noqa: E731
     out = {
         "crash_zoom": ([
             shot("c1", 0.0, 1.8, BEDROOM, two(), {"type": "push_in", "from": 1.0, "to": 1.06}, "medium"),
-            shot("c2", 1.8, 4.4, BEDROOM, two(), {"type": "crash_zoom", "from": 1.0, "to": 1.6}, "close_up",
-                 "continuous"),
-        ], [(0.0, 1.75, "Before: a slow push"), (1.8, 4.3, "Crash zoom: a punch-in on the faces")]),
+            shot("c2", 1.8, 4.4, BEDROOM, [ch("inaya", 0.68, 0.7, "camera")],
+                 {"type": "crash_zoom", "from": 1.0, "to": 1.6}, "close_up", "continuous"),
+        ], [(0.0, 1.75, "Before: a slow push"), (1.8, 4.3, "Crash zoom: a punch-in on her face")]),
         "whip_pan": ([
             shot("w1", 0.0, 1.7, BEDROOM, [ch("ammi", 0.22, 0.9), ch("inaya", 0.8, 0.7)],
-                 {"type": "drift", "from": 1.3, "to": 1.32, "focus_x": 0.2, "focus_y": 0.42}, "medium"),
-            shot("w2", 1.7, 3.4, BEDROOM, [ch("ammi", 0.22, 0.9), ch("inaya", 0.8, 0.7)],
-                 {"type": "whip_pan", "from": 1.3, "to": 1.32, "focus_x": 0.8, "focus_y": 0.45}, "medium",
+                 {"type": "drift", "from": 1.3, "to": 1.32, "focus_x": 0.2, "focus_y": 0.42}, "wide"),
+            shot("w2", 1.7, 3.4, BEDROOM, [ch("inaya", 0.8, 0.7)],
+                 {"type": "whip_pan", "from": 1.3, "to": 1.32, "focus_x": 0.8, "focus_y": 0.45}, "close_up",
                  "continuous"),
             shot("w3", 3.4, 5.4, ROOM, [ch("inaya", 0.5, 0.7)], {"type": "push_in", "from": 1.0, "to": 1.08},
                  "medium", "whip_pan"),

@@ -43,7 +43,10 @@ FPS = 12                    # the kept videos (runs/<reel>/media/small.mp4) are 
 FRAME_W = 240
 GRID = 4
 FLAT_STD = 4.0              # a block this even (grey levels) has nothing to track
+PEAK_CAP = 0.5              # a block's vote is weighted by its phase-correlation peak, up to this
 MIN_BLOCKS = 8              # fewer textured blocks than this: the step's motion is unknown (counted as none)
+OVERLAY_MOVING = 1.5        # a shot whose blocks change this much (median, grey levels) is moving ...
+OVERLAY_SHARE = 0.25        # ... and a block changing less than this share of that is an overlay
 OUT_W = 1080.0              # sizes in px are given at this width (a reel's frame)
 ASPECT = 9 / 16             # width / height of a reel (shifts are measured in widths)
 
@@ -117,7 +120,31 @@ def sharpness(g: np.ndarray) -> tuple[float, float]:
     return float(np.median(det)), float(np.median(bal))
 
 
-def step_motion(a: np.ndarray, b: np.ndarray) -> dict:
+def block_activity(a: np.ndarray, b: np.ndarray) -> list[float]:
+    """How much each block of the grid changes from a to b (mean absolute difference), row by row."""
+    h, w = a.shape
+    bh, bw = h // GRID, w // GRID
+    return [float(np.abs(a[gy * bh:(gy + 1) * bh, gx * bw:(gx + 1) * bw] - b[gy * bh:(gy + 1) * bh, gx * bw:(gx + 1) * bw]).mean())
+            for gy in range(GRID) for gx in range(GRID)]
+
+
+def overlay_blocks(frames: list[np.ndarray], k0: int, k1: int) -> frozenset[int]:
+    """Blocks that hold still through a shot while the rest of the picture moves: captions, a logo, a label laid over
+    the video. They don't move with the camera, so they would outvote it; they are left out of that shot's camera.
+    Nothing is left out of a shot where the whole picture holds still."""
+    if k1 - k0 < 3:
+        return frozenset()
+    step = max(1, (k1 - k0) // 12)
+    acts = np.array([block_activity(frames[j], frames[min(j + step, k1 + 1)]) for j in range(k0, k1 + 1, step)])
+    per = acts.mean(axis=0)
+    med = float(np.median(per))
+    if med < OVERLAY_MOVING:
+        return frozenset()
+    still = frozenset(i for i, v in enumerate(per) if v < OVERLAY_SHARE * med)
+    return still if len(still) <= GRID * GRID - MIN_BLOCKS else frozenset()
+
+
+def step_motion(a: np.ndarray, b: np.ndarray, skip: frozenset[int] = frozenset()) -> dict:
     """How the picture moves from frame a to frame b: zoom (fraction), rotation (degrees), shift (fractions of the
     width), how well a rigid camera move explains it (residual, fraction of the width), and the horizontal shift of
     the middle blocks and of the edge blocks (for parallax). Phase correlation per block of a GRID x GRID grid, then a
@@ -129,13 +156,17 @@ def step_motion(a: np.ndarray, b: np.ndarray) -> dict:
         for gx in range(GRID):
             y0, x0 = gy * bh, gx * bw
             ba, bb = a[y0:y0 + bh, x0:x0 + bw], b[y0:y0 + bh, x0:x0 + bw]
+            if gy * GRID + gx in skip:
+                continue                # an overlay (captions, a label): it doesn't move with the camera
             if min(float(ba.std()), float(bb.std())) < FLAT_STD:
                 continue                # a flat block (black, a plain wall) votes for "no motion" whatever happens
             dx, dy, peak = media.phase_shift(ba, bb)
-            rows.append((x0 + bw / 2 - w / 2, y0 + bh / 2 - h / 2, dx, dy, max(peak, 1e-3) ** 2,
+            # the weight is capped: a caption or label laid over the video is pixel-identical frame to frame, a
+            # perfect match that would otherwise outvote the moving picture under it
+            rows.append((x0 + bw / 2 - w / 2, y0 + bh / 2 - h / 2, dx, dy, min(max(peak, 1e-3), PEAK_CAP) ** 2,
                          0 < gx < GRID - 1 and 0 < gy < GRID - 1))
     diff = float(np.abs(a - b).mean())
-    if len(rows) < MIN_BLOCKS:          # too little texture to tell how the camera moves
+    if len(rows) < MIN_BLOCKS - len(skip) or len(rows) < 4:    # too little texture to tell how the camera moves
         return {"zoom": 0.0, "rot": 0.0, "tx": 0.0, "ty": 0.0, "res": 0.0, "mid_dx": 0.0, "edge_dx": 0.0,
                 "diff": diff, "flat": True}
     A, rhs, wt = [], [], []
@@ -191,17 +222,31 @@ def _small(g: np.ndarray, w: int = 60) -> np.ndarray:
     return g[np.ix_(ys, xs)].astype(np.float32)
 
 
+def _ncc_blocks(a: np.ndarray, b: np.ndarray, n: int = 3) -> float:
+    """The median NCC over an n x n grid of blocks with some texture: a caption or a label laid over the picture (it
+    doesn't zoom with it) spoils a block or two, not the whole match."""
+    h, w = a.shape
+    bh, bw = h // n, w // n
+    vals = []
+    for gy in range(n):
+        for gx in range(n):
+            x, y = a[gy * bh:(gy + 1) * bh, gx * bw:(gx + 1) * bw], b[gy * bh:(gy + 1) * bh, gx * bw:(gx + 1) * bw]
+            if max(float(x.std()), float(y.std())) >= 2.0:
+                vals.append(_ncc(x, y))
+    return float(np.median(vals)) if len(vals) >= 3 else _ncc(a, b)
+
+
 def snap_zoom(a: np.ndarray, b: np.ndarray) -> dict | None:
     """b is a blown up (a crash zoom in one frame) or a is b blown up (a snap out): {"zoom", "focus_x", "focus_y"},
     else None. Tries SNAP_SCALES about a 3x3 grid of points on small copies."""
     sa, sb = _small(a), _small(b)
-    plain = _ncc(sa, sb)
+    plain = _ncc_blocks(sa, sb)
     best = (plain, None)
     for s in SNAP_SCALES:
         for fy in (0.3, 0.5, 0.7):
             for fx in (0.3, 0.5, 0.7):
                 for sign, src, dst in ((1, sa, sb), (-1, sb, sa)):
-                    c = _ncc(_warp_zoom(src, s, fx, fy), dst)
+                    c = _ncc_blocks(_warp_zoom(src, s, fx, fy), dst)
                     if c > best[0]:
                         best = (c, (sign * (s - 1.0), fx, fy))
     c, got = best
@@ -213,7 +258,7 @@ def snap_zoom(a: np.ndarray, b: np.ndarray) -> dict | None:
                     if s <= 1.02:
                         continue
                     src, dst = (sa, sb) if sign > 0 else (sb, sa)
-                    cc = _ncc(_warp_zoom(src, s, fx, fy), dst)
+                    cc = _ncc_blocks(_warp_zoom(src, s, fx, fy), dst)
                     if cc > c:
                         c, got = cc, (sign * (s - 1.0), round(fx, 2), round(fy, 2))
     if got is None or c < SNAP_NCC or c - plain < 0.15:
@@ -392,7 +437,8 @@ def _orbit(seg: list[dict], fps: int) -> tuple[int, int, float] | None:
     return best
 
 
-def slow_motion(frames: list[np.ndarray], k0: int, k1: int, fps: int) -> tuple[float, float, float]:
+def slow_motion(frames: list[np.ndarray], k0: int, k1: int, fps: int,
+                skip: frozenset[int] = frozenset()) -> tuple[float, float, float]:
     """(zoom, tx, ty) of the camera from frame k0 to frame k1 + 1, chained over SLOW_BASE seconds at a time: a slow
     push moves a block a fraction of a pixel per frame, which video compression rounds away, but several frames apart
     it is a clear shift."""
@@ -401,7 +447,7 @@ def slow_motion(frames: list[np.ndarray], k0: int, k1: int, fps: int) -> tuple[f
     j = k0
     while j <= k1:
         b = min(j + k, k1 + 1)
-        m = step_motion(frames[j], frames[b])
+        m = step_motion(frames[j], frames[b], skip)
         if not m.get("flat") and m["diff"] < media.CUT_DIFF:
             zoom *= 1.0 + m["zoom"]
             tx += m["tx"]
@@ -412,7 +458,13 @@ def slow_motion(frames: list[np.ndarray], k0: int, k1: int, fps: int) -> tuple[f
 
 def moves_in_shot(k0: int, k1: int, steps: list[dict], whips: list[dict], snaps: list[dict], fps: int,
                   frames: list[np.ndarray] | None = None) -> tuple[dict, list[dict]]:
-    """The shot from step k0 to step k1 (both inside it): its base move and the moves inside it."""
+    """The shot from step k0 to step k1 (both inside it): its base move and the moves inside it. With the frames, the
+    shot's overlays are found and its steps measured again without them."""
+    skip = overlay_blocks(frames, k0, k1) if frames is not None else frozenset()
+    if skip:
+        steps = list(steps)
+        for k in range(k0, k1 + 1):
+            steps[k] = step_motion(frames[k], frames[k + 1], skip)
     seg = steps[k0:k1 + 1]
     t0, t1 = k0 / fps, (k1 + 1) / fps
     out = []
@@ -439,7 +491,7 @@ def moves_in_shot(k0: int, k1: int, steps: list[dict], whips: list[dict], snaps:
                         "after": "hold", "snap": True})
     base = [s for i, s in enumerate(seg) if i not in crash_steps]
     if frames is not None and len(seg) >= 2:      # the slow moves on a longer baseline, without the crash zooms
-        z_all, x_all, y_all = slow_motion(frames, k0, k1, fps)
+        z_all, x_all, y_all = slow_motion(frames, k0, k1, fps, skip)
         zoom = (1.0 + z_all) / crash_zoom - 1.0
         crash = [s for i, s in enumerate(seg) if i in crash_steps]
         pan_x, pan_y = x_all - sum(s["tx"] for s in crash), y_all - sum(s["ty"] for s in crash)

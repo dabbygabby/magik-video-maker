@@ -1,6 +1,6 @@
 {
  "version": 1,
- "made": "2026-11-25T20:06:11+05:30",
+ "made": "2026-11-25T20:19:17+05:30",
  "fps": 12,
  "seconds": 68.75,
  "cuts": [
@@ -21,10 +21,43 @@
   {
    "t0": 18.667,
    "t1": 68.667,
-   "move": "static"
+   "move": "pull_out",
+   "zoom": -0.044,
+   "rate": -0.001,
+   "shake": {
+    "px": 3.0,
+    "hz": 2.5,
+    "rot": 0.21
+   }
   }
  ],
- "moves": [],
+ "moves": [
+  {
+   "move": "handheld",
+   "t0": 18.75,
+   "t1": 68.667,
+   "dur": 49.917,
+   "px": 3.0,
+   "hz": 2.5,
+   "rot": 0.21,
+   "shot": 2,
+   "serves": [
+    "emphasis"
+   ]
+  },
+  {
+   "move": "pull_out",
+   "t0": 18.75,
+   "t1": 68.667,
+   "dur": 49.917,
+   "zoom": -0.044,
+   "rate": -0.001,
+   "shot": 2,
+   "serves": [
+    "emphasis"
+   ]
+  }
+ ],
  "moments": {
   "hook": {
    "n": 1,
@@ -54,7 +87,9 @@
    "n": 20,
    "moves": {
     "none": 18,
-    "cut": 2
+    "cut": 2,
+    "handheld": 1,
+    "pull_out": 1
    }
   }
  },
@@ -65,7 +100,23 @@
    "static": {
     "n": 0,
     "per_10s": 0.0,
-    "shot_share": 1.0
+    "shot_share": 0.667
+   },
+   "pull_out": {
+    "n": 1,
+    "per_10s": 0.15,
+    "shot_share": 0.333,
+    "dur_s": 49.92,
+    "zoom": 0.044,
+    "rate": 0.001
+   },
+   "handheld": {
+    "n": 1,
+    "per_10s": 0.15,
+    "shot_share": 0.0,
+    "dur_s": 49.92,
+    "px": 3.0,
+    "hz": 2.5
    }
   }
  }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "made": "2026-11-25T20:06:56+05:30",
+ "made": "2026-11-25T20:20:12+05:30",
  "fps": 12,
  "seconds": 66.58,
  "cuts": [
@@ -19,12 +19,17 @@
   {
    "t0": 0.0,
    "t1": 9.583,
-   "move": "static"
+   "move": "push_in",
+   "zoom": 0.107,
+   "rate": 0.011
   },
   {
    "t0": 9.583,
    "t1": 14.833,
-   "move": "static"
+   "move": "pan",
+   "dir": "down",
+   "travel": 0.062,
+   "rate": 0.012
   },
   {
    "t0": 14.833,
@@ -34,7 +39,10 @@
   {
    "t0": 16.25,
    "t1": 20.667,
-   "move": "static"
+   "move": "pan",
+   "dir": "down",
+   "travel": 0.116,
+   "rate": 0.027
   },
   {
    "t0": 20.667,
@@ -55,8 +63,8 @@
    "t0": 39.5,
    "t1": 45.083,
    "move": "push_in",
-   "zoom": 0.088,
-   "rate": 0.016
+   "zoom": 0.046,
+   "rate": 0.008
   },
   {
    "t0": 45.083,
@@ -77,11 +85,52 @@
  "moves": [
   {
    "move": "push_in",
+   "t0": 0.0,
+   "t1": 9.5,
+   "dur": 9.5,
+   "zoom": 0.107,
+   "rate": 0.011,
+   "shot": 0,
+   "serves": [
+    "hook",
+    "emphasis"
+   ]
+  },
+  {
+   "move": "pan",
+   "t0": 9.667,
+   "t1": 14.75,
+   "dur": 5.083,
+   "dir": "down",
+   "travel": 0.062,
+   "rate": 0.012,
+   "shot": 1,
+   "serves": [
+    "turn",
+    "emphasis"
+   ]
+  },
+  {
+   "move": "pan",
+   "t0": 16.333,
+   "t1": 20.583,
+   "dur": 4.25,
+   "dir": "down",
+   "travel": 0.116,
+   "rate": 0.027,
+   "shot": 3,
+   "serves": [
+    "turn",
+    "emphasis"
+   ]
+  },
+  {
+   "move": "push_in",
    "t0": 39.583,
    "t1": 45.0,
    "dur": 5.417,
-   "zoom": 0.088,
-   "rate": 0.016,
+   "zoom": 0.046,
+   "rate": 0.008,
    "shot": 7,
    "serves": [
     "reveal"
@@ -92,13 +141,14 @@
   "hook": {
    "n": 1,
    "moves": {
-    "none": 1
+    "push_in": 1
    }
   },
   "turn": {
    "n": 6,
    "moves": {
     "cut": 5,
+    "pan": 2,
     "none": 1
    }
   },
@@ -113,8 +163,10 @@
   "emphasis": {
    "n": 20,
    "moves": {
-    "none": 14,
-    "cut": 6
+    "none": 12,
+    "cut": 6,
+    "pan": 3,
+    "push_in": 2
    }
   },
   "cta": {
@@ -131,15 +183,23 @@
    "static": {
     "n": 0,
     "per_10s": 0.0,
-    "shot_share": 0.909
+    "shot_share": 0.636
    },
    "push_in": {
-    "n": 1,
-    "per_10s": 0.15,
-    "shot_share": 0.091,
-    "dur_s": 5.42,
-    "zoom": 0.088,
-    "rate": 0.016
+    "n": 2,
+    "per_10s": 0.3,
+    "shot_share": 0.182,
+    "dur_s": 7.46,
+    "zoom": 0.076,
+    "rate": 0.009
+   },
+   "pan": {
+    "n": 2,
+    "per_10s": 0.3,
+    "shot_share": 0.182,
+    "dur_s": 4.67,
+    "travel": 0.089,
+    "rate": 0.019
    }
   }
  }

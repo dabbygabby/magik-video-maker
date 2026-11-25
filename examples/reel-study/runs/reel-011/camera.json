@@ -1,6 +1,6 @@
 {
  "version": 1,
- "made": "2026-11-25T20:05:52+05:30",
+ "made": "2026-11-25T20:18:55+05:30",
  "fps": 12,
  "seconds": 77.92,
  "cuts": [
@@ -38,7 +38,9 @@
   {
    "t0": 0.0,
    "t1": 5.833,
-   "move": "static"
+   "move": "push_in",
+   "zoom": 0.034,
+   "rate": 0.006
   },
   {
    "t0": 5.833,
@@ -73,7 +75,10 @@
   {
    "t0": 19.0,
    "t1": 21.583,
-   "move": "static"
+   "move": "pan",
+   "dir": "up",
+   "travel": 0.057,
+   "rate": 0.024
   },
   {
    "t0": 21.583,
@@ -128,7 +133,14 @@
   {
    "t0": 44.083,
    "t1": 47.167,
-   "move": "static"
+   "move": "push_in",
+   "zoom": 0.057,
+   "rate": 0.02,
+   "shake": {
+    "px": 4.6,
+    "hz": 2.1,
+    "rot": 0.13
+   }
   },
   {
    "t0": 47.167,
@@ -148,7 +160,9 @@
   {
    "t0": 52.917,
    "t1": 56.25,
-   "move": "static"
+   "move": "push_in",
+   "zoom": 0.048,
+   "rate": 0.015
   },
   {
    "t0": 56.25,
@@ -186,12 +200,68 @@
    "move": "static"
   }
  ],
- "moves": [],
+ "moves": [
+  {
+   "move": "push_in",
+   "t0": 0.0,
+   "t1": 5.75,
+   "dur": 5.75,
+   "zoom": 0.034,
+   "rate": 0.006,
+   "shot": 0,
+   "serves": [
+    "hook",
+    "emphasis"
+   ]
+  },
+  {
+   "move": "pan",
+   "t0": 19.083,
+   "t1": 21.5,
+   "dur": 2.417,
+   "dir": "up",
+   "travel": 0.057,
+   "rate": 0.024,
+   "shot": 7,
+   "serves": []
+  },
+  {
+   "move": "handheld",
+   "t0": 44.167,
+   "t1": 47.083,
+   "dur": 2.917,
+   "px": 4.6,
+   "hz": 2.1,
+   "rot": 0.13,
+   "shot": 18,
+   "serves": []
+  },
+  {
+   "move": "push_in",
+   "t0": 44.167,
+   "t1": 47.083,
+   "dur": 2.917,
+   "zoom": 0.057,
+   "rate": 0.02,
+   "shot": 18,
+   "serves": []
+  },
+  {
+   "move": "push_in",
+   "t0": 53.0,
+   "t1": 56.167,
+   "dur": 3.167,
+   "zoom": 0.048,
+   "rate": 0.015,
+   "shot": 22,
+   "serves": []
+  }
+ ],
  "moments": {
   "hook": {
    "n": 1,
    "moves": {
-    "none": 1
+    "push_in": 1
    }
   },
   "turn": {
@@ -215,8 +285,9 @@
   "emphasis": {
    "n": 20,
    "moves": {
-    "none": 10,
-    "cut": 10
+    "cut": 10,
+    "none": 8,
+    "push_in": 2
    }
   },
   "cta": {
@@ -233,7 +304,31 @@
    "static": {
     "n": 0,
     "per_10s": 0.0,
-    "shot_share": 1.0
+    "shot_share": 0.867
+   },
+   "push_in": {
+    "n": 3,
+    "per_10s": 0.39,
+    "shot_share": 0.1,
+    "dur_s": 3.17,
+    "zoom": 0.048,
+    "rate": 0.015
+   },
+   "pan": {
+    "n": 1,
+    "per_10s": 0.13,
+    "shot_share": 0.033,
+    "dur_s": 2.42,
+    "travel": 0.057,
+    "rate": 0.024
+   },
+   "handheld": {
+    "n": 1,
+    "per_10s": 0.13,
+    "shot_share": 0.0,
+    "dur_s": 2.92,
+    "px": 4.6,
+    "hz": 2.1
    }
   }
  }

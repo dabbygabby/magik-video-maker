@@ -1,6 +1,6 @@
 {
  "version": 1,
- "made": "2026-11-25T20:06:02+05:30",
+ "made": "2026-11-25T20:19:06+05:30",
  "fps": 12,
  "seconds": 48.75,
  "cuts": [
@@ -29,8 +29,8 @@
    "t0": 0.0,
    "t1": 3.333,
    "move": "push_in",
-   "zoom": 0.032,
-   "rate": 0.01
+   "zoom": 0.064,
+   "rate": 0.02
   },
   {
    "t0": 3.333,
@@ -45,7 +45,9 @@
   {
    "t0": 7.333,
    "t1": 11.5,
-   "move": "static"
+   "move": "pull_out",
+   "zoom": -0.059,
+   "rate": -0.015
   },
   {
    "t0": 11.5,
@@ -55,7 +57,9 @@
   {
    "t0": 12.833,
    "t1": 15.083,
-   "move": "static"
+   "move": "pull_out",
+   "zoom": -0.037,
+   "rate": -0.018
   },
   {
    "t0": 15.083,
@@ -75,7 +79,9 @@
   {
    "t0": 20.0,
    "t1": 21.833,
-   "move": "static"
+   "move": "pull_out",
+   "zoom": -0.031,
+   "rate": -0.018
   },
   {
    "t0": 21.833,
@@ -85,7 +91,9 @@
   {
    "t0": 23.667,
    "t1": 27.667,
-   "move": "static"
+   "move": "pull_out",
+   "zoom": -0.045,
+   "rate": -0.012
   },
   {
    "t0": 27.667,
@@ -95,17 +103,23 @@
   {
    "t0": 28.917,
    "t1": 32.0,
-   "move": "static"
+   "move": "pull_out",
+   "zoom": -0.038,
+   "rate": -0.013
   },
   {
    "t0": 32.0,
    "t1": 33.917,
-   "move": "static"
+   "move": "push_in",
+   "zoom": 0.036,
+   "rate": 0.02
   },
   {
    "t0": 33.917,
    "t1": 38.5,
-   "move": "static"
+   "move": "pull_out",
+   "zoom": -0.063,
+   "rate": -0.014
   },
   {
    "t0": 38.5,
@@ -120,14 +134,16 @@
   {
    "t0": 41.75,
    "t1": 43.917,
-   "move": "static"
+   "move": "push_in",
+   "zoom": 0.035,
+   "rate": 0.018
   },
   {
    "t0": 43.917,
    "t1": 48.667,
    "move": "pull_out",
-   "zoom": -0.086,
-   "rate": -0.018
+   "zoom": -0.131,
+   "rate": -0.028
   }
  ],
  "moves": [
@@ -136,8 +152,8 @@
    "t0": 0.0,
    "t1": 3.25,
    "dur": 3.25,
-   "zoom": 0.032,
-   "rate": 0.01,
+   "zoom": 0.064,
+   "rate": 0.02,
    "shot": 0,
    "serves": [
     "hook"
@@ -145,11 +161,102 @@
   },
   {
    "move": "pull_out",
+   "t0": 7.417,
+   "t1": 11.417,
+   "dur": 4.0,
+   "zoom": -0.059,
+   "rate": -0.015,
+   "shot": 3,
+   "serves": [
+    "emphasis"
+   ]
+  },
+  {
+   "move": "pull_out",
+   "t0": 12.917,
+   "t1": 15.0,
+   "dur": 2.083,
+   "zoom": -0.037,
+   "rate": -0.018,
+   "shot": 5,
+   "serves": []
+  },
+  {
+   "move": "pull_out",
+   "t0": 20.083,
+   "t1": 21.75,
+   "dur": 1.667,
+   "zoom": -0.031,
+   "rate": -0.018,
+   "shot": 9,
+   "serves": [
+    "emphasis"
+   ]
+  },
+  {
+   "move": "pull_out",
+   "t0": 23.75,
+   "t1": 27.583,
+   "dur": 3.833,
+   "zoom": -0.045,
+   "rate": -0.012,
+   "shot": 11,
+   "serves": [
+    "turn"
+   ]
+  },
+  {
+   "move": "pull_out",
+   "t0": 29.0,
+   "t1": 31.917,
+   "dur": 2.917,
+   "zoom": -0.038,
+   "rate": -0.013,
+   "shot": 13,
+   "serves": []
+  },
+  {
+   "move": "push_in",
+   "t0": 32.083,
+   "t1": 33.833,
+   "dur": 1.75,
+   "zoom": 0.036,
+   "rate": 0.02,
+   "shot": 14,
+   "serves": [
+    "emphasis"
+   ]
+  },
+  {
+   "move": "pull_out",
+   "t0": 34.0,
+   "t1": 38.417,
+   "dur": 4.417,
+   "zoom": -0.063,
+   "rate": -0.014,
+   "shot": 15,
+   "serves": []
+  },
+  {
+   "move": "push_in",
+   "t0": 41.833,
+   "t1": 43.833,
+   "dur": 2.0,
+   "zoom": 0.035,
+   "rate": 0.018,
+   "shot": 18,
+   "serves": [
+    "turn",
+    "reveal"
+   ]
+  },
+  {
+   "move": "pull_out",
    "t0": 44.0,
    "t1": 48.667,
    "dur": 4.667,
-   "zoom": -0.086,
-   "rate": -0.018,
+   "zoom": -0.131,
+   "rate": -0.028,
    "shot": 19,
    "serves": []
   }
@@ -165,14 +272,17 @@
    "n": 5,
    "moves": {
     "cut": 3,
-    "none": 2
+    "none": 2,
+    "pull_out": 1,
+    "push_in": 1
    }
   },
   "reveal": {
    "n": 4,
    "moves": {
     "cut": 2,
-    "none": 2
+    "none": 2,
+    "push_in": 1
    }
   },
   "hit": {
@@ -185,7 +295,9 @@
    "n": 20,
    "moves": {
     "none": 13,
-    "cut": 7
+    "cut": 7,
+    "pull_out": 2,
+    "push_in": 1
    }
   }
  },
@@ -196,23 +308,23 @@
    "static": {
     "n": 0,
     "per_10s": 0.0,
-    "shot_share": 0.9
+    "shot_share": 0.5
    },
    "push_in": {
-    "n": 1,
-    "per_10s": 0.21,
-    "shot_share": 0.05,
-    "dur_s": 3.25,
-    "zoom": 0.032,
-    "rate": 0.01
+    "n": 3,
+    "per_10s": 0.62,
+    "shot_share": 0.15,
+    "dur_s": 2.0,
+    "zoom": 0.036,
+    "rate": 0.02
    },
    "pull_out": {
-    "n": 1,
-    "per_10s": 0.21,
-    "shot_share": 0.05,
-    "dur_s": 4.67,
-    "zoom": 0.086,
-    "rate": 0.018
+    "n": 7,
+    "per_10s": 1.44,
+    "shot_share": 0.35,
+    "dur_s": 3.83,
+    "zoom": 0.045,
+    "rate": 0.015
    }
   }
  }

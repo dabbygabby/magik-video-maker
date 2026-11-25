@@ -1,6 +1,6 @@
 {
  "version": 1,
- "made": "2026-11-25T20:05:46+05:30",
+ "made": "2026-11-25T20:18:47+05:30",
  "fps": 12,
  "seconds": 42.67,
  "cuts": [
@@ -40,7 +40,9 @@
   {
    "t0": 13.667,
    "t1": 14.667,
-   "move": "static"
+   "move": "pull_out",
+   "zoom": -0.031,
+   "rate": -0.037
   },
   {
    "t0": 14.667,
@@ -70,7 +72,10 @@
   {
    "t0": 28.333,
    "t1": 29.333,
-   "move": "static"
+   "move": "orbit",
+   "dir": "right",
+   "slide": 0.036,
+   "confidence": "low"
   },
   {
    "t0": 29.333,
@@ -106,18 +111,41 @@
    "t0": 41.333,
    "t1": 42.583,
    "move": "pull_out",
-   "zoom": -0.042,
-   "rate": -0.036
+   "zoom": -0.051,
+   "rate": -0.044
   }
  ],
  "moves": [
   {
    "move": "pull_out",
+   "t0": 13.75,
+   "t1": 14.583,
+   "dur": 0.833,
+   "zoom": -0.031,
+   "rate": -0.037,
+   "shot": 3,
+   "serves": [
+    "emphasis"
+   ]
+  },
+  {
+   "move": "orbit",
+   "t0": 28.583,
+   "t1": 29.167,
+   "dur": 0.583,
+   "slide": 0.036,
+   "dir": "right",
+   "confidence": "low",
+   "shot": 9,
+   "serves": []
+  },
+  {
+   "move": "pull_out",
    "t0": 41.417,
    "t1": 42.583,
    "dur": 1.167,
-   "zoom": -0.042,
-   "rate": -0.036,
+   "zoom": -0.051,
+   "rate": -0.044,
    "shot": 16,
    "serves": [
     "cta"
@@ -148,7 +176,8 @@
    "n": 20,
    "moves": {
     "none": 14,
-    "cut": 6
+    "cut": 6,
+    "pull_out": 2
    }
   },
   "cta": {
@@ -166,15 +195,22 @@
    "static": {
     "n": 0,
     "per_10s": 0.0,
-    "shot_share": 0.941
+    "shot_share": 0.824
    },
    "pull_out": {
+    "n": 2,
+    "per_10s": 0.47,
+    "shot_share": 0.118,
+    "dur_s": 1.0,
+    "zoom": 0.041,
+    "rate": 0.04
+   },
+   "orbit": {
     "n": 1,
     "per_10s": 0.23,
     "shot_share": 0.059,
-    "dur_s": 1.17,
-    "zoom": 0.042,
-    "rate": 0.036
+    "dur_s": 0.58,
+    "slide": 0.036
    }
   }
  }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "made": "2026-11-25T20:07:21+05:30",
+ "made": "2026-11-25T20:20:47+05:30",
  "fps": 12,
  "seconds": 42.25,
  "cuts": [
@@ -11,7 +11,9 @@
   {
    "t0": 0.0,
    "t1": 15.583,
-   "move": "static"
+   "move": "pull_out",
+   "zoom": -0.047,
+   "rate": -0.003
   },
   {
    "t0": 15.583,
@@ -24,12 +26,25 @@
    "move": "static"
   }
  ],
- "moves": [],
+ "moves": [
+  {
+   "move": "pull_out",
+   "t0": 0.0,
+   "t1": 15.5,
+   "dur": 15.5,
+   "zoom": -0.047,
+   "rate": -0.003,
+   "shot": 0,
+   "serves": [
+    "hook"
+   ]
+  }
+ ],
  "moments": {
   "hook": {
    "n": 1,
    "moves": {
-    "none": 1
+    "pull_out": 1
    }
   },
   "turn": {
@@ -72,7 +87,15 @@
    "static": {
     "n": 0,
     "per_10s": 0.0,
-    "shot_share": 1.0
+    "shot_share": 0.667
+   },
+   "pull_out": {
+    "n": 1,
+    "per_10s": 0.24,
+    "shot_share": 0.333,
+    "dur_s": 15.5,
+    "zoom": 0.047,
+    "rate": 0.003
    }
   }
  }
