@@ -87,9 +87,10 @@ the arm's `data-hand` point with the prop's `grip` on it, so it moves with the a
   The camera eases to the new shot's framing over 0.5 s at the boundary, then runs that shot's own move. The merged
   shot still gets its own `k` (its own `start`/`end`, `k.id`), but `k.el`, `k.all` search the whole merged shot and
   its fx/fg markup is wrapped (`#<id>-fxw`) and fades in at its start. Different setting or angle = a normal cut.
-- Actor `actions` (absolute times, besides the acting vocabulary): `walk_to {x, y, t, dur}` (the ground point travels
+- Actor `actions` (absolute times, besides the acting vocabulary): `walk_to {x, y, t, dur, mood}` (the ground point travels
   to x, y with eased ends; legs `#leg-l`/`#leg-r` swing ±18° around their hip pivots at ~2 steps/s in alternation, a 6 px
-  body bob; a rig without legs only bobs), `turn {view, facing, t}` (0.12 s squash-swap between pre-rendered
+  body bob; a rig without legs only bobs; a `mood` (angry, scared, tired, happy, sneaky) changes the swing, the stride,
+  the bob, the lean and the head, and a scared walk glances round, decision 0038), `turn {view, facing, t}` (0.12 s squash-swap between pre-rendered
   drawings), `pose_to {pose, t}` (0.15 s squash-swap). Acting after a swap works on the drawing that is visible.
   A later shot of the same group whose character entry has another pose / view / facing is an implicit swap at the
   shot's start.
@@ -172,7 +173,7 @@ variant) is drawn inside its hand, and `k.anchor(inst, name, t)` returns its anc
 | `k.anchor(inst, name, t)` | `{x, y}` of the prop's anchor (`beam`, `flame`, `grip`...) at absolute time t, in stage space (see above); null if unknown |
 | `k.part(cid, part, t?)` | a character group (the drawing visible at t, default the shot start), or a named group of a library prop (`k.part("cow","tail")`): `body`, `head`, `brows`, `eyes`, `eye-l`, `eye-r`, `mouth-closed`, `mouth-half`, `mouth-open`, `arm-l`, `arm-r`, or an accessory id |
 | `k.pivot(cid, part, t?)` | that part's (or the prop group's) pivot as an `svgOrigin` string, e.g. `"238 312"`: rotate arms and heads around it: `tl.to(k.part("mohit","arm-r"), {rotation: -40, svgOrigin: k.pivot("mohit","arm-r"), duration: .5}, t)` |
-| `k.act(cid, action, t, dur)` | play a vocabulary action (below) at time `t` |
+| `k.act(cid, action, t, dur, {speed, size})` | play a vocabulary action (below) at time `t`, at a speed and size (optional) |
 | `k.rand()` | seeded random number in [0, 1) for this shot (never use `Math.random`) |
 | `k.W`, `k.H` | 1080, 1920 |
 | `k.palette` | the series style colours: `ground`, `ink`, `accent`, `shadow` |
@@ -182,6 +183,12 @@ variant) is drawn inside its hand, and `k.anchor(inst, name, t)` returns its anc
 Pulses hold for `dur` (default 0.8 s) then ease back; moves persist until the shot ends. Every one follows the
 motion grammar (decision 0037) on its own: it winds up first, arrives past its pose and settles, the head trails body
 moves, squashes keep volume and steps arc. Don't add your own wind-ups or settles to these.
+
+Each acting entry has a `speed` and a `size` (decision 0038): `snap` arrives in about 0.1 s, `quick`, `normal`, `slow`
+in about 0.7 s (the release, wind-up and settle scale by the square root); `small` goes 0.6× as far, `big` 1.5×, `huge`
+2× (a snap or quick move a little further; every part has a limit, so faces never break), and big and huge moves hit
+past their pose and hold that extreme 2-4 frames before settling (an accent). The amounts below are `normal`. A look
+may animate characters on twos (a new pose every other frame) while the camera stays smooth.
 
 | Action | Kind | Effect |
 |---|---|---|
@@ -198,6 +205,7 @@ moves, squashes keep volume and steps arc. Don't add your own wind-ups or settle
 | `lean_in` | pulse | actor leans ~5° forward from the feet |
 | `step_back` / `step_forward` | move | actor steps 40·scale px away from / towards the way it faces, on a shallow arc, and settles |
 | `freeze` | move | no idle breathing from `t` to the shot end (dread) |
+| `hold` | move | the character keeps still for `dur`: a move it is in keeps its pose until the hold ends; breathing, sway and blinks pause |
 
 ### Hard rules for the creative layer (checked before rendering)
 

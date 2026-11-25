@@ -3,7 +3,8 @@
 The clip is made exactly like a reel (composer.assemble + the HyperFrames render), on a plain stage in the story's own
 colours, so what the creator sees is what the reels will do: breathing and blinks, looking around, the face acting, the
 mouth talking, the motion grammar every move follows (anticipation, follow-through, squash and stretch, arcs: decision
-0037), a rigged character's gestures (docs/rig.md), walking, turning, the other views and stances it has.
+0037), the acting choices (one move at each speed and each size, a hold, every walk mood: decision 0038), a rigged
+character's gestures (docs/rig.md), walking, turning, the other views and stances it has.
 The clip is saved next to the character's drawing as `characters/<id>_test.mp4` in the story's design folder.
 """
 from __future__ import annotations
@@ -16,7 +17,7 @@ from typing import Callable
 
 import numpy as np
 
-from reelgen import composer, render
+from reelgen import acting, composer, render
 from reelgen import rig as rigmod
 from reelgen import views as vw
 from reelgen import walks
@@ -67,8 +68,47 @@ def grammar_segments(rigged: bool) -> list[dict]:
     ]
 
 
+# a walk's pace in each mood (decision 0038): an angry walk is quicker, a tired or sneaky one slower
+MOOD_WALK = {"angry": 1.0, "scared": 1.2, "tired": 1.6, "happy": 1.2, "sneaky": 1.6}
+
+
+def acting_segments(rigged: bool) -> list[dict]:
+    """The acting choices (decision 0038): one move at each speed, then at each size (big and huge hold their extreme a
+    few frames, an accent), then a hold that keeps a gesture still for a beat. `choice` is the speed or size every
+    move of the segment has."""
+    move = "point_r" if rigged else "arm_raise_r"
+    big = "shrug" if rigged else "arm_raise_r"
+    segs = [{"label": f"Speed: {sp}", "dur": 2.4 if sp == "slow" else 1.6, "choice": {"speed": sp},
+             "acting": [(move, 0.3, 0.5)]} for sp in acting.SPEEDS]
+    segs += [{"label": f"Size: {sz}" + (" (an accent)" if sz in ("big", "huge") else ""), "dur": 1.7,
+              "choice": {"size": sz}, "acting": [(big, 0.3, 0.7), ("brows_raise", 0.3, 0.7), ("head_tilt_right", 0.3, 0.7)]}
+             for sz in acting.SIZES]
+    segs.append({"label": "Hold: a still beat", "dur": 2.6,
+                 "acting": [("fist_pump_r" if rigged else "arm_raise_r", 0.2, 0.3), ("hold", 0.6, 1.2)]})
+    return segs
+
+
+def mood_segments() -> list[dict]:
+    """Every walk mood (decision 0038): out to the right and back, at that mood's pace."""
+    out = []
+    for mood in acting.MOODS:
+        w = MOOD_WALK[mood]
+        out.append({"label": f"Walking {mood}", "dur": round(0.3 + w + 0.7 + w + 0.4, 2), "actions": [
+            {"kind": "walk_to", "t": 0.3, "dur": w, "x": WALK_X, "y": FEET_Y, "mood": mood},
+            {"kind": "walk_to", "t": round(1.0 + w, 2), "dur": w, "x": 0.5, "y": FEET_Y, "mood": mood}]})
+    return out
+
+
+def gestures_shown(rigged: bool) -> list[str]:
+    """Every gesture the character can play: a sided one once, with the right arm (the left is its mirror)."""
+    if not rigged:
+        return ["arm_raise_r", "arm_raise_l", "point_r", "point_l"]
+    return [g for g in rigmod.gesture_names() if not g.endswith("_l")]
+
+
 def segments(bchar: dict, rigged: bool) -> list[dict]:
-    """The moves, in order: {label, dur, acting: [(do, at, dur)], actions: [dict], talk: [(a, b)]}, times local."""
+    """The moves, in order: {label, dur, acting: [(do, at, dur)], actions: [dict], talk: [(a, b)], choice: {speed,
+    size}}, times local."""
     segs = [
         {"label": "Breathing and blinking", "dur": 2.0},
         {"label": "Looking around", "dur": 2.0, "acting": [("look_left", 0.1, 0.8), ("look_right", 1.0, 0.8)]},
@@ -85,8 +125,10 @@ def segments(bchar: dict, rigged: bool) -> list[dict]:
          "acting": [("step_back", 0.1, 0.7), ("step_forward", 0.9, 0.7)]},
     ]
     segs += grammar_segments(rigged)
-    gestures = rigmod.gesture_names() if rigged else ["arm_raise_r", "arm_raise_l", "point_r", "point_l"]
-    segs += [{"label": _hum(g), "dur": 1.5, "acting": [(g, 0.1, 0.9)]} for g in gestures]
+    segs += acting_segments(rigged)
+    # a repeating gesture (a wave, a clap) holds long enough to go round a few times
+    segs += [{"label": _hum(g), "dur": 2.0 if rigmod.cycle_period(g) else 1.5,
+              "acting": [(g, 0.1, 1.4 if rigmod.cycle_period(g) else 0.9)]} for g in gestures_shown(rigged)]
     segs += [
         # a walk turns the character the way it goes and back when it stops (reelgen/walks.py, decision 0032)
         # (a walk's pace, not a shuffle: about two strides each way, decision 0033)
@@ -97,6 +139,7 @@ def segments(bchar: dict, rigged: bool) -> list[dict]:
         {"label": "Turning", "dur": 1.6, "actions": [{"kind": "turn", "t": 0.2, "facing": "right"},
                                                      {"kind": "turn", "t": 0.9, "facing": "left"}]},
     ]
+    segs += mood_segments()
     turned = [v for v in vw.VIEWS if (bchar.get("views") or {}).get(v)]
     if turned:      # the turnaround (decision 0030): every drawn angle, held, then back to the front
         hold = 0.9
@@ -113,7 +156,8 @@ def segments(bchar: dict, rigged: bool) -> list[dict]:
 
 def _action(a: dict, t0: float) -> dict:
     base = {"kind": a["kind"], "t": round(t0 + a["t"], 3), "dur": a.get("dur"), "x": a.get("x"), "y": a.get("y"),
-            "view": a.get("view"), "facing": a.get("facing"), "pose": a.get("pose"), "hand": None, "to": None}
+            "view": a.get("view"), "facing": a.get("facing"), "pose": a.get("pose"), "hand": None, "to": None,
+            "mood": a.get("mood")}
     if base["dur"] is not None:
         base["dur"] = round(base["dur"], 3)
     return base
@@ -121,11 +165,12 @@ def _action(a: dict, t0: float) -> dict:
 
 def build_plan(bchar: dict, rigged: bool, story: str) -> tuple[dict, list[tuple[float, float]]]:
     """(the one-shot plan, the talking windows in absolute seconds)."""
-    acting, actions, talk, caps = [], [], [], []
+    moves, actions, talk, caps = [], [], [], []
     t = 0.0
     for i, s in enumerate(segments(bchar, rigged)):
         for do, at, dur in s.get("acting") or []:
-            acting.append({"t": round(t + at, 3), "do": do, "dur": round(dur, 3)})
+            moves.append({"t": round(t + at, 3), "do": do, "dur": round(dur, 3), "speed": "normal", "size": "normal",
+                          **(s.get("choice") or {})})
         actions += [_action(a, t) for a in s.get("actions") or []]
         talk += [(round(t + a, 3), round(t + b, 3)) for a, b in s.get("talk") or []]
         caps.append({"id": f"cap-{i}", "text": s["label"], "start": round(t + 0.05, 3),
@@ -136,7 +181,7 @@ def build_plan(bchar: dict, rigged: bool, story: str) -> tuple[dict, list[tuple[
             "beat": "animation test", "framing": "wide", "transition_in": "cut",
             "camera": {"type": "static", "from": ZOOM, "to": ZOOM, "focus_x": 0.5, "focus_y": FOCUS_Y},
             "characters": [{"id": bchar["id"], "pose": "standing", "view": "front", "x": 0.5, "y": FEET_Y, "scale": 1,
-                            "facing": "right", "acting": acting, "actions": actions,
+                            "facing": "right", "acting": moves, "actions": actions,
                             "speaking": [{"start": a, "end": b} for a, b in talk]}],
             "props": [], "fx": [], "transition_out": "cut"}
     have = ["front", *[v for v in vw.VIEWS if (bchar.get("views") or {}).get(v)]]

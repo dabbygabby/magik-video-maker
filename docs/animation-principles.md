@@ -2,8 +2,9 @@
 
 Source: Alan Becker, "12 Principles of Animation (Official Full Series)" (after Frank Thomas and Ollie Johnston),
 transcript in `reports/12 principles of animation transcript.md`. Status as of 25 Nov 2026, after the angles work
-(ADR 0030-0034) and phase A, the motion grammar (ADR 0037: principles 1, 2, 5, 6 and 7 are done). Goal: every
-principle is in the kit, the planner or the drawings, and each one is checked by code.
+(ADR 0030-0034), phase A, the motion grammar (ADR 0037: principles 1, 2, 5, 6 and 7 are done) and phase B, acting
+choices (ADR 0038: principles 8, 9 and 10 are done). Goal: every principle is in the kit, the planner or the drawings,
+and each one is checked by code.
 
 Where things live today:
 - **Kit:** `assets/kit/kit.js`, which plays acting moves on drawn groups (`pulse`, `seq`), walks, turns and idle life.
@@ -190,6 +191,15 @@ Living things move on curves; straight in-betweens look mechanical.
 Smaller actions that support the main one and tell how it's done (an angry walk: fists, bobbing head), without
 stealing it.
 
+> **Done (phase B, ADR 0038).** 21 new rig gestures, each with a profile version and checked on all 39 library rigs
+> and the side rigs (`scripts/check_gestures.py`): hand to chin, hand over mouth, wiping a tear, rubbing hands, clenched
+> fists, hugging oneself, scratching the head, facepalm, covering the ears, shh, beckoning, crossed arms, hands on
+> hips, wave, clap, and namaste, pleading hands, tauba (both earlobes), a hand on the heart, a finger wag, a forehead
+> slap. Repeating ones (wave, clap, rubbing, a finger wag...) go back and forth while they hold (`cycle`). Walk moods
+> (angry, scared, tired, happy, sneaky) in the side rig's gait and the drawn walk. Planner rules: one main action a
+> moment, secondary actions colour it and get their own beat when they matter; a plan check stops a hand covering the
+> face while a held expression is the point of the moment (`acting.face_cover_problems`). Fidgeting is left out.
+
 - **Have:** breathing, blinks, idle sway, and looks and brows the planner can add.
 - **Missing:**
   - **Vocabulary:** no hand to face or chin, wiping a tear, covering the mouth, rubbing hands, clenched fists,
@@ -210,6 +220,14 @@ stealing it.
 How many frames a move takes changes what it means: the same head move is a hit, a dodge, a "come here" or a
 stretch.
 
+> **Done (phase B, ADR 0038).** Every acting move and gesture has a `speed` (snap about 0.1 s in, quick, normal, slow
+> about 0.7 s); the release, the wind-up and the settle scale by the square root, so a snap still winds up. Defaults
+> come from the script (a shocked or scared line snaps, a thoughtful or sad one is slow, a gesture may have its own) and
+> the planner may override them. `hold` keeps a character still for a beat (its move keeps its pose, breathing, sway
+> and blinks pause). A look may animate on twos or threes (`style.on_twos`, `motion_steps`): character tweens and rig
+> poses step on the clip's grid while the camera stays smooth. On twos is the look writer's judgement, not measured
+> from reels (a whole frame's change is mostly the camera and the cuts).
+
 - **Have:** the planner sets how long a move holds (`dur`).
 - **Missing:**
   - **Speed as an acting choice:** gestures are always 0.3 s in and 0.4 s out, face moves 0.25 s, whatever the
@@ -228,6 +246,12 @@ stretch.
 ## 10. Exaggeration
 Push the essence of a pose or feeling until it reads: sadder, wilder, more convincing, not more distorted. Quick
 moves need more.
+
+> **Done (phase B, ADR 0038).** Every move has a `size` (small 0.6×, normal, big 1.5×, huge 2×); snaps push 20 % and
+> quick moves 10 % further; the look's cartoony dial scales every size (its square root); nothing goes past 2.2× and
+> each face part has its own limit. Big and huge moves hold their extreme 2 and 4 frames (an accent). Defaults: the
+> subject of the hook, a turn, a proof and the reveal moves big, listeners react small; a plan check wants at least
+> one big move on the subject of every reveal and turn (`acting.beat_move_problems`).
 
 - **Have:** nothing. Amplitudes are fixed (eyes 1.28×, head tilt 8°, lean 5°, brows −14 px).
 - **Missing:**
@@ -287,7 +311,7 @@ Characters are pleasing or interesting (villains too): clear shapes, played prop
 | Phase | Principles | Where | Effort |
 |---|---|---|---|
 | **A. Motion grammar** (automatic, every reel) — **done, ADR 0037** | 2 anticipation, 5 follow-through and overlap, 1 squash and stretch, 7 arcs, 6 impacts | `hose.js` (mix, track), `rig.py`, `kit.js` acting, walks, swaps | Large |
-| **B. Acting choices** (the planner directs them) | 9 timing (speed, holds, on twos), 10 exaggeration (size, accents), 8 secondary action (gestures, walk moods, rules) | schema, rulebook, `kit.js`, `poses.json` | Large |
+| **B. Acting choices** (the planner directs them) — **done, ADR 0038** | 9 timing (speed, holds, on twos), 10 exaggeration (size, accents), 8 secondary action (gestures, walk moods, rules) | schema, rulebook, `kit.js`, `poses.json` | Large |
 | **C. Staging** | 3 (looking room, thirds, one focus, holds, read time; camera height last) | `staging.py`, plan checks, rulebook; camera height needs set drawings | Medium, plus large for camera height |
 | **D. Drawings** | 4 drag layer, 11 weight and anti-twinning, 12 appeal checks | cast contract and prompts, `rig_convert`, `kit.js` drag simulation, cast checks | Large |
 

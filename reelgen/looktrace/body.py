@@ -987,8 +987,10 @@ def check_figure(svg: str, cfg: dict | None = None, *, changes: dict | None = No
         out["problems"].append("rig: the legs were not rigged (arms only): " + "; ".join(n for n in res["notes"] if "leg" in n)[:200])
     cover = face_cover(rig)
     out["cover"] = cover
+    from reelgen import rig as R
     for name, share in cover.items():
-        if share > FACE_COVER_MAX:
+        # a facepalm, a hand over the mouth or "shh" covers the face on purpose (decision 0038)
+        if share > FACE_COVER_MAX and not R.covers_face(name.split(R.CYCLE)[0]):
             out["problems"].append(f"rig: in the pose {name} an arm or a hand covers {100 * share:.0f} % of the eyes and mouth")
     for side in "lr":
         arm = rig["arms"][side]

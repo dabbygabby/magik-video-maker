@@ -312,7 +312,8 @@ def test_schema_v2_closed_and_extended():
     assert actor_p["view"]["enum"] == ["front", "three_quarter", "side", "back"] and "acting" in actor_p
     assert actor_p["heading"]["enum"][:2] == ["camera", "camera_right"] and actor_p["heading"]["enum"][-1] == "none"
     assert set(actor_p["actions"]["items"]["properties"]) == {"kind", "t", "dur", "x", "y", "view", "facing", "heading", "pose",
-                                                                   "hand", "to"}
+                                                                   "hand", "to", "speed", "mood"}   # acting choices (0038)
+    assert set(actor_p["acting"]["items"]["properties"]) == {"t", "do", "dur", "speed", "size"}
     assert actor_p["actions"]["items"]["properties"]["kind"]["enum"] == ["walk_to", "turn", "pose_to", "reach"]
     assert set(shot["props"]["items"]["properties"]) == {"id", "x", "y", "scale", "held_by", "hand", "aim", "enter_t",
                                                          "motion", "heading"}       # a prop faces somewhere (0034)

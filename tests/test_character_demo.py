@@ -20,7 +20,9 @@ RAVI = {"id": "ravi", "name": "Ravi", "svg": "characters/ravi.svg"}
 def test_a_rigged_character_plays_every_gesture_a_drawing_only_the_old_arm_moves():
     rigged = [s["label"] for s in ct.segments(RAVI, True)]
     drawn = ct.segments(RAVI, False)
-    assert all(ct._hum(g) in rigged for g in rigmod.gesture_names())
+    # every gesture, a sided one once with the right arm (the left is its mirror; decision 0038)
+    assert all(ct._hum(g) in rigged for g in rigmod.gesture_names() if not g.endswith("_l"))
+    assert {g[:-2] for g in rigmod.gesture_names() if g.endswith("_l")} <= {g[:-2] for g in ct.gestures_shown(True)}
     played = {do for s in drawn for do, _, _ in s.get("acting") or []}
     assert not played & set(rigmod.gesture_names()) and {"arm_raise_r", "point_l"} <= played
     for segs in (ct.segments(RAVI, True), drawn):
@@ -48,7 +50,8 @@ def test_plan_is_one_shot_with_known_moves_labels_and_talk():
     assert all(a["do"] in s5_plan.ACTIONS for a in actor["acting"])
     assert all(0 < a["t"] and a["t"] + a["dur"] < plan["duration"] for a in actor["acting"])
     kinds = [a["kind"] for a in actor["actions"]]
-    assert kinds.count("walk_to") == 2 and kinds.count("turn") >= 2       # walks get their own turns (decision 0032)
+    # the plain walk and every mood's walk (decision 0038), out and back; walks get their own turns (decision 0032)
+    assert kinds.count("walk_to") == 2 * (1 + len(ct.acting.MOODS)) and kinds.count("turn") >= 2
     assert actor["speaking"] == [{"start": a, "end": b} for a, b in talk] and len(talk) == 2
     caps = plan["captions"]
     assert [c["text"] for c in caps] == [s["label"] for s in segs]

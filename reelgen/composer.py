@@ -25,6 +25,7 @@ from reelgen.hello import _mulberry32, mouth_keys
 from reelgen import kitsettings as ks
 from reelgen import orbit
 from reelgen import prop_angles
+from reelgen import acting
 from reelgen import rig as rigmod
 from reelgen import styles
 from reelgen.job import Job, StageError
@@ -1040,7 +1041,7 @@ def actor_plan(shots: list[dict]) -> dict:
 
 
 def rig_items(cid: str, shots: list[dict], hose: dict, table: dict, sc: float, ground: tuple[float, float],
-              props: dict) -> list[dict]:
+              props: dict, cfg: dict | None = None) -> list[dict]:
     """What a rigged actor does with its limbs over a group, as items for rig.track: gestures (and the old arm
     actions) from `acting`, and `reach` actions. A reach goes to a spot on the actor's own body or to a free-standing
     library prop of the group; `props` is {instance or library id: (lib_props entry, prop asset)}. The prop's grip
@@ -1055,7 +1056,14 @@ def rig_items(cid: str, shots: list[dict], hose: dict, table: dict, sc: float, g
                 continue
             for a in ch.get("acting") or []:
                 if action_name(a) in names and isinstance(a.get("t"), (int, float)):
-                    items.append({"t": float(a["t"]), "pose": action_name(a), "hold": float(a.get("dur") or 0.8)})
+                    # its speed, size and accent (decision 0038); a repeating gesture goes back and forth as it holds
+                    it = {"t": float(a["t"]), "pose": action_name(a), "hold": float(a.get("dur") or 0.8),
+                          **acting.rig_move(a, cfg)}
+                    period = rigmod.cycle_period(action_name(a))
+                    if period and action_name(a) + rigmod.CYCLE in table:
+                        it["cycle"] = {"pose": action_name(a) + rigmod.CYCLE,
+                                       "period": round(period * acting.timing(acting.speed_of(a), cfg)["out"], 3)}
+                    items.append(it)
             acts = [a for a in ch.get("actions") or [] if isinstance(a.get("t"), (int, float))]
             for a in acts:
                 if action_name(a) != "reach":
@@ -1079,7 +1087,8 @@ def rig_items(cid: str, shots: list[dict], hose: dict, table: dict, sc: float, g
                                               gy0 + (sy - py * H) / sc - float(rest.get("body_y") or 0), hand)
                 else:
                     continue
-                items.append({"t": float(a["t"]), "pose": pose, "hold": float(a.get("dur") or 1.0)})
+                items.append({"t": float(a["t"]), "pose": pose, "hold": float(a.get("dur") or 1.0),
+                              **acting.rig_move(a, cfg, reach=True)})
     return items
 
 
@@ -1233,6 +1242,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     """`shifts` ({shot id: seconds}, a hook variant): those shots' code was written for the main video's timeline and
     the kit runs it shifted by that many seconds (REEL.shift). No shifts: the page is exactly the main's."""
     creative = _with_default_coords(creative)
+    # a `hold` keeps the moves it catches in their pose until it ends (decision 0038); the page and the rigs see that
+    plan = {**plan, "shots": acting.apply_holds(plan["shots"], ks.with_dial(cfg))}
     out_dir = Path(out_dir)
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -1490,7 +1501,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                 free = [p for p in props if not p["held_by"]]
                 reel_actors[hid][cid]["track"] = rigmod.track(g["start"], rig_items(
                     cid, members, hoses[rk], rig_tables[rk], sc, (gx0, gy0),
-                    {p["inst"]: (p, free_asset(p)[0]) for p in free} | {p["id"]: (p, free_asset(p)[0]) for p in reversed(free)}),
+                    {p["inst"]: (p, free_asset(p)[0]) for p in free} | {p["id"]: (p, free_asset(p)[0]) for p in reversed(free)},
+                    ks.with_dial(cfg)),
                     antic=ks.anticipation(cfg))      # every gesture winds up first (decision 0037)
         # ground library props (held ones live inside their actor's arm group)
         reel_props[hid] = {}

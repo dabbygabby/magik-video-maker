@@ -12,15 +12,34 @@ numbers instead of a separate drawing. Built 20 Nov 2026 from the prototype in `
 | Python side | `reelgen/rig.py` | Pose table per character, pose tracks, reach targets, bible helpers. |
 | A character's rig | `library/cast/<id>/hose.json` → copied to `characters/<id>_hose.json` in a story | Joints, limb sizes and colours, the character's own torso, head, hands and shoes as markup, and `stances`. |
 | Pose sheet | `scripts/rig_sheet.py <hose.json> <out.png>` | Every gesture and spot, standing and in each stance. Look at it after changing a pose. |
+| Library check | `scripts/check_gestures.py [-v]` | Every gesture (both sides, every cycle pose) and spot on every rig in `library/cast` and the side rigs, with the real runtime: fails when a front pose misses its target by more than 3 units or any pose throws. Run it after changing `poses.json`. |
 | Animation test | `reelgen/character_demo.py` (Cast step → "Watch it move") | A labelled clip of the character playing every gesture, face move, the mouth, a walk and turns, rendered like a reel (ADR 0028). |
 
 ## What a rigged character can do
 
 - **Stances** (`pose` in the plan): `standing` always, plus the ones in the hose file's `stances` (Arjun: `sitting`, with
   his own armchair drawn behind him). Other poses (`kneeling`, `lying`) and the three-quarter view stay drawings.
-- **Gestures** (`acting[].do`): explain_l/r, shrug, count, hands_on_head, slump, fist_pump_l/r, phone_l/r, hold_up_l/r.
-  The old arm_raise_l/r and point_l/r are played as gestures too. A gesture arrives in 0.3 s, holds for `dur`, and goes
-  back in 0.4 s. It is layered on the stance, so a seated character gestures seated.
+- **Gestures** (`acting[].do`): explain_l/r, shrug, count, hands_on_head, slump, fist_pump_l/r, phone_l/r, hold_up_l/r,
+  and since decision 0038 hand_to_chin_l/r, hand_over_mouth_l/r, wipe_tear_l/r, rub_hands, clenched_fists, hug_self,
+  scratch_head_l/r, facepalm_l/r, cover_ears, shh_l/r, beckon_l/r, arms_crossed, hands_on_hips, wave_l/r, clap, and the
+  Indian set: namaste, pleading, tauba (both earlobes, apology), hand_on_heart_l/r (kasam), finger_wag_l/r ("nahi
+  nahi"), forehead_slap_l/r ("arre yaar"). The old arm_raise_l/r and point_l/r are played as gestures too. At normal
+  speed a gesture arrives in 0.3 s, holds for `dur`, and goes back in 0.4 s. It is layered on the stance, so a seated
+  character gestures seated.
+- **Acting choices** (decision 0038): a gesture's `speed` scales its arrive and release times and its wind-up
+  (`rig.track` item fields `in`, `out`, `antic`), its `size` makes the pose that much further from the stance (a pose
+  key's `size`: hose.js `Rig.amp` takes the body channels all the way and the arm angles half way; a hand sent to a
+  spot still lands there; joint limits clamp the rest), and a big or huge one hits an extreme (`accent`, `extreme`),
+  holds it 2-4 frames and settles (`settle`).
+- **Library fields** a gesture in `poses.json` may carry: `cycle {pose, period}` (a repeating gesture: while it holds it
+  goes back and forth to that pose, which the table names `<gesture>~b`: wave, clap, rubbing hands, scratching, a finger
+  wag, beckoning, pleading, tauba), `profile` (its own numbers for side-view rigs where the front's would put a hand
+  inside the head or the torso), `covers_face` (a hand over part of the face: the plan check keeps it off a held
+  expression that is the point of the moment) and `speed` (its own speed when the moment sets none: a forehead slap
+  snaps, wiping a tear is slow). Spots: head, ear, chin, chest, hip, and mouth, forehead, heart.
+- **Walk moods** (decision 0038): a side-rig walk's `mood` (hose.js `MOODS`: angry, scared, tired, happy, sneaky)
+  changes the stride and cadence, the arm swing, the lean and the lift, and holds a posture over the walk (a hunch, a
+  slump, a crouch, sneaking hands held up, fists, a bouncy dip on each contact).
 - **Reach** (`actions[]`, kind `reach`, with `hand` and `to`): a hand goes to a spot on the character's own body (head,
   ear, chin, chest, hip) or to the grip point of a prop in the shot that nobody holds.
 - **Holding**: a prop held by a rigged character sits in the hand's own frame, so it follows the hand in every pose.

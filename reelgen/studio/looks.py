@@ -48,7 +48,8 @@ LOOK_SCHEMA = _obj({
     "summary": _S, "house_style": _S, "sets": _S, "motion": _S,
     "style": _obj({"ground": _HEX, "ink": _HEX, "accent": _HEX, "shadow": _HEX,
                    "lighting": _S, "texture": _S, "motion": _S, "mood_rules": _S,
-                   "cartoon": {"type": "number"}}),            # the cartoony dial, 0-1 (decision 0037)
+                   "cartoon": {"type": "number"},              # the cartoony dial, 0-1 (decision 0037)
+                   "on_twos": _B}),                            # characters' poses every other frame (decision 0038)
     "palette": {"type": "array", "items": _HEX},
     "render": _obj({
         "grain": _B, "vignette": _B, "dust": _B,
@@ -76,6 +77,8 @@ def validate_look(data: Any) -> None:
     c = style.get("cartoon")
     if c is not None and (isinstance(c, bool) or not isinstance(c, (int, float)) or not 0 <= c <= 1):
         raise ValueError(f"style.cartoon must be a number from 0 to 1, got {c!r}")
+    if style.get("on_twos") is not None and not isinstance(style.get("on_twos"), bool):
+        raise ValueError(f"style.on_twos must be true or false, got {style.get('on_twos')!r}")
     palette = data.get("palette")
     if not isinstance(palette, list) or not 5 <= len(palette) <= 9:
         raise ValueError("palette must list 5 to 9 colours")
@@ -244,7 +247,9 @@ _FALLBACK_STYLE = {"ground": "#f6efe0", "ink": "#1f2a44", "accent": "#f2b632", "
 def _dial_fact(look_id: str) -> list[tuple[str, str]]:
     """The look's cartoony dial for its page (decision 0037), when it has one."""
     dial = look_motion.cartoon(look_id)
-    return [("Characters move", f"{look_motion.dial_text(dial[0])} ({dial[0]:g}, {dial[1]})")] if dial else []
+    st = look_motion.steps(look_id)
+    return ([("Characters move", f"{look_motion.dial_text(dial[0])} ({dial[0]:g}, {dial[1]})")] if dial else []) + \
+        ([("Poses", look_motion.steps_text(st[0]))] if st else [])
 
 
 def _look_md(name: str, ans: dict) -> str:

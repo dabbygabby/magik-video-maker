@@ -16,7 +16,8 @@ from rich.table import Table
 from reelgen.captions import group_captions, group_kwargs
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
-from reelgen import rulebook
+from reelgen import rulebook, scriptgen
+from reelgen import acting as actmod
 from reelgen import rig as rigmod
 from reelgen import camera_angles, camera_playbook, orbit, prop_angles, staging, walks
 
@@ -26,7 +27,7 @@ OUTPUTS = ["plan.json"]
 ACTIONS = ["brows_raise", "brows_furrow", "eyes_wide", "eyes_narrow", "look_left", "look_right", "look_up",
            "look_down", "head_tilt_left", "head_tilt_right", "nod", "head_shake", "flinch", "shiver",
            "arm_raise_l", "arm_raise_r", "point_l", "point_r", "lean_in", "step_back", "step_forward", "freeze",
-           "scared"]
+           "scared", "hold"]
 ACTION_HELP = {
     "brows_raise": "brows go up (surprise, curiosity)",
     "brows_furrow": "brows go down and in (worry, anger)",
@@ -52,12 +53,19 @@ ACTION_HELP = {
     "freeze": "all idle breathing stops from this moment to the end of the shot (dread)",
     "scared": "a frightened face held for `dur` (up to the shot's end): eyes wide, brows up and pinched, the smile "
               "gone (mouth a small open gasp unless the character is speaking); horror, fear, shock",
+    "hold": "the character keeps still for `dur`: a move it is in keeps its pose until the hold ends, breathing, sway "
+            "and blinks pause (a beat to land, a stunned stillness)",
 }
 # Whole-arm gestures of a character with a rubber-hose rig (docs/rig.md). The kit plays them as poses of jointed
 # limbs; a character without a rig can't do them, and validate_plan says so.
 GESTURES = rigmod.gesture_help()
 ACTIONS = ACTIONS + list(GESTURES)
 ACTION_HELP.update({k: f"{v}; only for a `jointed` character, standing or sitting in front view" for k, v in GESTURES.items()})
+# acting choices (decision 0038): every move's speed and size; "auto" takes the default from the script
+SPEEDS = list(actmod.SPEEDS)
+SIZES = list(actmod.SIZES)
+MOODS = list(actmod.MOODS)
+AUTO = actmod.AUTO
 CAMERA_TYPES = ["static", "push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "drift",
                 "crash_zoom", "whip_pan", "orbit_left", "orbit_right"]
 ORBIT_MIN = 1.2          # an orbit needs this long to read as a move round someone
@@ -421,6 +429,12 @@ def validate_plan(data: dict, ctx: dict) -> None:
                 if not 0.1 <= ac["dur"] <= 6:
                     errs.append(f"{sid}: {cid} acting {ac['do']} dur={ac['dur']} must be 0.1-6 s. Set dur to 6 or less "
                                 f"(for freeze, step_back and step_forward dur is ignored: they last to the end of the shot).")
+                if ac.get("speed") not in (None, AUTO, *SPEEDS):
+                    errs.append(f"{sid}: {cid} acting {ac['do']} speed {ac.get('speed')!r}: use one of "
+                                f"{', '.join(SPEEDS)} or {AUTO!r}.")
+                if ac.get("size") not in (None, AUTO, *SIZES):
+                    errs.append(f"{sid}: {cid} acting {ac['do']} size {ac.get('size')!r}: use one of "
+                                f"{', '.join(SIZES)} or {AUTO!r}.")
             for sp in c["speaking"]:
                 if sp["start"] >= sp["end"]:
                     errs.append(f"{sid}: {cid} speaking interval {sp['start']}-{sp['end']} must have start < end.")
@@ -865,7 +879,8 @@ SERIES_SHOT_MIN, SERIES_SHOT_MAX = 1.5, 6.0
 LINE_SNAP_TOL = 0.3          # a shot start this close to a line start snaps onto it
 MAX_CUTS_PER_SCENE = 2
 SERIES_ACTION_HELP = {
-    "walk_to": "walk to ground point x,y over dur seconds starting at t (cross the frame, approach, back away)",
+    "walk_to": "walk to ground point x,y over dur seconds starting at t (cross the frame, approach, back away); "
+               "`mood` gives the walk an attitude: " + ", ".join(actmod.MOODS) + " (\"none\": a plain walk)",
     "turn": "at t, face a new `heading` in the place (look at something, turn away); code picks the drawing",
     "pose_to": "at t, change to another pose (kneel down, sit up, lie still)",
     "reach": "from t, `hand` (l or r) goes to `to` and stays for dur seconds, then goes back; `to` is a spot on the "
@@ -888,12 +903,14 @@ PLAN_SCHEMA_V2 = _obj({
         "characters": _arr(_obj({
             "id": _S, "pose": _enum(POSES), "view": _enum(VIEWS), "x": _N, "y": _N, "scale": _N,
             "facing": _enum(["left", "right"]), "heading": _enum(HEADINGS + [KEEP]),
-            "acting": _arr(_obj({"t": _N, "do": _enum(ACTIONS), "dur": _N})),
+            "acting": _arr(_obj({"t": _N, "do": _enum(ACTIONS), "dur": _N,
+                                 "speed": _enum(SPEEDS + [AUTO]), "size": _enum(SIZES + [AUTO])})),
             "actions": _arr(_obj({
                 "kind": _enum(ACTION_KINDS), "t": _N, "dur": _N, "x": _N, "y": _N,
                 "view": _enum(VIEWS + [KEEP]), "facing": _enum(["left", "right", KEEP]),
                 "heading": _enum(HEADINGS + [KEEP]), "pose": _S,
                 "hand": _enum(HANDS + [KEEP]), "to": _S,
+                "speed": _enum(SPEEDS + [AUTO]), "mood": _enum(MOODS + [KEEP]),
             })),
             "speaking": _arr(_obj({"start": _N, "end": _N})),
         })),
@@ -970,8 +987,8 @@ def normalize_series_shots(shots: list[dict]) -> list[dict]:
     """Null the fields that don't apply: a prop that isn't held has no hand; an action keeps only the fields
     its kind uses."""
     out = copy.deepcopy(shots)
-    keep = {"walk_to": {"x", "y", "dur"}, "turn": {"view", "facing", "heading"}, "pose_to": {"pose"},
-            "reach": {"dur", "hand", "to"}}
+    keep = {"walk_to": {"x", "y", "dur", "mood"}, "turn": {"view", "facing", "heading"}, "pose_to": {"pose"},
+            "reach": {"dur", "hand", "to", "speed"}}
     blank = (None, "", KEEP)
     for s in out:
         _absolute_times(s)
@@ -992,7 +1009,9 @@ def normalize_series_shots(shots: list[dict]) -> list[dict]:
             if c.get("heading") in blank:
                 c["heading"] = None
             for ac in c.get("actions", []):
-                for k in ("dur", "x", "y", "view", "facing", "heading", "pose", "hand", "to"):
+                for k in ("dur", "x", "y", "view", "facing", "heading", "pose", "hand", "to", "speed", "mood"):
+                    if k not in ac and k in ("speed", "mood"):
+                        continue                      # older plans have no acting choices
                     if k not in keep.get(ac.get("kind"), set()) or ac.get(k) in blank:
                         ac[k] = None
     return out
@@ -1150,7 +1169,9 @@ def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
                 p["scale"] = held[p["id"]]
     # the camera circles round the subject: the drawings follow it (0035); staging may calm a camera, so prune after
     shots = orbit.plan(shots, ctx.get("cameras") or {}, ctx.get("views_of") or {}, ctx.get("orbit_deg", orbit.ORBIT_DEG))
-    return orbit.prune(staging.stage(shots, staging_geo(ctx)), ctx.get("views_of") or {})
+    shots = orbit.prune(staging.stage(shots, staging_geo(ctx)), ctx.get("views_of") or {})
+    # every move's speed and size: the planner's, else the default from the script's beats (decision 0038)
+    return actmod.apply_defaults(shots, ctx.get("lines"), ctx.get("beats"))
 
 
 def apply_disguises(shots: list[dict], disguises: list[dict] | None) -> list[dict]:
@@ -1218,6 +1239,8 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
         min_shots=len(scenes), max_shots=999, variety=False, min_framings=1,
         scenes=scenes, lines=lines, line_starts=sorted({round(float(ln["start"]), 3) for ln in lines}),
         disguises=disguise_times(part, lines),
+        beats=beat_times(part, lines),
+        strengths=scriptgen.strengths_of(cfg),
         split_points=mid_line_points(lines, ctx["words"]),
         props=_prop_ids(bible),
         held_scale={pid: float(e["held_scale"]) for pid, e in (bible.get("props") or {}).items()
@@ -1397,6 +1420,12 @@ def series_errors(shots: list[dict], ctx: dict) -> list[str]:
                 if p.get("hand") not in HANDS:
                     errs.append(f"{sid}: prop {pid} is held but has no hand; set hand to 'l' or 'r'.")
         prev = s
+    # acting choices (decision 0038): each check runs only while its rule is published
+    strengths = ctx.get("strengths")
+    if scriptgen.rule_on(strengths, "storyboard.secondary-action"):
+        errs += actmod.face_cover_problems(shots)
+    if scriptgen.rule_on(strengths, "storyboard.acting-timing"):
+        errs += actmod.beat_move_problems(shots, ctx.get("lines"), ctx.get("beats"))
     if shots:
         want = [sc["id"] for sc in ctx["scenes"]]
         missing = [x for x in want if x not in order]

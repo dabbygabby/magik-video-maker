@@ -305,7 +305,7 @@
     st.Ms = mul(Mp, mS(P.hip_w, 1, P0[0], P0[1]));          // the seat of the trousers narrows with the hips
     st.pts.pelvis = ap(Mp, P0); st.pts.chest = ap(Mc, [W0[0], (W0[1] + N0[1]) / 2]); st.pts.neck = ap(Mc, N0);
     var hd = rig.head || {};
-    ["head", "head_top", "ear_l", "ear_r", "chin"].forEach(function (n) { if (hd[n]) st.pts[n] = ap(Mh, hd[n]); });
+    ["head", "head_top", "ear_l", "ear_r", "chin", "eyes", "eye_l", "eye_r"].forEach(function (n) { if (hd[n]) st.pts[n] = ap(Mh, hd[n]); });
 
     SIDES.forEach(function (k) {
       // ---- arm: forward kinematics from the three joint angles
@@ -425,17 +425,23 @@
     SIDES.forEach(function (s) {
       var r = src["reach_" + s];
       if (!r) return;
-      var st = solve(self.rig, limit(copy(out), []), [], true);
-      // offsets round an anchor are written for the body they were tuned on; a rig may say how they stretch on its
-      // own body (reach_scale: a bigger head, a wider chest)
-      var sc = (typeof r[0] === "string" && self.rig.reach_scale && self.rig.reach_scale[r[0]]) || null;
-      var t = typeof r[0] === "string" ? [st.pts[r[0]][0] + (r[1] || 0) * (sc ? sc[0] : 1), st.pts[r[0]][1] + (r[2] || 0) * (sc ? sc[1] : 1)] : [r[0], r[1]];
-      var res = armIK(self.rig, out, st, s, t, src["elbow_side_" + s]);
-      out["shoulder_" + s] = res.shoulder; out["elbow_" + s] = res.elbow; out["stretch_" + s] = res.stretch;
-      if (res.shorten < 1) { out["len_upper_" + s] *= res.shorten; out["len_fore_" + s] *= res.shorten; }
-      out["_target_" + s] = t;
+      self._reach(out, s, r, src["elbow_side_" + s]);
     });
     return out;
+  };
+  // Solve one hand's reach into the pose's own arm angles: `r` = [x, y] or [anchor, dx, dy], on the body as posed.
+  // The spec is kept on the pose (_reach_<side>) so a pose made bigger (amp) can send the hand there again.
+  Rig.prototype._reach = function (out, s, r, side) {
+    var st = solve(this.rig, limit(copy(out), []), [], true);
+    // offsets round an anchor are written for the body they were tuned on; a rig may say how they stretch on its
+    // own body (reach_scale: a bigger head, a wider chest)
+    var sc = (typeof r[0] === "string" && this.rig.reach_scale && this.rig.reach_scale[r[0]]) || null;
+    var t = typeof r[0] === "string" ? [st.pts[r[0]][0] + (r[1] || 0) * (sc ? sc[0] : 1), st.pts[r[0]][1] + (r[2] || 0) * (sc ? sc[1] : 1)] : [r[0], r[1]];
+    var res = armIK(this.rig, out, st, s, t, side);
+    out["shoulder_" + s] = res.shoulder; out["elbow_" + s] = res.elbow; out["stretch_" + s] = res.stretch;
+    if (res.shorten < 1) { out["len_upper_" + s] *= res.shorten; out["len_fore_" + s] *= res.shorten; }
+    out["_target_" + s] = t;
+    out["_reach_" + s] = [r, side];
   };
   // For checking a rig: the joint limits a pose runs into, and how far each hand that was sent somewhere ends from it.
   Rig.prototype.verify = function (pose) {
@@ -616,9 +622,35 @@
     return EASE[name];
   }
 
-  // The pose at time t of a list of keys [{t, pose, dur, ease, part}] (sorted; the first key is the starting pose).
-  // A key with `part` goes only that share of the way to its pose, from wherever the body is; a negative share goes
-  // the other way: that is an anticipation key (reelgen/rig.py track puts one before every move).
+  // Exaggeration (decision 0038): a pose `m` times as far from the stance ("rest") as written, for a key's `size`.
+  // The body channels (lean, spine, crunch, shrug, the head, squash) take all of it and the arm angles half (a bigger
+  // gesture commits the body more than it flings the arm); a hand sent to a spot (reach) still lands on it. Joint
+  // limits clamp what is drawn (draw -> limit), so nothing can break.
+  var AMP_BODY = { lean: 1, spine: 1, crunch: 1, shrug: 1, head_tilt: 1, head_nod: 1, squash: 1 };
+  var AMP_ARM = { shoulder: 0.5, elbow: 0.5, wrist: 0.5 };
+  Rig.prototype.amp = function (B, m) {
+    if (!(m > 0) || Math.abs(m - 1) < 1e-6) return B;
+    var R = this.full(this.poses.rest ? "rest" : {}), out = copy(B), i, ch, self = this;
+    for (i = 0; i < NUMS.length; i++) {
+      ch = NUMS[i];
+      var sp = split(ch), w = sp[1] ? AMP_ARM[sp[0]] : AMP_BODY[ch];
+      if (!w || (sp[1] && B["_reach_" + sp[1]])) continue;
+      out[ch] = R[ch] + (B[ch] - R[ch]) * (1 + (m - 1) * w);
+    }
+    // a hand sent to a spot goes there again on the bigger body (a bigger shrug moves the shoulder, a nod the head)
+    SIDES.forEach(function (s) {
+      var rr = B["_reach_" + s];
+      if (!rr) return;
+      ["len_upper_", "len_fore_", "stretch_"].forEach(function (c) { out[c + s] = R[c + s]; });
+      self._reach(out, s, rr[0], rr[1]);
+    });
+    return out;
+  };
+
+  // The pose at time t of a list of keys [{t, pose, dur, ease, part, size}] (sorted; the first key is the starting
+  // pose). A key with `part` goes only that share of the way to its pose, from wherever the body is; a negative share
+  // goes the other way: that is an anticipation key (reelgen/rig.py track puts one before every move). A key with
+  // `size` goes to its pose made that much bigger or smaller (amp).
   Rig.prototype.at = function (track, t) {
     var M = this.motion || {}, lag = Math.max(0, +M.lag || 0), ov = Math.max(0, +M.overshoot || 0);
     var cur = this.full(track[0].pose);
@@ -627,8 +659,8 @@
       if (t <= k.t) break;
       var dur = k.dur > 0 ? k.dur : 0, part = typeof k.part === "number" ? k.part : 1, el = t - k.t;
       var trail = dur > 0 ? lag : 0;
-      if (part === 1 && (dur === 0 || el >= dur + 3 * trail)) { cur = this.full(k.pose); continue; }
-      var A = cur, B = this.full(k.pose), name = k.ease || "inOut", o = part === 1 ? ov : 0;
+      if (part === 1 && (dur === 0 || el >= dur + 3 * trail)) { cur = this.amp(this.full(k.pose), k.size); continue; }
+      var A = cur, B = this.amp(this.full(k.pose), k.size), name = k.ease || "inOut", o = part === 1 ? ov : 0;
       var ez = [0, 1, 2, 3].map(function (n) { return easeOf(name, n, o); });
       var prog = function (n) { return dur > 0 ? clamp((el - n * trail) / dur, 0, 1) : 1; };
       var tf = trail > 0 || o > 0 || part !== 1 ? function (ch) { var n = tipOf(ch); return part * ez[n](prog(n)); } : null;
@@ -656,6 +688,34 @@
   // A pure function of t, like the rest of the rig; P is the pose without the walk (rig.at(track, t)).
   var GAIT = { stride: 0.62, step_min: 0.3, step_max: 0.62, start: 0.18, lift: 0.1, crouch: 0.012, reach: 0.995,
     arm: 20, elbow: 10, lean: 3, ramp: 0.2 };
+  // A walk with an attitude (decision 0038, principle 8): a walk's `mood` changes the gait (stride and cadence in leg
+  // lengths and seconds, arm swing and elbow bend in degrees, lift and crouch in leg lengths) and holds a posture
+  // over it, faded in and out with the walk: crunch / shrug / head_nod as in a pose (px), arm_fwd and elbow_fwd
+  // (degrees forward on both arms: sneaking hands held up in front), `hand` (fists), `bounce` (a deeper dip on each
+  // contact, leg lengths: a bouncy walk). `w.amount` (0-1+) scales the posture and the swing changes.
+  var MOODS = {
+    angry:  { stride: 0.56, step_max: 0.44, arm: 32, elbow: 40, lean: 12, crouch: 0.018, crunch: 4, shrug: 8, head_nod: 5,
+              hand: "fist" },
+    scared: { stride: 0.36, step_min: 0.2, step_max: 0.34, arm: 6, elbow: 60, lean: 7, lift: 0.06, crunch: 16, shrug: 14,
+              head_nod: 10, arm_fwd: 14 },
+    tired:  { stride: 0.5, step_min: 0.42, step_max: 0.82, arm: 6, elbow: 4, lean: 9, lift: 0.03, crouch: 0.025,
+              crunch: 24, shrug: -8, head_nod: 15 },
+    happy:  { stride: 0.66, arm: 28, elbow: 16, lean: 0, lift: 0.16, head_nod: -6, bounce: 0.05 },
+    sneaky: { stride: 0.5, step_min: 0.36, step_max: 0.78, arm: 4, elbow: 6, lean: 14, lift: 0.22, crouch: 0.09, crunch: 8,
+              head_nod: 6, arm_fwd: 40, elbow_fwd: 90 }
+  };
+  var MOOD_SWING = { stride: 1, step_min: 1, step_max: 1, arm: 1, elbow: 1, lean: 1, lift: 1, crouch: 1 };
+  // the gait of a walk in a mood (GAIT when it has none), `amount` of the way from the plain walk
+  function gaitOf(mood, amount) {
+    var g = copy(GAIT), m = MOODS[mood], a = amount == null ? 1 : Math.max(0, +amount);
+    if (!m) return g;
+    for (var k in m) {
+      if (typeof m[k] !== "number") g[k] = m[k];
+      else if (MOOD_SWING[k]) g[k] = GAIT[k] + (m[k] - GAIT[k]) * a;
+      else g[k] = m[k] * a;
+    }
+    return g;
+  }
   // Progress of a walk: speeds up over the first GAIT.start of the time, steady, slows down over the last (a walk
   // keeps its pace; power1.inOut ran the middle step at twice the speed, a stride and a half long).
   function walkEase(p) {
@@ -666,10 +726,10 @@
     return v * (p - r / 2);
   }
   // How many steps a walk of `dist` drawing units in `dur` seconds takes on this rig.
-  function walkSteps(rig, dist, dur) {
-    var L = (rig.legs.l.thigh + rig.legs.l.shin + rig.legs.r.thigh + rig.legs.r.shin) / 2;
-    var n = Math.max(1, Math.round(dist / (GAIT.stride * L)));
-    return Math.max(1, Math.min(Math.max(n, Math.ceil(dur / GAIT.step_max)), Math.floor(dur / GAIT.step_min)));
+  function walkSteps(rig, dist, dur, mood, amount) {
+    var L = (rig.legs.l.thigh + rig.legs.l.shin + rig.legs.r.thigh + rig.legs.r.shin) / 2, G = gaitOf(mood, amount);
+    var n = Math.max(1, Math.round(dist / (G.stride * L)));
+    return Math.max(1, Math.min(Math.max(n, Math.ceil(dur / G.step_max)), Math.floor(dur / G.step_min)));
   }
   // The motion grammar of a walk (decision 0037), each part only when the walk asks for it (the kit does):
   //   antic, lean_back, dip   for `antic` s before the first step the body leans back `lean_back` degrees and sinks
@@ -713,7 +773,7 @@
   };
   // The gait itself between the first step and the trailing foot closing up (see walk()).
   Rig.prototype._gait = function (P, w, t, t0, dur, n, sd, settle, end, D, Lm, lead, other) {
-    var rig = this.rig, out = copy(P);
+    var rig = this.rig, out = copy(P), GAIT = gaitOf(w.mood, w.amount);
     var S = function (i) { return D * walkEase(i / n); };                 // where the pelvis is when step i starts
     var land = function (i) { return (S(i + 1) + S(i + 2)) / 2; };        // where step i's foot lands
     var legOf = function (i) { return i % 2 === 0 ? lead : other; };
@@ -745,15 +805,21 @@
       var dx = (Lg.ankle[0] - Lg.hip[0]) * out.hip_w + fx - out.body_x, dy = Lg.ankle[1] + fy - Lg.hip[1];
       drop = Math.max(drop, dy - Math.sqrt(Math.max(0, R * R - dx * dx)));
     });
+    if (GAIT.bounce > 0 && t < end) {           // a bouncy walk sinks deeper into every contact, knees bending
+      var u = ((t - t0) % sd) / sd;
+      drop += GAIT.bounce * Lm * Math.pow(Math.cos(Math.PI * u), 2) * env;
+    }
     out.body_y = Math.max(P.body_y, drop);
     out.lean = P.lean + GAIT.lean * env;
+    ["crunch", "shrug", "head_nod"].forEach(function (c) { if (GAIT[c]) out[c] = P[c] + GAIT[c] * env; });
     var half = GAIT.stride * Lm / 2;
     SIDES.forEach(function (k) {
       var fwd = -clamp((pos[k].x - s) / half, -1.4, 1.4);                 // an arm goes forward as its leg goes back
       var fwdL = -clamp((FL.pos[k].x - FL.s) / half, -1.4, 1.4);         // ... and the forearm comes after it
       var sg = k === "r" ? 1 : -1;                                        // + is forward on the right arm, - on the left
-      out["shoulder_" + k] = P["shoulder_" + k] + sg * GAIT.arm * fwd * env;
-      out["elbow_" + k] = P["elbow_" + k] + sg * GAIT.elbow * (0.6 + 0.4 * Math.max(0, fwdL)) * env;
+      out["shoulder_" + k] = P["shoulder_" + k] + sg * (GAIT.arm * fwd + (GAIT.arm_fwd || 0)) * env;
+      out["elbow_" + k] = P["elbow_" + k] + sg * (GAIT.elbow * (0.6 + 0.4 * Math.max(0, fwdL)) + (GAIT.elbow_fwd || 0)) * env;
+      if (GAIT.hand && !P["held_" + k] && env > 0.5) out["hand_" + k] = GAIT.hand;
     });
     return out;
   };
@@ -914,7 +980,7 @@
 
   return {
     create: function (rig, poses) { return new Rig(rig, poses); },
-    EASE: EASE, ik2: ik2, range: range, channels: NUMS, GAIT: GAIT, walkEase: walkEase, walkSteps: walkSteps,
+    EASE: EASE, ik2: ik2, range: range, channels: NUMS, GAIT: GAIT, MOODS: MOODS, gaitOf: gaitOf, walkEase: walkEase, walkSteps: walkSteps,
     backC: backC, inOutBack: inOutBack, tipOf: tipOf, easeOf: easeOf, settleWave: settleWave,
     // Front-facing pose seen in a mirror: sides swap, sideways numbers change sign.
     mirror: function (pose) {
