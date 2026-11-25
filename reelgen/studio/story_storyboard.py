@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from reelgen import job as jobmod
-from reelgen import pipeline, retention, rule_checks
+from reelgen import pipeline, prop_angles, retention, rule_checks
 from reelgen.job import Job, StageError
 from reelgen.stages import series_part
 from reelgen.stages.s3_words import build_sentences
@@ -166,7 +166,8 @@ def _file(job_id: str, rel: str | None, must_exist: bool = True) -> str | None:
 def _actor_drawing(bc: dict | None, cid: str, pose: str, view: str) -> tuple[str, tuple[float, float], tuple[float, float]]:
     """(svg path in the job, (viewbox w, h), (ground x, y)): the drawing the composer picks for a pose and view."""
     bc = bc or {}
-    tq = (bc.get("views") or {}).get("three_quarter") if (view == "three_quarter" and pose == "standing") else None
+    # a turned view (three_quarter, side, back) is its own standing drawing, as the composer picks it
+    tq = (bc.get("views") or {}).get(view) if (view != "front" and pose == "standing") else None
     if tq and tq.get("svg"):
         vb, gr = tq.get("viewbox") or [600, 900], tq.get("ground") or [300, 880]
         return tq["svg"], (float(vb[0]), float(vb[1])), (float(gr[0]), float(gr[1]))
@@ -207,13 +208,16 @@ def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: 
             who = (chars.get(p["held_by"]) or {}).get("name") or p["held_by"]
             held.append(f"{who} holds {p['id']}")
             continue
-        src = _file(job_id, entry.get("svg"), False)
-        vb = entry.get("viewbox") or [100, 100]
-        gr = entry.get("ground") or [vb[0] / 2, vb[1]]
+        # the side of it this shot's camera sees (decision 0034), as the composer picks it
+        dv, mirror = prop_angles.pick(entry, p.get("view"), p.get("facing"))
+        shown = entry["views"][dv] if dv else entry
+        src = _file(job_id, shown.get("svg"), False)
+        vb = shown.get("viewbox") or entry.get("viewbox") or [100, 100]
+        gr = shown.get("ground") or entry.get("ground") or [vb[0] / 2, vb[1]]
         sc = float(p.get("scale", 1.0))
         props.append(StoryboardProp(
             id=p["id"], src=src, left=p.get("x", 0.5) * W - float(gr[0]) * sc, top=p.get("y", 0.8) * H - float(gr[1]) * sc,
-            width=float(vb[0]) * sc, height=float(vb[1]) * sc))
+            width=float(vb[0]) * sc, height=float(vb[1]) * sc, flip=mirror))
 
     cam = shot.get("camera") or {}
     camera = ShotCamera(**{"type": cam.get("type", "static"), "from": cam.get("from", 1.0), "to": cam.get("to", 1.0),

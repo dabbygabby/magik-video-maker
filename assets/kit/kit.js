@@ -406,19 +406,20 @@
   // function of the time, so seeks in any order give the same frame. Returns after pushing draw(t) functions to `draws`.
   function mountRigs(tl, REEL, host, cid, info, groupStart, groupEnd, draws) {
     var HoseLib = (typeof window !== "undefined" && window.Hose) || (typeof Hose !== "undefined" ? Hose : null);
-    info.variants.forEach(function (v) {
+    info.variants.forEach(function (v, vi) {
       if (!v.rig) return;
-      var why = null, mountEl = $(v.id + "-rigmount");
+      // each drawing has its own rig: the front's under the character id, a turned view's under "<id>/<view>"
+      var key = v.rig_key || cid, why = null, mountEl = $(v.id + "-rigmount");
       if (!mountEl) why = "no element " + v.id + "-rigmount";
       else if (!HoseLib) why = "Hose runtime is not loaded";
-      else if (!(REEL.rigs && REEL.rigs[cid])) why = "no REEL.rigs entry";
+      else if (!(REEL.rigs && REEL.rigs[key])) why = "no REEL.rigs entry " + key;
       if (why) { console.error("rig for " + cid + " could not be mounted: " + why); return; }
       try {
         // "rest" is the stance of THIS drawing (standing, sitting...); gestures are layered on it (from: "rest")
-        var base = (REEL.rig_poses && REEL.rig_poses[cid]) || {}, table = {}, bk;
+        var base = (REEL.rig_poses && REEL.rig_poses[key]) || {}, table = {}, bk;
         for (bk in base) table[bk] = base[bk];
         table.rest = base[v.pose] || {};
-        var rig = HoseLib.create(REEL.rigs[cid], table);
+        var rig = HoseLib.create(REEL.rigs[key], table);
         var REST = [{ t: groupStart, pose: "rest" }];
         var track = info.track && info.track.length ? info.track : REST;
         var ov = {}, heldMap = {}, bad = false;
@@ -433,6 +434,8 @@
             P = rig.at(REST, t);
           }
           for (var k in ov) P[k] = ov[k];
+          // a walk in this drawing that the rig plays (walkTo registered it): legs, bob and arm swing
+          (info.walks || []).forEach(function (w) { if (w.vi === vi) P = rig.walk(P, w, t); });
           return P;
         };
         rig.set(poseAt(groupStart));
@@ -447,9 +450,19 @@
     });
   }
 
-  // walk_to {x, y, t, dur}: translate the actor's ground point to (x, y) (plan fractions), legs swinging +-18 degrees
-  // around their hip pivots at ~2 steps/s in alternation, a 6 px body bob per step, eased at both ends.
+  // walk_to {x, y, t, dur}: translate the actor's ground point to (x, y) (plan fractions), eased at both ends, with
+  // a walk cycle on the drawing the actor shows while it walks (decision 0032). reelgen/walks.py turns a walker to its
+  // side view for a walk across the frame: there the legs swing forward and back round the hips and the arms the other
+  // way round the shoulders, which reads as walking; a front or back view (walking towards or away from the camera)
+  // swings less, so it does not waddle. The number of steps follows the distance (a stride of about 0.8 leg lengths),
+  // so the feet do not skate; the body bobs once a step.
   var STEP = 0.5, LEG = 18, BOB = 6;
+  var SWING = { side: 24, three_quarter: 16, front: 8, back: 8 }, ARM = { side: 18, three_quarter: 12, front: 4, back: 4 };
+  var STRIDE = 0.8, STEP_MIN = 0.28, STEP_MAX = 0.6;
+  // A drawing with a rig made from a profile (decision 0033) walks with that rig instead: hose.js plants each foot
+  // where it lands, bends the knees, bobs the body and swings the arms; the actor moves on the walk's own speed curve
+  // (Hose.walkEase) so the planted feet stay put on the ground.
+  var WALK_SETTLE = 0.12;
   function walkTo(tl, REEL, host, cid, a, state) {
     var actor = $(host + "-" + cid);
     if (!actor) return;
@@ -457,25 +470,50 @@
     var s0 = inf ? inf.start : [0.5, 0.8];
     var t = num(a.t, 0), dur = Math.max(0.2, num(a.dur, 1.5));
     var nx = r3((num(a.x, s0[0] + state.x / W) - s0[0]) * W), ny = r3((num(a.y, s0[1] + state.y / H) - s0[1]) * H);
+    var dist = Math.sqrt((nx - state.x) * (nx - state.x) + (ny - state.y) * (ny - state.y));
+    var vi = variantIdx(inf, t + 0.02);                    // the drawing it walks in (a walk's own turn is at t)
+    var v = inf && inf.variants[vi];
+    var HoseLib = (typeof window !== "undefined" && window.Hose) || (typeof Hose !== "undefined" ? Hose : null);
+    var rigJ = v && v.rig && REEL.rigs && REEL.rigs[v.rig_key || cid];
+    var sc0 = num(inf && inf.scale, 1), across = Math.abs(nx - state.x) / sc0;
+    if (HoseLib && HoseLib.walkSteps && rigJ && rigJ.view === "side" && !rigJ.legless && across > 1) {
+      tl.fromTo(actor, { x: state.x, y: state.y }, { x: nx, y: ny, duration: dur, ease: HoseLib.walkEase, immediateRender: false }, t);
+      state.x = nx; state.y = ny;
+      inf.walks = inf.walks || [];
+      inf.walks.push({ t: t, dur: dur, dist: across, steps: HoseLib.walkSteps(rigJ, across, dur), settle: WALK_SETTLE, vi: vi });
+      return;
+    }
     tl.fromTo(actor, { x: state.x, y: state.y }, { x: nx, y: ny, duration: dur, ease: "power1.inOut", immediateRender: false }, t);
     state.x = nx; state.y = ny;
 
-    var pre = prefixOf(host, cid, inf, variantIdx(inf, t));
-    var v = inf && inf.variants[variantIdx(inf, t)];
-    var legs = [["leg-l", 1], ["leg-r", -1]].map(function (d) {
-      var pv = v && v.pivots && v.pivots[d[0]];
-      return { el: $(pre + "-" + d[0]), sign: d[1], o: pv ? pv[0] + " " + pv[1] : null };
-    });
+    var pre = prefixOf(host, cid, inf, vi);
+    var view = (v && v.view) || "front";
+    var legAmp = SWING[view] || LEG, armAmp = ARM[view] || 0;
+    var limb = function (name, sign) {
+      var pv = v && v.pivots && v.pivots[name];
+      return { el: $(pre + "-" + name), sign: sign, o: pv ? pv[0] + " " + pv[1] : null };
+    };
+    var legs = [limb("leg-l", 1), limb("leg-r", -1)];
+    var arms = armAmp ? [limb("arm-l", -1), limb("arm-r", 1)] : [];   // each arm swings against its own leg
+    var hip = v && v.pivots && (v.pivots["leg-l"] || v.pivots["leg-r"]);
+    var legLen = hip ? Math.max(120, 880 - hip[1]) : 300, sc = num(inf && inf.scale, 1);
+    var steps = Math.max(1, Math.round(dist / Math.max(30, STRIDE * legLen * sc)));
+    steps = Math.min(Math.max(steps, Math.ceil(dur / STEP_MAX)), Math.max(1, Math.floor(dur / STEP_MIN)));
+    if (!dist) steps = Math.max(1, Math.round(dur / STEP));
     var body = $(pre + "-body");
-    var steps = Math.max(1, Math.round(dur / STEP)), sd = dur / steps;
-    for (var i = 0; i < steps; i++) {
-      var t0 = r3(t + i * sd), last = i === steps - 1;
-      legs.forEach(function (lg, li) {
+    var sd = dur / steps;
+    function swing(parts, amp, i, t0, last) {
+      parts.forEach(function (lg) {
         if (!lg.el || !lg.o) return;
-        var ang = last ? 0 : (i % 2 === 0 ? LEG : -LEG) * lg.sign;
-        var prev = i === 0 ? 0 : (((i - 1) % 2 === 0 ? LEG : -LEG) * lg.sign);
+        var ang = last ? 0 : (i % 2 === 0 ? amp : -amp) * lg.sign;
+        var prev = i === 0 ? 0 : (((i - 1) % 2 === 0 ? amp : -amp) * lg.sign);
         tl.fromTo(lg.el, { rotation: prev, svgOrigin: lg.o }, { rotation: ang, svgOrigin: lg.o, duration: r3(sd), ease: "sine.inOut", immediateRender: false }, t0);
       });
+    }
+    for (var i = 0; i < steps; i++) {
+      var t0 = r3(t + i * sd), last = i === steps - 1;
+      swing(legs, legAmp, i, t0, last);
+      swing(arms, armAmp, i, t0, last);
       if (body) {
         tl.fromTo(body, { y: 0 }, { y: -BOB, duration: r3(sd / 2), ease: "sine.out", immediateRender: false }, t0);
         tl.fromTo(body, { y: -BOB }, { y: 0, duration: r3(sd / 2), ease: "sine.in", immediateRender: false }, r3(t0 + sd / 2));

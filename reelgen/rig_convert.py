@@ -73,6 +73,17 @@ REF = {"head_w": 171.5, "head_h": 246.2, "torso_half": 59.8, "hand_w": 30.0, "hi
 ARM_MATCH = 0.18           # left and right arm lengths may differ by this share before it is called a mismatch
 
 
+# The walk a profile rig must play cleanly (decision 0033): three steps of the kit's stride (hose.js GAIT.stride; a
+# long stride, 1.2 of them, so a slightly long walk still passes), sampled every few frames, and the trailing foot
+# closing up after it.
+WALK_CHECK = {"t": 0.0, "dur": 1.6, "steps": 3, "settle": 0.12, "stride_x": 1.2, "samples": 40}
+
+
+def res_legs_ok(rig: dict) -> bool:
+    """A rig with legs of its own (an arms-only rig keeps its drawn legs and cannot walk)."""
+    return not rig.get("legless")
+
+
 class Fail(Exception):
     """The drawing cannot be rigged; the message says why."""
 
@@ -740,15 +751,23 @@ def _torso(dr: Drawing, torso_rgba: np.ndarray, shoulder_y: float, hip_y: float)
             "hip_half": (hr - hl) / 2, "edges": edges}
 
 
-def _head_anchors(masks: dict[str, np.ndarray], neck) -> dict:
-    def box(name):
+def _head_anchors(masks: dict[str, np.ndarray], neck, profile: bool = False) -> dict:
+    """Named points of the head. A profile (side view) shows one eye: the other eye's group may be empty, and the
+    ears are one point, behind the eye in the middle of the head."""
+    def box(name, empty_ok=False):
         a = masks[name][..., 3] > 60
         if not a.any():
+            if empty_ok:
+                return None
             raise Fail(f"{name} draws nothing")
         ys, xs = np.nonzero(a)
         return xs.min() / K, ys.min() / K, (xs.max() + 1) / K, (ys.max() + 1) / K
 
-    el, er, mo, hd = box("eye-l"), box("eye-r"), box("mouth-closed"), box("head")
+    el, er = box("eye-l", profile), box("eye-r", profile)
+    if el is None and er is None:
+        raise Fail("neither eye draws anything")
+    el, er = el or er, er or el
+    mo, hd = box("mouth-closed"), box("head")
     eye_l, eye_r = ((el[0] + el[2]) / 2, (el[1] + el[3]) / 2), ((er[0] + er[2]) / 2, (er[1] + er[3]) / 2)
     ex, ey = (eye_l[0] + eye_r[0]) / 2, (eye_l[1] + eye_r[1]) / 2
     my = (mo[1] + mo[3]) / 2
@@ -760,11 +779,14 @@ def _head_anchors(masks: dict[str, np.ndarray], neck) -> dict:
     left, right = (xs.min() / K, xs.max() / K) if len(xs) else (hd[0], hd[2])
     inset = 0.07 * (right - left)
     chin_y = min(my + 0.8 * (my - ey), hd[3], neck[1] + 2)
+    if profile:                                  # seen from the side both ears are the one ear, mid-head
+        left = right = (left + right) / 2 - 0.05 * (right - left)
+        inset = 0.0
     return {
         "head": [_r(ex), _r(ey - 1)], "head_top": [_r(ex), _r(hd[1])], "chin": [_r(ex), _r(chin_y)],
         "ear_l": [_r(left + inset), _r(ey + 6)], "ear_r": [_r(right - inset), _r(ey + 6)],
         "eyes": [_r(ex), _r(ey)], "eye_l": [_r(eye_l[0]), _r(eye_l[1])], "eye_r": [_r(eye_r[0]), _r(eye_r[1])],
-        "_width": right - left, "_height": chin_y - hd[1],
+        "_width": (xs.max() - xs.min()) / K if len(xs) else hd[2] - hd[0], "_height": chin_y - hd[1],
     }
 
 
@@ -807,6 +829,18 @@ if (job.poses) {
     try { const v = r.verify(name); r.pose(name); r.markup(); out.poses[name] = { miss: v.miss, limits: v.limits.map((x) => x.joint) }; }
     catch (e) { out.poses[name] = { error: String(e && e.message ? e.message : e) }; }
   }
+  const w0 = job.walk;
+  if (w0) {                        // a profile rig: the walk the kit plays, frame by frame
+    const rg = job.rigs[job.check], L = (rg.legs.l.thigh + rg.legs.l.shin + rg.legs.r.thigh + rg.legs.r.shin) / 2;
+    const w = Object.assign({ dist: Hose.GAIT.stride * w0.stride_x * L * w0.steps }, w0), rest = r.full("rest");
+    for (let i = 0; i <= w.samples; i++) {
+      const t = w.t + (w.dur + w.settle) * i / w.samples, name = "walk " + t.toFixed(2) + " s";
+      try {
+        const P = r.walk(rest, w, t), v = r.verify(P); r.set(P); r.markup();
+        out.poses[name] = { miss: {}, limits: v.limits.map((x) => x.joint), why: v.limits.map((x) => x.why + (x.by != null ? " by " + x.by : "")) };
+      } catch (e) { out.poses[name] = { error: String(e && e.message ? e.message : e) }; }
+    }
+  }
 }
 process.stdout.write(JSON.stringify(out));
 """
@@ -847,10 +881,17 @@ def rest_difference(original_inner: str, rig_markup: dict[str, str], defs: str) 
 
 
 # ---------------------------------------------------------------- the converter
-def convert(svg_text: str, cfg: dict | None = None, *, cid: str | None = None) -> dict:
+def convert(svg_text: str, cfg: dict | None = None, *, cid: str | None = None, view: str = "front") -> dict:
     """Rig one cast drawing. Returns {"ok", "rig" (None unless ok), "rest_diff", "legs", "problems", "notes"} plus
-    "shape_diff", "poses" (limits and reach misses per pose) and "draft" (the rig that was tried, for looking at)."""
+    "shape_diff", "poses" (limits and reach misses per pose) and "draft" (the rig that was tried, for looking at).
+
+    `view` "side" rigs a profile drawing (reelgen/views.py, facing the viewer's right; decision 0033): one eye may be
+    empty, the rig is posed facing right (knees bend forward, shoes point the way it walks) and instead of the front
+    gestures and body spots it must solve the profile walk (feet planted where they land) and the profile gestures."""
     cfg = cfg or {}
+    if view not in ("front", "side"):
+        raise ValueError(f"only the front and the side view can be rigged, not {view!r}")
+    profile = view == "side"
     res = {"ok": False, "rig": None, "rest_diff": 1.0, "shape_diff": 1.0, "limb_diff": {}, "legs": False, "problems": [], "notes": [], "poses": {}, "draft": None}
     rest_max = float(cfg.get("rig_rest_max", REST_MAX))
     shape_max = float(cfg.get("rig_shape_max", SHAPE_MAX))
@@ -898,7 +939,7 @@ def convert(svg_text: str, cfg: dict | None = None, *, cid: str | None = None) -
             raise Fail(f"only {hip_y - shoulder_y:.0f} units between the shoulders and the hips: there is no torso to bend")
         torso = _torso(dr, masks["torso"], shoulder_y, hip_y)
         neck = dr.pivot("head")
-        anchors = _head_anchors(masks, neck)
+        anchors = _head_anchors(masks, neck, profile)
         head_w, head_h = anchors.pop("_width"), anchors.pop("_height")
         if torso["radius"] < 0.8 * torso["full_radius"]:
             res["notes"].append("the torso is not a plain column at the waist: the disc that hides the bend is smaller than the body, a strong lean will show a gap")
@@ -987,7 +1028,7 @@ def convert(svg_text: str, cfg: dict | None = None, *, cid: str | None = None) -
                           "width": [0, 0, 0], "color": "none", "rest": {"hip": 0, "knee": 0, "ankle": 0}, "knee_tint": "none", "drawn": True}
 
         def base() -> dict:
-            return {"id": cid or "character", "view": "front", "made_by": "reelgen/rig_convert.py", "viewbox": list(VB),
+            return {"id": cid or "character", "view": view, "made_by": "reelgen/rig_convert.py", "viewbox": list(VB),
                     "ground": [_r(dr.ground[0]), _r(dr.ground[1])], "pelvis": pelvis, "waist": torso["waist"],
                     "neck": [_r(neck[0]), _r(neck[1])], "head": anchors, "softness": {"arm": 0.5, "leg": 0.34},
                     "arms": copy.deepcopy(rig_arms), "watch": None, "shadow": dict(shadow), "hand_notes": hand_notes,
@@ -1098,20 +1139,32 @@ def convert(svg_text: str, cfg: dict | None = None, *, cid: str | None = None) -
 
         # ---- every pose of the kit's library, with the real runtime
         table = R.poses_for(rig)
-        for sp in R.spot_names():
-            for h in "lr":
-                table[f"spot {sp} {h}"] = {"from": R.STANCE, **R.spot_reach(sp, h, rig)}
-        checked = _node({"rigs": {"x": rig}, "check": "x", "poses": table})
+        if not profile:                  # a profile has no body spots of the front's kind; it checks its walk instead
+            for sp in R.spot_names():
+                for h in "lr":
+                    table[f"spot {sp} {h}"] = {"from": R.STANCE, **R.spot_reach(sp, h, rig)}
+        job = {"rigs": {"x": rig}, "check": "x", "poses": table}
+        if profile and res_legs_ok(rig):
+            job["walk"] = dict(WALK_CHECK)
+        checked = _node(job)
         res["poses"] = checked["poses"]
         for name, v in checked["poses"].items():
             if "error" in v:
                 res["problems"].append(f"pose {name} does not solve: {v['error']}")
                 continue
+            if name.startswith("walk "):
+                bad = sorted({w for w in v.get("why") or [] if "foot" in w or "knee" in w})
+                if bad:
+                    res["problems"].append(f"the walk at {name[5:]}: " + "; ".join(bad))
+                continue
             far = {h: m for h, m in (v.get("miss") or {}).items() if m > REACH_MAX}
             if far:
-                res["problems"].append(f"pose {name}: " + ", ".join(f"the {('left' if h == 'l' else 'right')} hand ends {m:.0f} units from its target" for h, m in far.items()))
+                # seen from the side a gesture is the front's body language turned forward, not a spot to land on: a
+                # hand that falls short there is worth a note; the walk is what a profile rig must get right
+                (res["notes"] if profile else res["problems"]).append(
+                    f"pose {name}: " + ", ".join(f"the {('left' if h == 'l' else 'right')} hand ends {m:.0f} units from its target" for h, m in far.items()))
         short = [(n, m) for n, v in checked["poses"].items() for m in (v.get("miss") or {}).values() if m > REACH_MAX]
-        if len(short) >= 4 and max(m for _, m in short) > 30:      # not one awkward pose: the arms are too short for this body
+        if not profile and len(short) >= 4 and max(m for _, m in short) > 30:      # not one awkward pose: the arms are too short
             spots = sorted({n.replace("spot ", "").rsplit(" ", 1)[0] if n.startswith("spot ") else n.rsplit("_", 1)[0] if n[-2:] in ("_l", "_r") else n for n, _ in short})
             first = next(i for i, p_ in enumerate(res["problems"]) if p_.startswith("pose "))
             res["problems"].insert(first, f"the arms are too short for this body: in {len({n for n, _ in short})} of the library's poses the hand cannot get to its spot "

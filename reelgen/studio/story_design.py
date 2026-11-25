@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import character_demo, design, poses, styles
+from reelgen import camera_angles, character_demo, design, poses, prop_angles, styles, views
 from reelgen import rig as rigmod
 from reelgen import rig_convert
 from reelgen.job import StageError
@@ -37,7 +37,8 @@ def _obj(props: dict) -> dict:
 
 _S, _N, _I = {"type": "string"}, {"type": "number"}, {"type": "integer"}
 PLAN_SCHEMA = _obj({
-    "angles": {"type": "array", "items": _obj({"setting": _S, "name": _S, "description": _S, "brief": _S, "ground_y": _N})},
+    "angles": {"type": "array", "items": _obj({"setting": _S, "name": _S, "description": _S, "brief": _S, "ground_y": _N,
+                                               "camera": {"type": "string", "enum": list(camera_angles.CAMERAS)}})},
     "props": {"type": "array", "items": _obj({"id": _S, "name": _S, "brief": _S, "width": _I, "height": _I, "grip": _S})},
     "poses": {"type": "array", "items": _obj({"character": _S, "pose": {"type": "string", "enum": list(POSE_NAMES)},
                                               "brief": _S})},
@@ -129,7 +130,8 @@ def _to_spec(plan: dict, bp: Path) -> dict:
     angles: dict[str, dict] = {}
     for a in plan["angles"]:
         angles.setdefault(a["setting"], {})[a["name"]] = {
-            "description": a["description"], "ground_y": a["ground_y"], "brief": a["brief"]}
+            "description": a["description"], "ground_y": a["ground_y"], "brief": a["brief"],
+            "camera": camera_angles.camera_of(a["name"], a)}
     props = {p["id"]: {"name": p["name"], "brief": p["brief"], "viewbox": [p["width"], p["height"]],
                        "ground": [p["width"] // 2, p["height"]], "groups": {},
                        "anchors": {"grip": p["grip"]} if p["grip"] else {}, "min_fill": 0.75}
@@ -152,8 +154,16 @@ def _scenes_text(script: dict) -> str:
     return "\n\n".join(blocks)
 
 
+def _joints_text(entry: dict | None) -> str | None:
+    """What the Cast page says under a side view: whether it walks with joints (decision 0033), and if not, why."""
+    if (entry or {}).get("hose"):
+        return "Walks with joints"
+    probs = ((entry or {}).get("hose_report") or {}).get("problems") or []
+    return f"Walks as a drawing: {_one_line(probs[0])}" if probs else None
+
+
 def _extras_of(c: dict) -> list[str]:
-    return [n for n in [*(["three_quarter"] if (c.get("views") or {}).get("three_quarter") else []),
+    return [n for n in [*[v for v in views.VIEWS if (c.get("views") or {}).get(v)],
                         *[p for p in (c.get("poses") or {}) if p != "standing"]]]
 
 
@@ -192,9 +202,9 @@ def _copy_library(bp: Path, cfg: dict, c: dict) -> None:
     for f in sorted(folder.glob("*.svg")):
         if f == main:
             continue
-        for kind in ("three_quarter", *POSE_NAMES):
+        for kind in (*views.VIEWS, *POSE_NAMES):
             if f.stem.endswith(f"_{kind}"):
-                vb = design.CHAR_VB if kind == "three_quarter" else poses.POSES[kind]["viewbox"]
+                vb = design.CHAR_VB if kind in views.VIEWS else poses.POSES[kind]["viewbox"]
                 files[f"{cid}__{kind}"] = (f, f"characters/{cid}_{kind}.svg", vb)
     (bdir / "characters").mkdir(parents=True, exist_ok=True)
     svgs = {}
@@ -212,8 +222,8 @@ def _copy_library(bp: Path, cfg: dict, c: dict) -> None:
             if key == cid:
                 continue
             kind = key.split("__", 1)[1]
-            if kind == "three_quarter":
-                x.setdefault("views", {})["three_quarter"] = {
+            if kind in views.VIEWS:
+                x.setdefault("views", {})[kind] = {
                     "svg": rel, "viewbox": list(design.CHAR_VB), "ground": list(design.CHAR_GROUND),
                     "rig": design.char_rig(svgs[key], meas[key])}
             else:
@@ -297,7 +307,7 @@ def _draw_character(bp: Path, cfg: dict, llm: LLM, bible: dict, c: dict, note: s
         x.pop("hose", None)
         x.pop("hose_report", None)
         x.pop("lineup", None)
-        (x.get("views") or {}).pop("three_quarter", None)
+        x["views"] = {k: v for k, v in (x.get("views") or {}).items() if k == "front"}   # other angles are stale
         x["poses"] = {k: v for k, v in (x.get("poses") or {}).items() if k == "standing"}
 
     design._update(bp, fn)
@@ -374,7 +384,7 @@ def _use_candidate(bp: Path, cfg: dict, cid: str, key: str) -> None:
         x["svg"], x["design_notes"] = f"characters/{cid}.svg", row.get("idea") or ""
         x.pop("library_id", None)
         x.pop("library_drawings", None)
-        (x.get("views") or {}).pop("three_quarter", None)
+        x["views"] = {k: v for k, v in (x.get("views") or {}).items() if k == "front"}   # other angles are stale
         x["poses"] = {k: v for k, v in (x.get("poses") or {}).items() if k == "standing"}
         x["lineup"] = {"picked": key}
 
@@ -390,20 +400,67 @@ def _use_candidate(bp: Path, cfg: dict, cid: str, key: str) -> None:
                                    "notes": list(row.get("notes") or [])})
 
 
+def _view_of(item: dict[str, Any]) -> str:
+    view = item.get("view") or "three_quarter"
+    if view not in views.VIEWS:
+        raise ValueError(f"Unknown angle {view!r}; one of {', '.join(views.VIEWS)}")
+    return view
+
+
+def _view_label(key: str) -> str:
+    """"ravi/side" -> "ravi side" (design.ensure_views keys its results by character and angle)."""
+    cid, _, view = key.partition("/")
+    return f"{cid} {views.LABELS.get(view, view).lower()}"
+
+
+def _cast_views(bp: Path, cfg: dict, cids: list[str], step: Step, only: tuple[str, ...] = views.VIEWS,
+                force: bool = False, note: str | None = None) -> None:
+    """Draw the other angles of these characters (decision 0030); the ones already drawn stay unless `force`. Then
+    every side view without joints gets them when it converts (decision 0033; no Claude call, a few seconds each),
+    also the ones drawn before side views could be rigged."""
+    res = {"failed": {}}
+    if cids:
+        n = len(cids)
+        step(f"Drawing the other angles of {n} character{'' if n == 1 else 's'}")
+        res = design.ensure_views(bp, cfg, characters=cids, force=force, views=only,
+                                  notes={c: note for c in cids} if note else None)
+    for c in design._load(bp)["characters"]:
+        for view in design.RIGGED_VIEWS:
+            e = (c.get("views") or {}).get(view) or {}
+            if e.get("svg") and not e.get("hose") and not e.get("hose_report"):
+                step(f"Giving {c.get('name') or c['id']}'s {views.LABELS.get(view, view).lower()} view joints")
+                design.rig_view(bp, cfg, c["id"], view)
+    if res["failed"]:
+        raise _failure([f"{_view_label(k)}: {_one_line(v)}" for k, v in res["failed"].items()])
+
+
 def run_cast(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, Any] | None, step: Step) -> None:
-    """Draw (or copy from the library) the front drawing of every character that needs one."""
+    """Draw (or copy from the library) the front drawing of every character that needs one, then the other angles
+    (three-quarter, side, back) of every drawn character that lacks them (decision 0030)."""
     bp = stories.abs_path(raw["bible"])
     bdir, bible = bp.parent, design._load(bp)
     chars = bible["characters"]
+    if item is not None and item.get("kind") == "view":
+        c = next((x for x in chars if x["id"] == item.get("id")), None)
+        if c is None:
+            raise KeyError(f"character {item.get('id')}")
+        if not _drawn(bdir, c.get("svg")):
+            raise stories.Conflict(f"{c.get('name') or c['id']} isn't drawn yet")
+        if item.get("view") == "all":     # an older story: draw the angles it does not have yet
+            _cast_views(bp, cfg, [c["id"]], step)
+        else:
+            _cast_views(bp, cfg, [c["id"]], step, only=(_view_of(item),), force=True, note=note)
+        return
     if item is not None:
         if item.get("kind") != "character":
-            raise ValueError("The cast step redraws characters only")
+            raise ValueError("The cast step redraws characters and their angles only")
         c = next((x for x in chars if x["id"] == item.get("id")), None)
         if c is None:
             raise KeyError(f"character {item.get('id')}")
         if item.get("pick"):
             step(f"Switching {c.get('name') or c['id']} to candidate {item['pick']}")
             _use_candidate(bp, cfg, c["id"], str(item["pick"]))
+            _cast_views(bp, cfg, [c["id"]], step)      # the new version's other angles
             return
         targets, fresh = [c], {c["id"]}
     elif note:
@@ -414,6 +471,7 @@ def run_cast(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, A
         fresh = {c["id"] for c in targets if not c.get("library_id")}
     if not targets:
         step("Every character is already drawn")
+        _cast_views(bp, cfg, _missing_views(bp), step)
         return
     n = len(targets)
     look = _traced_look(raw) if fresh else None
@@ -447,6 +505,14 @@ def run_cast(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, A
         list(ex.map(one, targets))
     if failed:
         raise _failure(failed)
+    _cast_views(bp, cfg, _missing_views(bp), step)
+
+
+def _missing_views(bp: Path) -> list[str]:
+    """Drawn characters that lack one of the other angles."""
+    bdir = bp.parent
+    return [c["id"] for c in design._load(bp)["characters"] if _drawn(bdir, c.get("svg"))
+            and any(not _drawn(bdir, ((c.get("views") or {}).get(v) or {}).get("svg")) for v in views.VIEWS)]
 
 
 # ------------------------------------------------------------------------------------------------- kit
@@ -471,6 +537,12 @@ def _redraw_one(bp: Path, cfg: dict, spec: dict, note: str | None, item: dict[st
         a = spec["angles"][item["setting"]][iid]
         res = design.ensure_set_angles(bp, cfg, item["setting"], angles={iid: {**a, "brief": a["brief"] + extra}}, force=True)
         failed = res["failed"]
+    elif kind == "prop" and item.get("view"):      # one of the sides a shot showed it from (decision 0034)
+        if iid not in (design._load(bp).get("props") or {}):
+            raise KeyError(f"prop {iid}")
+        key = f"{iid}/{item['view']}"
+        res = design.ensure_prop_views(bp, cfg, {iid: [item["view"]]}, force=True, notes={key: note} if note else None)
+        failed = res["failed"]
     elif kind == "prop":
         p = spec["props"][iid]
         res = design.ensure_props(bp, cfg, props={iid: _tuples({**p, "brief": p["brief"] + extra})}, force=True)
@@ -478,8 +550,10 @@ def _redraw_one(bp: Path, cfg: dict, spec: dict, note: str | None, item: dict[st
     elif kind == "view":
         if not any(c["id"] == iid for c in design._load(bp)["characters"]):
             raise KeyError(f"character {iid}")
-        res = design.ensure_views(bp, cfg, characters=[iid], force=True, notes={iid: note} if note else None)
-        failed, forget = res["failed"], (iid, f"characters/{iid}_three_quarter.svg")
+        view = _view_of(item)
+        res = design.ensure_views(bp, cfg, characters=[iid], force=True, notes={iid: note} if note else None,
+                                  views=(view,))
+        failed, forget = res["failed"], (iid, f"characters/{iid}_{view}.svg")
     elif kind == "pose":
         pose = item["pose"]
         brief = ((spec.get("pose_briefs_by_char") or {}).get(iid) or {}).get(pose) or poses.POSES[pose]["brief"]
@@ -600,7 +674,7 @@ def run_kit(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, An
     failed: list[str] = []
     jobs: list[tuple[Callable[[], dict], Callable[[str], str]]] = []
     if todo_views:
-        jobs.append((lambda: design.ensure_views(bp, cfg, characters=todo_views, force=True), lambda k: f"{k} three-quarter"))
+        jobs.append((lambda: design.ensure_views(bp, cfg, characters=todo_views, force=True), _view_label))
     if todo_props:
         jobs.append((lambda: design.ensure_props(bp, cfg, props={k: _tuples(v) for k, v in todo_props.items()}, force=True),
                      lambda k: f"prop {k}"))
@@ -673,11 +747,13 @@ def design_view(story_id: str) -> StoryDesign:
         front = Drawing(ref={"kind": "character", "id": cid}, label="Front", src=url(c.get("svg")),
                         from_library=c.get("svg") in lib)
         extras = []
-        tq = (c.get("views") or {}).get("three_quarter")
-        if tq or cid in (sp.get("views") or []):
-            rel = (tq or {}).get("svg")
-            extras.append(Drawing(ref={"kind": "view", "id": cid}, label="Three-quarter", src=url(rel),
-                                  from_library=rel in lib if rel else False))
+        for view in views.VIEWS:
+            entry = (c.get("views") or {}).get(view)
+            if entry or (view == "three_quarter" and cid in (sp.get("views") or [])):
+                rel = (entry or {}).get("svg")
+                extras.append(Drawing(ref={"kind": "view", "id": cid, "view": view}, label=views.LABELS[view],
+                                      src=url(rel), from_library=rel in lib if rel else False,
+                                      joints=_joints_text(entry) if view in design.RIGGED_VIEWS else None))
         for pose in POSE_NAMES:
             entry = (c.get("poses") or {}).get(pose)
             if entry or pose in (sp.get("poses") or {}).get(cid, []):
@@ -700,9 +776,18 @@ def design_view(story_id: str) -> StoryDesign:
         sets.append(DesignSet(id=sid, name=s.get("name", ""), description=s.get("description", ""), angles=angles))
 
     planned_props, drawn_props = sp.get("props") or {}, bible.get("props") or {}
-    props = [Drawing(ref={"kind": "prop", "id": pid}, label=(planned_props.get(pid) or {}).get("name") or library.humanize(pid),
-                     src=url((drawn_props.get(pid) or {}).get("svg")), brief=(planned_props.get(pid) or {}).get("brief"))
-             for pid in [*planned_props, *[p for p in drawn_props if p not in planned_props]]]
+    props = []
+    for pid in [*planned_props, *[p for p in drawn_props if p not in planned_props]]:
+        name = (planned_props.get(pid) or {}).get("name") or library.humanize(pid)
+        props.append(Drawing(ref={"kind": "prop", "id": pid}, label=name,
+                             src=url((drawn_props.get(pid) or {}).get("svg")), brief=(planned_props.get(pid) or {}).get("brief")))
+        # the other sides a storyboard needed (decision 0034), each redrawable on its own
+        for view in prop_angles.VIEWS:
+            e = ((drawn_props.get(pid) or {}).get("views") or {}).get(view)
+            if e:
+                props.append(Drawing(ref={"kind": "prop", "id": pid, "view": view},
+                                     label=f"{name} · {design.PROP_VIEW_LABELS[view][0].replace(', facing right', '')}",
+                                     src=url(e.get("svg"))))
     return StoryDesign(characters=characters, sets=sets, props=props, planned=spec is not None)
 
 

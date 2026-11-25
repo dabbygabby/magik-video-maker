@@ -18,7 +18,7 @@ from reelgen.job import Job, StageError
 from reelgen.llm import LLM
 from reelgen import rulebook
 from reelgen import rig as rigmod
-from reelgen import staging
+from reelgen import camera_angles, prop_angles, staging, walks
 
 NAME = "plan"
 OUTPUTS = ["plan.json"]
@@ -849,7 +849,8 @@ def run_long(job: Job, cfg: dict, select: dict, wdata: dict, bible: dict, durati
 
 # ---------------------------------------------------------------- series mode (script-first, plan v2)
 TRANSITIONS_V2 = TRANSITIONS + ["match_cut", "whip_pan", "zoom_through", "cross_dissolve", "flash", "continuous"]
-VIEWS = ["front", "three_quarter"]
+VIEWS = ["front", "three_quarter", "side", "back"]      # reelgen/views.py; a heading picks one (camera_angles)
+HEADINGS = list(camera_angles.HEADINGS)
 ACTION_KINDS = ["walk_to", "turn", "pose_to", "reach"]
 HANDS = ["l", "r"]
 SERIES_SHOT_MIN, SERIES_SHOT_MAX = 1.5, 6.0
@@ -857,7 +858,7 @@ LINE_SNAP_TOL = 0.3          # a shot start this close to a line start snaps ont
 MAX_CUTS_PER_SCENE = 2
 SERIES_ACTION_HELP = {
     "walk_to": "walk to ground point x,y over dur seconds starting at t (cross the frame, approach, back away)",
-    "turn": "at t, switch to `view` and/or `facing` (look at something, turn away)",
+    "turn": "at t, face a new `heading` in the place (look at something, turn away); code picks the drawing",
     "pose_to": "at t, change to another pose (kneel down, sit up, lie still)",
     "reach": "from t, `hand` (l or r) goes to `to` and stays for dur seconds, then goes back; `to` is a spot on the "
              "character's own body (" + ", ".join(rigmod.spot_names()) + ") or the id of a prop in this shot that nobody "
@@ -877,18 +878,19 @@ PLAN_SCHEMA_V2 = _obj({
         "camera": _obj({"type": _enum(CAMERA_TYPES), "from": _N, "to": _N, "focus_x": _N, "focus_y": _N}),
         "characters": _arr(_obj({
             "id": _S, "pose": _enum(POSES), "view": _enum(VIEWS), "x": _N, "y": _N, "scale": _N,
-            "facing": _enum(["left", "right"]),
+            "facing": _enum(["left", "right"]), "heading": _enum(HEADINGS + [KEEP]),
             "acting": _arr(_obj({"t": _N, "do": _enum(ACTIONS), "dur": _N})),
             "actions": _arr(_obj({
                 "kind": _enum(ACTION_KINDS), "t": _N, "dur": _N, "x": _N, "y": _N,
-                "view": _enum(VIEWS + [KEEP]), "facing": _enum(["left", "right", KEEP]), "pose": _S,
+                "view": _enum(VIEWS + [KEEP]), "facing": _enum(["left", "right", KEEP]),
+                "heading": _enum(HEADINGS + [KEEP]), "pose": _S,
                 "hand": _enum(HANDS + [KEEP]), "to": _S,
             })),
             "speaking": _arr(_obj({"start": _N, "end": _N})),
         })),
         "props": _arr(_obj({
             "id": _S, "x": _N, "y": _N, "scale": _N, "held_by": _S, "hand": _enum(HANDS + [KEEP]), "aim": _S,
-            "enter_t": _N, "motion": _S,
+            "enter_t": _N, "motion": _S, "heading": _enum(HEADINGS + [KEEP]),
         })),
         "fx": _arr(_enum(FX)),
         "transition_out": _enum(TRANSITIONS),
@@ -959,7 +961,7 @@ def normalize_series_shots(shots: list[dict]) -> list[dict]:
     """Null the fields that don't apply: a prop that isn't held has no hand; an action keeps only the fields
     its kind uses."""
     out = copy.deepcopy(shots)
-    keep = {"walk_to": {"x", "y", "dur"}, "turn": {"view", "facing"}, "pose_to": {"pose"},
+    keep = {"walk_to": {"x", "y", "dur"}, "turn": {"view", "facing", "heading"}, "pose_to": {"pose"},
             "reach": {"dur", "hand", "to"}}
     blank = (None, "", KEEP)
     for s in out:
@@ -974,9 +976,14 @@ def normalize_series_shots(shots: list[dict]) -> list[dict]:
             # a held light aimed at someone in the shot; anything else can't be aimed
             if not p.get("held_by") or p.get("aim") in blank or p.get("aim") not in cast or p["aim"] == p["held_by"]:
                 p["aim"] = None
+            # where a free-standing prop faces in the place (decision 0034); a held one turns with its holder
+            if p.get("held_by") or p.get("heading") in blank:
+                p["heading"] = None
         for c in s.get("characters", []):
+            if c.get("heading") in blank:
+                c["heading"] = None
             for ac in c.get("actions", []):
-                for k in ("dur", "x", "y", "view", "facing", "pose", "hand", "to"):
+                for k in ("dur", "x", "y", "view", "facing", "heading", "pose", "hand", "to"):
                     if k not in keep.get(ac.get("kind"), set()) or ac.get(k) in blank:
                         ac[k] = None
     return out
@@ -1124,6 +1131,9 @@ def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
     shots = repair_shots(normalize_series_shots(snapped))
     shots = continuous_to_cut(shots)
     shots = apply_disguises(shots, ctx.get("disguises"))
+    # where each character faces in the place + the shot's camera -> its drawing and mirroring (decision 0031)
+    shots = camera_angles.apply(shots, ctx.get("cameras") or {}, ctx.get("views_of") or {})
+    shots = walks.add_walk_turns(shots, ctx.get("views_of") or {})     # a walk turns the way it goes (0032)
     held = ctx.get("held_scale") or {}
     for s in shots:                      # a held prop's size in the hand is the bible's, not a guess
         for p in s.get("props", []):
@@ -1202,6 +1212,8 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
         held_scale={pid: float(e["held_scale"]) for pid, e in (bible.get("props") or {}).items()
                     if isinstance(e, dict) and e.get("held_scale")},
         angles={st["id"]: set(_angles(st)) for st in bible["settings"]},
+        cameras=camera_angles.angle_lines(bible["settings"]),
+        views_of={c["id"]: view_names(c) for c in bible["characters"]},
         # series mode draws sets from the design kit's angles; a setting without them would be improvised by the
         # model in the old style, so it can't be used until its angles are drawn
         drawn_settings={st["id"] for st in bible["settings"] if st.get("angles")},
@@ -1328,8 +1340,8 @@ def series_errors(shots: list[dict], ctx: dict) -> list[str]:
                             errs.append(f"{what} lasts until {t + ac['dur']:.2f} s, past the shot end ({b:g}). "
                                         f"Start it earlier or shorten dur so it ends inside the shot.")
                 elif kind == "turn":
-                    if ac.get("view") is None and ac.get("facing") is None:
-                        errs.append(f"{what} needs a view and/or a facing.")
+                    if ac.get("view") is None and ac.get("facing") is None and ac.get("heading") is None:
+                        errs.append(f"{what} needs a heading (or a view and/or a facing).")
                     if ac.get("view") is not None and ac["view"] not in have_views:
                         errs.append(f"{what}: {cid} has no {ac['view']!r} view. Available views: "
                                     f"{', '.join(have_views)}.")
@@ -1424,7 +1436,8 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
     for pid, pr in sorted((bible.get("props") or {}).items()) if isinstance(bible.get("props"), dict) else []:
         pr = pr or {}
         props.append({"id": pid, "description": pr.get("description") or pid.replace("_", " "),
-                      "holdable": bool(pr.get("grip")), "emits_beam": bool(pr.get("beam_origin"))})
+                      "holdable": bool(pr.get("grip")), "emits_beam": bool(pr.get("beam_origin"))}
+                     | ({"drawn": prop_angles.drawn_text(pr)} if prop_angles.known(pr) else {}))
     sets, ys = [], []
     for st in bible["settings"]:
         angs = st.get("angles") or {}
@@ -1433,7 +1446,8 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
             g = angle_ground(a)
             if g is not None:
                 ys.append(g)
-            listed.append({"angle": name, "shows": a.get("description") or "", "ground_line_y": g})
+            listed.append({"angle": name, "shows": a.get("description") or "", "ground_line_y": g,
+                           "camera": camera_angles.CAMERA_LABELS[camera_angles.camera_of(name, a)]})
         sets.append({"id": st["id"], "name": st.get("name"), "description": st.get("description"),
                      "time_of_day": st.get("time_of_day"), "lighting": st.get("lighting"),
                      "angles": listed or _angles(st)})
@@ -1545,6 +1559,8 @@ def run_series(job: Job, cfg: dict) -> None:
                    model=cfg.get("model_plan", cfg["model_default"]), effort=cfg.get("plan_effort", "medium"),
                    max_tokens=64000, validate=lambda d: check_series(d, ctx), retries=2, note=note, previous=previous)
     shots = check_series(data, ctx)
+    # props seen from another side get that side's drawing, drawn into the story's kit the first time (decision 0034)
+    angles = prop_angles.ensure(job, cfg, shots, say=lambda m: say(m, highlight=False))
     emph = {e["id"]: e["word"] for e in data["emphasis"] if e["word"].strip()}
     captions = [{"id": g["id"], "text": g["text"], "start": g["start"], "end": g["end"],
                  "words": [w["w"] for w in g["words"]], "emphasis": emph.get(g["id"])} for g in groups]
@@ -1558,6 +1574,8 @@ def run_series(job: Job, cfg: dict) -> None:
     hud = plan_hud(part, lines, plan["cards"], duration)
     if hud:
         plan["hud"] = hud
+    if any(angles.values()):
+        plan["prop_angles"] = angles
     job.write_json("plan.json", plan)
 
     table = Table(title=f"plan v2 ({time.time() - t0:.0f}s)")

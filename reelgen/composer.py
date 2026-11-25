@@ -23,11 +23,14 @@ import numpy as np
 from reelgen.config import ROOT
 from reelgen.hello import _mulberry32, mouth_keys
 from reelgen import kitsettings as ks
+from reelgen import prop_angles
 from reelgen import rig as rigmod
 from reelgen import styles
 from reelgen.job import Job, StageError
 from reelgen.stages.s5_plan import pose_entry, pose_geometry
 from reelgen.svgkit import inline_svg, parts_info, prefix_ids
+
+_MIRROR = ' transform="scale(-1 1)"'      # a held prop mirrored in the hand's frame (the grip is at x = 0)
 
 W, H = 1080, 1920
 
@@ -1104,7 +1107,7 @@ def lib_props(shots: list[dict], bible: dict) -> list[dict]:
                         "hand": "l" if p.get("hand") == "l" else "r", "scale": float(p.get("scale", 1.0)),
                         "x": float(p.get("x", 0.5)), "y": float(p.get("y", 0.8)),
                         "enter_t": float(et) if isinstance(et, (int, float)) else shot["start"],
-                        "motion": p.get("motion") or "fade", "facing": p.get("facing"),
+                        "motion": p.get("motion") or "fade", "facing": p.get("facing"), "view": p.get("view"),
                         "aim": p.get("aim")})
             if not p.get("held_by") and base not in placed:
                 placed[base] = out[-1]
@@ -1234,15 +1237,23 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     # rig has (front view), so its gestures and reaches are pose keys instead of rigid arm turns
     hoses = {cid: h for cid, c in bchars.items()
              if v2 and c.get("hose") and (h := rigmod.load(job.path(rigmod.hose_file(c))))}
-    rig_tables = {cid: rigmod.poses_for(h) for cid, h in hoses.items()}
+    # a turned view may carry its own rig (the side view: decision 0033), keyed "<character>/<view>"
+    for cid, c in bchars.items():
+        for vname, ventry in ((c.get("views") or {}).items() if v2 else ()):
+            if vname != "front" and isinstance(ventry, dict) and rigmod.hose_file(ventry):
+                if h := rigmod.load(job.path(rigmod.hose_file(ventry))):
+                    hoses[f"{cid}/{vname}"] = h
+    rig_tables = {key: rigmod.poses_for(h) for key, h in hoses.items()}
     svgs: dict = {}      # (character id, pose, view) -> svg text
     infos: dict = {}     # same key -> {"pivots", "hands", "vb": (w, h), "ground": (x, y)}
 
     def pose_asset(cid: str, pose: str, view: str = "front") -> dict:
         bc = bchars.get(cid)
-        tq = ((bc or {}).get("views") or {}).get("three_quarter") if (view == "three_quarter" and pose == "standing") else None
-        key = (cid, pose, "three_quarter" if tq else "front")
-        rigged = not tq and cid in hoses and pose in rigmod.stance_names(hoses[cid])
+        # a turned view (three_quarter, side, back: reelgen/views.py) is its own standing drawing; front otherwise
+        tq = ((bc or {}).get("views") or {}).get(view) if (view != "front" and pose == "standing") else None
+        key = (cid, pose, view if tq else "front")
+        rig_key = f"{cid}/{view}" if tq else cid
+        rigged = rig_key in hoses and (bool(tq) or pose in rigmod.stance_names(hoses[cid]))
         if key not in svgs:
             if tq:
                 entry, vbz, grd = tq, tq.get("viewbox") or [600, 900], tq.get("ground") or [300, 880]
@@ -1273,14 +1284,22 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                     if arm not in hands and arm in piv and arm in base["hands"] and arm in base["pivots"]:
                         hands[arm] = [piv[arm][0] + base["hands"][arm][0] - base["pivots"][arm][0],
                                       piv[arm][1] + base["hands"][arm][1] - base["pivots"][arm][1]]
-            infos[key] = {"pivots": piv, "hands": hands, "vb": vb, "ground": ground, "rig": rigged}
+            if tq and rigged and not rigmod.fits(hoses[rig_key], svgs[key]):
+                rigged = False                       # the angle was redrawn after it was rigged: play the drawing
+            infos[key] = {"pivots": piv, "hands": hands, "vb": vb, "ground": ground, "rig": rigged,
+                          "rig_key": rig_key if rigged else None}
         return infos[key] | {"key": key}
 
     props_cache: dict = {}
 
-    def prop_asset(pid: str) -> dict:
-        if pid not in props_cache:
+    def prop_asset(pid: str, view: str | None = None) -> dict:
+        """A library prop's drawing: its own, or the one of another side (`view`, decision 0034)."""
+        key = (pid, view)
+        if key not in props_cache:
             entry = (bible.get("props") or {})[pid]
+            if view:
+                entry = {k: v for k, v in entry.items() if k not in ("grip", "beam_origin", "beam", "flame")} \
+                    | entry["views"][view]
             p = job.path(entry["svg"])
             if not p.exists():
                 raise StageError(f"plan uses library prop '{pid}' but {p} does not exist")
@@ -1293,9 +1312,22 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                 if _xy(entry.get(src)):
                     anchors[name] = _xy(entry[src])
             anchors.setdefault("grip", [vbz[0] / 2, vbz[1] / 2])
-            props_cache[pid] = {"text": text, "marked": _with_markers(text, anchors), "vb": (float(vbz[0]), float(vbz[1])),
+            props_cache[key] = {"text": text, "marked": _with_markers(text, anchors), "vb": (float(vbz[0]), float(vbz[1])),
                                 "ground": (float(ground[0]), float(ground[1])), "anchors": anchors, "pivots": ex["pivots"]}
-        return props_cache[pid]
+        return props_cache[key]
+
+    def free_asset(hp: dict) -> tuple[dict, bool]:
+        """A free-standing prop's drawing for its placement (the side its view shows) and whether it is mirrored."""
+        dv, mirror = prop_angles.pick((bible.get("props") or {}).get(hp["id"]), hp.get("view"), hp.get("facing"))
+        return prop_asset(hp["id"], dv), mirror
+
+    def held_asset(hp: dict, holder_view: str) -> tuple[dict, bool]:
+        """A held prop in its holder's drawing: it turns with the holder (decision 0034)."""
+        entry = (bible.get("props") or {}).get(hp["id"])
+        if not prop_angles.turns(entry):
+            return prop_asset(hp["id"]), False
+        dv, mirror = prop_angles.pick(entry, *prop_angles.held_view(entry, holder_view))
+        return prop_asset(hp["id"], dv), mirror
 
     pivots: dict = {}    # shot id -> character id -> part -> [x, y] in that shot's pose (variant 0 of the shot)
     for shot in plan["shots"]:
@@ -1350,17 +1382,17 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                 v["held"] = []
                 if v["a"]["rig"]:
                     # the kit mounts the rig into #<prefix>-rigmount; a seated stance brings its own seat, drawn behind
-                    hose = hoses[cid]
+                    hose = hoses[v["a"]["rig_key"]]
                     seat = ((hose.get("stances") or {}).get(v["pose"]) or {}).get("seat") or ""
                     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {v["vw"]:g} {v["vh"]:g}" width="100%" '
                            f'height="100%" overflow="visible"><g id="{v["prefix"]}-chair">{prefix_ids(seat, v["prefix"] + "-chair")}</g>'
                            f'<g id="{v["prefix"]}-rigmount"></g></svg>')
                     for hp in held:
                         # a held prop lives in the hand's own frame: wrist at 0,0, forearm pointing down, palm below it
-                        pa, ps = prop_asset(hp["id"]), hp["scale"]
+                        (pa, mirror), ps = held_asset(hp, v["view"]), hp["scale"]
                         gp, palm = pa["anchors"]["grip"], float(hose["arms"][hp["hand"]]["palm"])
                         pre = f"{hid}-prop-{hp['inst']}" + (f"-v{vi}" if vi else "")
-                        v["held"].append({"inst": hp["inst"], "hand": hp["hand"], "markup": f'<g id="{pre}">' + inline_svg(
+                        v["held"].append({"inst": hp["inst"], "hand": hp["hand"], "markup": f'<g id="{pre}"{_MIRROR if mirror else ""}>' + inline_svg(
                             pa["marked"], pre, x=f"{-gp[0] * ps:.2f}", y=f"{palm - gp[1] * ps:.2f}",
                             width=f"{pa['vb'][0] * ps:.2f}", height=f"{pa['vb'][1] * ps:.2f}", overflow="visible") + "</g>"})
                 else:
@@ -1371,11 +1403,12 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                     if not hand:
                         raise StageError(f"shot {hid}: {cid} ({v['pose']}, {v['view']}) has no palm point on {arm}, "
                                          f"so the held {hp['id']} can't be attached; add data-hand to that drawing")
-                    pa = prop_asset(hp["id"])
+                    pa, mirror = held_asset(hp, v["view"])
                     ps = hp["scale"]
                     gp = pa["anchors"]["grip"]
                     pre = f"{hid}-prop-{hp['inst']}" + (f"-v{vi}" if vi else "")
-                    frag = (f'<g id="{pre}">' + inline_svg(
+                    turn = f' transform="translate({2 * hand[0]:.2f} 0) scale(-1 1)"' if mirror else ""
+                    frag = (f'<g id="{pre}"{turn}>' + inline_svg(
                         pa["marked"], pre, x=f"{hand[0] - gp[0] * ps:.2f}", y=f"{hand[1] - gp[1] * ps:.2f}",
                         width=f"{pa['vb'][0] * ps:.2f}", height=f"{pa['vb'][1] * ps:.2f}", overflow="visible") + "</g>")
                     svg, found = _insert_into_group(svg, f"{v['prefix']}-{arm}", frag)
@@ -1396,17 +1429,19 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                 "events": ap["events"],
                 "variants": [{"id": v["prefix"], "view": v["view"], "pose": v["pose"], "facing": v["facing"],
                               "origin": f'{v["gx"] * sc:.1f}px {v["gy"] * sc:.1f}px', "pivots": v["a"]["pivots"]}
-                             | ({"rig": True, "held": v["held"]} if v["a"]["rig"] else {})
+                             | ({"rig": True, "rig_key": v["a"]["rig_key"], "held": v["held"]} if v["a"]["rig"] else {})
                              for v in vlist]}
             if any(v["a"]["rig"] for v in vlist):
+                # one pose track for the actor, played by each of its rigs (every rig's table has every gesture)
+                rk = next(v["a"]["rig_key"] for v in vlist if v["a"]["rig"])
                 free = [p for p in props if not p["held_by"]]
                 reel_actors[hid][cid]["track"] = rigmod.track(g["start"], rig_items(
-                    cid, members, hoses[cid], rig_tables[cid], sc, (gx0, gy0),
-                    {p["inst"]: (p, prop_asset(p["id"])) for p in free} | {p["id"]: (p, prop_asset(p["id"])) for p in reversed(free)}))
+                    cid, members, hoses[rk], rig_tables[rk], sc, (gx0, gy0),
+                    {p["inst"]: (p, free_asset(p)[0]) for p in free} | {p["id"]: (p, free_asset(p)[0]) for p in reversed(free)}))
         # ground library props (held ones live inside their actor's arm group)
         reel_props[hid] = {}
         for pi, hp in enumerate(props):
-            pa = prop_asset(hp["id"])
+            pa, mirror = free_asset(hp) if not hp["held_by"] else (prop_asset(hp["id"]), False)
             reel_props[hid][hp["inst"]] = {
                 "id": hp["id"], "held_by": hp["held_by"], "hand": hp["hand"], "enter_t": hp["enter_t"],
                 "motion": hp["motion"], "scale": hp["scale"], "anchors": sorted(pa["anchors"]), "pivots": pa["pivots"],
@@ -1422,7 +1457,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             ps = hp["scale"]
             pl, pt = hp["x"] * W - gx * ps, hp["y"] * H - gy * ps
             pre = f"{hid}-prop-{hp['inst']}"
-            flip = f' left" style="transform-origin:{gx * ps:.1f}px 50%' if hp["facing"] == "left" else ""
+            flip = f' left" style="transform-origin:{gx * ps:.1f}px 50%' if mirror else ""
             svg = inline_svg(pa["marked"], pre, width="100%", height="100%")
             entries.append((hp["y"], 0, pi,
                 f'<div id="{pre}" class="prop" style="left:{pl:.1f}px;top:{pt:.1f}px;width:{vw * ps:.1f}px;height:{vh * ps:.1f}px">'
@@ -1489,7 +1524,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         reel["shift"] = shift
     if v2:
         reel.update(hosts=hosts, trans=trans, actors=reel_actors, props=reel_props)
-    used_rigs = {cid for acts in reel_actors.values() for cid, a in acts.items() if any(v.get("rig") for v in a["variants"])}
+    used_rigs = {v["rig_key"] for acts in reel_actors.values() for a in acts.values() for v in a["variants"] if v.get("rig")}
     if used_rigs:
         shutil.copy(ROOT / "assets/kit/hose.js", out_dir / "assets/kit/hose.js")
         reel.update(rigs={c: hoses[c] for c in sorted(used_rigs)}, rig_poses={c: rig_tables[c] for c in sorted(used_rigs)},

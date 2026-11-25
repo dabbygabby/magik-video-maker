@@ -161,6 +161,37 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > `story_cfg`, after the voice pace) sets the storyboard's shot lengths and the kit's push/drift amounts for every story
 > in that look. A look without reels changes nothing.
 
+> Decided 2026-11-25 (turnarounds, ADR 0030, phase 1 of 6): every character has four angles, front, three-quarter, side
+> (profile) and back, facing right and mirrored for left. Claude draws each from the front (`s4_view_svg.md`,
+> `design.ensure_views(views=...)`); `reelgen/views.py` keeps one only when it matches the front (height, ground,
+> head, width for the turn, the front's colours); hidden parts may be empty groups. The Cast step draws them and shows a
+> turnaround strip (redraw one angle; "draw the other angles" for older stories). Next: shots pick the angle from the
+> camera (phase 2), a rigged side view and a walk cycle (3), prop angles (4), the reference's camera playbook (5) and
+> sound (6).
+
+> Decided 2026-11-25 (camera angles, ADR 0031, phase 2 of 6): each set angle has a `camera` (front, three_quarter,
+> side, reverse, *_left), planned on the Sets step and read from old names; the storyboard gives characters (and turns) a
+> `heading` in the place (camera, right, away, ...), and `reelgen/camera_angles.py` turns heading + camera into the
+> drawing and mirroring (falling back to the nearest drawing the character has). Rule `storyboard.camera-angles`
+> (rulebook v12).
+
+> Decided 2026-11-25 (walks, ADR 0032, phase 3a of 6): a walk turns the character the way it goes (`reelgen/walks.py`:
+> across = side view facing the way it walks, towards the camera = front, away = back; back to its earlier drawing a
+> beat after arriving). The kit's walk cycle follows the drawing: in profile the legs swing ±24° forward/back and the arms
+> against them; steps follow the distance. No knee bend yet: phase 3b rigs the side view.
+
+> Decided 2026-11-25 (side rig, ADR 0033, phase 3b of 6): a side view gets its own rig when it is drawn
+> (`rig_convert.convert(view="side")`, `design.rig_view`, bible `views.side.hose`, key `<id>/side`; kept only with legs):
+> hose.js `Rig.walk` plants each foot where it lands, bends the knees forward, bobs the pelvis and swings the arms,
+> at a steady pace (`walkEase`, stride 0.62 leg lengths); every gesture has a profile version done forward. Raghav,
+> Kabir and Aarav rig; a long skirt (Meera) keeps the swing walk. The Cast page says "Walks with joints" or why not.
+
+> Decided 2026-11-25 (prop angles, ADR 0034, phase 4 of 6): a prop knows which side its drawing shows (`drawn_from`,
+> `drawn_facing`, `same_all_round`; looked at once by `design.classify_props`) and faces a heading like a character
+> (default: as drawn; storyboard `heading`, rulebook v13); a held prop turns with its holder. After a storyboard,
+> `reelgen/prop_angles.py` draws only the sides the shots show that are missing (`design.ensure_prop_views`, into the
+> story's kit, checked against the prop's own drawing); the composer, storyboard preview and kit page use them.
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.

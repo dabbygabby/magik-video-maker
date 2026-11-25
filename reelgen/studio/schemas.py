@@ -465,6 +465,7 @@ class DrawingRef(BaseModel):
     setting: str | None = None  # angle: the setting it belongs to
     pose: str | None = None  # pose: sitting | kneeling | lying
     pick: str | None = None  # character: use this candidate of its line-up instead of drawing again
+    view: str | None = None  # view: three_quarter | side | back, or "all" (draw the ones missing; decision 0030)
 
 
 class SceneRef(BaseModel):
@@ -762,6 +763,7 @@ class Drawing(BaseModel):
     src: str | None = None  # /files/work/...?v=<mtime>; None when planned but not drawn (or it failed)
     brief: str | None = None  # what was asked for (kit pictures); None for the cast's front drawings
     from_library: bool = False  # copied from a library item rather than drawn for this story
+    joints: str | None = None  # a side view: "Walks with joints", or why it walks as a drawing (decision 0033)
 
 
 class CastCandidate(BaseModel):
@@ -1001,6 +1003,7 @@ class StoryboardActor(FrameBox):
 class StoryboardProp(FrameBox):
     id: str
     src: str
+    flip: bool = False  # mirrored: the side the camera sees faces the other way than drawn (decision 0034)
 
 
 class ShotCamera(BaseModel):

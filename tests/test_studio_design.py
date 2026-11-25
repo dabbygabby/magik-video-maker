@@ -12,6 +12,8 @@ from reelgen.job import StageError
 from reelgen.llm import LLM
 from reelgen.studio import library, stories, story_design
 
+REAL_CAST_VIEWS = story_design._cast_views     # tests that draw the other angles put it back
+
 SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900"><g id="body"/></svg>'
 MEAS = {"bbox": [0, 0, 1, 1], "parts": {"head": [0, 0, 1, 1]}}
 LONG = "x" * 450
@@ -50,6 +52,8 @@ def story(env, monkeypatch):  # noqa: F811
     monkeypatch.setattr(design, "measure_svgs", lambda cfg, svgs, vbs=None: {k: MEAS for k in svgs})
     monkeypatch.setattr(design, "char_rig", lambda svg, m: {"bbox": m["bbox"]})
     monkeypatch.setattr(poses, "_rig", lambda svg, m: {"bbox": m["bbox"]})
+    # the Cast step's other angles (decision 0030) are tested on their own; elsewhere the step draws fronts only
+    monkeypatch.setattr(story_design, "_cast_views", lambda *a, **k: None)
     return SimpleNamespace(id=s.id, bdir=bdir, bp=bdir / "bible.json")
 
 
@@ -75,13 +79,16 @@ def cast(s, note=None, item=None):
 def test_cast_draws_missing_only_and_item_redraw_clears_extras(story, monkeypatch):
     calls: list = []
     draw_fake(monkeypatch, calls)
+    monkeypatch.setattr(story_design, "_cast_views", REAL_CAST_VIEWS)
     cast(story)
-    assert [c["id"] for c in calls] == ["ravi", "mina"] or {c["id"] for c in calls} == {"ravi", "mina"}
+    fronts = [c for c in calls if "rig_requirements" in c]     # the other angles (decision 0030) are drawn after
+    assert {c["id"] for c in fronts} == {"ravi", "mina"} and len(calls) == 2 + 2 * 3
     b = load(story)
     ravi = b["characters"][0]
     assert ravi["svg"] == "characters/ravi.svg" and (story.bdir / "characters/ravi.svg").is_file()
     assert ravi["poses"]["standing"]["svg"] == "characters/ravi.svg" and ravi["views"]["front"]
-    assert "change_request" not in calls[0] and "rig_requirements" in calls[0]
+    assert "change_request" not in fronts[0]
+    assert set(ravi["views"]) == {"front", "three_quarter", "side", "back"}
     calls.clear()
     cast(story)  # everything drawn: nothing to do
     assert calls == []
@@ -90,10 +97,12 @@ def test_cast_draws_missing_only_and_item_redraw_clears_extras(story, monkeypatc
     ravi["library_id"], ravi["library_drawings"] = "lib", ["characters/ravi.svg"]
     story.bp.write_text(json.dumps(b))
     cast(story, "older", {"kind": "character", "id": "ravi"})
-    assert [c["id"] for c in calls] == ["ravi"] and calls[0]["change_request"] == "older"
+    assert {c["id"] for c in calls} == {"ravi"} and calls[0]["change_request"] == "older"
+    assert len(calls) == 1 + 3       # a new front: its three other angles are drawn again from it
     ravi = load(story)["characters"][0]
     assert "library_id" not in ravi and "library_drawings" not in ravi
-    assert "three_quarter" not in ravi["views"] and list(ravi["poses"]) == ["standing"]
+    assert ravi["views"]["three_quarter"]["svg"] == "characters/ravi_three_quarter.svg"
+    assert list(ravi["poses"]) == ["standing"]
     with pytest.raises(ValueError):
         cast(story, None, {"kind": "prop", "id": "coin"})
     with pytest.raises(KeyError):
@@ -143,8 +152,8 @@ class Kit:
         self.asked: list = []
         self.fail: dict = {}
         monkeypatch.setattr(LLM, "ask", self.ask)
-        monkeypatch.setattr(design, "ensure_views", lambda bp, cfg, characters=None, force=False, notes=None:
-                            self.rec("views", characters=characters, notes=notes))
+        monkeypatch.setattr(design, "ensure_views", lambda bp, cfg, characters=None, force=False, notes=None,
+                            views=("three_quarter",): self.rec("views", characters=characters, notes=notes, views=views))
         monkeypatch.setattr(design, "ensure_props", lambda bp, cfg, props=None, force=False: self.rec("props", props=props))
         monkeypatch.setattr(design, "ensure_set_angles", lambda bp, cfg, sid, angles=None, force=False:
                             self.rec(f"angles:{sid}", angles=angles))

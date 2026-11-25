@@ -477,6 +477,7 @@ export interface DrawingRef {
   setting?: string | null; // angle: the setting it belongs to
   pose?: string | null; // pose: sitting | kneeling | lying
   pick?: string | null; // character: switch to this candidate version instead of redrawing
+  view?: string; // view: three_quarter | side | back ("all" when asking for every missing angle)
 }
 
 /** Voices step: voice one scene again (with the note as a delivery direction). */
@@ -801,6 +802,7 @@ export interface Drawing {
   src: string | null; // /files/work/...?v=<mtime>; changes after every redraw
   brief: string | null; // what was asked for (kit pictures); null for the cast's front drawings
   from_library: boolean; // copied from a library item rather than drawn for this story
+  joints?: string | null; // a side view: "Walks with joints", or why it walks as a drawing (decision 0033)
 }
 
 /** One candidate version of a character built from the look's traced drawings. */
@@ -1041,6 +1043,7 @@ export interface StoryboardActor extends FrameBox {
 export interface StoryboardProp extends FrameBox {
   id: string;
   src: string; // SVG URL
+  flip?: boolean; // mirrored: the side the camera sees faces the other way than drawn (decision 0034)
 }
 
 export interface ShotCamera {
