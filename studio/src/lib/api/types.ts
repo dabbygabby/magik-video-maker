@@ -472,12 +472,13 @@ export interface UploadTranscriptRequest {
 
 /** One picture of a story's design kit that can be redrawn on its own. */
 export interface DrawingRef {
-  kind: "character" | "view" | "pose" | "prop" | "angle" | "drag";
+  kind: "character" | "view" | "pose" | "prop" | "angle" | "drag" | "height";
   id: string; // character id ("all" for kind drag), prop id or angle name
   setting?: string | null; // angle: the setting it belongs to
   pose?: string | null; // pose: sitting | kneeling | lying
   pick?: string | null; // character: switch to this candidate version instead of redrawing
   view?: string; // view: three_quarter | side | back ("all" when asking for every missing angle)
+  height?: string | null; // low | high: a character's drawing from below/above (kind height) or a set angle's (kind angle; decision 0041)
 }
 
 /** Voices step: voice one scene again (with the note as a delivery direction). */
@@ -1085,12 +1086,16 @@ export interface StoryboardActor extends FrameBox {
   view: string; // front | three_quarter
   speaking: boolean; // speaks during the shot
   subject: boolean; // the shot's main subject (decision 0039)
+  tilt?: string | null; // CSS transform of the camera-height tilt; null at eye level or for a drawing from that height (decision 0041)
+  tilt_origin?: string | null; // "Xpx Ypx" inside the box
 }
 
 export interface StoryboardProp extends FrameBox {
   id: string;
   src: string; // SVG URL
   flip?: boolean; // mirrored: the side the camera sees faces the other way than drawn (decision 0034)
+  tilt?: string | null; // as StoryboardActor.tilt (decision 0041)
+  tilt_origin?: string | null;
 }
 
 export interface ShotCamera {
@@ -1112,6 +1117,7 @@ export interface StoryboardShot {
   setting_name: string;
   angle: string;
   framing: string; // close_up | medium | wide | ...
+  camera_height?: string; // eye | low | high (decision 0041)
   transition_in: string; // cut | continuous | dip_to_black | ...
   camera: ShotCamera;
   set: string | null; // the set angle's SVG URL: 1296x2304, the frame is its centre 1080x1920 (offset 108, 192)

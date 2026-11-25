@@ -1143,6 +1143,14 @@
     room = num(room, 9);
     var wind = num(gap, 9) >= WALK_GO, stops = room >= WALK_GO;
     var mood = walkMood(a.mood), pre = prefixOf(host, cid, inf, vi);
+    // decision 0041: a walk into the distance (or towards us) scales the walker about its feet, with the walk's own ease;
+    // a walker that has the wrapper and a walk without a depth_scale is back at its own size (staging dropped a ratio of 1)
+    var dz = $(host + "-" + cid + "-dz"), dzTo = typeof a.depth_scale === "number" ? a.depth_scale : 1;
+    function depthZoom(ease) {
+      if (!dz || dzTo === num(state.dz, 1)) return;
+      tl.fromTo(dz, { scale: num(state.dz, 1) }, { scale: dzTo, duration: dur, ease: ease, immediateRender: false }, t);
+      state.dz = dzTo;
+    }
     if (mood) glances(tl, $(pre + "-eyes"), t, dur, mood.glance, (v && v.facing) === "left" ? -1 : 1);
     if (HoseLib && HoseLib.walkSteps && rigJ && rigJ.view === "side" && !rigJ.legless && across > 1) {
       // a walk the side rig starts in its own drawing (walks in a row) winds up in the rig (weight onto the back foot);
@@ -1150,6 +1158,7 @@
       var rigWinds = wind && variantIdx(inf, t - 0.02) === vi;
       if (wind && !rigWinds) windUp(tl, actor, ao, dir, t, true, floor);
       tl.fromTo(actor, { x: x0, y: y0 }, { x: nx, y: ny, duration: dur, ease: HoseLib.walkEase, immediateRender: false }, t);
+      depthZoom(HoseLib.walkEase);
       state.x = nx; state.y = ny;
       inf.walks = inf.walks || [];
       var wmood = mood ? mood.name : null, wamt = S("walk_mood_amount");
@@ -1164,6 +1173,7 @@
     if (wind) windUp(tl, actor, ao, dir, t, !fast, floor);   // a dash stretches from its first frame: no sink to come out of
     var slide = dir && room >= S("motion_settle") ? Math.min(S("motion_stop_slide") * Math.abs(nx - x0), 0.02 * W) : 0;
     tl.fromTo(actor, { x: x0, y: y0 }, { x: r3(nx + dir * slide), y: ny, duration: dur, ease: "power1.inOut", immediateRender: false }, t);
+    depthZoom("power1.inOut");
     if (slide > 0.5) tl.fromTo(actor, { x: r3(nx + dir * slide) }, { x: nx, duration: S("motion_settle"), ease: "power2.inOut", immediateRender: false }, r3(t + dur));
     state.x = nx; state.y = ny;
     if (stops) stopLean(tl, actor, ao, dir, t + dur, room);

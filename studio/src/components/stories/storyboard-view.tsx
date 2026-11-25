@@ -35,6 +35,11 @@ function ShotCard({ part, shot, audio, onRedo }: { part: number; shot: Storyboar
       </div>
       <div className="flex flex-wrap gap-1">
         <Badge variant="secondary">{words(shot.framing)}</Badge>
+        {shot.camera_height && shot.camera_height !== "eye" && (
+          <Badge variant="outline" title={`Camera height: seen from ${shot.camera_height === "low" ? "below" : "above"}`}>
+            {shot.camera_height === "low" ? "Low angle" : "High angle"}
+          </Badge>
+        )}
         <Badge variant="outline">
           {words(camera.type)}
           {camera.from !== camera.to && ` ${camera.from}→${camera.to}`}

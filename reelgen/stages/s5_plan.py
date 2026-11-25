@@ -19,7 +19,7 @@ from reelgen.llm import LLM
 from reelgen import rulebook, scriptgen
 from reelgen import acting as actmod
 from reelgen import rig as rigmod
-from reelgen import camera_angles, camera_playbook, orbit, prop_angles, readtime, staging, walks
+from reelgen import camera_angles, camera_height, camera_playbook, orbit, prop_angles, readtime, staging, walks
 
 NAME = "plan"
 OUTPUTS = ["plan.json"]
@@ -924,6 +924,8 @@ PLAN_SCHEMA_V2 = _obj({
         "transition_out": _enum(TRANSITIONS),
         "beat": _S,
         "looking_room": _enum(LOOKING_ROOM),
+        # how high the camera stands (decision 0041): eye level, low (looking up) or high (looking down)
+        "camera_height": _enum(list(camera_height.HEIGHTS)),
     })),
     "emphasis": _arr(_obj({"id": _S, "word": _S})),
 })
@@ -1047,16 +1049,32 @@ def staging_geo(ctx: dict):
                           "head": list((ctx.get("heads") or {}).get(head_key(cid, p, v)) or _head_bbox(bc, p, v)),
                           "body": _body_bbox(bc, p, v)}
         return cache[key]
+
+    def height_drawing(cid: str, pose: str, view: str, height: str) -> dict | None:
+        """A character's own drawing from below or above (decision 0041), measured when it was drawn; None when it
+        has none (staging then tilts the eye-level figure)."""
+        bc = ctx.get("characters", {}).get(cid)
+        e = camera_height.char_entry(bc, view, height) if pose == "standing" else None
+        rig = (e or {}).get("rig") or {}
+        if not rig.get("head_bbox") or not rig.get("bbox"):
+            return None
+        gr = e.get("ground") or [300, 880]
+        return {"ground": (float(gr[0]), float(gr[1])), "head": list(rig["head_bbox"]), "body": list(rig["bbox"])}
+
+    if ctx.get("height_views_on"):
+        geo.height_drawing = height_drawing
     return geo
 
 
 def continuous_to_cut(shots: list[dict]) -> list[dict]:
-    """A `continuous` shot must keep its setting, angle and cast; one that changes any of them is really a new
-    set-up, so it becomes a plain `cut` (deterministic; the planner kept repeating this mistake instead of fixing it)."""
+    """A `continuous` shot must keep its setting, angle, camera height and cast; one that changes any of them is really
+    a new set-up, so it becomes a plain `cut` (deterministic; the planner kept repeating this mistake instead of fixing
+    it)."""
     for prev, s in zip(shots, shots[1:]):
         if s.get("transition_in") != "continuous":
             continue
         same = (s.get("setting") == prev.get("setting") and s.get("angle") == prev.get("angle")
+                and camera_height.height_of(s) == camera_height.height_of(prev)
                 and {c["id"] for c in s.get("characters", [])} == {c["id"] for c in prev.get("characters", [])})
         if not same:
             s["transition_in"] = "cut"
@@ -1162,6 +1180,9 @@ def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
     snapped = merge_short_shots(snapped, float(ctx.get("shot_min", SHOT_MIN)))
     snapped = face_first(snapped, float(ctx.get("face_horizon", 20.0)))
     shots = repair_shots(normalize_series_shots(snapped))
+    # the camera's height (decision 0041): honoured while its rule is published; a height whose set could not be drawn
+    # goes back to eye level
+    shots = camera_height.normalize(shots, bool(ctx.get("height_on")), ctx.get("height_fallback"))
     shots = continuous_to_cut(shots)
     shots = apply_disguises(shots, ctx.get("disguises"))
     # where each character faces in the place + the shot's camera -> its drawing and mirroring (decision 0031)
@@ -1295,10 +1316,34 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
             r"\b(robot|bot|ai agent|agent|mascot|app|machine|drone)\b",
             f"{c['id']} {c.get('role') or ''} {c.get('look') or ''}".lower().replace("_", " "))},
     )
-    # staging (decision 0039): composition and depth run while their rules are published
+    # camera height (decision 0041): the planner may raise or lower the camera; staging takes the horizon from it
+    ctx["height_on"] = scriptgen.rule_on(ctx["strengths"], camera_height.RULE)
+    ctx["height_views_on"] = ctx["height_on"] and scriptgen.rule_on(ctx["strengths"], camera_height.VIEWS_RULE)
+    if ctx["height_on"]:
+        ctx["depth"].update(camera_height.depth_lines(bible["settings"], cfg))
+        ctx["height_numbers"] = camera_height.numbers(cfg)
+    # staging (decision 0039): composition and depth run while their rules are published; camera height and walks into
+    # the distance (decision 0041) too
     ctx["staging_opts"] = staging.options(cfg, compose=scriptgen.rule_on(ctx["strengths"], "storyboard.looking-room"),
-                                          depth=scriptgen.rule_on(ctx["strengths"], "storyboard.depth-scale"))
+                                          depth=scriptgen.rule_on(ctx["strengths"], "storyboard.depth-scale"),
+                                          height=ctx["height_on"],
+                                          walk_depth=scriptgen.rule_on(ctx["strengths"], camera_height.WALK_RULE))
     return ctx
+
+
+def heights_line(angle: dict, n: dict, rendered: bool = True) -> str:
+    """How the planner is told the camera heights of a set angle (decision 0041): each height with its ground line,
+    and whether it is drawn already or suggested by the Sets step (any height is drawn when a shot first uses it)."""
+    planned = set(angle.get("heights_planned") or [])
+    out = [f"eye (ground_line_y {camera_height.ground_line(angle, 'eye', n):.2f})"]
+    for h in camera_height.DRAWN:
+        notes = [f"ground_line_y {camera_height.ground_line(angle, h, n):.2f}"]
+        if camera_height.set_entry(angle, h):
+            notes.append("drawn")
+        elif h in planned:
+            notes.append("suggested for this place")
+        out.append(f"{h} ({'; '.join(notes)})")
+    return ", ".join(out)
 
 
 def angle_ground(angle: dict) -> float | None:
@@ -1486,8 +1531,9 @@ def check_series(data: dict, ctx: dict) -> list[dict]:
     shots = prepare_series_shots(data["shots"], ctx)
     errs: list[str] = []
     geo = staging_geo(ctx)
+    opts = staging_args(ctx)["opts"]
     for g in staging.groups_of(shots):
-        for pr in dict.fromkeys(staging.problems(g, geo)):
+        for pr in dict.fromkeys(staging.problems(g, geo, opts)):
             errs.append(f"{pr}: staging could not fit this; space the characters out or use a wider framing.")
     try:
         validate_plan(dict(data, shots=shots), ctx)
@@ -1534,6 +1580,8 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
                 ys.append(g)
             listed.append({"angle": name, "shows": a.get("description") or "", "ground_line_y": g,
                            "camera": camera_angles.CAMERA_LABELS[camera_angles.camera_of(name, a)]})
+            if ctx.get("height_on") and isinstance(a, dict) and a.get("svg"):
+                listed[-1]["camera_heights"] = heights_line(a, ctx.get("height_numbers") or camera_height.numbers(cfg))
         sets.append({"id": st["id"], "name": st.get("name"), "description": st.get("description"),
                      "time_of_day": st.get("time_of_day"), "lighting": st.get("lighting"),
                      "angles": listed or _angles(st)})
@@ -1626,6 +1674,33 @@ def read_cfg(cfg: dict | None, strengths: dict | None) -> dict | None:
     return (cfg or {}) if scriptgen.rule_on(strengths, "storyboard.card-read-time") else None
 
 
+def draw_heights(job: Job, cfg: dict, data: dict, shots: list[dict], ctx: dict, say=print) -> dict | None:
+    """After the storyboard is checked (decision 0041): draw the set angles (and, rule cast.height-views, the
+    characters) its low and high shots need, into the story's kit. A height whose set could not be drawn sends those
+    shots back to eye level and the plan is staged again with what was drawn (it never fails the storyboard: when the
+    second staging doesn't pass, the first is kept with those shots at eye level). None when no shot is low or high.
+    Returns the report plus "shots": the shots to keep."""
+    if not ctx.get("height_on") or not any(camera_height.height_of(s) != "eye" for s in shots):
+        return None
+    rep = camera_height.ensure(job, cfg, shots, views_on=bool(ctx.get("height_views_on")), say=say)
+    rep["failed_sets"] = [list(k) for k in rep.get("failed_sets") or []]
+    if not (rep["drawn"] or rep["failed_sets"]):
+        return rep | {"shots": shots}
+    bible = job.read_json("bible.json")
+    for c in bible.get("characters") or []:                 # the new drawings from below / above
+        if c.get("heights") and c["id"] in (ctx.get("characters") or {}):
+            ctx["characters"][c["id"]]["heights"] = c["heights"]
+    ctx["depth"].update(camera_height.depth_lines(bible["settings"], cfg))
+    ctx["height_fallback"] = {tuple(k) for k in rep["failed_sets"]}
+    try:
+        shots = check_series(data, ctx)
+    except ValueError as e:
+        camera_height.normalize(shots, True, ctx["height_fallback"])
+        rep["restaged"] = " ".join(f"kept the first staging: {e}".split())[:300]
+    rep["fallback"] = [s["id"] for s in shots if s.get("camera_height_wanted")]
+    return rep | {"shots": shots}
+
+
 def run_series(job: Job, cfg: dict) -> None:
     say = Console().print
     select = job.read_json("select.json")
@@ -1655,6 +1730,10 @@ def run_series(job: Job, cfg: dict) -> None:
                    model=cfg.get("model_plan", cfg["model_default"]), effort=cfg.get("plan_effort", "medium"),
                    max_tokens=64000, validate=lambda d: check_series(d, ctx), retries=2, note=note, previous=previous)
     shots = check_series(data, ctx)
+    # shots seen from low or high get their set (and characters) drawn from there, the first time (decision 0041)
+    heights = draw_heights(job, cfg, data, shots, ctx, say=lambda m: say(m, highlight=False))
+    if heights is not None:
+        shots = heights.pop("shots")
     # props seen from another side get that side's drawing, drawn into the story's kit the first time (decision 0034)
     angles = prop_angles.ensure(job, cfg, shots, say=lambda m: say(m, highlight=False))
     emph = {e["id"]: e["word"] for e in data["emphasis"] if e["word"].strip()}
@@ -1673,6 +1752,8 @@ def run_series(job: Job, cfg: dict) -> None:
         plan["hud"] = hud
     if any(angles.values()):
         plan["prop_angles"] = angles
+    if heights and (heights.get("drawn") or heights.get("failed")):
+        plan["camera_heights"] = heights
     job.write_json("plan.json", plan)
 
     table = Table(title=f"plan v2 ({time.time() - t0:.0f}s)")

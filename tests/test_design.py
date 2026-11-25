@@ -1,4 +1,5 @@
 import json
+import re
 import threading
 from pathlib import Path
 
@@ -192,6 +193,8 @@ def stub(monkeypatch):
     def groups(cfg, items):
         out = {}
         for k, (svg, vb, gs) in items.items():
+            # the measuring page puts the key in element ids and CSS selectors (a "/" broke set heights' checks)
+            assert re.fullmatch(r"[A-Za-z0-9_-]+", k), f"unsafe measure key {k!r}"
             out[k] = {"bbox": [50, 40, 800, 540], "groups": {g: seen["fg"].get(g, [100, 100, 300, 300]) for g in gs}}
         return out
 

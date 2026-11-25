@@ -910,7 +910,7 @@ def run(job: Job, cfg: dict) -> None:
                 validate_plan(p, sctx)
             except ValueError as e:
                 errs.append(str(e))
-            errs += [x for g in staging.groups_of(p["shots"]) for x in staging.problems(g, geo)]
+            errs += [x for g in staging.groups_of(p["shots"]) for x in staging.problems(g, geo, staging_args(sctx)["opts"])]
             if errs:
                 raise ValueError("\n".join(errs))
     fps = float(cfg.get("fps", 30))

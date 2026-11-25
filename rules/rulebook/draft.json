@@ -1,5 +1,5 @@
 {
- "version": 19,
+ "version": 20,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -324,6 +324,18 @@
    "prompt": "s4_view_svg",
    "step": "cast",
    "title": "Drawing a character's other angles",
+   "joiner": "\n"
+  },
+  "studio_design_plan.camera-heights": {
+   "prompt": "studio_design_plan",
+   "step": "cast",
+   "title": "Planning the camera heights of a place",
+   "joiner": "\n"
+  },
+  "s4_height_svg.drawing": {
+   "prompt": "s4_height_svg",
+   "step": "cast",
+   "title": "Drawing a character from below or above",
    "joiner": "\n"
   }
  },
@@ -6647,6 +6659,274 @@
      "version": 13,
      "date": "2026-11-25",
      "change": "Added: Props face a heading; code picks their drawing from it and the shot's camera (decision 0034)."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.camera-height",
+   "title": "Raise or lower the camera when the moment is about power",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), principle 3, staging: camera height, the last piece of phase C of docs/animation-principles.md, which the creator decided on 25 Nov 2026 to build after phase D (decision 0041). Low and high angles are a staging tool of the series; the horizon of each height follows a camera at knee height and one above the heads.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "placements": [
+    {
+     "section": "s5_plan_script.shot-characters",
+     "order": 26,
+     "text": "- `camera_height`: how high the camera stands: `eye` (almost every shot), `low` (near the floor, looking up at the shot's main subject: power, menace, a threat that towers) or `high` (above the heads, looking down: someone small, helpless, overwhelmed, alone in a big place). Each set angle lists the `ground_line_y` of every height it can be seen from; a `continuous` shot keeps the height of the shot before it."
+    },
+    {
+     "section": "s5_plan_script.directing",
+     "order": 53,
+     "text": "- **Raise or lower the camera only when the moment is about power.** A `low` shot makes its subject tower: the ghost's or the villain's entrance, a threat closing in, someone standing up to it. A `high` shot makes its subject small: alone, lost, overpowered, the moment the threat has them. Keep most shots at `eye` level: a height is a statement, so give it to the one or two moments of a part that are about it, and cut to it (a new height is a new set-up). The set, the characters and the props are drawn from that height for you, and staging stands the cast a little bigger on a low shot and smaller on a high one; put everyone on that height's ground line."
+    },
+    {
+     "section": "studio_design_plan.camera-heights",
+     "order": 10,
+     "text": "- `heights`: the camera heights this angle will need besides eye level, for the moments the pictures describe: `low` (near the floor, looking up: a threat towering, someone standing up to it) or `high` (above the heads, looking down: someone small, alone, overwhelmed). Usually none: list one only where a scene is clearly about power. Nothing is drawn for it now: the place is drawn from that height when a storyboard first uses it."
+    }
+   ],
+   "settings": [
+    {
+     "key": "camera_low_horizon",
+     "value": 0.35,
+     "step": "storyboard",
+     "label": "On a low camera, the horizon sits at this share of a standing character's eye height above its feet (it passes through their knees and hips)",
+     "unit": "x"
+    },
+    {
+     "key": "camera_high_horizon",
+     "value": 1.9,
+     "step": "storyboard",
+     "label": "On a high camera, the horizon sits this many eye heights above a standing character's feet (above every head)",
+     "unit": "x"
+    },
+    {
+     "key": "camera_eye_px",
+     "value": 640.0,
+     "step": "cast",
+     "label": "A standing character's eye height above its feet, in set units, used to place a height drawing's horizon",
+     "unit": "px"
+    },
+    {
+     "key": "camera_low_ground_shift",
+     "value": 0.06,
+     "step": "cast",
+     "label": "A set seen from low puts its ground line this share of the frame's height lower than at eye level",
+     "unit": "share"
+    },
+    {
+     "key": "camera_high_ground_shift",
+     "value": -0.04,
+     "step": "cast",
+     "label": "A set seen from high puts its ground line this share of the frame's height lower (negative: higher up the frame)",
+     "unit": "share"
+    },
+    {
+     "key": "camera_low_grow",
+     "value": 1.15,
+     "step": "storyboard",
+     "label": "On a low shot the cast stands this much bigger, about its feet (towering), as far as the head band allows",
+     "unit": "x"
+    },
+    {
+     "key": "camera_high_shrink",
+     "value": 0.85,
+     "step": "storyboard",
+     "label": "On a high shot the cast stands this much smaller, about its feet",
+     "unit": "x"
+    },
+    {
+     "key": "camera_tilt_low",
+     "value": 12.0,
+     "step": "animation",
+     "label": "Seen from below, a character without its own drawing from there leans back into the picture by this many degrees",
+     "unit": "°"
+    },
+    {
+     "key": "camera_tilt_high",
+     "value": 14.0,
+     "step": "animation",
+     "label": "Seen from above, a character without its own drawing from there leans towards us by this many degrees",
+     "unit": "°"
+    },
+    {
+     "key": "camera_tilt_depth",
+     "value": 2.4,
+     "step": "animation",
+     "label": "How strong the lean's perspective is: its distance in standing-character heights (smaller is stronger)",
+     "unit": "x"
+    },
+    {
+     "key": "camera_low_stretch",
+     "value": 1.2,
+     "step": "animation",
+     "label": "Seen from below, the character is stretched upwards this much before it leans back (longer legs)",
+     "unit": "x"
+    },
+    {
+     "key": "camera_high_stretch",
+     "value": 0.85,
+     "step": "animation",
+     "label": "Seen from above, the character is squashed down this much before it leans towards us (shorter legs)",
+     "unit": "x"
+    },
+    {
+     "key": "camera_set_line_tol",
+     "value": 30.0,
+     "step": "cast",
+     "label": "A set drawn from low or high must put its ground line and horizon within this many units of where they were asked",
+     "unit": "px"
+    },
+    {
+     "key": "camera_set_colour_share",
+     "value": 0.7,
+     "step": "cast",
+     "label": "At least this share of a set height's colours must be the eye-level angle's own (the same place)",
+     "unit": "share"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 20,
+     "date": "2026-11-26",
+     "change": "Added: Camera height and walks into the distance (decision 0041): low and high shots with their sets, characters and props seen from there, staging on the height's horizon, and walks that shrink into the distance."
+    }
+   ]
+  },
+  {
+   "id": "cast.height-views",
+   "title": "Characters drawn from below and above where a shot needs it",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), principle 3, staging: camera height, the last piece of phase C of docs/animation-principles.md, which the creator decided on 25 Nov 2026 to build after phase D (decision 0041). Every character is tilted for the height by code; a drawing from that height, made from its own drawing and checked like a turnaround angle, replaces the tilt where a shot shows it.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s4_height_svg.drawing",
+     "order": 10,
+     "text": "- **The same character, only seen from that height.** Keep the head shape, the hair, the face, the outfit, the palette and the accessories; only the camera moved. The parts nearer the camera grow a little and the parts further away shrink a little; nothing is redesigned.\n- **Keep the floppy parts.** Each floppy group of the source drawing (`data-drag`) is drawn here too, with the same id and `data-drag`, and its `data-pivot` at the point it hangs from as seen from this height. The same rules: inside `#head` or a direct child of `#body`, never in an arm or a leg, no `transform` on it or on a group around it."
+    }
+   ],
+   "settings": [
+    {
+     "key": "height_view_head_low",
+     "value": 0.97,
+     "step": "cast",
+     "label": "A drawing from below keeps its head at most this size of the eye-level drawing's head",
+     "unit": "x"
+    },
+    {
+     "key": "height_view_head_high",
+     "value": 1.03,
+     "step": "cast",
+     "label": "A drawing from above makes its head at least this size of the eye-level drawing's head",
+     "unit": "x"
+    },
+    {
+     "key": "height_view_head_change",
+     "value": 0.3,
+     "step": "cast",
+     "label": "... and the head never changes size by more than this share either way",
+     "unit": "share"
+    },
+    {
+     "key": "height_view_height_tol",
+     "value": 0.2,
+     "step": "cast",
+     "label": "A drawing from below or above stays within this share of the eye-level drawing's height",
+     "unit": "share"
+    },
+    {
+     "key": "height_view_ground_tol",
+     "value": 15.0,
+     "step": "cast",
+     "label": "... with its feet within this many units of the eye-level drawing's ground line",
+     "unit": "px"
+    },
+    {
+     "key": "height_view_width_min",
+     "value": 0.75,
+     "step": "cast",
+     "label": "... at least this share of its width",
+     "unit": "share"
+    },
+    {
+     "key": "height_view_width_max",
+     "value": 1.3,
+     "step": "cast",
+     "label": "... and at most this share of its width",
+     "unit": "share"
+    },
+    {
+     "key": "height_view_colour_share",
+     "value": 0.7,
+     "step": "cast",
+     "label": "... and at least this share of its colours the eye-level drawing's own",
+     "unit": "share"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 20,
+     "date": "2026-11-26",
+     "change": "Added: Camera height and walks into the distance (decision 0041): low and high shots with their sets, characters and props seen from there, staging on the height's horizon, and walks that shrink into the distance."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.walk-depth",
+   "title": "A walk into the distance gets smaller",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston), principle 11, solid drawing: depth. Phase C (decision 0039) sized each character's opening place by the set's perspective and left walks out; decision 0041 scales a walk by the ground it crosses, from the same horizon.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 54,
+     "text": "- **A walk into the distance gets smaller.** On a set with depth, a character walking further back (up the ground, towards the horizon) shrinks as it goes and one walking towards the camera grows; code sizes it from the set's perspective, so give a `walk_to` the `x` and `y` where it ends and keep the character's `scale` for where it starts."
+    }
+   ],
+   "settings": [
+    {
+     "key": "walk_depth_grow_max",
+     "value": 1.6,
+     "step": "storyboard",
+     "label": "A walk towards the camera grows the character at most this much",
+     "unit": "x"
+    },
+    {
+     "key": "walk_depth_tol",
+     "value": 0.01,
+     "step": "storyboard",
+     "label": "A walk that changes the character's size by less than this is not scaled",
+     "unit": "x"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 20,
+     "date": "2026-11-26",
+     "change": "Added: Camera height and walks into the distance (decision 0041): low and high shots with their sets, characters and props seen from there, staging on the height's horizon, and walks that shrink into the distance."
     }
    ]
   },

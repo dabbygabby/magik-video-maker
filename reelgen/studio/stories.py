@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from reelgen import camera_playbook, look_motion, rulebook, styles, voice_pace
+from reelgen import camera_height, camera_playbook, look_motion, rulebook, styles, voice_pace
 from reelgen import story_length as sl
 from reelgen.config import ROOT
 from reelgen.studio import tasks
@@ -610,8 +610,11 @@ def picture_label(item: dict[str, Any]) -> str:
         return f"{iid} {item.get('pose') or ''}".strip()
     if kind == "view":
         return f"{iid} three-quarter"
+    if kind == "height":
+        return f"{iid} {item.get('view') or 'front'} {camera_height.LABELS.get(item.get('height'), '').lower()}".strip()
     if kind == "angle":
-        return f"the {item.get('setting')} {iid} angle"
+        h = camera_height.LABELS.get(item.get("height"))
+        return f"the {item.get('setting')} {iid} angle" + (f" {h.lower()}" if h else "")
     if kind == "prop":
         return f"prop {iid}"
     if kind == "drag":
