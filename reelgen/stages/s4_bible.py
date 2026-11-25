@@ -36,6 +36,8 @@ BIBLE_SCHEMA = _obj({
         "accessories": _SL,
         "palette": _obj({k: _S for k in ("skin", "hair", "outfit", "outfit_accent", "detail")}),
         "personality": _S, "acting_notes": _S, "gestures": _SL,
+        # appeal (decision 0040): the feature the drawing pushes, and how they stand when not acting
+        "signature": _S, "stance": {"type": "string", "enum": ["hip", "pocket", "loose"]},
         "scale": {"type": "number"},
     })},
     "settings": {"type": "array", "items": _obj({
@@ -82,7 +84,7 @@ def validate_bible(data: dict) -> None:
         elif cid in seen:
             errs.append(f"duplicate character id {cid!r}")
         seen.add(cid)
-        strings(w, c, ("name", "role", "age", "look", "outfit", "personality", "acting_notes"))
+        strings(w, c, ("name", "role", "age", "look", "outfit", "personality", "acting_notes", "signature"))
         pal = c.get("palette") or {}
         for k in ("skin", "hair", "outfit", "outfit_accent", "detail"):
             color(f"{w}.palette.{k}", pal.get(k))

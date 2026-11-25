@@ -1040,6 +1040,15 @@ def actor_plan(shots: list[dict]) -> dict:
     return out
 
 
+def twin_of(stance: dict | None, cfg: dict | None) -> dict | None:
+    """The twin offset a rigged character's symmetric gestures get (decision 0040): the free arm (opposite the weight
+    leg) starts twin_lag s later and stops twin_share short. None when both are 0 (a mirror image, as before)."""
+    lag, share = float(ks.get(cfg, "twin_lag")), float(ks.get(cfg, "twin_share"))
+    if lag <= 0 and share <= 0:
+        return None
+    return {"side": rigmod.twin_side(stance or {}), "lag": round(lag, 3), "share": round(share, 3)}
+
+
 def rig_items(cid: str, shots: list[dict], hose: dict, table: dict, sc: float, ground: tuple[float, float],
               props: dict, cfg: dict | None = None) -> list[dict]:
     """What a rigged actor does with its limbs over a group, as items for rig.track: gestures (and the old arm
@@ -1059,6 +1068,8 @@ def rig_items(cid: str, shots: list[dict], hose: dict, table: dict, sc: float, g
                     # its speed, size and accent (decision 0038); a repeating gesture goes back and forth as it holds
                     it = {"t": float(a["t"]), "pose": action_name(a), "hold": float(a.get("dur") or 0.8),
                           **acting.rig_move(a, cfg)}
+                    if rigmod.symmetric(action_name(a)):
+                        it["symmetric"] = True       # both arms alike: one trails (decision 0040)
                     period = rigmod.cycle_period(action_name(a))
                     if period and action_name(a) + rigmod.CYCLE in table:
                         it["cycle"] = {"pose": action_name(a) + rigmod.CYCLE,
@@ -1287,7 +1298,10 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             if vname != "front" and isinstance(ventry, dict) and rigmod.hose_file(ventry):
                 if h := rigmod.load(job.path(rigmod.hose_file(ventry))):
                     hoses[f"{cid}/{vname}"] = h
-    rig_tables = {key: rigmod.poses_for(h) for key, h in hoses.items()}
+    # every rigged character stands relaxed when it isn't acting, its weight on one leg (decision 0040); a side rig keeps
+    # its drawn stance (it walks from it)
+    stances = {cid: rigmod.stance_of(c) for cid, c in bchars.items()}
+    rig_tables = {key: rigmod.poses_for(h, stance=stances.get(key.split("/")[0]), settings=cfg) for key, h in hoses.items()}
     svgs: dict = {}      # (character id, pose, view) -> svg text
     infos: dict = {}     # same key -> {"pivots", "hands", "vb": (w, h), "ground": (x, y)}
 
@@ -1503,7 +1517,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                     cid, members, hoses[rk], rig_tables[rk], sc, (gx0, gy0),
                     {p["inst"]: (p, free_asset(p)[0]) for p in free} | {p["id"]: (p, free_asset(p)[0]) for p in reversed(free)},
                     ks.with_dial(cfg)),
-                    antic=ks.anticipation(cfg))      # every gesture winds up first (decision 0037)
+                    antic=ks.anticipation(cfg),      # every gesture winds up first (decision 0037)
+                    twin=twin_of(stances.get(cid), cfg))   # a symmetric one is never a mirror image (decision 0040)
         # ground library props (held ones live inside their actor's arm group)
         reel_props[hid] = {}
         for pi, hp in enumerate(props):

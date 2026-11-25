@@ -16,7 +16,7 @@ PAL = {"skin": "#c68642", "hair": "#222222", "outfit": "#eeeeee", "outfit_accent
 def char(i, name="A"):
     return {"id": i, "name": name, "role": "dad", "age": "40", "look": "l", "outfit": "o",
             "accessories": [], "palette": dict(PAL), "personality": "p", "acting_notes": "n",
-            "gestures": ["g"], "scale": 1.0}
+            "gestures": ["g"], "signature": "a huge moustache", "stance": "hip", "scale": 1.0}
 
 
 def setting(i):

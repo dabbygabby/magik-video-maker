@@ -39,6 +39,13 @@
     acting_accent_huge: 4, acting_dial: 1.0, motion_steps: 1, walk_mood_amount: 1.0
   };
   for (var ak in ACTING) DEF[ak] = ACTING[ak];
+  // Drawings (decision 0040, rules animation.drag-layer and animation.anti-twinning): must equal reelgen/kitsettings.py
+  // DRAWING_DEFAULTS. The page gets the drag numbers already scaled by the look's cartoony dial when it isn't the default.
+  var DRAWING = {
+    drag_freq: 2.0, drag_damping: 0.45, drag_gain: 1.0, drag_max: 35, drag_turn: 260, drag_fps: 15,
+    idle_twin: 0.65, idle_twin_phase: 0.4
+  };
+  for (var dk in DRAWING) DEF[dk] = DRAWING[dk];
   var SET = {};
   function S(k) { return SET.hasOwnProperty(k) ? SET[k] : DEF[k]; }
 
@@ -565,6 +572,194 @@
       onStart: sync, onUpdate: sync }, 0);
     child.stepped = true;
     return child;
+  }
+
+  // ------------------------------------------------------------------ the drag layer (decision 0040, principle 4)
+  // Pose to pose plans the body; floppy parts (hair, a dupatta, a strap, a tail: a drawing's <g data-drag data-pivot>
+  // groups, reelgen/svgkit.py) move straight ahead on top of it. Each is a damped spring on its angle round its pivot,
+  // driven by how the pivot moves on the stage (the actor's walk and steps, the head, the rig's bones, a lean) and by how
+  // the frame it hangs in turns: when the body stops the tip goes on, swings back past and settles. The spring is run
+  // once, when the page is built (every motion is on the timeline by then), and stored frame by frame, so a frame is a
+  // pure function of the time like everything else.
+  // dragSim: the spring itself. sm {t0, h, px, py, qx, qy}: the pivot (p) and the part's resting tip (q) on the stage,
+  // sampled every h s from t0; kicks [{t, vx, vy}]: sudden pivot velocities (a turn); o {freq, damping, gain, max, sub}.
+  // Returns {t0, dt, a}: the part's angle (degrees, + clockwise on screen) every dt s.
+  function dragSim(sm, kicks, o) {
+    var n = sm.px.length, sub = Math.max(1, Math.round(num(o.sub, 8))), h = sm.h, dt = h / sub, out = [0];
+    if (n < 2 || !(h > 0)) return { t0: sm.t0, dt: dt, a: out };
+    var w = 2 * Math.PI * Math.max(0.05, o.freq), z = Math.max(0, o.damping), G = num(o.gain, 1), M = Math.max(1, num(o.max, 35));
+    var psi = [], L = [], i, s;
+    for (i = 0; i < n; i++) {
+      var dx = sm.qx[i] - sm.px[i], dy = sm.qy[i] - sm.py[i], a = Math.atan2(dy, dx);
+      if (i) { var d = a - psi[i - 1]; d = d - 2 * Math.PI * Math.round(d / (2 * Math.PI)); a = psi[i - 1] + d; }
+      psi.push(a); L.push(Math.max(1, Math.sqrt(dx * dx + dy * dy)));
+    }
+    function d2(arr, j) { return j <= 0 || j >= n - 1 ? 0 : (arr[j + 1] - 2 * arr[j] + arr[j - 1]) / (h * h); }
+    var ax = [], ay = [], al = [];
+    for (i = 0; i < n; i++) { ax.push(d2(sm.px, i)); ay.push(d2(sm.py, i)); al.push(d2(psi, i)); }
+    var ks = (kicks || []).slice().sort(function (p, q) { return p.t - q.t; }), k = 0, th = 0, om = 0;
+    while (k < ks.length && ks[k].t < sm.t0) k++;
+    for (i = 0; i < n - 1; i++) {
+      for (s = 0; s < sub; s++) {
+        var f = (s + 0.5) / sub, t = sm.t0 + (i + f) * h;
+        var Ps = psi[i] + (psi[i + 1] - psi[i]) * f, Ll = L[i] + (L[i + 1] - L[i]) * f;
+        var ph = Ps + th, nx = -Math.sin(ph), ny = Math.cos(ph);
+        // a sudden change of the pivot's speed: the tip keeps going, so the part turns against it
+        while (k < ks.length && ks[k].t <= t) { om -= G * (num(ks[k].vx, 0) * nx + num(ks[k].vy, 0) * ny) / Ll; k++; }
+        var Ax = ax[i] + (ax[i + 1] - ax[i]) * f, Ay = ay[i] + (ay[i + 1] - ay[i]) * f, Al = al[i] + (al[i + 1] - al[i]) * f;
+        var acc = -w * w * th - 2 * z * w * om + G * (-Al - (Ax * nx + Ay * ny) / Ll);
+        om += acc * dt; th += om * dt;
+        out.push(r3(M * Math.tanh(th * 180 / Math.PI / M)));    // never past drag_max, softly
+      }
+    }
+    return { t0: sm.t0, dt: dt, a: out };
+  }
+  // a floppier part (data-drag 1) swings slower than drag_freq, a stiffer one (0.05) faster
+  function dragFreq(d) { return S("drag_freq") * Math.pow(2, (0.5 - Math.max(0.05, Math.min(1, d))) * 1.2); }
+  function dragAt(sim, t) {
+    var x = (t - sim.t0) / sim.dt, i = Math.floor(x), a = sim.a;
+    if (!(i >= 0)) return 0;
+    if (i >= a.length - 1) return a[a.length - 1] || 0;
+    return a[i] + (a[i + 1] - a[i]) * (x - i);
+  }
+  // 2D affine [a b c d e f] (SVG matrix order)
+  function mmul(m, q) {
+    return [m[0] * q[0] + m[2] * q[1], m[1] * q[0] + m[3] * q[1], m[0] * q[2] + m[2] * q[3], m[1] * q[2] + m[3] * q[3],
+      m[0] * q[4] + m[2] * q[5] + m[4], m[1] * q[4] + m[3] * q[5] + m[5]];
+  }
+  function mpt(m, x, y) { return [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]; }
+  function isSvg(n) { return n && n.namespaceURI === SVGNS; }
+  // drawing units inside `el` -> the actor's top <svg> user units: the transform attributes on the way up (GSAP and the
+  // rig write them as attributes; read without layout), and the viewport of any nested <svg> (a held prop's)
+  function svgChain(el) {
+    var m = [1, 0, 0, 1, 0, 0], n = el;
+    while (n && isSvg(n)) {
+      var up = n.parentNode;
+      if ((n.tagName || "").toLowerCase() === "svg") {
+        if (!isSvg(up)) return { m: m, svg: n };
+        var vb = (n.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number), x = +n.getAttribute("x") || 0, y = +n.getAttribute("y") || 0;
+        var sx = vb.length === 4 && vb[2] > 0 ? (parseFloat(n.getAttribute("width")) || vb[2]) / vb[2] : 1;
+        var sy = vb.length === 4 && vb[3] > 0 ? (parseFloat(n.getAttribute("height")) || vb[3]) / vb[3] : 1;
+        m = mmul([sx, 0, 0, sy, x - sx * (vb[0] || 0), y - sy * (vb[1] || 0)], m);
+      } else {
+        var tr = n.transform && n.transform.baseVal && n.transform.baseVal.numberOfItems ? n.transform.baseVal.consolidate() : null;
+        if (tr) m = mmul([tr.matrix.a, tr.matrix.b, tr.matrix.c, tr.matrix.d, tr.matrix.e, tr.matrix.f], m);
+      }
+      n = up;
+    }
+    return null;
+  }
+  function pxOf(v) { var x = parseFloat(v); return isFinite(x) ? x : 0; }
+  function originOf(s) { var p = String(s || "").split(/\s+/); return [pxOf(p[0]), pxOf(p[1])]; }
+  // an HTML box's GSAP transform (translate, rotate, scale round its origin) as a matrix in its parent's px
+  function boxM(G, el, origin, left, top) {
+    var gx = function (k, d) { var v = parseFloat(G.getProperty(el, k)); return isFinite(v) ? v : d; };
+    var r = gx("rotation", 0) * Math.PI / 180, sx = gx("scaleX", 1), sy = gx("scaleY", 1), c = Math.cos(r), s = Math.sin(r);
+    var o = origin, tx = gx("x", 0), ty = gx("y", 0);
+    // p -> left/top + o + (x, y) + R S (p - o)
+    var a = c * sx, b = s * sx, cc = -s * sy, d = c * sy;
+    return [a, b, cc, d, left + o[0] + tx - (a * o[0] + cc * o[1]), top + o[1] + ty - (b * o[0] + d * o[1])];
+  }
+  // where the drawing's units of one variant land on the stage (the camera left out): the actor's own svg scale, the
+  // mirror of a drawing facing left, the variant's box and squash, the actor's place, walk, lean and squash
+  function actorChain(G, actor, info, vi) {
+    var v = info.variants[vi], sc = num(info.scale, 1), m = [sc, 0, 0, sc, 0, 0];
+    if (v.facing === "left") { var gx = originOf(v.origin)[0]; m = mmul([-1, 0, 0, 1, 2 * gx, 0], m); }
+    var box = info.variants.length > 1 ? $(v.id + "-var") : null;
+    if (box) m = mmul(boxM(G, box, originOf(v.origin), pxOf(box.style.left), pxOf(box.style.top)), m);
+    return mmul(boxM(G, actor, originOf(actorOrigin(info)), pxOf(actor.style.left), pxOf(actor.style.top)), m);
+  }
+  function dragParts(G, REEL, host) {
+    var A = (REEL.actors && REEL.actors[host]) || {}, parts = [];
+    Object.keys(A).forEach(function (cid) {
+      var info = A[cid], actor = $(host + "-" + cid);
+      if (!info || !actor || !actor.querySelectorAll) return;
+      info.variants.forEach(function (v, vi) {
+        var box = info.variants.length > 1 ? $(v.id + "-var") : actor, found = box && box.querySelectorAll ? box.querySelectorAll("[data-drag]") : [];
+        for (var i = 0; i < found.length; i++) {
+          var el = found[i];
+          if (el.getAttribute("data-drag-on")) continue;
+          var pv = String(el.getAttribute("data-pivot") || "").split(/[\s,]+/).map(Number), bb = null;
+          try { bb = el.getBBox(); } catch (e) { bb = null; }
+          if (pv.length !== 2 || !isFinite(pv[0]) || !isFinite(pv[1])) {
+            warnOnce("drag-pivot-" + el.id, "kit drag: " + el.id + " has no data-pivot; it stays still");
+            continue;
+          }
+          // its resting tip: the middle of what it draws (hanging straight down when that can't be measured)
+          var tip = bb && bb.width + bb.height > 2 ? [bb.x + bb.width / 2, bb.y + bb.height / 2] : [pv[0], pv[1] + 40];
+          if (Math.abs(tip[0] - pv[0]) + Math.abs(tip[1] - pv[1]) < 4) tip = [pv[0], pv[1] + 40];
+          var swing = document.createElementNS(SVGNS, "g");
+          while (el.firstChild) swing.appendChild(el.firstChild);
+          el.appendChild(swing);
+          el.setAttribute("data-drag-on", "1");
+          parts.push({ el: el, swing: swing, actor: actor, info: info, cid: cid, vi: vi, pivot: pv, tip: tip,
+            drag: Math.max(0.05, Math.min(1, parseFloat(el.getAttribute("data-drag")) || 0.5)), last: null });
+        }
+      });
+    });
+    return parts;
+  }
+  function dragLayer(tl, ctl, REEL, membersOf, rigDraws) {
+    var G = (typeof gsap !== "undefined" && gsap) || (typeof window !== "undefined" && window.gsap) || null;
+    if (!G || !G.getProperty || typeof document === "undefined" || !document.createElementNS) return;
+    var hosts = [];
+    Object.keys(membersOf).forEach(function (host) {
+      var ms = membersOf[host], parts = dragParts(G, REEL, host);
+      if (parts.length) hosts.push({ host: host, parts: parts, a: ms[0].start, b: ms[ms.length - 1].end });
+    });
+    if (!hosts.length) return;
+    hosts.sort(function (p, q) { return p.a - q.a; });
+    var h = 1 / Math.max(5, num(S("drag_fps"), 15)), cur = tl.time();
+    function seek(host, t) {
+      tl.time(t, true);
+      if (ctl !== tl && ctl.time) ctl.time(onGrid(t), true);
+      (rigDraws[host] || []).forEach(function (d) { d(t); });
+    }
+    try {
+      hosts.forEach(function (H) {
+        var n = Math.max(2, Math.ceil((H.b - H.a) / h) + 1);
+        H.parts.forEach(function (p) { p.sm = { t0: H.a, h: h, px: [], py: [], qx: [], qy: [] }; p.sign = 0; });
+        for (var i = 0; i < n; i++) {
+          var t = H.a + i * h;
+          seek(H.host, onGrid(Math.min(t, H.b)));
+          H.parts.forEach(function (p) {
+            var c = svgChain(p.el), m = c ? mmul(actorChain(G, p.actor, p.info, p.vi), c.m) : null;
+            if (!m) { p.sm = null; return; }
+            if (!p.sign) p.sign = m[0] * m[3] - m[1] * m[2] < 0 ? -1 : 1;     // a mirrored drawing turns the other way
+            if (!p.sm) return;
+            var P = mpt(m, p.pivot[0], p.pivot[1]), Q = mpt(m, p.tip[0], p.tip[1]);
+            p.sm.px.push(P[0]); p.sm.py.push(P[1]); p.sm.qx.push(Q[0]); p.sm.qy.push(Q[1]);
+          });
+        }
+      });
+    } finally {
+      seek(hosts[0].host, cur);
+      hosts.forEach(function (H) { (rigDraws[H.host] || []).forEach(function (d) { d(cur); }); });
+    }
+    hosts.forEach(function (H) {
+      H.parts.forEach(function (p) {
+        if (!p.sm) return;
+        // a turn (not the camera going round) kicks the part out the other way, as the body swings under it
+        var kicks = [];
+        (p.info.events || []).forEach(function (ev) {
+          if (ev.kind === "pose_to" || ev.by === "camera") return;
+          var dA = viewDeg(p.info.variants[ev.to]) - viewDeg(p.info.variants[ev.from]);
+          if (Math.abs(dA) > 1) kicks.push({ t: ev.t, vx: r3((dA > 0 ? 1 : -1) * S("drag_turn") * Math.min(1.5, Math.abs(dA) / 90)), vy: 0 });
+        });
+        p.sim = dragSim(p.sm, kicks, { freq: dragFreq(p.drag), damping: S("drag_damping"), gain: S("drag_gain"), max: S("drag_max") });
+      });
+      var parts = H.parts.filter(function (p) { return p.sim; });
+      if (!parts.length) return;
+      var clock = { p: 0 }, draw = function () {
+        var t = onGrid(tl.time());
+        parts.forEach(function (p) {
+          var tr = "rotate(" + r3(p.sign * dragAt(p.sim, t)) + " " + p.pivot[0] + " " + p.pivot[1] + ")";
+          if (tr !== p.last) { p.last = tr; p.swing.setAttribute("transform", tr); }
+        });
+      };
+      tl.fromTo(clock, { p: 0 }, { p: 1, duration: Math.max(0.01, H.b - H.a), ease: "none", immediateRender: false,
+        onStart: draw, onUpdate: draw }, H.a);
+    });
   }
 
   // which way a drawing faces round the place, in degrees (+ the viewer's right): for "which way does a turn go"
@@ -1539,7 +1734,8 @@
             var pvs = (info && info.variants[vi] && info.variants[vi].pivots) || {};
             var parts = [];
             if (!acted.head) parts.push(["head", 1.5, 2.3]);
-            if (!acted.arms) parts.push(["arm-l", 1.2, 1.9], ["arm-r", -1.2, 2.1]);
+            // the two arms never sway as a mirror image (decision 0040): the right one less, and later
+            if (!acted.arms) parts.push(["arm-l", 1.2, 1.9], ["arm-r", r3(-1.2 * S("idle_twin")), 2.1, S("idle_twin_phase")]);
             parts.forEach(function (pt) {
               var el = $(pre + "-" + pt[0]), pv = pvs[pt[0]] || pivotOf(REEL, shot.id, cid, pt[0]);
               if (!el || !pv) return;
@@ -1547,7 +1743,7 @@
               idleSpans(shot.start, groupEnd, holds[key], pt[2], 1.5).forEach(function (sg, si) {
                 tl.fromTo(el, { rotation: 0, svgOrigin: o }, {
                   rotation: pt[1], svgOrigin: o, duration: pt[2], ease: "sine.inOut", yoyo: true, repeat: Math.max(1, sg.repeat), immediateRender: false
-                }, r3(sg.t + (si === 0 ? ph : 0)));
+                }, r3(sg.t + (si === 0 ? ph + num(pt[3], 0) : 0)));
               });
             });
           });
@@ -1783,10 +1979,13 @@
         shotErrors.push(msg);
       }
     });
+    // floppy parts (decision 0040): last, once everything that moves a character is on the timeline
+    try { dragLayer(tl, ctl, REEL, membersOf, rigDraws); }
+    catch (e) { console.error("kit drag: " + (e && e.message ? e.message : e)); }
     // Rethrow once every shot is built (a bad shot must not hide the others' errors). The "shot <id>: " prefix is what
     // s6_compose._error_parts uses to re-ask only that shot; a bare GSAP error has no shot in it and re-asks them all.
     if (shotErrors.length) throw new Error(shotErrors.join(" | "));
   }
 
-  window.kit = { build: build, shiftTl: shiftTl };
+  window.kit = { build: build, shiftTl: shiftTl, dragSim: dragSim };
 })();

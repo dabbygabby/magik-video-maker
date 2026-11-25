@@ -866,7 +866,7 @@ def test_rig_items_carry_speed_size_accent_and_a_cycle():
     wave, shrug = composer.rig_items("hero", [shot], ARJUN, table, 1.0, (300, 880), {}, load_config())
     assert {"in", "out", "antic", "size", "accent", "extreme", "settle"} <= set(wave)
     assert wave["cycle"]["pose"] == "wave_r~b" and wave["cycle"]["period"] > 0
-    assert shrug == {"t": 4.0, "pose": "shrug", "hold": 0.8}
+    assert shrug == {"t": 4.0, "pose": "shrug", "hold": 0.8, "symmetric": True}   # a twin offset (decision 0040)
 
 
 # ================================================================================================ looks and settings

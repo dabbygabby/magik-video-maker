@@ -30,7 +30,8 @@ SOURCE_SUFFIXES = (".srt", ".vtt", ".json")
 MAX_UPLOAD_BYTES = 2 * 1024 * 1024
 WORDS_PER_SECOND = 2.3   # Bunty at voice_tempo 1.1: 40 s parts measured 2.05-2.4 words/s (2026-11-20)
 # Who they are on screen comes from the library character; their part in the plot (`role`) stays the story's.
-SWAP_FIELDS = ("name", "age", "look", "outfit", "accessories", "palette", "personality", "acting_notes", "gestures")
+SWAP_FIELDS = ("name", "age", "look", "outfit", "accessories", "palette", "personality", "acting_notes", "gestures",
+               "signature", "stance")
 POLISHED = ("review", "approved", "stale")
 
 

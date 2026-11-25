@@ -598,6 +598,8 @@ def item_label(item: dict[str, Any], step: str | None = None) -> str:
         return f"Apply {n} retention fix{'' if n == 1 else 'es'}"
     if kind == "character" and item.get("pick"):
         return f"Switch {iid}'s drawing"
+    if kind == "drag":
+        return f"Mark {picture_label(item)}"
     return f"Redraw {picture_label(item)}"
 
 
@@ -612,6 +614,8 @@ def picture_label(item: dict[str, Any]) -> str:
         return f"the {item.get('setting')} {iid} angle"
     if kind == "prop":
         return f"prop {iid}"
+    if kind == "drag":
+        return "every character's floppy parts" if iid == "all" else f"{iid}'s floppy parts"
     return iid
 
 

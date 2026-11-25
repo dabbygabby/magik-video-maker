@@ -39,6 +39,12 @@
  *   parts.hands.<side>       may hold only "rest": the other shapes then show the drawn hand
  *   reach_scale {anchor: [sx, sy]}   how a pose's offsets round that anchor stretch on this body (head size, chest width)
  *   anchors {name: [x, y, "pelvis" | "chest" | "head"]}   named points the rig places itself (e.g. hip_l: where a hand rests)
+ *   parts.drag [{id, frame, layer, markup}]   floppy parts hung on the body (decision 0040: a dupatta, a strap, hair
+ *                            down the back): each drawn whole in its frame ("chest" or "pelvis") at its layer ("under",
+ *                            "torso", "over", "top"); the markup keeps the drawing's <g data-drag data-pivot> group, which
+ *                            the kit swings. Floppy parts on the head stay in parts.head.
+ * A pose track key may carry `twin` {side, lag, share} (decision 0040): that arm plays the move `lag` s later and
+ * `share` short of the pose (not when its hand was sent to a spot), so a symmetric gesture is never a mirror image.
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -424,11 +430,18 @@
     out._full = true;
     SIDES.forEach(function (s) {
       var r = src["reach_" + s];
-      if (!r) return;
-      self._reach(out, s, r, src["elbow_side_" + s]);
+      if (r) { self._reach(out, s, r, src["elbow_side_" + s]); return; }
+      // a pose that moves an arm the stance had sent somewhere (a relaxed stance's hand on the hip, decision 0040)
+      // takes that arm over: the stance's reach, the lengths it shortened and its hand shape are let go
+      if (out["_reach_" + s] && ARM_OWN.some(function (j) { return src[j + "_" + s] != null; })) {
+        delete out["_reach_" + s]; delete out["_target_" + s];
+        ARM_RESET.forEach(function (j) { if (src[j + s] == null) out[j + s] = self.defaults[j + s]; });
+      }
     });
     return out;
   };
+  var ARM_OWN = ["shoulder", "elbow", "wrist"];
+  var ARM_RESET = ["len_upper_", "len_fore_", "stretch_", "hand_", "palm_", "layer_arm_"];
   // Solve one hand's reach into the pose's own arm angles: `r` = [x, y] or [anchor, dx, dy], on the body as posed.
   // The spec is kept on the pose (_reach_<side>) so a pose made bigger (amp) can send the hand there again.
   Rig.prototype._reach = function (out, s, r, side) {
@@ -651,6 +664,15 @@
   // pose). A key with `part` goes only that share of the way to its pose, from wherever the body is; a negative share
   // goes the other way: that is an anticipation key (reelgen/rig.py track puts one before every move). A key with
   // `size` goes to its pose made that much bigger or smaller (amp).
+  // Anti-twinning (decision 0040, principle 11): a key with `twin` {side, lag, share} plays one arm of a symmetric
+  // gesture a little behind the other: that side's channels start `lag` seconds later and, unless the hand was sent to
+  // a spot (a clap, hands on the head: the hands must still meet), stop `share` of the way short of the pose.
+  Rig.prototype._twin = function (B, tw) {
+    if (!tw || !(tw.share > 0) || (tw.side !== "l" && tw.side !== "r") || B["_reach_" + tw.side]) return B;
+    var R = this.full(this.poses.rest ? "rest" : {}), out = copy(B);
+    ARM_OWN.forEach(function (j) { var ch = j + "_" + tw.side; out[ch] = R[ch] + (B[ch] - R[ch]) * (1 - tw.share); });
+    return out;
+  };
   Rig.prototype.at = function (track, t) {
     var M = this.motion || {}, lag = Math.max(0, +M.lag || 0), ov = Math.max(0, +M.overshoot || 0);
     var cur = this.full(track[0].pose);
@@ -658,12 +680,16 @@
       var k = track[i];
       if (t <= k.t) break;
       var dur = k.dur > 0 ? k.dur : 0, part = typeof k.part === "number" ? k.part : 1, el = t - k.t;
-      var trail = dur > 0 ? lag : 0;
-      if (part === 1 && (dur === 0 || el >= dur + 3 * trail)) { cur = this.amp(this.full(k.pose), k.size); continue; }
-      var A = cur, B = this.amp(this.full(k.pose), k.size), name = k.ease || "inOut", o = part === 1 ? ov : 0;
+      var trail = dur > 0 ? lag : 0, tw = k.twin && (k.twin.side === "l" || k.twin.side === "r") ? k.twin : null;
+      var twLag = tw && dur > 0 ? Math.max(0, +tw.lag || 0) : 0;
+      if (part === 1 && (dur === 0 || el >= dur + 3 * trail + twLag)) { cur = this._twin(this.amp(this.full(k.pose), k.size), tw); continue; }
+      var A = cur, B = this._twin(this.amp(this.full(k.pose), k.size), tw), name = k.ease || "inOut", o = part === 1 ? ov : 0;
       var ez = [0, 1, 2, 3].map(function (n) { return easeOf(name, n, o); });
-      var prog = function (n) { return dur > 0 ? clamp((el - n * trail) / dur, 0, 1) : 1; };
-      var tf = trail > 0 || o > 0 || part !== 1 ? function (ch) { var n = tipOf(ch); return part * ez[n](prog(n)); } : null;
+      var prog = function (n, extra) { return dur > 0 ? clamp((el - n * trail - (extra || 0)) / dur, 0, 1) : 1; };
+      var tf = trail > 0 || o > 0 || part !== 1 || twLag > 0 ? function (ch) {
+        var n = tipOf(ch), late = twLag > 0 && split(ch)[1] === tw.side;
+        return part * ez[n](prog(n, late ? twLag : 0));
+      } : null;
       cur = this.mix(A, B, part * ez[0](prog(0)), tf);
       if (part === 1 && M.stretch > 0 && dur > 0) {
         var p1 = prog(1);
@@ -864,6 +890,8 @@
       '<g id="' + p + "foot-" + k + '" transform="' + g.footT + '" display="' + (g.hide ? "none" : "inline") + '">' + prefixIds(rig.parts.feet[k], p) + "</g></g>";
   };
   function slotOf(list, layer) { return list.indexOf(layer) < 0 ? list[list.length > 2 ? 1 : 0] : layer; }
+  // the frame a floppy part hangs in: the pelvis's (a tail, a skirt's end) or the chest's (a dupatta, a strap)
+  function dragM(st, d) { return d.frame === "pelvis" ? st.Mp : d.frame === "head" ? st.Mh : st.Mc; }
 
   // The whole character as SVG markup (a <g>). opts.face = {mouth: closed|half|open, brows: px, eyes: scale} is for stills.
   Rig.prototype.markup = function (opts) {
@@ -876,6 +904,16 @@
     });
     function extra(id, markup, m) {              // a part only converted rigs have
       return markup ? '<g id="' + p + id + '"' + (m ? ' transform="' + mstr(m) + '"' : "") + ">" + prefixIds(markup, p) + "</g>" : "";
+    }
+    // floppy parts the converter took out of the torso (decision 0040): each drawn whole in its bone's frame (chest or
+    // pelvis) at its place in the drawing order; the kit swings what is inside (its [data-drag] group)
+    function drag(layer) {
+      var out = "";
+      (P.drag || []).forEach(function (d, i) {
+        if ((d.layer || "torso") !== layer) return;
+        out += '<g id="' + p + "drag-" + i + '" transform="' + mstr(dragM(st, d)) + '">' + prefixIds(d.markup, p) + "</g>";
+      });
+      return out;
     }
     var head = prefixIds(P.head, p), f = opts.face;
     if (f) {
@@ -894,16 +932,16 @@
       (P.defs ? "<defs>" + prefixIds(P.defs, p) + "</defs>" : "") +
       '<ellipse id="' + p + 'shadow" cx="' + st.shadow.cx + '" cy="' + sh.cy + '" rx="' + st.shadow.rx + '" ry="' + sh.ry + '" fill="' + sh.fill + '"/>' +
       '<g id="' + p + 'root" transform="' + mstr(st.rootM) + '">' +
-      extra("under", P.under) +
+      extra("under", P.under) + drag("under") +
       slot("arm-back") +
       '<g id="' + p + 'seat" transform="' + mstr(st.Ms) + '">' + prefixIds(P.seat, p) + "</g>" +
       slot("leg-back") +
       '<g id="' + p + 'pelvis" transform="' + mstr(st.Mp) + '">' + prefixIds(P.pelvis, p) + "</g>" +
-      '<g id="' + p + 'chest" transform="' + mstr(st.Mc) + '">' + prefixIds(P.chest, p) + "</g>" +
+      '<g id="' + p + 'chest" transform="' + mstr(st.Mc) + '">' + prefixIds(P.chest, p) + "</g>" + drag("torso") +
       slot("leg-front") + slot("arm-mid") +
-      extra("pelvis-over", P.pelvis_over, st.Mp) + extra("chest-over", P.chest_over, st.Mc) +
+      extra("pelvis-over", P.pelvis_over, st.Mp) + extra("chest-over", P.chest_over, st.Mc) + drag("over") +
       '<g id="' + p + 'head-wrap" transform="' + mstr(st.Mh) + '">' + head + "</g>" +
-      extra("top", P.top) +
+      extra("top", P.top) + drag("top") +
       slot("arm-top") +
       "</g></g>";
   };
@@ -924,6 +962,7 @@
     ["shadow", "root", "seat", "pelvis", "chest", "head-wrap", "face", "watch", "slot-arm-back", "slot-arm-mid", "slot-arm-top", "slot-leg-back", "slot-leg-front",
       "pelvis-over", "chest-over"].forEach(function (id) { d.n[id] = q(id); });
     var rg = this.rig;
+    ((rg.parts && rg.parts.drag) || []).forEach(function (dp, i) { d.n["drag-" + i] = q("drag-" + i); });
     SIDES.forEach(function (k) {
       ((rg.arms[k].runs || []).slice(1)).forEach(function (r, i) { d.n["arm-" + k + "-run" + (i + 1)] = q("arm-" + k + "-run" + (i + 1)); });
       ((rg.legs[k].runs || []).slice(1)).forEach(function (r, i) { d.n["leg-" + k + "-run" + (i + 1)] = q("leg-" + k + "-run" + (i + 1)); });
@@ -952,6 +991,7 @@
     A("root", "transform", mstr(st.rootM)); A("seat", "transform", mstr(st.Ms)); A("pelvis", "transform", mstr(st.Mp));
     A("chest", "transform", mstr(st.Mc)); A("head-wrap", "transform", mstr(st.Mh)); A("face", "transform", mstr(mT(0, 0.6 * this.cur.head_nod)));
     A("pelvis-over", "transform", mstr(st.Mp)); A("chest-over", "transform", mstr(st.Mc));
+    ((self.rig.parts && self.rig.parts.drag) || []).forEach(function (dp, i) { A("drag-" + i, "transform", mstr(dragM(st, dp))); });
     SIDES.forEach(function (k) {
       var a = st.arms[k], g = st.legs[k];
       A("arm-" + k + "-upper", "d", a.upper);

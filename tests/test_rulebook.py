@@ -91,8 +91,13 @@ def test_v1_rules_are_well_formed(v1):
     ids = [r["id"] for r in v1["rules"]]
     assert len(ids) == len(set(ids))
     steps = {s for r in v1["rules"] for s in rulebook.steps_of(r, v1)}
-    assert steps == set(rulebook.STEPS)                          # every step is steered by some rule
+    assert steps == set(rulebook.STEPS) - {"cast"}               # every step of the time is steered by some rule
     assert all(r["history"] and r["history"][0]["version"] == 1 for r in v1["rules"])
+
+
+def test_every_step_has_rules_in_the_draft():
+    book = rulebook.draft()
+    assert {s for r in rulebook.active(book) for s in rulebook.steps_of(r, book)} == set(rulebook.STEPS)
 
 
 # ------------------------------------------------------------------------------------------ drafts and publishing

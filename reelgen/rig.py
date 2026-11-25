@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import math
 import re
+import zlib
 from functools import lru_cache
 from pathlib import Path
 
@@ -165,10 +167,14 @@ def _gesture_poses(g: dict, profile: bool) -> list[tuple[str, dict]]:
     return out
 
 
-def poses_for(rig: dict) -> dict[str, dict]:
+def poses_for(rig: dict, stance: dict | None = None, settings: dict | None = None) -> dict[str, dict]:
+    """The pose table of a rig. With a `stance` ({weight, hand}, see stance_of) a front rig stands relaxed (weight on
+    one leg, decision 0040): "standing" and "rest" are `relaxed_pose`, every gesture is layered on it and returns to it.
+    Without one (and for side rigs) the character stands exactly as drawn."""
     s = scale_of(rig)
     prof = is_profile(rig)
     table: dict[str, dict] = {STANCE: dict(PROFILE), "standing": dict(PROFILE)} if prof else {STANCE: {}, "standing": {}}
+    relaxed = relaxed_pose(rig, stance, settings) if stance and not prof else {}
     for name, g in library()["gestures"].items():
         for suffix, pose in _gesture_poses(g, prof):
             base = _scaled(pose, s)
@@ -183,6 +189,33 @@ def poses_for(rig: dict) -> dict[str, dict]:
                 table[f"{name}_l{suffix}"] = {"from": STANCE, **mirror(base)}
             else:
                 table[f"{name}{suffix}"] = {"from": STANCE, **base}
+    if relaxed:
+        # a gesture's body tilts are written for a stance with the weight on both legs: on the relaxed one they add to it
+        for name, pose in table.items():
+            if pose.get("from") == STANCE:
+                for ch in _RELAXED_ADD:
+                    if isinstance(pose.get(ch), (int, float)) and isinstance(relaxed.get(ch), (int, float)):
+                        pose[ch] = round(pose[ch] + relaxed[ch], 3)
+        if stance.get("hand") in ("hip", "pocket"):
+            # The hand on the hip belongs to the stance. A gesture that leaves that arm alone (or only lets it hang, a
+            # sided gesture's idle arm) sends it there again, so it follows the body the gesture tilts; one that
+            # moves the arm takes it over (hose.js full()).
+            w = stance.get("weight") if stance.get("weight") in ("l", "r") else "r"
+            keep = {k: v for k, v in relaxed.items() if k.endswith(f"_{w}") and (k.startswith(("reach_", "hand_", "layer_arm_", "elbow_side_")))}
+            for name, pose in table.items():
+                g = gesture_of(name)
+                if pose.get("from") != STANCE or not g:
+                    continue
+                own = [k for k in pose if k.endswith(f"_{w}") and k.startswith(("reach_", "hand_", "shoulder_", "elbow_", "wrist_"))]
+                idle = g.get("sided") and f"reach_{w}" not in pose and f"hand_{w}" not in pose \
+                    and abs(float(pose.get(f"shoulder_{w}", 99))) <= 15
+                if own and not idle:
+                    continue
+                for j in _ARM_ANGLES:
+                    pose.pop(f"{j}_{w}", None)
+                pose.update(keep)
+        table["standing"] = dict(relaxed)
+        table[STANCE] = dict(relaxed)
     if not prof:
         for name, st in (rig.get("stances") or {}).items():
             table[name] = st["pose"]
@@ -211,10 +244,158 @@ def point_reach(x: float, y: float, hand: str, shape: str = "open") -> dict:
     return {f"reach_{hand}": [round(x, 1), round(y, 1)], f"hand_{hand}": shape}
 
 
+# ---------------------------------------------------------------- the relaxed stance (decision 0040, principle 11)
+STANCE_HANDS = ("hip", "pocket", "loose")
+STANCE_DEFAULTS: dict = {
+    "stance_amount": 1.0,    # 0 = the drawn stance (both legs under the body), 1 = the full relaxed one
+    "stance_shift": 0.04,    # the pelvis moves over the weight leg: share of the leg length
+    "stance_tilt": 3.0,      # degrees the pelvis tilts: the weight leg's hip goes up
+    "stance_counter": 4.5,   # degrees the chest tilts back the other way (the shoulders counter the hips)
+    "stance_head": 1.5,      # degrees the head tilts to bring itself level again
+    "stance_knee": 0.4,      # splay of the free leg's knee, so the soft knee shows
+    "stance_foot": 0.035,    # how far the free foot steps out: share of the leg length
+    "stance_arm": 5.0,       # degrees the free-side arm hangs forward/out in the "loose" style
+    "stance_elbow": 8.0,     # degrees that arm's elbow softens
+}
+_RELAXED_ADD = ("lean", "spine", "head_tilt")
+_HIP_WORDS = ("confident", "bossy", "proud", "strict", "sassy", "stern", "authoritative", "impatient")
+_POCKET_WORDS = ("casual", "cool", "laid-back", "laid back", "lazy", "relaxed", "cocky", "teenager", "young")
+
+
+def _words_in(text: str, words) -> bool:
+    return any(re.search(r"\b" + re.escape(w), text) for w in words)
+
+
+def stance_of(bible_char: dict | None) -> dict:
+    """{"weight": "l" | "r", "hand": "hip" | "pocket" | "loose"} for a bible character: its own `stance` when it has
+    one (a dict, or just a hand), else the hand from its personality and acting notes and the weight side from a
+    stable hash of its id."""
+    bc = bible_char or {}
+    given = bc.get("stance")
+    if isinstance(given, str):
+        given = {"hand": given}
+    given = given if isinstance(given, dict) else {}
+    weight = given.get("weight")
+    if weight not in ("l", "r"):
+        cid = bc.get("id")
+        weight = ("r", "l")[zlib.crc32(str(cid).encode()) % 2] if cid else "r"
+    hand = given.get("hand")
+    if hand not in STANCE_HANDS:
+        text = " ".join(str(bc.get(k) or "") for k in ("personality", "acting_notes")).lower()
+        hand = "hip" if _words_in(text, _HIP_WORDS) else "pocket" if _words_in(text, _POCKET_WORDS) else "loose"
+    return {"weight": weight, "hand": hand}
+
+
+def twin_side(stance: dict) -> str:
+    """The arm that trails in a symmetric gesture: the free side, opposite the weight leg."""
+    return "r" if (stance or {}).get("weight") == "l" else "l"
+
+
+def _rot(p, deg, c):
+    a = math.radians(deg)
+    x, y = p[0] - c[0], p[1] - c[1]
+    return [c[0] + x * math.cos(a) - y * math.sin(a), c[1] + x * math.sin(a) + y * math.cos(a)]
+
+
+def _drop_needed(rig: dict, body_x: float, lean: float, feet: dict, reserve: float = 0.996) -> float:
+    """How far (units) the pelvis must sink so both planted feet are within reach of the tilted, shifted hips."""
+    p0 = rig["pelvis"]
+    need = 0.0
+    for k in "lr":
+        lg = rig["legs"][k]
+        length = (lg["thigh"] + lg["shin"]) * reserve
+        h = _rot(lg["hip"], lean, p0)
+        hx, hy = h[0] + body_x, h[1]
+        tx, ty = lg["ankle"][0] + feet.get(k, 0.0), lg["ankle"][1]
+        dx = tx - hx
+        reach_y = math.sqrt(max(length * length - dx * dx, 0.0))
+        need = max(need, (ty - hy) - reach_y) if dx * dx <= length * length else max(need, 0.0)
+    return max(need, 0.0)
+
+
+def relaxed_pose(rig: dict, stance: dict, settings: dict | None = None) -> dict:
+    """The standing stance with the weight on one leg (contrapposto), as a sparse pose in this rig's units: the pelvis
+    over the weight leg and tilted (that hip up), the chest countering, the head level again, the free leg soft with
+    its foot a little out, and one hand on the hip, tucked in a pocket or the free arm hanging loose. It is the rest
+    stance itself (no "from"), an offset from the drawn one. Empty for a side rig (it walks from its drawn stance) or
+    when `stance_amount` is 0."""
+    cfg = {**STANCE_DEFAULTS, **{k: v for k, v in (settings or {}).items() if k in STANCE_DEFAULTS}}
+    amt = float(cfg["stance_amount"])
+    if amt <= 0 or is_profile(rig):
+        return {}
+    w = stance.get("weight") if stance.get("weight") in ("l", "r") else "r"
+    hand = stance.get("hand") if stance.get("hand") in STANCE_HANDS else "loose"
+    free = "r" if w == "l" else "l"
+    sgn = 1 if w == "l" else -1                    # lean +: the viewer's left hip goes up; the weight hip is the high one
+    out_sign = {"l": -1, "r": 1}                   # a foot's offset +x is out for the right foot
+    s = scale_of(rig)
+    length = rig["legs"]["l"]["thigh"] + rig["legs"]["l"]["shin"]
+    tilt, counter = float(cfg["stance_tilt"]) * amt, float(cfg["stance_counter"]) * amt
+    pose: dict = {"lean": round(sgn * tilt, 3), "spine": round(-sgn * counter, 3)}
+    net = sgn * (tilt - counter)
+    if abs(net) > 1e-9:
+        pose["head_tilt"] = round(-math.copysign(float(cfg["stance_head"]) * amt, net), 3)
+    if not rig.get("legless"):
+        body_x = sgn * -1 * float(cfg["stance_shift"]) * length * amt      # + is to the viewer's right: weight l = left
+        foot = out_sign[free] * float(cfg["stance_foot"]) * length * amt
+        drop = _drop_needed(rig, body_x, pose["lean"], {free: foot})
+        pose["body_x"] = round(body_x, 2)
+        if drop > 0:
+            pose["body_y"] = round(drop + 0.4, 2)
+        pose[f"foot_x_{free}"] = round(foot, 2)
+        pose[f"splay_{free}"] = round(float(cfg["stance_knee"]) * amt + 0.08 * (1 - amt), 3)
+    if hand == "hip":
+        pose.update(spot_reach("hip", w, rig))
+        pose[f"elbow_side_{w}"] = "out"
+    elif hand == "pocket":
+        r = {"reach_r": [f"hip_r", round(-14 * s, 2), round(2 * s, 2)], "hand_r": "rest", "layer_arm_r": "back",
+             "elbow_side_r": "out"}
+        pose.update(r if w == "r" else mirror(r))
+    else:
+        rest = (rig["arms"][free].get("rest") or {})
+        pose[f"shoulder_{free}"] = round(float(rest.get("shoulder", 0)) + float(cfg["stance_arm"]) * amt, 3)
+        pose[f"elbow_{free}"] = round(float(rest.get("elbow", 0)) + float(cfg["stance_elbow"]) * amt, 3)
+    return pose
+
+
+# ---------------------------------------------------------------- anti-twinning: symmetric gestures
+TWIN_DEFAULTS = {"twin_lag": 0.067, "twin_share": 0.08}
+
+
+def _anchor_pair(a: str, b: str) -> bool:
+    ma, mb = _SIDE.match(a), _SIDE.match(b)
+    return a == b or bool(ma and mb and ma.group(1) == mb.group(1) and ma.group(2) != mb.group(2))
+
+
+def _pose_symmetric(pose: dict) -> bool:
+    rl, rr = pose.get("reach_l"), pose.get("reach_r")
+    if rl or rr:
+        if not (isinstance(rl, (list, tuple)) and isinstance(rr, (list, tuple)) and rl and rr
+                and isinstance(rl[0], str) and isinstance(rr[0], str)):
+            return False
+        if not _anchor_pair(rl[0], rr[0]):
+            return False
+        dxl, dxr = (rl[1] if len(rl) > 1 else 0), (rr[1] if len(rr) > 1 else 0)
+        dyl, dyr = (rl[2] if len(rl) > 2 else 0), (rr[2] if len(rr) > 2 else 0)
+        opposite = dxl * dxr < 0 or (abs(dxl) <= 6 and abs(dxr) <= 6)
+        return opposite and abs(dyl - dyr) <= 10
+    return all(abs(float(pose.get(f"{j}_l", 0) or 0) - float(pose.get(f"{j}_r", 0) or 0)) <= 15 for j in _ARM_ANGLES)
+
+
+def symmetric(name: str) -> bool:
+    """Do a library gesture's two arms mirror each other (a shrug, a clap, hands on the head)? Those get a twin
+    (decision 0040): the free arm trails a few frames and stops a little short, so they are never a mirror image.
+    A gesture one arm does (sided) is never symmetric."""
+    g = library()["gestures"].get(name)
+    if not g or g.get("sided") or g.get("legacy"):
+        return False
+    return _pose_symmetric(g["pose"])
+
+
 FRAME = 1 / 30
 
 
-def track(start: float, items: list[dict], antic: dict | None = None) -> list[dict]:
+def track(start: float, items: list[dict], antic: dict | None = None, twin: dict | None = None) -> list[dict]:
     """The pose keys of a rigged actor over a group: [{t, pose, dur, ease, part?, size?}], the first key its stance.
 
     An item is {t, pose, hold} plus, from its acting choices (reelgen/acting.py, decision 0038; all optional):
@@ -229,7 +410,11 @@ def track(start: float, items: list[dict], antic: dict | None = None) -> list[di
     `antic` {share, dur} (the rulebook's motion_anticipation and motion_anticipation_dur, decision 0037) puts an
     anticipation key before every move: for `dur` seconds before it the body goes `share` of the move the other way
     (hose.js reads `part: -share`), so the move itself lands at its planned time. A move too close to the start of the
-    group to wind up first starts after its wind-up instead."""
+    group to wind up first starts after its wind-up instead.
+
+    `twin` {side, lag, share} (decision 0040, anti-twinning): an item marked `symmetric` (both arms do the same thing)
+    puts it on every key it adds, so hose.js plays that side's arm `lag` seconds later and `share` short of the pose.
+    A reach (a sparse pose) never gets one: its hands must still land."""
     keys = [{"t": round(start, 3), "pose": STANCE}]
     share = float((antic or {}).get("share") or 0.0)
     a_dur = float((antic or {}).get("dur") or 0.0) if share > 0 else 0.0
@@ -239,9 +424,11 @@ def track(start: float, items: list[dict], antic: dict | None = None) -> list[di
 
     evs = sorted(({**it, "t": max(float(it["t"]), start + wind(it))} for it in items), key=lambda it: it["t"])
 
-    def sized(key: dict, m) -> dict:
+    def sized(key: dict, m, tw=None) -> dict:
         if m is not None and abs(float(m) - 1.0) > 1e-6:
             key["size"] = round(float(m), 3)
+        if tw:
+            key["twin"] = dict(tw)
         return key
 
     for i, it in enumerate(evs):
@@ -250,11 +437,12 @@ def track(start: float, items: list[dict], antic: dict | None = None) -> list[di
         d_in, d_out = float(it.get("in") or IN), float(it.get("out") or OUT)
         size = it.get("size")
         sparse = isinstance(it["pose"], dict)
+        tw = twin if twin and it.get("symmetric") and not sparse else None
         pose = {"from": STANCE, **it["pose"]} if sparse else it["pose"]   # a reach keeps the body's stance (seated stays seated)
         aw = wind(it)
         if aw > 0:
             keys.append(sized({"t": round(t - aw, 3), "pose": pose, "dur": round(aw, 3), "ease": "inOut",
-                               "part": -round(share, 3)}, size))
+                               "part": -round(share, 3)}, size, tw))
         out_t = t + d_in + hold
         nxt = evs[i + 1]["t"] - wind(evs[i + 1]) if i + 1 < len(evs) else None
         end = min(out_t, nxt) if nxt is not None else out_t          # the hold ends here (a cycle stops by then)
@@ -263,14 +451,14 @@ def track(start: float, items: list[dict], antic: dict | None = None) -> list[di
             # an accent: it hits its extreme, holds it a few frames, then settles into the pose
             settle = max(2 * FRAME, min(float(it.get("settle") or 0.2), end - t - d_in - acc))
             keys.append(sized({"t": round(t, 3), "pose": pose, "dur": round(d_in, 3), "ease": "snap"},
-                              it.get("extreme", size)))
+                              it.get("extreme", size), tw))
             if t + d_in + acc < end - FRAME:
                 keys.append(sized({"t": round(t + d_in + acc, 3), "pose": pose, "dur": round(settle, 3),
-                                   "ease": "inOut"}, size))
+                                   "ease": "inOut"}, size, tw))
             arrived = t + d_in + acc + settle
         else:
             keys.append(sized({"t": round(t, 3), "pose": pose, "dur": round(d_in, 3),
-                               "ease": it.get("ease") or ("inOut" if sparse else "back")}, size))
+                               "ease": it.get("ease") or ("inOut" if sparse else "back")}, size, tw))
             arrived = t + d_in
         cyc = it.get("cycle")
         if isinstance(cyc, dict) and cyc.get("pose") and float(cyc.get("period") or 0) > 0:
@@ -279,10 +467,11 @@ def track(start: float, items: list[dict], antic: dict | None = None) -> list[di
             n -= n % 2                                                   # it ends back on the gesture's own pose
             for k in range(n):
                 keys.append(sized({"t": round(arrived + k * half, 3), "pose": cyc["pose"] if k % 2 == 0 else pose,
-                                   "dur": round(half, 3), "ease": "inOut"}, size))
+                                   "dur": round(half, 3), "ease": "inOut"}, size, tw))
         if nxt is not None and nxt < out_t:                              # the next move (its wind-up) comes first
             continue
-        keys.append({"t": round(out_t, 3), "pose": STANCE, "dur": round(d_out, 3), "ease": "inOut"})
+        keys.append({"t": round(out_t, 3), "pose": STANCE, "dur": round(d_out, 3), "ease": "inOut",
+                     **({"twin": dict(tw)} if tw else {})})
     keys.sort(key=lambda k: k["t"])
     return keys
 

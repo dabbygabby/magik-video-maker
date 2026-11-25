@@ -53,4 +53,5 @@ Story mood: {{mood}}
 - Use `id` only on the named groups above, optional accessory groups and gradients.
 - Keep the file under 30 KB.
 
+{{rules:s4_character_svg.drawing}}
 Return JSON: `{"svg": "<svg …>…</svg>", "notes": "one sentence on the key design choices"}`.

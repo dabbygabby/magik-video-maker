@@ -135,7 +135,9 @@ variant) is drawn inside its hand, and `k.anchor(inst, name, t)` returns its anc
   `transition_out` (`cut`, `fade`, `dip_to_black`).
 - **Per actor:** breathing (`#body` scaleY from the feet), seeded blinks every 2–5 s, mouth shapes
   following the voice **only inside the plan's `speaking` intervals** (closed otherwise), and every
-  `acting` entry from the plan, through `k.act`.
+  `acting` entry from the plan, through `k.act`. Floppy parts (decision 0040: a drawing's
+  `<g data-drag data-pivot>` groups, hair, a dupatta, a strap, a tail) swing on their own, worked out once from how the
+  character moves: never tween a `[data-drag]` group or its contents. Idle arms sway, never as a mirror image.
 - **Captions, label, dust, grain, vignette, audio.**
 
 ## The creative layer (what S6's model returns)

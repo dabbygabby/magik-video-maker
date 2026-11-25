@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Check, Loader2, Maximize2, Play, RefreshCw } from "lucide-react";
+import { Check, Loader2, Maximize2, Play, RefreshCw, TriangleAlert } from "lucide-react";
 import { ImageDialog } from "@/components/library/image-dialog";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useCharacterTest, useStoryDesign } from "@/features/stories/hooks";
@@ -18,6 +19,8 @@ interface Props {
   onPick?: (character: DesignCharacter, candidateId: string) => void;
   /** Draw the angles a character doesn't have yet; unset while the step cannot be changed. */
   onDrawAngles?: (character: DesignCharacter) => void;
+  /** Mark (or re-mark) a character's floppy parts; unset while the step cannot be changed. */
+  onMarkDrag?: (character: DesignCharacter) => void;
 }
 
 const ANGLES = [
@@ -101,6 +104,28 @@ function Turnaround({ c, onRedraw, onDrawAngles }: { c: DesignCharacter; onRedra
   );
 }
 
+/** The parts of a character that swing on their own (hair, a dupatta, a strap), and the button that marks them. */
+function FloppyParts({ c, onMarkDrag }: { c: DesignCharacter; onMarkDrag?: Props["onMarkDrag"] }) {
+  const parts = c.drag_parts ?? [];
+  return (
+    <div className="space-y-2">
+      <p className="text-xs text-muted-foreground">
+        {parts.length ? `Floppy parts: ${parts.map((p) => p.replace(/[-_]/g, " ")).join(", ")}` : "No floppy parts marked"}
+      </p>
+      {c.drag_note && (
+        <p className="line-clamp-2 text-[11px] text-muted-foreground/80" title={c.drag_note}>
+          {c.drag_note}
+        </p>
+      )}
+      {c.front.src && onMarkDrag && (
+        <Button variant="outline" size="sm" onClick={() => onMarkDrag(c)}>
+          {c.drag_checked ? "Mark them again" : "Mark floppy parts"}
+        </Button>
+      )}
+    </div>
+  );
+}
+
 /** Under a character built from traced drawings: every candidate version, the picked one marked. */
 function Lineup({ c, onPick }: { c: DesignCharacter; onPick?: Props["onPick"] }) {
   const [big, setBig] = useState(false);
@@ -160,7 +185,7 @@ function Lineup({ c, onPick }: { c: DesignCharacter; onPick?: Props["onPick"] })
 }
 
 /** The cast step's content: one front drawing per character. */
-export function CastView({ storyId, live, onRedraw, onPick, onDrawAngles }: Props) {
+export function CastView({ storyId, live, onRedraw, onPick, onDrawAngles, onMarkDrag }: Props) {
   const design = useStoryDesign(storyId, true, live);
 
   if (design.isPending) {
@@ -176,16 +201,31 @@ export function CastView({ storyId, live, onRedraw, onPick, onDrawAngles }: Prop
     return <LoadError what="the cast" error={design.error} onRetry={() => design.refetch()} retrying={design.isFetching} />;
   }
 
+  const alike = design.data.alike ?? [];
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {design.data.characters.map((c) => (
-        <div key={c.id} className="space-y-3">
-          <DrawingCard drawing={c.front} title={c.name} subtitle={c.role} palette={c.palette} onRedraw={onRedraw && ((d) => onRedraw({ ...d, label: c.name }))} />
-          <Turnaround c={c} onRedraw={onRedraw} onDrawAngles={onDrawAngles} />
-          <Lineup c={c} onPick={onPick} />
-          <CharacterTest storyId={storyId} c={c} />
-        </div>
-      ))}
+    <div className="space-y-4">
+      {alike.length > 0 && (
+        <Alert>
+          <TriangleAlert />
+          <AlertTitle>Some characters look too much alike</AlertTitle>
+          <AlertDescription>
+            {alike.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </AlertDescription>
+        </Alert>
+      )}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {design.data.characters.map((c) => (
+          <div key={c.id} className="space-y-3">
+            <DrawingCard drawing={c.front} title={c.name} subtitle={c.role} palette={c.palette} onRedraw={onRedraw && ((d) => onRedraw({ ...d, label: c.name }))} />
+            <Turnaround c={c} onRedraw={onRedraw} onDrawAngles={onDrawAngles} />
+            <FloppyParts c={c} onMarkDrag={onMarkDrag} />
+            <Lineup c={c} onPick={onPick} />
+            <CharacterTest storyId={storyId} c={c} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

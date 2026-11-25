@@ -30,7 +30,7 @@ from reelgen.config import ROOT
 
 FOLDER = ROOT / "rules" / "rulebook"
 SOURCES = ("creator", "channel_data", "research", "reel_study")
-STEPS = ("script", "hooks", "retention", "storyboard", "voices", "sound", "animation")
+STEPS = ("script", "hooks", "retention", "cast", "storyboard", "voices", "sound", "animation")
 STATUSES = ("active", "retired")
 # how hard a rule is: "must" = a hard check that sends a script back, "should" = guidance the writer balances against a
 # clear, sensible story, "idea" = optional. A rule with no `strength` is a must (every older version behaves as before).

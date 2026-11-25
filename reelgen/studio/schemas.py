@@ -460,8 +460,8 @@ class UploadTranscriptRequest(BaseModel):
 
 class DrawingRef(BaseModel):
     """One picture of a story's design kit that can be redrawn on its own."""
-    kind: Literal["character", "view", "pose", "prop", "angle"]
-    id: str  # character id, prop id or angle name
+    kind: Literal["character", "view", "pose", "prop", "angle", "drag"]
+    id: str  # character id (or "all" for kind drag), prop id or angle name
     setting: str | None = None  # angle: the setting it belongs to
     pose: str | None = None  # pose: sitting | kneeling | lying
     pick: str | None = None  # character: use this candidate of its line-up instead of drawing again
@@ -793,6 +793,9 @@ class DesignCharacter(BaseModel):
     extras: list[Drawing] = Field(default_factory=list)  # three-quarter view, then poses
     lineup: CastLineup | None = None        # set when the character was built from the look's own drawings
     test_video: str | None = None           # its animation test (MP4 url), once made (reelgen/character_demo.py)
+    drag_parts: list[str] = Field(default_factory=list)   # floppy parts its drawings have (hair, dupatta...), front first
+    drag_checked: bool = False              # the "Mark floppy parts" button has run for it
+    drag_note: str | None = None            # why a drawing could not take its floppy parts
 
 
 class DesignSet(BaseModel):
@@ -807,6 +810,7 @@ class StoryDesign(BaseModel):
     sets: list[DesignSet]
     props: list[Drawing] = Field(default_factory=list)
     planned: bool = False  # the kit step has made its plan (design_spec.json exists)
+    alike: list[str] = Field(default_factory=list)  # pairs of characters whose silhouettes look alike (appeal check)
 
 
 # ---------------------------------------------------------------- voices and sound (slice 5)
@@ -1214,7 +1218,7 @@ class StudyJobDetailsRequest(BaseModel):
 # ------------------------------------------------------------------------------------------ Rules (decision 0022)
 
 RuleSource = Literal["creator", "channel_data", "research", "reel_study"]
-RuleStep = Literal["script", "hooks", "retention", "storyboard", "voices", "sound", "animation"]
+RuleStep = Literal["script", "hooks", "retention", "cast", "storyboard", "voices", "sound", "animation"]
 
 
 class RulePlacement(BaseModel):

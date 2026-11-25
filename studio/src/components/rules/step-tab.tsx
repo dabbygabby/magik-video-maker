@@ -8,6 +8,7 @@ export const STEP_LABELS: Record<RuleStep, string> = {
   script: "Script",
   hooks: "Hooks and CTA",
   retention: "Retention check",
+  cast: "Cast drawings",
   storyboard: "Storyboard",
   voices: "Voices",
   sound: "Sound",

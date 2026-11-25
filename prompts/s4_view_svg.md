@@ -16,4 +16,6 @@ Pivots: hips, shoulders, base of the neck. `data-hand` = palm centre. Arms rotat
 
 Drawing rules: flat fills from the palette plus tints, soft shapes, minimal warm dark-brown outlines (never pure black). Allowed: g, path, circle, ellipse, rect, line, polyline, polygon, gradients in defs. Not allowed: text, image, use, script, style, foreignObject, filter, mask, clipPath, class, CSS, comments. Under 30 KB.
 
+{{rules:s4_view_svg.drawing}}
+
 Return JSON: `{"svg": "<svg …>…</svg>", "notes": "one sentence"}`.

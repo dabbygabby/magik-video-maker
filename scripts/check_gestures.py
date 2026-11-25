@@ -10,6 +10,11 @@ posed and drawn.
 Fails (exit 1) when a front pose leaves a hand more than REACH_MAX units from its target, any pose throws (front or
 side), or a repeating gesture's two poses bend an arm joint more than FLIP_MAX degrees apart (the cycle would swing
 the arm through a broken in-between: the clap once dropped the hands to the hips on 14 rigs). Joint-limit clamps are counted per gesture and printed, they do not fail. A side rig's misses are only notes.
+
+Since decision 0040 (relaxed stance, principle 11) every front rig is also checked standing relaxed, for each hand style
+(hip, pocket, loose) and both weight sides: the stance itself must solve with no planted-foot or knee report and its
+hand (hip, pocket) must land within REACH_MAX of its target, and every gesture and spot played from that stance
+must solve with its hands within REACH_MAX and without an exception.
 """
 from __future__ import annotations
 
@@ -44,7 +49,7 @@ for (const rg of job.rigs) {
   for (const name of Object.keys(rg.poses)) {
     try {
       const v = r.verify(name); r.pose(name); r.markup();
-      res[name] = { miss: v.miss, limits: v.limits.map((x) => x.joint) };
+      res[name] = { miss: v.miss, limits: v.limits.map((x) => x.joint), why: v.limits.map((x) => x.joint + ": " + (x.why || "clamped")) };
       if (name.endsWith("~b")) {          // a repeating gesture goes between its two poses: no joint may flip
         const a = r.full(name.slice(0, -2)), b = r.full(name);
         let w = 0, ch = "";
@@ -88,6 +93,68 @@ def gesture_of_pose(name: str) -> str:
             if v is g:
                 return k
     return base
+
+
+def relaxed_jobs() -> tuple[list[dict], dict]:
+    """One job per front rig, hand style and weight side: the rig with the relaxed pose table (gestures and spots on it)."""
+    jobs, meta = [], {}
+    for label, rig, prof in rigs():
+        if prof:
+            continue
+        for hand in R.STANCE_HANDS:
+            for w in "lr":
+                table = R.poses_for(rig, {"weight": w, "hand": hand})
+                for sp in R.spot_names():
+                    for h in "lr":
+                        table[f"spot {sp} {h}"] = {"from": R.STANCE, **R.spot_reach(sp, h, rig)}
+                key = f"{label}|{hand}|{w}"
+                jobs.append({"label": key, "rig": rig, "poses": table})
+                meta[key] = (label, hand, w)
+    return jobs, meta
+
+
+def run_node(jobs: list[dict]) -> dict | None:
+    with tempfile.TemporaryDirectory() as tmp:
+        f = Path(tmp) / "job.json"
+        f.write_text(json.dumps({"rigs": jobs}), encoding="utf-8")
+        p = subprocess.run(["node", "-e", NODE, str(HOSE_JS), str(f)], capture_output=True, text=True, timeout=1200)
+    if p.returncode != 0:
+        print("node failed:", (p.stderr or p.stdout)[-500:])
+        return None
+    return json.loads(p.stdout)
+
+
+def check_relaxed() -> list[str]:
+    """The relaxed stance on every front rig: returns the failures (and prints a compact summary per hand style)."""
+    jobs, meta = relaxed_jobs()
+    res = run_node(jobs)
+    if res is None:
+        return ["node failed on the relaxed stance run"]
+    fails: list[str] = []
+    stats = {h: {"runs": 0, "poses": 0, "stance": 0, "miss": 0, "err": 0} for h in R.STANCE_HANDS}
+    for key, poses in res.items():
+        label, hand, w = meta[key]
+        st = stats[hand]
+        st["runs"] += 1
+        for name, v in poses.items():
+            st["poses"] += 1
+            if "error" in v:
+                st["err"] += 1
+                fails.append(f"relaxed {label} {hand}/{w}: {name} throws: {v['error']}")
+                continue
+            far = {h: m for h, m in (v.get("miss") or {}).items() if m > REACH_MAX}
+            if far:
+                st["stance" if name in ("standing", R.STANCE) else "miss"] += 1
+                fails.append(f"relaxed {label} {hand}/{w}: {name}: " + ", ".join(
+                    f"{'left' if h == 'l' else 'right'} hand ends {m:.1f} units from its target" for h, m in far.items()))
+            if name in ("standing", R.STANCE) and v.get("why"):
+                st["stance"] += 1
+                fails.append(f"relaxed {label} {hand}/{w}: {name} reports {'; '.join(v['why'])}")
+    print("\nrelaxed stance (every front rig, both weight sides):")
+    for hand, st in stats.items():
+        print(f"  {hand:<7} rig runs {st['runs']:>3}, poses {st['poses']:>6}, stance problems {st['stance']}, "
+              f"hand misses {st['miss']}, errors {st['err']}")
+    return fails
 
 
 def main(argv: list[str]) -> int:
@@ -150,7 +217,12 @@ def main(argv: list[str]) -> int:
             print(f"\n{t}: {len(lines)}")
             for ln in lines[:60]:
                 print("  " + ln)
-    ok = not misses and not errors and not flips
+    relaxed = check_relaxed()
+    if relaxed:
+        print(f"\nRELAXED STANCE FAILURES: {len(relaxed)}")
+        for ln in relaxed[:60]:
+            print("  " + ln)
+    ok = not misses and not errors and not flips and not relaxed
     print("\nPASS" if ok else "\nFAIL")
     return 0 if ok else 1
 
