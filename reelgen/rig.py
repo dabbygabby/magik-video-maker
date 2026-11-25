@@ -169,17 +169,28 @@ def point_reach(x: float, y: float, hand: str, shape: str = "open") -> dict:
     return {f"reach_{hand}": [round(x, 1), round(y, 1)], f"hand_{hand}": shape}
 
 
-def track(start: float, items: list[dict]) -> list[dict]:
+def track(start: float, items: list[dict], antic: dict | None = None) -> list[dict]:
+    """The pose keys of a rigged actor over a group: [{t, pose, dur, ease, part?}], the first key its stance.
+
+    `antic` {share, dur} (the rulebook's motion_anticipation and motion_anticipation_dur, decision 0037) puts an
+    anticipation key before every move: for `dur` seconds before it the body goes `share` of the move the other way
+    (hose.js reads `part: -share`), so the move itself lands at its planned time. A move too close to the start of the
+    group to wind up first starts after its wind-up instead."""
     keys = [{"t": round(start, 3), "pose": STANCE}]
-    evs = sorted(({**it, "t": max(float(it["t"]), start)} for it in items), key=lambda it: it["t"])
+    share = float((antic or {}).get("share") or 0.0)
+    a_dur = float((antic or {}).get("dur") or 0.0) if share > 0 else 0.0
+    evs = sorted(({**it, "t": max(float(it["t"]), start + a_dur)} for it in items), key=lambda it: it["t"])
     for i, it in enumerate(evs):
         t = it["t"]
         hold = max(float(it.get("hold", 0.8)), 0.2)
         sparse = isinstance(it["pose"], dict)
         pose = {"from": STANCE, **it["pose"]} if sparse else it["pose"]   # a reach keeps the body's stance (seated stays seated)
+        if a_dur > 0:
+            keys.append({"t": round(t - a_dur, 3), "pose": pose, "dur": round(a_dur, 3), "ease": "inOut",
+                         "part": -round(share, 3)})
         keys.append({"t": round(t, 3), "pose": pose, "dur": IN, "ease": "inOut" if sparse else "back"})
         out_t = t + IN + hold
-        if i + 1 < len(evs) and evs[i + 1]["t"] < out_t:
+        if i + 1 < len(evs) and evs[i + 1]["t"] - a_dur < out_t:      # the next move (its wind-up) comes first
             continue
         keys.append({"t": round(out_t, 3), "pose": STANCE, "dur": OUT, "ease": "inOut"})
     keys.sort(key=lambda k: k["t"])

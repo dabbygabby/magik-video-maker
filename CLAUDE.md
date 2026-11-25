@@ -192,6 +192,17 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > `reelgen/prop_angles.py` draws only the sides the shots show that are missing (`design.ensure_prop_views`, into the
 > story's kit, checked against the prop's own drawing); the composer, storyboard preview and kit page use them.
 
+> Decided 2026-11-25 (motion grammar, ADR 0037, phase A of docs/animation-principles.md): every character move prepares,
+> leads, trails and settles, in every reel, with no storyboard change. Rig gestures and reaches get a wind-up key
+> (`rig.track` `part: -share`); kit pulses, walks and steps wind up; the eyes move before a head tilt or a turn. Rig
+> joints down a limb start a frame later each and overshoot more (`rig.motion`); the head trails leans and steps;
+> stops lean past and settle (a drawn walk slides 2 % past); swaps settle. Squash and stretch keep volume (`squashOf`,
+> sx·sy = 1, the rig's `squash` too) on flinches, swaps, walk contacts, prop arrivals and surprised faces; fast moves
+> stretch; steps and eye looks arc; impacts use `motion_impact_ease`; a lint test bans linear eases on characters
+> (shiver excepted). The numbers are the rulebook's `animation.motion-grammar` settings (v14), scaled by the look's
+> cartoony dial `motion_cartoon` (0 storybook ... 1 rubbery; `look_motion.cartoon`: the look writer's `style.cartoon`,
+> built-ins 0.25 / 0.75, else read from its motion notes), not measured from reels. "Watch it move" shows each one.
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.

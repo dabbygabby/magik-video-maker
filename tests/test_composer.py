@@ -686,8 +686,12 @@ def test_kit_walk_to_swings_legs_in_alternation():
         {"id": "hero", "actions": [{"do": "walk_to", "x": 0.65, "y": 0.8, "t": 1.0, "dur": 2.0}]}]}
     calls = run_kit(_mini_reel([shot], actors={"s1": {"hero": _hero_info()}}))
     move = [c for c in _tw(calls, "s1-hero", "fromTo") if c["to"].get("x") not in (None,) and c["to"].get("duration") == 2.0][0]
-    assert move["t"] == 1.0 and move["to"]["x"] == pytest.approx((0.65 - 0.25) * 1080) and move["to"]["y"] == 0
+    walk = (0.65 - 0.25) * 1080
+    assert move["t"] == 1.0 and move["to"]["x"] == pytest.approx(walk * 1.02) and move["to"]["y"] == 0
     assert move["to"]["ease"] == "power1.inOut"                      # eased at both ends
+    # it slides 2 % past and settles back on its mark (decision 0037)
+    back = [c for c in _tw(calls, "s1-hero", "fromTo") if c["t"] == 3.0 and "x" in c["to"]][0]
+    assert back["from"]["x"] == pytest.approx(walk * 1.02) and back["to"]["x"] == pytest.approx(walk)
     ll, lr = _tw(calls, "s1-hero-leg-l", "fromTo"), _tw(calls, "s1-hero-leg-r", "fromTo")
     assert len(ll) == len(lr) == 4                                   # 2 s at 2 steps/s
     # facing the camera the legs swing only +-8 (decision 0032: a bigger sideways swing waddled) and settle
@@ -723,8 +727,9 @@ def test_kit_walk_without_legs_only_bobs_and_chains_walks():
     assert not [c for c in calls if "leg" in (c.get("id") or "")]
     assert _tw(calls, "s1-hero-body", "fromTo")
     moves = [c for c in _tw(calls, "s1-hero", "fromTo") if c["to"].get("duration") == 1.0]
-    assert moves[1]["from"]["x"] == moves[0]["to"]["x"] == pytest.approx(0.25 * 1080)     # chained from where it stopped
-    assert moves[1]["to"]["x"] == pytest.approx(0.05 * 1080) and moves[1]["to"]["y"] == pytest.approx(0.1 * 1920)
+    assert moves[1]["from"]["x"] == pytest.approx(0.25 * 1080)                         # chained from where it settled
+    assert moves[0]["to"]["x"] == pytest.approx(0.25 * 1080 * 1.02)                    # ... after sliding 2 % past
+    assert moves[1]["to"]["x"] == pytest.approx(0.05 * 1080 - 0.02 * 0.2 * 1080) and moves[1]["to"]["y"] == pytest.approx(0.1 * 1920)
 
 
 def _swap_info():
@@ -739,15 +744,20 @@ def test_kit_turn_and_pose_to_swap_drawings():
     calls = run_kit(_mini_reel([shot], actors={"s1": {"hero": _swap_info()}}))
     # squash the old drawing, swap on one frame, unsquash the new one (never both half visible)
     out, inc = _tw(calls, "s1-hero-var", "fromTo")[0], _tw(calls, "s1-hero-v1-var", "fromTo")[0]
-    assert out["t"] == 2.0 and out["to"]["duration"] == 0.06 and out["to"]["scaleX"] < 1       # turn: squash in x
-    assert inc["t"] == 2.06 and inc["from"]["scaleX"] < 1 and inc["to"]["scaleX"] == 1
+    sx, sy = out["to"]["scaleX"], out["to"]["scaleY"]
+    assert out["t"] == 2.0 and out["to"]["duration"] == 0.06 and sy < 1 < sx      # turn: it dips (decision 0037) ...
+    assert sx * sy == pytest.approx(1, abs=0.02)                                  # ... keeping its area
+    assert inc["t"] == 2.06 and inc["from"]["scaleY"] < 1 and inc["to"]["scaleX"] == inc["to"]["scaleY"] == 1
+    assert inc["to"]["ease"].startswith("back.out")                               # the new drawing settles past rest
     hide = [c for c in _tw(calls, "s1-hero-var", "set") if c.get("to", c.get("vars", {})).get("opacity") == 0 or
             c.get("vars", {}).get("opacity") == 0]
     show = [c for c in _tw(calls, "s1-hero-v1-var", "set")]
     assert hide and show and hide[0]["t"] == show[0]["t"] == 2.06
     out2, inc2 = _tw(calls, "s1-hero-v1-var", "fromTo")[1], _tw(calls, "s1-hero-v2-var", "fromTo")[0]
     assert out2["t"] == 4.0 and out2["to"]["duration"] == 0.08 and inc2["t"] == 4.08          # pose change: 0.16 s
-    assert out2["to"]["scaleY"] < 1 and inc2["from"]["scaleY"] < 1                                    # squash in y
+    assert out2["to"]["scaleY"] < sy and inc2["from"]["scaleY"] < 1                                   # a landing: deeper
+    assert out2["to"]["scaleX"] * out2["to"]["scaleY"] == pytest.approx(1, abs=0.02)
+    assert out2["to"]["ease"] == "power2.in"                                      # it hits at full speed
 
 
 def test_kit_acting_follows_the_visible_drawing_and_mouths_cover_all_drawings():
@@ -756,7 +766,7 @@ def test_kit_acting_follows_the_visible_drawing_and_mouths_cover_all_drawings():
     reel = _mini_reel([shot], actors={"s1": {"hero": _swap_info()}})
     reel["mouths"] = {"s1": {"hero": [[0.0, 0], [1.5, 2]]}}
     calls = run_kit(reel)
-    assert _tw(calls, "s1-hero-brows")[0]["t"] == 1.0                 # before the turn: the first drawing
+    assert [c["t"] for c in _tw(calls, "s1-hero-brows")][:2] == [0.87, 1.0]   # wind-up, raise: the first drawing
     assert {c["id"] for c in _tw(calls, m="fromTo") if c["id"].endswith("-brows")} == {"s1-hero-brows", "s1-hero-v2-brows"}
     assert any(c["id"] == "s1-hero-v2-brows" and c["t"] == 5.0 for c in calls)   # after pose_to: the kneeling drawing
     sets = {c["id"] for c in _tw(calls, m="set") if "mouth" in c["id"]}

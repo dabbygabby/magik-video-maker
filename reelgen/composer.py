@@ -1437,7 +1437,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                 free = [p for p in props if not p["held_by"]]
                 reel_actors[hid][cid]["track"] = rigmod.track(g["start"], rig_items(
                     cid, members, hoses[rk], rig_tables[rk], sc, (gx0, gy0),
-                    {p["inst"]: (p, free_asset(p)[0]) for p in free} | {p["id"]: (p, free_asset(p)[0]) for p in reversed(free)}))
+                    {p["inst"]: (p, free_asset(p)[0]) for p in free} | {p["id"]: (p, free_asset(p)[0]) for p in reversed(free)}),
+                    antic=ks.anticipation(cfg))      # every gesture winds up first (decision 0037)
         # ground library props (held ones live inside their actor's arm group)
         reel_props[hid] = {}
         for pi, hp in enumerate(props):
@@ -1517,8 +1518,9 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             "blinks": {s["id"]: {c["id"]: blink_times(s["id"], c["id"], s["start"], s["end"], cfg) for c in s.get("characters", [])}
                        for s in plan["shots"]},
             "palette": palette, "pivots": pivots}
-    if ks.kit_overrides(cfg):       # the rulebook's kit settings that differ from kit.js's own defaults
-        reel["settings"] = ks.kit_overrides(cfg)
+    kit_cfg = ks.with_dial(cfg)     # the motion grammar's amounts scaled by the look's cartoony dial (decision 0037)
+    if ks.kit_overrides(kit_cfg):   # the rulebook's kit settings that differ from kit.js's own defaults
+        reel["settings"] = ks.kit_overrides(kit_cfg)
     shift = {k: round(float(v), 3) for k, v in (shifts or {}).items() if abs(float(v)) > 1e-6}
     if shift:
         reel["shift"] = shift

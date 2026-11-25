@@ -171,21 +171,24 @@ variant) is drawn inside its hand, and `k.anchor(inst, name, t)` returns its anc
 
 ### Acting vocabulary (`k.act` and the plan's `acting[].do`)
 
-Pulses hold for `dur` (default 0.8 s) then ease back; moves persist until the shot ends.
+Pulses hold for `dur` (default 0.8 s) then ease back; moves persist until the shot ends. Every one follows the
+motion grammar (decision 0037) on its own: it winds up first, arrives past its pose and settles, the head trails body
+moves, squashes keep volume and steps arc. Don't add your own wind-ups or settles to these.
 
 | Action | Kind | Effect |
 |---|---|---|
+
 | `brows_raise` / `brows_furrow` | pulse | brows up / down-and-in |
 | `eyes_wide` / `eyes_narrow` | pulse | `#eyes` scale up / squash |
 | `look_left` / `look_right` / `look_up` / `look_down` | pulse | pupils shift (the whole `#eyes` group moves a little) |
 | `head_tilt_left` / `head_tilt_right` | pulse | head rotates ±8° around the neck pivot |
 | `nod` / `head_shake` | pulse | two small nods / three small shakes |
-| `flinch` | pulse | quick shrink + duck, then recover |
+| `flinch` | pulse | an impact: squash (volume kept) + duck at full speed, then recover past rest |
 | `shiver` | pulse | small fast seeded jitter of the actor for `dur` |
 | `arm_raise_l` / `arm_raise_r` | pulse | arm up ~70° around the shoulder |
 | `point_l` / `point_r` | pulse | arm out ~85°, held |
 | `lean_in` | pulse | actor leans ~5° forward from the feet |
-| `step_back` / `step_forward` | move | actor slides 40·scale px away from / towards the way it faces |
+| `step_back` / `step_forward` | move | actor steps 40·scale px away from / towards the way it faces, on a shallow arc, and settles |
 | `freeze` | move | no idle breathing from `t` to the shot end (dread) |
 
 ### Hard rules for the creative layer (checked before rendering)

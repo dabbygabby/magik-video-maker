@@ -8,12 +8,23 @@ config of every story in the look, the way `voice_pace.apply` turns the narrator
 - camera energy (`camera_move_share`, 0 = the camera never moves, 1 = it always does): the kit's push, drift and
   static-drift amounts go from calm to busy (today's defaults sit at about 0.35).
 
-A look with no reels (no motion.json) changes nothing. `story_cfg` applies it after the voice pace.
+A look with no reels (no motion.json) keeps the camera and cut pace as they are. `story_cfg` applies it after the
+voice pace.
+
+Every look also has a cartoony dial (decision 0037): how cartoony its characters move, 0 a grounded storybook, 1 a
+rubbery cartoon. It is the config's `motion_cartoon`, which scales the motion grammar's amounts (anticipation,
+overshoot, squash and stretch, arcs: kitsettings.with_dial). `cartoon(look)` finds it: the number the look writer set
+(style.json `style.cartoon`, judged from the reference frames), else the built-in looks' own, else a reading of what
+the look says about how its characters move, else none (the rulebook's default). It is not measured from the reference
+reels' movement: those numbers (media.py) are of whole frames, where the camera and the cuts outweigh a squash or an
+overshoot of one figure by far.
 """
 from __future__ import annotations
 
 import json
+import re
 
+from reelgen import kitsettings as ks
 from reelgen import styles
 
 AVG_SHOT = (1.0, 8.0)          # the measured average shot is clamped to this before it sets anything
@@ -54,19 +65,84 @@ def numbers(m: dict) -> dict:
 
 
 def apply(cfg: dict, look: str | None) -> dict:
-    """The config with the look's measured movement (unchanged for a look without reels, or applied twice)."""
-    if cfg.get("look_motion") == look:
-        return cfg
-    m = measured(look)
-    if not m:
-        return cfg
-    return {**cfg, **numbers(m), "look_motion": look}
+    """The config with the look's measured movement (unchanged for a look without reels, or applied twice) and its
+    cartoony dial (when it has one)."""
+    out = cfg
+    if cfg.get("look_motion") != look:
+        m = measured(look)
+        if m:
+            out = {**cfg, **numbers(m), "look_motion": look}
+    dial = cartoon(look)
+    if dial and out.get(ks.DIAL_KEY) != dial[0]:
+        out = {**out, ks.DIAL_KEY: dial[0]}
+    return out
 
 
-def describe(m: dict | None) -> list[dict]:
-    """What reels made in the look will use, for the look page: [{label, value}]."""
+# ------------------------------------------------------------------------------------------------ the cartoony dial
+BUILTIN_CARTOON = {"dark_storybook": 0.25, "cartoon_stage": 0.75}
+RUBBERY = ("squash", "stretch", "bouncy", "bounce", "rubber", "elastic", "springy", "snappy", "wobbl", "jiggl",
+           "exaggerat", "cartoony", "slapstick", "zany", "overshoot", "jump")
+GROUNDED = ("slow", "steady", "gentle", "calm", "quiet", "subtle", "restrain", "stiff", "grounded", "realistic",
+            "naturalistic", "deadpan", "weighty", "heavy", "still", "limited animation")
+_ACTING = ("character", "acting", "acts ", "act with", "pose", "face", "faces", "body", "gesture", "walk", "limb",
+           "squash", "people")
+_CAMERA = ("camera", "push", "pan", "zoom", "cut", "caption", "parallax", "graphic", "sticker", "card", "title", "loop")
+
+
+def read_dial(text: str) -> float | None:
+    """How cartoony a look's written motion notes say its characters move (0.15-0.85), or None when they don't say:
+    the sentences about the characters (else those not about the camera or graphics) are scored on words for rubbery
+    motion against words for grounded motion."""
+    parts = [x.strip().lower() for x in re.split(r"(?<=[.;!?])\s+|\n+", text or "") if x.strip()]
+    acting = [x for x in parts if any(w in x for w in _ACTING)]
+    pick = acting or [x for x in parts if not any(w in x for w in _CAMERA)]
+    words = " ".join(pick)
+    r = sum(words.count(w) for w in RUBBERY)
+    g = sum(words.count(w) for w in GROUNDED)
+    if not r + g:
+        return None
+    return round(max(0.15, min(0.85, 0.5 + 0.35 * (r - g) / (r + g))), 2)
+
+
+def _look_style(look: str) -> dict:
+    try:
+        data = json.loads((styles.LIB_LOOKS / look / "style.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    st = data.get("style") if isinstance(data, dict) else None
+    return st if isinstance(st, dict) else {}
+
+
+def cartoon(look: str | None) -> tuple[float, str] | None:
+    """(the look's cartoony dial 0-1, where it came from), or None when the look doesn't say."""
+    if not look:
+        return None
+    st = _look_style(look)
+    v = st.get("cartoon")
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return round(max(0.0, min(1.0, float(v))), 2), "set by the look"
+    if look in BUILTIN_CARTOON:
+        return BUILTIN_CARTOON[look], "the built-in look"
+    try:
+        notes = styles.section(look, "Motion")
+    except ValueError:
+        notes = ""
+    v = read_dial(f"{notes}\n{st.get('motion') or ''}")
+    return (v, "read from its motion notes") if v is not None else None
+
+
+def dial_text(value: float) -> str:
+    """"grounded storybook" ... "rubbery cartoon" for a dial value."""
+    return ("grounded storybook" if value < 0.35 else "a little cartoony" if value < 0.65 else "rubbery cartoon")
+
+
+def describe(m: dict | None, look: str | None = None) -> list[dict]:
+    """What reels made in the look will use, for the look page: [{label, value}] (with `look`, its cartoony dial too)."""
+    dial = cartoon(look) if look else None
+    extra = [{"label": "Characters", "value": f"{dial_text(dial[0])} ({dial[0]:g}, {dial[1]}): wind-ups, overshoot and "
+                                              f"squash at {round(ks.dial_factor(dial[0]) * 100)}% of the rulebook's"}] if dial else []
     if not m:
-        return []
+        return extra
     n = numbers(m)
     e = _clamp(float(m.get("camera_move_share") or 0.0), 0.0, 1.0)
     energy = "calm" if e < 0.2 else "lively" if e < 0.5 else "busy"
@@ -74,7 +150,8 @@ def describe(m: dict | None) -> list[dict]:
                                        f"(the reels average {float(m['avg_shot_s']):.1f} s)"},
             {"label": "Camera", "value": f"{energy}: pushes in {round(n['motion_push_amount'] * 100)}% a shot, "
                                         f"drifts {n['motion_drift_x']} px"},
-            {"label": "Still shots", "value": f"a {n['motion_static_drift'] * 100:.1f}% creep so no frame freezes"}]
+            {"label": "Still shots", "value": f"a {n['motion_static_drift'] * 100:.1f}% creep so no frame freezes"},
+            *extra]
 
 
 def prompt_text(m: dict | None) -> str:

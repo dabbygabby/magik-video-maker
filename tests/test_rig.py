@@ -107,7 +107,8 @@ function check(table, tag) {
       const rc = table[n]["reach_" + s];
       if (!rc) continue;
       const base = typeof rc[0] === "string" ? rig.anchor(rc[0]) : [0, 0];
-      const t = typeof rc[0] === "string" ? [base[0] + rc[1], base[1] + rc[2]] : rc;
+      const q = 1 - (rig.cur.squash || 0);        // an offset on the body is squashed with it (x by 1/q, y by q)
+      const t = typeof rc[0] === "string" ? [base[0] + rc[1] / q, base[1] + rc[2] * q] : rc;
       const h = rig.anchor("hand_" + s), d = Math.hypot(h[0] - t[0], h[1] - t[1]);
       if (d > 3) bad.push([tag, n, s, Math.round(d * 10) / 10]);
     }

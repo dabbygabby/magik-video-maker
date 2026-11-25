@@ -92,8 +92,11 @@ def test_gestures_and_legacy_arm_actions_become_track_keys(tmp_path):
     poses = [k["pose"] for k in track]
     assert "shrug" in poses and "point_r" in poses
     assert [k["t"] for k in track] == sorted(k["t"] for k in track)
-    shrug = next(k for k in track if k["pose"] == "shrug")
+    shrug = next(k for k in track if k["pose"] == "shrug" and "part" not in k)
     assert shrug["t"] == pytest.approx(1.0)
+    # it winds up first: a key before it going a share of the way the other way (decision 0037)
+    wind = next(k for k in track if k["pose"] == "shrug" and "part" in k)
+    assert wind["t"] == pytest.approx(1.0 - 0.13) and wind["part"] == -0.15 and wind["dur"] == 0.13
     # the rig-less assemble has no track at all (an actor without a rig never gets one)
     _, html2 = assemble(tmp_path / "b", plan, hero_hose=False)
     assert all("track" not in a for acts in _reel(html2)["actors"].values() for a in acts.values())
