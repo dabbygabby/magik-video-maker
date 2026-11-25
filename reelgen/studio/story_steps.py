@@ -11,7 +11,7 @@ from reelgen.llm import LLM
 from reelgen.scriptgen import make_script, polish_flow, punch_up
 from reelgen.stages.s4_bible import BIBLE_SCHEMA, _mmss, _transcript_text, validate_bible
 from reelgen.studio import (library, stories, story_animation, story_audio, story_design, story_outline, story_retention,
-                            story_room, story_storyboard)
+                            story_reuse, story_room, story_storyboard)
 from reelgen.transcript import load_transcript
 
 Step = Callable[[str], None]
@@ -102,6 +102,10 @@ def _run_bible(raw: dict[str, Any], cfg: dict, note: str | None) -> None:
     if story_room.is_room(raw):          # the cast comes from the take the creator chose (decision 0024)
         transcript = story_room.bible_source(story_id, transcript)
         first_words = story_room.chosen_take(story_id).get("story", first_words)
+    if raw.get("cast_from"):             # an earlier story's cast and sets, drawings and all (decision 0025)
+        story_reuse.reuse_bible(raw, cfg, transcript, note, _previous(raw, "bible") if note else None)
+        _name_story(raw)
+        return
     llm = LLM(cfg, stories.story_dir(story_id) / "llm")
     bible = llm.ask("s4_bible", {
         "house_style": styles.section(raw["look"], "House style"), "title": title,
@@ -114,10 +118,17 @@ def _run_bible(raw: dict[str, Any], cfg: dict, note: str | None) -> None:
     target = _bible_path(raw)
     target.parent.mkdir(parents=True, exist_ok=True)
     stories.write_json(target, bible)
-    if not raw.get("title"):
-        fresh = stories.load_raw(story_id)
-        fresh["title"] = (bible.get("story") or {}).get("title", "")
-        stories.save_raw(fresh)
+    _name_story(raw)
+
+
+def _name_story(raw: dict[str, Any]) -> None:
+    """A story made without a title is named by its bible."""
+    if raw.get("title"):
+        return
+    bible = stories.read_json(_bible_path(raw)) or {}
+    fresh = stories.load_raw(raw["id"])
+    fresh["title"] = (bible.get("story") or {}).get("title", "")
+    stories.save_raw(fresh)
 
 
 def _run_script(raw: dict[str, Any], cfg: dict, note: str | None) -> None:

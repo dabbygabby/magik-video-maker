@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 11,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -5384,6 +5384,329 @@
      "section": "room_direct.rules",
      "order": 30,
      "text": "- **Show the idea (explainers).** Draw what the words explain, at the moment they say it and next to the thing they name: arrows for forces, a meter or scale that moves, the formula appearing beside what it describes, the key word highlighted. Nothing decorative competes with it. On-screen text is a few key words or the formula, never the narration."
+    }
+   ]
+  },
+  {
+   "id": "room.line-after-opening",
+   "title": "The line after the opening moves it forward",
+   "source": "channel_data",
+   "evidence": "TheRedRiverr's six horror Shorts (Jungle Ki Awaaz 1-3, Nainital Horror 1-3), YouTube Studio curves and an Instagram insights screen recording, read 25 Nov 2026 (performance/theredriverr/2026-11-25/findings.md, local). Every reel lost 30-55 points of viewers between 3 and 15 s and almost none after 20 s. The lines that cost most stepped back to set the scene: 'Nainital ka ek sunsaan lodge, aur raat ke do baje' (-42 pts on YouTube, -18 on Instagram, in 4 s), 'Lucknow ke paas Rahmankhera...' (-29 / -16), the 'Delhi ki teen college dost...' backstory (-21 / -11). The twist 'Lekin Aaru toh andar, saamne baithi thi!' cost 8 / 4. The SpeakEZ Instagram curves of 20 Nov showed the same: backstory after the hook lost 41-53% of 3-second viewers by 10 s, the line that answered the hook 22%.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "room_write.rules",
+     "order": 25,
+     "text": "- **The line after the opening moves it forward:** a twist or a new fact inside the moment the opening started. It never steps back to say who, where or when. Names, places, dates and backstory wait until about 20 seconds in, folded into an action line, or stay out."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 7,
+     "date": "2026-11-25",
+     "change": "Added: TheRedRiverr retention lessons (25 Nov 2026): the line after the opening moves it forward, open on what happened, a face first, the last spoken line belongs to the story"
+    }
+   ]
+  },
+  {
+   "id": "room.open-on-what-happened",
+   "title": "Open on what happened, said plainly",
+   "source": "channel_data",
+   "evidence": "TheRedRiverr's six horror Shorts (Jungle Ki Awaaz 1-3, Nainital Horror 1-3), YouTube Studio curves and an Instagram insights screen recording, read 25 Nov 2026 (performance/theredriverr/2026-11-25/findings.md, local). Jungle Ki Awaaz 2 opened 'Jisne use pagal kaha... woh hafte bhar mein mara' and held best on both platforms (Instagram skip 31% against 43-47% for the other five; YouTube 60.8% stayed to watch). Jungle Ki Awaaz 1 opened on a whispered 'Mohit... Mohit... idhar aao' and Instagram never pushed it (177 views).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "placements": [
+    {
+     "section": "room_write.rules",
+     "order": 26,
+     "text": "- **The opening says what happened and what it cost** in one plain narrated sentence a viewer could repeat, taken from the strongest moment of the story. Never a whisper, a sound, a mood, or a time and place ('Raat ke 12 baj rahe the')."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 7,
+     "date": "2026-11-25",
+     "change": "Added: TheRedRiverr retention lessons (25 Nov 2026): the line after the opening moves it forward, open on what happened, a face first, the last spoken line belongs to the story"
+    }
+   ]
+  },
+  {
+   "id": "room.face-first",
+   "title": "A face in the first shot, no empty wide shots early",
+   "source": "channel_data",
+   "evidence": "TheRedRiverr's six horror Shorts (Jungle Ki Awaaz 1-3, Nainital Horror 1-3), YouTube Studio curves and an Instagram insights screen recording, read 25 Nov 2026 (performance/theredriverr/2026-11-25/findings.md, local). The two costliest early lines played over wide shots with nobody in frame (Nainital Horror 2 at 4.6 s, Jungle Ki Awaaz 1 at 7.4 s); Jungle Ki Awaaz 2 opened on the elder's close-up and kept the most viewers. SpeakEZ, 19 Nov: the leave points lined up with shots that had no face in focus.",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "placements": [
+    {
+     "section": "room_direct.rules",
+     "order": 15,
+     "text": "- **The first picture is a close-up of a person showing a clear emotion.** In the first 15 seconds no picture is a wide shot without a face in it: an empty road, room or forest is where viewers leave."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 7,
+     "date": "2026-11-25",
+     "change": "Added: TheRedRiverr retention lessons (25 Nov 2026): the line after the opening moves it forward, open on what happened, a face first, the last spoken line belongs to the story"
+    }
+   ]
+  },
+  {
+   "id": "room.end-on-the-story",
+   "title": "The last spoken line belongs to the story",
+   "source": "channel_data",
+   "evidence": "TheRedRiverr's six horror Shorts (Jungle Ki Awaaz 1-3, Nainital Horror 1-3), YouTube Studio curves and an Instagram insights screen recording, read 25 Nov 2026 (performance/theredriverr/2026-11-25/findings.md, local). The spoken end asks ('Follow karo, Part 3 mein...', 'Comment kijiye...') lost 13-18 points on YouTube and 5-11 on Instagram, and all six reels together got 3 comments and 2 Instagram follows. Jungle Ki Awaaz 1, the only one that ended on its reveal, kept its viewers to the last frame and was replayed the most.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "room_write.rules",
+     "order": 21,
+     "text": "- **The last spoken line belongs to the story:** the reveal, the scare or the cliffhanger. Never end on an ask, a follow or a part tease; the silent end card carries those."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 7,
+     "date": "2026-11-25",
+     "change": "Added: TheRedRiverr retention lessons (25 Nov 2026): the line after the opening moves it forward, open on what happened, a face first, the last spoken line belongs to the story"
+    }
+   ]
+  },
+  {
+   "id": "room.creator-script-stays",
+   "title": "A creator's finished script stays theirs",
+   "source": "creator",
+   "evidence": "25 Nov 2026: the creator gave four finished horror scripts (Jinn Ka Nikah, Ammi Ki Awaaz, Chalawa, Aakhri Video Call) as the telling. The room kept the stories but replaced the endings in three of them (a third Ammi asleep in bed instead of the eyeless face at the door; the bride in the paused video instead of the shadows rising behind her; a new last line instead of 'Ab toh mujhe dekh sakti ho na?').",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "room_takes.rules",
+     "order": 5,
+     "text": "- **A creator's finished script stays theirs.** When the creator's telling is a finished script, every take tells that story: its events in their order, its ending (the last image, the scare or the twist) and its quoted lines. A take may only differ in how it opens and how tightly it is told; never add a twist, a character or an ending the script doesn't have."
+    },
+    {
+     "section": "room_write.rules",
+     "order": 5,
+     "text": "- **A creator's finished script stays theirs.** When the creator's telling is a finished script, keep its events, its ending (the last image, the scare or the twist) and its quoted lines word for word. You may move its strongest moment to the front as the opening, cut scene-setting and lines the picture already shows, and tighten the narration; never add a twist, a character or an ending it doesn't have."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 8,
+     "date": "2026-11-25",
+     "change": "Added: A creator's finished script stays theirs (endings and quoted lines kept)"
+    }
+   ]
+  },
+  {
+   "id": "voices.narrator-leads",
+   "title": "The narrator leads; a character's own voice only on the punch",
+   "source": "creator",
+   "evidence": "Creator, 25 Nov 2026, after watching the four TheRedRiverr horror shorts (Jinn Ka Nikah, Ammi Ki Awaaz, Chalawa, Aakhri Video Call). Narrator and character voices taking turns on every quote sounded odd: the narrator should be the main voice and the characters' own voices only land on the punch.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [],
+   "settings": [
+    {
+     "key": "character_voice_lines",
+     "value": 1,
+     "step": "voices",
+     "label": "Lines per part a character speaks in their own voice (the punchline, else the last quote); the narrator reads every other quote. -1: every quote",
+     "unit": "lines"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 9,
+     "date": "2026-11-25",
+     "change": "Added: Narrator-led voices, no counter banner, black 'Follow for Part N' ending, scared faces, disguised characters (creator, 25 Nov)"
+    }
+   ]
+  },
+  {
+   "id": "cards.no-counter",
+   "title": "No on-screen counter banner",
+   "source": "creator",
+   "evidence": "Creator, 25 Nov 2026, after watching the four TheRedRiverr horror shorts (Jinn Ka Nikah, Ammi Ki Awaaz, Chalawa, Aakhri Video Call). The 'GADBAD KE NISHAAN 1/3' counter banner isn't needed.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [],
+   "settings": [
+    {
+     "key": "show_counter",
+     "value": false,
+     "step": "storyboard",
+     "label": "Show the item counter banner (LOOT 1/3)",
+     "unit": ""
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 9,
+     "date": "2026-11-25",
+     "change": "Added: Narrator-led voices, no counter banner, black 'Follow for Part N' ending, scared faces, disguised characters (creator, 25 Nov)"
+    }
+   ]
+  },
+  {
+   "id": "cards.follow-outro",
+   "title": "End on black: Follow for Part N",
+   "source": "creator",
+   "evidence": "Creator, 25 Nov 2026, after watching the four TheRedRiverr horror shorts (Jinn Ka Nikah, Ammi Ki Awaaz, Chalawa, Aakhri Video Call). Every reel can get a Part 2 and 3 later, so each ends on a black screen saying 'Follow for Part 2' after the last line (the last part of a finished series doesn't). It replaces the silent end card.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [],
+   "settings": [
+    {
+     "key": "outro_seconds",
+     "value": 2.0,
+     "step": "storyboard",
+     "label": "How long the black end screen stays after the last line (0: none)",
+     "unit": "s"
+    },
+    {
+     "key": "outro_text",
+     "value": "Follow for Part {next}",
+     "step": "storyboard",
+     "label": "The end screen's words ({next} is the next part's number)",
+     "unit": ""
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 9,
+     "date": "2026-11-25",
+     "change": "Added: Narrator-led voices, no counter banner, black 'Follow for Part N' ending, scared faces, disguised characters (creator, 25 Nov)"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.scared-faces",
+   "title": "Faces show the fear",
+   "source": "creator",
+   "evidence": "Creator, 25 Nov 2026, after watching the four TheRedRiverr horror shorts (Jinn Ka Nikah, Ammi Ki Awaaz, Chalawa, Aakhri Video Call). Characters looked calm or smiling in the scariest moments (their resting mouth is a smile). The four shorts' first frames (their covers) still smiled: `scared` began 1.5-3 s in.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 35,
+     "text": "- **Faces show the fear.** When the narration says a character is afraid, or something frightening happens in front of them, they wear `scared` for as long as the fear lasts (often to the end of the shot; again in the next shot if it goes on). When the opening line is frightening, the first shot's character is `scared` from t = 0: the first frame is the reel's cover. A character never looks calm or smiling while a scare plays."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 9,
+     "date": "2026-11-25",
+     "change": "Added: Narrator-led voices, no counter banner, black 'Follow for Part N' ending, scared faces, disguised characters (creator, 25 Nov)"
+    },
+    {
+     "version": 11,
+     "date": "2026-11-25",
+     "change": "Edited: Scared faces start on the first frame when the opening is frightening (creator, 25 Nov)"
+    }
+   ]
+  },
+  {
+   "id": "room.disguise",
+   "title": "A disguised character looks like the person it imitates until the reveal",
+   "source": "creator",
+   "evidence": "Creator, 25 Nov 2026, after watching the four TheRedRiverr horror shorts (Jinn Ka Nikah, Ammi Ki Awaaz, Chalawa, Aakhri Video Call). Chalawa showed the spirit's own grey face from the first frame, spoiling the twist that it had been walking home as Meera.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "room_direct.rules",
+     "order": 20,
+     "text": "- **A character who passes as someone else** (a spirit wearing a loved one's face or voice, an impostor) goes in `disguises`: `character` is it, `looks_like` the person it passes as, `until_line` the number of the line where its true self is first seen or told. Until that line every picture shows the person it imitates, so the twist isn't spoiled. Leave `disguises` empty when nobody is disguised."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 9,
+     "date": "2026-11-25",
+     "change": "Added: Narrator-led voices, no counter banner, black 'Follow for Part N' ending, scared faces, disguised characters (creator, 25 Nov)"
+    }
+   ]
+  },
+  {
+   "id": "animation.build-the-scare",
+   "title": "Build the scare the picture asks for",
+   "source": "creator",
+   "evidence": "Creator's horror scripts end 'JUMPSCARE - CUT TO BLACK' and the lines' pictures say so ('the face lunges at the camera with a flash'), yet on 25 Nov 2026 all four TheRedRiverr shorts animated the last shot as a calm two-shot, and two put titles half off the frame ('...HAALI ANKHEIN', '...eera nahi'); each needed a hand-written redo note.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s6_shot.what-to-make",
+     "order": 55,
+     "text": "- **Build the scare the picture asks for.** When a line's picture says jump scare, lunge, 'fills the frame' or smash cut to black, make it happen in this shot: the thing comes at the camera fast (about 0.4 s) until its face fills the frame, a white flash lands on the last word, then pure black. No words, titles or labels over a scare."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 10,
+     "date": "2026-11-25",
+     "change": "Added: Animation builds the scripted scare and keeps words inside the frame (creator, 25 Nov)"
+    }
+   ]
+  },
+  {
+   "id": "animation.words-inside-frame",
+   "title": "Every word stays whole on screen",
+   "source": "creator",
+   "evidence": "Creator's horror scripts end 'JUMPSCARE - CUT TO BLACK' and the lines' pictures say so ('the face lunges at the camera with a flash'), yet on 25 Nov 2026 all four TheRedRiverr shorts animated the last shot as a calm two-shot, and two put titles half off the frame ('...HAALI ANKHEIN', '...eera nahi'); each needed a hand-written redo note.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s6_shot.what-to-make",
+     "order": 96,
+     "text": "- **Every word stays whole on screen:** a sticker, title or label sits fully inside the frame with at least 60 px to spare on each side; nothing is cut off at an edge."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 10,
+     "date": "2026-11-25",
+     "change": "Added: Animation builds the scripted scare and keeps words inside the frame (creator, 25 Nov)"
     }
    ]
   }

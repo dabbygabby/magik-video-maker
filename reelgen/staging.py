@@ -667,7 +667,8 @@ def _frame_subjects(group: list[dict], geo: Geo) -> None:
                 trial.update({"push_in": {"from": lo, "to": round(z, 3)},
                               "pull_out": {"from": round(z, 3), "to": lo},
                               "drift": {"from": max(1.0, round(z - 0.02, 3)), "to": round(z, 3)},
-                              "static": {"from": round(z / 1.01, 3), "to": round(z / 1.01, 3)}}[typ])
+                              # never under 1.0: at z = 1.0 the plan check rejected 0.99, a zoom only staging set
+                              "static": {"from": max(1.0, round(z / 1.01, 3)), "to": max(1.0, round(z / 1.01, 3))}}[typ])
                 ca, cb = cam_states(trial)
                 if all(_inside(on_screen(b, cb)) for b in last) and all(_inside(on_screen(b, ca)) for b in first):
                     done = trial

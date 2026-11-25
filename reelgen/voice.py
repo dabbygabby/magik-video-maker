@@ -36,6 +36,7 @@ TAIL = 0.8
 LINE_GAP = 0.25
 SCENE_GAP = 0.6
 SUDDEN_EXTRA = 0.35
+OUTRO_PAD = 0.2      # silence past the outro card's length (it starts 0.15 s after the last line)
 
 
 # ---------------------------------------------------------------- lines / models
@@ -48,6 +49,7 @@ def flatten_lines(part: dict) -> list[dict]:
                 "scene": sc["id"], "i": i, "speaker": ln.get("speaker", "narrator"),
                 "delivery": ln.get("delivery", "") or "",
                 "hinglish": ln.get("hinglish", ""), "devanagari": ln.get("devanagari", ""),
+                "beat": ln.get("beat", "") or "", "own_voice": ln.get("own_voice"),
                 # set by the studio's "redo this scene": a delivery direction (an audio tag) and a take number
                 "voice_note": (sc.get("voice_note") or "").strip(), "voice_take": int(sc.get("voice_take") or 0),
             })
@@ -315,8 +317,29 @@ def loudnorm_wav(src: Path, dst: Path, total_samples: int, I: float = -16.0, TP:
 
 # ---------------------------------------------------------------- scene takes
 def voice_for(line: dict, voices: dict | None, narrator: str) -> str:
-    """The voice that reads a line: the speaking character's own voice, else the narrator's."""
+    """The voice that reads a line: the speaking character's own voice, else (or when the narrator reads this
+    quote, `narrated`) the narrator's."""
+    if line.get("narrated"):
+        return narrator
     return (voices or {}).get(line.get("speaker")) or narrator
+
+
+def own_voice_lines(lines: list[dict], voices: dict | None, n: int) -> set[int]:
+    """Indices of the lines a character speaks in their own voice. Decided 2026-11-25: the narrator leads and reads
+    every quote, and a character's own voice lands only on the punch, at most `n` lines a part: the punchline
+    (beat `reveal`) first, then the part's last quotes. A script line's `own_voice` (true / false) decides for
+    itself. n < 0: every quote in the speaker's own voice (the old way)."""
+    cands = [k for k, ln in enumerate(lines) if (voices or {}).get(ln.get("speaker")) and ln.get("own_voice") is not False]
+    if n < 0:
+        return set(cands)
+    chosen = {k for k in cands if ln_true(lines[k])}
+    pool = [k for k in reversed(cands) if k not in chosen]
+    pool.sort(key=lambda k: lines[k].get("beat") != "reveal")     # stable: reveal lines first, then latest first
+    return chosen | set(pool[:max(0, n - len(chosen))])
+
+
+def ln_true(line: dict) -> bool:
+    return line.get("own_voice") is True
 
 
 def take_units(lines: list[dict], voices: dict | None = None, narrator: str = "") -> list[list[int]]:
@@ -437,6 +460,14 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
     speed = float(cfg.get("voice_speed", 1.0))
     tempo = float(cfg.get("voice_tempo", 1.0))
     voices = part.get("voices") or {}   # {speaker: ElevenLabs voice id}; anyone else is read by the narrator
+    own = own_voice_lines(lines, voices, int(cfg.get("character_voice_lines", -1)))
+    for k, ln in enumerate(lines):
+        if voices.get(ln["speaker"]) and k not in own:
+            ln["narrated"] = True
+        ln["voice"] = voice_for(ln, voices, voice_id)
+    if part.get("outro_text"):          # the black "Follow for Part N" card needs silence after the last line
+        global TAIL
+        TAIL = max(TAIL, float(cfg.get("outro_seconds") or 0) + OUTRO_PAD)
     if cfg.get("voice_take", "line") == "scene":
         samples, starts, total, line_times, words, hits, billed, models = _synthesize_takes(
             job, cfg, lines, voice_id, vdir, speed, tempo, voices)
@@ -507,7 +538,8 @@ def _finish(job: Job, cfg: dict, lines: list[dict], samples: list, starts: list[
         raw.unlink(missing_ok=True)
 
     lines_json = [{"scene": ln["scene"], "i": ln["i"], "speaker": ln["speaker"], "delivery": ln["delivery"],
-                   "hinglish": ln["hinglish"], "start": a, "end": b} for ln, (a, b) in zip(lines, line_times)]
+                   "hinglish": ln["hinglish"], "start": a, "end": b,
+                   **({"voice": ln["voice"]} if ln.get("voice") else {})} for ln, (a, b) in zip(lines, line_times)]
     job.write_json("lines.json", lines_json)
     job.write_json("words.json", {
         "script": "roman", "source": "elevenlabs tts alignment", "duration": round(total, 3),

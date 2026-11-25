@@ -20,7 +20,7 @@ _LINE = {"type": "object", "additionalProperties": False, "required": ["i", "dev
          "properties": {"i": {"type": "integer"}, "devanagari": {"type": "string"}, "delivery": {"type": "string"},
                         "picture": {"type": "string"}}}
 SCHEMA = {"type": "object", "additionalProperties": False,
-          "required": ["scenes", "openings", "send_reason", "takeaway", "promise", "pull", "hud"],
+          "required": ["scenes", "openings", "send_reason", "takeaway", "promise", "pull", "hud", "disguises"],
           "properties": {
               "scenes": {"type": "array", "items": {
                   "type": "object", "additionalProperties": False,
@@ -38,7 +38,12 @@ SCHEMA = {"type": "object", "additionalProperties": False,
               "send_reason": {"type": "string", "enum": SEND_REASONS},
               "takeaway": {"type": "string"}, "promise": {"type": "string"}, "pull": {"type": "string"},
               "hud": {"type": "object", "additionalProperties": False, "required": ["label", "total"],
-                      "properties": {"label": {"type": "string"}, "total": {"type": "integer"}}}}}
+                      "properties": {"label": {"type": "string"}, "total": {"type": "integer"}}},
+              # a character who passes as someone else until a line shows its true self (decision 2026-11-25)
+              "disguises": {"type": "array", "items": {
+                  "type": "object", "additionalProperties": False, "required": ["character", "looks_like", "until_line"],
+                  "properties": {"character": {"type": "string"}, "looks_like": {"type": "string"},
+                                 "until_line": {"type": "integer"}}}}}}
 
 
 def _voice_ok(text: str, language: str) -> bool:
@@ -80,6 +85,12 @@ def validate(answer: dict, words: dict, cast_ids: set[str], language: str) -> No
     total = int((answer.get("hud") or {}).get("total") or 0)
     if total != items:
         problems.append(f"hud.total must be {items} (the number of item lines), got {total}")
+    for d in answer.get("disguises") or []:
+        c, like = d.get("character"), d.get("looks_like")
+        if c not in cast_ids or like not in cast_ids or c == like:
+            problems.append(f"disguises: {c!r} and {like!r} must be two different characters of the cast {sorted(cast_ids)}")
+        if not isinstance(d.get("until_line"), int) or not 2 <= d["until_line"] <= n:
+            problems.append(f"disguises: until_line {d.get('until_line')} must be a line number from 2 to {n}")
     if problems:
         raise ValueError("; ".join(problems))
 
@@ -131,6 +142,12 @@ def build(words: dict, answer: dict, take: dict, inp: dict, language: str) -> tu
             "send_reason": answer["send_reason"], "takeaway": answer["takeaway"], "hud": answer["hud"],
             "hook_text": openings[0]["card"], "cta_text": words.get("end_card", ""), "cta_kind": "send",
             "scenes": scenes}
+    where = [(sc["id"], j) for sc in scenes for j in range(len(sc["lines"]))]
+    disguises = [{"id": d["character"], "as": d["looks_like"],
+                  "until": {"scene": where[d["until_line"] - 1][0], "line": where[d["until_line"] - 1][1]}}
+                 for d in answer.get("disguises") or [] if 1 <= d.get("until_line", 0) <= len(where)]
+    if disguises:
+        part["disguises"] = disguises
     script = {"title": words["title"], "logline": take.get("point", ""), "language": language,
               "reel_kind": inp.get("kind"), "room": {"take": take.get("title", "")}, "parts": [part]}
 

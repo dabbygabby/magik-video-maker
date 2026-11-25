@@ -1,10 +1,13 @@
 """Writers' room stage 3: three takes on the story; the creator chooses (and may edit) one."""
 from __future__ import annotations
 
+import re
+
 from reelgen import language
 from reelgen.room import common
 
 _S = {"type": "string"}
+NO_CAST = "Not made yet: the characters and places are made from the take the creator picks."
 _FIELDS = ["title", "angle", "tone", "story", "point", "value", "send_to", "uses", "shape"]
 SCHEMA = {
     "type": "object",
@@ -41,6 +44,11 @@ def validate(data: dict) -> None:
         errs.append("recommended must be 0, 1 or 2")
     if not str(data.get("why", "")).strip():
         errs.append("why is empty")
+    named = {int(n) for n in re.findall(r"\btake\s+([1-3])\b", str(data.get("why", "")), re.I)}
+    if isinstance(r, int) and not isinstance(r, bool) and named and r + 1 not in named:
+        # 2026-11-25: a why that praised "Take 2" came with recommended 2 (the third take), so the third was made
+        errs.append(f"why names take {', '.join(map(str, sorted(named)))} but recommended is {r}, the take numbered "
+                    f"{r + 1}: recommended counts from 0 (the first take is 0); name the take by its title in why")
     if errs:
         raise ValueError("\n".join(errs))
 
@@ -57,6 +65,7 @@ def run(story: str, cfg: dict, inp: dict, research: dict, model: dict, note: str
         "length": common.length_text(cfg, inp.get("length_s")),
         "research": common.research_text(research),
         "model": common.model_text(model),
+        "cast": inp.get("cast") or NO_CAST,
     }
     m, effort = common.model_for(cfg, "write")
     ans = common.llm(cfg, story).ask("room_takes", variables, schema=SCHEMA, model=m, effort=effort,

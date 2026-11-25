@@ -360,6 +360,7 @@ class StorySummary(BaseModel):
     length_chosen: int | None = None  # when Claude decides: the length the script chose (None before the script)
     writer: Literal["room", "classic"] = "classic"   # room: the writers' room (decision 0024); classic: one call
     telling: str = ""
+    cast_from: str | None = None     # the story whose cast and sets this one started from (decision 0025)
     format: str = "story"
     production: str = "animation"
     origin: Literal["studio", "terminal"]
@@ -393,6 +394,7 @@ class CreateStoryRequest(BaseModel):
     production: StoryProduction = "animation"
     telling: str = Field(default="", max_length=4000)   # the creator's rough telling (decision 0024)
     writer: Literal["room", "classic"] | None = None    # None: the writers' room for one part, classic for a series
+    cast_from: str | None = None    # start from this story's cast and sets, drawings and all (decision 0025)
     source: TranscriptSource | BriefSource = Field(discriminator="kind")
 
 

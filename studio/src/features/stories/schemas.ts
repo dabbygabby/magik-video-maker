@@ -1,9 +1,12 @@
 import { z } from "zod";
 
+export const NEW_CAST = "new";
+
 export const createStorySchema = z
   .object({
     title: z.string().trim().max(80, "80 characters at most"),
     look: z.string().min(1, "Pick a look"),
+    castFrom: z.string(), // NEW_CAST = a new cast; else a story id
     language: z.enum(["hinglish", "english", "hindi"]),
     length: z.number().int().min(15).max(180).nullable(), // null = Claude decides
     format: z.string().min(1),

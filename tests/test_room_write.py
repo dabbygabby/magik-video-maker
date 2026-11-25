@@ -61,6 +61,12 @@ def test_failures():
     w = good(); w["end_card"] = "x"; fails(w, "end_card")
 
 
+def test_too_long_says_what_to_cut_when_the_creator_set_the_length():
+    short = {**CFG, "part_words_max": 20}          # 15 words fit 30 s here; the good script has more
+    fails(good(), "The creator set the length, so cut at least", cfg=short)
+    fails(good(), "Change `seconds`", cfg=short, length_s=None)
+
+
 def test_fragments_and_numbers():
     w = good()
     for ln in w["lines"]:
@@ -120,6 +126,24 @@ def test_punch_up(tmp_path, monkeypatch):
     assert new["lines"][3]["text"] == w["lines"][3]["text"] and new["lines"][4]["text"] == "c"
     assert w["lines"][0]["text"].startswith("Arjun")
     assert (tmp_path / "st" / "room" / "punchup_r0.json").is_file() and "picks" in rec
+
+
+def test_punch_up_keeps_the_creator_s_own_lines(tmp_path, monkeypatch):
+    monkeypatch.setattr(common, "WORK", tmp_path)
+    w = good()
+    telling = "Phir usne kaha: “Aur agle din usne sab theek kar diya!” Bas."     # the last line, word for word
+    fake = Seq({
+        "room_punchup": [{"moments": [{"line": 1, "options": ["h1", "h2"]}, {"line": 4, "options": ["a", "b"]}]}],
+        "room_pick": [{"picks": [{"line": 1, "choice": 0, "why": "x"}, {"line": 4, "choice": 1, "why": "y"}]}]})
+    monkeypatch.setattr(common, "llm", lambda cfg, story: fake)
+    new, rec = writer.punch_up("st", CFG, {**INP, "telling": telling}, w, TAKE)
+    assert new["lines"][4]["text"] == w["lines"][4]["text"] and rec["locked"] == [5]
+    assert new["lines"][0]["text"] == "h1" and new["lines"][3]["text"] == "b"
+    assert "Line 5" not in fake.calls[0][1]["moments"]
+    every = " ".join(f"“{w['lines'][i]['text']}”" for i in writer.moments(w))
+    same, rec = writer.punch_up("st", CFG, {**INP, "telling": every}, w, TAKE)
+    assert same == w and rec["locked"] == [1, 4, 5] and len(fake.calls) == 2     # nothing left to punch up
+    assert not writer.creators_line("Bas.", telling)
 
 
 def vread(score, swiped=None, n=5):

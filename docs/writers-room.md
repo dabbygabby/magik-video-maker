@@ -101,7 +101,7 @@ Only the spoken words: no pictures, delivery, Devanagari, scenes or sound. `text
 (Roman Hinglish, English or Devanagari Hindi, `language.py`). A spoken `ask` line only where the kind allows it
 (rulebook); otherwise the ask is the silent end card. Validate: every line has a known speaker and non-empty text;
 exactly one `point`; the last line is the `punchline`; 5 openings with distinct angles; the words fit the chosen
-length within 15% (`WORDS_SLACK`); and the
+length (at most 15% short, `WORDS_SLACK`, and 5% long, `WORDS_OVER`: the narrator reads about `part_words_max` words in the length); and the
 speech checks from decision 0023 (`scriptgen.speech_problems`: fragments only count in narration, not dialogue).
 
 ## 6. Punch-up (writers' room for the key moments)

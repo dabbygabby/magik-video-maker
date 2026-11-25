@@ -20,7 +20,7 @@ from typing import Any, Callable
 
 from reelgen import job as jobmod
 from reelgen import language as lang
-from reelgen import retime, rule_checks, rulebook, sound, voice
+from reelgen import retime, rule_checks, rulebook, sound, voice, voice_pace
 from reelgen.config import load_config
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
@@ -512,6 +512,10 @@ def run_voices(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str,
         step(f"Voicing part {n}")
         planned_on = job.read_json("lines.json") if job.path("lines.json").exists() else None
         voice.synthesize_part(job, cfg, job.read_json("part.json"))
+        try:  # advice only: the narrator's measured pace feeds later word budgets
+            voice_pace.record(narrator, job.id, job.read_json("lines.json"))
+        except Exception:
+            pass
         if isinstance(planned_on, list) and retime.retime_job(job.dir, planned_on, cfg):
             step(f"Storyboard of part {n} re-timed to the voice")
         for name in MIX_FILES + ("sound_measure.json",):

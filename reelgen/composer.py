@@ -735,6 +735,8 @@ CSS = """
                   border:6px solid __ACCENT__; box-shadow:0 0 0 10px __ACCENT_RIM__, 0 20px 50px rgba(0,0,0,.6); }
   .card.cta .ct i { display:inline-block; width:58px; height:58px; margin-right:18px; vertical-align:-8px; border-radius:50%;
                     background:__ACCENT__; color:#160e09; font-style:normal; font-size:56px; line-height:52px; }
+  .card.outro { left:0; top:0; width:1080px; height:1920px; background:#000; align-items:center; justify-content:center; }
+  .card.outro .ct { font-size:76px; color:#fff; letter-spacing:1px; padding:0 60px; }
   #hud { position:absolute; left:50%; top:__HUDY__px; transform:translateX(-50%); display:flex; align-items:center; gap:14px;
          padding:12px 34px 14px; border-radius:999px; background:rgba(22,14,9,.86); border:5px solid __ACCENT__; opacity:0;
          pointer-events:none; font-family:"ReelCaption","ReelDeva",sans-serif; font-weight:800; font-size:46px; color:#fff;
@@ -785,10 +787,21 @@ def _cards_html(plan: dict) -> str:
     """The Reels hook / CTA cards (plan["cards"]); kit.js times them."""
     out = []
     for c in plan.get("cards") or []:
+        if c["kind"] == "outro":
+            continue
         icon = f'<i>{html.escape(str(c.get("icon", "+")))}</i>' if c["kind"] == "cta" else ""
         out.append(f'<div id="card-{c["kind"]}" class="card {c["kind"]}" data-layout-ignore>'
                    f'<span class="ct">{icon}{html.escape(str(c["text"]))}</span></div>')
     return "\n    ".join(out)
+
+
+def _outro_html(plan: dict) -> str:
+    """The black "Follow for Part N" end card (plan["cards"] kind outro); drawn after the captions so it covers all."""
+    for c in plan.get("cards") or []:
+        if c["kind"] == "outro":
+            return (f'<div id="card-outro" class="card outro" data-layout-ignore>'
+                    f'<span class="ct">{html.escape(str(c["text"]))}</span></div>')
+    return ""
 
 
 def _hud_html(plan: dict) -> str:
@@ -1507,6 +1520,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     <div id="captions" class="clip" data-start="0" data-duration="{D}" data-track-index="{cap_track}" data-track-kind="captions">
       {_caption_html(plan)}
     </div>
+    {_outro_html(plan)}
   </div>
   <script src="assets/kit/kit_motion.js"></script>{chr(10) + '  <script src="assets/kit/hose.js"></script>' if used_rigs else ""}
   <script src="assets/kit/kit.js"></script>

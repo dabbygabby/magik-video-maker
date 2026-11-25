@@ -149,4 +149,14 @@ def test_prompts_render():
     base = {"source_kind": "brief", "source": "s", "telling": "(none)", "audience": "a", "kind": "k"}
     llm.render_prompt("room_research", base)
     llm.render_prompt("room_model", {"story": "s", "kind": "k", "audience": "a", "candidates": "c"})
-    llm.render_prompt("room_takes", {**base, "language": "hinglish", "length": "l", "research": "r", "model": "m"})
+    llm.render_prompt("room_takes", {**base, "language": "hinglish", "length": "l", "research": "r", "model": "m",
+                                   "cast": "c"})
+
+
+def test_a_why_that_names_another_take_than_recommended_is_sent_back():
+    good = {"takes": [{k: (["u"] if k == "uses" else f"{k} {i}") for k in takes._FIELDS} for i in range(3)],
+            "recommended": 1, "why": "Take 2 opens on the mistake."}
+    takes.validate(good)
+    takes.validate({**good, "why": "It opens on the mistake."})
+    with pytest.raises(ValueError, match="counts from 0"):
+        takes.validate({**good, "recommended": 2})

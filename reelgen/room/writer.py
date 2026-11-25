@@ -18,7 +18,10 @@ CAPTION_SCRIPT = {   # what `text` is written in (it is the caption): language.p
     "english": "English",
     "hindi": "Devanagari (English words people really use may stay in Roman letters)",
 }
-WORDS_SLACK = 0.15     # how far the words may run past the chosen length's word range (seconds are an estimate)
+WORDS_SLACK = 0.15     # how far the words may fall short of the chosen length's word range (seconds are an estimate)
+# ... and how far past it: little, since the narrator reads about part_words_max words in the length (2.5 words a
+# second); a 60 s script that ran 15% over (171 words, the judges' rewrite added 19) was voiced in 69 s (2026-11-25)
+WORDS_OVER = 0.05
 
 SCHEMA = {
     "type": "object", "additionalProperties": False,
@@ -119,10 +122,18 @@ def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | N
         sc = scale(cfg, sec)
         total = sum(len(_words(ln.get("text") or "")) for ln in lines)
         if "script_words_min" in sc and "part_words_max" in sc:
-            lo_w, hi_w = round(sc["script_words_min"] * (1 - WORDS_SLACK)), round(sc["part_words_max"] * (1 + WORDS_SLACK))
+            lo_w, hi_w = round(sc["script_words_min"] * (1 - WORDS_SLACK)), round(sc["part_words_max"] * (1 + WORDS_OVER))
             if not lo_w <= total <= hi_w:      # the words must roughly fit the length; a word or two over is fine
-                errs.append(f"the script has {total} words; for {sec} seconds it needs about {sc['script_words_min']} "
-                            f"to {sc['part_words_max']}. Change `seconds` to fit the story, or the lines.")
+                need = f"the script has {total} words; for {sec} seconds it needs about {sc['script_words_min']} to {sc['part_words_max']}."
+                if not length_s:
+                    errs.append(f"{need} Change `seconds` to fit the story, or the lines.")
+                elif total > hi_w:             # the creator set the length: only the lines can change
+                    errs.append(f"{need} The creator set the length, so cut at least {total - sc['part_words_max']} "
+                                "words: drop lines that set the scene (time, place, names) or say what the picture "
+                                "already shows, and tighten the rest; keep the quoted lines and the ending.")
+                else:
+                    errs.append(f"{need} The creator set the length, so add at least {sc['script_words_min'] - total} "
+                                "words of story.")
         if sec > 0:
             nums = [t for ln in lines for t in re.findall(r"\S*\d\S*", ln.get("text") or "")]
             known = set(digit_groups(known_text or ""))
@@ -200,8 +211,25 @@ def _moment_lines(words: dict, idx: list[int]) -> str:
     return "\n".join(f"Line {i + 1} ({lines[i].get('beat') or 'line'}): {lines[i]['text']}" for i in idx)
 
 
+def _plain(s: str) -> str:
+    return " ".join(re.sub(r"[^\w\s]", " ", (s or "").lower()).split())
+
+
+def creators_line(text: str, telling: str) -> bool:
+    """A line the creator wrote word for word in their telling (4 words or more). Punch-up never replaces it: on
+    25 Nov 2026 it swapped a creator's closing line for its own alternative after the writer had kept it."""
+    t = _plain(text)
+    return len(t.split()) >= 4 and t in _plain(telling)
+
+
 def punch_up(story: str, cfg: dict, inp: dict, words: dict, take: dict, round_no: int = 0) -> tuple[dict, dict]:
-    idx = moments(words)
+    locked = [i for i in moments(words) if creators_line(words["lines"][i].get("text", ""), inp.get("telling") or "")]
+    idx = [i for i in moments(words) if i not in locked]
+    if not idx:
+        record = {"moments": [], "picks": [], "locked": [i + 1 for i in locked]}
+        common.write(story, f"punchup_r{round_no}.json", record)
+        common.write(story, f"words_r{round_no}.json", words)
+        return words, record
     wanted = [i + 1 for i in idx]
     n_opt = int(cfg.get("room_punchup_options", 6))
     aud = common.audience(cfg, inp)
@@ -269,7 +297,7 @@ def punch_up(story: str, cfg: dict, inp: dict, words: dict, take: dict, round_no
             new["lines"][p["line"] - 1]["text"] = by_line[p["line"]][p["choice"]]
     if new["openings"] and new["lines"][0]["text"] != lines[0]["text"]:
         new["openings"][0]["line"] = new["lines"][0]["text"]
-    record = {"moments": opts["moments"], "picks": picks["picks"]}
+    record = {"moments": opts["moments"], "picks": picks["picks"], "locked": [i + 1 for i in locked]}
     common.write(story, f"punchup_r{round_no}.json", record)
     common.write(story, f"words_r{round_no}.json", new)
     return new, record

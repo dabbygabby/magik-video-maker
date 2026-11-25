@@ -182,3 +182,38 @@ def test_cache_key_take_and_old_keys():
     from reelgen.voice import cache_key
     assert cache_key("v", "m", "t", "", "") == cache_key("v", "m", "t", "", "", take=0), "existing caches stay valid"
     assert cache_key("v", "m", "t", "", "", take=1) != cache_key("v", "m", "t", "", "")
+
+
+def _ln(speaker, beat="", own=None):
+    return {"speaker": speaker, "beat": beat, "own_voice": own}
+
+
+def test_the_narrator_reads_every_quote_but_the_punch():
+    from reelgen.voice import own_voice_lines
+    voices = {"ammi": "VA", "insha": "VI"}
+    lines = [_ln("narrator", "hook"), _ln("ammi"), _ln("narrator"), _ln("insha"), _ln("ammi"), _ln("narrator", "reveal")]
+    assert own_voice_lines(lines, voices, 1) == {4}, "no quoted punchline: the last quote is the punch"
+    assert own_voice_lines(lines, voices, 2) == {3, 4}
+    assert own_voice_lines(lines, voices, 0) == set()
+    assert own_voice_lines(lines, voices, -1) == {1, 3, 4}, "n < 0: every quote in its own voice (the old way)"
+    lines[1]["beat"] = "reveal"
+    assert own_voice_lines(lines, voices, 1) == {1}, "a quoted punchline wins over the last quote"
+
+
+def test_a_script_line_can_ask_for_or_refuse_its_own_voice():
+    from reelgen.voice import own_voice_lines
+    voices = {"ammi": "VA"}
+    lines = [_ln("ammi", own=True), _ln("ammi"), _ln("ammi", own=False)]
+    assert own_voice_lines(lines, voices, 1) == {0}
+    assert own_voice_lines(lines, voices, 2) == {0, 1}
+    assert own_voice_lines(lines, voices, -1) == {0, 1}
+
+
+def test_a_narrated_quote_is_read_and_taken_with_the_narrator():
+    from reelgen.voice import take_units, voice_for
+    lines = [{"scene": "s1", "speaker": "narrator", "delivery": ""},
+             {"scene": "s1", "speaker": "ammi", "delivery": "", "narrated": True},
+             {"scene": "s1", "speaker": "ammi", "delivery": ""}]
+    assert voice_for(lines[1], {"ammi": "VA"}, "N") == "N"
+    assert voice_for(lines[2], {"ammi": "VA"}, "N") == "VA"
+    assert take_units(lines, {"ammi": "VA"}, "N") == [[0, 1], [2]]

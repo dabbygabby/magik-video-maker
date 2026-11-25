@@ -788,3 +788,16 @@ def test_card_captions_skip_the_bright_background_check():
     names = {f["flag"] for f in s7_qa.compute_auto(plan, card, {}, times, lumas, bands)["flags"]}
     assert "bright_caption_background" not in names
     assert "bright" in s7_qa.caption_rule(BIBLE) and "NOT a problem" in s7_qa.caption_rule(card)
+
+
+def test_redo_parts_keeps_every_field_of_a_redone_shot(monkeypatch):
+    new = {"props": "<i class='p'></i>", "fg": "", "fx": "<div class='s-flash'></div><div class='s-black'></div>",
+           "js": "k.el('.s-flash'); k.el('.s-black')", "css": ".s-black{background:#000}", "notes": ""}
+    monkeypatch.setattr(s7_qa.s6_compose, "_ask_part", lambda *a, **kw: (copy.deepcopy(new), {}))
+    creative = {"settings": [], "css": "", "shots": [
+        {"id": "s1", "props": "", "fg": "", "fx": "<div class='s-old'>Woh yahin hai</div>", "js": "k.el('.s-old')"}]}
+    out, done, failed = s7_qa.redo_parts(None, {}, "kit", creative, {"shot s1": ["make it a jump scare"]})
+    shot = out["shots"][0]
+    assert done == ["shot s1"] and not failed
+    assert shot["fx"] == new["fx"] and shot["js"] == new["js"] and "s-black" in out["css"]
+    assert "Woh yahin" in creative["shots"][0]["fx"]          # the input is not changed in place

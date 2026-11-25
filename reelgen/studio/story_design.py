@@ -553,15 +553,19 @@ def run_kit(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, An
     prev = old if isinstance(old, dict) else {}
     chars = {c["id"]: c for c in bible["characters"]}
 
-    # what to draw: new or changed or missing pictures; poses and views that exist already are kept
+    # what to draw: new or changed or missing pictures. A picture drawn already is kept unless this story planned it
+    # before with another brief: poses and views copied from the library, and set angles and props that came with
+    # an earlier story's cast (decision 0025), are not redrawn.
+    def redraw(was: Any, now: Any, rel: str | None) -> bool:
+        return not _drawn(bdir, rel) or (was is not None and was != now)
+
     todo_angles = {sid: {n: a for n, a in angles.items()
-                         if (prev.get("angles") or {}).get(sid, {}).get(n) != a
-                         or not _drawn(bdir, ((next(s for s in bible["settings"] if s["id"] == sid).get("angles") or {}).get(n) or {}).get("svg"))}
+                         if redraw((prev.get("angles") or {}).get(sid, {}).get(n), a,
+                                   ((next(s for s in bible["settings"] if s["id"] == sid).get("angles") or {}).get(n) or {}).get("svg"))}
                    for sid, angles in spec["angles"].items()}
     todo_angles = {sid: a for sid, a in todo_angles.items() if a}
     todo_props = {pid: p for pid, p in spec["props"].items()
-                  if (prev.get("props") or {}).get(pid) != p
-                  or not _drawn(bdir, ((bible.get("props") or {}).get(pid) or {}).get("svg"))}
+                  if redraw((prev.get("props") or {}).get(pid), p, ((bible.get("props") or {}).get(pid) or {}).get("svg"))}
     todo_views = [cid for cid in spec["views"]
                   if not _drawn(bdir, ((chars[cid].get("views") or {}).get("three_quarter") or {}).get("svg"))]
     todo_poses: dict[str, dict[str, str]] = {}

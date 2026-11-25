@@ -12,8 +12,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { FormField } from "@/components/forms/form-field";
 import { LookSelect } from "@/components/library/look-select";
 import { OptionSelect } from "@/components/library/option-select";
-import { useCreateStory, useSuggestKind } from "@/features/stories/hooks";
-import { createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
+import { useCreateStory, useStories, useSuggestKind } from "@/features/stories/hooks";
+import { NEW_CAST, createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
 import type { CreateStoryRequest } from "@/lib/api/types";
 import { LANGUAGES } from "@/features/stories/languages";
 import { AUTO_LENGTH, DEFAULT_FORMAT, DEFAULT_PRODUCTION, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, lengthFromValue } from "@/lib/kinds";
@@ -33,6 +33,7 @@ function toRequest(v: CreateStoryValues): CreateStoryRequest {
     format: v.format,
     production: v.production,
     ...(v.parts === 1 && v.telling.trim() ? { telling: v.telling.trim() } : {}),
+    ...(v.castFrom !== NEW_CAST ? { cast_from: v.castFrom } : {}),
     source: toSource(v),
   };
 }
@@ -50,13 +51,24 @@ export function CreateStoryForm() {
     formState: { errors },
   } = useForm<CreateStoryValues>({
     resolver: zodResolver(createStorySchema),
-    defaultValues: { title: "", look: "", parts: 3, language: "hinglish", length: null, format: DEFAULT_FORMAT, production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "", telling: "" },
+    defaultValues: { title: "", look: "", castFrom: NEW_CAST, parts: 3, language: "hinglish", length: null, format: DEFAULT_FORMAT, production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "", telling: "" },
   });
 
-  const [language, format, sourceKind, transcript, brief, parts] = useWatch({
+  const [language, format, sourceKind, transcript, brief, parts, look, castFrom] = useWatch({
     control,
-    name: ["language", "format", "sourceKind", "transcript", "brief", "parts"],
+    name: ["language", "format", "sourceKind", "transcript", "brief", "parts", "look", "castFrom"],
   });
+  const { data: stories } = useStories();
+  const castOptions = [
+    { value: NEW_CAST, label: "A new cast, drawn for this story" },
+    ...(stories ?? [])
+      .filter((s) => s.look === look && s.steps.some((st) => st.name === "cast" && st.status === "approved"))
+      .map((s) => ({ value: s.id, label: s.title || s.id })),
+  ];
+  const castKnown = castOptions.some((o) => o.value === castFrom);
+  useEffect(() => {
+    if (castFrom !== NEW_CAST && !castKnown) setValue("castFrom", NEW_CAST);
+  }, [castFrom, castKnown, setValue]);
   const suggest = useSuggestKind();
   const formatTouched = useRef(false);
   const { mutate: suggestKind } = suggest;
@@ -99,6 +111,20 @@ export function CreateStoryForm() {
                 name="look"
                 render={({ field }) => (
                   <LookSelect id="story-look" className="w-full" value={field.value} onValueChange={field.onChange} invalid={!!errors.look} />
+                )}
+              />
+            </FormField>
+            <FormField
+              label="Cast and sets"
+              htmlFor="story-cast-from"
+              error={errors.castFrom}
+              description="Bring back an earlier story's characters and places in this look: their drawings are reused as they are, and the story is written for them."
+            >
+              <Controller
+                control={control}
+                name="castFrom"
+                render={({ field }) => (
+                  <OptionSelect id="story-cast-from" className="w-full" items={castOptions} value={field.value} onValueChange={field.onChange} disabled={!look} />
                 )}
               />
             </FormField>

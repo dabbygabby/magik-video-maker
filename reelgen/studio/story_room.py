@@ -8,7 +8,7 @@ from __future__ import annotations
 from typing import Any, Callable
 
 from reelgen.room import common, run as room_run, takes as room_takes
-from reelgen.studio import stories
+from reelgen.studio import stories, story_reuse
 from reelgen.studio.schemas import (RatingRequest, RoomFact, RoomModelReel, RoomRating, RoomRound, RoomTake,
                                     RoomViewerRead, StoryRoom, TakeChoice)
 from reelgen.transcript import load_transcript
@@ -30,7 +30,8 @@ def room_input(raw: dict[str, Any]) -> dict:
         text = src.get("brief") or ""
     return room_run.room_input(raw["id"], src.get("brief") or text, "brief" if src.get("kind") == "brief" else "transcript",
                                stories.reel_kind(raw), raw.get("telling") or "", raw.get("audience"),
-                               None if raw.get("length_auto") and not raw.get("length_s") else raw.get("length_s"))
+                               None if raw.get("length_auto") and not raw.get("length_s") else raw.get("length_s"),
+                               cast=story_reuse.cast_text(raw))
 
 
 def run_story(raw: dict[str, Any], cfg: dict, note: str | None, item: dict | None, step: Step) -> None:

@@ -202,3 +202,10 @@ def test_people_too_wide_to_fit_stay_at_the_smallest_scale_and_are_reported():
     assert all(c["scale"] >= st.SCALE_MIN for c in out[0]["characters"])
     probs = st.problems(st.groups_of(out)[0], g)
     assert any("overlap" in p and "smaller scales" in p for p in probs)
+
+
+def test_a_static_camera_never_zooms_out_below_1():
+    cam = {"type": "static", "from": 1.0, "to": 1.0, "focus_x": 0.5, "focus_y": 0.5}
+    out = st.stage([shot("s", 0, 3, [ch("meera", 0.5, 0.62)], cam=cam)], geo)
+    c = out[0]["camera"]
+    assert c["from"] >= 1.0 and c["to"] >= 1.0

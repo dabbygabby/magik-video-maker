@@ -15,6 +15,10 @@ The creator's own telling (may be empty; when it is there, it **is** the story: 
 Who watches: {{audience}}
 Kind of reel: {{kind}}. Language: {{language}}. Length: {{length}}
 
+## Who is in it, and where
+
+{{cast}}
+
 ## What the research found (real; use it, never invent beyond it)
 
 {{research}}
@@ -37,6 +41,6 @@ Every take:
 - **Gives the viewer something** (`value`): a laugh of recognition, a feeling, a lesson, or a trick they can use.
 - **Has someone to send it to** (`send_to`): the one specific person a viewer would send it to, and why.
 
-{{rules:room_takes.rules}}Recommend the take you would make first, and say why in one or two sentences.
+{{rules:room_takes.rules}}Recommend the take you would make first: `recommended` is its position counted from 0 (0 = the first take, 2 = the third). Say why in one or two sentences in `why`, naming the take by its title.
 
 Return only the JSON object.

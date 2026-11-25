@@ -51,3 +51,59 @@ def test_plan_hud():
     assert plan_hud({"hud": {"label": "x", "total": 0}}, lines, cards, 14.0) is None
     assert plan_hud(part, lines, cards, 14.0) == {"label": "LOOT", "total": 2, "ticks": [4.0, 8.0], "start": 2.5, "end": 12.0}
     assert plan_hud(part, lines, [], 14.0)["start"] == 0.0 and plan_hud(part, lines, [], 14.0)["end"] == 14.0
+
+
+# ------------------------------------------------------------------ outro ("Follow for Part N")
+def _mid_cta_part(**kw):
+    return dict({"cta_text": "C", "scenes": [{"id": "a", "lines": [{"beat": "cta"}, {"beat": ""}]}]}, **kw)
+
+
+def test_plan_cards_outro_replaces_silent_cta():
+    lines = [{"start": 0.3, "end": 1.4}, {"start": 1.6, "end": 20.0}]
+    cards = plan_cards({"outro_text": "Follow for Part 2"}, lines, 22.0)
+    assert cards == [{"kind": "outro", "text": "Follow for Part 2", "start": 20.15, "end": 22.0}]
+    assert [c["kind"] for c in plan_cards(_mid_cta_part(), lines, 22.0)] == ["cta"]
+    assert [c["kind"] for c in plan_cards(_mid_cta_part(outro_text="X"), lines, 22.0)] == ["outro"]
+
+
+def test_plan_cards_spoken_cta_ends_at_outro():
+    lines = [{"start": 0.3, "end": 1.4}, {"start": 10.0, "end": 12.0, "scene": "a", "i": 1}]
+    part = {"cta_text": "C", "outro_text": "O", "scenes": [{"id": "a", "lines": [{"beat": ""}, {"beat": "cta"}]}]}
+    cards = plan_cards(part, lines, 14.0)
+    assert [(c["kind"], c["start"], c["end"]) for c in cards] == [("cta", 10.0, 12.15), ("outro", 12.15, 14.0)]
+
+
+def test_series_part_outro_and_counter(tmp_path, monkeypatch):
+    from reelgen.job import Job
+    from reelgen.stages import series_part
+    monkeypatch.setattr(series_part, "WORK", tmp_path)
+    monkeypatch.setattr("reelgen.job.WORK", tmp_path)
+
+    def mk(n_parts):
+        parts = [{"part": i, "hook": "h", "hud": {"label": "LOOT"}, "scenes": [{"id": "s", "lines": []}]}
+                 for i in range(1, n_parts + 1)]
+        (tmp_path / "st").mkdir(exist_ok=True)
+        (tmp_path / "st" / "script.json").write_text(__import__("json").dumps({"title": "T", "parts": parts}))
+
+    def run(part, cfg):
+        job = Job(id=f"j{part}", extra={"story": "st", "part": part})
+        job.dir.mkdir(parents=True, exist_ok=True)
+        series_part.run(job, cfg)
+        return job.read_json("part.json")
+
+    mk(1)
+    assert run(1, {"outro_seconds": 2})["outro_text"] == "Follow for Part 2"
+    assert "outro_text" not in run(1, {"outro_seconds": 0})
+    assert "outro_text" not in run(1, {})
+    assert "hud" not in run(1, {"show_counter": False}) and "hud" in run(1, {})
+    mk(3)
+    assert run(2, {"outro_seconds": 2})["outro_text"] == "Follow for Part 3"
+    assert "outro_text" not in run(3, {"outro_seconds": 2})
+
+
+def test_outro_html_and_cards_skip():
+    plan = {"cards": [{"kind": "outro", "text": "Follow <3", "start": 1, "end": 2}]}
+    assert composer._cards_html(plan) == ""
+    h = composer._outro_html(plan)
+    assert 'id="card-outro" class="card outro"' in h and "Follow &lt;3" in h
+    assert composer._outro_html({"cards": []}) == ""

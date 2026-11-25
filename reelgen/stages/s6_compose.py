@@ -200,8 +200,9 @@ def kit_overlays(plan: dict, shot: dict, cfg: dict | None = None) -> str:
     for c in plan.get("cards") or []:
         if float(c["start"]) < b and float(c["end"]) > a:
             h = 270 if c["kind"] == "hook" else 160                      # two lines of 84 px / one 62 px pill, tilted
+            box = [0, 0, 1080, 1920] if c["kind"] == "outro" else [40, card_y - 20, 1040, card_y + h]
             out.append({"what": f"{c['kind']} card", "text": c.get("text", ""), "start": c["start"], "end": c["end"],
-                        "box": [40, card_y - 20, 1040, card_y + h]})
+                        "box": box})
     hud = plan.get("hud")
     if hud and float(hud.get("start", 0)) < b and float(hud.get("end", plan.get("duration", b))) > a:
         out.append({"what": "counter", "start": hud.get("start"), "end": hud.get("end"),

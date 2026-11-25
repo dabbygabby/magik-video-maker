@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from reelgen import rulebook, styles
+from reelgen import rulebook, styles, voice_pace
 from reelgen import story_length as sl
 from reelgen.config import ROOT
 from reelgen.studio import tasks
@@ -176,6 +176,24 @@ def _check_production(production: str) -> None:
         raise ValueError("ReelGen only makes animated reels so far")
 
 
+def _check_cast_from(story_id: str | None, look: str) -> str | None:
+    """A story to take the cast and sets from (decision 0025): same look, and its whole cast drawn."""
+    if not story_id:
+        return None
+    try:
+        src = load_raw(story_id)
+    except (KeyError, FileNotFoundError, ValueError) as exc:
+        raise ValueError(f"There is no story {story_id!r} to take the cast from") from exc
+    if src["look"] != look:
+        raise ValueError(f"{_title(src)} is drawn in the {src['look']} look; this story uses {look}")
+    bible = read_json(abs_path(src["bible"])) if src.get("bible") else None
+    chars = (bible or {}).get("characters") or []
+    bdir = abs_path(src["bible"]).parent if src.get("bible") else None
+    if not chars or not all(c.get("svg") and (bdir / c["svg"]).is_file() for c in chars):
+        raise ValueError(f"Draw the cast of {_title(src)} first: a story takes a cast whose drawings exist")
+    return story_id
+
+
 def create_story(req: CreateStoryRequest) -> Story:
     _check_production(req.production)
     if req.look not in styles.names():
@@ -190,6 +208,7 @@ def create_story(req: CreateStoryRequest) -> Story:
         if not BRIEF_MIN <= len(brief) <= BRIEF_MAX:
             raise ValueError(f"The brief needs {BRIEF_MIN} to {BRIEF_MAX} characters, got {len(brief)}")
         transcript = None
+    cast_from = _check_cast_from(req.cast_from, req.look)
     story_id = new_story_id(title, transcript, brief)
     if brief is not None:
         target = story_dir(story_id) / "source.json"
@@ -211,6 +230,8 @@ def create_story(req: CreateStoryRequest) -> Story:
            "kind": {"format": req.format, "production": req.production}, "created_at": stamp,
            "updated_at": stamp, "origin": "studio", "bible": rel_path(WORK / f"{story_id}-design" / "bible.json"),
            "source": {"kind": source.kind, "transcript": transcript, "brief": brief}, "steps": steps}
+    if cast_from:
+        raw["cast_from"] = cast_from
     write_json(story_dir(story_id) / "story.json", raw)
     return get_story(story_id)
 
@@ -320,10 +341,29 @@ def story_length(raw: dict[str, Any]) -> int | None:
         return sl.DEFAULT_S
 
 
+def narrator_voice_id(raw: dict[str, Any], cfg: dict) -> str | None:
+    """The ElevenLabs id of the story's narrator: its choice in voices.json, else the config default."""
+    default = (cfg.get("narrator_voice_by_language") or {}).get(raw.get("language") or "hinglish") \
+        or cfg.get("narrator_voice_id") or None
+    try:
+        data = read_json(story_dir(raw["id"]) / "voices.json")
+        lib_id = data.get("narrator") if isinstance(data, dict) else None
+        if lib_id:
+            from reelgen.studio import library, voices as voices_mod  # lazy: those modules import this one
+            item = next((it for it in library.list_items("voices") if it.id == lib_id), None)
+            vid = voices_mod.elevenlabs_id(item) if item else None
+            if vid:
+                return vid
+    except Exception:
+        pass
+    return default
+
+
 def story_cfg(cfg: dict, raw: dict[str, Any]) -> dict:
     """The config for one story: its kind's rule numbers, scaled to its length. When Claude decides the length
     (`length_auto`), the writer picks each part's `seconds` and the numbers follow the length it chose."""
     cfg = rulebook.for_kind(cfg, reel_kind(raw))
+    cfg = voice_pace.apply(cfg, narrator_voice_id(raw, cfg))
     if raw.get("length_auto") and not raw.get("length_s"):
         chosen = chosen_length(raw)
         out = sl.scale(cfg, chosen) if chosen else dict(cfg)
@@ -461,7 +501,7 @@ def _summary_fields(raw: dict[str, Any]) -> dict[str, Any]:
             "length_s": None if raw.get("length_auto") and not raw.get("length_s") else story_length(raw),
             "length_chosen": chosen_length(raw),
             "writer": "room" if raw.get("writer") == "room" else "classic", "telling": raw.get("telling") or "",
-            "format": reel_kind(raw)["format"], "production": reel_kind(raw)["production"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
+            "cast_from": raw.get("cast_from"), "format": reel_kind(raw)["format"], "production": reel_kind(raw)["production"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
             "updated_at": raw["updated_at"], "steps": _step_states(raw)}
 
 

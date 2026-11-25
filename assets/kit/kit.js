@@ -227,6 +227,52 @@
     return o;
   }
   function stateActions(a) { var n = a["do"] || a.kind || a.action || a.type; return n === "turn" || n === "pose_to"; }
+  // The box of a mouth from its absolute path / ellipse coordinates (a hidden drawing has no rendered box).
+  function boxFromShapes(g) {
+    var xs = [], ys = [];
+    Array.prototype.forEach.call(g.querySelectorAll("path, ellipse, circle, line"), function (el) {
+      if (el.tagName === "path") {
+        var d = el.getAttribute("d") || "";
+        if (/[a-df-z]/.test(d.replace(/e-?\d/g, ""))) return;      // relative commands: can't read it simply
+        var n = (d.match(/-?\d*\.?\d+/g) || []).map(Number);
+        for (var i = 0; i + 1 < n.length; i += 2) { xs.push(n[i]); ys.push(n[i + 1]); }
+      } else {
+        var cx = +(el.getAttribute("cx") || el.getAttribute("x1") || 0), cy = +(el.getAttribute("cy") || el.getAttribute("y1") || 0);
+        var rx = +(el.getAttribute("rx") || el.getAttribute("r") || 0), ry = +(el.getAttribute("ry") || el.getAttribute("r") || 0);
+        xs.push(cx - rx, cx + rx); ys.push(cy - ry, cy + ry);
+      }
+    });
+    if (!xs.length) return null;
+    var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+    return { x: x0, y: y0, width: Math.max.apply(null, xs) - x0, height: Math.max.apply(null, ys) - y0 };
+  }
+  // A small open "o" (fear) where the resting mouth is, made once per drawing, hidden until a `scared` shows it.
+  function gaspOf(pre, closed, open) {
+    var id = pre + "-mouth-gasp", g = $(id);
+    if (g) return g;
+    var bb = null;
+    try { bb = closed.getBBox(); } catch (e) { bb = null; }
+    if (!bb || !bb.width) bb = boxFromShapes(closed);
+    if (!bb || !bb.width || !closed.parentNode) return null;
+    var w = Math.min(bb.width, 60), fill = "#2a0f0a", stroke = "#2a1810";
+    var f = open && open.querySelector("[fill]:not([fill='none'])");
+    if (f) fill = f.getAttribute("fill");
+    var s = closed.querySelector("[stroke]");
+    if (s) stroke = s.getAttribute("stroke");
+    g = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+    g.setAttribute("id", id);
+    g.setAttribute("cx", r3(bb.x + bb.width / 2));
+    g.setAttribute("cy", r3(bb.y + bb.height / 2 + w * 0.08));
+    g.setAttribute("rx", r3(w * 0.2));
+    g.setAttribute("ry", r3(w * 0.28));
+    g.setAttribute("fill", fill);
+    g.setAttribute("stroke", stroke);
+    g.setAttribute("stroke-width", r3(Math.max(1.5, w * 0.07)));
+    g.setAttribute("opacity", "0");
+    if (closed.getAttribute("transform")) g.setAttribute("transform", closed.getAttribute("transform"));
+    closed.parentNode.insertBefore(g, closed.nextSibling);
+    return g;
+  }
   function actionsOf(ch) {
     return (ch.actions || []).concat(ch.acting || []).map(function (a) {
       return a["do"] ? a : merge(a, { "do": a.kind || a.action || a.type });
@@ -331,6 +377,19 @@
         case "step_forward":
           if (actor) tl.to(actor, { x: "+=" + r3(40 * sc * dirF), duration: 0.5, ease: "power2.inOut" }, t);
           break;
+        case "scared": {
+          // a held fear face: eyes wide, brows up with their inner ends lifted (the mouth is in the mouths pass)
+          pulse(P("eyes"), { scale: 1 }, { scale: 1.22 }, t, dur, mid, 0.15, 0.4);
+          var br = P("brows");
+          pulse(br, { y: 0 }, { y: -10 }, t, dur, null, 0.15, 0.4);
+          var kids = br ? Array.prototype.slice.call(br.children) : [];
+          if (kids.length === 2) {
+            try { kids.sort(function (a, b) { return a.getBBox().x - b.getBBox().x; }); } catch (e) { /* unrendered: keep order */ }
+            pulse(kids[0], { rotation: 0 }, { rotation: -12 }, t, dur, mid, 0.15, 0.4);
+            pulse(kids[1], { rotation: 0 }, { rotation: 12 }, t, dur, mid, 0.15, 0.4);
+          }
+          break;
+        }
         case "freeze": break; // handled at build time: idle breathing stops at t
         case "walk_to": case "turn": case "pose_to": case "gesture": case "reach": break; // handled at build time (kit v2 actions)
         default:
@@ -860,6 +919,35 @@
               if (el) tl.set(el, { opacity: i === key2[1] ? 1 : 0 }, key2[0]);
             });
           });
+          // a scared character who isn't speaking in this shot loses the resting smile: a small open "o" the kit
+          // draws itself (a drawing's open mouth is often a laugh shape, flat on top and round below)
+          // ... and a scared character who is talking talks with that "o", opening with the voice (a drawn talking
+          // mouth is often a laugh)
+          if (!els[0]) return;
+          var scares = actions.filter(function (a) { return a["do"] === "scared"; });
+          var gasp = scares.length ? gaspOf(pre, els[0], els[2]) : null;
+          if (!gasp) return;
+          var org = gasp.getAttribute("cx") + " " + gasp.getAttribute("cy"), SY = [0.35, 0.7, 1];
+          var talking = mk.length > 1;
+          var stateAt = function (t) { var s = 0; mk.forEach(function (k2) { if (k2[0] <= t) s = k2[1]; }); return s; };
+          var hide = function (t) { els.forEach(function (el) { if (el) tl.set(el, { opacity: 0 }, t); }); };
+          scares.forEach(function (a) {
+            var t0 = num(a.t, shot.start), t1 = Math.min(r3(t0 + num(a.dur, 0.8) + 0.15), shot.end);
+            hide(t0);
+            tl.set(gasp, { opacity: 1 }, t0);
+            if (talking) {
+              tl.set(gasp, { scaleX: 1, scaleY: SY[stateAt(t0)] || 1, svgOrigin: org }, t0);
+              mk.forEach(function (k2) {
+                if (k2[0] <= t0 || k2[0] >= t1) return;
+                hide(k2[0]);
+                tl.set(gasp, { scaleX: 1, scaleY: SY[k2[1]] || 1, svgOrigin: org }, k2[0]);
+              });
+            } else {
+              tl.fromTo(gasp, { scale: 0.4 }, { scale: 1, svgOrigin: org, duration: 0.15, ease: "power2.out", immediateRender: false }, t0);
+            }
+            tl.set(gasp, { opacity: 0 }, t1);
+            tl.set(els[talking ? stateAt(t1) : 0] || els[0], { opacity: 1 }, t1);
+          });
         });
 
         // walking
@@ -944,6 +1032,10 @@
         tl.fromTo(inner, { scale: 1.08, rotation: -3 }, { scale: 1, rotation: -2, duration: 0.45, ease: "back.out(1.7)" }, 0);
         if (label) tl.set(label, { opacity: 0 }, 0);   // the hook card titles the reel; the label would compete with the graphics up top
         tl.to(el, { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, r3(b - 0.25));
+      } else if (c.kind === "outro") {
+        tl.set(el, { opacity: 1 }, a);
+        tl.fromTo(inner, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, r3(a + 0.35));
+        if (label) tl.set(label, { opacity: 0 }, a);
       } else {
         tl.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, a);
         tl.fromTo(inner, { scale: 0.7 }, { scale: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false }, a);

@@ -163,6 +163,33 @@ def test_voices(lib: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     assert "sample-studio.mp3" in library.get_item("voices", "bunty").audio
 
 
+def test_a_shared_library_voice_is_added_to_the_account_first(lib: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    fake_tts(monkeypatch)
+    in_account: set[str] = set()
+    posted: list[tuple[str, dict]] = []
+
+    def fetch(vid):
+        if vid not in in_account:
+            raise ValueError("ElevenLabs has no voice with that ID")
+        return {"name": "Laila", "labels": {"gender": "female"}, "description": "soft"}
+
+    def eleven(url, body=None):
+        if body is None:   # the shared library search
+            return {"voices": [{"voice_id": "other"}, {"voice_id": "L" * 20, "public_owner_id": "own1", "name": "Laila"}]}
+        posted.append((url, body))
+        in_account.add("L" * 20)
+        return {"voice_id": "L" * 20}
+
+    monkeypatch.setattr(voices, "_fetch_voice", fetch)
+    monkeypatch.setattr(voices, "_eleven_json", eleven)
+    item = voices.add_voice("L" * 20)
+    assert item.name == "Laila" and voices.elevenlabs_id(item) == "L" * 20
+    assert posted == [(voices.ADD_SHARED_URL.format(owner="own1", voice_id="L" * 20), {"new_name": "Laila"})]
+    monkeypatch.setattr(voices, "_eleven_json", lambda url, body=None: {"voices": []})
+    with pytest.raises(ValueError, match="no voice with that ID"):
+        voices.add_voice("Z" * 20)
+
+
 def hit(i: int, preview: bool = True) -> dict:
     return {"id": i, "name": f"s{i}.wav", "username": "u", "license": "http://creativecommons.org/publicdomain/zero/1.0/",
             "duration": 1.5, "tags": list("abcdefghij"),
@@ -205,6 +232,7 @@ def test_routes(lib: Path, fake_draw: list[dict], monkeypatch: pytest.MonkeyPatc
 
     fake_tts(monkeypatch)
     monkeypatch.setattr(voices, "_fetch_voice", lambda vid: (_ for _ in ()).throw(ValueError("ElevenLabs has no voice with that ID")))
+    monkeypatch.setattr(voices, "_shared_voice", lambda vid: None)
     r = c.post("/api/library/voices", json={"voice_id": "B" * 20})
     assert r.status_code == 400 and r.json()["detail"] == "ElevenLabs has no voice with that ID"
     assert c.post("/api/library/voices", json={"voice_id": "bad id!"}).status_code == 422
