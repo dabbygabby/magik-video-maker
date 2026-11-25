@@ -17,6 +17,18 @@ What it does, per group:
    (close-ups up to 1.8x, mediums no further than planned);
 4. continuous shots' entries are rewritten to the simulated positions, so the validators check what will be on screen.
 
+Staging (principle 3 of docs/animation-principles.md, decision 0039), switched on by `opts` (rules
+storyboard.looking-room and storyboard.depth-scale):
+- each shot gets its main subject (`shot["subject"]`, `acting.main_subject`: the quoted speaker, else the line's
+  subject, else the shot's actor);
+- composition: the cast of a group's first framed shot slides sideways together (keeping the planner's blocking) so
+  its main subject's face lands on a third, or on the centre when it is alone and faces the camera; a face turned to a
+  side sits on the third behind its gaze, so the space opens ahead of it (looking room), unless the shot marks
+  `looking_room: "behind"` (something comes from behind); anyone else facing a near edge slides in when there is
+  room; close-ups and mediums aim the camera so the subject lands there too;
+- depth: on a deep set (an angle with a ground line or a horizon) a character standing further back than the front one
+  is no bigger than the ground's perspective allows (with no horizon drawn, an eye-level camera); flat sets unchanged.
+
 Geometry comes from a callback geo(cid, pose, view) -> {"ground": (gx, gy), "head": [x, y, w, h], "body": [x, y, w, h]}
 in the drawing's viewBox units (scale 1 = 1 unit per frame px).
 """
@@ -24,6 +36,8 @@ from __future__ import annotations
 
 import copy
 from typing import Callable
+
+from reelgen import acting as actmod
 
 W, H = 1080.0, 1920.0
 HEAD_TOP, HEAD_BOT = 260.0, 990.0
@@ -40,7 +54,25 @@ FRAMED = ("push_in", "pull_out", "drift", "static", "crash_zoom", "whip_pan", *O
 EPS = 1e-3
 IDENTITY = (1.0, W / 2, H / 2, 0.0, 0.0)
 
+# principle 3 (decision 0039): the rulebook's settings (rules storyboard.looking-room, storyboard.depth-scale) override
+COMPOSE_DEFAULTS: dict = {
+    "staging_third": 0.333,         # where the thirds lie, as a share of the frame width from each side
+    "staging_compose_shift": 0.18,  # the furthest staging slides a shot's cast sideways to compose it (share of W)
+    "staging_look_room": 0.4,       # a face turned to a side keeps at least this share of the frame ahead of it
+    "staging_depth_tol": 0.02,      # a ground point this far (share of H) behind the front one is further back
+    "staging_horizon_eye": 1.0,     # no horizon drawn: it sits at this share of the front actor's eye height (eye level)
+}
+LOOKING = ("three_quarter", "side")     # drawings that look to the side they face
+
 Geo = Callable[[str, str, str], dict]
+
+
+def options(cfg: dict | None = None, compose: bool = True, depth: bool = True) -> dict:
+    """The staging options for `stage`: the composition and depth numbers (the config's, else the defaults) and which
+    of the two run."""
+    o = {k: float((cfg or {}).get(k, v)) for k, v in COMPOSE_DEFAULTS.items()}
+    o.update(compose=bool(compose), depth=bool(depth))
+    return o
 
 
 # ---------------------------------------------------------------- camera (mirror of kit.js camState)
@@ -601,6 +633,177 @@ def _fit_sides(group: list[dict], geo: Geo, margin: float = 6.0) -> None:
         src["x"] = round(min(1.0, max(0.0, src["x"] + dx / W)), 4)
 
 
+# ---------------------------------------------------------------- principle 3: composition and depth (decision 0039)
+def looks(st: dict) -> str | None:
+    """The side a character looks to: its facing when its drawing is turned (a three-quarter or side view), else None
+    (it faces the camera, looks away, or lies down). A pose drawing (sitting, kneeling) says nothing: a cast may draw
+    its kneeling pose facing the camera (the chalawa crawling at the camera did)."""
+    if st.get("pose") == "lying":
+        return None
+    if st.get("view") in LOOKING:
+        return "left" if st.get("facing") == "left" else "right"
+    return None
+
+
+def target_x(shot: dict, look: str | None, alone: bool, hx: float, others_x: float | None, o: dict) -> float:
+    """Where the main subject's face goes across the frame (px): the centre when it is alone and faces the camera; else
+    a third: the one behind its gaze when it looks to a side (the space opens ahead of it; ahead of its gaze when the
+    shot marks looking_room "behind"), the nearest one when it faces the camera (away from the others on a tie)."""
+    third = o["staging_third"] * W
+    if look is None:
+        if alone:
+            return W / 2
+        if abs(hx - W / 2) < 1.0 and others_x is not None:
+            return third if others_x > W / 2 else W - third
+        return third if hx <= W / 2 else W - third
+    on_left = (look == "right") != (shot.get("looking_room") == "behind")
+    return third if on_left else W - third
+
+
+def _start_states(group: list[dict], si: int) -> dict[str, dict]:
+    """Each actor's state when shot `si` of the group starts."""
+    out = {}
+    s = group[si]
+    for c in s.get("characters", []):
+        sts = [x for x in simulate(group, c["id"]) if x["shot"] == si]
+        if sts:
+            out[c["id"]] = sts[0]
+    return out
+
+
+def _head_cx(cid: str, st: dict, geo: Geo) -> float:
+    g = geo(cid, st["pose"], st["view"])
+    h = frame_box(g["head"], g["ground"], st)
+    return (h[0] + h[2]) / 2
+
+
+def _shift_room(group: list[dict], geo: Geo, ids: set[str], margin: float = 6.0) -> tuple[float, float]:
+    """(lowest, highest) dx that keeps every head of these actors inside the frame's sides and enough of every body in
+    the frame, over every state that comes from their start entries (they all move with a shift of the starts)."""
+    lo, hi = -W, W
+    for cid in ids:
+        for st in simulate(group, cid):
+            if st["src"][0] != "start":
+                continue
+            g = geo(cid, st["pose"], st["view"])
+            h, b = frame_box(g["head"], g["ground"], st), frame_box(g["body"], g["ground"], st)
+            slack = (1 - BODY_VISIBLE) * (b[2] - b[0]) * 0.9
+            lo = max(lo, SIDE_MARGIN + margin - h[0], -slack - b[0])
+            hi = min(hi, W - SIDE_MARGIN - margin - h[2], W + slack - b[2])
+    return lo, hi
+
+
+def _compose(group: list[dict], geo: Geo, o: dict, spent: float = 0.0) -> float:
+    """Thirds and looking room for a group's placement (see the module doc). The group's first shot that is not a
+    close-up, whose actors all still stand where they started, is composed by sliding the whole cast's starts
+    together; later states (after walks) and close-ups are left to the camera's aim. `spent` is the slide an earlier
+    pass made: the slides together stay within staging_compose_shift. Returns the slides so far."""
+    comp = None
+    for si, s in enumerate(group):
+        if s.get("framing") == "close_up" or not s.get("characters"):
+            continue
+        sts = _start_states(group, si)
+        if sts and all(x["src"][0] == "start" for x in sts.values()):
+            comp = si
+            break
+    if comp is None:
+        return spent
+    shot = group[comp]
+    sts = _start_states(group, comp)
+    sub = shot.get("subject")
+    cast = set(_cast(group))
+    if sub in sts:
+        st = sts[sub]
+        hx = _head_cx(sub, st, geo)
+        others = [_head_cx(c, x, geo) for c, x in sts.items() if c != sub]
+        tx = target_x(shot, looks(st), len(sts) == 1, hx, sum(others) / len(others) if others else None, o)
+        lim = o["staging_compose_shift"] * W
+        dx = max(-lim - spent, min(lim - spent, tx - hx))
+        lo, hi = _shift_room(group, geo, cast)
+        if lo <= hi and abs(dx) > 2.0:
+            dx = max(lo, min(hi, dx))
+            for cid in cast:
+                src = _sources(group, cid)[0]
+                src["x"] = round(min(1.0, max(0.0, src["x"] + dx / W)), 4)
+            _sync_entries(group)
+            spent += dx
+    if shot.get("looking_room") != "behind":
+        _looking_room(group, geo, comp, sub, o)
+    return spent
+
+
+def _looking_room(group: list[dict], geo: Geo, si: int, sub: str | None, o: dict, keep: float = 0.05) -> None:
+    """Anyone but the main subject who looks to a side with less than `staging_look_room` of the frame ahead of its
+    face slides back towards the room it needs, as far as it can without landing on someone or leaving the frame.
+    Someone kneeling (placed at a head) never moves."""
+    need = o["staging_look_room"] * W
+    for cid, st in _start_states(group, si).items():
+        side = looks(st)
+        if cid == sub or side is None or st["pose"] == "kneeling" or st["src"][0] != "start":
+            continue
+        hx = _head_cx(cid, st, geo)
+        ahead = W - hx if side == "right" else hx
+        if ahead >= need - 1.0:
+            continue
+        want = -(need - ahead) if side == "right" else (need - ahead)
+        lo, hi = _shift_room(group, geo, {cid})
+        if lo > hi:
+            continue
+        for d in (want, want / 2):
+            d = max(lo, min(hi, d))
+            if abs(d) < 2.0:
+                break
+            src = _sources(group, cid)[0]
+            old = src["x"]
+            src["x"] = round(min(1.0, max(0.0, old + d / W)), 4)
+            if next(_clashes(group, geo, keep), None) is None:
+                break
+            src["x"] = old
+    _sync_entries(group)
+
+
+def _depth(group: list[dict], geo: Geo, depth: dict | None, o: dict) -> None:
+    """Ground perspective on a deep set: in a group's opening placement, a character whose ground point is further back
+    than the front one (by more than staging_depth_tol) is no bigger than the ground allows, s_ref * (y - horizon) /
+    (y_ref - horizon); the horizon is the angle's own (`horizon`, frame px) or, with none drawn, at the front actor's
+    eye height times staging_horizon_eye (an eye-level camera). Never below SCALE_MIN: someone that far back steps
+    forward to where that size stands. Only shrinks: a planner's smaller figure (a child, someone further off) stays.
+    Flat sets (no ground line, no horizon) are left as they are."""
+    info = (depth or {}).get((group[0].get("setting"), group[0].get("angle")))
+    if not info or (info.get("ground") is None and info.get("horizon") is None):
+        return
+    sts = _start_states(group, 0)
+    if len(sts) < 2:
+        return
+    ref_id = max(sts, key=lambda c: sts[c]["y"])
+    ref = sts[ref_id]
+    y_r, s_r = ref["y"] * H, ref["scale"]
+    if info.get("horizon") is not None:
+        y_h = float(info["horizon"])
+    else:
+        g = geo(ref_id, "standing", "front")
+        eye = g["ground"][1] - (g["head"][1] + g["head"][3] / 2)
+        y_h = y_r - o["staging_horizon_eye"] * eye * s_r
+    if y_r - y_h < 40.0:
+        return                                   # a horizon at the front feet: no room for depth
+    changed = False
+    for cid, st in sts.items():
+        y = st["y"] * H
+        if cid == ref_id or y_r - y < o["staging_depth_tol"] * H:
+            continue
+        cap = s_r * (y - y_h) / (y_r - y_h)
+        if st["scale"] <= cap + 0.005:
+            continue
+        src = _sources(group, cid)[0]
+        new = max(SCALE_MIN, cap)
+        src["scale"] = round(new, 3)
+        if cap < SCALE_MIN:
+            src["y"] = round((y_h + (y_r - y_h) * new / s_r) / H, 4)
+        changed = True
+    if changed:
+        _sync_entries(group)
+
+
 # ---------------------------------------------------------------- 3. aim close-ups and mediums
 def _relax(group: list[dict], geo: Geo) -> None:
     """Last resort when people still don't fit a shot (three people side by side under a pan/tilt, which the kit runs
@@ -637,7 +840,9 @@ def _reaimed(shot: dict) -> bool:
     return framing == "close_up" or (shot["camera"].get("type") or "static") in FRAMED
 
 
-def _frame_subjects(group: list[dict], geo: Geo) -> None:
+def _frame_subjects(group: list[dict], geo: Geo, o: dict | None = None) -> None:
+    """Aim close-ups and mediums at the shot's heads. With composition on (`o["compose"]`), the zoom's fixed point is
+    the one that puts the main subject's face on its third or the centre (target_x), as near as the heads allow."""
     for si, s in enumerate(group):
         framing = s.get("framing")
         limit = ZOOM_LIMIT.get(framing)
@@ -646,10 +851,12 @@ def _frame_subjects(group: list[dict], geo: Geo) -> None:
         if limit is None or not cam or not ids:
             continue
         first, last = [], []                # heads when the shot starts / once its actions are done
+        fst, lst = {}, {}                   # the same states by actor
         for cid in ids:
             sts = [x for x in simulate(group, cid) if x["shot"] == si]
             if not sts:
                 continue
+            fst[cid], lst[cid] = sts[0], sts[-1]
             for bucket, x in ((first, sts[0]), (last, sts[-1])):
                 g = geo(cid, x["pose"], x["view"])
                 bucket.append(frame_box(g["head"], g["ground"], x))
@@ -662,13 +869,23 @@ def _frame_subjects(group: list[dict], geo: Geo) -> None:
             continue                        # pans and tilts of a medium keep their planned move
         tight = first if typ == "pull_out" else last          # the heads seen at the closest end of the move
         u = _union(tight)
+        aim = None                          # (the subject's face x at the tight end, where it should land)
+        sub = s.get("subject")
+        if o and o.get("compose") and sub in fst:
+            x = (fst if typ == "pull_out" else lst)[sub]
+            hx = _head_cx(sub, x, geo)
+            others = [_head_cx(c, (fst if typ == "pull_out" else lst)[c], geo) for c in fst if c != sub]
+            aim = (hx, target_x(s, looks(x), len(fst) == 1, hx, sum(others) / len(others) if others else None, o))
         want = limit if framing == "close_up" else min(limit, max(float(cam.get("from", 1)), float(cam.get("to", 1))))
         z, done = max(1.0, want), None
         while done is None:
             # the zoom's fixed point: any point in this range keeps the heads in band and frame; take the one
             # nearest the faces (zooming about the faces' centre pushes a low head, e.g. someone lying, into
-            # the captions)
-            ox = _anchor(SIDE_MARGIN + 24, W - SIDE_MARGIN - 24, u[0], u[2], z, (u[0] + u[2]) / 2, W)
+            # the captions), or the one that lands the main subject on its third
+            pref = (u[0] + u[2]) / 2
+            if aim is not None and z > 1.0 + EPS:
+                pref = (aim[0] * z - aim[1]) / (z - 1)        # O + (hx - O) z = target
+            ox = _anchor(SIDE_MARGIN + 24, W - SIDE_MARGIN - 24, u[0], u[2], z, pref, W)
             oy = _anchor(HEAD_TOP + 10, HEAD_BOT - 10, u[1], u[3], z, (u[1] + u[3]) / 2, H)
             if ox is not None and oy is not None:
                 trial = dict(cam, type=typ, focus_x=round(ox / W, 4), focus_y=round(oy / H, 4))
@@ -736,13 +953,25 @@ def _sync_entries(group: list[dict]) -> None:
             entry["x"], entry["y"], entry["scale"] = round(st["x"], 4), round(st["y"], 4), first["scale"]
 
 
-def stage(shots: list[dict], geo: Geo) -> list[dict]:
-    """Deterministic staging for a series plan (see the module docstring). Returns new shots."""
+def stage(shots: list[dict], geo: Geo, lines: list[dict] | None = None, depth: dict | None = None,
+          opts: dict | None = None) -> list[dict]:
+    """Deterministic staging for a series plan (see the module docstring). Returns new shots.
+
+    With `lines` (the part's timed lines) each shot gets its main subject (`subject`). `opts` (see `options`) switches
+    on the composition (thirds and looking room) and the depth scale; `depth` is {(setting, angle): {"ground",
+    "horizon"}} in frame px for the deep set angles. Without `opts` staging works as it did before decision 0039."""
     out = copy.deepcopy(shots)
+    o = opts or {}
+    if lines is not None:
+        for s in out:
+            s["subject"] = actmod.main_subject(s, lines)
     for group in groups_of(out):
         _walk_upright(group)
         _place_kneelers(group, geo)
         _walk_upright(group)
+        spent = _compose(group, geo, o) if o.get("compose") else 0.0
+        if o.get("depth"):
+            _depth(group, geo, depth, o)
         for _ in range(3):
             _fit_band(group, geo)
             _same_depth(group, geo)
@@ -751,12 +980,16 @@ def stage(shots: list[dict], geo: Geo) -> list[dict]:
             _walk_upright(group)
             _clear_lying(group, geo)
             _separate(group, geo)
+            if o.get("depth"):
+                _depth(group, geo, depth, o)
             if not problems(group, geo):
                 break
+        if o.get("compose"):
+            _compose(group, geo, o, spent)  # again on the fitted cast: the shift keeps everyone apart and in frame
         _fit_band(group, geo)
         _fit_sides(group, geo)
         _separate(group, geo)              # the side fit can push someone back onto a neighbour; _separate keeps frames
         _relax(group, geo)                 # still no fit: calm the camera, then shrink the cast a little
-        _frame_subjects(group, geo)
+        _frame_subjects(group, geo, o)
         _sync_entries(group)
     return out

@@ -898,11 +898,11 @@ def run(job: Job, cfg: dict) -> None:
     restage = None
     if plan.get("mode") == "series":
         from reelgen import staging
-        from reelgen.stages.s5_plan import series_ctx, series_lines, staging_geo
+        from reelgen.stages.s5_plan import series_ctx, series_lines, staging_args, staging_geo
         sctx = series_ctx(job, cfg, bible, job.read_json("words.json"), envelope, job.read_json("part.json"),
                           series_lines(job))
         geo = staging_geo(sctx)
-        restage = lambda shots: staging.stage(shots, geo)  # noqa: E731
+        restage = lambda shots: staging.stage(shots, geo, **staging_args(sctx))  # noqa: E731
 
         def validate(p):                                    # noqa: F811 - series plans: staging is the judge
             errs = []

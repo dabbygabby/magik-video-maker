@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 from typing import Any, Callable
 
+from reelgen import scriptgen
 from reelgen.stages import s5_plan
 
 MIN_DUR = 0.05
@@ -100,7 +101,8 @@ def retime_plan(plan: dict, part: dict, old_lines: list[dict], new_lines: list[d
                      "emphasis": emph})
     out["captions"] = caps
     out["duration"] = round(float(new_dur), 3)
-    out["cards"] = s5_plan.plan_cards(part, new_lines, new_dur)
+    out["cards"] = s5_plan.plan_cards(part, new_lines, new_dur,
+                                      read_cfg=s5_plan.read_cfg(cfg, scriptgen.strengths_of(cfg)))
     out["beats"] = s5_plan.beat_times(part, new_lines)
     hud = s5_plan.plan_hud(part, new_lines, out["cards"], new_dur)
     if hud:

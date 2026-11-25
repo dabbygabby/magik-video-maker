@@ -159,6 +159,72 @@ def subject(shot: dict, line: dict | None) -> str | None:
     return near[0]["id"] if d0 + 0.08 < d1 else None
 
 
+SIZE_WEIGHT = {"small": 0.5, "normal": 1.0, "big": 2.0, "huge": 3.0}
+
+
+def _busy(c: dict, t0: float, t1: float) -> float:
+    """How much a character does between t0 and t1: its acting moves weighed by size (a gesture counts half again),
+    its walks and reaches once each. Holds, freezes and blinks don't count."""
+    gest = set(rigmod.gesture_names()) | set(rigmod.LEGACY)
+    w = 0.0
+    for a in c.get("acting") or []:
+        t = a.get("t")
+        if not isinstance(t, (int, float)) or not t0 - 1e-6 <= t < t1 or a.get("do") in NO_SIZE:
+            continue
+        w += SIZE_WEIGHT.get(size_of(a), 1.0) * (1.5 if a.get("do") in gest else 1.0)
+    for a in c.get("actions") or []:
+        t = a.get("t")
+        if isinstance(t, (int, float)) and t0 - 1e-6 <= t < t1 and (a.get("kind") or a.get("do")) in ("walk_to", "reach"):
+            w += 1.0
+    return w
+
+
+def moment_subject(shot: dict, line: dict | None) -> str | None:
+    """Who one moment of a shot is about (decision 0039, staging): the quoted speaker when on screen, else the line's
+    subject (`subject`: the only character, else the one clearly nearest the camera's aim), else the actor of the
+    moment, the one clearly doing the most while the line plays (the whole shot when there is no line); None when
+    nobody stands out."""
+    cast = [c for c in shot.get("characters") or [] if c.get("id")]
+    if not cast:
+        return None
+    if line and line.get("speaker") in {c["id"] for c in cast}:
+        return line["speaker"]
+    who = subject(shot, line)
+    if who is not None:
+        return who
+    t0 = float(line["start"]) if line else float(shot.get("start", 0))
+    t1 = float(line["end"]) if line else float(shot.get("end", t0))
+    t0, t1 = max(t0, float(shot.get("start", t0))), min(t1, float(shot.get("end", t1)))
+    busy = sorted(((_busy(c, t0 - 0.4, t1), c["id"]) for c in cast), reverse=True)
+    if busy[0][0] >= 1.0 and busy[0][0] >= 1.5 * busy[1][0]:
+        return busy[0][1]
+    return None
+
+
+def main_subject(shot: dict, lines: list[dict] | None) -> str | None:
+    """The main subject of a shot: the moment subject that holds the most of its time (each line weighed by how long
+    it plays in the shot; a shot with no line is one moment). None when nobody stands out."""
+    a, b = float(shot.get("start", 0)), float(shot.get("end", 0))
+    held: dict[str, float] = {}
+    spoken = False
+    for ln in lines or []:
+        over = min(b, float(ln["end"])) - max(a, float(ln["start"]))
+        if over <= 0.05:
+            continue
+        spoken = True
+        who = moment_subject(shot, ln)
+        if who is not None:
+            held[who] = held.get(who, 0.0) + over
+    if not spoken:
+        return moment_subject(shot, None)
+    if not held:
+        return None
+    best = sorted(held.items(), key=lambda kv: -kv[1])
+    if len(best) > 1 and best[1][1] > 0.8 * best[0][1]:
+        return None                                  # two people share the shot: neither is its main subject
+    return best[0][0]
+
+
 def moment_speed(line: dict | None) -> str | None:
     """"snap" for a shocked or scared moment, "slow" for a thoughtful or sad one (the line's delivery), else None."""
     d = str((line or {}).get("delivery") or "").lower()
@@ -346,4 +412,178 @@ def beat_move_problems(shots: list[dict], lines: list[dict] | None, beats: list[
             errs.append(f"{sid}: the [{b['beat'].upper()}] at {b0:g}-{b1:g} s (\"{text}\") has no big move on its "
                         f"subject {who}. Give {who} one acting move during that line sized big or huge (a gesture, "
                         f"eyes_wide, a step) so the beat lands.")
+    return errs
+
+
+# ------------------------------------------------------------------------------------------------ staging (decision 0039)
+# principle 3: one focus at a time and a held beat before the cut. The rulebook's settings (rules storyboard.one-focus
+# and storyboard.hold-before-cut) override these.
+STAGING_DEFAULTS: dict = {
+    "focus_overlap_s": 0.15,       # two characters' big moves or gestures may overlap by at most this (s)
+    "hold_before_cut_s": 0.4,      # a reaction is held still for this long before its shot cuts away (s)
+    "hold_before_cut_max": 1.2,    # a reaction that let go this long before the cut isn't held: the rest pose is (s)
+}
+
+
+def num(cfg: dict | None, key: str) -> float:
+    return float((cfg or {}).get(key, STAGING_DEFAULTS[key]))
+
+
+def _gestures() -> set[str]:
+    return set(rigmod.gesture_names()) | set(rigmod.LEGACY)
+
+
+def focus_moves(c: dict, cfg: dict | None = None) -> list[tuple[str, str, float, float]]:
+    """(what, size, from, to) of each move of a character that takes the focus: a big or huge move, a gesture of
+    normal size or more, a reach. A small move (a listener's blink, look or brows) never does."""
+    gest = _gestures()
+    out = []
+    for a in c.get("acting") or []:
+        t = a.get("t")
+        if not isinstance(t, (int, float)) or a.get("do") in NO_SIZE:
+            continue
+        sz = size_of(a)
+        if sz in ("big", "huge") or (a.get("do") in gest and sz != "small"):
+            out.append((a["do"], sz, float(t), release_t(a, cfg)))
+    for a in c.get("actions") or []:
+        if (a.get("kind") or a.get("do")) == "reach" and isinstance(a.get("t"), (int, float)):
+            t = float(a["t"])
+            out.append((f"reach to the {a.get('to')}", "normal",
+                        t, t + rigmod.IN * timing(speed_of(a), cfg)["in"] + float(a.get("dur") or 1.0)))
+    return out
+
+
+def competing_actions(shots: list[dict], cfg: dict | None = None) -> list[dict]:
+    """Every pair of moves by two characters of one shot that take the focus at the same moment (overlapping by more
+    than focus_overlap_s): {"shot", "a", "b", "what_a", "what_b", "from", "to"}. A staged plan should have none."""
+    tol = num(cfg, "focus_overlap_s")
+    out = []
+    for s in shots:
+        cast = [c for c in s.get("characters") or [] if c.get("id")]
+        moves = {c["id"]: focus_moves(c, cfg) for c in cast}
+        ids = [c["id"] for c in cast]
+        for i, a in enumerate(ids):
+            for b in ids[i + 1:]:
+                for wa, za, a0, a1 in moves[a]:
+                    for wb, zb, b0, b1 in moves[b]:
+                        o0, o1 = max(a0, b0), min(a1, b1)
+                        if o1 - o0 > tol:
+                            out.append({"shot": s.get("id", "?"), "a": a, "b": b, "what_a": f"{wa} ({za})",
+                                        "what_b": f"{wb} ({zb})", "from": round(o0, 3), "to": round(o1, 3),
+                                        "ends": round(max(a1, b1), 3)})
+    return out
+
+
+def focus_problems(shots: list[dict], lines: list[dict] | None, cfg: dict | None = None) -> list[str]:
+    """One focus at a time (rule storyboard.one-focus): each pair of competing moves, as a fix that says who keeps
+    the moment (its subject) and what the other does instead."""
+    errs = []
+    by_id = {s.get("id"): s for s in shots}
+    for p in competing_actions(shots, cfg):
+        s = by_id.get(p["shot"]) or {}
+        keep = moment_subject(s, line_at(lines or [], (p["from"] + p["to"]) / 2))
+        if keep in (p["a"], p["b"]):
+            other = p["b"] if keep == p["a"] else p["a"]
+            what = p["what_b"] if keep == p["a"] else p["what_a"]
+            if what.startswith("reach"):                  # a reach has no size: it can only wait its turn
+                how = f"{keep} has this moment, so give {other}'s {what.split(' (')[0]} its own beat after {p['ends']:.2f} s"
+            else:
+                how = (f"{keep} has this moment, so make {other}'s move small (a blink, a look, the brows) or give it "
+                       f"its own beat after {p['ends']:.2f} s")
+        else:
+            how = (f"keep one of them as the moment's action and make the other small (a blink, a look, the brows) or "
+                   f"give it its own beat after {p['ends']:.2f} s")
+        errs.append(f"{p['shot']}: {p['a']}'s {p['what_a']} and {p['b']}'s {p['what_b']} take the focus at the same "
+                    f"time ({p['from']:g}-{p['to']:g} s). One focus at a time: {how}.")
+    return errs
+
+
+def _speaks(cid: str, shot: dict, lines: list[dict] | None, t0: float, t1: float) -> bool:
+    c = next((x for x in shot.get("characters") or [] if x.get("id") == cid), {})
+    for sp in c.get("speaking") or []:
+        if float(sp["start"]) < t1 and t0 < float(sp["end"]):
+            return True
+    return any(ln.get("speaker") == cid and float(ln["start"]) < t1 and t0 < float(ln["end"]) for ln in lines or [])
+
+
+def reaction_shots(shots: list[dict], lines: list[dict] | None, cfg: dict | None = None) -> list[tuple[int, str]]:
+    """(index, subject) of every reaction shot that cuts away: a close-up whose main subject reacts (it has an acting
+    move) and isn't speaking in its last beat, followed by a cut (any transition but `continuous`) or the end."""
+    beat = num(cfg, "hold_before_cut_s")
+    out = []
+    for i, s in enumerate(shots):
+        if s.get("framing") != "close_up":
+            continue
+        nxt = shots[i + 1] if i + 1 < len(shots) else None
+        if nxt is not None and nxt.get("transition_in") == "continuous":
+            continue
+        a, b = float(s["start"]), float(s["end"])
+        if b - a < beat + 0.5:
+            continue
+        who = s["subject"] if "subject" in s else main_subject(s, lines)
+        c = next((x for x in s.get("characters") or [] if x.get("id") == who), None)
+        if c is None or not any(m.get("do") not in NO_SIZE for m in c.get("acting") or []):
+            continue
+        if _speaks(who, s, lines, b - beat, b):
+            continue
+        out.append((i, who))
+    return out
+
+
+def add_cut_holds(shots: list[dict], lines: list[dict] | None, cfg: dict | None = None) -> list[dict]:
+    """A held beat before the cut (rule storyboard.hold-before-cut): every reaction shot's subject gets a `hold` that
+    ends at the cut, from where its last reaction is in its pose (so the pose is kept), or the last
+    hold_before_cut_s when it let go long before. A shot whose subject starts a move inside that beat, or that already
+    holds to the cut, is left as it is (`hold_problems` reports the first)."""
+    beat, longest = num(cfg, "hold_before_cut_s"), num(cfg, "hold_before_cut_max")
+    out = copy.deepcopy(shots)
+    for i, who in reaction_shots(out, lines, cfg):
+        s = out[i]
+        end = float(s["end"])
+        c = next(x for x in s["characters"] if x.get("id") == who)
+        acts = c.setdefault("acting", [])
+        if _held_to_cut(acts, end, beat):
+            continue
+        moves = [m for m in acts if m.get("do") not in NO_SIZE and isinstance(m.get("t"), (int, float))]
+        if not moves or any(float(m["t"]) > end - beat + 1e-6 for m in moves):
+            continue
+        last = max(moves, key=lambda m: float(m["t"]))
+        landed = float(last["t"]) + arrive_s(last, cfg)
+        rel = release_t(last, cfg)
+        h0 = end - beat
+        if rel < h0 and end - rel <= longest:
+            h0 = rel - 0.02                       # keep the reaction itself, not the rest pose after it
+        h0 = max(h0, landed)
+        if end - h0 < beat - 1e-6:
+            continue
+        acts.append({"t": round(h0, 3), "do": "hold", "dur": round(end - h0, 3), "speed": "normal",
+                     "size": "normal"})
+    return out
+
+
+def _held_to_cut(acts: list[dict], end: float, beat: float) -> bool:
+    return any(m.get("do") == "hold" and isinstance(m.get("t"), (int, float)) and float(m["t"]) <= end - beat + 0.05
+               and float(m["t"]) + float(m.get("dur") or 0.8) >= end - 0.1 for m in acts)
+
+
+def hold_problems(shots: list[dict], lines: list[dict] | None, cfg: dict | None = None) -> list[str]:
+    """Every reaction shot holds its subject still for a beat before the cut (rule storyboard.hold-before-cut): a
+    shot without that hold, or with a move starting inside it, as a fix."""
+    beat = num(cfg, "hold_before_cut_s")
+    errs = []
+    for i, who in reaction_shots(shots, lines, cfg):
+        s = shots[i]
+        sid, end = s.get("id", "?"), float(s["end"])
+        c = next(x for x in s["characters"] if x.get("id") == who)
+        acts = c.get("acting") or []
+        late = [m for m in acts if m.get("do") not in NO_SIZE and isinstance(m.get("t"), (int, float))
+                and float(m["t"]) > end - beat + 1e-6]
+        if late:
+            m = min(late, key=lambda x: float(x["t"]))
+            errs.append(f"{sid}: {who}'s {m['do']} starts at {float(m['t']):g} s, inside the last {beat:g} s before "
+                        f"the cut, so the reaction never lands. Start it by {end - beat - arrive_s(m, cfg):.2f} s and "
+                        f"hold {who} still to the cut with `hold` (from {end - beat:.2f} s, dur {beat:g}).")
+        elif not _held_to_cut(acts, end, beat):
+            errs.append(f"{sid}: a reaction shot cuts away at {end:g} s without a held beat. Give {who} a `hold` from "
+                        f"{end - beat:.2f} s for {beat:g} s (after its last move), so the reaction lands before the cut.")
     return errs

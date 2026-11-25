@@ -117,6 +117,14 @@ screen. Staging simulates each group the way it plays and fixes the plan determi
   zoom), with the zoom's fixed point chosen so a low head (someone lying) isn't pushed into the captions;
 - continuous shots' entries are rewritten to the simulated positions; `validate_plan`'s per-entry head check is off
   for staged plans (`ctx["staged"]`) and staging's own `problems()` are the errors sent back to the model.
+- Principle 3 (decision 0039, rules `storyboard.looking-room` and `storyboard.depth-scale`): each shot gets its main
+  subject (`subject`: the quoted speaker, else the line's subject, else the busiest actor); a group's first framed
+  shot slides its whole cast together (at most `staging_compose_shift` of the width) so the subject's face is on a
+  third (the centre when alone and facing the camera; the third behind its gaze when it looks to a side, or ahead of
+  it with `looking_room: "behind"`); anyone else facing a near edge slides in if there is room; close-ups and mediums
+  zoom about the point that lands the subject there; on a deep set angle (`ground_y` or `horizon_y`, not
+  `depth: "flat"`) someone standing further back than the front actor is shrunk to the ground's perspective (an
+  eye-level horizon when none is drawn), never below 0.4 (then it steps forward).
 - Held props take the bible's `props[id].held_scale` (phone 0.33, bottle 0.35, village torch 0.8): drawn at native
   size a phone was a third of Mohit's height. A held light with `aim` = a character in the shot gets the kit's beam.
 - Set angles carry a one-line `description` and the planner sees each angle's ground line as a frame fraction

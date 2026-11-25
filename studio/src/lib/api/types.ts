@@ -1080,6 +1080,7 @@ export interface StoryboardActor extends FrameBox {
   pose: string; // standing | sitting | kneeling | lying
   view: string; // front | three_quarter
   speaking: boolean; // speaks during the shot
+  subject: boolean; // the shot's main subject (decision 0039)
 }
 
 export interface StoryboardProp extends FrameBox {
@@ -1115,6 +1116,7 @@ export interface StoryboardShot {
   held: string[]; // e.g. "Rakesh Verma holds phone"
   beat: string; // what happens in the shot, in the planner's words
   lines: { speaker: string; hinglish: string }[]; // spoken during the shot
+  subject: string | null; // the main subject's id: the quoted speaker, else the line's subject, else the shot's actor (decision 0039)
 }
 
 export interface StoryboardPart {

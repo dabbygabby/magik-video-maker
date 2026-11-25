@@ -19,7 +19,7 @@ from reelgen.llm import LLM
 from reelgen import rulebook, scriptgen
 from reelgen import acting as actmod
 from reelgen import rig as rigmod
-from reelgen import camera_angles, camera_playbook, orbit, prop_angles, staging, walks
+from reelgen import camera_angles, camera_playbook, orbit, prop_angles, readtime, staging, walks
 
 NAME = "plan"
 OUTPUTS = ["plan.json"]
@@ -893,6 +893,8 @@ SERIES_ACTION_HELP = {
 # structured-output grammar too large for the API (400 "compiled grammar is too large", 2026-11-18).
 # normalize_series_shots turns them back into None, so everything downstream still sees None.
 KEEP = "none"
+# where the space opens round a shot's main subject (decision 0039): ahead of its gaze, or behind it (a sneak-up)
+LOOKING_ROOM = ["ahead", "behind"]
 
 PLAN_SCHEMA_V2 = _obj({
     "shots": _arr(_obj({
@@ -921,6 +923,7 @@ PLAN_SCHEMA_V2 = _obj({
         "fx": _arr(_enum(FX)),
         "transition_out": _enum(TRANSITIONS),
         "beat": _S,
+        "looking_room": _enum(LOOKING_ROOM),
     })),
     "emphasis": _arr(_obj({"id": _S, "word": _S})),
 })
@@ -992,6 +995,8 @@ def normalize_series_shots(shots: list[dict]) -> list[dict]:
     blank = (None, "", KEEP)
     for s in out:
         _absolute_times(s)
+        if "looking_room" in s and s["looking_room"] not in LOOKING_ROOM:
+            s["looking_room"] = "ahead"
         cast = {c.get("id") for c in s.get("characters", [])}
         for p in s.get("props", []):
             if p.get("held_by") in blank:
@@ -1169,9 +1174,39 @@ def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
                 p["scale"] = held[p["id"]]
     # the camera circles round the subject: the drawings follow it (0035); staging may calm a camera, so prune after
     shots = orbit.plan(shots, ctx.get("cameras") or {}, ctx.get("views_of") or {}, ctx.get("orbit_deg", orbit.ORBIT_DEG))
-    shots = orbit.prune(staging.stage(shots, staging_geo(ctx)), ctx.get("views_of") or {})
+    shots = orbit.prune(staging.stage(shots, staging_geo(ctx), **staging_args(ctx)), ctx.get("views_of") or {})
     # every move's speed and size: the planner's, else the default from the script's beats (decision 0038)
-    return actmod.apply_defaults(shots, ctx.get("lines"), ctx.get("beats"))
+    shots = actmod.apply_defaults(shots, ctx.get("lines"), ctx.get("beats"))
+    # a reaction shot holds its reaction still for a beat before it cuts (decision 0039)
+    if scriptgen.rule_on(ctx.get("strengths"), "storyboard.hold-before-cut"):
+        shots = actmod.add_cut_holds(shots, ctx.get("lines"), ctx.get("staging_cfg"))
+    return shots
+
+
+def staging_args(ctx: dict) -> dict:
+    """staging.stage's keyword arguments for a series plan (decision 0039): the part's lines (each shot's main
+    subject), the deep set angles and the options its published rules switch on."""
+    return {"lines": ctx.get("lines"), "depth": ctx.get("depth"), "opts": ctx.get("staging_opts")}
+
+
+def depth_map(settings: list[dict]) -> dict:
+    """{(setting, angle): {"ground", "horizon"}} in frame px for every deep set angle: one with a ground line
+    (`ground_y`) or a horizon (`horizon_y`) in its 1296x2304 canvas, unless it says `depth: "flat"`."""
+    out = {}
+    for st in settings or []:
+        for name, a in (st.get("angles") or {}).items():
+            if not isinstance(a, dict) or a.get("depth") == "flat":
+                continue
+            g, h = a.get("ground_y"), a.get("horizon_y")
+            if g is None and h is None:
+                continue
+            try:
+                off = (float((a.get("viewbox") or [1296, 2304])[1]) - H_FRAME) / 2
+                out[(st["id"], name)] = {"ground": float(g) - off if g is not None else None,
+                                         "horizon": float(h) - off if h is not None else None}
+            except (TypeError, ValueError, IndexError):
+                continue
+    return out
 
 
 def apply_disguises(shots: list[dict], disguises: list[dict] | None) -> list[dict]:
@@ -1242,6 +1277,7 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
         beats=beat_times(part, lines),
         strengths=scriptgen.strengths_of(cfg),
         split_points=mid_line_points(lines, ctx["words"]),
+        depth=depth_map(bible["settings"]),
         props=_prop_ids(bible),
         held_scale={pid: float(e["held_scale"]) for pid, e in (bible.get("props") or {}).items()
                     if isinstance(e, dict) and e.get("held_scale")},
@@ -1254,10 +1290,14 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
         drawn_settings={st["id"] for st in bible["settings"] if st.get("angles")},
         zoom_max=max(staging.ZOOM_LIMIT.values()),
         staged=True,
+        staging_cfg={k: cfg[k] for k in (*actmod.STAGING_DEFAULTS, *readtime.DEFAULTS) if k in cfg},
         nonhuman={c["id"] for c in bible["characters"] if re.search(
             r"\b(robot|bot|ai agent|agent|mascot|app|machine|drone)\b",
             f"{c['id']} {c.get('role') or ''} {c.get('look') or ''}".lower().replace("_", " "))},
     )
+    # staging (decision 0039): composition and depth run while their rules are published
+    ctx["staging_opts"] = staging.options(cfg, compose=scriptgen.rule_on(ctx["strengths"], "storyboard.looking-room"),
+                                          depth=scriptgen.rule_on(ctx["strengths"], "storyboard.depth-scale"))
     return ctx
 
 
@@ -1426,6 +1466,11 @@ def series_errors(shots: list[dict], ctx: dict) -> list[str]:
         errs += actmod.face_cover_problems(shots)
     if scriptgen.rule_on(strengths, "storyboard.acting-timing"):
         errs += actmod.beat_move_problems(shots, ctx.get("lines"), ctx.get("beats"))
+    # staging (decision 0039): one focus at a time, a held beat before the cut
+    if scriptgen.rule_on(strengths, "storyboard.one-focus"):
+        errs += actmod.focus_problems(shots, ctx.get("lines"), ctx.get("staging_cfg"))
+    if scriptgen.rule_on(strengths, "storyboard.hold-before-cut"):
+        errs += actmod.hold_problems(shots, ctx.get("lines"), ctx.get("staging_cfg"))
     if shots:
         want = [sc["id"] for sc in ctx["scenes"]]
         missing = [x for x in want if x not in order]
@@ -1540,12 +1585,14 @@ END_CARD_S = 1.5    # a silent CTA card over the end of the last line when the a
 OUTRO_GAP = 0.15   # the black outro starts this long after the last line ends
 
 
-def plan_cards(part: dict, lines: list[dict], duration: float) -> list[dict]:
+def plan_cards(part: dict, lines: list[dict], duration: float, read_cfg: dict | None = None) -> list[dict]:
     """On-screen Reels cards from the script's punch-up (reelgen hooks): the hook card over the opening (until the
     first line ends, 2-3.5 s) and the CTA card to the end: from the CTA line when it is the last line, else (the send
     line was said mid-part, decision 0023, or there is none and the card is the ask, `cta_silent`, decision 0024)
     silently over the last `END_CARD_S` seconds. With `outro_text` a black "Follow for Part N" card runs from just
-    after the last line to the end and replaces the silent CTA card (a spoken CTA card ends where the outro starts)."""
+    after the last line to the end and replaces the silent CTA card (a spoken CTA card ends where the outro starts).
+    With `read_cfg` (rule storyboard.card-read-time, decision 0039) a silent CTA card starts early enough to be read
+    three times (`readtime.read_seconds`), at most from the last line's start."""
     cards = []
     ordered = sorted(lines, key=lambda ln: ln["start"])
     outro_start = None
@@ -1562,7 +1609,8 @@ def plan_cards(part: dict, lines: list[dict], duration: float) -> list[dict]:
         silent = False
         if (said_mid or part.get("cta_silent")) and _line_beat(part, last.get("scene"), last.get("i")) != "cta":
             silent = True
-            start = max(start, min(float(last["end"]), duration) - END_CARD_S)
+            span = END_CARD_S if read_cfg is None else max(END_CARD_S, readtime.read_seconds(part["cta_text"], read_cfg))
+            start = max(start, min(float(last["end"]), duration) - span)
         if not (silent and part.get("outro_text")):
             cards.append({"kind": "cta", "text": part["cta_text"], "start": round(start, 3),
                           "end": round(outro_start if outro_start is not None else duration, 3),
@@ -1571,6 +1619,11 @@ def plan_cards(part: dict, lines: list[dict], duration: float) -> list[dict]:
         cards.append({"kind": "outro", "text": part["outro_text"], "start": round(outro_start, 3),
                       "end": round(duration, 3)})
     return cards
+
+
+def read_cfg(cfg: dict | None, strengths: dict | None) -> dict | None:
+    """The config for card read times while their rule is published (decision 0039), else None."""
+    return (cfg or {}) if scriptgen.rule_on(strengths, "storyboard.card-read-time") else None
 
 
 def run_series(job: Job, cfg: dict) -> None:
@@ -1611,7 +1664,8 @@ def run_series(job: Job, cfg: dict) -> None:
             "scenes": [sc["id"] for sc in ctx["scenes"]],
             "fps": cfg.get("fps", 30), "duration": duration, "part_label": select.get("part_label", "PART 1"),
             "title": select.get("title") or bible["story"]["title"], "shots": shots, "captions": captions,
-            "cards": plan_cards(part, lines, duration), "beats": beat_times(part, lines),
+            "cards": plan_cards(part, lines, duration, read_cfg=read_cfg(cfg, ctx.get("strengths"))),
+            "beats": beat_times(part, lines),
             "rulebook_version": (cfg.get("rulebook") or {}).get("version") or rulebook.version(),
             "reel_kind": cfg.get("reel_kind")}
     hud = plan_hud(part, lines, plan["cards"], duration)
