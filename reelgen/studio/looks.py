@@ -20,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import design, look_motion, look_source, preview, styles
+from reelgen import design, look_motion, look_source, preview, sound_match, sound_profile, styles
 from reelgen.config import ROOT
 from reelgen.llm import LLM
 from reelgen.studio import drawing, library, tasks
@@ -252,9 +252,13 @@ def make_look(task: dict, cfg: dict, step: Step) -> dict:
     if meta.get("links") and (p.get("refetch") or not look_source.read_candidates(d)):
         step("Fetching the reels")
         got = look_source.build(d, meta["links"], step)       # downloads, measures, picks frames (decision 0029)
-        links = [{k: ln.get(k) for k in ("url", "code", "status", "error", "file")} for ln in got["links"]]
+        links = [{k: ln.get(k) for k in ("url", "code", "status", "error", "file", "audio", "creator")} for ln in got["links"]]
         meta = {**meta, "links": links, "frames": got["frames"], "refs": [*_uploads(meta), *got["frames"]]}
         _write_json(d / "look.json", meta)
+        try:    # how the reels sound, matched by every story in the look's Sound step (decision 0036); never fatal
+            sound_profile.measure_look(d, links, step, sound_profile._fetch_audio)
+        except Exception as exc:  # noqa: BLE001
+            step(f"Couldn't measure the reels' sound: {str(exc)[:120]}")
     refs = [d / r for r in meta.get("refs") or [] if (d / r).is_file()]
     step("Reading your screenshots")
     llm = LLM(cfg, tasks.task_dir(task["id"]) / "llm")
@@ -486,8 +490,18 @@ def source_view(look_id: str) -> LookSource:
     m = look_source.read_motion(d)
     motion = LookMotion(**{k: m[k] for k in LookMotion.model_fields}) if m else None
     return LookSource(links=links, frames=frames, motion=motion,
-                      applied=[LookApplied(**a) for a in look_motion.describe(m)],
+                      applied=[LookApplied(**a) for a in [*look_motion.describe(m), *_sound_applied(look_id)]],
                       can_swap=meta.get("status") == "draft" and bool(frames))
+
+
+def _sound_applied(look_id: str) -> list[dict]:
+    """What the reels' measured sound sets in the Sound step of stories in this look (decision 0036)."""
+    prof = sound_profile.look_profile(look_id)
+    rows = [r for r in sound_match.describe(prof) if r["label"] != "Learnt from"] if prof else []
+    rows += [{"label": "On Instagram", "value": f"add {t['title']}" + (f" by {t['artist']}" if t.get("artist") else "")}
+             for t in (prof or {}).get("tracks") or []]
+    return [{"label": f"Sound: {r['label'].lower()}" if not r["label"].startswith("On ") else r["label"],
+             "value": r["value"]} for r in rows]
 
 
 def set_frames(look_id: str, picked: list[str]) -> Task:

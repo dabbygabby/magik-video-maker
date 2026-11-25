@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:17:32+05:30",
+ "duration_s": 66.11,
+ "speech_source": "words",
+ "speech_share": 0.978,
+ "phrases": 4,
+ "voice_lufs": -17.5,
+ "yamnet": true,
+ "bed": {
+  "kind": "music",
+  "in_pauses_lu": -16.4,
+  "under_voice_lu": -16.4,
+  "duck_db": 0.0,
+  "duck_confidence": "low",
+  "floor_under_voice_lu": -17.2,
+  "music_share": 0.745,
+  "music_in_pauses": 0.5,
+  "music_under_voice": 0.793,
+  "tempo_bpm": 90.2,
+  "beat_confidence": 3.67,
+  "steady_beat": true,
+  "moods": [
+   {
+    "label": "Exciting music",
+    "share": 1.0
+   },
+   {
+    "label": "Happy music",
+    "share": 0.0
+   },
+   {
+    "label": "Sad music",
+    "share": 0.0
+   }
+  ],
+  "genres": [
+   "Music for children",
+   "Violin, fiddle",
+   "Bowed string instrument"
+  ],
+  "brightness_hz": 303.0,
+  "contour_db": [
+   -1.8,
+   2.8,
+   -3.0,
+   1.4,
+   -0.1,
+   0.1,
+   1.1,
+   -0.3,
+   2.8,
+   -1.0
+  ],
+  "energy_db": [
+   0.4,
+   0.5,
+   -2.0,
+   0.4,
+   -0.7,
+   -0.2,
+   1.5,
+   0.1,
+   -0.5,
+   -0.3
+  ],
+  "arc": "flat"
+ },
+ "events": [
+  {
+   "t": 48.667,
+   "kind": "impact",
+   "label": "Slap, smack",
+   "score": 0.043,
+   "level_lu": 4.4,
+   "stands_out_db": 1.7,
+   "dur_s": 0.0,
+   "on": [
+    "cut",
+    "line_end",
+    "pause"
+   ]
+  },
+  {
+   "t": 49.21,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 3.6,
+   "stands_out_db": 20.5,
+   "dur_s": 0.47,
+   "on": [
+    "list_item",
+    "pause"
+   ]
+  }
+ ],
+ "risers": [
+  {
+   "t0": 48.71,
+   "t1": 49.31,
+   "rise_db": 12.2,
+   "into": [
+    "cut",
+    "hit",
+    "line_start",
+    "list_item",
+    "pause"
+   ]
+  }
+ ],
+ "dropouts": [],
+ "silences": [],
+ "silence_share": 0.0,
+ "hits": {
+  "per_10s": 0.3,
+  "kinds": {
+   "impact": 0.333,
+   "other": 0.333,
+   "riser": 0.333
+  },
+  "level_lu": 4.0,
+  "stands_out_db": 11.1,
+  "on_cut_share": 0.5,
+  "on_line_share": 0.0,
+  "on_beat_share": 0.0,
+  "in_pause_share": 1.0,
+  "start_hit": false,
+  "riser_per_10s": 0.15,
+  "riser_into_beat_share": 1.0,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": 0.54
+ },
+ "ending": {
+  "kind": "voice_to_end",
+  "voice_end_s": 66.11,
+  "tail_s": 0.0,
+  "silent_tail_s": 0.0,
+  "sting_t": null,
+  "fade_s": null,
+  "hard_cut": false
+ },
+ "cuts": [
+  0.667,
+  7.0,
+  8.0,
+  9.0,
+  10.167,
+  18.167,
+  20.0,
+  22.333,
+  24.333,
+  26.0,
+  32.167,
+  34.0,
+  38.5,
+  40.167,
+  41.333,
+  45.667,
+  46.5,
+  47.333,
+  48.667,
+  49.5,
+  53.167,
+  54.5,
+  56.0,
+  62.833
+ ]
+}

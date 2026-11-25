@@ -906,10 +906,50 @@ class SoundSlot(BaseModel):
 
 
 class HitLine(BaseModel):
-    scene: str
-    line: int
+    scene: str | None = None
+    line: int | None = None
     type: str
     text: str
+    at: Literal["line", "cut", "end"] = "line"   # a line's start, a picture cut, or the sting at the end (decision 0036)
+    t: float | None = None                       # cut and end hits: when they play
+
+
+class SoundTrack(BaseModel):
+    """A track a reference reel uses from Instagram's music library: the creator adds it when posting, never our file."""
+    title: str
+    artist: str | None = None
+    reel: str
+    creator: str | None = None
+    url: str | None = None
+    views: int | None = None
+    start_ms: int | None = None
+
+
+class SoundReferenceReel(BaseModel):
+    id: str
+    creator: str | None = None
+    views: int | None = None
+    url: str | None = None
+    seconds: float | None = None
+
+
+class SoundReference(BaseModel):
+    """Where the story's sound was learnt from (the look's reels, else the reel study's best of its format)."""
+    source: Literal["look", "study"]
+    label: str
+    reels: list[SoundReferenceReel] = Field(default_factory=list)
+    applied: list["LookApplied"] = Field(default_factory=list)
+    tracks: list[SoundTrack] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
+
+
+class SoundMatchRow(BaseModel):
+    """One measure of our mix next to the reference's."""
+    id: str
+    label: str
+    reference: str
+    ours: str
+    ok: bool | None = None
 
 
 class SoundPart(BaseModel):
@@ -919,6 +959,7 @@ class SoundPart(BaseModel):
     slots: list[SoundSlot] = Field(default_factory=list)
     hits: list[HitLine] = Field(default_factory=list)
     checks: list["RetentionCheck"] = Field(default_factory=list)   # the reel study's sound numbers (advice)
+    match: list[SoundMatchRow] = Field(default_factory=list)      # our mix measured like the reference
 
 
 class StorySound(BaseModel):
@@ -927,6 +968,7 @@ class StorySound(BaseModel):
     hits: list[SoundSlot] = Field(default_factory=list)
     parts: list[SoundPart] = Field(default_factory=list)
     mix_stale: bool = False
+    reference: SoundReference | None = None
 
 
 class ChooseSoundRequest(BaseModel):

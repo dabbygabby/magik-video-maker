@@ -20,7 +20,7 @@ from typing import Any, Callable
 
 from reelgen import job as jobmod
 from reelgen import language as lang
-from reelgen import retime, rule_checks, rulebook, sound, voice, voice_pace
+from reelgen import retime, rule_checks, rulebook, sound, sound_match, sound_profile, voice, voice_pace
 from reelgen.config import load_config
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
@@ -30,8 +30,13 @@ from reelgen.studio.schemas import (
     CharacterVoice,
     HitLine,
     SoundCandidate,
+    LookApplied,
+    SoundMatchRow,
     SoundPart,
+    SoundReference,
+    SoundReferenceReel,
     SoundSlot,
+    SoundTrack,
     StorySound,
     StoryVoices,
     Task,
@@ -604,24 +609,30 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
     bible = _bible(raw)
     story_info = bible.get("story") or {}
     mood = story_info.get("mood", "")
-    hit_lines = _hit_lines(script)
+    ref = _reference(raw, cfg, step)          # the reference reels' measured sound, or None (decision 0036)
+    settings = sound_match.settings(ref, cfg) if ref else {}
+    cfg = {**cfg, **settings}
+    hit_lines = _hit_lines(script) if ref is None else _reference_moments(story_id, script, ref, cfg)
     step("Planning the hits and music")
-    lines_text = "\n".join(f"{h['key']} · {h['beat']} · {h['text']} — {h['picture']}" for h in hit_lines)
+    lines_text = "\n".join(_moment_line(h) for h in hit_lines)
     types_text = "\n".join(f"- {t}: {HIT_MEANING[t]}" for t in HIT_TYPES)
     llm = LLM(cfg, folder / "llm")
     chosen_plan = llm.ask(
         "studio_sound_plan", {"genre": story_info.get("genre", ""), "mood": mood, "lines": lines_text,
-                              "types": types_text},
+                              "types": types_text, "reference": sound_match.reference_text(ref) if ref else ""},
         schema=_plan_schema(), model=cfg["model_default"], effort="low", max_tokens=8000,
         validate=_plan_validator([h["key"] for h in hit_lines]), retries=2, note=note)
     type_of = {h["key"]: h["type"] for h in chosen_plan["hits"]}
     used_types = [t for t in HIT_TYPES if t in type_of.values()]
 
     step("Finding sounds on Freesound")
+    music_desc = f"instrumental music bed under narration: {mood}"
+    if ref:
+        music_desc += f" (like the reference reels: {_bed_words(ref)})"
     needs: list[dict[str, Any]] = [{
         "key": "music", "role": "music", "scene": "all", "line": None, "label": "Music bed",
         "query": ", ".join(chosen_plan["music"]["queries"]), "variants": chosen_plan["music"]["queries"],
-        "desc": f"instrumental music bed under narration: {mood}", "min": 20.0, "max": 600.0, "slot_role": "music",
+        "desc": music_desc, "min": 20.0, "max": 600.0, "slot_role": "music",
         "part": None}]
     for t in used_types:
         needs.append({"key": f"hit:{t}", "role": "sfx", "scene": "all", "line": None, "label": t.capitalize(),
@@ -657,7 +668,11 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
     with ThreadPoolExecutor(max_workers=SEARCH_WORKERS) as pool:
         for need, cands in zip(needs, pool.map(search, needs)):
             need["cands"] = cands
+    if ref:      # the music candidates closest to the measured bed first (tempo, key, loops); the judge sees why
+        needs[0]["cands"] = sound_match.rank(needs[0]["cands"], ref)
     picks = sound.judge(cfg, SimpleNamespace(llm_dir=folder / "llm"), needs)
+    if ref and not sound_match.use_music(ref):
+        picks["music"] = None        # nothing plays under the reference reels' voices: no bed unless the creator picks one
 
     slots = {n["key"]: _slot(n["key"], n["slot_role"], n["label"], n["scene"] if n["slot_role"] in ("ambience", "sfx")
                              else None, n["line"] if n["slot_role"] == "sfx" else None, n["query"], n["cands"],
@@ -665,14 +680,96 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
     plan: dict[str, Any] = {"music": slots["music"], "hits": {t: slots[f"hit:{t}"] for t in used_types},
                             "parts": {}, "mix_stale": False, "rulebook_version": rulebook.version(),
                             "reel_kind": cfg.get("reel_kind")}
+    if ref:
+        plan["reference"] = _plan_reference(ref, settings)
     for p in script["parts"]:
         n = p["part"]
         plan["parts"][str(n)] = {
             "slots": [slots[need["key"]] for need in needs if need["part"] == n],
-            "hits": [{"scene": h["scene"], "line": h["line"], "type": type_of[h["key"]], "beat": h["beat"]}
-                     for h in hit_lines if h["part"] == n and h["key"] in type_of]}
+            "hits": [_plan_hit(h, type_of[h["key"]]) for h in hit_lines if h["part"] == n and h["key"] in type_of]}
     stories.write_json(folder / PLAN_FILE, plan)
     _mix_all(story_id, cfg, script, plan, step)
+
+
+# ------------------------------------------------------------------------------- the reference reels (decision 0036)
+
+
+def _reference(raw: dict[str, Any], cfg: dict, step: Step) -> dict[str, Any] | None:
+    """The story's reference sound: its look's reels, else the reel study's best reels of its format. A reference that
+    can't be found or measured never stops the step: the sound is then planned as before."""
+    try:
+        return sound_profile.for_story(raw, cfg, step)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[sound] no reference sound for {raw['id']}: {exc}")
+        return None
+
+
+def _plan_reference(ref: dict[str, Any], settings: dict[str, Any]) -> dict[str, Any]:
+    """What the sound plan keeps of the reference: enough to mix and show it again without measuring anything."""
+    return {"source": ref["source"], "reels": ref.get("reels") or [], "tracks": ref.get("tracks") or [],
+            "notes": ref.get("notes") or [], "pooled": ref["pooled"], "settings": settings,
+            "describe": sound_match.describe(ref)}
+
+
+def _bed_words(ref: dict[str, Any]) -> str:
+    bed = (ref.get("pooled") or {}).get("bed") or {}
+    words = [m["label"].lower().replace(" music", "") for m in bed.get("moods") or []][:2]
+    words += [g.lower() for g in bed.get("genres") or []][:2]
+    if bed.get("steady_beat") and bed.get("tempo_bpm"):
+        words.append(f"about {round(bed['tempo_bpm'])} BPM")
+    elif bed.get("kind") == "music" and bed.get("steady_beat") is False:
+        words.append("no steady beat")
+    return ", ".join(words) or str(bed.get("kind") or "")
+
+
+def _part_total(pdir: Path, lines: list[dict[str, Any]]) -> float:
+    """The part's length: its voice file (it carries the outro's silence), else the last line plus the tail."""
+    try:
+        return sound._wav_nframes(pdir / "audio_voice.wav") / voice.SR
+    except Exception:  # noqa: BLE001
+        return max(float(ln["end"]) for ln in lines) + TAIL
+
+
+def _shots(pdir: Path) -> list[dict[str, Any]] | None:
+    plan = stories.read_json(pdir / "plan.json")
+    return plan.get("shots") if isinstance(plan, dict) and plan.get("shots") else None
+
+
+def _reference_moments(story_id: str, script: dict[str, Any], ref: dict[str, Any], cfg: dict) -> list[dict[str, Any]]:
+    """The moments that get a hit, placed like the reference's hits (on its beats, cuts and lines, as often); a part
+    the reference can't place (no hit rate measured) keeps the classic turn and reveal lines."""
+    classic = _hit_lines(script)
+    out: list[dict[str, Any]] = []
+    for p in script["parts"]:
+        n = p["part"]
+        pdir = _pdir(story_id, n)
+        lines = stories.read_json(pdir / "lines.json") or []
+        placed = sound_match.place_hits(ref, p, lines, _shots(pdir), _part_total(pdir, lines), cfg) if lines else None
+        if placed is None:
+            out += [h for h in classic if h["part"] == n]
+            continue
+        for m in placed:
+            beat = m.get("beat") or ""
+            at = "cut" if beat == "cut" else "end" if beat == "end" else "line"
+            out.append({"key": m["key"], "part": n, "scene": m.get("scene"), "line": m.get("line"),
+                        "beat": beat if at != "line" else (beat or "line"), "at": at, "t": round(float(m["t"]), 3),
+                        "shot": m.get("shot"), "text": m.get("text") or "", "picture": m.get("picture") or ""})
+    return out
+
+
+def _moment_line(h: dict[str, Any]) -> str:
+    if h.get("at") == "cut":
+        return f"{h['key']} · picture cut at {h['t']:.1f} s · {h['text'] or '(between lines)'} — a new shot"
+    if h.get("at") == "end":
+        return f"{h['key']} · end · after the last line — the reel's last moment (a sting)"
+    return f"{h['key']} · {h['beat']} · {h['text']} — {h['picture']}"
+
+
+def _plan_hit(h: dict[str, Any], kind: str) -> dict[str, Any]:
+    if h.get("at") in ("cut", "end"):
+        return {"scene": None, "line": None, "type": kind, "beat": h["beat"], "at": h["at"], "t": h["t"],
+                "shot": h.get("shot"), "text": h.get("text") or ""}
+    return {"scene": h["scene"], "line": h["line"], "type": kind, "beat": h["beat"]}
 
 
 def _chosen(slot: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -704,9 +801,120 @@ def _mix_part(story_id: str, n: int, cfg: dict, plan: dict[str, Any], pplan: dic
 
 
 def _mix_job(job: Job, cfg: dict, plan: dict[str, Any], pplan: dict[str, Any]) -> None:
-    """Mix one job folder (a part, or a hook variant of it) from the story's sound plan."""
+    """Mix one job folder (a part, or a hook variant of it) from the story's sound plan. With reference reels
+    (decision 0036) the bed follows their moves, the mix is measured like them and its levels corrected toward theirs."""
     part = job.read_json("part.json")
     lines = job.read_json("lines.json")
+    ref = plan.get("reference")
+    if ref:
+        cfg = {**cfg, **(ref.get("settings") or {})}
+    sounds = _sounds_for(job, cfg, plan, pplan, part, lines)
+    job.write_json("sound.json", sounds)
+    job.path("credits.txt").write_text(sound.credits_text(sounds))
+    job.write_json("sound_misses.json", [])
+    if not ref:
+        sound.mix(job, cfg, part, lines, sounds)
+        measure_audio_file(job, "sound")
+        return
+    moves = sound_match.bed_moves({"pooled": ref["pooled"]}, _beat_lines(part, lines), _part_total(job.dir, lines), cfg)
+    sound.mix(job, cfg, part, lines, sounds, moves=moves)
+    passes = [{"settings": {k: _level(cfg, k) for k in MATCH_KEYS}}]
+    ours = measure_design(job)
+    for _ in range(int(sound_match.num(cfg, "match_correct_passes"))):
+        fix = sound_match.corrections(ref["pooled"], ours, cfg) if ours else {}
+        roles = {s["role"] for s in sounds}
+        if not roles & {"music", "ambience"}:    # no bed to turn up or down
+            fix.pop("mix_music_db", None)
+        if "sfx" not in roles:
+            fix.pop("mix_hit_db", None)
+        if not fix:
+            break
+        cfg = {**cfg, **_corrected(cfg, fix)}
+        passes[-1]["corrections"] = fix
+        sounds = _sounds_for(job, cfg, plan, pplan, part, lines)
+        job.write_json("sound.json", sounds)
+        sound.mix(job, cfg, part, lines, sounds, moves=moves)
+        passes.append({"settings": {k: _level(cfg, k) for k in MATCH_KEYS}})
+        ours = measure_design(job)
+    mp = job.read_json("mix_plan.json") if job.path("mix_plan.json").is_file() else {}
+    mp["match"] = {"source": ref["source"], "passes": passes,
+                   "compare": sound_match.compare(ref["pooled"], ours) if ours else []}
+    job.write_json("mix_plan.json", mp)
+    measure_audio_file(job, "sound")
+
+
+MATCH_KEYS = ("mix_music_db", "mix_ambience_db", "mix_duck_db", "mix_hit_db")
+# the range a correction may move each level in (the rulebook's match_* numbers)
+_RANGE = {"mix_music_db": ("match_music_db_min", "match_music_db_max"), "mix_hit_db": ("match_sfx_db_min", "match_sfx_db_max"),
+          "mix_duck_db": (None, "match_duck_db_max"), "mix_ambience_db": ("match_music_db_min", "match_music_db_max")}
+
+
+def _corrected(cfg: dict, fix: dict[str, float]) -> dict[str, float]:
+    """The levels moved by a correction, inside the rulebook's ranges. The bed between lines is the music and the
+    ambience together, so a bed correction moves both."""
+    out = {}
+    if "mix_music_db" in fix:
+        fix = {**fix, "mix_ambience_db": fix["mix_music_db"]}
+    for key, delta in fix.items():
+        if key not in _RANGE:
+            continue
+        lo_key, hi_key = _RANGE[key]
+        lo = sound_match.num(cfg, lo_key) if lo_key else 0.0
+        out[key] = round(max(lo, min(sound_match.num(cfg, hi_key), _level(cfg, key) + float(delta))), 1)
+    return out
+
+
+def _level(cfg: dict, key: str) -> float:
+    """A mix level; the hits' own level (set by reference reels) falls back to the sound effects' level."""
+    if key == "mix_hit_db":
+        return float(cfg.get("mix_hit_db", sound.mixv(cfg, "mix_sfx_db")))
+    return float(sound.mixv(cfg, key))
+
+
+def _beat_lines(part: dict[str, Any], lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """lines.json rows with each line's beat from part.json."""
+    beats = {(sc["id"], i): (ln.get("beat") or "") for sc in part.get("scenes") or []
+             for i, ln in enumerate(sc.get("lines") or []) if isinstance(ln, dict)}
+    return [{**ln, "beat": beats.get((ln["scene"], ln["i"]), "")} for ln in lines]
+
+
+def design_anatomy(part: dict[str, Any], lines: list[dict[str, Any]]) -> dict[str, Any]:
+    """Our part's beats in the reel study's anatomy shape, so our mix is measured exactly like a reference reel."""
+    rows = _beat_lines(part, lines)
+    hook = next((ln for ln in rows if ln["beat"] == "hook"), None)
+    reveal = next((ln for ln in rows if ln["beat"] == "reveal"), None)
+    return {"read": {
+        "hook": {"t": float(hook["start"])} if hook else {},
+        "turns": [{"t": float(ln["start"]), "kind": "turn"} for ln in rows if ln["beat"] == "turn"],
+        "payoff": {"t": float(reveal["start"])} if reveal else {},
+        "beats": [{"t0": float(ln["start"]), "t1": float(ln["end"]), "role": ln["beat"]} for ln in rows
+                  if ln["beat"] in ("hook", "cta", "rehook", "proof", "item")]}}
+
+
+def measure_design(job: Job) -> dict[str, Any] | None:
+    """Our final mix measured with the reference reels' sound measure (saved as sound_design.json, stamped with the
+    audio's mtime). Advice and correction only: a failure is logged and never fails the step."""
+    wav = job.path("audio.wav")
+    try:
+        part = job.read_json("part.json")
+        lines = job.read_json("lines.json")
+        words = job.read_json("words.json").get("words") if job.path("words.json").is_file() else None
+        cuts = [float(s["start"]) for s in _shots(job.dir) or [] if float(s["start"]) > 0.05]
+        m = sound_profile._game("sound_design").measure_file(wav, words=words, anatomy=design_anatomy(part, lines),
+                                                             cuts=cuts or None)
+    except Exception as e:  # noqa: BLE001 - advice only
+        print(f"[sound] couldn't measure the mix of {job.id} like the reference: {e}")
+        return None
+    if not m:
+        return None
+    m["audio_mtime"] = wav.stat().st_mtime
+    job.write_json("sound_design.json", m)
+    return m
+
+
+def _sounds_for(job: Job, cfg: dict, plan: dict[str, Any], pplan: dict[str, Any], part: dict[str, Any],
+                lines: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """sound.json for one job: the plan's picks placed on this job's own line times and cuts, at the config's levels."""
     by_line = {(ln["scene"], ln["i"]): ln for ln in lines}
     sdir = job.path("sound")
     sdir.mkdir(parents=True, exist_ok=True)
@@ -738,21 +946,37 @@ def _mix_job(job: Job, cfg: dict, plan: dict[str, Any], pplan: dict[str, Any]) -
             sounds.append(sound._record("sfx", slot["scene"], slot["line"], slot["query"], _as_pick(c), fetch(c),
                                         start, start + min(c["duration"], sound.mixv(cfg, "mix_sfx_max")), sound.mixv(cfg, "mix_sfx_db")))
             sfx_on.add((slot["scene"], slot["line"]))
+    ref = plan.get("reference")
+    lead_risers = bool(ref) and sound_match.bed_moves({"pooled": ref["pooled"]}, [], 1.0, cfg).get("riser_lead")
+    shots = {s["id"]: s for s in _shots(job.dir) or []} if ref else {}
     for h in pplan.get("hits") or []:
         slot = (plan.get("hits") or {}).get(h["type"])
         c = _chosen(slot)
-        ln = by_line.get((h["scene"], h["line"]))
-        if not c or ln is None or (h["scene"], h["line"]) in sfx_on:
+        if not c:
             continue
-        start = max(0.0, ln["start"] - sound.mixv(cfg, "mix_hit_lead"))
-        sounds.append(sound._record("sfx", h["scene"], h["line"], slot["query"], _as_pick(c), fetch(c), start,
-                                    start + min(c["duration"], sound.mixv(cfg, "mix_hit_play_max")),
-                                    sound.mixv(cfg, "mix_sfx_db") + (sound.mixv(cfg, "mix_reveal_boost_db") if h.get("beat") == "reveal" else 0)))
-    job.write_json("sound.json", sounds)
-    job.path("credits.txt").write_text(sound.credits_text(sounds))
-    job.write_json("sound_misses.json", [])
-    sound.mix(job, cfg, part, lines, sounds)
-    measure_audio_file(job, "sound")
+        at = h.get("at") or "line"
+        if at == "line":
+            ln = by_line.get((h["scene"], h["line"]))
+            if ln is None or (h["scene"], h["line"]) in sfx_on:
+                continue
+            t = float(ln["start"])
+        elif at == "cut":           # the cut's time in this job's own (re-timed) storyboard; a cut it lacks gets nothing
+            shot = shots.get(h.get("shot"))
+            if shot is None:
+                continue
+            t = float(shot["start"])
+        else:                       # the sting: right after the last word, as the bed stops
+            t = max(float(ln["end"]) for ln in lines) + sound_match.num(cfg, "match_end_cut_after_s")
+        if lead_risers and h["type"] == "riser":      # a riser builds into its moment and ends on it
+            dur = min(float(c["duration"]), sound_match.num(cfg, "match_riser_max_s"))
+            start, end = max(0.0, t - dur), t
+        else:
+            start = max(0.0, t - (0.0 if at == "end" else sound.mixv(cfg, "mix_hit_lead")))
+            end = start + min(c["duration"], sound.mixv(cfg, "mix_hit_play_max"))
+        sounds.append(sound._record("sfx", h.get("scene"), h.get("line"), slot["query"], _as_pick(c), fetch(c), start,
+                                    end, _level(cfg, "mix_hit_db")
+                                    + (sound.mixv(cfg, "mix_reveal_boost_db") if h.get("beat") == "reveal" else 0)))
+    return sounds
 
 
 # --------------------------------------------------------------------------------------------------- sound view
@@ -779,18 +1003,35 @@ def sound_view(story_id: str) -> StorySound:
             lines_of[n] = stories.read_json(_pdir(story_id, n) / "lines.json") or []
         text = {(ln["scene"], ln["i"]): ln.get("hinglish", "") for ln in lines_of[n]}
         pp = (plan.get("parts") or {}).get(str(n)) or {}
+        ref = plan.get("reference")
+        ours = _measured(_pdir(story_id, n), "sound_design.json", "audio.wav") if ref else None
         parts.append(SoundPart(
             part=n, title=p.get("title", ""), audio=audio, slots=[_slot_model(s) for s in pp.get("slots") or []],
             checks=rule_checks.sound_checks(_measured(_pdir(story_id, n), "sound_measure.json", "audio.wav"),
                                             *_kind_version(raw, _pdir(story_id, n))),
-            hits=[HitLine(scene=h["scene"], line=h["line"], type=h["type"], text=text.get((h["scene"], h["line"]), ""))
-                  for h in pp.get("hits") or []]))
+            hits=[HitLine(scene=h.get("scene"), line=h.get("line"), type=h["type"], at=h.get("at") or "line",
+                          t=h.get("t"), text=(h.get("text") or "") if h.get("at") in ("cut", "end")
+                          else text.get((h["scene"], h["line"]), ""))
+                  for h in pp.get("hits") or []],
+            match=[SoundMatchRow(**r) for r in sound_match.compare(ref["pooled"], ours)] if ours else []))
     if plan is None:
         return StorySound(planned=False, parts=parts)
     return StorySound(
         planned=True, music=_slot_model(plan["music"]) if plan.get("music") else None,
         hits=[_slot_model(plan["hits"][t]) for t in HIT_TYPES if t in (plan.get("hits") or {})], parts=parts,
-        mix_stale=bool(plan.get("mix_stale")))
+        mix_stale=bool(plan.get("mix_stale")), reference=_reference_model(plan.get("reference")))
+
+
+def _reference_model(ref: dict[str, Any] | None) -> SoundReference | None:
+    if not ref:
+        return None
+    src = ref.get("source") or {}
+    return SoundReference(
+        source=src.get("kind") or "study", label=src.get("label") or "",
+        reels=[SoundReferenceReel(**{k: r.get(k) for k in SoundReferenceReel.model_fields}) for r in ref.get("reels") or []],
+        applied=[LookApplied(**a) for a in ref.get("describe") or [] if a.get("label") != "Learnt from"],
+        tracks=[SoundTrack(**{k: t.get(k) for k in SoundTrack.model_fields}) for t in ref.get("tracks") or []],
+        notes=list(ref.get("notes") or []))
 
 
 def choose_sound(story_id: str, slot_id: str, freesound_id: int | None) -> StorySound:

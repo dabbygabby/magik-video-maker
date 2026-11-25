@@ -1,0 +1,159 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:17:17+05:30",
+ "duration_s": 67.22,
+ "speech_source": "words",
+ "speech_share": 0.996,
+ "phrases": 2,
+ "voice_lufs": -17.1,
+ "yamnet": true,
+ "bed": {
+  "kind": "none",
+  "in_pauses_lu": null,
+  "under_voice_lu": null,
+  "duck_db": null,
+  "duck_confidence": null,
+  "floor_under_voice_lu": -16.3,
+  "music_share": 0.229,
+  "music_in_pauses": null,
+  "music_under_voice": 0.264,
+  "tempo_bpm": 104.8,
+  "beat_confidence": 3.68,
+  "steady_beat": true,
+  "moods": [],
+  "genres": [
+   "Music for children",
+   "Glockenspiel",
+   "Mallet percussion"
+  ],
+  "brightness_hz": null,
+  "contour_db": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "energy_db": [
+   -0.1,
+   0.5,
+   -0.6,
+   0.2,
+   -0.4,
+   -0.4,
+   0.1,
+   0.3,
+   0.1,
+   0.2
+  ],
+  "arc": "flat"
+ },
+ "events": [
+  {
+   "t": 4.508,
+   "kind": "ding",
+   "label": "Doorbell",
+   "score": 0.199,
+   "level_lu": 3.3,
+   "stands_out_db": 0.7,
+   "dur_s": 0.0,
+   "on": []
+  },
+  {
+   "t": 11.947,
+   "kind": "ding",
+   "label": "Doorbell",
+   "score": 0.082,
+   "level_lu": 5.0,
+   "stands_out_db": 7.2,
+   "dur_s": 0.77,
+   "on": [
+    "story",
+    "turn"
+   ]
+  },
+  {
+   "t": 56.587,
+   "kind": "ding",
+   "label": "Beep, bleep",
+   "score": 0.059,
+   "level_lu": 5.1,
+   "stands_out_db": 8.8,
+   "dur_s": 0.86,
+   "on": [
+    "payoff",
+    "turn"
+   ]
+  },
+  {
+   "t": 63.547,
+   "kind": "ding",
+   "label": "Beep, bleep",
+   "score": 0.148,
+   "level_lu": 4.6,
+   "stands_out_db": 5.2,
+   "dur_s": 0.28,
+   "on": []
+  }
+ ],
+ "risers": [],
+ "dropouts": [],
+ "silences": [],
+ "silence_share": 0.0,
+ "hits": {
+  "per_10s": 0.6,
+  "kinds": {
+   "ding": 1.0
+  },
+  "level_lu": 4.8,
+  "stands_out_db": 6.2,
+  "on_cut_share": 0.0,
+  "on_line_share": 0.0,
+  "on_beat_share": 0.5,
+  "in_pause_share": 0.0,
+  "start_hit": false,
+  "riser_per_10s": 0.0,
+  "riser_into_beat_share": null,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": 7.44
+ },
+ "ending": {
+  "kind": "voice_to_end",
+  "voice_end_s": 67.22,
+  "tail_s": 0.0,
+  "silent_tail_s": 0.0,
+  "sting_t": null,
+  "fade_s": null,
+  "hard_cut": false
+ },
+ "cuts": [
+  14.5,
+  15.667,
+  17.333,
+  20.667,
+  24.0,
+  25.167,
+  26.5,
+  27.833,
+  29.0,
+  32.833,
+  34.5,
+  35.5,
+  37.167,
+  38.333,
+  43.667,
+  45.167,
+  46.667,
+  47.167,
+  49.833,
+  52.833,
+  54.667,
+  56.333
+ ]
+}

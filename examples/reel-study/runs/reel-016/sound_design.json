@@ -1,0 +1,193 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:17:04+05:30",
+ "duration_s": 102.47,
+ "speech_source": "words",
+ "speech_share": 0.912,
+ "phrases": 33,
+ "voice_lufs": -17.4,
+ "yamnet": true,
+ "bed": {
+  "kind": "ambience",
+  "in_pauses_lu": -13.4,
+  "under_voice_lu": -13.4,
+  "duck_db": 0.0,
+  "duck_confidence": "low",
+  "floor_under_voice_lu": -23.8,
+  "music_share": 0.207,
+  "music_in_pauses": null,
+  "music_under_voice": 0.287,
+  "tempo_bpm": 86.3,
+  "beat_confidence": 3.67,
+  "steady_beat": true,
+  "moods": [],
+  "genres": [
+   "Music for children",
+   "Glockenspiel",
+   "Mallet percussion"
+  ],
+  "brightness_hz": 658.0,
+  "contour_db": [
+   1.8,
+   -1.2,
+   -2.6,
+   1.1,
+   0.3,
+   0.5,
+   -2.2,
+   2.8,
+   -1.4,
+   -0.3
+  ],
+  "energy_db": [
+   0.3,
+   0.2,
+   0.2,
+   0.1,
+   0.3,
+   -0.5,
+   0.6,
+   -0.6,
+   -0.6,
+   -0.3
+  ],
+  "arc": "flat"
+ },
+ "events": [
+  {
+   "t": 29.707,
+   "kind": "ding",
+   "label": "Beep, bleep",
+   "score": 0.031,
+   "level_lu": 4.4,
+   "stands_out_db": 4.7,
+   "dur_s": 0.6,
+   "on": []
+  },
+  {
+   "t": 41.227,
+   "kind": "ding",
+   "label": "Chime",
+   "score": 0.059,
+   "level_lu": 5.7,
+   "stands_out_db": 14.8,
+   "dur_s": 0.26,
+   "on": [
+    "line_start",
+    "pause"
+   ]
+  },
+  {
+   "t": 47.468,
+   "kind": "ding",
+   "label": "Chime",
+   "score": 0.031,
+   "level_lu": 3.2,
+   "stands_out_db": 11.0,
+   "dur_s": 0.51,
+   "on": []
+  },
+  {
+   "t": 54.907,
+   "kind": "ding",
+   "label": "Beep, bleep",
+   "score": 0.031,
+   "level_lu": 2.5,
+   "stands_out_db": 6.5,
+   "dur_s": 0.54,
+   "on": []
+  }
+ ],
+ "risers": [],
+ "dropouts": [],
+ "silences": [
+  {
+   "t0": 7.5,
+   "t1": 7.85
+  },
+  {
+   "t0": 22.35,
+   "t1": 22.65
+  },
+  {
+   "t0": 72.85,
+   "t1": 73.2
+  },
+  {
+   "t0": 74.95,
+   "t1": 75.25
+  },
+  {
+   "t0": 80.3,
+   "t1": 80.65
+  },
+  {
+   "t0": 82.6,
+   "t1": 83.0
+  },
+  {
+   "t0": 86.65,
+   "t1": 86.95
+  },
+  {
+   "t0": 88.3,
+   "t1": 88.7
+  },
+  {
+   "t0": 91.65,
+   "t1": 92.0
+  },
+  {
+   "t0": 94.95,
+   "t1": 95.3
+  },
+  {
+   "t0": 96.8,
+   "t1": 97.1
+  },
+  {
+   "t0": 100.75,
+   "t1": 102.45
+  }
+ ],
+ "silence_share": 0.053,
+ "hits": {
+  "per_10s": 0.39,
+  "kinds": {
+   "ding": 1.0
+  },
+  "level_lu": 3.8,
+  "stands_out_db": 8.8,
+  "on_cut_share": 0.0,
+  "on_line_share": 0.25,
+  "on_beat_share": 0.0,
+  "in_pause_share": 0.25,
+  "start_hit": false,
+  "riser_per_10s": 0.0,
+  "riser_into_beat_share": null,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": 7.44
+ },
+ "ending": {
+  "kind": "cut_to_silence",
+  "voice_end_s": 100.8,
+  "tail_s": 1.67,
+  "silent_tail_s": 1.66,
+  "sting_t": null,
+  "fade_s": null,
+  "hard_cut": true
+ },
+ "cuts": [
+  1.167,
+  17.0,
+  22.0,
+  24.167,
+  26.667,
+  28.333,
+  32.667,
+  51.5,
+  52.0,
+  69.333
+ ]
+}

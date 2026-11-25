@@ -23,7 +23,9 @@ from reelgen.job import Job, StageError
 from reelgen.voice import SR, loudnorm_wav
 
 SEARCH_URL = "https://freesound.org/apiv2/search/text/"
-FIELDS = "id,name,username,license,duration,previews,avg_rating,num_downloads,tags,description"
+# bpm, key, loopable and category let the sound step match a music bed to measured reference reels (decision 0036)
+FIELDS = ("id,name,username,license,duration,previews,avg_rating,num_downloads,tags,description,"
+          "bpm,bpm_confidence,tonality,loopable,category")
 
 VOICE_LUFS = -16.0
 AMBIENCE_DB = -20.0
@@ -244,7 +246,8 @@ def judge(cfg: dict, job, needs: list[dict]) -> dict:
         for c in n["cands"]:
             tags = ", ".join((c.get("tags") or [])[:10])
             desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c.get("description") or ""))[:160]
-            lines.append(f"    id {c['id']}: \"{c['name']}\" ({float(c['duration']):.1f}s) tags: {tags} | {desc}")
+            fit = f" | fits the reference reels: {c['_fit_reason']}" if c.get("_fit_reason") else ""
+            lines.append(f"    id {c['id']}: \"{c['name']}\" ({float(c['duration']):.1f}s) tags: {tags} | {desc}{fit}")
         if not n["cands"]:
             lines.append("    (no candidates)")
     schema = {"type": "object", "additionalProperties": False, "required": ["picks"], "properties": {
@@ -456,11 +459,40 @@ def duck_expr(windows: list[tuple[float, float]], depth_db: float = DUCK_DB, ram
     return f"1-{depth:.4f}*{e}"
 
 
+def curve_expr(points: list) -> str:
+    """ffmpeg expression for the linear gain of a dB curve, piecewise linear through [t, db] points."""
+    pts = sorted((float(t), float(db)) for t, db in points)
+    if not pts:
+        return "1"
+    if len(pts) == 1:
+        return f"pow(10,{pts[0][1]:.3f}/20)"
+    e = f"{pts[-1][1]:.3f}"
+    for (t0, d0), (t1, d1) in reversed(list(zip(pts, pts[1:]))):
+        seg = f"{d0:.3f}+({d1 - d0:.3f})*(t-{t0:.3f})/{max(t1 - t0, 1e-3):.3f}"
+        e = f"if(lt(t,{t1:.3f}),{seg},{e})"
+    return f"pow(10,(if(lt(t,{pts[0][0]:.3f}),{pts[0][1]:.3f},{e}))/20)"
+
+
+def dips_expr(dips: list, bed_end: float | None = None) -> str:
+    """ffmpeg gain expression: the bed dips (depth dB) over [t0, t1] with 0.05 s ramps, and ends at bed_end."""
+    r = 0.05
+    terms = []
+    for t0, t1, depth in dips or []:
+        k = 1 - 10 ** (-float(depth) / 20)
+        w = f"clip(min((t-{float(t0) - r:.3f})/{r},({float(t1) + r:.3f}-t)/{r}),0,1)"
+        terms.append(f"(1-{k:.4f}*{w})")
+    if bed_end is not None:
+        terms.append(f"clip(({float(bed_end) + r:.3f}-t)/{r},0,1)")
+    return "*".join(terms) if terms else "1"
+
+
 def build_mix(total_samples: int, voice: str, ambs: list[dict], sfxs: list[dict],
               speech: list[tuple[float, float]], duck_db: float = DUCK_DB, sr: int = SR,
-              duck_ramp: float = DUCK_RAMP, sfx_max: float = SFX_MAX, sfx_tail_fade: float = 0.25) -> tuple[list[str], str]:
+              duck_ramp: float = DUCK_RAMP, sfx_max: float = SFX_MAX, sfx_tail_fade: float = 0.25,
+              moves: dict | None = None) -> tuple[list[str], str]:
     """(input args, filter_complex) producing [out]. Each stream is padded/trimmed to total_samples.
     ambs: {file,start,end,fade_in,fade_out,applied_db}; sfxs: {file,start,dur,applied_db}."""
+    moves = moves or {}
     args = ["-i", voice]
     parts: list[str] = []
     fin = f"apad=whole_len={total_samples},atrim=end_sample={total_samples}"
@@ -476,7 +508,10 @@ def build_mix(total_samples: int, voice: str, ambs: list[dict], sfxs: list[dict]
             chain.append(f"afade=t=in:st=0:d={a['fade_in']:.3f}")
         if a["fade_out"] > 0:
             chain.append(f"afade=t=out:st={max(0.0, L - a['fade_out']):.3f}:d={a['fade_out']:.3f}")
-        chain += [f"volume={a['applied_db']:.2f}dB", f"adelay={round(a['start'] * 1000)}:all=1", fin]
+        chain.append(f"volume={a['applied_db']:.2f}dB")
+        if moves.get("contour") and a.get("music"):
+            chain.append(f"volume='{curve_expr(moves['contour'])}':eval=frame")
+        chain += [f"adelay={round(a['start'] * 1000)}:all=1", fin]
         parts.append(f"[{idx}:a]{','.join(chain)}[a{idx}]")
         amb_labels.append(f"[a{idx}]")
         idx += 1
@@ -485,7 +520,9 @@ def build_mix(total_samples: int, voice: str, ambs: list[dict], sfxs: list[dict]
             parts.append(f"{''.join(amb_labels)}amix=inputs={len(amb_labels)}:normalize=0:duration=longest[ambsum]")
         else:
             parts.append(f"{amb_labels[0]}anull[ambsum]")
-        parts.append(f"[ambsum]volume='{duck_expr(speech, duck_db, duck_ramp)}':eval=frame[amb]")
+        dips = dips_expr(moves.get("dips"), moves.get("bed_end"))
+        extra = f",volume='{dips}':eval=frame" if dips != "1" else ""
+        parts.append(f"[ambsum]volume='{duck_expr(speech, duck_db, duck_ramp)}':eval=frame{extra}[amb]")
         mix_labels.append("[amb]")
     for s in sfxs:
         args += ["-i", s["file"]]
@@ -527,7 +564,8 @@ def applied_gain(target_rel_db: float, lufs: float | None, peak: float | None, s
     return max(-40.0, min(40.0, g))
 
 
-def mix(job: Job, cfg: dict, part: dict, lines: list[dict], sounds: list[dict]) -> Path:
+def mix(job: Job, cfg: dict, part: dict, lines: list[dict], sounds: list[dict],
+        moves: dict | None = None) -> Path:
     voice = job.path("audio_voice.wav")
     if not voice.exists():
         raise StageError("missing audio_voice.wav (voice step first)")
@@ -544,7 +582,8 @@ def mix(job: Job, cfg: dict, part: dict, lines: list[dict], sounds: list[dict]) 
         lufs, peak = measure(f)
         if s["role"] == "music":       # one bed under the whole part, looped, faded at both ends
             ambs.append({"file": str(f), "start": 0.0, "end": total, "fade_in": mixv(cfg, "mix_music_fade_in"),
-                         "fade_out": mixv(cfg, "mix_music_fade_out"), "applied_db": applied_gain(s["gain_db"], lufs, peak, voice_lufs=vl),
+                         "fade_out": (moves["end_fade"] if moves and isinstance(moves.get("end_fade"), (int, float))
+                                      else mixv(cfg, "mix_music_fade_out")), "applied_db": applied_gain(s["gain_db"], lufs, peak, voice_lufs=vl),
                          "scene": None, "freesound_id": s["freesound_id"], "music": True})
         elif s["role"] == "ambience":
             w = awins.get(s["scene"], {"start": s["start"], "end": s["end"], "fade_in": edge, "fade_out": edge})
@@ -558,7 +597,7 @@ def mix(job: Job, cfg: dict, part: dict, lines: list[dict], sounds: list[dict]) 
     speech = merge_speech(lines)
     duck = mixv(cfg, "mix_duck_db")
     args, fc = build_mix(total_n, str(voice), ambs, sfxs, speech, duck, duck_ramp=mixv(cfg, "mix_duck_ramp"),
-                         sfx_max=mixv(cfg, "mix_sfx_max"), sfx_tail_fade=mixv(cfg, "mix_sfx_tail_fade"))
+                         sfx_max=mixv(cfg, "mix_sfx_max"), sfx_tail_fade=mixv(cfg, "mix_sfx_tail_fade"), moves=moves)
     raw = job.path(".mix_raw.wav")
     try:
         media.run(["ffmpeg", "-hide_banner", "-nostdin", "-y", *args, "-filter_complex", fc, "-map", "[out]",
@@ -570,7 +609,7 @@ def mix(job: Job, cfg: dict, part: dict, lines: list[dict], sounds: list[dict]) 
     job.write_json("mix_plan.json", {
         "duration": round(total, 3), "voice_lufs": vl, "duck_db": duck,
         "speech_windows": [[round(a, 3), round(b, 3)] for a, b in speech],
-        "ambience": ambs, "sfx": sfxs, "filter_complex": fc})
+        "ambience": ambs, "sfx": sfxs, "filter_complex": fc, **({"moves": moves} if moves is not None else {})})
     return final
 
 

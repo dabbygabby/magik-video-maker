@@ -1,0 +1,147 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:17:15+05:30",
+ "duration_s": 41.58,
+ "speech_source": "words",
+ "speech_share": 0.997,
+ "phrases": 2,
+ "voice_lufs": -16.7,
+ "yamnet": true,
+ "bed": {
+  "kind": "none",
+  "in_pauses_lu": null,
+  "under_voice_lu": null,
+  "duck_db": null,
+  "duck_confidence": null,
+  "floor_under_voice_lu": -25.7,
+  "music_share": 0.0,
+  "music_in_pauses": null,
+  "music_under_voice": 0.0,
+  "tempo_bpm": 72.0,
+  "beat_confidence": 3.07,
+  "steady_beat": false,
+  "moods": [],
+  "genres": [],
+  "brightness_hz": null,
+  "contour_db": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "energy_db": [
+   0.7,
+   -1.0,
+   -0.2,
+   0.8,
+   -0.8,
+   0.0,
+   -0.1,
+   0.1,
+   -0.3,
+   0.4
+  ],
+  "arc": "flat"
+ },
+ "events": [
+  {
+   "t": 24.668,
+   "kind": "ding",
+   "label": "Ding",
+   "score": 0.059,
+   "level_lu": 3.0,
+   "stands_out_db": 5.7,
+   "dur_s": 0.46,
+   "on": [
+    "cut",
+    "turn"
+   ]
+  },
+  {
+   "t": 26.828,
+   "kind": "ding",
+   "label": "Ding",
+   "score": 0.031,
+   "level_lu": 2.2,
+   "stands_out_db": 3.6,
+   "dur_s": 0.17,
+   "on": []
+  },
+  {
+   "t": 32.347,
+   "kind": "ding",
+   "label": "Beep, bleep",
+   "score": 0.031,
+   "level_lu": 5.0,
+   "stands_out_db": 16.9,
+   "dur_s": 0.19,
+   "on": [
+    "payoff"
+   ]
+  },
+  {
+   "t": 33.307,
+   "kind": "ding",
+   "label": "Beep, bleep",
+   "score": 0.043,
+   "level_lu": 6.8,
+   "stands_out_db": 5.7,
+   "dur_s": 0.0,
+   "on": []
+  }
+ ],
+ "risers": [],
+ "dropouts": [],
+ "silences": [],
+ "silence_share": 0.0,
+ "hits": {
+  "per_10s": 0.96,
+  "kinds": {
+   "ding": 1.0
+  },
+  "level_lu": 4.0,
+  "stands_out_db": 5.7,
+  "on_cut_share": 0.25,
+  "on_line_share": 0.0,
+  "on_beat_share": 0.5,
+  "in_pause_share": 0.0,
+  "start_hit": false,
+  "riser_per_10s": 0.0,
+  "riser_into_beat_share": null,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": 2.16
+ },
+ "ending": {
+  "kind": "voice_to_end",
+  "voice_end_s": 41.58,
+  "tail_s": 0.0,
+  "silent_tail_s": 0.0,
+  "sting_t": null,
+  "fade_s": null,
+  "hard_cut": false
+ },
+ "cuts": [
+  3.167,
+  4.667,
+  5.833,
+  7.5,
+  11.5,
+  13.333,
+  15.333,
+  17.333,
+  20.0,
+  23.167,
+  24.833,
+  29.333,
+  30.833,
+  35.5,
+  37.333
+ ]
+}
