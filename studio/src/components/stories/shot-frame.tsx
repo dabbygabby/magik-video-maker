@@ -27,7 +27,7 @@ export function ShotFrame({ shot }: { shot: StoryboardShot }) {
           )}
           {props.map((p) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={p.id} src={p.src} alt={p.id} draggable={false} loading="lazy" className="absolute max-w-none" style={boxStyle(p)} />
+            <img key={p.id} src={p.src} alt={p.id} draggable={false} loading="lazy" className="absolute max-w-none" style={{ ...boxStyle(p), transform: p.flip ? "scaleX(-1)" : undefined }} />
           ))}
           {actors.map((a) => (
             // eslint-disable-next-line @next/next/no-img-element

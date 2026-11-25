@@ -690,12 +690,30 @@ def test_kit_walk_to_swings_legs_in_alternation():
     assert move["to"]["ease"] == "power1.inOut"                      # eased at both ends
     ll, lr = _tw(calls, "s1-hero-leg-l", "fromTo"), _tw(calls, "s1-hero-leg-r", "fromTo")
     assert len(ll) == len(lr) == 4                                   # 2 s at 2 steps/s
-    assert [c["to"]["rotation"] for c in ll] == [18, -18, 18, 0]     # swings +-18 and settles
-    assert [c["to"]["rotation"] for c in lr] == [-18, 18, -18, 0]    # the other leg in alternation
+    # facing the camera the legs swing only +-8 (decision 0032: a bigger sideways swing waddled) and settle
+    assert [c["to"]["rotation"] for c in ll] == [8, -8, 8, 0]
+    assert [c["to"]["rotation"] for c in lr] == [-8, 8, -8, 0]       # the other leg in alternation
     assert [c["t"] for c in ll] == [1.0, 1.5, 2.0, 2.5]
     assert ll[0]["to"]["svgOrigin"] == "271 640" and lr[0]["to"]["svgOrigin"] == "329 640"
     bob = [c for c in _tw(calls, "s1-hero-body", "fromTo") if c["to"].get("y") is not None]
     assert len(bob) == 8 and bob[0]["to"]["y"] == -6 and bob[1]["to"]["y"] == 0
+
+
+def test_kit_walk_in_profile_strides_and_swings_the_arms():
+    """Decision 0032: in the side view the legs swing +-24 forward and back, each arm against its own leg, and the
+    step count follows the distance (a stride of 0.8 leg lengths), bounded by 0.28-0.6 s a step."""
+    piv = {"body": [300, 880], "head": [300, 350], "arm-l": [300, 382], "arm-r": [300, 382],
+           "leg-l": [300, 640], "leg-r": [300, 640]}
+    side = [{"id": "s1-hero", "view": "side", "pose": "standing", "facing": "right", "origin": "300px 880px", "pivots": piv}]
+    shot = {"id": "s1", "start": 0.0, "end": 8.0, "characters": [
+        {"id": "hero", "actions": [{"do": "walk_to", "x": 0.85, "y": 0.8, "t": 1.0, "dur": 3.0}]}]}
+    calls = run_kit(_mini_reel([shot], actors={"s1": {"hero": _hero_info(variants=side)}}))
+    ll, al, ar = ([c for c in _tw(calls, f"s1-hero-{p}", "fromTo") if c["t"] >= 1.0]       # the walk's own swings
+                  for p in ("leg-l", "arm-l", "arm-r"))
+    assert len(ll) == 5                       # 648 px at a 192 px stride, but at most 0.6 s a step: 5 steps in 3 s
+    assert [c["to"]["rotation"] for c in ll] == [24, -24, 24, -24, 0]
+    assert [c["to"]["rotation"] for c in al] == [-18, 18, -18, 18, 0]  # against the leg on its side
+    assert [c["to"]["rotation"] for c in ar] == [18, -18, 18, -18, 0]
 
 
 def test_kit_walk_without_legs_only_bobs_and_chains_walks():

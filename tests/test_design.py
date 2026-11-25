@@ -268,7 +268,7 @@ def test_views(tmp_path, stub):
     design.ensure_rig_upgrade(bp, CFG)
     FakeLLM.calls.clear()
     res = design.ensure_views(bp, CFG, characters=["mohit"])
-    assert list(res["done"]) == ["mohit"]
+    assert list(res["done"]) == ["mohit/three_quarter"]      # keyed by character and angle (decision 0030)
     v = FakeLLM.calls[0]["vars"]
     assert FakeLLM.calls[0]["name"] == "s4_view_svg" and v["front_svg"] == UP
     assert v["character"]["id"] == "mohit" and not ({"svg", "rig", "poses", "views"} & set(v["character"]))
@@ -277,12 +277,12 @@ def test_views(tmp_path, stub):
     assert tq["svg"] == "characters/mohit_three_quarter.svg" and tq["viewbox"] == [600, 900] and tq["ground"] == [300, 880]
     assert tq["rig"]["head_bbox"] == [205, 100, 190, 240] and tq["rig"]["hands"]["l"] == [213.0, 655.0] and "legs" in tq["rig"]
     FakeLLM.calls.clear()
-    assert design.ensure_views(bp, CFG, characters=["mohit"])["skipped"] == ["mohit"] and FakeLLM.calls == []
+    assert design.ensure_views(bp, CFG, characters=["mohit"])["skipped"] == ["mohit/three_quarter"] and FakeLLM.calls == []
     design.ensure_views(bp, CFG, characters=["mohit"], force=True)
     assert len(FakeLLM.calls) == 1
     FakeLLM.reply = lambda n, v, a: BASE            # no legs -> rejected
     res = design.ensure_views(bp, CFG, characters=["kavita"])
-    assert "leg-l" in res["failed"]["kavita"]
+    assert "leg-l" in res["failed"]["kavita/three_quarter"]
 
 
 def test_props(tmp_path, stub):

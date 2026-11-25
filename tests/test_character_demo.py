@@ -24,7 +24,7 @@ def test_a_rigged_character_plays_every_gesture_a_drawing_only_the_old_arm_moves
     played = {do for s in drawn for do, _, _ in s.get("acting") or []}
     assert not played & set(rigmod.gesture_names()) and {"arm_raise_r", "point_l"} <= played
     for segs in (ct.segments(RAVI, True), drawn):
-        assert {"Talking", "Scared", "Walking", "Turning"} <= {s["label"] for s in segs}
+        assert {"Talking", "Scared", "Walking right and back", "Turning"} <= {s["label"] for s in segs}
 
 
 def test_labels_name_the_side_once():
@@ -35,7 +35,7 @@ def test_labels_name_the_side_once():
 def test_extra_views_and_stances_get_their_own_moves():
     c = {**RAVI, "views": {"three_quarter": {"svg": "x.svg"}}, "poses": {"standing": {}, "sitting": {}}}
     labels = [s["label"] for s in ct.segments(c, False)]
-    assert "Three-quarter view" in labels and "Sitting" in labels and "Standing" not in labels
+    assert "Turnaround: three-quarter" in labels and "Sitting" in labels and "Standing" not in labels
 
 
 def test_plan_is_one_shot_with_known_moves_labels_and_talk():
@@ -47,7 +47,8 @@ def test_plan_is_one_shot_with_known_moves_labels_and_talk():
     (actor,) = shot["characters"]
     assert all(a["do"] in s5_plan.ACTIONS for a in actor["acting"])
     assert all(0 < a["t"] and a["t"] + a["dur"] < plan["duration"] for a in actor["acting"])
-    assert [a["kind"] for a in actor["actions"]] == ["walk_to", "turn", "walk_to", "turn", "turn"]
+    kinds = [a["kind"] for a in actor["actions"]]
+    assert kinds.count("walk_to") == 2 and kinds.count("turn") >= 2       # walks get their own turns (decision 0032)
     assert actor["speaking"] == [{"start": a, "end": b} for a, b in talk] and len(talk) == 2
     caps = plan["captions"]
     assert [c["text"] for c in caps] == [s["label"] for s in segs]

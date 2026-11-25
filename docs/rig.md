@@ -42,7 +42,11 @@ Gestures and reaches only show while the character is in a rigged drawing (stand
 - Only Arjun has a rig. The converter (`experiments/rig/rig_arjun.py`) reads his drawing by element order; other
   characters need rig-ready drawings from the cast step or a general converter.
 - The three-quarter view has no rig, so the planner is told to keep a gesturing character in front view.
-- Walking is still the old stiff-leg swing. The prototype's stepping walk is not wired in.
+- Walking (decisions 0032, 0033): a walk across the frame turns the character to its side drawing (`reelgen/walks.py`).
+  A side view with its own rig (`rig_convert.convert(view="side")`, bible `views.side.hose`, made when the angle is
+  drawn) walks through `Rig.walk` in hose.js: feet planted where they land, knees bending forward, the pelvis bob, arms
+  against the legs and the trailing foot closing up. A side view without a rig (no legs to bend, e.g. under a long
+  skirt), the three-quarter and the back still swing as one piece round the hips (`kit.js walkTo`).
 - One gesture at a time per character: a new one replaces the one in progress.
 - A reach to a prop uses where the character and the prop stand when the shot starts (or after a finished walk); it
   does not follow a prop that moves.

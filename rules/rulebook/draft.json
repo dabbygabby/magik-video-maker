@@ -1,5 +1,5 @@
 {
- "version": 11,
+ "version": 13,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -5707,6 +5707,69 @@
      "version": 10,
      "date": "2026-11-25",
      "change": "Added: Animation builds the scripted scare and keeps words inside the frame (creator, 25 Nov)"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.camera-angles",
+   "title": "Characters face a direction; the camera picks the drawing",
+   "source": "creator",
+   "evidence": "Creator, 25 Nov 2026: shots should come from side angles and 45°, and a walk should turn the character instead of sliding sideways (decision 0031, angles phase 2).",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.shot-characters",
+     "order": 20,
+     "text": "- **`heading`: where each character faces in the place, not which drawing.** Give every character a `heading`, seen from that place's front camera: `camera`, `camera_right`, `right`, `away_right`, `away`, `away_left`, `left`, `camera_left`. Keep a person's heading the same across the shots of one moment: two people talking face each other (`right` and `left`), someone walking to the right faces `right`. Each set angle lists its `camera` (front, 45°, side or reverse); code turns heading + camera into the drawing and its mirroring, so the same blocking reads right from every angle: from a side or 45° camera the talkers are profiles or three-quarters, from the reverse we see their backs. A `turn` takes a new `heading` the same way. Use `view` / `facing` only for a character without a heading. Gestures and reaches play only when the character faces the shot's camera: `camera` on a front angle, `camera_right` on 45° from the right, `right` on a side from the right, `away` on the reverse."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 12,
+     "date": "2026-11-25",
+     "change": "Added"
+    },
+    {
+     "version": 12,
+     "date": "2026-11-25",
+     "change": "Added: Characters face a heading; each set angle has a camera; code picks the drawing (decision 0031)"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.prop-headings",
+   "title": "A free-standing prop faces somewhere too; held props turn with their holder",
+   "source": "creator",
+   "evidence": "Creator, 25 Nov 2026: props get other angles when a shot needs one (decision 0034, angles phase 4).",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "placements": [
+    {
+     "section": "s5_plan_script.shot-characters",
+     "order": 21,
+     "text": "- **A prop that stands on its own faces somewhere too.** Each library prop says how it is `drawn` and which `heading` keeps it that way. Leave a prop's `heading` empty to keep it as drawn; give one when the story puts it facing another way (the taxi pulls up towards the camera: `camera`; the TV faces the sofa: the sofa's direction), the same words as a character's heading and the same for every shot of one moment. Code picks the prop's drawing from its heading and the shot's camera, so from a side camera a car parked across the frame is seen head-on. A held prop has no heading: it turns with the hand that holds it."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 13,
+     "date": "2026-11-25",
+     "change": "Added: Props face a heading; code picks their drawing from it and the shot's camera (decision 0034)."
     }
    ]
   }

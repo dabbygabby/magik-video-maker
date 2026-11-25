@@ -53,8 +53,9 @@ def _pivot(el):
     return (float(m.group(1)), float(m.group(2))) if m else None
 
 
-def validate_svg(text: str, viewbox: tuple = (600, 900)) -> list[str]:
-    """Return a list of problems ([] = valid). `viewbox` is the expected (width, height)."""
+def validate_svg(text: str, viewbox: tuple = (600, 900), empty_ok: set[str] | frozenset = frozenset()) -> list[str]:
+    """Return a list of problems ([] = valid). `viewbox` is the expected (width, height). `empty_ok`: required parts
+    that may be empty groups (a turned view hides them: the far eye in a profile, the face from behind)."""
     vbox = (0.0, 0.0, float(viewbox[0]), float(viewbox[1]))
     vbs = f"0 0 {vbox[2]:g} {vbox[3]:g}"
     probs: list[str] = []
@@ -128,7 +129,7 @@ def validate_svg(text: str, viewbox: tuple = (600, 900)) -> list[str]:
         found[part] = el
         if _local(el.tag) != "g":
             probs.append(f'#{part} must be a <g>, not <{_local(el.tag)}>')
-        elif not any(_local(d.tag) in SHAPES for d in el.iter()):
+        elif part not in empty_ok and not any(_local(d.tag) in SHAPES for d in el.iter()):
             probs.append(f'#{part} contains no drawn shape (path/circle/ellipse/rect/...); it must have visible content')
 
     def need_inside(part: str, anc: str):

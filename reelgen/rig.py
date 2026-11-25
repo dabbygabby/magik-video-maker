@@ -90,9 +90,51 @@ def _scaled(pose: dict, s: float) -> dict:
     return out
 
 
+PROFILE = {"facing": "right"}   # a side-view rig is drawn facing the viewer's right (decision 0033)
+_ARM_ANGLES = ("shoulder", "elbow", "wrist")
+
+
+def is_profile(rig: dict | None) -> bool:
+    return bool(rig) and rig.get("view") == "side"
+
+
+def _swap_sides(pose: dict) -> dict:
+    """The same pose done by the other arm, nothing mirrored (seen from the side, left and right are near and far)."""
+    out = {}
+    for k, v in pose.items():
+        if k.startswith("reach_") and isinstance(v, (list, tuple)) and v and isinstance(v[0], str):
+            v = [_swap(v[0]), *v[1:]]
+        out[_swap(k)] = v
+    return out
+
+
+def profile_pose(pose: dict) -> dict:
+    """A front gesture as a profile pose facing right. The library counts an arm's angles outward from the body; in a
+    right-facing profile "outward" is forward for the right arm and backward for the left one, so the left arm's
+    angles change sign and both arms do the gesture forward. Body numbers (lean, nod, shrug...) keep their meaning:
+    a lean is a bow forward, a head tilt a nod."""
+    out = {}
+    for k, v in pose.items():
+        m = _SIDE.match(k)
+        if m and m.group(2) == "l" and m.group(1) in _ARM_ANGLES and isinstance(v, (int, float)):
+            v = -v
+        out[k] = v
+    return out
+
+
 def poses_for(rig: dict) -> dict[str, dict]:
     s = scale_of(rig)
-    table: dict[str, dict] = {STANCE: {}, "standing": {}}
+    if is_profile(rig):
+        table: dict[str, dict] = {STANCE: dict(PROFILE), "standing": dict(PROFILE)}
+        for name, g in library()["gestures"].items():
+            base = _scaled(g["pose"], s)
+            if g.get("sided"):
+                table[f"{name}_r"] = {"from": STANCE, **profile_pose(base)}
+                table[f"{name}_l"] = {"from": STANCE, **profile_pose(_swap_sides(base))}
+            else:
+                table[name] = {"from": STANCE, **profile_pose(base)}
+        return table
+    table = {STANCE: {}, "standing": {}}
     for name, g in library()["gestures"].items():
         base = _scaled(g["pose"], s)
         if g.get("sided"):

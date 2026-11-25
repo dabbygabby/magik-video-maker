@@ -17,6 +17,8 @@ import numpy as np
 
 from reelgen import composer, render
 from reelgen import rig as rigmod
+from reelgen import views as vw
+from reelgen import walks
 from reelgen.job import WORK, Job
 from reelgen.voice import SR, write_wav
 
@@ -26,7 +28,7 @@ SET_W, SET_H, GROUND_Y = 1296, 2304, 1500     # the set's viewBox; the ground li
 FEET_Y = 0.681
 END_HOLD = 0.6
 ZOOM, FOCUS_Y = 1.3, 0.47                      # the whole figure, larger, with room to walk
-WALK_X = 0.66                                  # where the walk turns back: inside the zoomed frame
+WALK_X = 0.72                                  # where the walk turns back: inside the zoomed frame
 # the labels sit low, below the feet, so they never cover the body (the reels' captions sit mid-frame)
 LABELS = {"caption_band_y": 1340, "caption_width": 900, "caption_font_size": 60}
 SHOT = "t1"
@@ -66,16 +68,21 @@ def segments(bchar: dict, rigged: bool) -> list[dict]:
     gestures = rigmod.gesture_names() if rigged else ["arm_raise_r", "arm_raise_l", "point_r", "point_l"]
     segs += [{"label": _hum(g), "dur": 1.5, "acting": [(g, 0.1, 0.9)]} for g in gestures]
     segs += [
-        {"label": "Walking", "dur": 3.4, "actions": [
-            {"kind": "walk_to", "t": 0.1, "dur": 1.4, "x": WALK_X, "y": FEET_Y},
-            {"kind": "turn", "t": 1.6, "facing": "left"},
-            {"kind": "walk_to", "t": 1.7, "dur": 1.4, "x": 0.5, "y": FEET_Y}]},
+        # a walk turns the character the way it goes and back when it stops (reelgen/walks.py, decision 0032)
+        # (a walk's pace, not a shuffle: about two strides each way, decision 0033)
+        {"label": "Walking right and back", "dur": 3.4, "actions": [
+            {"kind": "walk_to", "t": 0.1, "dur": 1.2, "x": WALK_X, "y": FEET_Y},
+            {"kind": "walk_to", "t": 1.9, "dur": 1.2, "x": 0.5, "y": FEET_Y}]},
         {"label": "Turning", "dur": 1.6, "actions": [{"kind": "turn", "t": 0.2, "facing": "right"},
                                                      {"kind": "turn", "t": 0.9, "facing": "left"}]},
     ]
-    if (bchar.get("views") or {}).get("three_quarter"):
-        segs.append({"label": "Three-quarter view", "dur": 1.8, "actions": [
-            {"kind": "turn", "t": 0.1, "view": "three_quarter"}, {"kind": "turn", "t": 1.3, "view": "front"}]})
+    turned = [v for v in vw.VIEWS if (bchar.get("views") or {}).get(v)]
+    if turned:      # the turnaround (decision 0030): every drawn angle, held, then back to the front
+        hold = 0.9
+        acts = [{"kind": "turn", "t": round(0.1 + i * hold, 2), "view": v} for i, v in enumerate(turned)]
+        acts.append({"kind": "turn", "t": round(0.1 + len(turned) * hold, 2), "view": "front"})
+        segs.append({"label": "Turnaround: " + ", ".join(vw.LABELS[v].lower() for v in turned),
+                     "dur": round(0.5 + (len(turned) + 1) * hold, 2), "actions": acts})
     for pose in (bchar.get("poses") or {}):
         if pose != "standing":
             segs.append({"label": pose.capitalize(), "dur": 2.4, "actions": [
@@ -111,6 +118,8 @@ def build_plan(bchar: dict, rigged: bool, story: str) -> tuple[dict, list[tuple[
                             "facing": "right", "acting": acting, "actions": actions,
                             "speaking": [{"start": a, "end": b} for a, b in talk]}],
             "props": [], "fx": [], "transition_out": "cut"}
+    have = ["front", *[v for v in vw.VIEWS if (bchar.get("views") or {}).get(v)]]
+    walks.add_walk_turns([shot], {bchar["id"]: have})
     plan = {"mode": "series", "story": story, "part": 1, "fps": FPS, "duration": dur, "part_label": "",
             "title": bchar.get("name") or bchar["id"], "scenes": ["t"], "shots": [shot], "captions": caps,
             "cards": [], "beats": []}

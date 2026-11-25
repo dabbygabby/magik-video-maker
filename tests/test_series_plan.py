@@ -309,12 +309,13 @@ def test_schema_v2_closed_and_extended():
     assert set(shot["transition_in"]["enum"]) >= {"cut", "fade", "dip_to_black", "match_cut", "whip_pan", "zoom_through",
                                                  "cross_dissolve", "flash", "continuous"}
     actor_p = shot["characters"]["items"]["properties"]
-    assert actor_p["view"]["enum"] == ["front", "three_quarter"] and "acting" in actor_p
-    assert set(actor_p["actions"]["items"]["properties"]) == {"kind", "t", "dur", "x", "y", "view", "facing", "pose",
+    assert actor_p["view"]["enum"] == ["front", "three_quarter", "side", "back"] and "acting" in actor_p
+    assert actor_p["heading"]["enum"][:2] == ["camera", "camera_right"] and actor_p["heading"]["enum"][-1] == "none"
+    assert set(actor_p["actions"]["items"]["properties"]) == {"kind", "t", "dur", "x", "y", "view", "facing", "heading", "pose",
                                                                    "hand", "to"}
     assert actor_p["actions"]["items"]["properties"]["kind"]["enum"] == ["walk_to", "turn", "pose_to", "reach"]
     assert set(shot["props"]["items"]["properties"]) == {"id", "x", "y", "scale", "held_by", "hand", "aim", "enter_t",
-                                                         "motion"}
+                                                         "motion", "heading"}       # a prop faces somewhere (0034)
     assert s5.PLAN_SCHEMA is not s5.PLAN_SCHEMA_V2 and "scene" not in str(s5.PLAN_SCHEMA)
 
 
@@ -443,8 +444,9 @@ def test_actions(ctx):
     # a walk that would leave the frame is pulled back in by staging (a fix, not a model retry)
     d = good()
     put(act("walk_to", 1.0, dur=1, x=1.4, y=.62))(d)
-    assert s5.check_series(d, ctx)[0]["characters"][0]["actions"][0]["x"] < 1.0
-    fails(ctx, put(act("turn", 1.0)), "needs a view and/or a facing")
+    walk = next(a for a in s5.check_series(d, ctx)[0]["characters"][0]["actions"] if a["kind"] == "walk_to")
+    assert walk["x"] < 1.0
+    fails(ctx, put(act("turn", 1.0)), "needs a heading (or a view and/or a facing)")
     fails(ctx, put(act("pose_to", 1.0, pose="flying")), "has no 'flying' pose")
     fails(ctx, lambda d: d["shots"][3]["characters"][1].update(actions=[act("turn", 10.0, view="three_quarter")]),
           "kavita has no 'three_quarter' view")
@@ -453,8 +455,9 @@ def test_actions(ctx):
                                                  act("turn", 2.5, view="three_quarter", facing="left"),
                                                  act("pose_to", 3.0, pose="standing")]
     out = s5.check_series(d, ctx)
-    # fields that don't apply to a kind are nulled
-    assert out[0]["characters"][0]["actions"][1]["x"] is None
+    # fields that don't apply to a kind are nulled (the walk's own turns are added round it: decision 0032)
+    planned_turn = next(a for a in out[0]["characters"][0]["actions"] if a["kind"] == "turn" and not a.get("auto"))
+    assert planned_turn["x"] is None
 
 
 def test_speaking_only_on_own_lines(ctx):

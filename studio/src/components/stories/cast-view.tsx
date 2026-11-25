@@ -16,7 +16,15 @@ interface Props {
   onRedraw?: (drawing: Drawing) => void;
   /** Switch a character to another candidate version; unset while the step cannot be changed. */
   onPick?: (character: DesignCharacter, candidateId: string) => void;
+  /** Draw the angles a character doesn't have yet; unset while the step cannot be changed. */
+  onDrawAngles?: (character: DesignCharacter) => void;
 }
+
+const ANGLES = [
+  { view: "three_quarter", label: "Three-quarter" },
+  { view: "side", label: "Side" },
+  { view: "back", label: "Back" },
+];
 
 /** A character's animation test: every move the reels can make with it, labelled, as a video. */
 function CharacterTest({ storyId, c }: { storyId: string; c: DesignCharacter }) {
@@ -38,6 +46,57 @@ function CharacterTest({ storyId, c }: { storyId: string; c: DesignCharacter }) 
         </Button>
       )}
       <p className="text-xs text-muted-foreground">Every move the reels can make with this character, labelled.</p>
+    </div>
+  );
+}
+
+/** A character's turnaround: front, three-quarter, side and back, each opened big or redrawn on its own. */
+function Turnaround({ c, onRedraw, onDrawAngles }: { c: DesignCharacter; onRedraw?: Props["onRedraw"]; onDrawAngles?: Props["onDrawAngles"] }) {
+  const [open, setOpen] = useState(false);
+  const tiles: { key: string; label: string; drawing: Drawing | null }[] = [
+    { key: "front", label: "Front", drawing: c.front },
+    ...ANGLES.map((a) => ({ key: a.view, label: a.label, drawing: c.extras.find((e) => e.ref.kind === "view" && e.ref.view === a.view) ?? null })),
+  ];
+  const drawn = tiles.filter((t) => t.drawing?.src);
+  const srcs = drawn.map((t) => t.drawing!.src!);
+  const missing = tiles.slice(1).some((t) => !t.drawing?.src);
+  return (
+    <div className="space-y-2">
+      <p className="text-xs font-medium text-muted-foreground">Turnaround</p>
+      <div className="grid grid-cols-4 gap-1">
+        {tiles.map((t) => {
+          const d = t.drawing;
+          return (
+            <div key={t.key} className="min-w-0 space-y-1">
+              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-md border bg-muted">
+                {d?.src ? (
+                  <button type="button" onClick={() => setOpen(true)} className="block size-full cursor-pointer">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={d.src} alt={`${c.name}: ${t.label}`} className="size-full object-contain" />
+                  </button>
+                ) : (
+                  <span className="flex size-full items-center justify-center p-1 text-center text-[11px] text-muted-foreground">Not drawn</span>
+                )}
+                {d?.src && t.key !== "front" && onRedraw && (
+                  <Button variant="secondary" size="icon" className="absolute top-1 right-1 size-6" aria-label={`Redraw ${t.label}`} onClick={() => onRedraw({ ...d, label: `${c.name} · ${d.label}` })}>
+                    <RefreshCw className="size-3" />
+                  </Button>
+                )}
+              </div>
+              <p className="text-[11px] text-muted-foreground">{t.label}</p>
+              {d?.src && d.joints && (
+                <p className="line-clamp-2 text-[10px] text-muted-foreground/80" title={d.joints}>{d.joints}</p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {missing && c.front.src && onDrawAngles && (
+        <Button variant="outline" size="sm" onClick={() => onDrawAngles(c)}>
+          Draw the other angles
+        </Button>
+      )}
+      <ImageDialog srcs={srcs} captions={drawn.map((t) => t.label)} title={`${c.name}: turnaround`} open={open} onOpenChange={setOpen} />
     </div>
   );
 }
@@ -101,7 +160,7 @@ function Lineup({ c, onPick }: { c: DesignCharacter; onPick?: Props["onPick"] })
 }
 
 /** The cast step's content: one front drawing per character. */
-export function CastView({ storyId, live, onRedraw, onPick }: Props) {
+export function CastView({ storyId, live, onRedraw, onPick, onDrawAngles }: Props) {
   const design = useStoryDesign(storyId, true, live);
 
   if (design.isPending) {
@@ -122,6 +181,7 @@ export function CastView({ storyId, live, onRedraw, onPick }: Props) {
       {design.data.characters.map((c) => (
         <div key={c.id} className="space-y-3">
           <DrawingCard drawing={c.front} title={c.name} subtitle={c.role} palette={c.palette} onRedraw={onRedraw && ((d) => onRedraw({ ...d, label: c.name }))} />
+          <Turnaround c={c} onRedraw={onRedraw} onDrawAngles={onDrawAngles} />
           <Lineup c={c} onPick={onPick} />
           <CharacterTest storyId={storyId} c={c} />
         </div>

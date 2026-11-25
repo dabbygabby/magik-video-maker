@@ -413,9 +413,18 @@ def _set_front(bible_path: Path, cid: str, svg: str, m: dict) -> None:
     _update(bible_path, fn)
 
 
-# --------------------------------------------------------------------------- 2. three-quarter views
-def ensure_views(bible_path, cfg: dict, characters=None, force: bool = False, notes: dict | None = None) -> dict:
-    """notes: {character id: the creator's change request for that redraw}."""
+# --------------------------------------------------------------------------- 2. turnaround views (decision 0030)
+def view_key(cid: str, view: str) -> str:
+    """How ensure_views names one drawing in its result: "<character>/<view>"."""
+    return f"{cid}/{view}"
+
+
+def ensure_views(bible_path, cfg: dict, characters=None, force: bool = False, notes: dict | None = None,
+                 views: tuple[str, ...] = ("three_quarter",)) -> dict:
+    """Draw each character's other angles (reelgen/views.py: three_quarter, side, back) from its front drawing and keep
+    one only when code finds it the same character. Results are keyed "<character>/<view>" (view_key).
+    notes: {character id: the creator's change request for that redraw}."""
+    from reelgen import views as vw
     say = Console().print
     bible_path = Path(bible_path).resolve()
     bdir = bible_path.parent
@@ -424,46 +433,292 @@ def ensure_views(bible_path, cfg: dict, characters=None, force: bool = False, no
     res = _result()
     tasks = []
     for c in chars:
-        entry = (c.get("views") or {}).get("three_quarter")
-        if not force and entry and (bdir / entry["svg"]).exists():
-            res["skipped"].append(c["id"])
-        else:
-            tasks.append(c)
+        for view in views:
+            entry = (c.get("views") or {}).get(view)
+            if not force and entry and (bdir / entry["svg"]).exists():
+                res["skipped"].append(view_key(c["id"], view))
+            else:
+                tasks.append((c, view))
     llm = LLM(cfg, bdir / "llm") if tasks else None
     (bdir / "characters").mkdir(parents=True, exist_ok=True)
+    fronts: dict[str, tuple[str, dict]] = {}
+    lock = threading.Lock()
 
-    def one(c):
-        cid = c["id"]
-        front = (bdir / c["svg"]).read_text(encoding="utf-8")
+    def front_of(c) -> tuple[str, dict]:
+        with lock:
+            if c["id"] not in fronts:
+                txt = (bdir / c["svg"]).read_text(encoding="utf-8")
+                fronts[c["id"]] = (txt, measure_svgs(cfg, {c["id"]: txt}, {c["id"]: CHAR_VB})[c["id"]])
+            return fronts[c["id"]]
+
+    def one(task):
+        c, view = task
+        cid, key = c["id"], view_key(task[0]["id"], task[1])
+        empty = set(vw.SPECS[view]["empty"])
+        front, front_m = front_of(c)
         info = {k: v for k, v in c.items() if k not in ("svg", "rig", "poses", "views")}
         if (notes or {}).get(cid):
             info["change_request"] = notes[cid]
 
         def check(svg):
-            probs = validate_svg(svg, CHAR_VB) + validate_rig_extras(svg, CHAR_VB)
+            probs = validate_svg(svg, CHAR_VB, empty_ok=empty) + validate_rig_extras(svg, CHAR_VB)
             if probs:
                 return probs, None
             m = measure_svgs(cfg, {cid: svg}, {cid: CHAR_VB})[cid]
-            probs = geometry_problems(m, viewbox=CHAR_VB, min_fill=("h", 0.7)) + anchor_problems(m, svg)
+            geo = [p for p in geometry_problems(m, viewbox=CHAR_VB, min_fill=("h", 0.7))
+                   if not any(p.startswith(f"#{e} ") for e in empty)]
+            probs = geo + anchor_problems(m, svg) + vw.match_problems(view, front_m, m, front, svg)
             return probs, m
 
         try:
-            svg, n, m, _ = _draw(llm, cfg, "s4_view_svg", {"character": info, "front_svg": front}, check)
+            svg, n, m, _ = _draw(llm, cfg, "s4_view_svg",
+                                 {"character": info, "front_svg": front, **vw.prompt_variables(view)}, check)
         except StageError as e:
-            say(f"[red]✗ view {cid}[/red]  {e}", highlight=False)
-            res["failed"][cid] = str(e)
+            say(f"[red]✗ view {cid} {view}[/red]  {e}", highlight=False)
+            res["failed"][key] = str(e)
             return
-        rel = f"characters/{cid}_three_quarter.svg"
+        rel = f"characters/{cid}_{view}.svg"
         (bdir / rel).write_text(svg, encoding="utf-8")
         entry = {"svg": rel, "viewbox": list(CHAR_VB), "ground": list(CHAR_GROUND), "rig": char_rig(svg, m)}
 
         def fn(b):
             x = next(x for x in b["characters"] if x["id"] == cid)
-            x.setdefault("views", {})["three_quarter"] = entry
+            x.setdefault("views", {})[view] = entry
 
         _update(bible_path, fn)
-        res["done"][cid] = {"attempts": n, "kb": round(_kb(svg), 1)}
-        say(f"✓ view {cid} three_quarter {_kb(svg):.1f} KB {n} attempt{'s' if n != 1 else ''}", highlight=False)
+        res["done"][key] = {"attempts": n, "kb": round(_kb(svg), 1)}
+        say(f"✓ view {cid} {view} {_kb(svg):.1f} KB {n} attempt{'s' if n != 1 else ''}", highlight=False)
+
+    _run(tasks, one)
+    # angles that can carry joints get them (the side view: decision 0033), freshly drawn or drawn before this existed
+    for c in chars:
+        for view in views:
+            if view in RIGGED_VIEWS and view_key(c["id"], view) in (*res["done"], *res["skipped"]):
+                rig_view(bible_path, cfg, c["id"], view, force=view_key(c["id"], view) in res["done"])
+    return res
+
+
+RIGGED_VIEWS = ("side",)       # turned views reelgen/rig_convert.py can rig; three-quarter and back stay drawings
+
+
+def rig_view(bible_path, cfg: dict, cid: str, view: str, force: bool = False) -> dict | None:
+    """Give one turned view joints when its drawing converts cleanly (reelgen/rig_convert.py, no Claude call). The rig
+    goes to characters/<id>_<view>_hose.json and the bible's views[view].hose; a drawing that does not convert stays a
+    drawing and its views[view].hose_report says why. Without force, a view already rigged (or reported) is left as it
+    is. Returns the report, or None when nothing was done."""
+    from reelgen import rig as rigmod, rig_convert
+    bible_path = Path(bible_path).resolve()
+    bible = _load(bible_path)
+    c = next((x for x in bible.get("characters", []) if x["id"] == cid), None)
+    entry = ((c or {}).get("views") or {}).get(view)
+    if not entry or not entry.get("svg"):
+        return None
+    svg_path = bible_path.parent / entry["svg"]
+    if not svg_path.is_file():
+        return None
+    svg = svg_path.read_text(encoding="utf-8")
+    old = rigmod.load(bible_path.parent / rigmod.hose_file(entry)) if rigmod.hose_file(entry) else None
+    if not force and ((old and rigmod.fits(old, svg)) or (entry.get("hose_report") and not old)):
+        return None
+    try:
+        out = rig_convert.convert(svg, cfg, cid=cid, view=view)
+    except Exception as e:   # noqa: BLE001 - joints are a bonus; they must never fail a drawing
+        out = {"ok": False, "rig": None, "problems": [f"the drawing could not be measured: {e}"], "notes": []}
+    rel = f"characters/{cid}_{view}_hose.json"
+    hose = rigmod.stamp(out["rig"], svg) if out.get("ok") and out.get("rig") and out.get("legs") else None
+    problems = list(out.get("problems") or [])
+    if out.get("ok") and not out.get("legs"):
+        problems.insert(0, "the legs could not be rigged, so it cannot walk with joints: " +
+                        next((n for n in out.get("notes") or [] if n.startswith("legs")), "arms-only rig"))
+    if hose:
+        (bible_path.parent / rel).write_text(json.dumps(hose, ensure_ascii=False), encoding="utf-8")
+    else:
+        (bible_path.parent / rel).unlink(missing_ok=True)
+    report = {"ok": bool(hose), "problems": problems[:3], "notes": list(out.get("notes") or [])[:4]}
+
+    def fn(b):
+        x = next(y for y in b["characters"] if y["id"] == cid)
+        e = (x.get("views") or {}).get(view)
+        if e is None:
+            return
+        e.pop("hose", None)
+        e["hose_report"] = report
+        if hose:
+            e["hose"] = {"file": rel}
+
+    _update(bible_path, fn)
+    Console().print(f"{'✓' if hose else '·'} joints {cid} {view}: "
+                    + ("rigged" if hose else (problems or ['not rigged'])[0]), highlight=False)
+    return report
+
+
+# --------------------------------------------------------------------------- 3b. prop angles (decision 0034)
+PROP_SIDE_SCHEMA = {"type": "object", "additionalProperties": False,
+                    "required": ["drawn_from", "drawn_facing", "same_all_round", "why"],
+                    "properties": {"drawn_from": {"type": "string", "enum": ["front", "three_quarter", "side", "back", "top"]},
+                                   "drawn_facing": {"type": "string", "enum": ["right", "left", "none"]},
+                                   "same_all_round": {"type": "boolean"}, "why": {"type": "string"}}}
+PROP_VIEW_LABELS = {
+    "front": ("from the front", "its front faces the camera straight on (a car's bonnet and headlights, a phone's or a "
+                                "TV's screen, a chair's seat edge); nothing of its sides shows but a sliver"),
+    "three_quarter": ("three-quarter, facing right", "turned 45 degrees: its front points towards the viewer's right, "
+                                                     "so the front and its left side both show, the far side shorter"),
+    "side": ("from the side, facing right", "in profile: its front points to the viewer's right; a flat thing (a phone, "
+                                            "a book, a laptop) shows its edge, as thick as it really is"),
+    "back": ("from behind", "the side opposite its front (a car's boot and tail lights, the back of a phone or a TV)"),
+}
+PROP_HEIGHT_TOL = 0.22       # a prop's other side is about as tall as its own drawing
+
+
+def _drawn_label(entry: dict) -> str:
+    v, f = entry.get("drawn_from") or "front", entry.get("drawn_facing")
+    if v == "top":
+        return "from above"
+    label = PROP_VIEW_LABELS.get(v, PROP_VIEW_LABELS["front"])[0].replace(", facing right", "")
+    return label + (f", facing {f}" if v in ("three_quarter", "side") and f in ("right", "left") else "")
+
+
+def classify_props(bible_path, cfg: dict, pids: list[str]) -> dict:
+    """Look once at each prop's drawing (a small vision call): which side it shows, which way it faces, and whether it
+    looks alike from every side. Saved on the bible's prop entry (drawn_from, drawn_facing, same_all_round)."""
+    from reelgen.looktrace.render import svg_to_png
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    lib = _load(bible_path).get("props") or {}
+    res = _result()
+    todo = [pid for pid in pids if pid in lib and (bdir / lib[pid]["svg"]).is_file()]
+    if not todo:
+        return res
+    llm = LLM(cfg, bdir / "llm")
+    shots = bdir / "props" / "_looked_at"
+    shots.mkdir(parents=True, exist_ok=True)
+
+    def one(pid):
+        e = lib[pid]
+        vb = e.get("viewbox") or [300, 300]
+        k = 600 / max(vb)
+        png = svg_to_png((bdir / e["svg"]).read_text(encoding="utf-8"), shots / f"{pid}.png",
+                         max(1, int(vb[0] * k)), max(1, int(vb[1] * k)), background="#f6efe0")
+        try:
+            data = llm.ask("s4_prop_side", {"prop_id": pid, "description": e.get("description") or pid.replace("_", " ")},
+                           schema=PROP_SIDE_SCHEMA, model=cfg.get("model_default"), effort="low", max_tokens=2000,
+                           images=[png])
+        except Exception as ex:  # noqa: BLE001
+            res["failed"][pid] = str(ex)
+            return
+
+        def fn(b):
+            x = (b.get("props") or {}).get(pid)
+            if x is None:
+                return
+            x["drawn_from"] = data["drawn_from"]
+            x["drawn_facing"] = data["drawn_facing"] if data["drawn_from"] in ("three_quarter", "side") else "none"
+            x["same_all_round"] = bool(data["same_all_round"])
+
+        _update(bible_path, fn)
+        res["done"][pid] = {k: data[k] for k in ("drawn_from", "drawn_facing", "same_all_round")}
+        Console().print(f"✓ looked at prop {pid}: drawn {data['drawn_from']}"
+                        + (f" facing {data['drawn_facing']}" if data["drawn_facing"] != "none" else "")
+                        + (", the same all round" if data["same_all_round"] else ""), highlight=False)
+
+    _run(todo, one)
+    return res
+
+
+def ensure_prop_views(bible_path, cfg: dict, need: dict[str, list[str]], force: bool = False,
+                      notes: dict | None = None) -> dict:
+    """Draw props from the other sides the storyboard shows them from ({prop: [view, ...]}, reelgen/prop_angles.py),
+    each from the prop's own drawing, and keep one only when it is the same object: same canvas and ground, about as
+    tall, the same colours, the same named groups and anchors. -> props/<id>_<view>.svg, props.<id>.views.<view>.
+    Results are keyed "<prop>/<view>". notes: {"<prop>/<view>": the creator's change request}."""
+    from reelgen import views as vw
+    say = Console().print
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    bible = _load(bible_path)
+    lib = bible.get("props") or {}
+    res = _result()
+    tasks = []
+    for pid, views in need.items():
+        e = lib.get(pid)
+        if not e or not (bdir / e["svg"]).is_file():
+            for v in views:
+                res["failed"][f"{pid}/{v}"] = "the prop has no drawing to turn"
+            continue
+        for v in views:
+            if v not in PROP_VIEW_LABELS or v == e.get("drawn_from"):
+                continue
+            if not force and ((e.get("views") or {}).get(v) or {}).get("svg") and (bdir / e["views"][v]["svg"]).is_file():
+                res["skipped"].append(f"{pid}/{v}")
+            else:
+                tasks.append((pid, v))
+    if not tasks:
+        return res
+    llm = LLM(cfg, bdir / "llm")
+
+    def one(task):
+        pid, view = task
+        key = f"{pid}/{view}"
+        e = lib[pid]
+        main = (bdir / e["svg"]).read_text(encoding="utf-8")
+        vb, gr = tuple(e.get("viewbox") or [300, 300]), tuple(e.get("ground") or [150, 300])
+        groups = {g: bool((gi or {}).get("pivot")) for g, gi in ((e.get("rig") or {}).get("groups") or {}).items()}
+        anchors = [k for k, src in (("grip", "grip"), ("beam", "beam_origin"), ("flame", "flame")) if e.get(src)]
+        main_m = measure_groups(cfg, {pid: (main, vb, list(groups))})[pid]
+        spec = {"viewbox": vb, "ground": gr, "groups": groups, "min_fill": 0.45}
+
+        def check(svg):
+            probs = validate_prop_svg(svg, vb, groups, anchors)
+            if probs:
+                return probs, None
+            m = measure_groups(cfg, {pid: (svg, vb, list(groups))})[pid]
+            probs = prop_geometry_problems(m, spec, svg)
+            a, b = main_m.get("bbox"), m.get("bbox")
+            if a and b and a[3] > 0:
+                if abs(b[3] - a[3]) / a[3] > PROP_HEIGHT_TOL:
+                    probs.append(f"it is {b[3]:.0f} units tall but the prop's own drawing is {a[3]:.0f}: seen from "
+                                 f"another side it keeps its height (within {PROP_HEIGHT_TOL:.0%})")
+                tol = max(6.0, 0.03 * vb[1])
+                if abs((b[1] + b[3]) - (a[1] + a[3])) > tol:
+                    probs.append(f"its bottom is at y={b[1] + b[3]:.0f} but the prop's own drawing rests at "
+                                 f"y={a[1] + a[3]:.0f}: keep it standing on the same ground")
+            if vw.colour_share(main, svg) < vw.COLOUR_SHARE:
+                probs.append("it uses colours the prop's own drawing does not have: reuse its exact colours")
+            return probs, m
+
+        label, brief = PROP_VIEW_LABELS[view]
+        info = {"prop_id": pid, "description": e.get("description") or pid.replace("_", " "),
+                "drawn_label": _drawn_label(e), "view_label": label, "view_brief": brief, "prop_svg": main,
+                "viewbox": f"0 0 {vb[0]} {vb[1]}", "ground": f"{gr[0]} {gr[1]}",
+                "groups": ", ".join(f"#{g}" + (" (with data-pivot)" if pv else "") for g, pv in groups.items()) or "none",
+                "anchors": _anchor_text({k: f"where the {k} is seen from this side" for k in anchors}) or "",
+                "style": bible.get("style") or "",
+                "change_request": (notes or {}).get(key) or ""}
+        try:
+            svg, n, m, _ = _draw(llm, cfg, "s4_prop_view_svg", info, check)
+        except StageError as ex:
+            say(f"[red]✗ prop {pid} {view}[/red]  {ex}", highlight=False)
+            res["failed"][key] = str(ex)
+            return
+        rel = f"props/{pid}_{view}.svg"
+        (bdir / rel).write_text(svg, encoding="utf-8")
+        a = prop_anchors(svg)
+        pivots = prop_groups_info(svg, list(groups))
+        entry = {"svg": rel, "viewbox": list(vb), "ground": list(gr),
+                 "rig": {"bbox": m["bbox"], "groups": {g: {"pivot": (pivots.get(g) or {}).get("pivot"),
+                                                           "bbox": (m.get("groups") or {}).get(g)} for g in groups}}}
+        for k, dst in (("grip", "grip"), ("beam", "beam_origin"), ("flame", "flame")):
+            if k in a:
+                entry[dst] = a[k]
+
+        def fn(b):
+            x = (b.get("props") or {}).get(pid)
+            if x is not None:
+                x.setdefault("views", {})[view] = entry
+
+        _update(bible_path, fn)
+        res["done"][key] = {"attempts": n, "kb": round(_kb(svg), 1)}
+        say(f"✓ prop {pid} {view} {_kb(svg):.1f} KB {n} attempt{'s' if n != 1 else ''}", highlight=False)
 
     _run(tasks, one)
     return res
@@ -690,6 +945,8 @@ def ensure_set_angles(bible_path, cfg: dict, setting_id: str, angles: dict | Non
         (bdir / rel).write_text(svg, encoding="utf-8")
         entry = {"svg": rel, "viewbox": list(vb), "ground_y": set_ground_y(svg), "layers": list(SET_GROUPS),
                  "description": spec.get("description") or spec["brief"].split(":")[0]}
+        if spec.get("camera"):      # where this angle's camera stands round the place (camera_angles, decision 0031)
+            entry["camera"] = spec["camera"]
 
         def fn(b):
             s = next(x for x in b["settings"] if x["id"] == setting_id)
