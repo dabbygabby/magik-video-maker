@@ -1,5 +1,5 @@
 {
- "version": 18,
+ "version": 19,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -1431,6 +1431,228 @@
      "version": 17,
      "date": "2026-11-25",
      "change": "Added: Acting choices (decision 0038): every move has a speed and a size, accents, holds, on twos per look, 21 new rig gestures, walk moods; secondary-action rules with two plan checks."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.looking-room",
+   "title": "The main subject on a third or the centre, with looking room",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), principle 3, staging: phase C of docs/animation-principles.md, decided with the creator on 25 Nov 2026 (decision 0039). Staging places it (reelgen/staging.py), deterministic like the head band.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.shot-characters",
+     "order": 25,
+     "text": "- `looking_room`: `ahead` (almost always: the space opens in front of the shot's main subject, the way it looks) or `behind` (the space opens behind it, because the danger or the surprise comes from there: someone sneaking up, a ghost over the shoulder)."
+    },
+    {
+     "section": "s5_plan_script.directing",
+     "order": 51,
+     "text": "- **One place to look.** Each shot has a main subject: the character whose line is quoted, else the one the line is about, else the one acting. Code slides the shot's cast together so that subject's face sits on a third of the frame (on the centre when it is alone and faces the camera), aims close-ups the same way, and gives a face turned to a side the space in front of it (looking room). So keep the blocking simple (who stands left or right, who is nearer the camera) and the subject clear: one speaker or one actor a shot. Set `looking_room` to `behind` only for a moment whose threat comes from behind the subject: it then faces the near edge with the empty space behind it."
+    }
+   ],
+   "settings": [
+    {
+     "key": "staging_third",
+     "value": 0.333,
+     "step": "storyboard",
+     "label": "Where the thirds lie, as a share of the frame's width from each side",
+     "unit": "share"
+    },
+    {
+     "key": "staging_compose_shift",
+     "value": 0.18,
+     "step": "storyboard",
+     "label": "The furthest staging slides a shot's cast sideways to put its main subject on a third (share of the width)",
+     "unit": "share"
+    },
+    {
+     "key": "staging_look_room",
+     "value": 0.4,
+     "step": "storyboard",
+     "label": "A face turned to a side keeps at least this share of the frame's width in front of it",
+     "unit": "share"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 18,
+     "date": "2026-11-25",
+     "change": "Added: Staging (decision 0039): the main subject on a third or the centre with looking room, depth scale on deep sets, one focus at a time, a held beat before a reaction cuts, cards up long enough to read three times."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.depth-scale",
+   "title": "Further back is smaller: ground perspective on deep sets",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), principle 3, staging: phase C of docs/animation-principles.md, decided with the creator on 25 Nov 2026 (decision 0039). Moved here from principle 11 (solid drawing) because it lives in staging. A set angle with a ground line or a horizon is deep; with no horizon drawn, staging takes an eye-level camera.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 52,
+     "text": "- **Further back is higher and smaller.** Code keeps sizes true to the set's perspective: a character standing further back than the front one (higher on the ground) is never drawn bigger than the ground allows (at eye level, about 15 % smaller for every 0.06 of the frame further up), so give each character the `y` where it stands and the `scale` you want; a smaller figure further off stays as you set it."
+    }
+   ],
+   "settings": [
+    {
+     "key": "staging_depth_tol",
+     "value": 0.02,
+     "step": "storyboard",
+     "label": "A ground point this far behind the front one (share of the frame's height) counts as further back",
+     "unit": "share"
+    },
+    {
+     "key": "staging_horizon_eye",
+     "value": 1.0,
+     "step": "storyboard",
+     "label": "With no horizon drawn on the set, the horizon sits at this share of the front character's eye height above its feet (1 = an eye-level camera)",
+     "unit": "x"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 18,
+     "date": "2026-11-25",
+     "change": "Added: Staging (decision 0039): the main subject on a third or the centre with looking room, depth scale on deep sets, one focus at a time, a held beat before a reaction cuts, cards up long enough to read three times."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.one-focus",
+   "title": "One focus at a time",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), principle 3, staging: phase C of docs/animation-principles.md, decided with the creator on 25 Nov 2026 (decision 0039). Phase B (decision 0038) already shrinks listeners' moves; the plan check catches what the planner forces.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 42,
+     "text": "- **One focus at a time.** At any moment only one character makes a big move (`big` or `huge`) or a gesture (a rig gesture of normal size or more, or a `reach`); everyone else in the shot reacts small: a blink, a look, the brows, a `small` nod. When two people act in one shot, give each action its own beat, one after the other: the one the line is about first, the other's reaction after it."
+    }
+   ],
+   "settings": [
+    {
+     "key": "focus_overlap_s",
+     "value": 0.15,
+     "step": "storyboard",
+     "label": "Two characters' big moves or gestures may overlap by at most this many seconds",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 18,
+     "date": "2026-11-25",
+     "change": "Added: Staging (decision 0039): the main subject on a third or the centre with looking room, depth scale on deep sets, one focus at a time, a held beat before a reaction cuts, cards up long enough to read three times."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.hold-before-cut",
+   "title": "A reaction lands before the cut",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), principle 3, staging: phase C of docs/animation-principles.md, decided with the creator on 25 Nov 2026 (decision 0039). Uses phase B's `hold` (decision 0038).",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 43,
+     "text": "- **Let a reaction land before the cut.** A reaction shot (a close-up of someone reacting, not speaking) keeps the reaction still for a beat before it cuts away: its moves start early enough to arrive before the last half second, and a `hold` keeps that face still to the cut (code adds the hold when the moves are early enough; a move that starts in the last beat comes back to you)."
+    }
+   ],
+   "settings": [
+    {
+     "key": "hold_before_cut_s",
+     "value": 0.4,
+     "step": "storyboard",
+     "label": "A reaction is held still for this long before its shot cuts away",
+     "unit": "s"
+    },
+    {
+     "key": "hold_before_cut_max",
+     "value": 1.2,
+     "step": "storyboard",
+     "label": "A reaction that let go longer than this before the cut isn't held; the character just keeps still for the beat",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 18,
+     "date": "2026-11-25",
+     "change": "Added: Staging (decision 0039): the main subject on a third or the centre with looking room, depth scale on deep sets, one focus at a time, a held beat before a reaction cuts, cards up long enough to read three times."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.card-read-time",
+   "title": "Cards stay up long enough to read three times",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), principle 3, staging: phase C of docs/animation-principles.md, decided with the creator on 25 Nov 2026 (decision 0039). The hook card stays fast on purpose: the reel study's winning reels open fast. A silent CTA card starts early enough (at most from the last line's start), the silence after the last line fits the outro, and the storyboard warns about the rest (a spoken CTA card lasts as long as its line; a counter's numbers change on the item lines).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "placements": [],
+   "settings": [
+    {
+     "key": "card_read_wps",
+     "value": 4.0,
+     "step": "storyboard",
+     "label": "Words a second a viewer reads on a short card",
+     "unit": "words/s"
+    },
+    {
+     "key": "card_reads",
+     "value": 3,
+     "step": "storyboard",
+     "label": "Every card but the hook stays up long enough to be read this many times",
+     "unit": "x"
+    },
+    {
+     "key": "card_read_min_s",
+     "value": 1.0,
+     "step": "storyboard",
+     "label": "No card but the hook is up for less than this",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 18,
+     "date": "2026-11-25",
+     "change": "Added: Staging (decision 0039): the main subject on a third or the centre with looking room, depth scale on deep sets, one focus at a time, a held beat before a reaction cuts, cards up long enough to read three times."
     }
    ]
   },
@@ -6456,8 +6678,8 @@
    "check": null,
    "history": [
     {
-     "version": 18,
-     "date": "2026-11-25",
+     "version": 19,
+     "date": "2026-11-26",
      "change": "Added: Drawings (decision 0040): floppy parts named in every drawing and swung by the kit as damped springs; a relaxed stance with the weight on one leg; symmetric gestures with one arm trailing; idle never mirrored; a silhouette check and a signature feature per character."
     }
    ]
@@ -6490,8 +6712,8 @@
    "check": null,
    "history": [
     {
-     "version": 18,
-     "date": "2026-11-25",
+     "version": 19,
+     "date": "2026-11-26",
      "change": "Added: Drawings (decision 0040): floppy parts named in every drawing and swung by the kit as damped springs; a relaxed stance with the weight on one leg; symmetric gestures with one arm trailing; idle never mirrored; a silhouette check and a signature feature per character."
     }
    ]
@@ -6519,8 +6741,8 @@
    "check": null,
    "history": [
     {
-     "version": 18,
-     "date": "2026-11-25",
+     "version": 19,
+     "date": "2026-11-26",
      "change": "Added: Drawings (decision 0040): floppy parts named in every drawing and swung by the kit as damped springs; a relaxed stance with the weight on one leg; symmetric gestures with one arm trailing; idle never mirrored; a silhouette check and a signature feature per character."
     }
    ]
@@ -6550,8 +6772,8 @@
    "check": null,
    "history": [
     {
-     "version": 18,
-     "date": "2026-11-25",
+     "version": 19,
+     "date": "2026-11-26",
      "change": "Added: Drawings (decision 0040): floppy parts named in every drawing and swung by the kit as damped springs; a relaxed stance with the weight on one leg; symmetric gestures with one arm trailing; idle never mirrored; a silhouette check and a signature feature per character."
     }
    ]
@@ -6611,8 +6833,8 @@
    "check": null,
    "history": [
     {
-     "version": 18,
-     "date": "2026-11-25",
+     "version": 19,
+     "date": "2026-11-26",
      "change": "Added: Drawings (decision 0040): floppy parts named in every drawing and swung by the kit as damped springs; a relaxed stance with the weight on one leg; symmetric gestures with one arm trailing; idle never mirrored; a silhouette check and a signature feature per character."
     }
    ]
@@ -6721,8 +6943,8 @@
    "check": null,
    "history": [
     {
-     "version": 18,
-     "date": "2026-11-25",
+     "version": 19,
+     "date": "2026-11-26",
      "change": "Added: Drawings (decision 0040): floppy parts named in every drawing and swung by the kit as damped springs; a relaxed stance with the weight on one leg; symmetric gestures with one arm trailing; idle never mirrored; a silhouette check and a signature feature per character."
     }
    ]

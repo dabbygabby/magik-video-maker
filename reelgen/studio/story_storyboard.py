@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
+from reelgen import acting
 from reelgen import job as jobmod
 from reelgen import pipeline, prop_angles, retention, rule_checks
 from reelgen.job import Job, StageError
@@ -186,6 +187,7 @@ def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: 
     angle = shot.get("angle") or ""
     svg = (((setting.get("angles") or {}).get(angle)) or {}).get("svg")
 
+    subject = shot["subject"] if "subject" in shot else acting.main_subject(shot, lines)
     actors = []
     for ch in sorted(shot.get("characters") or [], key=lambda c: c.get("y", 0.8)):
         cid = ch["id"]
@@ -197,7 +199,7 @@ def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: 
         actors.append(StoryboardActor(
             id=cid, name=(bc or {}).get("name") or cid, src=src,
             left=ch.get("x", 0.5) * W - gx * sc, top=ch.get("y", 0.8) * H - gy * sc, width=vw * sc, height=vh * sc,
-            flip=ch.get("facing") == "left", pose=pose, view=view, speaking=bool(ch.get("speaking"))))
+            flip=ch.get("facing") == "left", pose=pose, view=view, speaking=bool(ch.get("speaking")), subject=(cid == subject)))
 
     props, held = [], []
     for p in shot.get("props") or []:
@@ -229,7 +231,7 @@ def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: 
         id=shot["id"], start=start, end=end, scene=shot.get("scene", ""), setting=shot.get("setting", ""),
         setting_name=setting.get("name", ""), angle=angle, framing=shot.get("framing", ""),
         transition_in=shot.get("transition_in", ""), camera=camera, set=_file(job_id, svg), actors=actors,
-        props=props, held=held, beat=shot.get("beat", ""),
+        props=props, held=held, beat=shot.get("beat", ""), subject=subject,
         lines=[ShotLine(speaker=ln.get("speaker", "narrator"), hinglish=ln.get("hinglish", ""))
                for ln in lines if float(ln.get("start", 0)) < end and float(ln.get("end", 0)) > start])
 
@@ -251,7 +253,7 @@ def storyboard_view(story_id: str) -> StoryStoryboard:
             shots = [_shot_view(job_id, s, bible, lines) for s in plan.get("shots") or []]
             version = plan.get("rulebook_version")
             # measured against the rulebook version it was planned with; a part planned before any gets the newest
-            checks = rule_checks.storyboard_checks(plan, plan.get("reel_kind"), version)
+            checks = rule_checks.storyboard_checks(plan, plan.get("reel_kind"), version, lines=lines)
         out.append(StoryboardPart(
             part=n, title=p.get("title", ""),
             duration=float(env["duration"]) if isinstance(env, dict) and env.get("duration") is not None else None,

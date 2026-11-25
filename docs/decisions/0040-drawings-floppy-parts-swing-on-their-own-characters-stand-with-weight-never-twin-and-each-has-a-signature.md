@@ -77,7 +77,7 @@ step.
 **The animation test** adds "Drag: hair and cloth follow (walk, stop, turn)" when the character has floppy parts, and,
 for a rigged character, "Relaxed stance" (held) and "Symmetric gestures: one arm trails" (a shrug, a clap, namaste).
 
-**Rulebook v18**: `cast.drag-parts`, `cast.weighted-pose`, `cast.signature`, `cast.distinct-silhouettes` (the `cast`
+**Rulebook v19**: `cast.drag-parts`, `cast.weighted-pose`, `cast.signature`, `cast.distinct-silhouettes` (the `cast`
 step), `animation.drag-layer` (6 numbers) and `animation.weight-and-twins` (13 numbers). The look's cartoony dial
 scales the drag: a rubbery look's parts swing further (`drag_gain` by the dial's factor, `drag_max` by its root), slower
 and longer (`drag_freq` and `drag_damping` divided by its root).

@@ -467,7 +467,12 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
         ln["voice"] = voice_for(ln, voices, voice_id)
     if part.get("outro_text"):          # the black "Follow for Part N" card needs silence after the last line
         global TAIL
-        TAIL = max(TAIL, float(cfg.get("outro_seconds") or 0) + OUTRO_PAD)
+        secs = float(cfg.get("outro_seconds") or 0)
+        # long enough to read the card three times while its rule is published (decision 0039)
+        from reelgen import readtime, scriptgen
+        if scriptgen.rule_on(scriptgen.strengths_of(cfg), "storyboard.card-read-time"):
+            secs = max(secs, readtime.read_seconds(part["outro_text"], cfg))
+        TAIL = max(TAIL, secs + OUTRO_PAD)
     if cfg.get("voice_take", "line") == "scene":
         samples, starts, total, line_times, words, hits, billed, models = _synthesize_takes(
             job, cfg, lines, voice_id, vdir, speed, tempo, voices)

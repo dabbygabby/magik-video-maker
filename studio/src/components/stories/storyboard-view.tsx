@@ -48,6 +48,11 @@ function ShotCard({ part, shot, audio, onRedo }: { part: number; shot: Storyboar
           {shot.setting_name} · {words(shot.angle)}
         </div>
         {shot.actors.length > 0 && <div>{shot.actors.map((a) => a.name).join(", ")}</div>}
+        {shot.subject && (
+          <div className="text-xs text-muted-foreground">
+            Main subject: {shot.actors.find((a) => a.id === shot.subject)?.name ?? shot.subject}
+          </div>
+        )}
         {shot.held.map((h) => (
           <div key={h} className="text-xs text-muted-foreground">{h}</div>
         ))}

@@ -243,6 +243,17 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > (angry, scared, tired, happy, sneaky). Plan checks: no hand over a face that is the point of the moment, and every
 > reveal and turn has a big move on its subject (rulebook v17).
 
+> Decided 2026-11-25 (staging, ADR 0039, phase C of docs/animation-principles.md; camera height comes last, after D):
+> each shot has a main subject (`shot.subject`: the quoted speaker, else the line's subject, else its busiest actor),
+> marked on the storyboard. `reelgen/staging.py` slides a group's cast together so the subject's face sits on a third,
+> or the centre when it is alone and faces the camera; a face turned to a side gets the space ahead of it (looking
+> room) unless the shot says `looking_room: "behind"`; close-ups aim at the same spot. On a deep set angle (a ground
+> line or `horizon_y`) someone further back is no bigger than ground perspective allows (eye level when no horizon is
+> drawn); flat sets are unchanged. Plan checks: one focus at a time (no two characters' big moves or gestures at once;
+> the storyboard counts competing actions, aim 0) and a reaction shot holds still before it cuts (code adds the `hold`
+> when it can). CTA, outro and counter cards stay up to be read three times (`reelgen/readtime.py`; the hook stays
+> fast). Every number is a rulebook setting (v18); each part runs only while its rule is published.
+
 > Decided 2026-11-25 (drawings, ADR 0040, phase D of docs/animation-principles.md): a drawing names its floppy parts
 > (`<g id="ponytail" data-drag="0.6" data-pivot="x y">`: hair, a dupatta or pallu, a strap, a tail; on the head or a
 > direct child of `#body`, never a limb; `svgkit.drag_problems`), asked for by the drawing prompts (rule
@@ -254,7 +265,7 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > (`rig.relaxed_pose`, bible `stance` hip | pocket | loose); symmetric gestures play the free arm 2 frames late and 8 %
 > short (`rig.symmetric`, track `twin`); idle is never mirrored (rule `animation.weight-and-twins`). The bible names each
 > character's `signature`, which the drawing pushes; the Cast page says when two silhouettes overlap more than 0.85
-> (`reelgen/appeal.py`, rule `cast.distinct-silhouettes`). Rulebook v18. The depth scale is phase C's (ADR 0039).
+> (`reelgen/appeal.py`, rule `cast.distinct-silhouettes`). Rulebook v19. The depth scale is phase C's (ADR 0039).
 
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
