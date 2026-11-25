@@ -301,6 +301,14 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > `s4_pose_svg.drawing`). Each runs only while its rule is published (`animation.smears`, `animation.fidgets`;
 > rulebook v21). "Watch it move" adds "Smears" and "Fidgets".
 
+> Decided 2026-11-26 (channels, ADR 0043, plan in docs/channels-and-sharing.md): a channel is a studio setup, a file
+> `library/channels/<id>.json` (`reelgen/channels.py`): language, **genre**, topics, audience, IG/YT handles, story
+> defaults (look, narrator, format, parts, writer, length), endings per platform (question | follow | reveal) and reel
+> finder settings. New story starts with a channel (pre-fills, presets the narrator); stories record `channel`; reel
+> kinds gain `genre` (`rulebook.KIND_DIMS`; built-in `GENRES` plus any channel's own, `rulebook.genres()`), so rules and
+> study lessons can be scoped to a genre and carry across channels; stories without a channel are unchanged. Channels
+> today: theredriverr (Hinglish horror) and speakez (English tech). More topical channels will follow: never hard-code one.
+
 > Decided 2026-11-26 (the eyes lead, the last piece of principle 2; all 12 principles are now in): just before a free
 > prop arrives in a shot or a reveal line's on-screen subject speaks, every other character there glances its way, a
 > small quick look that lands as it happens (`acting.add_look_before`, rule `storyboard.look-before`, rulebook v22);

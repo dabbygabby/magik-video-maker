@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from reelgen import camera_height, camera_playbook, look_motion, rulebook, styles, voice_pace
+from reelgen import camera_height, channels, camera_playbook, look_motion, rulebook, styles, voice_pace
 from reelgen import story_length as sl
 from reelgen.config import ROOT
 from reelgen.studio import tasks
@@ -194,8 +194,23 @@ def _check_cast_from(story_id: str | None, look: str) -> str | None:
     return story_id
 
 
+def _preset_channel_narrator(story_id: str, channel: dict[str, Any]) -> None:
+    narrator = (channel.get("defaults") or {}).get("narrator")
+    if not narrator:
+        return
+    from reelgen.studio import story_audio   # lazily: story_audio imports this module
+    if not (story_dir(story_id) / story_audio.VOICES_FILE).is_file() or not story_audio._vstate(story_id)["narrator"]:
+        story_audio.preset_narrator(story_id, narrator)
+
+
 def create_story(req: CreateStoryRequest) -> Story:
     _check_production(req.production)
+    channel = None
+    if req.channel:
+        try:
+            channel = channels.get_channel(req.channel)
+        except KeyError as exc:
+            raise ValueError(f"There is no channel {req.channel!r}") from exc
     if req.look not in styles.names():
         raise ValueError(f"Unknown look {req.look!r}")
     title = req.title.strip()
@@ -232,7 +247,11 @@ def create_story(req: CreateStoryRequest) -> Story:
            "source": {"kind": source.kind, "transcript": transcript, "brief": brief}, "steps": steps}
     if cast_from:
         raw["cast_from"] = cast_from
+    if channel:
+        raw["channel"] = channel["id"]
     write_json(story_dir(story_id) / "story.json", raw)
+    if channel:
+        _preset_channel_narrator(story_id, channel)
     return get_story(story_id)
 
 
@@ -311,11 +330,17 @@ def _reconcile(raw: dict[str, Any]) -> bool:
     return changed
 
 
-def reel_kind(raw: dict[str, Any]) -> dict[str, str]:
+def reel_kind(raw: dict[str, Any]) -> dict[str, str | None]:
     """The story's kind of reel (format, production, language; decision 0022): picks the rules its steps follow.
     Stories made before kinds existed are story / animation in their language."""
     k = raw.get("kind") or {}
-    return rulebook.kind_of(k.get("format"), k.get("production"), raw.get("language"))
+    genre = raw.get("genre")
+    if raw.get("channel"):
+        try:
+            genre = channels.get_channel(raw["channel"]).get("genre") or genre
+        except KeyError:
+            pass
+    return rulebook.kind_of(k.get("format"), k.get("production"), raw.get("language"), genre)
 
 
 def chosen_length(raw: dict[str, Any]) -> int | None:
@@ -434,6 +459,26 @@ def set_kind(story_id: str, format: str, production: str) -> Story:
                              (format, production) == (k["format"], k["production"]))
 
 
+def set_channel(story_id: str, channel: str | None) -> Story:
+    """Put a story on a channel (None: take it off); same staleness rules as the kind, since the genre picks rules."""
+    ch = None
+    if channel:
+        try:
+            ch = channels.get_channel(channel)
+        except KeyError as exc:
+            raise ValueError(f"There is no channel {channel!r}") from exc
+
+    def change(raw: dict[str, Any]) -> None:
+        if channel:
+            raw["channel"] = channel
+        else:
+            raw.pop("channel", None)
+    out = _change_and_stale(story_id, "channel", change, (load_raw(story_id).get("channel") or None) == (channel or None))
+    if ch:
+        _preset_channel_narrator(story_id, ch)
+    return get_story(story_id) if ch else out
+
+
 def set_length(story_id: str, length_s: int | None) -> Story:
     """Change a story's length (None: Claude decides); same staleness rules as the language."""
     if length_s is not None and not sl.MIN_S <= length_s <= sl.MAX_S:
@@ -503,7 +548,8 @@ def _summary_fields(raw: dict[str, Any]) -> dict[str, Any]:
             "length_s": None if raw.get("length_auto") and not raw.get("length_s") else story_length(raw),
             "length_chosen": chosen_length(raw),
             "writer": "room" if raw.get("writer") == "room" else "classic", "telling": raw.get("telling") or "",
-            "cast_from": raw.get("cast_from"), "format": reel_kind(raw)["format"], "production": reel_kind(raw)["production"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
+            "cast_from": raw.get("cast_from"), "format": reel_kind(raw)["format"], "production": reel_kind(raw)["production"],
+            "channel": raw.get("channel"), "genre": reel_kind(raw)["genre"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
             "updated_at": raw["updated_at"], "steps": _step_states(raw)}
 
 

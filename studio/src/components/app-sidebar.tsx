@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { BookMarked, BookOpen, Clapperboard, Film, Lightbulb, ListChecks, Plus, Scale, RefreshCw } from "lucide-react";
+import { BookMarked, BookOpen, Clapperboard, Film, Lightbulb, ListChecks, Plus, Scale, RefreshCw, Tv } from "lucide-react";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { useHarvestLibrary, useLibrarySummary } from "@/features/library/hooks";
 import { KINDS } from "@/features/library/kinds";
 import { useStudyOverview, useStudyQueue } from "@/features/reel-study/hooks";
+import { useChannels } from "@/features/channels/hooks";
 import { useRules } from "@/features/rules/hooks";
 import { useStories } from "@/features/stories/hooks";
 import { useActiveTaskCount } from "@/features/tasks/hooks";
@@ -29,6 +30,7 @@ import { relativeTime } from "@/lib/format";
 export function AppSidebar() {
   const { query, pathname } = useRouter();
   const stories = useStories();
+  const channels = useChannels();
   const rules = useRules();
   const unpublished = rules.data?.changed.length ?? 0;
   const proposed = rules.data?.open_proposals ?? 0;
@@ -49,6 +51,30 @@ export function AppSidebar() {
         </div>
       </SidebarHeader>
       <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Channels</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={pathname === "/channels" || pathname === "/channels/[id]"}
+                  tooltip="All channels"
+                  render={<Link href="/channels" />}
+                >
+                  <Tv />
+                  <span>All channels</span>
+                </SidebarMenuButton>
+                {channels.data && <SidebarMenuBadge>{channels.data.length}</SidebarMenuBadge>}
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive={pathname === "/channels/new"} tooltip="New channel" render={<Link href="/channels/new" />}>
+                  <Plus />
+                  <span>New channel</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
         <SidebarGroup>
           <SidebarGroupLabel>Stories</SidebarGroupLabel>
           <SidebarGroupContent>

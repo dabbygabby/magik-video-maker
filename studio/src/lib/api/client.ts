@@ -1,4 +1,8 @@
 import type {
+  Channel,
+  ChannelCreate,
+  ChannelInput,
+  ChannelOptions,
   AddSoundRequest,
   AddVoiceRequest,
   ChooseSoundRequest,
@@ -165,6 +169,15 @@ export const api = {
     request<Story>(`/api/stories/${encodeURIComponent(id)}/length`, send("PUT", body)),
   setStoryKind: (id: string, body: SetKindRequest) =>
     request<Story>(`/api/stories/${encodeURIComponent(id)}/kind`, send("PUT", body)),
+  setStoryChannel: (id: string, channel: string | null) =>
+    request<Story>(`/api/stories/${encodeURIComponent(id)}/channel`, send("PUT", { channel })),
+  channels: () => request<Channel[]>("/api/channels"),
+  channelOptions: () => request<ChannelOptions>("/api/channels/options"),
+  channel: (id: string) => request<Channel>(`/api/channels/${encodeURIComponent(id)}`),
+  createChannel: (body: ChannelCreate) => request<Channel>("/api/channels", send("POST", body)),
+  updateChannel: (id: string, body: ChannelInput) =>
+    request<Channel>(`/api/channels/${encodeURIComponent(id)}`, send("PUT", body)),
+  deleteChannel: (id: string) => request<{ ok: boolean }>(`/api/channels/${encodeURIComponent(id)}`, send("DELETE")),
   suggestKind: (source: StorySourceRequest) => request<SuggestKindResponse>("/api/stories/suggest-kind", send("POST", { source })),
   runStep: (id: string, step: StepName, body: RunStepRequest = {}) =>
     request<Task>(`/api/stories/${encodeURIComponent(id)}/steps/${step}/run`, send("POST", body)),

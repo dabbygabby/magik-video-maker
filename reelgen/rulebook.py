@@ -9,8 +9,9 @@ A rule steers one or more steps in up to three ways:
 - **check**: a measured test of a finished step (`check.engine`: `retention` today; see `retention`).
 
 Each rule records where it came from (`source`), its evidence, the kinds of reel it applies to and its history.
-`kinds` is {"format": [...], "production": [...], "language": [...]}: a missing or empty list means every value, so
-a rule with no kinds applies to every reel. A reel's kind is {"format", "production", "language"} (the studio story's
+`kinds` is {"format": [...], "production": [...], "language": [...], "genre": [...]}: a missing or empty list means every value, so
+a rule with no kinds applies to every reel. A reel's kind is {"format", "production", "language", "genre"} (genre is None when unknown, which matches no
+genre-restricted rule; the studio story's
 choice, or the config's `reel_kind` for the command line); `None` means "no kind known" and applies every rule.
 When two applying rules set the same number, the one tied to more of the reel's kind wins. The studio's Rules page edits `draft.json`; publishing freezes the draft as
 `v<N>.json`, and every step reads the newest published version (a step records the version it used).
@@ -37,12 +38,33 @@ STATUSES = ("active", "retired")
 STRENGTHS = ("must", "should", "idea")
 STRENGTH_NOTES = {"should": " *(Aim for this, but a clear story that makes sense comes first.)*",
                   "idea": " *(Optional idea: use it only where it fits.)*"}
-KIND_DIMS = ("format", "production", "language")
+KIND_DIMS = ("format", "production", "language", "genre")
 # the reel study's names (examples/reel-study/game/anatomy.py), so a lesson and a story speak the same words
 FORMATS = ("list", "story", "explainer", "demo", "skit", "opinion", "news", "other")
 PRODUCTIONS = ("animation", "talking_head", "voiceover_broll", "screen_recording", "acted_skit", "text_only", "mixed")
 LANGUAGES = ("hinglish", "english", "hindi")
-VOCAB = {"format": FORMATS, "production": PRODUCTIONS, "language": LANGUAGES}
+GENRES = ("horror", "mystery", "tech", "business", "finance", "education", "science", "comedy", "drama", "lifestyle",
+          "health", "news", "other")
+VOCAB = {"format": FORMATS, "production": PRODUCTIONS, "language": LANGUAGES, "genre": GENRES}
+
+
+def genres() -> tuple[str, ...]:
+    """The built-in genres followed by any other genre a channel file uses (a new topical channel adds one)."""
+    out = list(GENRES)
+    try:
+        from reelgen import channels   # lazily: channels imports this module
+        for c in channels.list_channels():
+            g = c.get("genre")
+            if g and g not in out:
+                out.append(g)
+    except Exception:   # a missing or unreadable channels folder adds nothing
+        pass
+    return tuple(out)
+
+
+def vocab() -> dict[str, tuple]:
+    """VOCAB with the genre list including the channels' own genres."""
+    return {**VOCAB, "genre": genres()}
 # checks with engine "measure": what is measured -> the step that can measure it (`reelgen.rule_checks`)
 MEASURES = {"proof_s": "retention", "words_per_s": "retention", "turns_per_min": "retention",
             "payoff_share": "retention", "face_share": "storyboard", "face_in_first_3s": "storyboard",
@@ -250,11 +272,12 @@ def settings(book: dict | None = None, kind: dict | None = None) -> dict[str, An
     return out
 
 
-def kind_of(fmt: str | None, production: str | None, language: str | None) -> dict:
+def kind_of(fmt: str | None, production: str | None, language: str | None, genre: str | None = None) -> dict:
     """A reel's kind; unknown or missing parts fall back to story, animation and Hinglish (what ReelGen makes today)."""
     return {"format": fmt if fmt in FORMATS else "story",
             "production": production if production in PRODUCTIONS else "animation",
-            "language": language if language in LANGUAGES else "hinglish"}
+            "language": language if language in LANGUAGES else "hinglish",
+            "genre": genre if genre else None}
 
 
 def for_kind(cfg: dict, kind: dict, book: dict | None = None) -> dict:
@@ -295,6 +318,7 @@ def retention(book: dict | None = None, kind: dict | None = None) -> dict:
 
 def validate(book: dict) -> None:
     """A rulebook the steps can read: unique ids, known sections, sources and statuses, typed settings."""
+    names = vocab()   # read the channels' genres once
     sections = book.get("sections") or {}
     for sid, s in sections.items():
         if s.get("step") not in STEPS:
@@ -332,8 +356,8 @@ def validate(book: dict) -> None:
             if c.get("pass") != "is_true" and not all(k in (c.get("row") or {}) for k in ("low", "high", "median")):
                 raise ValueError(f"rule {rid}: a measure check needs its row (low, high, median)")
         for dim, values in (r.get("kinds") or {}).items():
-            if dim not in VOCAB:
+            if dim not in names:
                 raise ValueError(f"rule {rid}: unknown kind {dim!r} (use {', '.join(KIND_DIMS)})")
-            bad = [v for v in values or [] if v not in VOCAB[dim]]
+            bad = [v for v in values or [] if v not in names[dim]]
             if bad:
                 raise ValueError(f"rule {rid}: unknown {dim} {bad}")

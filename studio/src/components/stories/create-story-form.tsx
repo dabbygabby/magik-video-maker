@@ -12,11 +12,13 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { FormField } from "@/components/forms/form-field";
 import { LookSelect } from "@/components/library/look-select";
 import { OptionSelect } from "@/components/library/option-select";
+import { useChannels } from "@/features/channels/hooks";
+import { useLibraryItems } from "@/features/library/hooks";
 import { useCreateStory, useStories, useSuggestKind } from "@/features/stories/hooks";
-import { NEW_CAST, createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
+import { NEW_CAST, NO_CHANNEL, createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
 import type { CreateStoryRequest } from "@/lib/api/types";
 import { LANGUAGES } from "@/features/stories/languages";
-import { AUTO_LENGTH, DEFAULT_FORMAT, DEFAULT_PRODUCTION, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, lengthFromValue } from "@/lib/kinds";
+import { AUTO_LENGTH, DEFAULT_FORMAT, DEFAULT_PRODUCTION, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, genreLabel, lengthFromValue } from "@/lib/kinds";
 import { SourceSelect } from "./source-select";
 
 function toSource(v: CreateStoryValues): CreateStoryRequest["source"] {
@@ -26,6 +28,7 @@ function toSource(v: CreateStoryValues): CreateStoryRequest["source"] {
 function toRequest(v: CreateStoryValues): CreateStoryRequest {
   return {
     title: v.title,
+    ...(v.channel !== NO_CHANNEL ? { channel: v.channel } : {}),
     look: v.look,
     parts: v.parts,
     language: v.language,
@@ -51,7 +54,7 @@ export function CreateStoryForm() {
     formState: { errors },
   } = useForm<CreateStoryValues>({
     resolver: zodResolver(createStorySchema),
-    defaultValues: { title: "", look: "", castFrom: NEW_CAST, parts: 3, language: "hinglish", length: null, format: DEFAULT_FORMAT, production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "", telling: "" },
+    defaultValues: { channel: NO_CHANNEL, title: "", look: "", castFrom: NEW_CAST, parts: 3, language: "hinglish", length: null, format: DEFAULT_FORMAT, production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "", telling: "" },
   });
 
   const [language, format, sourceKind, transcript, brief, parts, look, castFrom] = useWatch({
@@ -59,6 +62,27 @@ export function CreateStoryForm() {
     name: ["language", "format", "sourceKind", "transcript", "brief", "parts", "look", "castFrom"],
   });
   const { data: stories } = useStories();
+  const channels = useChannels();
+  const voices = useLibraryItems("voices");
+  const channelId = useWatch({ control, name: "channel" });
+  const channel = channels.data?.find((c) => c.id === channelId);
+  const channelOptions = [
+    { value: NO_CHANNEL, label: "No channel" },
+    ...(channels.data ?? []).map((c) => ({ value: c.id, label: c.name })),
+  ];
+  const narratorName = channel?.defaults.narrator ? (voices.data?.find((v) => v.id === channel.defaults.narrator)?.name ?? channel.defaults.narrator) : null;
+  const pickChannel = (id: string) => {
+    setValue("channel", id);
+    const c = channels.data?.find((x) => x.id === id);
+    if (!c) return;
+    formatTouched.current = true;
+    setValue("language", c.language);
+    if (c.defaults.look) setValue("look", c.defaults.look);
+    setValue("format", c.defaults.format);
+    setValue("production", c.defaults.production);
+    setValue("parts", c.defaults.parts);
+    setValue("length", c.defaults.length_s);
+  };
   const castOptions = [
     { value: NEW_CAST, label: "A new cast, drawn for this story" },
     ...(stories ?? [])
@@ -102,6 +126,17 @@ export function CreateStoryForm() {
       <CardContent>
         <form onSubmit={handleSubmit((v) => create.mutate(toRequest(v)))} className="grid gap-6">
           <FieldGroup>
+            <FormField
+              label="Channel"
+              htmlFor="story-channel"
+              description={
+                channel
+                  ? `${genreLabel(channel.genre)} · narrator ${narratorName ?? "not set"}`
+                  : "A channel sets the language, look, kind and length below; you can still change them."
+              }
+            >
+              <OptionSelect id="story-channel" className="w-full" items={channelOptions} value={channelId} onValueChange={pickChannel} />
+            </FormField>
             <FormField label="Title" htmlFor="story-title" error={errors.title} description="Leave empty and the story bible names it">
               <Input id="story-title" autoComplete="off" aria-invalid={!!errors.title} {...register("title")} />
             </FormField>
