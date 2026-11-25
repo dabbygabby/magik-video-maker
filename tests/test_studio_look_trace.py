@@ -289,10 +289,11 @@ def test_routes(env, rig) -> None:
     assert c.get(f"/api/library/looks/{lid}/trace").json()["subjects"][0]["kind"] == "character"
 
 
-def test_create_look_starts_trace(env, rig) -> None:
+def test_create_look_writes_it_first_then_traces(env, rig) -> None:
+    """The look is written first (pickable at once, decision 0027); make_look then starts the trace."""
     t = looks.create_look(make_req(1))
-    assert t.action == "trace_look" and t.label == "Tracing the Neon Night look"
-    assert task_for(t)["params"]["fresh"] is False
+    assert t.action == "make_look" and t.label == "Making the Neon Night look"
+    assert task_for(t)["params"] == {"look_id": task_for(t)["params"]["look_id"], "note": None, "then_trace": True}
 
 
 # --------------------------------------------------------------------------- lettering removal, completion, type reading

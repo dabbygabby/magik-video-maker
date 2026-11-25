@@ -3,7 +3,9 @@
 Files under `library/looks/<id>/`: `look.json` (status draft | ready, refs, notes), `look.md` (House style / Sets /
 Motion, written by Claude), `render.json` (grain, vignette, dust, caption, texture), `style.json` (the bible style block
 the drawing prompts read), `refs/` (the screenshots), `sample/` (a sample character, set, frame and sheet) and `item.json`.
-A draft is reviewable in the studio; approving it makes `styles.names()` list it, so stories and New character can use it.
+A look with screenshots is written from them first (so stories can use it within minutes), then traced (look_trace.py).
+Once its files are written `styles.names()` lists it, draft or approved (decision 0027), so New story and New character
+can pick it at once; approving it marks it reviewed.
 """
 from __future__ import annotations
 
@@ -177,9 +179,9 @@ def create_look(req: NewLookRequest) -> Task:
                                   "created_at": _now(), "approved_at": None, "refs": refs, "notes": []})
     _write_item(look_id, name, "Drafting…", [], _url(look_id, refs[0]) if refs else None,
                 [{"label": f"Reference {i}", "src": _url(look_id, r)} for i, r in enumerate(refs, 1)], [])
-    if refs:   # looks v3: learn the look by tracing its screenshots (look_trace.py)
-        return tasks.create("trace_look", f"Tracing the {name} look", {"look_id": look_id, "fresh": False})
-    return tasks.create("make_look", f"Making the {name} look", {"look_id": look_id, "note": None})
+    # write the look (look.md, style.json, render.json, sample) first so it can be picked at once; a look with
+    # screenshots is then traced (looks v3, look_trace.py), which adds its drawings and kit
+    return tasks.create("make_look", f"Making the {name} look", {"look_id": look_id, "note": None, "then_trace": bool(refs)})
 
 
 def _write_item(look_id: str, name: str, summary: str, palette: list[str], preview_url: str | None,
@@ -265,15 +267,21 @@ def make_look(task: dict, cfg: dict, step: Step) -> dict:
     _write_json(d / "sample" / "sample.json", sample)
     frame_png, sheet_png = _make_sample(task, cfg, step, look_id, meta["name"], ans)
 
+    old_item = read_json(d / "item.json") or {}
+    traced = [g for g in old_item.get("gallery") or [] if "/trace/" in str(g.get("src", ""))]   # kept across a redo
     gallery = [{"label": "Sample frame", "src": _url(look_id, f"sample/{frame_png.name}")},
                {"label": "Look sheet", "src": _url(look_id, f"sample/{sheet_png.name}")},
-               *[{"label": f"Reference {i}", "src": _url(look_id, r)} for i, r in enumerate(meta.get("refs") or [], 1)]]
+               *[{"label": f"Reference {i}", "src": _url(look_id, r)} for i, r in enumerate(meta.get("refs") or [], 1)],
+               *traced]
     tex = ans["render"]["texture"]
     texture = "none" if tex["kind"] == "none" else f"{tex['kind']}, {round(tex['strength'] * 100)}% {tex['blend']}"
     _write_item(look_id, meta["name"], ans["summary"], ans["palette"], gallery[0]["src"], gallery, _facts([
         ("House style", library._plain(ans["house_style"])), ("Sets", library._plain(ans["sets"])),
         ("Motion", library._plain(ans["motion"])), ("Texture", texture), ("Captions", ans["render"]["caption"]),
     ]))
+    if p.get("then_trace") and meta.get("refs"):
+        step("Starting to trace the screenshots")
+        tasks.create("trace_look", f"Tracing the {meta['name']} look", {"look_id": look_id, "fresh": False})
     step("Done")
     return {"kind": "looks", "id": look_id}
 

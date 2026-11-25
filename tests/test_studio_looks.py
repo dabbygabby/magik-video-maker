@@ -109,7 +109,8 @@ def test_create_writes_refs_and_draft_item(env) -> None:
     assert not (d / "look.md").exists()
     item = library.get_item("looks", lid)
     assert item.status == "draft" and item.summary == "Drafting…" and item.preview.endswith("/refs/ref_1.png")
-    assert t.action == "trace_look" and lid not in styles.names(include_drafts=True)
+    assert t.action == "make_look" and task_for(t)["params"]["then_trace"] is True   # written first, then traced
+    assert lid not in styles.names(include_drafts=True)   # nothing to pick until its files are written
 
 
 def test_create_rejects_non_images_and_writes_nothing(env) -> None:
@@ -151,12 +152,16 @@ def test_make_look_writes_files_and_draft_item(env, fakes) -> None:
 
 def test_visibility_in_styles_and_approve(env, fakes) -> None:
     lid = draft(fakes)
-    assert lid not in styles.names() and lid in styles.names(include_drafts=True)
+    # a written draft can be picked at once (decision 0027); approving only marks it reviewed
+    assert lid in styles.names() and lid in styles.names(include_drafts=True)
     assert styles.section(lid, "Sets").startswith("- A classroom")
     assert styles.look_tokens(lid)["texture"]["kind"] == "paper"
-    assert lid not in [r.id for r in library.summary().looks]
+    ref = next(r for r in library.summary().looks if r.id == lid)
+    assert ref.status == "draft"
+    assert next(r for r in library.summary().looks if r.id == "dark_storybook").status is None
     item = looks.approve_look(lid)
     assert item.status == "ready" and lid in styles.names()
+    assert next(r for r in library.summary().looks if r.id == lid).status == "ready"
     meta = json.loads((env / "library/looks" / lid / "look.json").read_text())
     assert meta["status"] == "ready" and meta["approved_at"]
     ref = next(r for r in library.summary().looks if r.id == lid)
@@ -248,7 +253,7 @@ def test_routes(env, fakes) -> None:
     body = {"name": "Chalk Board", "description": "Chalky blackboard doodles.",
             "images": [{"filename": "a.png", "content_base64": base64.b64encode(PNG).decode()}]}
     r = c.post("/api/library/looks", json=body)
-    assert r.status_code == 200 and r.json()["action"] == "trace_look"
+    assert r.status_code == 200 and r.json()["action"] == "make_look"
     lid = task_for(type("T", (), {"id": r.json()["id"]}))["params"]["look_id"]
     assert c.post("/api/library/looks", json={**body, "images": [
         {"filename": "x.gif", "content_base64": base64.b64encode(b"GIF89a" + b"0" * 20).decode()}]}).status_code == 400
@@ -281,3 +286,31 @@ def test_sample_caption_styles_survive_the_style_attribute():
         styles_seen.clear()
         P().feed(looks._caption("Ek rupaya diya", style, {"caption": cap}))
         assert any("font-size:" in s and "ReelCaption" in s for s in styles_seen), cap
+
+
+def test_a_screenshot_look_is_written_then_traced(env, fakes) -> None:
+    """New look with screenshots: make_look writes the files (pickable at once), then starts the trace."""
+    t = looks.create_look(req())
+    lid = task_for(t)["params"]["look_id"]
+    looks.make_look(task_for(t), {"model_default": "m"}, lambda s: None)
+    assert lid in styles.names() and lid in [r.id for r in library.summary().looks]
+    started = [x for x in tasks.list_tasks() if x.action == "trace_look"]
+    assert len(started) == 1 and tasks.read_raw(started[0].id)["params"] == {"look_id": lid, "fresh": False}
+
+
+def test_a_look_without_screenshots_is_not_traced(env, fakes) -> None:
+    t = looks.create_look(req(images=[]))
+    assert task_for(t)["params"]["then_trace"] is False
+    looks.make_look(task_for(t), {"model_default": "m"}, lambda s: None)
+    assert not [x for x in tasks.list_tasks() if x.action == "trace_look"]
+
+
+def test_rewriting_a_look_keeps_its_traced_drawings(env, fakes) -> None:
+    lid = draft(fakes)
+    d = env / "library/looks" / lid
+    item = json.loads((d / "item.json").read_text())
+    shot = {"label": "Hero", "src": f"/files/library/looks/{lid}/trace/r1-hero/compare.png"}
+    (d / "item.json").write_text(json.dumps({**item, "gallery": [shot, *item["gallery"]]}))
+    looks.make_look({"id": "t2", "params": {"look_id": lid, "note": "bolder"}}, {"model_default": "m"}, lambda s: None)
+    gallery = [g.src for g in library.get_item("looks", lid).gallery]
+    assert gallery[0].endswith("/sample/frame.png") and shot["src"] in gallery

@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Check, Maximize2 } from "lucide-react";
+import { Check, Loader2, Maximize2, Play, RefreshCw } from "lucide-react";
 import { ImageDialog } from "@/components/library/image-dialog";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useStoryDesign } from "@/features/stories/hooks";
+import { useCharacterTest, useStoryDesign } from "@/features/stories/hooks";
 import type { DesignCharacter, Drawing } from "@/lib/api/types";
+import { useCharacterTestTask } from "@/features/tasks/hooks";
 import { cn } from "@/lib/utils";
 import { DrawingCard } from "./drawing-card";
 import { LoadError } from "./load-error";
@@ -15,6 +16,30 @@ interface Props {
   onRedraw?: (drawing: Drawing) => void;
   /** Switch a character to another candidate version; unset while the step cannot be changed. */
   onPick?: (character: DesignCharacter, candidateId: string) => void;
+}
+
+/** A character's animation test: every move the reels can make with it, labelled, as a video. */
+function CharacterTest({ storyId, c }: { storyId: string; c: DesignCharacter }) {
+  const test = useCharacterTest(storyId);
+  const task = useCharacterTestTask(c.name);
+  const running = test.isPending || !!task;
+  return (
+    <div className="space-y-2">
+      {c.test_video && (
+        <video key={c.test_video} src={c.test_video} controls loop muted playsInline preload="metadata" className="aspect-[9/16] w-full rounded-md border bg-black object-contain" />
+      )}
+      {running ? (
+        <Button variant="outline" size="sm" disabled>
+          <Loader2 className="animate-spin" /> Making the animation test…
+        </Button>
+      ) : (
+        <Button variant="outline" size="sm" disabled={!c.front.src} onClick={() => test.mutate(c.id)}>
+          {c.test_video ? <RefreshCw /> : <Play />} {c.test_video ? "Make it again" : "Watch it move"}
+        </Button>
+      )}
+      <p className="text-xs text-muted-foreground">Every move the reels can make with this character, labelled.</p>
+    </div>
+  );
 }
 
 /** Under a character built from traced drawings: every candidate version, the picked one marked. */
@@ -98,6 +123,7 @@ export function CastView({ storyId, live, onRedraw, onPick }: Props) {
         <div key={c.id} className="space-y-3">
           <DrawingCard drawing={c.front} title={c.name} subtitle={c.role} palette={c.palette} onRedraw={onRedraw && ((d) => onRedraw({ ...d, label: c.name }))} />
           <Lineup c={c} onPick={onPick} />
+          <CharacterTest storyId={storyId} c={c} />
         </div>
       ))}
     </div>

@@ -246,6 +246,7 @@ export interface Task {
     | "design_voice"
     | "story_variant"
     | "story_render"
+    | "character_test"
   label: string; // e.g. "Drawing Riya"
   status: TaskStatus;
   step: string; // what it is doing now, e.g. "Writing the character sheet", "Drawing", "Checking the drawing"
@@ -307,6 +308,7 @@ export interface KindSummary {
 export interface LookRef {
   id: string;
   name: string;
+  status?: "draft" | "ready" | null; // a studio look's review state; null for a built-in look
 }
 
 export interface LibrarySummary {
@@ -784,6 +786,7 @@ export interface DesignCharacter {
   front: Drawing;
   extras: Drawing[]; // three-quarter view, then poses
   lineup?: CastLineup | null; // set when built from the look's traced drawings
+  test_video?: string | null; // the character's animation test (MP4 URL), null until made
 }
 
 export interface DesignSet {

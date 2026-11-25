@@ -5,7 +5,8 @@ prompt, "## Sets" into the set-angle prompt, "## Motion" into the compose prompt
 composer applies (grain, vignette, dust, caption treatment, texture). A look made in the studio (Library → Looks →
 New look) lives in `library/looks/<id>/`: `look.md` (the same three sections), `render.json` (render tokens, merged over
 the defaults), `look.json` (`{"status": "draft" | "ready", ...}`) and `style.json` (the bible style block the drawing
-prompts read). Only ready looks can be picked for a story; drafts can be read (to draw their sample sheet).
+prompts read). A studio look can be picked for a story as soon as its `look.md` and `style.json` exist, draft or
+approved (decision 0027): approving it only marks it reviewed. A look still being written can't be picked.
 A story picks its direction when its bible is made; the bible records it as `style.direction`.
 """
 from __future__ import annotations
@@ -49,11 +50,17 @@ def studio_status(name: str) -> str | None:
     return "ready" if isinstance(meta, dict) and meta.get("status") == "ready" else "draft"
 
 
+def usable(name: str) -> bool:
+    """A studio look whose files are written (look.md and style.json), whether it is a draft or approved."""
+    return (LIB_LOOKS / name / "look.md").is_file() and (LIB_LOOKS / name / "style.json").is_file()
+
+
 def names(include_drafts: bool = False) -> list[str]:
-    """Looks a story can use: the built-ins plus the studio's ready looks (and its drafts, when asked)."""
+    """Looks a story can use: the built-ins plus every studio look whose files are written (draft or ready).
+    `include_drafts` also lists studio looks that have prose but no style block yet."""
     built = _builtin()
     folders = [md.parent.name for md in LIB_LOOKS.glob("*/look.md")]
-    studio = [n for n in folders if n not in built and (include_drafts or studio_status(n) == "ready")]
+    studio = [n for n in folders if n not in built and (include_drafts or usable(n))]
     return built + sorted(studio)
 
 

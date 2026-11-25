@@ -615,7 +615,8 @@ def test_start_recreation_errors_and_task(env) -> None:
 
 def test_create_picks_recreate_or_make(env) -> None:
     t = looks.create_look(req())
-    assert t.action == "trace_look" and t.label == "Tracing the Neon Night look"
+    assert t.action == "make_look" and t.label == "Making the Neon Night look"   # written first, traced after
+    assert tasks.read_raw(t.id)["params"]["then_trace"] is True
     t2 = looks.create_look(NewLookRequest(name="Words Only", description="Only a description of the look."))
     assert t2.action == "make_look"
 

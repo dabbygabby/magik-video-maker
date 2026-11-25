@@ -67,6 +67,7 @@ class KindSummary(BaseModel):
 class LookRef(BaseModel):
     id: str
     name: str
+    status: Literal["draft", "ready"] | None = None   # a studio look's review state; None for a built-in look
 
 
 class LibrarySummary(BaseModel):
@@ -118,7 +119,7 @@ class Task(BaseModel):
     action: Literal["draw_character", "redraw_character", "story_bible", "story_outline", "story_script", "story_hooks", "story_polish",
                     "story_cast", "story_kit", "story_voices", "story_sound", "story_retention",
                     "story_storyboard", "story_animate", "story_variant", "story_render", "design_voice", "make_look", "recreate_look", "trace_look",
-                    "rules_proposals", "rules_trial"]
+                    "rules_proposals", "rules_trial", "character_test"]
     label: str
     status: TaskStatus
     step: str
@@ -743,6 +744,7 @@ class DesignCharacter(BaseModel):
     front: Drawing
     extras: list[Drawing] = Field(default_factory=list)  # three-quarter view, then poses
     lineup: CastLineup | None = None        # set when the character was built from the look's own drawings
+    test_video: str | None = None           # its animation test (MP4 url), once made (reelgen/character_demo.py)
 
 
 class DesignSet(BaseModel):
