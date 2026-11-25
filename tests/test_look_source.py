@@ -64,7 +64,9 @@ def test_apply_uses_the_looks_motion_json_and_leaves_other_looks_alone(env):  # 
     cfg = look_motion.apply({"shot_min": 1.2}, "reely")
     assert cfg["look_motion"] == "reely" and cfg["series_shot_min"] == 1.5 and cfg["shot_min"] == 1.5
     assert look_motion.apply(cfg, "reely") is cfg                       # applied once
-    assert look_motion.apply({"shot_min": 1.2}, "dark_storybook") == {"shot_min": 1.2}
+    # a look without reels keeps its pace; only its cartoony dial applies (decision 0037: the built-in storybook look
+    # is grounded)
+    assert look_motion.apply({"shot_min": 1.2}, "dark_storybook") == {"shot_min": 1.2, "motion_cartoon": 0.25}
     assert look_motion.apply({"shot_min": 1.2}, None) == {"shot_min": 1.2}
     assert [a["label"] for a in look_motion.describe(look_motion.measured("reely"))] == ["Shots", "Camera", "Still shots"]
     text = look_motion.prompt_text(look_motion.measured("reely"))
@@ -191,7 +193,7 @@ def test_source_view_and_swapping_frames(env, fakes, reels):  # noqa: F811
     looks.make_look(task_for(t), {"model_default": "m"}, lambda s: None)
     view = looks.source_view(lid)
     assert [ln.status for ln in view.links] == ["fetched"] and len(view.frames) == 9 and view.can_swap
-    assert view.motion.avg_shot_s == 2.5 and [a.label for a in view.applied] == ["Shots", "Camera", "Still shots"]
+    assert view.motion.avg_shot_s == 2.5 and [a.label for a in view.applied] == ["Shots", "Camera", "Still shots", "Characters"]
     unpicked = [f.file for f in view.frames if not f.picked]
     swap = looks.set_frames(lid, unpicked)
     assert swap.action == "make_look" and "new frames" in swap.label

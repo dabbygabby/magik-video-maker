@@ -1,5 +1,5 @@
-"""Defaults of the caption look and the motion timing: the rulebook's `caption_*` and `motion_*` settings (rules
-animation.caption-style and animation.motion-timing) override them; these are today's values.
+"""Defaults of the caption look, the motion timing and the motion grammar: the rulebook's `caption_*` and `motion_*`
+settings (rules animation.caption-style, animation.motion-timing and animation.motion-grammar) override them.
 
 Python reads them with `get(cfg, key)`. The ones assets/kit/kit.js plays are sent to the page by
 `kit_overrides(cfg)` (only the keys whose value differs from the default, so a default composition is unchanged);
@@ -36,12 +36,72 @@ KIT_DEFAULTS: dict = {
     "motion_orbit_deg": 30, "motion_orbit_px": 150, "motion_orbit_zoom": 1.12,
 }
 
+# --- the motion grammar every character move follows (rule animation.motion-grammar, decision 0037): anticipation,
+# follow-through, squash and stretch that keeps volume, arcs, impacts. Kept apart from the table above so other
+# kit settings can be added there without touching these; kit.js keeps the same numbers in its `GRAMMAR` table.
+GRAMMAR_DEFAULTS: dict = {
+    "motion_anticipation": 0.15,      # share of a move the counter-move before it takes
+    "motion_anticipation_dur": 0.13,  # s the counter-move lasts (3-6 frames)
+    "motion_lag": 0.033,              # s each joint further down a limb starts later (shoulder 1, elbow and head 2, wrist 3)
+    "motion_overshoot": 0.15,         # how much more each joint down a limb overshoots than the one before
+    "motion_follow": 0.35,            # share of a body move the head trails by, then overshoots
+    "motion_lean": 3,                 # degrees a body leans back before setting off, and past the stop when it arrives
+    "motion_stop_slide": 0.02,        # share of a walk or step the actor slides past the end before settling
+    "motion_settle": 0.35,            # s a stop or a landing takes to settle
+    "motion_squash": 0.08,            # impact squash (flinch, landing, a pose change), area kept
+    "motion_contact_squash": 0.03,    # squash when a walking foot lands
+    "motion_turn_dip": 0.03,          # how far a turning drawing dips (squash) mid-swap
+    "motion_face_squash": 0.05,       # the face squashes, then stretches, on surprise
+    "motion_stretch": 0.06,           # stretch along a fast move
+    "motion_fast_px": 900,            # px a second (at scale 1) above which a move is fast enough to stretch
+    "motion_arc": 0.08,               # lift of a step's path, as a share of its length
+    "motion_look_arc": 0.2,           # curve of an eye look, as a share of its travel
+    "motion_eye_lead": 0.08,          # s the eyes move before the head on a tilt or a turn
+    "motion_impact_ease": "expo.out", # an impact: full speed at contact, slow out
+}
+KIT_DEFAULTS.update(GRAMMAR_DEFAULTS)
+
+# The per-look cartoony dial (0 grounded storybook ... 1 rubbery cartoon; reelgen/look_motion.py sets it per look).
+# It scales the amounts of the grammar; 0.5 plays them as written. Python only: the page gets the scaled numbers.
+DIAL_KEY = "motion_cartoon"
+DIAL_SCALED = ("motion_anticipation", "motion_overshoot", "motion_follow", "motion_lean", "motion_stop_slide",
+               "motion_squash", "motion_contact_squash", "motion_turn_dip", "motion_face_squash", "motion_stretch",
+               "motion_arc", "motion_look_arc")
+DIAL_FACTOR = ((0.0, 0.4), (0.5, 1.0), (1.0, 1.8))   # dial -> multiplier, straight lines between
+
+
+def dial_factor(dial: float) -> float:
+    d = max(0.0, min(1.0, float(dial)))
+    for (a, fa), (b, fb) in zip(DIAL_FACTOR, DIAL_FACTOR[1:]):
+        if d <= b:
+            return fa + (fb - fa) * (d - a) / (b - a)
+    return DIAL_FACTOR[-1][1]
+
+
+def with_dial(cfg: dict | None) -> dict:
+    """The config with the grammar amounts scaled by the look's cartoony dial (unchanged at the default 0.5)."""
+    cfg = dict(cfg or {})
+    f = dial_factor(get(cfg, DIAL_KEY))
+    if abs(f - 1.0) < 1e-9:
+        return cfg
+    for k in DIAL_SCALED:
+        cfg[k] = round(float(get(cfg, k)) * f, 4)
+    return cfg
+
+
+def anticipation(cfg: dict | None) -> dict:
+    """What rig.track needs for the anticipation keys of rigged gestures (already scaled by the dial)."""
+    cfg = with_dial(cfg)
+    return {"share": float(get(cfg, "motion_anticipation")), "dur": float(get(cfg, "motion_anticipation_dur"))}
+
+
 # --- motion read by Python: blinks (composer.blink_times) and transition lengths (composer.shot_groups)
 MOTION_DEFAULTS: dict = {
     "motion_blink_first_min": 0.8, "motion_blink_first_spread": 2.2,
     "motion_blink_gap_min": 2.0, "motion_blink_gap_spread": 3.0,
     "motion_dissolve_dur": 0.6, "motion_whip_dur": 0.35, "motion_zoom_through_dur": 0.5,
     "motion_flash_dur": 0.15, "motion_dip_dur": 0.6,
+    "motion_cartoon": 0.5,
 }
 
 ALL_DEFAULTS: dict = {**CAPTION_DEFAULTS, **KIT_DEFAULTS, **MOTION_DEFAULTS}

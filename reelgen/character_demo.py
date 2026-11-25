@@ -2,7 +2,8 @@
 
 The clip is made exactly like a reel (composer.assemble + the HyperFrames render), on a plain stage in the story's own
 colours, so what the creator sees is what the reels will do: breathing and blinks, looking around, the face acting, the
-mouth talking, a rigged character's gestures (docs/rig.md), walking, turning, the other views and stances it has.
+mouth talking, the motion grammar every move follows (anticipation, follow-through, squash and stretch, arcs: decision
+0037), a rigged character's gestures (docs/rig.md), walking, turning, the other views and stances it has.
 The clip is saved next to the character's drawing as `characters/<id>_test.mp4` in the story's design folder.
 """
 from __future__ import annotations
@@ -48,6 +49,24 @@ def _hum(name: str) -> str:
     return base.replace("_", " ").capitalize() + side
 
 
+def grammar_segments(rigged: bool) -> list[dict]:
+    """The motion grammar every move follows (decision 0037), one principle a segment, on moves reels use: a
+    gesture and a head tilt wind up (the eyes go first); a big swing's hand trails and a lean's head lags and settles;
+    a flinch squashes and the face squashes and stretches on surprise (the area kept); steps lift on an arc and a look
+    curves."""
+    swing = "fist_pump_r" if rigged else "arm_raise_r"
+    return [
+        {"label": "Anticipation: a wind-up first", "dur": 2.6,
+         "acting": [("point_r", 0.3, 0.6), ("head_tilt_left", 1.6, 0.6)]},
+        {"label": "Follow-through: tips trail, stops settle", "dur": 2.6,
+         "acting": [(swing, 0.3, 0.5), ("lean_in", 1.5, 0.5)]},
+        {"label": "Squash and stretch", "dur": 2.4,
+         "acting": [("flinch", 0.3, 0.5), ("brows_raise", 1.4, 0.6), ("eyes_wide", 1.4, 0.6)]},
+        {"label": "Arcs: steps lift, eyes curve", "dur": 2.6,
+         "acting": [("step_back", 0.2, 0.7), ("step_forward", 1.0, 0.7), ("look_left", 1.8, 0.4)]},
+    ]
+
+
 def segments(bchar: dict, rigged: bool) -> list[dict]:
     """The moves, in order: {label, dur, acting: [(do, at, dur)], actions: [dict], talk: [(a, b)]}, times local."""
     segs = [
@@ -65,14 +84,16 @@ def segments(bchar: dict, rigged: bool) -> list[dict]:
         {"label": "Step back, step forward", "dur": 1.8,
          "acting": [("step_back", 0.1, 0.7), ("step_forward", 0.9, 0.7)]},
     ]
+    segs += grammar_segments(rigged)
     gestures = rigmod.gesture_names() if rigged else ["arm_raise_r", "arm_raise_l", "point_r", "point_l"]
     segs += [{"label": _hum(g), "dur": 1.5, "acting": [(g, 0.1, 0.9)]} for g in gestures]
     segs += [
         # a walk turns the character the way it goes and back when it stops (reelgen/walks.py, decision 0032)
         # (a walk's pace, not a shuffle: about two strides each way, decision 0033)
-        {"label": "Walking right and back", "dur": 3.4, "actions": [
-            {"kind": "walk_to", "t": 0.1, "dur": 1.2, "x": WALK_X, "y": FEET_Y},
-            {"kind": "walk_to", "t": 1.9, "dur": 1.2, "x": 0.5, "y": FEET_Y}]},
+        # (it starts once the last gesture has let go: a walk winds up for a few frames first, decision 0037)
+        {"label": "Walking right and back", "dur": 3.6, "actions": [
+            {"kind": "walk_to", "t": 0.3, "dur": 1.2, "x": WALK_X, "y": FEET_Y},
+            {"kind": "walk_to", "t": 2.1, "dur": 1.2, "x": 0.5, "y": FEET_Y}]},
         {"label": "Turning", "dur": 1.6, "actions": [{"kind": "turn", "t": 0.2, "facing": "right"},
                                                      {"kind": "turn", "t": 0.9, "facing": "left"}]},
     ]

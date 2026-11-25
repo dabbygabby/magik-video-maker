@@ -23,6 +23,15 @@
     motion_shake_px: 7, motion_shake_rot: 0.6, motion_shake_hz: 5,
     motion_orbit_deg: 30, motion_orbit_px: 150, motion_orbit_zoom: 1.12
   };
+  // The motion grammar (decision 0037, rule animation.motion-grammar): must equal reelgen/kitsettings.py
+  // GRAMMAR_DEFAULTS. The page gets these already scaled by the look's cartoony dial when it isn't the default.
+  var GRAMMAR = {
+    motion_anticipation: 0.15, motion_anticipation_dur: 0.13, motion_lag: 0.033, motion_overshoot: 0.15,
+    motion_follow: 0.35, motion_lean: 3, motion_stop_slide: 0.02, motion_settle: 0.35, motion_squash: 0.08,
+    motion_contact_squash: 0.03, motion_turn_dip: 0.03, motion_face_squash: 0.05, motion_stretch: 0.06,
+    motion_fast_px: 900, motion_arc: 0.08, motion_look_arc: 0.2, motion_eye_lead: 0.08, motion_impact_ease: "expo.out"
+  };
+  for (var gk in GRAMMAR) DEF[gk] = GRAMMAR[gk];
   var SET = {};
   function S(k) { return SET.hasOwnProperty(k) ? SET[k] : DEF[k]; }
 
@@ -394,6 +403,76 @@
     });
   }
 
+  // ------------------------------------------------------------------ motion grammar (decision 0037)
+  // Every character move prepares, leads, trails and settles, in every reel, without the storyboard asking:
+  // - anticipation: a small move the other way first (pulse's g.antic, windUp before walks and steps, the eyes
+  //   moving before the head);
+  // - follow-through: a move arrives past its pose and settles (back.out), the head trails a body move, a stop goes
+  //   on a little (the lean, the slide) and settles, a new drawing settles after a swap;
+  // - squash and stretch that keeps the area (squashOf: sx * sy = 1): impacts, landings, walk contacts, the face on
+  //   surprise, a stretch along fast moves;
+  // - arcs: steps lift mid-way, eye looks curve, a turn dips;
+  // - impacts hit at full speed and slow out (motion_impact_ease). Nothing a character does moves on a straight
+  //   "none"/linear ease except a shiver.
+  // The amounts are the rulebook's motion_* settings, scaled per look by its cartoony dial (reelgen/kitsettings.py).
+  function r4(v) { return Math.round(v * 10000) / 10000; }
+  // squash q (+ shorter and wider, - taller and thinner) as scales that keep the area: scaleX * scaleY = 1
+  function squashOf(q) { var sy = 1 - q; return { scaleX: r4(1 / sy), scaleY: r4(sy) }; }
+  // a stretch q along a move (dx, dy): longer along it, thinner across it (q < 0: pressed together along it)
+  function stretchAlong(q, dx, dy) {
+    var v = squashOf(-q);
+    return Math.abs(dx) > Math.abs(dy) ? { scaleX: v.scaleY, scaleY: v.scaleX } : v;
+  }
+  // how far a move goes past its pose and comes back, as GSAP's back c (overshoot 0.15 -> back.out(1.2), about 5 %)
+  function overC(mult) { return r3(8 * S("motion_overshoot") * (mult == null ? 1 : mult)); }
+  function arrive() { return "back.out(" + overC() + ")"; }
+  function release() { return "back.inOut(" + overC(0.5) + ")"; }
+  // is a move of `px` in `dur` s fast enough to stretch along? (peak: its ease's top speed over the average)
+  function isFast(px, dur, sc, peak) { return dur > 0 && Math.abs(px) / dur * (peak || 2) > S("motion_fast_px") * (sc || 1); }
+  // the ground point of an actor's box (its first drawing's), for transforms of the whole actor
+  function actorOrigin(info) { return (info && info.variants && info.variants[0] && info.variants[0].origin) || "50% 100%"; }
+  // a walk or a step winds up: for motion_anticipation_dur before it the body leans back (away from where it goes)
+  // and sinks (a squash, area kept), then lets go over the start of the move
+  function windUp(tl, actor, ao, dir, t, dip, floor) {
+    var aD = S("motion_anticipation_dur"), t0 = Math.max(num(floor, 0), t - aD), d = r3(t - t0);
+    if (!actor || d < 1 / 30) return;
+    var rest = { rotation: 0, scaleX: 1, scaleY: 1 };
+    var wound = merge({ rotation: r3(-dir * S("motion_lean")) }, dip ? squashOf(S("motion_contact_squash")) : { scaleX: 1, scaleY: 1 });
+    tl.fromTo(actor, rest, merge(wound, { transformOrigin: ao, duration: d, ease: "sine.inOut", immediateRender: false }), r3(t0));
+    tl.fromTo(actor, wound, merge(rest, { transformOrigin: ao, duration: r3(Math.max(aD, 0.2)), ease: "sine.inOut", immediateRender: false }), r3(t));
+  }
+  // follow-through at a stop: the body goes on, leans past the way it went, and settles (within `room` s)
+  function stopLean(tl, actor, ao, dir, tEnd, room) {
+    var L = S("motion_lean");
+    if (!actor || !dir || !(L > 0)) return;
+    var d1 = 0.12, d2 = r3(Math.max(0.1, Math.min(S("motion_settle"), num(room, 9) - d1))), past = { rotation: r3(dir * L) };
+    tl.fromTo(actor, { rotation: 0 }, merge(past, { transformOrigin: ao, duration: d1, ease: "power2.out", immediateRender: false }), r3(tEnd - 0.04));
+    tl.fromTo(actor, past, { rotation: 0, transformOrigin: ao, duration: d2, ease: arrive(), immediateRender: false }, r3(tEnd - 0.04 + d1));
+  }
+  // an impact on el: squash q (area kept) at full speed, hold, then recover past rest into a little stretch and
+  // settle; `drop` px down with it (relative, so it stacks on where a walk left the actor)
+  function impact(tl, el, q, t, inD, hold, outD, origin, drop) {
+    if (!el || !(q > 0)) return;
+    var one = { scaleX: 1, scaleY: 1 }, sq = squashOf(q), o = origin || {}, back = r3(t + inD + hold);
+    tl.fromTo(el, one, merge(merge(sq, o), { duration: inD, ease: S("motion_impact_ease"), immediateRender: false }), r3(t));
+    tl.fromTo(el, sq, merge(merge(one, o), { duration: outD, ease: arrive(), immediateRender: false }), back);
+    if (drop) {
+      tl.to(el, { y: "+=" + r3(drop), duration: inD, ease: S("motion_impact_ease") }, r3(t));
+      tl.to(el, { y: "-=" + r3(drop), duration: outD, ease: arrive() }, back);
+    }
+  }
+  // out and back on a curve (a half sine), relative or absolute: an arc's lift, an eye look's curve
+  function bump(tl, el, prop, amt, t, d) {
+    if (!el || !amt || !(d > 0)) return;
+    var a = {}, b = {};
+    a[prop] = 0; b[prop] = r3(amt);
+    tl.fromTo(el, a, merge(b, { duration: r3(d / 2), ease: "sine.out", immediateRender: false }), r3(t));
+    tl.fromTo(el, b, merge(a, { duration: r3(d / 2), ease: "sine.in", immediateRender: false }), r3(t + d / 2));
+  }
+  // which way a drawing faces round the place, in degrees (+ the viewer's right): for "which way does a turn go"
+  var VIEW_DEG = { front: 0, three_quarter: 45, side: 90, back: 180 };
+  function viewDeg(v) { var d = VIEW_DEG[(v && v.view) || "front"]; return (d == null ? 0 : d) * ((v && v.facing) === "left" ? -1 : 1); }
+
   // ------------------------------------------------------------------ acting
   function makeAct(tl, shot, REEL, rand) {
     var host = domOf(REEL, shot.id);
@@ -412,17 +491,91 @@
       var pv = (v && v.pivots && v.pivots[p]) || pivotOf(REEL, shot.id, cid, p);
       return pv ? pv[0] + " " + pv[1] : "300 450";
     }
-    // fromTo rest -> peak, hold, then peak -> rest. Explicit rest values keep seeks exact.
-    function pulse(el, rest, peak, t, dur, origin, inD, outD) {
+    // fromTo rest -> peak, hold, then peak -> rest. Explicit rest values keep seeks exact. The motion grammar:
+    // g.antic (a share of motion_anticipation) first goes that far the other way, motion_anticipation_dur before t
+    // so the move still lands at t; the move arrives past its peak and settles, the release goes a little past rest
+    // too; g.inEase / g.outEase replace those eases (an impact: the impact ease in).
+    function pulse(el, rest, peak, t, dur, origin, inD, outD, g) {
       if (!el) return;
-      inD = inD || 0.25; outD = outD || 0.35;
-      var o = origin || {};
-      tl.fromTo(el, rest, merge(merge(peak, o), { duration: inD, ease: "power2.out", immediateRender: false }), t);
-      tl.fromTo(el, peak, merge(merge(rest, o), { duration: outD, ease: "power2.inOut", immediateRender: false }), r3(t + inD + dur));
+      inD = inD || 0.25; outD = outD || 0.35; g = g || {};
+      var o = origin || {}, from = rest, a = num(g.antic, 0) * S("motion_anticipation"), aD = S("motion_anticipation_dur");
+      if (a > 0 && aD > 0) {
+        var t0 = Math.max(shot.start, t - aD), d0 = r3(t - t0);
+        if (d0 >= 1 / 30) {
+          from = counter(rest, peak, a);
+          tl.fromTo(el, rest, merge(merge(from, o), { duration: d0, ease: "sine.inOut", immediateRender: false }), r3(t0));
+        }
+      }
+      tl.fromTo(el, from, merge(merge(peak, o), { duration: inD, ease: g.inEase || arrive(), immediateRender: false }), t);
+      tl.fromTo(el, peak, merge(merge(rest, o), { duration: outD, ease: g.outEase || release(), immediateRender: false }), r3(t + inD + dur));
     }
-    function seq(el, prop, vals, t, step) {
+    function counter(rest, peak, a) {           // `a` of the way from rest to peak, the other way
+      var c = {};
+      for (var k in peak) c[k] = typeof peak[k] === "number" ? r3(num(rest[k], 0) - a * (peak[k] - num(rest[k], 0))) : peak[k];
+      return c;
+    }
+    var ANT = { antic: 1 }, IMP = { inEase: S("motion_impact_ease") };
+    // follow-through: the head lags a body move of `ang` degrees (its own frame): it turns against it while the body
+    // starts, goes past when the body stops, and settles; the same on the way back
+    function trailHead(cid, t, inD, hold, outD, ang) {
+      var el = part(cid, "head", t), k = S("motion_follow");
+      if (!el || !(k > 0) || !ang) return;
+      var o = { svgOrigin: pivot(cid, "head", t) }, lag = 2 * S("motion_lag");
+      [[t, inD, ang], [t + inD + hold, outD, -ang]].forEach(function (m) {
+        var t0 = m[0], d = m[1], back = r3(-k * m[2]), over = r3(0.6 * k * m[2]);
+        tl.fromTo(el, { rotation: 0 }, merge({ rotation: back }, merge(o, { duration: r3(d * 0.5), ease: "sine.out", immediateRender: false })), r3(t0));
+        tl.fromTo(el, { rotation: back }, merge({ rotation: over }, merge(o, { duration: r3(d * 0.5 + lag), ease: "sine.inOut", immediateRender: false })), r3(t0 + d * 0.5));
+        tl.fromTo(el, { rotation: over }, merge({ rotation: 0 }, merge(o, { duration: S("motion_settle"), ease: arrive(), immediateRender: false })), r3(t0 + d + lag));
+      });
+    }
+    // the eyes go where the head is about to go, motion_eye_lead before the head starts (its wind-up included)
+    function eyesLead(cid, sdir, t, hold, dirF) {
+      var el = part(cid, "eyes", t), lead = S("motion_eye_lead");
+      if (!el || !(lead > 0)) return;
+      var t0 = Math.max(shot.start, t - S("motion_anticipation_dur") - lead), x = r3(3 * sdir * dirF);
+      tl.fromTo(el, { x: 0 }, { x: x, duration: r3(Math.max(1 / 30, Math.min(0.12, t - t0))), ease: "power2.out", immediateRender: false }, r3(t0));
+      tl.fromTo(el, { x: x }, { x: 0, duration: 0.3, ease: "power2.inOut", immediateRender: false }, r3(t + 0.25 + hold));
+    }
+    // on surprise the face squashes, stretches as it pops, then settles (area kept); once per moment
+    var faced = {};
+    function faceSquash(cid, t) {
+      var q = S("motion_face_squash"), key = cid + "@" + r3(t), el = part(cid, "head", t);
+      if (faced[key] || !el || !(q > 0)) return;
+      faced[key] = true;
+      var o = { svgOrigin: pivot(cid, "head", t) }, aD = S("motion_anticipation_dur");
+      var t0 = Math.max(shot.start, t - aD), d0 = r3(Math.max(1 / 30, t - t0)), one = { scaleX: 1, scaleY: 1 };
+      tl.fromTo(el, one, merge(merge(squashOf(q), o), { duration: d0, ease: "power2.in", immediateRender: false }), r3(t0));
+      tl.fromTo(el, squashOf(q), merge(merge(squashOf(-q), o), { duration: 0.1, ease: "power2.out", immediateRender: false }), r3(t0 + d0));
+      tl.fromTo(el, squashOf(-q), merge(merge(one, o), { duration: S("motion_settle"), ease: arrive(), immediateRender: false }), r3(t0 + d0 + 0.1));
+    }
+    // an eye look: the dart itself (no wind-up: eyes snap), on a slight curve out and back
+    function look(el, prop, v, t, dur, curl) {
       if (!el) return;
-      var prev = 0;
+      var rest = {}, peak = {};
+      rest[prop] = 0; peak[prop] = v;
+      pulse(el, rest, peak, t, dur);
+      var c = S("motion_look_arc") * Math.abs(v);
+      bump(tl, el, prop === "x" ? "y" : "x", r3(c * curl), t, 0.25);
+      bump(tl, el, prop === "x" ? "y" : "x", r3(c * curl), r3(t + 0.25 + dur), 0.35);
+    }
+    // a step: wind up, go on a shallow arc (it lifts mid-way), slide a little past, settle; the head trails
+    function step(cid, actor, dx, t, sc, info, dirF) {
+      if (!actor || !dx) return;
+      var D = 0.5, dir = dx > 0 ? 1 : -1, slide = S("motion_stop_slide") * Math.abs(dx), ao = actorOrigin(info);
+      windUp(tl, actor, ao, dir, t, true, shot.start);
+      tl.to(actor, { x: "+=" + r3(dx + dir * slide), duration: D, ease: "power2.inOut" }, t);
+      if (slide > 0.05) tl.to(actor, { x: "+=" + r3(-dir * slide), duration: S("motion_settle"), ease: "power2.inOut" }, r3(t + D));
+      var lift = S("motion_arc") * Math.abs(dx);
+      if (lift > 0.05) {
+        tl.to(actor, { y: "-=" + r3(lift), duration: r3(D / 2), ease: "sine.out" }, t);
+        tl.to(actor, { y: "+=" + r3(lift), duration: r3(D / 2), ease: "sine.in" }, r3(t + D / 2));
+      }
+      stopLean(tl, actor, ao, dir, t + D, 9);
+      trailHead(cid, t, D, 0, 0.3, r3(S("motion_lean") * dir * dirF));
+    }
+    function seq(el, prop, vals, t, step, from0) {
+      if (!el) return;
+      var prev = num(from0, 0);
       vals.forEach(function (v, i) {
         var from = {}, to = { duration: step, ease: "sine.inOut", immediateRender: false };
         from[prop] = prev; to[prop] = v;
@@ -442,22 +595,41 @@
       var actor = $(host + "-" + cid);
       var P = function (p) { return part(cid, p, t); };
       var svgO = function (p) { return { svgOrigin: pivot(cid, p, t) }; };
+      // a drawn arm (no rig): winds up, swings past its pose and settles; a fast swing stretches it along its length
+      var arm = function (p, ang) {
+        var el = P(p), o = svgO(p);
+        pulse(el, { rotation: 0 }, { rotation: ang }, t, dur, o, 0, 0, ANT);
+        var st = S("motion_stretch");
+        if (el && st > 0 && Math.abs(ang) / 0.25 * 2 > 400) {
+          tl.fromTo(el, { scaleX: 1, scaleY: 1 }, merge(squashOf(-st), merge(o, { duration: 0.12, ease: "power2.out", immediateRender: false })), t);
+          tl.fromTo(el, squashOf(-st), merge({ scaleX: 1, scaleY: 1 }, merge(o, { duration: 0.2, ease: "power2.inOut", immediateRender: false })), r3(t + 0.12));
+        }
+      };
       var mid = { transformOrigin: "50% 50%" };
-      var feet = { transformOrigin: "50% 100%" };
+      var feet = { transformOrigin: actorOrigin(inf) };
       switch (action) {
-        case "brows_raise":  pulse(P("brows"), { y: 0 }, { y: -14 }, t, dur); break;
-        case "brows_furrow": pulse(P("brows"), { y: 0, scaleX: 1 }, { y: 8, scaleX: 0.9 }, t, dur, mid); break;
-        case "eyes_wide":    pulse(P("eyes"), { scale: 1 }, { scale: 1.28 }, t, dur, mid); break;
-        case "eyes_narrow":  pulse(P("eyes"), { scaleY: 1 }, { scaleY: 0.55 }, t, dur, mid); break;
-        case "look_left":    pulse(P("eyes"), { x: 0 }, { x: -7 * dirF }, t, dur); break;
-        case "look_right":   pulse(P("eyes"), { x: 0 }, { x: 7 * dirF }, t, dur); break;
-        case "look_up":      pulse(P("eyes"), { y: 0 }, { y: -6 }, t, dur); break;
-        case "look_down":    pulse(P("eyes"), { y: 0 }, { y: 6 }, t, dur); break;
-        case "head_tilt_left":  pulse(P("head"), { rotation: 0 }, { rotation: -8 * dirF }, t, dur, svgO("head")); break;
-        case "head_tilt_right": pulse(P("head"), { rotation: 0 }, { rotation: 8 * dirF }, t, dur, svgO("head")); break;
-        case "nod": {
-          var s = Math.max(0.12, dur / 4);
-          seq(P("head"), "y", [9, 0, 9, 0], t, s);
+        case "brows_raise":  pulse(P("brows"), { y: 0 }, { y: -14 }, t, dur, null, 0, 0, ANT); faceSquash(cid, t); break;
+        case "brows_furrow": pulse(P("brows"), { y: 0, scaleX: 1 }, { y: 8, scaleX: 0.9 }, t, dur, mid, 0, 0, ANT); break;
+        case "eyes_wide":    pulse(P("eyes"), { scale: 1 }, { scale: 1.28 }, t, dur, mid, 0, 0, ANT); faceSquash(cid, t); break;
+        case "eyes_narrow":  pulse(P("eyes"), { scaleY: 1 }, { scaleY: 0.55 }, t, dur, mid, 0, 0, ANT); break;
+        case "look_left":    look(P("eyes"), "x", -7 * dirF, t, dur, 1); break;
+        case "look_right":   look(P("eyes"), "x", 7 * dirF, t, dur, 1); break;
+        case "look_up":      look(P("eyes"), "y", -6, t, dur, dirF); break;
+        case "look_down":    look(P("eyes"), "y", 6, t, dur, dirF); break;
+        case "head_tilt_left":
+          eyesLead(cid, -1, t, dur, dirF);
+          pulse(P("head"), { rotation: 0 }, { rotation: -8 * dirF }, t, dur, svgO("head"), 0, 0, ANT);
+          break;
+        case "head_tilt_right":
+          eyesLead(cid, 1, t, dur, dirF);
+          pulse(P("head"), { rotation: 0 }, { rotation: 8 * dirF }, t, dur, svgO("head"), 0, 0, ANT);
+          break;
+        case "nod": {        // the head lifts a little first, then nods
+          var s = Math.max(0.12, dur / 4), hd = P("head"), up = r3(-9 * S("motion_anticipation")), aD = S("motion_anticipation_dur");
+          var n0 = Math.max(shot.start, t - aD);
+          if (hd && up && t - n0 >= 1 / 30) tl.fromTo(hd, { y: 0 }, { y: up, duration: r3(t - n0), ease: "sine.inOut", immediateRender: false }, r3(n0));
+          else up = 0;
+          seq(hd, "y", [9, 0, 9, 0], t, s, up);
           break;
         }
         case "head_shake": {
@@ -465,9 +637,15 @@
           seq(P("head"), "x", [-7, 7, -7, 7, -7, 0], t, s2);
           break;
         }
-        case "flinch":
-          pulse(actor, { scale: 1, y: 0 }, { scale: 0.93, y: 8 * sc }, t, dur * 0.4, feet, 0.08, 0.4);
+        case "flinch": {     // an impact: the body squashes and drops at full speed, recovers slowly; the head after it
+          impact(tl, actor, S("motion_squash"), t, 0.08, dur * 0.4, 0.4, feet, 8 * sc);
+          var fh = P("head"), fd = r3(4 * S("motion_follow") * 2), fl = r3(t + 2 * S("motion_lag"));
+          if (fh && fd) {
+            tl.fromTo(fh, { y: 0 }, { y: fd, duration: 0.1, ease: "power2.out", immediateRender: false }, fl);
+            tl.fromTo(fh, { y: fd }, { y: 0, duration: S("motion_settle"), ease: arrive(), immediateRender: false }, r3(fl + 0.1));
+          }
           break;
+        }
         case "shiver": {
           if (!actor) break;
           var n = Math.max(2, Math.min(40, Math.floor(dur / 0.04)));
@@ -481,27 +659,28 @@
           break;
         }
         // a rigged actor's arms come from its pose track (the composer turned these into pose keys)
-        case "arm_raise_l": if (!(v && v.rig)) pulse(P("arm-l"), { rotation: 0 }, { rotation: 70 }, t, dur, svgO("arm-l")); break;
-        case "arm_raise_r": if (!(v && v.rig)) pulse(P("arm-r"), { rotation: 0 }, { rotation: -70 }, t, dur, svgO("arm-r")); break;
-        case "point_l":     if (!(v && v.rig)) pulse(P("arm-l"), { rotation: 0 }, { rotation: 85 }, t, dur, svgO("arm-l")); break;
-        case "point_r":     if (!(v && v.rig)) pulse(P("arm-r"), { rotation: 0 }, { rotation: -85 }, t, dur, svgO("arm-r")); break;
-        case "lean_in":     pulse(actor, { rotation: 0 }, { rotation: 5 * dirF }, t, dur, feet); break;
-        case "step_back":
-          if (actor) tl.to(actor, { x: "+=" + r3(-40 * sc * dirF), duration: 0.5, ease: "power2.inOut" }, t);
+        case "arm_raise_l": if (!(v && v.rig)) arm("arm-l", 70); break;
+        case "arm_raise_r": if (!(v && v.rig)) arm("arm-r", -70); break;
+        case "point_l":     if (!(v && v.rig)) arm("arm-l", 85); break;
+        case "point_r":     if (!(v && v.rig)) arm("arm-r", -85); break;
+        case "lean_in":
+          pulse(actor, { rotation: 0 }, { rotation: 5 * dirF }, t, dur, feet, 0, 0, ANT);
+          trailHead(cid, t, 0.25, dur, 0.35, 5);
           break;
-        case "step_forward":
-          if (actor) tl.to(actor, { x: "+=" + r3(40 * sc * dirF), duration: 0.5, ease: "power2.inOut" }, t);
-          break;
+        case "step_back":    step(cid, actor, -40 * sc * dirF, t, sc, inf, dirF); break;
+        case "step_forward": step(cid, actor, 40 * sc * dirF, t, sc, inf, dirF); break;
         case "scared": {
-          // a held fear face: eyes wide, brows up with their inner ends lifted (the mouth is in the mouths pass)
-          pulse(P("eyes"), { scale: 1 }, { scale: 1.22 }, t, dur, mid, 0.15, 0.4);
+          // a held fear face: eyes wide, brows up with their inner ends lifted (the mouth is in the mouths pass); it
+          // hits at full speed, and the body jolts (an impact)
+          pulse(P("eyes"), { scale: 1 }, { scale: 1.22 }, t, dur, mid, 0.15, 0.4, IMP);
+          impact(tl, actor, r3(S("motion_squash") * 0.5), t, 0.06, 0.05, 0.3, feet, 0);
           var br = P("brows");
-          pulse(br, { y: 0 }, { y: -10 }, t, dur, null, 0.15, 0.4);
+          pulse(br, { y: 0 }, { y: -10 }, t, dur, null, 0.15, 0.4, IMP);
           var kids = br ? Array.prototype.slice.call(br.children) : [];
           if (kids.length === 2) {
             try { kids.sort(function (a, b) { return a.getBBox().x - b.getBBox().x; }); } catch (e) { /* unrendered: keep order */ }
-            pulse(kids[0], { rotation: 0 }, { rotation: -12 }, t, dur, mid, 0.15, 0.4);
-            pulse(kids[1], { rotation: 0 }, { rotation: 12 }, t, dur, mid, 0.15, 0.4);
+            pulse(kids[0], { rotation: 0 }, { rotation: -12 }, t, dur, mid, 0.15, 0.4, IMP);
+            pulse(kids[1], { rotation: 0 }, { rotation: 12 }, t, dur, mid, 0.15, 0.4, IMP);
           }
           break;
         }
@@ -535,6 +714,8 @@
         for (bk in base) table[bk] = base[bk];
         table.rest = base[v.pose] || {};
         var rig = HoseLib.create(REEL.rigs[key], table);
+        // follow-through in the rig (decision 0037): joints down a limb start later and overshoot more
+        rig.motion = { lag: S("motion_lag"), overshoot: S("motion_overshoot"), stretch: S("motion_stretch") };
         var REST = [{ t: groupStart, pose: "rest" }];
         var track = info.track && info.track.length ? info.track : REST;
         var ov = {}, heldMap = {}, bad = false;
@@ -578,28 +759,57 @@
   // where it lands, bends the knees, bobs the body and swings the arms; the actor moves on the walk's own speed curve
   // (Hose.walkEase) so the planted feet stay put on the ground.
   var WALK_SETTLE = 0.12;
-  function walkTo(tl, REEL, host, cid, a, state) {
+  // The motion grammar of a walk (decision 0037): it winds up first (windUp: the body leans back and sinks, in
+  // whatever drawing it stands in before its turn), and at the stop the body leans past and settles (stopLean). A
+  // drawn walk also slides a little past its end and back, squashes when each foot lands and, when it is fast (a
+  // dash), stretches along the way it goes; the side rig does its own contacts, forearm lag and nod (Rig.walk).
+  // `room`: seconds from this walk's end to the next walk; `gap`: from the last walk's end to this one. Walks in a row
+  // with less than WALK_GO between them go on without stopping: no lean past the stop, no wind-up for the next.
+  var WALK_GO = 0.3;
+  function walkTo(tl, REEL, host, cid, a, state, room, floor, gap) {
     var actor = $(host + "-" + cid);
     if (!actor) return;
     var inf = actorInfo(REEL, host, cid);
     var s0 = inf ? inf.start : [0.5, 0.8];
     var t = num(a.t, 0), dur = Math.max(0.2, num(a.dur, 1.5));
     var nx = r3((num(a.x, s0[0] + state.x / W) - s0[0]) * W), ny = r3((num(a.y, s0[1] + state.y / H) - s0[1]) * H);
-    var dist = Math.sqrt((nx - state.x) * (nx - state.x) + (ny - state.y) * (ny - state.y));
+    var x0 = state.x, y0 = state.y;
+    var dist = Math.sqrt((nx - x0) * (nx - x0) + (ny - y0) * (ny - y0));
     var vi = variantIdx(inf, t + 0.02);                    // the drawing it walks in (a walk's own turn is at t)
     var v = inf && inf.variants[vi];
     var HoseLib = (typeof window !== "undefined" && window.Hose) || (typeof Hose !== "undefined" ? Hose : null);
     var rigJ = v && v.rig && REEL.rigs && REEL.rigs[v.rig_key || cid];
-    var sc0 = num(inf && inf.scale, 1), across = Math.abs(nx - state.x) / sc0;
+    var sc0 = num(inf && inf.scale, 1), across = Math.abs(nx - x0) / sc0;
+    var dir = Math.abs(nx - x0) >= 1 ? (nx > x0 ? 1 : -1) : 0, ao = actorOrigin(inf);
+    room = num(room, 9);
+    var wind = num(gap, 9) >= WALK_GO, stops = room >= WALK_GO;
     if (HoseLib && HoseLib.walkSteps && rigJ && rigJ.view === "side" && !rigJ.legless && across > 1) {
-      tl.fromTo(actor, { x: state.x, y: state.y }, { x: nx, y: ny, duration: dur, ease: HoseLib.walkEase, immediateRender: false }, t);
+      // a walk the side rig starts in its own drawing (walks in a row) winds up in the rig (weight onto the back foot);
+      // one that turns to it first winds up in the drawing it stands in before the turn (the whole actor)
+      var rigWinds = wind && variantIdx(inf, t - 0.02) === vi;
+      if (wind && !rigWinds) windUp(tl, actor, ao, dir, t, true, floor);
+      tl.fromTo(actor, { x: x0, y: y0 }, { x: nx, y: ny, duration: dur, ease: HoseLib.walkEase, immediateRender: false }, t);
       state.x = nx; state.y = ny;
       inf.walks = inf.walks || [];
-      inf.walks.push({ t: t, dur: dur, dist: across, steps: HoseLib.walkSteps(rigJ, across, dur), settle: WALK_SETTLE, vi: vi });
+      inf.walks.push({ t: t, dur: dur, dist: across, steps: HoseLib.walkSteps(rigJ, across, dur), settle: WALK_SETTLE, vi: vi,
+        antic: rigWinds ? S("motion_anticipation_dur") : 0, lean_back: S("motion_lean"), dip: r3(0.2 * S("motion_anticipation")),
+        contact: S("motion_contact_squash"), lag: S("motion_lag"), follow: 0, follow_head: r3(1.5 * S("motion_lean")),
+        follow_dur: stops ? S("motion_settle") : 0 });
+      if (stops) stopLean(tl, actor, ao, dir, t + dur, room);
       return;
     }
-    tl.fromTo(actor, { x: state.x, y: state.y }, { x: nx, y: ny, duration: dur, ease: "power1.inOut", immediateRender: false }, t);
+    var fast = isFast(dist, dur, sc0, 2) && S("motion_stretch") > 0;
+    if (wind) windUp(tl, actor, ao, dir, t, !fast, floor);   // a dash stretches from its first frame: no sink to come out of
+    var slide = dir && room >= S("motion_settle") ? Math.min(S("motion_stop_slide") * Math.abs(nx - x0), 0.02 * W) : 0;
+    tl.fromTo(actor, { x: x0, y: y0 }, { x: r3(nx + dir * slide), y: ny, duration: dur, ease: "power1.inOut", immediateRender: false }, t);
+    if (slide > 0.5) tl.fromTo(actor, { x: r3(nx + dir * slide) }, { x: nx, duration: S("motion_settle"), ease: "power2.inOut", immediateRender: false }, r3(t + dur));
     state.x = nx; state.y = ny;
+    if (stops) stopLean(tl, actor, ao, dir, t + dur, room);
+    if (fast) {          // a dash: longer along the way it goes, while it is fastest (mid-way), area kept
+      var stv = stretchAlong(S("motion_stretch"), nx - x0, ny - y0);
+      tl.fromTo(actor, { scaleX: 1, scaleY: 1 }, merge(stv, { transformOrigin: ao, duration: r3(dur / 2), ease: "sine.inOut", immediateRender: false }), r3(t));
+      tl.fromTo(actor, stv, { scaleX: 1, scaleY: 1, transformOrigin: ao, duration: r3(dur / 2), ease: "sine.inOut", immediateRender: false }, r3(t + dur / 2));
+    }
 
     var pre = prefixOf(host, cid, inf, vi);
     var view = (v && v.view) || "front";
@@ -615,8 +825,14 @@
     var steps = Math.max(1, Math.round(dist / Math.max(30, STRIDE * legLen * sc)));
     steps = Math.min(Math.max(steps, Math.ceil(dur / STEP_MAX)), Math.max(1, Math.floor(dur / STEP_MIN)));
     if (!dist) steps = Math.max(1, Math.round(dur / STEP));
-    var body = $(pre + "-body");
+    var body = $(pre + "-body"), bob = r3(BOB * S("motion_arc") / 0.08), cq = S("motion_contact_squash");
     var sd = dur / steps;
+    // each foot that lands squashes the walker a little (fast in, slow out; the arrival too); a dash only lands
+    for (var c = fast ? steps : 1; c <= steps && cq > 0; c++) {
+      var tc = r3(t + c * sd), sqc = squashOf(cq);
+      tl.fromTo(actor, { scaleX: 1, scaleY: 1 }, merge(sqc, { transformOrigin: ao, duration: 0.04, ease: S("motion_impact_ease"), immediateRender: false }), tc);
+      tl.fromTo(actor, sqc, { scaleX: 1, scaleY: 1, transformOrigin: ao, duration: c === steps ? 0.08 : 0.12, ease: "sine.out", immediateRender: false }, r3(tc + 0.04));
+    }
     function swing(parts, amp, i, t0, last) {
       parts.forEach(function (lg) {
         if (!lg.el || !lg.o) return;
@@ -629,16 +845,18 @@
       var t0 = r3(t + i * sd), last = i === steps - 1;
       swing(legs, legAmp, i, t0, last);
       swing(arms, armAmp, i, t0, last);
-      if (body) {
-        tl.fromTo(body, { y: 0 }, { y: -BOB, duration: r3(sd / 2), ease: "sine.out", immediateRender: false }, t0);
-        tl.fromTo(body, { y: -BOB }, { y: 0, duration: r3(sd / 2), ease: "sine.in", immediateRender: false }, r3(t0 + sd / 2));
+      if (body && bob) {      // each step is an arc: up and down again
+        tl.fromTo(body, { y: 0 }, { y: -bob, duration: r3(sd / 2), ease: "sine.out", immediateRender: false }, t0);
+        tl.fromTo(body, { y: -bob }, { y: 0, duration: r3(sd / 2), ease: "sine.in", immediateRender: false }, r3(t0 + sd / 2));
       }
     }
   }
 
   // turn / pose_to: the composer pre-rendered every drawing the actor uses as sibling .var elements; swap them
-  // with a short squash (0.12 s for a turn, 0.15 s for a pose change).
-  function swapVariants(tl, info) {
+  // with a short squash (0.12 s for a turn, 0.16 s for a pose change). The motion grammar (decision 0037): the
+  // squash keeps the area, so a turn dips (motion_turn_dip) and a pose change lands (motion_squash, hitting at full
+  // speed); the new drawing comes out of it past rest and settles, and before a turn the eyes look the way it turns.
+  function swapVariants(tl, info, floor) {
     (info.events || []).forEach(function (ev) {
       var vf = info.variants[ev.from], vt = info.variants[ev.to];
       var ef = $(vf.id + "-var"), et = $(vt.id + "-var");
@@ -646,14 +864,39 @@
       // squash the old drawing, swap on one frame, unsquash the new one: a cross-fade showed both drawings
       // half-transparent at once (a ghosted double) for a few frames
       var pose = ev.kind === "pose_to", h = (pose ? 0.16 : 0.12) / 2;
-      var sq = pose ? { scaleY: 0.92 } : { scaleX: 0.86 };
-      tl.fromTo(ef, { scaleX: 1, scaleY: 1, transformOrigin: vf.origin },
-        merge({ transformOrigin: vf.origin, duration: h, ease: "power1.in", immediateRender: false }, sq), ev.t);
+      var sq = squashOf(pose ? S("motion_squash") : S("motion_turn_dip")), one = { scaleX: 1, scaleY: 1 };
+      tl.fromTo(ef, merge(one, { transformOrigin: vf.origin }),
+        merge({ transformOrigin: vf.origin, duration: h, ease: pose ? "power2.in" : "power1.in", immediateRender: false }, sq), ev.t);
       tl.set(ef, { opacity: 0 }, r3(ev.t + h));
       tl.set(et, { opacity: 1 }, r3(ev.t + h));
       tl.fromTo(et, merge({ transformOrigin: vt.origin }, sq),
-        { scaleX: 1, scaleY: 1, transformOrigin: vt.origin, duration: h, ease: "power1.out", immediateRender: false }, r3(ev.t + h));
+        merge(one, { transformOrigin: vt.origin, duration: r3(h + S("motion_settle") * (pose ? 1 : 0.6)), ease: arrive(), immediateRender: false }), r3(ev.t + h));
+      var dA = viewDeg(vt) - viewDeg(vf), eyes = $(vf.id + "-eyes"), lead = S("motion_eye_lead");
+      // (not when the camera goes round in an orbit: the character isn't turning, so its eyes stay)
+      if (!pose && ev.by !== "camera" && eyes && lead > 0 && Math.abs(dA) > 1 && vf.view !== "back" && vt.view !== "back") {
+        var lx = r3(4 * (dA > 0 ? 1 : -1) * (vf.facing === "left" ? -1 : 1)), e0 = Math.max(num(floor, 0), ev.t - lead);
+        if (ev.t + h - e0 >= 1 / 30) {
+          tl.fromTo(eyes, { x: 0 }, { x: lx, duration: r3(ev.t + h - e0), ease: "power2.out", immediateRender: false }, r3(e0));
+          tl.set(eyes, { x: 0 }, r3(ev.t + h + 0.02));       // hidden by then: looking ahead again when it next shows
+        }
+      }
     });
+  }
+
+  // The motion grammar of a prop arriving (decision 0037): a slide is fast at its start, so it stretches along the
+  // way it goes and, when it stops, squashes against it; a pop lands with a squash. Area kept, settling past rest.
+  function propLands(tl, el, motion, t) {
+    var st = S("motion_stretch"), q = r3(0.6 * S("motion_squash")), ground = "50% 100%";
+    if (motion === "slide_in") {
+      var d = S("motion_prop_slide_dur"), s1 = stretchAlong(st, 1, 0), s2 = stretchAlong(-q, 1, 0);
+      if (!isFast(S("motion_prop_slide_px"), d, 1, 4)) s1 = { scaleX: 1, scaleY: 1 };
+      tl.fromTo(el, { scaleX: 1, scaleY: 1 }, merge(s1, { transformOrigin: ground, duration: r3(d * 0.3), ease: "power2.out", immediateRender: false }), t);
+      tl.fromTo(el, s1, merge(s2, { transformOrigin: ground, duration: r3(d * 0.4), ease: "power2.in", immediateRender: false }), r3(t + d * 0.3));
+      tl.fromTo(el, s2, { scaleX: 1, scaleY: 1, transformOrigin: ground, duration: S("motion_settle"), ease: arrive(), immediateRender: false }, r3(t + d * 0.7));
+    } else if (motion === "pop") {
+      // after the pop's own scale tween, so the two never drive the scale at once
+      impact(tl, el, q, r3(t + S("motion_prop_pop_dur")), 0.05, 0, S("motion_settle"), { transformOrigin: ground }, 0);
+    }
   }
 
   // Library props appear at enter_t (when later than the group start) with their motion.
@@ -677,6 +920,7 @@
           else if (p.motion === "pop") { from.scale = S("motion_prop_pop_from"); to.scale = 1; from.transformOrigin = to.transformOrigin = "50% 100%"; to.ease = S("motion_prop_ease"); to.duration = S("motion_prop_pop_dur"); }
         }
         tl.fromTo(el, from, to, t);
+        if (!p.held_by) propLands(tl, el, p.motion, t);
       });
     });
     // a free-standing prop that a later continuous shot puts somewhere else glides there (one object, not a copy)
@@ -1072,7 +1316,7 @@
               rigDraws[host] = rigDraws[host] || [];
               mountRigs(tl, REEL, host, cid, info, membersOf[host][0].start, groupEnd, rigDraws[host]);
             }
-            swapVariants(tl, info);
+            swapVariants(tl, info, membersOf[host][0].start);
           }
 
           // breathing, stopped by a freeze action (of any shot of the group)
@@ -1109,7 +1353,7 @@
               if (c2.id !== cid) return;
               (c2.acting || []).concat(actionsOf(c2)).forEach(function (a) {
                 var kd = String(a["do"] || a.kind || "");
-                if (/head|nod/.test(kd)) acted.head = true;
+                if (/head|nod|lean|step|flinch/.test(kd)) acted.head = true;   // the head trails these (decision 0037)
                 if (/arm|point|wave/.test(kd)) acted.arms = true;
               });
             });
@@ -1188,10 +1432,12 @@
 
         // walking
         var ws = walks[key] = walks[key] || { x: 0, y: 0 };
-        actions.filter(function (a) { return a["do"] === "walk_to"; })
-          .sort(function (a, b) { return a.t - b.t; })
-          .forEach(function (a) {
-            try { walkTo(tl, REEL, host, cid, a, ws); }
+        var wl = actions.filter(function (a) { return a["do"] === "walk_to"; }).sort(function (a, b) { return a.t - b.t; });
+        wl.forEach(function (a, wi) {
+            var end = function (w) { return num(w.t, 0) + num(w.dur, 1.5); };
+            var room = wl[wi + 1] ? num(wl[wi + 1].t, 0) - end(a) : groupEnd - end(a);
+            var gap = wi > 0 ? num(a.t, 0) - end(wl[wi - 1]) : 9;
+            try { walkTo(tl, REEL, host, cid, a, ws, room, membersOf[host][0].start, gap); }
             catch (e) { console.error("shot " + shot.id + " walk_to: " + e.message); }
           });
 

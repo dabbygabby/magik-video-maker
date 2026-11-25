@@ -1,5 +1,5 @@
 {
- "version": 15,
+ "version": 16,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -4478,6 +4478,158 @@
      "version": 14,
      "date": "2026-11-25",
      "change": "Edited: Camera playbook and new camera moves (decision 0035): crash_zoom, whip_pan, orbit_left/right, camera.shake; the measured playbook goes to the storyboard planner; 14 move numbers."
+    }
+   ]
+  },
+  {
+   "id": "animation.motion-grammar",
+   "title": "Every character move prepares, leads, trails and settles",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), phase A of docs/animation-principles.md: anticipation, follow-through and overlapping action, squash and stretch that keeps volume, arcs, slow in and slow out with impacts (decision 0037). The amounts are the middle of the per-look cartoony dial (motion_cartoon): a grounded storybook look plays them smaller, a rubbery cartoon look bigger.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [
+    {
+     "key": "motion_cartoon",
+     "value": 0.5,
+     "step": "animation",
+     "label": "How cartoony characters move when the look doesn't say (0 grounded storybook, 1 rubbery cartoon; it scales the amounts below)",
+     "unit": "x"
+    },
+    {
+     "key": "motion_anticipation",
+     "value": 0.15,
+     "step": "animation",
+     "label": "Wind-up before a move: how far the body first goes the other way (share of the move)",
+     "unit": "x"
+    },
+    {
+     "key": "motion_anticipation_dur",
+     "value": 0.13,
+     "step": "animation",
+     "label": "How long the wind-up lasts",
+     "unit": "s"
+    },
+    {
+     "key": "motion_lag",
+     "value": 0.033,
+     "step": "animation",
+     "label": "How much later each joint down an arm starts (shoulder 1 step, elbow and head 2, wrist 3)",
+     "unit": "s"
+    },
+    {
+     "key": "motion_overshoot",
+     "value": 0.15,
+     "step": "animation",
+     "label": "How much more each joint down an arm swings past its pose",
+     "unit": "x"
+    },
+    {
+     "key": "motion_follow",
+     "value": 0.35,
+     "step": "animation",
+     "label": "How far the head trails a body move (share of the move), before it catches up and goes past",
+     "unit": "x"
+    },
+    {
+     "key": "motion_lean",
+     "value": 3,
+     "step": "animation",
+     "label": "How far a body leans back before setting off, and past the stop when it arrives",
+     "unit": "°"
+    },
+    {
+     "key": "motion_stop_slide",
+     "value": 0.02,
+     "step": "animation",
+     "label": "How far a walk or a step slides past its end before settling (share of the move)",
+     "unit": "x"
+    },
+    {
+     "key": "motion_settle",
+     "value": 0.35,
+     "step": "animation",
+     "label": "How long a stop, a landing or a swap takes to settle",
+     "unit": "s"
+    },
+    {
+     "key": "motion_squash",
+     "value": 0.08,
+     "step": "animation",
+     "label": "Squash on an impact: a flinch, a landing, a change of pose (the area stays the same)",
+     "unit": "x"
+    },
+    {
+     "key": "motion_contact_squash",
+     "value": 0.03,
+     "step": "animation",
+     "label": "Squash when a walking foot lands",
+     "unit": "x"
+    },
+    {
+     "key": "motion_turn_dip",
+     "value": 0.03,
+     "step": "animation",
+     "label": "How far a turning character dips while the drawing swaps",
+     "unit": "x"
+    },
+    {
+     "key": "motion_face_squash",
+     "value": 0.05,
+     "step": "animation",
+     "label": "The face squashes, then stretches, on surprise",
+     "unit": "x"
+    },
+    {
+     "key": "motion_stretch",
+     "value": 0.06,
+     "step": "animation",
+     "label": "Stretch along a fast move (a dash, a fast arm swing, a prop sliding in)",
+     "unit": "x"
+    },
+    {
+     "key": "motion_fast_px",
+     "value": 900,
+     "step": "animation",
+     "label": "Speed above which a move is fast enough to stretch",
+     "unit": "px/s"
+    },
+    {
+     "key": "motion_arc",
+     "value": 0.08,
+     "step": "animation",
+     "label": "How much a step's path lifts mid-way (share of its length); a walk's bob follows it",
+     "unit": "x"
+    },
+    {
+     "key": "motion_look_arc",
+     "value": 0.2,
+     "step": "animation",
+     "label": "How much an eye look curves (share of its travel)",
+     "unit": "x"
+    },
+    {
+     "key": "motion_eye_lead",
+     "value": 0.08,
+     "step": "animation",
+     "label": "How long before the head the eyes move on a tilt or a turn",
+     "unit": "s"
+    },
+    {
+     "key": "motion_impact_ease",
+     "value": "expo.out",
+     "step": "animation",
+     "label": "Impact easing: full speed at contact, slow out (flinches, landings, scares)",
+     "unit": "ease"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 16,
+     "date": "2026-11-25",
+     "change": "Added: Motion grammar (decision 0037): anticipation, follow-through, squash and stretch that keeps volume, arcs and impacts in every character move, with a per-look cartoony dial (motion_cartoon)."
     }
    ]
   },

@@ -47,7 +47,8 @@ _HEX = {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
 LOOK_SCHEMA = _obj({
     "summary": _S, "house_style": _S, "sets": _S, "motion": _S,
     "style": _obj({"ground": _HEX, "ink": _HEX, "accent": _HEX, "shadow": _HEX,
-                   "lighting": _S, "texture": _S, "motion": _S, "mood_rules": _S}),
+                   "lighting": _S, "texture": _S, "motion": _S, "mood_rules": _S,
+                   "cartoon": {"type": "number"}}),            # the cartoony dial, 0-1 (decision 0037)
     "palette": {"type": "array", "items": _HEX},
     "render": _obj({
         "grain": _B, "vignette": _B, "dust": _B,
@@ -72,6 +73,9 @@ def validate_look(data: Any) -> None:
     for key in ("ground", "ink", "accent", "shadow"):
         if not HEX6.match(str(style.get(key) or "")):
             raise ValueError(f"style.{key} must be a #rrggbb colour, got {style.get(key)!r}")
+    c = style.get("cartoon")
+    if c is not None and (isinstance(c, bool) or not isinstance(c, (int, float)) or not 0 <= c <= 1):
+        raise ValueError(f"style.cartoon must be a number from 0 to 1, got {c!r}")
     palette = data.get("palette")
     if not isinstance(palette, list) or not 5 <= len(palette) <= 9:
         raise ValueError("palette must list 5 to 9 colours")
@@ -237,6 +241,12 @@ _FALLBACK_STYLE = {"ground": "#f6efe0", "ink": "#1f2a44", "accent": "#f2b632", "
                    "texture": "...", "motion": "...", "mood_rules": "...", "direction": "cartoon_stage"}
 
 
+def _dial_fact(look_id: str) -> list[tuple[str, str]]:
+    """The look's cartoony dial for its page (decision 0037), when it has one."""
+    dial = look_motion.cartoon(look_id)
+    return [("Characters move", f"{look_motion.dial_text(dial[0])} ({dial[0]:g}, {dial[1]})")] if dial else []
+
+
 def _look_md(name: str, ans: dict) -> str:
     return (f"# {name}\n\n## House style\n{ans['house_style'].strip()}\n\n## Sets\n{ans['sets'].strip()}\n\n"
             f"## Motion\n{ans['motion'].strip()}\n")
@@ -295,6 +305,7 @@ def make_look(task: dict, cfg: dict, step: Step) -> dict:
     _write_item(look_id, meta["name"], ans["summary"], ans["palette"], gallery[0]["src"], gallery, _facts([
         ("House style", library._plain(ans["house_style"])), ("Sets", library._plain(ans["sets"])),
         ("Motion", library._plain(ans["motion"])), ("Texture", texture), ("Captions", ans["render"]["caption"]),
+        *_dial_fact(look_id),
     ]))
     if p.get("then_trace") and meta.get("refs"):
         step("Starting to trace the screenshots")
@@ -490,7 +501,7 @@ def source_view(look_id: str) -> LookSource:
     m = look_source.read_motion(d)
     motion = LookMotion(**{k: m[k] for k in LookMotion.model_fields}) if m else None
     return LookSource(links=links, frames=frames, motion=motion,
-                      applied=[LookApplied(**a) for a in [*look_motion.describe(m), *_sound_applied(look_id)]],
+                      applied=[LookApplied(**a) for a in [*look_motion.describe(m, look_id), *_sound_applied(look_id)]],
                       can_swap=meta.get("status") == "draft" and bool(frames))
 
 

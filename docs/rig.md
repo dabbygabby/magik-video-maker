@@ -25,6 +25,12 @@ numbers instead of a separate drawing. Built 20 Nov 2026 from the prototype in `
   ear, chin, chest, hip) or to the grip point of a prop in the shot that nobody holds.
 - **Holding**: a prop held by a rigged character sits in the hand's own frame, so it follows the hand in every pose.
 - Face acting, blinks, mouths, breathing, head idle, walking and turns work as for any other character.
+- **The motion grammar** (decision 0037): every gesture and reach winds up first (`rig.track` puts a key with
+  `part: -share` before it; hose.js `at()` goes that share of the way, the other way). With `rig.motion = {lag,
+  overshoot, stretch}` (the kit sets it from the rulebook's `motion_*` settings) the joints down a limb start later
+  (shoulder 1 step, elbow and head 2, wrist 3) and overshoot more, and a fast arm swing stretches the arm. The `squash`
+  channel keeps the area (x by 1/(1 - squash)). A side walk can wind up (`antic`, `lean_back`, `dip`), squash on each
+  landing (`contact`), lag its forearms (`lag`) and lean and nod after the stop (`follow`, `follow_head`, `follow_dur`).
 
 Gestures and reaches only show while the character is in a rigged drawing (standing or a rig stance, front view).
 

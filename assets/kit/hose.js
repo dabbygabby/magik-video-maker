@@ -10,7 +10,8 @@
  *   lean               pelvis and everything above turns around the hips (+ = top to the viewer's right)
  *   spine crunch       chest turns around the waist / sinks into the pelvis (slump)
  *   shrug              shoulders up (px);   head_tilt head_nod   head turn around the neck / head and face down (px)
- *   squash             + shorter and wider, - taller and thinner, around the ground point
+ *   squash             + shorter and wider, - taller and thinner, around the ground point; the area stays the same
+ *                      (y by 1 - squash, x by its inverse: squash and stretch keep volume, decision 0037)
  *   hip_w              1 = hips as drawn (seen from the front); about 0.35 when he walks sideways, so the two
  *                      legs start close together like a profile and the stride reads the same on both steps
  *   shoulder_l|r       0 = arm hangs straight down, 90 = straight out to the side, 180 = straight up
@@ -294,7 +295,7 @@
     var G = rig.ground, P0 = rig.pelvis, W0 = rig.waist, N0 = rig.neck, soft = rig.softness || { arm: 0.5, leg: 0.34 }, legless = !!rig.legless;   // {arm, leg}: how much of each bone the bend may round off
     var q = 1 - P.squash;
     var sqx = P0[0] + P.body_x;
-    st.rootM = mS(1 / Math.sqrt(q), q, sqx, G[1]);
+    st.rootM = mS(1 / q, q, sqx, G[1]);
     // an arms-only rig has no hips to turn on: its lower body stays put and the lean bends at the waist
     var Mp = legless ? mT(P.body_x, P.body_y) : mul(mT(P.body_x, P.body_y), mR(P.lean, P0[0], P0[1]));
     var Mc = mul(mul(Mp, mT(0, P.crunch)), mR(legless ? P.spine + P.lean : P.spine, W0[0], W0[1]));
@@ -334,7 +335,7 @@
       var leg = { H: H, layer: P["layer_leg_" + k], hide: P["foot_" + k] === "hide", planted: !!P["plant_" + k] };
       if (P["plant_" + k]) {
         var Tg = [P0[0] + (Lg.ankle[0] - P0[0]) * P.hip_w + P["foot_x_" + k], Lg.ankle[1] + P["foot_y_" + k]];
-        Tg[0] = sqx + (Tg[0] - sqx) * Math.sqrt(q);            // squash widens the body: aim narrower so the foot stays put
+        Tg[0] = sqx + (Tg[0] - sqx) * q;                       // squash widens the body: aim narrower so the foot stays put
         // Seen from the front, a knee that bends points at the viewer: the leg just gets shorter. So a planted leg
         // that has to fold takes it up mostly by foreshortening both bones; `splay` (0..1) is the share that shows as
         // knees going out sideways (1 = frog squat). Walking sideways the knee bend is fully visible.
@@ -537,7 +538,8 @@
     var d = b - a, ds = wrap(d);
     return a + (ds !== d && a + ds >= lo && a + ds <= hi ? ds : d) * t;
   }
-  Rig.prototype.mix = function (a, b, t) {
+  // tf (optional): the progress of each channel, tf(channel) (follow-through: joints down a limb start later, at()).
+  Rig.prototype.mix = function (a, b, t, tf) {
     var A = this.full(a), B = this.full(b), rig = this.rig, out = { _full: true, _free: true }, i, ch;
     [A, B].forEach(function (X) {
       if (!(X.plant_l || X.plant_r)) return;
@@ -549,9 +551,9 @@
     });
     for (i = 0; i < NUMS.length; i++) {
       ch = NUMS[i];
-      var base = split(ch)[0];
-      if (ANGLE[base]) { var def = PER_SIDE[base] || BASE[base]; out[ch] = lerpAngle(A[ch], B[ch], t, def[1], def[2]); }
-      else out[ch] = lerp(A[ch], B[ch], t);
+      var base = split(ch)[0], tc = tf ? tf(ch) : t;
+      if (ANGLE[base]) { var def = PER_SIDE[base] || BASE[base]; out[ch] = lerpAngle(A[ch], B[ch], tc, def[1], def[2]); }
+      else out[ch] = lerp(A[ch], B[ch], tc);
     }
     // A big swing of the upper arm with a straight elbow looks like a windmill. Real arms fold on the way, so the
     // hand travels close to the body: add a fold that peaks half-way and is gone at both ends.
@@ -560,7 +562,8 @@
       var travel = Math.abs(B["shoulder_" + k] - A["shoulder_" + k]);
       if (travel <= 50) return;
       var e0 = A["elbow_" + k], e1 = B["elbow_" + k], way = (Math.abs(e1) >= Math.abs(e0) ? e1 : e0) >= 0 ? 1 : -1;
-      var e = out["elbow_" + k] + way * 55 * clamp((travel - 50) / 80, 0, 1) * Math.sin(Math.PI * tc);
+      var te = tf ? clamp(tf("elbow_" + k), 0, 1) : tc;
+      var e = out["elbow_" + k] + way * 55 * clamp((travel - 50) / 80, 0, 1) * Math.sin(Math.PI * te);
       var r = range(out, "elbow_" + k);
       out["elbow_" + k] = clamp(e, r[0], r[1]);
     });
@@ -578,22 +581,66 @@
     return out;
   };
 
+  // back.out with overshoot c: past the target by 4c^3 / (27 (c + 1)^2) (c 1.6: 9 %), then back
+  function backC(c) { return function (p) { return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); }; }
+  // slow in, slow out, with an overshoot of half a backC(c) at the end only; the speed is continuous half-way
+  // (c 0 is exactly EASE.inOut)
+  function inOutBack(c) {
+    var k = c + 3, b = backC(c);
+    return function (p) { return p < 0.5 ? 0.5 * Math.pow(2 * p, k) : 0.5 + 0.5 * b(2 * p - 1); };
+  }
+  var BACK_C = 1.6;
   var EASE = {
     linear: function (p) { return p; },
     "in": function (p) { return p * p; },
     out: function (p) { return 1 - Math.pow(1 - p, 3); },
     inOut: function (p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; },
     snap: function (p) { return 1 - Math.pow(1 - p, 4); },
-    back: function (p) { var c = 1.6; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); }   // overshoots, then settles
+    back: backC(BACK_C)   // overshoots, then settles
   };
-  // The pose at time t of a list of keys [{t, pose, dur, ease}] (sorted; the first key is the starting pose).
+
+  // ------------------------------------------------------------------ the motion grammar (decision 0037)
+  // Follow-through and overlapping action: parts of a body don't move together. When the kit sets rig.motion
+  // {lag, overshoot, stretch}, the joints further down a limb start `lag` seconds later per step (the pelvis and
+  // spine lead; the shoulders and shrug 1 step, the elbows and the head 2, the wrists 3) and their overshoot grows
+  // the same way (a "back" key's overshoot by `overshoot` per step; an "inOut" key, which stops dead at the root,
+  // gets a small one at the tips). A fast arm swing stretches the arm up to `stretch`. Without rig.motion (the
+  // converter's checks, the pose sheet) every channel moves together, as before.
+  var TIP = { shrug: 1, shoulder: 1, len_upper: 1, stretch: 1, elbow: 2, len_fore: 2, head_tilt: 2, head_nod: 2, wrist: 3 };
+  var FAST_DEG = 400;            // degrees a second at which an arm swing stretches fully
+  function tipOf(ch) { return TIP[split(ch)[0]] || 0; }
+  function easeOf(name, tip, ov) {
+    if (!(tip > 0 && ov > 0)) return EASE[name] || EASE.inOut;
+    if (name === "back") return backC(BACK_C * (1 + ov * tip));
+    if (name === "inOut" || !EASE[name]) return inOutBack(4 * ov * tip);
+    return EASE[name];
+  }
+
+  // The pose at time t of a list of keys [{t, pose, dur, ease, part}] (sorted; the first key is the starting pose).
+  // A key with `part` goes only that share of the way to its pose, from wherever the body is; a negative share goes
+  // the other way: that is an anticipation key (reelgen/rig.py track puts one before every move).
   Rig.prototype.at = function (track, t) {
+    var M = this.motion || {}, lag = Math.max(0, +M.lag || 0), ov = Math.max(0, +M.overshoot || 0);
     var cur = this.full(track[0].pose);
     for (var i = 1; i < track.length; i++) {
       var k = track[i];
       if (t <= k.t) break;
-      var p = k.dur > 0 ? (t - k.t) / k.dur : 1;
-      cur = p >= 1 ? this.full(k.pose) : this.mix(cur, k.pose, (EASE[k.ease] || EASE.inOut)(p));
+      var dur = k.dur > 0 ? k.dur : 0, part = typeof k.part === "number" ? k.part : 1, el = t - k.t;
+      var trail = dur > 0 ? lag : 0;
+      if (part === 1 && (dur === 0 || el >= dur + 3 * trail)) { cur = this.full(k.pose); continue; }
+      var A = cur, B = this.full(k.pose), name = k.ease || "inOut", o = part === 1 ? ov : 0;
+      var ez = [0, 1, 2, 3].map(function (n) { return easeOf(name, n, o); });
+      var prog = function (n) { return dur > 0 ? clamp((el - n * trail) / dur, 0, 1) : 1; };
+      var tf = trail > 0 || o > 0 || part !== 1 ? function (ch) { var n = tipOf(ch); return part * ez[n](prog(n)); } : null;
+      cur = this.mix(A, B, part * ez[0](prog(0)), tf);
+      if (part === 1 && M.stretch > 0 && dur > 0) {
+        var p1 = prog(1);
+        SIDES.forEach(function (s) {
+          var speed = Math.abs(wrap(B["shoulder_" + s] - A["shoulder_" + s])) / dur;
+          var amt = M.stretch * clamp(speed / FAST_DEG, 0, 1) * Math.sin(Math.PI * p1);
+          if (amt > 0) cur["stretch_" + s] = Math.max(cur["stretch_" + s] || 1, 1 + amt);
+        });
+      }
     }
     return cur;
   };
@@ -624,31 +671,71 @@
     var n = Math.max(1, Math.round(dist / (GAIT.stride * L)));
     return Math.max(1, Math.min(Math.max(n, Math.ceil(dur / GAIT.step_max)), Math.floor(dur / GAIT.step_min)));
   }
+  // The motion grammar of a walk (decision 0037), each part only when the walk asks for it (the kit does):
+  //   antic, lean_back, dip   for `antic` s before the first step the body leans back `lean_back` degrees and sinks
+  //                           `dip` leg lengths (the weight goes onto the back foot), then lets go over the first
+  //                           `antic` s of the walk;
+  //   contact                 each foot that lands squashes the body that much (area kept), hitting at full speed;
+  //   lag                     the forearms swing 2 x lag behind the upper arms;
+  //   follow, follow_head,    when it stops the body goes on: it leans `follow` degrees past and the head nods
+  //   follow_dur              `follow_head` degrees (0.8 x follow when not given) 2 x lag after it, settling over
+  //                           `follow_dur` s.
+  function hit(u) { if (u <= 0) return 0; if (u < 0.04) return u / 0.04; var r = Math.max(0, 1 - (u - 0.04) / 0.16); return r * r; }
+  // past and back: 0 at 0, a peak of 1 about a fifth of the way, a small swing back, still at 1
+  var WAVE_PEAK = (function () { var m = 0; for (var i = 1; i < 200; i++) { var u = i / 200; m = Math.max(m, Math.sin(1.5 * Math.PI * u) * (1 - u) * (1 - u)); } return m; })();
+  function settleWave(u) { return u <= 0 || u >= 1 ? 0 : Math.sin(1.5 * Math.PI * u) * (1 - u) * (1 - u) / WAVE_PEAK; }
+
   Rig.prototype.walk = function (P, w, t) {
     var rig = this.rig, t0 = +w.t || 0, dur = Math.max(0.05, +w.dur || 0), n = Math.max(1, Math.round(+w.steps || 1));
     var settle = w.settle == null ? 0.12 : Math.max(0.01, +w.settle), end = t0 + dur, D = +w.dist || 0;
-    if (!(D > 0) || rig.legless || t <= t0 || t >= end + settle) return P;
-    var out = copy(P), sd = dur / n, lead = w.lead === "l" ? "l" : "r", other = lead === "r" ? "l" : "r";
+    var fl = +w.follow || 0, fh = w.follow_head == null ? 0.8 * fl : +w.follow_head || 0;
+    var pre = Math.max(0, +w.antic || 0), fol = fl || fh ? Math.max(0, +w.follow_dur || 0) : 0;
+    if (!(D > 0) || rig.legless || t <= t0 - pre || t >= end + Math.max(settle, fol)) return P;
+    var sd = dur / n, lead = w.lead === "l" ? "l" : "r", other = lead === "r" ? "l" : "r", Lm = 0;
+    SIDES.forEach(function (k) { Lm += (rig.legs[k].thigh + rig.legs[k].shin) / 2; });
+    var out = t > t0 && t < end + settle ? this._gait(P, w, t, t0, dur, n, sd, settle, end, D, Lm, lead, other) : copy(P);
+    if (pre > 0) {
+      var wu = smooth(t0 - pre, t0, t) * (1 - smooth(t0, t0 + pre, t));
+      out.lean -= (+w.lean_back || 0) * wu;
+      out.body_y += (+w.dip || 0) * Lm * wu;
+    }
+    if (+w.contact > 0) {
+      var c = hit(t - (end + settle));                                   // the trailing foot closing up
+      for (var i = 0; i < n; i++) c = Math.max(c, hit(t - (t0 + (i + 1) * sd)));
+      out.squash += +w.contact * c;
+    }
+    if (fol > 0 && t > end) {
+      var u = (t - end) / fol, ul = 2 * Math.max(0, +w.lag || 0) / fol;
+      out.lean += fl * settleWave(u);
+      out.head_tilt += fh * settleWave(u - ul);
+    }
+    return out;
+  };
+  // The gait itself between the first step and the trailing foot closing up (see walk()).
+  Rig.prototype._gait = function (P, w, t, t0, dur, n, sd, settle, end, D, Lm, lead, other) {
+    var rig = this.rig, out = copy(P);
     var S = function (i) { return D * walkEase(i / n); };                 // where the pelvis is when step i starts
     var land = function (i) { return (S(i + 1) + S(i + 2)) / 2; };        // where step i's foot lands
     var legOf = function (i) { return i % 2 === 0 ? lead : other; };
-    var Lm = 0, plant = { l: 0, r: 0 }, pos = {}, s = D * walkEase((t - t0) / dur);
-    SIDES.forEach(function (k) { Lm += (rig.legs[k].thigh + rig.legs[k].shin) / 2; });
-    function swing(k, from, to, v) {
+    function swing(pos, k, from, to, v) {
       var lift = GAIT.lift * Lm * Math.min(1, Math.abs(to - from) / (2 * GAIT.stride * Lm));
       pos[k] = { x: lerp(from, to, smooth(0, 1, v)), y: -lift * Math.sin(Math.PI * clamp(v, 0, 1)) };
     }
-    var i, j;
-    if (t < end) {
-      i = Math.min(n - 1, Math.floor((t - t0) / sd));
-      for (j = 0; j < i; j++) plant[legOf(j)] = land(j);
-      SIDES.forEach(function (k) { pos[k] = { x: plant[k], y: 0 }; });
-      swing(legOf(i), plant[legOf(i)], land(i), (t - t0 - i * sd) / sd);
-    } else {                                                             // arrived: the trailing foot closes up
-      for (j = 0; j < n; j++) plant[legOf(j)] = land(j);
-      SIDES.forEach(function (k) { pos[k] = { x: plant[k], y: 0 }; });
-      SIDES.forEach(function (k) { if (D - plant[k] > 0.5) swing(k, plant[k], D, (t - end) / settle); });
+    function feet(tt) {                                                  // the feet and the pelvis at time tt
+      var plant = { l: 0, r: 0 }, pos = {}, i, j;
+      if (tt < end) {
+        i = Math.max(0, Math.min(n - 1, Math.floor((tt - t0) / sd)));
+        for (j = 0; j < i; j++) plant[legOf(j)] = land(j);
+        SIDES.forEach(function (k) { pos[k] = { x: plant[k], y: 0 }; });
+        swing(pos, legOf(i), plant[legOf(i)], land(i), (tt - t0 - i * sd) / sd);
+      } else {                                                           // arrived: the trailing foot closes up
+        for (j = 0; j < n; j++) plant[legOf(j)] = land(j);
+        SIDES.forEach(function (k) { pos[k] = { x: plant[k], y: 0 }; });
+        SIDES.forEach(function (k) { if (D - plant[k] > 0.5) swing(pos, k, plant[k], D, (tt - end) / settle); });
+      }
+      return { pos: pos, s: D * walkEase((tt - t0) / dur) };
     }
+    var F = feet(t), pos = F.pos, s = F.s, lagF = 2 * Math.max(0, +w.lag || 0), FL = lagF > 0 ? feet(t - lagF) : F;
     var env = smooth(t0, t0 + GAIT.ramp, t) * (1 - smooth(end + settle - GAIT.ramp, end + settle, t));
     var drop = GAIT.crouch * Lm * env;
     SIDES.forEach(function (k) {
@@ -660,11 +747,13 @@
     });
     out.body_y = Math.max(P.body_y, drop);
     out.lean = P.lean + GAIT.lean * env;
+    var half = GAIT.stride * Lm / 2;
     SIDES.forEach(function (k) {
-      var fwd = -clamp((pos[k].x - s) / (GAIT.stride * Lm / 2), -1.4, 1.4);   // an arm goes forward as its leg goes back
+      var fwd = -clamp((pos[k].x - s) / half, -1.4, 1.4);                 // an arm goes forward as its leg goes back
+      var fwdL = -clamp((FL.pos[k].x - FL.s) / half, -1.4, 1.4);         // ... and the forearm comes after it
       var sg = k === "r" ? 1 : -1;                                        // + is forward on the right arm, - on the left
       out["shoulder_" + k] = P["shoulder_" + k] + sg * GAIT.arm * fwd * env;
-      out["elbow_" + k] = P["elbow_" + k] + sg * GAIT.elbow * (0.6 + 0.4 * Math.max(0, fwd)) * env;
+      out["elbow_" + k] = P["elbow_" + k] + sg * GAIT.elbow * (0.6 + 0.4 * Math.max(0, fwdL)) * env;
     });
     return out;
   };
@@ -826,6 +915,7 @@
   return {
     create: function (rig, poses) { return new Rig(rig, poses); },
     EASE: EASE, ik2: ik2, range: range, channels: NUMS, GAIT: GAIT, walkEase: walkEase, walkSteps: walkSteps,
+    backC: backC, inOutBack: inOutBack, tipOf: tipOf, easeOf: easeOf, settleWave: settleWave,
     // Front-facing pose seen in a mirror: sides swap, sideways numbers change sign.
     mirror: function (pose) {
       var out = {}, neg = { lean: 1, spine: 1, head_tilt: 1, body_x: 1, foot_x_l: 1, foot_x_r: 1 };
