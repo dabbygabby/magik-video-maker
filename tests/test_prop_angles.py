@@ -260,3 +260,53 @@ def test_the_composer_shows_the_side_the_camera_sees(tmp_path):
     composer.assemble(job_, load_config(), plan, bible, creative2(plan), tmp_path / "c2")
     html = (tmp_path / "c2/index.html").read_text()
     assert re.search(rf'id="{shot["id"]}-prop-{pid}"[^>]*>\s*<div class="flip">', html)
+
+
+# ------------------------------------------------------------------------------------------------ orbit shots (0035)
+def _orbit_shot(**kw):
+    s = {"id": "o", "start": 0.0, "end": 4.0, "camera_angle": "front", "camera": {"type": "orbit_right"},
+         "orbit": {"dir": 1, "deg": 90.0, "from_camera": 0.0, "to_camera": 90.0, "to_angle": "side"},
+         "characters": [], "props": [{"id": "taxi", "heading": "camera"}, {"id": "glass"}]}
+    s.update(kw)
+    return s
+
+
+def test_a_free_turning_prop_gets_orbit_views_as_the_camera_circles_it():
+    lib = {"taxi": TAXI, "glass": GLASS}
+    (s,) = pa.apply([_orbit_shot()], lib)
+    taxi, glass = s["props"]
+    assert (taxi["view"], taxi["facing"]) == ("front", None)
+    assert [(v["view"], v["facing"]) for v in taxi["orbit_views"]] == [("three_quarter", "left"), ("side", "left")]
+    ts = [v["t"] for v in taxi["orbit_views"]]
+    assert ts[0] == pytest.approx(4 * 0.35355, abs=0.02) and ts[1] == pytest.approx(4 * 0.64645, abs=0.02)
+    assert "orbit_views" not in glass and "view" not in glass                 # a glass never turns
+
+
+def test_a_prop_without_a_change_gets_no_orbit_views_and_a_later_apply_clears_stale_ones():
+    lib = {"taxi": TAXI}
+    s = _orbit_shot(orbit={"dir": 1, "deg": 10.0, "from_camera": 0.0, "to_camera": 10.0, "to_angle": None})
+    s["props"] = [{"id": "taxi", "heading": "camera", "orbit_views": [{"t": 1, "view": "side", "facing": "left"}]}]
+    (out,) = pa.apply([s], lib)
+    assert "orbit_views" not in out["props"][0]
+
+
+def test_the_start_view_follows_the_camera_after_an_orbit():
+    s = _orbit_shot(camera={"type": "static"}, camera_deg=90.0)
+    del s["orbit"]
+    (out,) = pa.apply([s], {"taxi": TAXI})
+    assert (out["props"][0]["view"], out["props"][0]["facing"]) == ("side", "left")
+    assert "orbit_views" not in out["props"][0]
+
+
+def test_needed_and_candidates_include_orbit_views():
+    lib = {"taxi": TAXI, "glass": GLASS}
+    s = _orbit_shot()
+    s["props"] = [{"id": "taxi", "heading": "camera"}]
+    assert pa.candidates([s], lib) == ["taxi"]
+    assert pa.needed([s], lib) == {"taxi": ["front", "three_quarter"]}       # the side is its own drawing
+    pa.apply([s], lib)
+    assert pa.needed([s], lib) == {"taxi": ["front", "three_quarter"]}
+    only_static = _orbit_shot(camera_angle="front")
+    del only_static["orbit"]
+    only_static["props"] = [{"id": "taxi"}]
+    assert pa.candidates([only_static], lib) == []

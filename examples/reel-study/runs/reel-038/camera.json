@@ -1,0 +1,183 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:07:54+05:30",
+ "fps": 12,
+ "seconds": 24.58,
+ "cuts": [
+  5.5
+ ],
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 5.5,
+   "move": "push_in",
+   "zoom": 0.209,
+   "rate": 0.039
+  },
+  {
+   "t0": 5.5,
+   "t1": 24.5,
+   "move": "push_in",
+   "zoom": 0.461,
+   "rate": 0.024
+  }
+ ],
+ "moves": [
+  {
+   "move": "push_in",
+   "t0": 0.0,
+   "t1": 5.417,
+   "dur": 5.417,
+   "zoom": 0.209,
+   "rate": 0.039,
+   "shot": 0,
+   "serves": [
+    "hook"
+   ]
+  },
+  {
+   "move": "crash_zoom",
+   "t0": 0.417,
+   "t1": 0.5,
+   "dur": 0.083,
+   "zoom": 0.18,
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "after": "hold",
+   "snap": true,
+   "shot": 0,
+   "serves": [
+    "hook"
+   ]
+  },
+  {
+   "move": "snap_out",
+   "t0": 1.417,
+   "t1": 1.5,
+   "dur": 0.083,
+   "zoom": -0.173,
+   "focus": [
+    0.51,
+    0.54
+   ],
+   "after": "hold",
+   "shot": 0,
+   "serves": [
+    "hook",
+    "emphasis"
+   ]
+  },
+  {
+   "move": "push_in",
+   "t0": 5.583,
+   "t1": 24.5,
+   "dur": 18.917,
+   "zoom": 0.461,
+   "rate": 0.024,
+   "shot": 1,
+   "serves": [
+    "turn",
+    "emphasis"
+   ]
+  },
+  {
+   "move": "snap_out",
+   "t0": 14.25,
+   "t1": 14.333,
+   "dur": 0.083,
+   "zoom": -0.219,
+   "focus": [
+    1.2,
+    0.5
+   ],
+   "after": "hold",
+   "snap": true,
+   "shot": 1,
+   "serves": [
+    "turn"
+   ]
+  },
+  {
+   "move": "snap_out",
+   "t0": 19.917,
+   "t1": 20.0,
+   "dur": 0.083,
+   "zoom": -0.219,
+   "focus": [
+    1.2,
+    0.5
+   ],
+   "after": "hold",
+   "snap": true,
+   "shot": 1,
+   "serves": [
+    "turn",
+    "emphasis"
+   ]
+  }
+ ],
+ "moments": {
+  "hook": {
+   "n": 1,
+   "moves": {
+    "crash_zoom": 1,
+    "push_in": 1,
+    "snap_out": 1
+   }
+  },
+  "turn": {
+   "n": 4,
+   "moves": {
+    "snap_out": 2,
+    "cut": 1,
+    "push_in": 1,
+    "none": 1
+   }
+  },
+  "reveal": {
+   "n": 1,
+   "moves": {
+    "none": 1
+   }
+  },
+  "emphasis": {
+   "n": 17,
+   "moves": {
+    "none": 12,
+    "snap_out": 4,
+    "cut": 1,
+    "push_in": 1
+   }
+  }
+ },
+ "summary": {
+  "shots": 2,
+  "avg_shot_s": 12.29,
+  "moves": {
+   "push_in": {
+    "n": 2,
+    "per_10s": 0.81,
+    "shot_share": 1.0,
+    "dur_s": 12.17,
+    "zoom": 0.335,
+    "rate": 0.032
+   },
+   "crash_zoom": {
+    "n": 1,
+    "per_10s": 0.41,
+    "shot_share": 0.0,
+    "dur_s": 0.08,
+    "zoom": 0.18
+   },
+   "snap_out": {
+    "n": 3,
+    "per_10s": 1.22,
+    "shot_share": 0.0,
+    "dur_s": 0.08,
+    "zoom": 0.219
+   }
+  }
+ }
+}

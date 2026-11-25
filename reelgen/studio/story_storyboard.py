@@ -221,7 +221,9 @@ def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: 
 
     cam = shot.get("camera") or {}
     camera = ShotCamera(**{"type": cam.get("type", "static"), "from": cam.get("from", 1.0), "to": cam.get("to", 1.0),
-                           "focus_x": cam.get("focus_x", 0.5), "focus_y": cam.get("focus_y", 0.5)})
+                           "focus_x": cam.get("focus_x", 0.5), "focus_y": cam.get("focus_y", 0.5),
+                           "shake": float(cam.get("shake") or 0.0),
+                           "orbit_to": (shot.get("orbit") or {}).get("to_angle")})
     start, end = float(shot["start"]), float(shot["end"])
     return StoryboardShot(
         id=shot["id"], start=start, end=end, scene=shot.get("scene", ""), setting=shot.get("setting", ""),

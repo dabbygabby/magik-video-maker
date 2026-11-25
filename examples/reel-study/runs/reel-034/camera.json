@@ -1,0 +1,99 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:07:37+05:30",
+ "fps": 12,
+ "seconds": 28.0,
+ "cuts": [
+  14.167,
+  24.0
+ ],
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 14.167,
+   "move": "pull_out",
+   "zoom": -0.061,
+   "rate": -0.004
+  },
+  {
+   "t0": 14.167,
+   "t1": 24.0,
+   "move": "static"
+  },
+  {
+   "t0": 24.0,
+   "t1": 27.917,
+   "move": "static"
+  }
+ ],
+ "moves": [
+  {
+   "move": "pull_out",
+   "t0": 0.0,
+   "t1": 14.083,
+   "dur": 14.083,
+   "zoom": -0.061,
+   "rate": -0.004,
+   "shot": 0,
+   "serves": [
+    "hook",
+    "emphasis"
+   ]
+  }
+ ],
+ "moments": {
+  "hook": {
+   "n": 1,
+   "moves": {
+    "pull_out": 1
+   }
+  },
+  "turn": {
+   "n": 4,
+   "moves": {
+    "none": 2,
+    "cut": 2
+   }
+  },
+  "reveal": {
+   "n": 3,
+   "moves": {
+    "none": 2,
+    "cut": 1
+   }
+  },
+  "emphasis": {
+   "n": 20,
+   "moves": {
+    "none": 16,
+    "cut": 3,
+    "pull_out": 1
+   }
+  },
+  "cta": {
+   "n": 1,
+   "moves": {
+    "cut": 1
+   }
+  }
+ },
+ "summary": {
+  "shots": 3,
+  "avg_shot_s": 9.33,
+  "moves": {
+   "static": {
+    "n": 0,
+    "per_10s": 0.0,
+    "shot_share": 0.667
+   },
+   "pull_out": {
+    "n": 1,
+    "per_10s": 0.36,
+    "shot_share": 0.333,
+    "dur_s": 14.08,
+    "zoom": 0.061,
+    "rate": 0.004
+   }
+  }
+ }
+}
