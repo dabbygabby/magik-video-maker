@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { FormField } from "@/components/forms/form-field";
 import { FormFooter } from "@/components/forms/form-footer";
 import { useCreateLook } from "@/features/library/mutations";
-import { newLookSchema, type NewLookValues } from "@/features/library/schemas";
+import { newLookSchema, type NewLookParsed, type NewLookValues } from "@/features/library/schemas";
 import { dataUrlBase64, readDataUrl } from "@/lib/images";
 import { LibraryDialog } from "./library-dialog";
 
@@ -113,9 +113,9 @@ function NewLookForm({ onDone }: { onDone: () => void }) {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<NewLookValues>({ resolver: zodResolver(newLookSchema), defaultValues: { name: "", description: "" } });
+  } = useForm<NewLookValues, unknown, NewLookParsed>({ resolver: zodResolver(newLookSchema), defaultValues: { name: "", description: "", links: "" } });
 
-  const submit = (values: NewLookValues) =>
+  const submit = (values: NewLookParsed) =>
     create.mutate(
       { ...values, images: shots.map((s) => ({ filename: s.filename, content_base64: dataUrlBase64(s.dataUrl) })) },
       { onSuccess: onDone },
@@ -139,6 +139,20 @@ function NewLookForm({ onDone }: { onDone: () => void }) {
             placeholder="Paper cut-out with torn edges, muted pastels, halftone shading, chunky characters…"
             aria-invalid={!!errors.description}
             {...register("description")}
+          />
+        </FormField>
+        <FormField
+          label="Instagram reel links"
+          htmlFor="look-links"
+          error={errors.links}
+          description="Paste 1–3 reel links. We download them, pick frames to learn the look from and measure how they move. You can add screenshots too."
+        >
+          <Textarea
+            id="look-links"
+            rows={3}
+            placeholder={"https://www.instagram.com/reel/…\nOne link per line, 3 at most · optional"}
+            aria-invalid={!!errors.links}
+            {...register("links")}
           />
         </FormField>
         <div className="grid gap-2">

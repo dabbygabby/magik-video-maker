@@ -29,6 +29,7 @@ import type {
   CastSwitchRequest,
   AddLookRefsRequest,
   LookTrace,
+  LookSource,
   RecreateLookRequest,
   RedoLookRequest,
   LibrarySummary,
@@ -129,6 +130,9 @@ export const api = {
     request<Task>(`/api/library/looks/${encodeURIComponent(id)}/recreate`, send("POST", body)),
   approveRecreation: (id: string, body: ApproveRecreationRequest) =>
     request<LookRecreation>(`/api/library/looks/${encodeURIComponent(id)}/recreation/approve`, send("POST", body)),
+  lookSource: (id: string) => request<LookSource>(`/api/library/looks/${encodeURIComponent(id)}/source`),
+  setLookFrames: (id: string, picked: string[]) =>
+    request<Task>(`/api/library/looks/${encodeURIComponent(id)}/frames`, send("POST", { picked })),
   getLookTrace: (id: string) => request<LookTrace>(`/api/library/looks/${encodeURIComponent(id)}/trace`),
   traceLook: (id: string, body: { fresh: boolean }) =>
     request<Task>(`/api/library/looks/${encodeURIComponent(id)}/trace`, send("POST", body)),

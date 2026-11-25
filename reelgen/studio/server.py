@@ -32,8 +32,10 @@ from reelgen.studio.schemas import (
     HookVariantEdit,
     LineEdit,
     LookRecreation,
+    LookSource,
     LookTrace,
     NewLookRequest,
+    SetLookFramesRequest,
     RecreateLookRequest,
     RedoLookRequest,
     RunStepRequest,
@@ -143,6 +145,16 @@ def cast_redraw(item_id: str, req: RedrawCharacterRequest) -> Task:
 @app.post("/api/library/looks")
 def looks_create(req: NewLookRequest) -> Task:
     return looks.create_look(req)
+
+
+@app.get("/api/library/looks/{look_id}/source")
+def looks_source(look_id: str) -> LookSource:
+    return looks.source_view(look_id)
+
+
+@app.post("/api/library/looks/{look_id}/frames")
+def looks_frames(look_id: str, req: SetLookFramesRequest) -> Task:
+    return looks.set_frames(look_id, req.picked)
 
 
 @app.post("/api/library/looks/{look_id}/redo")

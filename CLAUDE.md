@@ -154,6 +154,13 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > step: "Watch it move" renders a labelled clip of every move the kit can play with it (`reelgen/character_demo.py`,
 > `characters/<id>_test.mp4`), made like a reel on a plain stage.
 
+> Decided 2026-11-25 (looks from reel links, ADR 0029): New look takes 1-3 Instagram reel links, with or without
+> screenshots. `reelgen/look_source.py` downloads them (the reel study's fetch.py), measures their movement (media.py)
+> and picks ~6 distinct frames as the look's references, swappable on the look page while it is a draft. Level 1: the
+> measured shot length and camera use go into the look-writing prompt (`{{motion}}`). Level 2: `look_motion.apply` (in
+> `story_cfg`, after the voice pace) sets the storyboard's shot lengths and the kit's push/drift amounts for every story
+> in that look. A look without reels changes nothing.
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.

@@ -20,12 +20,13 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import design, preview, styles
+from reelgen import design, look_motion, look_source, preview, styles
 from reelgen.config import ROOT
 from reelgen.llm import LLM
 from reelgen.studio import drawing, library, tasks
 from reelgen.studio.library import _facts, new_item_id, read_json, truncate, write_studio_item
-from reelgen.studio.schemas import LibraryItem, NewLookRequest, Task
+from reelgen.studio.schemas import (LibraryItem, LookApplied, LookMotion, LookSource, LookSourceFrame,
+                                    LookSourceLink, NewLookRequest, Task)
 
 Step = Callable[[str], None]
 
@@ -166,6 +167,7 @@ def _fresh_id(name: str) -> str:
 def create_look(req: NewLookRequest) -> Task:
     """Save the screenshots and a draft record, then start drafting the look in a worker."""
     decoded = [_decode_image(img) for img in req.images]   # all or nothing: nothing is written on a bad image
+    links = [{"url": u, "code": c, "status": "pending"} for u, c in look_source.parse_links(req.links)]
     name = req.name.strip()
     look_id = _fresh_id(name)
     d = look_dir(look_id)
@@ -175,13 +177,17 @@ def create_look(req: NewLookRequest) -> Task:
         (d / "refs").mkdir(parents=True, exist_ok=True)
         (d / rel).write_bytes(raw)
         refs.append(rel)
+    d.mkdir(parents=True, exist_ok=True)
+    # refs: every picture the look is written and traced from = the uploads + the frames picked from the reels
     _write_json(d / "look.json", {"status": "draft", "name": name, "description": req.description.strip(),
-                                  "created_at": _now(), "approved_at": None, "refs": refs, "notes": []})
+                                  "created_at": _now(), "approved_at": None, "refs": refs, "uploads": refs,
+                                  "links": links, "frames": [], "notes": []})
     _write_item(look_id, name, "Drafting…", [], _url(look_id, refs[0]) if refs else None,
                 [{"label": f"Reference {i}", "src": _url(look_id, r)} for i, r in enumerate(refs, 1)], [])
     # write the look (look.md, style.json, render.json, sample) first so it can be picked at once; a look with
     # screenshots is then traced (looks v3, look_trace.py), which adds its drawings and kit
-    return tasks.create("make_look", f"Making the {name} look", {"look_id": look_id, "note": None, "then_trace": bool(refs)})
+    return tasks.create("make_look", f"Making the {name} look",
+                        {"look_id": look_id, "note": None, "then_trace": bool(refs or links)})
 
 
 def _write_item(look_id: str, name: str, summary: str, palette: list[str], preview_url: str | None,
@@ -243,6 +249,12 @@ def make_look(task: dict, cfg: dict, step: Step) -> dict:
     d = look_dir(look_id)
     meta = _meta(look_id)
     previous = _previous(look_id) if note else None
+    if meta.get("links") and (p.get("refetch") or not look_source.read_candidates(d)):
+        step("Fetching the reels")
+        got = look_source.build(d, meta["links"], step)       # downloads, measures, picks frames (decision 0029)
+        links = [{k: ln.get(k) for k in ("url", "code", "status", "error", "file")} for ln in got["links"]]
+        meta = {**meta, "links": links, "frames": got["frames"], "refs": [*_uploads(meta), *got["frames"]]}
+        _write_json(d / "look.json", meta)
     refs = [d / r for r in meta.get("refs") or [] if (d / r).is_file()]
     step("Reading your screenshots")
     llm = LLM(cfg, tasks.task_dir(task["id"]) / "llm")
@@ -251,6 +263,7 @@ def make_look(task: dict, cfg: dict, step: Step) -> dict:
         "texture_kinds": ", ".join(f'"{k}"' for k in styles.TEXTURES),
         "texture_blends": ", ".join(f'"{k}"' for k in styles.TEXTURE_BLENDS),
         "caption_kinds": ", ".join(f'"{k}"' for k in styles.CAPTIONS),
+        "motion": look_motion.prompt_text(look_source.read_motion(d)),
     }, schema=LOOK_SCHEMA, images=refs,
         model=cfg.get("model_look") or cfg.get("model_compose") or cfg["model_default"],
         effort="medium", max_tokens=16000, note=note, previous=previous, validate=validate_look)
@@ -281,7 +294,8 @@ def make_look(task: dict, cfg: dict, step: Step) -> dict:
     ]))
     if p.get("then_trace") and meta.get("refs"):
         step("Starting to trace the screenshots")
-        tasks.create("trace_look", f"Tracing the {meta['name']} look", {"look_id": look_id, "fresh": False})
+        tasks.create("trace_look", f"Tracing the {meta['name']} look",
+                     {"look_id": look_id, "fresh": bool(p.get("fresh_trace"))})
     step("Done")
     return {"kind": "looks", "id": look_id}
 
@@ -451,3 +465,38 @@ def redo_look(look_id: str, note: str) -> Task:
 def delete_look(look_id: str) -> None:
     _draft(look_id)
     shutil.rmtree(look_dir(look_id))
+
+
+# --------------------------------------------------------------------------- looks learnt from reels (decision 0029)
+
+
+def _uploads(meta: dict) -> list[str]:
+    """The screenshots the creator uploaded (a look made before reel links: all its refs)."""
+    return list(meta["uploads"]) if isinstance(meta.get("uploads"), list) else list(meta.get("refs") or [])
+
+
+def source_view(look_id: str) -> LookSource:
+    """The reels a look was learnt from, their candidate frames, the measured movement and what it sets."""
+    meta = _meta(look_id)
+    d = look_dir(look_id)
+    links = [LookSourceLink(url=ln["url"], code=ln["code"], status=ln.get("status") or "pending", error=ln.get("error"))
+             for ln in meta.get("links") or []]
+    frames = [LookSourceFrame(file=c["file"], src=_url(look_id, c["file"]), reel=c["reel"], t=float(c["t"]),
+                              picked=bool(c.get("picked"))) for c in look_source.read_candidates(d)]
+    m = look_source.read_motion(d)
+    motion = LookMotion(**{k: m[k] for k in LookMotion.model_fields}) if m else None
+    return LookSource(links=links, frames=frames, motion=motion,
+                      applied=[LookApplied(**a) for a in look_motion.describe(m)],
+                      can_swap=meta.get("status") == "draft" and bool(frames))
+
+
+def set_frames(look_id: str, picked: list[str]) -> Task:
+    """Learn the look from these candidate frames instead: the refs change, the look is written and traced again."""
+    meta = _draft(look_id)
+    if not meta.get("links"):
+        raise ValueError("This look was not made from reels")
+    d = look_dir(look_id)
+    frames = look_source.set_picked(d, meta["links"], picked)
+    _write_json(d / "look.json", {**meta, "frames": frames, "refs": [*_uploads(meta), *frames]})
+    return tasks.create("make_look", f"Redoing the {meta['name']} look with new frames",
+                        {"look_id": look_id, "note": None, "then_trace": True, "fresh_trace": True})
