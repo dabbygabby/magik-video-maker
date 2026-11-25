@@ -62,6 +62,48 @@ export interface NewLookRequest {
   name: string; // 2-40 chars
   description: string; // 10-3000 chars
   images: LookImage[]; // 0-6
+  links?: string[]; // 0-3 Instagram reel or post URLs
+}
+
+/** GET /api/library/looks/{id}/source → what a look was learnt from (reel links, their frames, measured motion). */
+export interface LookSourceLink {
+  url: string;
+  code: string;
+  status: "pending" | "fetched" | "failed";
+  error: string | null;
+}
+export interface LookSourceFrame {
+  file: string;
+  src: string; // image URL
+  reel: string;
+  t: number; // seconds into that reel
+  picked: boolean;
+}
+export interface LookMotion {
+  reels: number;
+  seconds: number;
+  cuts_per_10s: number;
+  avg_shot_s: number;
+  zooms_per_10s: number;
+  pans_per_10s: number;
+  camera_move_share: number;
+  still_share: number;
+}
+/** What reels made in this look will use, already human-readable. */
+export interface LookApplied {
+  label: string;
+  value: string;
+}
+export interface LookSource {
+  links: LookSourceLink[];
+  frames: LookSourceFrame[];
+  motion: LookMotion | null;
+  applied: LookApplied[];
+  can_swap: boolean;
+}
+/** POST /api/library/looks/{id}/frames → Task (make_look with these frames). */
+export interface SetLookFramesRequest {
+  picked: string[]; // frame `file` values, 1-8
 }
 
 /** POST /api/library/looks/{id}/redo → Task (make_look with the note and the previous draft). */

@@ -7,6 +7,7 @@ export const queryKeys = {
     items: (kind: LibraryKind, includeRetired = false) =>
       [...queryKeys.library.all, "items", kind, includeRetired] as const,
     recreation: (id: string) => [...queryKeys.library.all, "recreation", id] as const,
+    source: (id: string) => [...queryKeys.library.all, "source", id] as const,
     trace: (id: string) => [...queryKeys.library.all, "trace", id] as const,
   },
   stories: {

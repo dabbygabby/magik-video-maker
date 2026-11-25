@@ -101,6 +101,23 @@ export function useLookTrace(id: string, enabled: boolean, running = false) {
   });
 }
 
+export function useLookSource(id: string, enabled: boolean) {
+  return useQuery({ queryKey: queryKeys.library.source(id), queryFn: () => api.lookSource(id), enabled });
+}
+
+export function useSetLookFrames(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (picked: string[]) => api.setLookFrames(id, picked),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: queryKeys.tasks.all });
+      qc.invalidateQueries({ queryKey: queryKeys.library.source(id) });
+      toast.success("Redoing the look with these frames");
+    },
+    onError: (err: Error) => toast.error(err.message),
+  });
+}
+
 export function useTraceLook() {
   return useLibraryMutation(
     ({ id, fresh }: { id: string; fresh: boolean }) => api.traceLook(id, { fresh }),

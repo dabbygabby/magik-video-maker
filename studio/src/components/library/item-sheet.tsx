@@ -11,6 +11,7 @@ import type { KindConfig } from "@/features/library/kinds";
 import { DraftReview } from "./draft-review";
 import { ItemHeader } from "./item-header";
 import { ItemOrigin } from "./item-origin";
+import { LookSource } from "./look-source";
 import { LookTrace } from "./look-trace";
 import { MediaFrame } from "./media-frame";
 import { PaletteSwatches } from "./palette-swatches";
@@ -50,6 +51,7 @@ export function ItemSheet({ item, config, onClose }: Props) {
             <ScrollArea className="min-h-0 flex-1">
               <div className="space-y-6 px-4 pb-6">
                 {item.status === "draft" && <DraftReview item={item} onClose={onClose} />}
+                {item.kind === "looks" && <LookSource item={item} />}
                 {approved.show && item && <LookTrace item={item} running={approved.running} />}
                 {item.audio ? (
                   <audio controls preload="none" src={item.audio} className="w-full" />

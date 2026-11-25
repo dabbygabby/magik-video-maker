@@ -20,6 +20,9 @@ export const redrawSchema = z.object({
 });
 export type RedrawValues = z.infer<typeof redrawSchema>;
 
+/** An Instagram reel or post URL. */
+const REEL_LINK = /^https?:\/\/(www\.)?instagram\.com\/([\w.]+\/)?(reel|reels|p)\/[A-Za-z0-9_-]+/;
+
 export const newLookSchema = z.object({
   name: z.string().trim().min(2, "Give it a name (2–40 characters)").max(40, "40 characters at most"),
   description: z
@@ -27,8 +30,17 @@ export const newLookSchema = z.object({
     .trim()
     .min(10, "Say a little more about the look (10 characters at least)")
     .max(3000, "3000 characters at most"),
+  links: z
+    .string()
+    .transform((v) => v.split("\n").map((l) => l.trim()).filter(Boolean))
+    .pipe(
+      z
+        .array(z.string().regex(REEL_LINK, "Each line must be an Instagram reel or post link"))
+        .max(3, "3 links at most"),
+    ),
 });
-export type NewLookValues = z.infer<typeof newLookSchema>;
+export type NewLookValues = z.input<typeof newLookSchema>;
+export type NewLookParsed = z.output<typeof newLookSchema>;
 
 export const redoLookSchema = z.object({
   note: z.string().trim().min(3, "Say what should change (3 characters at least)").max(1000, "1000 characters at most"),

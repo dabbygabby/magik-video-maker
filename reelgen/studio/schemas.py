@@ -150,6 +150,52 @@ class NewLookRequest(BaseModel):
     name: str = Field(min_length=2, max_length=40)
     description: str = Field(min_length=10, max_length=3000)
     images: list[LookImage] = Field(default_factory=list, max_length=6)
+    links: list[str] = Field(default_factory=list, max_length=3)   # Instagram reel links (decision 0029)
+
+
+class SetLookFramesRequest(BaseModel):
+    """POST /api/library/looks/{id}/frames: learn the look from these candidate frames instead."""
+    picked: list[str] = Field(min_length=1, max_length=8)
+
+
+class LookSourceLink(BaseModel):
+    url: str
+    code: str
+    status: Literal["pending", "fetched", "failed"] = "pending"
+    error: str | None = None
+
+
+class LookSourceFrame(BaseModel):
+    file: str          # its id (path in the look folder), what SetLookFramesRequest names
+    src: str           # image url
+    reel: str          # the reel's shortcode
+    t: float           # seconds into that reel
+    picked: bool
+
+
+class LookMotion(BaseModel):
+    reels: int
+    seconds: float
+    cuts_per_10s: float
+    avg_shot_s: float
+    zooms_per_10s: float
+    pans_per_10s: float
+    camera_move_share: float
+    still_share: float
+
+
+class LookApplied(BaseModel):
+    label: str
+    value: str
+
+
+class LookSource(BaseModel):
+    """GET /api/library/looks/{id}/source: the reels a look was learnt from, their frames and measured movement."""
+    links: list[LookSourceLink] = Field(default_factory=list)
+    frames: list[LookSourceFrame] = Field(default_factory=list)
+    motion: LookMotion | None = None
+    applied: list[LookApplied] = Field(default_factory=list)   # what reels made in this look use (look_motion.py)
+    can_swap: bool = False
 
 
 class RedoLookRequest(BaseModel):

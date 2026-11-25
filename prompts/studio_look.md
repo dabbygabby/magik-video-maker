@@ -10,6 +10,7 @@ Description from the creator (it wins wherever it disagrees with the screenshots
 
 The screenshots attached to this message (if any) are the visual references. Study them closely before you write anything: read the **palette** (pick real hex colours from the pixels, not generic names), the **shape language** (geometry, outlines or none and their weight, corner radius, proportions of characters and objects), the **texture** (paper, halftone dots, hatching, riso misregistration, grain, or none), the **lighting** (flat, one warm key light, glow from screens), the **composition** (how full or empty a frame is, depth layers, where the subject sits) and the **caption treatment** (text on a dark scrim, or on a card). Describe the *style*, never the *thing*: if a screenshot shows a real person, a celebrity, a logo, a brand or a copyrighted character, ignore who or what it is and take only the way it is drawn.
 
+{{motion}}
 ## How the existing looks are written (match this format, depth and tone)
 
 ### Example 1: dark_storybook
