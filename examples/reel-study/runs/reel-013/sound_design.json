@@ -1,0 +1,141 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:16:59+05:30",
+ "duration_s": 48.74,
+ "speech_source": "words",
+ "speech_share": 0.667,
+ "phrases": 31,
+ "voice_lufs": -17.3,
+ "yamnet": true,
+ "bed": {
+  "kind": "ambience",
+  "in_pauses_lu": -24.2,
+  "under_voice_lu": -24.2,
+  "duck_db": 0.0,
+  "duck_confidence": "low",
+  "floor_under_voice_lu": -21.6,
+  "music_share": 0.0,
+  "music_in_pauses": 0.0,
+  "music_under_voice": 0.0,
+  "tempo_bpm": 61.6,
+  "beat_confidence": 3.17,
+  "steady_beat": false,
+  "moods": [],
+  "genres": [],
+  "brightness_hz": 1145.0,
+  "contour_db": [
+   0.2,
+   0.3,
+   -0.5,
+   0.2,
+   0.7,
+   -0.4,
+   1.4,
+   -0.8,
+   -0.2,
+   -0.2
+  ],
+  "energy_db": [
+   -0.5,
+   -0.2,
+   -2.7,
+   1.8,
+   1.6,
+   -0.0,
+   -0.9,
+   -2.0,
+   0.7,
+   0.2
+  ],
+  "arc": "flat"
+ },
+ "events": [
+  {
+   "t": 17.37,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 5.7,
+   "stands_out_db": 4.9,
+   "dur_s": 0.0,
+   "on": [
+    "line_start"
+   ]
+  },
+  {
+   "t": 47.947,
+   "kind": "impact",
+   "label": "Explosion",
+   "score": 0.043,
+   "level_lu": -28.4,
+   "stands_out_db": -0.2,
+   "dur_s": 0.48,
+   "on": [
+    "end",
+    "pause"
+   ]
+  }
+ ],
+ "risers": [],
+ "dropouts": [],
+ "silences": [
+  {
+   "t0": 0.0,
+   "t1": 0.4
+  },
+  {
+   "t0": 47.6,
+   "t1": 48.7
+  }
+ ],
+ "silence_share": 0.031,
+ "hits": {
+  "per_10s": 0.41,
+  "kinds": {
+   "other": 0.5,
+   "impact": 0.5
+  },
+  "level_lu": -11.3,
+  "stands_out_db": 2.4,
+  "on_cut_share": 0.0,
+  "on_line_share": 0.5,
+  "on_beat_share": 0.0,
+  "in_pause_share": 0.5,
+  "start_hit": false,
+  "riser_per_10s": 0.0,
+  "riser_into_beat_share": null,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": 30.58
+ },
+ "ending": {
+  "kind": "fade_out",
+  "voice_end_s": 47.13,
+  "tail_s": 1.61,
+  "silent_tail_s": 0.56,
+  "sting_t": null,
+  "fade_s": 1.05,
+  "hard_cut": false
+ },
+ "cuts": [
+  3.333,
+  5.0,
+  7.333,
+  11.5,
+  12.833,
+  15.167,
+  17.0,
+  18.833,
+  20.0,
+  21.833,
+  23.667,
+  27.667,
+  29.0,
+  32.0,
+  34.0,
+  38.5,
+  40.333,
+  41.833,
+  44.0
+ ]
+}

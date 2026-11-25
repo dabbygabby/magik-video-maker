@@ -53,7 +53,7 @@ Served by `reelgen/studio/server.py` on :4101, reached through the Next rewrites
 | POST | /api/stories/{id}/voices/characters/{cid}/design | DesignVoiceRequest -> Task (ElevenLabs Voice Design, 3 previews) |
 | POST | /api/stories/{id}/voices/characters/{cid}/keep | KeepVoiceRequest -> StoryVoices (saves the preview as a studio library voice and assigns it) |
 | GET | /api/stories/{id}/retention | StoryRetention: checks and suggested rewrites per voiced part |
-| GET | /api/stories/{id}/sound | StorySound: music bed, hit palette, per-part slots with up to 3 Freesound candidates |
+| GET | /api/stories/{id}/sound | StorySound: music bed, hit palette, per-part slots with up to 3 Freesound candidates; `reference` (the reels the sound was matched to, what it set, the Instagram tracks to add) and per part `match` (our mix measured next to the reference) (decision 0036) |
 | PUT | /api/stories/{id}/sound/slots/{slot_id} | ChooseSoundRequest -> StorySound (marks the mix out of date) |
 
 `StoryScript.rulebook_version` and `hooks_rulebook_version` say which rulebook version the script and the hooks were written

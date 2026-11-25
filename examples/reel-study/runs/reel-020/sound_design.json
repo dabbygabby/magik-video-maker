@@ -1,0 +1,267 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:17:13+05:30",
+ "duration_s": 66.25,
+ "speech_source": "words",
+ "speech_share": 0.849,
+ "phrases": 21,
+ "voice_lufs": -17.2,
+ "yamnet": true,
+ "bed": {
+  "kind": "ambience",
+  "in_pauses_lu": -18.7,
+  "under_voice_lu": -18.7,
+  "duck_db": 0.0,
+  "duck_confidence": "low",
+  "floor_under_voice_lu": -18.1,
+  "music_share": 0.036,
+  "music_in_pauses": 0.0,
+  "music_under_voice": 0.041,
+  "tempo_bpm": 114.6,
+  "beat_confidence": 3.36,
+  "steady_beat": true,
+  "moods": [
+   {
+    "label": "Scary music",
+    "share": 1.0
+   },
+   {
+    "label": "Happy music",
+    "share": 0.0
+   },
+   {
+    "label": "Sad music",
+    "share": 0.0
+   }
+  ],
+  "genres": [
+   "Tuning fork",
+   "Synthesizer",
+   "Music for children"
+  ],
+  "brightness_hz": 418.0,
+  "contour_db": [
+   1.4,
+   -1.4,
+   -1.2,
+   1.1,
+   -3.3,
+   2.7,
+   -0.3,
+   0.3,
+   4.9,
+   -8.0
+  ],
+  "energy_db": [
+   1.8,
+   0.4,
+   -0.6,
+   0.2,
+   -0.9,
+   -0.1,
+   -0.2,
+   0.8,
+   0.0,
+   -3.0
+  ],
+  "arc": "flat"
+ },
+ "events": [
+  {
+   "t": 2.828,
+   "kind": "pop",
+   "label": "Boing",
+   "score": 0.148,
+   "level_lu": 5.0,
+   "stands_out_db": 5.0,
+   "dur_s": 0.13,
+   "on": [
+    "hook"
+   ]
+  },
+  {
+   "t": 26.348,
+   "kind": "whoosh",
+   "label": "Whoosh, swoosh, swish",
+   "score": 0.082,
+   "level_lu": -8.8,
+   "stands_out_db": -1.0,
+   "dur_s": 0.0,
+   "on": [
+    "line_end",
+    "pause"
+   ]
+  },
+  {
+   "t": 30.02,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 5.0,
+   "stands_out_db": 15.5,
+   "dur_s": 0.49,
+   "on": [
+    "cut",
+    "line_end",
+    "pause",
+    "payoff",
+    "turn"
+   ]
+  },
+  {
+   "t": 32.587,
+   "kind": "ding",
+   "label": "Beep, bleep",
+   "score": 0.082,
+   "level_lu": 5.0,
+   "stands_out_db": 15.4,
+   "dur_s": 0.89,
+   "on": [
+    "cut",
+    "line_end",
+    "pause",
+    "story"
+   ]
+  },
+  {
+   "t": 45.307,
+   "kind": "whoosh",
+   "label": "Whoosh, swoosh, swish",
+   "score": 0.148,
+   "level_lu": 6.0,
+   "stands_out_db": 25.2,
+   "dur_s": 0.93,
+   "on": [
+    "other",
+    "pause"
+   ]
+  },
+  {
+   "t": 52.028,
+   "kind": "ding",
+   "label": "Ding",
+   "score": 0.059,
+   "level_lu": 7.7,
+   "stands_out_db": 5.7,
+   "dur_s": 0.2,
+   "on": []
+  },
+  {
+   "t": 52.748,
+   "kind": "ding",
+   "label": "Doorbell",
+   "score": 0.043,
+   "level_lu": 7.4,
+   "stands_out_db": 19.4,
+   "dur_s": 0.32,
+   "on": [
+    "cut",
+    "line_start"
+   ]
+  },
+  {
+   "t": 55.627,
+   "kind": "pop",
+   "label": "Boing",
+   "score": 0.043,
+   "level_lu": 4.7,
+   "stands_out_db": 13.4,
+   "dur_s": 0.32,
+   "on": [
+    "cut",
+    "turn"
+   ]
+  },
+  {
+   "t": 64.028,
+   "kind": "ding",
+   "label": "Chime",
+   "score": 0.059,
+   "level_lu": -16.8,
+   "stands_out_db": 3.5,
+   "dur_s": 1.35,
+   "on": [
+    "pause"
+   ]
+  },
+  {
+   "t": 65.228,
+   "kind": "other",
+   "label": "Sound effect",
+   "score": 0.043,
+   "level_lu": -21.6,
+   "stands_out_db": -0.4,
+   "dur_s": 0.37,
+   "on": [
+    "cut",
+    "end",
+    "pause"
+   ]
+  }
+ ],
+ "risers": [],
+ "dropouts": [],
+ "silences": [
+  {
+   "t0": 65.55,
+   "t1": 66.2
+  }
+ ],
+ "silence_share": 0.01,
+ "hits": {
+  "per_10s": 1.51,
+  "kinds": {
+   "ding": 0.4,
+   "pop": 0.2,
+   "whoosh": 0.2,
+   "other": 0.2
+  },
+  "level_lu": 5.0,
+  "stands_out_db": 9.6,
+  "on_cut_share": 0.5,
+  "on_line_share": 0.1,
+  "on_beat_share": 0.3,
+  "in_pause_share": 0.6,
+  "start_hit": false,
+  "riser_per_10s": 0.0,
+  "riser_into_beat_share": null,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": 3.67
+ },
+ "ending": {
+  "kind": "music_tail",
+  "voice_end_s": 63.45,
+  "tail_s": 2.79,
+  "silent_tail_s": 0.57,
+  "sting_t": null,
+  "fade_s": null,
+  "hard_cut": false
+ },
+ "cuts": [
+  3.167,
+  4.0,
+  9.0,
+  12.5,
+  14.667,
+  16.333,
+  21.667,
+  24.0,
+  27.167,
+  30.0,
+  32.833,
+  35.333,
+  37.833,
+  39.667,
+  45.667,
+  46.833,
+  48.833,
+  50.833,
+  52.667,
+  55.667,
+  57.0,
+  60.667,
+  63.667,
+  65.0
+ ]
+}

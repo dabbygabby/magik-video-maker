@@ -1,5 +1,5 @@
 {
- "version": 15,
+ "version": 16,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -305,6 +305,12 @@
    "title": "Camera playbook (measured from real reels)",
    "joiner": "\n",
    "after": "\n\n"
+  },
+  "studio_sound_plan.reference": {
+   "prompt": "studio_sound_plan",
+   "step": "sound",
+   "title": "How to match the reference reels",
+   "joiner": "\n"
   }
  },
  "groups": {
@@ -3952,6 +3958,165 @@
    ]
   },
   {
+   "id": "sound.match-reference",
+   "title": "Match the sound of the reference reels",
+   "source": "creator",
+   "evidence": "The creator chose 'measure the reference reel's sound and match it with royalty-free sounds, and name the reel's track so I can add it from Instagram's library; never copy their audio' (2026-11-25, decision 0036). The reference is the look's own reels when it was learnt from reels, else the reel study's best reels of the story's format; with neither, the sound step works as before. These numbers bound how far the measured reference may move our mix.",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "placements": [
+    {
+     "section": "studio_sound_plan.reference",
+     "order": 10,
+     "text": "- When reference reels are measured above, sound like them: write the music `queries` for a bed like theirs (their mood and genre, a beat at about their tempo or a drone when they have no steady beat, ambience when they have no music), and type the hits so the mix of types stays close to theirs. Give their strongest type to the moments they hit hardest (the reveal, a sting at the end), use `riser` on a moment only when they use risers into their beats, and a `cut` or `end` moment is typed like any line."
+    }
+   ],
+   "settings": [
+    {
+     "key": "match_reference",
+     "value": true,
+     "step": "sound",
+     "label": "Match the sound of the reference reels (the look's reels, else the reel study's best reels of this format)",
+     "unit": ""
+    },
+    {
+     "key": "match_study_reels",
+     "value": 3,
+     "step": "sound",
+     "label": "How many of the reel study's best reels of the format make its sound profile",
+     "unit": ""
+    },
+    {
+     "key": "match_music_db_min",
+     "value": -32.0,
+     "step": "sound",
+     "label": "Quietest the measured music bed may set our bed (relative to the voice)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_music_db_max",
+     "value": -6.0,
+     "step": "sound",
+     "label": "Loudest the measured music bed may set our bed (relative to the voice)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_duck_db_max",
+     "value": 15.0,
+     "step": "sound",
+     "label": "Deepest ducking the reference may set",
+     "unit": "dB"
+    },
+    {
+     "key": "match_sfx_db_min",
+     "value": -24.0,
+     "step": "sound",
+     "label": "Quietest the measured hits may set our hit level (relative to the voice)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_sfx_db_max",
+     "value": 0.0,
+     "step": "sound",
+     "label": "Loudest the measured hits may set our hit level (relative to the voice)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_hit_peak_offset_db",
+     "value": 8.0,
+     "step": "sound",
+     "label": "A hit's measured peak sits this far above the whole sound's level (first mix)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_hits_per_10s_max",
+     "value": 3.0,
+     "step": "sound",
+     "label": "Most hits per 10 seconds, whatever the reference does",
+     "unit": ""
+    },
+    {
+     "key": "match_hit_gap_min",
+     "value": 1.2,
+     "step": "sound",
+     "label": "Shortest gap between two hits",
+     "unit": "s"
+    },
+    {
+     "key": "match_contour_max_db",
+     "value": 6.0,
+     "step": "sound",
+     "label": "Furthest the music bed may rise or fall to follow the reference's energy",
+     "unit": "dB"
+    },
+    {
+     "key": "match_dropout_min_share",
+     "value": 0.3,
+     "step": "sound",
+     "label": "Drop the bed before the reveal when at least this share of the reference's drops lead into a hit",
+     "unit": ""
+    },
+    {
+     "key": "match_dropout_max_s",
+     "value": 1.0,
+     "step": "sound",
+     "label": "Longest drop to silence before the reveal",
+     "unit": "s"
+    },
+    {
+     "key": "match_dropout_depth_db",
+     "value": 18.0,
+     "step": "sound",
+     "label": "How far the bed drops before the reveal",
+     "unit": "dB"
+    },
+    {
+     "key": "match_riser_max_s",
+     "value": 3.0,
+     "step": "sound",
+     "label": "Longest riser leading into a moment",
+     "unit": "s"
+    },
+    {
+     "key": "match_level_tolerance_lu",
+     "value": 2.0,
+     "step": "sound",
+     "label": "After the first mix, levels further than this from the reference are corrected",
+     "unit": "LU"
+    },
+    {
+     "key": "match_correct_passes",
+     "value": 1,
+     "step": "sound",
+     "label": "How many times the mix is measured and corrected",
+     "unit": ""
+    },
+    {
+     "key": "match_correct_max_db",
+     "value": 6.0,
+     "step": "sound",
+     "label": "Largest correction in one pass (a bigger gap means the measure is reading something else)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_end_cut_after_s",
+     "value": 0.15,
+     "step": "sound",
+     "label": "When the reference cuts to silence, the bed stops this long after the last line",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 15,
+     "date": "2026-11-25",
+     "change": "Added: Sound from reels (decision 0036): match the measured sound of the look's reels, else the reel study's best reels of the format"
+    }
+   ]
+  },
+  {
    "id": "animation.motion-timing",
    "title": "Camera, prop, breathing, blink and transition timing",
    "source": "creator",
@@ -4462,7 +4627,7 @@
    "check": null,
    "history": [
     {
-     "version": 15,
+     "version": 16,
      "date": "2026-11-25",
      "change": "Added: Motion grammar (decision 0037): anticipation, follow-through, squash and stretch that keeps volume, arcs and impacts in every character move, with a per-look cartoony dial (motion_cartoon)."
     }

@@ -77,12 +77,12 @@ def fetch(links: list[dict], src: Path, step: Step = lambda s: None) -> list[dic
     out = []
     for i, ln in enumerate(links, 1):
         file = src / f"ig-{ln['code']}.mp4"
-        row = {**ln, "status": "fetched", "error": None, "file": f"source/{file.name}"}
+        row = {**ln, "status": "fetched", "error": None, "file": f"source/{file.name}", "audio": ln.get("audio")}
         if not file.is_file():
             step(f"Downloading reel {i} of {len(links)}")
             try:
                 meta = f.fetch_reel(ln["url"], ln["code"], src)["meta"]
-                row.update(creator=meta.get("creator") or "", duration=meta.get("duration"))
+                row.update(creator=meta.get("creator") or "", duration=meta.get("duration"), audio=meta.get("audio"))
             except f.FetchError as exc:
                 row.update(status="failed", error=str(exc)[:300], file=None)
         out.append(row)

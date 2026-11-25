@@ -66,6 +66,22 @@ def media_from_pages(folder: Path, code: str) -> dict | None:
     return None
 
 
+def music_attribution_from_pages(folder: Path) -> dict | None:
+    """The web page's `clips_music_attribution_info` object -> {"title", "artist", "original"}, or None."""
+    key = re.compile(r'"clips_music_attribution_info"\s*:\s*(?=\{)')
+    for f in sorted(Path(folder).glob("*.dump")):
+        text = f.read_text(encoding="utf-8", errors="ignore")
+        for m in key.finditer(text):
+            try:
+                obj, _ = json.JSONDecoder().raw_decode(text, m.end())
+            except ValueError:
+                continue
+            if isinstance(obj, dict) and (obj.get("song_name") or obj.get("artist_name")):
+                return {"title": obj.get("song_name") or None, "artist": obj.get("artist_name") or None,
+                        "original": bool(obj.get("uses_original_audio"))}
+    return None
+
+
 def _count(text) -> int | None:
     """"1.2K" -> 1200, "3M" -> 3000000, 845 -> 845."""
     if isinstance(text, (int, float)) and not isinstance(text, bool):
@@ -106,8 +122,16 @@ def stats_from_media(item: dict) -> dict:
     if using is None and music:
         using = _count(asset.get("formatted_clips_media_count"))
     rank = osi.get("trend_rank")
+    info_c = _d(music.get("music_consumption_info"))
+    allow = info_c.get("allow_media_creation_with_music")
+    over = _d(clips.get("mashup_info")).get("has_nonmimicable_additional_audio")
+    aid = asset.get("audio_asset_id") if kind == "music" else None
     audio = {"kind": kind, "title": title or None, "artist": artist or None, "reels_using_it": using,
-             "trend_rank": _int(rank)}
+             "trend_rank": _int(rank),
+             "start_ms": _int(info_c.get("audio_asset_start_time_in_ms")) if kind == "music" else None,
+             "asset_id": str(aid) if aid not in (None, "") else None,
+             "can_use": allow if kind == "music" and isinstance(allow, bool) else None,
+             "voice_over": over if isinstance(over, bool) else None}
     gen = item.get("gen_ai_detection_method")
     gen = gen.get("detection_method") if isinstance(gen, dict) else gen
     ai = str(gen).strip() if gen and str(gen).strip().upper() not in ("NONE", "NULL", "") else None
@@ -172,6 +196,7 @@ def fetch_reel(url: str, code: str, input_dir: Path, download: bool = True) -> d
             raise FetchError("the download finished but the video file is missing")
         media = media_from_pages(pages, code)
         counts = counts_from_pages(pages)
+        attribution = music_attribution_from_pages(pages)
     finally:
         shutil.rmtree(pages, ignore_errors=True)
     up = str(info.get("upload_date") or "")
@@ -191,4 +216,14 @@ def fetch_reel(url: str, code: str, input_dir: Path, download: bool = True) -> d
         for k, v in stats_from_media(media).items():
             if v is not None or k not in meta:
                 meta[k] = v
+    if not _d(meta.get("audio")).get("kind"):
+        keep = _d(meta.get("audio")).get("voice_over")
+        blank = {"reels_using_it": None, "trend_rank": None, "start_ms": None, "asset_id": None, "can_use": None,
+                 "voice_over": keep}
+        if attribution:
+            meta["audio"] = {"kind": "original" if attribution["original"] else "music",
+                             "title": attribution["title"], "artist": attribution["artist"], **blank}
+        elif info.get("track"):
+            meta["audio"] = {"kind": "music", "title": info["track"],
+                             "artist": info.get("artist") or info.get("creator") or None, **blank}
     return {"file": file, "meta": meta, "raw": media}

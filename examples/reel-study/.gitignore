@@ -15,6 +15,7 @@ runs/**
 !runs/*/
 !runs/*/anatomy.json
 !runs/*/media.json
+!runs/*/sound_design.json
 !runs/*/camera.json
 !runs/*/advice.json
 scripts/

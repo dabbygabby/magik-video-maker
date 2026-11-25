@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:17:27+05:30",
+ "duration_s": 91.23,
+ "speech_source": "words",
+ "speech_share": 1.0,
+ "phrases": 1,
+ "voice_lufs": -17.4,
+ "yamnet": true,
+ "bed": {
+  "kind": "none",
+  "in_pauses_lu": null,
+  "under_voice_lu": null,
+  "duck_db": null,
+  "duck_confidence": null,
+  "floor_under_voice_lu": -14.1,
+  "music_share": 0.095,
+  "music_in_pauses": null,
+  "music_under_voice": 0.147,
+  "tempo_bpm": 85.7,
+  "beat_confidence": 16.29,
+  "steady_beat": true,
+  "moods": [],
+  "genres": [
+   "Hip hop music",
+   "Music for children",
+   "Glockenspiel"
+  ],
+  "brightness_hz": null,
+  "contour_db": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "energy_db": [
+   0.2,
+   0.9,
+   0.3,
+   -0.0,
+   -0.2,
+   -0.8,
+   0.8,
+   -0.6,
+   -0.6,
+   -0.3
+  ],
+  "arc": "flat"
+ },
+ "events": [
+  {
+   "t": 55.2,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 7.3,
+   "stands_out_db": 12.9,
+   "dur_s": 0.12,
+   "on": []
+  }
+ ],
+ "risers": [],
+ "dropouts": [],
+ "silences": [],
+ "silence_share": 0.0,
+ "hits": {
+  "per_10s": 0.11,
+  "kinds": {
+   "other": 1.0
+  },
+  "level_lu": 7.3,
+  "stands_out_db": 12.9,
+  "on_cut_share": 0.0,
+  "on_line_share": 0.0,
+  "on_beat_share": 0.0,
+  "in_pause_share": 0.0,
+  "start_hit": false,
+  "riser_per_10s": 0.0,
+  "riser_into_beat_share": null,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": null
+ },
+ "ending": {
+  "kind": "voice_to_end",
+  "voice_end_s": 91.23,
+  "tail_s": 0.0,
+  "silent_tail_s": 0.0,
+  "sting_t": null,
+  "fade_s": null,
+  "hard_cut": false
+ },
+ "cuts": [
+  3.167,
+  4.667,
+  11.5,
+  15.833,
+  29.833,
+  31.833,
+  47.5,
+  51.333,
+  55.5,
+  59.667,
+  63.167,
+  71.5,
+  78.833
+ ]
+}

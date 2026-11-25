@@ -49,7 +49,7 @@ Phase A makes every character move prepare, lead, trail and settle, automaticall
 - A lint test runs every acting move, a drawn walk and a rig walk through the kit. It fails on any `none`, linear or missing ease on a character, except the shiver.
 
 **The numbers live in the rulebook.**
-- The rule `animation.motion-grammar` (rulebook v15) has 19 settings: `motion_anticipation`, `motion_anticipation_dur`, `motion_lag`, `motion_overshoot`, `motion_follow`, `motion_lean`, `motion_stop_slide`, `motion_settle`, `motion_squash`, `motion_contact_squash`, `motion_turn_dip`, `motion_face_squash`, `motion_stretch`, `motion_fast_px`, `motion_arc`, `motion_look_arc`, `motion_eye_lead`, `motion_impact_ease` and `motion_cartoon`.
+- The rule `animation.motion-grammar` (rulebook v16) has 19 settings: `motion_anticipation`, `motion_anticipation_dur`, `motion_lag`, `motion_overshoot`, `motion_follow`, `motion_lean`, `motion_stop_slide`, `motion_settle`, `motion_squash`, `motion_contact_squash`, `motion_turn_dip`, `motion_face_squash`, `motion_stretch`, `motion_fast_px`, `motion_arc`, `motion_look_arc`, `motion_eye_lead`, `motion_impact_ease` and `motion_cartoon`.
 - They are kept in their own tables: kitsettings `GRAMMAR_DEFAULTS`, and kit.js `GRAMMAR`, which is merged into `DEF`.
 
 **The cartoony dial, per look.**

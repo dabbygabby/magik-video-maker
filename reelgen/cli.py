@@ -784,6 +784,40 @@ def camera_playbook_cmd(
     Console().print(text or "Nothing measured for this look and kind.", highlight=False, markup=False)
 
 
+@app.command("sound-profile")
+def sound_profile_cmd(
+    look: Optional[str] = typer.Option(None, help="A look learnt from reels: measure its reels' sound (once) and show it"),
+    fmt: Optional[str] = typer.Option(None, "--format", help="A kind of reel: the reel study's best reels of this format"),
+    production: Optional[str] = typer.Option(None, help="With --format: prefer reels of this production"),
+    language: Optional[str] = typer.Option(None, help="With --format: prefer reels in this language"),
+    again: bool = typer.Option(False, "--again", help="With --look: measure the reels again"),
+) -> None:
+    """The sound the Sound step matches (decision 0036): measured from a look's reels or the reel study's best reels.
+    Study reels are measured with `python examples/reel-study/game/sound_design.py all`."""
+    from reelgen import sound_match, sound_profile, styles
+
+    console = Console()
+    if look:
+        if again:
+            (styles.LIB_LOOKS / look / sound_profile.PROFILE_FILE).unlink(missing_ok=True)
+        prof = sound_profile.ensure_look(look, lambda s: console.print(f"[dim]{s}[/dim]"))
+    elif fmt:
+        prof = sound_profile.kind_profile({"format": fmt, "production": production, "language": language})
+    else:
+        raise typer.BadParameter("give --look <id> or --format <format>")
+    if not prof:
+        console.print("[yellow]No reference reels with a measured sound: the Sound step works as before.[/yellow]")
+        raise typer.Exit(1)
+    table = Table("", "")
+    for row in sound_match.describe(prof):
+        table.add_row(row["label"], row["value"])
+    for t in prof.get("tracks") or []:
+        table.add_row("On Instagram, add", t["title"] + (f" by {t['artist']}" if t.get("artist") else ""))
+    console.print(table)
+    for n in prof.get("notes") or []:
+        console.print(f"[dim]{n}[/dim]")
+
+
 @app.command()
 def studio(web_port: int = 4100, api_port: int = 4101) -> None:
     """Run ReelGen studio: the FastAPI backend and the web UI."""

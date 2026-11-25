@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:17:37+05:30",
+ "duration_s": 125.74,
+ "speech_source": "words",
+ "speech_share": 0.996,
+ "phrases": 5,
+ "voice_lufs": -17.2,
+ "yamnet": true,
+ "bed": {
+  "kind": "ambience",
+  "in_pauses_lu": -20.6,
+  "under_voice_lu": -20.6,
+  "duck_db": 0.0,
+  "duck_confidence": "low",
+  "floor_under_voice_lu": -20.0,
+  "music_share": 0.0,
+  "music_in_pauses": null,
+  "music_under_voice": 0.0,
+  "tempo_bpm": 125.3,
+  "beat_confidence": 2.07,
+  "steady_beat": false,
+  "moods": [],
+  "genres": [],
+  "brightness_hz": 1174.0,
+  "contour_db": [
+   0.1,
+   -0.1,
+   -0.5,
+   2.2,
+   -0.7,
+   1.9,
+   1.0,
+   -0.1,
+   1.2,
+   -1.3
+  ],
+  "energy_db": [
+   0.1,
+   0.8,
+   -1.1,
+   -0.1,
+   -1.2,
+   1.1,
+   0.0,
+   -0.5,
+   1.3,
+   -1.3
+  ],
+  "arc": "flat"
+ },
+ "events": [
+  {
+   "t": 25.65,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 1.9,
+   "stands_out_db": 7.9,
+   "dur_s": 0.0,
+   "on": []
+  },
+  {
+   "t": 29.87,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 3.5,
+   "stands_out_db": 10.1,
+   "dur_s": 0.0,
+   "on": []
+  },
+  {
+   "t": 62.99,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 6.0,
+   "stands_out_db": 9.9,
+   "dur_s": 0.14,
+   "on": []
+  },
+  {
+   "t": 72.76,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 5.6,
+   "stands_out_db": 12.0,
+   "dur_s": 0.42,
+   "on": []
+  },
+  {
+   "t": 101.18,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 6.4,
+   "stands_out_db": 10.6,
+   "dur_s": 0.0,
+   "on": []
+  }
+ ],
+ "risers": [],
+ "dropouts": [],
+ "silences": [],
+ "silence_share": 0.0,
+ "hits": {
+  "per_10s": 0.4,
+  "kinds": {
+   "other": 1.0
+  },
+  "level_lu": 5.6,
+  "stands_out_db": 10.1,
+  "on_cut_share": 0.0,
+  "on_line_share": 0.0,
+  "on_beat_share": 0.0,
+  "in_pause_share": 0.0,
+  "start_hit": false,
+  "riser_per_10s": 0.0,
+  "riser_into_beat_share": null,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": 19.1
+ },
+ "ending": {
+  "kind": "voice_to_end",
+  "voice_end_s": 125.74,
+  "tail_s": 0.0,
+  "silent_tail_s": 0.0,
+  "sting_t": null,
+  "fade_s": null,
+  "hard_cut": false
+ },
+ "cuts": [
+  74.5,
+  82.0,
+  121.167,
+  123.833,
+  124.833
+ ]
+}

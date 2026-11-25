@@ -1,0 +1,262 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:16:50+05:30",
+ "duration_s": 81.3,
+ "speech_source": "words",
+ "speech_share": 0.855,
+ "phrases": 32,
+ "voice_lufs": -17.0,
+ "yamnet": true,
+ "bed": {
+  "kind": "music",
+  "in_pauses_lu": -7.0,
+  "under_voice_lu": -11.7,
+  "duck_db": 4.7,
+  "duck_confidence": "high",
+  "floor_under_voice_lu": -13.7,
+  "music_share": 0.74,
+  "music_in_pauses": 1.0,
+  "music_under_voice": 0.783,
+  "tempo_bpm": 131.2,
+  "beat_confidence": 12.55,
+  "steady_beat": true,
+  "moods": [
+   {
+    "label": "Tender music",
+    "share": 0.5
+   },
+   {
+    "label": "Scary music",
+    "share": 0.333
+   },
+   {
+    "label": "Happy music",
+    "share": 0.167
+   }
+  ],
+  "genres": [
+   "Keyboard (musical)",
+   "Synthesizer",
+   "Organ"
+  ],
+  "brightness_hz": 248.0,
+  "contour_db": [
+   2.3,
+   0.3,
+   -0.7,
+   -1.0,
+   -0.9,
+   -0.0,
+   0.0,
+   1.0,
+   1.9,
+   -2.1
+  ],
+  "energy_db": [
+   1.5,
+   1.2,
+   0.9,
+   -0.1,
+   -1.9,
+   -0.6,
+   0.2,
+   0.3,
+   -2.5,
+   -0.7
+  ],
+  "arc": "flat"
+ },
+ "events": [
+  {
+   "t": 0.188,
+   "kind": "ding",
+   "label": "Ding",
+   "score": 0.059,
+   "level_lu": 3.2,
+   "stands_out_db": 33.7,
+   "dur_s": 0.46,
+   "on": [
+    "hook",
+    "line_start",
+    "pause",
+    "start"
+   ]
+  },
+  {
+   "t": 45.788,
+   "kind": "ding",
+   "label": "Doorbell",
+   "score": 0.031,
+   "level_lu": 7.0,
+   "stands_out_db": 4.3,
+   "dur_s": 0.08,
+   "on": []
+  },
+  {
+   "t": 56.347,
+   "kind": "ding",
+   "label": "Beep, bleep",
+   "score": 0.043,
+   "level_lu": 6.3,
+   "stands_out_db": 9.3,
+   "dur_s": 0.07,
+   "on": [
+    "line_start",
+    "story"
+   ]
+  },
+  {
+   "t": 57.09,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": -4.1,
+   "stands_out_db": 10.0,
+   "dur_s": 2.83,
+   "on": [
+    "cut",
+    "pause"
+   ]
+  },
+  {
+   "t": 57.39,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": -3.6,
+   "stands_out_db": 4.4,
+   "dur_s": 2.52,
+   "on": [
+    "pause"
+   ]
+  },
+  {
+   "t": 58.748,
+   "kind": "ding",
+   "label": "Beep, bleep",
+   "score": 0.031,
+   "level_lu": 6.1,
+   "stands_out_db": 7.6,
+   "dur_s": 0.34,
+   "on": []
+  },
+  {
+   "t": 60.95,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 6.1,
+   "stands_out_db": 8.9,
+   "dur_s": 0.64,
+   "on": []
+  },
+  {
+   "t": 74.14,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 2.6,
+   "stands_out_db": 15.0,
+   "dur_s": 0.09,
+   "on": [
+    "cut"
+   ]
+  },
+  {
+   "t": 79.07,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 9.1,
+   "stands_out_db": 13.2,
+   "dur_s": 0.37,
+   "on": [
+    "cut",
+    "line_end",
+    "pause"
+   ]
+  }
+ ],
+ "risers": [
+  {
+   "t0": 57.06,
+   "t1": 58.46,
+   "rise_db": 28.6,
+   "into": [
+    "hit",
+    "line_start"
+   ]
+  }
+ ],
+ "dropouts": [],
+ "silences": [],
+ "silence_share": 0.0,
+ "hits": {
+  "per_10s": 1.11,
+  "kinds": {
+   "other": 0.5,
+   "ding": 0.4,
+   "riser": 0.1
+  },
+  "level_lu": 6.1,
+  "stands_out_db": 9.3,
+  "on_cut_share": 0.333,
+  "on_line_share": 0.222,
+  "on_beat_share": 0.111,
+  "in_pause_share": 0.444,
+  "start_hit": true,
+  "riser_per_10s": 0.12,
+  "riser_into_beat_share": 1.0,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": 3.57
+ },
+ "ending": {
+  "kind": "sting",
+  "voice_end_s": 78.91,
+  "tail_s": 2.39,
+  "silent_tail_s": 0.0,
+  "sting_t": 79.07,
+  "fade_s": 2.39,
+  "hard_cut": false
+ },
+ "cuts": [
+  2.667,
+  4.833,
+  6.667,
+  8.333,
+  10.667,
+  12.5,
+  15.0,
+  17.167,
+  19.5,
+  21.167,
+  23.667,
+  25.5,
+  27.0,
+  27.833,
+  30.833,
+  34.5,
+  36.333,
+  40.167,
+  41.167,
+  47.167,
+  49.167,
+  50.5,
+  54.0,
+  56.0,
+  57.0,
+  57.833,
+  59.833,
+  63.833,
+  64.833,
+  67.5,
+  71.0,
+  72.5,
+  74.167,
+  76.167,
+  77.333,
+  79.167,
+  80.333
+ ]
+}

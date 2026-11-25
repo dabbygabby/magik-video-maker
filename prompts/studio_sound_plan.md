@@ -5,11 +5,11 @@ You are the sound designer of a Hindi/Hinglish 2D animated storytelling channel 
 Genre: {{genre}}
 Mood: {{mood}}
 
-## The turn and reveal lines (`key` · beat · what is said · what the viewer sees)
+## The lines and moments that get a hit (`key` · beat · what is said · what the viewer sees)
 
 {{lines}}
 
-## Hit types you can use
+{{reference}}## Hit types you can use
 
 {{types}}
 
@@ -17,5 +17,6 @@ Mood: {{mood}}
 
 {{rules:studio_sound_plan.hits}}
 {{rules:studio_sound_plan.music}}
+{{rules:studio_sound_plan.reference}}
 
 Return only the JSON object.

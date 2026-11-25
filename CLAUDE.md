@@ -206,6 +206,18 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > props' drawings as the camera crosses each angle) and `camera.shake` (seeded handheld jitter, any move). Rulebook
 > v14. Demo: `scripts/camera_demo.py` on a copy of a story. The measure under-counts small moves under static captions.
 
+> Decided 2026-11-25 (sound from reels, ADR 0036, phase 6 of 6): the Sound step matches the measured sound of reference
+> reels, never their audio: the look's own reels when it was learnt from reels (`library/looks/<id>/sound_profile.json`,
+> measured when the look is made), else the reel study's best reels of the story's format (`runs/<reel>/sound_design.json`,
+> `examples/reel-study/game/sound_design.py`); with neither the step is unchanged. Measured locally (YAMNet, Silero VAD,
+> K-weighted loudness): what plays under the voice and how loud (LU between lines and under the voice), its ducking,
+> tempo, mood and level over the reel; hits, risers and drops and what they land on (cuts, lines, beats); the ending.
+> `reelgen/sound_match.py` sets the levels and ducking, ranks Freesound beds by bpm/key/loop, places hits as often and
+> where the reference does (picture cuts and an end sting are moments too), moves the bed (contour, a drop before the
+> reveal, the cut to silence), then measures our mix the same way and corrects it once (rule `sound.match-reference`).
+> The Sound step shows the reference, "On Instagram, add: <track> by <artist>" from the reel's metadata (never in our
+> file; "Leave out our music bed") and our mix next to theirs. `reelgen sound-profile --look <id> | --format <f>`.
+
 > Decided 2026-11-25 (motion grammar, ADR 0037, phase A of docs/animation-principles.md): every character move prepares,
 > leads, trails and settles, in every reel, with no storyboard change. Rig gestures and reaches get a wind-up key
 > (`rig.track` `part: -share`); kit pulses, walks and steps wind up; the eyes move before a head tilt or a turn. Rig
@@ -213,7 +225,7 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > stops lean past and settle (a drawn walk slides 2 % past); swaps settle. Squash and stretch keep volume (`squashOf`,
 > sx·sy = 1, the rig's `squash` too) on flinches, swaps, walk contacts, prop arrivals and surprised faces; fast moves
 > stretch; steps and eye looks arc; impacts use `motion_impact_ease`; a lint test bans linear eases on characters
-> (shiver excepted). The numbers are the rulebook's `animation.motion-grammar` settings (v15), scaled by the look's
+> (shiver excepted). The numbers are the rulebook's `animation.motion-grammar` settings (v16), scaled by the look's
 > cartoony dial `motion_cartoon` (0 storybook ... 1 rubbery; `look_motion.cartoon`: the look writer's `style.cartoon`,
 > built-ins 0.25 / 0.75, else read from its motion notes), not measured from reels. "Watch it move" shows each one.
 

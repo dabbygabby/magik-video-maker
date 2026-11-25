@@ -1,6 +1,6 @@
 {
  "version": 15,
- "note": "Motion grammar (decision 0037): anticipation, follow-through, squash and stretch that keeps volume, arcs and impacts in every character move, with a per-look cartoony dial (motion_cartoon).",
+ "note": "Sound from reels (decision 0036): match the measured sound of the look's reels, else the reel study's best reels of the format",
  "sections": {
   "s0_hooks.our-numbers": {
    "prompt": "s0_hooks",
@@ -305,6 +305,12 @@
    "title": "Camera playbook (measured from real reels)",
    "joiner": "\n",
    "after": "\n\n"
+  },
+  "studio_sound_plan.reference": {
+   "prompt": "studio_sound_plan",
+   "step": "sound",
+   "title": "How to match the reference reels",
+   "joiner": "\n"
   }
  },
  "groups": {
@@ -3952,6 +3958,165 @@
    ]
   },
   {
+   "id": "sound.match-reference",
+   "title": "Match the sound of the reference reels",
+   "source": "creator",
+   "evidence": "The creator chose 'measure the reference reel's sound and match it with royalty-free sounds, and name the reel's track so I can add it from Instagram's library; never copy their audio' (2026-11-25, decision 0036). The reference is the look's own reels when it was learnt from reels, else the reel study's best reels of the story's format; with neither, the sound step works as before. These numbers bound how far the measured reference may move our mix.",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "placements": [
+    {
+     "section": "studio_sound_plan.reference",
+     "order": 10,
+     "text": "- When reference reels are measured above, sound like them: write the music `queries` for a bed like theirs (their mood and genre, a beat at about their tempo or a drone when they have no steady beat, ambience when they have no music), and type the hits so the mix of types stays close to theirs. Give their strongest type to the moments they hit hardest (the reveal, a sting at the end), use `riser` on a moment only when they use risers into their beats, and a `cut` or `end` moment is typed like any line."
+    }
+   ],
+   "settings": [
+    {
+     "key": "match_reference",
+     "value": true,
+     "step": "sound",
+     "label": "Match the sound of the reference reels (the look's reels, else the reel study's best reels of this format)",
+     "unit": ""
+    },
+    {
+     "key": "match_study_reels",
+     "value": 3,
+     "step": "sound",
+     "label": "How many of the reel study's best reels of the format make its sound profile",
+     "unit": ""
+    },
+    {
+     "key": "match_music_db_min",
+     "value": -32.0,
+     "step": "sound",
+     "label": "Quietest the measured music bed may set our bed (relative to the voice)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_music_db_max",
+     "value": -6.0,
+     "step": "sound",
+     "label": "Loudest the measured music bed may set our bed (relative to the voice)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_duck_db_max",
+     "value": 15.0,
+     "step": "sound",
+     "label": "Deepest ducking the reference may set",
+     "unit": "dB"
+    },
+    {
+     "key": "match_sfx_db_min",
+     "value": -24.0,
+     "step": "sound",
+     "label": "Quietest the measured hits may set our hit level (relative to the voice)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_sfx_db_max",
+     "value": 0.0,
+     "step": "sound",
+     "label": "Loudest the measured hits may set our hit level (relative to the voice)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_hit_peak_offset_db",
+     "value": 8.0,
+     "step": "sound",
+     "label": "A hit's measured peak sits this far above the whole sound's level (first mix)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_hits_per_10s_max",
+     "value": 3.0,
+     "step": "sound",
+     "label": "Most hits per 10 seconds, whatever the reference does",
+     "unit": ""
+    },
+    {
+     "key": "match_hit_gap_min",
+     "value": 1.2,
+     "step": "sound",
+     "label": "Shortest gap between two hits",
+     "unit": "s"
+    },
+    {
+     "key": "match_contour_max_db",
+     "value": 6.0,
+     "step": "sound",
+     "label": "Furthest the music bed may rise or fall to follow the reference's energy",
+     "unit": "dB"
+    },
+    {
+     "key": "match_dropout_min_share",
+     "value": 0.3,
+     "step": "sound",
+     "label": "Drop the bed before the reveal when at least this share of the reference's drops lead into a hit",
+     "unit": ""
+    },
+    {
+     "key": "match_dropout_max_s",
+     "value": 1.0,
+     "step": "sound",
+     "label": "Longest drop to silence before the reveal",
+     "unit": "s"
+    },
+    {
+     "key": "match_dropout_depth_db",
+     "value": 18.0,
+     "step": "sound",
+     "label": "How far the bed drops before the reveal",
+     "unit": "dB"
+    },
+    {
+     "key": "match_riser_max_s",
+     "value": 3.0,
+     "step": "sound",
+     "label": "Longest riser leading into a moment",
+     "unit": "s"
+    },
+    {
+     "key": "match_level_tolerance_lu",
+     "value": 2.0,
+     "step": "sound",
+     "label": "After the first mix, levels further than this from the reference are corrected",
+     "unit": "LU"
+    },
+    {
+     "key": "match_correct_passes",
+     "value": 1,
+     "step": "sound",
+     "label": "How many times the mix is measured and corrected",
+     "unit": ""
+    },
+    {
+     "key": "match_correct_max_db",
+     "value": 6.0,
+     "step": "sound",
+     "label": "Largest correction in one pass (a bigger gap means the measure is reading something else)",
+     "unit": "dB"
+    },
+    {
+     "key": "match_end_cut_after_s",
+     "value": 0.15,
+     "step": "sound",
+     "label": "When the reference cuts to silence, the bed stops this long after the last line",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 15,
+     "date": "2026-11-25",
+     "change": "Added: Sound from reels (decision 0036): match the measured sound of the look's reels, else the reel study's best reels of the format"
+    }
+   ]
+  },
+  {
    "id": "animation.motion-timing",
    "title": "Camera, prop, breathing, blink and transition timing",
    "source": "creator",
@@ -4313,158 +4478,6 @@
      "version": 14,
      "date": "2026-11-25",
      "change": "Edited: Camera playbook and new camera moves (decision 0035): crash_zoom, whip_pan, orbit_left/right, camera.shake; the measured playbook goes to the storyboard planner; 14 move numbers."
-    }
-   ]
-  },
-  {
-   "id": "animation.motion-grammar",
-   "title": "Every character move prepares, leads, trails and settles",
-   "source": "creator",
-   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), phase A of docs/animation-principles.md: anticipation, follow-through and overlapping action, squash and stretch that keeps volume, arcs, slow in and slow out with impacts (decision 0037). The amounts are the middle of the per-look cartoony dial (motion_cartoon): a grounded storybook look plays them smaller, a rubbery cartoon look bigger.",
-   "kinds": {},
-   "status": "active",
-   "placements": [],
-   "settings": [
-    {
-     "key": "motion_cartoon",
-     "value": 0.5,
-     "step": "animation",
-     "label": "How cartoony characters move when the look doesn't say (0 grounded storybook, 1 rubbery cartoon; it scales the amounts below)",
-     "unit": "x"
-    },
-    {
-     "key": "motion_anticipation",
-     "value": 0.15,
-     "step": "animation",
-     "label": "Wind-up before a move: how far the body first goes the other way (share of the move)",
-     "unit": "x"
-    },
-    {
-     "key": "motion_anticipation_dur",
-     "value": 0.13,
-     "step": "animation",
-     "label": "How long the wind-up lasts",
-     "unit": "s"
-    },
-    {
-     "key": "motion_lag",
-     "value": 0.033,
-     "step": "animation",
-     "label": "How much later each joint down an arm starts (shoulder 1 step, elbow and head 2, wrist 3)",
-     "unit": "s"
-    },
-    {
-     "key": "motion_overshoot",
-     "value": 0.15,
-     "step": "animation",
-     "label": "How much more each joint down an arm swings past its pose",
-     "unit": "x"
-    },
-    {
-     "key": "motion_follow",
-     "value": 0.35,
-     "step": "animation",
-     "label": "How far the head trails a body move (share of the move), before it catches up and goes past",
-     "unit": "x"
-    },
-    {
-     "key": "motion_lean",
-     "value": 3,
-     "step": "animation",
-     "label": "How far a body leans back before setting off, and past the stop when it arrives",
-     "unit": "°"
-    },
-    {
-     "key": "motion_stop_slide",
-     "value": 0.02,
-     "step": "animation",
-     "label": "How far a walk or a step slides past its end before settling (share of the move)",
-     "unit": "x"
-    },
-    {
-     "key": "motion_settle",
-     "value": 0.35,
-     "step": "animation",
-     "label": "How long a stop, a landing or a swap takes to settle",
-     "unit": "s"
-    },
-    {
-     "key": "motion_squash",
-     "value": 0.08,
-     "step": "animation",
-     "label": "Squash on an impact: a flinch, a landing, a change of pose (the area stays the same)",
-     "unit": "x"
-    },
-    {
-     "key": "motion_contact_squash",
-     "value": 0.03,
-     "step": "animation",
-     "label": "Squash when a walking foot lands",
-     "unit": "x"
-    },
-    {
-     "key": "motion_turn_dip",
-     "value": 0.03,
-     "step": "animation",
-     "label": "How far a turning character dips while the drawing swaps",
-     "unit": "x"
-    },
-    {
-     "key": "motion_face_squash",
-     "value": 0.05,
-     "step": "animation",
-     "label": "The face squashes, then stretches, on surprise",
-     "unit": "x"
-    },
-    {
-     "key": "motion_stretch",
-     "value": 0.06,
-     "step": "animation",
-     "label": "Stretch along a fast move (a dash, a fast arm swing, a prop sliding in)",
-     "unit": "x"
-    },
-    {
-     "key": "motion_fast_px",
-     "value": 900,
-     "step": "animation",
-     "label": "Speed above which a move is fast enough to stretch",
-     "unit": "px/s"
-    },
-    {
-     "key": "motion_arc",
-     "value": 0.08,
-     "step": "animation",
-     "label": "How much a step's path lifts mid-way (share of its length); a walk's bob follows it",
-     "unit": "x"
-    },
-    {
-     "key": "motion_look_arc",
-     "value": 0.2,
-     "step": "animation",
-     "label": "How much an eye look curves (share of its travel)",
-     "unit": "x"
-    },
-    {
-     "key": "motion_eye_lead",
-     "value": 0.08,
-     "step": "animation",
-     "label": "How long before the head the eyes move on a tilt or a turn",
-     "unit": "s"
-    },
-    {
-     "key": "motion_impact_ease",
-     "value": "expo.out",
-     "step": "animation",
-     "label": "Impact easing: full speed at contact, slow out (flinches, landings, scares)",
-     "unit": "ease"
-    }
-   ],
-   "check": null,
-   "history": [
-    {
-     "version": 15,
-     "date": "2026-11-25",
-     "change": "Added: Motion grammar (decision 0037): anticipation, follow-through, squash and stretch that keeps volume, arcs and impacts in every character move, with a per-look cartoony dial (motion_cartoon)."
     }
    ]
   },
@@ -6084,5 +6097,5 @@
    ]
   }
  ],
- "published_at": "2026-11-25T20:41:42+05:30"
+ "published_at": "2026-11-25T20:40:00+05:30"
 }

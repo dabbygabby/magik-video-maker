@@ -17,3 +17,13 @@ def _no_automatic_rule_proposals(monkeypatch):
     """GET /api/rules starts a proposals run after a reel-study research pass; never from a test."""
     from reelgen.studio import proposals
     monkeypatch.setattr(proposals, "AUTO", False)
+
+
+@pytest.fixture(autouse=True)
+def _no_real_study_sound(monkeypatch, tmp_path_factory):
+    """The reel study's measured sound (examples/reel-study/runs/*/sound_design.json) would give every test story a
+    reference to match (decision 0036); tests that want one build their own."""
+    from reelgen import sound_profile
+    empty = tmp_path_factory.mktemp("no-study")
+    monkeypatch.setattr(sound_profile, "STUDY_RUNS", empty / "runs")
+    monkeypatch.setattr(sound_profile, "STUDY_JOBS", empty / "jobs")

@@ -1,0 +1,133 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:17:11+05:30",
+ "duration_s": 99.96,
+ "speech_source": "words",
+ "speech_share": 0.998,
+ "phrases": 2,
+ "voice_lufs": -17.1,
+ "yamnet": true,
+ "bed": {
+  "kind": "ambience",
+  "in_pauses_lu": -14.3,
+  "under_voice_lu": -14.3,
+  "duck_db": 0.0,
+  "duck_confidence": "low",
+  "floor_under_voice_lu": -14.7,
+  "music_share": 0.062,
+  "music_in_pauses": null,
+  "music_under_voice": 0.096,
+  "tempo_bpm": 176.5,
+  "beat_confidence": 3.92,
+  "steady_beat": true,
+  "moods": [],
+  "genres": [
+   "Music for children",
+   "Electronic music",
+   "Hip hop music"
+  ],
+  "brightness_hz": 205.0,
+  "contour_db": [
+   -0.2,
+   -1.0,
+   -1.2,
+   0.2,
+   0.0,
+   0.2,
+   -0.0,
+   0.1,
+   2.5,
+   -0.2
+  ],
+  "energy_db": [
+   -0.5,
+   -0.5,
+   -0.4,
+   0.3,
+   0.4,
+   0.2,
+   -0.4,
+   -0.0,
+   0.4,
+   0.4
+  ],
+  "arc": "flat"
+ },
+ "events": [
+  {
+   "t": 29.227,
+   "kind": "ding",
+   "label": "Beep, bleep",
+   "score": 0.031,
+   "level_lu": 4.0,
+   "stands_out_db": 1.3,
+   "dur_s": 0.0,
+   "on": []
+  },
+  {
+   "t": 86.108,
+   "kind": "ding",
+   "label": "Beep, bleep",
+   "score": 0.031,
+   "level_lu": 4.5,
+   "stands_out_db": 2.7,
+   "dur_s": 0.99,
+   "on": []
+  }
+ ],
+ "risers": [],
+ "dropouts": [],
+ "silences": [],
+ "silence_share": 0.0,
+ "hits": {
+  "per_10s": 0.2,
+  "kinds": {
+   "ding": 1.0
+  },
+  "level_lu": 4.2,
+  "stands_out_db": 2.0,
+  "on_cut_share": 0.0,
+  "on_line_share": 0.0,
+  "on_beat_share": 0.0,
+  "in_pause_share": 0.0,
+  "start_hit": false,
+  "riser_per_10s": 0.0,
+  "riser_into_beat_share": null,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": 56.88
+ },
+ "ending": {
+  "kind": "voice_to_end",
+  "voice_end_s": 99.96,
+  "tail_s": 0.0,
+  "silent_tail_s": 0.0,
+  "sting_t": null,
+  "fade_s": null,
+  "hard_cut": false
+ },
+ "cuts": [
+  2.5,
+  5.667,
+  7.0,
+  15.167,
+  20.833,
+  25.0,
+  30.0,
+  34.5,
+  41.167,
+  42.667,
+  48.0,
+  49.5,
+  52.167,
+  54.333,
+  54.833,
+  60.667,
+  68.333,
+  74.833,
+  80.5,
+  86.5,
+  88.333,
+  93.667
+ ]
+}
