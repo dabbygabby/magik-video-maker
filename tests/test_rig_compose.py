@@ -75,7 +75,8 @@ def test_rigged_standing_variant(rigged):
     assert 'id="s1-hero-rigmount"' in html
     assert 'id="s1-hero-head"' not in static_html(html) and 'id="s1-hero-body"' not in static_html(html)
     assert "hero" in reel["rigs"] and "rest" in reel["rig_poses"]["hero"]
-    assert reel["gestures"] == rigmod.gesture_names() and "shrug" in reel["gestures"]
+    # the kit leaves gestures and fidget poses (decision 0042) to the rig
+    assert reel["gestures"] == rigmod.gesture_names() + rigmod.fidget_names() and "shrug" in reel["gestures"]
     assert reel["rigs"]["hero"]["arms"] == RIG["arms"]
     assert (out / "assets/kit/hose.js").exists()
     assert html.index("assets/kit/hose.js") < html.index("assets/kit/kit.js")

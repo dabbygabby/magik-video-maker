@@ -30,8 +30,8 @@ def test_published_default_values_change_nothing(tmp_path):
 def test_kit_js_defaults_equal_python_defaults():
     js = (ROOT / "assets/kit/kit.js").read_text()
     got = {}
-    # the motion grammar (0037), acting choices (0038) and drawings (0040), merged into DEF
-    for table in ("DEF", "GRAMMAR", "ACTING", "DRAWING"):
+    # the motion grammar (0037), acting choices (0038), drawings (0040), smears and fidgets (0042), merged into DEF
+    for table in ("DEF", "GRAMMAR", "ACTING", "DRAWING", "SMEAR", "FIDGET"):
         body = re.search(r"var " + table + r" = \{(.*?)\};", js, re.S).group(1)
         got.update({k: json.loads(v) for k, v in re.findall(r"(\w+):\s*([^,\s][^,]*?)(?:,|\s*$)", body.replace("\n", " "))})
     assert got == ks.KIT_DEFAULTS

@@ -5,9 +5,10 @@ transcript in `reports/12 principles of animation transcript.md`. Status as of 2
 (ADR 0030-0034), phase A, the motion grammar (ADR 0037: principles 1, 2, 5, 6 and 7 are done), phase B, acting
 choices (ADR 0038: principles 8, 9 and 10 are done), phase C, staging (ADR 0039: principle 3 except camera height, and
 the depth scale of 11), phase D, drawings (ADR 0040: principles 4 and 12 and the weight and twinning of 11 are
-done) and camera height (ADR 0041: the rest of principle 3, and walks that shrink into the distance, the rest of 11).
-Every principle is now built. Goal: every principle is in the kit, the planner or the drawings,
-and each one is checked by code.
+done), camera height (ADR 0041: the rest of principle 3, and walks that shrink into the distance, the rest of 11)
+and the open pieces (ADR 0042: smears for 7, fidgeting for 8, a look-alike check that works for 12 and floppy
+parts on pose drawings for 4). Every principle is now built. Goal: every principle is in the kit, the planner or
+the drawings, and each one is checked by code.
 
 Where things live today:
 - **Kit:** `assets/kit/kit.js`, which plays acting moves on drawn groups (`pulse`, `seq`), walks, turns and idle life.
@@ -145,6 +146,11 @@ Plan by key poses (control), but let physical things (fire, water, dust, hair, c
 > traced look get a braid and pigtails marked. Held props may name a floppy part too (a flag's cloth). Numbers: the rule
 > `animation.drag-layer`, scaled by the look's cartoony dial. Checked: a drag part swings past after a stop and settles
 > within about 0.6 s (tests/test_drawings_kit.py); the animation test's "Drag" segment.
+>
+> **Fully done (ADR 0042).** Pose drawings (sitting, kneeling, lying) carry floppy parts too: a new pose drawing is asked
+> to keep the standing drawing's (rule `cast.drag-parts`, section `s4_pose_svg.drawing`) and checked against the same
+> contract, and "Mark floppy parts" marks the pose drawings of an existing cast like its angles (each kept only when it
+> looks the same), so a seated or kneeling character's dupatta or braid swings.
 
 - **Have:** pose to pose everywhere (keys and eases); dust particles seeded, frame by frame.
 - **Missing:**
@@ -208,6 +214,19 @@ Living things move on curves; straight in-betweens look mechanical.
 
 > **Done (phase A, ADR 0037),** except smears (optional, left for later). Steps lift mid-way (`motion_arc`), a drawn
 > walk's bob follows the same number, eye looks curve (`motion_look_arc`), and a turn dips while the drawing swaps.
+>
+> **Fully done (ADR 0042): smears.** On a frame where a part moves faster than a threshold, the kit draws
+> half-transparent copies of it along the path it just came: a rig's hand with what it holds, a drawn arm with what it
+> holds, the whole character (a dash, a flinch, a jolt; a fast turn smears sideways). The copies are stretched into one
+> streak or spaced apart (`smear_style`; a look's `style.smear`). Speeds are in the character's own heights a second (a
+> limb's own move, the body's left out; the camera never counts), measured once when the page is built (a scan every
+> other frame round each move that can be fast, then frame by frame where a part comes near its threshold; the drag
+> layer's samples double as the scan), and every smear frame's copy is kept, so frames stay seekable. A drawn arm
+> turning round its shoulder smears as a fan of fainter copies; a hand or a body is stretched back from its leading edge. Thresholds, length, copies
+> and opacity are the rule `animation.smears`, scaled by the look's cartoony dial (a storybook look barely smears).
+> Checked: a smear shows only on frames measured above the threshold and never on a still frame or a slow move
+> (tests/test_smears.py, headless Chrome on library characters); the animation test's "Smears" segment. The whip
+> transition's camera smear is unchanged.
 
 - **Have:** rigged limbs swing at their joints, so hands follow arcs; the elbow folds on big swings; the gait's
   pelvis bobs.
@@ -238,6 +257,16 @@ stealing it.
 > (angry, scared, tired, happy, sneaky) in the side rig's gait and the drawn walk. Planner rules: one main action a
 > moment, secondary actions colour it and get their own beat when they matter; a plan check stops a hand covering the
 > face while a held expression is the point of the moment (`acting.face_cover_problems`). Fidgeting is left out.
+>
+> **Fully done (ADR 0042): fidgeting.** A character idle for a long stretch makes small, seeded self-adjusting moves,
+> planned by the composer like blinks (`reelgen/fidgets.py`): a weight shift (a rig moves its relaxed stance onto the
+> other leg, a drawing leans a little), a hand tucking the hair, straightening the dupatta, pushing the glasses up
+> (when it has them), scratching the neck, fiddling fingers (poses.json `fidgets`, checked on every library rig), or a
+> glance away. A nervous character fidgets more often, a calm one less. Never on the shot's main subject during a beat,
+> during a hold, during a reveal or a turn, or while another character takes the focus; never over a held expression;
+> always small (the one-focus check never counts them). Drawn characters get the glance and the lean; a profile rig only
+> glances. The planner switches it off with `fidgets: false` on a character or a shot. Numbers: the rule
+> `animation.fidgets`. Checked: tests/test_fidgets.py and tests/test_fidgets_kit.py; the animation test's "Fidgets".
 
 - **Have:** breathing, blinks, idle sway, and looks and brows the planner can add.
 - **Missing:**
@@ -353,6 +382,16 @@ Characters are pleasing or interesting (villains too): clear shapes, played prop
 > the Cast page as looking alike (rule `cast.distinct-silhouettes`, advice only). Checked: tests on near-twins and
 > distinct pairs (tests/test_appeal.py). The measure is a silhouette's whole outline: arms count for a lot, so one
 > arm moved a little already drops a near-twin under the limit; comparing the head and torso alone would be finer.
+>
+> **Fully done (ADR 0042): a look-alike check that works.** It now compares what makes two characters look alike, in
+> the rest pose: the body's shape with both arms left out, the head-and-hair shape, the proportions (head to body,
+> width to height) and the colours; inner lines (a collar, glasses, a moustache) count with the outlines. The colours
+> can lower the score by at most a tenth, so a recoloured copy is still a twin. Calibrated on the library (47
+> characters, 490 pairs within a look): different people score 0.44 at the median and 0.70 at the 95th percentile;
+> every near-twin made from a library character (recoloured, an arm or both swung, the head moved, the hair changed a
+> little) scores 0.86-1.0 against the limit of 0.80. The old false alarms (raghav and sanya, kabir and priya, 0.85-0.91)
+> are 0.47-0.68 now; the four pairs still flagged are one look's template twins (two bald men in round glasses, one body
+> in two colours, one bowl haircut), which do look alike. Numbers: the rule `cast.distinct-silhouettes`.
 
 - **Have:** the bible asks each character to be recognisable in silhouette and by palette and different from the
   others; flat, simple shapes; looks learnt from screenshots and reels; the creator picks among candidates.
@@ -376,6 +415,7 @@ Characters are pleasing or interesting (villains too): clear shapes, played prop
 | **B. Acting choices** (the planner directs them) — **done, ADR 0038** | 9 timing (speed, holds, on twos), 10 exaggeration (size, accents), 8 secondary action (gestures, walk moods, rules) | schema, rulebook, `kit.js`, `poses.json` | Large |
 | **C. Staging** — **done, ADR 0039; camera height ADR 0041** | 3 (looking room, thirds, depth scale, one focus, holds, read time; camera height last) | `staging.py`, plan checks, rulebook; camera height: `camera_height.py`, set and character drawings from below and above | Medium, plus large for camera height |
 | **D. Drawings** — **done, ADR 0040** (the depth scale is phase C's, ADR 0039; walks into the distance ADR 0041) | 4 drag layer, 11 weight and anti-twinning, 12 appeal checks | cast contract and prompts, `rig_convert`, `kit.js` drag simulation, cast checks | Large |
+| **E. The open pieces** — **done, ADR 0042** | 7 smears, 8 fidgeting, 12 a look-alike check that works, 4 floppy parts on pose drawings | `kit.js` smear layer, `reelgen/fidgets.py` and `poses.json` fidgets, `appeal.py`, the pose prompt and "Mark floppy parts" | Medium |
 
 Each phase:
 - keeps the existing tests passing and adds its own;

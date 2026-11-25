@@ -49,7 +49,8 @@ LOOK_SCHEMA = _obj({
     "style": _obj({"ground": _HEX, "ink": _HEX, "accent": _HEX, "shadow": _HEX,
                    "lighting": _S, "texture": _S, "motion": _S, "mood_rules": _S,
                    "cartoon": {"type": "number"},              # the cartoony dial, 0-1 (decision 0037)
-                   "on_twos": _B}),                            # characters' poses every other frame (decision 0038)
+                   "on_twos": _B,                              # characters' poses every other frame (decision 0038)
+                   "smear": {"type": "string", "enum": ["stretch", "multiples"]}}),   # how fast moves smear (0042)
     "palette": {"type": "array", "items": _HEX},
     "render": _obj({
         "grain": _B, "vignette": _B, "dust": _B,
@@ -79,6 +80,8 @@ def validate_look(data: Any) -> None:
         raise ValueError(f"style.cartoon must be a number from 0 to 1, got {c!r}")
     if style.get("on_twos") is not None and not isinstance(style.get("on_twos"), bool):
         raise ValueError(f"style.on_twos must be true or false, got {style.get('on_twos')!r}")
+    if style.get("smear") is not None and style.get("smear") not in ("stretch", "multiples"):
+        raise ValueError(f"style.smear must be \"stretch\" or \"multiples\", got {style.get('smear')!r}")
     palette = data.get("palette")
     if not isinstance(palette, list) or not 5 <= len(palette) <= 9:
         raise ValueError("palette must list 5 to 9 colours")

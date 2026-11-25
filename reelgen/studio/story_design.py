@@ -900,11 +900,13 @@ def design_view(story_id: str) -> StoryDesign:
                                       src=url(rel), brief=brief, from_library=rel in lib if rel else False))
         drag = c.get("drag") if isinstance(c.get("drag"), dict) else None
         parts: list[str] = []
-        for pid in [*((drag or {}).get("parts") or []), *[i for v in ((drag or {}).get("views") or {}).values() for i in v]]:
+        for pid in [*((drag or {}).get("parts") or []), *[i for v in ((drag or {}).get("views") or {}).values() for i in v],
+                    *[i for v in ((drag or {}).get("poses") or {}).values() for i in v]]:
             if pid not in parts:
                 parts.append(pid)
         if not drag:      # drawn with floppy parts from the start: the rig entries say which
-            for e in [(c.get("views") or {}).get("front") or {}, *((c.get("views") or {}).get(v) or {} for v in views.VIEWS)]:
+            for e in [(c.get("views") or {}).get("front") or {}, *((c.get("views") or {}).get(v) or {} for v in views.VIEWS),
+                      *((c.get("poses") or {}).get(p) or {} for p in POSE_NAMES)]:
                 for p in ((e.get("rig") or {}).get("drag") or []):
                     if p.get("id") and p["id"] not in parts:
                         parts.append(p["id"])

@@ -284,6 +284,23 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > the angles' heights on the Sets step (redrawable), the drawings from below and above on the kit page. Rulebook v20;
 > demo `scripts/height_demo.py`. Every principle of docs/animation-principles.md is now built.
 
+> Decided 2026-11-26 (smears and fidgets, ADR 0042, the open pieces of docs/animation-principles.md; camera height is
+> ADR 0041): on a frame where a rig's hand (with what it holds), a drawn arm or the whole character moves faster than
+> a threshold in its own heights a second (`smear_limb` 8, `smear_body` 1.4; a limb's own move, the body's left out;
+> the camera never counts), the kit draws half-transparent copies of it along the path it just came, stretched into
+> one streak or spaced apart (`smear_style`, a look's `style.smear`); a fast turn smears sideways. Speeds are measured
+> once when the page is built (kit.js `smearLayer`, after the drag layer, whose samples double as its scan), and each
+> smear frame's copy is stored, so frames stay seekable; the look's cartoony dial scales it (storybook barely
+> smears). Idle characters fidget (`reelgen/fidgets.py`, planned by the composer like blinks, seeded): a weight shift
+> (a rig's `fidget_shift`: the relaxed stance on the other leg; a drawing's `shift_weight` lean), hair, dupatta, glasses,
+> a scratch, fingers (poses.json `fidgets`, rig front only), a glance; a nervous character more often, a calm one less;
+> never on the main subject's beat, a hold, a reveal or turn, or while another character takes the focus; always small;
+> the planner's `fidgets: false` (shot or character) switches it off. The look-alike check compares the body without
+> its arms, the head and hair, the proportions and the colours (limit 0.80; a recolour or a swung arm still flags,
+> unrelated adults don't). Pose drawings (sitting, kneeling, lying) keep and get floppy parts too ("Mark floppy parts",
+> `s4_pose_svg.drawing`). Each runs only while its rule is published (`animation.smears`, `animation.fidgets`;
+> rulebook v21). "Watch it move" adds "Smears" and "Fidgets".
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.

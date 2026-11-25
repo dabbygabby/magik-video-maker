@@ -55,9 +55,44 @@ def gesture_of(name: str) -> dict | None:
     return None
 
 
+def fidget_library() -> dict:
+    """The small idle moves (decision 0042, reelgen/fidgets.py): poses.json "fidgets", written like gestures, for the
+    right hand. They are not in the planner's gesture list: code adds them to idle characters."""
+    return library().get("fidgets") or {}
+
+
+SHIFT = "fidget_shift"     # the weight goes to the other leg (a pose of its own: needs the relaxed stance)
+
+
+def fidget_names(rig: dict | None = None) -> list[str]:
+    """Every pose-table name the fidgets add to a front rig: a sided one as `_r` and `_l`, a repeating one's other pose
+    (`~b`), and `fidget_shift`."""
+    out = []
+    for name, g in fidget_library().items():
+        sides = [f"{name}_r", f"{name}_l"] if g.get("sided") else [name]
+        for n in sides:
+            out.append(n)
+            if isinstance(g.get("cycle"), dict) and g["cycle"].get("pose"):
+                out.append(n + CYCLE)
+    out.append(SHIFT)
+    return out
+
+
+def fidget_of(name: str) -> dict | None:
+    """The library entry of a fidget pose name ("fidget_hair_l~b" -> the "fidget_hair" entry), or None."""
+    name = name[:-len(CYCLE)] if name.endswith(CYCLE) else name
+    g = fidget_library()
+    if name in g and not g[name].get("sided"):
+        return g[name]
+    m = _SIDE.match(name)
+    if m and m.group(1) in g and g[m.group(1)].get("sided"):
+        return g[m.group(1)]
+    return None
+
+
 def covers_face(name: str) -> bool:
     """Does this gesture (or body spot, for a reach) put a hand over part of the face (decision 0038)?"""
-    g = gesture_of(name) or library()["spots"].get(name)
+    g = gesture_of(name) or library()["spots"].get(name) or fidget_of(name)
     return bool(g and g.get("covers_face"))
 
 
@@ -189,6 +224,23 @@ def poses_for(rig: dict, stance: dict | None = None, settings: dict | None = Non
                 table[f"{name}_l{suffix}"] = {"from": STANCE, **mirror(base)}
             else:
                 table[f"{name}{suffix}"] = {"from": STANCE, **base}
+    # the small idle moves (decision 0042): added like gestures, so the relaxed stance's tilt adds to them below. A side
+    # rig gets them too (in profile): one pose track plays on every rig of a character, so every rig knows every pose
+    for name, g in fidget_library().items():
+        for suffix, pose in _gesture_poses(g, prof):
+            base = _scaled(pose, s)
+            if prof:
+                if g.get("sided"):
+                    table[f"{name}_r{suffix}"] = {"from": STANCE, **profile_pose(base)}
+                    table[f"{name}_l{suffix}"] = {"from": STANCE, **profile_pose(_swap_sides(base))}
+                else:
+                    table[f"{name}{suffix}"] = {"from": STANCE, **profile_pose(base)}
+            elif g.get("sided"):
+                table[f"{name}_r{suffix}"] = {"from": STANCE, **base}
+                table[f"{name}_l{suffix}"] = {"from": STANCE, **mirror(base)}
+            else:
+                table[f"{name}{suffix}"] = {"from": STANCE, **base}
+    table[SHIFT] = {"from": STANCE}         # the weight shift: the stance itself, unless it is a relaxed one (below)
     if relaxed:
         # a gesture's body tilts are written for a stance with the weight on both legs: on the relaxed one they add to it
         for name, pose in table.items():
@@ -216,6 +268,13 @@ def poses_for(rig: dict, stance: dict | None = None, settings: dict | None = Non
                 pose.update(keep)
         table["standing"] = dict(relaxed)
         table[STANCE] = dict(relaxed)
+        # the weight goes to the other leg, the arms stay as the stance has them (decision 0042)
+        w0 = stance.get("weight") if stance.get("weight") in ("l", "r") else "r"
+        other = relaxed_pose(rig, {**stance, "weight": "l" if w0 == "r" else "r"}, settings)
+        arm = ("reach_", "hand_", "layer_arm_", "elbow_side_", "shoulder_", "elbow_", "wrist_")
+        shift = {k: v for k, v in other.items() if not k.startswith(arm)}
+        shift.update({k: v for k, v in relaxed.items() if k.startswith(arm)})
+        table[SHIFT] = shift
     if not prof:
         for name, st in (rig.get("stances") or {}).items():
             table[name] = st["pose"]
