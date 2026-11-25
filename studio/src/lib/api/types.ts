@@ -472,8 +472,8 @@ export interface UploadTranscriptRequest {
 
 /** One picture of a story's design kit that can be redrawn on its own. */
 export interface DrawingRef {
-  kind: "character" | "view" | "pose" | "prop" | "angle";
-  id: string; // character id, prop id or angle name
+  kind: "character" | "view" | "pose" | "prop" | "angle" | "drag";
+  id: string; // character id ("all" for kind drag), prop id or angle name
   setting?: string | null; // angle: the setting it belongs to
   pose?: string | null; // pose: sitting | kneeling | lying
   pick?: string | null; // character: switch to this candidate version instead of redrawing
@@ -831,6 +831,9 @@ export interface DesignCharacter {
   extras: Drawing[]; // three-quarter view, then poses
   lineup?: CastLineup | null; // set when built from the look's traced drawings
   test_video?: string | null; // the character's animation test (MP4 URL), null until made
+  drag_parts?: string[]; // floppy parts its drawings have (hair, dupatta...), front first
+  drag_checked?: boolean; // "Mark floppy parts" has run for it
+  drag_note?: string | null; // why a drawing could not take its floppy parts
 }
 
 export interface DesignSet {
@@ -846,6 +849,7 @@ export interface StoryDesign {
   sets: DesignSet[]; // every place in the bible
   props: Drawing[];
   planned: boolean; // the kit step has made its plan
+  alike?: string[]; // characters whose silhouettes look alike (appeal check)
 }
 
 // ---------------------------------------------------------------- voices and sound (slice 5)
@@ -1879,7 +1883,7 @@ export interface StudyJobDetailsRequest {
 // ---- Rules (the single rulebook) ----
 
 export type RuleSource = "creator" | "channel_data" | "research" | "reel_study";
-export type RuleStep = "script" | "hooks" | "retention" | "storyboard" | "voices" | "sound" | "animation";
+export type RuleStep = "script" | "hooks" | "retention" | "cast" | "storyboard" | "voices" | "sound" | "animation";
 
 export interface RulePlacement {
   section: string;

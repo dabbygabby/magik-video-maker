@@ -30,6 +30,8 @@ The part being animated first ({{part_label}}, {{part_start}}–{{part_end}} int
    - `palette`: skin, hair, outfit, outfit_accent, detail (eyes, brows, mouth lines), all hex. Off-white or muted clothing reads best on the dark warm ground.
    - `personality` and `acting_notes`: how they stand, react and move, so an animator can make them act without dialogue (the narration is third person; their mouths move only when the narrator quotes them).
    - `gestures`: 3–5 short signature actions ("clutches phone to chest", "tilts head slowly to one side").
+   - `signature`: the one shape or feature this character's appeal comes from, the thing a viewer would draw from memory (a huge round moustache, a braid down to the knees, a tiny head on a tall thin body, a bright orange dupatta, ears that stick out). Every character's is different; the drawing pushes it further than real life.
+   - `stance`: how they stand when they are not acting, with the weight on one leg: `hip` (a hand on the hip: confident, bossy, impatient), `pocket` (a hand tucked in a pocket: casual, cool, young) or `loose` (the arms hanging, one a little forward: shy, gentle, old, and everyone else).
    - `scale`: height relative to an adult of 1.0 (a child about 0.7; a being can be up to 1.4).
 4. **settings** (2–3): the places the story's key moments happen. For each: `id`, `name`, `description`, `time_of_day`, `lighting` (where the light comes from and its colour), `palette` (4–6 hex), and the flat-shape layers it is built from: `background` (far: sky, wall, tree line), `midground` (the main surfaces: a door, trees, a road) and `foreground` (props and shapes that pass in front of the camera). Settings must leave the middle band of the frame readable for characters and captions.
 

@@ -3,7 +3,8 @@
 The clip is made exactly like a reel (composer.assemble + the HyperFrames render), on a plain stage in the story's own
 colours, so what the creator sees is what the reels will do: breathing and blinks, looking around, the face acting, the
 mouth talking, the motion grammar every move follows (anticipation, follow-through, squash and stretch, arcs: decision
-0037), the acting choices (one move at each speed and each size, a hold, every walk mood: decision 0038), a rigged
+0037), the acting choices (one move at each speed and each size, a hold, every walk mood: decision 0038), the drawings
+(floppy parts swinging, the relaxed stance, symmetric gestures with one arm trailing: decision 0040), a rigged
 character's gestures (docs/rig.md), walking, turning, the other views and stances it has.
 The clip is saved next to the character's drawing as `characters/<id>_test.mp4` in the story's design folder.
 """
@@ -99,6 +100,37 @@ def mood_segments() -> list[dict]:
     return out
 
 
+def drawing_segments(bchar: dict, rigged: bool, floppy: bool) -> list[dict]:
+    """The drawings (decision 0040): floppy parts swinging on their own as the character walks, stops and shakes its
+    head (when it has any); a rigged character's relaxed stance (weight on one leg) held still; symmetric gestures,
+    one arm a few frames behind and short of the other."""
+    segs = []
+    if floppy:
+        segs.append({"label": "Drag: hair and cloth follow (walk, stop, turn)", "dur": 5.2, "actions": [
+            {"kind": "walk_to", "t": 0.3, "dur": 1.0, "x": WALK_X, "y": FEET_Y},
+            {"kind": "walk_to", "t": 2.1, "dur": 1.0, "x": 0.5, "y": FEET_Y}],
+            "acting": [("head_shake", 4.0, 0.8)]})
+    if rigged:
+        hand = {"hip": "a hand on the hip", "pocket": "a hand in a pocket"}.get(rigmod.stance_of(bchar)["hand"],
+                                                                                "the arms hanging loose")
+        segs.append({"label": f"Relaxed stance: weight on one leg, {hand}", "dur": 2.2})
+        segs.append({"label": "Symmetric gestures: one arm trails", "dur": 4.4,
+                     "acting": [("shrug", 0.2, 0.7), ("clap", 1.4, 1.0), ("namaste", 3.0, 0.8)]})
+    return segs
+
+
+def has_floppy_parts(bdir: Path, bchar: dict) -> bool:
+    """Does any drawing of the character name a floppy part (`data-drag`)?"""
+    rels = [bchar.get("svg"), *[(v or {}).get("svg") for v in (bchar.get("views") or {}).values()]]
+    for rel in filter(None, rels):
+        try:
+            if "data-drag" in (bdir / rel).read_text(encoding="utf-8"):
+                return True
+        except OSError:
+            continue
+    return False
+
+
 def gestures_shown(rigged: bool) -> list[str]:
     """Every gesture the character can play: a sided one once, with the right arm (the left is its mirror)."""
     if not rigged:
@@ -106,9 +138,9 @@ def gestures_shown(rigged: bool) -> list[str]:
     return [g for g in rigmod.gesture_names() if not g.endswith("_l")]
 
 
-def segments(bchar: dict, rigged: bool) -> list[dict]:
+def segments(bchar: dict, rigged: bool, floppy: bool = False) -> list[dict]:
     """The moves, in order: {label, dur, acting: [(do, at, dur)], actions: [dict], talk: [(a, b)], choice: {speed,
-    size}}, times local."""
+    size}}, times local. `floppy`: the character has floppy parts (the "Drag" segment)."""
     segs = [
         {"label": "Breathing and blinking", "dur": 2.0},
         {"label": "Looking around", "dur": 2.0, "acting": [("look_left", 0.1, 0.8), ("look_right", 1.0, 0.8)]},
@@ -126,6 +158,7 @@ def segments(bchar: dict, rigged: bool) -> list[dict]:
     ]
     segs += grammar_segments(rigged)
     segs += acting_segments(rigged)
+    segs += drawing_segments(bchar, rigged, floppy)
     # a repeating gesture (a wave, a clap) holds long enough to go round a few times
     segs += [{"label": _hum(g), "dur": 2.0 if rigmod.cycle_period(g) else 1.5,
               "acting": [(g, 0.1, 1.4 if rigmod.cycle_period(g) else 0.9)]} for g in gestures_shown(rigged)]
@@ -163,11 +196,11 @@ def _action(a: dict, t0: float) -> dict:
     return base
 
 
-def build_plan(bchar: dict, rigged: bool, story: str) -> tuple[dict, list[tuple[float, float]]]:
+def build_plan(bchar: dict, rigged: bool, story: str, floppy: bool = False) -> tuple[dict, list[tuple[float, float]]]:
     """(the one-shot plan, the talking windows in absolute seconds)."""
     moves, actions, talk, caps = [], [], [], []
     t = 0.0
-    for i, s in enumerate(segments(bchar, rigged)):
+    for i, s in enumerate(segments(bchar, rigged, floppy)):
         for do, at, dur in s.get("acting") or []:
             moves.append({"t": round(t + at, 3), "do": do, "dur": round(dur, 3), "speed": "normal", "size": "normal",
                           **(s.get("choice") or {})})
@@ -236,7 +269,7 @@ def make(bible_path: Path, cid: str, cfg: dict, step: Step = lambda s: None) -> 
     if not bchar.get("svg"):
         raise ValueError(f"{bchar.get('name') or cid} isn't drawn yet")
     rig = rigmod.load(bdir / rigmod.hose_file(bchar)) if rigmod.hose_file(bchar) else None
-    plan, talk = build_plan(bchar, bool(rig), bdir.name)
+    plan, talk = build_plan(bchar, bool(rig), bdir.name, has_floppy_parts(bdir, bchar))
 
     job = Job(id=f"{bdir.name}-test-{cid}")
     shutil.rmtree(job.dir, ignore_errors=True)

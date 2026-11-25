@@ -35,6 +35,7 @@ interface ContentProps {
   onRedraw?: (drawing: Drawing) => void;
   onPickCast?: (character: DesignCharacter, candidateId: string) => void;
   onDrawAngles?: (character: DesignCharacter) => void;
+  onMarkDrag?: (character: DesignCharacter) => void;
   onRedoScene?: (item: { ref: SceneRef; label: string }) => void;
   onRedoShot?: (item: { ref: ShotRef; label: string }) => void;
   onReplanPart?: (item: { ref: PartRef; label: string }) => void;
@@ -42,7 +43,7 @@ interface ContentProps {
   onApplyFixes?: (ids: string[]) => void;
 }
 
-function StepContent({ story, step, editable, canAct, onRedraw, onPickCast, onDrawAngles, onRedoScene, onRedoShot, onReplanPart, onRemix, onApplyFixes }: ContentProps) {
+function StepContent({ story, step, editable, canAct, onRedraw, onPickCast, onDrawAngles, onMarkDrag, onRedoScene, onRedoShot, onReplanPart, onRemix, onApplyFixes }: ContentProps) {
   const live = step.status === "running";
   switch (step.name) {
     case "source":
@@ -52,7 +53,7 @@ function StepContent({ story, step, editable, canAct, onRedraw, onPickCast, onDr
     case "outline":
       return story.writer === "room" ? <RoomStoryView storyId={story.id} canEdit={canAct} /> : <OutlineView storyId={story.id} canEdit={canAct} />;
     case "cast":
-      return <CastView storyId={story.id} live={live} onRedraw={onRedraw} onPick={onPickCast} onDrawAngles={onDrawAngles} />;
+      return <CastView storyId={story.id} live={live} onRedraw={onRedraw} onPick={onPickCast} onDrawAngles={onDrawAngles} onMarkDrag={onMarkDrag} />;
     case "kit":
       return <KitView storyId={story.id} live={live} onRedraw={onRedraw} />;
     case "voices":
@@ -208,6 +209,7 @@ export function StepPanel({ story, step, editable }: Props) {
           onRedraw={canRedraw ? openRedraw : undefined}
           onPickCast={canRedraw ? (c, pick) => run.mutate({ step: "cast", item: { ...c.front.ref, pick } }) : undefined}
           onDrawAngles={canRedraw ? (c) => run.mutate({ step: "cast", item: { kind: "view", id: c.id, view: "all" } }) : undefined}
+          onMarkDrag={canRedraw ? (c) => run.mutate({ step: "cast", item: { kind: "drag", id: c.id } }) : undefined}
           onRedoScene={step.name === "voices" && hasRun && canAct ? openRedraw : undefined}
           onRedoShot={(step.name === "storyboard" || step.name === "animate") && hasRun && canAct ? openRedraw : undefined}
           onReplanPart={(step.name === "storyboard" || step.name === "animate") && hasRun && canAct ? openRedraw : undefined}

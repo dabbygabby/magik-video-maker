@@ -181,6 +181,98 @@ def parts_info(text: str) -> dict:
     return {"pivots": pivots, "accessories": acc, "bytes": len(text.encode("utf-8"))}
 
 
+# ------------------------------------------------------------------ floppy parts (the drag layer, decision 0040)
+# A drawing names the parts that should swing on their own: hair, a dupatta or saree pallu, a bag strap, a tail, ears,
+# accessories, held cloth. Each is a <g id="hair-back" data-drag="0.6" data-pivot="x y"> (data-drag: how floppy, 0.05
+# stiff ... 1 very floppy; data-pivot: where it hangs from, in viewBox units). The kit simulates each one as a damped
+# spring driven by how its pivot moves. It hangs from the head (anywhere inside #head, not inside a face part) or from
+# the body (a direct child of #body), never from a limb; floppy parts do not nest; nothing above one carries a transform,
+# so its pivot is in viewBox units.
+DRAG_ATTR = "data-drag"
+DRAG_RANGE = (0.05, 1.0)
+DRAG_NAMES = ("hair-back", "hair-l", "hair-r", "ponytail", "braid", "pigtail-l", "pigtail-r", "dupatta", "pallu",
+              "scarf", "strap", "bag", "tail", "ear-l", "ear-r", "earring-l", "earring-r", "tie", "cloth")
+_FACE_PARTS = ("brows", "eyes", "eye-l", "eye-r", "mouth-closed", "mouth-half", "mouth-open")
+_LIMBS = ("arm-l", "arm-r", "leg-l", "leg-r")
+_CONTRACT_IDS = (*REQUIRED_PARTS, "leg-l", "leg-r", "face")
+
+
+def _drag_value(el) -> float | None:
+    try:
+        v = float(el.get(DRAG_ATTR))
+    except (TypeError, ValueError):
+        return None
+    return v if v == v else None
+
+
+def drag_parts(text: str) -> list[dict]:
+    """The drawing's floppy parts in drawing order: [{"id", "drag", "pivot": [x, y] | None, "on": "head" | "body"}]."""
+    root = _parse(text)
+    parents = _parents(root)
+    out = []
+    for el in root.iter():
+        if el.get(DRAG_ATTR) is None:
+            continue
+        xy = _pivot(el)
+        out.append({"id": el.get("id") or "", "drag": _drag_value(el), "pivot": [xy[0], xy[1]] if xy else None,
+                    "on": "head" if _is_within(el, "head", parents) else "body"})
+    return out
+
+
+def drag_problems(text: str, viewbox: tuple = (600, 900)) -> list[str]:
+    """Why the drawing's floppy parts break the contract above ([] = they keep it, or there are none)."""
+    try:
+        root = _parse(text)
+    except ET.ParseError as e:
+        return [f"SVG is not well-formed XML: {e}"]
+    parents = _parents(root)
+    by_id = {el.get("id"): el for el in root.iter() if el.get("id")}
+    body = by_id.get("body")
+    vw, vh = float(viewbox[0]), float(viewbox[1])
+    probs: list[str] = []
+    for el in root.iter():
+        if el.get(DRAG_ATTR) is None:
+            continue
+        gid = el.get("id")
+        name = f"#{gid}" if gid else "a floppy part"
+        if _local(el.tag) != "g" or not gid:
+            probs.append(f"{name}: data-drag goes on a <g> with an id (e.g. <g id=\"hair-back\" data-drag=\"0.6\" "
+                         "data-pivot=\"x y\">)")
+            continue
+        if gid in _CONTRACT_IDS:
+            probs.append(f"#{gid} is a part the animation already moves; wrap the floppy shapes in their own group")
+            continue
+        v = _drag_value(el)
+        if v is None or not DRAG_RANGE[0] <= v <= DRAG_RANGE[1]:
+            probs.append(f'#{gid} data-drag="{el.get(DRAG_ATTR)}" must be a number from {DRAG_RANGE[0]:g} (stiff) to '
+                         f"{DRAG_RANGE[1]:g} (very floppy)")
+        xy = _pivot(el)
+        if xy is None:
+            probs.append(f'#{gid} needs data-pivot="x y": the point it hangs from (got {el.get("data-pivot")!r})')
+        elif not (0 <= xy[0] <= vw and 0 <= xy[1] <= vh):
+            probs.append(f'#{gid} data-pivot "{el.get("data-pivot")}" is outside the viewBox')
+        if not any(_local(d.tag) in SHAPES for d in el.iter()):
+            probs.append(f"#{gid} contains no drawn shape")
+        in_head = _is_within(el, "head", parents)
+        if not in_head and parents.get(el) is not body:
+            probs.append(f"#{gid} must hang from the head (inside #head) or the body (a direct child of #body)")
+        for part in (*_FACE_PARTS, *_LIMBS):
+            if _is_within(el, part, parents):
+                probs.append(f"#{gid} is inside #{part}; a floppy part hangs from the head or the body, not from "
+                             f"{'a limb' if part in _LIMBS else 'a face part'}")
+                break
+        p, chain = parents.get(el), [el]
+        while p is not None:
+            chain.append(p)
+            if p.get(DRAG_ATTR) is not None:
+                probs.append(f"#{gid} is inside another floppy part #{p.get('id')}; floppy parts may not nest")
+            p = parents.get(p)
+        if any(c.get("transform") for c in chain):
+            probs.append(f"#{gid} or a group around it carries a transform: draw it without one so its pivot is in "
+                         "viewBox units")
+    return probs
+
+
 def prefix_ids(text: str, prefix: str) -> str:
     text = re.sub(r"""(?<![\w:.-])id=(["'])([^"']*)\1""", lambda m: f'id={m.group(1)}{prefix}-{m.group(2)}{m.group(1)}', text)
     text = re.sub(r"""url\(\s*(["']?)#([^)"'\s]+)\1\s*\)""", lambda m: f"url({m.group(1)}#{prefix}-{m.group(2)}{m.group(1)})", text)

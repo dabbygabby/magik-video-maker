@@ -9,13 +9,14 @@ import json
 import re
 import shutil
 import threading
+from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import camera_angles, character_demo, design, poses, prop_angles, styles, views
+from reelgen import appeal, camera_angles, character_demo, design, poses, prop_angles, styles, views
 from reelgen import rig as rigmod
-from reelgen import rig_convert
+from reelgen import rig_convert, scriptgen
 from reelgen.job import StageError
 from reelgen.llm import LLM
 from reelgen.studio import drawing, library, stories, tasks
@@ -26,7 +27,7 @@ Step = Callable[[str], None]
 NAME_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 POSE_NAMES = ("sitting", "kneeling", "lying")
 CARRIED = ("svg", "rig", "poses", "views", "design_notes", "library_id", "library_drawings", "hose", "hose_report",
-           "lineup")
+           "lineup", "drag")
 LINEUP = "lineup.json"
 SPEC_FILE, PLAN_FILE = "design_spec.json", "design_plan.json"
 
@@ -218,6 +219,7 @@ def _copy_library(bp: Path, cfg: dict, c: dict) -> None:
     def fn(b: dict) -> None:
         x = next(y for y in b["characters"] if y["id"] == cid)
         x["svg"] = files[cid][1]
+        x.pop("drag", None)
         for key, (_src, rel, _vb) in files.items():
             if key == cid:
                 continue
@@ -307,6 +309,7 @@ def _draw_character(bp: Path, cfg: dict, llm: LLM, bible: dict, c: dict, note: s
         x.pop("hose", None)
         x.pop("hose_report", None)
         x.pop("lineup", None)
+        x.pop("drag", None)
         x["views"] = {k: v for k, v in (x.get("views") or {}).items() if k == "front"}   # other angles are stale
         x["poses"] = {k: v for k, v in (x.get("poses") or {}).items() if k == "standing"}
 
@@ -384,6 +387,7 @@ def _use_candidate(bp: Path, cfg: dict, cid: str, key: str) -> None:
         x["svg"], x["design_notes"] = f"characters/{cid}.svg", row.get("idea") or ""
         x.pop("library_id", None)
         x.pop("library_drawings", None)
+        x.pop("drag", None)            # a new drawing: whether its floppy parts were marked is not known yet
         x["views"] = {k: v for k, v in (x.get("views") or {}).items() if k == "front"}   # other angles are stale
         x["poses"] = {k: v for k, v in (x.get("poses") or {}).items() if k == "standing"}
         x["lineup"] = {"picked": key}
@@ -436,10 +440,90 @@ def _cast_views(bp: Path, cfg: dict, cids: list[str], step: Step, only: tuple[st
 
 def run_cast(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, Any] | None, step: Step) -> None:
     """Draw (or copy from the library) the front drawing of every character that needs one, then the other angles
-    (three-quarter, side, back) of every drawn character that lacks them (decision 0030)."""
+    (three-quarter, side, back) of every drawn character that lacks them (decision 0030); or, for an item of kind
+    "drag", mark the floppy parts of an existing drawing. Afterwards the cast is checked for look-alikes."""
+    try:
+        _run_cast(raw, cfg, note, item, step)
+    finally:
+        _check_cast(stories.abs_path(raw["bible"]), cfg)
+
+
+def _rig_again(bp: Path, cfg: dict, cid: str, svg: str) -> None:
+    """After the front drawing changed (floppy parts marked): a character that had joints gets them again from the new
+    drawing and keeps the stances a hand-made rig had (Arjun's sitting), which a converted rig does not know."""
+    c = next(x for x in design._load(bp)["characters"] if x["id"] == cid)
+    rel = rigmod.hose_file(c)
+    old = rigmod.load(bp.parent / rel) if rel else None
+    if not rel:
+        return
+    _rig_drawn(bp, cfg, cid, svg)
+    stances = (old or {}).get("stances")
+    c = next(x for x in design._load(bp)["characters"] if x["id"] == cid)
+    new_rel = rigmod.hose_file(c)
+    new = rigmod.load(bp.parent / new_rel) if new_rel else None
+    if new and stances and not new.get("stances"):
+        new["stances"] = stances
+        (bp.parent / new_rel).write_text(json.dumps(new, ensure_ascii=False), encoding="utf-8")
+        _set_hose(bp, cid, new_rel, new, c.get("hose_report"))
+
+
+def _cast_drag(bp: Path, cfg: dict, cid: str, note: str | None, step: Step) -> None:
+    c = next(x for x in design._load(bp)["characters"] if x["id"] == cid)
+    step(f"Marking {c.get('name') or cid}'s floppy parts")
+    res = design.ensure_drag_parts(bp, cfg, cid, note, rig_front=lambda svg: _rig_again(bp, cfg, cid, svg))
+    if res["failed"]:     # the front failing raises; a view that failed keeps its old drawing
+        raise _failure([f"{c.get('name') or cid} {k}: {_one_line(v)}" for k, v in res["failed"].items()])
+
+
+def _check_cast(bp: Path, cfg: dict) -> None:
+    """Appeal: two characters whose silhouettes overlap too much (rule cast.distinct-silhouettes, when published).
+    Never fails the step; the bible records the result or why it could not be made."""
+    try:
+        if not scriptgen.rule_on(scriptgen.strengths_of(cfg), "cast.distinct-silhouettes"):
+            return
+        bible = design._load(bp)
+        drawn = [c for c in bible["characters"] if _drawn(bp.parent, c.get("svg"))]
+        if len(drawn) < 2:
+            return
+        out = appeal.cast_overlaps({c["id"]: (bp.parent / c["svg"]).read_text(encoding="utf-8") for c in drawn}, cfg,
+                                   {c["id"]: c.get("name") or c["id"] for c in drawn})
+        result = {**out, "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    except Exception as exc:  # noqa: BLE001 - a check must never fail the step
+        result = {"error": _one_line(exc), "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+
+    def fn(b: dict) -> None:
+        b["cast_check"] = result
+
+    try:
+        design._update(bp, fn)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _run_cast(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, Any] | None, step: Step) -> None:
     bp = stories.abs_path(raw["bible"])
     bdir, bible = bp.parent, design._load(bp)
     chars = bible["characters"]
+    if item is not None and item.get("kind") == "drag":
+        if item.get("id") == "all":
+            failed = []
+            for c in chars:
+                if not _drawn(bdir, c.get("svg")):
+                    continue
+                try:
+                    _cast_drag(bp, cfg, c["id"], note, step)
+                except Exception as exc:  # noqa: BLE001 - keep going; the others stay saved
+                    failed.append(_one_line(exc))
+            if failed:
+                raise StageError("; ".join(failed))
+            return
+        c = next((x for x in chars if x["id"] == item.get("id")), None)
+        if c is None:
+            raise KeyError(f"character {item.get('id')}")
+        if not _drawn(bdir, c.get("svg")):
+            raise stories.Conflict(f"{c.get('name') or c['id']} isn't drawn yet")
+        _cast_drag(bp, cfg, c["id"], note, step)
+        return
     if item is not None and item.get("kind") == "view":
         c = next((x for x in chars if x["id"] == item.get("id")), None)
         if c is None:
@@ -761,7 +845,19 @@ def design_view(story_id: str) -> StoryDesign:
                 brief = ((sp.get("pose_briefs_by_char") or {}).get(cid) or {}).get(pose)
                 extras.append(Drawing(ref={"kind": "pose", "id": cid, "pose": pose}, label=pose.capitalize(),
                                       src=url(rel), brief=brief, from_library=rel in lib if rel else False))
+        drag = c.get("drag") if isinstance(c.get("drag"), dict) else None
+        parts: list[str] = []
+        for pid in [*((drag or {}).get("parts") or []), *[i for v in ((drag or {}).get("views") or {}).values() for i in v]]:
+            if pid not in parts:
+                parts.append(pid)
+        if not drag:      # drawn with floppy parts from the start: the rig entries say which
+            for e in [(c.get("views") or {}).get("front") or {}, *((c.get("views") or {}).get(v) or {} for v in views.VIEWS)]:
+                for p in ((e.get("rig") or {}).get("drag") or []):
+                    if p.get("id") and p["id"] not in parts:
+                        parts.append(p["id"])
+        failed = list(((drag or {}).get("failed") or {}).values())
         characters.append(DesignCharacter(
+            drag_parts=parts, drag_checked=drag is not None, drag_note=_one_line(failed[0]) if failed else None,
             id=cid, name=c.get("name", ""), role=c.get("role", ""), library_id=c.get("library_id"),
             palette=[str(v) for v in (c.get("palette") or {}).values()], front=front, extras=extras,
             lineup=_lineup_view(bdir, c, url), test_video=url(character_demo.clip_file(cid))))
@@ -788,7 +884,8 @@ def design_view(story_id: str) -> StoryDesign:
                 props.append(Drawing(ref={"kind": "prop", "id": pid, "view": view},
                                      label=f"{name} · {design.PROP_VIEW_LABELS[view][0].replace(', facing right', '')}",
                                      src=url(e.get("svg"))))
-    return StoryDesign(characters=characters, sets=sets, props=props, planned=spec is not None)
+    alike = [str(a.get("text")) for a in ((bible.get("cast_check") or {}).get("alike") or []) if a.get("text")]
+    return StoryDesign(characters=characters, sets=sets, props=props, planned=spec is not None, alike=alike)
 
 
 # ------------------------------------------------------------------------------- animation test (character_demo.py)

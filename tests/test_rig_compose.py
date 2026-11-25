@@ -197,7 +197,7 @@ def test_rig_items_walk_before_the_reach_moves_the_ground_point():
 def test_rig_items_unknown_target_and_gestures():
     assert items(actor(actions=[reach(1.0, "nowhere")])) == []
     out = items(actor(acting=[{"t": 0.5, "do": "shrug", "dur": 1.2}, {"t": 0.6, "do": "nod"}]))
-    assert out == [{"t": 0.5, "pose": "shrug", "hold": 1.2}]
+    assert out == [{"t": 0.5, "pose": "shrug", "hold": 1.2, "symmetric": True}]   # both arms alike: one trails (0040)
     other = composer.rig_items("kavita", [{"characters": [actor()]}], RIG, TABLE, 1.0, (300, 880), {})
     assert other == []
 

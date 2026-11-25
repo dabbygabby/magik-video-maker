@@ -254,6 +254,19 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > when it can). CTA, outro and counter cards stay up to be read three times (`reelgen/readtime.py`; the hook stays
 > fast). Every number is a rulebook setting (v18); each part runs only while its rule is published.
 
+> Decided 2026-11-25 (drawings, ADR 0040, phase D of docs/animation-principles.md): a drawing names its floppy parts
+> (`<g id="ponytail" data-drag="0.6" data-pivot="x y">`: hair, a dupatta or pallu, a strap, a tail; on the head or a
+> direct child of `#body`, never a limb; `svgkit.drag_problems`), asked for by the drawing prompts (rule
+> `cast.drag-parts`, a new rulebook step `cast`). When the page is built the kit samples each pivot on the stage (no
+> layout, no camera), runs a damped spring on its angle (`dragSim`; rule `animation.drag-layer`, scaled by the look's
+> cartoony dial) and stores it frame by frame; the rig converter draws body parts whole in the chest's or pelvis's frame
+> (`parts.drag`). Existing casts get them from "Mark floppy parts" on the Cast step (`design.ensure_drag_parts`: the
+> picture must not change; then the angles and the rigs). Rigged characters stand relaxed with the weight on one leg
+> (`rig.relaxed_pose`, bible `stance` hip | pocket | loose); symmetric gestures play the free arm 2 frames late and 8 %
+> short (`rig.symmetric`, track `twin`); idle is never mirrored (rule `animation.weight-and-twins`). The bible names each
+> character's `signature`, which the drawing pushes; the Cast page says when two silhouettes overlap more than 0.85
+> (`reelgen/appeal.py`, rule `cast.distinct-silhouettes`). Rulebook v19. The depth scale is phase C's (ADR 0039).
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.

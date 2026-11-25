@@ -674,6 +674,15 @@ def _hair_top(face: dict, style: dict) -> list[np.ndarray]:
     return [_sub(p0, pieces)]
 
 
+def _egg_root(egg: dict) -> tuple[float, float]:
+    """The end of an egg-shaped pigtail's long axis that is nearest the head's centre (frame units): where it hangs."""
+    ex, ey = _turn(egg.get("rot", 0.0))
+    c = np.array([egg["cx"], egg["cy"]])
+    major = ex * egg["rx"] if egg["rx"] >= egg["ry"] else ey * egg["ry"]
+    end = min((c + major, c - major), key=lambda v: float(np.hypot(*v)))
+    return float(end[0]), float(end[1])
+
+
 def head(face: dict, style: dict | None = None) -> dict:
     """A head in the frame's units from a measured face and a style. Returns {"parts": [{"id", "group", "shapes"}] in
     paint order, "crown" (y of the top of the skull or hair), "chin", "top" (y of the highest shape), "half" (the
@@ -690,9 +699,9 @@ def head(face: dict, style: dict | None = None) -> dict:
                  + [_line((0.5, t_cy), (0.5, b_cy))] + _arc((0, b_cy), 0.5, 0.0, math.pi))
     parts: list[dict] = []
 
-    def add(pid: str, group: str, shapes: list[dict]) -> None:
+    def add(pid: str, group: str, shapes: list[dict], **extra) -> None:
         if shapes:
-            parts.append({"id": pid, "group": group, "shapes": shapes})
+            parts.append({"id": pid, "group": group, "shapes": shapes, **extra})
 
     ear, tails = face.get("ear"), face.get("pigtail")
     ref_hair, ref_skin = (hk or {}).get("fill"), face["skin"]
@@ -709,14 +718,17 @@ def head(face: dict, style: dict | None = None) -> dict:
         tk = tails or {"dx": 0.65, "dy": 0.33, "r": 0.158, "root": 0.62 * ear["r"]}
         eg = tk.get("egg")
         add("pigtails", "back", [oval(sg * eg["dx"], eg["dy"], eg["rx"], eg["ry"], tail_c, rot=sg * eg["rot"]) if eg else
-                                 path([_teardrop((sg * ear["dx"], ear["dy"]), tk["root"], (sg * tk["dx"], tk["dy"]), tk["r"])], tail_c) for sg in (-1, 1)])
+                                 path([_teardrop((sg * ear["dx"], ear["dy"]), tk["root"], (sg * tk["dx"], tk["dy"]), tk["r"])], tail_c) for sg in (-1, 1)],
+            # floppy parts (decision 0040): one per tail, viewer's left then right, each hanging from where it meets the head
+            floppy=[{"id": f"pigtail-{side}", "drag": 0.7, "shape": n, "root": _egg_root(oval(sg * eg["dx"], eg["dy"], eg["rx"], eg["ry"], tail_c, rot=sg * eg["rot"]))
+                     if eg else (sg * ear["dx"], ear["dy"])} for n, (side, sg) in enumerate((("l", -1), ("r", 1)))])
     if "braid" in s["extras"]:
         x, y, r = (ear["dx"] if ear else 0.48) - 0.02, (ear["dy"] if ear else 0.0) + 0.12, 0.085
         links = []
         for i in range(6):
             links.append(oval(x + 0.012 * i, y + i * 1.25 * r, r * (1.0 - 0.06 * i), 0.8 * r, tail_c if i % 2 else hair_c, rot=18 if i % 2 else -18))
         links.append(path([_teardrop((x + 0.07, y + 6 * 1.25 * r), 0.05, (x + 0.08, y + 7.6 * 1.25 * r), 0.018)], tail_c))
-        add("braid", "back", links)
+        add("braid", "back", links, floppy=[{"id": "braid", "drag": 0.5, "shape": None, "root": (x, y - 0.8 * r)}])   # top of the first link
     # ---- the head itself
     if ear:
         shade = tinted(skin, ear["tint"], ref_skin)
@@ -1057,10 +1069,21 @@ def figure(face: dict, style: dict | None, spec: dict | None, outfit: dict | Non
         hands[sd] = [round(float(pp[0]), 1), round(float(pp[1]), 1)]
 
     # ---- head: the kit's groups inside the cast's #head and #face
+    def draw_part(p) -> str:
+        pid = p["id"] if p["group"] not in ("eye-l", "eye-r", "brows") and not p["group"].startswith("mouth-") else None
+        if not p.get("floppy"):
+            return _g(pid, "".join(shape_svg(moved(sh, k, ox, oy)) for sh in p["shapes"]))
+        # floppy parts (braid, each pigtail) are groups of their own that the kit swings from their root (decision 0040)
+        out = ""
+        for f in p["floppy"]:
+            shapes = p["shapes"] if f["shape"] is None else [p["shapes"][f["shape"]]]
+            rx_, ry_ = f["root"][0] * k + ox, f["root"][1] * k + oy
+            out += _g(f["id"], "".join(shape_svg(moved(sh, k, ox, oy)) for sh in shapes),
+                      data_drag=f["drag"], data_pivot=f"{f1(rx_, 1)} {f1(ry_, 1)}")
+        return out
+
     def draw(groups) -> str:
-        return "".join(_g(p["id"] if p["group"] not in ("eye-l", "eye-r", "brows") and not p["group"].startswith("mouth-") else None,
-                          "".join(shape_svg(moved(sh, k, ox, oy)) for sh in p["shapes"]))
-                       for p in hd["parts"] if p["group"] in groups)
+        return "".join(draw_part(p) for p in hd["parts"] if p["group"] in groups)
 
     def one(group: str, **attrs) -> str:
         inner = "".join(shape_svg(moved(sh, k, ox, oy)) for p in hd["parts"] if p["group"] == group for sh in p["shapes"])

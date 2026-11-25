@@ -21,7 +21,7 @@ from reelgen.preview import (band_luma, geometry_problems, image_diff, measure_g
                              render_html_sheets)
 from reelgen.stages.s4_bible import SVG_SCHEMA
 from reelgen.svgkit import (SET_BACK_GROUPS, SET_FG_GROUPS, SET_GROUPS, SET_VIEWBOX, fg_confinement_problems,
-                            inline_svg, parts_info, prop_anchors, prop_groups_info, rig_anchors, set_ground_y,
+                            drag_parts, drag_problems, inline_svg, parts_info, prop_anchors, prop_groups_info, rig_anchors, set_ground_y,
                             validate_prop_svg, validate_rig_extras, validate_set_svg, validate_svg)
 
 CHAR_VB = (600, 900)
@@ -267,7 +267,8 @@ def char_rig(svg: str, m: dict) -> dict:
     info = parts_info(svg)
     anchors = rig_anchors(svg)
     return {"pivots": info.get("pivots"), "bbox": m.get("bbox"), "head_bbox": (m.get("parts") or {}).get("head"),
-            "accessories": info.get("accessories"), "legs": anchors["legs"], "hands": anchors["hands"]}
+            "accessories": info.get("accessories"), "legs": anchors["legs"], "hands": anchors["hands"],
+            "drag": drag_parts(svg)}
 
 
 def anchor_problems(measure: dict, svg: str) -> list[str]:
@@ -461,7 +462,7 @@ def ensure_views(bible_path, cfg: dict, characters=None, force: bool = False, no
             info["change_request"] = notes[cid]
 
         def check(svg):
-            probs = validate_svg(svg, CHAR_VB, empty_ok=empty) + validate_rig_extras(svg, CHAR_VB)
+            probs = validate_svg(svg, CHAR_VB, empty_ok=empty) + validate_rig_extras(svg, CHAR_VB) + drag_problems(svg, CHAR_VB)
             if probs:
                 return probs, None
             m = measure_svgs(cfg, {cid: svg}, {cid: CHAR_VB})[cid]
@@ -550,6 +551,155 @@ def rig_view(bible_path, cfg: dict, cid: str, view: str, force: bool = False) ->
     Console().print(f"{'✓' if hose else '·'} joints {cid} {view}: "
                     + ("rigged" if hose else (problems or ['not rigged'])[0]), highlight=False)
     return report
+
+
+# --------------------------------------------------------------------------- 2b. floppy parts (animation principle: drag)
+_DRAG_SKIP = ("svg", "rig", "poses", "views", "hose", "hose_report", "drag", "lineup", "library_id", "library_drawings")
+
+
+def _drag_label(parts: list[dict]) -> str:
+    return ", ".join(f"{p['id']} ({p['drag']:g})" for p in parts if p.get("id") and p.get("drag") is not None) or "none yet"
+
+
+def _drag_redraw(llm, cfg: dict, cid: str, old: str, label: str, front_parts: str, info: dict, note: str | None,
+                 empty: frozenset = frozenset()) -> tuple:
+    """Ask for `old` with its floppy parts marked and accept only a drawing that looks the same. Returns
+    (svg, attempts, measure, diff, notes); raises StageError when no answer passed."""
+    old_groups, old_pivots = _group_ids(old), parts_info(old)["pivots"]
+    old_hands = rig_anchors(old)["hands"]
+    rigged = not validate_rig_extras(old, CHAR_VB)
+    tol = float(cfg.get("drag_identity_tol", IDENTITY_TOL))
+
+    def check(svg):
+        probs = validate_svg(svg, CHAR_VB, empty_ok=empty) + (validate_rig_extras(svg, CHAR_VB) if rigged else [])
+        if probs:
+            return probs, None
+        lost = sorted(old_groups - _group_ids(svg))
+        if lost:
+            probs.append("these groups of the approved drawing are missing now: " + ", ".join(lost) + "; keep every existing id")
+        newp = parts_info(svg)["pivots"]
+        for k, v in old_pivots.items():
+            nv = newp.get(k)
+            if not nv or abs(nv[0] - v[0]) > 1 or abs(nv[1] - v[1]) > 1:
+                probs.append(f"#{k} data-pivot changed from {v[0]:g} {v[1]:g}; keep the existing pivots exactly")
+        newh = rig_anchors(svg)["hands"]
+        for k, v in old_hands.items():
+            nv = newh.get(k)
+            if not nv or abs(nv[0] - v[0]) > 1 or abs(nv[1] - v[1]) > 1:
+                probs.append(f"#arm-{k} data-hand changed from {v[0]:g} {v[1]:g}; keep it exactly")
+        probs += drag_problems(svg, CHAR_VB)
+        if probs:
+            return probs, None
+        m = measure_svgs(cfg, {cid: svg}, {cid: CHAR_VB})[cid]
+        probs = [p for p in geometry_problems(m, viewbox=CHAR_VB, min_fill=("h", 0.5 if not empty else 0.35))
+                 if not any(p.startswith(f"#{e} ") for e in empty)]
+        if probs:
+            return probs, None
+        d = image_diff(cfg, old, svg, CHAR_VB)
+        if d["diff"] > tol:
+            probs.append(f"the drawing no longer looks like the approved one (mean pixel difference {d['diff'] * 100:.1f}%, "
+                         f"limit {tol * 100:.0f}%): you changed shapes, colours or drawing order. Reproduce the original "
+                         "shapes exactly; only wrap the floppy shapes in groups (and split a shape along the line where the "
+                         "floppy part begins)")
+        return probs, (m, d["diff"])
+
+    variables = {"svg": old, "view_label": label, "character": dict(info, change_request=note) if note else info,
+                 "front_parts": front_parts}
+    svg, n, extra, notes = _draw(llm, cfg, "s4_drag_parts", variables, check)
+    return svg, n, extra[0], extra[1], notes
+
+
+def ensure_drag_parts(bible_path, cfg: dict, cid: str, note: str | None = None,
+                      rig_front: Callable[[str], None] | None = None) -> dict:
+    """Mark the floppy parts (hair, dupatta, strap, tail...) of an existing character's drawing and of its drawn angles
+    without changing how they look (checked against the original, like the rig upgrade). The front's old drawing is kept
+    as characters/<id>.pre-drag.svg; `rig_front(new svg)` re-rigs the front; a rigged side view is re-rigged. A view that
+    fails keeps its old drawing and the bible's `drag.failed` says why; the front failing raises StageError."""
+    from reelgen import views as vw
+    say = Console().print
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    c = _pick(_load(bible_path), [cid])[0]
+    info = {k: v for k, v in c.items() if k not in _DRAG_SKIP}
+    llm = LLM(cfg, bdir / "llm")
+    res = {"done": {}, "failed": {}}
+    record: dict = {"parts": [], "views": {}, "failed": {}, "notes": []}
+
+    def finish():
+        rec = dict(record)
+
+        def fn(b):
+            next(x for x in b["characters"] if x["id"] == cid)["drag"] = rec
+
+        _update(bible_path, fn)
+
+    path = bdir / c["svg"]
+    old = path.read_text(encoding="utf-8")
+    try:
+        svg, n, m, diff, notes = _drag_redraw(llm, cfg, cid, old, "front view", "none yet", info, note)
+    except StageError as e:
+        say(f"[red]✗ floppy parts {cid}[/red]  {e}", highlight=False)
+        record["failed"]["front"] = str(e)
+        res["failed"]["front"] = str(e)
+        finish()
+        raise
+    if svg != old:
+        backup = path.with_name(f"{cid}.pre-drag.svg")
+        if not backup.exists():
+            backup.write_text(old, encoding="utf-8")
+        path.write_text(svg, encoding="utf-8")
+        _set_front(bible_path, cid, svg, m)
+        if rig_front is not None:
+            rig_front(svg)
+    front = drag_parts(svg)
+    record["parts"] = [p["id"] for p in front]
+    record["notes"].append(notes)
+    res["done"]["front"] = {"parts": record["parts"], "diff": round(diff, 4), "attempts": n}
+    say(f"✓ floppy parts {cid} front: {', '.join(record['parts']) or 'none'}", highlight=False)
+
+    lock = threading.Lock()
+    todo = []
+    cur = _pick(_load(bible_path), [cid])[0]
+    for view in vw.VIEWS:
+        entry = (cur.get("views") or {}).get(view)
+        if entry and entry.get("svg") and (bdir / entry["svg"]).is_file():
+            todo.append((view, entry["svg"]))
+
+    def one(task):
+        view, rel = task
+        vold = (bdir / rel).read_text(encoding="utf-8")
+        try:
+            vsvg, vn, vm, vdiff, vnotes = _drag_redraw(
+                llm, cfg, cid, vold, vw.SPECS[view]["label"], _drag_label(front), info, note,
+                empty=frozenset(vw.SPECS[view]["empty"]))
+        except StageError as e:
+            say(f"[red]✗ floppy parts {cid} {view}[/red]  {e}", highlight=False)
+            with lock:
+                record["failed"][view] = res["failed"][view] = str(e)
+            return
+        if vsvg != vold:
+            (bdir / rel).write_text(vsvg, encoding="utf-8")
+
+            def fn(b):
+                x = next(y for y in b["characters"] if y["id"] == cid)
+                e = x["views"][view]
+                e["rig"] = char_rig(vsvg, vm)
+
+            _update(bible_path, fn)
+        ids = [p["id"] for p in drag_parts(vsvg)]
+        with lock:
+            record["views"][view] = ids
+            record["notes"].append(f"{view}: {vnotes}")
+            res["done"][view] = {"parts": ids, "diff": round(vdiff, 4), "attempts": vn}
+        say(f"✓ floppy parts {cid} {view}: {', '.join(ids) or 'none'}", highlight=False)
+
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        list(ex.map(one, todo))
+    for view, _ in todo:
+        if view in RIGGED_VIEWS and view in res["done"]:
+            rig_view(bible_path, cfg, cid, view, force=True)
+    finish()
+    return res
 
 
 # --------------------------------------------------------------------------- 3b. prop angles (decision 0034)

@@ -80,6 +80,20 @@ ACTING_DEFAULTS: dict = {
 }
 KIT_DEFAULTS.update(ACTING_DEFAULTS)
 
+# --- drawings (rules animation.drag-layer and animation.anti-twinning, decision 0040): floppy parts swing as damped
+# springs, idle is never a mirror image. kit.js keeps the same numbers in its `DRAWING` table.
+DRAWING_DEFAULTS: dict = {
+    "drag_freq": 2.0,         # Hz a floppy part of data-drag 0.5 swings at (a floppier one slower, a stiffer one faster)
+    "drag_damping": 0.45,     # damping ratio: how fast a swing dies down (1 = it never swings back past)
+    "drag_gain": 1.0,         # how strongly the pivot's motion drives it (1 = as physics would, more = cartoon)
+    "drag_max": 35,           # degrees a part may swing either way (it eases into this limit)
+    "drag_turn": 260,         # px a second of sideways kick a turn gives a part (it swings out the other way)
+    "drag_fps": 15,           # how often a second the kit samples each pivot's path (the spring steps 8 times as often)
+    "idle_twin": 0.65,        # the right arm's idle sway, as a share of the left's (idle is never mirrored)
+    "idle_twin_phase": 0.4,   # s the right arm's idle sway starts after the left's
+}
+KIT_DEFAULTS.update(DRAWING_DEFAULTS)
+
 # The per-look cartoony dial (0 grounded storybook ... 1 rubbery cartoon; reelgen/look_motion.py sets it per look).
 # It scales the amounts of the grammar; 0.5 plays them as written. Python only: the page gets the scaled numbers.
 DIAL_KEY = "motion_cartoon"
@@ -99,7 +113,10 @@ def dial_factor(dial: float) -> float:
 
 def with_dial(cfg: dict | None) -> dict:
     """The config with the grammar amounts scaled by the look's cartoony dial (unchanged at the default 0.5). The dial
-    also scales how far every acting move goes (decision 0038), by the square root of its factor: `acting_dial`."""
+    also scales how far every acting move goes (decision 0038), by the square root of its factor: `acting_dial`; and
+    how floppy hair and cloth are (decision 0040): a rubbery look's parts swing further (drag_gain by the factor,
+    drag_max by its root), slower and longer (drag_freq and drag_damping divided by its root), a storybook look's
+    the other way."""
     cfg = dict(cfg or {})
     f = dial_factor(get(cfg, DIAL_KEY))
     if abs(f - 1.0) < 1e-9:
@@ -107,6 +124,10 @@ def with_dial(cfg: dict | None) -> dict:
     for k in DIAL_SCALED:
         cfg[k] = round(float(get(cfg, k)) * f, 4)
     cfg["acting_dial"] = round(float(get(cfg, "acting_dial")) * f ** 0.5, 4)
+    cfg["drag_gain"] = round(float(get(cfg, "drag_gain")) * f, 4)
+    cfg["drag_max"] = round(float(get(cfg, "drag_max")) * f ** 0.5, 3)
+    cfg["drag_freq"] = round(float(get(cfg, "drag_freq")) / f ** 0.5, 4)
+    cfg["drag_damping"] = round(min(1.0, float(get(cfg, "drag_damping")) / f ** 0.5), 4)
     return cfg
 
 
@@ -125,7 +146,11 @@ MOTION_DEFAULTS: dict = {
     "motion_cartoon": 0.5,
 }
 
-ALL_DEFAULTS: dict = {**CAPTION_DEFAULTS, **KIT_DEFAULTS, **MOTION_DEFAULTS}
+# --- the relaxed stance and the twin offsets rigged characters get (decision 0040), read by reelgen/rig.py through
+# the composer; Python only (the page gets them as pose numbers and pose-track keys)
+from reelgen.rig import STANCE_DEFAULTS, TWIN_DEFAULTS  # noqa: E402
+
+ALL_DEFAULTS: dict = {**CAPTION_DEFAULTS, **KIT_DEFAULTS, **MOTION_DEFAULTS, **STANCE_DEFAULTS, **TWIN_DEFAULTS}
 
 
 def get(cfg: dict | None, key: str):

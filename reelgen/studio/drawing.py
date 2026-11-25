@@ -47,7 +47,8 @@ def _cast_in_look(look: str) -> list[dict]:
 def _checker(cfg: dict, char_id: str, step: Step) -> Callable[[str], tuple]:
     def check(svg: str) -> tuple:
         step("Checking the drawing")
-        probs = design.validate_svg(svg, design.CHAR_VB) + design.validate_rig_extras(svg, design.CHAR_VB)
+        probs = (design.validate_svg(svg, design.CHAR_VB) + design.validate_rig_extras(svg, design.CHAR_VB)
+                 + design.drag_problems(svg, design.CHAR_VB))
         if probs:
             return probs, None
         m = design.measure_svgs(cfg, {char_id: svg}, {char_id: design.CHAR_VB})[char_id]

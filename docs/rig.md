@@ -12,7 +12,7 @@ numbers instead of a separate drawing. Built 20 Nov 2026 from the prototype in `
 | Python side | `reelgen/rig.py` | Pose table per character, pose tracks, reach targets, bible helpers. |
 | A character's rig | `library/cast/<id>/hose.json` → copied to `characters/<id>_hose.json` in a story | Joints, limb sizes and colours, the character's own torso, head, hands and shoes as markup, and `stances`. |
 | Pose sheet | `scripts/rig_sheet.py <hose.json> <out.png>` | Every gesture and spot, standing and in each stance. Look at it after changing a pose. |
-| Library check | `scripts/check_gestures.py [-v]` | Every gesture (both sides, every cycle pose) and spot on every rig in `library/cast` and the side rigs, with the real runtime: fails when a front pose misses its target by more than 3 units or any pose throws. Run it after changing `poses.json`. |
+| Library check | `scripts/check_gestures.py [-v]` | Every gesture (both sides, every cycle pose) and spot on every rig in `library/cast` and the side rigs, with the real runtime: fails when a front pose misses its target by more than 3 units or any pose throws. Since decision 0040 also from the relaxed stance (each hand style, both weight sides). Run it after changing `poses.json` or the stance numbers. |
 | Animation test | `reelgen/character_demo.py` (Cast step → "Watch it move") | A labelled clip of the character playing every gesture, face move, the mouth, a walk and turns, rendered like a reel (ADR 0028). |
 
 ## What a rigged character can do
@@ -50,6 +50,22 @@ numbers instead of a separate drawing. Built 20 Nov 2026 from the prototype in `
   (shoulder 1 step, elbow and head 2, wrist 3) and overshoot more, and a fast arm swing stretches the arm. The `squash`
   channel keeps the area (x by 1/(1 - squash)). A side walk can wind up (`antic`, `lean_back`, `dip`), squash on each
   landing (`contact`), lag its forearms (`lag`) and lean and nod after the stop (`follow`, `follow_head`, `follow_dur`).
+
+- **The relaxed stance** (decision 0040): with a bible character's stance (`rig.stance_of`: its `stance` or its
+  personality; the weight side from its id) a front rig's `standing` and `rest` are `rig.relaxed_pose`: the hips
+  over the weight leg (`body_x`) and tilted (`lean`), the chest countering (`spine`), the head level (`head_tilt`), the
+  free knee soft (`splay`) and its foot out (`foot_x`), a small `body_y` drop so the weight leg still reaches, and a
+  hand on the hip (`reach_<w>` to `hip_<w>`, elbow out), tucked in a pocket (behind the hip, arm layer back) or the free
+  arm hanging loose. Gestures are layered on it: their `lean`, `spine` and `head_tilt` add to the stance's, and a
+  gesture that leaves the hip arm alone keeps its hand on the hip (hose.js `full()` lets a pose take over an arm the
+  stance had sent somewhere). The numbers are the rulebook's `stance_*` settings. A side rig keeps its drawn stance.
+- **Twins** (decision 0040): a symmetric gesture (`rig.symmetric`: both arms mirror each other, or both hands go to
+  mirrored spots) gets `twin {side, lag, share}` on every key `rig.track` makes for it: the free arm starts `twin_lag`
+  later and, unless its hand was sent to a spot, stops `twin_share` short of the pose (hose.js `_twin`).
+- **Floppy parts** (decision 0040): a part on the head stays in `parts.head`; a part hung on the body is in
+  `parts.drag` (`{id, frame: chest | pelvis, layer: under | torso | over | top, markup}`), drawn whole in that bone's
+  frame. When drawn apart it would change the picture, the converter keeps it in the torso and still (a note says so).
+  The kit swings each one (kit.js `dragLayer`).
 
 Gestures and reaches only show while the character is in a rigged drawing (standing or a rig stance, front view).
 

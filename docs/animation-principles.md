@@ -2,8 +2,10 @@
 
 Source: Alan Becker, "12 Principles of Animation (Official Full Series)" (after Frank Thomas and Ollie Johnston),
 transcript in `reports/12 principles of animation transcript.md`. Status as of 25 Nov 2026, after the angles work
-(ADR 0030-0034), phase A, the motion grammar (ADR 0037: principles 1, 2, 5, 6 and 7 are done) and phase B, acting
-choices (ADR 0038: principles 8, 9 and 10 are done). Goal: every principle is in the kit, the planner or the drawings,
+(ADR 0030-0034), phase A, the motion grammar (ADR 0037: principles 1, 2, 5, 6 and 7 are done), phase B, acting
+choices (ADR 0038: principles 8, 9 and 10 are done), phase C, staging (ADR 0039: principle 3 except camera height, and
+the depth scale of 11) and phase D, drawings (ADR 0040: principles 4 and 12 and the weight and twinning of 11 are
+done). Goal: every principle is in the kit, the planner or the drawings,
 and each one is checked by code.
 
 Where things live today:
@@ -117,6 +119,19 @@ Every moment is unmistakably clear: one place to look, the right framing, ideas 
 
 ## 4. Straight ahead and pose to pose
 Plan by key poses (control), but let physical things (fire, water, dust, hair, cloth) move on their own.
+
+> **Done (phase D, ADR 0040).** A drawing names its floppy parts (`<g id="ponytail" data-drag="0.6" data-pivot="x y">`:
+> hair, a dupatta or pallu, a strap, a tail, ears, earrings; the contract is `reelgen/svgkit.py` `drag_problems`, the
+> drawing prompts ask for them through the rule `cast.drag-parts`). When the page is built the kit samples every
+> floppy part's pivot and resting tip on the stage (the actor's walk, the head, the rig's bones, a lean), runs a damped
+> spring on its angle (`dragSim`: the pivot's acceleration and the turning of its frame drive it, a turn kicks it, it
+> eases into `drag_max`) and stores it frame by frame, so frames stay seekable. A floppier part swings slower and
+> further. The rig converter keeps head parts in the head and draws body parts whole in the chest's or the pelvis's
+> frame (`parts.drag`). Existing casts get their parts from "Mark floppy parts" on the Cast step (Claude wraps or splits
+> shapes; kept only when the picture is the same, then the angles and the rigs follow); characters built by code for a
+> traced look get a braid and pigtails marked. Held props may name a floppy part too (a flag's cloth). Numbers: the rule
+> `animation.drag-layer`, scaled by the look's cartoony dial. Checked: a drag part swings past after a stop and settles
+> within about 0.6 s (tests/test_drawings_kit.py); the animation test's "Drag" segment.
 
 - **Have:** pose to pose everywhere (keys and eases); dust particles seeded, frame by frame.
 - **Missing:**
@@ -282,6 +297,17 @@ moves need more.
 ## 11. Solid drawing
 Forms have volume, weight and balance in 3D space; avoid twinning (both arms or legs doing the same thing).
 
+> **Done (phase D, ADR 0040);** the depth scale was built in phase C (`staging.py`, ADR 0039). Every rigged character
+> stands relaxed when it isn't acting (`rig.relaxed_pose`): the hips over the leg that carries the weight and tilted,
+> the shoulders countering, the free knee soft and its foot a little out, and a hand on the hip, tucked in a pocket or
+> the free arm hanging loose, by the bible's `stance` or the personality. Gestures are layered on it and return to it;
+> the front drawing stays the reference; a side rig walks from its drawn stance. Symmetric gestures (a shrug, a clap,
+> namaste, hands on the head: `rig.symmetric`) play the free arm `twin_lag` later and `twin_share` short of the pose
+> (only late when the hands must meet), and idle arms never sway as a mirror image. The drawing prompts ask for an
+> asymmetric, weighted pose (`cast.weighted-pose`). Numbers: the rule `animation.weight-and-twins`. Checked: tests that
+> the stance and symmetric gestures differ left and right (tests/test_stance.py); `scripts/check_gestures.py` runs
+> every gesture and spot from the relaxed stance, each hand style and weight side, on all 39 library rigs.
+
 - **Have:**
   - Four angles per character, checked against the front (ADR 0030).
   - The camera picks the drawing (ADR 0031) and props turn (ADR 0034).
@@ -304,6 +330,13 @@ Forms have volume, weight and balance in 3D space; avoid twinning (both arms or 
 ## 12. Appeal
 Characters are pleasing or interesting (villains too): clear shapes, played proportions, simple enough to animate.
 
+> **Done (phase D, ADR 0040).** The bible names each character's `signature` (the shape or feature its appeal comes
+> from) and the drawing prompt pushes it (`cast.signature`). After every Cast run, `reelgen/appeal.py` compares the
+> fronts' silhouettes scaled to the same height; two that overlap more than `cast_silhouette_max` (0.85) are named on
+> the Cast page as looking alike (rule `cast.distinct-silhouettes`, advice only). Checked: tests on near-twins and
+> distinct pairs (tests/test_appeal.py). The measure is a silhouette's whole outline: arms count for a lot, so one
+> arm moved a little already drops a near-twin under the limit; comparing the head and torso alone would be finer.
+
 - **Have:** the bible asks each character to be recognisable in silhouette and by palette and different from the
   others; flat, simple shapes; looks learnt from screenshots and reels; the creator picks among candidates.
 - **Missing:**
@@ -325,7 +358,7 @@ Characters are pleasing or interesting (villains too): clear shapes, played prop
 | **A. Motion grammar** (automatic, every reel) — **done, ADR 0037** | 2 anticipation, 5 follow-through and overlap, 1 squash and stretch, 7 arcs, 6 impacts | `hose.js` (mix, track), `rig.py`, `kit.js` acting, walks, swaps | Large |
 | **B. Acting choices** (the planner directs them) — **done, ADR 0038** | 9 timing (speed, holds, on twos), 10 exaggeration (size, accents), 8 secondary action (gestures, walk moods, rules) | schema, rulebook, `kit.js`, `poses.json` | Large |
 | **C. Staging** — **done except camera height, ADR 0039** | 3 (looking room, thirds, depth scale, one focus, holds, read time; camera height last) | `staging.py`, plan checks, rulebook; camera height needs set drawings | Medium, plus large for camera height |
-| **D. Drawings** | 4 drag layer, 11 weight and anti-twinning, 12 appeal checks | cast contract and prompts, `rig_convert`, `kit.js` drag simulation, cast checks | Large |
+| **D. Drawings** — **done, ADR 0040** (the depth scale is phase C's, ADR 0039) | 4 drag layer, 11 weight and anti-twinning, 12 appeal checks | cast contract and prompts, `rig_convert`, `kit.js` drag simulation, cast checks | Large |
 
 Each phase:
 - keeps the existing tests passing and adds its own;

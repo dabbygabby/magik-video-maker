@@ -40,6 +40,7 @@ from PIL import Image
 from reelgen import rig as R
 from reelgen.config import ROOT
 from reelgen.looktrace.render import svg_to_png
+from reelgen.svgkit import DRAG_ATTR
 
 NS = "http://www.w3.org/2000/svg"
 ET.register_namespace("", NS)
@@ -153,7 +154,8 @@ def _is_skin(h: str) -> bool:
 class Drawing:
     """The parsed SVG and what the cast contract says about it."""
 
-    def __init__(self, svg_text: str):
+    def __init__(self, svg_text: str, drag: bool = True):
+        self.drag_on = drag
         try:
             self.root = ET.fromstring(svg_text.strip())
         except ET.ParseError as e:
@@ -190,6 +192,12 @@ class Drawing:
         self.has_legs = all(i in self.ids and self.parent.get(self.ids[i]) is self.body
                             and len(_nums(self.ids[i].get("data-pivot"))) == 2 for i in ("leg-l", "leg-r"))
         self.limbs = [i for i in LIMBS if i in self.ids and self.parent.get(self.ids[i]) is self.body]
+        # floppy parts that hang from the body (decision 0040) are kept apart from the torso when `drag` is on; off, they
+        # stay in their lists as plain drawing and lose data-drag in every copy (the kit would swing half of a dupatta)
+        self.body_drag_ids = [k.get("id") or "" for k in self.body if k.get(DRAG_ATTR) is not None]
+        if not drag:
+            for k in self.body:
+                k.attrib.pop(DRAG_ATTR, None)
         self._sort_children()
 
     def _inside(self, el, anc) -> bool:
@@ -218,10 +226,15 @@ class Drawing:
         last_arm, head_i = max(idx[e] for e in arms), idx[self.head]
         self.shadow_el = None
         self.under, self.torso, self.over, self.top = [], [], [], []
+        self.drag: list[tuple[ET.Element, str]] = []         # (floppy part, the layer it would have had)
         for n, el in enumerate(kids):
             if el in limb_els or el is self.head or _tag(el) in ("defs", "style", "title", "desc"):
                 continue
-            if n == 0 and _tag(el) == "ellipse" and float(el.get("cy") or 0) > self.ground[1] - 30:
+            if el.get(DRAG_ATTR) is not None:
+                layer = ("top" if n > head_i else "over" if n > last_arm
+                         else "under" if first_leg is not None and n < first_leg else "torso")
+                self.drag.append((el, layer))
+            elif n == 0 and _tag(el) == "ellipse" and float(el.get("cy") or 0) > self.ground[1] - 30:
                 self.shadow_el = el
             elif n > head_i:
                 self.top.append(el)
@@ -887,8 +900,34 @@ def convert(svg_text: str, cfg: dict | None = None, *, cid: str | None = None, v
 
     `view` "side" rigs a profile drawing (reelgen/views.py, facing the viewer's right; decision 0033): one eye may be
     empty, the rig is posed facing right (knees bend forward, shoes point the way it walks) and instead of the front
-    gestures and body spots it must solve the profile walk (feet planted where they land) and the profile gestures."""
+    gestures and body spots it must solve the profile walk (feet planted where they land) and the profile gestures.
+
+    Floppy parts hung on the body (data-drag, decision 0040) are drawn apart from the torso (rig parts.drag). Taking
+    one out of the torso can change what is in front of what; if the rig then no longer reproduces the drawing, it is
+    converted again with those parts kept still in the torso (no data-drag), and a note says so."""
     cfg = cfg or {}
+    res = _convert(svg_text, cfg, cid, view, True)
+    ids = _body_drag_ids(svg_text)
+    if ids and not res["ok"]:
+        still = _convert(svg_text, cfg, cid, view, False)
+        if still["ok"]:
+            still["notes"].append("floppy parts kept still on the rig (drawn apart they changed the picture): " + ", ".join(ids))
+            return still
+    return res
+
+
+def _body_drag_ids(svg_text: str) -> list[str]:
+    try:
+        root = ET.fromstring(svg_text.strip())
+    except ET.ParseError:
+        return []
+    for el in root.iter():
+        if el.get("id") == "body":
+            return [k.get("id") or "?" for k in el if k.get(DRAG_ATTR) is not None]
+    return []
+
+
+def _convert(svg_text: str, cfg: dict, cid: str | None, view: str, drag: bool) -> dict:
     if view not in ("front", "side"):
         raise ValueError(f"only the front and the side view can be rigged, not {view!r}")
     profile = view == "side"
@@ -896,7 +935,7 @@ def convert(svg_text: str, cfg: dict | None = None, *, cid: str | None = None, v
     rest_max = float(cfg.get("rig_rest_max", REST_MAX))
     shape_max = float(cfg.get("rig_shape_max", SHAPE_MAX))
     try:
-        dr = Drawing(svg_text)
+        dr = Drawing(svg_text, drag)
         defs = dr.defs()
         tiles = {"torso": dr.only(*dr.torso), "head": dr.only(dr.head), "eye-l": dr.only(dr.ids["eye-l"]),
                  "eye-r": dr.only(dr.ids["eye-r"]), "mouth-closed": dr.only(dr.ids["mouth-closed"])}
@@ -971,6 +1010,11 @@ def convert(svg_text: str, cfg: dict | None = None, *, cid: str | None = None, v
         if top:
             parts["top"] = top
         parts["head"] = _head_markup(dr)
+        if dr.drag:
+            parts["drag"] = [{"id": e.get("id") or "", "frame": "chest" if (_nums(e.get("data-pivot")) or [0, 0])[1] < wy else "pelvis",
+                              "layer": layer, "markup": _ser(e)} for e, layer in dr.drag]
+            res["notes"].append("floppy parts drawn apart from the torso and swung by the kit: "
+                                + ", ".join(f"{d['id']} (on the {d['frame']})" for d in parts["drag"]))
 
         rig_arms, hands, hand_notes = {}, {}, {}
         for k in "lr":
@@ -1169,7 +1213,8 @@ def convert(svg_text: str, cfg: dict | None = None, *, cid: str | None = None, v
             first = next(i for i, p_ in enumerate(res["problems"]) if p_.startswith("pose "))
             res["problems"].insert(first, f"the arms are too short for this body: in {len({n for n, _ in short})} of the library's poses the hand cannot get to its spot "
                                           f"({', '.join(spots)}), by up to {max(m for _, m in short):.0f} units")
-        res["problems"] += _contract(drawn["rest"][pick + "/kit"], res["legs"], rig)
+        swing = [e.get("id") for e in dr.root.iter() if e.get(DRAG_ATTR) is not None and e.get("id")]
+        res["problems"] += _contract(drawn["rest"][pick + "/kit"], res["legs"], rig, swing)
         res["draft"] = rig
         res["ok"] = not res["problems"]
         res["rig"] = rig if res["ok"] else None
@@ -1178,7 +1223,7 @@ def convert(svg_text: str, cfg: dict | None = None, *, cid: str | None = None, v
     return res
 
 
-def _contract(markup: str, legs: bool, rig: dict) -> list[str]:
+def _contract(markup: str, legs: bool, rig: dict, swing: list[str] | None = None) -> list[str]:
     """The ids the kit looks up, as the kit mounts the rig (prefix + id, body group named "body")."""
     out = []
     ids = re.findall(r'\bid="([^"]+)"', markup)
@@ -1191,6 +1236,10 @@ def _contract(markup: str, legs: bool, rig: dict) -> list[str]:
         out.append("the rigged character lacks the ids " + ", ".join(missing))
     if not all(f'id="{i}"' in rig["parts"]["head"] for i in FACE_IDS):
         out.append("parts.head does not carry the face ids")
+    for i in swing or []:         # every floppy group the kit is to swing: once, whole, with its data-drag
+        n = len(re.findall(r'<g\b[^>]*\bid="x1-' + re.escape(i) + r'"[^>]*\bdata-drag=', markup))
+        if n != 1:
+            out.append(f"the floppy part {i} is in the rigged character {n} times with its data-drag (it must be exactly once)")
     return out
 
 
