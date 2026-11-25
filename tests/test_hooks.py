@@ -153,6 +153,14 @@ def test_five_variants_pass_and_schema_asks_for_them():
     assert all("description" in part["properties"][k] for k in ("variants", "main"))
 
 
+def test_part_without_a_spoken_ask_passes():
+    """The writers' room writes `cta: None` when the part has no ask line (it ends on the outro card)."""
+    h = _five()
+    h["parts"][0].update(cta=None, cta_after=None)
+    _checker()(h)
+    _checker(max_words=120)(h)     # the word cap counts the opening and the lines, and no ask
+
+
 def test_every_variant_is_checked_and_must_failures_are_sent_back():
     bad = _five(surprise={"hook_text": "BAHUT SAARE APPS FREE"})
     with pytest.raises(ValueError, match=r"Part 1 \(surprise hook\).*bahut saare"):

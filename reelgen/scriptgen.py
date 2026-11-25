@@ -720,7 +720,7 @@ def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = No
         if cap:
             total = (sum(len(words(ln["hinglish"])) for ln in opening) + sum(len(words(ln["hinglish"])) for ln in rest)
                      + sum(len(words(ln["hinglish"])) for sc in p["scenes"][1:] for ln in sc["lines"])
-                     + len(words(h["cta"]["hinglish"])))
+                     + len(words((h.get("cta") or {}).get("hinglish", ""))))
             if total > cap:
                 errs.append(rule="hooks.opening", msg=f"{who}: with your opening and CTA the part has {total} words "
                             f"(over {cap}, about {cap / 2.5:.0f} s); replace more of the first lines "
@@ -769,6 +769,8 @@ def hooks_validator(script: dict, char_ids: set[str], max_words: int | None = No
         return errs
 
     def cta_errs(p: dict, h: dict) -> Errs:
+        if not h.get("cta"):     # no spoken ask (the writers' room writes none; the part ends on its outro card)
+            return Errs()
         n = p["part"]
         # hooks written before the send line moved mid-part have no `cta_after`: they keep the ask at the end
         errs = where_errs(p, h) if mid and "cta_after" in h else Errs()
