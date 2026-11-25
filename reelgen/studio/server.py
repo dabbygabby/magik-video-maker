@@ -354,6 +354,11 @@ def stories_design(story_id: str) -> StoryDesign:
     return story_design.design_view(story_id)
 
 
+@app.post("/api/stories/{story_id}/design/characters/{cid}/test")
+def stories_character_test(story_id: str, cid: str) -> Task:
+    return story_design.start_character_test(story_id, cid)
+
+
 @app.patch("/api/stories/{story_id}/script/lines")
 def stories_edit_line(story_id: str, edit: LineEdit) -> StoryScript:
     return story_views.edit_line(story_id, edit)

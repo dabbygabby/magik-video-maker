@@ -658,7 +658,7 @@ def summary(lib: Path | None = None) -> LibrarySummary:
              for k in KINDS]
     index = read_json(lib / "index.json") if (lib / "index.json").exists() else None
     return LibrarySummary(
-        kinds=kinds, looks=[LookRef(id=n, name=_look_name(lib, n)) for n in styles.names()],
+        kinds=kinds, looks=[LookRef(id=n, name=_look_name(lib, n), status=styles.studio_status(n)) for n in styles.names()],
         harvested_at=index.get("harvested_at") if isinstance(index, dict) else None,
     )
 

@@ -148,6 +148,12 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > kit draws (talking too), from frame 0 when the opening is frightening; scripted jump scares are built and words stay
 > inside the frame (rulebook v9-v11).
 
+> Decided 2026-11-25 (looks and the animation test, ADR 0027-0028): a studio look can be picked as soon as its files are
+> written (`look.md` + `style.json`, `styles.usable`), draft or approved; drafts show "(draft)" in New story. A look made
+> from screenshots is written first (make_look), then traced. Every drawn character can be watched moving from the Cast
+> step: "Watch it move" renders a labelled clip of every move the kit can play with it (`reelgen/character_demo.py`,
+> `characters/<id>_test.mp4`), made like a reel on a plain stage.
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.

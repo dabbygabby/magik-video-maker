@@ -1,0 +1,194 @@
+"""Animation test: a short clip of one character doing everything the kit can make it do, each move labelled on screen.
+
+The clip is made exactly like a reel (composer.assemble + the HyperFrames render), on a plain stage in the story's own
+colours, so what the creator sees is what the reels will do: breathing and blinks, looking around, the face acting, the
+mouth talking, a rigged character's gestures (docs/rig.md), walking, turning, the other views and stances it has.
+The clip is saved next to the character's drawing as `characters/<id>_test.mp4` in the story's design folder.
+"""
+from __future__ import annotations
+
+import json
+import math
+import shutil
+from pathlib import Path
+from typing import Callable
+
+import numpy as np
+
+from reelgen import composer, render
+from reelgen import rig as rigmod
+from reelgen.job import WORK, Job
+from reelgen.voice import SR, write_wav
+
+FPS = 30
+SET_ID = "test_stage"
+SET_W, SET_H, GROUND_Y = 1296, 2304, 1500     # the set's viewBox; the ground line puts the feet at y = 0.681
+FEET_Y = 0.681
+END_HOLD = 0.6
+ZOOM, FOCUS_Y = 1.3, 0.47                      # the whole figure, larger, with room to walk
+WALK_X = 0.66                                  # where the walk turns back: inside the zoomed frame
+# the labels sit low, below the feet, so they never cover the body (the reels' captions sit mid-frame)
+LABELS = {"caption_band_y": 1340, "caption_width": 900, "caption_font_size": 60}
+SHOT = "t1"
+
+Step = Callable[[str], None]
+
+
+def clip_file(cid: str) -> str:
+    """The clip's path, relative to the bible's folder."""
+    return f"characters/{cid}_test.mp4"
+
+
+def _hum(name: str) -> str:
+    """"fist_pump_l" -> "Fist pump (left)", "arm_raise_r" -> "Arm raise (right)", "shrug" -> "Shrug"."""
+    side = {"_l": " (left)", "_r": " (right)"}.get(name[-2:], "")
+    base = name[:-2] if side else name
+    return base.replace("_", " ").capitalize() + side
+
+
+def segments(bchar: dict, rigged: bool) -> list[dict]:
+    """The moves, in order: {label, dur, acting: [(do, at, dur)], actions: [dict], talk: [(a, b)]}, times local."""
+    segs = [
+        {"label": "Breathing and blinking", "dur": 2.0},
+        {"label": "Looking around", "dur": 2.0, "acting": [("look_left", 0.1, 0.8), ("look_right", 1.0, 0.8)]},
+        {"label": "Looking up and down", "dur": 1.8, "acting": [("look_up", 0.1, 0.7), ("look_down", 0.9, 0.7)]},
+        {"label": "Surprised", "dur": 1.6, "acting": [("brows_raise", 0.1, 1.3), ("eyes_wide", 0.1, 1.3)]},
+        {"label": "Suspicious", "dur": 1.6, "acting": [("brows_furrow", 0.1, 1.3), ("eyes_narrow", 0.1, 1.3)]},
+        {"label": "Talking", "dur": 2.4, "talk": [(0.1, 2.3)]},
+        {"label": "Scared", "dur": 2.0, "acting": [("scared", 0.1, 1.8), ("shiver", 0.6, 1.0)]},
+        {"label": "Scared, talking", "dur": 2.0, "acting": [("scared", 0.1, 1.8)], "talk": [(0.2, 1.9)]},
+        {"label": "Nod, shake", "dur": 2.0, "acting": [("nod", 0.1, 0.8), ("head_shake", 1.0, 0.9)]},
+        {"label": "Head tilt, lean in", "dur": 2.0, "acting": [("head_tilt_right", 0.1, 0.8), ("lean_in", 1.0, 0.9)]},
+        {"label": "Flinch, freeze", "dur": 1.6, "acting": [("flinch", 0.1, 0.5), ("freeze", 0.7, 0.8)]},
+        {"label": "Step back, step forward", "dur": 1.8,
+         "acting": [("step_back", 0.1, 0.7), ("step_forward", 0.9, 0.7)]},
+    ]
+    gestures = rigmod.gesture_names() if rigged else ["arm_raise_r", "arm_raise_l", "point_r", "point_l"]
+    segs += [{"label": _hum(g), "dur": 1.5, "acting": [(g, 0.1, 0.9)]} for g in gestures]
+    segs += [
+        {"label": "Walking", "dur": 3.4, "actions": [
+            {"kind": "walk_to", "t": 0.1, "dur": 1.4, "x": WALK_X, "y": FEET_Y},
+            {"kind": "turn", "t": 1.6, "facing": "left"},
+            {"kind": "walk_to", "t": 1.7, "dur": 1.4, "x": 0.5, "y": FEET_Y}]},
+        {"label": "Turning", "dur": 1.6, "actions": [{"kind": "turn", "t": 0.2, "facing": "right"},
+                                                     {"kind": "turn", "t": 0.9, "facing": "left"}]},
+    ]
+    if (bchar.get("views") or {}).get("three_quarter"):
+        segs.append({"label": "Three-quarter view", "dur": 1.8, "actions": [
+            {"kind": "turn", "t": 0.1, "view": "three_quarter"}, {"kind": "turn", "t": 1.3, "view": "front"}]})
+    for pose in (bchar.get("poses") or {}):
+        if pose != "standing":
+            segs.append({"label": pose.capitalize(), "dur": 2.4, "actions": [
+                {"kind": "pose_to", "t": 0.1, "pose": pose}, {"kind": "pose_to", "t": 1.8, "pose": "standing"}]})
+    return segs
+
+
+def _action(a: dict, t0: float) -> dict:
+    base = {"kind": a["kind"], "t": round(t0 + a["t"], 3), "dur": a.get("dur"), "x": a.get("x"), "y": a.get("y"),
+            "view": a.get("view"), "facing": a.get("facing"), "pose": a.get("pose"), "hand": None, "to": None}
+    if base["dur"] is not None:
+        base["dur"] = round(base["dur"], 3)
+    return base
+
+
+def build_plan(bchar: dict, rigged: bool, story: str) -> tuple[dict, list[tuple[float, float]]]:
+    """(the one-shot plan, the talking windows in absolute seconds)."""
+    acting, actions, talk, caps = [], [], [], []
+    t = 0.0
+    for i, s in enumerate(segments(bchar, rigged)):
+        for do, at, dur in s.get("acting") or []:
+            acting.append({"t": round(t + at, 3), "do": do, "dur": round(dur, 3)})
+        actions += [_action(a, t) for a in s.get("actions") or []]
+        talk += [(round(t + a, 3), round(t + b, 3)) for a, b in s.get("talk") or []]
+        caps.append({"id": f"cap-{i}", "text": s["label"], "start": round(t + 0.05, 3),
+                     "end": round(t + s["dur"] - 0.1, 3), "words": s["label"].split(), "emphasis": None})
+        t += s["dur"]
+    dur = round(t + END_HOLD, 3)
+    shot = {"id": SHOT, "start": 0.0, "end": dur, "scene": "t", "angle": "wide", "setting": SET_ID,
+            "beat": "animation test", "framing": "wide", "transition_in": "cut",
+            "camera": {"type": "static", "from": ZOOM, "to": ZOOM, "focus_x": 0.5, "focus_y": FOCUS_Y},
+            "characters": [{"id": bchar["id"], "pose": "standing", "view": "front", "x": 0.5, "y": FEET_Y, "scale": 1,
+                            "facing": "right", "acting": acting, "actions": actions,
+                            "speaking": [{"start": a, "end": b} for a, b in talk]}],
+            "props": [], "fx": [], "transition_out": "cut"}
+    plan = {"mode": "series", "story": story, "part": 1, "fps": FPS, "duration": dur, "part_label": "",
+            "title": bchar.get("name") or bchar["id"], "scenes": ["t"], "shots": [shot], "captions": caps,
+            "cards": [], "beats": []}
+    return plan, talk
+
+
+def envelope(dur: float, talk: list[tuple[float, float]]) -> dict:
+    """A speech-like loudness curve inside the talking windows (syllables at ~4.5 a second), silence elsewhere."""
+    n = int(math.ceil(dur * FPS))
+    t = np.arange(n) / FPS
+    v = np.zeros(n)
+    for a, b in talk:
+        m = (t >= a) & (t <= b)
+        v[m] = np.clip(0.55 + 0.45 * np.sin(2 * math.pi * 4.5 * t[m]) * np.sin(2 * math.pi * 0.9 * t[m] + 0.6), 0, 1)
+    return {"fps": FPS, "frames": n, "duration": round(dur, 3), "sample_rate": SR,
+            "speech_ratio": round(float((v > 0.15).mean()), 3), "method": "synthetic (animation test)",
+            "values": [round(float(x), 3) for x in v]}
+
+
+def stage_svg(style: dict) -> str:
+    """A plain stage in the story's colours: a wall, a floor from the ground line down, a soft light behind."""
+    ground = style.get("ground") or "#2a2420"
+    shadow = style.get("shadow") or "#120e0b"
+    ink = style.get("ink") or "#f2e6d0"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {SET_W} {SET_H}" '
+            'preserveAspectRatio="xMidYMid slice">'
+            f'<defs><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{shadow}"/>'
+            f'<stop offset="1" stop-color="{ground}"/></linearGradient>'
+            f'<radialGradient id="l" cx="0.5" cy="0.5" r="0.5">'
+            f'<stop offset="0" stop-color="{ink}" stop-opacity="0.16"/>'
+            f'<stop offset="1" stop-color="{ink}" stop-opacity="0"/></radialGradient></defs>'
+            # named layers: the kit paints a copy of the set in front of the actors with these hidden
+            f'<g id="sky"><rect width="{SET_W}" height="{GROUND_Y}" fill="url(#w)"/>'
+            f'<ellipse cx="{SET_W / 2}" cy="{GROUND_Y - 420}" rx="560" ry="640" fill="url(#l)"/></g>'
+            f'<g id="ground"><rect y="{GROUND_Y}" width="{SET_W}" height="{SET_H - GROUND_Y}" fill="{shadow}"/>'
+            f'<rect y="{GROUND_Y}" width="{SET_W}" height="6" fill="{ink}" opacity="0.12"/></g></svg>')
+
+
+def make(bible_path: Path, cid: str, cfg: dict, step: Step = lambda s: None) -> Path:
+    """Render the animation test of character `cid` of the bible at `bible_path`; returns the MP4's path."""
+    bible_path = Path(bible_path)
+    bdir = bible_path.parent
+    cfg = {**cfg, **LABELS}
+    bible = json.loads(bible_path.read_text(encoding="utf-8"))
+    bchar = next((c for c in bible.get("characters") or [] if c["id"] == cid), None)
+    if bchar is None:
+        raise KeyError(f"no character {cid!r} in this story")
+    if not bchar.get("svg"):
+        raise ValueError(f"{bchar.get('name') or cid} isn't drawn yet")
+    rig = rigmod.load(bdir / rigmod.hose_file(bchar)) if rigmod.hose_file(bchar) else None
+    plan, talk = build_plan(bchar, bool(rig), bdir.name)
+
+    job = Job(id=f"{bdir.name}-test-{cid}")
+    shutil.rmtree(job.dir, ignore_errors=True)
+    job.dir.mkdir(parents=True)
+    try:
+        for sub in ("characters", "props"):
+            if (bdir / sub).is_dir():
+                (job.dir / sub).symlink_to((bdir / sub).resolve(), target_is_directory=True)
+        (job.dir / "sets").mkdir()
+        (job.dir / "sets" / f"{SET_ID}_wide.svg").write_text(stage_svg(bible.get("style") or {}), encoding="utf-8")
+        tb = {**bible, "characters": [bchar],
+              "settings": [{"id": SET_ID, "name": "Stage", "description": "a plain stage",
+                            "angles": {"wide": {"svg": f"sets/{SET_ID}_wide.svg", "ground_y": float(GROUND_Y)}}}]}
+        job.write_json("bible.json", tb)
+        job.write_json("plan.json", plan)
+        job.write_json("envelope.json", envelope(plan["duration"], talk))
+        write_wav(job.path("audio.wav"), np.zeros(int(round(plan["duration"] * SR)), dtype=np.float32))
+        creative = {"settings": [{"id": SET_ID, "css": "", "html": ""}],
+                    "shots": [{"id": SHOT, "props": "", "fg": "", "fx": "", "js": ""}], "css": "", "notes": ""}
+        step(f"Building {bchar.get('name') or cid}'s test")
+        project = composer.assemble(job, cfg, plan, tb, creative, job.path("composition"))
+        step(f"Rendering {bchar.get('name') or cid}'s test ({plan['duration']:.0f} s)")
+        out = bdir / clip_file(cid)
+        tmp = job.path("test.mp4")
+        render.render(cfg, project, tmp, timeout=render.scaled_timeout(900, plan["duration"], 10))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(tmp), out)
+        return out
+    finally:
+        shutil.rmtree(job.dir, ignore_errors=True)

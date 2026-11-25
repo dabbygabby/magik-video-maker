@@ -13,13 +13,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import design, poses, styles
+from reelgen import character_demo, design, poses, styles
 from reelgen import rig as rigmod
 from reelgen import rig_convert
 from reelgen.job import StageError
 from reelgen.llm import LLM
-from reelgen.studio import drawing, library, stories
-from reelgen.studio.schemas import CastCandidate, CastLineup, Drawing, DesignCharacter, DesignSet, StoryDesign
+from reelgen.studio import drawing, library, stories, tasks
+from reelgen.studio.schemas import CastCandidate, CastLineup, Drawing, DesignCharacter, DesignSet, StoryDesign, Task
 
 Step = Callable[[str], None]
 
@@ -688,7 +688,7 @@ def design_view(story_id: str) -> StoryDesign:
         characters.append(DesignCharacter(
             id=cid, name=c.get("name", ""), role=c.get("role", ""), library_id=c.get("library_id"),
             palette=[str(v) for v in (c.get("palette") or {}).values()], front=front, extras=extras,
-            lineup=_lineup_view(bdir, c, url)))
+            lineup=_lineup_view(bdir, c, url), test_video=url(character_demo.clip_file(cid))))
 
     sets = []
     for s in bible["settings"]:
@@ -704,3 +704,29 @@ def design_view(story_id: str) -> StoryDesign:
                      src=url((drawn_props.get(pid) or {}).get("svg")), brief=(planned_props.get(pid) or {}).get("brief"))
              for pid in [*planned_props, *[p for p in drawn_props if p not in planned_props]]]
     return StoryDesign(characters=characters, sets=sets, props=props, planned=spec is not None)
+
+
+# ------------------------------------------------------------------------------- animation test (character_demo.py)
+
+
+def start_character_test(story_id: str, cid: str) -> Task:
+    """Start rendering one character's animation test (every move the kit can make with it, labelled)."""
+    raw = stories.load_raw(story_id)
+    bp = stories.abs_path(raw["bible"]) if raw.get("bible") else None
+    bible = stories.read_json(bp) if bp else None
+    if not isinstance(bible, dict):
+        raise KeyError(f"{story_id} has no story bible yet")
+    c = next((x for x in bible.get("characters") or [] if x.get("id") == cid), None)
+    if c is None:
+        raise KeyError(f"character {cid}")
+    name = c.get("name") or cid
+    if not _drawn(bp.parent, c.get("svg")):
+        raise stories.Conflict(f"{name} isn't drawn yet")
+    return tasks.create("character_test", f"Animation test · {name}", {"story": story_id, "character": cid})
+
+
+def run_character_test(task: dict, cfg: dict, step: Step) -> dict[str, Any]:
+    p = task["params"]
+    raw = stories.load_raw(p["story"])
+    character_demo.make(stories.abs_path(raw["bible"]), p["character"], stories.story_cfg(cfg, raw), step)
+    return {"kind": "story", "id": p["story"], "step": "cast"}

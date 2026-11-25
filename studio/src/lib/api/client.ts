@@ -201,6 +201,8 @@ export const api = {
     request<StoryVoices>(`/api/stories/${encodeURIComponent(id)}/voices/narrator`, send("PUT", body)),
   setCharacterVoice: (id: string, characterId: string, body: SetVoiceRequest) =>
     request<StoryVoices>(`/api/stories/${encodeURIComponent(id)}/voices/characters/${encodeURIComponent(characterId)}`, send("PUT", body)),
+  testCharacter: (id: string, characterId: string) =>
+    request<Task>(`/api/stories/${encodeURIComponent(id)}/design/characters/${encodeURIComponent(characterId)}/test`, send("POST")),
   designVoice: (id: string, characterId: string, body: DesignVoiceRequest) =>
     request<Task>(`/api/stories/${encodeURIComponent(id)}/voices/characters/${encodeURIComponent(characterId)}/design`, send("POST", body)),
   keepVoice: (id: string, characterId: string, body: KeepVoiceRequest) =>

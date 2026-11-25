@@ -36,6 +36,19 @@ export function useStoryDesign(id: string, enabled: boolean, live: boolean) {
   });
 }
 
+/** Starts a character's animation test (a background task; the design refetches when it ends). */
+export function useCharacterTest(storyId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (characterId: string) => api.testCharacter(storyId, characterId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: queryKeys.tasks.all });
+      toast.success("Making the animation test");
+    },
+    onError,
+  });
+}
+
 export function useStoryOutline(id: string, enabled: boolean) {
   return useQuery({ queryKey: queryKeys.stories.outline(id), queryFn: () => api.storyOutline(id), enabled, retry: false });
 }

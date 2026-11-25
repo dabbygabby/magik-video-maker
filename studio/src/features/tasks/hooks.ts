@@ -15,6 +15,8 @@ export const isDrawingTask = (t: Task) => t.action === "draw_character" || t.act
 
 export const isLookTask = (t: Task) => t.action === "make_look" || t.action === "recreate_look" || t.action === "trace_look";
 
+export const isCharacterTestTask = (t: Task) => t.action === "character_test";
+
 /** "Drawing Riya" -> "Riya" */
 const subject = (t: Task) => t.label.replace(/^(re)?drawing\s+/i, "");
 
@@ -22,6 +24,12 @@ const subject = (t: Task) => t.label.replace(/^(re)?drawing\s+/i, "");
 export function useLookTask(name: string): Task | undefined {
   const { data } = useTasks();
   return data?.find((t) => isLookTask(t) && isActiveTask(t) && t.label.toLowerCase().includes(name.toLowerCase()));
+}
+
+/** The running animation test of one character (its label ends with "· name"). */
+export function useCharacterTestTask(name: string): Task | undefined {
+  const { data } = useTasks();
+  return data?.find((t) => isCharacterTestTask(t) && isActiveTask(t) && t.label.endsWith(`· ${name}`));
 }
 
 /** All tasks, newest first; polls every 2 s while any is queued/running. */

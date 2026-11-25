@@ -12,6 +12,7 @@ numbers instead of a separate drawing. Built 20 Nov 2026 from the prototype in `
 | Python side | `reelgen/rig.py` | Pose table per character, pose tracks, reach targets, bible helpers. |
 | A character's rig | `library/cast/<id>/hose.json` → copied to `characters/<id>_hose.json` in a story | Joints, limb sizes and colours, the character's own torso, head, hands and shoes as markup, and `stances`. |
 | Pose sheet | `scripts/rig_sheet.py <hose.json> <out.png>` | Every gesture and spot, standing and in each stance. Look at it after changing a pose. |
+| Animation test | `reelgen/character_demo.py` (Cast step → "Watch it move") | A labelled clip of the character playing every gesture, face move, the mouth, a walk and turns, rendered like a reel (ADR 0028). |
 
 ## What a rigged character can do
 
