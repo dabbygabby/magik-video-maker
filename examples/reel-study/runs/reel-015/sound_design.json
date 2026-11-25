@@ -1,0 +1,198 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:17:02+05:30",
+ "duration_s": 68.8,
+ "speech_source": "words",
+ "speech_share": 0.976,
+ "phrases": 4,
+ "voice_lufs": -18.7,
+ "yamnet": true,
+ "bed": {
+  "kind": "music",
+  "in_pauses_lu": 5.1,
+  "under_voice_lu": -21.3,
+  "duck_db": 26.4,
+  "duck_confidence": "low",
+  "floor_under_voice_lu": -16.5,
+  "music_share": 0.049,
+  "music_in_pauses": 1.0,
+  "music_under_voice": 0.035,
+  "tempo_bpm": 67.1,
+  "beat_confidence": 2.23,
+  "steady_beat": false,
+  "moods": [
+   {
+    "label": "Exciting music",
+    "share": 1.0
+   },
+   {
+    "label": "Happy music",
+    "share": 0.0
+   },
+   {
+    "label": "Sad music",
+    "share": 0.0
+   }
+  ],
+  "genres": [
+   "Hip hop music",
+   "Scratching (performance technique)",
+   "Pop music"
+  ],
+  "brightness_hz": 147.0,
+  "contour_db": [
+   5.2,
+   0.4,
+   -0.8,
+   0.8,
+   0.7,
+   -2.2,
+   -0.4,
+   1.9,
+   -0.8,
+   -6.1
+  ],
+  "energy_db": [
+   1.9,
+   0.1,
+   -0.0,
+   0.2,
+   -0.0,
+   -1.0,
+   -0.0,
+   0.3,
+   -0.8,
+   -1.6
+  ],
+  "arc": "falls"
+ },
+ "events": [
+  {
+   "t": 0.04,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 9.6,
+   "stands_out_db": null,
+   "dur_s": 0.94,
+   "on": [
+    "hook",
+    "pause",
+    "start"
+   ]
+  },
+  {
+   "t": 2.11,
+   "kind": "other",
+   "label": "Rapping",
+   "score": 0.02,
+   "level_lu": 7.0,
+   "stands_out_db": 8.4,
+   "dur_s": 0.5,
+   "on": [
+    "hook",
+    "pause"
+   ]
+  },
+  {
+   "t": 2.53,
+   "kind": "other",
+   "label": "Rapping",
+   "score": 0.109,
+   "level_lu": 7.0,
+   "stands_out_db": 7.4,
+   "dur_s": 0.08,
+   "on": [
+    "hook"
+   ]
+  },
+  {
+   "t": 2.95,
+   "kind": "other",
+   "label": "Rapping",
+   "score": 0.031,
+   "level_lu": 6.2,
+   "stands_out_db": 5.4,
+   "dur_s": 0.07,
+   "on": [
+    "hook"
+   ]
+  },
+  {
+   "t": 3.36,
+   "kind": "other",
+   "label": "Cough",
+   "score": 0.02,
+   "level_lu": 6.2,
+   "stands_out_db": 4.4,
+   "dur_s": 0.29,
+   "on": []
+  },
+  {
+   "t": 46.37,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 5.2,
+   "stands_out_db": 13.9,
+   "dur_s": 0.0,
+   "on": []
+  },
+  {
+   "t": 59.49,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 5.6,
+   "stands_out_db": 8.0,
+   "dur_s": 0.15,
+   "on": []
+  }
+ ],
+ "risers": [
+  {
+   "t0": 0.11,
+   "t1": 1.76,
+   "rise_db": 13.9,
+   "into": [
+    "hit",
+    "hook"
+   ]
+  }
+ ],
+ "dropouts": [],
+ "silences": [],
+ "silence_share": 0.0,
+ "hits": {
+  "per_10s": 1.02,
+  "kinds": {
+   "other": 0.875,
+   "riser": 0.125
+  },
+  "level_lu": 6.2,
+  "stands_out_db": 7.7,
+  "on_cut_share": 0.0,
+  "on_line_share": 0.0,
+  "on_beat_share": 0.571,
+  "in_pause_share": 0.286,
+  "start_hit": true,
+  "riser_per_10s": 0.15,
+  "riser_into_beat_share": 1.0,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": 1.25
+ },
+ "ending": {
+  "kind": "voice_to_end",
+  "voice_end_s": 68.8,
+  "tail_s": 0.0,
+  "silent_tail_s": 0.0,
+  "sting_t": null,
+  "fade_s": null,
+  "hard_cut": false
+ },
+ "cuts": [
+  3.667,
+  18.667
+ ]
+}

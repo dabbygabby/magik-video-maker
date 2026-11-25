@@ -1,0 +1,116 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:16:43+05:30",
+ "duration_s": 60.16,
+ "speech_source": "words",
+ "speech_share": 1.0,
+ "phrases": 1,
+ "voice_lufs": -17.2,
+ "yamnet": true,
+ "bed": {
+  "kind": "none",
+  "in_pauses_lu": null,
+  "under_voice_lu": null,
+  "duck_db": null,
+  "duck_confidence": null,
+  "floor_under_voice_lu": -15.5,
+  "music_share": 0.608,
+  "music_in_pauses": null,
+  "music_under_voice": 0.688,
+  "tempo_bpm": 112.1,
+  "beat_confidence": 13.37,
+  "steady_beat": true,
+  "moods": [],
+  "genres": [
+   "Music for children",
+   "Glockenspiel",
+   "Synthesizer"
+  ],
+  "brightness_hz": null,
+  "contour_db": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "energy_db": [
+   0.1,
+   -0.3,
+   0.4,
+   -0.1,
+   -0.1,
+   -0.3,
+   -1.0,
+   0.5,
+   -0.0,
+   0.6
+  ],
+  "arc": "flat"
+ },
+ "events": [
+  {
+   "t": 20.587,
+   "kind": "ding",
+   "label": "Ding",
+   "score": 0.059,
+   "level_lu": 5.0,
+   "stands_out_db": 6.1,
+   "dur_s": 0.2,
+   "on": []
+  }
+ ],
+ "risers": [],
+ "dropouts": [],
+ "silences": [],
+ "silence_share": 0.0,
+ "hits": {
+  "per_10s": 0.17,
+  "kinds": {
+   "ding": 1.0
+  },
+  "level_lu": 5.0,
+  "stands_out_db": 6.1,
+  "on_cut_share": 0.0,
+  "on_line_share": 0.0,
+  "on_beat_share": 0.0,
+  "in_pause_share": 0.0,
+  "start_hit": false,
+  "riser_per_10s": 0.0,
+  "riser_into_beat_share": null,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": null
+ },
+ "ending": {
+  "kind": "voice_to_end",
+  "voice_end_s": 60.16,
+  "tail_s": 0.0,
+  "silent_tail_s": 0.1,
+  "sting_t": null,
+  "fade_s": null,
+  "hard_cut": false
+ },
+ "cuts": [
+  11.667,
+  16.667,
+  19.667,
+  22.833,
+  24.5,
+  29.0,
+  36.167,
+  40.0,
+  41.667,
+  45.0,
+  47.333,
+  51.167,
+  54.333,
+  57.5,
+  59.0
+ ]
+}

@@ -946,10 +946,50 @@ export interface SoundSlot {
 
 /** A turn or reveal line and the hit type it gets. */
 export interface HitLine {
-  scene: string;
-  line: number;
+  scene: string | null;
+  line: number | null;
   type: string; // whoosh | pop | riser | ding | glitch | impact
-  text: string; // the line's Hinglish
+  text: string; // the line's Hinglish (may be empty for cut and end hits)
+  at: "line" | "cut" | "end"; // cut hits land on a picture cut, the end hit is the sting at the end
+  t: number | null; // time in seconds
+}
+
+/** A track a reference reel uses from Instagram's music library (we never put it in our file). */
+export interface SoundTrack {
+  title: string;
+  artist: string | null;
+  reel: string; // the reel's code or study id
+  creator: string | null; // Instagram username, no @
+  url: string | null; // the reel on Instagram (its audio name there opens "Use audio")
+  views: number | null;
+  start_ms: number | null; // where in the song the reel starts, when Instagram says
+}
+
+export interface SoundReferenceReel {
+  id: string;
+  creator: string | null;
+  views: number | null;
+  url: string | null;
+  seconds: number | null;
+}
+
+/** Where the sound was learnt from and what it set (decision 0036). */
+export interface SoundReference {
+  source: "look" | "study";
+  label: string;
+  reels: SoundReferenceReel[];
+  applied: LookApplied[];
+  tracks: SoundTrack[]; // most viewed first; [] when the reels use their own audio
+  notes: string[];
+}
+
+/** One measure of our mix next to the reference's. */
+export interface SoundMatchRow {
+  id: string;
+  label: string;
+  reference: string;
+  ours: string;
+  ok: boolean | null; // null = information only
 }
 
 export interface SoundPart {
@@ -959,6 +999,7 @@ export interface SoundPart {
   slots: SoundSlot[]; // ambience per scene, then the script's sound effects
   hits: HitLine[];
   checks: RetentionCheck[]; // the reel study's sound numbers (advice)
+  match: SoundMatchRow[]; // our mix measured like the reference; [] before mixing or without one
 }
 
 /** GET /api/stories/{id}/sound */
@@ -968,6 +1009,7 @@ export interface StorySound {
   hits: SoundSlot[]; // one slot per hit type in use: the story's hit palette
   parts: SoundPart[];
   mix_stale: boolean; // a pick changed since the parts were mixed
+  reference: SoundReference | null; // null: no reference reels
 }
 
 export interface ChooseSoundRequest {

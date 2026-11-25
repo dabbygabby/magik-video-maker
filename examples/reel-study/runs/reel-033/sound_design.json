@@ -1,0 +1,122 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:17:34+05:30",
+ "duration_s": 79.3,
+ "speech_source": "words",
+ "speech_share": 0.953,
+ "phrases": 25,
+ "voice_lufs": -17.0,
+ "yamnet": true,
+ "bed": {
+  "kind": "ambience",
+  "in_pauses_lu": -12.4,
+  "under_voice_lu": -12.4,
+  "duck_db": 0.0,
+  "duck_confidence": "low",
+  "floor_under_voice_lu": -21.1,
+  "music_share": 0.0,
+  "music_in_pauses": null,
+  "music_under_voice": 0.0,
+  "tempo_bpm": 88.8,
+  "beat_confidence": 2.19,
+  "steady_beat": false,
+  "moods": [],
+  "genres": [],
+  "brightness_hz": 1908.0,
+  "contour_db": [
+   -0.5,
+   -6.4,
+   0.5,
+   0.8,
+   -1.5,
+   1.2,
+   -2.5,
+   2.9,
+   4.4,
+   -3.8
+  ],
+  "energy_db": [
+   -2.3,
+   -2.8,
+   -0.2,
+   0.6,
+   -0.4,
+   -0.2,
+   1.2,
+   1.5,
+   1.9,
+   -1.9
+  ],
+  "arc": "builds"
+ },
+ "events": [
+  {
+   "t": 11.24,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 1.5,
+   "stands_out_db": 9.9,
+   "dur_s": 0.0,
+   "on": [
+    "line_end"
+   ]
+  },
+  {
+   "t": 23.01,
+   "kind": "other",
+   "label": null,
+   "score": null,
+   "level_lu": 5.4,
+   "stands_out_db": 14.5,
+   "dur_s": 0.29,
+   "on": [
+    "line_end"
+   ]
+  }
+ ],
+ "risers": [],
+ "dropouts": [],
+ "silences": [
+  {
+   "t0": 44.15,
+   "t1": 44.45
+  },
+  {
+   "t0": 47.55,
+   "t1": 47.85
+  }
+ ],
+ "silence_share": 0.008,
+ "hits": {
+  "per_10s": 0.25,
+  "kinds": {
+   "other": 1.0
+  },
+  "level_lu": 3.5,
+  "stands_out_db": 12.2,
+  "on_cut_share": 0.0,
+  "on_line_share": 0.0,
+  "on_beat_share": 0.0,
+  "in_pause_share": 0.0,
+  "start_hit": false,
+  "riser_per_10s": 0.0,
+  "riser_into_beat_share": null,
+  "dropout_before_hit_share": null,
+  "dropout_s": null,
+  "gap_s": 11.77
+ },
+ "ending": {
+  "kind": "voice_to_end",
+  "voice_end_s": 78.75,
+  "tail_s": 0.55,
+  "silent_tail_s": 0.03,
+  "sting_t": null,
+  "fade_s": null,
+  "hard_cut": false
+ },
+ "cuts": [
+  8.167,
+  59.833
+ ]
+}

@@ -148,6 +148,17 @@ more) or `moving`. `labels` has one dominant label per second (a second with a c
 `zooms_per_10s` and `pans_per_10s` count runs, `camera_move_share` is the share of seconds with a zoom or pan,
 `still_share` the share that does not move, `mean_motion` the average grey difference between steps.
 
+## How the sound is designed (sound_design.json)
+
+`sound_design.py` measures how a reel's sound is mixed and where it lands, so ReelGen's Sound step can match it with its
+own royalty-free sounds (ReelGen decision 0036); it never copies the audio. Saved as `runs/<reel>/sound_design.json` (in
+git). By hand: `python game/sound_design.py <reel>` or `python game/sound_design.py all [--force]`; it needs the kept
+media like media.py. It reads K-weighted loudness (LU against the voice) in voice-free pauses (the words and Silero VAD
+together), the bed's kind, level between lines and under the voice, its ducking (40-110 Hz), tempo with a beat-clarity
+score, YAMNet mood and genre, brightness and level per tenth; every hit's kind, loudness and what it lands on (cut, line
+start, pause, hook, turn, payoff, CTA, start, end); risers into a moment, drops of the bed before a hit, silences; and the
+ending (sting, cut to silence, fade, music tail, voice to the end).
+
 ## One reel, start to finish (what the runner does; the same steps can be run by hand)
 
 1. **Break it down** (`breakdown.py`): audio, a screenshot per second, a transcript with word times → `out/<name>/`.

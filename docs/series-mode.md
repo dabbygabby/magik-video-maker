@@ -57,6 +57,10 @@ work/<story>-p<N>/                  one job per part (normal Job; job.extra = {"
 - Mix (ffmpeg): ambience per scene at −20 dB under the voice with 0.5 s fades and a short crossfade between scenes,
   ducked a further 4 dB while the voice speaks; each SFX at its line's start (−8 dB, peak-limited); the final mix
   loudness-normalised to −16 LUFS, true peak −1.5 dB.
+- These are the defaults. With reference reels (the look's, else the reel study's best of the format; decision 0036)
+  the studio's Sound step takes the levels, ducking, hit rate and places, bed contour and ending from their measured
+  sound (`reelgen/sound_profile.py`, `reelgen/sound_match.py`, rule `sound.match-reference`) and names their
+  Instagram track for the creator to add; the reference's audio is only measured, never mixed in.
 
 ## Design kit v2 (story bible additions, drawn once with Opus, previewed, approved by the creator)
 - **Rig upgrade:** every character's standing and three-quarter drawings have `#leg-l`, `#leg-r` groups
