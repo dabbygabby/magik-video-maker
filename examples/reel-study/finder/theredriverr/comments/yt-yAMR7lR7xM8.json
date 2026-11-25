@@ -1,0 +1,873 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/yAMR7lR7xM8",
+  "title": "The Possessed Wife💀#horror #ytshorts #shorts #shivamsingh",
+  "views": 1389815
+ },
+ "fetched_at": "2026-11-26T04:11:58+05:30",
+ "sorted_at": "2026-11-26T04:12:08+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0345826,
+ "count": 100,
+ "why_counts": {
+  "own_story": 0,
+  "theory_or_question": 20,
+  "where_from": 0,
+  "tag_or_send": 0,
+  "correction": 2,
+  "part_2": 4,
+  "praise": 4,
+  "other": 70
+ },
+ "why_share": {
+  "own_story": 0.0,
+  "theory_or_question": 0.2,
+  "where_from": 0.0,
+  "tag_or_send": 0.0,
+  "correction": 0.02,
+  "part_2": 0.04,
+  "praise": 0.04,
+  "other": 0.7
+ },
+ "summary": "Most people wrote to joke about the video. They laughed at the scary scene, said they would run or chant Hanuman Chalisa, and made the \"cameraman never dies\" quip. Many said it was funny rather than scary, called it AI, or guessed the woman was only going to the toilet. A smaller group praised the voice or the creator and asked for long videos or the struggle story.",
+ "asks": [
+  "Long video",
+  "Struggle story",
+  "Horror, not comedy",
+  "Real footage at the end",
+  "Say it's AI"
+ ],
+ "top": {
+  "own_story": [],
+  "theory_or_question": [
+   "Ugz6v8gX-GT2_7BDkNl4AaABAg",
+   "UgyqUwX3ZJoOre6OqT54AaABAg",
+   "UgwOqycLwYrg2Jql7Gt4AaABAg"
+  ],
+  "where_from": [],
+  "tag_or_send": [],
+  "correction": [
+   "UgwaMV-4PdIMUHvX0Dt4AaABAg",
+   "UgxoXdtWMpcpNmif_UF4AaABAg"
+  ],
+  "part_2": [
+   "Ugzb6tUN3GrdjS8OfHN4AaABAg",
+   "UgwtUxzKwpozTpyShux4AaABAg",
+   "Ugy5BM9ApxnqiDJWgm94AaABAg"
+  ],
+  "praise": [
+   "Ugy7TFjMRsbg8sjkZL54AaABAg",
+   "UgxPcyzQbGlrrT0Uqsh4AaABAg",
+   "UgxNvq_TXrb7gH2DTYx4AaABAg"
+  ],
+  "other": [
+   "Ugyvpp41wx4xemsITRl4AaABAg",
+   "Ugxq624in2giF5x8f9F4AaABAg",
+   "Ugy_GPQCFeD8t4-eSaR4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "Ugyvpp41wx4xemsITRl4AaABAg",
+   "text": "Video bi dalta ho or bolta ho mt dekhna 😅😅😅😅",
+   "likes": 802,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxq624in2giF5x8f9F4AaABAg",
+   "text": "Camera man never dies",
+   "likes": 554,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz6v8gX-GT2_7BDkNl4AaABAg",
+   "text": "Bechari hagne gayi hogi. Uski privacy disturb kar dii 😂😂😂😅😅😅😅😅",
+   "likes": 276,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyqUwX3ZJoOre6OqT54AaABAg",
+   "text": "Are hagane gai hogi😂😂",
+   "likes": 172,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugy_GPQCFeD8t4-eSaR4AaABAg",
+   "text": "Bhai sumit hi bol raha hu thank you all watching this video  app ko jan k khushi hogi ki m jinda hu bhai 😎😎",
+   "likes": 143,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw2-YZPXutEt3DH5sV4AaABAg",
+   "text": "Bro's video 🤡\nBro's baate💀☠️",
+   "likes": 129,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyHKsoBm8o6Y7XxaOx4AaABAg",
+   "text": "Comment section ❎ bhoot protection section ✅",
+   "likes": 118,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwOqycLwYrg2Jql7Gt4AaABAg",
+   "text": "😂😂Bol do ki AI hai 😂😂",
+   "likes": 78,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxpPRtZPXw78aA7t194AaABAg",
+   "text": "Mujhe to hasi aageya 😂😂😂😂",
+   "likes": 48,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwDEEhY4CgXUt43OBZ4AaABAg",
+   "text": "Wahi se ek patthar utha ke marte 😁kyo ki jaan pyaari hai 😊",
+   "likes": 35,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz755eTrxIwSAC6tO54AaABAg",
+   "text": "Under 1min gang \n👇",
+   "likes": 34,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwaMV-4PdIMUHvX0Dt4AaABAg",
+   "text": "The fact you realise Human eyes doesn't glow in dark ☠️",
+   "likes": 25,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugzb6tUN3GrdjS8OfHN4AaABAg",
+   "text": "Long video?",
+   "likes": 25,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgxM6KEXaH6GxTNVNUJ4AaABAg",
+   "text": "Agr ye horror hai to to shivam bhai handsome hai 😂😂😂",
+   "likes": 24,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwokFWbpIl41U2HePZ4AaABAg",
+   "text": "Ram Ram bhai ❤",
+   "likes": 20,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyR_Rw-FbuOXHRV9zx4AaABAg",
+   "text": "Bhai pehli baar mein dil muh mein aa gaya yaar 😅😂😂😂😂",
+   "likes": 17,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzXIhfK-1f7ipZWWu54AaABAg",
+   "text": "Are chotu Tu phir se aagya 😂",
+   "likes": 16,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxI9mS8beGM6aY6hfh4AaABAg",
+   "text": "Jada mat bol bhai guda bahut hai 😅😅😅",
+   "likes": 16,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy7TFjMRsbg8sjkZL54AaABAg",
+   "text": "Video se jyada voice horror hai 😮😮😮😮",
+   "likes": 12,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzC2BFGj7PSr2eq0sl4AaABAg",
+   "text": "Shivam bhai bol do ki ye AI hai 😂😂😂😂😂",
+   "likes": 11,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxKq3A8sSt62cbgcNd4AaABAg",
+   "text": "AI 😂",
+   "likes": 11,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzEwCMJkK_69WmVB3N4AaABAg",
+   "text": "Nhi nhi dar nhi laga shivam bhai 😁",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzM5Y1R9Zv-H6lbh_94AaABAg",
+   "text": "Oye ye to shalu hai kichad me gir gayi ho gayi bechari koi narakpalika ko phone lagao 😂",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy4BpN6ZWOZqScftY54AaABAg",
+   "text": "Under 1 min gang🗿",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxPcyzQbGlrrT0Uqsh4AaABAg",
+   "text": "Bhai   aap tho alag hi   leval ke bande hoo😅",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugzppsqhbm59H3AT7_d4AaABAg",
+   "text": "No like fail in exam 😂🤡\nDon't take risk☠️🗿",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyDFFJWKhItX42v72V4AaABAg",
+   "text": "Bhaiya vastegene huiyaa aur bhag jata 😂😂😂",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwtUxzKwpozTpyShux4AaABAg",
+   "text": "Struggle story ❤",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugya7-tumZVKChSijm94AaABAg",
+   "text": "Is the wife possessed or she is practicing music song Ahhhh😅😂",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzqlzSjjKhaBcfmFFZ4AaABAg",
+   "text": "Bhai divorce 😂😂",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw0-bXhr78Mm7VLGIt4AaABAg",
+   "text": "Are hagne gai hogi😅",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwDgwFKPwbvzgPC_vJ4AaABAg",
+   "text": "Sundar bhai imu lag rhi😂",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy-7MoZ2Mswu-wvED14AaABAg",
+   "text": "Daud uske paas jaake 2 jhapad marta , wo behosh ho jati phir kandhe pe uthke ghar le jata",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzVuJzU4ZiDjnpdX4Z4AaABAg",
+   "text": "Usko hagas lag rahi thi isliye wo khet hagne gayi thi aur tumne dekh liya to woh chillane lagi",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxQXX8RaVi53I5DNIp4AaABAg",
+   "text": "Me as him - Shree hanuman chalisa suru kar duga",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxNvq_TXrb7gH2DTYx4AaABAg",
+   "text": "Best of luck your next video 👍🏻👍🏻",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzVUT3hdwCqeTJ7Upt4AaABAg",
+   "text": "Divorce sidha divorce 😂😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzfUE1XFlvf9hCXzMx4AaABAg",
+   "text": "Aap majak nehi kaar raahe lekin mein majak se hi dekh raaha hu🤣🤣🤣",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyhbYh7d_9mreM_-iR4AaABAg",
+   "text": "😂😂😂dar ka toh ni pata lekin maza a gaya",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzaNZ_hmrCa6dY17Sx4AaABAg",
+   "text": "😂Bhai ke rongate khade ho gaye 😂dikh to nahi raha hai 😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwPzQLAYF6C7yDgsFJ4AaABAg",
+   "text": "me to subh tak mandir me wait krta",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyN3_uPM_Z0BCQGpcZ4AaABAg",
+   "text": "Mr rongte nh khde hue 😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzokw5mXRVpliqMYkd4AaABAg",
+   "text": "aap aisa shorts banate ho jisme last me real footage rahti hai wo dekhne me acha lagta please aise hi shorts dala karo",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzBR48wZ7-B6cqlhKF4AaABAg",
+   "text": "Gand me guda was epic 😂😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy5BM9ApxnqiDJWgm94AaABAg",
+   "text": "Long video dalo n bhai",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwhprTmYvtiKp1Usop4AaABAg",
+   "text": "Shopping karni hai ussse😅😅😅",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugxzbx_esPBv6KCemH94AaABAg",
+   "text": "Camera mein never dies ok",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxKfEWNJCW-Ol0BhDZ4AaABAg",
+   "text": "Kis kis ki shuru mein faat gayi😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzswdFT6SjmHIjTk2F4AaABAg",
+   "text": "Kamjor dil wale es video se dur rahe 😂😂😂😂😂😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwms248-s7GiXMTOIN4AaABAg",
+   "text": "Yeah toh granny hai jab uska taddy lelta hai tab aisa karti hai 😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzS8xUsZr-HwSE7NAt4AaABAg",
+   "text": "Mujhe to ye dekh ke hasne ki aayaa😂😂😂 kaise hass rahi hai😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwhq4YS8ASUonag67l4AaABAg",
+   "text": "Hello bol rhi h wah 😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxfhvdRvTvNhIWo2uN4AaABAg",
+   "text": "Bhai yaar meri toh sach me thodi si phat gayi jab woh chillayi 😢",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzCMq7LEviBWqdyfhF4AaABAg",
+   "text": "bro' s wife is looking good 😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyprBwp75BHKcwyqBN4AaABAg",
+   "text": "Uske pass Jake ek kich ke deta 😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzO6WvWKA_ki7hd3VJ4AaABAg",
+   "text": "Sach m ajeeb h socho uss ladke ki kya halat ho rhi hogi uss time 🥲 oor uski wife ki 🙂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzQC-1PWNXTPzNAAjV4AaABAg",
+   "text": "Ghost be like :- Abe yrr mera hagte huye kyu bana rha h 🤣",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgySXn80NSuFz3PlHld4AaABAg",
+   "text": "Are mai to khud 2 bje dekh raha hu subha ke 😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxqd-vl0klu95S4l3d4AaABAg",
+   "text": "My kitsune combo beat ghost 😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxKCsdnQsfYlxWJ12Z4AaABAg",
+   "text": "Bhai ap ki nahi fa ti haaa kya shote karta huuu 😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxyS8VeRBKg9IoCS7N4AaABAg",
+   "text": "Meeeeeeowww was epic 😅😂😂😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyAxfsKoe7ax6-MsrN4AaABAg",
+   "text": "Bhai abhi uski shadi hone wali thi wobhi bhag gaya 😅😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzitAhhp5JxudaNtFR4AaABAg",
+   "text": "Bhai horror videos bnao na ye comedy video h😂😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy6X0kPaRqe234fZO94AaABAg",
+   "text": "Bhai tere me guda hai 😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzFWLSuFyDrCIISFIh4AaABAg",
+   "text": "Bhai dusri shaadi karne boldo😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx6npvU1i81zHQCcV14AaABAg",
+   "text": "Bhai completely AI 😂😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwAQ3hmFCcGmnT78Bd4AaABAg",
+   "text": "Arey bhai wo hagne aayi thi 😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxF5eUal2Roay9GxHl4AaABAg",
+   "text": "Mai agar Sumit hota toh bolta ki yeh AI hai",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgylQNwgMXPGN3HHJsZ4AaABAg",
+   "text": "Best option hanuman chalisa parke bhagta",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxe9o_M2FVcvTNvuzR4AaABAg",
+   "text": "Ma to wahi sa ada fak ka marta chal sada 😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwrO15xHhiezCnwxfB4AaABAg",
+   "text": "struggle story daal de bhai 🤷‍♂️",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugxqj-LxS6Rk0hmM_Rh4AaABAg",
+   "text": "bhai agr sch m use kuch hua h to.....kya farak pdta hai apn kya krte....uspr depend krta hai wo kya krti😂😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzZVLA4tORrCmq2HJd4AaABAg",
+   "text": "Camera man never dies 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyKPr6luQOgBqPjQOx4AaABAg",
+   "text": "😅😅😅Ye alag hi level ki bandi thi 😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxaI0vOpC8Ziy6LNYZ4AaABAg",
+   "text": "Trekking karne jaa rahi hai bhai😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwO_XWCKmwf8d7OVKR4AaABAg",
+   "text": "Camera man be like - Jaan Jaye jay,Par camera na jaaye😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzVF8GXGBG90uLbwy94AaABAg",
+   "text": "Bhai tu horror videos dikhata hai yaa  funny videos😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz4EKwc_cT3Pwk85A54AaABAg",
+   "text": "AI hai bhai. 😂😂\nAankh say samjh aa rha, aisi chamak 😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugzowelv3SYlSXMSIZB4AaABAg",
+   "text": "Ma to on the spot one tap dete😂😂😂😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxoXdtWMpcpNmif_UF4AaABAg",
+   "text": "Fun fact: Human eyes don't glows, even at night☠️",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugx-F_YoXSpBv5KeUnt4AaABAg",
+   "text": "Pichwade me guda ho was epic 😅😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxkuWl6_pBoRe9nS1Z4AaABAg",
+   "text": "Obla hua anda mang rhi hai dedo 😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxndqLkbS0m54WmJ0B4AaABAg",
+   "text": "Ai video se nhi darta mai😅😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugz154OzZrMncIvDgs14AaABAg",
+   "text": "Abe dar nahi lag raha hashi aa raha hai 😅😅😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwzD26u3aGzTA7uFH94AaABAg",
+   "text": "Serious situation Mein Hansi Aati Hai 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgydedllA97Rg1Z0B1h4AaABAg",
+   "text": "Bhai itni mirchi h ki video toh dekhni h chahe phone ko chhupa ke hi kyu na😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwbyrd0JOX7o5TPdHt4AaABAg",
+   "text": "Bahi mai to zor zor se Hanuman Chalisa padh ne lagta 😂😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugys1zL1z0L0_GfCXOJ4AaABAg",
+   "text": "Last short before sleeping 💀",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwpiu5SP4U5JNmFQxZ4AaABAg",
+   "text": "Bhai have gayi hogi. Uski privacy disturb kar dii😅😅😅😅😅😅😅😅😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxDg47LV9SruuqcCut4AaABAg",
+   "text": "Isi liye maike walo ne dahej me fortuner di thi 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx8ajViQWauguQtXmt4AaABAg",
+   "text": "😂😂😂😂. Yah kiski biwi nahin Hai😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyUxoK5DmJVoMsW2YB4AaABAg",
+   "text": "Bohat dardnaak Manjar tha bhai😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzsSQZ7-M5K-DGRN0l4AaABAg",
+   "text": "Bhai vo hagne hai ho gi 😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwxHBNHCDPp96tUwHZ4AaABAg",
+   "text": "those who says that cameraman never dies                                           meanwhile her you are already in my genjutsu 💀",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxQ_nNiVg2jaPro_RJ4AaABAg",
+   "text": "Bhai vo hgg ne Gyi hogi yrr bichari ko utha diya 😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxC6V00I8pPi_Bng2x4AaABAg",
+   "text": "Are bhaiya rahte rahte nahin uthate😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwbjGt9VUpgXaap1iZ4AaABAg",
+   "text": "o bhai obhai o bhai main to paad diya😂😂😂😂😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxj7MWKJC8ova1kzsJ4AaABAg",
+   "text": "Isse achhi bhoot ki awaz toh mera dost nikal leta hai 😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyA923vYZVnnc0Fv-F4AaABAg",
+   "text": "He he karke hass dele Rinkiya ke papa😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwTpT7r6QvfEJ-G1yt4AaABAg",
+   "text": "Hanuman chalisa x alderine power run 😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  }
+ ]
+}

@@ -1,0 +1,5331 @@
+{
+ "channel": "speakez",
+ "updated_at": "2026-11-26T04:35:14+05:30",
+ "instagram": {
+  "ran": true,
+  "why": "read 3 seed creators"
+ },
+ "last_run": {
+  "found": 18,
+  "new": 9,
+  "checked": 11,
+  "kept": 9,
+  "screened_out": 9,
+  "instagram": "read 3 seed creators",
+  "seconds": 180.0,
+  "at": "2026-11-26T04:31:03+05:30"
+ },
+ "creators": {
+  "yt:UC-XYsDNh4-886rMNLnnwR_w": {
+   "median": 5650,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC0qFOi-fHPpZWLq0mrGpD6A": {
+   "median": 401,
+   "n": 27,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC0xHrJNbxHmFnUP-49WYM-Q": {
+   "median": 39500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC4hP8KVa7cBASS7lnLDuISA": {
+   "median": 51000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC696pa_y91WS87-thePZodg": {
+   "median": 1300,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC6qxI-323FZlQfG_r4cLmVA": {
+   "median": 1200,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC7AyUr6ra_E_IJQuaQoI8kw": {
+   "median": 409500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC7Yb5hzFegbnEeBIs_HXrcg": {
+   "median": 18500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC7geKfz2-IH0rsgRBtHTm0g": {
+   "median": 1150,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC7zZ2-Q_oxbUaoMVL0z51wg": {
+   "median": 16000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC8Iw9xlkUB2ArNe0_Bd4NbA": {
+   "median": 62500,
+   "n": 12,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC8JDsefCLwWkzvdVPjtODtA": {
+   "median": 96000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC9l7tHD7VC4orBaP26Ad2JQ": {
+   "median": 16500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCA-mWX9CvCTVFWRMb9bKc9w": {
+   "median": 15000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCEW_Fg9lQ2VaS7DLVma01Cg": {
+   "median": 243500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCGbdlhh2pIktyUrdIGybYvQ": {
+   "median": 3150,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCGdPm5Aq081vVD7ih9jZf6Q": {
+   "median": 1750000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCGo0VEAAJW0o0FZdQ-wmTmQ": {
+   "median": 115500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCH3FGR1KE2KTzyv4q9Uf5ZQ": {
+   "median": 1500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCHcWIp_7HdTlBAYUMAl1V_w": {
+   "median": 212500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCIPOgIc_GddQeweg1OQsdWQ": {
+   "median": 489,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCJ3bP9Qzj6niNXOCkNdVpOQ": {
+   "median": 35500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCJsUvAqDzczYv2UpFmu4PcA": {
+   "median": 289500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCKECjkcQJCU7iH0Woec_Glw": {
+   "median": 1200,
+   "n": 26,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCKNTZMRHPLXfqlbdOI7mCkg": {
+   "median": 14000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCKTzJB909lezSU1YCkt3CXw": {
+   "median": 96000,
+   "n": 3,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCKZozRVHRYsYHGEyNKuhhdA": {
+   "median": 77500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCKq6hWvACWSgFV3o8L_q7OA": {
+   "median": 10500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCLWQ0CtWrmHHvkUuDREIgYw": {
+   "median": 1053000,
+   "n": 2,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCLZXU03ItPHz7rTfeQCIjhg": {
+   "median": 195,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCMprKjk8GnU8uD1-AgQ_Hgw": {
+   "median": 915000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCNEHZCiElBXoo3L9uBpfzsg": {
+   "median": 25500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCOMFfkjCYrZvBWRoRRV99hQ": {
+   "median": 1600,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCPkctgt1mTeJWTGj4tq4dPQ": {
+   "median": 9150,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCPwA50hMAxstY9YAvABXrUw": {
+   "median": 77000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCQLIPn4FLhYb4U_N_soOabQ": {
+   "median": 73,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCR9aFwQQm7cDzrHMOPsAvaA": {
+   "median": 2700,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCRPdsCVuH53rcbTcEkuY4uQ": {
+   "median": 20000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCSqIrogzuWTcTDpjVXu2hug": {
+   "median": 4000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCU0K-oStnmDQ_IhVfuf8miQ": {
+   "median": 1650,
+   "n": 24,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCUX5AP1M0mBbgUi_WklPbOQ": {
+   "median": 23000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCW9mWMqOBstChu9cf5tGpDQ": {
+   "median": 1400,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCWxrbyB8UCJ0a8fWTmE5mYQ": {
+   "median": 1600,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCX6S71YiSkrEnJ_zcIKaI9g": {
+   "median": 111500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCXKgW2t4vHW3bNxAg8lOO8g": {
+   "median": 1600,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCY6N8zZhs2V7gNTUxPuKWoQ": {
+   "median": 41500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCYk5eT8VCQJT4adHlidDtAg": {
+   "median": 1400,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCZQDF0x18Xe6RZayvod99zA": {
+   "median": 103000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UC_0xBUVs9v0xVul5IyvxHjg": {
+   "median": 2350,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCaUmcYaXNo6z_Vxu3wjlX9w": {
+   "median": 8000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCb0CLoN74u1qvStoz1Dt6xQ": {
+   "median": 54000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCb2YDY7emI3GSquuSf4Lzcg": {
+   "median": 1050,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCb8ovQyBpUBITyTOH75CluA": {
+   "median": 4250,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCdA9Lly7zYLds1YjqTei7MQ": {
+   "median": 1500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCfxNmqdq50Uq55-tJu7W8KA": {
+   "median": 6200,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCgOLVKaaxACx0whrp3nM9ag": {
+   "median": 701,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCh6wT1M9abL0wiJz4eZTwdw": {
+   "median": 1500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UChDzqpxhZBVggy0VDCD-bGQ": {
+   "median": 13000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UChUGHMKrxX5tyuIkVIOlS0A": {
+   "median": 880,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCinyEr-Fly9Yp1zMFx_D0cQ": {
+   "median": 3400,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCivK9c0B5TWGDPJJzEc6hDg": {
+   "median": 479,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCjNmQ6frYwP0WDE7GJrn_WA": {
+   "median": 65500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCmZr0NJBHfmwkA_OZXrYkDQ": {
+   "median": 49500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCmnqAqzci6BTETm58Njxt6Q": {
+   "median": 139000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCnYKRFQRndE3Wq1eLRQLfWw": {
+   "median": 4600000,
+   "n": 25,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCp-OnE_IYzSvbKg0dRcLAhg": {
+   "median": 2950,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCpWT_QfKk7BJIpn709YgsYA": {
+   "median": 6350,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCsQoiOrh7jzKmE8NBofhTnQ": {
+   "median": 118500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCt6lCFd0rS_y8Td1nHA1A4w": {
+   "median": 24500,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCtfGeajVyAeSBJVkk7mtn9w": {
+   "median": 1350000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCwY-9SHRHgB51NJPlmTwXTA": {
+   "median": 13000,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCzDmmN7Wp2FgKv2P7VfbRhA": {
+   "median": 6150,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCza8Qod4N6OX1gF5U56JZnQ": {
+   "median": 829,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  },
+  "yt:UCzdMY6Qsv9CrsNCPgtZlrIw": {
+   "median": 7750,
+   "n": 30,
+   "at": "2026-11-26T04:11:19+05:30"
+  }
+ },
+ "candidates": [
+  {
+   "platform": "instagram",
+   "video_id": "DZddnLvOmMC",
+   "title": "Hiroki Tomiyasu, a broccoli farmer in Hokkaido, Japan, has automated much of his 100-hectare operation using ChatGPT and",
+   "found_by": [
+    "seed: @rowancheung"
+   ],
+   "url": "https://www.instagram.com/reel/DZddnLvOmMC/",
+   "thumbnail": "https://instagram.fblr1-8.fna.fbcdn.net/v/t51.71878-15/722994095_4438209683121032_228170479354245394_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=MzkxNzQxNzQ4Njg5NDEyOTkyMjE1NDA2MjMyOTEwOTQ3ODE%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjY0MC5zZHIudmlkZW9fbmZyYW1lX2NvdmVyX2ZyYW1lLkMzIn0%3D&_nc_ohc=-8532ttzma0Q7kNvwH2lJLD&_nc_oc=Adp-Nw_I1Mf7eTPP5NeK9cs-1_SGo38iUpj9YvS8dyzozHAK-81O4TCLyRosKW_5S3-_6zK8SwVWL-XP-UV_tVBO&_nc_ad=z-m&_nc_cid=1174&_nc_zt=23&_nc_ht=instagram.fblr1-8.fna&_nc_gid=Z9dMDhcHLKbNl3kvuqfq1A&_nc_ss=7a32e&_nc_ct=RQosPBUIFQglBAAAAA&oh=00_AQSjV6Lr2iWXTWyWUZ4P1OKSDBu2uppwnau7HEK3E-ywIQ&oe=6B0D43A0",
+   "caption": "Hiroki Tomiyasu, a broccoli farmer in Hokkaido, Japan, has automated much of his 100-hectare operation using ChatGPT and Codex, despite having no background in engineering or agriculture.\n\nA former public servant who taught himself to farm, Tomiyasu uses AI to diagnose crop diseases from photos, bui",
+   "usual_views": 71200,
+   "usual_n": 12,
+   "id": "ig-DZddnLvOmMC",
+   "creator": "rowancheung",
+   "creator_name": "Rowan Cheung",
+   "views": 1322946,
+   "likes": 91907,
+   "comments": 339,
+   "shares": 29703,
+   "duration": 72.9000015258789,
+   "posted": "2026-06-11",
+   "remixed": false,
+   "language_code": "en",
+   "age_days": 168,
+   "like_rate": 69.5,
+   "comment_rate": 0.3,
+   "share_rate": 22.5,
+   "views_vs_usual": 18.58,
+   "frames": [
+    "2.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "A presenter on a studio mic discusses a farmer automating his broccoli farm with ChatGPT and Codex; a real AI-win story with no-code flavor.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:30:50+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:28:03+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 16.9,
+   "why": [
+    "18.6× the creator's usual views (median of 12 reels: 71.2K)",
+    "69.5 likes per 1,000 views (top 20% here)",
+    "0.3 comments per 1,000 views",
+    "22.5 shares per 1,000 views (top 20% here)",
+    "tech: fits the channel",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "RshyfhbaNHA",
+   "title": "I Built a $10,000 3D Website with FREE AI Tools in 5 Minutes! 🚀 #coding #vibecoding #3danimation",
+   "found_by": [
+    "search: no code AI app story"
+   ],
+   "url": "https://www.youtube.com/shorts/RshyfhbaNHA",
+   "id": "yt-RshyfhbaNHA",
+   "thumbnail": "https://i.ytimg.com/vi/RshyfhbaNHA/hq2.jpg",
+   "creator": "BuildWithAlbert",
+   "creator_name": "BuildWithAI",
+   "creator_url": "https://www.youtube.com/@BuildWithAlbert",
+   "creator_id": "UCU0K-oStnmDQ_IhVfuf8miQ",
+   "subscribers": 1970,
+   "views": 420709,
+   "likes": 9093,
+   "comments": 841,
+   "duration": 25,
+   "posted": "2026-08-10",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "Learn how to build interactive 3D luxury websites with smooth scroll animations using Google Flow, MotionSites.ai, and Claude Code—completely free and with zero coding experience!\n\n🔥 TOOLS USED IN THIS VIDEO:\n• MotionSites AI:\n• Google Flow : \n• Claude Code AI Assistant\n\n📌 WHAT YOU'LL LEARN:\n0:00 - ",
+   "age_days": 108,
+   "like_rate": 21.6,
+   "comment_rate": 2.0,
+   "share_rate": null,
+   "usual_views": 1650,
+   "usual_n": 24,
+   "views_vs_usual": 254.98,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Presenter in a webcam inset over laptop and screen recordings shows building a 3D website with free AI tools (Google Flow, Claude Code), no coding needed; English captions.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:29+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 15.8,
+   "why": [
+    "255.0× the creator's usual views (median of 24 Shorts: 1.6K)",
+    "21.6 likes per 1,000 views",
+    "2.0 comments per 1,000 views (top 20% here)",
+    "tech: fits the channel",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "instagram",
+   "video_id": "DYj6ipGFFvb",
+   "title": "Internet art critics just took the biggest L of the year 💀⁠",
+   "found_by": [
+    "seed: @mr.eflow"
+   ],
+   "url": "https://www.instagram.com/reel/DYj6ipGFFvb/",
+   "thumbnail": "https://instagram.fblr1-4.fna.fbcdn.net/v/t51.82787-15/704672361_17994689477955645_8016622759935451409_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=MzkwMTIxOTE2OTUxODI0Njg3NTE3OTk0Njg5NDcxOTU1NjQ1.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMifQ%3D%3D&_nc_ohc=uVAmpvJktDYQ7kNvwGSdRTJ&_nc_oc=AdqXRZPAQvqpI_1RJCqAcEOs0AKNpj9zC7oi5p_bsvDhUGpq_h9GqtBU8SCeg9iqdQzab_MaHVC7MfMTq-IkR6Ys&_nc_ad=z-m&_nc_cid=1174&_nc_zt=23&_nc_ht=instagram.fblr1-4.fna&_nc_gid=MjZFd6ZzqYuvv5oa7axPAg&_nc_ss=7a32e&_nc_ct=RQosPBUIFQQlBAAAAA&oh=00_AQTTl4mVS8qRp-PgO_eQupUsn14CI4lHvPG15SaQhKJi8A&oe=6B0D2D6B",
+   "caption": "Internet art critics just took the biggest L of the year 💀⁠\n⁠\nA user on X posted a REAL Monet painting, slapped an \"AI Generated\" tag on it, and asked people to critique it.⁠\n⁠\nPeople wrote whole essays about how the painting was \"soulless,\" \"lacked human touch,\" and \"obviously a computer.\" But they",
+   "usual_views": 33800,
+   "usual_n": 12,
+   "id": "ig-DYj6ipGFFvb",
+   "creator": "mr.eflow",
+   "creator_name": "Matt Wolfe",
+   "views": 1703847,
+   "likes": 116118,
+   "comments": 1273,
+   "shares": 36132,
+   "duration": 46.875,
+   "posted": "2026-05-20",
+   "remixed": false,
+   "language_code": "en",
+   "age_days": 190,
+   "like_rate": 68.2,
+   "comment_rate": 0.7,
+   "share_rate": 21.2,
+   "views_vs_usual": 50.41,
+   "frames": [
+    "2.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Host in headset commenting on viral X post about a real Monet labeled AI; labeled AI news, but about art criticism, not everyday work or savings.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:30:59+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:28:03+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 15.5,
+   "why": [
+    "50.4× the creator's usual views (median of 12 reels: 33.8K)",
+    "68.2 likes per 1,000 views (top 20% here)",
+    "0.7 comments per 1,000 views (top 20% here)",
+    "21.2 shares per 1,000 views",
+    "partly fits: Host in headset commenting on viral X post about a real Monet labeled AI; labeled AI news, but about art criticism, not everyday work or savings.",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "C29zBvMhxuA",
+   "title": "The ChatGPT Prompt That Turns It Into a Ruthless Mentor 👇",
+   "found_by": [
+    "search: ChatGPT hack real story"
+   ],
+   "url": "https://www.youtube.com/shorts/C29zBvMhxuA",
+   "id": "yt-C29zBvMhxuA",
+   "thumbnail": "https://i.ytimg.com/vi/C29zBvMhxuA/hq2.jpg",
+   "creator": "mdscae",
+   "creator_name": "mdscae",
+   "creator_url": "https://www.youtube.com/@mdscae",
+   "creator_id": "UCHcWIp_7HdTlBAYUMAl1V_w",
+   "subscribers": 697000,
+   "views": 5003288,
+   "likes": 148666,
+   "comments": 2100,
+   "duration": 27,
+   "posted": "2026-02-25",
+   "language_code": "en-US",
+   "captions_orig": [
+    "de-DE",
+    "en",
+    "es-US",
+    "fr-FR",
+    "hi",
+    "id",
+    "it",
+    "pt-BR"
+   ],
+   "caption": "The ChatGPT Prompt That Turns It Into a Ruthless Mentor 👇\n\nA creator shared a prompt she calls a game changer for getting brutally honest feedback from ChatGPT.\n\nThe prompt:\n\n“You are my ruthless mentor. Don’t sugarcoat anything. If my idea is weak, call it trash and tell me why. Your job is to test",
+   "age_days": 274,
+   "like_rate": 29.7,
+   "comment_rate": 0.4,
+   "share_rate": null,
+   "usual_views": 212500,
+   "usual_n": 30,
+   "views_vs_usual": 23.54,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Filmed podcast clip with captions of a woman explaining a ChatGPT prompt for brutal feedback; practical AI use for everyday work.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:20+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 14.7,
+   "why": [
+    "23.5× the creator's usual views (median of 30 Shorts: 212.5K)",
+    "29.7 likes per 1,000 views",
+    "0.4 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "nwlDFb3ppqM",
+   "title": "The best AI Tools to use today",
+   "found_by": [
+    "search: AI tools everyday life"
+   ],
+   "url": "https://www.youtube.com/shorts/nwlDFb3ppqM",
+   "id": "yt-nwlDFb3ppqM",
+   "thumbnail": "https://i.ytimg.com/vi/nwlDFb3ppqM/hq2.jpg",
+   "creator": "danmartell",
+   "creator_name": "Dan Martell",
+   "creator_url": "https://www.youtube.com/@danmartell",
+   "creator_id": "UCA-mWX9CvCTVFWRMb9bKc9w",
+   "subscribers": 3180000,
+   "views": 933769,
+   "likes": 34080,
+   "comments": 323,
+   "duration": 20,
+   "posted": "2025-12-18",
+   "language_code": "en-US",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "",
+   "age_days": 343,
+   "like_rate": 36.5,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "usual_views": 15000,
+   "usual_n": 30,
+   "views_vs_usual": 62.25,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "A man speaks to camera at a desk with a microphone, with captions listing AI tools like AI secretary and video clone, matching AI for everyday work.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:32+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 14.1,
+   "why": [
+    "62.3× the creator's usual views (median of 30 Shorts: 15K)",
+    "36.5 likes per 1,000 views (top 20% here)",
+    "0.3 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "slVERuaVcY8",
+   "title": "Turn your television into the 90s",
+   "found_by": [
+    "seed: @SetupSpawn"
+   ],
+   "url": "https://www.youtube.com/shorts/slVERuaVcY8",
+   "usual_views": 239000,
+   "usual_n": 30,
+   "id": "yt-slVERuaVcY8",
+   "thumbnail": "https://i.ytimg.com/vi/slVERuaVcY8/hq2.jpg",
+   "creator": "SetupSpawn",
+   "creator_name": "Matty McTech",
+   "creator_url": "https://www.youtube.com/@SetupSpawn",
+   "creator_id": "UC51UPs8iqgC6ugVROBcUQEQ",
+   "subscribers": 1490000,
+   "views": 1896438,
+   "likes": 66167,
+   "comments": 1400,
+   "duration": 40,
+   "posted": "2026-11-11",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "Turn your TV into what it was like during the 90s\n\nWhat will you search for? This Roku app changes your tv into a retro tv guide. It can also work with fire stick and android but requires some extra work.\n\n#roku #television #technology",
+   "age_days": 15,
+   "like_rate": 34.9,
+   "comment_rate": 0.7,
+   "share_rate": null,
+   "views_vs_usual": 7.93,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Man films a TV showing a retro 90s guide Roku app and talks to camera. Tech subject, but a novelty app, not AI, no-code or savings.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:22+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 12.3,
+   "why": [
+    "7.9× the creator's usual views (median of 30 Shorts: 239K)",
+    "34.9 likes per 1,000 views (top 20% here)",
+    "0.7 comments per 1,000 views (top 20% here)",
+    "partly fits: Man films a TV showing a retro 90s guide Roku app and talks to camera. Tech subject, but a novelty app, not AI, no-code or savings.",
+    "English, like the channel",
+    "posted 15 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "sfwax2dVPvI",
+   "title": "When to use #ChatGPT, #Gemini, and #Claude",
+   "found_by": [
+    "seed: @JeffSu"
+   ],
+   "url": "https://www.youtube.com/shorts/sfwax2dVPvI",
+   "usual_views": 32000,
+   "usual_n": 30,
+   "id": "yt-sfwax2dVPvI",
+   "thumbnail": "https://i.ytimg.com/vi/sfwax2dVPvI/hq2.jpg",
+   "creator": "JeffSu",
+   "creator_name": "Jeff Su",
+   "creator_url": "https://www.youtube.com/@JeffSu",
+   "creator_id": "UCwAnu01qlnVg1Ai2AbtTMaA",
+   "subscribers": 1960000,
+   "views": 235412,
+   "likes": 6303,
+   "comments": 85,
+   "duration": 57,
+   "posted": "2026-02-27",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "I use all three AI tools daily. Here's why.\n\nChatGPT follows complex instructions better than anything else. Gemini processes video, audio, and images natively. Claude writes first drafts that barely need editing. They're not interchangeable.\n\nMy actual workflow: ChatGPT and Gemini handle ideation a",
+   "age_days": 272,
+   "like_rate": 26.8,
+   "comment_rate": 0.4,
+   "share_rate": null,
+   "views_vs_usual": 7.36,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "A man speaks to camera in English with captions and graphics, comparing ChatGPT, Gemini and Claude for daily work, which matches the channel's AI-for-everyday-work topic.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:22+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 12.3,
+   "why": [
+    "7.4× the creator's usual views (median of 30 Shorts: 32K)",
+    "26.8 likes per 1,000 views",
+    "0.4 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "P6hhEeyddSM",
+   "title": "Make Money From YouTube Clips Using Claude + OpusClip | Comment \"CLIP\"",
+   "found_by": [
+    "search: how I used AI to save money"
+   ],
+   "url": "https://www.youtube.com/shorts/P6hhEeyddSM",
+   "id": "yt-P6hhEeyddSM",
+   "thumbnail": "https://i.ytimg.com/vi/P6hhEeyddSM/hq2.jpg",
+   "creator": "ezcommit",
+   "creator_name": "ezCommit",
+   "creator_url": "https://www.youtube.com/@ezcommit",
+   "creator_id": "UCPwA50hMAxstY9YAvABXrUw",
+   "subscribers": 318000,
+   "views": 661938,
+   "likes": 41541,
+   "comments": 3000,
+   "duration": 116,
+   "posted": "2026-11-16",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "Make Money From YouTube Clips Using Claude + OpusClip | Comment \"CLIP\"\n#claude #ai #clipping #sidehustle #opusclip\n\n\n👉About This Video:This video has been independently edited, redesigned, and transformed. It contains original commentary, analysis, and educational insights added for the purpose of l",
+   "age_days": 10,
+   "like_rate": 62.8,
+   "comment_rate": 4.5,
+   "share_rate": null,
+   "usual_views": 77000,
+   "usual_n": 30,
+   "views_vs_usual": 8.6,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "A creator talks over reaction clips of India's Got Latent; the title is about making money from clips with Claude and OpusClip, with Hindi captions. This is AI and side-hustle content.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:15+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 12.1,
+   "why": [
+    "8.6× the creator's usual views (median of 30 Shorts: 77K)",
+    "62.8 likes per 1,000 views (top 20% here)",
+    "4.5 comments per 1,000 views (top 20% here)",
+    "tech: fits the channel",
+    "Hindi: the channel is in English",
+    "posted 10 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "Nfe5OCLeD38",
+   "title": "NotebookLM is now bigger than Gemini",
+   "found_by": [
+    "seed: @JeffSu"
+   ],
+   "url": "https://www.youtube.com/shorts/Nfe5OCLeD38",
+   "usual_views": 32000,
+   "usual_n": 30,
+   "id": "yt-Nfe5OCLeD38",
+   "thumbnail": "https://i.ytimg.com/vi/Nfe5OCLeD38/hq2.jpg",
+   "creator": "JeffSu",
+   "creator_name": "Jeff Su",
+   "creator_url": "https://www.youtube.com/@JeffSu",
+   "creator_id": "UCwAnu01qlnVg1Ai2AbtTMaA",
+   "subscribers": 1960000,
+   "views": 148641,
+   "likes": 4243,
+   "comments": 88,
+   "duration": 52,
+   "posted": "2026-03-11",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "#NotebookLM now has more search interest than even Google Gemini.\n\nIts core advantage is the same as before though: you throw in documents across different formats and get a grounded answer instead of hallucinations.\n\nUse it when you know which sources have the answers, those sources are in differen",
+   "age_days": 260,
+   "like_rate": 28.5,
+   "comment_rate": 0.6,
+   "share_rate": null,
+   "views_vs_usual": 4.65,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "A man speaks to camera with English captions about when to use NotebookLM versus Gemini, an AI tool for working with documents; fits AI for everyday work.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:53+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.8,
+   "why": [
+    "4.6× the creator's usual views (median of 30 Shorts: 32K)",
+    "28.5 likes per 1,000 views",
+    "0.6 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "5KrfKLXNQkQ",
+   "title": "ChatGPT Dots Explained in 1 Minute",
+   "found_by": [
+    "seed: @aiadvantage"
+   ],
+   "url": "https://www.youtube.com/shorts/5KrfKLXNQkQ",
+   "usual_views": 4100,
+   "usual_n": 30,
+   "id": "yt-5KrfKLXNQkQ",
+   "thumbnail": "https://i.ytimg.com/vi/5KrfKLXNQkQ/hq2.jpg",
+   "creator": "aiadvantage",
+   "creator_name": "The AI Advantage",
+   "creator_url": "https://www.youtube.com/@aiadvantage",
+   "creator_id": "UCHhYXsLBEVVnbvsq57n1MTQ",
+   "subscribers": 497000,
+   "views": 45799,
+   "likes": 453,
+   "comments": 12,
+   "duration": 74,
+   "posted": "2026-10-07",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "theaiadvantage",
+    "aiadvantage",
+    "chatgpt",
+    "ai",
+    "artificial intelligence",
+    "openai",
+    "ai advantage",
+    "igor",
+    "igor pogany",
+    "google",
+    "xai",
+    "grok",
+    "microsoft",
+    "claude",
+    "anthropic"
+   ],
+   "caption": "Want to save time, get more leverage, and stop figuring this AI stuff out from scratch? I put the clearest map and support inside the AI Advantage Club: https://joinaiaclub.com/igor\n\nLet's Connect:\n📸 Instagram: https://www.instagram.com/igorpogany/",
+   "age_days": 50,
+   "like_rate": 9.9,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "views_vs_usual": 11.17,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "A man speaks to camera with a microphone and English captions, explaining ChatGPT's \"dots\" feature; AI tool explainer fits an AI-for-everyday-work channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:31+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.5,
+   "why": [
+    "11.2× the creator's usual views (median of 30 Shorts: 4.1K)",
+    "9.9 likes per 1,000 views",
+    "0.3 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel",
+    "posted 50 days ago"
+   ]
+  },
+  {
+   "platform": "instagram",
+   "video_id": "DgITyq5xiVd",
+   "title": "This motorcycle helmet puts GPS directions right in your field of vision, like something straight out of a video game!",
+   "found_by": [
+    "seed: @mr.eflow"
+   ],
+   "url": "https://www.instagram.com/reel/DgITyq5xiVd/",
+   "thumbnail": "https://instagram.fblr1-5.fna.fbcdn.net/v/t51.82787-15/927316558_1558118426091944_8462723752157513350_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNzU2NDExMDg2MTY0MTA1MzE1NTgxMTg0MTYwOTE5NDU%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjEwODAuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzIn0%3D&_nc_ohc=3kfcxZzy8gEQ7kNvwHS3wBK&_nc_oc=Adoen07Uas3xcB6il22KKvN-O9Psh7hOfCDJyZBPpxWOBD8r1K77rntLzQq1krKxbbykFFbOzrvympjzxfQ9Vqrd&_nc_ad=z-m&_nc_cid=1174&_nc_zt=23&_nc_ht=instagram.fblr1-5.fna&_nc_gid=nv4Xxbb4qeN9PDKMLHG8jQ&_nc_ss=7a32e&_nc_ct=RQosPBUIFQwlBAAAAA&oh=00_AQTiu0aL2KvTJsAM_8JCHw0ldrK4HgoNl0x4VJOSFsKsGg&oe=6B0D221C",
+   "caption": "This motorcycle helmet puts GPS directions right in your field of vision, like something straight out of a video game!\n\n#AI #futuretech",
+   "usual_views": 33800,
+   "usual_n": 12,
+   "id": "ig-DgITyq5xiVd",
+   "creator": "mr.eflow",
+   "creator_name": "Matt Wolfe",
+   "views": 52013,
+   "likes": 2675,
+   "comments": 48,
+   "shares": 1317,
+   "duration": 68.56700134277344,
+   "posted": "2026-11-24",
+   "remixed": false,
+   "language_code": "en",
+   "age_days": 2,
+   "like_rate": 51.4,
+   "comment_rate": 0.9,
+   "share_rate": 25.3,
+   "views_vs_usual": 1.54,
+   "frames": [
+    "2.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Host reacts on camera to a motorcycle helmet with AR navigation footage; tech gadget news, but not about AI for work, savings, or no-code tools.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:30:59+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:28:03+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.2,
+   "why": [
+    "1.5× the creator's usual views (median of 12 reels: 33.8K)",
+    "51.4 likes per 1,000 views (top 20% here)",
+    "0.9 comments per 1,000 views (top 20% here)",
+    "25.3 shares per 1,000 views (top 20% here)",
+    "partly fits: Host reacts on camera to a motorcycle helmet with AR navigation footage; tech gadget news, but not about AI for work, savings, or no-code tools.",
+    "English, like the channel",
+    "posted 2 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "Mt54ez7xsiI",
+   "title": "Fable 5.2 Is Quite Insane!",
+   "found_by": [
+    "seed: @mreflow"
+   ],
+   "url": "https://www.youtube.com/shorts/Mt54ez7xsiI",
+   "usual_views": 16500,
+   "usual_n": 30,
+   "id": "yt-Mt54ez7xsiI",
+   "thumbnail": "https://i.ytimg.com/vi/Mt54ez7xsiI/hq2.jpg",
+   "creator": "mreflow",
+   "creator_name": "Matt Wolfe",
+   "creator_url": "https://www.youtube.com/@mreflow",
+   "creator_id": "UChpleBmo18P08aKCIgti38g",
+   "subscribers": 1040000,
+   "views": 40675,
+   "likes": 858,
+   "comments": 46,
+   "duration": 111,
+   "posted": "2026-11-11",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "AI",
+    "Artificial Intelligence",
+    "FutureTools",
+    "Futurism",
+    "Machine Learning",
+    "Deep Learning",
+    "Future Tools",
+    "Matt Wolfe",
+    "AI News",
+    "AI Tools",
+    "new ai",
+    "anthropic",
+    "claude",
+    "fable",
+    "fable 5.2"
+   ],
+   "caption": "Sharing the latest news and advancements in AI\n\nDiscover More:\n🛠️ Explore AI Tools & News: https://futuretools.io/\n📰 Weekly Newsletter: https://futuretools.io/newsletter\n\nSocials:\n❌ Twiter/X: https://x.com/mreflow\n🖼️ Instagram: https://instagram.com/mr.eflow\n🧵 Threads: https://www.threads.net/@mr.ef",
+   "age_days": 15,
+   "like_rate": 21.1,
+   "comment_rate": 1.1,
+   "share_rate": null,
+   "views_vs_usual": 2.47,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Filmed host with burned-in English captions and infographic overlays discusses an AI model's performance on freelance jobs and autonomous work, matching AI for everyday work.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:11+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.1,
+   "why": [
+    "2.5× the creator's usual views (median of 30 Shorts: 16.5K)",
+    "21.1 likes per 1,000 views",
+    "1.1 comments per 1,000 views (top 20% here)",
+    "tech: fits the channel",
+    "English, like the channel",
+    "posted 15 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "ToVAHVFTtKs",
+   "title": "AI’s Biggest Companies Haven’t Been Built Yet",
+   "found_by": [
+    "seed: @siliconvalleygirl"
+   ],
+   "url": "https://www.youtube.com/shorts/ToVAHVFTtKs",
+   "usual_views": 9950,
+   "usual_n": 30,
+   "id": "yt-ToVAHVFTtKs",
+   "thumbnail": "https://i.ytimg.com/vi/ToVAHVFTtKs/hq2.jpg",
+   "creator": "SiliconValleyGirl",
+   "creator_name": "Silicon Valley Girl",
+   "creator_url": "https://www.youtube.com/@SiliconValleyGirl",
+   "creator_id": "UCiq1FIgtEK7LRAOB1JXTPig",
+   "subscribers": 1630000,
+   "views": 209540,
+   "likes": 1705,
+   "comments": 84,
+   "duration": 36,
+   "posted": "2026-10-04",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "",
+   "age_days": 53,
+   "like_rate": 8.1,
+   "comment_rate": 0.4,
+   "share_rate": null,
+   "views_vs_usual": 21.06,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Podcast clip with burned-in English captions discussing the future of AI companies; tech subject, but about startups and industry cycles rather than everyday AI use, savings or no-code tools.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:43+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 10.5,
+   "why": [
+    "21.1× the creator's usual views (median of 30 Shorts: 9.9K)",
+    "8.1 likes per 1,000 views",
+    "0.4 comments per 1,000 views",
+    "partly fits: Podcast clip with burned-in English captions discussing the future of AI companies; tech subject, but about startups and industry cycles rather than everyday AI use, savings or no-code tools.",
+    "English, like the channel",
+    "posted 53 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "I_PdbzmCQrc",
+   "title": "Learn AI The Smart Way #shorts",
+   "found_by": [
+    "search: how I used AI to save money"
+   ],
+   "url": "https://www.youtube.com/shorts/I_PdbzmCQrc",
+   "id": "yt-I_PdbzmCQrc",
+   "thumbnail": "https://i.ytimg.com/vi/I_PdbzmCQrc/hq2.jpg",
+   "creator": "GokulChhabraMBA",
+   "creator_name": "Gokul Chhabra",
+   "creator_url": "https://www.youtube.com/@GokulChhabraMBA",
+   "creator_id": "UCSqIrogzuWTcTDpjVXu2hug",
+   "subscribers": 224000,
+   "views": 21069,
+   "likes": 1176,
+   "comments": 74,
+   "duration": 60,
+   "posted": "2026-11-25",
+   "language_code": "hi",
+   "captions_orig": [
+    "bn",
+    "en",
+    "hi"
+   ],
+   "caption": "#shorts \n\n These 4 YouTube channels can help you upgrade your skills and stay ahead in the AI world.\n\n📌 1. Dan Martell\nLearn how to use AI, build businesses and generate recurring revenue with step-by-step strategies.\n\n📌 2. Dhaval Katari\nExplore practical ways to earn money, build valuable skills an",
+   "age_days": 1,
+   "like_rate": 55.8,
+   "comment_rate": 3.5,
+   "share_rate": null,
+   "usual_views": 4000,
+   "usual_n": 30,
+   "views_vs_usual": 5.27,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hinglish",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Filmed podcast speaker with burned-in English captions recommending four YouTube channels for learning AI, earning money and skills; matches AI-for-work channel topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:24+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 10.4,
+   "why": [
+    "5.3× the creator's usual views (median of 30 Shorts: 4K)",
+    "55.8 likes per 1,000 views (top 20% here)",
+    "3.5 comments per 1,000 views (top 20% here)",
+    "tech: fits the channel",
+    "Hinglish: the channel is in English",
+    "posted 1 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "Xtb3Pua0e8s",
+   "title": "The New Ring Camera Flies Around Your House",
+   "found_by": [
+    "seed: @mreflow"
+   ],
+   "url": "https://www.youtube.com/shorts/Xtb3Pua0e8s",
+   "usual_views": 16500,
+   "usual_n": 30,
+   "id": "yt-Xtb3Pua0e8s",
+   "thumbnail": "https://i.ytimg.com/vi/Xtb3Pua0e8s/hq2.jpg",
+   "creator": "mreflow",
+   "creator_name": "Matt Wolfe",
+   "creator_url": "https://www.youtube.com/@mreflow",
+   "creator_id": "UChpleBmo18P08aKCIgti38g",
+   "subscribers": 1040000,
+   "views": 54449,
+   "likes": 1639,
+   "comments": 187,
+   "duration": 109,
+   "posted": "2026-11-11",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "AI",
+    "Artificial Intelligence",
+    "FutureTools",
+    "Futurism",
+    "Machine Learning",
+    "Deep Learning",
+    "Future Tools",
+    "Matt Wolfe",
+    "AI News",
+    "AI Tools",
+    "Ring",
+    "Ring Camera",
+    "drone",
+    "drones",
+    "future tech"
+   ],
+   "caption": "Sharing the latest news and advancements in AI\n\nDiscover More:\n🛠️ Explore AI Tools & News: https://futuretools.io/\n📰 Weekly Newsletter: https://futuretools.io/newsletter\n\nSocials:\n❌ Twiter/X: https://x.com/mreflow\n🖼️ Instagram: https://instagram.com/mr.eflow\n🧵 Threads: https://www.threads.net/@mr.ef",
+   "age_days": 15,
+   "like_rate": 30.1,
+   "comment_rate": 3.4,
+   "share_rate": null,
+   "views_vs_usual": 3.3,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "A host talks on camera with infographic overlays about Ring's flying drone camera and its AI pilot. It is AI and tech news, not everyday work, savings or no-code tools.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:40+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 10.2,
+   "why": [
+    "3.3× the creator's usual views (median of 30 Shorts: 16.5K)",
+    "30.1 likes per 1,000 views",
+    "3.4 comments per 1,000 views (top 20% here)",
+    "partly fits: A host talks on camera with infographic overlays about Ring's flying drone camera and its AI pilot. It is AI and tech news, not everyday work, savings or no-code tools.",
+    "English, like the channel",
+    "posted 15 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "tioyb1rl2QY",
+   "title": "How To Reduce AI Cost By 90%",
+   "found_by": [
+    "search: how I used AI to save money"
+   ],
+   "url": "https://www.youtube.com/shorts/tioyb1rl2QY",
+   "id": "yt-tioyb1rl2QY",
+   "thumbnail": "https://i.ytimg.com/vi/tioyb1rl2QY/hq2.jpg",
+   "creator": "VarunMayya",
+   "creator_name": "Varun Mayya",
+   "creator_url": "https://www.youtube.com/@VarunMayya",
+   "creator_id": "UCsQoiOrh7jzKmE8NBofhTnQ",
+   "subscribers": 1190000,
+   "views": 272954,
+   "likes": 9750,
+   "comments": 107,
+   "duration": 80,
+   "posted": "2026-05-09",
+   "language_code": "en-US",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "",
+   "age_days": 201,
+   "like_rate": 35.7,
+   "comment_rate": 0.4,
+   "share_rate": null,
+   "usual_views": 118500,
+   "usual_n": 30,
+   "views_vs_usual": 2.3,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Real people speak to camera with burned-in English captions; the title is about cutting AI cost by 90%, matching the channel's AI money-saving topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:19+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.6,
+   "why": [
+    "2.3× the creator's usual views (median of 30 Shorts: 118.5K)",
+    "35.7 likes per 1,000 views (top 20% here)",
+    "0.4 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "P3MHZ7s1-gY",
+   "title": "5 AI Tools That Save Me 10 Hours Every Week",
+   "found_by": [
+    "search: AI saved me hours"
+   ],
+   "url": "https://www.youtube.com/shorts/P3MHZ7s1-gY",
+   "id": "yt-P3MHZ7s1-gY",
+   "thumbnail": "https://i.ytimg.com/vi/P3MHZ7s1-gY/hq2.jpg",
+   "creator": "60SecondsInfo",
+   "creator_name": "60 Seconds Info",
+   "creator_url": "https://www.youtube.com/@60SecondsInfo",
+   "creator_id": "UCKECjkcQJCU7iH0Woec_Glw",
+   "subscribers": 102,
+   "views": 12362,
+   "likes": 18,
+   "comments": 3,
+   "duration": 33,
+   "posted": "2026-11-01",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "AI",
+    "ARTIFICIAL INTELLIGENCE",
+    "TECH",
+    "TECHNOLOGY",
+    "CLAUDE",
+    "RECLAIM",
+    "OTTER",
+    "ZAPIER",
+    "NOTION AI",
+    "TIME SAVING"
+   ],
+   "caption": "5 AI productivity tools (Reclaim, Otter, Claude, Zapier and Notion AI) that automate scheduling, meeting notes, writing and repetitive work to win back hours every week.\nHours saved are the creator’s own estimates.\n#aitools #productivity #automation #ai #shorts",
+   "age_days": 25,
+   "like_rate": 1.5,
+   "comment_rate": 0.2,
+   "share_rate": null,
+   "usual_views": 1200,
+   "usual_n": 26,
+   "views_vs_usual": 10.3,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Animated illustrations with text overlays and burned-in captions, English caption track; covers AI productivity tools saving hours weekly, matching channel's AI for everyday work and time saved.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:02+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.6,
+   "why": [
+    "10.3× the creator's usual views (median of 26 Shorts: 1.2K)",
+    "1.5 likes per 1,000 views",
+    "0.2 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel",
+    "posted 25 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "2kzuCJ5KLn4",
+   "title": "Microsoft Copilot Got a Major Upgrade 🚀 These features are coming to Frontier soon #MicrosoftPartner",
+   "found_by": [
+    "seed: @KevinStratvert"
+   ],
+   "url": "https://www.youtube.com/shorts/2kzuCJ5KLn4",
+   "usual_views": 36000,
+   "usual_n": 30,
+   "id": "yt-2kzuCJ5KLn4",
+   "thumbnail": "https://i.ytimg.com/vi/2kzuCJ5KLn4/hq2.jpg",
+   "creator": "KevinStratvert",
+   "creator_name": "Kevin Stratvert",
+   "creator_url": "https://www.youtube.com/@KevinStratvert",
+   "creator_id": "UCfJT_eYDTmDE-ovKaxVE1ig",
+   "subscribers": 451,
+   "views": 656508,
+   "likes": 1933,
+   "comments": 37,
+   "duration": 54,
+   "posted": "2026-10-02",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "kevin stratvert"
+   ],
+   "caption": "These features will be available in Frontier soon.\n\nLearn more: https://aka.ms/KevinNewCopilotYTS\n\n@Microsoft.Copilot\n \n#microsoftpartner",
+   "age_days": 55,
+   "like_rate": 2.9,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 18.24,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Filmed presenter speaks to camera with burned-in captions about new Microsoft Copilot AI features; matches an AI-for-everyday-work tech channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:22+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.6,
+   "why": [
+    "18.2× the creator's usual views (median of 30 Shorts: 36K)",
+    "2.9 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel",
+    "posted 55 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "wbE1ysdjTrY",
+   "title": "How I give ChatGPT context about my whole business",
+   "found_by": [
+    "seed: @siliconvalleygirl"
+   ],
+   "url": "https://www.youtube.com/shorts/wbE1ysdjTrY",
+   "usual_views": 9950,
+   "usual_n": 30,
+   "id": "yt-wbE1ysdjTrY",
+   "thumbnail": "https://i.ytimg.com/vi/wbE1ysdjTrY/hq2.jpg",
+   "creator": "SiliconValleyGirl",
+   "creator_name": "Silicon Valley Girl",
+   "creator_url": "https://www.youtube.com/@SiliconValleyGirl",
+   "creator_id": "UCiq1FIgtEK7LRAOB1JXTPig",
+   "subscribers": 1630000,
+   "views": 209013,
+   "likes": 606,
+   "comments": 15,
+   "duration": 53,
+   "posted": "2026-10-13",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "silicon valley girl",
+    "marina mogilko",
+    "linguamarina",
+    "silicon valley girl podcast",
+    "ai",
+    "podcast",
+    "future of work",
+    "future of education",
+    "ai podcast",
+    "business podcast"
+   ],
+   "caption": "I built ChatGPT a library in Dropbox. \n\nTry Dropbox in ChatGPT with your team: https://bit.ly/marinamogilkodropbox \n\n\n#DropboxPartner",
+   "age_days": 44,
+   "like_rate": 2.9,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 21.01,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Woman speaks to camera with captions about giving ChatGPT business context via Dropbox; an AI-for-work tip fitting the channel's topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:31+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.6,
+   "why": [
+    "21.0× the creator's usual views (median of 30 Shorts: 9.9K)",
+    "2.9 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel",
+    "posted 44 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "KS-p0e-KwBA",
+   "title": "Claude Cowork: The #1 Thing To Know",
+   "found_by": [
+    "seed: @JeffSu"
+   ],
+   "url": "https://www.youtube.com/shorts/KS-p0e-KwBA",
+   "usual_views": 32000,
+   "usual_n": 30,
+   "id": "yt-KS-p0e-KwBA",
+   "thumbnail": "https://i.ytimg.com/vi/KS-p0e-KwBA/hq2.jpg",
+   "creator": "JeffSu",
+   "creator_name": "Jeff Su",
+   "creator_url": "https://www.youtube.com/@JeffSu",
+   "creator_id": "UCwAnu01qlnVg1Ai2AbtTMaA",
+   "subscribers": 1960000,
+   "views": 156848,
+   "likes": 3227,
+   "comments": 47,
+   "duration": 48,
+   "posted": "2026-03-26",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "If you're prompting #ClaudeCowork the same way you prompt #Claude Chat, you're doing it wrong.\n\nClaude Chat uses task-first language. You guide every step: \"Do this first. Now format it like that.\"\n\nCowork uses outcome-first language. You describe the end result and let it figure out the approach.\n\n",
+   "age_days": 245,
+   "like_rate": 20.6,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "views_vs_usual": 4.9,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "A presenter talks to camera with screen recordings and captions, teaching how to prompt Claude Cowork for outcomes. This is AI for everyday work.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:39+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.3,
+   "why": [
+    "4.9× the creator's usual views (median of 30 Shorts: 32K)",
+    "20.6 likes per 1,000 views",
+    "0.3 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "eOyf-pMPlbQ",
+   "title": "Build Your Own AI Budget Tracker in 60 Seconds or Less 🤯",
+   "found_by": [
+    "search: how I used AI to save money"
+   ],
+   "url": "https://www.youtube.com/shorts/eOyf-pMPlbQ",
+   "id": "yt-eOyf-pMPlbQ",
+   "thumbnail": "https://i.ytimg.com/vi/eOyf-pMPlbQ/hq2.jpg",
+   "creator": "kylemeetsai",
+   "creator_name": "Kyle Meets AI",
+   "creator_url": "https://www.youtube.com/@kylemeetsai",
+   "creator_id": "UCQLIPn4FLhYb4U_N_soOabQ",
+   "subscribers": 86,
+   "views": 13585,
+   "likes": 117,
+   "comments": 2,
+   "duration": 54,
+   "posted": "2026-05-14",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "Just drop your bank statement into a Claude project, and it builds a full interactive dashboard with spending breakdowns, monthly trends, and overspending alerts 💰\n\nImagine using this to finally see where your money is actually going each month.\n\nTake it one step further by asking Claude to set budg",
+   "age_days": 196,
+   "like_rate": 8.6,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 73,
+   "usual_n": 30,
+   "views_vs_usual": 186.1,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Presenter on camera over screen recordings of Claude building a budget dashboard from a bank statement; English captions; AI for everyday money tracking.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:29+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.1,
+   "why": [
+    "186.1× the creator's usual views (median of 30 Shorts: 73)",
+    "8.6 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "yOOKAjAQQvI",
+   "title": "Bulk Edits & More with Adobe Firefly AI Assistant (beta)",
+   "found_by": [
+    "seed: @tiffintech"
+   ],
+   "url": "https://www.youtube.com/shorts/yOOKAjAQQvI",
+   "usual_views": 21500,
+   "usual_n": 30,
+   "id": "yt-yOOKAjAQQvI",
+   "thumbnail": "https://i.ytimg.com/vi/yOOKAjAQQvI/hq2.jpg",
+   "creator": "TiffInTech",
+   "creator_name": "Tiff In Tech",
+   "creator_url": "https://www.youtube.com/@TiffInTech",
+   "creator_id": "UC4MZ7zUHb5eAxU75Dc_nqdQ",
+   "subscribers": 654000,
+   "views": 339815,
+   "likes": 2240,
+   "comments": 21,
+   "duration": 71,
+   "posted": "2026-07-17",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de-DE",
+    "en",
+    "es-US",
+    "fr-FR",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl-NL",
+    "pa",
+    "pl",
+    "pt-BR",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "",
+   "age_days": 132,
+   "like_rate": 6.6,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 15.81,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Woman speaks to camera with English captions about Adobe Firefly AI Assistant updates for creative work; AI tool subject fits the tech channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:53+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 8.9,
+   "why": [
+    "15.8× the creator's usual views (median of 30 Shorts: 21.5K)",
+    "6.6 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "LxKNPrXBuyU",
+   "title": "ChatGPT 6.2 Astra is \"A Mess\"",
+   "found_by": [
+    "seed: @mreflow"
+   ],
+   "url": "https://www.youtube.com/shorts/LxKNPrXBuyU",
+   "usual_views": 16500,
+   "usual_n": 30,
+   "id": "yt-LxKNPrXBuyU",
+   "thumbnail": "https://i.ytimg.com/vi/LxKNPrXBuyU/hq2.jpg",
+   "creator": "mreflow",
+   "creator_name": "Matt Wolfe",
+   "creator_url": "https://www.youtube.com/@mreflow",
+   "creator_id": "UChpleBmo18P08aKCIgti38g",
+   "subscribers": 1040000,
+   "views": 55939,
+   "likes": 996,
+   "comments": 59,
+   "duration": 87,
+   "posted": "2026-11-17",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "AI",
+    "Artificial Intelligence",
+    "FutureTools",
+    "Futurism",
+    "Machine Learning",
+    "Deep Learning",
+    "Future Tools",
+    "Matt Wolfe",
+    "AI News",
+    "AI Tools",
+    "new ai",
+    "chatgpt",
+    "openai",
+    "astra",
+    "6.2 astra"
+   ],
+   "caption": "Sharing the latest news and advancements in AI\n\nDiscover More:\n🛠️ Explore AI Tools & News: https://futuretools.io/\n📰 Weekly Newsletter: https://futuretools.io/newsletter\n\nSocials:\n❌ Twiter/X: https://x.com/mreflow\n🖼️ Instagram: https://instagram.com/mr.eflow\n🧵 Threads: https://www.threads.net/@mr.ef",
+   "age_days": 9,
+   "like_rate": 17.8,
+   "comment_rate": 1.1,
+   "share_rate": null,
+   "views_vs_usual": 3.39,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Host talks to camera with captions about a ChatGPT model release and criticism; AI news fits tech, but not the everyday-work, savings or no-code topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:27+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 8.6,
+   "why": [
+    "3.4× the creator's usual views (median of 30 Shorts: 16.5K)",
+    "17.8 likes per 1,000 views",
+    "1.1 comments per 1,000 views (top 20% here)",
+    "partly fits: Host talks to camera with captions about a ChatGPT model release and criticism; AI news fits tech, but not the everyday-work, savings or no-code topics.",
+    "English, like the channel",
+    "posted 9 days ago"
+   ]
+  },
+  {
+   "platform": "instagram",
+   "video_id": "Df5ejpsugWO",
+   "title": "🕷️A Korean company called Diden Robotics built a robot that walks on steel walls and ceilings. ",
+   "found_by": [
+    "seed: @rowancheung"
+   ],
+   "url": "https://www.instagram.com/reel/Df5ejpsugWO/",
+   "thumbnail": "https://instagram.fblr24-1.fna.fbcdn.net/v/t51.82787-15/910416255_18026616887944561_5586058864444908026_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAzMzM4OTMzMjYzNzgxMjExMDE4MDI2NjE2ODgxOTQ0NTYx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=euOfuJWQydoQ7kNvwHCWduc&_nc_oc=AdrzmKzFnvetiLb9ndG3ZLH7bVJudExTQJysd0JqsLVmwPeSaZyqzamDt4xrGvmlWS2c719nbkVwqBeRSO-5vKNk&_nc_ad=z-m&_nc_cid=1174&_nc_zt=23&_nc_ht=instagram.fblr24-1.fna&_nc_gid=oiYkxC_fyJWY1ZEdipBODA&_nc_ss=7a32e&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQSl_5kFlVM8Z6eLYBGthvJwnPEqQxuWqyrSEKc68ok1UQ&oe=6B0D3B99",
+   "caption": "🕷️A Korean company called Diden Robotics built a robot that walks on steel walls and ceilings. \n\nIt’s called Spider, and it carries welding equipment into hard-to-reach spaces inside ships. \n\nIts magnetic feet switch on and off with electrical pulses, then stay attached without needing continuous po",
+   "usual_views": 71200,
+   "usual_n": 12,
+   "id": "ig-Df5ejpsugWO",
+   "creator": "rowancheung",
+   "creator_name": "Rowan Cheung",
+   "views": 116545,
+   "likes": 5156,
+   "comments": 68,
+   "shares": 1757,
+   "duration": 59.132999420166016,
+   "posted": "2026-11-18",
+   "remixed": false,
+   "language_code": "en",
+   "age_days": 8,
+   "like_rate": 44.2,
+   "comment_rate": 0.6,
+   "share_rate": 15.1,
+   "views_vs_usual": 1.64,
+   "frames": [
+    "2.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Presenter talks beside footage of a wall-climbing welding robot, with English captions. Tech news about robotics, not AI for everyday work, money saved or no-code tools.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:30:50+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:28:03+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 8.3,
+   "why": [
+    "1.6× the creator's usual views (median of 12 reels: 71.2K)",
+    "44.2 likes per 1,000 views (top 20% here)",
+    "0.6 comments per 1,000 views",
+    "15.1 shares per 1,000 views",
+    "partly fits: Presenter talks beside footage of a wall-climbing welding robot, with English captions. Tech news about robotics, not AI for everyday work, money saved or no-code tools.",
+    "English, like the channel",
+    "posted 8 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "GhIdVJbIx80",
+   "title": "This Smart TV trick is Insane",
+   "found_by": [
+    "seed: @SetupSpawn"
+   ],
+   "url": "https://www.youtube.com/shorts/GhIdVJbIx80",
+   "usual_views": 239000,
+   "usual_n": 30,
+   "id": "yt-GhIdVJbIx80",
+   "thumbnail": "https://i.ytimg.com/vi/GhIdVJbIx80/hq2.jpg",
+   "creator": "SetupSpawn",
+   "creator_name": "Matty McTech",
+   "creator_url": "https://www.youtube.com/@SetupSpawn",
+   "creator_id": "UC51UPs8iqgC6ugVROBcUQEQ",
+   "subscribers": 1490000,
+   "views": 1418004,
+   "likes": 34662,
+   "comments": 356,
+   "duration": 38,
+   "posted": "2026-11-06",
+   "language_code": "en-US",
+   "captions_orig": [
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "Did you know this smart TV secret?\n\nRoku has hidden secret menus that allow you to customize your smart TV. There’s also some other useful features to check out.\n\nEnjoy!\n\n#roku #television #technology",
+   "age_days": 20,
+   "like_rate": 24.4,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "views_vs_usual": 5.93,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Filmed man speaks to camera showing Roku remote button sequences for hidden smart TV menus. Tech tip, but not AI, no-code, or money/time saved.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:35+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 8.2,
+   "why": [
+    "5.9× the creator's usual views (median of 30 Shorts: 239K)",
+    "24.4 likes per 1,000 views",
+    "0.3 comments per 1,000 views",
+    "partly fits: Filmed man speaks to camera showing Roku remote button sequences for hidden smart TV menus. Tech tip, but not AI, no-code, or money/time saved.",
+    "English, like the channel",
+    "posted 20 days ago"
+   ]
+  },
+  {
+   "platform": "instagram",
+   "video_id": "DfsAuXoRIGC",
+   "title": "🍄 Meet Mori, a mushroom-shaped lamp that doubles as a robot companion. ",
+   "found_by": [
+    "seed: @rowancheung"
+   ],
+   "url": "https://www.instagram.com/reel/DfsAuXoRIGC/",
+   "thumbnail": "https://instagram.fblr1-10.fna.fbcdn.net/v/t51.82787-15/906172313_18025707215944561_7189426606829571404_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAyOTU5ODk1MzA1NzMyMTM0NjE4MDI1NzA3MjEyOTQ0NTYx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=AxOMoN6PKnUQ7kNvwF2dp5G&_nc_oc=AdopVOd4cN80efD5EoToO3bR512q_LPgMcJFsTkiRr0bFrg6Koti8lyA9ImY_MK_JoDmUZYPl0FnAk1DxFVY8H9L&_nc_ad=z-m&_nc_cid=1174&_nc_zt=23&_nc_ht=instagram.fblr1-10.fna&_nc_gid=08C3zJTy8k7j3BlbtwE_Dg&_nc_ss=7a32e&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQQbKUgkIyE6ln6wsAqG-xHe0C3o5HkAviLcpfbigYtCmA&oe=6B0D3BD5",
+   "caption": "🍄 Meet Mori, a mushroom-shaped lamp that doubles as a robot companion. \n\nA camera hidden in its nose helps it recognize familiar faces, while microphones let it respond to sounds around the room. Instead of speaking, Mori communicates through chirps, animated eyes, and movement. \n\nIt can dance to mu",
+   "usual_views": 71200,
+   "usual_n": 12,
+   "id": "ig-DfsAuXoRIGC",
+   "creator": "rowancheung",
+   "creator_name": "Rowan Cheung",
+   "views": 423103,
+   "likes": 10342,
+   "comments": 87,
+   "shares": 5694,
+   "duration": 57.465999603271484,
+   "posted": "2026-11-14",
+   "remixed": false,
+   "language_code": "en",
+   "age_days": 12,
+   "like_rate": 24.4,
+   "comment_rate": 0.2,
+   "share_rate": 13.5,
+   "views_vs_usual": 5.94,
+   "frames": [
+    "2.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Presenter with mic talks over product footage of Mori, a robot lamp. Tech gadget news, but not about AI for work, savings, or no-code tools.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:30:50+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:28:03+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 7.4,
+   "why": [
+    "5.9× the creator's usual views (median of 12 reels: 71.2K)",
+    "24.4 likes per 1,000 views",
+    "0.2 comments per 1,000 views",
+    "13.5 shares per 1,000 views",
+    "partly fits: Presenter with mic talks over product footage of Mori, a robot lamp. Tech gadget news, but not about AI for work, savings, or no-code tools.",
+    "English, like the channel",
+    "posted 12 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "rPVtpIcJaU8",
+   "title": "Why More Startups Are Winning in the AI Era",
+   "found_by": [
+    "seed: @siliconvalleygirl"
+   ],
+   "url": "https://www.youtube.com/shorts/rPVtpIcJaU8",
+   "usual_views": 9950,
+   "usual_n": 30,
+   "id": "yt-rPVtpIcJaU8",
+   "thumbnail": "https://i.ytimg.com/vi/rPVtpIcJaU8/hq2.jpg",
+   "creator": "SiliconValleyGirl",
+   "creator_name": "Silicon Valley Girl",
+   "creator_url": "https://www.youtube.com/@SiliconValleyGirl",
+   "creator_id": "UCiq1FIgtEK7LRAOB1JXTPig",
+   "subscribers": 1630000,
+   "views": 65962,
+   "likes": 718,
+   "comments": 20,
+   "duration": 21,
+   "posted": "2026-09-30",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "silicon valley girl",
+    "marina mogilko",
+    "linguamarina",
+    "silicon valley girl podcast",
+    "ai",
+    "podcast",
+    "future of work",
+    "future of education",
+    "ai podcast",
+    "business podcast"
+   ],
+   "caption": "",
+   "age_days": 57,
+   "like_rate": 10.9,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "views_vs_usual": 6.63,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Filmed interview with captions on AI and startups; tech subject, but about startup trends rather than everyday AI work, savings or no-code tools.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:58+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 7.2,
+   "why": [
+    "6.6× the creator's usual views (median of 30 Shorts: 9.9K)",
+    "10.9 likes per 1,000 views",
+    "0.3 comments per 1,000 views",
+    "partly fits: Filmed interview with captions on AI and startups; tech subject, but about startup trends rather than everyday AI work, savings or no-code tools.",
+    "English, like the channel",
+    "posted 57 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "gyTcoQlibdk",
+   "title": "Create an Unrolling Timeline video with Claude Motion",
+   "found_by": [
+    "seed: @aiadvantage"
+   ],
+   "url": "https://www.youtube.com/shorts/gyTcoQlibdk",
+   "usual_views": 4100,
+   "usual_n": 30,
+   "id": "yt-gyTcoQlibdk",
+   "thumbnail": "https://i.ytimg.com/vi/gyTcoQlibdk/hq2.jpg",
+   "creator": "aiadvantage",
+   "creator_name": "The AI Advantage",
+   "creator_url": "https://www.youtube.com/@aiadvantage",
+   "creator_id": "UCHhYXsLBEVVnbvsq57n1MTQ",
+   "subscribers": 497000,
+   "views": 10498,
+   "likes": 160,
+   "comments": 2,
+   "duration": 28,
+   "posted": "2026-10-14",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "theaiadvantage",
+    "aiadvantage",
+    "chatgpt",
+    "ai",
+    "artificial intelligence",
+    "openai",
+    "ai advantage",
+    "igor",
+    "igor pogany",
+    "google",
+    "xai",
+    "grok",
+    "microsoft",
+    "claude",
+    "anthropic"
+   ],
+   "caption": "Want to save time, get more leverage, and stop figuring this AI stuff out from scratch? I put the clearest map and support inside the AI Advantage Club: https://joinaiaclub.com/igor\nLet's Connect:\n📸 Instagram: https://www.instagram.com/igorpogany/",
+   "age_days": 43,
+   "like_rate": 15.2,
+   "comment_rate": 0.2,
+   "share_rate": null,
+   "views_vs_usual": 2.56,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "A man speaks to camera with a microphone and burned-in English captions, showing Claude Motion, an AI tool for making timeline videos. Matches the AI-for-work topic.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:44+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 7.0,
+   "why": [
+    "2.6× the creator's usual views (median of 30 Shorts: 4.1K)",
+    "15.2 likes per 1,000 views",
+    "0.2 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel",
+    "posted 43 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "tNKAebAfm9Q",
+   "title": "Create An App Without Coding 😱#factoholic #facts #factholic #replit",
+   "found_by": [
+    "search: no code AI app story"
+   ],
+   "url": "https://www.youtube.com/shorts/tNKAebAfm9Q",
+   "id": "yt-tNKAebAfm9Q",
+   "thumbnail": "https://i.ytimg.com/vi/tNKAebAfm9Q/hq2.jpg",
+   "creator": "whatlfHubra-f7b",
+   "creator_name": "What If Hub ",
+   "creator_url": "https://www.youtube.com/@whatlfHubra-f7b",
+   "creator_id": "UCivK9c0B5TWGDPJJzEc6hDg",
+   "subscribers": 2950,
+   "views": 1065767,
+   "likes": 42235,
+   "comments": 94,
+   "duration": 54,
+   "posted": "2026-07-12",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "create app without coding",
+    "no code app",
+    "replit",
+    "app builder",
+    "build app with",
+    "app development",
+    "coding",
+    "technology facts",
+    "tools",
+    "productivity",
+    "science facts",
+    "youtube shorts",
+    "viral shorts",
+    "what if hub"
+   ],
+   "caption": "Want to create your own app without writing a single line of code? 🤯\n\nIn this video, discover how AI-powered no-code tools like Replit can help you build apps faster than ever.\n\n\n🚀 Like • Comment • Subscribe for more amazing AI, Tech & Science videos!\n\n#factoholic #facts #factholic",
+   "age_days": 137,
+   "like_rate": 39.6,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 479,
+   "usual_n": 30,
+   "views_vs_usual": 2224.98,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "A presenter speaks to camera, with a screen recording of an AI app builder (Replit); caption track is Hindi; topic is no-code app creation with AI.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:16+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.9,
+   "why": [
+    "2225.0× the creator's usual views (median of 30 Shorts: 479)",
+    "39.6 likes per 1,000 views (top 20% here)",
+    "0.1 comments per 1,000 views",
+    "tech: fits the channel",
+    "Hindi: the channel is in English"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "I9ja4gEbBiI",
+   "title": "How does Claude Motion work?",
+   "found_by": [
+    "seed: @aiadvantage"
+   ],
+   "url": "https://www.youtube.com/shorts/I9ja4gEbBiI",
+   "usual_views": 4100,
+   "usual_n": 30,
+   "id": "yt-I9ja4gEbBiI",
+   "thumbnail": "https://i.ytimg.com/vi/I9ja4gEbBiI/hq2.jpg",
+   "creator": "aiadvantage",
+   "creator_name": "The AI Advantage",
+   "creator_url": "https://www.youtube.com/@aiadvantage",
+   "creator_id": "UCHhYXsLBEVVnbvsq57n1MTQ",
+   "subscribers": 497000,
+   "views": 10792,
+   "likes": 109,
+   "comments": 2,
+   "duration": 43,
+   "posted": "2026-10-14",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "theaiadvantage",
+    "aiadvantage",
+    "chatgpt",
+    "ai",
+    "artificial intelligence",
+    "openai",
+    "ai advantage",
+    "igor",
+    "igor pogany",
+    "google",
+    "xai",
+    "grok",
+    "microsoft",
+    "claude",
+    "anthropic"
+   ],
+   "caption": "Want to save time, get more leverage, and stop figuring this AI stuff out from scratch? I put the clearest map and support inside the AI Advantage Club: https://joinaiaclub.com/igor\nLet's Connect:\n📸 Instagram: https://www.instagram.com/igorpogany/",
+   "age_days": 43,
+   "like_rate": 10.1,
+   "comment_rate": 0.2,
+   "share_rate": null,
+   "views_vs_usual": 2.63,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "A man speaks to a microphone with burned-in English captions, explaining an AI tool (Claude) with screenshots; AI tool explainer fits the channel's AI-for-work topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:58+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.6,
+   "why": [
+    "2.6× the creator's usual views (median of 30 Shorts: 4.1K)",
+    "10.1 likes per 1,000 views",
+    "0.2 comments per 1,000 views",
+    "tech: fits the channel",
+    "English, like the channel",
+    "posted 43 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "RsaNTsW_QYk",
+   "title": "7 ChatGPT Codes 99% of People Still Don’t Know!",
+   "found_by": [
+    "search: ChatGPT hack real story"
+   ],
+   "url": "https://www.youtube.com/shorts/RsaNTsW_QYk",
+   "id": "yt-RsaNTsW_QYk",
+   "thumbnail": "https://i.ytimg.com/vi/RsaNTsW_QYk/hq2.jpg",
+   "creator": "aifiesta.official",
+   "creator_name": "AI Fiesta",
+   "creator_url": "https://www.youtube.com/@aifiesta.official",
+   "creator_id": "UC7Yb5hzFegbnEeBIs_HXrcg",
+   "subscribers": 215000,
+   "views": 2539520,
+   "likes": 88180,
+   "comments": 206,
+   "duration": 89,
+   "posted": "2026-08-27",
+   "language_code": "hi",
+   "captions_orig": [
+    "en-US",
+    "hi"
+   ],
+   "tags": [
+    "ai fiesta",
+    "ai",
+    "ai hacks",
+    "ai for beginners",
+    "dhruv rathee",
+    "ai video",
+    "chatgpt",
+    "gpt hacks",
+    "chatgpt prompts",
+    "chatgpt hacks",
+    "chatgpt hacks for students",
+    "chatgpt tricks",
+    "gpt 5",
+    "chatgpt full course",
+    "chatgpt code"
+   ],
+   "caption": "7 ChatGPT Codes 99% of People Still Don’t Know!\n\nStop writing unnecessarily long ChatGPT prompts. These 7 simple prompt shortcuts can help you get clearer, smarter, and more useful responses in seconds.\n\nIn this video, you’ll learn how to use:\n\nELI5 — Make complicated topics easy to understand\nTL;DR",
+   "age_days": 91,
+   "like_rate": 34.7,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 18500,
+   "usual_n": 30,
+   "views_vs_usual": 137.27,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hinglish",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Filmed presenter speaking Hinglish (captions like \"mera favourite hai\", \"agle video mein\") about ChatGPT prompt shortcuts; AI for everyday work fits the tech channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:33+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.6,
+   "why": [
+    "137.3× the creator's usual views (median of 30 Shorts: 18.5K)",
+    "34.7 likes per 1,000 views (top 20% here)",
+    "0.1 comments per 1,000 views",
+    "tech: fits the channel",
+    "Hinglish: the channel is in English"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "ajoGSe_RwpM",
+   "title": "Mark Zuckerberg named his Muse agent after a Roman general",
+   "found_by": [
+    "seed: @tiffintech"
+   ],
+   "url": "https://www.youtube.com/shorts/ajoGSe_RwpM",
+   "usual_views": 21500,
+   "usual_n": 30,
+   "id": "yt-ajoGSe_RwpM",
+   "thumbnail": "https://i.ytimg.com/vi/ajoGSe_RwpM/hq2.jpg",
+   "creator": "TiffInTech",
+   "creator_name": "Tiff In Tech",
+   "creator_url": "https://www.youtube.com/@TiffInTech",
+   "creator_id": "UC4MZ7zUHb5eAxU75Dc_nqdQ",
+   "subscribers": 654000,
+   "views": 290134,
+   "likes": 1520,
+   "comments": 19,
+   "duration": 42,
+   "posted": "2026-09-12",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de-DE",
+    "en",
+    "es-US",
+    "fr-FR",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl-NL",
+    "pa",
+    "pl",
+    "pt-BR",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "",
+   "age_days": 75,
+   "like_rate": 5.2,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 13.49,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Filmed video-call interview with burned-in captions about Zuckerberg's Muse AI agent name; tech/AI subject but trivia, not everyday work, savings or no-code.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:10+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.4,
+   "why": [
+    "13.5× the creator's usual views (median of 30 Shorts: 21.5K)",
+    "5.2 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "partly fits: Filmed video-call interview with burned-in captions about Zuckerberg's Muse AI agent name; tech/AI subject but trivia, not everyday work, savings or no-code.",
+    "English, like the channel",
+    "posted 75 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "SZPZ_AZnfRg",
+   "title": "Mark Zuckerberg on building the most private personal AI agent",
+   "found_by": [
+    "seed: @tiffintech"
+   ],
+   "url": "https://www.youtube.com/shorts/SZPZ_AZnfRg",
+   "usual_views": 21500,
+   "usual_n": 30,
+   "id": "yt-SZPZ_AZnfRg",
+   "thumbnail": "https://i.ytimg.com/vi/SZPZ_AZnfRg/hq2.jpg",
+   "creator": "TiffInTech",
+   "creator_name": "Tiff In Tech",
+   "creator_url": "https://www.youtube.com/@TiffInTech",
+   "creator_id": "UC4MZ7zUHb5eAxU75Dc_nqdQ",
+   "subscribers": 654000,
+   "views": 596838,
+   "likes": 2250,
+   "comments": 22,
+   "duration": 48,
+   "posted": "2026-09-08",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de-DE",
+    "en",
+    "es-US",
+    "fr-FR",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl-NL",
+    "pa",
+    "pl",
+    "pt-BR",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "",
+   "age_days": 79,
+   "like_rate": 3.8,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 27.76,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Filmed split-screen interview with burned-in English captions about a private personal AI agent (Muse, WhatsApp); AI topic but not everyday work wins or no-code.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:27+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.4,
+   "why": [
+    "27.8× the creator's usual views (median of 30 Shorts: 21.5K)",
+    "3.8 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "partly fits: Filmed split-screen interview with burned-in English captions about a private personal AI agent (Muse, WhatsApp); AI topic but not everyday work wins or no-code.",
+    "English, like the channel",
+    "posted 79 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "TiNoA18Gsxw",
+   "title": "Don’t make this mistake",
+   "found_by": [
+    "seed: @SetupSpawn"
+   ],
+   "url": "https://www.youtube.com/shorts/TiNoA18Gsxw",
+   "usual_views": 239000,
+   "usual_n": 30,
+   "id": "yt-TiNoA18Gsxw",
+   "thumbnail": "https://i.ytimg.com/vi/TiNoA18Gsxw/hq2.jpg",
+   "creator": "SetupSpawn",
+   "creator_name": "Matty McTech",
+   "creator_url": "https://www.youtube.com/@SetupSpawn",
+   "creator_id": "UC51UPs8iqgC6ugVROBcUQEQ",
+   "subscribers": 1490000,
+   "views": 663740,
+   "likes": 17137,
+   "comments": 206,
+   "duration": 29,
+   "posted": "2026-10-02",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "If you ever try to import data from a pdf into Microsoft excel don’t try to copy and paste.\nTry doing this import trick instead.\n\n#excel #microsoft #technology",
+   "age_days": 55,
+   "like_rate": 25.8,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "views_vs_usual": 2.78,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Man films an Excel tip on importing PDF data via Get Data; tech productivity, but no AI or no-code focus, so only partly on-topic.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:06+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.2,
+   "why": [
+    "2.8× the creator's usual views (median of 30 Shorts: 239K)",
+    "25.8 likes per 1,000 views",
+    "0.3 comments per 1,000 views",
+    "partly fits: Man films an Excel tip on importing PDF data via Get Data; tech productivity, but no AI or no-code focus, so only partly on-topic.",
+    "English, like the channel",
+    "posted 55 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "WXnioZZVXtA",
+   "title": "My top 5 productivity apps right now",
+   "found_by": [
+    "seed: @AliAbdaal"
+   ],
+   "url": "https://www.youtube.com/shorts/WXnioZZVXtA",
+   "usual_views": 18000,
+   "usual_n": 30,
+   "id": "yt-WXnioZZVXtA",
+   "thumbnail": "https://i.ytimg.com/vi/WXnioZZVXtA/hq2.jpg",
+   "creator": "aliabdaal",
+   "creator_name": "Ali Abdaal",
+   "creator_url": "https://www.youtube.com/@aliabdaal",
+   "creator_id": "UCoOae5nYA7VqaXzerajD0lg",
+   "subscribers": 6710000,
+   "views": 39157,
+   "likes": 751,
+   "comments": 15,
+   "duration": 28,
+   "posted": "2026-11-11",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "Ali Abdaal",
+    "Ali abdal"
+   ],
+   "caption": "🧠 Superfocus: Our Ultimate Productivity System for People with More Ambition than Time → https://superfocus.me/?utm_source=youtube&utm_medium=organic_social&utm_campaign=ali_yt&utm_term=video-desc&utm_content=WXnioZZVXtA\n🚀 Lifestyle Business Academy: Our MBA alternative to build a 6-figure online bu",
+   "age_days": 15,
+   "like_rate": 19.2,
+   "comment_rate": 0.4,
+   "share_rate": null,
+   "views_vs_usual": 2.18,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Man speaks to camera listing top 5 productivity apps (Grok Bot AI agents, Notion) with captions; tech subject, but general productivity, only partly AI/no-code work wins.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:58+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 5.9,
+   "why": [
+    "2.2× the creator's usual views (median of 30 Shorts: 18K)",
+    "19.2 likes per 1,000 views",
+    "0.4 comments per 1,000 views",
+    "partly fits: Man speaks to camera listing top 5 productivity apps (Grok Bot AI agents, Notion) with captions; tech subject, but general productivity, only partly AI/no-code work wins.",
+    "English, like the channel",
+    "posted 15 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "OpJHHDUmmvw",
+   "title": "Nano 🍌 Pro is Seriously impressive",
+   "found_by": [
+    "seed: @trickpilott"
+   ],
+   "url": "https://www.youtube.com/shorts/OpJHHDUmmvw",
+   "usual_views": 820000,
+   "usual_n": 30,
+   "id": "yt-OpJHHDUmmvw",
+   "thumbnail": "https://i.ytimg.com/vi/OpJHHDUmmvw/hq2.jpg",
+   "creator": "trickpilott",
+   "creator_name": "Trick Pilot",
+   "creator_url": "https://www.youtube.com/@trickpilott",
+   "creator_id": "UCnEHEB_OFNNBQE_B5tPSpbw",
+   "subscribers": 1030000,
+   "views": 21662659,
+   "likes": 505757,
+   "comments": 1800,
+   "duration": 35,
+   "posted": "2025-12-02",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "",
+   "age_days": 359,
+   "like_rate": 23.3,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 26.42,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hinglish",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "yes",
+   "check_why": "Man talks to camera with Hinglish captions, demos Nano Banana Pro AI generating handwritten math solution image on paper; AI tool for everyday use.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:18+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 5.7,
+   "why": [
+    "26.4× the creator's usual views (median of 30 Shorts: 820K)",
+    "23.3 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "tech: fits the channel",
+    "Hinglish: the channel is in English"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "S2DQWmAZQa4",
+   "title": "This PC is worth a Fortuner",
+   "found_by": [
+    "seed: @trickpilott"
+   ],
+   "url": "https://www.youtube.com/shorts/S2DQWmAZQa4",
+   "usual_views": 820000,
+   "usual_n": 30,
+   "id": "yt-S2DQWmAZQa4",
+   "thumbnail": "https://i.ytimg.com/vi/S2DQWmAZQa4/hq2.jpg",
+   "creator": "trickpilott",
+   "creator_name": "Trick Pilot",
+   "creator_url": "https://www.youtube.com/@trickpilott",
+   "creator_id": "UCnEHEB_OFNNBQE_B5tPSpbw",
+   "subscribers": 1030000,
+   "views": 7212241,
+   "likes": 190212,
+   "comments": 4300,
+   "duration": 50,
+   "posted": "2025-12-04",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "",
+   "age_days": 357,
+   "like_rate": 26.4,
+   "comment_rate": 0.6,
+   "share_rate": null,
+   "views_vs_usual": 8.8,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Filmed presenter discusses an expensive PC with 1.5 TB RAM, plus AI-style image; Hindi caption track. Tech hardware, not AI work or no-code topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:02+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 5.4,
+   "why": [
+    "8.8× the creator's usual views (median of 30 Shorts: 820K)",
+    "26.4 likes per 1,000 views",
+    "0.6 comments per 1,000 views",
+    "partly fits: Filmed presenter discusses an expensive PC with 1.5 TB RAM, plus AI-style image; Hindi caption track. Tech hardware, not AI work or no-code topics.",
+    "Hindi: the channel is in English"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "n8y4bTDNf18",
+   "title": "iPhone trick no one knows about",
+   "found_by": [
+    "seed: @SetupSpawn"
+   ],
+   "url": "https://www.youtube.com/shorts/n8y4bTDNf18",
+   "usual_views": 239000,
+   "usual_n": 30,
+   "id": "yt-n8y4bTDNf18",
+   "thumbnail": "https://i.ytimg.com/vi/n8y4bTDNf18/hq2.jpg",
+   "creator": "SetupSpawn",
+   "creator_name": "Matty McTech",
+   "creator_url": "https://www.youtube.com/@SetupSpawn",
+   "creator_id": "UC51UPs8iqgC6ugVROBcUQEQ",
+   "subscribers": 1490000,
+   "views": 1467941,
+   "likes": 28070,
+   "comments": 208,
+   "duration": 27,
+   "posted": "2026-10-03",
+   "language_code": "en-US",
+   "captions_orig": [
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "Don’t make this mistake with your Apple iPhone screenshots. Someone may still be able to read what you marked out.\n\n#iphone #apple #technology",
+   "age_days": 54,
+   "like_rate": 19.1,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 6.14,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Filmed screen demo of an iPhone screenshot markup privacy tip. Tech subject, but not about AI, no-code, or saving money and time.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:48+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 5.4,
+   "why": [
+    "6.1× the creator's usual views (median of 30 Shorts: 239K)",
+    "19.1 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "partly fits: Filmed screen demo of an iPhone screenshot markup privacy tip. Tech subject, but not about AI, no-code, or saving money and time.",
+    "English, like the channel",
+    "posted 54 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "O2RPwFBQ0lw",
+   "title": "Dark Side Of AI #ytshorts #100daysofchanges #motivation #ai #viralshort #viralai #chatgpt",
+   "found_by": [
+    "search: ChatGPT hack real story"
+   ],
+   "url": "https://www.youtube.com/shorts/O2RPwFBQ0lw",
+   "id": "yt-O2RPwFBQ0lw",
+   "thumbnail": "https://i.ytimg.com/vi/O2RPwFBQ0lw/hq2.jpg",
+   "creator": "soutalks-1",
+   "creator_name": "SouTalks",
+   "creator_url": "https://www.youtube.com/@soutalks-1",
+   "creator_id": "UC696pa_y91WS87-thePZodg",
+   "subscribers": 35000,
+   "views": 25498313,
+   "likes": 570673,
+   "comments": 7500,
+   "duration": 78,
+   "posted": "2026-01-16",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "dark side of ai",
+    "chat gpt",
+    "chatgpt",
+    "gemini",
+    "viral ai",
+    "ai",
+    "privacy",
+    "dark truth of AI"
+   ],
+   "caption": "Dark Side Of AI #ytshorts #100daysofchanges #motivation #ai #viralshort #viralai #chatgpt\n\n⭐Book about Chat GPT-\nhttps://amzn.to/3ZUHCgA✨\n\n🎙️Microphone- https://amzn.to/45TBmsL\n__________________\n\n🌿Subscribe to my Channel -\nhttps://www.youtube.com/@soutalks-1\n\n🌿Follow me on Instagram -\nhttps://www.i",
+   "age_days": 314,
+   "like_rate": 22.4,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "usual_views": 1300,
+   "usual_n": 30,
+   "views_vs_usual": 19614.09,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Filmed creator talks about ChatGPT privacy and AI's dark side, Hindi caption track. Tech subject, but warning content, not everyday-work wins or savings.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:02+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 4.9,
+   "why": [
+    "19614.1× the creator's usual views (median of 30 Shorts: 1.3K)",
+    "22.4 likes per 1,000 views",
+    "0.3 comments per 1,000 views",
+    "partly fits: Filmed creator talks about ChatGPT privacy and AI's dark side, Hindi caption track. Tech subject, but warning content, not everyday-work wins or savings.",
+    "Hindi: the channel is in English"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "8ar3M33K8Y8",
+   "title": "How to Transcribe Audio to Text for Free on Your PC",
+   "found_by": [
+    "seed: @KevinStratvert"
+   ],
+   "url": "https://www.youtube.com/shorts/8ar3M33K8Y8",
+   "usual_views": 36000,
+   "usual_n": 30,
+   "id": "yt-8ar3M33K8Y8",
+   "thumbnail": "https://i.ytimg.com/vi/8ar3M33K8Y8/hq2.jpg",
+   "creator": "KevinStratvert",
+   "creator_name": "Kevin Stratvert",
+   "creator_url": "https://www.youtube.com/@KevinStratvert",
+   "creator_id": "UCfJT_eYDTmDE-ovKaxVE1ig",
+   "subscribers": 4510000,
+   "views": 145351,
+   "likes": 1684,
+   "comments": 42,
+   "duration": 26,
+   "posted": "2026-04-22",
+   "language_code": "en-US",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "kevin stratvert"
+   ],
+   "caption": "Want to transcribe audio to text for free on your PC with no uploads or subscriptions? In this step-by-step tutorial, I’ll show you how to use a free app called Vibe to convert audio or video into text instantly.\n\nHost: Kevin Stratvert\n\n📚 RESOURCES\n- Download Vibe: https://vibe.kevinstratvert.com",
+   "age_days": 218,
+   "like_rate": 11.6,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "views_vs_usual": 4.04,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Host speaks to camera with burned-in English captions, teaching a free speech-to-text PC app; tech and time-saving, but not explicitly AI-work stories or no-code.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:06+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 4.9,
+   "why": [
+    "4.0× the creator's usual views (median of 30 Shorts: 36K)",
+    "11.6 likes per 1,000 views",
+    "0.3 comments per 1,000 views",
+    "partly fits: Host speaks to camera with burned-in English captions, teaching a free speech-to-text PC app; tech and time-saving, but not explicitly AI-work stories or no-code.",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "instagram",
+   "video_id": "Df7sByQxfsg",
+   "title": "Asking Head of Instagram @mosseri for his three favorite prompts for Muse!!",
+   "found_by": [
+    "seed: @siliconvalleygirl"
+   ],
+   "url": "https://www.instagram.com/reel/Df7sByQxfsg/",
+   "thumbnail": "https://instagram.fblr24-1.fna.fbcdn.net/v/t51.82787-15/914615145_18656892568031287_5144200191057147853_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNDAxMTUyNzk3NDg3Nzk4NDE4NjU2ODkyNTYyMDMxMjg3.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=Uek2ys3Z0HMQ7kNvwGy9_qQ&_nc_oc=AdoRhZEPd4xXmbyt7Xo_QZICFRN61Srn2N9S_LXE7_uYsafoaR4qDMH6FXhmfrOFJ1SrCsRLgP3NdNx35n9hIg21&_nc_ad=z-m&_nc_cid=1174&_nc_zt=23&_nc_ht=instagram.fblr24-1.fna&_nc_gid=VxXPxqDL4o2JQ3pxnGUwDw&_nc_ss=7a32e&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQR9xnWZG_JSWaLKcOFzcuH23DSrbO7C_5XMQIwZEUYB7Q&oe=6B0D50B7",
+   "caption": "Asking Head of Instagram @mosseri for his three favorite prompts for Muse!!\n\n📌 Worth saving!",
+   "usual_views": 93650,
+   "usual_n": 12,
+   "id": "ig-Df7sByQxfsg",
+   "creator": "siliconvalleygirl",
+   "creator_name": "Marina Mogilko",
+   "views": 6029524,
+   "likes": 14626,
+   "comments": 986,
+   "shares": 4027,
+   "duration": 72.4000015258789,
+   "posted": "2026-11-19",
+   "remixed": false,
+   "language_code": "en",
+   "age_days": 7,
+   "like_rate": 2.4,
+   "comment_rate": 0.2,
+   "share_rate": 0.7,
+   "views_vs_usual": 64.38,
+   "frames": [
+    "2.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Filmed interview with Instagram's head about favorite AI prompts for Muse; on-screen English text. AI-related, but celebrity interview and not everyday work wins or no-code tools.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:30:55+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:28:03+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 4.9,
+   "why": [
+    "64.4× the creator's usual views (median of 12 reels: 93.7K)",
+    "2.4 likes per 1,000 views",
+    "0.2 comments per 1,000 views",
+    "0.7 shares per 1,000 views",
+    "partly fits: Filmed interview with Instagram's head about favorite AI prompts for Muse; on-screen English text. AI-related, but celebrity interview and not everyday work wins or no-code tools.",
+    "English, like the channel",
+    "posted 7 days ago"
+   ]
+  },
+  {
+   "platform": "instagram",
+   "video_id": "DgGPgbAxxU3",
+   "title": "This creature made of yarn “breathes” when you touch it. ",
+   "found_by": [
+    "seed: @rowancheung"
+   ],
+   "url": "https://www.instagram.com/reel/DgGPgbAxxU3/",
+   "thumbnail": "https://instagram.fblr24-1.fna.fbcdn.net/v/t51.82787-15/902825717_18027262091944561_2697380199711517804_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNjk4MjMxNDcwOTIyNjgwNzE4MDI3MjYyMDg1OTQ0NTYx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=8ITDqxpdzmUQ7kNvwEBh6G0&_nc_oc=AdqGmnBu8VufPeB1_Fx-hTu2aGFMfeNo94Rma6ODZdX4tpZRENZ0V-yS15hvGHwO5LtvRCVxE5yDbTjD_drt2AXw&_nc_ad=z-m&_nc_cid=1174&_nc_zt=23&_nc_ht=instagram.fblr24-1.fna&_nc_gid=N1brnJCiYe6HKtAo6GprSA&_nc_ss=7a32e&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQSQ-ONwDhH0sRpKpDzZtGq5A6xINpoJ29NPdDIN0Ewt6A&oe=6B0D4DC6",
+   "caption": "This creature made of yarn “breathes” when you touch it. \n\nCreated by designer @katrijnwestland Soft Companion is part textile art / part soft robotics.\n\nConductive yarn activates a pump and valve, inflating and deflating an inner lining in a box-breathing rhythm against your body. \n\nOften used in b",
+   "usual_views": 71200,
+   "usual_n": 12,
+   "id": "ig-DgGPgbAxxU3",
+   "creator": "rowancheung",
+   "creator_name": "Rowan Cheung",
+   "views": 79590,
+   "likes": 1633,
+   "comments": 37,
+   "shares": 589,
+   "duration": 61.03300094604492,
+   "posted": "2026-11-23",
+   "remixed": false,
+   "language_code": "en",
+   "age_days": 3,
+   "like_rate": 20.5,
+   "comment_rate": 0.5,
+   "share_rate": 7.4,
+   "views_vs_usual": 1.12,
+   "frames": [
+    "2.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "A man speaks at a mic over footage of a soft-robotics yarn creature. It's tech and design, but not AI, no-code or work savings.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:30:54+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:28:03+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 3.9,
+   "why": [
+    "1.1× the creator's usual views (median of 12 reels: 71.2K)",
+    "20.5 likes per 1,000 views",
+    "0.5 comments per 1,000 views",
+    "7.4 shares per 1,000 views",
+    "partly fits: A man speaks at a mic over footage of a soft-robotics yarn creature. It's tech and design, but not AI, no-code or work savings.",
+    "English, like the channel",
+    "posted 3 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "mzwYz2Zd7RA",
+   "title": "Apple’s NEW Touchscreen MacBook Pro🔥",
+   "found_by": [
+    "seed: @ishansharma7390"
+   ],
+   "url": "https://www.youtube.com/shorts/mzwYz2Zd7RA",
+   "usual_views": 41500,
+   "usual_n": 30,
+   "id": "yt-mzwYz2Zd7RA",
+   "thumbnail": "https://i.ytimg.com/vi/mzwYz2Zd7RA/hq2.jpg",
+   "creator": "IshanSharma7390",
+   "creator_name": "Ishan Sharma",
+   "creator_url": "https://www.youtube.com/@IshanSharma7390",
+   "creator_id": "UCY6N8zZhs2V7gNTUxPuKWoQ",
+   "subscribers": 2200000,
+   "views": 174151,
+   "likes": 3259,
+   "comments": 108,
+   "duration": 33,
+   "posted": "2026-10-28",
+   "language_code": "hi",
+   "captions_orig": [
+    "bn",
+    "en",
+    "hi"
+   ],
+   "caption": "",
+   "age_days": 29,
+   "like_rate": 18.7,
+   "comment_rate": 0.6,
+   "share_rate": null,
+   "views_vs_usual": 4.2,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Filmed hands-on at an Apple event showing a touchscreen MacBook, with English captions and a presenter speaking. Tech news, but not about AI work or no-code tools.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:06+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 3.4,
+   "why": [
+    "4.2× the creator's usual views (median of 30 Shorts: 41.5K)",
+    "18.7 likes per 1,000 views",
+    "0.6 comments per 1,000 views",
+    "partly fits: Filmed hands-on at an Apple event showing a touchscreen MacBook, with English captions and a presenter speaking. Tech news, but not about AI work or no-code tools.",
+    "Hindi: the channel is in English",
+    "posted 29 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "09ppCgod6ok",
+   "title": "How to Delete Instagram Account Permanently",
+   "found_by": [
+    "seed: @KevinStratvert"
+   ],
+   "url": "https://www.youtube.com/shorts/09ppCgod6ok",
+   "usual_views": 36000,
+   "usual_n": 30,
+   "id": "yt-09ppCgod6ok",
+   "thumbnail": "https://i.ytimg.com/vi/09ppCgod6ok/hq2.jpg",
+   "creator": "KevinStratvert",
+   "creator_name": "Kevin Stratvert",
+   "creator_url": "https://www.youtube.com/@KevinStratvert",
+   "creator_id": "UCfJT_eYDTmDE-ovKaxVE1ig",
+   "subscribers": 4510000,
+   "views": 183455,
+   "likes": 809,
+   "comments": 5,
+   "duration": 20,
+   "posted": "2026-09-01",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de-DE",
+    "en",
+    "es-US",
+    "fr-FR",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl-NL",
+    "pa",
+    "pl",
+    "pt-BR",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "kevin stratvert"
+   ],
+   "caption": "Here’s how to permanently delete your Instagram account. Open Instagram and tap your profile picture in the bottom right. Then tap the three lines in the top right. Tap Accounts Center, then Manage accounts. Select your account, then Deactivation or deletion. Select Delete account, then follow the p",
+   "age_days": 86,
+   "like_rate": 4.4,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 5.1,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Presenter on camera plus screen recordings show how to delete Instagram; tech tutorial, but not about AI, money saved, or no-code tools.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:49+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 3.2,
+   "why": [
+    "5.1× the creator's usual views (median of 30 Shorts: 36K)",
+    "4.4 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "partly fits: Presenter on camera plus screen recordings show how to delete Instagram; tech tutorial, but not about AI, money saved, or no-code tools.",
+    "English, like the channel",
+    "posted 86 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "TL1An_BCAsY",
+   "title": "Could Your Business Survive a Cyberattack? 🔒",
+   "found_by": [
+    "seed: @KevinStratvert"
+   ],
+   "url": "https://www.youtube.com/shorts/TL1An_BCAsY",
+   "usual_views": 36000,
+   "usual_n": 30,
+   "id": "yt-TL1An_BCAsY",
+   "thumbnail": "https://i.ytimg.com/vi/TL1An_BCAsY/hq2.jpg",
+   "creator": "KevinStratvert",
+   "creator_name": "Kevin Stratvert",
+   "creator_url": "https://www.youtube.com/@KevinStratvert",
+   "creator_id": "UCfJT_eYDTmDE-ovKaxVE1ig",
+   "subscribers": 4510000,
+   "views": 243308,
+   "likes": 611,
+   "comments": 5,
+   "duration": 39,
+   "posted": "2026-08-05",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de-DE",
+    "en",
+    "es-US",
+    "fr-FR",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl-NL",
+    "pa",
+    "pl",
+    "pt-BR",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "kevin stratvert",
+    "microsoft",
+    "microsoft security",
+    "microsoft defender",
+    "cyber attack",
+    "computer hacking"
+   ],
+   "caption": "Strong security shouldn’t be reserved for big companies.\n\nSmall and medium-sized businesses face many of the same sophisticated cyber threats as large corporations—but often without the big IT budgets or dedicated security teams.\n\nMicrosoft Security helps level the playing field by bringing enterpri",
+   "age_days": 113,
+   "like_rate": 2.5,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 6.76,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Filmed woman with laptop speaking, English captions; Microsoft Security promo on cyberattacks for small businesses, mentions AI. Tech, but cybersecurity is off the channel's AI-for-work topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:36+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 2.7,
+   "why": [
+    "6.8× the creator's usual views (median of 30 Shorts: 36K)",
+    "2.5 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "partly fits: Filmed woman with laptop speaking, English captions; Microsoft Security promo on cyberattacks for small businesses, mentions AI. Tech, but cybersecurity is off the channel's AI-for-work topics.",
+    "English, like the channel"
+   ]
+  },
+  {
+   "platform": "instagram",
+   "video_id": "DgBL4hdOoaZ",
+   "title": "They built cyborg cockroaches with built-in AI...",
+   "found_by": [
+    "seed: @mr.eflow"
+   ],
+   "url": "https://www.instagram.com/reel/DgBL4hdOoaZ/",
+   "thumbnail": "https://instagram.fblr1-7.fna.fbcdn.net/v/t51.82787-15/916388528_18021529067955645_3482639242134647679_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDAzNTU1OTAwMzgyNjg0OTQzMw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMifQ%3D%3D&_nc_ohc=YMYDYrcQMlgQ7kNvwEzgkmT&_nc_oc=AdpsJbAvMZwCUrnftfv4QNhMRGgujwDGA385_4UJi7RjsUQUTCp737UUx2_HRs_8ibEQXs75flEuQZV3PlqReg13&_nc_ad=z-m&_nc_cid=1174&_nc_zt=23&_nc_ht=instagram.fblr1-7.fna&_nc_gid=ZzlIUsCbtd4BsjxBmWrROw&_nc_ss=7a32e&_nc_ct=RQosPBUIFQQlBAAAAA&oh=00_AQRbT4uk2sdJAzGLA08zFwTCKZfh7bV9DRFsdTrY9AKtrA&oe=6B0D50DB",
+   "caption": "They built cyborg cockroaches with built-in AI...",
+   "usual_views": 33800,
+   "usual_n": 12,
+   "id": "ig-DgBL4hdOoaZ",
+   "creator": "mr.eflow",
+   "creator_name": "Matt Wolfe",
+   "views": 35154,
+   "likes": 362,
+   "comments": 22,
+   "shares": 107,
+   "duration": 70.91200256347656,
+   "posted": "2026-11-21",
+   "remixed": false,
+   "language_code": "en",
+   "age_days": 5,
+   "like_rate": 10.3,
+   "comment_rate": 0.6,
+   "share_rate": 3.0,
+   "views_vs_usual": 1.04,
+   "frames": [
+    "2.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Man in headphones with mic talks over footage of a cockroach carrying an AI circuit board; future-tech news, not everyday work, savings or no-code.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:31:03+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:28:03+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 2.1,
+   "why": [
+    "1.0× the creator's usual views (median of 12 reels: 33.8K)",
+    "10.3 likes per 1,000 views",
+    "0.6 comments per 1,000 views",
+    "3.0 shares per 1,000 views",
+    "partly fits: Man in headphones with mic talks over footage of a cockroach carrying an AI circuit board; future-tech news, not everyday work, savings or no-code.",
+    "English, like the channel",
+    "posted 5 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "DU8ihsNyqsU",
+   "title": "How to Make Money with AI in 2026",
+   "found_by": [
+    "search: how I used AI to save money"
+   ],
+   "url": "https://www.youtube.com/shorts/DU8ihsNyqsU",
+   "id": "yt-DU8ihsNyqsU",
+   "thumbnail": "https://i.ytimg.com/vi/DU8ihsNyqsU/hq2.jpg",
+   "creator": "usbunplugged",
+   "creator_name": "USB UNPLUGGED ",
+   "creator_url": "https://www.youtube.com/@usbunplugged",
+   "creator_id": "UCaUmcYaXNo6z_Vxu3wjlX9w",
+   "subscribers": 34,
+   "views": 154931,
+   "likes": 1982,
+   "comments": 14,
+   "duration": 29,
+   "posted": "2026-08-31",
+   "language_code": "hi",
+   "captions_orig": [
+    "bn",
+    "en-US",
+    "hi"
+   ],
+   "tags": [
+    "parth goyal",
+    "parth goyal podcast",
+    "how to make money online"
+   ],
+   "caption": "#MakeMoneyWithAI #PassiveIncome2026 #SideHustle2026 #ArtificialIntelligence #OnlineEarning #AITools2026 #WorkFromHome #FreelancingWithAI #ParthGoyal #ParthGoyalPodcast\n\nmake money with AI, how to make money with AI 2026, AI se paise kaise kamaye, AI tools to earn money, passive income with AI 2026, ",
+   "age_days": 87,
+   "like_rate": 12.8,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 8000,
+   "usual_n": 30,
+   "views_vs_usual": 19.37,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hinglish",
+   "language_from": "metadata",
+   "genre": "business",
+   "fits_channel": "yes",
+   "check_why": "Podcast clip of a man speaking Hinglish (\"17 saal\", \"15 reels\") with captions, about a teen making money with AI; matches the channel's AI money-saving topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:24+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 1.6,
+   "why": [
+    "19.4× the creator's usual views (median of 30 Shorts: 8K)",
+    "12.8 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "business, not tech",
+    "business: fits the channel",
+    "Hinglish: the channel is in English",
+    "posted 87 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "2byVY4UfciM",
+   "title": "This is SCARY‼️😱 #chatgpt #scary #story #information",
+   "found_by": [
+    "search: ChatGPT hack real story"
+   ],
+   "url": "https://www.youtube.com/shorts/2byVY4UfciM",
+   "id": "yt-2byVY4UfciM",
+   "thumbnail": "https://i.ytimg.com/vi/2byVY4UfciM/hq2.jpg",
+   "creator": "poojaakalra",
+   "creator_name": "Pooja Kalra",
+   "creator_url": "https://www.youtube.com/@poojaakalra",
+   "creator_id": "UCMprKjk8GnU8uD1-AgQ_Hgw",
+   "subscribers": 558000,
+   "views": 4957787,
+   "likes": 86306,
+   "comments": 1700,
+   "duration": 67,
+   "posted": "2026-01-11",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "",
+   "age_days": 319,
+   "like_rate": 17.4,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "usual_views": 915000,
+   "usual_n": 30,
+   "views_vs_usual": 5.42,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Woman films herself holding a phone, talking about ChatGPT \"watching you 24/7\"; caption track is Hindi. About AI, but a scare angle, not everyday work wins.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:23+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 1.0,
+   "why": [
+    "5.4× the creator's usual views (median of 30 Shorts: 915K)",
+    "17.4 likes per 1,000 views",
+    "0.3 comments per 1,000 views",
+    "partly fits: Woman films herself holding a phone, talking about ChatGPT \"watching you 24/7\"; caption track is Hindi. About AI, but a scare angle, not everyday work wins.",
+    "Hindi: the channel is in English"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "6FFgCcSItn0",
+   "title": "I Ask The Tricky Questions from chat Gpt💀🔥#chatgpt #yt",
+   "found_by": [
+    "search: ChatGPT hack real story"
+   ],
+   "url": "https://www.youtube.com/shorts/6FFgCcSItn0",
+   "id": "yt-6FFgCcSItn0",
+   "thumbnail": "https://i.ytimg.com/vi/6FFgCcSItn0/hq2.jpg",
+   "creator": "TechAkxshay",
+   "creator_name": "TechAkshay 2.0",
+   "creator_url": "https://www.youtube.com/@TechAkxshay",
+   "creator_id": "UCtfGeajVyAeSBJVkk7mtn9w",
+   "subscribers": 345000,
+   "views": 31991031,
+   "comments": 4900,
+   "duration": 55,
+   "posted": "2026-10-23",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "Tricky",
+    "ChatGPT",
+    "Tech"
+   ],
+   "caption": "",
+   "age_days": 34,
+   "like_rate": null,
+   "comment_rate": 0.2,
+   "share_rate": null,
+   "usual_views": 1350000,
+   "usual_n": 30,
+   "views_vs_usual": 23.7,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "comedy",
+   "fits_channel": "partly",
+   "check_why": "Man in a red jersey talks to ChatGPT on his phone, asking tricky questions with emoji overlays; Hindi caption track. Comedic skit about ChatGPT, not practical AI work.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:35+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 0.8,
+   "why": [
+    "23.7× the creator's usual views (median of 30 Shorts: 1.4M)",
+    "0.2 comments per 1,000 views",
+    "comedy, not tech",
+    "partly fits: Man in a red jersey talks to ChatGPT on his phone, asking tricky questions with emoji overlays; Hindi caption track. Comedic skit about ChatGPT, not practical AI work.",
+    "Hindi: the channel is in English",
+    "posted 34 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "dxXmbet8tz0",
+   "title": "Can ChatGPT save you incase of War ? 💀🚀 | Kuldeep Singhaniaa #shorts",
+   "found_by": [
+    "search: ChatGPT hack real story"
+   ],
+   "url": "https://www.youtube.com/shorts/dxXmbet8tz0",
+   "id": "yt-dxXmbet8tz0",
+   "thumbnail": "https://i.ytimg.com/vi/dxXmbet8tz0/hq2.jpg",
+   "creator": "KuldeepSinghaniaShorts",
+   "creator_name": "Kuldeep Singhania Shorts",
+   "creator_url": "https://www.youtube.com/@KuldeepSinghaniaShorts",
+   "creator_id": "UCnYKRFQRndE3Wq1eLRQLfWw",
+   "subscribers": 17500000,
+   "views": 48260244,
+   "likes": 695139,
+   "comments": 5800,
+   "duration": 20,
+   "posted": "2026-03-14",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "",
+   "age_days": 257,
+   "like_rate": 14.4,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 4600000,
+   "usual_n": 25,
+   "views_vs_usual": 10.49,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hinglish",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Man on camera asks ChatGPT voice assistant about war emergencies; Hinglish captions (\"Turant Suraksha Adhikariyon ko call kare\"). AI use, but not work, money or no-code.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:18+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 0.5,
+   "why": [
+    "10.5× the creator's usual views (median of 25 Shorts: 4.6M)",
+    "14.4 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "partly fits: Man on camera asks ChatGPT voice assistant about war emergencies; Hinglish captions (\"Turant Suraksha Adhikariyon ko call kare\"). AI use, but not work, money or no-code.",
+    "Hinglish: the channel is in English"
+   ]
+  },
+  {
+   "platform": "instagram",
+   "video_id": "DgK1uKqx9sq",
+   "title": "This shape-shifting drone can bend, bounce off walls, and squeeze through spaces other drones could never fit through!",
+   "found_by": [
+    "seed: @mr.eflow"
+   ],
+   "url": "https://www.instagram.com/reel/DgK1uKqx9sq/",
+   "thumbnail": "https://instagram.fblr1-5.fna.fbcdn.net/v/t51.82787-15/931469956_3708740125943020_111810248159193317_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAzODI3NjI4NDkwNzI0ODQyNjM3MDg3NDAxMjI2MDk2ODc%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjEwODAuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzIn0%3D&_nc_ohc=3cYgk4U0t1gQ7kNvwFogUhf&_nc_oc=AdrLwySlTKbj3NU9aRjruMqZ71f078P5w-Z58tH7UPP9EV1_6yyllKZf_VU8ocy0wOmK_cobCxRh0-anKPF2tTQ_&_nc_ad=z-m&_nc_cid=1174&_nc_zt=23&_nc_ht=instagram.fblr1-5.fna&_nc_gid=SKHP3e9CaYOx8b_gW8P0og&_nc_ss=7a32e&_nc_ct=RQosPBUIFQwlBAAAAA&oh=00_AQQf0Rj05DysfultwLhgfzrdW72YLdZw-kt3JI2bbu1arw&oe=6B0D4A95",
+   "caption": "This shape-shifting drone can bend, bounce off walls, and squeeze through spaces other drones could never fit through!\n\n#ai #futuretech",
+   "usual_views": 33800,
+   "usual_n": 12,
+   "id": "ig-DgK1uKqx9sq",
+   "creator": "mr.eflow",
+   "creator_name": "Matt Wolfe",
+   "views": 44178,
+   "likes": 769,
+   "comments": 7,
+   "shares": 119,
+   "duration": 74.19999694824219,
+   "posted": "2026-11-25",
+   "remixed": false,
+   "language_code": "en",
+   "age_days": 1,
+   "like_rate": 17.4,
+   "comment_rate": 0.2,
+   "share_rate": 2.7,
+   "views_vs_usual": 1.31,
+   "frames": [
+    "2.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Host reacts to a shape-shifting crash-proof drone clip; it's future tech news, but not about AI for everyday work, savings, or no-code tools.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:31:02+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:28:03+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -0.1,
+   "why": [
+    "1.3× the creator's usual views (median of 12 reels: 33.8K)",
+    "17.4 likes per 1,000 views",
+    "0.2 comments per 1,000 views",
+    "2.7 shares per 1,000 views",
+    "partly fits: Host reacts to a shape-shifting crash-proof drone clip; it's future tech news, but not about AI for everyday work, savings, or no-code tools.",
+    "English, like the channel",
+    "posted 1 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "HJXd7g9t_24",
+   "title": "3 Chatgpt Secret Codes For Students 🤯 #shorts #studytips #studymotivation #chatgpt",
+   "found_by": [
+    "search: ChatGPT hack real story"
+   ],
+   "url": "https://www.youtube.com/shorts/HJXd7g9t_24",
+   "id": "yt-HJXd7g9t_24",
+   "thumbnail": "https://i.ytimg.com/vi/HJXd7g9t_24/hq2.jpg",
+   "creator": "heemajain",
+   "creator_name": "Heema Jain",
+   "creator_url": "https://www.youtube.com/@heemajain",
+   "creator_id": "UCKq6hWvACWSgFV3o8L_q7OA",
+   "subscribers": 47900,
+   "views": 2798462,
+   "likes": 86601,
+   "comments": 243,
+   "duration": 28,
+   "posted": "2026-07-29",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "chat GPT prompt for students",
+    "chat GPT secret quotes for study",
+    "short notes from chatgpt",
+    "how to create notes from chat GPT",
+    "how to create handwritten notes from chat GPT",
+    "useful chat GPT prompt for students",
+    "AI tools for study",
+    "study tips",
+    "study",
+    "study motivation",
+    "study tips and tricks",
+    "how to remember everything you read",
+    "how to make study easy with AI tools",
+    "heema jain"
+   ],
+   "caption": "",
+   "age_days": 120,
+   "like_rate": 30.9,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 10500,
+   "usual_n": 30,
+   "views_vs_usual": 266.52,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "partly",
+   "check_why": "Woman speaks to camera about ChatGPT prompts for study notes; Hindi caption track. Subject is AI for students, education-focused, only loosely matching everyday-work AI channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:22:28+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -0.5,
+   "why": [
+    "266.5× the creator's usual views (median of 30 Shorts: 10.5K)",
+    "30.9 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "education, not tech",
+    "partly fits: Woman speaks to camera about ChatGPT prompts for study notes; Hindi caption track. Subject is AI for students, education-focused, only loosely matching everyday-work AI channel.",
+    "Hindi: the channel is in English"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "rAMpDimzN8o",
+   "title": "Save your Money this Diwali 🙏🏼🚨 ( AI Bubble about to Burst ) | Kuldeep Singhaniaa #shorts",
+   "found_by": [
+    "search: how I used AI to save money"
+   ],
+   "url": "https://www.youtube.com/shorts/rAMpDimzN8o",
+   "id": "yt-rAMpDimzN8o",
+   "thumbnail": "https://i.ytimg.com/vi/rAMpDimzN8o/hq2.jpg",
+   "creator": "KuldeepSinghaniaShorts",
+   "creator_name": "Kuldeep Singhania Shorts",
+   "creator_url": "https://www.youtube.com/@KuldeepSinghaniaShorts",
+   "creator_id": "UCnYKRFQRndE3Wq1eLRQLfWw",
+   "subscribers": 17500000,
+   "views": 6491280,
+   "likes": 197331,
+   "comments": 728,
+   "duration": 55,
+   "posted": "2026-11-04",
+   "language_code": "hi",
+   "captions_orig": [
+    "bn",
+    "en",
+    "hi"
+   ],
+   "caption": "",
+   "age_days": 22,
+   "like_rate": 30.4,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 4600000,
+   "usual_n": 25,
+   "views_vs_usual": 1.41,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hinglish",
+   "language_from": "metadata",
+   "genre": "finance",
+   "fits_channel": "partly",
+   "check_why": "Filmed man speaks Hinglish with captions about investors pulling money and an AI bubble bursting; finance advice about AI market, not everyday AI use or savings.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:21:18+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:11:19+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -6.6,
+   "why": [
+    "1.4× the creator's usual views (median of 25 Shorts: 4.6M)",
+    "30.4 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "finance, not tech",
+    "partly fits: Filmed man speaks Hinglish with captions about investors pulling money and an AI bubble bursting; finance advice about AI market, not everyday AI use or savings.",
+    "Hinglish: the channel is in English",
+    "posted 22 days ago"
+   ]
+  }
+ ],
+ "screened_out": {
+  "yt-rDnSnxV_bWA": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "10+ FREE AI Tools You Should Use in 2026 🤯 | Best Free AI Alternatives to ChatGPT",
+   "url": "https://www.youtube.com/shorts/rDnSnxV_bWA",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-xV3lQRv2QpE": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "Use AI to Cancel Subscriptions And Save Money #ai",
+   "url": "https://www.youtube.com/shorts/xV3lQRv2QpE",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-kPHW3C9OJss": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "How To Use Ai To Save Money on Groceries #financeiscool",
+   "url": "https://www.youtube.com/shorts/kPHW3C9OJss",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-UR5WRon2nRc": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "I Let AI Control My Money for 30 Days! #AI #finance #budgeting #chatgpt #moneytools",
+   "url": "https://www.youtube.com/shorts/UR5WRon2nRc",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-cR7irbRaRZM": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "How AI Can Save You from Going Broke! #SaveMoney #Budgeting #CancelSubscriptions #AITools",
+   "url": "https://www.youtube.com/shorts/cR7irbRaRZM",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-nnbeBgs0DIk": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "Salary Aate Hi Khatam Ho Jaati Hai? Ye 4 Financial Numbers Check Karo! 💰",
+   "url": "https://www.youtube.com/shorts/nnbeBgs0DIk",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-_yQLeO6_ylc": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "Using Ai correctly has saved me HOURS a day as a ⭐️ Creator",
+   "url": "https://www.youtube.com/shorts/_yQLeO6_ylc",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-Ah8AhvNmR8A": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "These simple AI tools save me 10+ hours per week!🤯 success#successmindset#staymotivate#quotes#shorts",
+   "url": "https://www.youtube.com/shorts/Ah8AhvNmR8A",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-T7I-KfQgxTM": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "This AI Just Saved Me 10+ Hours of Editing 😳",
+   "url": "https://www.youtube.com/shorts/T7I-KfQgxTM",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-9eQtuE5hThU": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "11 AI Tools I Use for Daily Tasks (That Save Me Hours) #ai #chatgpt #llm #aitools #aitechnology",
+   "url": "https://www.youtube.com/shorts/9eQtuE5hThU",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-0-dG3AGJfug": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "AI Saved Me Six Hours. My Boss Found Them. 🤖",
+   "url": "https://www.youtube.com/shorts/0-dG3AGJfug",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-FC7RiiJ8qlk": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "@smartleadai \"How AI Replaced My Python Scripts (And Saved Me Hours)\"",
+   "url": "https://www.youtube.com/shorts/FC7RiiJ8qlk",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-KNzC7krVxZo": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "3 AI Tools That Saved Me 5 HOURS 🤯 | Free AI Tools for Business & Productivity",
+   "url": "https://www.youtube.com/shorts/KNzC7krVxZo",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-9StZXSS83qs": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "I almost embarrassed myself, but AI saved me💀😭#lockedinaipartner #lockedinai #interview #ai #fyp",
+   "url": "https://www.youtube.com/shorts/9StZXSS83qs",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-FnM765enaQw": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "Things I Automated That Save Me 10+ Hours Every Week 🤖 #AI #Productivity #shorts",
+   "url": "https://www.youtube.com/shorts/FnM765enaQw",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-4axxjoIXWzw": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "Be10x AI Program Saved Me Hours Every Single Day #shorts #viral v 4",
+   "url": "https://www.youtube.com/shorts/4axxjoIXWzw",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-aMAuJquLVuA": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "Day(119/365) AI Tools That Save Me Hours Every Day ⚡",
+   "url": "https://www.youtube.com/shorts/aMAuJquLVuA",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-zRuN7AyjvKc": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "Three productivity AI Tools that saved me 15 hours per week as a student with ADHD",
+   "url": "https://www.youtube.com/shorts/zRuN7AyjvKc",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-gLFEpWJqYOI": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "replit just saved me hours #replit #ai #tech #webdesign #marketing",
+   "url": "https://www.youtube.com/shorts/gLFEpWJqYOI",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-VQbj56FY4jc": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "This AI Saved Me HOURS in Roblox Studio🤯 #roblox #robloxdev #robloxshorts",
+   "url": "https://www.youtube.com/shorts/VQbj56FY4jc",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-opDDhAc2ILA": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "that AI checker had me sweating until WalterWrites saved me",
+   "url": "https://www.youtube.com/shorts/opDDhAc2ILA",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-FRzIyg5pobU": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "This has saved me HOURS of time #aitools #ai",
+   "url": "https://www.youtube.com/shorts/FRzIyg5pobU",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-qL4hjYYaDnU": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "can Turnitin detect ai? yes and WalterWrites saved me",
+   "url": "https://www.youtube.com/shorts/qL4hjYYaDnU",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-nkp7bNCvsIU": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "3 AI Apps That Save Me HOURS Every Day! 🤖⚡",
+   "url": "https://www.youtube.com/shorts/nkp7bNCvsIU",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-hPa9yKmEHZw": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "AI saved me 5 hours of setup but I still write my ideas by hand.",
+   "url": "https://www.youtube.com/shorts/hPa9yKmEHZw",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-2yqBqdKVXG0": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "My friend just saved me 10 hours of work! #shorts #technology #ai #smart #tech #fyp",
+   "url": "https://www.youtube.com/shorts/2yqBqdKVXG0",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-D8UgTv-MkJ0": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "I Asked My AI How Many Hours It Saved Me in 30 Days #shorts",
+   "url": "https://www.youtube.com/shorts/D8UgTv-MkJ0",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-eeI_FSN35XE": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "ChatGPT Can Now Scan Documents",
+   "url": "https://www.youtube.com/shorts/eeI_FSN35XE",
+   "at": "2026-11-26T04:12:50+05:30"
+  },
+  "yt-BKlXKpTkDqk": {
+   "why": [
+    "older than 12 months (posted 2025-06-26)"
+   ],
+   "title": "5 AI Tools Every Student MUST-TRY",
+   "url": "https://www.youtube.com/shorts/BKlXKpTkDqk",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-77OLhQA4hMs": {
+   "why": [
+    "too long (2:35)",
+    "below the creator's usual views (0.6×)"
+   ],
+   "title": "AI saved me $100,000",
+   "url": "https://www.youtube.com/shorts/77OLhQA4hMs",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-pqDxElXLZE4": {
+   "why": [
+    "older than 12 months (posted 2025-09-03)"
+   ],
+   "title": "Google Just dropped Opal AI, their no-code AI Automation builder",
+   "url": "https://www.youtube.com/shorts/pqDxElXLZE4",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-xyOSjt4nczg": {
+   "why": [
+    "older than 12 months (posted 2025-07-03)"
+   ],
+   "title": "Top AI Tools You Should Be Using in 2025!",
+   "url": "https://www.youtube.com/shorts/xyOSjt4nczg",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-51_hrwsYZM4": {
+   "why": [
+    "older than 12 months (posted 2025-05-01)"
+   ],
+   "title": "How to make money with AI",
+   "url": "https://www.youtube.com/shorts/51_hrwsYZM4",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-Aenr2hvSyRY": {
+   "why": [
+    "too short (15 s)"
+   ],
+   "title": "She held up \"THIS SONG SAVED ME\"… so he gave her a pearl",
+   "url": "https://www.youtube.com/shorts/Aenr2hvSyRY",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-A52VP7FRWi4": {
+   "why": [
+    "older than 12 months (posted 2024-12-10)"
+   ],
+   "title": "How to Build an AI App FAST⚡️",
+   "url": "https://www.youtube.com/shorts/A52VP7FRWi4",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-RPwINUI793M": {
+   "why": [
+    "older than 12 months (posted 2025-10-09)"
+   ],
+   "title": "Hollywood is in Danger 😅",
+   "url": "https://www.youtube.com/shorts/RPwINUI793M",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-_tvXgZ03Zec": {
+   "why": [
+    "too long (2:17)"
+   ],
+   "title": "Scientists Just Created Quantum Entanglement Using Sunlight",
+   "url": "https://www.youtube.com/shorts/_tvXgZ03Zec",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-UH0pqsq2i80": {
+   "why": [
+    "too short (17 s)"
+   ],
+   "title": "AI Tools for every task in 2026",
+   "url": "https://www.youtube.com/shorts/UH0pqsq2i80",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-5UlXLHHHpPM": {
+   "why": [
+    "older than 12 months (posted 2023-06-05)"
+   ],
+   "title": "7 AI Tools to save you time, money & run your business",
+   "url": "https://www.youtube.com/shorts/5UlXLHHHpPM",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-miVkJmaVv-g": {
+   "why": [
+    "older than 12 months (posted 2025-08-03)"
+   ],
+   "title": "Confessing M*rder To ChatGPT🤯",
+   "url": "https://www.youtube.com/shorts/miVkJmaVv-g",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-pc519joYFYM": {
+   "why": [
+    "older than 12 months (posted 2025-07-31)"
+   ],
+   "title": "Build Android App in Just 2 Minutes- Without Coding and For Free 😱😱 #android #developer",
+   "url": "https://www.youtube.com/shorts/pc519joYFYM",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-zidP16xbFfI": {
+   "why": [
+    "older than 12 months (posted 2025-10-22)"
+   ],
+   "title": "Use in Moderation ☠️",
+   "url": "https://www.youtube.com/shorts/zidP16xbFfI",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-iTe0IB5Ugf8": {
+   "why": [
+    "too long (2:28)"
+   ],
+   "title": "MASSIVE AI Shake-Up That Changes Everything",
+   "url": "https://www.youtube.com/shorts/iTe0IB5Ugf8",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-lQZoSWkblsY": {
+   "why": [
+    "too short (17 s)",
+    "older than 12 months (posted 2024-06-10)"
+   ],
+   "title": "PAID vs FREE AI Tools | Best Free AI Tools",
+   "url": "https://www.youtube.com/shorts/lQZoSWkblsY",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-e16QOcLWlXo": {
+   "why": [
+    "older than 12 months (posted 2024-03-27)"
+   ],
+   "title": "12 Income Ideas to Earn from AI",
+   "url": "https://www.youtube.com/shorts/e16QOcLWlXo",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-1Yz988uFLYk": {
+   "why": [
+    "too short (10 s)",
+    "older than 12 months (posted 2024-03-13)"
+   ],
+   "title": "Create your own app using AI. #FlutterFlow #NoCode #AI #AITools #AppDevelopment #AIApp",
+   "url": "https://www.youtube.com/shorts/1Yz988uFLYk",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt--rWNkgdaYZI": {
+   "why": [
+    "older than 12 months (posted 2025-10-02)"
+   ],
+   "title": "The 30-second fix for #AI on mobile",
+   "url": "https://www.youtube.com/shorts/-rWNkgdaYZI",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-ModPz-WE9Ro": {
+   "why": [
+    "older than 12 months (posted 2025-06-13)"
+   ],
+   "title": "3 AI Tools Every Student Must Start Using in 2025 📚🤖",
+   "url": "https://www.youtube.com/shorts/ModPz-WE9Ro",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-1eab6hg68I4": {
+   "why": [
+    "too short (9 s)",
+    "older than 12 months (posted 2025-09-10)"
+   ],
+   "title": "ChatGPT Just Exposed Something Scary… 💀",
+   "url": "https://www.youtube.com/shorts/1eab6hg68I4",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-9Mfm7zqiS5c": {
+   "why": [
+    "older than 12 months (posted 2023-07-02)"
+   ],
+   "title": "Best AI tools for create Ai App for free without Coding | AI App kaise banae without Coding #aiapp",
+   "url": "https://www.youtube.com/shorts/9Mfm7zqiS5c",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-zRuCpMKajZk": {
+   "why": [
+    "older than 12 months (posted 2025-07-09)"
+   ],
+   "title": "How to learn AI for students & professionals (guide)",
+   "url": "https://www.youtube.com/shorts/zRuCpMKajZk",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-TvmChygn88c": {
+   "why": [
+    "older than 12 months (posted 2023-04-25)"
+   ],
+   "title": "How to use AI to make extra money",
+   "url": "https://www.youtube.com/shorts/TvmChygn88c",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-1TWpaGgnpjI": {
+   "why": [
+    "older than 12 months (posted 2025-07-20)"
+   ],
+   "title": "Terrifying conversation with ChatGPT 👀 #ninjasarebutterflies #podcast #ai #chatgpt",
+   "url": "https://www.youtube.com/shorts/1TWpaGgnpjI",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-DEvMtZLTT8c": {
+   "why": [
+    "older than 12 months (posted 2025-04-10)"
+   ],
+   "title": "Game Changing AI Tools",
+   "url": "https://www.youtube.com/shorts/DEvMtZLTT8c",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-iI8xcDKdTsg": {
+   "why": [
+    "older than 12 months (posted 2024-01-25)"
+   ],
+   "title": "AI Predicts Your Exam Result 😱 Conversation with Chat GPT #ai #chatgpt #motivationalvideo",
+   "url": "https://www.youtube.com/shorts/iI8xcDKdTsg",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-hlPDcaosqHs": {
+   "why": [
+    "too short (12 s)",
+    "older than 12 months (posted 2025-02-26)"
+   ],
+   "title": "How to create Android APP using AI #androidstudio  #chatgpt  #appdevelopment #aiapp  #nocodeai",
+   "url": "https://www.youtube.com/shorts/hlPDcaosqHs",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-Iyxv1Bq6CFY": {
+   "why": [
+    "older than 12 months (posted 2025-05-20)"
+   ],
+   "title": "‼️Save these 3 AI Tools",
+   "url": "https://www.youtube.com/shorts/Iyxv1Bq6CFY",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-qTlLZC9GLzs": {
+   "why": [
+    "too short (5 s)",
+    "older than 12 months (posted 2024-05-04)"
+   ],
+   "title": "Make Money Using Your Laptop + Free Ai Tool 🔥🤑",
+   "url": "https://www.youtube.com/shorts/qTlLZC9GLzs",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-UKmv_pY2F0Q": {
+   "why": [
+    "older than 12 months (posted 2025-08-01)"
+   ],
+   "title": "They’re Saving Your Deleted Chats, FOREVER - ChatGPT Warning #shorts",
+   "url": "https://www.youtube.com/shorts/UKmv_pY2F0Q",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-bX_58bx3rHg": {
+   "why": [
+    "older than 12 months (posted 2025-09-19)"
+   ],
+   "title": "Create a Mobile App in 5 Minutes! 🤯 (No Coding) | Use ChatGPT & an AI App Builder Insta./rn_bargaje",
+   "url": "https://www.youtube.com/shorts/bX_58bx3rHg",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-ObMnw8woAog": {
+   "why": [
+    "older than 12 months (posted 2023-05-18)"
+   ],
+   "title": "Best 12 AI Tools in 2023",
+   "url": "https://www.youtube.com/shorts/ObMnw8woAog",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-QdQQoew13zU": {
+   "why": [
+    "older than 12 months (posted 2025-02-09)"
+   ],
+   "title": "Deepseek Se App Kaise Banaye 100% FREE ✅ | how to make app using deepseek",
+   "url": "https://www.youtube.com/shorts/QdQQoew13zU",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-mh0R8xbFdnE": {
+   "why": [
+    "too short (10 s)",
+    "older than 12 months (posted 2025-03-27)"
+   ],
+   "title": "Best PAID AI Tools Free Alternatives 2026 | #AITools #FreeAI #Productivity2026",
+   "url": "https://www.youtube.com/shorts/mh0R8xbFdnE",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-uVjg4h68hIY": {
+   "why": [
+    "too short (18 s)"
+   ],
+   "title": "101 Ways to Use AI to Save Time and Money | Beginner-Friendly AI Guide for Just $2.99",
+   "url": "https://www.youtube.com/shorts/uVjg4h68hIY",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-ck-hEKTuQVs": {
+   "why": [
+    "older than 12 months (posted 2025-06-21)"
+   ],
+   "title": "Build Your Own App Using AI #shorts",
+   "url": "https://www.youtube.com/shorts/ck-hEKTuQVs",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-yFU003t-cTg": {
+   "why": [
+    "too short (10 s)",
+    "older than 12 months (posted 2025-08-06)"
+   ],
+   "title": "50+ Best AI Tools for Productivity in 2025 (ChatGPT, Canva, Notion & More!)",
+   "url": "https://www.youtube.com/shorts/yFU003t-cTg",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-RWBpWQNx81Y": {
+   "why": [
+    "older than 12 months (posted 2025-04-21)"
+   ],
+   "title": "Why You Guys Say 'Thank You' To ChatGPT 😂😂 & Artificial Intelligence #shorts",
+   "url": "https://www.youtube.com/shorts/RWBpWQNx81Y",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-ZyUVzUyDcf4": {
+   "why": [
+    "older than 12 months (posted 2025-06-04)"
+   ],
+   "title": "I built my first app (no code)",
+   "url": "https://www.youtube.com/shorts/ZyUVzUyDcf4",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-QrP8_FowZa8": {
+   "why": [
+    "older than 12 months (posted 2024-08-13)"
+   ],
+   "title": "How To Make A Presentation With AI!✨",
+   "url": "https://www.youtube.com/shorts/QrP8_FowZa8",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-3vVqt08eUoc": {
+   "why": [
+    "older than 12 months (posted 2025-11-14)"
+   ],
+   "title": "Shopping with AI: Smartest Way to Save Money!",
+   "url": "https://www.youtube.com/shorts/3vVqt08eUoc",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-BCY_tuY9HaM": {
+   "why": [
+    "too short (15 s)",
+    "older than 12 months (posted 2025-08-15)"
+   ],
+   "title": "Secret ChatGPT Logo Hack! 🤯",
+   "url": "https://www.youtube.com/shorts/BCY_tuY9HaM",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-lDQTPOEFnEU": {
+   "why": [
+    "older than 12 months (posted 2025-09-04)"
+   ],
+   "title": "🔥Best Free Al Website Builder #AItools #AICoder #DeepSeek",
+   "url": "https://www.youtube.com/shorts/lDQTPOEFnEU",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-Rthn9xKsr2M": {
+   "why": [
+    "older than 12 months (posted 2025-06-27)"
+   ],
+   "title": "Top 5 Best AI Tools in 2025 🔥 | Best Ai App for Beginners | 2025 के 5 Best Free AI Tools #aitools",
+   "url": "https://www.youtube.com/shorts/Rthn9xKsr2M",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-vI0qGkquZjo": {
+   "why": [
+    "older than 12 months (posted 2025-07-17)"
+   ],
+   "title": "Easy Ways to Make Money Fast Using AI in 2025!",
+   "url": "https://www.youtube.com/shorts/vI0qGkquZjo",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-18qf30zpVi0": {
+   "why": [
+    "too short (5 s)",
+    "older than 12 months (posted 2025-02-26)"
+   ],
+   "title": "How to Trick ChatGPT 💀",
+   "url": "https://www.youtube.com/shorts/18qf30zpVi0",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-mD7zSDPFrvI": {
+   "why": [
+    "too short (17 s)",
+    "older than 12 months (posted 2025-01-31)"
+   ],
+   "title": "How To Create An App With Claude AI #claudeai #webappdevelopment #software #tech #ai",
+   "url": "https://www.youtube.com/shorts/mD7zSDPFrvI",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-Z-JsPx8kJnU": {
+   "why": [
+    "older than 12 months (posted 2024-07-25)"
+   ],
+   "title": "Best AI Tools You Need to Know! (Free & Paid)",
+   "url": "https://www.youtube.com/shorts/Z-JsPx8kJnU",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-6Wdoc4WFeAE": {
+   "why": [
+    "older than 12 months (posted 2025-06-28)"
+   ],
+   "title": "Track your expenses with AI for Free ! #personalfinance #savemoney #aitool #financetips #money",
+   "url": "https://www.youtube.com/shorts/6Wdoc4WFeAE",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-1g-TsTvUkA4": {
+   "why": [
+    "older than 12 months (posted 2023-08-11)"
+   ],
+   "title": "How to hack ChatGPT: The ‘Grandma Hack’",
+   "url": "https://www.youtube.com/shorts/1g-TsTvUkA4",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-zIhg8TZq7Wc": {
+   "why": [
+    "older than 12 months (posted 2025-01-24)"
+   ],
+   "title": "This 17-Year-Old Built a $12 Million AI App",
+   "url": "https://www.youtube.com/shorts/zIhg8TZq7Wc",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-xDPrV-NQ1Pg": {
+   "why": [
+    "too short (9 s)"
+   ],
+   "title": "Which AI Tool Should You Use? ChatGPT vs Claude vs Gemini #aitools #chatgpt #gemini",
+   "url": "https://www.youtube.com/shorts/xDPrV-NQ1Pg",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-UKdBpyoD2SM": {
+   "why": [
+    "too short (5 s)",
+    "older than 12 months (posted 2025-10-01)"
+   ],
+   "title": "Save Money! Use These Free AI Alternatives 💻 #aitools #tools #savemoney",
+   "url": "https://www.youtube.com/shorts/UKdBpyoD2SM",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-NDFMW7u9z9o": {
+   "why": [
+    "too short (9 s)",
+    "older than 12 months (posted 2025-09-05)"
+   ],
+   "title": "ChatGPT reveals the darkest truth about AI 💀",
+   "url": "https://www.youtube.com/shorts/NDFMW7u9z9o",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-yn1QKuCQXO8": {
+   "why": [
+    "older than 12 months (posted 2023-10-28)"
+   ],
+   "title": "Why Real Programmers LAUGH About No Code Tools & AI",
+   "url": "https://www.youtube.com/shorts/yn1QKuCQXO8",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-UYdKAPwqr0U": {
+   "why": [
+    "too short (19 s)",
+    "older than 12 months (posted 2025-03-24)"
+   ],
+   "title": "FREE AI tools every Student NEEDS",
+   "url": "https://www.youtube.com/shorts/UYdKAPwqr0U",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-JhPBonMn_nQ": {
+   "why": [
+    "older than 12 months (posted 2025-09-29)"
+   ],
+   "title": "Don't Ask This Question to ChatGPT !!!",
+   "url": "https://www.youtube.com/shorts/JhPBonMn_nQ",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-aV_yI1oV5vU": {
+   "why": [
+    "older than 12 months (posted 2024-10-06)"
+   ],
+   "title": "How to build SaaS applications with AI (no coding)",
+   "url": "https://www.youtube.com/shorts/aV_yI1oV5vU",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-0MQEf_7qk4s": {
+   "why": [
+    "too short (8 s)",
+    "older than 12 months (posted 2024-12-03)"
+   ],
+   "title": "120 mind blowing AI tools #productivity #aitools #ai",
+   "url": "https://www.youtube.com/shorts/0MQEf_7qk4s",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-HCbI9kzQS7I": {
+   "why": [
+    "older than 12 months (posted 2025-09-14)"
+   ],
+   "title": "How I Use AI to Automate My Budgeting & Investing",
+   "url": "https://www.youtube.com/shorts/HCbI9kzQS7I",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-fEqOwrSpqOo": {
+   "why": [
+    "older than 12 months (posted 2024-11-10)"
+   ],
+   "title": "Top 10 Free AI Tools 2025",
+   "url": "https://www.youtube.com/shorts/fEqOwrSpqOo",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-SWtw0TL8RV0": {
+   "why": [
+    "older than 12 months (posted 2025-01-16)"
+   ],
+   "title": "Stop using ChatGPT❌🤖Like & Share #tech #chatgpt #malayalam",
+   "url": "https://www.youtube.com/shorts/SWtw0TL8RV0",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-gsR7_5SRplY": {
+   "why": [
+    "older than 12 months (posted 2023-08-25)"
+   ],
+   "title": "Create your own AI without any coding for free | Mycaptain #ai #aitools",
+   "url": "https://www.youtube.com/shorts/gsR7_5SRplY",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-YEElnp4G5HY": {
+   "why": [
+    "below the creator's usual views (0.6×)"
+   ],
+   "title": "Jensen's Nvidia Return Won't Save the AI Bubble 💀  (w/ @ProfGMarkets )",
+   "url": "https://www.youtube.com/shorts/YEElnp4G5HY",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-t4S3IytnVeg": {
+   "why": [
+    "older than 12 months (posted 2025-10-21)"
+   ],
+   "title": "Build Apps Without Code Using Lovable AI & ChatGPT | Step-by-Step AI App Builder Guide",
+   "url": "https://www.youtube.com/shorts/t4S3IytnVeg",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-X42HmlCL7tY": {
+   "why": [
+    "older than 12 months (posted 2025-05-11)"
+   ],
+   "title": "5 AI Tools I Use Everyday!🤯🔥",
+   "url": "https://www.youtube.com/shorts/X42HmlCL7tY",
+   "at": "2026-11-26T04:21:13+05:30"
+  },
+  "yt-EQBLRjWmNBk": {
+   "why": [
+    "lifestyle, not tech"
+   ],
+   "title": "FINALLY Got The Mercedes for Parents!",
+   "url": "https://www.youtube.com/shorts/EQBLRjWmNBk",
+   "at": "2026-11-26T04:21:26+05:30"
+  },
+  "yt-AMZ0uEmXXAk": {
+   "why": [
+    "business, not tech"
+   ],
+   "title": "Skip, read or study: business books for new entrepreneurs",
+   "url": "https://www.youtube.com/shorts/AMZ0uEmXXAk",
+   "at": "2026-11-26T04:21:31+05:30"
+  },
+  "yt-GBdFXu2FAwY": {
+   "why": [
+    "lifestyle, not tech"
+   ],
+   "title": "Apple's Diwali Party + Gift Unboxing",
+   "url": "https://www.youtube.com/shorts/GBdFXu2FAwY",
+   "at": "2026-11-26T04:21:39+05:30"
+  },
+  "yt-ubDs4poi62Y": {
+   "why": [
+    "business, not tech"
+   ],
+   "title": "Top 5 business books for beginners",
+   "url": "https://www.youtube.com/shorts/ubDs4poi62Y",
+   "at": "2026-11-26T04:21:45+05:30"
+  },
+  "yt-Pw9HRrDlaWo": {
+   "why": [
+    "not narrated and not animated: nothing to learn here"
+   ],
+   "title": "🚨avostudy.ai saved me last night’s assignment 😂💀📚 #studytok # #chatgpt #study",
+   "url": "https://www.youtube.com/shorts/Pw9HRrDlaWo",
+   "at": "2026-11-26T04:21:48+05:30"
+  },
+  "yt-x7-3WohLhW8": {
+   "why": [
+    "news, not tech"
+   ],
+   "title": "Elon Musk vs Ambani: Will Starlink Survive in India?",
+   "url": "https://www.youtube.com/shorts/x7-3WohLhW8",
+   "at": "2026-11-26T04:21:53+05:30"
+  },
+  "yt--GtdVItrj8M": {
+   "why": [
+    "other, not tech"
+   ],
+   "title": "Dream Guest Revealed!!",
+   "url": "https://www.youtube.com/shorts/-GtdVItrj8M",
+   "at": "2026-11-26T04:22:11+05:30"
+  },
+  "yt-iACc_7N7QnU": {
+   "why": [
+    "lifestyle, not tech"
+   ],
+   "title": "What I got wrong about freedom in my 20s",
+   "url": "https://www.youtube.com/shorts/iACc_7N7QnU",
+   "at": "2026-11-26T04:22:14+05:30"
+  },
+  "yt-b-0UXSe6Efs": {
+   "why": [
+    "comedy, not tech"
+   ],
+   "title": "How to use AI to save money? #shorts #finance",
+   "url": "https://www.youtube.com/shorts/b-0UXSe6Efs",
+   "at": "2026-11-26T04:22:20+05:30"
+  },
+  "ig-DPo6Y-zCQlN": {
+   "why": [
+    "older than 12 months (posted 2025-10-10)",
+    "a remix"
+   ],
+   "title": "Sam Altman on Sora and why OpenAI releases AI video tools early, even with risks of deepfakes and watermark removal. Wat",
+   "url": "https://www.instagram.com/reel/DPo6Y-zCQlN/",
+   "at": "2026-11-26T04:30:45+05:30"
+  },
+  "ig-DOuVQIKDYzQ": {
+   "why": [
+    "older than 12 months (posted 2025-09-18)"
+   ],
+   "title": "I sat down with @zuck to chat through Meta’s latest AI-powered glasses revealed at Connect 2025.",
+   "url": "https://www.instagram.com/reel/DOuVQIKDYzQ/",
+   "at": "2026-11-26T04:30:45+05:30"
+  },
+  "ig-CsqdY09gcwC": {
+   "why": [
+    "too short (11 s)",
+    "older than 12 months (posted 2023-05-25)"
+   ],
+   "title": "This amazing woman @mayemusk has more energy than I’ve ever had and looks fabulous all the time. And she is 75. How is t",
+   "url": "https://www.instagram.com/reel/CsqdY09gcwC/",
+   "at": "2026-11-26T04:30:45+05:30"
+  },
+  "ig-DQxHzC5iBGl": {
+   "why": [
+    "older than 12 months (posted 2025-11-07)",
+    "a remix"
+   ],
+   "title": "@priscillachan and @zuck set out with a mission to help scientists cure or prevent all diseases within this century.",
+   "url": "https://www.instagram.com/reel/DQxHzC5iBGl/",
+   "at": "2026-11-26T04:30:45+05:30"
+  },
+  "ig-DOyT30VCPqD": {
+   "why": [
+    "older than 12 months (posted 2025-09-19)"
+   ],
+   "title": "Asked Mike Krieger, co-founder of @instagram and @claudeai CPO, about his favorite AI apps.",
+   "url": "https://www.instagram.com/reel/DOyT30VCPqD/",
+   "at": "2026-11-26T04:30:45+05:30"
+  },
+  "ig-DJpNHVeus3f": {
+   "why": [
+    "older than 12 months (posted 2025-05-14)"
+   ],
+   "title": "ChatGPT's 4o image model has some... quirks.",
+   "url": "https://www.instagram.com/reel/DJpNHVeus3f/",
+   "at": "2026-11-26T04:30:45+05:30"
+  },
+  "ig-Df5OIrRRT7g": {
+   "why": [
+    "news, not tech"
+   ],
+   "title": "Long-form podcasts are already live on my Instagram 😍",
+   "url": "https://www.instagram.com/reel/Df5OIrRRT7g/",
+   "at": "2026-11-26T04:30:55+05:30"
+  },
+  "ig-Df-CPJwRCx7": {
+   "why": [
+    "other, not tech",
+    "not narrated and not animated: nothing to learn here"
+   ],
+   "title": "my conversation with @siliconvalleygirl felt like looking into the future of what’s possible in this industry",
+   "url": "https://www.instagram.com/reel/Df-CPJwRCx7/",
+   "at": "2026-11-26T04:30:58+05:30"
+  }
+ }
+}

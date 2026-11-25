@@ -171,10 +171,13 @@ S = finder.settings_of({})
     ({"duration": 12}, "too short (12 s)"), ({"duration": 220}, "too long (3:40)"),
     ({"posted": "2025-01-01"}, "older than 12 months (posted 2025-01-01)"), ({"views": None}, "views unknown"),
     ({"views": 5000}, "fewer than 10K views"), ({"usual_views": 125000}, "below the creator's usual views (0.4×)"),
-    ({"title": "Best of horror"}, "a compilation"), ({"caption": "Credits: someone"}, "a repost"),
-    ({"remixed": True}, "a remix")])
+    ({"title": "Best of horror"}, "a compilation"), ({"caption": "Credits: someone"}, "a repost")])
 def test_screen_reasons(kw, reason):
     assert reason in finder.screen(cand(**kw), S, NOW, set())
+
+
+def test_a_reel_others_remixed_is_not_screened_out():
+    assert finder.screen(cand(remixed=True), S, NOW, set()) == []
 
 
 def test_screen_passes_and_known():
@@ -532,3 +535,15 @@ def test_ig_page_cli_records_a_read(env, monkeypatch, tmp_path):
     assert len(finder.instagram_pages("red", env["finder"])["spooky"]["reels"]) == 4
 
 
+
+
+def test_the_same_title_on_three_channels_reads_as_reuploads():
+    cands = [{"id": f"yt-{i}", "creator": who, "title": title} for i, (who, title) in enumerate([
+        ("a", "Horror Stories In Hindi | Khooni Monday Horror Story #shorts"),
+        ("b", "Horror Stories in Hindi - Khooni Monday horror story 😱"),
+        ("b", "HORROR STORIES IN HINDI | KHOONI MONDAY HORROR STORY"),
+        ("c", "Horror Stories In Hindi | Khooni Monday Horror Story #scary"),
+        ("d", "Horror Stories In Hindi | a different story"),
+        ("e", "Night bus"), ("f", "Night bus"), ("g", "Night bus")])]
+    assert finder.reuploads(cands) == {"yt-0": 3, "yt-1": 3, "yt-2": 3, "yt-3": 3}   # short titles never count
+    assert finder.reuploads(cands[:3]) == {}

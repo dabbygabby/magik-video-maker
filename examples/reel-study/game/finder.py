@@ -566,8 +566,7 @@ def screen(c: dict, settings: dict, now: datetime, known: set[str]) -> list[str]
         why.append("a compilation")
     if REPOST.search(text):
         why.append("a repost")
-    if c.get("remixed") is True:
-        why.append("a remix")
+    # Instagram's `remixed` (has_been_mashed_up) means others remixed this reel: a sign it travelled, not a repost
     return why
 
 
@@ -995,6 +994,14 @@ def _run(cid: str, ch: dict, st: Status, finder_dir, t0: float) -> dict:
     for c in detailed:
         why = screen(c, s, now, known)
         (out_now.__setitem__(c["id"], _out_entry(c, why)) if why else passed.append(c))
+    # the same title on several channels: re-uploads of someone else's reel (this run's and the shortlist's)
+    olds = [c for c in state["candidates"] if c.get("status") == "new"]
+    dup = reuploads(passed + olds)
+    for c in passed + olds:
+        if c["id"] in dup:
+            out_now[c["id"]] = _out_entry(c, [f"the same title on {dup[c['id']]} channels: probably re-uploads"])
+    passed = [c for c in passed if c["id"] not in dup]
+    state["candidates"] = [c for c in state["candidates"] if c["id"] not in dup]
     # 8. quick checks
     st.stage("Quick checks", 0, len(passed))
     done = [0]
@@ -1036,6 +1043,31 @@ def _run(cid: str, ch: dict, st: Status, finder_dir, t0: float) -> dict:
     save_state(cid, state, finder_dir)
     st.log(f"done: {len(kept)} new, {len(out_now)} screened out")
     return summary
+
+
+REUPLOAD_CHANNELS = 3   # the same title on this many channels reads as re-uploads of someone else's reel
+
+
+def title_key(title: str, words: int = 6) -> str:
+    """A title's first words without hashtags, mentions, emoji or punctuation, for spotting the same title twice."""
+    t = re.sub(r"[#@][\w.]+", " ", str(title or "").lower())
+    t = re.sub(r"[^\w\s]", " ", t)
+    return " ".join(t.split()[:words])
+
+
+def reuploads(cands: list[dict], n: int = REUPLOAD_CHANNELS) -> dict[str, int]:
+    """id -> how many channels carry the same title, for candidates whose title appears on n or more channels."""
+    groups: dict[str, set] = {}
+    for c in cands:
+        k = title_key(c.get("title"))
+        if len(k.split()) >= 3:
+            groups.setdefault(k, set()).add(str(c.get("creator") or c.get("creator_id") or "").lower())
+    out = {}
+    for c in cands:
+        k = title_key(c.get("title"))
+        if len(groups.get(k, ())) >= n:
+            out[c["id"]] = len(groups[k])
+    return out
 
 
 def rescore(state: dict, ch: dict) -> None:
