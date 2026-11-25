@@ -26,6 +26,7 @@ from reelgen import kitsettings as ks
 from reelgen import orbit
 from reelgen import prop_angles
 from reelgen import acting
+from reelgen import fidgets
 from reelgen import rig as rigmod
 from reelgen import styles
 from reelgen.job import Job, StageError
@@ -1057,6 +1058,7 @@ def rig_items(cid: str, shots: list[dict], hose: dict, table: dict, sc: float, g
     point is turned from frame pixels into the actor's drawing units, from where the actor stands at that moment
     (its entry in that shot, or the end of a walk that finished before the reach)."""
     names = set(rigmod.gesture_names()) | set(rigmod.LEGACY)
+    fnames = set(rigmod.fidget_names())
     gx0, gy0 = ground
     items: list[dict] = []
     for shot in shots:
@@ -1064,6 +1066,16 @@ def rig_items(cid: str, shots: list[dict], hose: dict, table: dict, sc: float, g
             if ch.get("id") != cid:
                 continue
             for a in ch.get("acting") or []:
+                if a.get("fidget") and action_name(a) in fnames and action_name(a) in table \
+                        and isinstance(a.get("t"), (int, float)):
+                    # a small idle move (decision 0042): its own times, no size, accent or twin
+                    it = {"t": float(a["t"]), "pose": action_name(a), "hold": float(a.get("dur") or 0.8),
+                          "in": fidgets.num(cfg, "fidget_in"), "out": fidgets.num(cfg, "fidget_out"), "ease": "inOut"}
+                    g = rigmod.fidget_of(action_name(a))
+                    if g and isinstance(g.get("cycle"), dict) and action_name(a) + rigmod.CYCLE in table:
+                        it["cycle"] = {"pose": action_name(a) + rigmod.CYCLE, "period": float(g["cycle"]["period"])}
+                    items.append(it)
+                    continue
                 if action_name(a) in names and isinstance(a.get("t"), (int, float)):
                     # its speed, size and accent (decision 0038); a repeating gesture goes back and forth as it holds
                     it = {"t": float(a["t"]), "pose": action_name(a), "hold": float(a.get("dur") or 0.8),
@@ -1255,6 +1267,11 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     creative = _with_default_coords(creative)
     # a `hold` keeps the moves it catches in their pose until it ends (decision 0038); the page and the rigs see that
     plan = {**plan, "shots": acting.apply_holds(plan["shots"], ks.with_dial(cfg))}
+    # idle characters fidget now and then (decision 0042): seeded, planned here like blinks, only while the rule is published
+    from reelgen import scriptgen
+    if scriptgen.rule_on(scriptgen.strengths_of(cfg), "animation.fidgets"):
+        plan = {**plan, "shots": fidgets.add(plan["shots"], plan.get("beats"),
+                                             fidgets.cast_info(job.dir, bible, is_v2(plan, bible)), ks.with_dial(cfg))}
     out_dir = Path(out_dir)
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -1638,6 +1655,9 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         (s.get("camera") or {}).get("type") == "whip_pan" for s in plan["shots"])
     if smear:
         reel["smear"] = True
+    # fast parts smear (decision 0042): the kit draws copies of a fast hand, arm or body, only while the rule is published
+    if v2 and scriptgen.rule_on(scriptgen.strengths_of(cfg), "animation.smears"):
+        reel["smears"] = True
     if shakers:
         reel["shakers"] = shakers
     if set2_groups:
@@ -1646,7 +1666,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     if used_rigs:
         shutil.copy(ROOT / "assets/kit/hose.js", out_dir / "assets/kit/hose.js")
         reel.update(rigs={c: hoses[c] for c in sorted(used_rigs)}, rig_poses={c: rig_tables[c] for c in sorted(used_rigs)},
-                    gestures=rigmod.gesture_names())
+                    gestures=rigmod.gesture_names() + rigmod.fidget_names())
     shot_fns = ",\n".join(
         f'{json.dumps(s["id"])}: function (tl, k) {{\n{cshots.get(s["id"], {}).get("js", "")}\n}}' for s in plan["shots"])
     cap_track = 3 if any_overlap else 2

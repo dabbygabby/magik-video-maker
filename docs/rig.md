@@ -66,6 +66,13 @@ numbers instead of a separate drawing. Built 20 Nov 2026 from the prototype in `
   `parts.drag` (`{id, frame: chest | pelvis, layer: under | torso | over | top, markup}`), drawn whole in that bone's
   frame. When drawn apart it would change the picture, the converter keeps it in the torso and still (a note says so).
   The kit swings each one (kit.js `dragLayer`).
+- **Fidgets** (decision 0042): poses.json `fidgets` (tucking the hair, straightening the dupatta, pushing the glasses
+  up, scratching the neck, fiddling fingers) are added to a front rig's pose table like gestures (`rig.fidget_names`),
+  plus `fidget_shift`, the relaxed stance with the weight on the other leg and the arms kept. `reelgen/fidgets.py`
+  places them in idle stretches; `composer.rig_items` turns them into pose keys with their own times (`fidget_in`,
+  `fidget_out`), no size or accent. `scripts/check_gestures.py` checks them like gestures.
+- **Smears** (decision 0042): the kit follows each rig hand group's origin (the wrist) for its speed and copies the
+  hand group (with what it holds) when it moves faster than `smear_limb`.
 
 Gestures and reaches only show while the character is in a rigged drawing (standing or a rig stance, front view).
 

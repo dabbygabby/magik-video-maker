@@ -46,6 +46,15 @@
     idle_twin: 0.65, idle_twin_phase: 0.4
   };
   for (var dk in DRAWING) DEF[dk] = DRAWING[dk];
+  // Smears and fidgets (decision 0042, rules animation.smears and animation.fidgets): must equal reelgen/kitsettings.py
+  // SMEAR_DEFAULTS and FIDGET_KIT_DEFAULTS. The page gets the smear numbers already scaled by the look's cartoony dial.
+  var SMEAR = {
+    smear_limb: 8, smear_body: 1.4, smear_full: 1.6, smear_len: 0.067, smear_opacity: 0.45, smear_copies: 3,
+    smear_stretch_max: 3, smear_style: "stretch", smear_turn: 1.8, smear_scan: 0.45
+  };
+  for (var smk in SMEAR) DEF[smk] = SMEAR[smk];
+  var FIDGET = { fidget_shift_deg: 2.5 };
+  for (var fk in FIDGET) DEF[fk] = FIDGET[fk];
   var SET = {};
   function S(k) { return SET.hasOwnProperty(k) ? SET[k] : DEF[k]; }
 
@@ -662,11 +671,12 @@
   }
   // where the drawing's units of one variant land on the stage (the camera left out): the actor's own svg scale, the
   // mirror of a drawing facing left, the variant's box and squash, the actor's place, walk, lean and squash
-  function actorChain(G, actor, info, vi) {
+  function actorChain(G, actor, info, vi, inside) {
     var v = info.variants[vi], sc = num(info.scale, 1), m = [sc, 0, 0, sc, 0, 0];
     if (v.facing === "left") { var gx = originOf(v.origin)[0]; m = mmul([-1, 0, 0, 1, 2 * gx, 0], m); }
     var box = info.variants.length > 1 ? $(v.id + "-var") : null;
     if (box) m = mmul(boxM(G, box, originOf(v.origin), pxOf(box.style.left), pxOf(box.style.top)), m);
+    if (inside) return m;           // in the actor's own box (its walk, lean and squash left out: the smear layer's limbs)
     return mmul(boxM(G, actor, originOf(actorOrigin(info)), pxOf(actor.style.left), pxOf(actor.style.top)), m);
   }
   function dragParts(G, REEL, host) {
@@ -699,15 +709,16 @@
     });
     return parts;
   }
-  function dragLayer(tl, ctl, REEL, membersOf, rigDraws) {
-    var G = (typeof gsap !== "undefined" && gsap) || (typeof window !== "undefined" && window.gsap) || null;
-    if (!G || !G.getProperty || typeof document === "undefined" || !document.createElementNS) return;
+  // returns {host: draw(t)} (the smear layer redraws the swings while it samples the timeline)
+  function dragLayer(tl, ctl, REEL, membersOf, rigDraws, SM) {
+    var G = (typeof gsap !== "undefined" && gsap) || (typeof window !== "undefined" && window.gsap) || null, draws = {};
+    if (!G || !G.getProperty || typeof document === "undefined" || !document.createElementNS) return draws;
     var hosts = [];
     Object.keys(membersOf).forEach(function (host) {
       var ms = membersOf[host], parts = dragParts(G, REEL, host);
       if (parts.length) hosts.push({ host: host, parts: parts, a: ms[0].start, b: ms[ms.length - 1].end });
     });
-    if (!hosts.length) return;
+    if (!hosts.length) return draws;
     hosts.sort(function (p, q) { return p.a - q.a; });
     var h = 1 / Math.max(5, num(S("drag_fps"), 15)), cur = tl.time();
     function seek(host, t) {
@@ -730,7 +741,9 @@
             var P = mpt(m, p.pivot[0], p.pivot[1]), Q = mpt(m, p.tip[0], p.tip[1]);
             p.sm.px.push(P[0]); p.sm.py.push(P[1]); p.sm.qx.push(Q[0]); p.sm.qy.push(Q[1]);
           });
+          if (SM && SM.hosts[H.host]) SM.scanAt(SM.hosts[H.host], onGrid(Math.min(t, H.b)));   // the smear layer's scan, free
         }
+        if (SM && SM.hosts[H.host]) SM.hosts[H.host].scanned = true;
       });
     } finally {
       seek(hosts[0].host, cur);
@@ -750,16 +763,344 @@
       });
       var parts = H.parts.filter(function (p) { return p.sim; });
       if (!parts.length) return;
-      var clock = { p: 0 }, draw = function () {
-        var t = onGrid(tl.time());
+      var clock = { p: 0 }, drawAt = function (t0) {
+        var t = onGrid(t0);
         parts.forEach(function (p) {
           var tr = "rotate(" + r3(p.sign * dragAt(p.sim, t)) + " " + p.pivot[0] + " " + p.pivot[1] + ")";
           if (tr !== p.last) { p.last = tr; p.swing.setAttribute("transform", tr); }
+        });
+      }, draw = function () { drawAt(tl.time()); };
+      draws[H.host] = drawAt;
+      tl.fromTo(clock, { p: 0 }, { p: 1, duration: Math.max(0.01, H.b - H.a), ease: "none", immediateRender: false,
+        onStart: draw, onUpdate: draw }, H.a);
+    });
+    return draws;
+  }
+
+  // ------------------------------------------------------------------ smears (decision 0042, principle 7)
+  // On a frame where a part moves faster than the eye can follow, the kit draws a smear behind it: half-transparent
+  // copies of the part along the path it just came, stretched into one streak ("stretch") or spaced apart
+  // ("multiples"), as the look says (smear_style). Parts: each hand of a rig (with what it holds), each drawn arm (with
+  // what it holds), and the whole character (a dash, a flinch, a jolt, a fast turn). Like the drag layer the speeds are
+  // measured once, when the page is built: the timeline is sought frame by frame round every planned move, each part's
+  // place on the stage (the camera left out) is read from the transform attributes, and on every frame above the
+  // threshold a copy of the part as it is drawn on that frame is kept with the placement
+  // of each smear copy worked out. Playing back only shows those copies, so a frame is a pure function of the time. The
+  // thresholds are speeds in the character's own heights a second (smear_limb for a limb's own move, the body's walk
+  // left out; smear_body for the whole character). A smear fades in from its threshold to full strength at smear_full
+  // times it; a still frame never smears. The whip
+  // transition's camera smear is separate (smearBump) and stays as it is.
+  // decompose an affine matrix about the local point q: where q lands, the angle, the two scales and the shear
+  function mdec(m, q) {
+    var P = mpt(m, q[0], q[1]), sx = Math.sqrt(m[0] * m[0] + m[1] * m[1]), th = Math.atan2(m[1], m[0]);
+    var c = Math.cos(th), s = Math.sin(th);
+    return { P: P, th: th, sx: sx, sy: sx > 1e-9 ? (m[0] * m[3] - m[1] * m[2]) / sx : 0, k: c * m[2] + s * m[3] };
+  }
+  function mcomp(d, q) {
+    var c = Math.cos(d.th), s = Math.sin(d.th), a = c * d.sx, b = s * d.sx, cc = c * d.k - s * d.sy, dd = s * d.k + c * d.sy;
+    return [a, b, cc, dd, d.P[0] - (a * q[0] + cc * q[1]), d.P[1] - (b * q[0] + dd * q[1])];
+  }
+  // between two placements of a part (al 0: the earlier, 1: now), turning the short way round
+  function mbetween(m0, m1, q, al) {
+    var a = mdec(m0, q), b = mdec(m1, q), dth = b.th - a.th;
+    dth -= 2 * Math.PI * Math.round(dth / (2 * Math.PI));
+    var L = function (x, y) { return x + (y - x) * al; };
+    return mcomp({ P: [L(a.P[0], b.P[0]), L(a.P[1], b.P[1])], th: a.th + dth * al, sx: L(a.sx, b.sx), sy: L(a.sy, b.sy),
+      k: L(a.k, b.k) }, q);
+  }
+  // stretch by k along the unit vector (ux, uy) about the point o
+  function mstretch(o, ux, uy, k) {
+    var nx = -uy, ny = ux, a = k * ux * ux + nx * nx, b = k * ux * uy + nx * ny, d = k * uy * uy + ny * ny;
+    return [a, b, b, d, o[0] - (a * o[0] + b * o[1]), o[1] - (b * o[0] + d * o[1])];
+  }
+  function mstr4(m) { return "matrix(" + m.map(function (v) { return r4(v); }).join(" ") + ")"; }
+  function ownM(el) {
+    var tr = el.transform && el.transform.baseVal && el.transform.baseVal.numberOfItems ? el.transform.baseVal.consolidate() : null;
+    return tr ? [tr.matrix.a, tr.matrix.b, tr.matrix.c, tr.matrix.d, tr.matrix.e, tr.matrix.f] : [1, 0, 0, 1, 0, 0];
+  }
+  // how strong a smear is at speed v (px/s) against threshold thr: 0 up to it, 1 from smear_full times it
+  function smearStrength(v, thr, full) {
+    if (!(thr > 0) || !(v > thr)) return 0;
+    return Math.min(1, (v / thr - 1) / Math.max(0.05, num(full, 2) - 1));
+  }
+  // the placements (matrices in the part's parent frame) and opacities of a smear's copies, from where the part was
+  // (m0) to where it is (m1). q: the local point the placements turn about; ref: a local point of the part; box
+  // [x0, y0, x1, y1]: the part's local extent; d: its path in the parent frame (or a turn's push); s: the strength.
+  // "multiples": smear_copies copies spaced along the path, the newest the strongest. "stretch": each copy is stretched
+  // back along the path from its leading edge, so together they make one streak behind the part; a part that turns
+  // round a pivot (o.pivot: a drawn arm) isn't stretched (its far end goes round an arc, not along the chord), it gets
+  // twice as many fainter copies instead, which blend into a fan.
+  function smearCopies(m0, m1, q, ref, box, d, s, o) {
+    var C = Math.max(1, Math.round(num(o.copies, 3))), out = [], len = Math.sqrt(d[0] * d[0] + d[1] * d[1]);
+    if (!(s > 0) || len < 0.5) return out;
+    var ux = d[0] / len, uy = d[1] / len, stretch = o.style !== "multiples", n = stretch && o.pivot ? 2 * C : C;
+    for (var j = 1; j <= n; j++) {
+      var al = stretch ? 1 - (j - 0.5) / n : 1 - j / n, m = mbetween(m0, m1, q, al);
+      if (o.push) m = mmul([1, 0, 0, 1, -o.push[0] * (1 - al), -o.push[1] * (1 - al)], m);   // a turn: no path of its own
+      if (stretch && !o.pivot) {
+        var hi = -Infinity, lo = Infinity;
+        [[box[0], box[1]], [box[2], box[1]], [box[0], box[3]], [box[2], box[3]]].forEach(function (c) {
+          var p = mpt(m, c[0], c[1]), x = p[0] * ux + p[1] * uy;
+          lo = Math.min(lo, x); hi = Math.max(hi, x);
+        });
+        var k = Math.min(Math.max(1, num(o.max, 3)), 1 + len / n / Math.max(4, hi - lo)), c0 = mpt(m, ref[0], ref[1]);
+        var f = hi - (c0[0] * ux + c0[1] * uy);                   // the leading edge stays, the rest stretches back
+        m = mmul(mstretch([c0[0] + f * ux, c0[1] + f * uy], ux, uy, k), m);
+      }
+      var op = o.opacity * s * (1 - (j - 1) / (n + (stretch ? 1 : 0))) * (stretch ? (o.pivot ? 0.55 : 0.75) : 1);
+      out.push({ m: m, op: r3(op) });
+    }
+    return out;
+  }
+  // every part of a shot group that may smear: {kind: "svg" | "body", el, actor, info, vi, thr, q, ref, box}
+  function smearParts(REEL, host) {
+    var A = (REEL.actors && REEL.actors[host]) || {}, out = [];
+    Object.keys(A).forEach(function (cid) {
+      var info = A[cid], actor = $(host + "-" + cid);
+      if (!info || !actor) return;
+      // thresholds are in the character's heights a second (its box's height on the stage), so a small figure far back
+      // and a close-up smear alike
+      var o0 = originOf(actorOrigin(info)), w = pxOf(actor.style.width), h = pxOf(actor.style.height);
+      if (!(w > 0 && h > 0)) return;
+      out.push({ kind: "body", el: actor, actor: actor, info: info, cid: cid, thr: S("smear_body") * h, q: o0, box: [0, 0, w, h] });
+      info.variants.forEach(function (v, vi) {
+        (v.rig ? ["hand-l", "hand-r"] : ["arm-l", "arm-r"]).forEach(function (pn) {
+          var el = $(v.id + "-" + pn), bb = null;
+          if (!el || !isSvg(el)) return;
+          try { bb = el.getBBox(); } catch (e) { bb = null; }
+          if (!bb || !(bb.width + bb.height > 2)) return;
+          // a rig's hand is placed at its wrist (and mirrored when the palm turns): follow the wrist; a drawn arm turns
+          // round its shoulder: follow its far end
+          var c = [bb.x + bb.width / 2, bb.y + bb.height / 2], pv = !v.rig && v.pivots && v.pivots[pn], ref = [0, 0], q = [0, 0];
+          if (pv) { q = [pv[0], pv[1]]; ref = [pv[0] + 2 * (c[0] - pv[0]), pv[1] + 2 * (c[1] - pv[1])]; }
+          else if (!v.rig) { q = c; ref = c; }
+          out.push({ kind: "svg", el: el, actor: actor, info: info, cid: cid, vi: vi, thr: S("smear_limb") * h, q: q, ref: ref, pivoted: !!pv,
+            box: [bb.x, bb.y, bb.x + bb.width, bb.y + bb.height], name: v.id + "-" + pn });
+        });
+      });
+    });
+    return out;
+  }
+  // [[a, b]] the stretches of a shot group round every planned move that can be fast: arm gestures, reaches, walks,
+  // steps, flinches, jolts (face moves, looks, holds, freezes and fidgets never are)
+  var SMEAR_MOVES = { walk_to: 1, reach: 1, flinch: 1, scared: 1, shiver: 1, step_back: 1, step_forward: 1, lean_in: 1,
+    arm_raise_l: 1, arm_raise_r: 1, point_l: 1, point_r: 1 };
+  function smearWindows(members, a, b, gestures) {
+    var ws = [];
+    members.forEach(function (m) {
+      (m.characters || []).forEach(function (c) {
+        actionsOf(c).forEach(function (x) {
+          var t = num(x.t, NaN), d = num(x.dur, 0.8), n = x["do"];
+          if (!isFinite(t) || x.fidget || !(SMEAR_MOVES[n] || (gestures && gestures.indexOf(n) >= 0))) return;
+          ws.push([t - 0.3, t + d + (n === "walk_to" ? 0.6 : 1.2)]);
+        });
+      });
+    });
+    return mergeSpans(ws, a, b);
+  }
+  function mergeSpans(ws, a, b) {
+    ws = ws.map(function (w) { return [Math.max(a, w[0]), Math.min(b, w[1])]; }).filter(function (w) { return w[1] >= w[0]; })
+      .sort(function (p, q) { return p[0] - q[0]; });
+    var out = [];
+    ws.forEach(function (w) { if (out.length && w[0] <= out[out.length - 1][1] + 1e-9) out[out.length - 1][1] = Math.max(out[out.length - 1][1], w[1]); else out.push(w); });
+    return out;
+  }
+  function stripClone(n) {
+    if (n.removeAttribute) { n.removeAttribute("id"); n.removeAttribute("data-drag"); }
+    var gone = n.querySelectorAll ? n.querySelectorAll("[data-smear]") : [];
+    for (var i = gone.length - 1; i >= 0; i--) gone[i].parentNode.removeChild(gone[i]);
+    var ids = n.querySelectorAll ? n.querySelectorAll("[id]") : [];
+    for (var j = 0; j < ids.length; j++) ids[j].removeAttribute("id");
+    return n;
+  }
+  // what the smear layer measures, set up before the drag layer so the drag layer's own samples (15 a second over every
+  // group with floppy parts) can scan the same groups: {hosts, list, read, speedOf, scanAt, step, back}; null: nothing
+  function smearPlan(REEL, membersOf) {
+    var G = (typeof gsap !== "undefined" && gsap) || (typeof window !== "undefined" && window.gsap) || null;
+    if (!G || !G.getProperty || typeof document === "undefined" || !document.createElementNS) return null;
+    var step = STEP_Q > 0 ? STEP_Q : 1 / 30, back = Math.max(1, Math.round(num(S("smear_len"), 0.067) / step));
+    var scan = num(S("smear_scan"), 0.45), hosts = {}, list = [];
+    Object.keys(membersOf).forEach(function (host) {
+      var ms = membersOf[host], a = ms[0].start, b = ms[ms.length - 1].end, parts = smearParts(REEL, host);
+      if (!parts.length) return;
+      hosts[host] = { host: host, parts: parts, ws: smearWindows(ms, a, b, REEL.gestures), a: a, b: b, spans: [], last: {}, scanned: false };
+      list.push(hosts[host]);
+    });
+    if (!list.length) return null;
+    // where a part is at the frame the timeline was just sought to (null: not on screen)
+    function read(p, t) {
+      var vi = variantIdx(p.info, t);
+      if (!(num(parseFloat(G.getProperty(p.actor, "opacity")), 1) > 0.05) || (p.kind !== "body" && vi !== p.vi)) return null;
+      var m, P;
+      if (p.kind === "body") {
+        m = boxM(G, p.el, p.q, pxOf(p.el.style.left), pxOf(p.el.style.top));
+        var v = p.info.variants[vi], cm = actorChain(G, p.actor, p.info, vi);
+        var hp = (v.pivots && v.pivots.head) || [300, 200], gp = originOf(v.origin), sc = num(p.info.scale, 1) || 1;
+        P = [mpt(cm, hp[0], hp[1]), mpt(cm, gp[0] / sc, gp[1] / sc)];
+      } else {
+        var ch = svgChain(p.el);
+        if (!ch) return null;
+        m = ownM(p.el);
+        // a limb's own speed, in the actor's box: the body moving fast is the body's smear, not the arm's
+        P = [mpt(mmul(actorChain(G, p.actor, p.info, p.vi, true), ch.m), p.ref[0], p.ref[1])];
+      }
+      return { m: m, P: P, det: m[0] * m[3] - m[1] * m[2], vi: vi };
+    }
+    // px a second between two readings dt s apart; a swap to another drawing (kneeling down, a turn) is not a move
+    function speedOf(a, b, dt) {
+      if (!a || !b || a.vi !== b.vi || !(dt > 0)) return 0;
+      var v = 0;
+      for (var j = 0; j < b.P.length; j++) v = Math.max(v, Math.sqrt(Math.pow(b.P[j][0] - a.P[j][0], 2) + Math.pow(b.P[j][1] - a.P[j][1], 2)) / dt);
+      return v;
+    }
+    // a scan sample at time t (the timeline sought there): where a part comes near its threshold (smear_scan of it)
+    // between two samples, every frame of that stretch is measured later
+    function scanAt(H, t) {
+      H.parts.forEach(function (p, i) {
+        var rec = read(p, t), prev = H.last[i];
+        if (prev && rec && speedOf(prev.rec, rec, t - prev.t) >= scan * p.thr) H.spans.push([prev.t - (back + 1) * step, t + step]);
+        H.last[i] = rec ? { t: t, rec: rec } : null;
+      });
+    }
+    return { G: G, hosts: hosts, list: list, read: read, speedOf: speedOf, scanAt: scanAt, step: step, back: back };
+  }
+  function smearLayer(tl, ctl, REEL, rigDraws, dragDraws, SM) {
+    var stats = [];
+    if (!SM) return stats;
+    var G = SM.G, step = SM.step, back = SM.back, read = SM.read, speedOf = SM.speedOf, hosts = SM.list;
+    var o = { copies: S("smear_copies"), style: S("smear_style"), opacity: num(S("smear_opacity"), 0.45), max: S("smear_stretch_max") };
+    var full = S("smear_full"), cur = tl.time();
+    function seek(host, t) {
+      tl.time(t, true);
+      if (ctl !== tl && ctl.time) ctl.time(onGrid(t), true);
+      (rigDraws[host] || []).forEach(function (d) { d(t); });
+      if (dragDraws[host]) dragDraws[host](t);
+    }
+    // the grid frames a character's turns swap drawings on: a turn (not the camera going round) pushes its body's smear
+    // sideways there
+    function turnFrames(p) {
+      var out = {}, turn = num(S("smear_turn"), 0) * p.box[3], info = p.info;
+      if (!(turn > 0)) return out;
+      (info.events || []).forEach(function (ev) {
+        if (ev.kind === "pose_to" || ev.by === "camera") return;
+        var dA = viewDeg(info.variants[ev.to]) - viewDeg(info.variants[ev.from]);
+        if (Math.abs(dA) > 1) out[Math.round((ev.t + 0.06) / step)] = [r3((dA > 0 ? 1 : -1) * turn * step * Math.min(1.5, Math.abs(dA) / 90)), 0];
+      });
+      return out;
+    }
+    try {
+      hosts.forEach(function (H) {
+        var spans = H.spans;
+        H.parts.forEach(function (p) {
+          p.s = {}; p.frames = {}; p.speed = {}; p.turns = p.kind === "body" ? turnFrames(p) : {};
+          Object.keys(p.turns).forEach(function (k) { spans.push([(+k - back - 1) * step, (+k + 1) * step]); });
+        });
+        // a group the drag layer didn't scan: every other frame round each move that can be fast
+        if (!H.scanned) H.ws.forEach(function (w) {
+          H.last = {};
+          for (var k = Math.ceil(w[0] / step) - 2; k <= Math.floor(w[1] / step) + 2; k += 2) {
+            var t = k * step;
+            if (t < H.a - 1e-6 || t > H.b + 1e-6) continue;
+            seek(H.host, onGrid(t));
+            SM.scanAt(H, t);
+          }
+        });
+        mergeSpans(spans, H.a, H.b).forEach(function (w) {
+          for (var k = Math.ceil(w[0] / step - 1e-6); k <= Math.floor(w[1] / step + 1e-6); k++) {
+            var t = k * step;
+            seek(H.host, onGrid(t));
+            H.parts.forEach(function (p) {
+              var rec = read(p, t);
+              p.s[k] = rec;
+              if (!rec) return;
+              var push = p.turns[k] || null, v2 = speedOf(p.s[k - 1], rec, step), j;
+              if (push) v2 = Math.max(v2, Math.abs(push[0]) / step);
+              var s = smearStrength(v2, p.thr, full);
+              if (v2 > 1) p.speed[k] = r3(v2);
+              if (!(s > 0)) return;
+              var from = null, m = rec.m;
+              for (j = back; j >= 1 && !from; j--) if (p.s[k - j] && p.s[k - j].vi === rec.vi) from = p.s[k - j];
+              if (!from && !push) return;
+              from = from || rec;
+              // across a mirror flip the in-between placements can't turn: the copies are the drawing as it is now,
+              // shifted back along the path instead
+              var flat = from.det * rec.det <= 0;
+              // the path the smear follows: the reference point's (the head or the ground, whichever moved more)
+              var refL, d;
+              if (p.kind === "body") {
+                var dh = [rec.P[0][0] - from.P[0][0], rec.P[0][1] - from.P[0][1]], dg = [rec.P[1][0] - from.P[1][0], rec.P[1][1] - from.P[1][1]];
+                d = dh[0] * dh[0] + dh[1] * dh[1] >= dg[0] * dg[0] + dg[1] * dg[1] ? dh : dg;
+                refL = d === dh ? [p.q[0], 0] : p.q;
+                if (push) d = [d[0] + push[0] * back, d[1]];
+              } else {
+                var a0 = mpt(from.m, p.ref[0], p.ref[1]), a1 = mpt(m, p.ref[0], p.ref[1]);
+                d = [a1[0] - a0[0], a1[1] - a0[1]];
+                refL = p.ref;
+              }
+              var copies = smearCopies(flat ? m : from.m, m, p.q, refL, p.box, d, s,
+                ext(o, ext(push ? { push: [push[0] * back, 0] } : flat ? { push: d } : {}, { pivot: !!p.pivoted })));
+              if (!copies.length) return;
+              p.frames[k] = { clone: stripClone(p.el.cloneNode(true)), copies: copies, s: r3(s) };
+            });
+          }
+        });
+      });
+    } finally {
+      seek(hosts[0].host, cur);
+      hosts.forEach(function (H) {
+        (rigDraws[H.host] || []).forEach(function (d) { d(cur); });
+        if (dragDraws[H.host]) dragDraws[H.host](cur);
+      });
+    }
+    hosts.forEach(function (H) {
+      var parts = H.parts.filter(function (p) { return Object.keys(p.frames).length; });
+      H.parts.forEach(function (p) {
+        stats.push({ host: H.host, cid: p.cid, part: p.kind === "body" ? "body" : p.name, thr: r3(p.thr), speed: p.speed,
+          frames: Object.keys(p.frames).map(Number).sort(function (x, y) { return x - y; }) });
+      });
+      if (!parts.length) return;
+      parts.forEach(function (p) {
+        var box = p.kind === "body" ? document.createElement("div") : document.createElementNS(SVGNS, "g");
+        box.setAttribute("data-smear", "1");
+        if (p.kind === "body") box.setAttribute("style", "position:absolute;left:0;top:0;width:0;height:0;overflow:visible;display:none;pointer-events:none");
+        else box.setAttribute("display", "none");
+        p.el.parentNode.insertBefore(box, p.el);
+        p.box2 = box; p.shown = null;
+      });
+      var clock = { p: 0 }, draw = function () {
+        var k = Math.round(onGrid(tl.time()) / step);
+        parts.forEach(function (p) {
+          var f = p.frames[k];
+          if (!f) {
+            if (p.shown !== -1) {
+              if (p.kind === "body") p.box2.style.display = "none"; else p.box2.setAttribute("display", "none");
+              p.shown = -1;
+            }
+            return;
+          }
+          if (p.shown === k) return;
+          while (p.box2.firstChild) p.box2.removeChild(p.box2.firstChild);
+          f.copies.forEach(function (c) {
+            var n = f.clone.cloneNode(true);
+            if (p.kind === "body") {
+              var L = pxOf(p.el.style.left), T = pxOf(p.el.style.top), mm = mmul([1, 0, 0, 1, -L, -T], c.m);
+              n.style.transformOrigin = "0px 0px";
+              n.style.transform = "matrix(" + mm.map(function (v) { return r4(v); }).join(",") + ")";
+              n.style.opacity = String(c.op);
+            } else {
+              n.setAttribute("transform", mstr4(c.m));
+              n.setAttribute("opacity", String(c.op));
+            }
+            p.box2.appendChild(n);
+          });
+          if (p.kind === "body") p.box2.style.display = "block"; else p.box2.setAttribute("display", "inline");
+          p.shown = k;
         });
       };
       tl.fromTo(clock, { p: 0 }, { p: 1, duration: Math.max(0.01, H.b - H.a), ease: "none", immediateRender: false,
         onStart: draw, onUpdate: draw }, H.a);
     });
+    return stats;
   }
 
   // which way a drawing faces round the place, in degrees (+ the viewer's right): for "which way does a turn go"
@@ -998,6 +1339,14 @@
             pulse(kids[0], { rotation: 0 }, { rotation: -brot }, t, dur, mid, 0.15, 0.4, IMP);
             pulse(kids[1], { rotation: 0 }, { rotation: brot }, t, dur, mid, 0.15, 0.4, IMP);
           }
+          break;
+        }
+        case "shift_weight": {
+          // a fidget (decision 0042): the weight goes onto the other leg, so the body leans a little to one side round
+          // its feet, stays there for the beat and comes back; slow, small and never accented
+          var sw = sized(S("fidget_shift_deg"), m, LIM.lean) * (opts && opts.side === "l" ? -1 : 1);
+          pulse(actor, { rotation: 0 }, { rotation: r3(sw) }, t, dur, feet, num(opts && opts["in"], 0), num(opts && opts.out, 0),
+            { noAccent: true, inEase: "sine.inOut", outEase: "sine.inOut" });
           break;
         }
         case "freeze": break; // handled at build time: idle breathing stops at t
@@ -1980,12 +2329,24 @@
       }
     });
     // floppy parts (decision 0040): last, once everything that moves a character is on the timeline
-    try { dragLayer(tl, ctl, REEL, membersOf, rigDraws); }
+    // smears (decision 0042) are measured after the drag layer, so every copy shows the part as it is drawn on its
+    // frame; the drag layer's samples double as the smear layer's first scan
+    var dragDraws = {}, SM = null;
+    window.kit.smears = [];
+    if (REEL.smears) {
+      try { SM = smearPlan(REEL, membersOf); }
+      catch (e) { console.error("kit smear: " + (e && e.message ? e.message : e)); }
+    }
+    try { dragDraws = dragLayer(tl, ctl, REEL, membersOf, rigDraws, SM) || {}; }
     catch (e) { console.error("kit drag: " + (e && e.message ? e.message : e)); }
+    if (SM) {
+      try { window.kit.smears = smearLayer(tl, ctl, REEL, rigDraws, dragDraws, SM); }
+      catch (e) { console.error("kit smear: " + (e && e.message ? e.message : e)); }
+    }
     // Rethrow once every shot is built (a bad shot must not hide the others' errors). The "shot <id>: " prefix is what
     // s6_compose._error_parts uses to re-ask only that shot; a bare GSAP error has no shot in it and re-asks them all.
     if (shotErrors.length) throw new Error(shotErrors.join(" | "));
   }
 
-  window.kit = { build: build, shiftTl: shiftTl, dragSim: dragSim };
+  window.kit = { build: build, shiftTl: shiftTl, dragSim: dragSim, smearStrength: smearStrength, smearCopies: smearCopies, smears: [] };
 })();

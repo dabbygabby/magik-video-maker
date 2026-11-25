@@ -13,7 +13,7 @@ from reelgen.job import StageError
 from reelgen.llm import LLM
 from reelgen.preview import geometry_problems, measure_svgs, render_pose_sheets
 from reelgen.stages.s4_bible import SVG_SCHEMA
-from reelgen.svgkit import parts_info, validate_svg
+from reelgen.svgkit import drag_parts, drag_problems, parts_info, validate_svg
 
 POSES = {
     "standing": {"viewbox": (600, 900), "ground": (300, 880)},
@@ -40,7 +40,8 @@ def _save(path: Path, bible: dict) -> None:
 def _rig(svg: str, m: dict) -> dict:
     info = parts_info(svg)
     return {"pivots": info.get("pivots"), "bbox": m.get("bbox"),
-            "head_bbox": (m.get("parts") or {}).get("head"), "accessories": info.get("accessories")}
+            "head_bbox": (m.get("parts") or {}).get("head"), "accessories": info.get("accessories"),
+            "drag": drag_parts(svg)}
 
 
 def _merge(bible_path: Path, chars: list[dict], previews: dict | None = None) -> None:
@@ -120,7 +121,7 @@ def ensure_poses(bible_path: Path, cfg: dict, poses=DEFAULT_POSES, characters=No
 
         def validate(data):
             attempts["n"] += 1
-            probs = validate_svg(data["svg"], viewbox=vb)
+            probs = validate_svg(data["svg"], viewbox=vb) + drag_problems(data["svg"], vb)
             if not probs:
                 m = measure_svgs(cfg, {c["id"]: data["svg"]}, {c["id"]: vb})[c["id"]]
                 probs = geometry_problems(m, viewbox=vb, min_fill=spec["min_fill"])

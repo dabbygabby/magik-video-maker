@@ -78,6 +78,9 @@ def apply(cfg: dict, look: str | None) -> dict:
     st = steps(look)
     if st and out.get(STEPS_KEY) != st[0]:
         out = {**out, STEPS_KEY: st[0]}
+    sm = smear(look)
+    if sm and out.get(SMEAR_KEY) != sm:
+        out = {**out, SMEAR_KEY: sm}
     return out
 
 
@@ -162,6 +165,21 @@ def steps_text(n: int) -> str:
             3: "on threes: a new pose every third frame (10 a second); the camera stays smooth"}.get(n, f"every {n} frames")
 
 
+# ------------------------------------------------------------------------------------------------ smears
+# How a look's fast moves smear (decision 0042): style.json `style.smear`, "stretch" (the copies of a fast part
+# stretched into one streak: soft, painterly) or "multiples" (spaced copies: a snappy, rubber-hose cartoon), judged by
+# the look writer from the references. Without it the rulebook's `smear_style` holds. How readily things smear is the
+# cartoony dial's (kitsettings.with_dial).
+SMEAR_KEY = "smear_style"
+
+
+def smear(look: str | None) -> str | None:
+    if not look:
+        return None
+    v = _look_style(look).get("smear")
+    return v if v in ("stretch", "multiples") else None
+
+
 def dial_text(value: float) -> str:
     """"grounded storybook" ... "rubbery cartoon" for a dial value."""
     return ("grounded storybook" if value < 0.35 else "a little cartoony" if value < 0.65 else "rubbery cartoon")
@@ -175,6 +193,10 @@ def describe(m: dict | None, look: str | None = None) -> list[dict]:
     st = steps(look) if look else None
     if st:
         extra.append({"label": "Poses", "value": steps_text(st[0])})
+    sm = smear(look) if look else None
+    if sm:
+        extra.append({"label": "Smears", "value": {"stretch": "fast moves leave a stretched streak behind them",
+                                                    "multiples": "fast moves leave a few copies behind them"}[sm]})
     if not m:
         return extra
     n = numbers(m)

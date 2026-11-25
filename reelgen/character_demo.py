@@ -119,6 +119,23 @@ def drawing_segments(bchar: dict, rigged: bool, floppy: bool) -> list[dict]:
     return segs
 
 
+def secondary_segments(rigged: bool, smears: bool, fidgets: bool) -> list[dict]:
+    """Smears and fidgets (decision 0042), each only while its rule is published: snap gestures, a flinch, a dash and
+    fast turns (a smear on the frames that move faster than the look's threshold), then a long idle stretch in which the
+    character fidgets on its own (the composer plans those, as in a reel)."""
+    segs = []
+    if smears:
+        snap = "point_r" if rigged else "arm_raise_r"
+        segs.append({"label": "Smears: snap gestures, a dash, fast turns", "dur": 5.0, "choice": {"speed": "snap"},
+                     "acting": [(snap, 0.2, 0.4), ("fist_pump_r" if rigged else "arm_raise_l", 0.9, 0.4), ("flinch", 1.7, 0.3)],
+                     "actions": [{"kind": "walk_to", "t": 2.4, "dur": 0.25, "x": WALK_X, "y": FEET_Y},
+                                 {"kind": "turn", "t": 3.3, "facing": "left"}, {"kind": "turn", "t": 3.6, "facing": "right"},
+                                 {"kind": "walk_to", "t": 4.0, "dur": 0.25, "x": 0.5, "y": FEET_Y}]})
+    if fidgets:
+        segs.append({"label": "Fidgets: idle, it adjusts itself now and then", "dur": 12.0})
+    return segs
+
+
 def has_floppy_parts(bdir: Path, bchar: dict) -> bool:
     """Does any drawing of the character name a floppy part (`data-drag`)?"""
     rels = [bchar.get("svg"), *[(v or {}).get("svg") for v in (bchar.get("views") or {}).values()]]
@@ -138,9 +155,10 @@ def gestures_shown(rigged: bool) -> list[str]:
     return [g for g in rigmod.gesture_names() if not g.endswith("_l")]
 
 
-def segments(bchar: dict, rigged: bool, floppy: bool = False) -> list[dict]:
+def segments(bchar: dict, rigged: bool, floppy: bool = False, smears: bool = False, fidgets: bool = False) -> list[dict]:
     """The moves, in order: {label, dur, acting: [(do, at, dur)], actions: [dict], talk: [(a, b)], choice: {speed,
-    size}}, times local. `floppy`: the character has floppy parts (the "Drag" segment)."""
+    size}}, times local. `floppy`: the character has floppy parts (the "Drag" segment); `smears` / `fidgets`: their
+    rules are published (the "Smears" and "Fidgets" segments)."""
     segs = [
         {"label": "Breathing and blinking", "dur": 2.0},
         {"label": "Looking around", "dur": 2.0, "acting": [("look_left", 0.1, 0.8), ("look_right", 1.0, 0.8)]},
@@ -152,13 +170,13 @@ def segments(bchar: dict, rigged: bool, floppy: bool = False) -> list[dict]:
         {"label": "Scared, talking", "dur": 2.0, "acting": [("scared", 0.1, 1.8)], "talk": [(0.2, 1.9)]},
         {"label": "Nod, shake", "dur": 2.0, "acting": [("nod", 0.1, 0.8), ("head_shake", 1.0, 0.9)]},
         {"label": "Head tilt, lean in", "dur": 2.0, "acting": [("head_tilt_right", 0.1, 0.8), ("lean_in", 1.0, 0.9)]},
-        {"label": "Flinch, freeze", "dur": 1.6, "acting": [("flinch", 0.1, 0.5), ("freeze", 0.7, 0.8)]},
         {"label": "Step back, step forward", "dur": 1.8,
          "acting": [("step_back", 0.1, 0.7), ("step_forward", 0.9, 0.7)]},
     ]
     segs += grammar_segments(rigged)
     segs += acting_segments(rigged)
     segs += drawing_segments(bchar, rigged, floppy)
+    segs += secondary_segments(rigged, smears, fidgets)
     # a repeating gesture (a wave, a clap) holds long enough to go round a few times
     segs += [{"label": _hum(g), "dur": 2.0 if rigmod.cycle_period(g) else 1.5,
               "acting": [(g, 0.1, 1.4 if rigmod.cycle_period(g) else 0.9)]} for g in gestures_shown(rigged)]
@@ -184,6 +202,8 @@ def segments(bchar: dict, rigged: bool, floppy: bool = False) -> list[dict]:
         if pose != "standing":
             segs.append({"label": pose.capitalize(), "dur": 2.4, "actions": [
                 {"kind": "pose_to", "t": 0.1, "pose": pose}, {"kind": "pose_to", "t": 1.8, "pose": "standing"}]})
+    # last: a freeze stops the character's idle life (breathing, fidgets) for the rest of the shot
+    segs.append({"label": "Flinch, freeze", "dur": 1.6, "acting": [("flinch", 0.1, 0.5), ("freeze", 0.7, 0.8)]})
     return segs
 
 
@@ -196,11 +216,21 @@ def _action(a: dict, t0: float) -> dict:
     return base
 
 
-def build_plan(bchar: dict, rigged: bool, story: str, floppy: bool = False) -> tuple[dict, list[tuple[float, float]]]:
-    """(the one-shot plan, the talking windows in absolute seconds)."""
+def rules_on(cfg: dict | None) -> dict[str, bool]:
+    """Which of the animation test's optional segments their published rules allow: {"smears", "fidgets"}."""
+    from reelgen import scriptgen
+    st = scriptgen.strengths_of(cfg or {})
+    return {"smears": scriptgen.rule_on(st, "animation.smears"), "fidgets": scriptgen.rule_on(st, "animation.fidgets")}
+
+
+def build_plan(bchar: dict, rigged: bool, story: str, floppy: bool = False, cfg: dict | None = None,
+               segs: list[dict] | None = None) -> tuple[dict, list[tuple[float, float]]]:
+    """(the one-shot plan, the talking windows in absolute seconds). `segs` replaces the test's own segments."""
     moves, actions, talk, caps = [], [], [], []
     t = 0.0
-    for i, s in enumerate(segments(bchar, rigged, floppy)):
+    if segs is None:
+        segs = segments(bchar, rigged, floppy, **(rules_on(cfg) if cfg is not None else {}))
+    for i, s in enumerate(segs):
         for do, at, dur in s.get("acting") or []:
             moves.append({"t": round(t + at, 3), "do": do, "dur": round(dur, 3), "speed": "normal", "size": "normal",
                           **(s.get("choice") or {})})
@@ -257,40 +287,58 @@ def stage_svg(style: dict) -> str:
             f'<rect y="{GROUND_Y}" width="{SET_W}" height="6" fill="{ink}" opacity="0.12"/></g></svg>')
 
 
-def make(bible_path: Path, cid: str, cfg: dict, step: Step = lambda s: None) -> Path:
-    """Render the animation test of character `cid` of the bible at `bible_path`; returns the MP4's path."""
-    bible_path = Path(bible_path)
-    bdir = bible_path.parent
-    cfg = {**cfg, **LABELS}
-    bible = json.loads(bible_path.read_text(encoding="utf-8"))
+def _character(bible: dict, cid: str) -> dict:
     bchar = next((c for c in bible.get("characters") or [] if c["id"] == cid), None)
     if bchar is None:
         raise KeyError(f"no character {cid!r} in this story")
     if not bchar.get("svg"):
         raise ValueError(f"{bchar.get('name') or cid} isn't drawn yet")
-    rig = rigmod.load(bdir / rigmod.hose_file(bchar)) if rigmod.hose_file(bchar) else None
-    plan, talk = build_plan(bchar, bool(rig), bdir.name, has_floppy_parts(bdir, bchar))
+    return bchar
 
-    job = Job(id=f"{bdir.name}-test-{cid}")
+
+def page(bible_path: Path, cid: str, cfg: dict, plan: dict | None = None, talk: list | None = None,
+         job_id: str | None = None) -> tuple[Job, Path]:
+    """Build the animation test's page for character `cid` exactly like a reel's (composer.assemble on a plain stage),
+    without rendering it: (the scratch job, the HyperFrames project folder). `plan` (a one-shot plan on the test stage,
+    with `talk` windows) replaces the animation test's own. The caller removes `job.dir` when done."""
+    bible_path = Path(bible_path)
+    bdir = bible_path.parent
+    cfg = {**cfg, **LABELS}
+    bible = json.loads(bible_path.read_text(encoding="utf-8"))
+    bchar = _character(bible, cid)
+    if plan is None:
+        rig = rigmod.load(bdir / rigmod.hose_file(bchar)) if rigmod.hose_file(bchar) else None
+        plan, talk = build_plan(bchar, bool(rig), bdir.name, has_floppy_parts(bdir, bchar), cfg)
+    job = Job(id=job_id or f"{bdir.name}-test-{cid}")
     shutil.rmtree(job.dir, ignore_errors=True)
     job.dir.mkdir(parents=True)
+    for sub in ("characters", "props"):
+        if (bdir / sub).is_dir():
+            (job.dir / sub).symlink_to((bdir / sub).resolve(), target_is_directory=True)
+    (job.dir / "sets").mkdir()
+    (job.dir / "sets" / f"{SET_ID}_wide.svg").write_text(stage_svg(bible.get("style") or {}), encoding="utf-8")
+    tb = {**bible, "characters": [bchar],
+          "settings": [{"id": SET_ID, "name": "Stage", "description": "a plain stage",
+                        "angles": {"wide": {"svg": f"sets/{SET_ID}_wide.svg", "ground_y": float(GROUND_Y)}}}]}
+    job.write_json("bible.json", tb)
+    job.write_json("plan.json", plan)
+    job.write_json("envelope.json", envelope(plan["duration"], talk or []))
+    write_wav(job.path("audio.wav"), np.zeros(int(round(plan["duration"] * SR)), dtype=np.float32))
+    creative = {"settings": [{"id": SET_ID, "css": "", "html": ""}],
+                "shots": [{"id": SHOT, "props": "", "fg": "", "fx": "", "js": ""}], "css": "", "notes": ""}
+    return job, composer.assemble(job, cfg, plan, tb, creative, job.path("composition"))
+
+
+def make(bible_path: Path, cid: str, cfg: dict, step: Step = lambda s: None) -> Path:
+    """Render the animation test of character `cid` of the bible at `bible_path`; returns the MP4's path."""
+    bible_path = Path(bible_path)
+    bdir = bible_path.parent
+    bchar = _character(json.loads(bible_path.read_text(encoding="utf-8")), cid)
+    step(f"Building {bchar.get('name') or cid}'s test")
+    job, project = page(bible_path, cid, cfg)
+    plan = job.read_json("plan.json")
+    cfg = {**cfg, **LABELS}
     try:
-        for sub in ("characters", "props"):
-            if (bdir / sub).is_dir():
-                (job.dir / sub).symlink_to((bdir / sub).resolve(), target_is_directory=True)
-        (job.dir / "sets").mkdir()
-        (job.dir / "sets" / f"{SET_ID}_wide.svg").write_text(stage_svg(bible.get("style") or {}), encoding="utf-8")
-        tb = {**bible, "characters": [bchar],
-              "settings": [{"id": SET_ID, "name": "Stage", "description": "a plain stage",
-                            "angles": {"wide": {"svg": f"sets/{SET_ID}_wide.svg", "ground_y": float(GROUND_Y)}}}]}
-        job.write_json("bible.json", tb)
-        job.write_json("plan.json", plan)
-        job.write_json("envelope.json", envelope(plan["duration"], talk))
-        write_wav(job.path("audio.wav"), np.zeros(int(round(plan["duration"] * SR)), dtype=np.float32))
-        creative = {"settings": [{"id": SET_ID, "css": "", "html": ""}],
-                    "shots": [{"id": SHOT, "props": "", "fg": "", "fx": "", "js": ""}], "css": "", "notes": ""}
-        step(f"Building {bchar.get('name') or cid}'s test")
-        project = composer.assemble(job, cfg, plan, tb, creative, job.path("composition"))
         step(f"Rendering {bchar.get('name') or cid}'s test ({plan['duration']:.0f} s)")
         out = bdir / clip_file(cid)
         tmp = job.path("test.mp4")

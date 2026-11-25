@@ -1016,5 +1016,106 @@
    "dy": -6,
    "hand": "open"
   }
+ },
+ "fidgets": {
+  "fidget_hair": {
+   "help": "tuck a strand of hair behind the ear",
+   "sided": true,
+   "pose": {
+    "reach_r": [
+     "ear_r",
+     14,
+     -6
+    ],
+    "hand_r": "open",
+    "layer_arm_r": "top",
+    "wrist_r": 0,
+    "head_tilt": 3
+   }
+  },
+  "fidget_cloth": {
+   "help": "straighten the dupatta or strap at the chest",
+   "sided": true,
+   "pose": {
+    "reach_r": [
+     "chest",
+     -20,
+     -30
+    ],
+    "hand_r": "fist",
+    "layer_arm_r": "top",
+    "wrist_r": 0
+   }
+  },
+  "fidget_glasses": {
+   "help": "push the glasses up at the temple",
+   "sided": true,
+   "covers_face": true,
+   "pose": {
+    "reach_r": [
+     "eyes",
+     98,
+     -6
+    ],
+    "hand_r": "point",
+    "layer_arm_r": "top",
+    "wrist_r": 0
+   }
+  },
+  "fidget_scratch": {
+   "help": "scratch the back of the neck below the ear",
+   "sided": true,
+   "cycle": {
+    "pose": {
+     "reach_r": [
+      "ear_r",
+      8,
+      40
+     ]
+    },
+    "period": 0.3
+   },
+   "pose": {
+    "reach_r": [
+     "ear_r",
+     8,
+     52
+    ],
+    "hand_r": "open",
+    "layer_arm_r": "top",
+    "wrist_r": 0,
+    "head_tilt": -3,
+    "head_nod": 2
+   }
+  },
+  "fidget_fingers": {
+   "help": "fiddle with the fingers, hands low in front",
+   "sided": false,
+   "cycle": {
+    "pose": {
+     "reach_r": [
+      "hand_l",
+      14,
+      4
+     ]
+    },
+    "period": 0.35
+   },
+   "pose": {
+    "reach_l": [
+     "chest",
+     -4,
+     120
+    ],
+    "hand_l": "open",
+    "reach_r": [
+     "hand_l",
+     10,
+     -4
+    ],
+    "hand_r": "open",
+    "head_nod": 3
+   }
+  }
  }
 }

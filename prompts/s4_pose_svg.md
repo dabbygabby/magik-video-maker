@@ -42,4 +42,6 @@ Canvas: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="{{viewbox}}">` with no
 
 Flat fills from the character's palette plus darker and lighter tints; soft rounded shapes; minimal outlines (2–4 px warm dark brown, never pure black). Allowed elements: `g`, `path`, `circle`, `ellipse`, `rect`, `line`, `polyline`, `polygon`, and gradients inside `<defs>`. Not allowed: `<text>`, `<image>`, `<use>`, `<script>`, `<style>`, `<foreignObject>`, `<filter>`, `<mask>`, `<clipPath>`, `class` attributes, CSS, external references, comments. Ids only on the named groups, accessory groups and gradients. Under 30 KB.
 
+{{rules:s4_pose_svg.drawing}}
+
 Return JSON: `{"svg": "<svg …>…</svg>", "notes": "one sentence on how the pose was built"}`.

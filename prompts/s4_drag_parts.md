@@ -30,7 +30,7 @@ Where it goes:
 - No `transform` on it or on any group around it.
 - Every floppy group contains at least one drawn shape.
 
-For a turned view, mark the same parts as the front (same ids, see above) where this view shows them, and leave out the ones this view hides. For the front, mark every floppy part the character has.
+For a turned view or a pose drawing (sitting, kneeling, lying), mark the same parts as the front (same ids, see above) where this drawing shows them, with the pivot at the point each hangs from in this drawing, and leave out the ones it hides. For the front, mark every floppy part the character has.
 
 If the character has nothing floppy, return the drawing unchanged and say so in the notes.
 

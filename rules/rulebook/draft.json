@@ -325,6 +325,12 @@
    "step": "cast",
    "title": "Drawing a character's other angles",
    "joiner": "\n"
+  },
+  "s4_pose_svg.drawing": {
+   "prompt": "s4_pose_svg",
+   "step": "cast",
+   "title": "Drawing a character's other poses",
+   "joiner": "\n"
   }
  },
  "groups": {
@@ -6672,6 +6678,11 @@
      "section": "s4_view_svg.drawing",
      "order": 10,
      "text": "- **Keep the floppy parts.** Each floppy group of the front view (`data-drag`) is drawn here too wherever this view shows it, with the same id and `data-drag`, and its `data-pivot` at the point it hangs from in this view; leave out only a part this view hides. The same rules as the front: inside `#head` or a direct child of `#body`, never in an arm or a leg, no `transform` on it or around it."
+    },
+    {
+     "section": "s4_pose_svg.drawing",
+     "order": 10,
+     "text": "- **Keep the floppy parts.** Each floppy group of the standing drawing (`data-drag`) is drawn in this pose too wherever the pose shows it, with the same id and `data-drag`, and its `data-pivot` at the point it hangs from in this pose (a seated character's dupatta from the shoulder, a braid from where it is tied); leave out only a part this pose hides. The same rules as the standing drawing: inside `#head` or a direct child of `#body`, never in an arm or a leg, no `transform` on it or around it."
     }
    ],
    "settings": [],
@@ -6749,9 +6760,9 @@
   },
   {
    "id": "cast.distinct-silhouettes",
-   "title": "No two characters look alike in silhouette",
+   "title": "No two characters of a cast look alike",
    "source": "creator",
-   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), phase D of docs/animation-principles.md (decision 0040): principle 12, appeal. Measured on the 53 library characters (1,378 pairs, fronts scaled to the same height): two different people overlap 0.63 at the median and 0.80 at the 95th percentile; near-twins (one body template with other hair, a recoloured copy, a head moved a little) 0.86-1.0.",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md): principle 12, appeal (decisions 0040 and 0042). The first check compared whole outlines, so the arms weighed a lot (one arm swung 20 degrees dropped a copy under the limit) and unrelated adults of one look scored 0.90-0.93. Now the body without its arms, the head and hair, the proportions and the colours are compared. Measured on the library (47 characters, 490 pairs within a look): different people score 0.44 at the median and 0.70 at the 95th percentile; a recoloured copy, an arm or both swung, the head moved or the hair changed a little score 0.86-1.0; the four pairs still flagged are one look's template twins (two bald men in round glasses, one body in two colours, one bowl haircut).",
    "kinds": {
     "production": [
      "animation"
@@ -6763,9 +6774,51 @@
    "settings": [
     {
      "key": "cast_silhouette_max",
-     "value": 0.85,
+     "value": 0.8,
      "step": "cast",
-     "label": "Most two characters' silhouettes (their fronts, scaled to the same height) may overlap before the Cast step says they look alike",
+     "label": "How alike two characters may be (their look-alike score, 0-1) before the Cast step says so",
+     "unit": "x"
+    },
+    {
+     "key": "cast_alike_body",
+     "value": 0.4,
+     "step": "cast",
+     "label": "How much the body's shape without its arms counts in how alike two characters look",
+     "unit": "weight"
+    },
+    {
+     "key": "cast_alike_head",
+     "value": 0.35,
+     "step": "cast",
+     "label": "How much the head and hair's shape counts",
+     "unit": "weight"
+    },
+    {
+     "key": "cast_alike_build",
+     "value": 0.25,
+     "step": "cast",
+     "label": "How much the proportions count (head to body, width to height)",
+     "unit": "weight"
+    },
+    {
+     "key": "cast_alike_palette",
+     "value": 0.1,
+     "step": "cast",
+     "label": "How much different colours can make two characters look less alike (0 = colours never count)",
+     "unit": "x"
+    },
+    {
+     "key": "cast_alike_detail",
+     "value": 0.5,
+     "step": "cast",
+     "label": "Share of the body and head comparison that is their inner lines (collar, glasses, moustache) rather than the outline",
+     "unit": "x"
+    },
+    {
+     "key": "cast_alike_build_tol",
+     "value": 0.3,
+     "step": "cast",
+     "label": "How different a proportion must be (a share) before it counts as not alike at all",
      "unit": "x"
     }
    ],
@@ -6946,6 +6999,204 @@
      "version": 19,
      "date": "2026-11-26",
      "change": "Added: Drawings (decision 0040): floppy parts named in every drawing and swung by the kit as damped springs; a relaxed stance with the weight on one leg; symmetric gestures with one arm trailing; idle never mirrored; a silhouette check and a signature feature per character."
+    }
+   ]
+  },
+  {
+   "id": "animation.smears",
+   "title": "Fast moves smear",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), the open pieces of docs/animation-principles.md (decision 0042): principle 7 (arcs) asks for a smear on a move too fast to follow. Measured on library characters in the kit (speeds in the character's own heights a second, the camera left out): a normal gesture's hand peaks at 4-7, a snapped one at 9-15, a big fist pump at 10; a walk moves the body 0.7, a quick dash 1.5-2, a flinch 1.5 (snapped 2.8). The numbers are the middle of the look's cartoony dial: a storybook look barely smears, a rubbery one smears sooner, longer and stronger.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "check": null,
+   "history": [],
+   "settings": [
+    {
+     "key": "smear_limb",
+     "value": 8,
+     "step": "animation",
+     "label": "How fast a hand, a drawn arm or what it holds must move (its own move, not the body's) before it smears, in the character's heights a second",
+     "unit": "heights/s"
+    },
+    {
+     "key": "smear_body",
+     "value": 1.4,
+     "step": "animation",
+     "label": "How fast a whole character must move (a dash, a flinch, a jolt) before it smears, in its heights a second",
+     "unit": "heights/s"
+    },
+    {
+     "key": "smear_full",
+     "value": 1.6,
+     "step": "animation",
+     "label": "A smear fades in from its threshold and is at full strength at this many times it",
+     "unit": "x"
+    },
+    {
+     "key": "smear_len",
+     "value": 0.067,
+     "step": "animation",
+     "label": "How much of the path behind a fast part its smear covers",
+     "unit": "s"
+    },
+    {
+     "key": "smear_opacity",
+     "value": 0.45,
+     "step": "animation",
+     "label": "How see-through a full-strength smear is (its newest copy; 1 = solid)",
+     "unit": "x"
+    },
+    {
+     "key": "smear_copies",
+     "value": 3,
+     "step": "animation",
+     "label": "How many copies a smear is drawn with, spread along the path",
+     "unit": "copies"
+    },
+    {
+     "key": "smear_stretch_max",
+     "value": 3,
+     "step": "animation",
+     "label": "The most a smear's copy is stretched along the move",
+     "unit": "x"
+    },
+    {
+     "key": "smear_style",
+     "value": "stretch",
+     "step": "animation",
+     "label": "How a smear looks when the look doesn't say: stretch (one soft streak) or multiples (spaced copies)",
+     "unit": "style"
+    },
+    {
+     "key": "smear_turn",
+     "value": 1.8,
+     "step": "animation",
+     "label": "How fast a character's turn counts on the frame it swaps drawings (it smears sideways when that is past the body's threshold; 0 = turns never smear)",
+     "unit": "heights/s"
+    },
+    {
+     "key": "smear_scan",
+     "value": 0.45,
+     "step": "animation",
+     "label": "The kit scans every other frame round each fast-capable move and measures frame by frame only where a part reaches this share of its threshold",
+     "unit": "x"
+    }
+   ]
+  },
+  {
+   "id": "animation.fidgets",
+   "title": "Idle characters fidget a little",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), the open pieces of docs/animation-principles.md (decision 0042): principle 8 (secondary action). A character left still for long looks frozen; small self-adjusting moves (a weight shift, a hand to the hair or the dupatta, glasses pushed up, a scratch, fiddling fingers, a glance away) keep it alive without taking the moment. Planned by code like blinks, seeded, never on the main subject's beat, a hold, a reveal or a turn, never while someone else takes the focus, always small.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "check": null,
+   "history": [],
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 43,
+     "text": "- **Idle characters fidget on their own; switch it off where stillness is the point.** A character who stands idle for a while makes small adjustments by itself (it shifts its weight, tucks its hair or straightens its dupatta, pushes its glasses up, glances away): you don't plan them, and they never come on the main subject's line, a hold, a reveal or a turn. Set `fidgets: false` on a character who must stay perfectly still (frozen with fear, hiding, a ghost waiting, a body, a statue) and on a shot that must be a still tableau; leave it `true` everywhere else."
+    }
+   ],
+   "settings": [
+    {
+     "key": "fidget_gap",
+     "value": 3.5,
+     "step": "animation",
+     "label": "Seconds between two fidgets of an ordinary character standing idle",
+     "unit": "s"
+    },
+    {
+     "key": "fidget_nervous",
+     "value": 0.55,
+     "step": "animation",
+     "label": "A nervous character's gap between fidgets, times the ordinary one (it fidgets more)",
+     "unit": "x"
+    },
+    {
+     "key": "fidget_calm",
+     "value": 1.8,
+     "step": "animation",
+     "label": "A calm character's gap between fidgets, times the ordinary one (it fidgets less)",
+     "unit": "x"
+    },
+    {
+     "key": "fidget_jitter",
+     "value": 0.3,
+     "step": "animation",
+     "label": "How much each gap varies either way, so fidgets never tick like a clock",
+     "unit": "x"
+    },
+    {
+     "key": "fidget_idle_min",
+     "value": 2.5,
+     "step": "animation",
+     "label": "How long a character must be free of any planned move, line or beat before it fidgets",
+     "unit": "s"
+    },
+    {
+     "key": "fidget_after",
+     "value": 1.2,
+     "step": "animation",
+     "label": "How long a character keeps still before its first fidget of an idle stretch",
+     "unit": "s"
+    },
+    {
+     "key": "fidget_margin",
+     "value": 0.4,
+     "step": "animation",
+     "label": "Time kept clear before and after every planned move, line and beat",
+     "unit": "s"
+    },
+    {
+     "key": "fidget_glance_dur",
+     "value": 0.7,
+     "step": "animation",
+     "label": "How long a glance away holds",
+     "unit": "s"
+    },
+    {
+     "key": "fidget_shift_hold",
+     "value": 1.6,
+     "step": "animation",
+     "label": "How long the weight stays on the other leg before it shifts back",
+     "unit": "s"
+    },
+    {
+     "key": "fidget_hold",
+     "value": 0.8,
+     "step": "animation",
+     "label": "How long a hand fidget (tucking hair, the dupatta, glasses, a scratch, fingers) stays",
+     "unit": "s"
+    },
+    {
+     "key": "fidget_in",
+     "value": 0.4,
+     "step": "animation",
+     "label": "How long a hand fidget or a weight shift takes to arrive",
+     "unit": "s"
+    },
+    {
+     "key": "fidget_out",
+     "value": 0.5,
+     "step": "animation",
+     "label": "How long it takes to go back",
+     "unit": "s"
+    },
+    {
+     "key": "fidget_shift_deg",
+     "value": 2.5,
+     "step": "animation",
+     "label": "How far a drawn character leans when its weight shifts (before a fidget's small size and the look's cartoony dial)",
+     "unit": "°"
     }
    ]
   }

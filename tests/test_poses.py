@@ -32,6 +32,7 @@ class FakeLLM:
     peak = 0
     fail_first: set = set()
     always_bad: set = set()
+    reply = None        # callable(key, attempt) -> svg, instead of the plain sample
 
     def __init__(self, cfg, log_dir):
         self.cfg = cfg
@@ -49,6 +50,8 @@ class FakeLLM:
         try:
             for attempt in range(retries + 1):
                 svg = SVG + ("<!--bad-->" if (key in cls.always_bad or (key in cls.fail_first and attempt == 0)) else "")
+                if cls.reply:
+                    svg = cls.reply(key, attempt)
                 data = {"svg": svg, "notes": "n"}
                 try:
                     validate(data)
@@ -64,7 +67,7 @@ class FakeLLM:
 @pytest.fixture
 def stub(monkeypatch):
     FakeLLM.calls, FakeLLM.peak, FakeLLM.active = [], 0, 0
-    FakeLLM.fail_first, FakeLLM.always_bad = set(), set()
+    FakeLLM.fail_first, FakeLLM.always_bad, FakeLLM.reply = set(), set(), None
     monkeypatch.setattr(poses, "LLM", FakeLLM)
     seen = {"validate": [], "geom": []}
 
@@ -117,7 +120,7 @@ def test_ensure_poses_writes_everything(tmp_path, stub):
     assert list(k) == ["standing", "sitting", "kneeling", "lying"]
     assert k["lying"] == {"svg": "characters/kavita_lying.svg", "viewbox": [900, 600], "ground": [450, 560],
                           "rig": k["lying"]["rig"]}
-    assert set(k["lying"]["rig"]) == {"pivots", "bbox", "head_bbox", "accessories"}
+    assert set(k["lying"]["rig"]) == {"pivots", "bbox", "head_bbox", "accessories", "drag"} and k["lying"]["rig"]["drag"] == []
     assert k["lying"]["rig"]["head_bbox"] == [200, 20, 50, 50] and k["lying"]["rig"]["pivots"]["arm-l"] == [215.0, 365.0]
     assert k["standing"]["svg"] == "characters/kavita.svg" and k["standing"]["viewbox"] == [600, 900]
     assert k["standing"]["ground"] == [300, 880]
@@ -166,3 +169,33 @@ def test_retry_carries_problems_and_failure_is_reported(tmp_path, stub):
     b = json.loads(bp.read_text())
     assert set(b["characters"][0]["poses"]) == {"standing", "kneeling", "lying"}
     assert not (tmp_path / "characters" / "kavita_sitting.svg").exists()
+
+
+def test_pose_drawing_with_a_broken_floppy_part_is_sent_back_and_parts_are_recorded(tmp_path, stub):
+    bp = make_bible(tmp_path, ("kavita",))
+    ring = '<circle cx="213" cy="655" r="30" fill="#c4835a"/>'
+    assert ring in SVG
+    good = SVG.replace('<g id="arm-l"', '<g id="braid" data-drag="0.7" data-pivot="300 120"><path d="M290 120 L310 120 L305 300 L295 300 Z" fill="#222"/></g>\n    <g id="arm-l"')
+    bad = SVG.replace(ring, ring + '<g id="braid" data-drag="0.7" data-pivot="300 120"><path d="M290 120 L310 120 L305 300 Z" fill="#222"/></g>')
+    FakeLLM.reply = lambda key, attempt: bad if attempt == 0 else good
+    res = poses.ensure_poses(bp, CFG, poses=("kneeling",))
+    assert res["failed"] == [] and res["added"] == [("kavita", "kneeling")]
+    assert FakeLLM.calls[0]["vars"]["pose"] == "kneeling"
+    saved = (tmp_path / "characters" / "kavita_kneeling.svg").read_text()
+    assert 'id="braid"' in saved and saved.index('id="braid"') < saved.index('id="arm-l"')
+    rig = json.loads(bp.read_text())["characters"][0]["poses"]["kneeling"]["rig"]
+    assert [p["id"] for p in rig["drag"]] == ["braid"] and rig["drag"][0]["drag"] == 0.7
+    # a part that stays broken fails the pose with the reason
+    FakeLLM.reply = lambda key, attempt: bad
+    res = poses.ensure_poses(bp, CFG, poses=("lying",))
+    assert [f[:2] for f in res["failed"]] == [("kavita", "lying")] and "arm" in res["failed"][0][2]
+
+
+def test_pose_prompt_slot_is_filled_with_the_drag_parts_rule():
+    from reelgen import rulebook
+    root = Path(__file__).parent.parent
+    text = (root / "prompts" / "s4_pose_svg.md").read_text(encoding="utf-8")
+    assert "{{rules:s4_pose_svg.drawing}}" in text
+    out = rulebook.expand(text, rulebook.draft())
+    assert "{{rules:" not in out and "**Keep the floppy parts.**" in out and "in this pose too" in out
+    assert out.index("Under 30 KB.") < out.index("Keep the floppy parts") < out.index("Return JSON")

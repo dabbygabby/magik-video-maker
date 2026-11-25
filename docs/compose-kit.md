@@ -137,7 +137,10 @@ variant) is drawn inside its hand, and `k.anchor(inst, name, t)` returns its anc
   following the voice **only inside the plan's `speaking` intervals** (closed otherwise), and every
   `acting` entry from the plan, through `k.act`. Floppy parts (decision 0040: a drawing's
   `<g data-drag data-pivot>` groups, hair, a dupatta, a strap, a tail) swing on their own, worked out once from how the
-  character moves: never tween a `[data-drag]` group or its contents. Idle arms sway, never as a mirror image.
+  character moves: never tween a `[data-drag]` group or its contents. Idle arms sway, never as a mirror image. When
+  their rules are published (decision 0042) the kit also draws smears behind fast hands, arms and bodies (copies in a
+  `[data-smear]` container, never tween one), and idle characters fidget (small weight shifts, glances, a hand to the
+  hair: extra `acting` entries marked `fidget`), so don't add idle fiddling of your own.
 - **Captions, label, dust, grain, vignette, audio.**
 
 ## The creative layer (what S6's model returns)

@@ -94,6 +94,31 @@ DRAWING_DEFAULTS: dict = {
 }
 KIT_DEFAULTS.update(DRAWING_DEFAULTS)
 
+# --- smears and fidgets (rules animation.smears and animation.fidgets, decision 0042): on a frame where a hand, a
+# drawn arm, a held prop or the whole character moves faster than a threshold the kit draws half-transparent copies
+# of it along its path; an idle character's small fidgets (reelgen/fidgets.py plans them, its numbers are there).
+# kit.js keeps the same numbers in its `SMEAR` and `FIDGET` tables.
+SMEAR_DEFAULTS: dict = {
+    "smear_limb": 8,             # how fast a hand, a drawn arm or what it holds must move (its own move, the body's left out) to
+                                 # smear, in the character's heights a second (on the stage, the camera left out): a snap
+                                 # gesture peaks at 9-15, a normal one at 4-7, a fist pump's big swing at 10
+    "smear_body": 1.4,           # how fast a whole character must move to smear, in its heights a second: a walk is 0.7, a
+                                 # dash 1.5-2, a flinch 1.5 (snapped 2.8)
+    "smear_full": 1.6,           # a smear fades in from its threshold and is at full strength at this many times it
+    "smear_len": 0.067,          # s of the path behind the part the smear covers (2 frames)
+    "smear_opacity": 0.45,       # how opaque a full-strength smear's newest copy is
+    "smear_copies": 3,           # copies a smear is drawn with, spread along the path
+    "smear_stretch_max": 3,      # the most a copy is stretched along the motion
+    "smear_style": "stretch",    # stretch: the copies stretched into one streak; multiples: spaced copies (the look may say)
+    "smear_turn": 1.8,           # how fast (heights a second) a character's turn counts on the frame it swaps drawings (0: never)
+    "smear_scan": 0.45,          # the kit scans every other frame and measures frame by frame only where a part reaches this share of its threshold
+}
+KIT_DEFAULTS.update(SMEAR_DEFAULTS)
+FIDGET_KIT_DEFAULTS: dict = {
+    "fidget_shift_deg": 2.5,     # degrees a drawn character leans when its weight shifts (before its small size and the dial)
+}
+KIT_DEFAULTS.update(FIDGET_KIT_DEFAULTS)
+
 # The per-look cartoony dial (0 grounded storybook ... 1 rubbery cartoon; reelgen/look_motion.py sets it per look).
 # It scales the amounts of the grammar; 0.5 plays them as written. Python only: the page gets the scaled numbers.
 DIAL_KEY = "motion_cartoon"
@@ -113,10 +138,11 @@ def dial_factor(dial: float) -> float:
 
 def with_dial(cfg: dict | None) -> dict:
     """The config with the grammar amounts scaled by the look's cartoony dial (unchanged at the default 0.5). The dial
-    also scales how far every acting move goes (decision 0038), by the square root of its factor: `acting_dial`; and
-    how floppy hair and cloth are (decision 0040): a rubbery look's parts swing further (drag_gain by the factor,
+    also scales how far every acting move goes (decision 0038), by the square root of its factor: `acting_dial`; how
+    floppy hair and cloth are (decision 0040): a rubbery look's parts swing further (drag_gain by the factor,
     drag_max by its root), slower and longer (drag_freq and drag_damping divided by its root), a storybook look's
-    the other way."""
+    the other way; and how readily things smear (decision 0042): the speed thresholds divided by the factor, the
+    opacity and length times its root, the stretch limit's excess times the factor."""
     cfg = dict(cfg or {})
     f = dial_factor(get(cfg, DIAL_KEY))
     if abs(f - 1.0) < 1e-9:
@@ -128,6 +154,12 @@ def with_dial(cfg: dict | None) -> dict:
     cfg["drag_max"] = round(float(get(cfg, "drag_max")) * f ** 0.5, 3)
     cfg["drag_freq"] = round(float(get(cfg, "drag_freq")) / f ** 0.5, 4)
     cfg["drag_damping"] = round(min(1.0, float(get(cfg, "drag_damping")) / f ** 0.5), 4)
+    # smears (decision 0042): a rubbery look smears sooner, longer and stronger, a storybook one barely
+    for k in ("smear_limb", "smear_body"):
+        cfg[k] = round(float(get(cfg, k)) / f, 3)
+    cfg["smear_opacity"] = round(min(0.9, float(get(cfg, "smear_opacity")) * f ** 0.5), 4)
+    cfg["smear_len"] = round(float(get(cfg, "smear_len")) * f ** 0.5, 4)
+    cfg["smear_stretch_max"] = round(1 + (float(get(cfg, "smear_stretch_max")) - 1) * f, 3)
     return cfg
 
 

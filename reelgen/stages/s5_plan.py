@@ -915,6 +915,7 @@ PLAN_SCHEMA_V2 = _obj({
                 "speed": _enum(SPEEDS + [AUTO]), "mood": _enum(MOODS + [KEEP]),
             })),
             "speaking": _arr(_obj({"start": _N, "end": _N})),
+            "fidgets": {"type": "boolean"},
         })),
         "props": _arr(_obj({
             "id": _S, "x": _N, "y": _N, "scale": _N, "held_by": _S, "hand": _enum(HANDS + [KEEP]), "aim": _S,
@@ -924,6 +925,7 @@ PLAN_SCHEMA_V2 = _obj({
         "transition_out": _enum(TRANSITIONS),
         "beat": _S,
         "looking_room": _enum(LOOKING_ROOM),
+        "fidgets": {"type": "boolean"},
     })),
     "emphasis": _arr(_obj({"id": _S, "word": _S})),
 })
@@ -997,6 +999,9 @@ def normalize_series_shots(shots: list[dict]) -> list[dict]:
         _absolute_times(s)
         if "looking_room" in s and s["looking_room"] not in LOOKING_ROOM:
             s["looking_room"] = "ahead"
+        # idle characters fidget unless the shot (or a character) says otherwise (decision 0042, reelgen/fidgets.py)
+        if not isinstance(s.get("fidgets"), bool):
+            s["fidgets"] = True
         cast = {c.get("id") for c in s.get("characters", [])}
         for p in s.get("props", []):
             if p.get("held_by") in blank:
@@ -1011,6 +1016,8 @@ def normalize_series_shots(shots: list[dict]) -> list[dict]:
             if p.get("held_by") or p.get("heading") in blank:
                 p["heading"] = None
         for c in s.get("characters", []):
+            if not isinstance(c.get("fidgets"), bool):
+                c["fidgets"] = True
             if c.get("heading") in blank:
                 c["heading"] = None
             for ac in c.get("actions", []):
