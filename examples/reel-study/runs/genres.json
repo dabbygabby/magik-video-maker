@@ -1,0 +1,333 @@
+{
+  "version": 1,
+  "genres": [
+    "horror",
+    "mystery",
+    "tech",
+    "business",
+    "finance",
+    "education",
+    "science",
+    "comedy",
+    "drama",
+    "lifestyle",
+    "health",
+    "news",
+    "other"
+  ],
+  "updated": "2026-11-26T03:59:51",
+  "reels": [
+    {
+      "reel": "reel-001",
+      "genre": "business",
+      "why": "The reel is a list of SEO and site-health tasks for founders and marketers after they launch a website. That is website marketing and growth work, so business fits better than tech or education. The tools it names (Search Console, Bing sitemap, Core Web Vitals) are the means, and the subject is growing a launched site.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:20",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-002",
+      "genre": "business",
+      "why": "The reel teaches LinkedIn creators, founders and marketers hook templates to get more views and leads. The subject is marketing and personal branding, and it ends with a lead magnet. That fits business better than education, even though it is list-style how-to content.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:20",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-003",
+      "genre": "education",
+      "why": "The video is a how-to lesson on setting up a brooder box for baby chicks, teaching each item (lamp, feeder, waterer, bedding) and how to read the chicks. The story and animation are just the delivery style, so the subject is instructional.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:20",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-004",
+      "genre": "tech",
+      "why": "The video promotes a free set of eleven AI assistant skills for Claude, including a simulated panel of 100 AI customers, and shows how to install them. Business validation is the use case. The subject is an AI tool and how it works, so tech fits better than business.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:20",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-005",
+      "genre": "tech",
+      "why": "The video demos a Raspberry Pi, a $10 camera and Claude Code building local AI apps (slouch tracker, pushup counter, mood tracker). Business ideas and a lead magnet are the framing, but the subject is gadgets and AI.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:23",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-006",
+      "genre": "tech",
+      "why": "The subject is legal and compliance risks for vibe-coded apps built with AI coding tools: sign-up forms, Google Fonts, analytics, Stripe. The fines are the hook, but the audience is indie app builders and the fix is a prompt for Claude. That makes it about building software, so tech fits better than finance or business.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:24",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-007",
+      "genre": "business",
+      "why": "The reel lists five startup resources (essays, books, podcasts) for aspiring founders applying to YC or A16Z. The subject is building startups, which is business. It is not education, because the content is about startup careers and founding rather than a study lesson.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:24",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-008",
+      "genre": "tech",
+      "why": "The video promotes AISOC, an open-source, self-hosted AI security operations center that groups alerts into incidents and has an AI agent investigate them, with an audit ledger and human approval. The subject is software and AI tooling for developers. It is a comedic skit, but the product explanation is the substance, so the genre is tech and not comedy.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:24",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-009",
+      "genre": "tech",
+      "why": "The reel is about app signup and email verification flow, using a six-digit code instead of a link, with a Supabase setup tip, aimed at indie app developers. The subject is software development, so it is tech rather than business, even though it mentions signups lost.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:27",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-010",
+      "genre": "education",
+      "why": "The reel teaches creators a how-to framework, dividing the 8-step story circle into numbered steps for structuring viral content. The subject is a lesson in storytelling, so education fits better than business or comedy, even though Rick and Morty is mentioned.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:27",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-011",
+      "genre": "business",
+      "why": "The video is part nine of a series about launching an app. It teaches founders how to apply psychology principles (halo effect, Hick's law, letting people try the product) to a landing page so it feels trustworthy. The subject is startup and product marketing for indie app makers. The money app is only the example, so this is not finance. Some of it is how-to teaching, but the focus is on launching and marketing a product.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:28",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-012",
+      "genre": "business",
+      "why": "The video is an opinion talking-head about content strategy versus brand strategy and attracting the right audience of customers. It is aimed at business owners and marketers who use social media to win customers. The food analogy is only a hook, so the subject is marketing, which fits business.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:28",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-013",
+      "genre": "comedy",
+      "why": "The reel is an animated skit built around a callback punchline (\"Two pixels, Claude.\"). The developer-and-AI setting is only a backdrop. The joke is the point, and the AI's \"You're absolutely right\" line is a gag about AI assistants. The tech subject matter doesn't outweigh that, so comedy fits better than tech.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:30",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-014",
+      "genre": "tech",
+      "why": "The subject is explaining what an API is (front end, back end, bugs) using a restaurant analogy. It is a skit with a joke ending, but the point is teaching a software concept, so the subject is tech rather than comedy or education.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:30",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-015",
+      "genre": "news",
+      "why": "The reel opens with a news headline about Instagram's announcement of originality protection that flags unoriginal and AI-made content and cuts its reach. It then explains what the announcement means for creators. The opinion and mocking tone is the delivery style. The subject is a current platform policy change, so news fits better than tech or business.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:31",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-016",
+      "genre": "business",
+      "why": "The girlfriend premise is an absurd vehicle, but the actual content teaches paid-ad funnel basics: targeting, lead forms, retargeting, AI lead scoring, follow-ups, funnel math, cost comparison and troubleshooting. That is marketing, so business fits better than comedy, though the humor is strong.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:31",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-017",
+      "genre": "comedy",
+      "why": "The reel is a skit parodying an AI startup founder who announces everything and ships nothing. It runs on one-line startup-cliché jokes and ends in a catchphrase chorus (\"I don't ship, I announce\"). The topic touches tech and business, but the joke is the point, so comedy fits better than either.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:33",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-018",
+      "genre": "drama",
+      "why": "This is an interactive animated story: the viewer's character betrays friend Ben for money, and he saves them from a car. The focus is a human tale of guilt, betrayal and a moral dilemma, with suspense, not jokes or crime-solving.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:34",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-019",
+      "genre": "tech",
+      "why": "The video teaches how to build a mobile app using AI coding tools (Claude Code, Codex, Cursor, React Native, SwiftUI). The subject is software and AI development, so tech fits better than education or business.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:34",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-020",
+      "genre": "tech",
+      "why": "The skit is an animated dramatization, but the subject is a free open-source tool that protects app builds from AI reverse-engineering and cloning bots. It is aimed at app developers. It explains how the tool works (decoys, draining the bot's budget), cites test results, and notes the MIT license and GitHub. The comedy and drama are only the packaging, so this is tech.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:35",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-021",
+      "genre": "tech",
+      "why": "The video is about three free tools, Openverse, Real SFX and Earshot, that add sound effects to videos edited with Claude. The subject is AI tools and software for creators, so tech fits best. It is not education, because it reviews and recommends tools instead of teaching a lesson.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:37",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-022",
+      "genre": "tech",
+      "why": "The reel demos repurposing an old Kindle as a smart-home dashboard that controls a robot vacuum over local Wi-Fi, plays Spotify over Bluetooth and tracks deliveries. The audience is tech hobbyists and DIY makers, so the subject is gadgets and software.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:37",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-023",
+      "genre": "tech",
+      "why": "The reel is a 20-point security checklist for deploying AI-built apps. It covers SQL injection, XSS, auth, JWT secrets and CORS, and compares Claude with Codex. The audience is developers and vibe-coders, so the subject is software security, which fits tech.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:37",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-024",
+      "genre": "business",
+      "why": "The reel is an opinion piece for creators and social media marketers about which content formats will win over the next year. It covers content strategy and marketing, with a 2x2 framework and a lead magnet. Social media marketing falls under business, not tech or education.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:38",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-025",
+      "genre": "business",
+      "why": "The reel gives marketing and growth tips for creators and marketers on short-form video: watch time, structure, reposting and trial reels. That is marketing content, so business fits better than education, even though it is a list of tips.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:40",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-026",
+      "genre": "education",
+      "why": "The reel is a list of three learning websites for curious learners: a science simulation site, a camera simulator and a gadget design tool. It opens with a hook about people who love to learn for fun. The items teach through interactive demos, such as the satellite orbit challenge and the fact that lungs have no muscles of their own. The subject is learning resources, so education fits better than tech or science. The tools are the vehicle and learning is the point.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:41",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-027",
+      "genre": "business",
+      "why": "The reel is about how a small creator landed a brand collaboration. Its tips are a professional bio, a business email, a clear content identity and a media kit. That is about careers, marketing and brand deals, so it is business. The 48,000 is the result being shown, not a lesson about money, so it is not finance.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:41",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-028",
+      "genre": "business",
+      "why": "The video argues that storytelling is an underrated skill for startup founders. Its three examples are recruiting a team, winning customers and raising money. The audience is founders and aspiring entrepreneurs. The humor at the end is a small touch, not the point, so the subject is startups and work.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:41",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-029",
+      "genre": "business",
+      "why": "The video explains how short-form content types have changed. It is aimed at business owners and personal-brand creators who want authority and leads. The subject is marketing and personal branding, not teaching a skill in general, so business fits better than education or tech.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:43",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-030",
+      "genre": "business",
+      "why": "The video advises creators and small business owners on which social media content types to post for goals like building obsession, reach, connection and trust or conversion. That is marketing and audience-building, so it fits business. It is not education because it is a strategy list, not a lesson.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:44",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-031",
+      "genre": "business",
+      "why": "The video explains how a clothing brand founder used a viral pause challenge reel to gain followers and sell out a drop. It covers marketing, conversion and sales, and it is aimed at small business owners and brand founders, so business fits best.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:44",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-032",
+      "genre": "education",
+      "why": "The reel is a numbered, step-by-step how-to routine for starting a focused deep-work session. It covers clearing the workspace, writing one objective, setting a time limit with Parkinson's Law, closing tabs and silencing the phone. That is a how-to lesson on focus and productivity. The self-improvement angle and the light humor don't make it comedy, and it isn't mainly health or business content.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:46",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-033",
+      "genre": "business",
+      "why": "The video is about startup fundraising: how founders can get investors to fund them by asking for advice first. It ends with a pitch for a venture accelerator program. The audience is young founders and the subject is startups and raising capital. That fits business more than finance, which is about personal money, investing and markets.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:46",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-034",
+      "genre": "business",
+      "why": "The video teaches content creators and marketers how to read audience-retention graphs and fix a failing hook, buildup or payoff. The subject is marketing and content strategy, and it ends by promoting a marketer. That fits business better than education, even though the format is a lesson, because the audience and topic are marketing work. It is not tech, because the graphs are only a tool for the marketing advice.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:47",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-035",
+      "genre": "business",
+      "why": "The reel is a list of tactics for growing an Instagram following, such as posting cadence, bio refinement, ManyChat, Repurpose.io and content loops. That is social media marketing and creator growth advice for creators and small business owners, so business fits best. The humor is light and not the point, and it isn't a how-to lesson in the education sense.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:47",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-036",
+      "genre": "business",
+      "why": "The video gives marketing and advertising advice to designers and video creators who make commercials for clients. Its main points are how to make ads work and how to become more wanted by clients, so the subject is marketing and a creative career. That fits business better than education, even though the format is a lesson.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:49",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-037",
+      "genre": "business",
+      "why": "The reel is about a home tailor running her small business. She hands off low-value jobs and focuses on higher-paying blouses, using comparative advantage to earn more and keep customers. The subject is business and work strategy for small home-business owners. Economics is only used as an example, and the story is not comedy or pure drama.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:50",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-038",
+      "genre": "business",
+      "why": "The video gives content creators five scripting techniques to improve short-video retention. That is marketing and content-creation advice, so business fits better than education. It is a list of tips for creators' work, not a lesson, and the humor is not the point.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:50",
+      "source": "backfill"
+    },
+    {
+      "reel": "reel-039",
+      "genre": "comedy",
+      "why": "It's an acted skit built around a POV character type, an escalating absurd pitch and a punchline exit (\"I have to run\"). The subject is startup, finance and crypto, but the joke is the point. It mocks founder culture and bad valuation math, so comedy fits better than business or finance.",
+      "model": "claude-sonnet-5-5",
+      "at": "2026-11-26T03:59:51",
+      "source": "backfill"
+    }
+  ]
+}

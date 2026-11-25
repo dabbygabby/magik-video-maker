@@ -5,7 +5,7 @@ import { OptionSelect } from "@/components/library/option-select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Lead, ReelLink, count, dateOnly, fixed, handle, text } from "@/components/reel-study/format";
-import type { StudyReel } from "@/lib/api/types";
+import type { StudyReelWithGenre as StudyReel } from "@/features/reel-study/finder-types";
 
 const SORTS = {
   newest: "Newest",
@@ -83,6 +83,7 @@ export function ReelsTable({ reels }: { reels: StudyReel[] }) {
               <TableHead>Reel</TableHead>
               <TableHead>Creator</TableHead>
               <TableHead>Type</TableHead>
+              <TableHead>Genre</TableHead>
               <TableHead className="text-right">Views</TableHead>
               <TableHead className="text-right">Share rate</TableHead>
               <TableHead>Played</TableHead>
@@ -104,6 +105,7 @@ export function ReelsTable({ reels }: { reels: StudyReel[] }) {
                 <TableCell className="font-medium"><ReelLink id={r.id} /></TableCell>
                 <TableCell>{r.creator ? handle(r.creator) : text(null)}</TableCell>
                 <TableCell>{text(r.format)}</TableCell>
+                <TableCell>{text(r.genre)}</TableCell>
                 <TableCell className="text-right tabular-nums">{count(r.views)}</TableCell>
                 <TableCell className="text-right tabular-nums" title="shares per 1,000 views">{fixed(r.share_rate, 1)}</TableCell>
                 <TableCell>{dateOnly(r.played)}</TableCell>

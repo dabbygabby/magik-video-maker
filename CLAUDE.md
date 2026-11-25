@@ -309,6 +309,17 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > study lessons can be scoped to a genre and carry across channels; stories without a channel are unchanged. Channels
 > today: theredriverr (Hinglish horror) and speakez (English tech). More topical channels will follow: never hard-code one.
 
+> Decided 2026-11-26 (the genre reel finder, ADR 0044): every studied reel has a `genre` (anatomy field; the 39 older
+> ones backfilled, audit `runs/genres.json`), and voice examples, the camera playbook and the sound reference prefer the
+> story's genre once the study has enough reels of it (no genre: unchanged). `examples/reel-study/game/finder.py` fills a
+> shortlist per channel (`finder/<channel>/candidates.json`) from the channel file's finder settings: YouTube Shorts
+> search and seed channels (no login), Instagram seeds only through the Edge profile named "Research" (never Profile 1;
+> each seed's reels page read in that browser and recorded with `finder.py ig-page`, each reel then read by yt-dlp); cheap screening, one Sonnet quick check on YouTube's three auto-frames (look, narration,
+> language, genre fit), a score with reasons, what each reel can teach (narrated: words, story, sharing; animated also
+> picture, motion). The creator approves on Reel study › Shortlist, up to `weekly_cap` a week; the queue takes YouTube
+> Shorts links (`REEL_STUDY_YTDLP` for a recent yt-dlp). YouTube comments are sorted by why people wrote them
+> (`game/comments.py`, `runs/<reel>/comments.json`).
+
 > Decided 2026-11-26 (the eyes lead, the last piece of principle 2; all 12 principles are now in): just before a free
 > prop arrives in a shot or a reveal line's on-screen subject speaks, every other character there glances its way, a
 > small quick look that lands as it happens (`acting.add_look_before`, rule `storyboard.look-before`, rulebook v22);

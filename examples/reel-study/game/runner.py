@@ -122,12 +122,13 @@ def _write_job(jobs: Path, data: dict) -> None:
     os.replace(tmp, jobs / data["id"] / "job.json")
 
 
-def new_link_job(url: str, code: str, jobs: Path = JOBS) -> dict:
-    """A queued job for an Instagram link; the queue worker downloads the reel (fetch_job) and plays it."""
+def new_link_job(url: str, code: str, jobs: Path = JOBS, extra: dict | None = None) -> dict:
+    """A queued job for an Instagram or YouTube link; the queue worker downloads the reel (fetch_job) and plays it.
+    `extra` is merged into the job's source (platform, channel, finder id, a prefetched comments file...)."""
     jobs = Path(jobs)
     job_id = _make_job_dir(jobs)
     data = {"id": job_id, "created": _now(), "status": "queued",
-            "source": {"kind": "link", "url": url, "shortcode": code},
+            "source": {"kind": "link", "url": url, "shortcode": code, **(extra or {})},
             "video": None, "meta": {"creator": "", "views": None, "format": "auto", "url": url},
             "estimate": None, "reel": None, "pid": None, "stage": None, "stages": _stage_list(0),
             "rounds": [], "log": [], "error": None, "result": None, "calls_made": 0, "cost_usd": 0.0,
@@ -238,13 +239,13 @@ def refresh_job(job_id: str, jobs: Path = JOBS) -> dict:
     job.change(lambda d: d.update(refreshing=True, refresh_error=None))
     try:
         if not links:
-            raise ValueError("this job has no Instagram link")
+            raise ValueError("this job has no reel link")
         link, code = (url, src.get("shortcode")) if url and src.get("shortcode") else links[0]
         if not link:
             link, code = links[0]
         with tempfile.TemporaryDirectory(prefix="reel-refresh-") as tmp:
             res = fetch.fetch_reel(link, code, Path(tmp), download=False)
-        if not res.get("raw"):
+        if not res.get("raw") and fetch.platform(link) == "instagram":
             raise ValueError("Instagram's media details were not in the response")
         m, fetched = res["meta"], _now()
         followers = creator_followers(m.get("creator"), jobs)
@@ -993,6 +994,30 @@ def _advice(reel: str, runs: Path, rulebook: Path, log):
 ADVICE = _advice                   # tests replace it: ADVICE(reel, runs, rulebook, log) -> dict
 
 
+def _comments_for_reel(*a, **k):
+    import comments  # noqa: PLC0415
+    return comments.for_reel(*a, **k)
+
+
+COMMENTS = _comments_for_reel         # tests replace it: COMMENTS(url, dest, prefetched=None, log=print)
+
+
+def _attach_comments(job: Job, runs: Path, reel: str) -> None:
+    """A YouTube reel's top comments, sorted by why people wrote them -> runs/<reel>/comments.json. Never fails the reel."""
+    import fetch  # noqa: PLC0415
+    try:
+        src = job.get("source") or {}
+        url = src.get("url") or (job.get("meta") or {}).get("url") or ""
+        if fetch.platform(url) != "youtube":
+            return
+        dest = Path(runs) / reel / "comments.json"
+        if dest.exists():
+            return
+        COMMENTS(url, dest, prefetched=src.get("comments_file"), log=job.log)
+    except Exception as exc:  # noqa: BLE001
+        job.log(f"Comments not read: {exc}")
+
+
 def _stage_advice(job: Job, runs: Path, rulebook: Path, reel: str) -> None:
     try:
         rec = ADVICE(reel, runs, rulebook, job.log)
@@ -1318,6 +1343,7 @@ def run_job(job_id: str, jobs: Path = JOBS, runs: Path = RUNS, rulebook: Path = 
             job.stage_start("advice")
             _stage_advice(job, runs, rulebook, reel)
             job.stage_done("advice")
+        _attach_comments(job, runs, reel)
 
         # 7. score
         if job.stage_status("score") != "done":

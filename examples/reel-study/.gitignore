@@ -18,7 +18,16 @@ runs/**
 !runs/*/sound_design.json
 !runs/*/camera.json
 !runs/*/advice.json
+!runs/*/comments.json
+!runs/genres.json
 scripts/
 game/research/*.pid.json
 game/research/*.log
 game/models/
+# The genre reel finder (game/finder.py): each channel's shortlist and the comments read for it are kept; the frames sent
+# to the quick check, the run status and logs are not.
+finder/*/frames/
+finder/*/run.json
+finder/*/run.log
+finder/*/comments/*.log
+finder/*/comments/*.status.json

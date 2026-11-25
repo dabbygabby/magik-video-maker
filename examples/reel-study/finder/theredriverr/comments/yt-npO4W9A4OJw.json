@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/npO4W9A4OJw",
+  "title": "रात में पानी भरने मत जाना 😱 | चुड़ैल की कहानी | Horror Shorts #shorts  #horrorstories #bhoot",
+  "views": 135653
+ },
+ "fetched_at": "2026-11-26T04:11:36+05:30",
+ "sorted_at": "2026-11-26T04:11:40+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.011906,
+ "count": 10,
+ "why_counts": {
+  "own_story": 0,
+  "theory_or_question": 0,
+  "where_from": 0,
+  "tag_or_send": 0,
+  "correction": 0,
+  "part_2": 2,
+  "praise": 4,
+  "other": 4
+ },
+ "why_share": {
+  "own_story": 0.0,
+  "theory_or_question": 0.0,
+  "where_from": 0.0,
+  "tag_or_send": 0.0,
+  "correction": 0.0,
+  "part_2": 0.2,
+  "praise": 0.4,
+  "other": 0.4
+ },
+ "summary": "Most people left short, low-effort reactions: compliments on the story, or emoji that show feeling (sad, shocked, scared). A few asked for more videos like this, including one who wanted the old animation style. The comments show people wrote to react to the mood of the story, not to discuss it.",
+ "asks": [
+  "More videos like this",
+  "Old animation style"
+ ],
+ "top": {
+  "own_story": [],
+  "theory_or_question": [],
+  "where_from": [],
+  "tag_or_send": [],
+  "correction": [],
+  "part_2": [
+   "UgzKsaIxf-nz6MyNrVV4AaABAg",
+   "UgyB2cFtiSRX1tbYK414AaABAg"
+  ],
+  "praise": [
+   "UgzTeUOWZ-nJFM7ULNl4AaABAg",
+   "Ugww3vWfiHUuPb5PPnJ4AaABAg",
+   "UgykBRpYlyZz_r88SIZ4AaABAg"
+  ],
+  "other": [
+   "UgwqSXz9pUwTpeuWkr14AaABAg",
+   "UgyHRr59NQE5Rd3qIUx4AaABAg",
+   "Ugyiq3GmvCe78dnd-jV4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgzTeUOWZ-nJFM7ULNl4AaABAg",
+   "text": "Nice Story 😊😊",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzKsaIxf-nz6MyNrVV4AaABAg",
+   "text": "Aisa aur video banaya please ❤❤❤❤❤",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwqSXz9pUwTpeuWkr14AaABAg",
+   "text": "Call 😢😢😢😢😢😂😂😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyHRr59NQE5Rd3qIUx4AaABAg",
+   "text": "😢😢",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugww3vWfiHUuPb5PPnJ4AaABAg",
+   "text": "Beautiful story ❤❤❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgykBRpYlyZz_r88SIZ4AaABAg",
+   "text": "❤️",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyB2cFtiSRX1tbYK414AaABAg",
+   "text": "Old animeshan please 🥺🥺🥺🥺",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugyiq3GmvCe78dnd-jV4AaABAg",
+   "text": "😢😢😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwvXUPiSzmB3yU9pwB4AaABAg",
+   "text": "😱😥😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzGRA8psuzmSUFqWOt4AaABAg",
+   "text": "❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  }
+ ]
+}

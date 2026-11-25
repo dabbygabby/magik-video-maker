@@ -286,6 +286,61 @@ was re-scored; each reel's `runs/<reel>/rulebook_before.json` still holds the ru
 
 The numbers live in `rulebook.json` → `thresholds`.
 
+## Genres, the genre reel finder and comments (ReelGen decision 0044)
+
+**Genre.** Every studied reel has a `genre` (horror, mystery, tech, business, finance, education, science, comedy, drama,
+lifestyle, health, news, other; the same list as ReelGen's `rulebook.GENRES`, and a channel file may add its own), so
+lessons carry across channels by kind. New reels get it from the anatomy (`genre`, judged from the subject, not the
+style). Reels taken apart before that got it from `python game/genres.py backfill [--runs DIR] [--out DIR] [--force]`:
+one Sonnet call per reel reads its anatomy and first 250 words, writes `genre` into `runs/<reel>/anatomy.json` (right
+after `production`) and keeps an audit list in `runs/genres.json` (genre, why, model, when). A reel whose anatomy has
+no genre falls back to the audit list. The database's `reels` and `anatomies` tables carry it (an older game.db is
+rebuilt once on first use), and so do the reel rows of the API. ReelGen's voice examples, camera playbook and sound
+reference prefer reels of the story's genre once the study has enough of them.
+
+**The finder** (`game/finder.py`, the studio's *Reel study > Shortlist* page) finds winning reels in each channel's
+genre and keeps a shortlist per channel in `finder/<channel>/candidates.json` (in git). A channel's settings come from
+ReelGen's `library/channels/<id>.json` → `finder` (search words, YouTube and Instagram seed creators, `weekly_cap`; the
+folder can be pointed elsewhere with `REEL_STUDY_CHANNELS`). One run (`python game/finder.py run <channel>`, or *Find
+reels* on the page) does this:
+1. **Sources.** YouTube Shorts search with no login, one search per search word (Shorts filter; yt-dlp does not parse
+   Shorts results, so the finder reads the result pages yt-dlp saves with `--write-pages`); each YouTube seed channel's
+   Shorts tab (the shorts above its own median); each Instagram seed creator's reels through the **separate research
+   Instagram account**, logged in in an Edge profile named "Research" (found by name in Edge's Preferences; the
+   creator's own login, folder "Profile 1", is never used). Instagram no longer lists a creator's reels to a plain HTTP
+   client (its profile and reels-tab endpoints answer 404 outside its web app; tested 26 Nov 2026), so the creator's
+   reels page is read in that browser (Claude in Chrome on the Research profile, slowly; `finder.IG_GRID_JS` reads the
+   grid's plays, likes and comments for the latest 12 reels) and recorded with `python game/finder.py ig-page <channel>
+   <handle> <file>` into `finder/<channel>/instagram_pages.json`; a read older than 14 days is not used. The run then
+   takes the reels above the creator's median plays and reads each one through yt-dlp with the Research profile's login
+   (8 s apart: views, likes, comments, shares). Without the Research profile the Instagram part is skipped, and a seed
+   whose page has not been read is named on the page. No hashtag or search crawling on Instagram.
+2. **Cheap screening**, first on the search data, then on each Short's details (one yt-dlp call, 1 s apart): 20-120 s
+   long, posted in the last 12 months, at least 10K views, not below 0.7× the creator's usual views (the median of their
+   latest 30 Shorts, remembered for 7 days), not a compilation or a repost, not already in the study.
+3. **Two quick checks in one cheap call** (Sonnet) per survivor, on three frames YouTube makes of every Short
+   (`hq1-3.jpg`, no download), its title, description and caption tracks: animated, filmed, mixed or slides; narrated;
+   the spoken language (YouTube's own language and speech-caption track come first); its genre and whether it fits the
+   channel. A reel that does not fit, or is neither narrated nor animated, is screened out.
+4. **What it can teach:** a narrated reel in the genre teaches words, story and sharing; only an animated one also
+   teaches picture and motion.
+5. **Score** (the page shows why): views against the creator's usual, likes, comments and shares per 1,000 views (against
+   the channel's other candidates), fitting the channel, the channel's language, animated for an animated channel, how
+   recent, narrated. YouTube rarely gives a Short's comment count, so comments per 1,000 is often empty there.
+
+The creator ticks reels on the Shortlist page; approved reels join the study queue as link jobs (`source.platform`,
+`channel`, `finder_id`), at most the channel's `weekly_cap` a week (Monday to Sunday). The queue now takes YouTube
+Shorts links as well as Instagram ones (`fetch.find_links`, `fetch.fetch_youtube`; codes `yt-<id>`). YouTube needs a
+recent yt-dlp with node (`--js-runtimes node`): set `REEL_STUDY_YTDLP` to its path when the one on PATH is older.
+
+**Comments** (`game/comments.py`): for a YouTube reel, the top ~100 comments (`yt-dlp --write-comments`, top-level only,
+no author names kept) are sorted by one Sonnet call by why people wrote them (their own story, a theory or question,
+where they're from, tagging or sending to a friend, a correction, asking for a part 2, praise, other), with a short
+summary of what made people write and what they ask for. They are read when a reel is approved (or with *Read comments*
+on the Shortlist page) into `finder/<channel>/comments/<id>.json`, and copied to `runs/<reel>/comments.json` (in git) once
+the reel is played; the reel's page shows the summary. `python game/comments.py fetch <url> --out <file>`. Instagram
+comments come later.
+
 ## The page
 
 The studio's Reel study pages show every reel round by round (guess against what really happened, with the
@@ -313,6 +368,7 @@ A reel that is being played is kept out of the database until its guesses are lo
 | `game/anatomy.py`, `game/briefs/anatomist.md` | Whole-reel anatomy (`runs/<reel>/anatomy.json`) |
 | `game/research.py`, `game/briefs/researcher.md` | Research passes across all anatomies |
 | `game/playbook.py`, `game/playbook.json`, `game/PLAYBOOK.md` | The playbook the writer reads |
+| `game/genres.py`, `game/finder.py`, `game/comments.py` | Genres of studied reels, the genre reel finder, YouTube comments sorted by why |
 | `game/tests/` | Tests for the dealer, the ledger, the database, the playbook and the page's routes |
 | `runs/reel-NNN/report.md` | One reel's game: every round, guess against reality, what moved |
 

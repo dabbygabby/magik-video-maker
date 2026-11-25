@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { BookMarked, BookOpen, Clapperboard, Film, Lightbulb, Plus, Scale, RefreshCw, Tv } from "lucide-react";
+import { BookMarked, BookOpen, Clapperboard, Film, Lightbulb, ListChecks, Plus, Scale, RefreshCw, Tv } from "lucide-react";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -135,6 +135,16 @@ export function AppSidebar() {
                 ) : (
                   overview.data && <SidebarMenuBadge>{overview.data.counts.reels_scored}</SidebarMenuBadge>
                 )}
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={pathname.startsWith("/reel-study/shortlist")}
+                  tooltip="Shortlist"
+                  render={<Link href="/reel-study/shortlist" />}
+                >
+                  <ListChecks />
+                  <span>Shortlist</span>
+                </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton

@@ -27,6 +27,7 @@ sys.path.insert(0, str(HERE))
 
 import claude_call  # noqa: E402
 import deal  # noqa: E402
+import genres  # noqa: E402
 
 RUNS = deal.RUNS
 BRIEF = HERE / "briefs" / "anatomist.md"
@@ -198,7 +199,7 @@ TNUM = {"type": ["number", "null"]}
 
 def schema() -> dict:
     return _obj({
-        "format": _e(FORMATS), "format_detail": _s(), "production": _e(PRODUCTION),
+        "format": _e(FORMATS), "format_detail": _s(), "production": _e(PRODUCTION), "genre": _e(genres.all_genres()),
         "topic": _s(), "audience": _s(),
         "hook": _obj({"said": _s(), "on_screen": _s(), "picture": _s(), "type": _e(HOOK_TYPES), "promise": _s(),
                       "promise_clear_at": NUM}),
@@ -382,6 +383,7 @@ def make(reel: str, runs: Path = RUNS, force: bool = False, log=print) -> dict:
     an = {"reel": reel, "version": VERSION, "made": _now(), "model": res.get("model"), "seconds": round(seconds, 1),
           "cost_usd": round(cost, 4), "screenshots_sent": len(sent),
           "format": read.get("format"), "production": read.get("production"),
+          "genre": read.get("genre"),
           "measured": measured, "read": read, "derived": derive(read, measured)}
     _dump(out_path, an)
     log(f"{reel}: anatomy made ({read.get('format')}, {read.get('production')}, {len(read.get('beats') or [])} beats, "
