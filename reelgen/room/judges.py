@@ -1,0 +1,140 @@
+"""Writers' room stage 7: the viewer judge and the next-to-the-winner judge, and what they tell the writer."""
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor
+from statistics import mean
+
+from reelgen.room import common
+
+VIEWER_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["lines", "swiped_at", "confusing", "not_spoken", "send", "remember", "score", "biggest_fix"],
+    "properties": {
+        "lines": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["tag", "note"],
+            "properties": {"tag": {"type": "string", "enum": ["watching", "losing", "swiped"]},
+                           "note": {"type": "string"}}}},
+        "swiped_at": {"type": ["integer", "null"]},
+        "confusing": {"type": "array", "items": {"type": "string"}},
+        "not_spoken": {"type": "array", "items": {"type": "string"}},
+        "send": {"type": "object", "additionalProperties": False, "required": ["yes", "to", "why"],
+                 "properties": {"yes": {"type": "boolean"}, "to": {"type": "string"}, "why": {"type": "string"}}},
+        "remember": {"type": "string"},
+        "score": {"type": "integer"},
+        "biggest_fix": {"type": "string"},
+    },
+}
+
+_S = ["hook", "clarity", "laughs", "pace", "point", "ending"]
+WINNER_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["verdict", "hold_up", "beats", "drag", "missing", "scores", "fixes"],
+    "properties": {
+        "verdict": {"type": "string"},
+        "hold_up": {"type": "string", "enum": ["yes", "almost", "no"]},
+        "beats": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["winner", "draft", "compare"],
+            "properties": {"winner": {"type": "string"}, "draft": {"type": "string"},
+                           "compare": {"type": "string", "enum": ["weaker", "equal", "stronger"]}}}},
+        "drag": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["line", "why"],
+            "properties": {"line": {"type": "integer"}, "why": {"type": "string"}}}},
+        "missing": {"type": "array", "items": {"type": "string"}},
+        "scores": {"type": "object", "additionalProperties": False, "required": _S,
+                   "properties": {k: {"type": "integer"} for k in _S}},
+        "fixes": {"type": "array", "items": {"type": "string"}},
+    },
+}
+
+
+def _viewer_validator(words: dict):
+    n = len(words.get("lines") or [])
+
+    def v(d: dict) -> None:
+        errs = []
+        if len(d.get("lines") or []) != n:
+            errs.append(f"give exactly one entry per script line ({n}), got {len(d.get('lines') or [])}")
+        if not isinstance(d.get("score"), int) or not 1 <= d["score"] <= 10:
+            errs.append("score must be 1 to 10")
+        s = d.get("swiped_at")
+        if s is not None and (not isinstance(s, int) or not 1 <= s <= n):
+            errs.append(f"swiped_at must be null or a line from 1 to {n}")
+        if errs:
+            raise ValueError("\n".join(errs))
+    return v
+
+
+def _winner_validator(d: dict) -> None:
+    bad = [k for k, v in (d.get("scores") or {}).items() if not isinstance(v, int) or not 1 <= v <= 5]
+    if bad:
+        raise ValueError(f"scores {bad} must be 1 to 5")
+
+
+def viewer(story: str, cfg: dict, inp: dict, words: dict) -> dict:
+    model, effort = common.model_for(cfg, "judge")
+    return common.llm(cfg, story).ask(
+        "room_viewer", {"audience": common.audience(cfg, inp), "setting": common.setting_text(words),
+                        "card": words["openings"][0]["card"], "lines": common.lines_text(words)},
+        schema=VIEWER_SCHEMA, model=model, effort=effort, max_tokens=6000, validate=_viewer_validator(words))
+
+
+def vs_winner(story: str, cfg: dict, inp: dict, words: dict, model: dict | None) -> dict:
+    m, effort = common.model_for(cfg, "judge")
+    return common.llm(cfg, story).ask(
+        "room_vs_winner", {"audience": common.audience(cfg, inp), "setting": common.setting_text(words),
+                           "lines": common.lines_text(words), "winner": common.model_text(model)},
+        schema=WINNER_SCHEMA, model=m, effort=effort, max_tokens=8000, validate=_winner_validator)
+
+
+def judge_round(story: str, cfg: dict, inp: dict, words: dict, model: dict | None, round_no: int) -> dict:
+    reads = int(cfg.get("room_viewer_reads", 2))
+    with ThreadPoolExecutor(max_workers=reads + 1) as ex:
+        vf = [ex.submit(viewer, story, cfg, inp, words) for _ in range(reads)]
+        wf = ex.submit(vs_winner, story, cfg, inp, words, model)
+        views = [f.result() for f in vf]
+        winner = wf.result()
+    m = round(mean(v["score"] for v in views), 2) if views else 0.0
+    swiped = any(v.get("swiped_at") is not None for v in views)
+    out = {"round": round_no, "viewer": views, "winner": winner, "mean": m, "swiped": swiped,
+           "passed": m >= cfg.get("room_pass_score", 7) and not swiped}
+    common.write(story, f"judged_r{round_no}.json", out)
+    return out
+
+
+def notes(judged: dict) -> str:
+    out = ["Two judges read your script. Their notes:", ""]
+    views = judged.get("viewer") or []
+    out.append("Viewer scores: " + ", ".join(f"{v['score']}/10" for v in views) + f" (mean {judged.get('mean')}).")
+    for i, v in enumerate(views, 1):
+        s = v.get("swiped_at")
+        if s is not None:
+            note = (v.get("lines") or [{}])[s - 1].get("note", "") if 0 < s <= len(v.get("lines") or []) else ""
+            out.append(f"Viewer {i} swiped away at line {s}: {note}")
+    conf = [c for v in views for c in v.get("confusing") or []]
+    if conf:
+        out.append("What confused them:\n" + "\n".join(f"- {c}" for c in conf))
+    ns = [c for v in views for c in v.get("not_spoken") or []]
+    if ns:
+        out.append("Lines that do not sound spoken:\n" + "\n".join(f"- {c}" for c in ns))
+    for i, v in enumerate(views, 1):
+        if v.get("biggest_fix"):
+            out.append(f"Viewer {i}'s biggest fix: {v['biggest_fix']}")
+    w = judged.get("winner") or {}
+    out.append(f"Next to the winning reel, it holds up: {w.get('hold_up')}. {w.get('verdict', '')}".strip())
+    if w.get("missing"):
+        out.append("It is missing:\n" + "\n".join(f"- {m}" for m in w["missing"]))
+    if w.get("drag"):
+        out.append("Lines that drag:\n" + "\n".join(f"- line {d['line']}: {d['why']}" for d in w["drag"]))
+    if w.get("fixes"):
+        out.append("Fixes from the winner judge:\n" + "\n".join(f"{i}. {f}" for i, f in enumerate(w["fixes"], 1)))
+    out.append("")
+    out.append("Fix these. Keep the story, the cast and everything that works. "
+               "Return the whole script in the same JSON shape.")
+    return "\n".join(out)
+
+
+def best(rounds: list[tuple[dict, dict]]) -> int:
+    rank = {"yes": 2, "almost": 1, "no": 0}
+    keys = [(not j.get("swiped"), j.get("mean", 0), rank.get((j.get("winner") or {}).get("hold_up"), 0))
+            for _, j in rounds]
+    return max(range(len(keys)), key=lambda i: (keys[i], -i))

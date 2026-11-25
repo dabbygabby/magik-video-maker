@@ -105,11 +105,11 @@ class LLM:
                 break
 
     # ---- request -----------------------------------------------------------
-    def _call_api(self, model, effort, schema, max_tokens, system, content):
+    def _call_api(self, model, effort, schema, max_tokens, system, content, web=False):
         if self.client is None:
             raise LLMError("ANTHROPIC_API_KEY is not set (add it to .env)")
         try:
-            return self._call_api_raw(model, effort, schema, max_tokens, system, content)
+            return self._call_api_raw(model, effort, schema, max_tokens, system, content, web)
         except anthropic.AuthenticationError:
             raise LLMError("ANTHROPIC_API_KEY was rejected")
         except anthropic.NotFoundError:
@@ -121,13 +121,16 @@ class LLM:
         except anthropic.APIConnectionError:
             raise LLMError("can't reach the Anthropic API")
 
-    def _call_api_raw(self, model, effort, schema, max_tokens, system, content):
+    def _call_api_raw(self, model, effort, schema, max_tokens, system, content, web=False):
         kwargs: dict[str, Any] = dict(
             model=model, max_tokens=max_tokens,
             messages=[{"role": "user", "content": content}],
         )
         if system:
             kwargs["system"] = system
+        if web:
+            kwargs["tools"] = [{"type": WEB_SEARCH_TOOL, "name": "web_search",
+                                "max_uses": int(self.cfg.get("research_max_searches", 8))}]
         oc: dict[str, Any] = {}
         if effort:
             oc["effort"] = effort
@@ -155,14 +158,16 @@ class LLM:
                 "stop_details": getattr(msg, "stop_details", None), "usage": usage,
                 "served_by": getattr(msg, "model", None), "request_id": getattr(msg, "_request_id", None)}
 
-    def _call_cc(self, model, effort, schema, max_tokens, system, content):
+    def _call_cc(self, model, effort, schema, max_tokens, system, content, web=False):
         """One headless Claude Code session call (see the module docstring). Raises LLMError on any failure."""
         exe = shutil.which(self.cfg.get("claude_cli", "claude"))
         if not exe:
             raise LLMError("the claude CLI is not installed (npm i -g @anthropic-ai/claude-code)")
         args = [exe, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
-                "--model", model, "--tools", "", "--system-prompt", system or CC_SYSTEM,
-                "--no-session-persistence", "--setting-sources", ""]
+                "--model", model, "--tools", WEB_TOOLS if web else "",
+                "--system-prompt", system or CC_SYSTEM, "--no-session-persistence", "--setting-sources", ""]
+        if web:
+            args += ["--allowedTools", WEB_TOOLS]
         if effort:
             args += ["--effort", effort]
         if schema:
@@ -225,7 +230,7 @@ class LLM:
             while True:
                 try:
                     out = (self._call_cc if b == "claude_code" else self._call_api)(
-                        model, effort, schema, max_tokens, system, content)
+                        model, effort, schema, max_tokens, system, content, web=bool(rec.get("web")))
                     if b == "claude_code" and (_CC_DOWN or WAIT_FILE.exists()):
                         _resumed("Claude is available again")
                     rec["backend"] = b
@@ -252,10 +257,11 @@ class LLM:
     def ask(self, name: str, variables: dict, *, schema: dict | None = None, model: str | None = None,
             effort: str | None = None, max_tokens: int = 16000, images: list[Path] | None = None,
             system: str | None = None, validate: Callable[[Any], None] | None = None,
-            retries: int = 1, note: str | None = None, previous: Any = None) -> Any:
+            retries: int = 1, note: str | None = None, previous: Any = None, web: bool = False) -> Any:
         """`note`: the creator's feedback on the previous version of this output (from the studio's "redo with a
         note"); it is appended to the prompt as its own section. `previous`: that version (JSON-able), shown with the
-        note so Claude changes only what the note asks."""
+        note so Claude changes only what the note asks. `web`: the model may search and read the web while answering
+        (research steps only; every other call sees exactly our prompt and nothing else)."""
         model = model or self.cfg["model_default"]
         base_prompt = self.render_prompt(name, variables)
         if note and note.strip():
@@ -277,7 +283,7 @@ class LLM:
             rec: dict[str, Any] = dict(
                 attempt=attempt + 1, model=model, served_by=None, effort=effort,
                 max_tokens=max_tokens, system=system, prompt=prompt,
-                images=[str(i) for i in images or []], schema=schema, response_text=None,
+                images=[str(i) for i in images or []], schema=schema, web=web, response_text=None,
                 stop_reason=None, usage=None, request_id=None, seconds=None, error=None)
             content = [*image_blocks, {"type": "text", "text": prompt}]
             try:
@@ -328,6 +334,9 @@ class LLM:
             return data
         raise LLMError(f"{name}: model output failed validation after {retries + 1} attempts: {last_err}")
 
+
+WEB_TOOLS = "WebSearch,WebFetch"            # a research session may search and read pages, nothing else
+WEB_SEARCH_TOOL = "web_search_20260209"     # the API's server-side web search (current models)
 
 _BLOCKED = re.compile(r"usage limit|session limit|weekly limit|limit reached|hit your (?:\w+ )?limit|"
                       r"out of (?:extra )?usage|quota|resets? (?:at |in )?\d|"

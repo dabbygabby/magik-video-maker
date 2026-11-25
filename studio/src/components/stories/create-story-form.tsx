@@ -12,11 +12,11 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { FormField } from "@/components/forms/form-field";
 import { LookSelect } from "@/components/library/look-select";
 import { OptionSelect } from "@/components/library/option-select";
-import { useCreateStory, useSuggestKind } from "@/features/stories/hooks";
-import { createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
+import { useCreateStory, useStories, useSuggestKind } from "@/features/stories/hooks";
+import { NEW_CAST, createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
 import type { CreateStoryRequest } from "@/lib/api/types";
 import { LANGUAGES } from "@/features/stories/languages";
-import { DEFAULT_FORMAT, DEFAULT_LENGTH, DEFAULT_PRODUCTION, FORMATS, LENGTHS, PRODUCTIONS, formatLabel } from "@/lib/kinds";
+import { AUTO_LENGTH, DEFAULT_FORMAT, DEFAULT_PRODUCTION, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, lengthFromValue } from "@/lib/kinds";
 import { SourceSelect } from "./source-select";
 
 function toSource(v: CreateStoryValues): CreateStoryRequest["source"] {
@@ -32,6 +32,8 @@ function toRequest(v: CreateStoryValues): CreateStoryRequest {
     length_s: v.length,
     format: v.format,
     production: v.production,
+    ...(v.parts === 1 && v.telling.trim() ? { telling: v.telling.trim() } : {}),
+    ...(v.castFrom !== NEW_CAST ? { cast_from: v.castFrom } : {}),
     source: toSource(v),
   };
 }
@@ -49,16 +51,26 @@ export function CreateStoryForm() {
     formState: { errors },
   } = useForm<CreateStoryValues>({
     resolver: zodResolver(createStorySchema),
-    defaultValues: { title: "", look: "", parts: 3, language: "hinglish", length: DEFAULT_LENGTH, format: DEFAULT_FORMAT, production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "" },
+    defaultValues: { title: "", look: "", castFrom: NEW_CAST, parts: 3, language: "hinglish", length: null, format: DEFAULT_FORMAT, production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "", telling: "" },
   });
 
-  const [language, format, sourceKind, transcript, brief] = useWatch({
+  const [language, format, sourceKind, transcript, brief, parts, look, castFrom] = useWatch({
     control,
-    name: ["language", "format", "sourceKind", "transcript", "brief"],
+    name: ["language", "format", "sourceKind", "transcript", "brief", "parts", "look", "castFrom"],
   });
+  const { data: stories } = useStories();
+  const castOptions = [
+    { value: NEW_CAST, label: "A new cast, drawn for this story" },
+    ...(stories ?? [])
+      .filter((s) => s.look === look && s.steps.some((st) => st.name === "cast" && st.status === "approved"))
+      .map((s) => ({ value: s.id, label: s.title || s.id })),
+  ];
+  const castKnown = castOptions.some((o) => o.value === castFrom);
+  useEffect(() => {
+    if (castFrom !== NEW_CAST && !castKnown) setValue("castFrom", NEW_CAST);
+  }, [castFrom, castKnown, setValue]);
   const suggest = useSuggestKind();
   const formatTouched = useRef(false);
-  const lengthTouched = useRef(false);
   const { mutate: suggestKind } = suggest;
 
   // Once a source is chosen (or a brief typed), Claude suggests a format, unless the creator already picked one.
@@ -73,7 +85,6 @@ export function CreateStoryForm() {
           {
             onSuccess: (r) => {
               if (!formatTouched.current) setValue("format", r.format);
-              if (!lengthTouched.current) setValue("length", r.length_s);
             },
           },
         ),
@@ -100,6 +111,20 @@ export function CreateStoryForm() {
                 name="look"
                 render={({ field }) => (
                   <LookSelect id="story-look" className="w-full" value={field.value} onValueChange={field.onChange} invalid={!!errors.look} />
+                )}
+              />
+            </FormField>
+            <FormField
+              label="Cast and sets"
+              htmlFor="story-cast-from"
+              error={errors.castFrom}
+              description="Bring back an earlier story's characters and places in this look: their drawings are reused as they are, and the story is written for them."
+            >
+              <Controller
+                control={control}
+                name="castFrom"
+                render={({ field }) => (
+                  <OptionSelect id="story-cast-from" className="w-full" items={castOptions} value={field.value} onValueChange={field.onChange} disabled={!look} />
                 )}
               />
             </FormField>
@@ -162,7 +187,7 @@ export function CreateStoryForm() {
                 <p className="text-sm text-muted-foreground">Claude suggests {formatLabel(suggest.data.format)}: {suggest.data.why}</p>
               )}
             </FormField>
-            <FormField label="Length" htmlFor="story-length" error={errors.length} description="Each reel's words, scenes and length check follow this.">
+            <FormField label="Length" htmlFor="story-length" error={errors.length} description="Claude decides how long each part needs (20 s to 2 min) after reading the story; pick a length to set it yourself.">
               <Controller
                 control={control}
                 name="length"
@@ -170,17 +195,14 @@ export function CreateStoryForm() {
                   <OptionSelect
                     id="story-length"
                     className="w-full"
-                    items={LENGTHS}
-                    value={String(field.value)}
-                    onValueChange={(v) => {
-                      lengthTouched.current = true;
-                      field.onChange(Number(v));
-                    }}
+                    items={LENGTH_OPTIONS}
+                    value={field.value == null ? AUTO_LENGTH : String(field.value)}
+                    onValueChange={(v) => field.onChange(lengthFromValue(v))}
                   />
                 )}
               />
               {!suggest.isPending && suggest.data && (
-                <p className="text-sm text-muted-foreground">Claude suggests {suggest.data.length_s} s.</p>
+                <p className="text-sm text-muted-foreground">Claude suggests about {suggest.data.length_s} s; leave “Claude decides” to let the writer choose after reading the whole story.</p>
               )}
             </FormField>
             <FormField label="Production" htmlFor="story-production" error={errors.production} description="Only animated reels can be made for now.">
@@ -242,6 +264,16 @@ export function CreateStoryForm() {
                 </Tabs>
               )}
             />
+            {parts === 1 && (
+              <FormField
+                label="Your telling (optional)"
+                htmlFor="story-telling"
+                error={errors.telling}
+                description="How you'd tell it, in a few lines: what happens, the joke you see in it. One-part reels are written by the writers' room: it researches the topic, models a winning reel and writes three takes for you to pick from."
+              >
+                <Textarea id="story-telling" rows={4} maxLength={4000} aria-invalid={!!errors.telling} {...register("telling")} />
+              </FormField>
+            )}
           </FieldGroup>
           <div>
             <Button type="submit" disabled={create.isPending}>

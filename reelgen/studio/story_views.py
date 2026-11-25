@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from reelgen.config import load_config
-from reelgen.scriptgen import check_story_rules, part_words, to_markdown, word_budget
+from reelgen.scriptgen import check_story_rules, part_words, script_limits, strengths_of, to_markdown, word_budget
 from reelgen.studio import library, stories
 from reelgen.studio.schemas import (
     BibleCharacter,
@@ -17,6 +17,7 @@ from reelgen.studio.schemas import (
     LineEdit,
     ScriptLine,
     ScriptPart,
+    ScriptPlan,
     ScriptScene,
     SourceFile,
     StoryBible,
@@ -177,12 +178,16 @@ def _before_lines(story_id: str, raw: dict[str, Any]) -> dict[tuple, str]:
             for sc in p["scenes"] for i, ln in enumerate(sc["lines"])}
 
 
-def _part_view(part: dict[str, Any], cfg: dict, before: dict[tuple, str], language: str = "hinglish") -> ScriptPart:
+def _part_view(part: dict[str, Any], cfg: dict, before: dict[tuple, str], language: str = "hinglish",
+               source: str = "") -> ScriptPart:
+    from reelgen import story_length as sl
     words = part_words(part)
+    lim = script_limits(cfg, language, source)(part)         # this part's own length (decision 0023)
     checks = check_story_rules(part, int(cfg.get("turn_max_gap_words", 22)), int(cfg.get("proof_by_words", 12)),
-                               language)
-    wmin, wmax_script = word_budget(cfg, language)
-    wmax = int(cfg.get("part_words_max", wmax_script)) if part.get("cta_text") else wmax_script
+                               language, strengths_of(cfg), lim["speech"])
+    wmin, wmax_script = lim["wmin"], lim["wmax"]
+    cap = sl.scale(cfg, lim["seconds"]).get("part_words_max")
+    wmax = int(cap or wmax_script) if part.get("cta_text") else wmax_script
     length = _length_check(words, wmin, wmax)
     hud = part.get("hud") or {}
     scenes = []
@@ -200,7 +205,28 @@ def _part_view(part: dict[str, Any], cfg: dict, before: dict[tuple, str], langua
         takeaway=part.get("takeaway", ""),
         hud={"label": hud.get("label", ""), "total": hud["total"]} if (hud.get("total") or 0) > 0 else None,
         cliffhanger=part.get("cliffhanger", ""), words=words, seconds=round(words / WORDS_PER_SECOND),
+        target_seconds=part.get("seconds") if isinstance(part.get("seconds"), int) else None,
+        seconds_why=part.get("seconds_why", ""),
+        plan=ScriptPlan(**{k: v for k, v in part["plan"].items() if k in ("promise", "value", "pull", "rehooks")})
+        if isinstance(part.get("plan"), dict) else None,
         checks=checks + ([length] if length else []), scenes=scenes)
+
+
+def _source_numbers_text(raw: dict[str, Any]) -> str:
+    """The story's source (transcript or brief) and its outline: their numbers are never counted as invented."""
+    from reelgen.transcript import load_transcript
+    from reelgen.studio import story_outline
+    try:
+        text = " ".join(s["text"] for s in load_transcript(stories.abs_path((raw.get("source") or {}).get("transcript"))))
+    except (TypeError, ValueError, OSError):
+        text = ""
+    return text + " " + (story_outline.outline_text(raw["id"]) or "")
+
+
+def _room_part(part: ScriptPart, script: dict[str, Any]) -> ScriptPart:
+    """A writers' room script (decision 0024) isn't held to the classic writer's rule checks (turn chain, proof
+    position, word budget): its judges read it instead, and the Script step shows them."""
+    return part.model_copy(update={"checks": []}) if isinstance(script.get("room"), dict) else part
 
 
 def _script_view(story_id: str, script: dict[str, Any]) -> StoryScript:
@@ -208,7 +234,8 @@ def _script_view(story_id: str, script: dict[str, Any]) -> StoryScript:
     cfg = stories.story_cfg(load_config(), raw)
     before = _before_lines(story_id, raw)
     return StoryScript(title=script.get("title", ""), logline=script.get("logline", ""),
-                       parts=[_part_view(p, cfg, before, raw.get("language") or "hinglish")
+                       parts=[_room_part(_part_view(p, cfg, before, raw.get("language") or "hinglish",
+                                                    _source_numbers_text(raw)), script)
                               for p in script.get("parts") or []],
                        editor=script.get("editor") if isinstance(script.get("editor"), dict) else None,
                        advice=[a for a in script.get("advice") or [] if isinstance(a, dict)] or None,

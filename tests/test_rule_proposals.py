@@ -123,8 +123,8 @@ def test_refresh_turns_the_answer_into_proposals_and_notes(env, monkeypatch):
     add, change = st["proposals"]
     assert add["action"] == "add" and add["steps"] == ["script"] and add["kinds"] == {"format": ["list"],
                                                                                          "language": ["english"]}
-    assert change["target_title"] == "Prove the promise within 12 words" and change["before"]
-    assert change["settings"] == [{"key": "proof_by_words", "value": 10, "before": 12, "label": change["settings"][0]
+    assert change["target_title"] == rulebook.rule(rulebook.current(), "script.proof-early")["title"] and change["before"]
+    assert change["settings"] == [{"key": "proof_by_words", "value": 10, "before": 20, "label": change["settings"][0]
                                    ["label"], "unit": "words", "step": "script"}]
     assert change["recommendation"] == "reject" and not change["overturns_your_decision"]
     assert st["covered"][0]["rule"] == "script.word-budget" and st["covered"][0]["lesson"]["id"] == "N04"

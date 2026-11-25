@@ -8,7 +8,7 @@ Characters (ids): {{characters}}
 
 {{script}}
 
-## What our own numbers showed (posted reels, Instagram + YouTube)
+{{rules:s0_hooks.voice}}## What our own numbers showed (posted reels, Instagram + YouTube)
 
 {{rules:s0_hooks.our-numbers}}
 

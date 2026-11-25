@@ -45,6 +45,15 @@ def run(job: Job, cfg: dict) -> None:
     script = json.loads(sp.read_text())
     part = pick_part(script, int(part_no), job.extra.get("scenes"))
     part["story"] = story
+    secs = float(cfg.get("outro_seconds", 0) or 0)
+    nums = sorted(p["part"] for p in script.get("parts") or [])
+    n = int(part_no)
+    if secs > 0 and not (len(nums) > 1 and n == nums[-1]):
+        part["outro_text"] = str(cfg.get("outro_text") or "Follow for Part {next}").format(next=n + 1)
+    else:
+        part.pop("outro_text", None)
+    if not cfg.get("show_counter", True):
+        part.pop("hud", None)
     if script.get("voice_id"):          # a story can be narrated by a different voice than config's narrator
         part["voice_id"] = script["voice_id"]
     if script.get("voices"):            # {character id: voice id}: characters who speak in their own voice

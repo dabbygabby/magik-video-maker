@@ -12,7 +12,7 @@ The original narration (from YouTube captions, Hindi or English; about {{minutes
 Characters already designed for this story (use these ids; you may leave some out):
 {{characters}}
 
-## How to write it
+{{rules:s0_script.voice}}## How to write it
 
 {{language_rules}}
 

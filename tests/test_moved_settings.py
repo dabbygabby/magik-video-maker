@@ -80,3 +80,16 @@ def test_music_level_and_ducking_in_the_mix_plan():
                             sfx_max=2.0, sfx_tail_fade=0.5)[1]
     assert "atrim=0:5.000" in base and "atrim=0:2.000" in short and "d=0.5" in short
     assert sound.applied_gain(-24.0, -30.0, None, voice_lufs=-14.0) == -14.0 - 24.0 + 30.0
+
+
+def test_assemble_shifts_only_when_given(tmp_path):
+    from reelgen.config import load_config
+    cfg, job = load_config(), Job.load("lucknow-p1")
+    bible = job.read_json("bible.json")
+    plain = composer.assemble(job, cfg, PLAN, bible, CREATIVE, tmp_path / "a")
+    none = composer.assemble(job, cfg, PLAN, bible, CREATIVE, tmp_path / "b", shifts={"s1": 0.0})
+    assert (plain / "index.html").read_text() == (none / "index.html").read_text() == (FIX / "index_baseline.html").read_text()
+    sid = PLAN["shots"][1]["id"]
+    out = composer.assemble(job, cfg, PLAN, bible, CREATIVE, tmp_path / "c", shifts={sid: 1.25, "x": 0})
+    html = (out / "index.html").read_text()
+    assert f'"shift":{{"{sid}":1.25}}' in html and "x" not in html.split('"shift":')[1].split("}")[0]

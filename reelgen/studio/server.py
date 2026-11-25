@@ -9,8 +9,11 @@ from reelgen import styles
 from reelgen.config import ROOT, load_config, load_env
 from reelgen.job import StageError
 from reelgen.studio import (
-    freesound, library, look_recreate, look_trace, looks, reel_study, rules, stories, story_animation, story_audio, story_design, story_kind, story_outline, story_retention, story_storyboard, story_views, tasks, voices)
+    freesound, library, look_recreate, look_trace, looks, reel_study, rules, stories, story_animation, story_audio, story_design, story_hooks, story_kind, story_outline, story_retention, story_room, story_storyboard, story_variants, story_views, tasks, voices)
 from reelgen.studio.schemas import (
+    RatingRequest,
+    StoryRoom,
+    TakeChoice,
     OutlineChoice,
     AddSoundRequest,
     ApproveRecreationRequest,
@@ -25,6 +28,8 @@ from reelgen.studio.schemas import (
     LibraryItem,
     LibraryKind,
     LibrarySummary,
+    HookMain,
+    HookVariantEdit,
     LineEdit,
     LookRecreation,
     LookTrace,
@@ -45,9 +50,12 @@ from reelgen.studio.schemas import (
     StoryDesign,
     StoryRetention,
     StoryOutline,
+    StoryHooks,
     StoryScript,
     StorySound,
     StoryAnimation,
+    StoryVariants,
+    RenderRequest,
     StoryStoryboard,
     StoryVoices,
     StorySummary,
@@ -296,6 +304,21 @@ def stories_swap(story_id: str, character_id: str, req: SwapCharacterRequest) ->
     return story_views.swap_character(story_id, character_id, req.library_id)
 
 
+@app.get("/api/stories/{story_id}/room")
+def stories_room(story_id: str) -> StoryRoom:
+    return story_room.room_view(story_id)
+
+
+@app.put("/api/stories/{story_id}/room/take")
+def stories_room_take(story_id: str, req: TakeChoice) -> StoryRoom:
+    return story_room.choose_take(story_id, req)
+
+
+@app.post("/api/stories/{story_id}/room/rating")
+def stories_room_rating(story_id: str, req: RatingRequest) -> StoryRoom:
+    return story_room.rate(story_id, req)
+
+
 @app.get("/api/stories/{story_id}/outline")
 def stories_outline(story_id: str) -> StoryOutline:
     return story_outline.get_outline(story_id)
@@ -311,6 +334,21 @@ def stories_script(story_id: str) -> StoryScript:
     return story_views.get_script(story_id)
 
 
+@app.get("/api/stories/{story_id}/hooks")
+def stories_hooks(story_id: str) -> StoryHooks:
+    return story_hooks.hooks_view(story_id)
+
+
+@app.put("/api/stories/{story_id}/hooks/{part}/main")
+def stories_hooks_main(story_id: str, part: int, req: HookMain) -> StoryHooks:
+    return story_hooks.set_main(story_id, part, req.index)
+
+
+@app.put("/api/stories/{story_id}/hooks/{part}/variants/{index}")
+def stories_hooks_variant(story_id: str, part: int, index: int, req: HookVariantEdit) -> StoryHooks:
+    return story_hooks.edit_variant(story_id, part, index, req)
+
+
 @app.get("/api/stories/{story_id}/design")
 def stories_design(story_id: str) -> StoryDesign:
     return story_design.design_view(story_id)
@@ -324,6 +362,21 @@ def stories_edit_line(story_id: str, edit: LineEdit) -> StoryScript:
 @app.get("/api/stories/{story_id}/animation")
 def stories_animation(story_id: str) -> StoryAnimation:
     return story_animation.animation_view(story_id)
+
+
+@app.get("/api/stories/{story_id}/variants")
+def stories_variants(story_id: str) -> StoryVariants:
+    return story_variants.variants_view(story_id)
+
+
+@app.post("/api/stories/{story_id}/variants/{part}/{index}")
+def stories_make_variant(story_id: str, part: int, index: int) -> Task:
+    return story_variants.start_variant(story_id, part, index)
+
+
+@app.post("/api/stories/{story_id}/render")
+def stories_render(story_id: str, req: RenderRequest) -> Task:
+    return story_variants.start_render(story_id, req.part, req.variant)
 
 
 @app.get("/api/stories/{story_id}/storyboard")

@@ -1,17 +1,21 @@
 import { z } from "zod";
 
+export const NEW_CAST = "new";
+
 export const createStorySchema = z
   .object({
     title: z.string().trim().max(80, "80 characters at most"),
     look: z.string().min(1, "Pick a look"),
+    castFrom: z.string(), // NEW_CAST = a new cast; else a story id
     language: z.enum(["hinglish", "english", "hindi"]),
-    length: z.number().int().min(15).max(180),
+    length: z.number().int().min(15).max(180).nullable(), // null = Claude decides
     format: z.string().min(1),
     production: z.string().min(1),
     parts: z.union([z.literal(1), z.literal(3)]),
     sourceKind: z.enum(["transcript", "brief"]),
     transcript: z.string(),
     brief: z.string().trim(),
+    telling: z.string().max(4000, "4000 characters at most"),
   })
   .superRefine((v, ctx) => {
     if (v.sourceKind === "transcript" && !v.transcript) {
@@ -28,7 +32,13 @@ export const redoSchema = z.object({
 });
 export type RedoValues = z.infer<typeof redoSchema>;
 
-export const BEATS = ["hook", "proof", "turn", "item", "reveal", "cta"] as const;
+export const BEATS = ["hook", "proof", "turn", "rehook", "item", "reveal", "cta"] as const;
+
+export const editHookSchema = z.object({
+  opening: z.array(z.object({ hinglish: z.string().trim().min(1, "The line can't be empty"), devanagari: z.string().trim() })).min(1),
+  hook_text: z.string().trim().min(1, "The card can't be empty"),
+});
+export type EditHookValues = z.infer<typeof editHookSchema>;
 
 export const editLineSchema = z.object({
   hinglish: z.string().trim().min(1, "The line can't be empty"),

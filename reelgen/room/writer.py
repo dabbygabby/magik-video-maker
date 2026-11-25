@@ -1,0 +1,303 @@
+"""Writers' room stages 5-6: the script writer (one call, whole script + 5 openings) and the key-moment punch-up."""
+from __future__ import annotations
+
+import re
+from typing import Any
+
+from reelgen import language
+from reelgen import voice_examples as ve
+from reelgen.room import common
+from reelgen.scriptgen import _card_tokens, digit_groups, rule_on, strengths_of, words as _words
+from reelgen.story_length import scale
+
+BEATS = ["", "hook", "turn", "rehook", "item", "point", "punchline", "ask"]
+ANGLES = ["pain", "number", "question", "surprise", "claim"]
+CAPTION_SCRIPT = {   # what `text` is written in (it is the caption): language.py's `hinglish` field
+    "hinglish": "Roman letters, the way people type Hinglish on WhatsApp (\"Bhai, ye kisne likha?\"), never Devanagari, "
+                "even when the winning reel above is in Devanagari",
+    "english": "English",
+    "hindi": "Devanagari (English words people really use may stay in Roman letters)",
+}
+WORDS_SLACK = 0.15     # how far the words may fall short of the chosen length's word range (seconds are an estimate)
+# ... and how far past it: little, since the narrator reads about part_words_max words in the length (2.5 words a
+# second); a 60 s script that ran 15% over (171 words, the judges' rewrite added 19) was voiced in 69 s (2026-11-25)
+WORDS_OVER = 0.05
+
+SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["title", "seconds", "seconds_why", "speakers", "lines", "openings", "end_card", "send_to"],
+    "properties": {
+        "title": {"type": "string"},
+        "seconds": {"type": "integer"},
+        "seconds_why": {"type": "string"},
+        "speakers": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["id", "name", "who"],
+            "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "who": {"type": "string"}}}},
+        "lines": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["speaker", "text", "beat"],
+            "properties": {"speaker": {"type": "string"}, "text": {"type": "string"},
+                           "beat": {"type": "string", "enum": BEATS}}}},
+        "openings": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["angle", "line", "card"],
+            "properties": {"angle": {"type": "string", "enum": ANGLES}, "line": {"type": "string"},
+                           "card": {"type": "string"}}}},
+        "end_card": {"type": "string"},
+        "send_to": {"type": "string"},
+    },
+}
+
+
+def _collapse(s: str) -> str:
+    return " ".join((s or "").split())
+
+
+def script_problems(words: dict, language: str | None) -> list[str]:
+    """The words must be in the story's caption script: Roman letters for Hinglish and English, Devanagari for Hindi
+    (a model reel in another script must not pull the writer into it)."""
+    lang_ = language and language.lower()
+    texts = [ln.get("text") or "" for ln in words.get("lines") or []] + [o.get("line") or "" for o in words.get("openings") or []]
+    text = " ".join(texts)
+    dev, lat = len(re.findall(r"[\u0900-\u097F]", text)), len(re.findall(r"[A-Za-z]", text))
+    share = dev / max(1, dev + lat)
+    if lang_ in ("hinglish", "english") and share > 0.05:
+        return [f"{share:.0%} of the letters are Devanagari; write every line and opening in Roman letters "
+                f"({'Hinglish as people type it on WhatsApp' if lang_ == 'hinglish' else 'English'})."]
+    if lang_ == "hindi" and share < 0.6:
+        return [f"only {share:.0%} of the letters are Devanagari; write the lines in Devanagari (English words people "
+                "use may stay in Roman letters)."]
+    return []
+
+
+def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | None, known_text: str,
+                   strengths: dict, language: str | None = None) -> None:
+    errs: list[str] = script_problems(words, language)
+    lines = words.get("lines") or []
+    ok_ids = set(cast_ids) | {"narrator"}
+    for s in words.get("speakers") or []:
+        if s.get("id") not in ok_ids:
+            errs.append(f"speakers: '{s.get('id')}' is not in the cast; use only {sorted(ok_ids)}")
+    for n, ln in enumerate(lines, 1):
+        if ln.get("speaker") not in ok_ids:
+            errs.append(f"line {n}: speaker '{ln.get('speaker')}' is not in the cast; use only {sorted(ok_ids)}")
+        if not (ln.get("text") or "").strip():
+            errs.append(f"line {n}: the text is empty")
+    if len(lines) < 4:
+        errs.append(f"the script has {len(lines)} lines; it needs at least 4")
+    if lines:
+        if lines[0].get("beat") != "hook":
+            errs.append("the first line's beat must be 'hook'")
+        if lines[-1].get("beat") != "punchline":
+            errs.append("the last line's beat must be 'punchline'")
+    points = sum(1 for ln in lines if ln.get("beat") == "point")
+    if points != 1:
+        errs.append(f"there must be exactly one line with beat 'point' (found {points})")
+    asks = [ln for ln in lines if ln.get("beat") == "ask"]
+    if len(asks) > 1:
+        errs.append("at most one 'ask' line")
+    if rule_on(strengths, "room.ask-outside-scenes") and any(a.get("speaker") != "narrator" for a in asks):
+        errs.append("the 'ask' line must be said by the narrator, outside the scenes")
+
+    ops = words.get("openings") or []
+    if len(ops) != 5 or sorted(o.get("angle") for o in ops) != sorted(ANGLES):
+        errs.append(f"openings: exactly 5, one for each angle {ANGLES} (got {[o.get('angle') for o in ops]})")
+    if ops and lines and _collapse(ops[0].get("line")) != _collapse(lines[0].get("text")):
+        errs.append("openings[0].line must be exactly the first line of the script")
+    for o in ops:
+        n = len(_card_tokens(o.get("card") or ""))
+        if not 3 <= n <= 7:
+            errs.append(f"opening card '{o.get('card')}' has {n} words; it needs 3 to 7")
+    n = len(_card_tokens(words.get("end_card") or ""))
+    if not 2 <= n <= 5:
+        errs.append(f"end_card has {n} words; it needs 2 to 5")
+    if not (words.get("send_to") or "").strip():
+        errs.append("send_to is empty")
+
+    seconds = words.get("seconds")
+    sec = length_s or seconds
+    if not length_s:
+        lo, hi = cfg.get("length_auto_min_s", 20), cfg.get("length_auto_max_s", 120)
+        if not isinstance(seconds, int) or not lo <= seconds <= hi:
+            errs.append(f"seconds {seconds} must be between {lo} and {hi}")
+    if isinstance(sec, int) and sec > 0:
+        sc = scale(cfg, sec)
+        total = sum(len(_words(ln.get("text") or "")) for ln in lines)
+        if "script_words_min" in sc and "part_words_max" in sc:
+            lo_w, hi_w = round(sc["script_words_min"] * (1 - WORDS_SLACK)), round(sc["part_words_max"] * (1 + WORDS_OVER))
+            if not lo_w <= total <= hi_w:      # the words must roughly fit the length; a word or two over is fine
+                need = f"the script has {total} words; for {sec} seconds it needs about {sc['script_words_min']} to {sc['part_words_max']}."
+                if not length_s:
+                    errs.append(f"{need} Change `seconds` to fit the story, or the lines.")
+                elif total > hi_w:             # the creator set the length: only the lines can change
+                    errs.append(f"{need} The creator set the length, so cut at least {total - sc['part_words_max']} "
+                                "words: drop lines that set the scene (time, place, names) or say what the picture "
+                                "already shows, and tighten the rest; keep the quoted lines and the ending.")
+                else:
+                    errs.append(f"{need} The creator set the length, so add at least {sc['script_words_min'] - total} "
+                                "words of story.")
+        if sec > 0:
+            nums = [t for ln in lines for t in re.findall(r"\S*\d\S*", ln.get("text") or "")]
+            known = set(digit_groups(known_text or ""))
+            bad = [t for t in nums if not all(g in known for g in digit_groups(t))]
+            lim = cfg.get("speech_invented_numbers_per_min_max", 4)
+            if bad and ve.numbers_per_min(len(bad), sec) > lim:
+                errs.append(f"{len(bad)} numbers ({', '.join(bad[:6])}) are not in the story or the research; at most "
+                            f"{lim} a minute may be invented. Use only numbers from the source.")
+    nar = [ln.get("text") or "" for ln in lines if ln.get("speaker") == "narrator"]
+    if len(nar) >= 3:
+        share = ve.speech(nar)["fragment_share"]
+        lim = cfg.get("speech_fragment_max", 0.2)
+        if share > lim:
+            errs.append(f"{share:.0%} of the narration is sentence fragments (max {lim:.0%}); "
+                        "write whole spoken sentences")
+    if errs:
+        raise ValueError("\n".join(errs))
+
+
+def _speakers_text(cast: list[dict]) -> str:
+    return "\n".join(f"- {c['id']}: {c.get('name', c['id'])}, {c.get('role', '')}. {c.get('look', '')}".strip()
+                     for c in cast) or "- (none; the narrator tells it)"
+
+
+def _known_text(inp: dict, research: dict | None) -> str:
+    parts = [str(inp.get("source") or ""), str(inp.get("telling") or "")]
+    r = research or {}
+    for f in r.get("facts") or []:
+        parts.append(str(f.get("fact", "")))
+    for s in r.get("situations") or []:
+        parts.append(str(s.get("situation", "")))
+    return "\n".join(parts)
+
+
+def write(story: str, cfg: dict, inp: dict, take: dict, research: dict | None, model: dict | None, cast: list[dict],
+          note: str | None = None, previous: Any = None, round_no: int = 0) -> dict:
+    length_s = inp.get("length_s")
+    model_name, effort = common.model_for(cfg, "write")
+    cast_ids = {c["id"] for c in cast}
+    known = _known_text(inp, research)
+    strengths = strengths_of(cfg)
+    variables = {
+        "take": common.take_text(take), "speakers": _speakers_text(cast),
+        "research": common.research_text(research), "model": common.model_text(model),
+        "audience": common.audience(cfg, inp), "kind": common.kind_text(inp.get("kind")),
+        "length": common.length_text(cfg, length_s),
+        **language.prompt_vars((inp.get("kind") or {}).get("language")),
+        "caption_script": CAPTION_SCRIPT[language.normalise((inp.get("kind") or {}).get("language"))],
+    }
+    out = common.llm(cfg, story).ask(
+        "room_write", variables, schema=SCHEMA, model=model_name, effort=effort, max_tokens=16000, retries=2,
+        validate=lambda w: validate_words(w, cast_ids, cfg, length_s, known, strengths,
+                                          (inp.get("kind") or {}).get("language")),
+        note=note, previous=previous)
+    if length_s:
+        out["seconds"] = length_s
+    common.write(story, f"words_r{round_no}.json", out)
+    return out
+
+
+def moments(words: dict) -> list[int]:
+    lines = words.get("lines") or []
+    if not lines:
+        return []
+    idx = [0] + [i for i, ln in enumerate(lines) if ln.get("beat") == "point"] + [len(lines) - 1]
+    seen: list[int] = []
+    for i in idx:
+        if i not in seen:
+            seen.append(i)
+    return seen
+
+
+def _moment_lines(words: dict, idx: list[int]) -> str:
+    lines = words["lines"]
+    return "\n".join(f"Line {i + 1} ({lines[i].get('beat') or 'line'}): {lines[i]['text']}" for i in idx)
+
+
+def _plain(s: str) -> str:
+    return " ".join(re.sub(r"[^\w\s]", " ", (s or "").lower()).split())
+
+
+def creators_line(text: str, telling: str) -> bool:
+    """A line the creator wrote word for word in their telling (4 words or more). Punch-up never replaces it: on
+    25 Nov 2026 it swapped a creator's closing line for its own alternative after the writer had kept it."""
+    t = _plain(text)
+    return len(t.split()) >= 4 and t in _plain(telling)
+
+
+def punch_up(story: str, cfg: dict, inp: dict, words: dict, take: dict, round_no: int = 0) -> tuple[dict, dict]:
+    locked = [i for i in moments(words) if creators_line(words["lines"][i].get("text", ""), inp.get("telling") or "")]
+    idx = [i for i in moments(words) if i not in locked]
+    if not idx:
+        record = {"moments": [], "picks": [], "locked": [i + 1 for i in locked]}
+        common.write(story, f"punchup_r{round_no}.json", record)
+        common.write(story, f"words_r{round_no}.json", words)
+        return words, record
+    wanted = [i + 1 for i in idx]
+    n_opt = int(cfg.get("room_punchup_options", 6))
+    aud = common.audience(cfg, inp)
+    llm = common.llm(cfg, story)
+    lines = words["lines"]
+
+    def v_options(d: dict) -> None:
+        errs = []
+        got = [m.get("line") for m in d.get("moments") or []]
+        if sorted(got) != sorted(wanted):
+            errs.append(f"answer exactly the lines {wanted}, once each (got {got})")
+        for m in d.get("moments") or []:
+            ln = m.get("line")
+            opts = m.get("options") or []
+            if len(opts) != n_opt or any(not (o or "").strip() for o in opts):
+                errs.append(f"line {ln}: exactly {n_opt} non-empty options (got {len(opts)})")
+            if isinstance(ln, int) and 1 <= ln <= len(lines) and any(
+                    _collapse(o) == _collapse(lines[ln - 1]["text"]) for o in opts):
+                errs.append(f"line {ln}: an option equals the original line")
+        if errs:
+            raise ValueError("\n".join(errs))
+
+    schema1 = {"type": "object", "additionalProperties": False, "required": ["moments"], "properties": {
+        "moments": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["line", "options"],
+            "properties": {"line": {"type": "integer"}, "options": {"type": "array", "items": {"type": "string"}}}}}}}
+    wmodel, weff = common.model_for(cfg, "write")
+    opts = llm.ask("room_punchup", {"options": str(n_opt), "audience": aud, "point": take.get("point", ""),
+                                    "lines": common.lines_text(words, beats=True),
+                                    "moments": _moment_lines(words, idx)},
+                   schema=schema1, model=wmodel, effort=weff, max_tokens=8000, validate=v_options)
+    by_line = {m["line"]: m["options"] for m in opts["moments"]}
+
+    shown = []
+    for i in idx:
+        o = by_line[i + 1]
+        shown.append(f"Line {i + 1} ({lines[i].get('beat') or 'line'}): {lines[i]['text']}\n"
+                     + "\n".join(f"  {k}. {t}" for k, t in enumerate(o)))
+
+    def v_pick(d: dict) -> None:
+        errs = []
+        got = [p.get("line") for p in d.get("picks") or []]
+        if sorted(got) != sorted(wanted):
+            errs.append(f"answer exactly the lines {wanted}, once each (got {got})")
+        for p in d.get("picks") or []:
+            n = len(by_line.get(p.get("line"), []))
+            c = p.get("choice")
+            if not isinstance(c, int) or not -1 <= c < n:
+                errs.append(f"line {p.get('line')}: choice {c} must be -1 or 0 to {n - 1}")
+        if errs:
+            raise ValueError("\n".join(errs))
+
+    schema2 = {"type": "object", "additionalProperties": False, "required": ["picks"], "properties": {
+        "picks": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["line", "choice", "why"],
+            "properties": {"line": {"type": "integer"}, "choice": {"type": "integer"}, "why": {"type": "string"}}}}}}
+    jmodel, jeff = common.model_for(cfg, "judge")
+    picks = llm.ask("room_pick", {"audience": aud, "lines": common.lines_text(words, beats=True),
+                                  "moments": "\n\n".join(shown)},
+                    schema=schema2, model=jmodel, effort=jeff, max_tokens=4000, validate=v_pick)
+
+    new = {**words, "lines": [dict(ln) for ln in lines], "openings": [dict(o) for o in words.get("openings") or []]}
+    for p in picks["picks"]:
+        if p["choice"] >= 0:
+            new["lines"][p["line"] - 1]["text"] = by_line[p["line"]][p["choice"]]
+    if new["openings"] and new["lines"][0]["text"] != lines[0]["text"]:
+        new["openings"][0]["line"] = new["lines"][0]["text"]
+    record = {"moments": opts["moments"], "picks": picks["picks"], "locked": [i + 1 for i in locked]}
+    common.write(story, f"punchup_r{round_no}.json", record)
+    common.write(story, f"words_r{round_no}.json", new)
+    return new, record

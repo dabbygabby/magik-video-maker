@@ -43,9 +43,10 @@ def test_length_from_note(note, want):
 
 
 def test_create_and_old_stories(env):  # noqa: F811
-    assert new_story().length_s == 40
+    auto = new_story()                                   # no length: Claude decides (decision 0023)
+    assert auto.length_s is None and auto.length_chosen is None
     s = new_story(title="Long", length_s=60)
-    assert s.length_s == 60 and stories.list_stories()[0].length_s in (40, 60)
+    assert s.length_s == 60 and stories.list_stories()[0].length_s in (None, 60)
     raw = stories.load_raw(s.id)
     del raw["length_s"]
     stories.save_raw(raw)
@@ -61,7 +62,7 @@ def test_changing_the_length(env):  # noqa: F811
     for name in ("bible", "script", "hooks", "cast"):
         raw["steps"][name]["status"] = "approved"
     stories.save_raw(raw)
-    stories.set_length(s.id, 40)                                     # unchanged: nothing goes stale
+    stories.set_length(s.id, None)                                   # unchanged (Claude decides): nothing goes stale
     assert stories.load_raw(s.id)["steps"]["script"]["status"] == "approved"
     assert stories.set_length(s.id, 60).length_s == 60
     raw = stories.load_raw(s.id)
@@ -72,6 +73,22 @@ def test_changing_the_length(env):  # noqa: F811
     r = TestClient(server.app).put(f"/api/stories/{s.id}/length", json={"length_s": 90})
     assert r.status_code == 409
     assert TestClient(server.app).put(f"/api/stories/{s.id}/length", json={"length_s": 5}).status_code == 422
+
+
+def test_claude_decides_the_length_until_the_creator_sets_one(env):  # noqa: F811
+    s = new_story()
+    raw = stories.load_raw(s.id)
+    cfg = stories.story_cfg({"part_seconds": 40, "script_words_min": 60, "script_words_max": 76}, raw)
+    assert cfg["length_auto"] and "length_s" not in cfg and cfg["script_words_min"] == 60   # before the script
+    stories.write_json(stories.story_dir(s.id) / "script.json", {"parts": [{"part": 1, "seconds": 80}]})
+    assert stories.get_story(s.id).length_chosen == 80 and stories.get_story(s.id).length_s is None
+    cfg = stories.story_cfg({"part_seconds": 40, "script_words_min": 60, "script_words_max": 76}, raw)
+    assert cfg["length_auto"] and cfg["length_s"] == 80 and cfg["script_words_min"] == 120
+    assert stories.set_length(s.id, 45).length_s == 45
+    raw = stories.load_raw(s.id)
+    assert raw["length_auto"] is False and not stories.story_cfg({"part_seconds": 40}, raw).get("length_auto")
+    assert stories.set_length(s.id, None).length_s is None and stories.load_raw(s.id)["length_auto"] is True
+    assert TestClient(server.app).put(f"/api/stories/{s.id}/length", json={"length_s": None}).status_code == 200
 
 
 def test_story_cfg_follows_the_length(env):  # noqa: F811

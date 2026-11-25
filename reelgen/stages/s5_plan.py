@@ -25,7 +25,8 @@ OUTPUTS = ["plan.json"]
 
 ACTIONS = ["brows_raise", "brows_furrow", "eyes_wide", "eyes_narrow", "look_left", "look_right", "look_up",
            "look_down", "head_tilt_left", "head_tilt_right", "nod", "head_shake", "flinch", "shiver",
-           "arm_raise_l", "arm_raise_r", "point_l", "point_r", "lean_in", "step_back", "step_forward", "freeze"]
+           "arm_raise_l", "arm_raise_r", "point_l", "point_r", "lean_in", "step_back", "step_forward", "freeze",
+           "scared"]
 ACTION_HELP = {
     "brows_raise": "brows go up (surprise, curiosity)",
     "brows_furrow": "brows go down and in (worry, anger)",
@@ -49,6 +50,8 @@ ACTION_HELP = {
     "step_back": "character slides a little backwards, away from where it faces; persists to the end of the shot",
     "step_forward": "character slides a little forwards, the way it faces; persists to the end of the shot",
     "freeze": "all idle breathing stops from this moment to the end of the shot (dread)",
+    "scared": "a frightened face held for `dur` (up to the shot's end): eyes wide, brows up and pinched, the smile "
+              "gone (mouth a small open gasp unless the character is speaking); horror, fear, shock",
 }
 # Whole-arm gestures of a character with a rubber-hose rig (docs/rig.md). The kit plays them as poses of jointed
 # limbs; a character without a rig can't do them, and validate_plan says so.
@@ -1120,12 +1123,44 @@ def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
     snapped = face_first(snapped, float(ctx.get("face_horizon", 20.0)))
     shots = repair_shots(normalize_series_shots(snapped))
     shots = continuous_to_cut(shots)
+    shots = apply_disguises(shots, ctx.get("disguises"))
     held = ctx.get("held_scale") or {}
     for s in shots:                      # a held prop's size in the hand is the bible's, not a guess
         for p in s.get("props", []):
             if p.get("held_by") and p.get("id") in held:
                 p["scale"] = held[p["id"]]
     return staging.stage(shots, staging_geo(ctx))
+
+
+def apply_disguises(shots: list[dict], disguises: list[dict] | None) -> list[dict]:
+    """A character who passes as someone else (the part's `disguises`: a spirit wearing a loved one's face) is drawn
+    as that person in every shot that starts before the line that shows its true self, so the picture never spoils
+    the twist (decided 2026-11-25: the chalawa's own face showed from the first frame). A shot where the real person
+    is already on screen keeps the character as it is."""
+    for d in disguises or []:
+        until = d.get("until_t")
+        if until is None or not d.get("id") or not d.get("as"):
+            continue
+        for s in shots:
+            chars = s.get("characters") or []
+            if float(s["start"]) >= float(until) - 0.05 or any(c["id"] == d["as"] for c in chars):
+                continue
+            for c in chars:
+                if c["id"] == d["id"]:
+                    c["id"] = d["as"]
+    return shots
+
+
+def disguise_times(part: dict, lines: list[dict]) -> list[dict]:
+    """The part's disguises with `until_t`, the start of the line that shows the true self."""
+    starts = {(ln.get("scene"), ln.get("i")): float(ln["start"]) for ln in lines}
+    out = []
+    for d in part.get("disguises") or []:
+        u = d.get("until") or {}
+        t = starts.get((u.get("scene"), u.get("line")))
+        if t is not None:
+            out.append(dict(d, until_t=t))
+    return out
 
 
 def _prop_ids(bible: dict) -> set:
@@ -1161,6 +1196,7 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
         shot_max=float(cfg.get("series_shot_max", SERIES_SHOT_MAX)),
         min_shots=len(scenes), max_shots=999, variety=False, min_framings=1,
         scenes=scenes, lines=lines, line_starts=sorted({round(float(ln["start"]), 3) for ln in lines}),
+        disguises=disguise_times(part, lines),
         split_points=mid_line_points(lines, ctx["words"]),
         props=_prop_ids(bible),
         held_scale={pid: float(e["held_scale"]) for pid, e in (bible.get("props") or {}).items()
@@ -1443,18 +1479,40 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
     }
 
 
+END_CARD_S = 1.5    # a silent CTA card over the end of the last line when the ask was said mid-part
+OUTRO_GAP = 0.15   # the black outro starts this long after the last line ends
+
+
 def plan_cards(part: dict, lines: list[dict], duration: float) -> list[dict]:
     """On-screen Reels cards from the script's punch-up (reelgen hooks): the hook card over the opening (until the
-    first line ends, 2-3.5 s) and the CTA card from the last line (the CTA) to the end."""
+    first line ends, 2-3.5 s) and the CTA card to the end: from the CTA line when it is the last line, else (the send
+    line was said mid-part, decision 0023, or there is none and the card is the ask, `cta_silent`, decision 0024)
+    silently over the last `END_CARD_S` seconds. With `outro_text` a black "Follow for Part N" card runs from just
+    after the last line to the end and replaces the silent CTA card (a spoken CTA card ends where the outro starts)."""
     cards = []
     ordered = sorted(lines, key=lambda ln: ln["start"])
+    outro_start = None
+    if part.get("outro_text") and ordered:
+        last_end = max(float(ln["end"]) for ln in ordered)
+        outro_start = min(last_end + OUTRO_GAP, max(0.0, duration - 0.5))
     if part.get("hook_text") and ordered:
         end = min(3.5, max(2.0, float(ordered[0]["end"]) + 0.3))
         cards.append({"kind": "hook", "text": part["hook_text"], "start": 0.0, "end": round(min(end, duration), 3)})
     if part.get("cta_text") and ordered:
-        cards.append({"kind": "cta", "text": part["cta_text"], "start": round(float(ordered[-1]["start"]), 3),
-                      "end": round(duration, 3),
-                      "icon": {"send": "➤", "question": "?", "vote": "✓"}.get(part.get("cta_kind"), "+")})
+        last = ordered[-1]
+        start = float(last["start"])
+        said_mid = any(ln.get("beat") == "cta" for sc in part.get("scenes") or [] for ln in sc.get("lines") or [])
+        silent = False
+        if (said_mid or part.get("cta_silent")) and _line_beat(part, last.get("scene"), last.get("i")) != "cta":
+            silent = True
+            start = max(start, min(float(last["end"]), duration) - END_CARD_S)
+        if not (silent and part.get("outro_text")):
+            cards.append({"kind": "cta", "text": part["cta_text"], "start": round(start, 3),
+                          "end": round(outro_start if outro_start is not None else duration, 3),
+                          "icon": {"send": "➤", "question": "?", "vote": "✓"}.get(part.get("cta_kind"), "+")})
+    if outro_start is not None:
+        cards.append({"kind": "outro", "text": part["outro_text"], "start": round(outro_start, 3),
+                      "end": round(duration, 3)})
     return cards
 
 

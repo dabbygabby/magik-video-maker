@@ -199,7 +199,8 @@ def test_hooks_must_not_replace_proof_line():
 
 def _render(name, variables):
     from reelgen.llm import LLM
-    return LLM.render_prompt(object.__new__(LLM), name, variables)
+    room = {"length_choice": "L", "words_line": "W", "voice_examples": "E"}   # filled by draft_script since v6
+    return LLM.render_prompt(object.__new__(LLM), name, {**room, **variables})
 
 
 def test_one_reel_wording_and_validator():

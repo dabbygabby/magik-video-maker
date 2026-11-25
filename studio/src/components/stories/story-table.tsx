@@ -43,11 +43,11 @@ export function StoryTable({ stories }: { stories: StorySummary[] }) {
                 <Badge variant="outline">{humanize(s.look)}</Badge>
               </TableCell>
               <TableCell className="hidden tabular-nums md:table-cell">{s.parts}</TableCell>
-              <TableCell className="hidden md:table-cell">{formatLabel(s.format)} · {lengthLabel(s.length_s)}</TableCell>
+              <TableCell className="hidden md:table-cell">{formatLabel(s.format)} · {lengthLabel(s.length_s, s.length_chosen)}</TableCell>
               <TableCell className="hidden md:table-cell">{languageLabel(s.language)}</TableCell>
               <TableCell>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span>{stepConfig(s.current).label}</span>
+                  <span>{stepConfig(s.current, s.writer).label}</span>
                   <StatusBadge status={s.current_status} />
                 </div>
               </TableCell>

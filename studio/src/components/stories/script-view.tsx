@@ -6,10 +6,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { lineLabels } from "@/features/stories/languages";
-import { useStory, useStoryScript } from "@/features/stories/hooks";
+import { useStory, useStoryHooks, useStoryScript } from "@/features/stories/hooks";
 import { AdviceList, EditorVerdict } from "./editor-verdict";
+import { RoomJudges } from "./room-judges";
 import { LoadError } from "./load-error";
 import { EditLineDialog, type LineTarget } from "./edit-line-dialog";
+import { HookVariants } from "./hook-variants";
 import { ScriptPartView, type ScriptMode } from "./script-part";
 
 interface Props {
@@ -22,7 +24,9 @@ interface Props {
 /** The script or hooks step's content: one tab per part. */
 export function ScriptView({ storyId, mode, editable }: Props) {
   const script = useStoryScript(storyId, true);
-  const language = useStory(storyId).data?.language ?? "hinglish";
+  const hooks = useStoryHooks(storyId, mode === "hooks");
+  const story = useStory(storyId).data;
+  const language = story?.language ?? "hinglish";
   const [showMore, setShowMore] = useState(false); // one switch for every part
   const [editing, setEditing] = useState<LineTarget | null>(null);
 
@@ -52,6 +56,7 @@ export function ScriptView({ storyId, mode, editable }: Props) {
           </Link>
         </p>
       )}
+      {mode === "script" && story?.writer === "room" && <RoomJudges storyId={storyId} />}
       {mode === "script" && editor && <EditorVerdict editor={editor} />}
       {mode === "script" && advice && advice.length > 0 && <AdviceList advice={advice} />}
       <Tabs defaultValue={String(parts[0]?.part ?? 1)}>
@@ -70,7 +75,10 @@ export function ScriptView({ storyId, mode, editable }: Props) {
           </div>
         </div>
         {parts.map((p) => (
-          <TabsContent key={p.part} value={String(p.part)} className="pt-3">
+          <TabsContent key={p.part} value={String(p.part)} className="space-y-4 pt-3">
+            {mode === "hooks" && hooks.data?.parts.find((h) => h.part === p.part) && (
+              <HookVariants storyId={storyId} hooks={hooks.data.parts.find((h) => h.part === p.part)!} editable={editable} />
+            )}
             <ScriptPartView
               part={p}
               mode={mode}

@@ -74,14 +74,16 @@ def test_v1_holds_the_rule_numbers_and_config_no_longer_does(v1):
     now = yaml.safe_load((ROOT / "config.yaml").read_text())
     assert not set(MOVED) & set(now)
     cfg = config.load_config()
-    assert all(cfg[k] == before[k] for k in MOVED)
+    current = rulebook.settings()                       # the config follows the newest published version's numbers
+    assert all(cfg[k] == current[k] for k in current)
 
 
 def test_every_slot_has_a_section_and_every_section_a_slot():
     slots = set()
     for f in (ROOT / "prompts").glob("*.md"):
         slots |= set(rulebook.SLOT.findall(f.read_text(encoding="utf-8")))
-    assert slots == set(rulebook.current()["sections"])
+    assert slots == set(rulebook.draft()["sections"])            # the prompts follow the draft
+    assert set(rulebook.current()["sections"]) <= slots           # and still hold every published section
 
 
 def test_v1_rules_are_well_formed(v1):

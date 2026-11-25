@@ -189,3 +189,23 @@ def test_three_wide_under_a_tilt_relax_the_camera():
                          ch("villager_2", 0.85, 0.6, scale=1.0)], framing="wide", cam=cam)
     out = st.stage([s], geo)
     assert st.problems(st.groups_of(out)[0], geo) == []
+
+
+def test_people_too_wide_to_fit_stay_at_the_smallest_scale_and_are_reported():
+    # three wide seated bodies in one frame: shrinking can't separate them above SCALE_MIN, so staging stops there and
+    # the planner hears about the overlap (not about a scale it never wrote)
+    wide = dict(GEO, sitting={"ground": (300, 880), "head": [400, 300, 200, 200], "body": [0, 300, 1100, 580]})
+    g = lambda cid, pose, view: wide[pose]
+    s = shot("s", 0, 3, [ch("sir", 0.22, 0.68, scale=1.0), ch("priya", 0.6, 0.68, scale=0.9, pose="sitting"),
+                         ch("aarav", 0.84, 0.68, scale=0.95, pose="sitting")], framing="wide")
+    out = st.stage([s], g)
+    assert all(c["scale"] >= st.SCALE_MIN for c in out[0]["characters"])
+    probs = st.problems(st.groups_of(out)[0], g)
+    assert any("overlap" in p and "smaller scales" in p for p in probs)
+
+
+def test_a_static_camera_never_zooms_out_below_1():
+    cam = {"type": "static", "from": 1.0, "to": 1.0, "focus_x": 0.5, "focus_y": 0.5}
+    out = st.stage([shot("s", 0, 3, [ch("meera", 0.5, 0.62)], cam=cam)], geo)
+    c = out[0]["camera"]
+    assert c["from"] >= 1.0 and c["to"] >= 1.0

@@ -28,6 +28,8 @@ The shots before and after, for continuity: {{neighbours}}
 
 Captions on screen during this shot: {{captions}}
 
+Kit cards on screen during this shot, with the box each covers (x0, y0, x1, y1 in px) and when (drawn by the kit above everything, so anything of yours under one is hidden or peeks out around its edges): {{overlays}}
+
 ## What to make
 
 {{rules:s6_shot.scope}}

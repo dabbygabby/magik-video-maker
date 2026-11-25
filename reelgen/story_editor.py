@@ -1,6 +1,6 @@
 """The story editor: reads a script like a viewer before the creator sees it (decided 2026-11-22).
 
-One Claude call scores the script on seven things and lists concrete problems with fixes; it never rewrites. Code
+One Claude call scores the script on nine things and lists concrete problems with fixes; it never rewrites. Code
 decides whether the script passes. `write_checked` asks the writer for a script, has it reviewed, and (up to `rounds`
 times) asks the writer again with the editor's notes turned into a rewrite note, keeping the best version.
 """
@@ -13,7 +13,7 @@ from typing import Any, Callable
 from reelgen.llm import LLM
 
 SCORES = ("makes_sense", "no_contradictions", "one_arc", "cause_and_effect", "every_line_earns",
-          "ending_pays_off_hook", "would_post")
+          "ending_pays_off_hook", "sounds_spoken", "holds_attention", "would_post")
 PASS_MIN = 3
 STRICT_MIN = {"makes_sense": 4, "no_contradictions": 4}
 SOURCE_CHARS = 3000
@@ -46,6 +46,12 @@ def script_text(script: dict) -> str:
     out: list[str] = []
     for p in script.get("parts") or []:
         out.append(f"### Part {p.get('part')}: {p.get('title', '')}")
+        if isinstance(p.get("seconds"), int):
+            out.append(f"Length: {p['seconds']} s" + (f" (why: {p['seconds_why']})" if p.get("seconds_why") else ""))
+        if isinstance(p.get("plan"), dict):
+            pl = p["plan"]
+            out.append(f"Plan: promise: {pl.get('promise', '')} | value: {pl.get('value', '')} | pull: "
+                       f"{pl.get('pull', '')} | re-hooks: {'; '.join(pl.get('rehooks') or []) or 'none'}")
         if p.get("hook_text"):
             out.append(f"Hook card: {p['hook_text']}")
         if p.get("send_to"):
@@ -72,6 +78,7 @@ def review(script: dict, ctx: dict, cfg: dict, llm_dir: Path) -> dict:
         "genre": str(ctx.get("genre") or ""), "mood": str(ctx.get("mood") or ""),
         "length": str(ctx.get("length") or cfg.get("part_seconds", "")) or "not set",
         "characters": ctx.get("characters") or [], "source": source or "(none)", "script": script_text(script),
+        "voice_examples": _examples(kind if isinstance(kind, dict) else None, cfg),
     }
     data = LLM(cfg, Path(llm_dir)).ask(
         "studio_story_editor", variables, schema=SCHEMA, model=cfg.get("model_script", cfg["model_compose"]),
@@ -80,6 +87,12 @@ def review(script: dict, ctx: dict, cfg: dict, llm_dir: Path) -> dict:
             "problems": [{"part": int(p["part"]), "scene": p.get("scene", ""), "line": int(p.get("line", -1)),
                           "what": p.get("what", ""), "fix": p.get("fix", "")} for p in data.get("problems") or []],
             "summary": data.get("summary", "")}
+
+
+def _examples(kind: dict | None, cfg: dict) -> str:
+    from reelgen import voice_examples as ve
+    return ve.examples_text(kind, n=int(cfg.get("editor_examples_n", 2)), exclude=cfg.get("examples_exclude") or ()) \
+        or "(the reel study has no reels of this kind yet)"
 
 
 def passed(verdict: dict) -> bool:

@@ -4,7 +4,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useApprove, useApproveAndContinue, useRunStep, useSkipStep } from "@/features/stories/hooks";
-import { inSentence, nextStep, previousStep, stepConfig } from "@/features/stories/steps";
+import { inSentence, isNotUsed, isPassedOver, isSkipped, nextStep, previousStep, stepConfig } from "@/features/stories/steps";
 import type { DesignCharacter, Drawing, PartRef, SceneRef, ShotRef, StepName, StepState, Story } from "@/lib/api/types";
 import { AnimationView } from "./animation-view";
 import { BibleView } from "./bible-view";
@@ -17,6 +17,7 @@ import { ScriptView } from "./script-view";
 import { SoundView } from "./sound-view";
 import { SourceView } from "./source-view";
 import { StatusBadge } from "./status-badge";
+import { RoomStoryView } from "./room-story-view";
 import { StepProgress } from "./step-progress";
 import { StoryboardView } from "./storyboard-view";
 import { VoicesView } from "./voices-view";
@@ -48,7 +49,7 @@ function StepContent({ story, step, editable, canAct, onRedraw, onPickCast, onRe
     case "bible":
       return <BibleView storyId={story.id} look={story.look} />;
     case "outline":
-      return <OutlineView storyId={story.id} canEdit={canAct} />;
+      return story.writer === "room" ? <RoomStoryView storyId={story.id} canEdit={canAct} /> : <OutlineView storyId={story.id} canEdit={canAct} />;
     case "cast":
       return <CastView storyId={story.id} live={live} onRedraw={onRedraw} onPick={onPickCast} />;
     case "kit":
@@ -91,13 +92,12 @@ export function StepPanel({ story, step, editable }: Props) {
   const approve = useApprove(story.id);
   const approveContinue = useApproveAndContinue(story.id);
 
-  const config = stepConfig(step.name);
-  const next = nextStep(step.name);
-  // the step before this one, passing over a skipped outline (a transcript story has none)
-  const wasSkipped = (name: StepName) => name === "outline" && story.steps.find((s) => s.name === name)?.note === "Skipped";
+  const config = stepConfig(step.name, story.writer);
+  const next = nextStep(step.name, story);
+  // the step before this one, passing over skipped or unused steps (a transcript story has no outline)
   const findPrev = () => {
-    let p = previousStep(step.name);
-    while (p && wasSkipped(p.name)) p = previousStep(p.name);
+    let p = previousStep(step.name, story);
+    while (p && isPassedOver(story.steps.find((s) => s.name === p?.name)?.note)) p = previousStep(p.name, story);
     return p;
   };
   const prev = findPrev();
@@ -111,9 +111,10 @@ export function StepPanel({ story, step, editable }: Props) {
   const hasContent = step.status === "review" || step.status === "approved" || step.status === "stale";
   const canAct = !busy && !anyRunning && (!prev || prevState?.status === "approved");
   const hasRun = HAS_RUN.includes(step.status);
-  const skipped = (config.optional || step.name === "outline") && step.status === "approved" && step.note === "Skipped";
+  const notUsed = step.status === "approved" && isNotUsed(step.note);
+  const skipped = (config.optional || step.name === "outline") && step.status === "approved" && isSkipped(step.note);
   const showContent =
-    (hasContent && !skipped) ||
+    (hasContent && !skipped && !notUsed) ||
     (LIVE_STEPS.includes(step.name) && (step.status === "running" || step.status === "failed")) ||
     (step.name === "voices" && step.status === "not_started"); // voices can be cast before narrating
   const canRedraw = (step.name === "cast" || step.name === "kit") && hasRun && canAct;
@@ -127,8 +128,14 @@ export function StepPanel({ story, step, editable }: Props) {
           <StatusBadge status={step.status} />
         </div>
         <p className="text-sm text-muted-foreground">{config.description}</p>
-        {step.note && hasContent && !skipped && <p className="text-sm text-muted-foreground">The last run followed your note: “{step.note}”</p>}
+        {step.note && hasContent && !skipped && !notUsed && <p className="text-sm text-muted-foreground">The last run followed your note: “{step.note}”</p>}
       </div>
+
+      {notUsed && (
+        <div className="rounded-xl border border-dashed p-4">
+          <p className="text-sm text-muted-foreground">Not used. {step.note?.replace(/^Not used:?\s*/, "")}</p>
+        </div>
+      )}
 
       {skipped && (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-dashed p-4">
@@ -207,7 +214,7 @@ export function StepPanel({ story, step, editable }: Props) {
         />
       )}
 
-      {hasContent && (
+      {hasContent && !notUsed && (
         <>
           <div className="flex flex-wrap items-center gap-2 border-t pt-4">
             {step.status === "review" && (

@@ -62,8 +62,29 @@ export function ScriptPartView({ part, mode, showMore, onEdit }: Props) {
         <span className="text-sm text-muted-foreground tabular-nums">
           {part.words} words · ~{Math.round(part.seconds)} s{!part.cta_text && " before the hook and CTA"}
         </span>
+        {part.target_seconds != null && (
+          <span className="text-sm text-muted-foreground">
+            written for {Math.round(part.target_seconds)} s{part.seconds_why && ` · ${part.seconds_why}`}
+          </span>
+        )}
         {part.hud && <Badge variant="outline">{part.hud.label} 0/{part.hud.total}</Badge>}
       </div>
+
+      {part.plan && (
+        <Block title="What keeps them watching">
+          <dl className="space-y-1 text-sm">
+            {([["Promise", part.plan.promise], ["Value", part.plan.value], ["Pull", part.plan.pull]] as const).map(([k, v]) => (
+              <div key={k} className="flex flex-wrap gap-2"><dt className="text-muted-foreground">{k}</dt><dd>{v || "—"}</dd></div>
+            ))}
+            {part.plan.rehooks.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                <dt className="text-muted-foreground">Re-hooks</dt>
+                <dd>{part.plan.rehooks.map((r) => <p key={r}>{r}</p>)}</dd>
+              </div>
+            )}
+          </dl>
+        </Block>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Block title="Checks">

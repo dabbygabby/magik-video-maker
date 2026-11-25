@@ -549,3 +549,23 @@ def test_model_redraw_drops_the_lineup(story, tmp_path, monkeypatch):
 def test_item_label_for_a_pick():
     assert stories.item_label({"kind": "character", "id": "ravi", "pick": "b"}, "cast") == "Switch ravi's drawing"
     assert stories.item_label({"kind": "character", "id": "ravi"}, "cast") == "Redraw ravi"
+
+
+def test_kit_keeps_set_angles_and_props_that_came_drawn(story, monkeypatch):
+    """A story that starts from an earlier cast (decision 0025) brings set angles and props drawn already: with no
+    brief of its own yet the kit keeps them, draws only what's new, and redraws one once its own brief changes."""
+    drawn_cast(story, monkeypatch)
+    b = load(story)
+    b["settings"][0]["angles"] = {"wide": {"svg": "sets/shop_wide.svg", "description": "old"}}
+    b["props"] = {"coin": {"svg": "props/coin.svg"}}
+    story.bp.write_text(json.dumps(b))
+    for rel in ("sets/shop_wide.svg", "props/coin.svg"):
+        (story.bdir / rel).parent.mkdir(parents=True, exist_ok=True)
+        (story.bdir / rel).write_text(SVG)
+    k = Kit(story, monkeypatch, plan(poses=[], views=[]))
+    kit(story)
+    assert set(k.calls) == {"angles:home"}
+    k.calls.clear()
+    k.plan = plan(poses=[], views=[], angles=[{**plan()["angles"][0], "brief": LONG + "night"}, plan()["angles"][1]])
+    kit(story, "at night")
+    assert set(k.calls) == {"angles:shop"}

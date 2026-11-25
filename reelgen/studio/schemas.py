@@ -106,11 +106,18 @@ class RulesTaskResult(BaseModel):
     id: str          # "proposals", or the trial's id (decision 0022)
 
 
+class VariantTaskResult(BaseModel):
+    kind: Literal["variant", "render"]
+    id: str                   # the story
+    part: int
+    variant: int | None = None
+
+
 class Task(BaseModel):
     id: str
     action: Literal["draw_character", "redraw_character", "story_bible", "story_outline", "story_script", "story_hooks", "story_polish",
                     "story_cast", "story_kit", "story_voices", "story_sound", "story_retention",
-                    "story_storyboard", "story_animate", "design_voice", "make_look", "recreate_look", "trace_look",
+                    "story_storyboard", "story_animate", "story_variant", "story_render", "design_voice", "make_look", "recreate_look", "trace_look",
                     "rules_proposals", "rules_trial"]
     label: str
     status: TaskStatus
@@ -118,7 +125,7 @@ class Task(BaseModel):
     created_at: str
     finished_at: str | None = None
     error: str | None = None
-    result: TaskResult | StoryTaskResult | RulesTaskResult | None = None
+    result: TaskResult | StoryTaskResult | RulesTaskResult | VariantTaskResult | None = None
 
 
 class DrawCharacterRequest(BaseModel):
@@ -349,7 +356,11 @@ class StorySummary(BaseModel):
     look: str
     parts: int
     language: StoryLanguage = "hinglish"
-    length_s: int = 40
+    length_s: int | None = None      # the creator's length in seconds; None: Claude decides (decision 0023)
+    length_chosen: int | None = None  # when Claude decides: the length the script chose (None before the script)
+    writer: Literal["room", "classic"] = "classic"   # room: the writers' room (decision 0024); classic: one call
+    telling: str = ""
+    cast_from: str | None = None     # the story whose cast and sets this one started from (decision 0025)
     format: str = "story"
     production: str = "animation"
     origin: Literal["studio", "terminal"]
@@ -378,9 +389,12 @@ class CreateStoryRequest(BaseModel):
     look: str
     parts: Literal[1, 3]
     language: StoryLanguage = "hinglish"
-    length_s: int | None = Field(default=None, ge=15, le=180)   # seconds; default 40
+    length_s: int | None = Field(default=None, ge=15, le=180)   # seconds; None: Claude decides
     format: StoryFormat = "story"
     production: StoryProduction = "animation"
+    telling: str = Field(default="", max_length=4000)   # the creator's rough telling (decision 0024)
+    writer: Literal["room", "classic"] | None = None    # None: the writers' room for one part, classic for a series
+    cast_from: str | None = None    # start from this story's cast and sets, drawings and all (decision 0025)
     source: TranscriptSource | BriefSource = Field(discriminator="kind")
 
 
@@ -497,6 +511,13 @@ class ScriptHud(BaseModel):
     total: int
 
 
+class ScriptPlan(BaseModel):
+    promise: str = ""
+    value: str = ""
+    pull: str = ""
+    rehooks: list[str] = Field(default_factory=list)
+
+
 class ScriptPart(BaseModel):
     part: int
     title: str
@@ -510,8 +531,50 @@ class ScriptPart(BaseModel):
     cliffhanger: str = ""
     words: int
     seconds: int
+    target_seconds: int | None = None   # the length this part was written for (Claude's choice or the creator's)
+    seconds_why: str = ""               # why Claude chose that length (decision 0023)
+    plan: ScriptPlan | None = None       # what keeps a viewer watching, planned before the lines
     checks: list[str] = Field(default_factory=list)
     scenes: list[ScriptScene]
+
+
+class HookLine(BaseModel):
+    speaker: str
+    hinglish: str
+
+
+class HookVariant(BaseModel):
+    index: int
+    angle: str  # pain | number | question | surprise | claim ("" for a hooks.json written before variants)
+    opening: list[HookLine]
+    hook_text: str
+    why: str = ""
+    advice: list[str] = Field(default_factory=list)  # "should" rules this hook doesn't meet
+
+
+class HookPart(BaseModel):
+    part: int
+    main: int  # the variant the story is built on
+    claude_main: int  # the variant Claude would post first
+    variants: list[HookVariant]
+
+
+class StoryHooks(BaseModel):
+    parts: list[HookPart]
+
+
+class HookOpeningLine(BaseModel):
+    hinglish: str
+    devanagari: str = ""  # keeps the old line's Devanagari when empty
+
+
+class HookVariantEdit(BaseModel):
+    opening: list[HookOpeningLine] | None = None
+    hook_text: str | None = None
+
+
+class HookMain(BaseModel):
+    index: int
 
 
 class OutlineAngle(BaseModel):
@@ -536,6 +599,91 @@ class StoryOutline(BaseModel):
 class OutlineChoice(BaseModel):
     chosen: int
     edited: str | None = None
+
+
+class RoomFact(BaseModel):
+    fact: str
+    source: str = ""
+    use: str = ""
+
+
+class RoomTake(BaseModel):
+    title: str
+    angle: str = ""
+    tone: str = ""
+    story: str
+    point: str = ""
+    value: str = ""
+    send_to: str = ""
+    uses: list[str] = Field(default_factory=list)
+    shape: str = ""
+
+
+class RoomModelReel(BaseModel):
+    reel: str
+    why: str = ""
+    format: str = ""
+    language: str = ""
+    views: int = 0
+    duration: float = 0.0
+    structure: str = ""
+
+
+class RoomViewerRead(BaseModel):
+    score: int
+    swiped_at: int | None = None
+    remember: str = ""
+    send_to: str = ""
+    biggest_fix: str = ""
+    confusing: list[str] = Field(default_factory=list)
+
+
+class RoomRound(BaseModel):
+    round: int
+    mean: float
+    swiped: bool
+    passed: bool
+    hold_up: str
+
+
+class RoomRating(BaseModel):
+    at: str
+    rating: Literal["keep", "meh", "bad"]
+    why: str = ""
+    round: int | None = None
+    title: str = ""
+
+
+class StoryRoom(BaseModel):
+    """The writers' room of a story (decision 0024): what the research found, the model reel, the three takes and
+    which one is chosen, the judged rounds of the script and the creator's ratings."""
+    facts: list[RoomFact] = Field(default_factory=list)
+    situations: list[str] = Field(default_factory=list)
+    terms: list[str] = Field(default_factory=list)
+    risks: list[str] = Field(default_factory=list)
+    model: RoomModelReel | None = None
+    takes: list[RoomTake] = Field(default_factory=list)
+    recommended: int = 0
+    why: str = ""
+    chosen: int | None = None
+    edited: str | None = None
+    rounds: list[RoomRound] = Field(default_factory=list)
+    best: int | None = None
+    viewers: list[RoomViewerRead] = Field(default_factory=list)
+    vs_winner: str = ""
+    hold_up: str = ""
+    fixes: list[str] = Field(default_factory=list)
+    ratings: list[RoomRating] = Field(default_factory=list)
+
+
+class TakeChoice(BaseModel):
+    chosen: int
+    edited: str | None = None
+
+
+class RatingRequest(BaseModel):
+    rating: Literal["keep", "meh", "bad"]
+    why: str = Field(default="", max_length=500)
 
 
 class StoryScript(BaseModel):
@@ -884,6 +1032,51 @@ class StoryAnimation(BaseModel):
     parts: list[AnimationPart] = Field(default_factory=list)
 
 
+class RenderInfo(BaseModel):
+    status: Literal["rendering", "done", "failed"]
+    url: str | None = None
+    made_at: str | None = None
+    seconds: float | None = None
+    error: str | None = None
+
+
+class MainVariant(BaseModel):
+    index: int
+    angle: str = ""
+    hook_text: str = ""
+    render: RenderInfo | None = None
+
+
+class HookVariantView(BaseModel):
+    index: int
+    angle: str = ""
+    hook_text: str = ""
+    opening_text: str = ""
+    why: str = ""
+    status: Literal["not_made", "making", "made", "failed"]
+    stale: bool = False       # made, but the main video (or this hook) changed since
+    error: str | None = None
+    made_at: str | None = None
+    src: str | None = None    # the variant's composition, to play like the Animation step's
+    audio: str | None = None
+    render: RenderInfo | None = None
+
+
+class VariantsPart(BaseModel):
+    part: int
+    main: MainVariant
+    variants: list[HookVariantView] = Field(default_factory=list)
+
+
+class StoryVariants(BaseModel):
+    parts: list[VariantsPart] = Field(default_factory=list)
+
+
+class RenderRequest(BaseModel):
+    part: int
+    variant: int | None = None
+
+
 class SetLanguageRequest(BaseModel):
     language: StoryLanguage
 
@@ -894,7 +1087,7 @@ class SetKindRequest(BaseModel):
 
 
 class SetLengthRequest(BaseModel):
-    length_s: int = Field(ge=15, le=180)
+    length_s: int | None = Field(default=None, ge=15, le=180)   # None: Claude decides
 
 
 class SuggestKindRequest(BaseModel):

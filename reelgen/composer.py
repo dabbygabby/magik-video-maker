@@ -373,6 +373,57 @@ def _scan(where: str, text, js: bool, probs: list[str]) -> None:
             probs.append(f"{where}: remove {label}")
 
 
+# Fonts a composition may name: the shell's @font-face families, CSS generic families, and the families the renderer
+# resolves by name (HyperFrames 0.9.65, the pinned CLI: its bundled fonts and the system fonts it aliases to them).
+# Any other family fails the renderer's check (`font_family_without_font_face`), and a shot can't declare its own
+# @font-face (no `url(`), so it is caught here, on the shot that names it.
+KIT_FONTS = frozenset({"reelcaption", "reelhead", "reelhand", "reeldeva"})
+_GENERIC_FONTS = frozenset({
+    "serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "ui-serif", "ui-sans-serif", "ui-monospace",
+    "ui-rounded", "math", "emoji", "fangsong", "-apple-system", "blinkmacsystemfont", "inherit", "initial", "unset",
+    "revert"})
+RENDERER_FONTS = frozenset((
+    "andale mono|archivo black|arial|arial black|avenir|avenir next|bebas neue|book antiqua|calibri|cambria|candara|"
+    "consolas|corbel|courier|courier new|dejavu sans|dejavu sans mono|dejavu serif|din alternate|eb garamond|futura|"
+    "garamond|geneva|georgia|helvetica|helvetica bold|helvetica neue|ibm plex mono|inter|jetbrains mono|lato|"
+    "league gothic|liberation mono|liberation sans|liberation serif|lucida console|lucida grande|lucida sans|"
+    "lucida sans typewriter|lucida sans unicode|menlo|monaco|montserrat|noto sans|noto sans japanese|noto sans jp|"
+    "nunito|open sans|optima|oswald|outfit|palatino|palatino linotype|playfair display|poppins|roboto|segoe ui|sf mono|"
+    "sf pro|sf pro display|sf pro rounded|sf pro text|source code pro|space mono|tahoma|times|times new roman|"
+    "trebuchet ms|verdana").split("|"))
+_CSS_FONT = re.compile(r"font-family\s*:\s*((?:\"[^\"]*\"|'[^']*'|[^;}\"'])+)", re.I)
+_STYLE_ATTR = re.compile(r"""style\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+_STYLE_TAG = re.compile(r"<style[^>]*>(.*?)</style>", re.I | re.S)
+_JS_FONT = re.compile(r"""fontFamily\s*[:=]\s*(["'`])(.+?)\1""")
+
+
+def _font_names(value: str) -> list[str]:
+    if "var(" in value.lower():
+        return []                      # a custom property: its value is checked where it is set, if at all
+    out = []
+    for part in re.split(r",(?=(?:[^\"']|\"[^\"]*\"|'[^']*')*$)", value):
+        name = re.sub(r"\s*!important\s*$", "", part.strip(), flags=re.I).strip().strip("\"'").strip().lower()
+        if name and "(" not in name and "$" not in name and "{" not in name:
+            out.append(name)
+    return out
+
+
+def font_problems(where: str, text, kind: str) -> list[str]:
+    """Font families in one field (`kind`: css | html | js) that the render can't load."""
+    if not isinstance(text, str) or "ont" not in text:
+        return []
+    if kind == "js":
+        values = [m.group(2) for m in _JS_FONT.finditer(text)]
+    else:
+        blocks = [text] if kind == "css" else (
+            [m.group(1) or m.group(2) or "" for m in _STYLE_ATTR.finditer(text)] + _STYLE_TAG.findall(text))
+        values = [m.group(1) for b in blocks for m in _CSS_FONT.finditer(b)]
+    bad = sorted({n for v in values for n in _font_names(v)} - KIT_FONTS - _GENERIC_FONTS - RENDERER_FONTS)
+    return [f"{where}: font '{n}' can't be loaded at render time; use the kit's fonts (\"ReelHead\" for titles and "
+            f"numbers, \"ReelCaption\" for labels, \"ReelHand\" for handwriting, \"ReelDeva\" for Devanagari) or "
+            f"sans-serif" for n in bad]
+
+
 def shot_context(plan: dict, settings: dict | list, sid: str) -> dict:
     """Keyword arguments for `part_problems("shot", sid, ...)`: the set art markup the shot may look elements up in, and
     whether its literal selectors can be checked at all (a `continuous` shot is merged into the previous shot's DOM,
@@ -398,6 +449,7 @@ def part_problems(kind: str, part_id: str, part: dict, extra_markup: str = "", c
         _scan(f"setting '{part_id}' css", part.get("css", ""), False, probs)
         for f in ("html", "css"):
             probs += _placeholder_problems(f"setting '{part_id}' {f}", part.get(f))
+            probs += font_problems(f"setting '{part_id}' {f}", part.get(f), f)
         ok = re.compile(rf"^\.set-{re.escape(str(part_id))}(?![\w-])")
         for sel in _css_selectors(part.get("css", "") or ""):
             if not ok.match(sel):
@@ -417,7 +469,9 @@ def part_problems(kind: str, part_id: str, part: dict, extra_markup: str = "", c
         probs += actor_move_problems(sid, js)
         for f in ("props", "fg", "fx", "css"):
             probs += _placeholder_problems(f"shot {sid} {f}", part.get(f))
+            probs += font_problems(f"shot {sid} {f}", part.get(f), "css" if f == "css" else "html")
         probs += _placeholder_problems(f"shot {sid} js", js)
+        probs += font_problems(f"shot {sid} js", js, "js")
         probs += _origin_problems(sid, js)
         if check_selectors:
             probs += _selector_problems(sid, part, js, extra_markup)
@@ -681,6 +735,8 @@ CSS = """
                   border:6px solid __ACCENT__; box-shadow:0 0 0 10px __ACCENT_RIM__, 0 20px 50px rgba(0,0,0,.6); }
   .card.cta .ct i { display:inline-block; width:58px; height:58px; margin-right:18px; vertical-align:-8px; border-radius:50%;
                     background:__ACCENT__; color:#160e09; font-style:normal; font-size:56px; line-height:52px; }
+  .card.outro { left:0; top:0; width:1080px; height:1920px; background:#000; align-items:center; justify-content:center; }
+  .card.outro .ct { font-size:76px; color:#fff; letter-spacing:1px; padding:0 60px; }
   #hud { position:absolute; left:50%; top:__HUDY__px; transform:translateX(-50%); display:flex; align-items:center; gap:14px;
          padding:12px 34px 14px; border-radius:999px; background:rgba(22,14,9,.86); border:5px solid __ACCENT__; opacity:0;
          pointer-events:none; font-family:"ReelCaption","ReelDeva",sans-serif; font-weight:800; font-size:46px; color:#fff;
@@ -731,10 +787,21 @@ def _cards_html(plan: dict) -> str:
     """The Reels hook / CTA cards (plan["cards"]); kit.js times them."""
     out = []
     for c in plan.get("cards") or []:
+        if c["kind"] == "outro":
+            continue
         icon = f'<i>{html.escape(str(c.get("icon", "+")))}</i>' if c["kind"] == "cta" else ""
         out.append(f'<div id="card-{c["kind"]}" class="card {c["kind"]}" data-layout-ignore>'
                    f'<span class="ct">{icon}{html.escape(str(c["text"]))}</span></div>')
     return "\n    ".join(out)
+
+
+def _outro_html(plan: dict) -> str:
+    """The black "Follow for Part N" end card (plan["cards"] kind outro); drawn after the captions so it covers all."""
+    for c in plan.get("cards") or []:
+        if c["kind"] == "outro":
+            return (f'<div id="card-outro" class="card outro" data-layout-ignore>'
+                    f'<span class="ct">{html.escape(str(c["text"]))}</span></div>')
+    return ""
 
 
 def _hud_html(plan: dict) -> str:
@@ -1125,7 +1192,10 @@ def _with_default_coords(creative: dict) -> dict:
     return out
 
 
-def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_dir: Path) -> Path:
+def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_dir: Path,
+             shifts: dict[str, float] | None = None) -> Path:
+    """`shifts` ({shot id: seconds}, a hook variant): those shots' code was written for the main video's timeline and
+    the kit runs it shifted by that many seconds (REEL.shift). No shifts: the page is exactly the main's."""
     creative = _with_default_coords(creative)
     out_dir = Path(out_dir)
     if out_dir.exists():
@@ -1414,6 +1484,9 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             "palette": palette, "pivots": pivots}
     if ks.kit_overrides(cfg):       # the rulebook's kit settings that differ from kit.js's own defaults
         reel["settings"] = ks.kit_overrides(cfg)
+    shift = {k: round(float(v), 3) for k, v in (shifts or {}).items() if abs(float(v)) > 1e-6}
+    if shift:
+        reel["shift"] = shift
     if v2:
         reel.update(hosts=hosts, trans=trans, actors=reel_actors, props=reel_props)
     used_rigs = {cid for acts in reel_actors.values() for cid, a in acts.items() if any(v.get("rig") for v in a["variants"])}
@@ -1447,6 +1520,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     <div id="captions" class="clip" data-start="0" data-duration="{D}" data-track-index="{cap_track}" data-track-kind="captions">
       {_caption_html(plan)}
     </div>
+    {_outro_html(plan)}
   </div>
   <script src="assets/kit/kit_motion.js"></script>{chr(10) + '  <script src="assets/kit/hose.js"></script>' if used_rigs else ""}
   <script src="assets/kit/kit.js"></script>

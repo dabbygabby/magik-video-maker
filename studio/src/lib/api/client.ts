@@ -16,6 +16,8 @@ import type {
   StoryVoices,
   StoryStoryboard,
   StoryAnimation,
+  VariantsView,
+  RenderVideoRequest,
   DrawCharacterRequest,
   FreesoundSearch,
   ItemPatch,
@@ -40,6 +42,7 @@ import type {
   StartTrialRequest,
   Trial,
   TrialSummary,
+  HookVariantEdit,
   LineEdit,
   RunStepRequest,
   SourceFile,
@@ -48,7 +51,11 @@ import type {
   StoryBible,
   StoryDesign,
   StoryOutline,
+  StoryRoom,
+  TakeChoice,
+  RatingRequest,
   OutlineChoice,
+  StoryHooks,
   StoryScript,
   StorySummary,
   SwapCharacterRequest,
@@ -169,11 +176,25 @@ export const api = {
   storyOutline: (id: string) => request<StoryOutline>(`/api/stories/${encodeURIComponent(id)}/outline`),
   chooseOutline: (id: string, body: OutlineChoice) =>
     request<StoryOutline>(`/api/stories/${encodeURIComponent(id)}/outline`, send("PUT", body)),
+  storyRoom: (id: string) => request<StoryRoom>(`/api/stories/${encodeURIComponent(id)}/room`),
+  chooseTake: (id: string, body: TakeChoice) =>
+    request<StoryRoom>(`/api/stories/${encodeURIComponent(id)}/room/take`, send("PUT", body)),
+  rateScript: (id: string, body: RatingRequest) =>
+    request<StoryRoom>(`/api/stories/${encodeURIComponent(id)}/room/rating`, send("POST", body)),
   storyScript: (id: string) => request<StoryScript>(`/api/stories/${encodeURIComponent(id)}/script`),
   editLine: (id: string, body: LineEdit) =>
     request<StoryScript>(`/api/stories/${encodeURIComponent(id)}/script/lines`, send("PATCH", body)),
-
+  storyHooks: (id: string) => request<StoryHooks>(`/api/stories/${encodeURIComponent(id)}/hooks`),
+  setHookMain: (id: string, part: number, index: number) =>
+    request<StoryHooks>(`/api/stories/${encodeURIComponent(id)}/hooks/${part}/main`, send("PUT", { index })),
+  editHook: (id: string, part: number, index: number, body: HookVariantEdit) =>
+    request<StoryHooks>(`/api/stories/${encodeURIComponent(id)}/hooks/${part}/variants/${index}`, send("PUT", body)),
   storyStoryboard: (id: string) => request<StoryStoryboard>(`/api/stories/${encodeURIComponent(id)}/storyboard`),
+  variants: (id: string) => request<VariantsView>(`/api/stories/${encodeURIComponent(id)}/variants`),
+  makeVariant: (id: string, part: number, index: number) =>
+    request<Task>(`/api/stories/${encodeURIComponent(id)}/variants/${part}/${index}`, send("POST")),
+  renderVideo: (id: string, body: RenderVideoRequest) =>
+    request<Task>(`/api/stories/${encodeURIComponent(id)}/render`, send("POST", body)),
   storyAnimation: (id: string) => request<StoryAnimation>(`/api/stories/${encodeURIComponent(id)}/animation`),
   storyVoices: (id: string) => request<StoryVoices>(`/api/stories/${encodeURIComponent(id)}/voices`),
   setNarrator: (id: string, body: SetVoiceRequest) =>

@@ -53,6 +53,21 @@ def part_cache_key(cfg: dict, prompt: str) -> str:
                                     prompt]).encode()).hexdigest()
 
 
+MARKUP_FIELDS = ("props", "fg", "fx", "html")
+
+
+def _keep_markup(new: dict, previous: dict | None) -> None:
+    """A fix call that answers a markup field with a placeholder ("See the fx markup above.", "\\") instead of the
+    markup loses every element in it (seen twice in a row on one shot, although the prompt forbids it). A non-empty
+    markup field with no tag in it is a placeholder: keep the previous markup there. An empty field stays empty."""
+    if not previous:
+        return
+    for k in MARKUP_FIELDS:
+        old, cur = previous.get(k), new.get(k)
+        if isinstance(old, str) and "<" in old and isinstance(cur, str) and cur.strip() and "<" not in cur:
+            new[k] = old
+
+
 def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kind: str,
               part_id: str, part_problems, cache_dir: Path | None = None, note: str | None = None) -> tuple[dict, dict]:
     """One part call. Returns (data, {"seconds", "attempts"}). With `cache_dir`, a part already answered for
@@ -68,9 +83,11 @@ def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kin
         if hit and hit.get("key") == key and not part_problems(kind, part_id, hit["data"]):
             return hit["data"], {"seconds": 0, "attempts": 0, "cached": True}
     attempts = [0]
+    previous = variables.get("previous") if isinstance(variables.get("previous"), dict) else None
 
     def validate(d):
         attempts[0] += 1
+        _keep_markup(d, previous)
         probs = part_problems(kind, part_id, d)
         if probs:
             raise ValueError("\n".join(probs))
@@ -160,6 +177,65 @@ def _combine(settings: dict, shots: dict, plan: dict) -> dict:
             "shots": sh, "css": css, "notes": notes}
 
 
+def continues_of(shots_plan: list[dict], i: int) -> str | None:
+    """Id of the shot this one is merged into (a `continuous` shot with the same setting and angle), else None."""
+    if i == 0 or shots_plan[i].get("transition_in") != "continuous":
+        return None
+    a, b = shots_plan[i - 1], shots_plan[i]
+    return a["id"] if (a.get("setting") == b.get("setting") and a.get("angle") == b.get("angle")) else None
+
+
+def _neighbour(s):
+    return {"id": s["id"], "framing": s.get("framing"), "beat": s.get("beat")} if s else None
+
+
+def kit_overlays(plan: dict, shot: dict, cfg: dict | None = None) -> str:
+    """The kit's cards and counter on screen during `shot`, with the box they cover (px, the 1080×1920 frame) and when,
+    so the shot's stickers stay out from under them (the hook card is the cover frame: it covers the top of the
+    first seconds)."""
+    cfg = cfg or {}
+    card_y, hud_y = int(cfg.get("card_y", 210)), int(cfg.get("hud_y", 190))
+    a, b = float(shot["start"]), float(shot["end"])
+    out = []
+    for c in plan.get("cards") or []:
+        if float(c["start"]) < b and float(c["end"]) > a:
+            h = 270 if c["kind"] == "hook" else 160                      # two lines of 84 px / one 62 px pill, tilted
+            box = [0, 0, 1080, 1920] if c["kind"] == "outro" else [40, card_y - 20, 1040, card_y + h]
+            out.append({"what": f"{c['kind']} card", "text": c.get("text", ""), "start": c["start"], "end": c["end"],
+                        "box": box})
+    hud = plan.get("hud")
+    if hud and float(hud.get("start", 0)) < b and float(hud.get("end", plan.get("duration", b))) > a:
+        out.append({"what": "counter", "start": hud.get("start"), "end": hud.get("end"),
+                    "box": [240, hud_y - 10, 840, hud_y + 100]})
+    return json.dumps(out, ensure_ascii=False) if out else "none"
+
+
+def shot_variables(base: dict, plan: dict, bible: dict, i: int, setting_html: str, cfg: dict | None = None) -> dict:
+    """The s6_shot prompt variables of plan shot `i` (`base` = kit, story, style, motion_rules)."""
+    shots_plan = plan["shots"]
+    bchars = {c["id"]: c for c in bible["characters"]}
+    bprops = bible.get("props") or {}
+    caps = [{"text": c["text"], "start": c["start"], "end": c["end"]} for c in plan.get("captions", [])]
+    s = shots_plan[i]
+    ids = [c["id"] for c in s.get("characters", [])]
+    return dict(base,
+                characters=[{k: bchars[c].get(k) for k in _CHAR_KEYS} for c in ids if c in bchars],
+                setting_html=setting_html or "(drawn by the kit from the set angle; you do not draw it)",
+                angle=s.get("angle") or "none",
+                props_library=json.dumps({p["id"]: {k: bprops[p["id"]].get(k) for k in _PROP_KEYS if bprops[p["id"]].get(k) is not None}
+                                          for p in s.get("props", []) if p.get("id") in bprops}, ensure_ascii=False),
+                continues=continues_of(shots_plan, i) or "no",
+                shot=s,
+                neighbours={"previous": _neighbour(shots_plan[i - 1] if i > 0 else None),
+                            "next": _neighbour(shots_plan[i + 1] if i + 1 < len(shots_plan) else None)},
+                captions=[c for c in caps if c["start"] < s["end"] and c["end"] > s["start"]],
+                overlays=kit_overlays(plan, s, cfg),
+                turns=json.dumps([{"t": b["start"], "beat": b["beat"], "text": b.get("text", ""), "n": b.get("n", 0)}
+                                  for b in plan.get("beats", []) if b["start"] < s["end"] and b["end"] > s["start"]],
+                                 ensure_ascii=False),
+                start=s["start"], end=s["end"], dur=f"{s['end'] - s['start']:.2f}", shot_id=s["id"])
+
+
 def run(job: Job, cfg: dict) -> None:
     import reelgen.composer as _composer  # lazy: written separately
     from reelgen.composer import assemble, part_problems as _part_problems
@@ -181,13 +257,9 @@ def run(job: Job, cfg: dict) -> None:
     bchars = {c["id"]: c for c in bible["characters"]}
     bsets = {s["id"]: s for s in bible["settings"]}
     bprops = bible.get("props") or {}
-    caps = [{"text": c["text"], "start": c["start"], "end": c["end"]} for c in plan.get("captions", [])]
     from reelgen import styles
     base = {"kit": kit, "story": bible["story"], "style": bible["style"],
             "motion_rules": styles.section(styles.direction(bible), "Motion")}
-
-    def neighbour(s):
-        return {"id": s["id"], "framing": s.get("framing"), "beat": s.get("beat")} if s else None
 
     llm = LLM(cfg, job.llm_dir)
     compose_note = (job.extra.get("compose_note") or "").strip() or None   # the studio's "redo with a note"
@@ -215,13 +287,6 @@ def run(job: Job, cfg: dict) -> None:
         used = [s for s in shots_plan if s.get("setting") == sid]
         return bool(used) and all(s.get("angle") in angles for s in used)
 
-    def continues(i):
-        """Id of the shot this one is merged into (a `continuous` shot with the same setting and angle), else None."""
-        if i == 0 or shots_plan[i].get("transition_in") != "continuous":
-            return None
-        a, b = shots_plan[i - 1], shots_plan[i]
-        return a["id"] if (a.get("setting") == b.get("setting") and a.get("angle") == b.get("angle")) else None
-
     def ask_setting(sid):
         used = [s for s in shots_plan if s.get("setting") == sid]
         v = dict(base, setting=bsets.get(sid, {"id": sid}), setting_id=sid, shots=[
@@ -244,25 +309,8 @@ def run(job: Job, cfg: dict) -> None:
 
     # 2. shots, in parallel
     def ask_shot(i):
-        s = shots_plan[i]
-        ids = [c["id"] for c in s.get("characters", [])]
-        v = dict(base,
-                 characters=[{k: bchars[c].get(k) for k in _CHAR_KEYS} for c in ids if c in bchars],
-                 setting_html=settings[s.get("setting")].get("html", "")
-                 or "(drawn by the kit from the set angle; you do not draw it)",
-                 angle=s.get("angle") or "none",
-                 props_library=json.dumps({p["id"]: {k: bprops[p["id"]].get(k) for k in _PROP_KEYS if bprops[p["id"]].get(k) is not None}
-                                           for p in s.get("props", []) if p.get("id") in bprops}, ensure_ascii=False),
-                 continues=continues(i) or "no",
-                 shot=s,
-                 neighbours={"previous": neighbour(shots_plan[i - 1] if i > 0 else None),
-                             "next": neighbour(shots_plan[i + 1] if i + 1 < len(shots_plan) else None)},
-                 captions=[c for c in caps if c["start"] < s["end"] and c["end"] > s["start"]],
-                 turns=json.dumps([{"t": b["start"], "beat": b["beat"], "text": b.get("text", ""), "n": b.get("n", 0)}
-                                   for b in plan.get("beats", []) if b["start"] < s["end"] and b["end"] > s["start"]],
-                                  ensure_ascii=False),
-                 start=s["start"], end=s["end"], dur=f"{s['end'] - s['start']:.2f}", shot_id=s["id"])
-        return _ask_part(llm, "s6_shot", v, SHOT_SCHEMA, cfg, "shot", s["id"], part_problems, cache_dir,
+        v = shot_variables(base, plan, bible, i, settings[shots_plan[i].get("setting")].get("html", ""), cfg)
+        return _ask_part(llm, "s6_shot", v, SHOT_SCHEMA, cfg, "shot", shots_plan[i]["id"], part_problems, cache_dir,
                          note=compose_note)
 
     idx = list(range(len(shots_plan)))

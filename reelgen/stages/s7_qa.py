@@ -543,8 +543,10 @@ def redo_parts(llm, cfg: dict, kit: str, creative: dict, groups: dict[str, list[
                     s["css"], s["html"] = data.get("css", ""), data.get("html", "")
         else:
             for s in creative["shots"]:
-                if s["id"] == pid:
-                    s["props"], s["fg"], s["js"] = data.get("props", ""), data.get("fg", ""), data.get("js", "")
+                if s["id"] == pid:   # every field the shot schema has: a redo that left fx out kept the old
+                    # effects markup under new code (a re-animated jump scare's flash and black never appeared)
+                    for k in ("props", "fg", "fx", "js"):
+                        s[k] = data.get(k, "")
             if (data.get("css") or "").strip():  # shot css lives in the merged global block
                 creative["css"] = (creative.get("css", "") + "\n" + data["css"]).strip()
         done.append(key)

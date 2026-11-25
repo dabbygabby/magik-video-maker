@@ -291,3 +291,29 @@ def test_error_on_skipped_setting_goes_to_shots_not_the_setting(job, stub):
     s6_compose.run(job, CFG)
     fixes = [a for a in stub.asks if a[0] == "s6_fix_part"]
     assert [f[1]["part"] for f in fixes] == ["shot s1"]
+
+
+def test_kit_overlays_tell_a_shot_where_the_cards_are():
+    plan = {"duration": 30.0, "cards": [{"kind": "hook", "text": "HOOK", "start": 0.0, "end": 3.5},
+                                        {"kind": "cta", "text": "SEND", "start": 27.0, "end": 30.0}],
+            "hud": {"start": 5.0, "end": 20.0}}
+    first = json.loads(s6_compose.kit_overlays(plan, {"start": 0.0, "end": 4.0}, {"card_y": 210}))
+    assert [o["what"] for o in first] == ["hook card"] and first[0]["box"] == [40, 190, 1040, 480]
+    assert s6_compose.kit_overlays(plan, {"start": 21.0, "end": 26.0}) == "none"
+    mid = json.loads(s6_compose.kit_overlays(plan, {"start": 4.0, "end": 8.0}, {"hud_y": 190}))
+    assert [o["what"] for o in mid] == ["counter"]
+    assert [o["what"] for o in json.loads(s6_compose.kit_overlays(plan, {"start": 26.0, "end": 30.0}))] == ["cta card"]
+
+
+def test_a_fix_that_answers_markup_with_a_placeholder_keeps_the_markup():
+    prev = {"props": "", "fg": "", "fx": '<div class="s-fbd"><i class="s-puff"></i></div>', "js": "k.el('.s-fbd')"}
+    for placeholder in ("See the fx markup above.", "\\"):
+        new = {"props": "", "fg": "", "fx": placeholder, "js": "k.el('.s-fbd')"}
+        s6_compose._keep_markup(new, prev)
+        assert new["fx"] == prev["fx"]
+    emptied = {"props": "", "fg": "", "fx": "", "js": ""}       # an empty field is a choice: it stays empty
+    s6_compose._keep_markup(emptied, prev)
+    assert emptied["fx"] == ""
+    rewritten = {"fx": '<div class="s-new"></div>'}
+    s6_compose._keep_markup(rewritten, prev)
+    assert rewritten["fx"] == '<div class="s-new"></div>'

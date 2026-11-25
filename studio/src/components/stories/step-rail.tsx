@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { STATUSES, STEPS, storyHref } from "@/features/stories/steps";
+import { isNotUsed, STATUSES, stepsFor, storyHref } from "@/features/stories/steps";
 import type { Story, StepName } from "@/lib/api/types";
 import { cn } from "cn";
 import { StatusIcon } from "./status-badge";
@@ -14,8 +14,10 @@ export function StepRail({ story, selected }: Props) {
   const byName = new Map(story.steps.map((s) => [s.name, s]));
   return (
     <nav aria-label="Story steps" className="flex flex-col gap-1">
-      {STEPS.map((step, i) => {
-        const status = byName.get(step.name)?.status ?? "not_started";
+      {stepsFor(story).map((step, i) => {
+        const state = byName.get(step.name);
+        const status = state?.status ?? "not_started";
+        const notUsed = isNotUsed(state?.note);
         const active = step.name === selected;
         return (
           <Link
@@ -40,7 +42,7 @@ export function StepRail({ story, selected }: Props) {
               <span className={cn("block truncate", active ? "font-medium" : "text-foreground/80")}>
                 {i + 1}. {step.label}
               </span>
-              <span className="block truncate text-xs text-muted-foreground">{STATUSES[status].label}</span>
+              <span className="block truncate text-xs text-muted-foreground">{notUsed ? "Not used" : STATUSES[status].label}</span>
             </span>
           </Link>
         );

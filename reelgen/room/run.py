@@ -1,0 +1,125 @@
+"""The writers' room end to end (decision 0024, docs/writers-room.md) for the command line and the test set; the studio
+runs the same stages as steps.
+
+    plan_story:   research -> the model reel -> three takes            (then the creator picks a take)
+    write_script: cast -> words -> punch-up -> judges (-> rewrite) ... -> the best round -> direction
+"""
+from __future__ import annotations
+
+import time
+from typing import Any, Callable
+
+from reelgen import language as lang, rulebook
+from reelgen.room import common
+
+Step = Callable[[str], None]
+
+CAST_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["characters"], "properties": {
+    "characters": {"type": "array", "items": {
+        "type": "object", "additionalProperties": False, "required": ["id", "name", "role", "look"],
+        "properties": {k: {"type": "string"} for k in ("id", "name", "role", "look")}}}}}
+
+
+def room_input(story: str, source: str, source_kind: str, kind: dict, telling: str = "", audience: str | None = None,
+               length_s: int | None = None, exclude_reels: list[str] | tuple = (), cast: str = "") -> dict:
+    """`cast`: the characters and places the story must use (an earlier story's, decision 0025), or '' when the cast
+    is made from the chosen take."""
+    return {"story": story, "source": source, "source_kind": source_kind, "telling": telling or "",
+            "kind": dict(kind), "audience": audience, "length_s": length_s, "exclude_reels": list(exclude_reels),
+            "cast": cast or ""}
+
+
+def _validate_cast(data: Any) -> None:
+    chars = (data or {}).get("characters") or []
+    ids = [c.get("id", "") for c in chars]
+    problems = []
+    if not 1 <= len(chars) <= 4:
+        problems.append(f"name 1-4 characters, not {len(chars)}")
+    if len(set(ids)) != len(ids) or any(not i or i == "narrator" or not i.replace("_", "").isalnum() or i != i.lower()
+                                         for i in ids):
+        problems.append("ids must be unique, lowercase letters, digits and underscores, and never 'narrator'")
+    if problems:
+        raise ValueError("\n".join(problems))
+
+
+def cast(story: str, cfg: dict, inp: dict, take: dict) -> dict:
+    """The characters the chosen take needs (the command line's stand-in for the studio's bible step): room/cast.json,
+    shaped like a bible (`characters`, `settings`, `story`)."""
+    model, effort = common.model_for(cfg, "pick")
+    data = common.llm(cfg, story).ask(
+        "room_cast", {"take": common.take_text(take), "kind": common.kind_text(inp["kind"]),
+                      "audience": common.audience(cfg, inp)},
+        schema=CAST_SCHEMA, model=model, effort=effort, max_tokens=3000, validate=_validate_cast, retries=2)
+    bible = {"story": {"title": take.get("title", "")}, "characters": data["characters"], "settings": []}
+    common.write(story, "cast.json", bible)
+    return bible
+
+
+def plan_story(story: str, cfg: dict, inp: dict, step: Step = print) -> dict:
+    """Research, the model reel and three takes; the creator then picks a take (`takes.choose`)."""
+    from reelgen.room import model_reel, research, takes
+    common.write(story, "input.json", inp)
+    step("Researching the topic on the web")
+    res = research.run(story, cfg, inp)
+    step(f"Found {len(res.get('facts') or [])} facts; picking the winning reel to model on")
+    model = model_reel.run(story, cfg, inp, res)
+    step(f"Model reel: {model['reel']}; writing three takes")
+    tk = takes.run(story, cfg, inp, res, model)
+    step(f"Three takes written; recommended: {tk['takes'][tk['recommended']]['title']}")
+    return {"research": res, "model": model, "takes": tk}
+
+
+def write_script(story: str, cfg: dict, inp: dict, bible: dict | None = None, step: Step = print,
+                 note: str | None = None) -> dict:
+    """From the chosen take to a directed script: words by one writer, punched up, judged and rewritten at most
+    `room_rounds` times, the best round kept, then directed without changing a word. `note`: the creator's redo note,
+    applied to the words they last saw."""
+    from reelgen.room import direct, judges, writer
+    research, model, tk = (common.read(story, n) for n in ("research.json", "model.json", "takes.json"))
+    if not (research and model and tk):
+        raise ValueError("plan the story first (research, model reel, takes)")
+    take = common.chosen_take(tk)
+    if bible is None:
+        step("Naming the cast from the chosen take")
+        bible = cast(story, cfg, inp, take)
+    cast_list = bible.get("characters") or []
+    rounds: list[tuple[dict, dict]] = []
+    words, judged = None, None
+    for r in range(int(cfg.get("room_rounds", 2)) + 1):
+        t0 = time.time()
+        if r == 0:
+            step("Rewriting the words from your note" if note else "Writing the words")
+            words = writer.write(story, cfg, inp, take, research, model, cast_list, note=note,
+                                 previous=common.read(story, "words.json") if note else None, round_no=0)
+        else:
+            step(f"Rewriting from the judges' notes (round {r})")
+            words = writer.write(story, cfg, inp, take, research, model, cast_list, note=judges.notes(judged),
+                                 previous=words, round_no=r)
+        step("Writers' room: alternatives for the key moments")
+        words, _ = writer.punch_up(story, cfg, inp, words, take, round_no=r)
+        step("The judges are reading it")
+        judged = judges.judge_round(story, cfg, inp, words, model, r)
+        rounds.append((words, judged))
+        step(f"Round {r}: viewers {judged['mean']}/10{', a swipe' if judged['swiped'] else ''}, next to the winner: "
+             f"{judged['winner']['hold_up']} ({time.time() - t0:.0f} s)")
+        if judged["passed"]:
+            break
+    best = judges.best(rounds)
+    words, judged = rounds[best]
+    common.write(story, "words.json", words)
+    summary = {"best": best, "rounds": [{"round": j["round"], "mean": j["mean"], "swiped": j["swiped"],
+                                         "passed": j["passed"], "hold_up": j["winner"]["hold_up"]} for _, j in rounds]}
+    common.write(story, "room.json", summary)
+    step(f"Directing round {best} (words locked)")
+    built = direct.run(story, cfg, inp, words, bible, take)
+    script, hooks = built["script"], built["hooks"]
+    part = script["parts"][0]
+    if not hooks["parts"][0].get("cta"):
+        part["cta_silent"] = True                      # the ask is the silent end card (plan_cards)
+    script["room"] = {**script.get("room", {}), "model": model["reel"], "take": take.get("title", ""),
+                      "rounds": summary["rounds"], "best": best}
+    script["rulebook_version"] = (cfg.get("rulebook") or {}).get("version") or rulebook.version()
+    script["language"] = lang.normalise(inp["kind"].get("language"))
+    direct.save(story, built)
+    step("Script ready")
+    return {"words": words, "judged": judged, "summary": summary, **built}

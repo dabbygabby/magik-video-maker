@@ -1,12 +1,15 @@
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useStoryAnimation } from "@/features/stories/hooks";
+import { useRenderVideo, useVariants } from "@/features/variants/hooks";
 import type { PartRef, ShotRef } from "@/lib/api/types";
 import { AnimationPlayer } from "./animation-player";
 import { CheckSection } from "./check-list";
 import { LoadError } from "./load-error";
+import { HookVariants, RenderControl, angleLabel } from "./variants-panel";
 
 interface Props {
   storyId: string;
@@ -20,11 +23,15 @@ const count = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"}`;
 /** The animation step's content: each part's composition, playable with its sound. */
 export function AnimationView({ storyId, live, onRedoShot, onReanimatePart }: Props) {
   const anim = useStoryAnimation(storyId, true, live);
+  const variants = useVariants(storyId);
+  const render = useRenderVideo(storyId);
+  const [viewing, setViewing] = useState<Record<number, number | null>>({});
 
   if (anim.isPending) return <Skeleton className="aspect-[9/16] max-h-[70vh] rounded-xl" />;
   if (anim.isError) return <LoadError what="the animation" error={anim.error} onRetry={() => anim.refetch()} retrying={anim.isFetching} />;
 
   const { parts } = anim.data;
+  const forPart = (n: number) => variants.data?.parts.find((x) => x.part === n);
   return (
     <Tabs defaultValue={String(parts[0]?.part ?? 1)}>
       <TabsList className="flex-wrap group-data-horizontal/tabs:h-auto">
@@ -32,7 +39,10 @@ export function AnimationView({ storyId, live, onRedoShot, onReanimatePart }: Pr
           <TabsTrigger key={p.part} value={String(p.part)}>Part {p.part}</TabsTrigger>
         ))}
       </TabsList>
-      {parts.map((p) => (
+      {parts.map((p) => {
+        const vd = forPart(p.part);
+        const shown = vd?.variants.find((v) => v.index === viewing[p.part] && v.status === "made");
+        return (
         <TabsContent key={p.part} value={String(p.part)} className="space-y-4 pt-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm">{p.title || `Part ${p.part}`}</span>
@@ -50,14 +60,28 @@ export function AnimationView({ storyId, live, onRedoShot, onReanimatePart }: Pr
               </Button>
             )}
           </div>
+          {p.src && (
+            <RenderControl
+              render={forPart(p.part)?.main.render ?? null}
+              pending={render.isPending && render.variables?.part === p.part && render.variables.variant === null}
+              onRender={() => render.mutate({ part: p.part, variant: null })}
+            />
+          )}
+          {shown && (
+            <p className="text-sm text-muted-foreground">
+              Playing the {angleLabel(shown.angle)} version: {shown.hook_text}
+            </p>
+          )}
           <AnimationPlayer
-            key={`${p.part}:${p.src}`}
-            part={p}
+            key={`${p.part}:${shown?.index ?? "main"}:${shown?.src ?? p.src}`}
+            part={shown ? { ...p, src: shown.src, audio: shown.audio } : p}
             onRedoShot={onRedoShot && ((s) => onRedoShot({ ref: { kind: "shot", part: p.part, id: s.id }, label: `part ${p.part} · shot ${s.id}` }))}
           />
+          {p.src && vd && <HookVariants storyId={storyId} data={vd} viewing={shown?.index ?? null} onView={(i) => setViewing((m) => ({ ...m, [p.part]: i }))} />}
           {p.src && <CheckSection title="Reel study picture numbers (advice)" checks={p.checks} />}
         </TabsContent>
-      ))}
+        );
+      })}
     </Tabs>
   );
 }

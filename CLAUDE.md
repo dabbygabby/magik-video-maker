@@ -118,6 +118,36 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > video); ReelGen measures its own voices, mix and captions the same way; 74 caption/mix/motion numbers left the code
 > for the rulebook. Next stage: the creator's own reels as evidence. Design for many kinds of reel.
 
+> Decided 2026-11-22 (scripts that speak, ADR 0023): the script writer, hooks step and story editor read the reel study's
+> best reels of the same kind word for word (`reelgen/voice_examples.py`) and scripts are checked for whole spoken
+> sentences (≤20% fragments, except skits) and invented numbers (≤4 a minute not in the source). The turn-every-22-words
+> chain, exact non-round numbers and proof-by-word-12 are retired or loosened. **The length follows the story** (this
+> replaces "~40 s parts"): by default Claude sets each part's `seconds` (20-120 s) with a reason, the creator can set one.
+> Each part plans its retention (promise, value, pull, re-hooks); the send line goes mid-part (`cta_after`) with a
+> silent end card. Every new check runs only while its rule is published (`scriptgen.rule_on`).
+
+> Decided 2026-11-24 (the writers' room, ADR 0024, docs/writers-room.md): one-part studio stories are written by
+> `reelgen/room/`: web research → the closest winning reel's shape → three takes the creator picks (or edits; their rough
+> telling leads) → the cast from the take → the words alone by one writer (5 openings, an end card), key moments punched
+> up → judged by fresh viewer reads and an editor next to the winner, rewritten at most twice, the best round kept →
+> directed with the words locked. Rules start from zero (`room_*` sections); the creator's keep/meh/bad ratings are the
+> measure. Retention isn't used for these stories; series and older stories keep the classic writer. `reelgen room`,
+> `scripts/room_bench.py`. Don't tune it to one trial: test on varied inputs.
+
+> Decided 2026-11-25 (reused cast, ADR 0025): New story can take an earlier story's cast and sets (`cast_from`, same
+> look, cast drawn): the room's takes are written for them, the bible step copies the drawings and rewrites only the old
+> story's text (`reelgen/studio/story_reuse.py`, `studio_bible_reuse`), and the kit keeps pictures that came drawn. The
+> room's words may run at most 5% past the length (`WORDS_OVER`): a "60 s" script 15% over was voiced in 69 s.
+
+> Decided 2026-11-25 (after the horror shorts, ADR 0026): the narrator reads every quote; a character's own voice only
+> on the punch (`character_voice_lines`: 1, `voice.own_voice_lines`). No counter banner (`show_counter` false). Every
+> reel ends on black "Follow for Part {next}" (`outro_seconds` 2; not the last part of a finished series), replacing the
+> silent end card. The word budget follows the chosen narrator's measured pace (`reelgen/voice_pace.py`,
+> `library/voice_pace.json`; Minku 2.55 words/s). A disguised character (`disguises`, set by the room's director) is
+> drawn as the person it imitates until its reveal line. `scared` acting: wide eyes, pinched brows, a small "o" mouth the
+> kit draws (talking too), from frame 0 when the opening is frightening; scripted jump scares are built and words stay
+> inside the frame (rulebook v9-v11).
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.
