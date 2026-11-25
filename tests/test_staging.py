@@ -209,3 +209,39 @@ def test_a_static_camera_never_zooms_out_below_1():
     out = st.stage([shot("s", 0, 3, [ch("meera", 0.5, 0.62)], cam=cam)], geo)
     c = out[0]["camera"]
     assert c["from"] >= 1.0 and c["to"] >= 1.0
+
+
+# ------------------------------------------------------------------ camera playbook (mirror of the kit's camState)
+def test_cam_states_of_the_new_camera_moves():
+    a, b = st.cam_states({"type": "crash_zoom", "from": 1.0, "to": 1.0, "focus_x": 0.4, "focus_y": 0.3})
+    assert (a[0], b[0]) == (1.0, pytest.approx(1.35)) and (a[1], a[2], a[3], a[4]) == (432, 576, 0, 0)
+    a, b = st.cam_states({"type": "crash_zoom", "from": 1.0, "to": 1.2})
+    assert (a[0], b[0]) == (1.0, 1.2)                                     # a real range is kept
+    assert st.cam_states({"type": "whip_pan", "from": 1.2, "to": 1.2}) == st.cam_states({"type": "drift", "from": 1.2, "to": 1.2})
+    for typ in ("orbit_left", "orbit_right"):
+        a, b = st.cam_states({"type": typ, "from": 1.0, "to": 1.05})
+        assert (a[0], b[0], a[3], a[4]) == (1.12, 1.12, 0, 0)
+        a, b = st.cam_states({"type": typ, "from": 1.1, "to": 1.3})
+        assert (a[0], b[0]) == (1.12, 1.3)
+
+
+def test_a_crash_zoom_close_up_is_reaimed_and_keeps_a_punch():
+    s = shot("s", 0, 3, [ch("hero", 0.5, 0.62)], framing="close_up",
+             cam={"type": "crash_zoom", "from": 1.0, "to": 1.2, "focus_x": 0.1, "focus_y": 0.9})
+    out = st.stage([s], geo)
+    cam = out[0]["camera"]
+    assert cam["type"] == "crash_zoom" and cam["to"] > 1.2 and cam["to"] - cam["from"] >= 0.1
+    assert (cam["focus_x"], cam["focus_y"]) != (0.1, 0.9)                 # aimed at the face, not where the planner said
+    assert st._reaimed(out[0])
+
+
+def test_close_ups_and_mediums_of_the_new_moves_are_reaimed_other_types_still_become_push_in():
+    for typ in ("orbit_left", "orbit_right", "whip_pan", "crash_zoom"):
+        s = shot("s", 0, 3, [ch("hero", 0.5, 0.62)], framing="medium",
+                 cam={"type": typ, "from": 1.0, "to": 1.3, "focus_x": 0.5, "focus_y": 0.5})
+        assert st._reaimed(s)
+    s = shot("s", 0, 3, [ch("hero", 0.5, 0.62)], framing="close_up",
+             cam={"type": "pan_left", "from": 1.0, "to": 1.0})
+    assert st.stage([s], geo)[0]["camera"]["type"] == "push_in"
+    s = shot("s", 0, 3, [ch("hero", 0.5, 0.62)], framing="medium", cam={"type": "pan_left", "from": 1.0, "to": 1.0})
+    assert not st._reaimed(s)

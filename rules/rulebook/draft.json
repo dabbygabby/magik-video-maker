@@ -1,5 +1,5 @@
 {
- "version": 13,
+ "version": 14,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -296,6 +296,13 @@
    "prompt": "room_direct",
    "step": "script",
    "title": "Writers' room: direction",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "s5_plan_script.camera-playbook": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "Camera playbook (measured from real reels)",
    "joiner": "\n",
    "after": "\n\n"
   }
@@ -1484,7 +1491,7 @@
     {
      "section": "s5_plan_script.directing",
      "order": 80,
-     "text": "- **Camera:** every shot has a move that serves the line (slow push for dread or curiosity, quick push for a shock or a punchline, drift for stillness, pan to follow a walk). Zoom 1.0–1.35. For `close_up` and `medium` shots the kit aims the camera at the shot's characters and sets the zoom itself (close-ups go up to 1.8x), so stage the faces you want close together; your `camera.type` sets the move. Someone kneeling by a person lying down is placed at their head automatically."
+     "text": "- **Camera:** every shot has a move that serves the line (slow push for dread or curiosity, quick push for a shock or a punchline, drift for stillness, pan to follow a walk). Zoom 1.0–1.35. For `close_up` and `medium` shots the kit aims the camera at the shot's characters and sets the zoom itself (close-ups go up to 1.8x), so stage the faces you want close together; your `camera.type` sets the move. Someone kneeling by a person lying down is placed at their head automatically.\n- **Moves for a moment, never decoration:** `crash_zoom` is a sudden punch-in that lands in a fifth of a second and holds: start a shot (often a `continuous` one) on the reveal, the punch line or the scare word with it; the kit aims it at the faces (at your focus point when the shot has no characters, e.g. a phone screen). `whip_pan` is a fast blurred swing: on a `continuous` shot it whips the camera to the next subject in the same place; as `transition_in` it joins two shots (a turn, a jump to somewhere else). `orbit_left` / `orbit_right` circle the camera round the characters over the whole shot (at least 1.2 s; give everyone a `heading`): the place slides behind them and code turns their drawings to the side the camera now sees; use it for a realisation, a standoff, or to show who stands behind someone (it is a big move: keep it for such moments). `camera.shake` (0-1) layers a handheld jitter on any move: 0 is a steady camera (most shots), 0.2-0.4 nervous, 0.6-1 a scare or an impact."
     }
    ],
    "settings": [],
@@ -1498,6 +1505,49 @@
      "version": 3,
      "date": "2026-11-21",
      "change": "Edited"
+    },
+    {
+     "version": 14,
+     "date": "2026-11-25",
+     "change": "New moves: crash_zoom, whip_pan, orbit, camera.shake (decision 0035)"
+    },
+    {
+     "version": 14,
+     "date": "2026-11-25",
+     "change": "Edited: Camera playbook and new camera moves (decision 0035): crash_zoom, whip_pan, orbit_left/right, camera.shake; the measured playbook goes to the storyboard planner; 14 move numbers."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.camera-playbook",
+   "title": "Follow the measured camera playbook where it fits",
+   "source": "reel_study",
+   "evidence": "The camera moves of the reel study's reels and a look's reference reels, measured shot by shot (examples/reel-study/game/camera.py, decision 0035).",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "placements": [
+    {
+     "section": "s5_plan_script.camera-playbook",
+     "order": 10,
+     "text": "## How winning reels move the camera\n\nMeasured from real reels, shot by shot: this look's own reference reels first (they win for this look), then the reel study's best reels of this kind. Use it to choose which move serves which moment, and how often and how strong, in the storyboard's own words (in brackets). The rules above win where they clash; a move goes where its moment is, never to fill a quota.\n\n{{camera_playbook}}"
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 14,
+     "date": "2026-11-25",
+     "change": "Added (decision 0035)"
+    },
+    {
+     "version": 14,
+     "date": "2026-11-25",
+     "change": "Added: Camera playbook and new camera moves (decision 0035): crash_zoom, whip_pan, orbit_left/right, camera.shake; the measured playbook goes to the storyboard planner; 14 move numbers."
     }
    ]
   },
@@ -4147,6 +4197,104 @@
      "step": "animation",
      "label": "Flash fade-away time",
      "unit": "s"
+    },
+    {
+     "key": "motion_crash_amount",
+     "value": 0.35,
+     "step": "animation",
+     "label": "Crash zoom: how much it punches in when the plan gives no range",
+     "unit": "x"
+    },
+    {
+     "key": "motion_crash_dur",
+     "value": 0.22,
+     "step": "animation",
+     "label": "Crash zoom: how long the punch takes",
+     "unit": "s"
+    },
+    {
+     "key": "motion_crash_overshoot",
+     "value": 0.03,
+     "step": "animation",
+     "label": "Crash zoom: overshoot before it settles (share of the zoom)",
+     "unit": "x"
+    },
+    {
+     "key": "motion_crash_settle",
+     "value": 0.3,
+     "step": "animation",
+     "label": "Crash zoom: how long it takes to settle",
+     "unit": "s"
+    },
+    {
+     "key": "motion_crash_kick_px",
+     "value": 10,
+     "step": "animation",
+     "label": "Crash zoom: the jolt when it lands (0 = none)",
+     "unit": "px"
+    },
+    {
+     "key": "motion_whip_cam_dur",
+     "value": 0.3,
+     "step": "animation",
+     "label": "Whip pan as a camera move: how long the swing takes",
+     "unit": "s"
+    },
+    {
+     "key": "motion_whip_travel",
+     "value": 0.9,
+     "step": "animation",
+     "label": "Whip pan landing a cut-in: how far it swings in from (share of the frame width)",
+     "unit": "x"
+    },
+    {
+     "key": "motion_whip_smear_px",
+     "value": 48,
+     "step": "animation",
+     "label": "Whip pan: sideways motion smear at its peak",
+     "unit": "px"
+    },
+    {
+     "key": "motion_shake_px",
+     "value": 7,
+     "step": "animation",
+     "label": "Handheld shake at full strength: how far the frame jitters",
+     "unit": "px"
+    },
+    {
+     "key": "motion_shake_rot",
+     "value": 0.6,
+     "step": "animation",
+     "label": "Handheld shake at full strength: how far it tilts",
+     "unit": "deg"
+    },
+    {
+     "key": "motion_shake_hz",
+     "value": 5,
+     "step": "animation",
+     "label": "Handheld shake: direction changes a second",
+     "unit": "/s"
+    },
+    {
+     "key": "motion_orbit_deg",
+     "value": 30,
+     "step": "animation",
+     "label": "Orbit with no other drawing of the place: how far round the camera goes",
+     "unit": "deg"
+    },
+    {
+     "key": "motion_orbit_px",
+     "value": 150,
+     "step": "animation",
+     "label": "Orbit: how far the far background slides per 45 degrees",
+     "unit": "px"
+    },
+    {
+     "key": "motion_orbit_zoom",
+     "value": 1.12,
+     "step": "animation",
+     "label": "Orbit: the least zoom while circling (hides the set's edges)",
+     "unit": "x"
     }
    ],
    "check": null,
@@ -4155,6 +4303,16 @@
      "version": 4,
      "date": "2026-11-22",
      "change": "Added: Reel study proposals from stage 3 and 4 (12 approved: exact numbers, payoff timing, voice liveliness checks, caption checks, list and skit rules) and the 74 caption, mix and motion numbers moved from code (same values)."
+    },
+    {
+     "version": 14,
+     "date": "2026-11-25",
+     "change": "Crash zoom, whip pan, handheld shake and orbit numbers (decision 0035)"
+    },
+    {
+     "version": 14,
+     "date": "2026-11-25",
+     "change": "Edited: Camera playbook and new camera moves (decision 0035): crash_zoom, whip_pan, orbit_left/right, camera.shake; the measured playbook goes to the storyboard planner; 14 move numbers."
     }
    ]
   },

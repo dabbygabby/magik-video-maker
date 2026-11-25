@@ -13,7 +13,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from reelgen import look_motion, rulebook, styles, voice_pace
+from reelgen import camera_playbook, look_motion, rulebook, styles, voice_pace
 from reelgen import story_length as sl
 from reelgen.config import ROOT
 from reelgen.studio import tasks
@@ -365,6 +365,7 @@ def story_cfg(cfg: dict, raw: dict[str, Any]) -> dict:
     cfg = rulebook.for_kind(cfg, reel_kind(raw))
     cfg = voice_pace.apply(cfg, narrator_voice_id(raw, cfg))
     cfg = look_motion.apply(cfg, raw.get("look"))    # a look learnt from reels sets the cut pace and camera (0029)
+    cfg = camera_playbook.apply(cfg, raw.get("look"))   # ... and the size of its camera moves (0035)
     if raw.get("length_auto") and not raw.get("length_s"):
         chosen = chosen_length(raw)
         out = sl.scale(cfg, chosen) if chosen else dict(cfg)

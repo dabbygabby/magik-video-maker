@@ -39,7 +39,7 @@ Caption groups that will appear on screen (fixed; you only choose emphasis, by t
 
 Every field is always present: in an action, the fields its kind doesn't use are 0 (`dur`, `x`, `y`), "none" (`view`, `facing`, `hand`) or "" (`pose`, `to`); a `turn` that keeps the current view or facing says "none" for it.
 
-## Beats
+{{rules:s5_plan_script.camera-playbook}}## Beats
 
 Some script lines carry a tag in the list above:
 {{rules:s5_plan_script.beats}}

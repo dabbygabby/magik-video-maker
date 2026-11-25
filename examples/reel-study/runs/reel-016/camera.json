@@ -1,0 +1,323 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:19:24+05:30",
+ "fps": 12,
+ "seconds": 102.42,
+ "cuts": [
+  1.083,
+  16.917,
+  21.917,
+  24.167,
+  26.667,
+  28.333,
+  32.667,
+  51.5,
+  52.0,
+  69.25,
+  83.0
+ ],
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 1.083,
+   "move": "pan",
+   "dir": "right",
+   "travel": 0.076,
+   "rate": 0.076
+  },
+  {
+   "t0": 1.083,
+   "t1": 16.917,
+   "move": "pan",
+   "dir": "right",
+   "travel": 0.055,
+   "rate": 0.004
+  },
+  {
+   "t0": 16.917,
+   "t1": 21.917,
+   "move": "pan",
+   "dir": "left",
+   "travel": 0.054,
+   "rate": 0.011
+  },
+  {
+   "t0": 21.917,
+   "t1": 24.167,
+   "move": "static"
+  },
+  {
+   "t0": 24.167,
+   "t1": 26.667,
+   "move": "static"
+  },
+  {
+   "t0": 26.667,
+   "t1": 28.333,
+   "move": "static"
+  },
+  {
+   "t0": 28.333,
+   "t1": 32.667,
+   "move": "push_in",
+   "zoom": 0.107,
+   "rate": 0.026
+  },
+  {
+   "t0": 32.667,
+   "t1": 51.5,
+   "move": "pull_out",
+   "zoom": -0.194,
+   "rate": -0.01
+  },
+  {
+   "t0": 51.5,
+   "t1": 52.0,
+   "move": "static"
+  },
+  {
+   "t0": 52.0,
+   "t1": 69.25,
+   "move": "static"
+  },
+  {
+   "t0": 69.25,
+   "t1": 83.0,
+   "move": "static"
+  },
+  {
+   "t0": 83.0,
+   "t1": 102.333,
+   "move": "static"
+  }
+ ],
+ "moves": [
+  {
+   "move": "pan",
+   "t0": 0.0,
+   "t1": 1.0,
+   "dur": 1.0,
+   "dir": "right",
+   "travel": 0.076,
+   "rate": 0.076,
+   "shot": 0,
+   "serves": [
+    "hook",
+    "emphasis"
+   ]
+  },
+  {
+   "move": "snap_out",
+   "t0": 0.833,
+   "t1": 1.0,
+   "dur": 0.167,
+   "zoom": -0.118,
+   "focus": [
+    0.98,
+    0.89
+   ],
+   "after": "hold",
+   "shot": 0,
+   "serves": [
+    "hook",
+    "emphasis"
+   ]
+  },
+  {
+   "move": "pan",
+   "t0": 1.167,
+   "t1": 16.833,
+   "dur": 15.667,
+   "dir": "right",
+   "travel": 0.055,
+   "rate": 0.004,
+   "shot": 1,
+   "serves": []
+  },
+  {
+   "move": "pan",
+   "t0": 17.0,
+   "t1": 21.833,
+   "dur": 4.833,
+   "dir": "left",
+   "travel": 0.054,
+   "rate": 0.011,
+   "shot": 2,
+   "serves": [
+    "emphasis"
+   ]
+  },
+  {
+   "move": "push_in",
+   "t0": 28.417,
+   "t1": 32.583,
+   "dur": 4.167,
+   "zoom": 0.107,
+   "rate": 0.026,
+   "shot": 6,
+   "serves": [
+    "turn"
+   ]
+  },
+  {
+   "move": "snap_out",
+   "t0": 28.417,
+   "t1": 28.667,
+   "dur": 0.25,
+   "zoom": -0.121,
+   "focus": [
+    0.49,
+    0.91
+   ],
+   "after": "hold",
+   "shot": 6,
+   "serves": [
+    "turn"
+   ]
+  },
+  {
+   "move": "crash_zoom",
+   "t0": 32.417,
+   "t1": 32.583,
+   "dur": 0.167,
+   "zoom": 0.119,
+   "focus": [
+    0.16,
+    0.89
+   ],
+   "after": "hold",
+   "shot": 6,
+   "serves": []
+  },
+  {
+   "move": "crash_zoom",
+   "t0": 32.75,
+   "t1": 32.833,
+   "dur": 0.083,
+   "zoom": 0.133,
+   "focus": [
+    0.41,
+    0.65
+   ],
+   "after": "hold",
+   "shot": 7,
+   "serves": []
+  },
+  {
+   "move": "pull_out",
+   "t0": 32.75,
+   "t1": 51.417,
+   "dur": 18.667,
+   "zoom": -0.194,
+   "rate": -0.01,
+   "shot": 7,
+   "serves": []
+  },
+  {
+   "move": "snap_out",
+   "t0": 48.167,
+   "t1": 48.5,
+   "dur": 0.333,
+   "zoom": -0.142,
+   "focus": [
+    0.0,
+    0.48
+   ],
+   "after": "hold",
+   "shot": 7,
+   "serves": [
+    "reveal"
+   ]
+  }
+ ],
+ "moments": {
+  "hook": {
+   "n": 1,
+   "moves": {
+    "pan": 1,
+    "cut": 1,
+    "snap_out": 1
+   }
+  },
+  "turn": {
+   "n": 7,
+   "moves": {
+    "cut": 4,
+    "none": 3,
+    "snap_out": 1,
+    "push_in": 1
+   }
+  },
+  "reveal": {
+   "n": 6,
+   "moves": {
+    "none": 5,
+    "snap_out": 1
+   }
+  },
+  "hit": {
+   "n": 4,
+   "moves": {
+    "none": 4
+   }
+  },
+  "emphasis": {
+   "n": 20,
+   "moves": {
+    "none": 18,
+    "pan": 2,
+    "snap_out": 1,
+    "cut": 1
+   }
+  }
+ },
+ "summary": {
+  "shots": 12,
+  "avg_shot_s": 8.54,
+  "moves": {
+   "static": {
+    "n": 0,
+    "per_10s": 0.0,
+    "shot_share": 0.583
+   },
+   "push_in": {
+    "n": 1,
+    "per_10s": 0.1,
+    "shot_share": 0.083,
+    "dur_s": 4.17,
+    "zoom": 0.107,
+    "rate": 0.026
+   },
+   "pull_out": {
+    "n": 1,
+    "per_10s": 0.1,
+    "shot_share": 0.083,
+    "dur_s": 18.67,
+    "zoom": 0.194,
+    "rate": 0.01
+   },
+   "pan": {
+    "n": 3,
+    "per_10s": 0.29,
+    "shot_share": 0.25,
+    "dur_s": 4.83,
+    "travel": 0.055,
+    "rate": 0.011
+   },
+   "crash_zoom": {
+    "n": 2,
+    "per_10s": 0.2,
+    "shot_share": 0.0,
+    "dur_s": 0.12,
+    "zoom": 0.126
+   },
+   "snap_out": {
+    "n": 3,
+    "per_10s": 0.29,
+    "shot_share": 0.0,
+    "dur_s": 0.25,
+    "zoom": 0.121
+   }
+  }
+ }
+}
