@@ -247,6 +247,13 @@ def voices_view(story_id: str) -> StoryVoices:
                        library=[_ref(vid, item) for vid, item in _library_voices()])
 
 
+def preset_narrator(story_id: str, library_id: str) -> None:
+    """Choose the story's narrator without needing a script (a channel's voice, set when the story is made)."""
+    state = _vstate(story_id)
+    state["narrator"] = library_id
+    _save_vstate(story_id, state)
+
+
 def set_narrator(story_id: str, library_id: str | None) -> StoryVoices:
     raw = stories.load_raw(story_id)
     _script(story_id)

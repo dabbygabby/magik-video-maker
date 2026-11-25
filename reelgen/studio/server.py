@@ -7,10 +7,17 @@ from fastapi.staticfiles import StaticFiles
 
 from reelgen import styles
 from reelgen.config import ROOT, load_config, load_env
+from reelgen import channels as channels_mod
+from reelgen import rulebook as rulebook_mod
 from reelgen.job import StageError
 from reelgen.studio import (
     freesound, library, look_recreate, look_trace, looks, reel_study, rules, stories, story_animation, story_audio, story_design, story_hooks, story_kind, story_outline, story_retention, story_room, story_storyboard, story_variants, story_views, tasks, voices)
 from reelgen.studio.schemas import (
+    Channel,
+    ChannelCreate,
+    ChannelInput,
+    ChannelOptions,
+    SetChannelRequest,
     RatingRequest,
     StoryRoom,
     TakeChoice,
@@ -283,6 +290,46 @@ def stories_language(story_id: str, req: SetLanguageRequest) -> Story:
 @app.put("/api/stories/{story_id}/length")
 def stories_length(story_id: str, req: SetLengthRequest) -> Story:
     return stories.set_length(story_id, req.length_s)
+
+
+@app.put("/api/stories/{story_id}/channel")
+def stories_channel(story_id: str, req: SetChannelRequest) -> Story:
+    return stories.set_channel(story_id, req.channel)
+
+
+def _channel_view(c: dict) -> Channel:
+    return Channel(**c, stories=channels_mod.stories_using(c["id"]))
+
+
+@app.get("/api/channels")
+def channels_list() -> list[Channel]:
+    return [_channel_view(c) for c in channels_mod.list_channels()]
+
+
+@app.get("/api/channels/options")
+def channels_options() -> ChannelOptions:
+    return ChannelOptions(genres=list(rulebook_mod.genres()))
+
+
+@app.get("/api/channels/{channel_id}")
+def channels_get(channel_id: str) -> Channel:
+    return _channel_view(channels_mod.get_channel(channel_id))
+
+
+@app.post("/api/channels")
+def channels_create(req: ChannelCreate) -> Channel:
+    return _channel_view(channels_mod.create_channel(req.model_dump()))
+
+
+@app.put("/api/channels/{channel_id}")
+def channels_update(channel_id: str, req: ChannelInput) -> Channel:
+    return _channel_view(channels_mod.update_channel(channel_id, req.model_dump()))
+
+
+@app.delete("/api/channels/{channel_id}")
+def channels_delete(channel_id: str) -> dict:
+    channels_mod.delete_channel(channel_id)
+    return {"ok": True}
 
 
 @app.put("/api/stories/{story_id}/kind")

@@ -412,6 +412,8 @@ export interface StorySummary {
   format: string; // list, story, explainer, ...
   production: string; // animation, talking_head, ...
   origin: "studio" | "terminal"; // made here, or found in work/ from the command line
+  channel: string | null; // the channel (id) the story belongs to
+  genre: string | null;
   current: StepName; // the first step that isn't approved
   current_status: StepStatus;
   updated_at: string;
@@ -431,6 +433,7 @@ export interface CreateStoryRequest {
   format?: string; // default story
   production?: string; // default animation
   telling?: string; // one-part stories: how the creator would tell it
+  channel?: string | null; // the channel this story belongs to
   cast_from?: string | null; // start from this story's cast and sets (same look; its cast must be drawn); omit = a new cast
   source: { kind: "transcript"; transcript: string } | { kind: "brief"; brief: string };
 }
@@ -1922,7 +1925,7 @@ export interface RuleCheck {
   row?: { low?: number; high?: number; median?: number; n?: number };
 }
 
-export type KindDimension = "format" | "production" | "language";
+export type KindDimension = "format" | "production" | "language" | "genre";
 export type KindFilter = Partial<Record<KindDimension, string>>; // one chosen value per dimension
 export type RuleKinds = Partial<Record<KindDimension, string[]>>;
 
@@ -2019,3 +2022,39 @@ export interface ProposalsView {
 }
 export interface ApproveProposalRequest { title?: string; text?: string; kinds?: Record<string, string[]> }
 export interface StartTrialRequest { story_id: string; part: number; proposals: string[] }
+
+export type ChannelEnding = "question" | "follow" | "reveal";
+
+export interface ChannelInput {
+  name: string;
+  language: StoryLanguage;
+  genre: string;
+  topics: string[];
+  audience: string;
+  accounts: { instagram: string; youtube: string };
+  defaults: {
+    look: string | null;
+    narrator: string | null;
+    format: string;
+    production: string;
+    parts: 1 | 3;
+    writer: "room" | "classic" | null;
+    length_s: number | null;
+  };
+  endings: { instagram: ChannelEnding; youtube: ChannelEnding };
+  finder: { search_words: string[]; seed_instagram: string[]; seed_youtube: string[]; weekly_cap: number };
+}
+
+export interface ChannelCreate extends ChannelInput {
+  id: string;
+}
+
+export interface Channel extends ChannelCreate {
+  stories: string[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ChannelOptions {
+  genres: string[];
+}

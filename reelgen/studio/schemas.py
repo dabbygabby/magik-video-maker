@@ -410,6 +410,8 @@ class StorySummary(BaseModel):
     cast_from: str | None = None     # the story whose cast and sets this one started from (decision 0025)
     format: str = "story"
     production: str = "animation"
+    channel: str | None = None       # the channel this story belongs to (library/channels)
+    genre: str | None = None         # the channel's genre (None without a channel)
     origin: Literal["studio", "terminal"]
     current: StepName
     current_status: StepStatus
@@ -442,6 +444,7 @@ class CreateStoryRequest(BaseModel):
     telling: str = Field(default="", max_length=4000)   # the creator's rough telling (decision 0024)
     writer: Literal["room", "classic"] | None = None    # None: the writers' room for one part, classic for a series
     cast_from: str | None = None    # start from this story's cast and sets, drawings and all (decision 0025)
+    channel: str | None = None      # the channel it belongs to (the frontend pre-fills the rest from it)
     source: TranscriptSource | BriefSource = Field(discriminator="kind")
 
 
@@ -1316,3 +1319,65 @@ class StartRuleTrialRequest(BaseModel):
 
 VoicedPart.model_rebuild()
 SoundPart.model_rebuild()
+
+
+# ------------------------------------------------------------------------------------------------- channels
+
+ChannelEnding = Literal["question", "follow", "reveal"]
+
+
+class ChannelAccounts(BaseModel):
+    instagram: str = ""
+    youtube: str = ""
+
+
+class ChannelDefaults(BaseModel):
+    look: str | None = None
+    narrator: str | None = None      # a library voice id
+    format: StoryFormat = "story"
+    production: StoryProduction = "animation"
+    parts: Literal[1, 3] = 1
+    writer: Literal["room", "classic"] | None = None
+    length_s: int | None = Field(default=None, ge=15, le=180)
+
+
+class ChannelEndings(BaseModel):
+    instagram: ChannelEnding = "follow"
+    youtube: ChannelEnding = "follow"
+
+
+class ChannelFinder(BaseModel):
+    search_words: list[str] = Field(default_factory=list)
+    seed_instagram: list[str] = Field(default_factory=list)
+    seed_youtube: list[str] = Field(default_factory=list)
+    weekly_cap: int = Field(default=10, ge=0, le=50)
+
+
+class ChannelInput(BaseModel):
+    name: str
+    language: StoryLanguage = "hinglish"
+    genre: str = "other"
+    topics: list[str] = Field(default_factory=list)
+    audience: str = ""
+    accounts: ChannelAccounts = Field(default_factory=ChannelAccounts)
+    defaults: ChannelDefaults = Field(default_factory=ChannelDefaults)
+    endings: ChannelEndings = Field(default_factory=ChannelEndings)
+    finder: ChannelFinder = Field(default_factory=ChannelFinder)
+
+
+class ChannelCreate(ChannelInput):
+    id: str
+
+
+class Channel(ChannelCreate):
+    stories: list[str] = Field(default_factory=list)   # ids of the stories that use this channel
+    created_at: str = ""
+    updated_at: str = ""
+
+
+class ChannelOptions(BaseModel):
+    genres: list[str]
+
+
+class SetChannelRequest(BaseModel):
+    channel: str | None = None

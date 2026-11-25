@@ -1,9 +1,11 @@
 import { z } from "zod";
 
 export const NEW_CAST = "new";
+export const NO_CHANNEL = "none";
 
 export const createStorySchema = z
   .object({
+    channel: z.string(), // NO_CHANNEL = none; else a channel id
     title: z.string().trim().max(80, "80 characters at most"),
     look: z.string().min(1, "Pick a look"),
     castFrom: z.string(), // NEW_CAST = a new cast; else a story id

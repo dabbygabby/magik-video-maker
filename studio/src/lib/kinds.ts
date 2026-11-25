@@ -34,6 +34,7 @@ export const KIND_DIMENSIONS: { key: KindDimension; title: string; every: string
   { key: "format", title: "Format", every: "every format", options: FORMATS },
   { key: "production", title: "Production", every: "every production", options: PRODUCTIONS },
   { key: "language", title: "Language", every: "every language", options: LANGUAGES },
+  { key: "genre", title: "Genre", every: "every genre", options: [] },
 ];
 
 /** Reel lengths in seconds; the word budget, scenes and length check follow the choice. */
@@ -52,8 +53,9 @@ const labelIn = (options: KindOption[]) => (value: string) => options.find((o) =
 export const formatLabel = labelIn(FORMATS);
 export const productionLabel = labelIn(PRODUCTIONS);
 export const languageOptionLabel = labelIn(LANGUAGES);
+export const genreLabel = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
 export const dimensionLabel = (key: KindDimension, value: string) =>
-  labelIn(KIND_DIMENSIONS.find((d) => d.key === key)?.options ?? [])(value);
+  key === "genre" ? genreLabel(value) : labelIn(KIND_DIMENSIONS.find((d) => d.key === key)?.options ?? [])(value);
 
 /** A rule applies to a kind when, for every dimension, its list is empty or has the chosen value. */
 export function appliesTo(kinds: RuleKinds, filter: KindFilter): boolean {

@@ -210,7 +210,7 @@ def _validator(book: dict, ids: list[str]) -> Callable[[Any], None]:
                 if s["key"] not in keys:
                     problems.append(f"{lid}: {s['key']!r} is not a number the code reads")
             for d, vals in it["kinds"].items():
-                bad = [v for v in vals if v not in rulebook.VOCAB[d]]
+                bad = [v for v in vals if v not in rulebook.vocab()[d]]
                 if bad:
                     problems.append(f"{lid}: unknown {d} {bad}")
             m = it["check"]["measure"]

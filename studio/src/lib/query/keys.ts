@@ -27,6 +27,12 @@ export const queryKeys = {
     sound: (id: string) => [...queryKeys.stories.all, "sound", id] as const,
     variants: (id: string) => [...queryKeys.stories.all, "variants", id] as const,
   },
+  channels: {
+    all: ["channels"] as const,
+    list: () => [...queryKeys.channels.all, "list"] as const,
+    options: () => [...queryKeys.channels.all, "options"] as const,
+    detail: (id: string) => [...queryKeys.channels.all, "detail", id] as const,
+  },
   sources: {
     all: ["sources"] as const,
   },

@@ -39,7 +39,7 @@ def view() -> RulesView:
     return RulesView(draft_version=book.get("version", 0), published_version=(base or {}).get("version"),
                      published_at=(base or {}).get("published_at", ""), changed=sorted(changed),
                      steps=list(rulebook.STEPS), sections=sections, rules=rules, versions=rulebook.versions(),
-                     kind_values={d: list(v) for d, v in rulebook.VOCAB.items()},
+                     kind_values={d: list(v) for d, v in rulebook.vocab().items()},
                      open_proposals=proposals.open_count())
 
 
@@ -140,7 +140,7 @@ def step_prompt(step: str, format: str | None = None, production: str | None = N
     if format or production or language:
         kind = {"format": format, "production": production, "language": language}
         for dim, value in kind.items():
-            if value is not None and value not in rulebook.VOCAB[dim]:
+            if value is not None and value not in rulebook.vocab()[dim]:
                 raise HTTPException(400, f"Unknown {dim} {value!r}")
     book = rulebook.draft()
     return RulePrompts(step=step, prompts=[{"name": n, "text": t}

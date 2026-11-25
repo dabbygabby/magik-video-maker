@@ -13,9 +13,10 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { OptionSelect } from "@/components/library/option-select";
+import { useChannels, useSetStoryChannel } from "@/features/channels/hooks";
 import { useSetStoryKind, useSetStoryLanguage, useSetStoryLength } from "@/features/stories/hooks";
 import { LANGUAGES, languageLabel } from "@/features/stories/languages";
-import { AUTO_LENGTH, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, lengthFromValue, lengthLabel, productionLabel } from "@/lib/kinds";
+import { AUTO_LENGTH, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, lengthFromValue, lengthLabel, productionLabel, genreLabel } from "@/lib/kinds";
 import { humanize } from "@/lib/format";
 import type { Story, StoryLanguage } from "@/lib/api/types";
 
@@ -30,6 +31,24 @@ export function StoryHeader({ story }: { story: Story }) {
   const setLanguage = useSetStoryLanguage(story.id);
   const setKind = useSetStoryKind(story.id);
   const setLength = useSetStoryLength(story.id);
+  const channels = useChannels();
+  const setChannel = useSetStoryChannel(story.id);
+  const [pendingChannel, setPendingChannel] = useState<string | null | undefined>(undefined);
+  const NO_CHANNEL = "none";
+  const channelItems = [
+    { value: NO_CHANNEL, label: "No channel" },
+    ...(channels.data ?? []).map((c) => ({ value: c.id, label: c.name })),
+  ];
+  const applyChannel = (channel: string | null) => {
+    setPendingChannel(undefined);
+    setChannel.mutate(channel);
+  };
+  const chooseChannel = (value: string) => {
+    const channel = value === NO_CHANNEL ? null : value;
+    if (channel === story.channel) return;
+    if (scriptStarted) setPendingChannel(channel);
+    else applyChannel(channel);
+  };
   const [pendingLength, setPendingLength] = useState<number | null | undefined>(undefined);
   const [pending, setPending] = useState<StoryLanguage | null>(null);
   const [pendingKind, setPendingKind] = useState<Kind | null>(null);
@@ -67,7 +86,7 @@ export function StoryHeader({ story }: { story: Story }) {
     else applyLength(length);
   };
   const lengthValue = story.length_s == null ? AUTO_LENGTH : String(story.length_s);
-  const error = setLanguage.error ?? setKind.error ?? setLength.error;
+  const error = setLanguage.error ?? setKind.error ?? setLength.error ?? setChannel.error;
 
   return (
     <div className="space-y-3">
@@ -80,12 +99,20 @@ export function StoryHeader({ story }: { story: Story }) {
           <Badge variant="secondary">{lengthLabel(story.length_s, story.length_chosen)}</Badge>
           <span className="text-sm text-muted-foreground">{story.parts === 1 ? "1 reel" : `${story.parts} parts`}</span>
           <span className="text-xs text-muted-foreground">{story.id}</span>
+          {story.genre && <Badge variant="secondary">{genreLabel(story.genre)}</Badge>}
+          <OptionSelect
+            items={channelItems.some((o) => o.value === (story.channel ?? NO_CHANNEL)) ? channelItems : [{ value: story.channel as string, label: story.channel as string }, ...channelItems]}
+            value={story.channel ?? NO_CHANNEL}
+            onValueChange={chooseChannel}
+            disabled={running || setChannel.isPending}
+            className="ml-auto h-7 w-36 text-xs"
+          />
           <OptionSelect
             items={LANGUAGE_OPTIONS}
             value={story.language}
             onValueChange={choose}
             disabled={running || setLanguage.isPending}
-            className="ml-auto h-7 w-32 text-xs"
+            className="h-7 w-32 text-xs"
           />
           <OptionSelect
             items={lengthValue === AUTO_LENGTH || LENGTH_OPTIONS.some((l) => l.value === lengthValue) ? LENGTH_OPTIONS : [{ value: lengthValue, label: lengthLabel(story.length_s) }, ...LENGTH_OPTIONS]}
@@ -135,6 +162,21 @@ export function StoryHeader({ story }: { story: Story }) {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction onClick={() => pending && apply(pending)}>Change language</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <AlertDialog open={pendingChannel !== undefined} onOpenChange={(open) => !open && setPendingChannel(undefined)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Change the channel?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Changing the channel marks the script and every step after it (hooks, retention check, storyboard, voices, sound,
+              animation) out of date. Drawings stay.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={() => pendingChannel !== undefined && applyChannel(pendingChannel)}>Change channel</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
