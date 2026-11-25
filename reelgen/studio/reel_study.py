@@ -78,7 +78,7 @@ def reel(reel_id: str) -> dict:
 
 @router.get("/reels/{reel_id}/{kind}")
 def reel_file(reel_id: str, kind: str) -> dict:
-    if kind not in ("anatomy", "advice"):
+    if kind not in ("anatomy", "advice", "comments"):
         raise HTTPException(404, "not found")
     return _call("reel_file", reel_id, kind)
 
@@ -203,3 +203,8 @@ def shot(reel_id: str, rnd: str, name: str) -> FileResponse:
     if f is None:
         raise HTTPException(404, "not found")
     return FileResponse(f, media_type="image/jpeg", headers={"Cache-Control": "max-age=3600"})
+
+
+from reelgen.studio.reel_finder import router as _finder_router  # noqa: E402
+
+router.include_router(_finder_router)

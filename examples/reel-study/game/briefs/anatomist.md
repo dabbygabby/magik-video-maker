@@ -40,6 +40,9 @@ screen during the beat ("same" if nothing does).
 - `retention_devices`: everything placed to keep people watching: an open loop, a list counter, a reminder of the
   promise, a pattern interrupt, a new visual, a reveal, a joke, a question to the viewer, a cliffhanger line, a sound
   hit.
+- `genre`: what the reel is about, the way a viewer would shelve it: horror, mystery, tech, business, finance,
+  education, science, comedy, drama, lifestyle, health, news or other. Judge the subject, not the style: a funny reel
+  about money is finance unless the comedy is the point; a ghost story told as a joke is comedy.
 - `ending`: how the reel ends, its last line, what it asks the viewer to do (if anything) and whether the last moment
   leads straight back into the first (`loops`).
 - `structure`: the reel's skeleton in general words, such as "pain, then three fixes, then the result".

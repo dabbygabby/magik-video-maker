@@ -1,7 +1,11 @@
-"""Download an Instagram reel and read its public details with yt-dlp, using the creator's browser login.
+"""Download a reel and read its public details with yt-dlp: an Instagram reel under the creator's browser login, or a
+YouTube Short with no login.
 
-    find_links(text)  ->  [(canonical url, shortcode)]
+    find_links(text)  ->  [(canonical url, code)]       Instagram: the shortcode; YouTube: "yt-<video id>"
     fetch_reel(url, code, input_dir)  ->  {"file": Path, "meta": {...}}
+
+YouTube needs a recent yt-dlp (it solves YouTube's JavaScript challenges with node): set REEL_STUDY_YTDLP to its path
+when the one on PATH is older.
 """
 from __future__ import annotations
 
@@ -15,26 +19,84 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 COOKIES = os.environ.get("REEL_GAME_COOKIES", "edge:Profile 1")
+YTDLP = os.environ.get("REEL_STUDY_YTDLP") or "yt-dlp"
 LINK = re.compile(r"https?://(?:www\.)?instagram\.com/(?:[\w.]+/)?(?:reel|reels|p)/([A-Za-z0-9_-]+)")
+YT_LINK = re.compile(r"https?://(?:(?:www|m)\.)?(?:youtube\.com/(?:shorts/|watch\?(?:[^\s#]*&)?v=)|youtu\.be/)"
+                     r"([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])")
 
 
 class FetchError(Exception):
     pass
 
 
+def platform(url: str) -> str | None:
+    """"youtube", "instagram" or None for a link."""
+    if YT_LINK.search(url or ""):
+        return "youtube"
+    if LINK.search(url or ""):
+        return "instagram"
+    return None
+
+
+def youtube_id(url: str) -> str | None:
+    m = YT_LINK.search(url or "")
+    return m.group(1) if m else None
+
+
+def youtube_url(video_id: str) -> str:
+    return f"https://www.youtube.com/shorts/{video_id}"
+
+
 def find_links(text: str) -> list[tuple[str, str]]:
+    """Every Instagram reel and YouTube Short link in the text, in order, once each."""
+    found = [(m.start(), f"https://www.instagram.com/reel/{m.group(1)}/", m.group(1)) for m in LINK.finditer(text or "")]
+    found += [(m.start(), youtube_url(m.group(1)), f"yt-{m.group(1)}") for m in YT_LINK.finditer(text or "")]
     seen, out = set(), []
-    for m in LINK.finditer(text or ""):
-        code = m.group(1)
+    for _, url, code in sorted(found):
         if code in seen:
             continue
         seen.add(code)
-        out.append((f"https://www.instagram.com/reel/{code}/", code))
+        out.append((url, code))
     return out
 
 
+def youtube_args() -> list[str]:
+    """The start of every YouTube call: no self-update, node for YouTube's JavaScript challenges, no login."""
+    return ["--no-update", "--js-runtimes", "node"]
+
+
 def run_ytdlp(args: list[str], timeout: int = 300, cwd: Path | None = None) -> subprocess.CompletedProcess:   # tests replace it
-    return subprocess.run(["yt-dlp", *args], capture_output=True, text=True, timeout=timeout, cwd=cwd)
+    return subprocess.run([YTDLP, *args], capture_output=True, text=True, timeout=timeout, cwd=cwd)
+
+
+def stats_from_youtube(info: dict) -> dict:
+    """The meta a job keeps from a yt-dlp YouTube info dict; every missing piece is None."""
+    info = info if isinstance(info, dict) else {}
+    up = str(info.get("upload_date") or "")
+    posted = f"{up[:4]}-{up[4:6]}-{up[6:8]}" if re.fullmatch(r"\d{8}", up) else None
+    ts = info.get("timestamp")
+    posted_at = (datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+                 if isinstance(ts, (int, float)) and not isinstance(ts, bool) else
+                 (f"{posted}T00:00:00+00:00" if posted else None))
+    handle = str(info.get("uploader_id") or "").lstrip("@") or None
+    vid = info.get("id")
+    caps = info.get("automatic_captions") if isinstance(info.get("automatic_captions"), dict) else {}
+    dur = info.get("duration")
+    return {"platform": "youtube", "video_id": vid, "url": youtube_url(vid) if vid else None,
+            "creator": handle or info.get("channel_id") or "", "creator_name": info.get("channel") or info.get("uploader") or "",
+            "creator_id": info.get("channel_id"), "creator_url": info.get("uploader_url") or info.get("channel_url"),
+            "subscribers": _int(info.get("channel_follower_count")),
+            "verified": info.get("channel_is_verified") if isinstance(info.get("channel_is_verified"), bool) else None,
+            "views": _int(info.get("view_count")), "likes": _int(info.get("like_count")),
+            "comments": _int(info.get("comment_count")), "shares": None, "reposts": None,
+            "posted": posted, "posted_at": posted_at, "language": info.get("language") or None,
+            "captions_orig": sorted(k[:-5] for k in caps if str(k).endswith("-orig")),
+            "duration": dur if isinstance(dur, (int, float)) and not isinstance(dur, bool) else None,
+            "title": info.get("title") or "", "caption": info.get("description") or "",
+            "tags": [t for t in (info.get("tags") or []) if isinstance(t, str)][:30],
+            "categories": [c for c in (info.get("categories") or []) if isinstance(c, str)],
+            "media_type": info.get("media_type"), "thumbnail": info.get("thumbnail"),
+            "width": _int(info.get("width")), "height": _int(info.get("height"))}
 
 
 def counts_from_pages(folder: Path) -> dict:
@@ -169,7 +231,51 @@ def _error(stderr: str) -> str:
     return (stderr or "yt-dlp failed").strip()[-300:]
 
 
+def _youtube_error(stderr: str) -> str:
+    low = (stderr or "").lower()
+    if "sign in to confirm" in low or "bot" in low:
+        return "YouTube asked to confirm we are not a bot: try again later"
+    if any(w in low for w in ("unsupported", "js", "challenge", "nsig", "signature")):
+        return "this yt-dlp cannot read YouTube any more: update it (or set REEL_STUDY_YTDLP to a newer one)"
+    if "private" in low or "unavailable" in low:
+        return "this Short is private or was removed"
+    return (stderr or "yt-dlp failed").strip()[-300:]
+
+
+def fetch_youtube(url: str, code: str, input_dir: Path, download: bool = True) -> dict:
+    """A YouTube Short: the video (yt-<id>.mp4) and its public details, no login."""
+    input_dir = Path(input_dir)
+    if download:
+        input_dir.mkdir(parents=True, exist_ok=True)
+        args = youtube_args() + ["-f", "bv*[height<=1920]+ba/b", "--merge-output-format", "mp4",
+                                 "-o", str(input_dir.resolve() / f"{code}.%(ext)s"), "--no-simulate", "-J", url]
+    else:
+        args = youtube_args() + ["--skip-download", "-J", url]
+    try:
+        p = run_ytdlp(args)
+    except subprocess.TimeoutExpired as exc:
+        raise FetchError("the download took too long; try again") from exc
+    except FileNotFoundError as exc:
+        raise FetchError("yt-dlp is not installed") from exc
+    if p.returncode != 0:
+        raise FetchError(_youtube_error(p.stderr or ""))
+    try:
+        info = json.loads(p.stdout)
+    except ValueError as exc:
+        raise FetchError("yt-dlp gave no readable details for this link") from exc
+    file = input_dir / f"{code}.mp4" if download else None
+    if download and not file.exists():
+        raise FetchError("the download finished but the video file is missing")
+    meta = stats_from_youtube(info)
+    vid = meta.get("video_id") or youtube_id(url)
+    meta["url"] = youtube_url(vid) if vid else url
+    meta["caption"] = info.get("description") or ""
+    return {"file": file, "meta": meta, "raw": None}
+
+
 def fetch_reel(url: str, code: str, input_dir: Path, download: bool = True) -> dict:
+    if platform(url) == "youtube":
+        return fetch_youtube(url, code, input_dir, download)
     input_dir = Path(input_dir)
     if download:
         input_dir.mkdir(parents=True, exist_ok=True)

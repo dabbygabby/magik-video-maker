@@ -20,6 +20,7 @@ import statistics
 from pathlib import Path
 
 from reelgen.config import ROOT
+from reelgen.voice_examples import reel_genre, study_genres
 
 STUDY = ROOT / "examples" / "reel-study" / "runs"
 MIN_REELS = 3            # a kind's playbook needs this many measured reels of it
@@ -115,8 +116,9 @@ def pool(measures: list[dict]) -> dict | None:
 
 
 def study_reels(runs: Path = STUDY) -> list[dict]:
-    """Every study reel with a camera measure: {"id", "format", "production", "views", "camera"}."""
+    """Every study reel with a camera measure: {"id", "format", "production", "genre", "views", "camera"}."""
     out = []
+    audit = study_genres(Path(runs))
     for folder in sorted(Path(runs).glob("*")):
         cam = _json(folder / "camera.json")
         an = _json(folder / "anatomy.json")
@@ -124,19 +126,26 @@ def study_reels(runs: Path = STUDY) -> list[dict]:
             continue
         meta = _json(folder / "vault" / "reel.json") or {}
         out.append({"id": folder.name, "format": an.get("format") or "", "production": an.get("production") or "",
-                    "views": int(meta.get("views") or 0), "camera": cam})
+                    "genre": reel_genre(folder, an, audit), "views": int(meta.get("views") or 0), "camera": cam})
     return out
 
 
 def pick_reels(kind: dict | None, runs: Path = STUDY, n: int = PICK) -> tuple[list[dict], str]:
-    """The best measured study reels of a kind and how they match: the same production and format when there are at
-    least MIN_REELS of them, else the same production; most viewed first. ([], "") when there are too few."""
+    """The best measured study reels of a kind and how they match: when the kind has a genre, the same genre, production
+    and format when there are at least MIN_REELS of them, else the same genre and production; then the same production
+    and format, else the same production; most viewed first. ([], "") when there are too few."""
     kind = kind or {}
     reels = study_reels(runs)
     prod, fmt = kind.get("production"), kind.get("format")
     both = [r for r in reels if prod and fmt and r["production"] == prod and r["format"] == fmt]
     same = [r for r in reels if prod and r["production"] == prod]
-    for rows, how in ((both, f"{fmt} reels made as {prod}"), (same, f"reels made as {prod}")):
+    tiers = [(both, f"{fmt} reels made as {prod}"), (same, f"reels made as {prod}")]
+    genre = kind.get("genre")
+    if genre:
+        g = [r for r in reels if r["genre"] == genre]
+        tiers = [([r for r in g if r in both], f"{genre} {fmt} reels made as {prod}"),
+                 ([r for r in g if r in same], f"{genre} reels made as {prod}")] + tiers
+    for rows, how in tiers:
         if len(rows) >= MIN_REELS:
             rows = sorted(rows, key=lambda r: -r["views"])[:n]
             return rows, how

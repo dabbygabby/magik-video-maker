@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import genres  # noqa: E402
 from ledger import (HERE, ROOT, RULEBOOK, RUNS, _idnum, claim_result, closeness, entry_view,  # noqa: E402
                     is_waiting, load_rulebook, net)
 
@@ -30,7 +31,7 @@ CREATE TABLE reels(id TEXT PRIMARY KEY, source, creator, views INT, url, format,
     rulebook_version INT, status, rounds INT, scored_rounds TEXT, book_total REAL, twin_total REAL, lead REAL,
     book_ends REAL, twin_ends REAL, hook_book REAL, hook_twin REAL, hook_lead REAL,
     likes INT, comments INT, shares INT, share_rate REAL, views_per_day REAL, followers INT, views_per_follower REAL,
-    posted TEXT, language TEXT, verified INT, reposts INT, like_rate REAL, account_type TEXT);
+    posted TEXT, language TEXT, verified INT, reposts INT, like_rate REAL, account_type TEXT, genre TEXT);
 CREATE TABLE layer_scores(reel, guesser, layer, value REAL);
 CREATE TABLE rounds(reel, round INT, is_hook INT, scored INT, t0 REAL, t1 REAL, actual_said, actual_job,
     actual_summary, notes, book_expected REAL, twin_expected REAL, lead REAL, locked_at, sealed_when_locked INT,
@@ -51,7 +52,7 @@ CREATE TABLE script_versions(script_id, version INT, created, status, rulebook_v
     PRIMARY KEY(script_id, version));
 CREATE TABLE anatomies(reel TEXT PRIMARY KEY, made, model, format, production, duration REAL, hook_type, ending,
     ask, words_per_second REAL, first_word_s REAL, face_share REAL, text_share REAL, turns_per_min REAL,
-    payoff_position REAL, changes_per_10s REAL, json TEXT);
+    payoff_position REAL, changes_per_10s REAL, json TEXT, genre TEXT);
 CREATE TABLE patterns(id TEXT PRIMARY KEY, aspect, applies_to, statement, number, evidence TEXT, against TEXT,
     scope_reels INT, support REAL, strength, status, added, pass INT, last_pass INT, history TEXT);
 CREATE TABLE research_passes(n INT PRIMARY KEY, at, reels TEXT, new TEXT, changed TEXT, kept TEXT, dropped TEXT,
@@ -193,12 +194,13 @@ def _insert_playbook(con, runs: Path, playbook_path: Path, sealed: set) -> None:
         if not isinstance(a, dict):
             continue
         r, m, d = a.get("read") or {}, a.get("measured") or {}, a.get("derived") or {}
-        con.execute("INSERT INTO anatomies VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        con.execute("INSERT INTO anatomies VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (p.parent.name, a.get("made"), a.get("model"), a.get("format"), a.get("production"),
                      m.get("duration_s"), (r.get("hook") or {}).get("type"), (r.get("ending") or {}).get("type"),
                      (r.get("ending") or {}).get("ask"), m.get("words_per_second"), m.get("first_word_s"),
                      d.get("face_share"), d.get("text_share"), d.get("turns_per_min"), d.get("payoff_position"),
-                     (m.get("picture") or {}).get("changes_per_10s"), _jl(a)))
+                     (m.get("picture") or {}).get("changes_per_10s"), _jl(a),
+                     a.get("genre") or _GENRES.get(p.parent.name)))
     pb = _read(playbook_path) if Path(playbook_path).exists() else None
     if not isinstance(pb, dict):
         return
@@ -377,7 +379,7 @@ def _insert_reel(con, rid, reel, rec, status, scored_list, n_rounds) -> None:
     pick = lambda k: rec.get(k) if rec.get(k) not in (None,) else reel.get(k)  # noqa: E731
     book, twin, hook = rec.get("book") or {}, rec.get("twin") or {}, rec.get("hook") or {}
     rounds = n_rounds if n_rounds is not None else rec.get("rounds")
-    con.execute("INSERT INTO reels VALUES (" + "?," * 32 + "?)",
+    con.execute("INSERT INTO reels VALUES (" + "?," * 33 + "?)",
                 (rid, reel.get("source"), pick("creator"), pick("views"), pick("url"), pick("format"),
                  reel.get("duration"), rec.get("played"), pick("rulebook_version"), status, rounds,
                  _jl(scored_list) if scored_list is not None else None,
@@ -386,17 +388,19 @@ def _insert_reel(con, rid, reel, rec, status, scored_list, n_rounds) -> None:
                  _r2(hook.get("book")), _r2(hook.get("twin")), _r2(hook.get("lead")),
                  st.get("likes"), st.get("comments"), st.get("shares"), st.get("share_rate"), st.get("views_per_day"),
                  st.get("followers"), st.get("views_per_follower"), st.get("posted"), st.get("language"),
-                 _b(st.get("verified")), st.get("reposts"), st.get("like_rate"), st.get("account_type")))
+                 _b(st.get("verified")), st.get("reposts"), st.get("like_rate"), st.get("account_type"), _GENRES.get(rid)))
 
 
 _STATS: dict = {}
+_GENRES: dict = {}
 
 
 def build(rulebook_path: Path = RULEBOOK, runs: Path = RUNS, db_path: Path = DB,
           playbook_path: Path | None = None) -> dict:
     rulebook_path, runs, db_path = Path(rulebook_path), Path(runs), Path(db_path)
-    global _STATS
+    global _STATS, _GENRES
     _STATS = _job_stats(JOBS)
+    _GENRES = genres.genres_by_reel(runs)
     book = load_rulebook(rulebook_path)
     tmp = db_path.with_name(f"{db_path.name}.{os.getpid()}.tmp")   # two processes can rebuild at once
     if tmp.exists():
@@ -459,6 +463,18 @@ def sync(rulebook_path: Path = RULEBOOK, runs: Path = RUNS, db_path: Path = DB) 
 
 # ------------------------------------------------------------------ queries
 
+def has_column(db_path: Path, table: str, column: str) -> bool:
+    """True when the table in game.db has the column (False when the db is missing or unreadable)."""
+    try:
+        con = sqlite3.connect(f"{Path(db_path).resolve().as_uri()}?mode=ro", uri=True)
+        try:
+            return any(r[1] == column for r in con.execute(f"PRAGMA table_info({table})"))
+        finally:
+            con.close()
+    except (sqlite3.Error, OSError):
+        return False
+
+
 def connect(db_path: Path = DB) -> sqlite3.Connection:
     con = sqlite3.connect(f"{Path(db_path).resolve().as_uri()}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
@@ -488,7 +504,8 @@ def _reel_dict(r) -> dict:
             "views_per_day": r["views_per_day"], "followers": r["followers"],
             "views_per_follower": _r2(r["views_per_follower"]), "posted": r["posted"], "language": r["language"],
             "verified": None if r["verified"] is None else bool(r["verified"]),
-            "reposts": r["reposts"], "like_rate": _r2(r["like_rate"]), "account_type": r["account_type"]}
+            "reposts": r["reposts"], "like_rate": _r2(r["like_rate"]), "account_type": r["account_type"],
+            "genre": r["genre"] if "genre" in r.keys() else None}
 
 
 def overview(con) -> dict:

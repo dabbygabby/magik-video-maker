@@ -12,6 +12,7 @@ from pathlib import Path
 from reelgen.config import ROOT
 
 STUDY = ROOT / "examples" / "reel-study" / "runs"
+GENRE_MIN = 2   # a genre leads the pick only when the study has at least this many usable reels of it
 LANG = {"hinglish": "hin", "hindi": "hin", "english": "eng"}  # our story language -> the study's code
 
 _END = re.compile(r"[.?!।…][\"'”’)\]]*$")
@@ -48,9 +49,28 @@ def _tokens(reel: dict, folder: Path) -> list[str]:
     return []
 
 
+def study_genres(runs: Path) -> dict[str, str]:
+    """The study's audit list of genres, {reel: genre} (`<runs>/genres.json`); {} when it is missing or bad."""
+    try:
+        rows = _json(Path(runs) / "genres.json").get("reels") or []
+        return {str(r["reel"]): str(r["genre"]).strip().lower() for r in rows
+                if isinstance(r, dict) and r.get("reel") and r.get("genre")}
+    except (OSError, ValueError, AttributeError, TypeError):
+        return {}
+
+
+def reel_genre(folder: Path, anatomy: dict, audit: dict[str, str]) -> str:
+    """A reel's genre: its anatomy's, else the audit list's, else ""."""
+    g = anatomy.get("genre") if isinstance(anatomy, dict) else None
+    if isinstance(g, str) and g.strip():
+        return g.strip().lower()
+    return audit.get(Path(folder).name, "")
+
+
 @lru_cache(maxsize=None)
 def _load(runs: str) -> list[dict]:
     reels = []
+    audit = study_genres(Path(runs))
     for folder in sorted(Path(runs).glob("*")):
         try:
             anatomy = _json(folder / "anatomy.json")
@@ -68,6 +88,7 @@ def _load(runs: str) -> list[dict]:
             "views": int(meta.get("views") or 0),
             "format": anatomy.get("format") or "",
             "production": anatomy.get("production") or "",
+            "genre": reel_genre(folder, anatomy, audit),
             "language": "hin" if lang.startswith("hi") else lang,
             "duration": float(measured.get("duration_s") or meta.get("duration") or 0),
             "text": " ".join(tokens),
@@ -86,12 +107,15 @@ load_reels.cache_clear = _load.cache_clear  # type: ignore[attr-defined]
 
 def pick(kind: dict | None, n: int = 3, exclude: Iterable[str] = (), runs: Path = STUDY,
          min_words: int = 40) -> list[dict]:
-    """The n study reels that best match `kind`: format, then language, then production, then views."""
+    """The n study reels that best match `kind`: format, then language, then production, then views. When the kind has
+    a genre and the study has at least GENRE_MIN usable reels of it, the genre comes first."""
     kind = kind or {}
     skip = set(exclude)
     lang = LANG.get(kind.get("language") or "", kind.get("language"))
     reels = [r for r in load_reels(runs) if r["id"] not in skip and len(r["tokens"]) >= min_words]
-    reels.sort(key=lambda r: (
+    genre = kind.get("genre") or ""
+    lead = bool(genre) and sum(r["genre"] == genre for r in reels) >= GENRE_MIN
+    reels.sort(key=lambda r: ((r["genre"] == genre,) if lead else ()) + (
         bool(kind.get("format")) and r["format"] == kind["format"],
         bool(lang) and r["language"] == lang,
         bool(kind.get("production")) and r["production"] == kind["production"],

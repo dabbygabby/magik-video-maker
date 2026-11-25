@@ -29,6 +29,7 @@ function ThemeToggle() {
 const STUDY_CRUMBS: Record<string, string> = {
   "/reel-study/reels": "Reels",
   "/reel-study/reels/[id]": "Reel",
+  "/reel-study/shortlist": "Shortlist",
   "/reel-study/jobs/[id]": "Run",
   "/reel-study/rulebook": "Beliefs",
   "/reel-study/rulebook/[id]": "Belief",

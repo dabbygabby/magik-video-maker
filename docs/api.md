@@ -87,6 +87,14 @@ The reel-study engine's own API, served by the studio under `/api/reel-study` (`
 | GET | /api/reel-study/reels/{id} | `{reel, layers, rounds}` (screenshot urls point at `/api/reel-study/shots/...`); 404 unknown |
 | GET | /api/reel-study/reels/{id}/anatomy | The reel's anatomy.json; 404 "no anatomy yet" (also while it is played) |
 | GET | /api/reel-study/reels/{id}/advice | The reel's creator advice; 404 "no advice yet" |
+| GET | /api/reel-study/reels/{id}/comments | A studied YouTube reel's top comments sorted by why people wrote them (comments.json); 404 none |
+| GET | /api/reel-study/finder/channels | Every channel's finder view: settings, research profile (Instagram on or skipped and why), counts, this week's approvals against `weekly_cap`, last run, live run |
+| GET | /api/reel-study/finder/{channel} | `{channel, candidates, screened_out}`: each candidate with its stats, rates per 1,000 views, look, language, genre, what it teaches, score and why, `comments_state`, `comments_summary`, `thumb_url`; 404 unknown channel |
+| POST | /api/reel-study/finder/{channel}/run | 202, the run status: search YouTube (and Instagram seeds through the research profile) in the background; 409 while one runs |
+| POST | /api/reel-study/finder/{channel}/approve | FinderIdsRequest `{ids}` -> `{approved: [{id, job_id}], skipped: [{id, why}], week}`; approved reels join the study queue (weekly cap), their comments are read |
+| POST | /api/reel-study/finder/{channel}/reject | FinderIdsRequest `{ids, undo}` -> `{changed}` ("Not for us", or back to new) |
+| POST, GET | /api/reel-study/finder/{channel}/comments/{id} | Start reading a YouTube candidate's comments (202; 400 Instagram; 409 already reading) / the comments file (404 none yet) |
+| GET | /api/reel-study/finder/{channel}/frames/{id}/{n} | One of the three frames the quick check saw (n 1-3) |
 | GET | /api/reel-study/performance?metric= | What goes with doing well (share_rate, views_per_day or views_per_follower); 400 unknown metric |
 | GET | /api/reel-study/playbook?format= | The playbook page data (patterns, numbers, techniques, families, testing, passes, advice, wanted, running runs) |
 | GET | /api/reel-study/wanted | The kinds of reel the game and the playbook are short of |
@@ -96,7 +104,7 @@ The reel-study engine's own API, served by the studio under `/api/reel-study` (`
 | GET | /api/reel-study/jobs/{id} | The whole job.json (stages, rounds, log, result, Instagram stats and their history); 404 unknown |
 | POST | /api/reel-study/jobs/{id}/start, /cancel, /discard, /refresh | Queue it to play (or play again), ask it to stop, discard a ready upload, re-read its Instagram stats |
 | POST | /api/reel-study/jobs/{id}/details | StudyJobDetailsRequest `{creator?, views?, url?, format?, followers?}` (only the fields sent change) -> the job |
-| POST | /api/reel-study/links | StudyLinksRequest `{links}` (any text with Instagram reel links) -> `{added, skipped}`; starts the queue worker |
+| POST | /api/reel-study/links | StudyLinksRequest `{links}` (any text with Instagram reel or YouTube Shorts links) -> `{added, skipped}`; starts the queue worker |
 | POST | /api/reel-study/upload?filename=&creator=&views=&format=&url= | The raw video as the body (not multipart; 300 MB at most) -> the new job (status ready) |
 | GET | /api/reel-study/queue | `{worker, queued, waiting, playing, fetching}` |
 | GET | /api/reel-study/videos/{job_id} | The job's video (range requests; 404 while its reel is played) |

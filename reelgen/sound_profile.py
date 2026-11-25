@@ -20,6 +20,7 @@ from typing import Any, Callable
 
 from reelgen import look_source, styles
 from reelgen.config import ROOT
+from reelgen.voice_examples import GENRE_MIN, reel_genre, study_genres
 
 PROFILE_FILE = "sound_profile.json"
 STUDY_RUNS = ROOT / "examples" / "reel-study" / "runs"
@@ -418,6 +419,7 @@ def study_reels(kind: dict | None, n: int = 3, runs: Path | None = None, jobs: P
                     meta["audio"] = {**(meta.get("audio") or {}), **{k: v for k, v in audio.items() if v is not None}}
                 by_reel[j["reel"]] = meta
     rows = []
+    audit = study_genres(Path(runs))
     for d in sorted(Path(runs).iterdir()):
         an, sd = read_json(d / "anatomy.json"), read_json(d / "sound_design.json")
         if not isinstance(an, dict) or not isinstance(sd, dict) or sd.get("version") != 1:
@@ -432,22 +434,38 @@ def study_reels(kind: dict | None, n: int = 3, runs: Path | None = None, jobs: P
         rows.append({"id": d.name, "creator": meta.get("creator"), "views": meta.get("views") or 0,
                      "url": meta.get("url"), "format": an.get("format"), "production": an.get("production"),
                      "measure": sd, "audio": meta.get("audio"),
-                     "_lang": _lang_ok((an.get("measured") or {}).get("language"), kind.get("language"))})
-    rows.sort(key=lambda r: (r["production"] == kind.get("production"), r["_lang"], r["views"]), reverse=True)
+                     "_lang": _lang_ok((an.get("measured") or {}).get("language"), kind.get("language")),
+                     "_genre": reel_genre(d, an, audit)})
+    genre = kind.get("genre") or ""
+    lead = bool(genre) and sum(r["_genre"] == genre for r in rows) >= GENRE_MIN
+    rows.sort(key=lambda r: ((r["_genre"] == genre,) if lead else ())
+              + (r["production"] == kind.get("production"), r["_lang"], r["views"]), reverse=True)
     for r in rows:
         r.pop("_lang")
+        r.pop("_genre")
     return rows[:max(0, n)]
+
+
+def _genre_of(reel: str, runs: Path | None) -> str:
+    """A study reel's genre (anatomy, else the audit list)."""
+    d = Path(runs or STUDY_RUNS) / reel
+    return reel_genre(d, read_json(d / "anatomy.json") or {}, study_genres(Path(runs or STUDY_RUNS)))
 
 
 def kind_profile(kind: dict | None, n: int = 3, runs: Path | None = None, jobs: Path | None = None) -> dict | None:
     got = study_reels(kind, n, runs, jobs)
     if not got:
         return None
+    genre = kind.get("genre") or ""
+    if genre and all(_genre_of(r["id"], runs) == genre for r in got):
+        label = f"the reel study's {len(got)} best {genre} {kind['format']} reel{'s' if len(got) != 1 else ''}"
+    else:
+        label = f"the reel study's {len(got)} best {kind['format']} reel{'s' if len(got) != 1 else ''}"
     rows = [{"reel": r["id"], "creator": r["creator"], "views": r["views"], "url": r["url"], "audio": r["audio"]}
             for r in got]
     return {
         "source": {"kind": "study", "look": None, "reel_kind": kind,
-                   "label": f"the reel study's {len(got)} best {kind['format']} reel{'s' if len(got) != 1 else ''}"},
+                   "label": label},
         "reels": [{"id": r["id"], "creator": r["creator"], "views": r["views"], "url": r["url"],
                    "seconds": r["measure"].get("duration_s")} for r in got],
         "pooled": pool([r["measure"] for r in got]),

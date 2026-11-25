@@ -19,6 +19,8 @@ import { ReelStats } from "@/components/reel-study/reel-stats";
 import { ReelVideo } from "@/components/reel-study/reel-video";
 import { RoundCard } from "@/components/reel-study/round-card";
 import { JobLink } from "@/components/reel-study/format";
+import { CommentsSummary } from "@/components/reel-study/comments-summary";
+import { useReelComments } from "@/features/reel-study/finder-hooks";
 import { useStudyAdvice, useStudyReel, useStudyStartTask } from "@/features/reel-study/hooks";
 import type { StudyLayers, StudyReel } from "@/lib/api/types";
 
@@ -67,6 +69,17 @@ function Score({ reel, layers }: { reel: StudyReel; layers: StudyLayers | null }
           </Table>
         )}
       </CardContent>
+    </Card>
+  );
+}
+
+function CommentsSection({ id }: { id: string }) {
+  const comments = useReelComments(id);
+  if (!comments.data) return null;
+  return (
+    <Card>
+      <CardHeader><CardTitle>Comments</CardTitle></CardHeader>
+      <CardContent><CommentsSummary data={comments.data} /></CardContent>
     </Card>
   );
 }
@@ -145,6 +158,7 @@ export default function ReelPage() {
               )}
             </div>
           </div>
+          <CommentsSection id={reel.id} />
           <Tabs defaultValue="rounds">
             <TabsList>
               <TabsTrigger value="rounds">Rounds</TabsTrigger>
