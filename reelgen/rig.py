@@ -39,6 +39,38 @@ def gesture_names() -> list[str]:
     return list(gesture_help())
 
 
+CYCLE = "~b"     # a repeating gesture's other pose is in the pose table as "<gesture>~b" (wave, clap, a finger wag...)
+
+
+def gesture_of(name: str) -> dict | None:
+    """The library entry of a planner gesture name ("wave_r" -> the "wave" entry), or None."""
+    g = library()["gestures"]
+    if name in g and not g[name].get("sided"):
+        return g[name]
+    m = _SIDE.match(name)
+    if m and m.group(1) in g and g[m.group(1)].get("sided"):
+        return g[m.group(1)]
+    return None
+
+
+def covers_face(name: str) -> bool:
+    """Does this gesture (or body spot, for a reach) put a hand over part of the face (decision 0038)?"""
+    g = gesture_of(name) or library()["spots"].get(name)
+    return bool(g and g.get("covers_face"))
+
+
+def own_speed(name: str) -> str | None:
+    """The speed a gesture has when the moment doesn't set one (a forehead slap snaps, wiping a tear is slow)."""
+    g = gesture_of(name)
+    return (g or {}).get("speed") or None
+
+
+def cycle_period(name: str) -> float | None:
+    """Seconds one round trip of a repeating gesture takes (a wave, a clap), or None for a held pose."""
+    c = (gesture_of(name) or {}).get("cycle")
+    return float(c["period"]) if isinstance(c, dict) and c.get("period") else None
+
+
 def spot_names() -> list[str]:
     return list(library()["spots"])
 
@@ -122,28 +154,38 @@ def profile_pose(pose: dict) -> dict:
     return out
 
 
+def _gesture_poses(g: dict, profile: bool) -> list[tuple[str, dict]]:
+    """("", the gesture's pose) and, for a repeating gesture, (CYCLE, its other pose), as the library writes them
+    (the right arm's version of a sided one). A side-view rig uses the gesture's `profile` numbers on top."""
+    base = {**g["pose"], **((g.get("profile") or {}) if profile else {})}
+    out = [("", base)]
+    c = g.get("cycle")
+    if isinstance(c, dict) and isinstance(c.get("pose"), dict):
+        out.append((CYCLE, {**base, **c["pose"], **((c.get("profile") or {}) if profile else {})}))
+    return out
+
+
 def poses_for(rig: dict) -> dict[str, dict]:
     s = scale_of(rig)
-    if is_profile(rig):
-        table: dict[str, dict] = {STANCE: dict(PROFILE), "standing": dict(PROFILE)}
-        for name, g in library()["gestures"].items():
-            base = _scaled(g["pose"], s)
-            if g.get("sided"):
-                table[f"{name}_r"] = {"from": STANCE, **profile_pose(base)}
-                table[f"{name}_l"] = {"from": STANCE, **profile_pose(_swap_sides(base))}
-            else:
-                table[name] = {"from": STANCE, **profile_pose(base)}
-        return table
-    table = {STANCE: {}, "standing": {}}
+    prof = is_profile(rig)
+    table: dict[str, dict] = {STANCE: dict(PROFILE), "standing": dict(PROFILE)} if prof else {STANCE: {}, "standing": {}}
     for name, g in library()["gestures"].items():
-        base = _scaled(g["pose"], s)
-        if g.get("sided"):
-            table[f"{name}_r"] = {"from": STANCE, **base}
-            table[f"{name}_l"] = {"from": STANCE, **mirror(base)}
-        else:
-            table[name] = {"from": STANCE, **base}
-    for name, st in (rig.get("stances") or {}).items():
-        table[name] = st["pose"]
+        for suffix, pose in _gesture_poses(g, prof):
+            base = _scaled(pose, s)
+            if prof:
+                if g.get("sided"):
+                    table[f"{name}_r{suffix}"] = {"from": STANCE, **profile_pose(base)}
+                    table[f"{name}_l{suffix}"] = {"from": STANCE, **profile_pose(_swap_sides(base))}
+                else:
+                    table[f"{name}{suffix}"] = {"from": STANCE, **profile_pose(base)}
+            elif g.get("sided"):
+                table[f"{name}_r{suffix}"] = {"from": STANCE, **base}
+                table[f"{name}_l{suffix}"] = {"from": STANCE, **mirror(base)}
+            else:
+                table[f"{name}{suffix}"] = {"from": STANCE, **base}
+    if not prof:
+        for name, st in (rig.get("stances") or {}).items():
+            table[name] = st["pose"]
     return table
 
 
@@ -169,8 +211,20 @@ def point_reach(x: float, y: float, hand: str, shape: str = "open") -> dict:
     return {f"reach_{hand}": [round(x, 1), round(y, 1)], f"hand_{hand}": shape}
 
 
+FRAME = 1 / 30
+
+
 def track(start: float, items: list[dict], antic: dict | None = None) -> list[dict]:
-    """The pose keys of a rigged actor over a group: [{t, pose, dur, ease, part?}], the first key its stance.
+    """The pose keys of a rigged actor over a group: [{t, pose, dur, ease, part?, size?}], the first key its stance.
+
+    An item is {t, pose, hold} plus, from its acting choices (reelgen/acting.py, decision 0038; all optional):
+      in, out      seconds the move takes to arrive and to let go (its `speed`; IN and OUT when not given),
+      ease         the arrival's ease ("inOut" for a slow move; "back" for a gesture, "inOut" for a reach otherwise),
+      antic        how much longer (or shorter) than the rulebook's its wind-up is (a snap still winds up, 2 frames),
+      size         how far it goes: its offset from the stance times this (hose.js `size`; a reached hand still lands),
+      accent       seconds a big move holds its extreme (`extreme`: the size there) before it settles into the pose
+                   over `settle` seconds,
+      cycle        {pose, period}: a repeating gesture goes back and forth to that pose while it holds (a wave).
 
     `antic` {share, dur} (the rulebook's motion_anticipation and motion_anticipation_dur, decision 0037) puts an
     anticipation key before every move: for `dur` seconds before it the body goes `share` of the move the other way
@@ -179,20 +233,56 @@ def track(start: float, items: list[dict], antic: dict | None = None) -> list[di
     keys = [{"t": round(start, 3), "pose": STANCE}]
     share = float((antic or {}).get("share") or 0.0)
     a_dur = float((antic or {}).get("dur") or 0.0) if share > 0 else 0.0
-    evs = sorted(({**it, "t": max(float(it["t"]), start + a_dur)} for it in items), key=lambda it: it["t"])
+
+    def wind(it) -> float:
+        return max(2 * FRAME, a_dur * float(it.get("antic") or 1.0)) if a_dur > 0 else 0.0
+
+    evs = sorted(({**it, "t": max(float(it["t"]), start + wind(it))} for it in items), key=lambda it: it["t"])
+
+    def sized(key: dict, m) -> dict:
+        if m is not None and abs(float(m) - 1.0) > 1e-6:
+            key["size"] = round(float(m), 3)
+        return key
+
     for i, it in enumerate(evs):
         t = it["t"]
         hold = max(float(it.get("hold", 0.8)), 0.2)
+        d_in, d_out = float(it.get("in") or IN), float(it.get("out") or OUT)
+        size = it.get("size")
         sparse = isinstance(it["pose"], dict)
         pose = {"from": STANCE, **it["pose"]} if sparse else it["pose"]   # a reach keeps the body's stance (seated stays seated)
-        if a_dur > 0:
-            keys.append({"t": round(t - a_dur, 3), "pose": pose, "dur": round(a_dur, 3), "ease": "inOut",
-                         "part": -round(share, 3)})
-        keys.append({"t": round(t, 3), "pose": pose, "dur": IN, "ease": "inOut" if sparse else "back"})
-        out_t = t + IN + hold
-        if i + 1 < len(evs) and evs[i + 1]["t"] - a_dur < out_t:      # the next move (its wind-up) comes first
+        aw = wind(it)
+        if aw > 0:
+            keys.append(sized({"t": round(t - aw, 3), "pose": pose, "dur": round(aw, 3), "ease": "inOut",
+                               "part": -round(share, 3)}, size))
+        out_t = t + d_in + hold
+        nxt = evs[i + 1]["t"] - wind(evs[i + 1]) if i + 1 < len(evs) else None
+        end = min(out_t, nxt) if nxt is not None else out_t          # the hold ends here (a cycle stops by then)
+        acc = float(it.get("accent") or 0.0)
+        if acc > 0 and not sparse:
+            # an accent: it hits its extreme, holds it a few frames, then settles into the pose
+            settle = max(2 * FRAME, min(float(it.get("settle") or 0.2), end - t - d_in - acc))
+            keys.append(sized({"t": round(t, 3), "pose": pose, "dur": round(d_in, 3), "ease": "snap"},
+                              it.get("extreme", size)))
+            if t + d_in + acc < end - FRAME:
+                keys.append(sized({"t": round(t + d_in + acc, 3), "pose": pose, "dur": round(settle, 3),
+                                   "ease": "inOut"}, size))
+            arrived = t + d_in + acc + settle
+        else:
+            keys.append(sized({"t": round(t, 3), "pose": pose, "dur": round(d_in, 3),
+                               "ease": it.get("ease") or ("inOut" if sparse else "back")}, size))
+            arrived = t + d_in
+        cyc = it.get("cycle")
+        if isinstance(cyc, dict) and cyc.get("pose") and float(cyc.get("period") or 0) > 0:
+            half = float(cyc["period"]) / 2
+            n = int((end - arrived) / half + 1e-6)
+            n -= n % 2                                                   # it ends back on the gesture's own pose
+            for k in range(n):
+                keys.append(sized({"t": round(arrived + k * half, 3), "pose": cyc["pose"] if k % 2 == 0 else pose,
+                                   "dur": round(half, 3), "ease": "inOut"}, size))
+        if nxt is not None and nxt < out_t:                              # the next move (its wind-up) comes first
             continue
-        keys.append({"t": round(out_t, 3), "pose": STANCE, "dur": OUT, "ease": "inOut"})
+        keys.append({"t": round(out_t, 3), "pose": STANCE, "dur": round(d_out, 3), "ease": "inOut"})
     keys.sort(key=lambda k: k["t"])
     return keys
 

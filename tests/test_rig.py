@@ -32,7 +32,7 @@ def test_gesture_help():
     for n in R.LEGACY + ("point", "arm_raise"):
         assert n not in h
     assert "shrug" in h and R.gesture_names() == list(h)
-    assert set(R.spot_names()) == {"head", "ear", "chin", "chest", "hip"}
+    assert set(R.spot_names()) == {"head", "ear", "chin", "chest", "hip", "mouth", "forehead", "heart"}   # + decision 0038
 
 
 def test_poses_for(arjun):

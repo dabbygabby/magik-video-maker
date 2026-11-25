@@ -75,6 +75,9 @@ def apply(cfg: dict, look: str | None) -> dict:
     dial = cartoon(look)
     if dial and out.get(ks.DIAL_KEY) != dial[0]:
         out = {**out, ks.DIAL_KEY: dial[0]}
+    st = steps(look)
+    if st and out.get(STEPS_KEY) != st[0]:
+        out = {**out, STEPS_KEY: st[0]}
     return out
 
 
@@ -131,6 +134,34 @@ def cartoon(look: str | None) -> tuple[float, str] | None:
     return (v, "read from its motion notes") if v is not None else None
 
 
+# ------------------------------------------------------------------------------------------------ on twos
+# A look may animate its characters on twos (decision 0038): style.json `style.on_twos` true (or 2, or 3 for threes)
+# steps every character's poses every that many frames while the camera stays smooth (kit.js stepTl); false or
+# nothing keeps them on ones. The look writer judges it from the references; it isn't measured from reels: a whole
+# frame's change is mostly the camera and the cuts, so a held character pose doesn't show in media.py's numbers.
+STEPS_KEY = "motion_steps"
+
+
+def steps(look: str | None) -> tuple[int, str] | None:
+    """(poses step every this many frames, where it came from), or None when the look doesn't say."""
+    if not look:
+        return None
+    v = _look_style(look).get("on_twos")
+    if v is True:
+        return 2, "set by the look"
+    if v is False:
+        return 1, "set by the look"
+    if isinstance(v, int) and not isinstance(v, bool) and v in (1, 2, 3):
+        return v, "set by the look"
+    return None
+
+
+def steps_text(n: int) -> str:
+    return {1: "on ones: a new pose every frame",
+            2: "on twos: a new pose every other frame (about 15 a second); the camera stays smooth",
+            3: "on threes: a new pose every third frame (10 a second); the camera stays smooth"}.get(n, f"every {n} frames")
+
+
 def dial_text(value: float) -> str:
     """"grounded storybook" ... "rubbery cartoon" for a dial value."""
     return ("grounded storybook" if value < 0.35 else "a little cartoony" if value < 0.65 else "rubbery cartoon")
@@ -141,6 +172,9 @@ def describe(m: dict | None, look: str | None = None) -> list[dict]:
     dial = cartoon(look) if look else None
     extra = [{"label": "Characters", "value": f"{dial_text(dial[0])} ({dial[0]:g}, {dial[1]}): wind-ups, overshoot and "
                                               f"squash at {round(ks.dial_factor(dial[0]) * 100)}% of the rulebook's"}] if dial else []
+    st = steps(look) if look else None
+    if st:
+        extra.append({"label": "Poses", "value": steps_text(st[0])})
     if not m:
         return extra
     n = numbers(m)

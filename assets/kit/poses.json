@@ -219,6 +219,742 @@
     "head_tilt": 3,
     "lean": 1
    }
+  },
+  "hand_to_chin": {
+   "help": "fist under the chin, the other arm across the belly: thinking it over",
+   "sided": true,
+   "legacy": false,
+   "speed": "slow",
+   "pose": {
+    "reach_r": [
+     "chin",
+     -14,
+     12
+    ],
+    "hand_r": "fist",
+    "layer_arm_r": "top",
+    "wrist_r": 0,
+    "reach_l": [
+     "chest",
+     30,
+     70
+    ],
+    "elbow_side_l": "down",
+    "hand_l": "open",
+    "head_tilt": 5,
+    "head_nod": 2,
+    "face": {
+     "mouth": "closed",
+     "brows": 3
+    }
+   }
+  },
+  "hand_over_mouth": {
+   "help": "flat hand over the mouth: shock, oops, said too much",
+   "sided": true,
+   "legacy": false,
+   "covers_face": true,
+   "speed": "quick",
+   "pose": {
+    "reach_r": [
+     "chin",
+     -6,
+     -30
+    ],
+    "hand_r": "open",
+    "layer_arm_r": "top",
+    "wrist_r": 0,
+    "shrug": 4,
+    "shoulder_l": 8,
+    "elbow_l": -10,
+    "face": {
+     "mouth": "closed",
+     "eyes": 1.15,
+     "brows": -6
+    }
+   }
+  },
+  "wipe_tear": {
+   "help": "knuckle wipes under one eye, head down: sad, touched, trying not to cry",
+   "sided": true,
+   "legacy": false,
+   "covers_face": true,
+   "speed": "slow",
+   "profile": {
+    "reach_r": [
+     "head",
+     34,
+     34
+    ]
+   },
+   "cycle": {
+    "pose": {
+     "reach_r": [
+      "head",
+      36,
+      44
+     ]
+    },
+    "period": 0.5,
+    "profile": {
+     "reach_r": [
+      "head",
+      38,
+      40
+     ]
+    }
+   },
+   "pose": {
+    "reach_r": [
+     "head",
+     24,
+     44
+    ],
+    "hand_r": "fist",
+    "layer_arm_r": "top",
+    "wrist_r": 0,
+    "head_nod": 6,
+    "head_tilt": 4,
+    "shrug": -3,
+    "shoulder_l": 5,
+    "elbow_l": -8,
+    "face": {
+     "mouth": "closed",
+     "brows": 4
+    }
+   }
+  },
+  "rub_hands": {
+   "help": "hands rubbed together in front of the belly: scheming, eager, cold",
+   "sided": false,
+   "legacy": false,
+   "cycle": {
+    "pose": {
+     "reach_r": [
+      "hand_l",
+      8,
+      8
+     ]
+    },
+    "period": 0.3
+   },
+   "pose": {
+    "reach_l": [
+     "chest",
+     -6,
+     60
+    ],
+    "hand_l": "open",
+    "reach_r": [
+     "hand_l",
+     8,
+     -6
+    ],
+    "hand_r": "open",
+    "head_nod": 2,
+    "head_tilt": 4,
+    "face": {
+     "mouth": "half",
+     "brows": -3
+    }
+   },
+   "profile": {
+    "reach_l": [
+     "chest",
+     46,
+     48
+    ],
+    "elbow_side_l": "down",
+    "elbow_side_r": "down"
+   }
+  },
+  "clenched_fists": {
+   "help": "both fists tight at the sides, shoulders up: anger, holding it in, determination",
+   "sided": false,
+   "legacy": false,
+   "cycle": {
+    "pose": {
+     "shrug": 7.5
+    },
+    "period": 0.12
+   },
+   "pose": {
+    "shoulder_l": 16,
+    "elbow_l": 22,
+    "hand_l": "fist",
+    "shoulder_r": 16,
+    "elbow_r": 22,
+    "hand_r": "fist",
+    "shrug": 6,
+    "head_nod": 3,
+    "crunch": 2,
+    "face": {
+     "mouth": "closed",
+     "brows": 9
+    }
+   }
+  },
+  "hug_self": {
+   "help": "arms crossed over the chest, hands on the upper arms, hunched: cold, scared, alone",
+   "sided": false,
+   "legacy": false,
+   "profile": {
+    "reach_l": [
+     "chest",
+     40,
+     12
+    ],
+    "reach_r": [
+     "chest",
+     40,
+     30
+    ]
+   },
+   "pose": {
+    "reach_l": [
+     "shoulder_r",
+     -4,
+     34
+    ],
+    "hand_l": "open",
+    "reach_r": [
+     "shoulder_l",
+     4,
+     34
+    ],
+    "hand_r": "open",
+    "layer_arm_r": "top",
+    "shrug": 8,
+    "head_nod": 8,
+    "crunch": 6,
+    "face": {
+     "mouth": "closed",
+     "brows": -4
+    }
+   }
+  },
+  "scratch_head": {
+   "help": "hand scratching the head: confused, embarrassed, what now",
+   "sided": true,
+   "legacy": false,
+   "speed": "quick",
+   "cycle": {
+    "pose": {
+     "reach_r": [
+      "ear_r",
+      18,
+      -8
+     ]
+    },
+    "period": 0.25
+   },
+   "pose": {
+    "reach_r": [
+     "ear_r",
+     8,
+     -18
+    ],
+    "hand_r": "open",
+    "layer_arm_r": "top",
+    "wrist_r": 10,
+    "head_tilt": 6,
+    "shoulder_l": 6,
+    "elbow_l": -8,
+    "face": {
+     "mouth": "half",
+     "brows": -4
+    }
+   }
+  },
+  "facepalm": {
+   "help": "hand over the forehead and eyes, head drops into it: oh no, how embarrassing",
+   "sided": true,
+   "legacy": false,
+   "covers_face": true,
+   "profile": {
+    "reach_r": [
+     "head",
+     30,
+     -12
+    ]
+   },
+   "pose": {
+    "reach_r": [
+     "eyes",
+     0,
+     2
+    ],
+    "hand_r": "open",
+    "layer_arm_r": "top",
+    "wrist_r": 0,
+    "head_nod": 8,
+    "shrug": 3,
+    "shoulder_l": 6,
+    "elbow_l": -8,
+    "face": {
+     "mouth": "closed",
+     "brows": 6
+    }
+   }
+  },
+  "cover_ears": {
+   "help": "both hands flat over the ears, head pulled in: too loud, don't want to hear it",
+   "sided": false,
+   "legacy": false,
+   "pose": {
+    "reach_l": [
+     "ear_l",
+     -24,
+     8
+    ],
+    "hand_l": "open",
+    "reach_r": [
+     "ear_r",
+     24,
+     8
+    ],
+    "hand_r": "open",
+    "layer_arm_l": "top",
+    "layer_arm_r": "top",
+    "shrug": 10,
+    "head_nod": 4,
+    "face": {
+     "mouth": "closed",
+     "brows": 5,
+     "eyes": 0.6
+    }
+   }
+  },
+  "shh": {
+   "help": "index finger upright on the lips: quiet, a secret",
+   "sided": true,
+   "legacy": false,
+   "covers_face": true,
+   "pose": {
+    "reach_r": [
+     "chin",
+     -4,
+     -30
+    ],
+    "hand_r": "point",
+    "layer_arm_r": "top",
+    "wrist_r": 0,
+    "head_tilt": 3,
+    "shoulder_l": 8,
+    "elbow_l": -10,
+    "face": {
+     "mouth": "closed",
+     "brows": -3
+    }
+   }
+  },
+  "beckon": {
+   "help": "forearm up, palm up, fingers curling in: come here",
+   "sided": true,
+   "legacy": false,
+   "speed": "quick",
+   "cycle": {
+    "pose": {
+     "wrist_r": 38
+    },
+    "period": 0.35
+   },
+   "pose": {
+    "shoulder_r": 28,
+    "elbow_r": 112,
+    "wrist_r": 0,
+    "hand_r": "open",
+    "palm_r": "in",
+    "shoulder_l": 8,
+    "elbow_l": -10,
+    "head_tilt": 4,
+    "face": {
+     "mouth": "half",
+     "brows": -3
+    }
+   }
+  },
+  "arms_crossed": {
+   "help": "arms folded over the chest, chin up: defiant, unimpressed, waiting",
+   "sided": false,
+   "legacy": false,
+   "pose": {
+    "reach_l": [
+     "chest",
+     36,
+     20
+    ],
+    "hand_l": "fist",
+    "reach_r": [
+     "chest",
+     -36,
+     42
+    ],
+    "hand_r": "fist",
+    "layer_arm_r": "top",
+    "head_nod": -4,
+    "shrug": 2,
+    "face": {
+     "mouth": "closed",
+     "brows": 4
+    }
+   }
+  },
+  "hands_on_hips": {
+   "help": "both fists on the hips, chest out: confident, impatient, scolding",
+   "sided": false,
+   "legacy": false,
+   "pose": {
+    "reach_l": [
+     "hip_l",
+     -22,
+     -4
+    ],
+    "hand_l": "fist",
+    "elbow_side_l": "out",
+    "reach_r": [
+     "hip_r",
+     22,
+     -4
+    ],
+    "hand_r": "fist",
+    "elbow_side_r": "out",
+    "head_nod": -3,
+    "crunch": -3,
+    "face": {
+     "mouth": "closed",
+     "brows": 3
+    }
+   }
+  },
+  "wave": {
+   "help": "forearm up beside the head, open hand swinging: hello, goodbye, over here",
+   "sided": true,
+   "legacy": false,
+   "profile": {
+    "shoulder_r": 70,
+    "elbow_r": 80
+   },
+   "cycle": {
+    "pose": {
+     "wrist_r": 30,
+     "elbow_r": 82
+    },
+    "period": 0.4,
+    "profile": {
+     "wrist_r": 30,
+     "elbow_r": 66
+    }
+   },
+   "pose": {
+    "shoulder_r": 100,
+    "elbow_r": 100,
+    "wrist_r": 0,
+    "hand_r": "open",
+    "shoulder_l": 8,
+    "elbow_l": -10,
+    "head_tilt": 5,
+    "face": {
+     "mouth": "half",
+     "brows": -4
+    }
+   }
+  },
+  "clap": {
+   "help": "hands meet in front of the chest and come apart: applause, delight, yes",
+   "sided": false,
+   "legacy": false,
+   "speed": "quick",
+   "cycle": {
+    "pose": {
+     "reach_l": [
+      "chest",
+      -22,
+      34
+     ],
+     "reach_r": [
+      "chest",
+      22,
+      34
+     ]
+    },
+    "period": 0.3,
+    "profile": {
+     "reach_l": [
+      "chest",
+      40,
+      -4
+     ],
+     "reach_r": [
+      "chest",
+      50,
+      44
+     ]
+    }
+   },
+   "pose": {
+    "reach_l": [
+     "chest",
+     -5,
+     22
+    ],
+    "hand_l": "open",
+    "reach_r": [
+     "chest",
+     5,
+     22
+    ],
+    "hand_r": "open",
+    "head_nod": -2,
+    "face": {
+     "mouth": "open",
+     "brows": -6
+    },
+    "elbow_side_l": "out",
+    "elbow_side_r": "out"
+   },
+   "profile": {
+    "reach_l": [
+     "chest",
+     44,
+     20
+    ],
+    "reach_r": [
+     "chest",
+     44,
+     20
+    ],
+    "elbow_side_l": "down",
+    "elbow_side_r": "down"
+   }
+  },
+  "namaste": {
+   "help": "palms pressed together upright, a small bow: greeting, respect, thanks",
+   "sided": false,
+   "legacy": false,
+   "speed": "slow",
+   "profile": {
+    "reach_l": [
+     "chest",
+     44,
+     -12
+    ],
+    "elbow_side_l": "down",
+    "reach_r": [
+     "chest",
+     44,
+     -12
+    ],
+    "elbow_side_r": "down",
+    "wrist_l": 0,
+    "wrist_r": 0
+   },
+   "pose": {
+    "reach_l": [
+     "chest",
+     -3,
+     -10
+    ],
+    "hand_l": "open",
+    "elbow_side_l": "down",
+    "reach_r": [
+     "chest",
+     3,
+     -10
+    ],
+    "hand_r": "open",
+    "elbow_side_r": "down",
+    "head_nod": 8,
+    "lean": 0,
+    "face": {
+     "mouth": "closed",
+     "brows": -2
+    },
+    "wrist_l": 30,
+    "wrist_r": 30
+   }
+  },
+  "pleading": {
+   "help": "palms joined and held out low, shaking a little: please, I beg you",
+   "sided": false,
+   "legacy": false,
+   "profile": {
+    "reach_l": [
+     "chest",
+     44,
+     24
+    ],
+    "elbow_side_l": "down",
+    "reach_r": [
+     "chest",
+     44,
+     24
+    ],
+    "elbow_side_r": "down",
+    "wrist_l": 0,
+    "wrist_r": 0
+   },
+   "cycle": {
+    "pose": {
+     "reach_l": [
+      "chest",
+      -3,
+      24
+     ],
+     "reach_r": [
+      "chest",
+      3,
+      24
+     ]
+    },
+    "period": 0.3,
+    "profile": {
+     "reach_l": [
+      "chest",
+      44,
+      16
+     ],
+     "reach_r": [
+      "chest",
+      44,
+      16
+     ]
+    }
+   },
+   "pose": {
+    "reach_l": [
+     "chest",
+     -3,
+     34
+    ],
+    "hand_l": "open",
+    "elbow_side_l": "down",
+    "reach_r": [
+     "chest",
+     3,
+     34
+    ],
+    "hand_r": "open",
+    "elbow_side_r": "down",
+    "head_tilt": 8,
+    "head_nod": 4,
+    "face": {
+     "mouth": "half",
+     "brows": -8,
+     "eyes": 1.12
+    },
+    "wrist_l": 30,
+    "wrist_r": 30
+   }
+  },
+  "tauba": {
+   "help": "both hands on the earlobes, head bowed, rocking: sorry, tauba tauba",
+   "sided": false,
+   "legacy": false,
+   "cycle": {
+    "pose": {
+     "head_tilt": 6
+    },
+    "period": 0.5
+   },
+   "pose": {
+    "reach_l": [
+     "ear_l",
+     -4,
+     30
+    ],
+    "hand_l": "fist",
+    "reach_r": [
+     "ear_r",
+     4,
+     30
+    ],
+    "hand_r": "fist",
+    "layer_arm_l": "top",
+    "layer_arm_r": "top",
+    "head_nod": 8,
+    "head_tilt": -6,
+    "shrug": 3,
+    "face": {
+     "mouth": "closed",
+     "brows": -6
+    }
+   }
+  },
+  "hand_on_heart": {
+   "help": "open hand flat on the chest over the heart: I swear, sincerely",
+   "sided": true,
+   "legacy": false,
+   "speed": "slow",
+   "pose": {
+    "reach_r": [
+     "chest",
+     24,
+     -6
+    ],
+    "hand_r": "open",
+    "layer_arm_r": "top",
+    "wrist_r": 0,
+    "head_nod": 3,
+    "head_tilt": 3,
+    "shoulder_l": 6,
+    "elbow_l": -8,
+    "face": {
+     "mouth": "half",
+     "brows": -3
+    }
+   }
+  },
+  "finger_wag": {
+   "help": "forearm up in front, finger wagging: no no, scolding",
+   "sided": true,
+   "legacy": false,
+   "speed": "quick",
+   "cycle": {
+    "pose": {
+     "wrist_r": 22
+    },
+    "period": 0.22
+   },
+   "pose": {
+    "shoulder_r": 34,
+    "elbow_r": 140,
+    "wrist_r": -16,
+    "hand_r": "point",
+    "shoulder_l": 8,
+    "elbow_l": -10,
+    "head_tilt": -4,
+    "face": {
+     "mouth": "half",
+     "brows": 5
+    }
+   }
+  },
+  "forehead_slap": {
+   "help": "palm slapped on the forehead, head knocked back: arre yaar, forgot",
+   "sided": true,
+   "legacy": false,
+   "covers_face": true,
+   "speed": "snap",
+   "pose": {
+    "reach_r": [
+     "eyes",
+     40,
+     -20
+    ],
+    "hand_r": "open",
+    "layer_arm_r": "top",
+    "wrist_r": 0,
+    "head_nod": -5,
+    "shrug": 4,
+    "shoulder_l": 6,
+    "elbow_l": -8,
+    "face": {
+     "mouth": "open",
+     "brows": -9,
+     "eyes": 1.1
+    }
+   }
   }
  },
  "spots": {
@@ -256,6 +992,29 @@
    "dx": 22,
    "dy": -4,
    "hand": "fist"
+  },
+  "mouth": {
+   "help": "hand over the mouth, as when shocked or hushing",
+   "anchor": "chin",
+   "dx": -4,
+   "dy": -22,
+   "hand": "open",
+   "covers_face": true
+  },
+  "forehead": {
+   "help": "hand on the forehead, as when slapping it or checking a fever",
+   "anchor": "eyes",
+   "dx": 40,
+   "dy": -20,
+   "hand": "open",
+   "covers_face": true
+  },
+  "heart": {
+   "help": "hand flat on the chest over the heart",
+   "anchor": "chest",
+   "dx": 24,
+   "dy": -6,
+   "hand": "open"
   }
  }
 }

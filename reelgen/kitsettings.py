@@ -61,6 +61,25 @@ GRAMMAR_DEFAULTS: dict = {
 }
 KIT_DEFAULTS.update(GRAMMAR_DEFAULTS)
 
+# --- acting choices (rule animation.acting-choices, decision 0038): each move's `speed` and `size` from the
+# storyboard, an accent on big moves, poses on twos per look. kit.js keeps the same numbers in its `ACTING` table.
+ACTING_DEFAULTS: dict = {
+    "acting_speed_snap": 0.35,   # a snap arrives in this share of a normal move's time (about 0.1 s); it lets go
+    "acting_speed_quick": 0.6,   # ... in the square root of it, and its wind-up and settle scale the same way
+    "acting_speed_slow": 2.6,    # a slow move: about 0.7 s in
+    "acting_size_small": 0.6,    # how far a move goes, times its normal amount (a listener's small reaction)
+    "acting_size_big": 1.5,
+    "acting_size_huge": 2.0,
+    "acting_size_max": 2.2,      # no move goes further than this many times its normal amount (with the push and the dial)
+    "acting_push": 0.2,          # a snap's extreme goes this much further, a quick one half as much
+    "acting_accent_big": 2,      # frames a big move holds its extreme before it settles into the pose
+    "acting_accent_huge": 4,
+    "acting_dial": 1.0,          # the look's cartoony dial's share of every size (with_dial sets it; not a rule)
+    "motion_steps": 1,           # poses step every this many frames: 1 on ones, 2 on twos (a look says), 3 on threes
+    "walk_mood_amount": 1.0,     # how strongly a walk's mood changes it (0 a plain walk)
+}
+KIT_DEFAULTS.update(ACTING_DEFAULTS)
+
 # The per-look cartoony dial (0 grounded storybook ... 1 rubbery cartoon; reelgen/look_motion.py sets it per look).
 # It scales the amounts of the grammar; 0.5 plays them as written. Python only: the page gets the scaled numbers.
 DIAL_KEY = "motion_cartoon"
@@ -79,13 +98,15 @@ def dial_factor(dial: float) -> float:
 
 
 def with_dial(cfg: dict | None) -> dict:
-    """The config with the grammar amounts scaled by the look's cartoony dial (unchanged at the default 0.5)."""
+    """The config with the grammar amounts scaled by the look's cartoony dial (unchanged at the default 0.5). The dial
+    also scales how far every acting move goes (decision 0038), by the square root of its factor: `acting_dial`."""
     cfg = dict(cfg or {})
     f = dial_factor(get(cfg, DIAL_KEY))
     if abs(f - 1.0) < 1e-9:
         return cfg
     for k in DIAL_SCALED:
         cfg[k] = round(float(get(cfg, k)) * f, 4)
+    cfg["acting_dial"] = round(float(get(cfg, "acting_dial")) * f ** 0.5, 4)
     return cfg
 
 

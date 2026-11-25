@@ -1,5 +1,5 @@
 {
- "version": 16,
+ "version": 17,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -1369,7 +1369,7 @@
     {
      "section": "s5_plan_script.directing",
      "order": 40,
-     "text": "- **A `jointed` character has arms that bend.** Give it the named gestures in `acting` (they are in the vocabulary above, marked `jointed`): explaining with an open palm, a shrug, counting on its fingers, grabbing its head, slumping, a fist pump, a hand to the ear for a call, holding something up. Use the `reach` action when a hand must go somewhere exact: a spot on its own body, or a prop in the shot that nobody holds. Use one of these on most lines where that character talks or reacts, a different one each time. They only work while it stands or sits in `front` view, so keep a gesturing character in `front`. Never give them to a character that is not `jointed`."
+     "text": "- **A `jointed` character has arms that bend.** Give it the named gestures in `acting` (they are in the vocabulary above, marked `jointed`): explaining with an open palm, a shrug, counting on its fingers, grabbing its head, slumping, a fist pump, a hand to the ear for a call, holding something up, a hand to the chin, a hand over the mouth, wiping a tear, rubbing its hands, clenched fists, hugging itself, scratching its head, a facepalm, covering its ears, \"shh\", beckoning, crossed arms, hands on hips, a wave, a clap, and the Indian ones: namaste, pleading hands, touching its ears in apology (tauba), a hand on the heart (kasam), a finger wag (\"nahi nahi\") and a forehead slap (\"arre yaar\"). A wave, a clap, rubbing hands, a finger wag, beckoning, scratching and pleading repeat for as long as they hold. Use the `reach` action when a hand must go somewhere exact: a spot on its own body, or a prop in the shot that nobody holds. Use one of these on most lines where that character talks or reacts, a different one each time. They only work while it stands or sits in `front` view, so keep a gesturing character in `front`. Never give them to a character that is not `jointed`."
     }
    ],
    "settings": [],
@@ -1383,6 +1383,40 @@
      "version": 3,
      "date": "2026-11-21",
      "change": "Edited"
+    },
+    {
+     "version": 17,
+     "date": "2026-11-25",
+     "change": "Edited: Acting choices (decision 0038): every move has a speed and a size, accents, holds, on twos per look, 21 new rig gestures, walk moods; secondary-action rules with two plan checks."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.secondary-action",
+   "title": "One main action a moment; secondary actions only colour it",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), phase B of docs/animation-principles.md: timing (9), exaggeration (10) and secondary action (8), decided with the creator on 25 Nov 2026 (decision 0038).",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 41,
+     "text": "- **One main action a moment; the rest only colour it.** Each moment has one main action: the gesture, the walk or the reaction the line is about. Secondary actions (a glance, the brows, rubbing hands, clenched fists) are smaller and say how it is done; they never compete with it. A secondary action that matters (wiping a tear, a namaste) gets its own beat: its own time, not on top of the main action. A hand never covers the face while a held expression is the point of the moment: `hand_over_mouth`, `facepalm`, `shh`, `wipe_tear`, `forehead_slap` and a reach to the `mouth` or `forehead` hide it, so put them before or after that expression. A walk shows its attitude with `mood` (angry: fists, leaning in; scared: hunched, small quick steps, glancing round; tired: slumped and slow; happy: bouncy; sneaky: crouched, tiptoeing); give an angry walk a shorter `dur`, a tired or sneaky one a longer `dur`."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 17,
+     "date": "2026-11-25",
+     "change": "Added: Acting choices (decision 0038): every move has a speed and a size, accents, holds, on twos per look, 21 new rig gestures, walk moods; secondary-action rules with two plan checks."
     }
    ]
   },
@@ -4634,6 +4668,109 @@
    ]
   },
   {
+   "id": "animation.acting-choices",
+   "title": "Every move has a speed and a size",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), phase B of docs/animation-principles.md: timing (9), exaggeration (10) and secondary action (8), decided with the creator on 25 Nov 2026 (decision 0038). The numbers turn the storyboard's speed and size into times and amounts; the look's cartoony dial (motion_cartoon) scales every size, and a look may animate on twos.",
+   "kinds": {},
+   "status": "active",
+   "placements": [],
+   "settings": [
+    {
+     "key": "acting_speed_snap",
+     "value": 0.35,
+     "step": "animation",
+     "label": "A snap arrives in this share of a normal move's time (about 0.1 s); it lets go in the square root of it",
+     "unit": "x"
+    },
+    {
+     "key": "acting_speed_quick",
+     "value": 0.6,
+     "step": "animation",
+     "label": "A quick move arrives in this share of a normal move's time",
+     "unit": "x"
+    },
+    {
+     "key": "acting_speed_slow",
+     "value": 2.6,
+     "step": "animation",
+     "label": "A slow move arrives in this many times a normal move's time (about 0.7 s)",
+     "unit": "x"
+    },
+    {
+     "key": "acting_size_small",
+     "value": 0.6,
+     "step": "animation",
+     "label": "A small move (a listener's reaction) goes this share of the normal amount",
+     "unit": "x"
+    },
+    {
+     "key": "acting_size_big",
+     "value": 1.5,
+     "step": "animation",
+     "label": "A big move goes this many times the normal amount",
+     "unit": "x"
+    },
+    {
+     "key": "acting_size_huge",
+     "value": 2.0,
+     "step": "animation",
+     "label": "A huge move goes this many times the normal amount",
+     "unit": "x"
+    },
+    {
+     "key": "acting_size_max",
+     "value": 2.2,
+     "step": "animation",
+     "label": "No move goes further than this many times its normal amount (with the push and the look's dial); each part has its own limit on top so a face never breaks",
+     "unit": "x"
+    },
+    {
+     "key": "acting_push",
+     "value": 0.2,
+     "step": "animation",
+     "label": "A snap's extreme goes this much further than its size (a quick move half as much)",
+     "unit": "x"
+    },
+    {
+     "key": "acting_accent_big",
+     "value": 2,
+     "step": "animation",
+     "label": "Frames a big move holds its extreme before it settles into the pose (an accent)",
+     "unit": "frames"
+    },
+    {
+     "key": "acting_accent_huge",
+     "value": 4,
+     "step": "animation",
+     "label": "Frames a huge move holds its extreme",
+     "unit": "frames"
+    },
+    {
+     "key": "motion_steps",
+     "value": 1,
+     "step": "animation",
+     "label": "Characters' poses change every this many frames when the look doesn't say (1 on ones; a look animated on twos says 2); the camera always moves every frame",
+     "unit": "frames"
+    },
+    {
+     "key": "walk_mood_amount",
+     "value": 1.0,
+     "step": "animation",
+     "label": "How strongly a walk's mood (angry, scared, tired, happy, sneaky) changes it (0 a plain walk)",
+     "unit": "x"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 17,
+     "date": "2026-11-25",
+     "change": "Added: Acting choices (decision 0038): every move has a speed and a size, accents, holds, on twos per look, 21 new rig gestures, walk moods; secondary-action rules with two plan checks."
+    }
+   ]
+  },
+  {
    "id": "study.p13",
    "title": "Numbers only where they matter",
    "source": "reel_study",
@@ -6107,6 +6244,35 @@
      "version": 11,
      "date": "2026-11-25",
      "change": "Edited: Scared faces start on the first frame when the opening is frightening (creator, 25 Nov)"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.acting-timing",
+   "title": "Speed and size are acting choices",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), phase B of docs/animation-principles.md: timing (9), exaggeration (10) and secondary action (8), decided with the creator on 25 Nov 2026 (decision 0038).",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 37,
+     "text": "- **Every move has a speed and a size, and they act.** In `acting`, `speed` is `snap` (a hit, about a tenth of a second: a shock, a slap, a scare), `quick`, `normal` or `slow` (about 0.7 s: a thought, sadness, dread); `size` is `small`, `normal`, `big` or `huge` (how far the move goes; big and huge hit past their pose and hold it for a few frames, an accent). Leave either as `auto` and it comes from the script: on the hook, a [TURN], a [PROOF] and the [REVEAL] the line's subject (the speaker, or the one the shot is on) moves big and everyone else in the shot reacts small; a shocked or scared line snaps and a thoughtful or sad one is slow (its delivery). Choose them yourself where the moment needs it: a huge, snapping scare; a slow, small nod of grief. Every [REVEAL] and [TURN] needs at least one big or huge move on its subject while the line plays. `hold` keeps a character still for `dur` (a stunned beat after a reaction, before the cut): a move it is in keeps its pose until the hold ends. A note like \"make that scare bigger\" or \"slower\" changes that move's size or speed. In an action, `speed` is used only by `reach` (\"auto\" otherwise) and `mood` only by `walk_to` (\"none\" otherwise)."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 17,
+     "date": "2026-11-25",
+     "change": "Added: Acting choices (decision 0038): every move has a speed and a size, accents, holds, on twos per look, 21 new rig gestures, walk moods; secondary-action rules with two plan checks."
     }
    ]
   },

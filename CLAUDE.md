@@ -229,6 +229,20 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > cartoony dial `motion_cartoon` (0 storybook ... 1 rubbery; `look_motion.cartoon`: the look writer's `style.cartoon`,
 > built-ins 0.25 / 0.75, else read from its motion notes), not measured from reels. "Watch it move" shows each one.
 
+> Decided 2026-11-25 (acting choices, ADR 0038, phase B of docs/animation-principles.md): every acting move and rig
+> gesture has a `speed` (snap ~0.1 s in, quick, normal, slow ~0.7 s; release, wind-up and settle by the square root)
+> and a `size` (small 0.6×, big 1.5×, huge 2×; snaps push further; the look's dial scales it; capped, each face part
+> limited); big and huge moves hold their extreme 2-4 frames (accent). "auto" takes the script's default
+> (`reelgen/acting.py`): the line's subject moves big on the hook, turns, proofs and the reveal, listeners react small,
+> a shocked line snaps and a sad or thoughtful one is slow; the planner may override, the creator adjusts through the
+> storyboard note. `hold` keeps a character still for a beat. A look may animate characters on twos (`style.on_twos`,
+> `motion_steps`; kit `stepTl`, the camera stays smooth). 21 new rig gestures with profile versions (hand to chin,
+> over the mouth, wiping a tear, rubbing hands, fists, hugging oneself, scratching, facepalm, covering ears, shh,
+> beckon, arms crossed, hands on hips, wave, clap; namaste, pleading, tauba, hand on heart, finger wag, forehead slap),
+> repeating ones cycle (`poses.json` `cycle`), checked on every rig (`scripts/check_gestures.py`). Walks take a `mood`
+> (angry, scared, tired, happy, sneaky). Plan checks: no hand over a face that is the point of the moment, and every
+> reveal and turn has a big move on its subject (rulebook v17).
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.
