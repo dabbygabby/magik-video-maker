@@ -183,11 +183,64 @@ def script_checks(lines: list[dict], duration: float, kind: dict | None, version
 
 
 def storyboard_checks(plan: dict, kind: dict | None, version: int | None = None,
-                      book: dict | None = None) -> list[dict]:
+                      book: dict | None = None, lines: list[dict] | None = None) -> list[dict]:
     if not plan.get("shots") or float(plan.get("duration") or 0) <= 0:
         return []
     rules, v = _rules("storyboard", kind, version, book)
-    return evaluate(rules, faces(plan), v)
+    return evaluate(rules, faces(plan), v) + staging_checks(plan, kind, version, book, lines)
+
+
+def _book(version: int | None, book: dict | None) -> dict | None:
+    if book is not None:
+        return book
+    try:
+        return rulebook.published(version) if version else rulebook.current()
+    except FileNotFoundError:
+        return None
+
+
+def staging_checks(plan: dict, kind: dict | None, version: int | None = None,
+                   book: dict | None = None, lines: list[dict] | None = None) -> list[dict]:
+    """Staging measured on a planned part (decision 0039), for each rule its version publishes: the competing actions
+    (two characters' big moves or gestures at once; zero is the aim), reaction shots without a held beat before the
+    cut, and cards up for less than their read time. Advice next to the plan: pass or warn. `lines` (the part's
+    lines.json) say who speaks when; without them the shots' speaking intervals do."""
+    from reelgen import acting, readtime
+    book = _book(version, book)
+    if not book:
+        return []
+    on = {r["id"] for r in rulebook.active(book, kind)}
+    cfg = rulebook.settings(book, kind)
+    v = book.get("version")
+    shots = plan.get("shots") or []
+    why = "Principle 3 of animation, staging: one clear place to look (rule {rid}, rulebook v{v}). Advice, not a rule."
+    out = []
+    if "storyboard.one-focus" in on:
+        comp = acting.competing_actions(shots, cfg)
+        first = comp[0] if comp else None
+        out.append({"id": "staging-one-focus", "title": "One focus at a time",
+                    "status": "pass" if not comp else "warn",
+                    "detail": "competing actions: 0" if not comp else (
+                        f"competing actions: {len(comp)} (first: {first['shot']}, {first['from']:g}-{first['to']:g} s, "
+                        f"{first['a']}'s {first['what_a']} and {first['b']}'s {first['what_b']})"),
+                    "why": why.format(rid="storyboard.one-focus", v=v), "line": None})
+    if "storyboard.hold-before-cut" in on:
+        probs = acting.hold_problems(shots, lines, cfg)
+        n = len(acting.reaction_shots(shots, lines, cfg))
+        out.append({"id": "staging-hold-before-cut", "title": "A held beat before the cut",
+                    "status": "pass" if not probs else "warn",
+                    "detail": (f"{n - len(probs)} of {n} reaction shots hold still before they cut" if n else
+                               "no reaction shot cuts away") + (f"; {probs[0]}" if probs else ""),
+                    "why": why.format(rid="storyboard.hold-before-cut", v=v), "line": None})
+    if "storyboard.card-read-time" in on:
+        short = readtime.card_problems(plan.get("cards"), plan.get("hud"), cfg)
+        out.append({"id": "staging-card-read-time", "title": "Cards stay up to be read three times",
+                    "status": "pass" if not short else "warn",
+                    "detail": "every CTA, outro and counter card can be read three times" if not short else "; ".join(
+                        f"the {p['kind']} card \"{p['text']}\" is up {p['shown']:g} s, reading it three times takes "
+                        f"{p['need']:g} s" for p in short[:3]),
+                    "why": why.format(rid="storyboard.card-read-time", v=v), "line": None})
+    return out
 
 
 FRAME_H = 1920.0

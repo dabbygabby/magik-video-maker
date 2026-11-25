@@ -75,6 +75,17 @@ to where something is about to happen.
 ## 3. Staging
 Every moment is unmistakably clear: one place to look, the right framing, ideas pushed until they read.
 
+> **Done (phase C, ADR 0039),** except camera height (low and high angles), which comes last, after phase D. Each
+> shot has a main subject (the quoted speaker, else the line's subject, else the shot's actor; `shot.subject`, marked
+> on the storyboard). Staging slides a group's cast together so the subject's face sits on a third, or the centre when
+> it is alone and faces the camera; a face turned to a side sits on the third behind its gaze (looking room) unless
+> the shot marks `looking_room: "behind"`; others facing a near edge slide in when there is room; close-ups aim at the
+> same spot. Depth scale (moved here from principle 11): on a deep set a character further back is no bigger than the
+> ground's perspective allows (eye level when the angle has no `horizon_y`). Plan checks: one focus at a time (no two
+> characters' big moves or gestures at once; the storyboard counts competing actions) and a held beat before a
+> reaction shot cuts (code adds the `hold` when it can). Read time: CTA, outro and counter cards stay up long enough
+> to read three times (the hook stays fast). Every number is in the rulebook (v18).
+
 - **Have:**
   - Strong geometry: heads in the safe band, bodies in frame, no overlaps, kneeling at the head, close-ups aimed
     (`staging.py`).
@@ -278,7 +289,8 @@ Forms have volume, weight and balance in 3D space; avoid twinning (both arms or 
   - **Twinning:** front drawings stand perfectly symmetric (both arms hanging alike) and idle keeps it; symmetric
     gestures (`shrug`) mirror exactly.
   - **Weight:** no weight shift or relaxed stance.
-  - **Depth:** characters further back aren't placed smaller by a ground perspective rule.
+  - **Depth:** characters further back aren't placed smaller by a ground perspective rule. *(Built in phase C, ADR
+  0039: it lives in staging.)*
 - **Build:**
   - A relaxed standing stance per rigged character (weight on one leg: hip and pelvis offset, one knee soft, one
     hand on the hip or in a pocket by personality). It's the rest stance when not acting; the front drawing stays
@@ -312,7 +324,7 @@ Characters are pleasing or interesting (villains too): clear shapes, played prop
 |---|---|---|---|
 | **A. Motion grammar** (automatic, every reel) — **done, ADR 0037** | 2 anticipation, 5 follow-through and overlap, 1 squash and stretch, 7 arcs, 6 impacts | `hose.js` (mix, track), `rig.py`, `kit.js` acting, walks, swaps | Large |
 | **B. Acting choices** (the planner directs them) — **done, ADR 0038** | 9 timing (speed, holds, on twos), 10 exaggeration (size, accents), 8 secondary action (gestures, walk moods, rules) | schema, rulebook, `kit.js`, `poses.json` | Large |
-| **C. Staging** | 3 (looking room, thirds, one focus, holds, read time; camera height last) | `staging.py`, plan checks, rulebook; camera height needs set drawings | Medium, plus large for camera height |
+| **C. Staging** — **done except camera height, ADR 0039** | 3 (looking room, thirds, depth scale, one focus, holds, read time; camera height last) | `staging.py`, plan checks, rulebook; camera height needs set drawings | Medium, plus large for camera height |
 | **D. Drawings** | 4 drag layer, 11 weight and anti-twinning, 12 appeal checks | cast contract and prompts, `rig_convert`, `kit.js` drag simulation, cast checks | Large |
 
 Each phase:

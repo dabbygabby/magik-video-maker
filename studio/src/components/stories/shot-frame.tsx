@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { cn } from "cn";
 import { useStageScale } from "@/lib/use-stage-scale";
 import type { FrameBox, StoryboardShot } from "@/lib/api/types";
@@ -30,9 +31,9 @@ export function ShotFrame({ shot }: { shot: StoryboardShot }) {
             <img key={p.id} src={p.src} alt={p.id} draggable={false} loading="lazy" className="absolute max-w-none" style={{ ...boxStyle(p), transform: p.flip ? "scaleX(-1)" : undefined }} />
           ))}
           {actors.map((a) => (
-            // eslint-disable-next-line @next/next/no-img-element
+            <Fragment key={a.id}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              key={a.id}
               src={a.src}
               alt={a.name}
               draggable={false}
@@ -40,6 +41,23 @@ export function ShotFrame({ shot }: { shot: StoryboardShot }) {
               className={cn("absolute max-w-none", a.speaking && "rounded-3xl ring-8 ring-white/40")}
               style={{ ...boxStyle(a), transform: a.flip ? "scaleX(-1)" : undefined }}
             />
+            {a.subject && (
+              <div
+                title="Main subject"
+                aria-label="Main subject"
+                role="img"
+                className="pointer-events-none absolute rounded-3xl border-4 border-amber-400"
+                style={boxStyle(a)}
+              >
+                <div
+                  className="absolute -translate-x-1/2 rounded-full bg-amber-400 px-6 py-2 text-[40px] font-bold leading-none text-black"
+                  style={{ left: Math.min(Math.max(a.width / 2, -a.left + 120), W - a.left - 120), top: Math.max(-48, 8 - a.top) }}
+                >
+                  ▼
+                </div>
+              </div>
+            )}
+            </Fragment>
           ))}
         </div>
       </div>

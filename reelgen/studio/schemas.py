@@ -1040,6 +1040,7 @@ class StoryboardActor(FrameBox):
     pose: str = "standing"
     view: str = "front"
     speaking: bool = False
+    subject: bool = False  # this actor is the shot's main subject (decision 0039)
 
 
 class StoryboardProp(FrameBox):
@@ -1082,6 +1083,7 @@ class StoryboardShot(BaseModel):
     held: list[str] = Field(default_factory=list)
     beat: str = ""
     lines: list[ShotLine] = Field(default_factory=list)
+    subject: str | None = None  # the main subject's id: the quoted speaker, else the line's subject, else the shot's actor (decision 0039)
 
 
 class StoryboardPart(BaseModel):
