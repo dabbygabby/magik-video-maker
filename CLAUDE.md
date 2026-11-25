@@ -301,6 +301,12 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > `s4_pose_svg.drawing`). Each runs only while its rule is published (`animation.smears`, `animation.fidgets`;
 > rulebook v21). "Watch it move" adds "Smears" and "Fidgets".
 
+> Decided 2026-11-26 (the eyes lead, the last piece of principle 2; all 12 principles are now in): just before a free
+> prop arrives in a shot or a reveal line's on-screen subject speaks, every other character there glances its way, a
+> small quick look that lands as it happens (`acting.add_look_before`, rule `storyboard.look-before`, rulebook v22);
+> not the thing itself, a back view, a speaker, a hold or freeze, a planner's move round that moment, or someone right
+> at it; never too early in the shot or inside the held beat before a cut.
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.

@@ -20,6 +20,9 @@ or sad moment (the line's delivery) is slow; a gesture may have its own speed (p
 kit pauses its breathing, sway and blinks. Two plan checks keep secondary actions in their place: a hand never covers
 the face while a held expression is the point of the moment (`face_cover_problems`), and every reveal and turn has a
 big move on its subject (`beat_move_problems`).
+
+The eyes lead (principle 2, anticipation; rule storyboard.look-before): just before something happens in a shot (a
+free prop arriving, a reveal line's subject), the others there glance its way (`add_look_before`).
 """
 from __future__ import annotations
 
@@ -422,6 +425,9 @@ STAGING_DEFAULTS: dict = {
     "focus_overlap_s": 0.15,       # two characters' big moves or gestures may overlap by at most this (s)
     "hold_before_cut_s": 0.4,      # a reaction is held still for this long before its shot cuts away (s)
     "hold_before_cut_max": 1.2,    # a reaction that let go this long before the cut isn't held: the rest pose is (s)
+    "look_before_s": 0.35,         # the eyes go to where something is about to happen this long before it does (s)
+    "look_before_after_s": 0.5,    # ... and stay there this long after it has (s)
+    "look_before_min_dx": 0.05,    # nobody glances at something this close to them across the frame (share of width)
 }
 
 
@@ -558,6 +564,77 @@ def add_cut_holds(shots: list[dict], lines: list[dict] | None, cfg: dict | None 
             continue
         acts.append({"t": round(h0, 3), "do": "hold", "dur": round(end - h0, 3), "speed": "normal",
                      "size": "normal"})
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the eyes lead
+def x_at(c: dict, t: float) -> float:
+    """Where a character stands across the frame at t: its first x, moved by every walk that has ended by then."""
+    x = float(c.get("x", 0.5) if c.get("x") is not None else 0.5)
+    for a in sorted(c.get("actions") or [], key=lambda a: float(a.get("t") or 0)):
+        if (a.get("kind") or a.get("do")) == "walk_to" and a.get("x") is not None \
+                and float(a.get("t") or 0) + float(a.get("dur") or 0) <= t + 1e-6:
+            x = float(a["x"])
+    return x
+
+
+def coming(shot: dict, lines: list[dict] | None, beats: list[dict] | None = None) -> list[tuple[float, float, str]]:
+    """(when, where across the frame, what) of each thing about to happen in a shot that the others in it should see
+    coming: a prop arriving after the shot has started (a free one, where it lands) and a reveal line's subject when
+    it is on screen (at the line's start). Sorted by time."""
+    a, b = float(shot.get("start", 0)), float(shot.get("end", 0))
+    out = []
+    for p in shot.get("props") or []:
+        t = p.get("enter_t")
+        if p.get("held_by") or not isinstance(t, (int, float)) or p.get("x") is None or not a < float(t) < b:
+            continue
+        out.append((float(t), float(p["x"]), f"prop:{p.get('id')}"))
+    cast = {c["id"]: c for c in shot.get("characters") or [] if c.get("id")}
+    for ln in lines or []:
+        t = float(ln["start"])
+        if not a < t < b or beat_of(ln, beats) != "reveal":
+            continue
+        who = moment_subject(shot, ln)
+        if who in cast:
+            out.append((t, x_at(cast[who], t), who))
+    return sorted(out)
+
+
+def add_look_before(shots: list[dict], lines: list[dict] | None, beats: list[dict] | None = None,
+                    cfg: dict | None = None) -> list[dict]:
+    """The eyes lead (principle 2, anticipation; rule storyboard.look-before): just before something happens in a
+    shot (`coming`), every other character there who can see it glances its way, a small quick look that lands as it
+    happens and stays a moment after. Nobody glances who is the thing itself, has its back to the camera, is speaking
+    or holding still then, already has a move of the planner's round that moment, or stands right at it; and no
+    glance starts too early in the shot or inside the held beat before a cut."""
+    lead, after = num(cfg, "look_before_s"), num(cfg, "look_before_after_s")
+    near, beat = num(cfg, "look_before_min_dx"), num(cfg, "hold_before_cut_s")
+    out = copy.deepcopy(shots)
+    for s in out:
+        a, b = float(s.get("start", 0)), float(s.get("end", 0))
+        for t, x, what in coming(s, lines, beats):
+            t0 = t - lead
+            if t0 < a + 0.1 or t0 > b - beat - 0.05:
+                continue
+            for c in s.get("characters") or []:
+                if c.get("id") == what or c.get("view") == "back":
+                    continue
+                acts = c.setdefault("acting", [])
+                if any(h0 - 1e-6 <= t <= h1 + 1e-6 or h0 <= t0 <= h1 for h0, h1 in hold_windows(c)):
+                    continue
+                if any(m.get("do") == "freeze" and isinstance(m.get("t"), (int, float)) and float(m["t"]) <= t
+                       for m in acts):
+                    continue                      # frozen (to the shot's end): it stays frozen
+                if any(isinstance(m.get("t"), (int, float)) and t0 - 0.4 <= float(m["t"]) <= t + 0.2
+                       and m.get("do") not in ("blink",) for m in acts):
+                    continue
+                if _speaks(c["id"], s, lines, t0, t):
+                    continue
+                dx = x - x_at(c, t0)
+                if abs(dx) < near:
+                    continue
+                acts.append({"t": round(t0, 3), "do": "look_right" if dx > 0 else "look_left",
+                             "dur": round(min(lead + after, b - t0), 3), "speed": "quick", "size": "small"})
     return out
 
 

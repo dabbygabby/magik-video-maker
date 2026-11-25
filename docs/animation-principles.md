@@ -52,6 +52,15 @@ Things flatten on impact and stretch with speed, **keeping their volume**; how m
 A small move the other way before the action, so the eye is ready and the action has power. The eyes lead the head
 to where something is about to happen.
 
+> **Fully done (26 Nov 2026, rulebook v22): the eyes lead.** Just before something happens in a shot (a free prop
+> arriving after the shot starts, a reveal line whose subject is on screen), every other character there glances its
+> way: a small quick `look_left`/`look_right` that lands as it happens (`acting.add_look_before`, rule
+> `storyboard.look-before`, settings `look_before_s` 0.35, `look_before_after_s` 0.5, `look_before_min_dx` 0.05).
+> Nobody glances who is the thing itself, has its back to the camera, is speaking, holding or frozen, already has a
+> move of the planner's round that moment, or stands right at it; never too early in the shot or inside the held beat
+> before a cut. Small, so it never competes for the focus. On the 8 newest storyboards it added 4 glances and changed
+> no plan check.
+>
 > **Done (phase A, ADR 0037),** except the planner's `look_at` cue before a reveal (that needs the planner: phase B).
 > Every rig gesture and reach gets a wind-up key (`rig.track`, `part: -share`), face, head and body pulses wind up,
 > walks and steps lean back and sink first (the side rig shifts its weight when it starts in its own drawing), and the

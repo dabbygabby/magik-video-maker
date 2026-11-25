@@ -1,5 +1,5 @@
 {
- "version": 21,
+ "version": 22,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -1630,6 +1630,57 @@
      "version": 18,
      "date": "2026-11-25",
      "change": "Added: Staging (decision 0039): the main subject on a third or the centre with looking room, depth scale on deep sets, one focus at a time, a held beat before a reaction cuts, cards up long enough to read three times."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.look-before",
+   "title": "The eyes lead to what is about to happen",
+   "source": "creator",
+   "evidence": "The 12 principles of animation (Alan Becker's series, after Thomas and Johnston; reports/12 principles of animation transcript.md), principle 2, anticipation: the eyes lead the head to where something is about to happen. The one piece of docs/animation-principles.md section 2 that phase A left for the planner and phase B did not build; finished with the creator's ask to nail every principle (26 Nov 2026).",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.directing",
+     "order": 44,
+     "text": "- **Let the eyes lead.** Just before something happens in a shot (a prop arrives, a reveal lands), the others there glance its way first, so the viewer looks there too. Code adds that small quick look for everyone who can see it and isn't already doing something then; direct a bigger look or a turn of the head yourself when the moment needs more."
+    }
+   ],
+   "settings": [
+    {
+     "key": "look_before_s",
+     "value": 0.35,
+     "step": "storyboard",
+     "label": "The others glance where something is about to happen this long before it does",
+     "unit": "s"
+    },
+    {
+     "key": "look_before_after_s",
+     "value": 0.5,
+     "step": "storyboard",
+     "label": "... and keep looking there this long after it has happened",
+     "unit": "s"
+    },
+    {
+     "key": "look_before_min_dx",
+     "value": 0.05,
+     "step": "storyboard",
+     "label": "Nobody glances at something closer to them than this share of the frame's width",
+     "unit": "share"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 22,
+     "date": "2026-11-26",
+     "change": "Added: The eyes lead (principle 2, anticipation): just before a prop arrives or a reveal lands, the others in the shot glance its way (storyboard.look-before)."
     }
    ]
   },

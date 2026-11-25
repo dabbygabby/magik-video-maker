@@ -1205,6 +1205,9 @@ def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
     shots = orbit.prune(staging.stage(shots, staging_geo(ctx), **staging_args(ctx)), ctx.get("views_of") or {})
     # every move's speed and size: the planner's, else the default from the script's beats (decision 0038)
     shots = actmod.apply_defaults(shots, ctx.get("lines"), ctx.get("beats"))
+    # the eyes lead: the others glance where something is about to happen (principle 2, rule storyboard.look-before)
+    if scriptgen.rule_on(ctx.get("strengths"), "storyboard.look-before"):
+        shots = actmod.add_look_before(shots, ctx.get("lines"), ctx.get("beats"), ctx.get("staging_cfg"))
     # a reaction shot holds its reaction still for a beat before it cuts (decision 0039)
     if scriptgen.rule_on(ctx.get("strengths"), "storyboard.hold-before-cut"):
         shots = actmod.add_cut_holds(shots, ctx.get("lines"), ctx.get("staging_cfg"))

@@ -348,7 +348,7 @@ def test_staging_checks_skip_rules_the_book_lacks():
 def test_code_defaults_equal_the_draft_rulebook_settings():
     book = rulebook.draft()
     ids = ("storyboard.looking-room", "storyboard.depth-scale", "storyboard.one-focus",
-           "storyboard.hold-before-cut", "storyboard.card-read-time")
+           "storyboard.hold-before-cut", "storyboard.card-read-time", "storyboard.look-before")
     vals = {}
     for r in book["rules"]:
         if r["id"] in ids:
