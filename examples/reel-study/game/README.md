@@ -305,10 +305,16 @@ folder can be pointed elsewhere with `REEL_STUDY_CHANNELS`). One run (`python ga
 reels* on the page) does this:
 1. **Sources.** YouTube Shorts search with no login, one search per search word (Shorts filter; yt-dlp does not parse
    Shorts results, so the finder reads the result pages yt-dlp saves with `--write-pages`); each YouTube seed channel's
-   Shorts tab (the shorts above its own median); each Instagram seed creator's reels, read slowly (8 s between
-   requests) through the **separate research Instagram account**, logged in in an Edge profile named "Research" (found by
-   name in Edge's Preferences; the creator's own logins, folder "Profile 1", are never used). Without that profile the
-   Instagram part is skipped and the page says so. No hashtag or search crawling on Instagram.
+   Shorts tab (the shorts above its own median); each Instagram seed creator's reels through the **separate research
+   Instagram account**, logged in in an Edge profile named "Research" (found by name in Edge's Preferences; the
+   creator's own login, folder "Profile 1", is never used). Instagram no longer lists a creator's reels to a plain HTTP
+   client (its profile and reels-tab endpoints answer 404 outside its web app; tested 26 Nov 2026), so the creator's
+   reels page is read in that browser (Claude in Chrome on the Research profile, slowly; `finder.IG_GRID_JS` reads the
+   grid's plays, likes and comments for the latest 12 reels) and recorded with `python game/finder.py ig-page <channel>
+   <handle> <file>` into `finder/<channel>/instagram_pages.json`; a read older than 14 days is not used. The run then
+   takes the reels above the creator's median plays and reads each one through yt-dlp with the Research profile's login
+   (8 s apart: views, likes, comments, shares). Without the Research profile the Instagram part is skipped, and a seed
+   whose page has not been read is named on the page. No hashtag or search crawling on Instagram.
 2. **Cheap screening**, first on the search data, then on each Short's details (one yt-dlp call, 1 s apart): 20-120 s
    long, posted in the last 12 months, at least 10K views, not below 0.7× the creator's usual views (the median of their
    latest 30 Shorts, remembered for 7 days), not a compilation or a repost, not already in the study.

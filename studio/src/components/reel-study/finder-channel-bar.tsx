@@ -34,6 +34,9 @@ export function FinderChannelBar({ ch }: { ch: FinderChannel }) {
               {last.screened_out} ({Math.round(last.seconds)} s)
             </p>
           )}
+          {last && ch.research.ready && s.seed_instagram.length > 0 && (
+            <p className="text-muted-foreground">Instagram: {last.instagram}</p>
+          )}
         </div>
         <Button disabled={running || run.isPending || noSetup} onClick={() => run.mutate()}>
           {running || run.isPending ? <Spinner /> : <Search />} Find reels

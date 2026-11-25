@@ -28,9 +28,12 @@ before (tested against copies of the old code).
 **The genre reel finder** (`game/finder.py`) reads each channel's `finder` settings from `library/channels/<id>.json`
 and keeps a shortlist per channel in `examples/reel-study/finder/<channel>/candidates.json`:
 - **Sources.** YouTube Shorts search with no login (yt-dlp does not parse Shorts results, so the finder reads the result
-  pages it saves); YouTube seed channels' Shorts tabs; Instagram seed creators' reels, 8 s apart, only through an Edge
-  profile named "Research" (found by name; folder "Profile 1", the creator's own login, is refused). Without that
-  profile Instagram is skipped and the page says why. No Instagram hashtag or search crawling.
+  pages it saves); YouTube seed channels' Shorts tabs; Instagram seed creators only through an Edge profile named
+  "Research" (found by name; folder "Profile 1", the creator's own login, is refused). Instagram lists a creator's reels
+  only inside its web app (its profile and reels-tab endpoints answered 404 to plain requests on 26 Nov), so each seed's
+  reels page is read in the Research browser (the grid gives plays, likes and comments of the latest 12) and recorded
+  (`finder.py ig-page`); the run reads each reel above the creator's median through yt-dlp with the Research login, 8 s
+  apart. Without the profile Instagram is skipped and the page says why. No Instagram hashtag or search crawling.
 - **Cheap screening:** 20-120 s, the last 12 months, 10K views or more, not below 0.7× the creator's usual views (median
   of their latest 30 Shorts), not a compilation or repost, not already studied.
 - **Two quick checks in one Sonnet call** on the three frames YouTube makes of every Short (no download), with the title,
@@ -58,4 +61,5 @@ names are kept. Instagram comments come later.
   reels of a story's genre.
 - YouTube needs a recent yt-dlp (`--js-runtimes node`); `REEL_STUDY_YTDLP` points at one when the one on PATH is older.
 - YouTube rarely gives a Short's comment count, so comments per 1,000 views is often empty for YouTube candidates.
-- The Instagram path is built and tested with fakes only, until the research profile exists.
+- An Instagram seed's reels page must be read in the Research browser (by a Claude session or by hand) before a run
+  can use it; reads older than 14 days are ignored. Automating that read needs a browser in the loop.

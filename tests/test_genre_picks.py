@@ -181,3 +181,16 @@ def test_sound_genre_leads_and_labels(study):
     assert prof["source"]["label"] == "the reel study's 3 best horror story reels"
     prof = sp.kind_profile(kind, 4, runs, jobs)           # a fourth reel that is not horror: today's label
     assert prof["source"]["label"] == "the reel study's 4 best story reels"
+
+
+def test_the_study_and_the_rulebook_share_one_genre_list():
+    """The reel study tags reels with the same base genres a story's kind uses (ADR 0043, 0044)."""
+    import ast
+
+    from reelgen import rulebook
+    from reelgen.config import ROOT
+
+    tree = ast.parse((ROOT / "examples" / "reel-study" / "game" / "genres.py").read_text(encoding="utf-8"))
+    found = next(ast.literal_eval(n.value) for n in tree.body
+                 if isinstance(n, ast.Assign) and any(getattr(t, "id", None) == "GENRES" for t in n.targets))
+    assert found == list(rulebook.GENRES)

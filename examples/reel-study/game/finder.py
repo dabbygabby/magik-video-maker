@@ -4,9 +4,12 @@
     python finder.py channels [--channels DIR]
     python finder.py research-profile
     python finder.py show <channel>                      # the top 20 new candidates
+    python finder.py ig-page <channel> <handle> <file|->  # record a seed creator's reels-page read (see IG_GRID_JS)
 
 Where reels come from: YouTube Shorts searches (search words), the Shorts tabs of seed channels, and Instagram seed
-creators (read through the Edge profile named "Research", never the creator's own channel login). Cheap checks come
+creators through the Edge profile named "Research" (never the creator's own channel login): their reels page is read in
+that browser (Instagram lists a creator's reels only inside its web app), each picked reel through yt-dlp with that
+profile's login. Cheap checks come
 first (views, length, age, compilations, reposts), then three of YouTube's own frames and the title go to one small
 Claude call per candidate (how it is made, narrated or not, language, genre, fit). The creator approves from the
 shortlist; approving queues the reel as a normal study job.
@@ -26,7 +29,6 @@ import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
-from http.cookiejar import MozillaCookieJar
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -45,7 +47,6 @@ IG_DELAY = 8.0
 EDGE_DIR = Path.home() / "Library" / "Application Support" / "Microsoft Edge"
 DESKTOP_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
               "Chrome/124.0.0.0 Safari/537.36")
-IG_APP_ID = "936619743392459"
 SHORTS_FILTER = "&sp=EgIQCQ%253D%253D"
 
 JOBS_DIR = None  # tests point it at a temp jobs folder; None means runner.JOBS
@@ -66,14 +67,6 @@ def HTTP_GET(url: str) -> bytes:  # tests replace it
     req = urllib.request.Request(url, headers={"User-Agent": DESKTOP_UA})
     with urllib.request.urlopen(req, timeout=20) as r:
         return r.read()
-
-
-def HTTP_JSON(url: str, data=None, headers=None, jar=None) -> dict:  # tests replace it
-    body = urllib.parse.urlencode(data).encode() if data is not None else None
-    req = urllib.request.Request(url, data=body, headers=headers or {})
-    handlers = [urllib.request.HTTPCookieProcessor(jar)] if jar is not None else []
-    with urllib.request.build_opener(*handlers).open(req, timeout=30) as r:
-        return json.loads(r.read().decode("utf-8", errors="replace"))
 
 
 # ------------------------------------------------------------------ small helpers
@@ -162,7 +155,7 @@ def channel(cid: str, channels_dir=None) -> dict | None:
 
 
 NUMBERS = {"min_s": 20, "max_s": 120, "max_age_days": 365, "min_views": 10000, "min_vs_usual": 0.7, "per_word": 25,
-           "per_seed": 10, "usual_reels": 30, "max_detail": 80, "per_ig_seed": 12}
+           "per_seed": 4, "usual_reels": 30, "max_detail": 120, "per_ig_seed": 12}
 
 
 def _strings(x) -> list[str]:
@@ -417,64 +410,92 @@ def youtube_details(video_id: str, log=print) -> dict | None:
 
 # ------------------------------------------------------------------ Instagram seeds
 
-def instagram_seed(handle: str, folder: str, limit: int) -> tuple[list[dict], dict]:
-    """An Instagram creator's reels, read with the Research profile's login -> (candidates that beat the median, usual)."""
+IG_PAGES = "instagram_pages.json"
+IG_PAGE_DAYS = 14        # a reels-page read older than this is read again before it is used
+# Instagram no longer lets a plain HTTP client list a creator's reels (its profile and reels-tab endpoints answer 404
+# outside its own web app, tested 26 Nov 2026), so a seed creator's reels page is read in the Research browser (Edge
+# profile "Research", e.g. by a Claude session with Claude in Chrome on that profile, slowly) and recorded here with
+# `record_instagram_page` / `python finder.py ig-page`. This script, run on https://www.instagram.com/<handle>/reels/,
+# returns what the grid shows for the latest 12 reels (plays, likes, comments):
+IG_GRID_JS = r"""
+const out = [];
+for (const a of document.querySelectorAll('a[href*="/reel/"]')) {
+  const m = a.getAttribute('href').match(/\/reel\/([A-Za-z0-9_-]+)/);
+  if (!m) continue;
+  const t = [...a.querySelectorAll('span')].map(s => s.textContent.trim()).filter(t => /^[\d.,]+[KMB]?$/i.test(t));
+  const u = t.filter((x, i) => i === 0 || x !== t[i - 1]);
+  out.push({code: m[1], likes: u.length >= 3 ? u[0] : null, comments: u.length >= 3 ? u[1] : null,
+            views: u.length ? u[u.length - 1] : null});
+}
+JSON.stringify(out)
+"""
+
+
+def _handle(h) -> str:
+    return str(h or "").strip().lstrip("@").rstrip("/").split("/")[-1].lower()
+
+
+def instagram_pages(cid: str, finder_dir=None) -> dict:
+    """handle -> {"read_at", "via", "reels": [{"code", "views", "likes", "comments"}]} for a channel's seed creators."""
+    data = _read(_cdir(cid, finder_dir) / IG_PAGES)
+    out = (data or {}).get("creators") if isinstance(data, dict) else None
+    return out if isinstance(out, dict) else {}
+
+
+def record_instagram_page(cid: str, handle: str, reels: list, finder_dir=None, via: str = "Research browser",
+                          now: datetime | None = None) -> dict:
+    """Keep one read of a seed creator's reels page (the grid's counts as shown: "1.2M", "6,935" or numbers)."""
+    rows = []
+    for r in reels or []:
+        if not isinstance(r, dict) or not isinstance(r.get("code"), str) or not r["code"]:
+            continue
+        rows.append({"code": r["code"], **{k: fetch._count(r.get(k)) for k in ("views", "likes", "comments")}})
+    path = _cdir(cid, finder_dir) / IG_PAGES
+    data = _read(path) if path.exists() else None
+    data = data if isinstance(data, dict) else {"version": 1, "creators": {}}
+    data.setdefault("creators", {})[_handle(handle)] = {"read_at": _iso(now), "via": via, "reels": rows}
+    _write(path, data)
+    return data["creators"][_handle(handle)]
+
+
+def instagram_seed(handle: str, folder: str, limit: int, page: dict | None, known: set[str] | None = None,
+                   now: datetime | None = None, log=print) -> tuple[list[dict], dict]:
+    """A seed creator's reels that beat their own median plays, from the latest read of their reels page; each pick's
+    full numbers (shares too) are read through yt-dlp with the Research profile's login, 8 s apart."""
     if _forbidden(str(folder)):
         raise ValueError(f"the Edge profile {folder!r} is the creator's own channel login: not used for research")
-    h = str(handle).strip().lstrip("@").rstrip("/").split("/")[-1]
-    with tempfile.TemporaryDirectory(prefix="finder-ig-") as tmp:
-        jar_path = Path(tmp) / "cookies.txt"
-        SLEEP(IG_DELAY)
-        try:  # yt-dlp saves the jar on exit even when its extractor fails
-            run_ytdlp(["--no-update", "--cookies-from-browser", f"edge:{folder}", "--cookies", str(jar_path),
-                       "--skip-download", "--flat-playlist", f"https://www.instagram.com/{h}/"], timeout=120, cwd=tmp)
-        except Exception:  # noqa: BLE001
-            pass
-        jar = MozillaCookieJar(str(jar_path))
-        try:
-            jar.load(ignore_discard=True, ignore_expires=True)
-        except (OSError, ValueError):
-            pass
-    headers = {"X-IG-App-ID": IG_APP_ID, "User-Agent": DESKTOP_UA}
-    csrf = next((c.value for c in jar if c.name == "csrftoken"), None)
-    if csrf:
-        headers["X-CSRFToken"] = csrf
-    SLEEP(IG_DELAY)
-    prof = HTTP_JSON("https://www.instagram.com/api/v1/users/web_profile_info/?username=" + urllib.parse.quote(h),
-                     headers=headers, jar=jar)
-    uid = (((prof or {}).get("data") or {}).get("user") or {}).get("id")
-    if not uid:
-        raise RuntimeError(f"Instagram gave no profile for @{h}: is the Research profile logged in?")
-    SLEEP(IG_DELAY)
-    clips = HTTP_JSON("https://www.instagram.com/api/v1/clips/user/",
-                      data={"target_user_id": uid, "page_size": limit, "include_feed_video": "true"},
-                      headers=headers, jar=jar)
-    medias = [i.get("media") for i in (clips or {}).get("items") or [] if isinstance(i, dict) and isinstance(i.get("media"), dict)]
-    rows = []
-    for m in medias:
-        code = m.get("code")
-        if not isinstance(code, str) or not code:
-            continue
-        st = fetch.stats_from_media(m)
-        cap = (m.get("caption") or {}).get("text") if isinstance(m.get("caption"), dict) else ""
-        thumb = ((m.get("image_versions2") or {}).get("candidates") or [{}])[0].get("url")
-        rows.append((code, st, str(cap or ""), thumb))
-    plays = [st.get("views") for _, st, _, _ in rows]
-    med = _median([v for v in plays if v is not None])
-    usual = {"median": med, "n": len([v for v in plays if v is not None])}
+    h = _handle(handle)
+    if not page or not page.get("reels"):
+        raise LookupError("its reels page has not been read in the Research browser yet")
+    at = _parse_date(page.get("read_at"))
+    if at and (now or NOW()) - at > timedelta(days=IG_PAGE_DAYS):
+        raise LookupError(f"its reels page was read {((now or NOW()) - at).days} days ago: read it again")
+    plays = [r.get("views") for r in page["reels"] if r.get("views") is not None]
+    med = _median(plays)
+    usual = {"median": med, "n": len(plays)}
+    picks = sorted((r for r in page["reels"] if med and r.get("views") and r["views"] / med >= 1.0
+                    and r["code"] not in (known or set())), key=lambda r: -r["views"] / med)[:max(0, int(limit))]
     out = []
-    for code, st, cap, thumb in rows:
-        v = st.get("views")
-        if not med or v is None or v / med < 1.0:
+    for r in picks:
+        url = f"https://www.instagram.com/reel/{r['code']}/"
+        SLEEP(IG_DELAY)
+        try:
+            with tempfile.TemporaryDirectory(prefix="finder-ig-") as tmp:
+                res = fetch.fetch_reel(url, r["code"], Path(tmp), download=False, cookies=f"edge:{folder}")
+        except Exception as exc:  # noqa: BLE001
+            log(f"instagram @{h}: {r['code']} not read ({exc})")
             continue
-        first = cap.strip().splitlines()[0][:120] if cap.strip() else ""
-        c = {"platform": "instagram", "video_id": code, "title": first, "views_hint": v, "found_by": [f"seed: @{h}"],
-             "url": f"https://www.instagram.com/reel/{code}/", "thumbnail": thumb, "caption": cap, "detailed": True,
-             "usual_views": med, "usual_n": usual["n"]}
-        c["_stats"] = st
-        out.append((v / med, c))
-    out.sort(key=lambda r: -r[0])
-    return [c for _, c in out[:max(0, int(limit))]], usual
+        m, raw = res.get("meta") or {}, res.get("raw") or {}
+        cap = str(m.get("caption") or "")
+        thumb = (((raw.get("image_versions2") or {}).get("candidates") or [{}])[0]).get("url") if isinstance(raw, dict) else None
+        st = {k: m.get(k) for k in ("creator", "creator_name", "views", "likes", "comments", "shares", "duration",
+                                    "posted", "language", "remixed")}
+        if st.get("views") is None:
+            st["views"] = r.get("views")
+        out.append({"platform": "instagram", "video_id": r["code"], "title": cap.strip().splitlines()[0][:120] if cap.strip() else "",
+                    "views_hint": st["views"], "found_by": [f"seed: @{h}"], "url": url, "thumbnail": thumb,
+                    "caption": cap[:300], "detailed": True, "usual_views": med, "usual_n": usual["n"], "_stats": st})
+    return out, usual
 
 
 # ------------------------------------------------------------------ known reels
@@ -585,7 +606,7 @@ def ensure_frames(cid: str, c: dict, finder_dir=None) -> list[Path]:
     if c.get("platform") == "youtube":
         urls = {n: f"https://i.ytimg.com/vi/{c['video_id']}/hq{n}.jpg" for n in (1, 2, 3)}
     else:
-        urls = {1: c["thumbnail"]} if c.get("thumbnail") else {}
+        urls = {2: c["thumbnail"]} if c.get("thumbnail") else {}
     out = []
     for n, url in urls.items():
         p = folder / f"{n}.jpg"
@@ -606,7 +627,13 @@ BRIEF = (
     "You see up to three frames from a short vertical video (about a quarter, half and three quarters of the way "
     "in) plus its title, the start of its description, its tags and its caption tracks. Say how it is made, whether "
     "someone narrates or speaks, the spoken language and its genre, and whether it fits the channel below. Judge "
-    "only what the frames and words show."
+    "only what the frames and words show.\n\n"
+    "`genre` is what the video is about as a viewer would shelve it, judged from the subject, not the style: a ghost "
+    "told as a joke is comedy, a children's cartoon is other unless its subject is the genre. `fits_channel` judges "
+    "the subject only (the channel's genre and topics), never how it is made: a filmed or podcast horror story fits a "
+    "horror channel as well as an animated one does; a comedy sketch, a children's show, a behind-the-scenes clip or a "
+    "video about something else does not, however it looks. Partly: the subject is the genre but off the channel's "
+    "topics, or the genre is only a part of it."
 )
 
 
@@ -628,10 +655,8 @@ def check_schema() -> dict:
 
 def quick_check(c: dict, frames: list, ch: dict) -> dict:
     """One small call: how the reel is made, narration, language, genre, fit. Raises when the call fails."""
-    dflt = ch.get("defaults") if isinstance(ch.get("defaults"), dict) else {}
     chan = [f"name: {ch.get('name') or ch.get('id')}", f"genre: {ch.get('genre')}",
-            f"topics: {', '.join(_strings(ch.get('topics')))}", f"language: {ch.get('language')}",
-            f"production: {dflt.get('production')}"]
+            f"topics: {', '.join(_strings(ch.get('topics')))}", f"language: {ch.get('language')}"]
     cand = [f"title: {c.get('title')}", f"description: {str(c.get('caption') or '')[:300]}",
             f"tags: {', '.join(_strings(c.get('tags'))[:15])}",
             f"caption tracks: {', '.join(c.get('captions_orig') or []) or 'none'}",
@@ -724,12 +749,15 @@ def score(c: dict, pool: list[dict], ch: dict) -> tuple[float, list[str]]:
         p = _pct(x, vals)
         total += weight * (p - 0.5)
         why.append(f"{x:.1f} {noun} per 1,000 views" + (" (top 20% here)" if p >= 0.8 else ""))
+    g, cg = c.get("genre"), str(ch.get("genre") or "").lower()
+    if g and cg and g != cg:
+        total -= 4
+        why.append(f"{g}, not {cg}")
     fits = c.get("fits_channel")
     if fits == "yes":
         total += 3
         why.append(f"{c.get('genre') or ch.get('genre')}: fits the channel")
-    elif fits == "partly":
-        total += 1
+    elif fits == "partly":          # in the genre but off the channel's topics: no bonus, the reason is shown
         why.append(f"partly fits: {c.get('check_why') or c.get('genre')}")
     lang, chl = c.get("language"), str(ch.get("language") or "").lower()
     if lang and chl:
@@ -881,17 +909,28 @@ def _run(cid: str, ch: dict, st: Status, finder_dir, t0: float) -> dict:
         ig_text = "skipped: no Instagram seed creators set"
     else:
         st.stage("Reading Instagram seeds", 0, len(ig_seeds))
+        pages = instagram_pages(cid, finder_dir)
+        have_ids = {c["id"] for c in state["candidates"]} | set(state["screened_out"])
+        seen_codes = known_codes() | {i[3:] for i in have_ids if i.startswith("ig-")}
+        unread: list[str] = []
         for i, h in enumerate(ig_seeds):
             try:
-                got, usual = instagram_seed(h, research["folder"], s["per_ig_seed"])
+                got, usual = instagram_seed(h, research["folder"], s["per_ig_seed"], pages.get(_handle(h)),
+                                            seen_codes, now, st.log)
                 ig_read += 1
-                st.log(f"instagram @{h}: {len(got)} above its usual views (median {usual['median']})")
+                st.log(f"instagram @{_handle(h)}: {len(got)} above its usual plays (median {usual['median']})")
                 raw += got
+            except LookupError as exc:
+                unread.append("@" + _handle(h))
+                st.log(f"instagram @{_handle(h)}: {exc}")
             except Exception as exc:  # noqa: BLE001
-                st.log(f"instagram @{h} failed: {exc}")
+                st.log(f"instagram @{_handle(h)} failed: {exc}")
             st.progress(i + 1, len(ig_seeds))
-        ig = {"ran": ig_read > 0, "why": f"read {ig_read} seed creators"}
-        ig_text = ig["why"]
+        why = f"read {ig_read} seed creators"
+        if unread:
+            why += f"; reels page not read yet in the Research browser: {', '.join(unread)}"
+        ig = {"ran": ig_read > 0, "why": why}
+        ig_text = why
     state["instagram"] = ig
     # 4. dedupe, drop what the state already has, flat screen
     pool: dict[str, dict] = {}
@@ -1111,6 +1150,11 @@ def main(argv=None) -> None:
             p.add_argument("channel")
         p.add_argument("--channels", type=Path, default=None)
     sub.add_parser("research-profile")
+    p = sub.add_parser("ig-page", help="record a seed creator's reels-page read (IG_GRID_JS output) from a file or -")
+    p.add_argument("channel")
+    p.add_argument("handle")
+    p.add_argument("file")
+    sub.add_parser("ig-grid-js", help="print the script that reads a reels page's grid in the Research browser")
     a = ap.parse_args(argv)
     if a.cmd == "run":
         print(json.dumps(run(a.channel, channels_dir=a.channels), indent=1, ensure_ascii=False))
@@ -1119,6 +1163,14 @@ def main(argv=None) -> None:
             print(c["id"], c.get("name") or "", c.get("genre") or "", json.dumps(settings_of(c)["search_words"], ensure_ascii=False))
     elif a.cmd == "research-profile":
         print(json.dumps(research_profile(), indent=1, ensure_ascii=False))
+    elif a.cmd == "ig-page":
+        text = sys.stdin.read() if a.file == "-" else Path(a.file).read_text(encoding="utf-8")
+        data = json.loads(text)
+        reels = data.get("reels") if isinstance(data, dict) else data
+        rec = record_instagram_page(a.channel, a.handle, reels)
+        print(f"@{_handle(a.handle)}: {len(rec['reels'])} reels recorded")
+    elif a.cmd == "ig-grid-js":
+        print(IG_GRID_JS.strip())
     else:
         state = load_state(a.channel)
         for c in [c for c in state["candidates"] if c.get("status") == "new"][:20]:

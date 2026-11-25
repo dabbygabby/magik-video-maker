@@ -452,61 +452,83 @@ def ig_media(code, plays, user="spooky"):
                       "image_versions2": {"candidates": [{"url": "https://x/y.jpg"}]}}}
 
 
-def test_instagram_seed(env, monkeypatch):
-    ran, http = [], []
-
-    def fake_run(args, timeout=300, cwd=None):
-        ran.append(args)
-        Path(args[args.index("--cookies") + 1]).write_text(
-            "# Netscape HTTP Cookie File\n.instagram.com\tTRUE\t/\tTRUE\t2000000000\tcsrftoken\ttok\n")
-        return subprocess.CompletedProcess(args, 1, stdout="", stderr="login required")
-
-    def fake_http(url, data=None, headers=None, jar=None):
-        http.append((url, data, headers))
-        if "web_profile_info" in url:
-            return {"data": {"user": {"id": "777"}}}
-        return {"items": [ig_media("AAA111", 100000), ig_media("BBB222", 20000), ig_media("CCC333", 40000)]}
-    monkeypatch.setattr(finder, "RUN", fake_run)
-    monkeypatch.setattr(finder, "HTTP_JSON", fake_http)
-    cands, usual = finder.instagram_seed("@spooky", "Profile 3", 12)
-    assert "edge:Profile 3" in ran[0] and "--cookies" in ran[0]
-    assert http[0][0].endswith("username=spooky") and http[0][2]["X-IG-App-ID"] == "936619743392459"
-    assert http[1][1] == {"target_user_id": "777", "page_size": 12, "include_feed_video": "true"}
-    assert http[1][2]["X-CSRFToken"] == "tok"
-    assert usual["median"] == 40000 and [c["video_id"] for c in cands] == ["AAA111", "CCC333"]
-    assert cands[0]["url"] == "https://www.instagram.com/reel/AAA111/" and cands[0]["title"] == "line one AAA111"
-    assert cands[0]["thumbnail"] == "https://x/y.jpg"
+PAGE = [{"code": "AAA111", "views": "100K", "likes": "9,000", "comments": "300"},
+        {"code": "BBB222", "views": "20K", "likes": "200", "comments": "4"},
+        {"code": "CCC333", "views": "40,000", "likes": None, "comments": None},
+        {"code": "DDD444", "views": "1.2M", "likes": "50K", "comments": "1,000"}]
 
 
-def test_instagram_forbidden_folder(monkeypatch):
-    monkeypatch.setattr(finder, "RUN", lambda *a, **k: pytest.fail("must not run"))
+def fake_reel_reads(monkeypatch, ran):
+    def fake_fetch_reel(url, code, input_dir, download=True, cookies=None):
+        ran.append((url, code, download, cookies))
+        m = ig_media(code, {"AAA111": 100000, "DDD444": 1200000}.get(code, 30000))["media"]
+        meta = fetch.stats_from_media(m)
+        meta["caption"] = m["caption"]["text"]
+        return {"file": None, "meta": meta, "raw": m}
+    monkeypatch.setattr(fetch, "fetch_reel", fake_fetch_reel)
+
+
+def test_record_instagram_page_parses_the_grid_counts(env):
+    rec = finder.record_instagram_page("red", "@Spooky/", PAGE + [{"code": ""}, "junk"], env["finder"])
+    assert [r["views"] for r in rec["reels"]] == [100000, 20000, 40000, 1200000]
+    assert rec["reels"][0]["likes"] == 9000 and rec["reels"][2]["likes"] is None and rec["via"] == "Research browser"
+    assert finder.instagram_pages("red", env["finder"])["spooky"]["read_at"] == NOW.isoformat(timespec="seconds")
+
+
+def test_instagram_seed_picks_above_median_and_reads_each_through_the_research_profile(env, monkeypatch):
+    ran = []
+    fake_reel_reads(monkeypatch, ran)
+    page = finder.record_instagram_page("red", "spooky", PAGE, env["finder"])
+    cands, usual = finder.instagram_seed("@spooky", "Profile 3", 12, page, known={"DDD444"}, now=NOW)
+    assert usual == {"median": 70000, "n": 4}
+    assert [c["video_id"] for c in cands] == ["AAA111"]               # DDD444 is already known; the rest are below
+    assert ran == [("https://www.instagram.com/reel/AAA111/", "AAA111", False, "edge:Profile 3")]
+    c = cands[0]
+    assert c["platform"] == "instagram" and c["usual_views"] == 70000 and c["detailed"] is True
+    assert c["_stats"]["views"] == 100000 and c["title"] == "line one AAA111" and c["thumbnail"] == "https://x/y.jpg"
+
+
+def test_instagram_seed_needs_a_recent_page_read_and_never_the_own_login(env, monkeypatch):
+    monkeypatch.setattr(fetch, "fetch_reel", lambda *a, **k: pytest.fail("must not read"))
+    with pytest.raises(LookupError, match="not been read"):
+        finder.instagram_seed("x", "Profile 3", 5, None, now=NOW)
+    old = {"read_at": (NOW - finder.timedelta(days=20)).isoformat(), "reels": [{"code": "A", "views": 1}]}
+    with pytest.raises(LookupError, match="read it again"):
+        finder.instagram_seed("x", "Profile 3", 5, old, now=NOW)
     for folder in ("Profile 1", "profile 1"):
         with pytest.raises(ValueError):
-            finder.instagram_seed("x", folder, 5)
+            finder.instagram_seed("x", folder, 5, old, now=NOW)
     monkeypatch.setattr(fetch, "COOKIES", "edge:Profile 9")
     with pytest.raises(ValueError):
-        finder.instagram_seed("x", "Profile 9", 5)
+        finder.instagram_seed("x", "Profile 9", 5, old, now=NOW)
 
 
-def test_run_with_instagram_seed(env, monkeypatch):
+def test_run_reads_instagram_seeds_and_names_the_unread_ones(env, monkeypatch):
     base = env["tmp"] / "edge"
     make_edge(base, {"Profile 3": "Research"})
     monkeypatch.setattr(finder, "EDGE_DIR", base)
     (env["channels"] / "red.json").write_text(json.dumps({
         "id": "red", "name": "Red", "genre": "horror", "language": "hinglish",
-        "finder": {"seed_instagram": ["spooky"]}}))
-
-    def fake_run(args, timeout=300, cwd=None):
-        if "--cookies" in args:
-            Path(args[args.index("--cookies") + 1]).write_text("")
-        return subprocess.CompletedProcess(args, 1, stdout="", stderr="")
-    monkeypatch.setattr(finder, "RUN", fake_run)
-    monkeypatch.setattr(finder, "HTTP_JSON", lambda url, data=None, headers=None, jar=None:
-                        {"data": {"user": {"id": "7"}}} if "web_profile" in url else
-                        {"items": [ig_media("AAA111", 100000), ig_media("BBB222", 20000)]})
+        "finder": {"seed_instagram": ["spooky", "@unread"]}}))
+    finder.record_instagram_page("red", "spooky", PAGE, env["finder"])
+    ran = []
+    fake_reel_reads(monkeypatch, ran)
     monkeypatch.setattr(finder, "CALL", lambda blocks, schema, model=None: {"data": good()})
     s = finder.run("red", channels_dir=env["channels"], finder_dir=env["finder"], log=lambda s: None)
-    assert s["instagram"] == "read 1 seed creators"
+    assert s["instagram"] == "read 1 seed creators; reels page not read yet in the Research browser: @unread"
     state = finder.load_state("red", env["finder"])
-    assert [c["id"] for c in state["candidates"]] == ["ig-AAA111"] and state["instagram"]["ran"] is True
-    assert state["candidates"][0]["platform"] == "instagram" and state["candidates"][0]["views"] == 100000
+    assert {c["id"] for c in state["candidates"]} == {"ig-AAA111", "ig-DDD444"}
+    c = next(c for c in state["candidates"] if c["id"] == "ig-DDD444")
+    assert c["platform"] == "instagram" and c["views"] == 1200000 and c["usual_views"] == 70000
+    assert all(r[3] == "edge:Profile 3" for r in ran)
+    assert finder.frame_path("red", "ig-AAA111", 2, env["finder"]) is not None      # the cover is the thumbnail
+
+
+def test_ig_page_cli_records_a_read(env, monkeypatch, tmp_path):
+    monkeypatch.setattr(finder, "FINDER", env["finder"])
+    f = tmp_path / "page.json"
+    f.write_text(json.dumps({"reels": PAGE}))
+    finder.main(["ig-page", "red", "@spooky", str(f)])
+    assert len(finder.instagram_pages("red", env["finder"])["spooky"]["reels"]) == 4
+
+

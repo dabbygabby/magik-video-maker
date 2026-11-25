@@ -273,16 +273,18 @@ def fetch_youtube(url: str, code: str, input_dir: Path, download: bool = True) -
     return {"file": file, "meta": meta, "raw": None}
 
 
-def fetch_reel(url: str, code: str, input_dir: Path, download: bool = True) -> dict:
+def fetch_reel(url: str, code: str, input_dir: Path, download: bool = True, cookies: str | None = None) -> dict:
+    """`cookies` overrides COOKIES for an Instagram link (the reel finder reads through its research profile)."""
     if platform(url) == "youtube":
         return fetch_youtube(url, code, input_dir, download)
+    ck = cookies or COOKIES
     input_dir = Path(input_dir)
     if download:
         input_dir.mkdir(parents=True, exist_ok=True)
-        args = ["--no-update", "--cookies-from-browser", COOKIES, "-f", "bv*+ba/b", "--merge-output-format", "mp4",
+        args = ["--no-update", "--cookies-from-browser", ck, "-f", "bv*+ba/b", "--merge-output-format", "mp4",
                 "-o", str(input_dir.resolve() / f"ig-{code}.%(ext)s"), "--write-pages", "--no-simulate", "-J", url]
     else:
-        args = ["--no-update", "--cookies-from-browser", COOKIES, "--skip-download", "--write-pages", "-J", url]
+        args = ["--no-update", "--cookies-from-browser", ck, "--skip-download", "--write-pages", "-J", url]
     pages = Path(tempfile.mkdtemp(prefix="reel-pages-"))
     try:
         try:
