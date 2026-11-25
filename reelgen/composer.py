@@ -23,6 +23,7 @@ import numpy as np
 from reelgen.config import ROOT
 from reelgen.hello import _mulberry32, mouth_keys
 from reelgen import kitsettings as ks
+from reelgen import orbit
 from reelgen import prop_angles
 from reelgen import rig as rigmod
 from reelgen import styles
@@ -1108,7 +1109,7 @@ def lib_props(shots: list[dict], bible: dict) -> list[dict]:
                         "x": float(p.get("x", 0.5)), "y": float(p.get("y", 0.8)),
                         "enter_t": float(et) if isinstance(et, (int, float)) else shot["start"],
                         "motion": p.get("motion") or "fade", "facing": p.get("facing"), "view": p.get("view"),
-                        "aim": p.get("aim")})
+                        "aim": p.get("aim"), "orbit_views": p.get("orbit_views") or []})
             if not p.get("held_by") and base not in placed:
                 placed[base] = out[-1]
     return out
@@ -1193,6 +1194,36 @@ def _with_default_coords(creative: dict) -> dict:
             out[group] = [{k: default_svg_coords(v) if k in ("html", "props", "fg", "fx") and isinstance(v, str)
                            else v for k, v in it.items()} if isinstance(it, dict) else it for it in items]
     return out
+
+
+SET2_SHIFT = 150     # px: the second drawing of an orbit is lifted/dropped to keep the floor under the characters' feet
+
+_SMEAR_DEFS = ('<svg id="whip-defs" width="0" height="0" style="position:absolute" aria-hidden="true" data-layout-ignore>'
+               '<filter id="whip-smear" x="-30%" y="0%" width="160%" height="100%" color-interpolation-filters="sRGB">'
+               '<feGaussianBlur id="whip-smear-blur" stdDeviation="0 0"/></filter></svg>')
+
+
+def needs_shake(members: list[dict]) -> bool:
+    """A group gets the shake wrapper when a shot has a handheld shake or a crash zoom (its landing kick)."""
+    return any(float((m.get("camera") or {}).get("shake") or 0) > 0 or (m.get("camera") or {}).get("type") == "crash_zoom"
+               for m in members)
+
+
+def orbit_set2(members: list[dict], bsets: dict, host: dict) -> tuple[str, float] | None:
+    """(svg path key, dy) of the second drawing of the place an orbit in this group ends on: the `to_angle` of the
+    group's first orbit shot. dy lifts or drops it so its ground line meets the first angle's (clamped)."""
+    o = next((m["orbit"] for m in members if m.get("orbit") and (m.get("camera") or {}).get("type") in orbit.TYPES), None)
+    if not o or not o.get("to_angle"):
+        return None
+    angles = (bsets.get(host.get("setting")) or {}).get("angles") or {}
+    second, first = angles.get(o["to_angle"]), angles.get(host.get("angle")) or {}
+    if not second or not second.get("svg"):
+        return None
+    try:
+        dy = float(first["ground_y"]) - float(second["ground_y"])
+    except (KeyError, TypeError, ValueError):
+        dy = 0.0
+    return o["to_angle"], round(max(-SET2_SHIFT, min(SET2_SHIFT, dy)), 1)
 
 
 def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_dir: Path,
@@ -1329,6 +1360,24 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         dv, mirror = prop_angles.pick(entry, *prop_angles.held_view(entry, holder_view))
         return prop_asset(hp["id"], dv), mirror
 
+    def _orbit_variants(hp: dict, pa0: dict, mirror0: bool) -> dict:
+        """A free prop under an orbit: {"drawings": [(asset, mirrored)] distinct drawings, the start one first, then in
+        order of first use; "swaps": [{"t", "from", "to"}]}. Views that show the same drawing share one."""
+        drawings = [(pa0, mirror0)]
+        keys = [(id(pa0), mirror0)]
+        swaps, cur = [], 0
+        for ov in hp.get("orbit_views") or []:
+            pa, mir = free_asset({"id": hp["id"], "view": ov["view"], "facing": ov.get("facing")})
+            key = (id(pa), mir)
+            if key not in keys:
+                keys.append(key)
+                drawings.append((pa, mir))
+            j = keys.index(key)
+            if j != cur:
+                swaps.append({"t": float(ov["t"]), "from": cur, "to": j})
+                cur = j
+        return {"drawings": drawings, "swaps": swaps}
+
     pivots: dict = {}    # shot id -> character id -> part -> [x, y] in that shot's pose (variant 0 of the shot)
     for shot in plan["shots"]:
         for ch in shot.get("characters", []):
@@ -1339,8 +1388,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     cshots = {s["id"]: s for s in creative.get("shots", [])}
     dark_chars = {c["id"] for c in bible.get("characters", []) if needs_rim(c, palette)}
 
-    def angle_svg(shot: dict) -> str | None:
-        ang = shot.get("angle")
+    def angle_svg(shot: dict, ang: str | None = None) -> str | None:
+        ang = ang or shot.get("angle")
         entry = ((bsets.get(shot.get("setting")) or {}).get("angles") or {}).get(ang) if ang else None
         if not entry:
             return None
@@ -1353,6 +1402,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     reel_props: dict = {}
     trans: dict = {}
     shot_html = []
+    shakers: list[str] = []
+    set2_groups: list[str] = []
     for gi, g in enumerate(groups):
         host, members = g["host"], g["shots"]
         hid = host["id"]
@@ -1459,9 +1510,22 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             pre = f"{hid}-prop-{hp['inst']}"
             flip = f' left" style="transform-origin:{gx * ps:.1f}px 50%' if mirror else ""
             svg = inline_svg(pa["marked"], pre, width="100%", height="100%")
+            ovs = _orbit_variants(hp, pa, mirror)           # the drawings a prop shows as the camera circles it
+            inner = f'<div class="flip{flip}">{svg}</div>'
+            if len(ovs["drawings"]) > 1:
+                parts = []
+                for vi, (da, dmir) in enumerate(ovs["drawings"]):
+                    (dw, dh), (dgx, dgy) = da["vb"], da["ground"]
+                    dflip = f' left" style="transform-origin:{dgx * ps:.1f}px 50%' if dmir else ""
+                    dsvg = svg if vi == 0 else inline_svg(da["marked"], f"{pre}-v{vi}", width="100%", height="100%")
+                    box = "" if vi == 0 else (f' style="left:{(gx - dgx) * ps:.1f}px;top:{(gy - dgy) * ps:.1f}px;'
+                                              f'width:{dw * ps:.1f}px;height:{dh * ps:.1f}px;opacity:0"')
+                    parts.append(f'<div id="{pre}-ov{vi}" class="var"{box}><div class="flip{dflip}">{dsvg}</div></div>')
+                inner = "".join(parts)
+                reel_props[hid][hp["inst"]]["swaps"] = ovs["swaps"]
             entries.append((hp["y"], 0, pi,
                 f'<div id="{pre}" class="prop" style="left:{pl:.1f}px;top:{pt:.1f}px;width:{vw * ps:.1f}px;height:{vh * ps:.1f}px">'
-                f'<div class="flip{flip}">{svg}</div></div>'))
+                f'{inner}</div>'))
         entries.sort(key=lambda e: e[:3])
         actors_html = "".join(e[3] for e in entries)
 
@@ -1479,7 +1543,17 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             bg, fr = split_set_layers(angle)
             set_html = (f'<div class="set set-{host["setting"]} set-angle">'
                         f'{inline_svg(bg, f"{hid}-bg", width="100%", height="100%")}</div>')
-            fg_set = f'<div class="fg-set">{inline_svg(fr, f"{hid}-fr", width="100%", height="100%")}</div>'
+            second = orbit_set2(members, bsets, host)         # an orbit that ends on another drawing of the place
+            fg_id = f' id="{hid}-fgset"' if second else ""      # the orbit fades this one out
+            fg_set = f'<div{fg_id} class="fg-set">{inline_svg(fr, f"{hid}-fr", width="100%", height="100%")}</div>'
+            if second:
+                bg2, fr2 = split_set_layers(angle_svg(host, second[0]))
+                lift = f"opacity:0;transform:translateY({second[1]:g}px)"
+                set_html += (f'<div id="{hid}-set2" class="set set-{host["setting"]} set-angle" style="{lift}">'
+                             f'{inline_svg(bg2, f"{hid}-bg2", width="100%", height="100%")}</div>')
+                fg_set += (f'<div id="{hid}-fgset2" class="fg-set" style="{lift}">'
+                           f'{inline_svg(fr2, f"{hid}-fr2", width="100%", height="100%")}</div>')
+                set2_groups.append(hid)
         else:
             st = settings.get(host["setting"], {})
             set_html = f'<div class="set set-{host["setting"]}">{prefix_ids(st.get("html", ""), hid)}</div>'
@@ -1494,10 +1568,14 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         fg_cls = "fg fg-edge" if angle is not None else "fg"
         body = (f'{probe}{set_html}{creative_props if behind else ""}<div class="actors">{actors_html}</div>'
                 f'{"" if behind else creative_props}{fx_layer}{fg_set}<div class="{fg_cls}">{layer("fg")}</div>')
+        shake_in, shake_out = "", ""
+        if needs_shake(members):            # the handheld layer and the crash zoom's kick live between -in and -cam
+            shake_in, shake_out = f'<div id="{hid}-shake" class="cam-shake" style="position:absolute;inset:0">', "</div>"
+            shakers.append(hid)
         shot_html.append(
             f'<div id="{hid}" class="shot clip" data-start="{host["start"]}" data-duration="{round(g["clip_end"] - host["start"], 3)}" '
             f'data-track-index="{1 + gi % 2 if any_overlap else 1}">'
-            f'<div id="{hid}-in" class="shot-in"><div id="{hid}-cam" class="cam">{body}</div></div></div>')
+            f'<div id="{hid}-in" class="shot-in">{shake_in}<div id="{hid}-cam" class="cam">{body}</div>{shake_out}</div></div>')
         if g["in"]:
             trans[hid] = {"type": g["in"], "dur": g["dur"], "overlap": g["overlap"], "t": host["start"],
                           "from": groups[gi - 1]["host"]["id"]}
@@ -1524,6 +1602,15 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         reel["shift"] = shift
     if v2:
         reel.update(hosts=hosts, trans=trans, actors=reel_actors, props=reel_props)
+    # the kit decides by these flags, never by whether an element exists; a plan without the moves has none of them
+    smear = any(t["type"] == "whip_pan" for t in trans.values()) or any(
+        (s.get("camera") or {}).get("type") == "whip_pan" for s in plan["shots"])
+    if smear:
+        reel["smear"] = True
+    if shakers:
+        reel["shakers"] = shakers
+    if set2_groups:
+        reel["set2"] = set2_groups
     used_rigs = {v["rig_key"] for acts in reel_actors.values() for a in acts.values() for v in a["variants"] if v.get("rig")}
     if used_rigs:
         shutil.copy(ROOT / "assets/kit/hose.js", out_dir / "assets/kit/hose.js")
@@ -1546,7 +1633,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     <audio id="voice" class="clip" src="assets/audio.wav" data-start="0" data-duration="{D}" data-volume="1" data-track-index="0"></audio>
     <div id="shots">
       {chr(10).join(shot_html)}
-    </div>
+    </div>{chr(10) + "    " + _SMEAR_DEFS if smear else ""}
     {_effects_html(tokens)}
     <div id="dip" data-layout-ignore></div>
     {flash}<div id="label">{html.escape(_label(plan))}</div>

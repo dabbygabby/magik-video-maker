@@ -737,6 +737,53 @@ def library_harvest() -> None:
     console.print(table)
 
 
+camera_app = typer.Typer(help="The camera playbook (decision 0035): measure reels' camera moves, show the playbook.")
+app.add_typer(camera_app, name="camera")
+
+
+@camera_app.command("measure")
+def camera_measure(
+    study: Optional[str] = typer.Option(None, "--study", help="A reel-study reel id (reel-004), or 'all'."),
+    look: Optional[str] = typer.Option(None, "--look", help="A look learnt from reel links (library/looks/<id>)."),
+    force: bool = typer.Option(False, "--force", help="With --study all: measure reels that have a camera.json."),
+) -> None:
+    """Measure what the camera does in reference reels, locally (no paid AI): study reels write
+    examples/reel-study/runs/<reel>/camera.json, a look's reels library/looks/<id>/camera.json."""
+    from reelgen import look_source, styles
+
+    console = Console()
+    if not study and not look:
+        console.print("Give --study <reel id | all> or --look <id>.")
+        raise typer.Exit(2)
+    if study:
+        cam = look_source._game("camera")
+        runs = cam.RUNS
+        reels = ([p.name for p in sorted(runs.glob("*")) if p.is_dir() and cam.media.sources(p.name)
+                  and (force or not (p / "camera.json").exists())] if study == "all" else [study])
+        for r in reels:
+            try:
+                cam.write(r, log=lambda m: console.print(m, highlight=False))
+            except Exception as exc:  # noqa: BLE001 - one bad reel must not stop the rest
+                console.print(f"{r}: skipped ({type(exc).__name__}: {str(exc)[:200]})", highlight=False)
+    if look:
+        pooled = look_source.measure_camera(styles.LIB_LOOKS / look, lambda m: console.print(m, highlight=False))
+        console.print(f"{look}: " + (f"{pooled['reels']} reel(s), {pooled['shots']} shots" if pooled else "no reels"))
+
+
+@camera_app.command("playbook")
+def camera_playbook_cmd(
+    look: Optional[str] = typer.Option(None, "--look", help="A look id."),
+    format_: Optional[str] = typer.Option(None, "--format", help="Kind of reel: story, list, explainer ..."),
+    production: Optional[str] = typer.Option(None, "--production", help="animation, talking_head, mixed ..."),
+) -> None:
+    """Print the camera playbook the storyboard planner would get for a look and a kind of reel."""
+    from reelgen import camera_playbook as cp
+
+    kind = {k: v for k, v in (("format", format_), ("production", production)) if v} or None
+    text = cp.prompt_text(cp.for_look(look), cp.for_kind(kind) if kind else None)
+    Console().print(text or "Nothing measured for this look and kind.", highlight=False, markup=False)
+
+
 @app.command("sound-profile")
 def sound_profile_cmd(
     look: Optional[str] = typer.Option(None, help="A look learnt from reels: measure its reels' sound (once) and show it"),

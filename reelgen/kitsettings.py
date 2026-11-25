@@ -30,6 +30,10 @@ KIT_DEFAULTS: dict = {
     "motion_breath_amp": 1.012, "motion_breath_period": 1.6, "motion_blink_dur": 0.06, "motion_blink_closed": 0.1,
     "motion_whip_blur_px": 22, "motion_zoom_through_scale": 1.7, "motion_zoom_in_from": 1.15,
     "motion_flash_in": 0.05, "motion_flash_out": 0.1,
+    "motion_crash_amount": 0.35, "motion_crash_dur": 0.22, "motion_crash_overshoot": 0.03, "motion_crash_settle": 0.3,
+    "motion_crash_kick_px": 10, "motion_whip_cam_dur": 0.3, "motion_whip_travel": 0.9, "motion_whip_smear_px": 48,
+    "motion_shake_px": 7, "motion_shake_rot": 0.6, "motion_shake_hz": 5,
+    "motion_orbit_deg": 30, "motion_orbit_px": 150, "motion_orbit_zoom": 1.12,
 }
 
 # --- motion read by Python: blinks (composer.blink_times) and transition lengths (composer.shot_groups)

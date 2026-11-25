@@ -18,7 +18,7 @@ from reelgen.job import Job, StageError
 from reelgen.llm import LLM
 from reelgen import rulebook
 from reelgen import rig as rigmod
-from reelgen import camera_angles, prop_angles, staging, walks
+from reelgen import camera_angles, camera_playbook, orbit, prop_angles, staging, walks
 
 NAME = "plan"
 OUTPUTS = ["plan.json"]
@@ -58,7 +58,9 @@ ACTION_HELP = {
 GESTURES = rigmod.gesture_help()
 ACTIONS = ACTIONS + list(GESTURES)
 ACTION_HELP.update({k: f"{v}; only for a `jointed` character, standing or sitting in front view" for k, v in GESTURES.items()})
-CAMERA_TYPES = ["static", "push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "drift"]
+CAMERA_TYPES = ["static", "push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "drift",
+                "crash_zoom", "whip_pan", "orbit_left", "orbit_right"]
+ORBIT_MIN = 1.2          # an orbit needs this long to read as a move round someone
 FRAMINGS = ["wide", "medium", "close_up"]
 POSES = ["standing", "sitting", "kneeling", "lying"]
 SHOT_MIN, SHOT_MAX, MAX_SHOTS = 1.2, 4.0, 16
@@ -157,6 +159,12 @@ def repair_shots(shots: list[dict]) -> list[dict]:
             cam[k] = _clamp(cam[k], ZOOM_MIN, ZOOM_MAX)
         if cam.get("type") == "static":
             cam.update(type="drift", **{"from": 1.0, "to": 1.04})
+        if "shake" in cam:                 # PLAN_SCHEMA_V2 only: the legacy schema has no shake
+            cam["shake"] = _clamp(float(cam.get("shake") or 0.0), 0.0, 1.0)
+        if cam.get("type") == "crash_zoom" and cam["to"] < cam["from"]:
+            cam["from"], cam["to"] = cam["to"], cam["from"]
+        if cam.get("type") in orbit.TYPES and (not s["characters"] or b - a < ORBIT_MIN):
+            cam.update(type="drift", **{"from": 1.0, "to": 1.04})     # nobody to circle round, or too short to read
         for k in ("focus_x", "focus_y"):
             cam[k] = _clamp(cam[k], 0.0, 1.0)
         for c in s["characters"]:
@@ -875,7 +883,8 @@ PLAN_SCHEMA_V2 = _obj({
     "shots": _arr(_obj({
         "id": _S, "start": _N, "end": _N, "scene": _S, "angle": _S, "setting": _S, "framing": _enum(FRAMINGS),
         "transition_in": _enum(TRANSITIONS_V2),
-        "camera": _obj({"type": _enum(CAMERA_TYPES), "from": _N, "to": _N, "focus_x": _N, "focus_y": _N}),
+        "camera": _obj({"type": _enum(CAMERA_TYPES), "from": _N, "to": _N, "focus_x": _N, "focus_y": _N,
+                        "shake": _N}),
         "characters": _arr(_obj({
             "id": _S, "pose": _enum(POSES), "view": _enum(VIEWS), "x": _N, "y": _N, "scale": _N,
             "facing": _enum(["left", "right"]), "heading": _enum(HEADINGS + [KEEP]),
@@ -1139,7 +1148,9 @@ def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
         for p in s.get("props", []):
             if p.get("held_by") and p.get("id") in held:
                 p["scale"] = held[p["id"]]
-    return staging.stage(shots, staging_geo(ctx))
+    # the camera circles round the subject: the drawings follow it (0035); staging may calm a camera, so prune after
+    shots = orbit.plan(shots, ctx.get("cameras") or {}, ctx.get("views_of") or {}, ctx.get("orbit_deg", orbit.ORBIT_DEG))
+    return orbit.prune(staging.stage(shots, staging_geo(ctx)), ctx.get("views_of") or {})
 
 
 def apply_disguises(shots: list[dict], disguises: list[dict] | None) -> list[dict]:
@@ -1213,6 +1224,7 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
                     if isinstance(e, dict) and e.get("held_scale")},
         angles={st["id"]: set(_angles(st)) for st in bible["settings"]},
         cameras=camera_angles.angle_lines(bible["settings"]),
+        orbit_deg=float(cfg.get("motion_orbit_deg", orbit.ORBIT_DEG)),
         views_of={c["id"]: view_names(c) for c in bible["characters"]},
         # series mode draws sets from the design kit's angles; a setting without them would be improvised by the
         # model in the old style, so it can't be used until its angles are drawn
@@ -1490,6 +1502,8 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
                                     for g in caption_groups(ctx["words"], cfg)),
         "setting_ids": ", ".join(st["id"] for st in bible["settings"]),
         "scene_ids": ", ".join(sc["id"] for sc in ctx["scenes"]),
+        # measured from real reels: the look's own and the study's best of this kind (decision 0035); "" when none
+        "camera_playbook": camera_playbook.for_story(cfg or {}),
     }
 
 

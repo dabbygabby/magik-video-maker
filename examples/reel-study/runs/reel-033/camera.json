@@ -1,0 +1,158 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:21:05+05:30",
+ "fps": 12,
+ "seconds": 79.25,
+ "cuts": [
+  8.083,
+  59.833
+ ],
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 8.083,
+   "move": "pull_out",
+   "zoom": -0.169,
+   "rate": -0.021,
+   "shake": {
+    "px": 9.1,
+    "hz": 2.6,
+    "rot": 0.48
+   }
+  },
+  {
+   "t0": 8.083,
+   "t1": 59.833,
+   "move": "push_in",
+   "zoom": 0.068,
+   "rate": 0.001
+  },
+  {
+   "t0": 59.833,
+   "t1": 79.167,
+   "move": "static"
+  }
+ ],
+ "moves": [
+  {
+   "move": "handheld",
+   "t0": 0.0,
+   "t1": 8.0,
+   "dur": 8.0,
+   "px": 9.1,
+   "hz": 2.6,
+   "rot": 0.48,
+   "shot": 0,
+   "serves": [
+    "hook",
+    "emphasis"
+   ]
+  },
+  {
+   "move": "pull_out",
+   "t0": 0.0,
+   "t1": 8.0,
+   "dur": 8.0,
+   "zoom": -0.169,
+   "rate": -0.021,
+   "shot": 0,
+   "serves": [
+    "hook",
+    "emphasis"
+   ]
+  },
+  {
+   "move": "push_in",
+   "t0": 8.167,
+   "t1": 59.75,
+   "dur": 51.583,
+   "zoom": 0.068,
+   "rate": 0.001,
+   "shot": 1,
+   "serves": [
+    "turn",
+    "reveal"
+   ]
+  }
+ ],
+ "moments": {
+  "hook": {
+   "n": 1,
+   "moves": {
+    "handheld": 1,
+    "pull_out": 1
+   }
+  },
+  "turn": {
+   "n": 6,
+   "moves": {
+    "none": 4,
+    "cut": 2,
+    "push_in": 1
+   }
+  },
+  "reveal": {
+   "n": 3,
+   "moves": {
+    "none": 2,
+    "cut": 1,
+    "push_in": 1
+   }
+  },
+  "hit": {
+   "n": 2,
+   "moves": {
+    "none": 2
+   }
+  },
+  "emphasis": {
+   "n": 20,
+   "moves": {
+    "none": 19,
+    "handheld": 1,
+    "pull_out": 1
+   }
+  },
+  "cta": {
+   "n": 1,
+   "moves": {
+    "none": 1
+   }
+  }
+ },
+ "summary": {
+  "shots": 3,
+  "avg_shot_s": 26.42,
+  "moves": {
+   "static": {
+    "n": 0,
+    "per_10s": 0.0,
+    "shot_share": 0.333
+   },
+   "push_in": {
+    "n": 1,
+    "per_10s": 0.13,
+    "shot_share": 0.333,
+    "dur_s": 51.58,
+    "zoom": 0.068,
+    "rate": 0.001
+   },
+   "pull_out": {
+    "n": 1,
+    "per_10s": 0.13,
+    "shot_share": 0.333,
+    "dur_s": 8.0,
+    "zoom": 0.169,
+    "rate": 0.021
+   },
+   "handheld": {
+    "n": 1,
+    "per_10s": 0.13,
+    "shot_share": 0.0,
+    "dur_s": 8.0,
+    "px": 9.1,
+    "hz": 2.6
+   }
+  }
+ }
+}

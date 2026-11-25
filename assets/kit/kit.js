@@ -17,7 +17,11 @@
     motion_prop_slide_px: 120, motion_prop_pop_from: 0.6, motion_prop_fade_dur: 0.3,
     motion_breath_amp: 1.012, motion_breath_period: 1.6, motion_blink_dur: 0.06, motion_blink_closed: 0.1,
     motion_whip_blur_px: 22, motion_zoom_through_scale: 1.7, motion_zoom_in_from: 1.15,
-    motion_flash_in: 0.05, motion_flash_out: 0.1
+    motion_flash_in: 0.05, motion_flash_out: 0.1,
+    motion_crash_amount: 0.35, motion_crash_dur: 0.22, motion_crash_overshoot: 0.03, motion_crash_settle: 0.3,
+    motion_crash_kick_px: 10, motion_whip_cam_dur: 0.3, motion_whip_travel: 0.9, motion_whip_smear_px: 48,
+    motion_shake_px: 7, motion_shake_rot: 0.6, motion_shake_hz: 5,
+    motion_orbit_deg: 30, motion_orbit_px: 150, motion_orbit_zoom: 1.12
   };
   var SET = {};
   function S(k) { return SET.hasOwnProperty(k) ? SET[k] : DEF[k]; }
@@ -86,7 +90,13 @@
       a.scale = b.scale = s;
       a.y = type === "tilt_up" ? -amt : amt;
       b.y = -a.y;
-    } else if (type === "drift") {
+    } else if (type === "crash_zoom") {
+      lo = from; hi = to;
+      if (hi - lo < 0.1) hi = lo + S("motion_crash_amount");
+      a.scale = lo; b.scale = hi;
+    } else if (type === "orbit_left" || type === "orbit_right") {
+      a.scale = Math.max(from, S("motion_orbit_zoom")); b.scale = Math.max(to, S("motion_orbit_zoom"));
+    } else if (type === "drift" || type === "whip_pan") {
       if (hi - lo < 0.01) { lo = S("motion_drift_lo"); hi = S("motion_drift_hi"); }
       a.scale = lo; b.scale = hi;
       a.x = -S("motion_drift_x"); b.x = S("motion_drift_x"); a.y = S("motion_drift_y"); b.y = -S("motion_drift_y");
@@ -94,13 +104,91 @@
       a.scale = from; b.scale = from * (1 + S("motion_static_drift"));
       a.x = -4; b.x = 4;
     }
-    return { a: a, b: b, origin: origin, fx: fx, fy: fy, dur: dur };
+    return { a: a, b: b, origin: origin, fx: fx, fy: fy, dur: dur, type: type };
+  }
+
+  function ext(o, extra) {
+    var r = {}, k;
+    for (k in o) r[k] = o[k];
+    for (k in extra) r[k] = extra[k];
+    return r;
+  }
+
+  // Directional motion blur on a camera / slide element: the shared SVG smear filter when the page has it
+  // (REEL.smear), else today's CSS blur(). smearBump rises to the peak and falls back; smearOut starts at the peak.
+  // A tween that has to show at clip time 0 renders at once; every other one waits (immediateRender false).
+  var REELREF = null;
+  function smearTw(tl, el, t, dur, fromPx, toPx, ease) {
+    var imm = t < 0.01 ? {} : { immediateRender: false };
+    if (REELREF && REELREF.smear) {
+      var sd = $("whip-smear-blur");
+      if (sd) tl.fromTo(sd, { attr: { stdDeviation: fromPx + " 0" } }, ext({ attr: { stdDeviation: toPx + " 0" }, duration: dur, ease: ease }, imm), t);
+    } else {
+      tl.fromTo(el, { filter: "blur(" + fromPx + "px)" }, ext({ filter: "blur(" + toPx + "px)", duration: dur, ease: ease }, imm), t);
+    }
+  }
+  function smearBump(tl, el, t, dur) {
+    if (!el) return;
+    var px = (REELREF && REELREF.smear) ? S("motion_whip_smear_px") : S("motion_whip_blur_px");
+    t = r3(t); dur = r3(dur);
+    if (REELREF && REELREF.smear) tl.set(el, { filter: "url(#whip-smear)" }, t);
+    smearTw(tl, el, t, r3(dur / 2), 0, px, "power2.in");
+    smearTw(tl, el, r3(t + dur / 2), r3(dur / 2), px, 0, "power2.out");
+    if (REELREF && REELREF.smear) tl.set(el, { filter: "none" }, r3(t + dur));
+  }
+  function smearOut(tl, el, t, dur) {
+    if (!el) return;
+    var px = (REELREF && REELREF.smear) ? S("motion_whip_smear_px") : S("motion_whip_blur_px");
+    t = r3(t); dur = r3(dur);
+    if (REELREF && REELREF.smear) tl.set(el, { filter: "url(#whip-smear)" }, t);
+    smearTw(tl, el, t, dur, px, 0, "power2.out");
+    if (REELREF && REELREF.smear) tl.set(el, { filter: "none" }, r3(t + dur));
+  }
+
+  // crash_zoom: punch to hi * (1 + overshoot) with expo.out, settle to hi, then a slow 1% creep to the end.
+  // mk(scale) is the camera state at a scale (about the focus); `from` the state the punch starts from.
+  function crashSeq(tl, cam, t0, dur, from, mk, hi, imm) {
+    var cd = S("motion_crash_dur"), sd = S("motion_crash_settle");
+    if (cd + sd > dur) { var f = dur / (cd + sd); cd *= f; sd *= f; }
+    cd = r3(cd); sd = r3(sd);
+    var rest = r3(dur - cd - sd);
+    var p = mk(r3(hi * (1 + S("motion_crash_overshoot")))), h = mk(hi), e = mk(r3(hi * 1.01));
+    tl.fromTo(cam, from, ext(p, imm ? { duration: cd, ease: "expo.out" } : { duration: cd, ease: "expo.out", immediateRender: false }), t0);
+    tl.fromTo(cam, ext(p, {}), ext(h, { duration: sd, ease: "power2.out", immediateRender: false }), r3(t0 + cd));
+    if (rest >= 0.05) {
+      tl.fromTo(cam, ext(h, {}), ext(e, { duration: rest, ease: "sine.out", immediateRender: false }), r3(t0 + cd + sd));
+      return e;
+    }
+    return h;
+  }
+
+  // whip_pan landing: the camera arrives from the side with a smear, then drifts for the rest of the shot.
+  // a / b are the shot's drift states (in whatever coordinates the caller uses); fx decides the side.
+  function whipIn(tl, cam, shot, fx, a, b, origin) {
+    var dur = shot.end - shot.start, wd = Math.min(S("motion_whip_cam_dur"), dur);
+    var travel = Math.max(0, Math.min(W * S("motion_whip_travel"), (a.scale * 1296 - 1080) / 2 - 8));
+    var dir = fx >= 0.5 ? 1 : -1;
+    // lands on the shot's own opening framing (a.x carries the focus offset when the caller uses centred states)
+    tl.fromTo(cam, { scale: a.scale, x: r3(a.x + dir * travel), y: a.y, transformOrigin: origin },
+      { scale: a.scale, x: a.x, y: a.y, transformOrigin: origin, duration: r3(wd), ease: "expo.out" }, shot.start);
+    var rest = r3(dur - wd);
+    if (rest > 0.05) {
+      tl.fromTo(cam, { scale: a.scale, x: a.x, y: a.y, transformOrigin: origin },
+        { scale: b.scale, x: b.x, y: b.y, transformOrigin: origin, duration: rest, ease: S("motion_cam_ease"), immediateRender: false }, r3(shot.start + wd));
+    }
+    smearOut(tl, cam, shot.start, wd);
   }
 
   function camera(tl, shot) {
     var cam = $(shot.id + "-cam");
     if (!cam) return;
     var st = camState(shot), a = st.a, b = st.b;
+    if (st.type === "crash_zoom") {
+      crashSeq(tl, cam, shot.start, st.dur, ext(a, { transformOrigin: st.origin }),
+        function (sc) { return { scale: sc, x: 0, y: 0, transformOrigin: st.origin }; }, b.scale, true);
+      return;
+    }
+    if (st.type === "whip_pan") { whipIn(tl, cam, shot, st.fx, a, b, st.origin); return; }
     a.transformOrigin = st.origin; b.transformOrigin = st.origin;
     b.duration = st.dur; b.ease = S("motion_cam_ease");
     tl.fromTo(cam, a, b, shot.start);
@@ -113,6 +201,9 @@
       return { scale: p.scale, x: r3(p.x + (1 - p.scale) * (st.fx * W - W / 2)), y: r3(p.y + (1 - p.scale) * (st.fy * H - H / 2)) };
     }
     return { a: conv(st.a), b: conv(st.b) };
+  }
+  function centredAt(st, scale) {
+    return { scale: scale, x: r3((1 - scale) * (st.fx * W - W / 2)), y: r3((1 - scale) * (st.fy * H - H / 2)) };
   }
   function withTo(o, extra) {
     var r = { transformOrigin: "50% 50%" }, k;
@@ -128,17 +219,33 @@
     if (!cam) return;
     var prev = null;
     members.forEach(function (shot, i) {
-      var st = centred(camState(shot)), dur = shot.end - shot.start;
+      var raw = camState(shot), st = centred(raw), dur = shot.end - shot.start;
+      var mkC = function (sc) { return withTo(centredAt(raw, sc), {}); };
       if (i === 0) {
+        if (raw.type === "crash_zoom") {
+          prev = crashSeq(tl, cam, shot.start, dur, withTo(st.a, {}), mkC, raw.b.scale, true);
+          return;
+        }
+        if (raw.type === "whip_pan") {
+          whipIn(tl, cam, shot, raw.fx, ext(st.a, {}), ext(st.b, {}), "50% 50%");
+          prev = st.b;
+          return;
+        }
         tl.fromTo(cam, withTo(st.a, {}), withTo(st.b, { duration: dur, ease: S("motion_cam_ease") }), shot.start);
         prev = st.b;
         return;
       }
       var has = !!shot.camera;
+      if (has && raw.type === "crash_zoom") {
+        prev = crashSeq(tl, cam, shot.start, dur, withTo(prev, {}), mkC, raw.b.scale, false);
+        return;
+      }
       var target = has ? st.a : prev;
       var end = has ? st.b : { scale: r3(prev.scale * 1.01), x: r3(prev.x + 6), y: prev.y };
-      var move = Math.min(S("motion_cont_move"), dur), rest = dur - move;
-      tl.fromTo(cam, withTo(prev, {}), withTo(target, { duration: move, ease: S("motion_cam_ease"), immediateRender: false }), shot.start);
+      var whip = has && raw.type === "whip_pan";
+      var move = Math.min(whip ? S("motion_whip_cam_dur") : S("motion_cont_move"), dur), rest = dur - move;
+      tl.fromTo(cam, withTo(prev, {}), withTo(target, { duration: move, ease: whip ? "expo.inOut" : S("motion_cam_ease"), immediateRender: false }), shot.start);
+      if (whip) smearBump(tl, cam, shot.start, move);
       if (rest > 0.05) {
         tl.fromTo(cam, withTo(target, {}), withTo(end, { duration: r3(rest), ease: S("motion_cam_ease"), immediateRender: false }), r3(shot.start + move));
         prev = end;
@@ -180,8 +287,16 @@
         if (B) tl.fromTo(B, { opacity: 0 }, { opacity: 1, duration: d, ease: "none", immediateRender: false }, T);
       } else if (type === "whip_pan") {
         // Both slide the same way with the same ease, so they stay glued; blur peaks mid-way (a motion-blur smear).
-        if (A) tl.fromTo(A, { x: 0, filter: NOBLUR }, { x: -W, filter: BLUR, duration: d, ease: "power2.inOut", immediateRender: false }, T);
-        if (B) tl.fromTo(B, { x: W, filter: BLUR }, { x: 0, filter: NOBLUR, duration: d, ease: "power2.inOut", immediateRender: false }, T);
+        if (REEL.smear) {
+          if (A) tl.fromTo(A, { x: 0 }, { x: -W, duration: d, ease: "power2.inOut", immediateRender: false }, T);
+          if (B) tl.fromTo(B, { x: W }, { x: 0, duration: d, ease: "power2.inOut", immediateRender: false }, T);
+          // one shared smear filter: both slides blur together (they move glued), a symmetric bump
+          smearBump(tl, A, T, d);
+          smearBump(tl, B, T, d);
+        } else {
+          if (A) tl.fromTo(A, { x: 0, filter: NOBLUR }, { x: -W, filter: BLUR, duration: d, ease: "power2.inOut", immediateRender: false }, T);
+          if (B) tl.fromTo(B, { x: W, filter: BLUR }, { x: 0, filter: NOBLUR, duration: d, ease: "power2.inOut", immediateRender: false }, T);
+        }
       } else if (type === "zoom_through") {
         var c = last.camera || {};
         var org = (num(c.focus_x, 0.5) * 100) + "% " + (num(c.focus_y, 0.5) * 100) + "%";
@@ -575,6 +690,81 @@
     });
   }
 
+  // ------------------------------------------------------------------ handheld shake, crash kick, orbit, prop swaps
+  // Shake: seeded jitter on the group's {host}-shake wrapper (only groups in REEL.shakers have one). A crash_zoom
+  // with no shake of its own gets a short kick when it lands.
+  function shakeShot(tl, REEL, host, shot) {
+    var el = $(host + "-shake");
+    if (!el) return;
+    var c = shot.camera || {}, amt = Math.max(0, Math.min(1, num(c.shake, 0)));
+    var rnd = mulberry32(hash(shot.id + "/shake"));
+    if (amt > 0) {
+      var amp = amt * S("motion_shake_px"), rot = amt * S("motion_shake_rot"), dt = 1 / S("motion_shake_hz");
+      var prev = { x: 0, y: 0, rotation: 0 }, t = shot.start, k;
+      for (k = 1; shot.start + k * dt < shot.end - 0.001; k++) {
+        var tgt = { x: r3(amp * (2 * rnd() - 1)), y: r3(0.7 * amp * (2 * rnd() - 1)), rotation: r3(rot * (2 * rnd() - 1)) };
+        tl.fromTo(el, ext(prev, { transformOrigin: "50% 50%" }), ext(tgt, { transformOrigin: "50% 50%", duration: r3(dt), ease: "sine.inOut", immediateRender: false }), r3(shot.start + (k - 1) * dt));
+        prev = tgt; t = shot.start + k * dt;
+      }
+      t = r3(t);
+      tl.fromTo(el, ext(prev, { transformOrigin: "50% 50%" }), { x: 0, y: 0, rotation: 0, transformOrigin: "50% 50%", duration: r3(shot.end - t), ease: "sine.inOut", immediateRender: false }, t);
+    } else if (c.type === "crash_zoom") {
+      var kick = S("motion_crash_kick_px");
+      if (!(kick > 0)) return;
+      var sx = rnd() < 0.5 ? -1 : 1, sy = rnd() < 0.5 ? -1 : 1;
+      var cd = S("motion_crash_dur"), sd = S("motion_crash_settle"), dur = shot.end - shot.start;
+      if (cd + sd > dur) cd *= dur / (cd + sd);
+      var land = shot.start + cd, f = [1, -0.6, 0.3, 0], px = 0, py = 0;
+      for (var i = 0; i < f.length; i++) {
+        var nx = r3(kick * sx * f[i]), ny = r3(kick * 0.5 * sy * f[i]);
+        tl.fromTo(el, { x: px, y: py }, { x: nx, y: ny, duration: 0.05, ease: "power1.out", immediateRender: false }, r3(land + i * 0.05));
+        px = nx; py = ny;
+      }
+    }
+  }
+
+  // Orbit: the subject stays, the set's layers slide with parallax; with a second drawing of the place the set
+  // crossfades to it over the middle of the move. Characters swap drawings through Python's `turn` actions.
+  var ORBIT_LAYERS = [["bg-sky", 1], ["bg-far", 1], ["bg-mid", 0.6], ["fr-fg-left", -1.4], ["fr-fg-right", -1.4]];
+  function isOrbit(m) { var c = m.camera || {}; return /^orbit_/.test(c.type || "") && !!m.orbit; }
+  function orbitShot(tl, REEL, host, shot) {
+    var o = shot.orbit, st = camState(shot), d = shot.end - shot.start;
+    if (!(d > 0)) return;
+    var deg = num(o.deg, S("motion_orbit_deg")), dir = o.dir < 0 ? -1 : 1;
+    var px = S("motion_orbit_px") * deg / 45;
+    px = r3(Math.min(px, 100 + (Math.min(st.a.scale, st.b.scale) - 1) * 540));
+    var two = (REEL.set2 || []).indexOf(host) >= 0, ease = S("motion_cam_ease");
+    ORBIT_LAYERS.forEach(function (L) {
+      var el = $(host + "-" + L[0]), el2 = two && $(host + "-" + L[0].replace(/^(bg|fr)-/, function (m, g) { return g + "2-"; }));
+      var dx = r3(dir * px * L[1]);
+      if (el) tl.fromTo(el, { x: 0 }, { x: dx, duration: r3(d), ease: ease, immediateRender: false }, shot.start);
+      if (el2) tl.fromTo(el2, { x: -dx }, { x: 0, duration: r3(d), ease: ease, immediateRender: false }, shot.start);
+    });
+    if (two) {
+      var t0 = r3(shot.start + 0.3 * d), dd = r3(0.4 * d);
+      [[host + "-set2", 0, 1], [host + "-fgset2", 0, 1], [host + "-fgset", 1, 0]].forEach(function (f) {
+        var el = $(f[0]);
+        if (el) tl.fromTo(el, { opacity: f[1] }, { opacity: f[2], duration: dd, ease: "power1.inOut", immediateRender: false }, t0);
+      });
+    }
+  }
+
+  // free props whose drawing changes while the camera orbits: squash, swap on one frame, unsquash (as a turn)
+  function propSwaps(tl, REEL, host) {
+    var P = (REEL.props && REEL.props[host]) || {};
+    Object.keys(P).forEach(function (inst) {
+      var p = P[inst], pre = propPrefix(host, inst, 0), h = 0.06, org = "50% 100%";
+      (p.swaps || []).forEach(function (sw) {
+        var ef = $(pre + "-ov" + sw.from), et = $(pre + "-ov" + sw.to);
+        if (!ef || !et) return;
+        tl.fromTo(ef, { scaleX: 1, transformOrigin: org }, { scaleX: 0.86, transformOrigin: org, duration: h, ease: "power1.in", immediateRender: false }, sw.t);
+        tl.set(ef, { opacity: 0 }, r3(sw.t + h));
+        tl.set(et, { opacity: 1 }, r3(sw.t + h));
+        tl.fromTo(et, { scaleX: 0.86, transformOrigin: org }, { scaleX: 1, transformOrigin: org, duration: h, ease: "power1.out", immediateRender: false }, r3(sw.t + h));
+      });
+    });
+  }
+
   // ------------------------------------------------------------------ kit light: aimed beams and darken
   var SVGNS = "http://www.w3.org/2000/svg";
   var warned = {};
@@ -767,6 +957,7 @@
   function build(tl, REEL, SHOTS) {
     SHOTS = SHOTS || {};
     SET = REEL.settings || {};
+    REELREF = REEL;
     var plan = REEL.plan, D = plan.duration, shots = plan.shots || [];
     var byId = {}, membersOf = {};
     shots.forEach(function (shot) {
@@ -782,6 +973,12 @@
     });
     legacyTransitions(tl, shots, REEL);
     overlapTransitions(tl, REEL, membersOf);
+    // handheld shake / crash kick on the group's shake wrapper; orbit layers
+    shots.forEach(function (shot) {
+      var h = domOf(REEL, shot.id);
+      if ((REEL.shakers || []).indexOf(h) >= 0) shakeShot(tl, REEL, h, shot);
+      if (isOrbit(shot)) orbitShot(tl, REEL, h, shot);
+    });
 
     // depth: the painted set's layers drift at different speeds over a DOM group (far slow one way, foreground
     // faster the other), so every camera move reads with parallax and no background is ever static
@@ -790,6 +987,7 @@
       var host = domOf(REEL, shot.id);
       if (host !== shot.id) return;
       var ms = membersOf[host], a = ms[0].start, b = ms[ms.length - 1].end, dir = (hash(host) % 2) ? 1 : -1;
+      if (ms.some(isOrbit)) return;           // the orbit slides these layers itself
       Object.keys(DRIFT).forEach(function (layer) {
         var el = $(host + "-" + layer);
         if (!el) return;
@@ -1014,7 +1212,7 @@
       catch (e) { console.warn("kit light " + host + ": " + e.message); }
     });
     // library props entering
-    Object.keys(membersOf).forEach(function (host) { propEnters(tl, REEL, host, byId[host].start); });
+    Object.keys(membersOf).forEach(function (host) { propEnters(tl, REEL, host, byId[host].start); propSwaps(tl, REEL, host); });
     // creative wrappers of continuous shots appear when their shot starts
     shots.forEach(function (shot) {
       if (domOf(REEL, shot.id) === shot.id) return;

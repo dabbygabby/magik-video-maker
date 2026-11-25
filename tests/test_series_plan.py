@@ -664,3 +664,56 @@ def test_nonhuman_alone_early(job, ctx):
         for c in s["characters"]:
             c["acting"] = [{"t": s["start"] + 0.1, "do": "point_l"}]
     assert not any("alone in the first 20 s" in e and "s1:" in e for e in s5.series_errors(shots, ctx))
+
+
+# ------------------------------------------------------------------ camera playbook: crash zoom, whip, shake, orbit
+def test_schema_v2_has_the_new_camera_moves_and_shake():
+    cam = s5.PLAN_SCHEMA_V2["properties"]["shots"]["items"]["properties"]["camera"]
+    assert {"crash_zoom", "whip_pan", "orbit_left", "orbit_right"} <= set(cam["properties"]["type"]["enum"])
+    assert cam["properties"]["shake"] == {"type": "number"} and "shake" in cam["required"]
+    assert s5.CAMERA_TYPES[:8] == ["static", "push_in", "pull_out", "pan_left", "pan_right", "tilt_up", "tilt_down", "drift"]
+    assert "shake" not in s5.PLAN_SCHEMA["properties"]["shots"]["items"]["properties"]["camera"]["properties"]
+
+
+def test_repair_clamps_shake_and_fixes_a_backwards_crash_zoom():
+    sh = [shot(1, 0, 3, "sA", "cut", camera={"type": "crash_zoom", "from": 1.3, "to": 1.0, "focus_x": .5, "focus_y": .5,
+                                            "shake": 2.5}),
+          shot(2, 3, 6, "sA", "cut", camera={"type": "drift", "from": 1.0, "to": 1.0, "focus_x": .5, "focus_y": .5,
+                                            "shake": -1})]
+    out = s5.repair_shots(sh)
+    assert out[0]["camera"]["shake"] == 1.0 and out[1]["camera"]["shake"] == 0.0
+    assert (out[0]["camera"]["from"], out[0]["camera"]["to"]) == (1.0, 1.3)
+    assert sh[0]["camera"]["shake"] == 2.5                                  # input untouched
+    legacy = s5.repair_shots([shot(1, 0, 3, "sA", "cut")])
+    assert "shake" not in legacy[0]["camera"]                               # the legacy schema has none
+
+
+def test_repair_calms_an_orbit_with_nobody_to_circle_or_too_short():
+    orb = {"type": "orbit_right", "from": 1.0, "to": 1.2, "focus_x": .5, "focus_y": .5}
+    out = s5.repair_shots([shot(1, 0, 3, "sA", "cut", chars=[], camera=dict(orb)),
+                           shot(2, 3, 4, "sA", "cut", camera=dict(orb)),
+                           shot(3, 4, 7, "sA", "cut", camera=dict(orb))])
+    assert [(s["camera"]["type"], s["camera"]["from"], s["camera"]["to"]) for s in out] == [
+        ("drift", 1.0, 1.04), ("drift", 1.0, 1.04), ("orbit_right", 1.0, 1.2)]
+
+
+def test_prepare_series_shots_plans_the_orbit(job, ctx):
+    ctx["cameras"] = {("forest", "wide"): "front", ("forest", "reverse"): "reverse"}
+    ctx["views_of"] = {"mohit": ["front", "three_quarter", "side", "back"], "kavita": ["front"]}
+    raw = good()["shots"]
+    raw[0]["camera"] = {"type": "orbit_right", "from": 1.0, "to": 1.2, "focus_x": .5, "focus_y": .5}
+    raw[0]["characters"][0]["heading"] = "camera"
+    shots = s5.prepare_series_shots(raw, ctx)
+    first = shots[0]
+    assert first["camera"]["type"] == "orbit_right" and first["orbit"]["dir"] == 1
+    assert first["orbit"]["to_angle"] is None and first["orbit"]["deg"] == 30         # no drawing of the place that far round
+    assert any(a.get("auto") == "orbit" for a in first["characters"][0]["actions"])
+    assert all("orbit" not in s for s in shots[1:])
+    ctx["orbit_deg"] = 40
+    assert s5.prepare_series_shots(raw, ctx)[0]["orbit"]["deg"] == 40
+
+
+def test_series_ctx_carries_the_orbit_degrees(job):
+    c = s5.series_ctx(job, {"motion_orbit_deg": 25}, job.read_json("bible.json"), job.read_json("words.json"),
+                      job.read_json("envelope.json"), job.read_json("part.json"), lines_json())
+    assert c["orbit_deg"] == 25.0

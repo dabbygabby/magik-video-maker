@@ -6,7 +6,9 @@ Files in the look's folder (`library/looks/<id>/`):
 - `source/ig-<code>.mp4`: the downloaded reels (kept, so a redo never downloads again);
 - `source/frames/<code>_<ms>.jpg` + `source/frames.json`: candidate frames (270 px wide) and which are picked;
 - `refs/frame_<code>_<ms>.jpg`: the picked frames at full size, the look's references next to any screenshots;
-- `motion.json`: the measured movement, per reel and pooled (`look_motion.py` turns it into reel settings).
+- `motion.json`: the measured movement, per reel and pooled (`look_motion.py` turns it into reel settings);
+- `camera.json`: what the camera does shot by shot, per reel and pooled (the reel study's `camera.py`; decision 0035:
+  `camera_playbook.py` turns it into the kit's move sizes and the storyboard planner's camera playbook).
 """
 from __future__ import annotations
 
@@ -254,6 +256,10 @@ def build(look_dir: Path, links: list[dict], step: Step = lambda s: None) -> dic
         frames, motion, cuts = measure(video)
         per_reel[code] = motion
         cands += candidates(video, code, frames, cuts, fps, look_dir)
+    for i, (code, video) in enumerate(videos.items(), 1):
+        step(f"Measuring the camera in reel {i} of {len(videos)}")
+        measure_camera_reel(look_dir, code, video)
+    write_camera(look_dir)
     picked = pick(cands, look_dir)
     for c in cands:
         c["picked"] = c["file"] in picked
@@ -264,6 +270,55 @@ def build(look_dir: Path, links: list[dict], step: Step = lambda s: None) -> dic
     by_file = {c["file"]: c for c in cands}
     refs = [full_ref(look_dir, by_file[f], videos) for f in picked]
     return {"links": rows, "frames": refs, "motion": motion}
+
+
+# ------------------------------------------------------------------------------------------------ the camera (0035)
+
+
+def measure_camera_reel(look_dir: Path, code: str, video: Path) -> dict | None:
+    """The camera of one reference reel (shots, moves, the sound hits they land on), kept in source/camera_<code>.json
+    so a redo never measures again. None when the video can't be read (the look is made without it)."""
+    keep = Path(look_dir) / "source" / f"camera_{code}.json"
+    try:
+        return json.loads(keep.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    try:
+        res = _game("camera").measure_video(Path(video))
+    except Exception:  # noqa: BLE001 - a reel the camera measure can't read never fails the look
+        return None
+    keep.parent.mkdir(parents=True, exist_ok=True)
+    keep.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    return res
+
+
+def write_camera(look_dir: Path) -> dict | None:
+    """camera.json: every measured reel's camera and the pooled playbook (None when no reel is measured)."""
+    from reelgen import camera_playbook
+    look_dir = Path(look_dir)
+    per = {}
+    for f in sorted((look_dir / "source").glob("camera_*.json")):
+        try:
+            per[f.stem[len("camera_"):]] = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+    pooled = camera_playbook.pool(list(per.values()))
+    if pooled is None:
+        return None
+    (look_dir / "camera.json").write_text(json.dumps({"reels": {k: v.get("summary") for k, v in per.items()},
+                                                      "pooled": pooled}, indent=1), encoding="utf-8")
+    return pooled
+
+
+def measure_camera(look_dir: Path, step: Step = lambda s: None) -> dict | None:
+    """Measure the camera of a look's downloaded reels (source/ig-*.mp4; for looks learnt before decision 0035) and
+    write camera.json. Returns the pooled playbook, or None for a look without reels."""
+    look_dir = Path(look_dir)
+    videos = sorted((look_dir / "source").glob("ig-*.mp4"))
+    for i, v in enumerate(videos, 1):
+        step(f"Measuring the camera in reel {i} of {len(videos)}")
+        measure_camera_reel(look_dir, v.stem[3:], v)
+    return write_camera(look_dir) if videos else None
 
 
 def read_candidates(look_dir: Path) -> list[dict]:

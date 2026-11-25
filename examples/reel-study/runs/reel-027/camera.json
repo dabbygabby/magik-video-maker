@@ -1,0 +1,229 @@
+{
+ "version": 1,
+ "made": "2026-11-25T20:20:31+05:30",
+ "fps": 12,
+ "seconds": 17.0,
+ "cuts": [
+  2.0,
+  2.833,
+  5.167
+ ],
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 2.0,
+   "move": "push_in",
+   "zoom": 0.255,
+   "rate": 0.133,
+   "shake": {
+    "px": 9.8,
+    "hz": 1.8,
+    "rot": 0.15
+   }
+  },
+  {
+   "t0": 2.0,
+   "t1": 2.833,
+   "move": "orbit",
+   "dir": "right",
+   "slide": 0.163,
+   "confidence": "low"
+  },
+  {
+   "t0": 2.833,
+   "t1": 5.167,
+   "move": "pan",
+   "dir": "right",
+   "travel": 0.07,
+   "rate": 0.032,
+   "shake": {
+    "px": 11.8,
+    "hz": 3.9,
+    "rot": 0.51
+   }
+  },
+  {
+   "t0": 5.167,
+   "t1": 16.917,
+   "move": "push_in",
+   "zoom": 0.055,
+   "rate": 0.005
+  }
+ ],
+ "moves": [
+  {
+   "move": "handheld",
+   "t0": 0.0,
+   "t1": 1.917,
+   "dur": 1.917,
+   "px": 9.8,
+   "hz": 1.8,
+   "rot": 0.15,
+   "shot": 0,
+   "serves": [
+    "hook"
+   ]
+  },
+  {
+   "move": "push_in",
+   "t0": 0.0,
+   "t1": 1.917,
+   "dur": 1.917,
+   "zoom": 0.255,
+   "rate": 0.133,
+   "shot": 0,
+   "serves": [
+    "hook"
+   ]
+  },
+  {
+   "move": "snap_out",
+   "t0": 1.583,
+   "t1": 1.917,
+   "dur": 0.333,
+   "zoom": -0.176,
+   "focus": [
+    0.67,
+    0.62
+   ],
+   "after": "hold",
+   "shot": 0,
+   "serves": [
+    "hook"
+   ]
+  },
+  {
+   "move": "orbit",
+   "t0": 2.083,
+   "t1": 2.75,
+   "dur": 0.667,
+   "slide": 0.163,
+   "dir": "right",
+   "confidence": "low",
+   "shot": 1,
+   "serves": []
+  },
+  {
+   "move": "handheld",
+   "t0": 2.917,
+   "t1": 5.083,
+   "dur": 2.167,
+   "px": 11.8,
+   "hz": 3.9,
+   "rot": 0.51,
+   "shot": 2,
+   "serves": [
+    "turn"
+   ]
+  },
+  {
+   "move": "pan",
+   "t0": 2.917,
+   "t1": 5.083,
+   "dur": 2.167,
+   "dir": "right",
+   "travel": 0.07,
+   "rate": 0.032,
+   "shot": 2,
+   "serves": [
+    "turn"
+   ]
+  },
+  {
+   "move": "push_in",
+   "t0": 5.25,
+   "t1": 16.917,
+   "dur": 11.667,
+   "zoom": 0.055,
+   "rate": 0.005,
+   "shot": 3,
+   "serves": [
+    "emphasis"
+   ]
+  }
+ ],
+ "moments": {
+  "hook": {
+   "n": 1,
+   "moves": {
+    "snap_out": 1,
+    "cut": 1,
+    "handheld": 1,
+    "push_in": 1
+   }
+  },
+  "turn": {
+   "n": 4,
+   "moves": {
+    "none": 3,
+    "pan": 1,
+    "cut": 1,
+    "handheld": 1
+   }
+  },
+  "reveal": {
+   "n": 1,
+   "moves": {
+    "none": 1
+   }
+  },
+  "emphasis": {
+   "n": 4,
+   "moves": {
+    "none": 3,
+    "cut": 1,
+    "push_in": 1
+   }
+  },
+  "cta": {
+   "n": 1,
+   "moves": {
+    "none": 1
+   }
+  }
+ },
+ "summary": {
+  "shots": 4,
+  "avg_shot_s": 4.25,
+  "moves": {
+   "push_in": {
+    "n": 2,
+    "per_10s": 1.18,
+    "shot_share": 0.5,
+    "dur_s": 6.79,
+    "zoom": 0.155,
+    "rate": 0.069
+   },
+   "pan": {
+    "n": 1,
+    "per_10s": 0.59,
+    "shot_share": 0.25,
+    "dur_s": 2.17,
+    "travel": 0.07,
+    "rate": 0.032
+   },
+   "snap_out": {
+    "n": 1,
+    "per_10s": 0.59,
+    "shot_share": 0.0,
+    "dur_s": 0.33,
+    "zoom": 0.176
+   },
+   "handheld": {
+    "n": 2,
+    "per_10s": 1.18,
+    "shot_share": 0.0,
+    "dur_s": 2.04,
+    "px": 10.8,
+    "hz": 2.85
+   },
+   "orbit": {
+    "n": 1,
+    "per_10s": 0.59,
+    "shot_share": 0.25,
+    "dur_s": 0.67,
+    "slide": 0.163
+   }
+  }
+ }
+}

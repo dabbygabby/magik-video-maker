@@ -38,7 +38,9 @@ function ShotCard({ part, shot, audio, onRedo }: { part: number; shot: Storyboar
         <Badge variant="outline">
           {words(camera.type)}
           {camera.from !== camera.to && ` ${camera.from}→${camera.to}`}
+          {camera.orbit_to && ` to ${words(camera.orbit_to)}`}
         </Badge>
+        {camera.shake > 0 && <Badge variant="outline">handheld {Math.round(camera.shake * 100)}%</Badge>}
         {shot.transition_in !== "cut" && <Badge variant="outline">{words(shot.transition_in)}</Badge>}
       </div>
       <div className="space-y-1 text-sm">
