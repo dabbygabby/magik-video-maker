@@ -192,6 +192,20 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > `reelgen/prop_angles.py` draws only the sides the shots show that are missing (`design.ensure_prop_views`, into the
 > story's kit, checked against the prop's own drawing); the composer, storyboard preview and kit page use them.
 
+> Decided 2026-11-25 (camera playbook, ADR 0035, phase 5 of 6): the reel study measures what the camera does shot by
+> shot (`examples/reel-study/game/camera.py`, local: 12 frames a second, phase correlation on a 4x4 grid, x/y sharpness
+> for smears): push in / pull out / pan, crash zoom and snap out, whip pan (joining two shots or not), handheld shake
+> and orbit (parallax round a held subject, low confidence: a camera following a walk looks the same), each tied to the
+> moment it starts on (hook, turn, reveal, sound hit, stressed word, CTA). `runs/<reel>/camera.json` is kept in git; a
+> look learnt from reels gets `library/looks/<id>/camera.json` (`reelgen camera measure`). `reelgen/camera_playbook.py`
+> pools them: the look's own reels set the kit's move sizes (`apply`, in `story_cfg` after look_motion) and lead the
+> planner's playbook; the study's best reels of the story's kind (same production, and format when 3+ match) fill in;
+> the rule `storyboard.camera-playbook` places it and our other rules win. New kit moves: `crash_zoom`, `whip_pan` (a
+> continuous shot's whip or a landing; whip transitions get a sideways smear), `orbit_left/right` (set layers slide
+> with parallax and crossfade to the place's drawing that far round; `reelgen/orbit.py` swaps characters' and free
+> props' drawings as the camera crosses each angle) and `camera.shake` (seeded handheld jitter, any move). Rulebook
+> v14. Demo: `scripts/camera_demo.py` on a copy of a story. The measure under-counts small moves under static captions.
+
 > Decided 2026-11-25 (motion grammar, ADR 0037, phase A of docs/animation-principles.md): every character move prepares,
 > leads, trails and settles, in every reel, with no storyboard change. Rig gestures and reaches get a wind-up key
 > (`rig.track` `part: -share`); kit pulses, walks and steps wind up; the eyes move before a head tilt or a turn. Rig
@@ -199,7 +213,7 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > stops lean past and settle (a drawn walk slides 2 % past); swaps settle. Squash and stretch keep volume (`squashOf`,
 > sx·sy = 1, the rig's `squash` too) on flinches, swaps, walk contacts, prop arrivals and surprised faces; fast moves
 > stretch; steps and eye looks arc; impacts use `motion_impact_ease`; a lint test bans linear eases on characters
-> (shiver excepted). The numbers are the rulebook's `animation.motion-grammar` settings (v14), scaled by the look's
+> (shiver excepted). The numbers are the rulebook's `animation.motion-grammar` settings (v15), scaled by the look's
 > cartoony dial `motion_cartoon` (0 storybook ... 1 rubbery; `look_motion.cartoon`: the look writer's `style.cartoon`,
 > built-ins 0.25 / 0.75, else read from its motion notes), not measured from reels. "Watch it move" shows each one.
 

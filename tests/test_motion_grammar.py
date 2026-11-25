@@ -226,6 +226,16 @@ def test_the_eyes_lead_the_head_and_look_the_way_a_turn_goes():
     assert back and back[0]["t"] == pytest.approx(2.08)
 
 
+def test_an_orbit_swap_is_not_a_turn_the_eyes_stay():
+    """Anticipation: when the camera orbits (the swap is the camera's, `by: camera`) the eyes don't look ahead."""
+    info = _swap_info()
+    info["events"][0]["by"] = "camera"
+    calls = run_kit(_mini_reel([{"id": "s1", "start": 0.0, "end": 6.0, "characters": [{"id": "hero"}]}],
+                               actors={"s1": {"hero": info}}))
+    assert not [c for c in _tw(calls, "s1-hero-eyes", "fromTo") if "x" in c["to"]]
+    assert _tw(calls, "s1-hero-var", "fromTo")                 # the swap itself still plays
+
+
 # ================================================================================================ follow-through
 @needs_node
 def test_hose_joints_down_an_arm_arrive_later_and_overshoot_more():

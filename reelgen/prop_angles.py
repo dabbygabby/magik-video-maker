@@ -7,6 +7,8 @@ Where it stands in the place it faces somewhere, like a character (reelgen/camer
 way its drawing shows it to the front camera (a taxi drawn in profile, facing right, is parked facing right). So:
 
 - a free-standing prop is seen at (its heading - the shot's camera), the storyboard may give it a `heading`;
+- under an orbit shot (reelgen/orbit.py) the camera moves, so a free prop's view can change during the shot: the
+  changes are listed in its `orbit_views`;
 - a held prop turns with its holder: seen at (the side it is drawn from + how far the holder's drawing is turned).
 
 Either way that angle picks the view (front / three_quarter / side / back) and the mirroring. The prop's own drawing
@@ -21,6 +23,7 @@ import json
 import shutil
 from pathlib import Path
 
+from reelgen import orbit
 from reelgen.camera_angles import CAMERAS, HEADINGS
 
 VIEW_DEG = {"front": 0, "three_quarter": 45, "side": 90, "back": 180}
@@ -74,6 +77,20 @@ def free_view(entry: dict, heading: str | None, camera: str) -> tuple[str, str |
     return seen(deg - CAMERAS.get(camera, 0))
 
 
+def free_track(shot: dict, p: dict, entry: dict) -> list[tuple[float, str, str | None]]:
+    """[(t, view, facing)] of a free prop in a shot: how it is seen when the shot starts, then each change as an orbit
+    moves the camera round it (a shot without an orbit has just the start)."""
+    deg = HEADINGS[p["heading"]] if p.get("heading") in HEADINGS else drawn_deg(entry)
+    t0 = float(shot.get("start") or 0.0)
+    start = seen(deg - (orbit.cam_deg(shot, t0) if shot.get("orbit") or shot.get("camera_deg") is not None
+                        else CAMERAS.get(shot.get("camera_angle") or "front", 0)))
+    out = [(t0, *start)]
+    if shot.get("orbit"):
+        out += [(round(t, 3), *st) for t, st in
+                orbit.changes(t0, float(shot["end"]), lambda t, _c: seen(deg - orbit.cam_deg(shot, t)), start, set())]
+    return out
+
+
 def held_view(entry: dict, holder_view: str | None) -> tuple[str, str | None]:
     """A held prop in its holder's drawing (before the holder's own mirroring: a turned holder faces right)."""
     return seen(drawn_deg(entry) + VIEW_DEG.get(holder_view or "front", 0))
@@ -98,7 +115,6 @@ def apply(shots: list[dict], lib: dict) -> list[dict]:
     their heading and the shot's camera (`camera_angle`, set by camera_angles.apply); held props from the holder's
     drawing at the shot's start."""
     for s in shots:
-        cam = s.get("camera_angle") or "front"
         holders = {c["id"]: c for c in s.get("characters") or []}
         for p in s.get("props") or []:
             e = lib.get(p.get("id"))
@@ -108,7 +124,11 @@ def apply(shots: list[dict], lib: dict) -> list[dict]:
                 h = holders.get(p["held_by"]) or {}
                 p["view"], p["facing"] = held_view(e, h.get("view"))
             else:
-                p["view"], p["facing"] = free_view(e, p.get("heading"), cam)
+                track = free_track(s, p, e)
+                p["view"], p["facing"] = track[0][1:]
+                p.pop("orbit_views", None)
+                if len(track) > 1:
+                    p["orbit_views"] = [{"t": t, "view": v, "facing": f} for t, v, f in track[1:]]
     return shots
 
 
@@ -135,7 +155,7 @@ def candidates(shots: list[dict], lib: dict) -> list[str]:
             if p.get("held_by"):
                 if any(v != "front" for v in holder_views(s, p["held_by"])):
                     out.append(pid)
-            elif cam != "front" or p.get("heading") in HEADINGS:
+            elif cam != "front" or p.get("heading") in HEADINGS or s.get("orbit") or s.get("camera_deg") is not None:
                 out.append(pid)
     return out
 
@@ -145,7 +165,6 @@ def needed(shots: list[dict], lib: dict) -> dict[str, list[str]]:
     drawn yet."""
     need: dict[str, set[str]] = {}
     for s in shots:
-        cam = s.get("camera_angle") or "front"
         for p in s.get("props") or []:
             e = lib.get(p.get("id"))
             if not turns(e):
@@ -153,7 +172,7 @@ def needed(shots: list[dict], lib: dict) -> dict[str, list[str]]:
             if p.get("held_by"):
                 views = [held_view(e, hv)[0] for hv in holder_views(s, p["held_by"])]
             else:
-                views = [free_view(e, p.get("heading"), cam)[0]]
+                views = [v for _, v, _f in free_track(s, p, e)]
             for v in views:
                 if v != e.get("drawn_from") and not (e.get("views") or {}).get(v, {}).get("svg"):
                     need.setdefault(p["id"], set()).add(v)

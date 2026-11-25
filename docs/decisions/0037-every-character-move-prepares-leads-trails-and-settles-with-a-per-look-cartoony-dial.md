@@ -16,7 +16,7 @@ Phase A makes every character move prepare, lead, trail and settle, automaticall
 - `rig.track` puts a key before every gesture and reach. For `motion_anticipation_dur` (0.13 s) the body goes `motion_anticipation` (15 %) of the move the other way (`part: -0.15`), so the move still lands at its planned time. hose.js `at()` reads `part`: that share of the way to the pose, from wherever the body is.
 - The kit's face, head and body pulses wind up the same way (`pulse(..., g.antic)`): brows, eyes, head tilts, a lean and drawn arms. A nod lifts first. Eye darts don't wind up, because eyes snap.
 - Walks and steps wind up too (`windUp`): the body leans back, away from where it goes, and sinks (a squash that keeps the area), in whatever drawing it stands in before its turn. A walk the side rig starts in its own drawing winds up in the rig instead, with the weight going onto the back foot (`Rig.walk` `antic`, `lean_back`, `dip`).
-- The eyes go first: on a head tilt they move `motion_eye_lead` (0.08 s) before the head's wind-up. Before a turn they look the way the turn goes.
+- The eyes go first: on a head tilt they move `motion_eye_lead` (0.08 s) before the head's wind-up. Before a turn they look the way the turn goes. A swap made by the camera going round in an orbit (phase 5's auto turns, `by: camera` on the event) isn't a turn, so the eyes stay.
 
 **Follow-through and overlapping action: the body leads, the tips trail, a stop goes on.**
 - In the rig, `rig.motion = {lag, overshoot, stretch}` (set by the kit) makes each joint down a limb start `motion_lag` (one frame) later per step: shoulder and shrug 1, elbow and head 2, wrist 3. Their overshoot grows the same way: a `back` key by `motion_overshoot` per step, and an `inOut` key, whose root stops dead, gets a small overshoot at the tips. Every channel still lands exactly on its pose. Without `rig.motion` (the converter's checks, the pose sheet) hose.js moves as before.
@@ -49,7 +49,7 @@ Phase A makes every character move prepare, lead, trail and settle, automaticall
 - A lint test runs every acting move, a drawn walk and a rig walk through the kit. It fails on any `none`, linear or missing ease on a character, except the shiver.
 
 **The numbers live in the rulebook.**
-- The rule `animation.motion-grammar` (rulebook v14) has 19 settings: `motion_anticipation`, `motion_anticipation_dur`, `motion_lag`, `motion_overshoot`, `motion_follow`, `motion_lean`, `motion_stop_slide`, `motion_settle`, `motion_squash`, `motion_contact_squash`, `motion_turn_dip`, `motion_face_squash`, `motion_stretch`, `motion_fast_px`, `motion_arc`, `motion_look_arc`, `motion_eye_lead`, `motion_impact_ease` and `motion_cartoon`.
+- The rule `animation.motion-grammar` (rulebook v15) has 19 settings: `motion_anticipation`, `motion_anticipation_dur`, `motion_lag`, `motion_overshoot`, `motion_follow`, `motion_lean`, `motion_stop_slide`, `motion_settle`, `motion_squash`, `motion_contact_squash`, `motion_turn_dip`, `motion_face_squash`, `motion_stretch`, `motion_fast_px`, `motion_arc`, `motion_look_arc`, `motion_eye_lead`, `motion_impact_ease` and `motion_cartoon`.
 - They are kept in their own tables: kitsettings `GRAMMAR_DEFAULTS`, and kit.js `GRAMMAR`, which is merged into `DEF`.
 
 **The cartoony dial, per look.**
@@ -79,7 +79,7 @@ Phase A makes every character move prepare, lead, trail and settle, automaticall
   - the face squashing, then stretching on surprise;
   - a step leaning the other way first, then past its stop;
   - the eyes looking right before the turn into the walk.
-- Tests: `tests/test_motion_grammar.py` (33 tests: the kit in node with a fake timeline, hose.js in node, the dial, the look writer's check, the animation test), plus existing tests updated where an exact value changed on purpose.
+- Tests: `tests/test_motion_grammar.py` (34 tests: the kit in node with a fake timeline, hose.js in node, the dial, the look writer's check, the animation test), plus existing tests updated where an exact value changed on purpose.
   - a walk now slides 2 % past its mark;
   - a turn's squash keeps volume;
   - a gesture's first key is its wind-up;

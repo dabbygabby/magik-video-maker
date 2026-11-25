@@ -15,6 +15,7 @@ runs/**
 !runs/*/
 !runs/*/anatomy.json
 !runs/*/media.json
+!runs/*/camera.json
 !runs/*/advice.json
 scripts/
 game/research/*.pid.json

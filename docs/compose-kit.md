@@ -21,6 +21,7 @@ All times are **absolute seconds on the clip timeline** (0 = first audio sample)
                                 data-duration = the group's length + the overlap of the transition into the next group;
                                 data-track-index alternates 1 / 2 when clips overlap
       #<sid>-in.shot-in         transitions animate its opacity / x / scale / filter
+        #<sid>-shake.cam-shake  (only a group with `camera.shake` > 0 or a crash zoom) the handheld jitter / crash kick
         #<sid>-cam.cam          the camera: kit animates scale / x / y; everything below moves with it
           .set.set-<setting>    set art. v2 angle shots: .set-angle, 1296×2304 centred on the frame (sky, far, mid,
                                 ground); otherwise the creative setting art, inset -10 %
@@ -121,7 +122,14 @@ variant) is drawn inside its hand, and `k.anchor(inst, name, t)` returns its anc
 
 - **Camera** per shot from `plan.camera` (`static` still gets a 1% drift, so no frame is ever frozen;
   `push_in`, `pull_out`, `pan_left`, `pan_right`, `tilt_up`, `tilt_down`, `drift`), eased `power2.inOut`,
-  origin at `focus_x/focus_y`.
+  origin at `focus_x/focus_y`. Decision 0035 adds: `crash_zoom` (a punch-in in `motion_crash_dur` with `expo.out`, a
+  small overshoot, a settle and a kick on landing), `whip_pan` (a continuous shot's reframe becomes a fast `expo.inOut`
+  swing; a cut-in lands from the side; both with a sideways smear: the page's `#whip-smear` SVG filter when
+  `REEL.smear`), `orbit_left` / `orbit_right` (the camera circles the subject: the set's layers slide with parallax,
+  far ones with the camera and foreground ones against it, and with `REEL.set2` the set crossfades to the place's
+  drawing that far round; characters and free props swap drawings through the `turn` actions and prop `swaps`
+  `reelgen/orbit.py` / `prop_angles.py` add), and `camera.shake` (0-1, seeded jitter on `#<sid>-shake`, on top of any
+  move). Whip-pan transitions use the same smear when the page has it.
 - **Transitions** from `transition_in` with real overlap (above); plans without `transition_in` keep the old
   `transition_out` (`cut`, `fade`, `dip_to_black`).
 - **Per actor:** breathing (`#body` scaleY from the feet), seeded blinks every 2–5 s, mouth shapes

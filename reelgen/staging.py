@@ -33,6 +33,10 @@ SCALE_MIN = 0.4        # the smallest scale a plan may use (s5_plan checks 0.4-3
 CLASH_REPORT = 0.2     # two upright bodies still overlapping by more than this share of the narrower one: a problem
 ZOOM_LIMIT = {"close_up": 1.8, "medium": 1.35}
 PUSH = 0.15                      # a framed push-in starts this much wider than it ends
+CRASH = 0.35                     # a crash zoom with no real range punches in by this much (kit motion_crash_amount)
+ORBIT_ZOOM = 1.12                # an orbit zooms at least to this (kit motion_orbit_zoom)
+ORBITS = ("orbit_left", "orbit_right")
+FRAMED = ("push_in", "pull_out", "drift", "static", "crash_zoom", "whip_pan", *ORBITS)   # types _frame_subjects re-aims
 EPS = 1e-3
 IDENTITY = (1.0, W / 2, H / 2, 0.0, 0.0)
 
@@ -65,10 +69,15 @@ def cam_states(cam: dict | None) -> list[tuple[float, float, float, float, float
         amt = (s - 1) * H / 2 * 0.8
         a = -amt if typ == "tilt_up" else amt
         return [(s, W / 2, H / 2, 0, a), (s, W / 2, H / 2, 0, -a)]
-    if typ == "drift":
+    if typ in ("drift", "whip_pan"):               # a whip_pan drifts once it has landed
         if hi - lo < 0.01:
             lo, hi = 1.04, 1.06
         return [(lo, fx, fy, -14, 6), (hi, fx, fy, 14, -6)]
+    if typ == "crash_zoom":
+        hi = lo + CRASH if hi - lo < 0.1 else hi
+        return [(lo, fx, fy, 0, 0), (hi, fx, fy, 0, 0)]
+    if typ in ORBITS:
+        return [(max(lo, ORBIT_ZOOM), fx, fy, 0, 0), (max(hi, ORBIT_ZOOM), fx, fy, 0, 0)]
     return [(fr, fx, fy, -4, 0), (fr * 1.01, fx, fy, 4, 0)]          # static: 1% drift
 
 
@@ -605,7 +614,7 @@ def _relax(group: list[dict], geo: Geo) -> None:
         return
     for s in group:
         cam = s.get("camera") or {}
-        if s["id"] in bad and not _reaimed(s) and (cam.get("type") in ("pan_left", "pan_right", "tilt_up", "tilt_down")
+        if s["id"] in bad and not _reaimed(s) and (cam.get("type") in ("pan_left", "pan_right", "tilt_up", "tilt_down", "crash_zoom", *ORBITS)
                                                    or max(float(cam.get("from", 1) or 1), float(cam.get("to", 1) or 1)) > 1.0):
             s["camera"] = dict(cam, type="static", **{"from": 1.0, "to": 1.0})
     for _ in range(3):
@@ -625,7 +634,7 @@ def _reaimed(shot: dict) -> bool:
     framing = shot.get("framing")
     if framing not in ZOOM_LIMIT or not shot.get("camera") or not shot.get("characters"):
         return False
-    return framing == "close_up" or (shot["camera"].get("type") or "static") in ("push_in", "pull_out", "drift", "static")
+    return framing == "close_up" or (shot["camera"].get("type") or "static") in FRAMED
 
 
 def _frame_subjects(group: list[dict], geo: Geo) -> None:
@@ -647,9 +656,9 @@ def _frame_subjects(group: list[dict], geo: Geo) -> None:
         if not last:
             continue
         typ = cam.get("type") or "static"
-        if framing == "close_up" and typ not in ("push_in", "pull_out", "drift", "static"):
+        if framing == "close_up" and typ not in FRAMED:
             typ = "push_in"
-        if typ not in ("push_in", "pull_out", "drift", "static"):
+        if typ not in FRAMED:
             continue                        # pans and tilts of a medium keep their planned move
         tight = first if typ == "pull_out" else last          # the heads seen at the closest end of the move
         u = _union(tight)
@@ -664,18 +673,24 @@ def _frame_subjects(group: list[dict], geo: Geo) -> None:
             if ox is not None and oy is not None:
                 trial = dict(cam, type=typ, focus_x=round(ox / W, 4), focus_y=round(oy / H, 4))
                 lo = max(1.0, round(z - PUSH, 3))
-                trial.update({"push_in": {"from": lo, "to": round(z, 3)},
+                trial.update({"crash_zoom": {"from": max(1.0, round(z - CRASH, 3)), "to": round(z, 3)},
+                              "push_in": {"from": lo, "to": round(z, 3)},
                               "pull_out": {"from": round(z, 3), "to": lo},
                               "drift": {"from": max(1.0, round(z - 0.02, 3)), "to": round(z, 3)},
+                              "whip_pan": {"from": max(1.0, round(z - 0.02, 3)), "to": round(z, 3)},
+                              "orbit_left": {"from": max(1.0, round(z - 0.02, 3)), "to": round(z, 3)},
+                              "orbit_right": {"from": max(1.0, round(z - 0.02, 3)), "to": round(z, 3)},
                               # never under 1.0: at z = 1.0 the plan check rejected 0.99, a zoom only staging set
                               "static": {"from": max(1.0, round(z / 1.01, 3)), "to": max(1.0, round(z / 1.01, 3))}}[typ])
                 ca, cb = cam_states(trial)
-                if all(_inside(on_screen(b, cb)) for b in last) and all(_inside(on_screen(b, ca)) for b in first):
+                # a crash zoom needs a real punch (cam_states widens a smaller range by CRASH, which would overshoot z)
+                punch = typ != "crash_zoom" or trial["to"] - trial["from"] >= 0.1
+                if punch and all(_inside(on_screen(b, cb)) for b in last) and all(_inside(on_screen(b, ca)) for b in first):
                     done = trial
-                elif typ == "push_in" and all(_inside(on_screen(b, cb)) for b in last):
+                elif typ in ("push_in", "crash_zoom") and all(_inside(on_screen(b, cb)) for b in last):
                     # open wider or tighter than z - PUSH: whichever nearest still shows the opening heads
                     steps = [round(lo + d * 0.05, 3) for d in (1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6)]
-                    for f in [x for x in steps if 1.0 <= x <= z - 0.02]:
+                    for f in [x for x in steps if 1.0 <= x <= z - (0.1 if typ == "crash_zoom" else 0.02)]:
                         trial["from"] = f
                         if all(_inside(on_screen(b, cam_states(trial)[0])) for b in first):
                             done = trial

@@ -1012,6 +1012,8 @@ class ShotCamera(BaseModel):
     to: float
     focus_x: float = 0.5
     focus_y: float = 0.5
+    shake: float = 0.0  # handheld jitter layered on the move, 0-1 (decision 0035)
+    orbit_to: str | None = None  # the other drawing of the place an orbit ends on (decision 0035)
 
     model_config = {"populate_by_name": True}
 

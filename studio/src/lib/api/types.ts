@@ -1047,11 +1047,13 @@ export interface StoryboardProp extends FrameBox {
 }
 
 export interface ShotCamera {
-  type: string; // static | slow_push_in | pull_out | pan_left ...
+  type: string; // static | push_in | pull_out | pan_left ... | crash_zoom | whip_pan | orbit_left | orbit_right
   from: number; // zoom at the start of the shot (1 = the whole frame)
   to: number; // zoom at the end
   focus_x: number; // zoom centre, 0-1 of the frame width
   focus_y: number; // 0-1 of the frame height
+  shake: number; // handheld jitter layered on the move, 0-1 (decision 0035)
+  orbit_to: string | null; // the other drawing of the place an orbit ends on
 }
 
 export interface StoryboardShot {
