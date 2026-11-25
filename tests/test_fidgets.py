@@ -190,7 +190,7 @@ def test_cast_info_reads_the_bible_the_hose_file_and_the_drawing(tmp_path):
 
 
 # ------------------------------------------------------------------------------------------------ the pose table
-def test_poses_for_adds_the_fidget_poses_to_a_front_rig_and_none_to_a_profile_one():
+def test_poses_for_adds_the_fidget_poses_to_every_rig():
     st = {"weight": "l", "hand": "hip"}
     table = R.poses_for(ARJUN, st)
     assert {k for k in table if k.startswith("fidget")} == set(R.fidget_names())
@@ -198,12 +198,13 @@ def test_poses_for_adds_the_fidget_poses_to_a_front_rig_and_none_to_a_profile_on
         assert n in table and table[n]["from"] == R.STANCE
     assert table["fidget_hair_l"]["reach_l"][0] == "ear_l"               # mirrored for the left hand
     assert "face" not in str([R.fidget_library()[k]["pose"] for k in R.fidget_library()])
+    # one pose track plays on every rig of a character: a side rig knows every fidget pose too (in profile)
     prof = copy.deepcopy(ARJUN)
     prof["view"] = "side"
-    assert not [k for k in R.poses_for(prof, st) if k.startswith("fidget")]
-    # without a relaxed stance the weight cannot shift
+    assert {k for k in R.poses_for(prof, st) if k.startswith("fidget")} == set(R.fidget_names())
+    # without a relaxed stance the weight cannot shift: the pose is the stance itself
     plain = R.poses_for(ARJUN)
-    assert R.SHIFT not in plain and "fidget_hair_r" in plain
+    assert plain[R.SHIFT] == {"from": R.STANCE} and "fidget_hair_r" in plain
 
 
 def test_fidget_shift_puts_the_weight_on_the_other_leg_and_keeps_the_stances_hand():
@@ -264,8 +265,18 @@ def test_assemble_adds_fidgets_only_while_the_rule_is_published(tmp_path, monkey
     monkeypatch.setattr(scriptgen, "rule_on", lambda s, rid: True if rid == "animation.fidgets" else real(s, rid))
     on = _html(tmp_path, "on")
     assert '"fidget": true' in on or '"fidget":true' in on
+    # a rulebook from before decision 0042 (v20 has no animation.fidgets): the page is what it was
+    from reelgen import rulebook
     monkeypatch.setattr(scriptgen, "rule_on", real)
-    assert _html(tmp_path, "real") == off                                # not published: the page is what it was
+    book = rulebook.published(20)
+    if book is None or any(r["id"] == "animation.fidgets" for r in book["rules"]):
+        pytest.skip("needs rulebook v20 from before the fidgets rule")
+    strengths = scriptgen.strengths_of
+    monkeypatch.setattr(scriptgen, "strengths_of", lambda cfg, kind=None: strengths({**(cfg or {}), "rulebook": book}, kind))
+    old = _html(tmp_path, "real")
+    assert '"fidget"' not in old and '"smears":true' not in old.replace(" ", "")      # neither rule: as it was
+    assert old.replace('"smears": true', "").replace('"smears":true', "").replace(",}", "}") == \
+        off.replace(',"smears":true', "").replace(', "smears": true', "")
 
 
 def test_the_plan_schema_has_the_fidget_switches_and_normalising_sets_them():

@@ -485,6 +485,8 @@ def ensure_views(bible_path, cfg: dict, characters=None, force: bool = False, no
         def fn(b):
             x = next(x for x in b["characters"] if x["id"] == cid)
             x.setdefault("views", {})[view] = entry
+            for hv in (x.get("heights") or {}).values():   # the drawings from other heights were made from the old one
+                hv.pop(view, None)
 
         _update(bible_path, fn)
         res["done"][key] = {"attempts": n, "kb": round(_kb(svg), 1)}
@@ -1125,6 +1127,8 @@ def ensure_set_angles(bible_path, cfg: dict, setting_id: str, angles: dict | Non
                  "description": spec.get("description") or spec["brief"].split(":")[0]}
         if spec.get("camera"):      # where this angle's camera stands round the place (camera_angles, decision 0031)
             entry["camera"] = spec["camera"]
+        if isinstance(spec.get("heights"), list):   # the Sets step's suggestion: heights to draw when a shot needs them
+            entry["heights_planned"] = list(spec["heights"])
 
         def fn(b):
             s = next(x for x in b["settings"] if x["id"] == setting_id)
@@ -1136,6 +1140,285 @@ def ensure_set_angles(bible_path, cfg: dict, setting_id: str, angles: dict | Non
             highlight=False)
 
     _run(tasks, one)
+    return res
+
+
+# --------------------------------------------------------------------------- 5. camera height (decision 0041)
+HEIGHT_SET_BRIEFS = {
+    "low": ("from a low camera, near the floor, looking up",
+            "the camera is lowered to about knee height and tilts slightly up: the floor becomes a thin strip at the "
+            "bottom, the walls (or trees) rise taller and their vertical edges lean in towards the top, much more of "
+            "the ceiling (or the sky) shows, overhead things (a ceiling fan, a lamp, branches) loom; furniture is seen "
+            "from below its tabletops"),
+    "high": ("from a high camera, above the people's heads, looking down",
+             "the camera is raised above head height and tilts down: much more of the floor shows, spreading out "
+             "towards the camera, tabletops, beds and rugs are seen from above, the walls' tops (and the sky) leave the "
+             "picture and the walls' vertical edges lean out towards the top; the place looks big around the small "
+             "people in it"),
+}
+HEIGHT_VIEW_BRIEFS = {
+    "low": ("seen from below",
+            "the camera is near the floor looking up at them: the feet and legs are nearest and look a little longer "
+            "and bigger, the body narrows as it rises, the head is furthest and looks smaller; we see the underside of "
+            "the chin, the jaw and the nose, the underside of the arms and of any hat brim; the figure looks taller "
+            "and imposing"),
+    "high": ("seen from above",
+             "the camera is above their head looking down at them: the top of the head and the shoulders are nearest "
+             "and look bigger, we see the top of the head, the hair's parting and the tops of the shoulders, the face "
+             "is foreshortened (the forehead bigger, the chin smaller and tucked in), the body tapers down to legs and "
+             "feet that look shorter; the figure looks small and vulnerable"),
+}
+_CHANGE = "The creator's note on the previous version (change this, keep everything else): {}"
+
+
+def _change_request(note) -> str:
+    return _CHANGE.format(note) if note else ""
+
+
+def ensure_set_heights(bible_path, cfg: dict, need: dict, force: bool = False, notes: dict | None = None) -> dict:
+    """Draw set angles from a low or high camera (rule storyboard.camera-height). need: {(setting, angle): [height]}.
+    Each is the same place as the angle's eye-level drawing, with the ground line and horizon the height asks for
+    (camera_height.set_spec), kept at settings[i].angles[name].heights[height]. Results are keyed
+    "<setting>/<angle>/<height>"; notes: {that key: the creator's change request}."""
+    import hashlib
+    from reelgen import camera_angles, camera_height as ch, views as vw
+    say = Console().print
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    bible = _load(bible_path)
+    n = ch.numbers(cfg)
+    res = _result()
+    tasks = []
+    for (sid, name), heights in need.items():
+        setting = next((s for s in bible.get("settings") or [] if s["id"] == sid), None)
+        angle = ((setting or {}).get("angles") or {}).get(name)
+        for h in heights:
+            if h not in ch.DRAWN:
+                continue
+            key = f"{sid}/{name}/{h}"
+            if not angle or not angle.get("svg") or not (bdir / angle["svg"]).is_file():
+                res["failed"][key] = "the angle has no drawing at eye level"
+                continue
+            e = ch.set_entry(angle, h)
+            if not force and e and (bdir / e["svg"]).is_file():
+                res["skipped"].append(key)
+            else:
+                tasks.append((setting, name, angle, h))
+    llm = LLM(cfg, bdir / "llm") if tasks else None
+    (bdir / "sets").mkdir(parents=True, exist_ok=True)
+    vb = SET_VIEWBOX
+    dark_band = styles.render_tokens(bible)["caption_band_dark"]
+
+    def one(task):
+        setting, name, angle, h = task
+        sid = setting["id"]
+        key = f"{sid}/{name}/{h}"
+        eye_svg = (bdir / angle["svg"]).read_text(encoding="utf-8")
+        spec = ch.set_spec(angle, h, n)
+        gy, hy = spec["ground_y"], spec["horizon_y"]
+        tol = n["camera_set_line_tol"]
+
+        def check(svg):
+            probs = validate_set_svg(svg, vb)
+            if probs:
+                return probs, None
+            got = set_ground_y(svg)
+            if got is None or abs(got - gy) > tol:
+                probs.append(f'#ground data-ground-y must be {gy:g} (got {got})')
+            gh = ch.set_horizon_y(svg)
+            if gh is None or abs(gh - hy) > tol:
+                probs.append(f'#ground data-horizon-y must be {hy:g} (got {gh})')
+            mk = f"{sid}__{name}__{h}"          # the measuring page uses it in ids and selectors: no "/"
+            m = measure_groups(cfg, {mk: (svg, vb, list(SET_GROUPS))})[mk]
+            probs += fg_confinement_problems({g: m["groups"].get(g) for g in SET_FG_GROUPS}, width=vb[0])
+            luma = band_luma(cfg, svg, vb, (CAPTION_X[0], CAPTION_BAND[0], CAPTION_X[1], CAPTION_BAND[1]))
+            if dark_band and luma >= CAPTION_MAX_LUMA:
+                probs.append(f"the caption band (viewBox y {CAPTION_BAND[0]}-{CAPTION_BAND[1]}, centre of the frame) is too bright "
+                             f"(mean luma {luma:.2f}, must be < {CAPTION_MAX_LUMA}): make it the darkest, plainest ground, no sky, "
+                             "horizon, glow or pale path there; darken the ground towards the bottom")
+            share = vw.colour_share(eye_svg, svg)
+            if share < n["camera_set_colour_share"]:
+                probs.append(f"only {share:.0%} of the colours are the eye-level angle's: it is the same place, reuse its "
+                             "exact palette")
+            return probs, {"luma": luma}
+
+        label, brief = HEIGHT_SET_BRIEFS[h]
+        horizon_note = ("The horizon lies above the top of the canvas: no sky and no top of the far wall show; the floor "
+                        "or ground rises to the top edge, its lines converging upwards." if hy < 0 else
+                        f"The horizon (where the floor meets the far wall or the sky, and where every receding line of the "
+                        f"floor and the walls converges) sits at viewBox y {hy:g} (frame y {hy - FRAME_Y0:g}).")
+        variables = {"style": bible["style"], "setting": {k: v for k, v in setting.items() if k != "angles"},
+                     "angle": name, "description": angle.get("description") or "",
+                     "camera": camera_angles.CAMERA_LABELS[camera_angles.camera_of(name, angle)],
+                     "eye_svg": eye_svg, "height_label": label, "height_brief": brief,
+                     "ground_y": f"{gy:g}", "ground_y_frame": f"{gy - FRAME_Y0:g}", "horizon_y": f"{hy:g}",
+                     "horizon_note": horizon_note, "set_rules": styles.section(styles.direction(bible), "Sets"),
+                     "change_request": _change_request((notes or {}).get(key))}
+        try:
+            svg, att, extra, _ = _draw(llm, cfg, "s4_set_height", variables, check)
+        except StageError as e:
+            say(f"[red]✗ set {key}[/red]  {e}", highlight=False)
+            res["failed"][key] = str(e)
+            return
+        rel = f"sets/{sid}_{name}_{h}.svg"
+        (bdir / rel).write_text(svg, encoding="utf-8")
+        entry = {"svg": rel, "viewbox": list(vb), "ground_y": set_ground_y(svg), "horizon_y": ch.set_horizon_y(svg),
+                 "layers": list(SET_GROUPS), "from": hashlib.sha1(eye_svg.encode("utf-8")).hexdigest()[:12]}
+
+        def fn(b):
+            s = next(x for x in b["settings"] if x["id"] == sid)
+            s["angles"][name].setdefault("heights", {})[h] = entry
+
+        _update(bible_path, fn)
+        res["done"][key] = {"attempts": att, "kb": round(_kb(svg), 1), "caption_luma": round(extra["luma"], 3)}
+        say(f"✓ set {key} {_kb(svg):.1f} KB {att} attempt{'s' if att != 1 else ''} (caption band luma {extra['luma']:.2f})",
+            highlight=False)
+
+    _run(tasks, one)
+    return res
+
+
+def rig_height(bible_path, cfg: dict, cid: str, view: str, height: str) -> dict | None:
+    """Give a drawing from a low or high camera joints when its source view is rigged and it converts cleanly (like
+    rig_view; no Claude call). The rig goes to characters/<id>_<view>_<height>_hose.json and heights[height][view].hose;
+    heights[height][view].hose_report says why a drawing stayed a drawing. Never raises."""
+    from reelgen import rig as rigmod, rig_convert
+    bible_path = Path(bible_path).resolve()
+    bible = _load(bible_path)
+    c = next((x for x in bible.get("characters", []) if x["id"] == cid), None)
+    entry = (((c or {}).get("heights") or {}).get(height) or {}).get(view)
+    if not entry or not entry.get("svg") or not (bible_path.parent / entry["svg"]).is_file():
+        return None
+    svg = (bible_path.parent / entry["svg"]).read_text(encoding="utf-8")
+    try:
+        out = rig_convert.convert(svg, cfg, cid=cid, view="side" if view == "side" else "front")
+    except Exception as e:   # noqa: BLE001 - joints are a bonus; they must never fail a drawing
+        out = {"ok": False, "rig": None, "problems": [f"the drawing could not be measured: {e}"], "notes": []}
+    rel = f"characters/{cid}_{view}_{height}_hose.json"
+    ok = bool(out.get("ok") and out.get("rig") and (view != "side" or out.get("legs")))
+    problems = list(out.get("problems") or [])
+    if out.get("ok") and view == "side" and not out.get("legs"):
+        problems.insert(0, "the legs could not be rigged, so it cannot walk with joints")
+    hose = rigmod.stamp(out["rig"], svg) if ok else None
+    if hose:
+        (bible_path.parent / rel).write_text(json.dumps(hose, ensure_ascii=False), encoding="utf-8")
+    else:
+        (bible_path.parent / rel).unlink(missing_ok=True)
+    report = {"ok": bool(hose), "problems": problems[:3], "notes": list(out.get("notes") or [])[:4]}
+
+    def fn(b):
+        x = next(y for y in b["characters"] if y["id"] == cid)
+        e = ((x.get("heights") or {}).get(height) or {}).get(view)
+        if e is None:
+            return
+        e.pop("hose", None)
+        e["hose_report"] = report
+        if hose:
+            e["hose"] = {"file": rel}
+
+    _update(bible_path, fn)
+    Console().print(f"{'✓' if hose else '·'} joints {cid} {view}@{height}: "
+                    + ("rigged" if hose else (problems or ['not rigged'])[0]), highlight=False)
+    return report
+
+
+def ensure_height_views(bible_path, cfg: dict, need: dict, force: bool = False, notes: dict | None = None) -> dict:
+    """Draw characters from a low or high camera (rule cast.height-views). need: {character: [(view, height)]}. Each is
+    drawn from the character's eye-level drawing of that view and kept only when code finds it the same character
+    seen from there (camera_height.view_problems); it is kept at characters[i].heights[height][view] and rigged when
+    its source view is. Results are keyed "<character>/<view>@<height>"; notes: {that key: the creator's change request}."""
+    from reelgen import camera_height as ch, rig as rigmod, views as vw
+    say = Console().print
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    bible = _load(bible_path)
+    n = ch.numbers(cfg)
+    chars = {c["id"]: c for c in bible.get("characters") or []}
+    res = _result()
+    tasks = []
+    for cid, pairs in need.items():
+        c = chars.get(cid)
+        for view, h in pairs:
+            key = f"{cid}/{view}@{h}"
+            if c is None or h not in ch.DRAWN:
+                continue
+            src = ch.view_drawn(c, view)
+            if not src or not (bdir / src).is_file():
+                res["failed"][key] = f"no {view} drawing to draw it from"
+                continue
+            e = ch.char_entry(c, view, h)
+            if not force and e and (bdir / e["svg"]).is_file():
+                res["skipped"].append(key)
+            else:
+                tasks.append((c, view, h, src))
+    llm = LLM(cfg, bdir / "llm") if tasks else None
+    (bdir / "characters").mkdir(parents=True, exist_ok=True)
+    sources: dict[tuple, tuple[str, dict]] = {}
+    lock = threading.Lock()
+
+    def source_of(c, view, src) -> tuple[str, dict]:
+        with lock:
+            k = (c["id"], view)
+            if k not in sources:
+                txt = (bdir / src).read_text(encoding="utf-8")
+                sources[k] = (txt, measure_svgs(cfg, {c["id"]: txt}, {c["id"]: CHAR_VB})[c["id"]])
+            return sources[k]
+
+    def one(task):
+        c, view, h, src = task
+        cid, key = c["id"], f"{c['id']}/{view}@{h}"
+        empty = set(vw.SPECS[view]["empty"]) if view in vw.SPECS else set()
+        src_svg, src_m = source_of(c, view, src)
+        info = {k: v for k, v in c.items() if k not in _DRAG_SKIP}
+
+        def check(svg):
+            probs = validate_svg(svg, CHAR_VB, empty_ok=empty) + validate_rig_extras(svg, CHAR_VB) + drag_problems(svg, CHAR_VB)
+            if probs:
+                return probs, None
+            m = measure_svgs(cfg, {cid: svg}, {cid: CHAR_VB})[cid]
+            geo = [p for p in geometry_problems(m, viewbox=CHAR_VB, min_fill=("h", 0.7))
+                   if not any(p.startswith(f"#{e} ") for e in empty)]
+            probs = geo + anchor_problems(m, svg) + ch.view_problems(h, src_m, m, src_svg, svg, n)
+            return probs, m
+
+        label, brief = HEIGHT_VIEW_BRIEFS[h]
+        if view == "front":
+            structure = vw._STRUCTURE.format(legs="", arm_l="the arm on the viewer's left",
+                                             arm_r="the arm on the viewer's right")
+            faces, view_label = "All the face groups are drawn: both eyes, brows and the three mouths.", "front view"
+        else:
+            structure, faces, view_label = vw.SPECS[view]["structure"], vw.SPECS[view]["faces"], vw.SPECS[view]["label"]
+        variables = {"character": info, "view_label": view_label, "height_label": label, "height_brief": brief,
+                     "source_svg": src_svg, "structure": structure, "faces": faces,
+                     "change_request": _change_request((notes or {}).get(key))}
+        try:
+            svg, att, m, _ = _draw(llm, cfg, "s4_height_svg", variables, check)
+        except StageError as e:
+            say(f"[red]✗ height view {key}[/red]  {e}", highlight=False)
+            res["failed"][key] = str(e)
+            return
+        rel = f"characters/{cid}_{view}_{h}.svg"
+        (bdir / rel).write_text(svg, encoding="utf-8")
+        entry = {"svg": rel, "viewbox": list(CHAR_VB), "ground": list(CHAR_GROUND), "rig": char_rig(svg, m)}
+
+        def fn(b):
+            x = next(y for y in b["characters"] if y["id"] == cid)
+            x.setdefault("heights", {}).setdefault(h, {})[view] = entry
+
+        _update(bible_path, fn)
+        res["done"][key] = {"attempts": att, "kb": round(_kb(svg), 1)}
+        say(f"✓ height view {key} {_kb(svg):.1f} KB {att} attempt{'s' if att != 1 else ''}", highlight=False)
+
+    _run(tasks, one)
+    # joints for the ones whose source view is rigged (front: the character's hose; side: the side view's)
+    bible = _load(bible_path)
+    for key in res["done"]:
+        cid, vh = key.split("/", 1)
+        view, h = vh.split("@")
+        c = next(x for x in bible["characters"] if x["id"] == cid)
+        source = c if view == "front" else (c.get("views") or {}).get(view)
+        if view in ("front", *RIGGED_VIEWS) and rigmod.hose_file(source):
+            rig_height(bible_path, cfg, cid, view, h)
     return res
 
 
@@ -1318,7 +1601,8 @@ def render_review_sheets(bible_path, cfg: dict, characters=None, props_order=Non
 
 
 # --------------------------------------------------------------------------- cost
-def llm_cost(llm_dir: Path, since: float, names=("s4_rig_upgrade", "s4_view_svg", "s4_prop_svg", "s4_character_svg", "s4_set_angle")) -> dict:
+def llm_cost(llm_dir: Path, since: float, names=("s4_rig_upgrade", "s4_view_svg", "s4_prop_svg", "s4_character_svg", "s4_set_angle",
+                                                                        "s4_set_height", "s4_height_svg")) -> dict:
     """Sum the usage of this kit's LLM logs written since `since` (epoch seconds)."""
     from reelgen.costs import _price
     total, calls, tokens = 0.0, 0, [0, 0]

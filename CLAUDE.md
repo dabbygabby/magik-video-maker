@@ -267,13 +267,30 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > character's `signature`, which the drawing pushes; the Cast page says when two silhouettes overlap more than 0.85
 > (`reelgen/appeal.py`, rule `cast.distinct-silhouettes`). Rulebook v19. The depth scale is phase C's (ADR 0039).
 
+> Decided 2026-11-26 (camera height, ADR 0041, the last piece of principle 3; walks into the distance, the rest of 11):
+> a shot has a `camera_height`: `eye` (default; every old plan), `low` (power, menace) or `high` (small, helpless),
+> picked by the planner (rule `storyboard.camera-height`); a new height is a cut; the Sets step may suggest an angle's
+> `heights`. After the plan, `reelgen/camera_height.py` `ensure` draws only the heights the storyboard uses, into the
+> story's kit: the set angle repainted from its eye-level drawing (`design.ensure_set_heights`, `s4_set_height`), its
+> ground line and horizon on `#ground` where `set_spec` asks (low: ground lower, horizon at 0.35 eye heights; high:
+> ground higher, horizon above the heads), the same colours; a failure sends those shots back to eye level and restages.
+> Every figure and free prop is tilted about its feet (CSS perspective + rotateX + scaleY, `tilt_css`; `tilt_point` mirrors
+> it for staging, checked against Chrome); characters are also drawn from below or above from their own view's drawing
+> where a shot shows them (rule `cast.height-views`, `design.ensure_height_views`, checked like a turnaround; rigged again
+> by `rig_convert` when it can; a gesturing rigged character without a height rig keeps its tilted eye rig). Staging
+> measures the tilted or drawn figure, takes the horizon from the height (`depth_lines`), stands the group's front
+> character on the height's own ground line, grows the cast 1.15× on low and shrinks it 0.85× on high. On a deep set a walk gets a `depth_scale` from the same horizon (rule `storyboard.walk-depth`)
+> and the kit scales a `-dz` box with the walk's ease. Studio: a height badge and the height's set on the storyboard,
+> the angles' heights on the Sets step (redrawable), the drawings from below and above on the kit page. Rulebook v20;
+> demo `scripts/height_demo.py`. Every principle of docs/animation-principles.md is now built.
+
 > Decided 2026-11-26 (smears and fidgets, ADR 0042, the open pieces of docs/animation-principles.md; camera height is
 > ADR 0041): on a frame where a rig's hand (with what it holds), a drawn arm or the whole character moves faster than
 > a threshold in its own heights a second (`smear_limb` 8, `smear_body` 1.4; a limb's own move, the body's left out;
 > the camera never counts), the kit draws half-transparent copies of it along the path it just came, stretched into
 > one streak or spaced apart (`smear_style`, a look's `style.smear`); a fast turn smears sideways. Speeds are measured
-> once when the page is built, frame by frame round every planned move (kit.js `smearLayer`, after the drag layer), and
-> each smear frame's copy is stored, so frames stay seekable; the look's cartoony dial scales it (storybook barely
+> once when the page is built (kit.js `smearLayer`, after the drag layer, whose samples double as its scan), and each
+> smear frame's copy is stored, so frames stay seekable; the look's cartoony dial scales it (storybook barely
 > smears). Idle characters fidget (`reelgen/fidgets.py`, planned by the composer like blinks, seeded): a weight shift
 > (a rig's `fidget_shift`: the relaxed stance on the other leg; a drawing's `shift_weight` lean), hair, dupatta, glasses,
 > a scratch, fingers (poses.json `fidgets`, rig front only), a glance; a nervous character more often, a calm one less;
@@ -282,7 +299,7 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > its arms, the head and hair, the proportions and the colours (limit 0.80; a recolour or a swung arm still flags,
 > unrelated adults don't). Pose drawings (sitting, kneeling, lying) keep and get floppy parts too ("Mark floppy parts",
 > `s4_pose_svg.drawing`). Each runs only while its rule is published (`animation.smears`, `animation.fidgets`;
-> rulebook v20). "Watch it move" adds "Smears" and "Fidgets".
+> rulebook v21). "Watch it move" adds "Smears" and "Fidgets".
 
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);

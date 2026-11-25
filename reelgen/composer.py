@@ -26,6 +26,7 @@ from reelgen import kitsettings as ks
 from reelgen import orbit
 from reelgen import prop_angles
 from reelgen import acting
+from reelgen import camera_height
 from reelgen import fidgets
 from reelgen import rig as rigmod
 from reelgen import styles
@@ -912,7 +913,8 @@ def shot_groups(plan: dict, cfg: dict | None = None) -> list[dict]:
         tin = _TRANS_ALIAS.get(tin, tin)
         prev = groups[-1]["shots"][-1] if groups else None
         if (tin == "continuous" and prev is not None and prev.get("setting") == shot.get("setting")
-                and prev.get("angle") == shot.get("angle")):
+                and prev.get("angle") == shot.get("angle")
+                and camera_height.height_of(prev) == camera_height.height_of(shot)):   # a new height is a new picture
             groups[-1]["shots"].append(shot)
             continue
         kind = None if (tin is None or not groups) else (tin if tin in TRANSITIONS else "cut")
@@ -1243,6 +1245,25 @@ def needs_shake(members: list[dict]) -> bool:
                for m in members)
 
 
+def makes_gestures(members: list[dict], cid: str) -> bool:
+    """Whether an actor does a rig gesture or a reach anywhere in a group (decision 0041: such a group keeps the rigged
+    eye-level drawing, tilted, when the drawing from its height has no rig)."""
+    names = set(rigmod.gesture_names())
+    for m in members:
+        for ch in m.get("characters") or []:
+            if ch.get("id") == cid and (any(action_name(a) in names for a in ch.get("acting") or [])
+                                        or any(action_name(a) == "reach" for a in (ch.get("actions") or []) + (ch.get("acting") or []))):
+                return True
+    return False
+
+
+def walks_into_depth(members: list[dict], cid: str) -> bool:
+    """Whether an actor has a walk_to with a `depth_scale` (staging: it grows or shrinks as it walks, decision 0041)."""
+    return any(action_name(a) == "walk_to" and isinstance(a.get("depth_scale"), (int, float)) and not isinstance(a.get("depth_scale"), bool)
+               for m in members for ch in m.get("characters") or [] if ch.get("id") == cid
+               for a in (ch.get("actions") or []) + (ch.get("acting") or []))
+
+
 def orbit_set2(members: list[dict], bsets: dict, host: dict) -> tuple[str, float] | None:
     """(svg path key, dy) of the second drawing of the place an orbit in this group ends on: the `to_angle` of the
     group's first orbit shot. dy lifts or drops it so its ground line meets the first angle's (clamped)."""
@@ -1253,8 +1274,10 @@ def orbit_set2(members: list[dict], bsets: dict, host: dict) -> tuple[str, float
     second, first = angles.get(o["to_angle"]), angles.get(host.get("angle")) or {}
     if not second or not second.get("svg"):
         return None
+    h = camera_height.height_of(host)
     try:
-        dy = float(first["ground_y"]) - float(second["ground_y"])
+        # the ground lines of the drawings that will be shown (the height's own when it has one)
+        dy = float((camera_height.set_entry(first, h) or first)["ground_y"]) - float((camera_height.set_entry(second, h) or second)["ground_y"])
     except (KeyError, TypeError, ValueError):
         dy = 0.0
     return o["to_angle"], round(max(-SET2_SHIFT, min(SET2_SHIFT, dy)), 1)
@@ -1269,9 +1292,10 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     plan = {**plan, "shots": acting.apply_holds(plan["shots"], ks.with_dial(cfg))}
     # idle characters fidget now and then (decision 0042): seeded, planned here like blinks, only while the rule is published
     from reelgen import scriptgen
-    if scriptgen.rule_on(scriptgen.strengths_of(cfg), "animation.fidgets"):
+    # (studio reels only, like smears: the old single-video pipeline's plans compose as before)
+    if is_v2(plan, bible) and scriptgen.rule_on(scriptgen.strengths_of(cfg), "animation.fidgets"):
         plan = {**plan, "shots": fidgets.add(plan["shots"], plan.get("beats"),
-                                             fidgets.cast_info(job.dir, bible, is_v2(plan, bible)), ks.with_dial(cfg))}
+                                             fidgets.cast_info(job.dir, bible), ks.with_dial(cfg))}
     out_dir = Path(out_dir)
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -1315,20 +1339,51 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             if vname != "front" and isinstance(ventry, dict) and rigmod.hose_file(ventry):
                 if h := rigmod.load(job.path(rigmod.hose_file(ventry))):
                     hoses[f"{cid}/{vname}"] = h
+    # a drawing from below or above may carry its own rig, keyed "<character>/<view>@<height>" (decision 0041); only while
+    # the rule is on, and only a plan with a shot at such a height looks at the rulebook
+    views_on = False
+    if v2 and any(camera_height.height_of(s) != "eye" for s in plan["shots"]):
+        from reelgen import scriptgen
+        views_on = scriptgen.rule_on(scriptgen.strengths_of(cfg), camera_height.VIEWS_RULE)
+    if views_on:
+        for cid, c in bchars.items():
+            for hname in camera_height.DRAWN:
+                for vname, hentry in ((c.get("heights") or {}).get(hname) or {}).items():
+                    if isinstance(hentry, dict) and rigmod.hose_file(hentry):
+                        if h := rigmod.load(job.path(rigmod.hose_file(hentry))):
+                            hoses[f"{cid}/{vname}@{hname}"] = h
     # every rigged character stands relaxed when it isn't acting, its weight on one leg (decision 0040); a side rig keeps
     # its drawn stance (it walks from it)
     stances = {cid: rigmod.stance_of(c) for cid, c in bchars.items()}
     rig_tables = {key: rigmod.poses_for(h, stance=stances.get(key.split("/")[0]), settings=cfg) for key, h in hoses.items()}
-    svgs: dict = {}      # (character id, pose, view) -> svg text
+    svgs: dict = {}      # (character id, pose, view[, height]) -> svg text
     infos: dict = {}     # same key -> {"pivots", "hands", "vb": (w, h), "ground": (x, y)}
 
-    def pose_asset(cid: str, pose: str, view: str = "front") -> dict:
+    def height_drawing(bc: dict | None, cid: str, pose: str, view: str, height: str, gestures: bool) -> dict | None:
+        """The character's drawing of this view from a low or high camera, when the rule is on, one was drawn and it is
+        the one to show: not when the eye-level drawing is rigged, this one is not, and the actor gestures or reaches
+        (then the rigged drawing plays, tilted)."""
+        if height == "eye" or not views_on or pose != "standing":
+            return None
+        e = camera_height.char_entry(bc, view, height)
+        if not e or not job.path(e["svg"]).exists():
+            return None
+        hk = f"{cid}/{view}@{height}"
+        ok = hk in hoses and rigmod.fits(hoses[hk], job.path(e["svg"]).read_text(encoding="utf-8"))
+        if (f"{cid}/{view}" if view != "front" else cid) in hoses and not ok and gestures:
+            return None
+        return {"e": e, "hk": hk, "rigged": ok and (view != "front" or "standing" in rigmod.stance_names(hoses[hk]))}
+
+    def pose_asset(cid: str, pose: str, view: str = "front", height: str = "eye", gestures: bool = False) -> dict:
         bc = bchars.get(cid)
+        hd = height_drawing(bc, cid, pose, view, height, gestures)
         # a turned view (three_quarter, side, back: reelgen/views.py) is its own standing drawing; front otherwise
         tq = ((bc or {}).get("views") or {}).get(view) if (view != "front" and pose == "standing") else None
         key = (cid, pose, view if tq else "front")
         rig_key = f"{cid}/{view}" if tq else cid
         rigged = rig_key in hoses and (bool(tq) or pose in rigmod.stance_names(hoses[cid]))
+        if hd:                                    # drawn from that height: its own entry, rig and cache slot
+            tq, key, rig_key, rigged = hd["e"], (cid, pose, view, height), hd["hk"], hd["rigged"]
         if key not in svgs:
             if tq:
                 entry, vbz, grd = tq, tq.get("viewbox") or [600, 900], tq.get("ground") or [300, 880]
@@ -1359,10 +1414,10 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                     if arm not in hands and arm in piv and arm in base["hands"] and arm in base["pivots"]:
                         hands[arm] = [piv[arm][0] + base["hands"][arm][0] - base["pivots"][arm][0],
                                       piv[arm][1] + base["hands"][arm][1] - base["pivots"][arm][1]]
-            if tq and rigged and not rigmod.fits(hoses[rig_key], svgs[key]):
+            if tq and not hd and rigged and not rigmod.fits(hoses[rig_key], svgs[key]):
                 rigged = False                       # the angle was redrawn after it was rigged: play the drawing
             infos[key] = {"pivots": piv, "hands": hands, "vb": vb, "ground": ground, "rig": rigged,
-                          "rig_key": rig_key if rigged else None}
+                          "rig_key": rig_key if rigged else None, "height_drawn": bool(hd)}
         return infos[key] | {"key": key}
 
     props_cache: dict = {}
@@ -1423,10 +1478,12 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         return {"drawings": drawings, "swaps": swaps}
 
     pivots: dict = {}    # shot id -> character id -> part -> [x, y] in that shot's pose (variant 0 of the shot)
-    for shot in plan["shots"]:
-        for ch in shot.get("characters", []):
-            st = _norm_state(ch)
-            pivots.setdefault(shot["id"], {})[ch["id"]] = pose_asset(ch["id"], st[1], st[0])["pivots"]
+    for g in groups:                       # a group's height decides which drawing each of its shots shows
+        for shot in g["shots"]:
+            for ch in shot.get("characters", []):
+                st = _norm_state(ch)
+                pivots.setdefault(shot["id"], {})[ch["id"]] = pose_asset(
+                    ch["id"], st[1], st[0], camera_height.height_of(g["host"]), makes_gestures(g["shots"], ch["id"]))["pivots"]
 
     settings = {s["id"]: s for s in creative.get("settings", [])}
     cshots = {s["id"]: s for s in creative.get("shots", [])}
@@ -1440,6 +1497,9 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         p = job.path(entry["svg"])
         if not p.exists():
             raise StageError(f"plan uses angle '{ang}' of '{shot.get('setting')}' but {p} does not exist")
+        he = camera_height.set_entry(entry, camera_height.height_of(shot))     # the place seen from a low or high camera
+        if he and job.path(he["svg"]).exists():
+            p = job.path(he["svg"])
         return p.read_text(encoding="utf-8")
 
     reel_actors: dict = {}
@@ -1451,6 +1511,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     for gi, g in enumerate(groups):
         host, members = g["host"], g["shots"]
         hid = host["id"]
+        gh = camera_height.height_of(host)
+        cn = camera_height.numbers(cfg) if gh != "eye" else None
         cs = cshots.get(hid, {})
         aplan = actor_plan(members)
         props = lib_props(members, bible)
@@ -1462,7 +1524,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             sc = float(first.get("scale", 1.0))
             vlist = []
             for vi, (view, pose, facing) in enumerate(ap["variants"]):
-                a = pose_asset(cid, pose, view)
+                a = pose_asset(cid, pose, view, gh, makes_gestures(members, cid))
                 (vw, vh), (gx, gy) = a["vb"], a["ground"]
                 vlist.append({"view": view, "pose": pose, "facing": facing, "a": a, "vw": vw, "vh": vh, "gx": gx, "gy": gy,
                               "prefix": f"{hid}-{cid}" if vi == 0 else f"{hid}-{cid}-v{vi}"})
@@ -1472,6 +1534,13 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             held = [p for p in props if p["held_by"] == cid]
             multi = len(vlist) > 1
             inner = []
+
+            def tilted(v, markup):
+                """From a low or high camera a figure without its own drawing from there leans about its feet."""
+                if gh == "eye" or v["a"]["height_drawn"]:
+                    return markup
+                return (f'<div class="tilt" style="position:absolute;inset:0;transform-origin:{v["gx"] * sc:.1f}px {v["gy"] * sc:.1f}px;'
+                        f'transform:{camera_height.tilt_css(gh, cn, sc)}">{markup}</div>')
             for vi, v in enumerate(vlist):
                 flip = f' left" style="transform-origin:{v["gx"] * sc:.1f}px 50%' if v["facing"] == "left" else ""
                 v["held"] = []
@@ -1513,12 +1582,16 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                     box = "" if vi == 0 else (
                         f' style="left:{(gx0 - v["gx"]) * sc:.1f}px;top:{(gy0 - v["gy"]) * sc:.1f}px;'
                         f'width:{v["vw"] * sc:.1f}px;height:{v["vh"] * sc:.1f}px;opacity:0"')
-                    inner.append(f'<div id="{v["prefix"]}-var" class="var"{box}><div class="flip{flip}">{svg}</div></div>')
+                    inner.append(f'<div id="{v["prefix"]}-var" class="var"{box}>{tilted(v, f"""<div class="flip{flip}">{svg}</div>""")}</div>')
                 else:
-                    inner.append(f'<div class="flip{flip}">{svg}</div>')
+                    inner.append(tilted(v, f'<div class="flip{flip}">{svg}</div>'))
+            inner_html = "".join(inner)
+            if walks_into_depth(members, cid):    # staging says this walker grows or shrinks as it walks (decision 0041)
+                inner_html = (f'<div id="{hid}-{cid}-dz" style="position:absolute;inset:0;transform-origin:'
+                              f'{gx0 * sc:.1f}px {gy0 * sc:.1f}px">{inner_html}</div>')
             entries.append((first.get("y", 0), 1, ci,
                 f'<div id="{hid}-{cid}" class="actor{rim}" style="left:{left:.1f}px;top:{top:.1f}px;width:{vw0 * sc:.1f}px;height:{vh0 * sc:.1f}px">'
-                f'{"".join(inner)}</div>'))
+                f'{inner_html}</div>'))
             reel_actors[hid][cid] = {
                 "start": [first.get("x", 0.5), first.get("y", 0.8)], "scale": sc, "appear": fshot["start"],
                 "events": ap["events"],
@@ -1558,7 +1631,10 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             flip = f' left" style="transform-origin:{gx * ps:.1f}px 50%' if mirror else ""
             svg = inline_svg(pa["marked"], pre, width="100%", height="100%")
             ovs = _orbit_variants(hp, pa, mirror)           # the drawings a prop shows as the camera circles it
-            inner = f'<div class="flip{flip}">{svg}</div>'
+            ptilt = (lambda gx_, gy_, m: m) if gh == "eye" else (
+                lambda gx_, gy_, m: f'<div class="tilt" style="position:absolute;inset:0;transform-origin:{gx_ * ps:.1f}px {gy_ * ps:.1f}px;'
+                                    f'transform:{camera_height.tilt_css(gh, cn, 1.0)}">{m}</div>')
+            inner = ptilt(gx, gy, f'<div class="flip{flip}">{svg}</div>')
             if len(ovs["drawings"]) > 1:
                 parts = []
                 for vi, (da, dmir) in enumerate(ovs["drawings"]):
@@ -1567,7 +1643,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                     dsvg = svg if vi == 0 else inline_svg(da["marked"], f"{pre}-v{vi}", width="100%", height="100%")
                     box = "" if vi == 0 else (f' style="left:{(gx - dgx) * ps:.1f}px;top:{(gy - dgy) * ps:.1f}px;'
                                               f'width:{dw * ps:.1f}px;height:{dh * ps:.1f}px;opacity:0"')
-                    parts.append(f'<div id="{pre}-ov{vi}" class="var"{box}><div class="flip{dflip}">{dsvg}</div></div>')
+                    parts.append(f'<div id="{pre}-ov{vi}" class="var"{box}>{ptilt(dgx, dgy, f"""<div class="flip{dflip}">{dsvg}</div>""")}</div>')
                 inner = "".join(parts)
                 reel_props[hid][hp["inst"]]["swaps"] = ovs["swaps"]
             entries.append((hp["y"], 0, pi,

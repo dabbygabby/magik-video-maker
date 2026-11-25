@@ -82,7 +82,8 @@ storyboards get them too and the voice re-timing never shifts them.
   - A weight shift. A rig plays `fidget_shift`: the relaxed stance with the weight on the other leg, the arms kept
     (a hand stays on the hip). A drawing plays `shift_weight`: the actor leans `fidget_shift_deg` round its feet and
     comes back.
-  - Hand fidgets, played by a front rig only (poses.json `fidgets`): tucking the hair (when it has hanging hair),
+  - Hand fidgets, played by a front rig only (poses.json `fidgets`; every rig's pose table has them, side rigs in
+    profile, because one pose track plays on every rig of a character): tucking the hair (when it has hanging hair),
     straightening the dupatta or strap (when it has one), pushing the glasses up (when it wears them; it counts as
     covering the face), scratching the neck, fiddling fingers.
   - A glance away, for everyone (`look_left` or `look_right`).
@@ -140,7 +141,7 @@ middle it had stopped the breathing (and would stop the fidgets) for the rest of
 
 `character_demo.page` builds the test's (or any one-shot plan's) page without rendering, for tests.
 
-**Rules.** Rulebook v20:
+**Rules.** Rulebook v21 (on top of camera height's v20):
 - `animation.smears` (10 settings);
 - `animation.fidgets` (13 settings and a storyboard paragraph for the `fidgets` switch);
 - `cast.distinct-silhouettes`, edited: the new measure's 7 settings;

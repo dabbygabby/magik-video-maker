@@ -224,16 +224,23 @@ def poses_for(rig: dict, stance: dict | None = None, settings: dict | None = Non
                 table[f"{name}_l{suffix}"] = {"from": STANCE, **mirror(base)}
             else:
                 table[f"{name}{suffix}"] = {"from": STANCE, **base}
-    if not prof:
-        # the small idle moves (decision 0042): added like gestures, so the relaxed stance's tilt adds to them below
-        for name, g in fidget_library().items():
-            for suffix, pose in _gesture_poses(g, False):
-                base = _scaled(pose, s)
+    # the small idle moves (decision 0042): added like gestures, so the relaxed stance's tilt adds to them below. A side
+    # rig gets them too (in profile): one pose track plays on every rig of a character, so every rig knows every pose
+    for name, g in fidget_library().items():
+        for suffix, pose in _gesture_poses(g, prof):
+            base = _scaled(pose, s)
+            if prof:
                 if g.get("sided"):
-                    table[f"{name}_r{suffix}"] = {"from": STANCE, **base}
-                    table[f"{name}_l{suffix}"] = {"from": STANCE, **mirror(base)}
+                    table[f"{name}_r{suffix}"] = {"from": STANCE, **profile_pose(base)}
+                    table[f"{name}_l{suffix}"] = {"from": STANCE, **profile_pose(_swap_sides(base))}
                 else:
-                    table[f"{name}{suffix}"] = {"from": STANCE, **base}
+                    table[f"{name}{suffix}"] = {"from": STANCE, **profile_pose(base)}
+            elif g.get("sided"):
+                table[f"{name}_r{suffix}"] = {"from": STANCE, **base}
+                table[f"{name}_l{suffix}"] = {"from": STANCE, **mirror(base)}
+            else:
+                table[f"{name}{suffix}"] = {"from": STANCE, **base}
+    table[SHIFT] = {"from": STANCE}         # the weight shift: the stance itself, unless it is a relaxed one (below)
     if relaxed:
         # a gesture's body tilts are written for a stance with the weight on both legs: on the relaxed one they add to it
         for name, pose in table.items():

@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import acting
+from reelgen import acting, camera_height
 from reelgen import job as jobmod
 from reelgen import pipeline, prop_angles, retention, rule_checks
 from reelgen.job import Job, StageError
@@ -185,7 +185,14 @@ def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: 
     lib = bible.get("props") or {}
     setting = settings.get(shot.get("setting")) or {}
     angle = shot.get("angle") or ""
-    svg = (((setting.get("angles") or {}).get(angle)) or {}).get("svg")
+    angle_entry = ((setting.get("angles") or {}).get(angle)) or {}
+    svg = angle_entry.get("svg")
+    h = camera_height.height_of(shot)
+    n = camera_height.numbers({})
+    if h != "eye":    # the place drawn from that height, when it was (decision 0041)
+        he = camera_height.set_entry(angle_entry, h)
+        if he and _file(job_id, he["svg"]):
+            svg = he["svg"]
 
     subject = shot["subject"] if "subject" in shot else acting.main_subject(shot, lines)
     actors = []
@@ -194,12 +201,23 @@ def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: 
         pose, view = ch.get("pose") or "standing", ch.get("view") or "front"
         bc = chars.get(cid)
         rel, (vw, vh), (gx, gy) = _actor_drawing(bc, cid, pose, view)
-        src = _file(job_id, rel, False)
         sc = float(ch.get("scale", 1.0))
+        tilt = tilt_origin = None
+        if h != "eye":
+            he = camera_height.char_entry(bc, view, h) if pose == "standing" else None
+            if he and _file(job_id, he["svg"]):    # drawn from that height: no tilt
+                rel = he["svg"]
+                vb, gr = he.get("viewbox") or [600, 900], he.get("ground") or [300, 880]
+                vw, vh, gx, gy = float(vb[0]), float(vb[1]), float(gr[0]), float(gr[1])
+            else:
+                tilt = camera_height.tilt_css(h, n, sc)
+                tilt_origin = f"{gx * sc:.1f}px {gy * sc:.1f}px"
+        src = _file(job_id, rel, False)
         actors.append(StoryboardActor(
             id=cid, name=(bc or {}).get("name") or cid, src=src,
             left=ch.get("x", 0.5) * W - gx * sc, top=ch.get("y", 0.8) * H - gy * sc, width=vw * sc, height=vh * sc,
-            flip=ch.get("facing") == "left", pose=pose, view=view, speaking=bool(ch.get("speaking")), subject=(cid == subject)))
+            flip=ch.get("facing") == "left", pose=pose, view=view, speaking=bool(ch.get("speaking")), subject=(cid == subject),
+            tilt=tilt, tilt_origin=tilt_origin))
 
     props, held = [], []
     for p in shot.get("props") or []:
@@ -217,9 +235,11 @@ def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: 
         vb = shown.get("viewbox") or entry.get("viewbox") or [100, 100]
         gr = shown.get("ground") or entry.get("ground") or [vb[0] / 2, vb[1]]
         sc = float(p.get("scale", 1.0))
+        tilt = camera_height.tilt_css(h, n, 1.0)
         props.append(StoryboardProp(
             id=p["id"], src=src, left=p.get("x", 0.5) * W - float(gr[0]) * sc, top=p.get("y", 0.8) * H - float(gr[1]) * sc,
-            width=float(vb[0]) * sc, height=float(vb[1]) * sc, flip=mirror))
+            width=float(vb[0]) * sc, height=float(vb[1]) * sc, flip=mirror,
+            tilt=tilt, tilt_origin=f"{float(gr[0]) * sc:.1f}px {float(gr[1]) * sc:.1f}px" if tilt else None))
 
     cam = shot.get("camera") or {}
     camera = ShotCamera(**{"type": cam.get("type", "static"), "from": cam.get("from", 1.0), "to": cam.get("to", 1.0),
@@ -231,7 +251,7 @@ def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: 
         id=shot["id"], start=start, end=end, scene=shot.get("scene", ""), setting=shot.get("setting", ""),
         setting_name=setting.get("name", ""), angle=angle, framing=shot.get("framing", ""),
         transition_in=shot.get("transition_in", ""), camera=camera, set=_file(job_id, svg), actors=actors,
-        props=props, held=held, beat=shot.get("beat", ""), subject=subject,
+        props=props, held=held, beat=shot.get("beat", ""), subject=subject, camera_height=h,
         lines=[ShotLine(speaker=ln.get("speaker", "narrator"), hinglish=ln.get("hinglish", ""))
                for ln in lines if float(ln.get("start", 0)) < end and float(ln.get("end", 0)) > start])
 

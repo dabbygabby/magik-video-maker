@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import appeal, camera_angles, character_demo, design, poses, prop_angles, styles, views
+from reelgen import appeal, camera_angles, camera_height, character_demo, design, poses, prop_angles, styles, views
 from reelgen import rig as rigmod
 from reelgen import rig_convert, scriptgen
 from reelgen.job import StageError
@@ -37,14 +37,23 @@ def _obj(props: dict) -> dict:
 
 
 _S, _N, _I = {"type": "string"}, {"type": "number"}, {"type": "integer"}
-PLAN_SCHEMA = _obj({
-    "angles": {"type": "array", "items": _obj({"setting": _S, "name": _S, "description": _S, "brief": _S, "ground_y": _N,
-                                               "camera": {"type": "string", "enum": list(camera_angles.CAMERAS)}})},
-    "props": {"type": "array", "items": _obj({"id": _S, "name": _S, "brief": _S, "width": _I, "height": _I, "grip": _S})},
-    "poses": {"type": "array", "items": _obj({"character": _S, "pose": {"type": "string", "enum": list(POSE_NAMES)},
-                                              "brief": _S})},
-    "views": {"type": "array", "items": _S},
-})
+def plan_schema(heights: bool = False) -> dict:
+    """The kit plan's schema; with `heights` (rule storyboard.camera-height published) each angle also suggests the
+    camera heights worth drawing it from (decision 0041)."""
+    angle = {"setting": _S, "name": _S, "description": _S, "brief": _S, "ground_y": _N,
+             "camera": {"type": "string", "enum": list(camera_angles.CAMERAS)}}
+    if heights:
+        angle["heights"] = {"type": "array", "items": {"type": "string", "enum": list(camera_height.DRAWN)}}
+    return _obj({
+        "angles": {"type": "array", "items": _obj(angle)},
+        "props": {"type": "array", "items": _obj({"id": _S, "name": _S, "brief": _S, "width": _I, "height": _I, "grip": _S})},
+        "poses": {"type": "array", "items": _obj({"character": _S, "pose": {"type": "string", "enum": list(POSE_NAMES)},
+                                                  "brief": _S})},
+        "views": {"type": "array", "items": _S},
+    })
+
+
+PLAN_SCHEMA = plan_schema(False)
 
 
 def _one_line(err: object) -> str:
@@ -78,6 +87,12 @@ def plan_validator(bible: dict) -> Callable[[dict], None]:
             per_set[a["setting"]].append(a["name"])
             if not 1100 <= a["ground_y"] <= 1600:
                 errs.append(f"{where}: ground_y {a['ground_y']:g} must be between 1100 and 1600")
+            hs = a.get("heights")
+            if hs is not None:
+                if any(h not in camera_height.DRAWN for h in hs):
+                    errs.append(f"{where}: heights must be from {list(camera_height.DRAWN)}")
+                if len(set(hs)) != len(hs):
+                    errs.append(f"{where}: a height repeats; list each once")
             if len(a["brief"]) < 400:
                 errs.append(f"{where}: the brief has {len(a['brief'])} characters; write at least 400 "
                             "(layers, light, ground line, what sits where)")
@@ -133,6 +148,8 @@ def _to_spec(plan: dict, bp: Path) -> dict:
         angles.setdefault(a["setting"], {})[a["name"]] = {
             "description": a["description"], "ground_y": a["ground_y"], "brief": a["brief"],
             "camera": camera_angles.camera_of(a["name"], a)}
+        if "heights" in a:
+            angles[a["setting"]][a["name"]]["heights"] = a.get("heights") or []
     props = {p["id"]: {"name": p["name"], "brief": p["brief"], "viewbox": [p["width"], p["height"]],
                        "ground": [p["width"] // 2, p["height"]], "groups": {},
                        "anchors": {"grip": p["grip"]} if p["grip"] else {}, "min_fill": 0.75}
@@ -310,6 +327,7 @@ def _draw_character(bp: Path, cfg: dict, llm: LLM, bible: dict, c: dict, note: s
         x.pop("hose_report", None)
         x.pop("lineup", None)
         x.pop("drag", None)
+        x.pop("heights", None)         # drawings from below and above were made from the old front
         x["views"] = {k: v for k, v in (x.get("views") or {}).items() if k == "front"}   # other angles are stale
         x["poses"] = {k: v for k, v in (x.get("poses") or {}).items() if k == "standing"}
 
@@ -388,6 +406,7 @@ def _use_candidate(bp: Path, cfg: dict, cid: str, key: str) -> None:
         x.pop("library_id", None)
         x.pop("library_drawings", None)
         x.pop("drag", None)            # a new drawing: whether its floppy parts were marked is not known yet
+        x.pop("heights", None)         # drawings from below and above were made from the old front
         x["views"] = {k: v for k, v in (x.get("views") or {}).items() if k == "front"}   # other angles are stale
         x["poses"] = {k: v for k, v in (x.get("poses") or {}).items() if k == "standing"}
         x["lineup"] = {"picked": key}
@@ -611,13 +630,34 @@ def _forget_library(bp: Path, cid: str, rel: str) -> None:
     design._update(bp, fn)
 
 
+def _note_sentence(note: str | None) -> str:
+    return note.strip() if note else ""
+
+
 def _redraw_one(bp: Path, cfg: dict, spec: dict, note: str | None, item: dict[str, Any]) -> None:
     kind, iid = item.get("kind"), item.get("id")
     extra = f"\n\nThe creator's note on the previous drawing (change this, keep everything else): {note}" if note else ""
     forget: tuple[str, str] | None = None
     if kind == "character":
         raise ValueError("Redraw characters on the Cast drawings step")
-    if kind == "angle":
+    if kind == "angle" and item.get("height"):     # a set angle seen from below or above (decision 0041)
+        h = item["height"]
+        if h not in camera_height.DRAWN:
+            raise ValueError(f"Unknown camera height {h!r}")
+        key = f"{item['setting']}/{iid}/{h}"
+        res = design.ensure_set_heights(bp, cfg, {(item["setting"], iid): [h]}, force=True,
+                                        notes={key: _note_sentence(note)} if note else None)
+        failed = res["failed"]
+    elif kind == "height":                         # a character's drawing from below or above
+        h, view = item.get("height"), item.get("view") or "front"
+        if h not in camera_height.DRAWN:
+            raise ValueError(f"Unknown camera height {h!r}")
+        if not any(c["id"] == iid for c in design._load(bp)["characters"]):
+            raise KeyError(f"character {iid}")
+        res = design.ensure_height_views(bp, cfg, {iid: [(view, h)]}, force=True,
+                                         notes={f"{iid}/{view}@{h}": _note_sentence(note)} if note else None)
+        failed = res["failed"]
+    elif kind == "angle":
         a = spec["angles"][item["setting"]][iid]
         res = design.ensure_set_angles(bp, cfg, item["setting"], angles={iid: {**a, "brief": a["brief"] + extra}}, force=True)
         failed = res["failed"]
@@ -680,7 +720,8 @@ def _plan_kit(raw: dict[str, Any], cfg: dict, note: str | None, bp: Path, bible:
         raise ValueError("Write the script first")
     old_plan = stories.read_json(bdir / PLAN_FILE)
     llm = LLM(cfg, bdir / "llm")
-    plan = llm.ask("studio_design_plan", _plan_variables(bible, script), schema=PLAN_SCHEMA, model=cfg["model_compose"],
+    heights_on = scriptgen.rule_on(scriptgen.strengths_of(cfg), camera_height.RULE)
+    plan = llm.ask("studio_design_plan", _plan_variables(bible, script), schema=plan_schema(heights_on), model=cfg["model_compose"],
                    effort="medium", max_tokens=32000, validate=plan_validator(bible), retries=2, note=note,
                    previous=old_plan if note and old_plan is not None else None)
     stories.write_json(bdir / PLAN_FILE, plan)
@@ -715,6 +756,10 @@ def run_kit(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, An
     # before with another brief: poses and views copied from the library, and set angles and props that came with
     # an earlier story's cast (decision 0025), are not redrawn.
     def redraw(was: Any, now: Any, rel: str | None) -> bool:
+        if isinstance(was, dict) and isinstance(now, dict) and ("heights" in was or "heights" in now):
+            # a changed suggestion of heights to draw must not redraw the eye-level angle
+            was = {k: v for k, v in was.items() if k != "heights"}
+            now = {k: v for k, v in now.items() if k != "heights"}
         return not _drawn(bdir, rel) or (was is not None and was != now)
 
     todo_angles = {sid: {n: a for n, a in angles.items()
@@ -838,6 +883,14 @@ def design_view(story_id: str) -> StoryDesign:
                 extras.append(Drawing(ref={"kind": "view", "id": cid, "view": view}, label=views.LABELS[view],
                                       src=url(rel), from_library=rel in lib if rel else False,
                                       joints=_joints_text(entry) if view in design.RIGGED_VIEWS else None))
+        for h in camera_height.DRAWN:               # drawings from below and above (decision 0041)
+            for view in ("front", *views.VIEWS):
+                e = camera_height.char_entry(c, view, h)
+                if e:
+                    eye = (c.get("views") or {}).get(view) if view != "front" else c
+                    extras.append(Drawing(ref={"kind": "height", "id": cid, "view": view, "height": h},
+                                          label=f"{views.LABELS[view]} · {camera_height.LABELS[h]}", src=url(e.get("svg")),
+                                          joints=_joints_text(e) if (eye or {}).get("hose") else None))
         for pose in POSE_NAMES:
             entry = (c.get("poses") or {}).get(pose)
             if entry or pose in (sp.get("poses") or {}).get(cid, []):
@@ -868,9 +921,18 @@ def design_view(story_id: str) -> StoryDesign:
     for s in bible["settings"]:
         sid, planned, drawn = s["id"], (sp.get("angles") or {}).get(s["id"]) or {}, s.get("angles") or {}
         names = [*planned, *[n for n in drawn if n not in planned]]
-        angles = [Drawing(ref={"kind": "angle", "id": n, "setting": sid}, label=library.humanize(n),
-                          src=url((drawn.get(n) or {}).get("svg")), brief=(planned.get(n) or {}).get("brief"))
-                  for n in names]
+        angles = []
+        for n in names:
+            a = drawn.get(n) or {}
+            angles.append(Drawing(ref={"kind": "angle", "id": n, "setting": sid}, label=library.humanize(n),
+                                  src=url(a.get("svg")), brief=(planned.get(n) or {}).get("brief")))
+            for h in camera_height.DRAWN:             # the same angle seen from below / above (decision 0041)
+                e = camera_height.set_entry(a, h)
+                if e or h in (a.get("heights_planned") or (planned.get(n) or {}).get("heights") or []):
+                    angles.append(Drawing(
+                        ref={"kind": "angle", "id": n, "setting": sid, "height": h},
+                        label=f"{library.humanize(n)} · {camera_height.LABELS[h]}", src=url((e or {}).get("svg")),
+                        brief=None if e else "Drawn when a shot uses it, or now with Redraw"))
         sets.append(DesignSet(id=sid, name=s.get("name", ""), description=s.get("description", ""), angles=angles))
 
     planned_props, drawn_props = sp.get("props") or {}, bible.get("props") or {}
