@@ -38,6 +38,7 @@ import copy
 from typing import Callable
 
 from reelgen import acting as actmod
+from reelgen import camera_height
 
 W, H = 1080.0, 1920.0
 HEAD_TOP, HEAD_BOT = 260.0, 990.0
@@ -67,11 +68,13 @@ LOOKING = ("three_quarter", "side")     # drawings that look to the side they fa
 Geo = Callable[[str, str, str], dict]
 
 
-def options(cfg: dict | None = None, compose: bool = True, depth: bool = True) -> dict:
-    """The staging options for `stage`: the composition and depth numbers (the config's, else the defaults) and which
-    of the two run."""
+def options(cfg: dict | None = None, compose: bool = True, depth: bool = True, height: bool = False,
+            walk_depth: bool = False) -> dict:
+    """The staging options for `stage`: the composition and depth numbers (the config's, else the defaults), the camera
+    height and walk depth numbers (decision 0041), and which of the four run."""
     o = {k: float((cfg or {}).get(k, v)) for k, v in COMPOSE_DEFAULTS.items()}
-    o.update(compose=bool(compose), depth=bool(depth))
+    o.update(camera_height.numbers(cfg))
+    o.update(compose=bool(compose), depth=bool(depth), height=bool(height), walk_depth=bool(walk_depth))
     return o
 
 
@@ -144,12 +147,14 @@ def frame_box(part: list[float], ground: tuple, st: dict) -> list[float]:
 
 # ---------------------------------------------------------------- groups and simulation
 def groups_of(shots: list[dict]) -> list[list[dict]]:
-    """Same grouping as composer.shot_groups: a continuous shot with the previous shot's setting and angle joins it."""
+    """Same grouping as composer.shot_groups: a continuous shot with the previous shot's setting, angle and camera
+    height joins it (a new height is a new drawing of the place, so it starts a group)."""
     out: list[list[dict]] = []
     for s in shots:
         prev = out[-1][-1] if out else None
         if (s.get("transition_in") == "continuous" and prev is not None and prev.get("setting") == s.get("setting")
-                and prev.get("angle") == s.get("angle")):
+                and prev.get("angle") == s.get("angle")
+                and camera_height.height_of(s) == camera_height.height_of(prev)):
             out[-1].append(s)
         else:
             out.append([s])
@@ -170,12 +175,14 @@ def simulate(group: list[dict], cid: str) -> list[dict]:
     "facing", "src": ("start", None) | ("walk", action dict)}] at each shot start and after each action."""
     states: list[dict] = []
     cur = None
+    first_scale = 1.0
     for si, s in enumerate(group):
         entry = next((c for c in s.get("characters", []) if c.get("id") == cid), None)
         if entry is None:
             continue
         view, pose, facing = _norm(entry)
         if cur is None:
+            first_scale = float(entry["scale"])
             cur = {"x": float(entry["x"]), "y": float(entry["y"]), "scale": float(entry["scale"]), "view": view,
                    "pose": pose, "facing": facing, "src": ("start", entry)}
         else:
@@ -190,7 +197,11 @@ def simulate(group: list[dict], cid: str) -> list[dict]:
         for a in acts:
             k = _kind(a)
             if k == "walk_to" and a.get("x") is not None and a.get("y") is not None:
-                cur = dict(cur, x=float(a["x"]), y=float(a["y"]), src=("walk", a))
+                ds = a.get("depth_scale")
+                # a walk into the distance (or towards us) ends at a new size; a walk without one is the base size
+                cur = dict(cur, x=float(a["x"]), y=float(a["y"]), src=("walk", a),
+                           scale=first_scale * float(ds) if isinstance(ds, (int, float)) and not isinstance(ds, bool)
+                           else first_scale)
                 t = round(a["t"] + float(a.get("dur") or 0), 3)
             elif k == "turn":
                 cur = dict(cur, view=a.get("view") or cur["view"],
@@ -549,7 +560,11 @@ def _visible(b: list[float]) -> float:
     return 1.0 if w <= 0 else max(0.0, min(b[2], W) - max(b[0], 0.0)) / w
 
 
-def problems(group: list[dict], geo: Geo) -> list[str]:
+def problems(group: list[dict], geo: Geo, opts: dict | None = None) -> list[str]:
+    """What still doesn't fit in a group. With `opts` (stage's) and the camera-height rule on, a low or high group is
+    judged on the figure as that camera shows it; stage's own calls pass no opts (their geo is already wrapped)."""
+    if opts and opts.get("height"):
+        geo = _height_geo(geo, camera_height.height_of(group[0]), opts)
     out = []
     for cid, st, cs, h, b in _checks(group, geo):
         sid = group[st["shot"]].get("id")
@@ -762,28 +777,102 @@ def _looking_room(group: list[dict], geo: Geo, si: int, sub: str | None, o: dict
     _sync_entries(group)
 
 
+def _group_height(group: list[dict], o: dict) -> str:
+    """The camera height a group is staged for: its first shot's, when the camera-height rule is on, else eye level."""
+    return camera_height.height_of(group[0]) if o.get("height") else "eye"
+
+
+def _height_geo(geo: Geo, h: str, o: dict) -> Geo:
+    """The geometry callback as the camera at height `h` shows each figure. Eye level: the callback itself. Else a
+    standing figure uses its own drawing from that height when the callback has one (`geo.height_drawing(cid, pose,
+    view, height)`), otherwise the deterministic tilt (camera_height.tilt_geo); every other pose is tilted."""
+    if h == "eye":
+        return geo
+    cache: dict = {}
+    drawn = getattr(geo, "height_drawing", None)
+
+    def tall(cid: str, pose: str, view: str) -> dict:
+        key = (cid, pose, view)
+        if key not in cache:
+            g = drawn(cid, pose, view, h) if drawn is not None and pose == "standing" else None
+            cache[key] = g if isinstance(g, dict) else camera_height.tilt_geo(geo(cid, pose, view), h, o)
+        return cache[key]
+
+    tall.eye_geo = geo                         # the untilted callback: eye heights are measured on the plain figure
+    return tall
+
+
+def _height_ground(group: list[dict], depth: dict | None, h: str, o: dict) -> None:
+    """On a low or high shot the cast stands on that height's own ground line: the whole group (every start and walk
+    end) moves up or down so its front character's feet are on it, keeping everyone's depth behind it. The ground lines
+    differ between heights, and someone left on the eye-level line of a low angle stands in the far strip just under its
+    horizon, where the depth scale would shrink everyone behind it to nothing. Within staging_depth_tol it stays."""
+    info = (depth or {}).get((group[0].get("setting"), group[0].get("angle"), h))
+    sts = _start_states(group, 0)
+    if not info or info.get("ground") is None or not sts:
+        return
+    ref = max(sts.values(), key=lambda x: x["y"])
+    dy = float(info["ground"]) / H - ref["y"]
+    if abs(dy) * H < o.get("staging_depth_tol", COMPOSE_DEFAULTS["staging_depth_tol"]) * H:
+        return
+    for cid in _cast(group):
+        for src in _sources(group, cid):
+            src["y"] = round(min(2.2, max(0.3, float(src["y"]) + dy)), 4)
+    _sync_entries(group)
+
+
+def _height_scale(group: list[dict], h: str, o: dict) -> None:
+    """From below the cast stands bigger, from above smaller, about its feet; the fits that follow keep every head in
+    the band (they may move or shrink the group again)."""
+    mult = o["camera_low_grow"] if h == "low" else o["camera_high_shrink"]
+    for cid in _cast(group):
+        src = _sources(group, cid)[0]
+        src["scale"] = round(min(3.0, max(SCALE_MIN, float(src["scale"]) * mult)), 3)
+    _sync_entries(group)
+
+
+def _horizon(group: list[dict], geo: Geo, depth: dict | None, o: dict, sts: dict, ref_id: str) -> float | None:
+    """The horizon (frame px) a group's depth is measured against, or None on a flat set. Eye level: the angle's own
+    (`horizon`) or, with none drawn, the front actor's eye height times staging_horizon_eye. A low or high camera:
+    the height angle's own, else the front actor's eye height times camera_low_horizon / camera_high_horizon; a height
+    angle is always deep."""
+    h = _group_height(group, o)
+    ref = sts[ref_id]
+    y_r, s_r = ref["y"] * H, ref["scale"]
+    if h == "eye":
+        info = (depth or {}).get((group[0].get("setting"), group[0].get("angle")))
+        if not info or (info.get("ground") is None and info.get("horizon") is None):
+            return None
+        if info.get("horizon") is not None:
+            return float(info["horizon"])
+        g = geo(ref_id, "standing", "front")
+        eye = g["ground"][1] - (g["head"][1] + g["head"][3] / 2)
+        return y_r - o["staging_horizon_eye"] * eye * s_r
+    info = (depth or {}).get((group[0].get("setting"), group[0].get("angle"), h))
+    if info and info.get("horizon") is not None:
+        return float(info["horizon"])
+    plain = getattr(geo, "eye_geo", geo)
+    g = plain(ref_id, "standing", "front")
+    eye = g["ground"][1] - (g["head"][1] + g["head"][3] / 2)
+    return y_r - o["camera_low_horizon" if h == "low" else "camera_high_horizon"] * eye * s_r
+
+
 def _depth(group: list[dict], geo: Geo, depth: dict | None, o: dict) -> None:
     """Ground perspective on a deep set: in a group's opening placement, a character whose ground point is further back
     than the front one (by more than staging_depth_tol) is no bigger than the ground allows, s_ref * (y - horizon) /
-    (y_ref - horizon); the horizon is the angle's own (`horizon`, frame px) or, with none drawn, at the front actor's
-    eye height times staging_horizon_eye (an eye-level camera). Never below SCALE_MIN: someone that far back steps
+    (y_ref - horizon); the horizon is `_horizon`'s (the angle's own, one drawn from the camera's height, or an eye
+    level estimate). Never below SCALE_MIN: someone that far back steps
     forward to where that size stands. Only shrinks: a planner's smaller figure (a child, someone further off) stays.
     Flat sets (no ground line, no horizon) are left as they are."""
-    info = (depth or {}).get((group[0].get("setting"), group[0].get("angle")))
-    if not info or (info.get("ground") is None and info.get("horizon") is None):
-        return
     sts = _start_states(group, 0)
     if len(sts) < 2:
         return
     ref_id = max(sts, key=lambda c: sts[c]["y"])
+    y_h = _horizon(group, geo, depth, o, sts, ref_id)
+    if y_h is None:
+        return
     ref = sts[ref_id]
     y_r, s_r = ref["y"] * H, ref["scale"]
-    if info.get("horizon") is not None:
-        y_h = float(info["horizon"])
-    else:
-        g = geo(ref_id, "standing", "front")
-        eye = g["ground"][1] - (g["head"][1] + g["head"][3] / 2)
-        y_h = y_r - o["staging_horizon_eye"] * eye * s_r
     if y_r - y_h < 40.0:
         return                                   # a horizon at the front feet: no room for depth
     changed = False
@@ -802,6 +891,38 @@ def _depth(group: list[dict], geo: Geo, depth: dict | None, o: dict) -> None:
         changed = True
     if changed:
         _sync_entries(group)
+
+
+def _walk_depth(group: list[dict], geo: Geo, depth: dict | None, o: dict) -> None:
+    """A walk into the distance shrinks the walker and one towards the camera grows it, by the ground's perspective:
+    its size at the walk's end is its first size times (walk y - horizon) / (start y - horizon), written as the walk's
+    `depth_scale` (towards the camera at most walk_depth_grow_max, never below SCALE_MIN; a change under
+    walk_depth_tol is not animated). A flat set has no horizon, so no walk gets one."""
+    sts = _start_states(group, 0)
+    if not sts:
+        return
+    ref_id = max(sts, key=lambda c: sts[c]["y"])
+    y_h = _horizon(group, geo, depth, o, sts, ref_id)
+    for cid in _cast(group):
+        srcs = _sources(group, cid)
+        base = srcs[0]
+        y0 = float(base["y"]) * H
+        walks = sorted(srcs[1:], key=lambda a: a.get("t") or 0)
+        if y_h is None or y0 - y_h < 40.0:
+            for a in walks:
+                a.pop("depth_scale", None)
+            continue
+        for a in walks:
+            if a.get("y") is None:
+                continue
+            f = (float(a["y"]) * H - y_h) / (y0 - y_h)
+            f = min(f, o["walk_depth_grow_max"])
+            f = max(f, SCALE_MIN / float(base["scale"]))
+            if abs(f - 1.0) < o["walk_depth_tol"]:
+                a.pop("depth_scale", None)
+            else:
+                a["depth_scale"] = round(f, 3)
+    _sync_entries(group)
 
 
 # ---------------------------------------------------------------- 3. aim close-ups and mediums
@@ -950,7 +1071,9 @@ def _sync_entries(group: list[dict]) -> None:
             entry = next((c for c in s.get("characters", []) if c.get("id") == cid), None)
             if entry is None or entry is first or abs(st["t"] - s["start"]) > EPS:
                 continue
-            entry["x"], entry["y"], entry["scale"] = round(st["x"], 4), round(st["y"], 4), first["scale"]
+            same = abs(st["scale"] - float(first["scale"])) < 1e-9      # a walked size is carried on (old plans: same)
+            entry["x"], entry["y"], entry["scale"] = (round(st["x"], 4), round(st["y"], 4),
+                                                      first["scale"] if same else round(st["scale"], 3))
 
 
 def stage(shots: list[dict], geo: Geo, lines: list[dict] | None = None, depth: dict | None = None,
@@ -965,13 +1088,21 @@ def stage(shots: list[dict], geo: Geo, lines: list[dict] | None = None, depth: d
     if lines is not None:
         for s in out:
             s["subject"] = actmod.main_subject(s, lines)
+    geo0 = geo
     for group in groups_of(out):
+        h = _group_height(group, o)
+        geo = _height_geo(geo0, h, o)       # every fit below measures the figure as this camera shows it
         _walk_upright(group)
         _place_kneelers(group, geo)
         _walk_upright(group)
+        if h != "eye":
+            _height_ground(group, depth, h, o)
+            _height_scale(group, h, o)
         spent = _compose(group, geo, o) if o.get("compose") else 0.0
         if o.get("depth"):
             _depth(group, geo, depth, o)
+        if o.get("walk_depth"):
+            _walk_depth(group, geo, depth, o)
         for _ in range(3):
             _fit_band(group, geo)
             _same_depth(group, geo)
@@ -982,6 +1113,8 @@ def stage(shots: list[dict], geo: Geo, lines: list[dict] | None = None, depth: d
             _separate(group, geo)
             if o.get("depth"):
                 _depth(group, geo, depth, o)
+            if o.get("walk_depth"):
+                _walk_depth(group, geo, depth, o)
             if not problems(group, geo):
                 break
         if o.get("compose"):
@@ -989,6 +1122,10 @@ def stage(shots: list[dict], geo: Geo, lines: list[dict] | None = None, depth: d
         _fit_band(group, geo)
         _fit_sides(group, geo)
         _separate(group, geo)              # the side fit can push someone back onto a neighbour; _separate keeps frames
+        if o.get("walk_depth"):            # the group may have moved: the walks' sizes follow the final places
+            _walk_depth(group, geo, depth, o)
+            _fit_band(group, geo)
+            _fit_sides(group, geo)
         _relax(group, geo)                 # still no fit: calm the camera, then shrink the cast a little
         _frame_subjects(group, geo, o)
         _sync_entries(group)

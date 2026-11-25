@@ -267,6 +267,23 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > character's `signature`, which the drawing pushes; the Cast page says when two silhouettes overlap more than 0.85
 > (`reelgen/appeal.py`, rule `cast.distinct-silhouettes`). Rulebook v19. The depth scale is phase C's (ADR 0039).
 
+> Decided 2026-11-26 (camera height, ADR 0041, the last piece of principle 3; walks into the distance, the rest of 11):
+> a shot has a `camera_height`: `eye` (default; every old plan), `low` (power, menace) or `high` (small, helpless),
+> picked by the planner (rule `storyboard.camera-height`); a new height is a cut; the Sets step may suggest an angle's
+> `heights`. After the plan, `reelgen/camera_height.py` `ensure` draws only the heights the storyboard uses, into the
+> story's kit: the set angle repainted from its eye-level drawing (`design.ensure_set_heights`, `s4_set_height`), its
+> ground line and horizon on `#ground` where `set_spec` asks (low: ground lower, horizon at 0.35 eye heights; high:
+> ground higher, horizon above the heads), the same colours; a failure sends those shots back to eye level and restages.
+> Every figure and free prop is tilted about its feet (CSS perspective + rotateX + scaleY, `tilt_css`; `tilt_point` mirrors
+> it for staging, checked against Chrome); characters are also drawn from below or above from their own view's drawing
+> where a shot shows them (rule `cast.height-views`, `design.ensure_height_views`, checked like a turnaround; rigged again
+> by `rig_convert` when it can; a gesturing rigged character without a height rig keeps its tilted eye rig). Staging
+> measures the tilted or drawn figure, takes the horizon from the height (`depth_lines`), stands the group's front
+> character on the height's own ground line, grows the cast 1.15× on low and shrinks it 0.85× on high. On a deep set a walk gets a `depth_scale` from the same horizon (rule `storyboard.walk-depth`)
+> and the kit scales a `-dz` box with the walk's ease. Studio: a height badge and the height's set on the storyboard,
+> the angles' heights on the Sets step (redrawable), the drawings from below and above on the kit page. Rulebook v20;
+> demo `scripts/height_demo.py`. Every principle of docs/animation-principles.md is now built.
+
 > Decided 2026-11-21 (language, ADR 0020): a story chooses Hinglish (default), English or Hindi; `hinglish` stays the
 > caption field and `devanagari` the voice field (English: English in both; Hindi: Devanagari in both);
 > `reelgen/language.py` fills the prompts' language placeholders and the checks accept all three languages' words.

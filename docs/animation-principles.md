@@ -4,8 +4,9 @@ Source: Alan Becker, "12 Principles of Animation (Official Full Series)" (after 
 transcript in `reports/12 principles of animation transcript.md`. Status as of 25 Nov 2026, after the angles work
 (ADR 0030-0034), phase A, the motion grammar (ADR 0037: principles 1, 2, 5, 6 and 7 are done), phase B, acting
 choices (ADR 0038: principles 8, 9 and 10 are done), phase C, staging (ADR 0039: principle 3 except camera height, and
-the depth scale of 11) and phase D, drawings (ADR 0040: principles 4 and 12 and the weight and twinning of 11 are
-done). Goal: every principle is in the kit, the planner or the drawings,
+the depth scale of 11), phase D, drawings (ADR 0040: principles 4 and 12 and the weight and twinning of 11 are
+done) and camera height (ADR 0041: the rest of principle 3, and walks that shrink into the distance, the rest of 11).
+Every principle is now built. Goal: every principle is in the kit, the planner or the drawings,
 and each one is checked by code.
 
 Where things live today:
@@ -77,7 +78,7 @@ to where something is about to happen.
 ## 3. Staging
 Every moment is unmistakably clear: one place to look, the right framing, ideas pushed until they read.
 
-> **Done (phase C, ADR 0039),** except camera height (low and high angles), which comes last, after phase D. Each
+> **Done (phase C, ADR 0039, and camera height, ADR 0041).** Each
 > shot has a main subject (the quoted speaker, else the line's subject, else the shot's actor; `shot.subject`, marked
 > on the storyboard). Staging slides a group's cast together so the subject's face sits on a third, or the centre when
 > it is alone and faces the camera; a face turned to a side sits on the third behind its gaze (looking room) unless
@@ -87,6 +88,18 @@ Every moment is unmistakably clear: one place to look, the right framing, ideas 
 > characters' big moves or gestures at once; the storyboard counts competing actions) and a held beat before a
 > reaction shot cuts (code adds the `hold` when it can). Read time: CTA, outro and counter cards stay up long enough
 > to read three times (the hook stays fast). Every number is in the rulebook (v18).
+>
+> Camera height (ADR 0041, rulebook v20): a shot is `eye` (the default), `low` (power, menace) or `high` (small,
+> helpless), picked by the planner under `storyboard.camera-height`; the Sets step may suggest a place's heights. The set
+> angle is drawn from that height only when a storyboard uses it, from the eye-level drawing: the same place and palette,
+> its ground line and horizon where they were asked (`camera_height.set_spec`), checked, else the shot falls back to eye
+> level. Every character and free prop gets a deterministic perspective tilt about its feet (from below: taller, longer
+> legs, a smaller head; from above: a bigger head, shorter legs), mirrored in Python so staging measures it; a character
+> is also drawn from below or above, from its own drawing of that view, where a shot shows it (`cast.height-views`,
+> checked like a turnaround angle; a rigged view is rigged again when `rig_convert` can). Staging takes the horizon from
+> the height, so the depth scale is right on low and high angles, stands the cast bigger on a low shot and smaller on a
+> high one, and aims close-ups on the figure as that camera shows it. The storyboard shows each shot's height, the Sets
+> step each angle's heights, the kit page the drawings from below and above.
 
 - **Have:**
   - Strong geometry: heads in the safe band, bodies in frame, no overlaps, kneeling at the head, close-ups aimed
@@ -111,7 +124,7 @@ Every moment is unmistakably clear: one place to look, the right framing, ideas 
   - The planner gets a `hold` on reaction shots (rulebook), and a read-time check for CTA, outro and HUD cards.
   - Camera height as a set-angle option (`camera_height`: eye, low, high). The set angle is drawn from there and
     characters are scaled and placed for it. A low angle also needs the drawings seen slightly from below, so this
-    comes last.
+    comes last. *(Built: ADR 0041.)*
 - **Check:**
   - Staging tests for looking room and thirds.
   - A QA count of "competing actions" (two big moves overlapping), which should be zero.
@@ -297,7 +310,11 @@ moves need more.
 ## 11. Solid drawing
 Forms have volume, weight and balance in 3D space; avoid twinning (both arms or legs doing the same thing).
 
-> **Done (phase D, ADR 0040);** the depth scale was built in phase C (`staging.py`, ADR 0039). Every rigged character
+> **Done (phase D, ADR 0040);** the depth scale was built in phase C (`staging.py`, ADR 0039) and walks into the
+> distance with camera height (ADR 0041): on a deep set, at any camera height, staging gives each walk the size it ends
+> at by the ground's perspective (`depth_scale`, from the same horizon as the depth scale; rule `storyboard.walk-depth`)
+> and the kit scales the walker about its feet with the walk's own ease, so it shrinks as it walks away and grows as it
+> comes back. Every rigged character
 > stands relaxed when it isn't acting (`rig.relaxed_pose`): the hips over the leg that carries the weight and tilted,
 > the shoulders countering, the free knee soft and its foot a little out, and a hand on the hip, tucked in a pocket or
 > the free arm hanging loose, by the bible's `stance` or the personality. Gestures are layered on it and return to it;
@@ -316,7 +333,7 @@ Forms have volume, weight and balance in 3D space; avoid twinning (both arms or 
     gestures (`shrug`) mirror exactly.
   - **Weight:** no weight shift or relaxed stance.
   - **Depth:** characters further back aren't placed smaller by a ground perspective rule. *(Built in phase C, ADR
-  0039: it lives in staging.)*
+  0039: it lives in staging; walks into the distance in ADR 0041.)*
 - **Build:**
   - A relaxed standing stance per rigged character (weight on one leg: hip and pelvis offset, one knee soft, one
     hand on the hip or in a pocket by personality). It's the rest stance when not acting; the front drawing stays
@@ -357,8 +374,8 @@ Characters are pleasing or interesting (villains too): clear shapes, played prop
 |---|---|---|---|
 | **A. Motion grammar** (automatic, every reel) — **done, ADR 0037** | 2 anticipation, 5 follow-through and overlap, 1 squash and stretch, 7 arcs, 6 impacts | `hose.js` (mix, track), `rig.py`, `kit.js` acting, walks, swaps | Large |
 | **B. Acting choices** (the planner directs them) — **done, ADR 0038** | 9 timing (speed, holds, on twos), 10 exaggeration (size, accents), 8 secondary action (gestures, walk moods, rules) | schema, rulebook, `kit.js`, `poses.json` | Large |
-| **C. Staging** — **done except camera height, ADR 0039** | 3 (looking room, thirds, depth scale, one focus, holds, read time; camera height last) | `staging.py`, plan checks, rulebook; camera height needs set drawings | Medium, plus large for camera height |
-| **D. Drawings** — **done, ADR 0040** (the depth scale is phase C's, ADR 0039) | 4 drag layer, 11 weight and anti-twinning, 12 appeal checks | cast contract and prompts, `rig_convert`, `kit.js` drag simulation, cast checks | Large |
+| **C. Staging** — **done, ADR 0039; camera height ADR 0041** | 3 (looking room, thirds, depth scale, one focus, holds, read time; camera height last) | `staging.py`, plan checks, rulebook; camera height: `camera_height.py`, set and character drawings from below and above | Medium, plus large for camera height |
+| **D. Drawings** — **done, ADR 0040** (the depth scale is phase C's, ADR 0039; walks into the distance ADR 0041) | 4 drag layer, 11 weight and anti-twinning, 12 appeal checks | cast contract and prompts, `rig_convert`, `kit.js` drag simulation, cast checks | Large |
 
 Each phase:
 - keeps the existing tests passing and adds its own;

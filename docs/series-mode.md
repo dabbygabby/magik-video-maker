@@ -125,6 +125,13 @@ screen. Staging simulates each group the way it plays and fixes the plan determi
   zoom about the point that lands the subject there; on a deep set angle (`ground_y` or `horizon_y`, not
   `depth: "flat"`) someone standing further back than the front actor is shrunk to the ground's perspective (an
   eye-level horizon when none is drawn), never below 0.4 (then it steps forward).
+- Camera height (decision 0041, rules `storyboard.camera-height` and `storyboard.walk-depth`): a group is staged for its
+  first shot's `camera_height`; on `low` / `high` every check measures the figure as that camera shows it (its drawing
+  from that height, else the tilt of `camera_height.tilt_geo`), the group moves so its front character stands on that
+  height's ground line (everyone keeping their depth behind it), the cast stands `camera_low_grow` bigger or
+  `camera_high_shrink` smaller about its feet, and the depth scale's horizon is the height angle's
+  (`camera_height.depth_lines`). On a deep set each walk gets a `depth_scale` (its end size over its start size by the
+  same horizon), which the simulated states, the continuous entries and the kit's walk all follow.
 - Held props take the bible's `props[id].held_scale` (phone 0.33, bottle 0.35, village torch 0.8): drawn at native
   size a phone was a third of Mohit's height. A held light with `aim` = a character in the shot gets the kit's beam.
 - Set angles carry a one-line `description` and the planner sees each angle's ground line as a frame fraction

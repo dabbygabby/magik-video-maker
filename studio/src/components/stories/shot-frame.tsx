@@ -8,6 +8,23 @@ const H = 1920;
 
 const boxStyle = ({ left, top, width, height }: FrameBox) => ({ left, top, width, height });
 
+/**
+ * The picture's transform. A camera-height tilt (decision 0041) turns about the figure's ground point; a mirror still
+ * turns about the box's centre, so with both the mirror is moved to the tilt's origin first (which sits where the
+ * ground point lands after mirroring). Without a tilt this is exactly the old mirror-only style.
+ */
+function pictureStyle(b: FrameBox & { flip?: boolean; tilt?: string | null; tilt_origin?: string | null }) {
+  if (!b.tilt) return { ...boxStyle(b), transform: b.flip ? "scaleX(-1)" : undefined };
+  const [ox, oy] = (b.tilt_origin ?? "0px 0px").split(" ").map((v) => parseFloat(v));
+  if (!b.flip) return { ...boxStyle(b), transform: b.tilt, transformOrigin: b.tilt_origin ?? undefined };
+  const gx = b.width - ox; // the ground point after the mirror
+  return {
+    ...boxStyle(b),
+    transform: `${b.tilt} translateX(${(b.width - 2 * gx).toFixed(1)}px) scaleX(-1)`,
+    transformOrigin: `${gx.toFixed(1)}px ${oy}px`,
+  };
+}
+
 /** One shot's opening frame, drawn with plain HTML: a 1080x1920 stage scaled to the box's width. */
 export function ShotFrame({ shot }: { shot: StoryboardShot }) {
   const [box, scale] = useStageScale<HTMLDivElement>(W);
@@ -28,7 +45,7 @@ export function ShotFrame({ shot }: { shot: StoryboardShot }) {
           )}
           {props.map((p) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={p.id} src={p.src} alt={p.id} draggable={false} loading="lazy" className="absolute max-w-none" style={{ ...boxStyle(p), transform: p.flip ? "scaleX(-1)" : undefined }} />
+            <img key={p.id} src={p.src} alt={p.id} draggable={false} loading="lazy" className="absolute max-w-none" style={pictureStyle(p)} />
           ))}
           {actors.map((a) => (
             <Fragment key={a.id}>
@@ -39,7 +56,7 @@ export function ShotFrame({ shot }: { shot: StoryboardShot }) {
               draggable={false}
               loading="lazy"
               className={cn("absolute max-w-none", a.speaking && "rounded-3xl ring-8 ring-white/40")}
-              style={{ ...boxStyle(a), transform: a.flip ? "scaleX(-1)" : undefined }}
+              style={pictureStyle(a)}
             />
             {a.subject && (
               <div

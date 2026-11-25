@@ -460,12 +460,13 @@ class UploadTranscriptRequest(BaseModel):
 
 class DrawingRef(BaseModel):
     """One picture of a story's design kit that can be redrawn on its own."""
-    kind: Literal["character", "view", "pose", "prop", "angle", "drag"]
+    kind: Literal["character", "view", "pose", "prop", "angle", "drag", "height"]
     id: str  # character id (or "all" for kind drag), prop id or angle name
     setting: str | None = None  # angle: the setting it belongs to
     pose: str | None = None  # pose: sitting | kneeling | lying
     pick: str | None = None  # character: use this candidate of its line-up instead of drawing again
     view: str | None = None  # view: three_quarter | side | back, or "all" (draw the ones missing; decision 0030)
+    height: str | None = None  # low | high: a character's drawing from below/above (kind height) or a set angle's (kind angle; decision 0041)
 
 
 class SceneRef(BaseModel):
@@ -1045,12 +1046,16 @@ class StoryboardActor(FrameBox):
     view: str = "front"
     speaking: bool = False
     subject: bool = False  # this actor is the shot's main subject (decision 0039)
+    tilt: str | None = None  # CSS transform of the camera-height tilt; None at eye level or for a drawing from that height (decision 0041)
+    tilt_origin: str | None = None  # "Xpx Ypx" inside the box
 
 
 class StoryboardProp(FrameBox):
     id: str
     src: str
     flip: bool = False  # mirrored: the side the camera sees faces the other way than drawn (decision 0034)
+    tilt: str | None = None  # as StoryboardActor.tilt (decision 0041)
+    tilt_origin: str | None = None
 
 
 class ShotCamera(BaseModel):
@@ -1088,6 +1093,7 @@ class StoryboardShot(BaseModel):
     beat: str = ""
     lines: list[ShotLine] = Field(default_factory=list)
     subject: str | None = None  # the main subject's id: the quoted speaker, else the line's subject, else the shot's actor (decision 0039)
+    camera_height: str = "eye"  # eye | low | high (decision 0041)
 
 
 class StoryboardPart(BaseModel):
