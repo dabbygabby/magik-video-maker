@@ -392,6 +392,7 @@ class StorySource(BaseModel):
 
 
 StoryLanguage = Literal["hinglish", "english", "hindi"]
+StoryMechanic = Literal["none", "spot_it", "pov_choice", "comments_decide", "guess"]
 StoryFormat = Literal["list", "story", "explainer", "demo", "skit", "opinion", "news", "other"]
 StoryProduction = Literal["animation", "talking_head", "voiceover_broll", "screen_recording", "acted_skit",
                           "text_only", "mixed"]
@@ -411,6 +412,7 @@ class StorySummary(BaseModel):
     format: str = "story"
     production: str = "animation"
     channel: str | None = None       # the channel this story belongs to (library/channels)
+    mechanic: StoryMechanic = "none"  # the story's mechanic (spot it, POV choice, ...); "none" for older stories
     genre: str | None = None         # the channel's genre (None without a channel)
     origin: Literal["studio", "terminal"]
     current: StepName
@@ -445,6 +447,7 @@ class CreateStoryRequest(BaseModel):
     writer: Literal["room", "classic"] | None = None    # None: the writers' room for one part, classic for a series
     cast_from: str | None = None    # start from this story's cast and sets, drawings and all (decision 0025)
     channel: str | None = None      # the channel it belongs to (the frontend pre-fills the rest from it)
+    mechanic: StoryMechanic = "none"
     source: TranscriptSource | BriefSource = Field(discriminator="kind")
 
 
@@ -1148,6 +1151,8 @@ class RenderInfo(BaseModel):
     made_at: str | None = None
     seconds: float | None = None
     error: str | None = None
+    cuts: dict[str, str] = Field(default_factory=dict)         # per-platform cuts: instagram / youtube -> url
+    cut_errors: dict[str, str] = Field(default_factory=dict)
 
 
 class MainVariant(BaseModel):
@@ -1176,6 +1181,8 @@ class VariantsPart(BaseModel):
     part: int
     main: MainVariant
     variants: list[HookVariantView] = Field(default_factory=list)
+    caption: str = ""            # the copy-ready Instagram caption (script part, else the job's part.json)
+    pinned_comment: str = ""
 
 
 class StoryVariants(BaseModel):
@@ -1189,6 +1196,10 @@ class RenderRequest(BaseModel):
 
 class SetLanguageRequest(BaseModel):
     language: StoryLanguage
+
+
+class SetMechanicRequest(BaseModel):
+    mechanic: StoryMechanic
 
 
 class SetKindRequest(BaseModel):

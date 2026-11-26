@@ -18,6 +18,7 @@ import { useSetStoryKind, useSetStoryLanguage, useSetStoryLength } from "@/featu
 import { LANGUAGES, languageLabel } from "@/features/stories/languages";
 import { AUTO_LENGTH, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, lengthFromValue, lengthLabel, productionLabel, genreLabel } from "@/lib/kinds";
 import { humanize } from "@/lib/format";
+import { mechanicLabel } from "@/features/stories/mechanics";
 import type { Story, StoryLanguage } from "@/lib/api/types";
 
 const LANGUAGE_OPTIONS = LANGUAGES.map(({ value, label }) => ({ value, label }));
@@ -100,6 +101,7 @@ export function StoryHeader({ story }: { story: Story }) {
           <span className="text-sm text-muted-foreground">{story.parts === 1 ? "1 reel" : `${story.parts} parts`}</span>
           <span className="text-xs text-muted-foreground">{story.id}</span>
           {story.genre && <Badge variant="secondary">{genreLabel(story.genre)}</Badge>}
+          {story.mechanic && story.mechanic !== "none" && <Badge variant="secondary">{mechanicLabel(story.mechanic)}</Badge>}
           <OptionSelect
             items={channelItems.some((o) => o.value === (story.channel ?? NO_CHANNEL)) ? channelItems : [{ value: story.channel as string, label: story.channel as string }, ...channelItems]}
             value={story.channel ?? NO_CHANNEL}

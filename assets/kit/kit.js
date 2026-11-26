@@ -2248,6 +2248,13 @@
         tl.fromTo(inner, { scale: 1.08, rotation: -3 }, { scale: 1, rotation: -2, duration: 0.45, ease: "back.out(1.7)" }, 0);
         if (label) tl.set(label, { opacity: 0 }, 0);   // the hook card titles the reel; the label would compete with the graphics up top
         tl.to(el, { opacity: 0, y: -30, duration: 0.25, ease: "power2.in" }, r3(b - 0.25));
+      } else if (c.kind === "twist") {
+        // the twist card pops in, holds, and is gone by its end (no pulse)
+        var tOut = r3(Math.max(a + 0.4, b - 0.25));
+        tl.fromTo(el, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, a);
+        tl.fromTo(inner, { scale: 0.7 }, { scale: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, a);
+        tl.to(el, { opacity: 0, y: -30, duration: Math.max(0.05, r3(b - tOut)), ease: "power2.in" }, tOut);
+        tl.set(el, { opacity: 0 }, b);
       } else if (c.kind === "outro") {
         tl.set(el, { opacity: 1 }, a);
         tl.fromTo(inner, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, r3(a + 0.35));

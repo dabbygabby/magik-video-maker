@@ -31,7 +31,7 @@ def room_input(raw: dict[str, Any]) -> dict:
     return room_run.room_input(raw["id"], src.get("brief") or text, "brief" if src.get("kind") == "brief" else "transcript",
                                stories.reel_kind(raw), raw.get("telling") or "", raw.get("audience"),
                                None if raw.get("length_auto") and not raw.get("length_s") else raw.get("length_s"),
-                               cast=story_reuse.cast_text(raw))
+                               cast=story_reuse.cast_text(raw), mechanic=str(raw.get("mechanic") or "none"))
 
 
 def run_story(raw: dict[str, Any], cfg: dict, note: str | None, item: dict | None, step: Step) -> None:

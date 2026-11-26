@@ -398,7 +398,10 @@ export interface StorySource {
 
 export type StoryLanguage = "hinglish" | "english" | "hindi";
 
+export type StoryMechanic = "none" | "spot_it" | "pov_choice" | "comments_decide" | "guess";
+
 export interface StorySummary {
+  mechanic?: StoryMechanic; // a story mechanic ("none" for older stories)
   writer: "room" | "classic"; // one-part stories are written by the writers' room
   telling: string; // the creator's own telling of the story (may be empty)
   cast_from: string | null; // the story whose cast and sets (with their drawings) this story started from, or null
@@ -434,6 +437,7 @@ export interface CreateStoryRequest {
   production?: string; // default animation
   telling?: string; // one-part stories: how the creator would tell it
   channel?: string | null; // the channel this story belongs to
+  mechanic?: StoryMechanic; // default none
   cast_from?: string | null; // start from this story's cast and sets (same look; its cast must be drawn); omit = a new cast
   source: { kind: "transcript"; transcript: string } | { kind: "brief"; brief: string };
 }
@@ -1185,6 +1189,8 @@ export interface Render {
   status: "rendering" | "done" | "failed";
   url: string | null;
   made_at: string | null;
+  cuts?: Partial<Record<"instagram" | "youtube", string>>; // the per-platform cuts (channel stories), as download urls
+  cut_errors?: Record<string, string>;
 }
 
 export type VariantStatus = "not_made" | "making" | "made" | "failed" | "stale";
@@ -1208,6 +1214,8 @@ export interface PartVariants {
   part: number;
   main: VariantHook & { render: Render | null };
   variants: HookVariant[];
+  caption?: string; // copy-ready Instagram caption
+  pinned_comment?: string; // copy-ready pinned comment
 }
 
 /** GET /api/stories/{id}/variants */

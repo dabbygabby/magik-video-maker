@@ -12,6 +12,7 @@ export const createStorySchema = z
     language: z.enum(["hinglish", "english", "hindi"]),
     length: z.number().int().min(15).max(180).nullable(), // null = Claude decides
     format: z.string().min(1),
+    mechanic: z.enum(["none", "spot_it", "pov_choice", "comments_decide", "guess"]),
     production: z.string().min(1),
     parts: z.union([z.literal(1), z.literal(3)]),
     sourceKind: z.enum(["transcript", "brief"]),

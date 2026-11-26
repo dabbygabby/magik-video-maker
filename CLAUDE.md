@@ -301,6 +301,13 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > `s4_pose_svg.drawing`). Each runs only while its rule is published (`animation.smears`, `animation.fidgets`;
 > rulebook v21). "Watch it move" adds "Smears" and "Fidgets".
 
+> Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
+> at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
+> words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |
+> pov_choice | comments_decide | guess, rules `room.mechanic-*` fill `{{mechanic}}`). After every render a channel's story
+> gets per-platform cuts (`reelgen/platform_cuts.py`, `render.json` `cuts`): follow (the base), reveal (trimmed at the
+> story's end) or question (the last real picture held 2-3 s under a scrim with the question). Asks are never spoken.
+
 > Decided 2026-11-26 (channels, ADR 0043, plan in docs/channels-and-sharing.md): a channel is a studio setup, a file
 > `library/channels/<id>.json` (`reelgen/channels.py`): language, **genre**, topics, audience, IG/YT handles, story
 > defaults (look, narrator, format, parts, writer, length), endings per platform (question | follow | reveal) and reel

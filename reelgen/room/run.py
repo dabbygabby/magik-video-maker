@@ -21,12 +21,13 @@ CAST_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["ch
 
 
 def room_input(story: str, source: str, source_kind: str, kind: dict, telling: str = "", audience: str | None = None,
-               length_s: int | None = None, exclude_reels: list[str] | tuple = (), cast: str = "") -> dict:
+               length_s: int | None = None, exclude_reels: list[str] | tuple = (), cast: str = "", mechanic: str = "none") -> dict:
     """`cast`: the characters and places the story must use (an earlier story's, decision 0025), or '' when the cast
-    is made from the chosen take."""
+    is made from the chosen take. `mechanic`: the story's interactive device (none | spot_it | pov_choice |
+    comments_decide | guess)."""
     return {"story": story, "source": source, "source_kind": source_kind, "telling": telling or "",
             "kind": dict(kind), "audience": audience, "length_s": length_s, "exclude_reels": list(exclude_reels),
-            "cast": cast or ""}
+            "cast": cast or "", "mechanic": mechanic if mechanic in common.MECHANICS else "none"}
 
 
 def _validate_cast(data: Any) -> None:

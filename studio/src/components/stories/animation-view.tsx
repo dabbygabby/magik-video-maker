@@ -9,7 +9,7 @@ import type { PartRef, ShotRef } from "@/lib/api/types";
 import { AnimationPlayer } from "./animation-player";
 import { CheckSection } from "./check-list";
 import { LoadError } from "./load-error";
-import { HookVariants, RenderControl, angleLabel } from "./variants-panel";
+import { CopyBox, HookVariants, RenderControl, angleLabel } from "./variants-panel";
 
 interface Props {
   storyId: string;
@@ -66,6 +66,12 @@ export function AnimationView({ storyId, live, onRedoShot, onReanimatePart }: Pr
               pending={render.isPending && render.variables?.part === p.part && render.variables.variant === null}
               onRender={() => render.mutate({ part: p.part, variant: null })}
             />
+          )}
+          {p.src && (vd?.caption || vd?.pinned_comment) && (
+            <div className="grid gap-3 md:grid-cols-2">
+              {vd.caption && <CopyBox label="Instagram caption" text={vd.caption} />}
+              {vd.pinned_comment && <CopyBox label="Pinned comment" text={vd.pinned_comment} />}
+            </div>
           )}
           {shown && (
             <p className="text-sm text-muted-foreground">

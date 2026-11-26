@@ -48,6 +48,7 @@ from reelgen.studio.schemas import (
     RunStepRequest,
     KindSuggestion,
     SetKindRequest,
+    SetMechanicRequest,
     SetLanguageRequest,
     SetLengthRequest,
     SuggestKindRequest,
@@ -335,6 +336,11 @@ def channels_delete(channel_id: str) -> dict:
 @app.put("/api/stories/{story_id}/kind")
 def stories_kind(story_id: str, req: SetKindRequest) -> Story:
     return stories.set_kind(story_id, req.format, req.production)
+
+
+@app.put("/api/stories/{story_id}/mechanic")
+def stories_mechanic(story_id: str, req: SetMechanicRequest) -> Story:
+    return stories.set_mechanic(story_id, req.mechanic)
 
 
 @app.post("/api/stories/{story_id}/steps/{step}/run")

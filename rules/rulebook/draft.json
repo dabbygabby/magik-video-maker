@@ -1,5 +1,5 @@
 {
- "version": 22,
+ "version": 23,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -343,6 +343,20 @@
    "step": "cast",
    "title": "Drawing a character's other poses",
    "joiner": "\n"
+  },
+  "room_write.mechanic": {
+   "prompt": "room_write",
+   "step": "script",
+   "title": "Writers' room: the story's mechanic (writer)",
+   "joiner": "\n",
+   "after": ""
+  },
+  "room_direct.mechanic": {
+   "prompt": "room_direct",
+   "step": "script",
+   "title": "Writers' room: the story's mechanic (director)",
+   "joiner": "\n",
+   "after": ""
   }
  },
  "groups": {
@@ -7550,6 +7564,155 @@
      "step": "animation",
      "label": "How far a drawn character leans when its weight shifts (before a fidget's small size and the look's cartoony dial)",
      "unit": "°"
+    }
+   ]
+  },
+  {
+   "id": "room.share-moments",
+   "title": "Share moments: a twist card, an end question, a caption and a pinned comment",
+   "source": "creator",
+   "evidence": "Creator decision, 26 Nov 2026: Instagram ranks reels on sends, comments and reposts, and our reels get about 0 comments and 0.1% shares (docs/channels-and-sharing.md, 'Sharing and commenting' and 'Writers' room and measuring'; reports/instagram-growth-transcripts/lessons.md).",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "room_write.rules",
+     "order": 27,
+     "text": "- **Share moments.** Besides the words, write five things the studio shows or posts; the narrator never says them and no spoken line may be an ask: `twist_card` (5-9 words on screen for 2-3 s at the twist, the peak while most viewers still watch: a question or send line that turns the moment into something to say or send, like \"Tumhare gaon mein bhi aisa hua?\"; it never gives away the ending that comes after it), `twist_at` (the number of the line it appears on, not line 1; normally the \"turn\" or the line where the big reveal lands), `end_question` (4-12 words: the story's open question, which the Instagram cut freezes its last frame on; something viewers want to answer or argue about), `caption` (first line: the question or send line; second line: 3-5 plain search words, comma-separated, in the language people search in; at most 2 hashtags, on an optional third line; at most 300 characters) and `pinned_comment` (at most 150 characters: the debate question the account pins first). The silent `end_card` stays as it is."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 23,
+     "date": "2026-11-26",
+     "change": "Added: Share moments (twist card, end question, caption, pinned comment) and the four mechanics (spot it, POV choice, comments decide, guess)"
+    }
+   ]
+  },
+  {
+   "id": "room.mechanic-spot-it",
+   "title": "Spot it: one hidden detail the viewer can catch",
+   "source": "creator",
+   "evidence": "Creator decision, 26 Nov 2026: Instagram ranks reels on sends, comments and reposts, and our reels get about 0 comments and 0.1% shares (docs/channels-and-sharing.md, 'Sharing and commenting' and 'Writers' room and measuring'; reports/instagram-growth-transcripts/lessons.md).",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "room_write.mechanic",
+     "order": 10,
+     "text": "- **Mechanic: spot it.** The reel hides one detail the viewer can catch on a second look (a face in a window, a figure behind someone). Write the story so it holds without it. Make `twist_card` or `pinned_comment` invite people to say whether they spotted it, without saying what it is or where."
+    },
+    {
+     "section": "room_direct.mechanic",
+     "order": 10,
+     "text": "- **Mechanic: spot it.** Plant exactly one hidden detail the viewer can catch (a face in a window, a figure behind someone, a shape in the dark): in the `picture` of one named line, visible for only about 0.5-1 second, small and never pointed at by the words, the camera or a reaction. Name the line and the detail in that picture text so the animators draw it once."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "mechanic": "spot_it",
+   "history": [
+    {
+     "version": 23,
+     "date": "2026-11-26",
+     "change": "Added: Share moments (twist card, end question, caption, pinned comment) and the four mechanics (spot it, POV choice, comments decide, guess)"
+    }
+   ]
+  },
+  {
+   "id": "room.mechanic-pov-choice",
+   "title": "POV choice: told to the viewer, it stops at a choice",
+   "source": "creator",
+   "evidence": "Creator decision, 26 Nov 2026: Instagram ranks reels on sends, comments and reposts, and our reels get about 0 comments and 0.1% shares (docs/channels-and-sharing.md, 'Sharing and commenting' and 'Writers' room and measuring'; reports/instagram-growth-transcripts/lessons.md).",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "room_write.mechanic",
+     "order": 10,
+     "text": "- **Mechanic: POV choice.** Tell the whole story to the viewer in the second person (\"Tum...\"): they are the one it happens to. It stops at a choice the viewer would have to make; `end_question` is that choice, put as a plain either-or they can answer in one word."
+    },
+    {
+     "section": "room_direct.mechanic",
+     "order": 10,
+     "text": "- **Mechanic: POV choice.** The viewer is the main character: show what they would see, from their eyes where you can, and keep their own face off the screen. The last pictures hold on the two ways the choice could go, with nothing resolved."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "mechanic": "pov_choice",
+   "history": [
+    {
+     "version": 23,
+     "date": "2026-11-26",
+     "change": "Added: Share moments (twist card, end question, caption, pinned comment) and the four mechanics (spot it, POV choice, comments decide, guess)"
+    }
+   ]
+  },
+  {
+   "id": "room.mechanic-comments-decide",
+   "title": "Comments decide: it stops at a decision the character must make",
+   "source": "creator",
+   "evidence": "Creator decision, 26 Nov 2026: Instagram ranks reels on sends, comments and reposts, and our reels get about 0 comments and 0.1% shares (docs/channels-and-sharing.md, 'Sharing and commenting' and 'Writers' room and measuring'; reports/instagram-growth-transcripts/lessons.md).",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "room_write.mechanic",
+     "order": 10,
+     "text": "- **Mechanic: comments decide.** The story stops at a decision the character must make and does not make it. `end_question` asks viewers what the character should do; the next part follows what they answer, so end on the open decision, never on its outcome. `pinned_comment` asks the same thing in one line."
+    },
+    {
+     "section": "room_direct.mechanic",
+     "order": 10,
+     "text": "- **Mechanic: comments decide.** Stage the last moment as the character facing the decision: a clear face, the two options in the picture (two doors, two phones, two people), and a held beat before the end. Do not show which one they pick."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "mechanic": "comments_decide",
+   "history": [
+    {
+     "version": 23,
+     "date": "2026-11-26",
+     "change": "Added: Share moments (twist card, end question, caption, pinned comment) and the four mechanics (spot it, POV choice, comments decide, guess)"
+    }
+   ]
+  },
+  {
+   "id": "room.mechanic-guess",
+   "title": "Guess: the reel asks the viewer to guess before the reveal",
+   "source": "creator",
+   "evidence": "Creator decision, 26 Nov 2026: Instagram ranks reels on sends, comments and reposts, and our reels get about 0 comments and 0.1% shares (docs/channels-and-sharing.md, 'Sharing and commenting' and 'Writers' room and measuring'; reports/instagram-growth-transcripts/lessons.md).",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "room_write.mechanic",
+     "order": 10,
+     "text": "- **Mechanic: guess.** Before the reveal the reel stops and asks the viewer to guess, then answers. `twist_card` is the guess prompt (a question about what happens next or what the answer is) and `twist_at` is the line just before the reveal, so a held beat sits between the prompt and the answer; never answer it early and never hint at the answer in the narration around it."
+    },
+    {
+     "section": "room_direct.mechanic",
+     "order": 10,
+     "text": "- **Mechanic: guess.** Hold a beat before the answer: on the line the guess prompt sits on, keep the picture still on the character's face or the thing in question for about two seconds, then show the answer on the next line."
+    }
+   ],
+   "settings": [],
+   "check": null,
+   "mechanic": "guess",
+   "history": [
+    {
+     "version": 23,
+     "date": "2026-11-26",
+     "change": "Added: Share moments (twist card, end question, caption, pinned comment) and the four mechanics (spot it, POV choice, comments decide, guess)"
     }
    ]
   }

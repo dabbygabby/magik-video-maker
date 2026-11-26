@@ -82,8 +82,10 @@ def test_every_slot_has_a_section_and_every_section_a_slot():
     slots = set()
     for f in (ROOT / "prompts").glob("*.md"):
         slots |= set(rulebook.SLOT.findall(f.read_text(encoding="utf-8")))
-    assert slots == set(rulebook.draft()["sections"])            # the prompts follow the draft
-    assert set(rulebook.current()["sections"]) <= slots           # and still hold every published section
+    # the mechanic sections are filled by code (common.mechanic_text) for the story's mechanic, not by a slot
+    coded = lambda book: {s for s in book["sections"] if s.endswith(".mechanic")}
+    assert slots == set(rulebook.draft()["sections"]) - coded(rulebook.draft())            # the prompts follow the draft
+    assert set(rulebook.current()["sections"]) - coded(rulebook.current()) <= slots           # and still hold every published section
 
 
 def test_v1_rules_are_well_formed(v1):
