@@ -130,7 +130,8 @@ def _ig_now(cid: str, rid: str, recorded_at: str | None, reel: dict, post: dict)
         "follow_per_visit": round(follows / visits, 3) if follows is not None and visits else None,
         "curve": curve,
         "cover_url": f"/api/scoreboard/{cid}/instagram/{rid}/files/{cf}" if cf else None,
-        "checks_failed": sum(1 for c in checks if not c.get("ok")),
+        # failed checks that are our reading's doubt (not Instagram disagreeing with itself)
+        "checks_failed": sum(1 for c in checks if not c.get("ok") and not c.get("instagram")),
         "checks": checks, "conflicts": reel.get("conflicts") or [],
         "sources": reel.get("sources") or {}, "age": reel.get("age") or {},
     }
@@ -328,7 +329,7 @@ def board(cid: str) -> dict:
                            "via": r.get("via"), "source": (r.get("source") or {}).get("name"),
                            "reels": len(r.get("reels") or []),
                            "failed_checks": sum(1 for x in r.get("reels") or [] for c in x.get("checks") or []
-                                                if not c.get("ok")),
+                                                if not c.get("ok") and not c.get("instagram")),
                            "unlinked": sum(1 for x in r.get("reels") or [] if x.get("post") not in existing)}
                           for r in reversed(ig_reads)],
             "youtube": [{"id": r["id"], "read_at": r.get("read_at"), "via": r.get("via"),

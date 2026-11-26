@@ -569,6 +569,14 @@ def read_recording(path: Path, channel: str | None, cfg: dict, step: Callable[[s
                 with_labels()
                 rechecked = len(again)
                 reels = _reels_from(readings)
+                # read twice, the second time by the stronger model, and still the same: the disagreement is
+                # Instagram's own (a reel an hour or two old shows rates that lag behind its counts)
+                for reel in reels:
+                    if not reel["conflicts"]:
+                        for c in reel["checks"]:
+                            if not c["ok"]:
+                                c["instagram"] = True
+                                c["detail"] += " (read twice: Instagram's own numbers disagree)"
             except Exception as err:  # noqa: BLE001 - keep the first pass
                 log.warning("check pass failed: %s", err)
 

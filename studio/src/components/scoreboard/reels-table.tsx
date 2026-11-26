@@ -22,7 +22,7 @@ function Cover({ post }: { post: BoardPost }) {
 
 function Warning({ ig }: { ig: IgNow }) {
   if (!ig.checks_failed && !ig.conflicts.length) return null;
-  const failed = ig.checks.filter((c) => !c.ok);
+  const failed = ig.checks.filter((c) => !c.ok && !c.instagram);
   return (
     <Tooltip>
       <TooltipTrigger render={<span className="inline-flex text-amber-600" tabIndex={0} />}>

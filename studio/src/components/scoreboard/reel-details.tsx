@@ -95,8 +95,8 @@ export function ReelDetails({ post }: { post: BoardPost }) {
             {ig.checks.length ? (
               <ul className="space-y-0.5 text-xs">
                 {ig.checks.map((c, i) => (
-                  <li key={i} className={c.ok ? "text-muted-foreground" : "text-amber-700 dark:text-amber-400"}>
-                    {c.ok ? "✓" : "✗"} {c.what}{c.detail ? `: ${c.detail}` : ""}
+                  <li key={i} className={c.ok || c.instagram ? "text-muted-foreground" : "text-amber-700 dark:text-amber-400"}>
+                    {c.ok ? "✓" : c.instagram ? "≠" : "✗"} {c.what}{c.detail ? `: ${c.detail}` : ""}
                   </li>
                 ))}
               </ul>

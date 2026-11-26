@@ -67,6 +67,8 @@ export interface Check {
   what: string;
   ok: boolean;
   detail: string;
+  /** failed, but read twice the same: Instagram's own numbers disagree (not a reading problem) */
+  instagram?: boolean;
 }
 
 export interface Conflict {
