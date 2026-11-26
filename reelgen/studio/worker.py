@@ -8,6 +8,7 @@ from pathlib import Path
 
 from reelgen.config import load_config, load_env
 from reelgen.job import StageError
+from reelgen.scoreboard import jobs as scoreboard_jobs
 from reelgen.studio import (
     drawing, look_recreate, look_trace, library, looks, proposals, story_audio, story_design, story_steps,
     story_variants, tasks)
@@ -34,6 +35,7 @@ def main(task_id: str) -> None:
                    "rules_proposals": proposals.run_refresh, "rules_trial": proposals.run_trial,
                    "story_variant": story_variants.run_variant_task, "story_render": story_variants.run_render_task,
                    "character_test": story_design.run_character_test,
+                   "scoreboard_read": scoreboard_jobs.run_read_task, "scoreboard_youtube": scoreboard_jobs.run_youtube_task,
                    **{name: story_steps.run_story_step for name in story_steps.ACTIONS}}
         if raw["action"] not in actions:
             raise ValueError(f"unknown action {raw['action']!r}")

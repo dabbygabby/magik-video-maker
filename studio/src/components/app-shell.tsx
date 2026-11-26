@@ -40,6 +40,7 @@ function topCrumb(pathname: string): { label: string; href: string } {
   if (pathname.startsWith("/stories")) return { label: "Stories", href: "/stories" };
   if (pathname === "/rules") return { label: "Rules", href: "/rules" };
   if (pathname.startsWith("/channels")) return { label: "Channels", href: "/channels" };
+  if (pathname.startsWith("/scoreboard")) return { label: "Scoreboard", href: "/scoreboard" };
   if (pathname in STUDY_CRUMBS) return { label: "Reel study", href: "/reel-study/reels" };
   return { label: "Library", href: "/library/cast" };
 }
