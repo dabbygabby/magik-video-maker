@@ -34,6 +34,11 @@ def good() -> dict:
         "openings": [{"angle": a, "line": "Arjun ne raat ko code likha aur sab kuch toot gaya.",
                       "card": "Code toot gaya raat ko"} for a in writer.ANGLES],
         "end_card": "Backup lo", "send_to": "us dost ko jo code karta hai",
+        # the share moments (rule room.share-moments): ignored while the rule is off
+        "twist_card": "Tumhare saath bhi aisa hua hai?", "twist_at": 3,
+        "end_question": "Kya backup ke bina kaam karna chahiye?",
+        "caption": "Tumhare saath bhi aisa hua hai?\ncode, backup, AI, student",
+        "pinned_comment": "Aap hote toh kya karte?",
     }
 
 

@@ -126,6 +126,19 @@ def _before(script: dict, ask_at: int | None) -> tuple[dict, dict | None]:
     return b, None if pos is None else {"scene": pos[0], "line": pos[1]}
 
 
+def _share(part: dict, words: dict, where: list[tuple[str, int]], inp: dict) -> None:
+    """The share moments (rule room.share-moments): the twist card on its line, the Instagram cut's end question, the
+    caption and the pinned comment. Only what the writer gave."""
+    at = words.get("twist_at")
+    if words.get("twist_card") and isinstance(at, int) and 1 <= at <= len(where):
+        part["twist"] = {"scene": where[at - 1][0], "line": where[at - 1][1], "text": words["twist_card"]}
+    for k in ("end_question", "caption", "pinned_comment"):
+        if words.get(k):
+            part[k] = words[k]
+    mech = str((inp or {}).get("mechanic") or "none")
+    part["mechanic"] = mech
+
+
 def build(words: dict, answer: dict, take: dict, inp: dict, language: str) -> tuple[dict, dict, dict]:
     wl = words["lines"]
     scenes = []
@@ -148,6 +161,7 @@ def build(words: dict, answer: dict, take: dict, inp: dict, language: str) -> tu
                  for d in answer.get("disguises") or [] if 1 <= d.get("until_line", 0) <= len(where)]
     if disguises:
         part["disguises"] = disguises
+    _share(part, words, where, inp)
     script = {"title": words["title"], "logline": take.get("point", ""), "language": language,
               "reel_kind": inp.get("kind"), "room": {"take": take.get("title", "")}, "parts": [part]}
 
@@ -196,7 +210,8 @@ def run(story: str, cfg: dict, inp: dict, words: dict, bible: dict | None, take:
     cast = {c["id"] for c in (bible or {}).get("characters") or []}
     variables = {"lines": common.lines_text(words, beats=True), "openings": openings, "bible": _bible_text(bible),
                  "kind": common.kind_text(inp.get("kind")), "point": take.get("point", ""),
-                 "transitions": ", ".join(TRANSITIONS), "line_fields": lang.prompt_vars(language)["line_fields"]}
+                 "transitions": ", ".join(TRANSITIONS),
+                 "mechanic": common.mechanic_text(cfg, inp, "room_direct.mechanic"), "line_fields": lang.prompt_vars(language)["line_fields"]}
     model, effort = common.model_for(cfg, "write")
     answer = common.llm(cfg, story).ask(
         "room_direct", variables, schema=SCHEMA, model=model, effort=effort, max_tokens=24000, retries=2,

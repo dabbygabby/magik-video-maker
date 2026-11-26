@@ -64,6 +64,29 @@ def length_text(cfg: dict, length_s: int | None) -> str:
             f"{cfg.get('length_auto_max_s', 120)} seconds; never padded, never squeezed")
 
 
+MECHANICS = ("none", "spot_it", "pov_choice", "comments_decide", "guess")
+
+
+def mechanic_text(cfg: dict, inp: dict | None, section: str) -> str:
+    """The guidance of the story's mechanic (an interactive device, `inp["mechanic"]`) for a prompt: the placement in
+    `section` (room_write.mechanic | room_direct.mechanic) of the active rule tied to that mechanic in the rulebook;
+    "" for "none", an unknown mechanic, or a rulebook without it."""
+    name = str((inp or {}).get("mechanic") or "none")
+    if name == "none":
+        return ""
+    from reelgen import rulebook
+    try:
+        book = (cfg or {}).get("rulebook") or rulebook.current()
+    except FileNotFoundError:
+        return ""
+    for r in rulebook.active(book, (cfg or {}).get("reel_kind")):
+        if r.get("mechanic") == name:
+            for p in r.get("placements") or []:
+                if p.get("section") == section:
+                    return str(p.get("text") or "").strip() + "\n\n"
+    return ""
+
+
 def research_text(r: dict | None) -> str:
     if not r:
         return "(no research)"

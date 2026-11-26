@@ -72,6 +72,9 @@ export function useTaskNotifications() {
           ...STICKY,
           action: { label: "Open", onClick: () => router.push(storyHref(result.id, result.step)) },
         });
+      } else if (t.status === "done" && (result as { kind?: string } | null)?.kind === "plan") {
+        qc.invalidateQueries({ queryKey: ["plans"] });
+        toast.success(`${t.label} is ready`, { ...STICKY, action: { label: "Open", onClick: () => router.push("/plan") } });
       } else if (t.status === "done") {
         qc.invalidateQueries({ queryKey: queryKeys.library.all });
         toast.success(`${subject(t)} is ready`, {

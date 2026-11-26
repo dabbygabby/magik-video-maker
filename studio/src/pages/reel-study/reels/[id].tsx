@@ -179,7 +179,7 @@ export default function ReelPage() {
     <>
       <Head><title>{`${id ?? "Reel"} · ReelGen studio`}</title></Head>
       <div className="mx-auto max-w-[1800px] space-y-6">
-        <Button variant="ghost" size="sm" render={<Link href="/reel-study/reels" />}>
+        <Button variant="ghost" size="sm" nativeButton={false} render={<Link href="/reel-study/reels" />}>
           <ArrowLeft /> All reels
         </Button>
         {header}

@@ -26,7 +26,11 @@ def words(title="Chaar Baar"):
             "lines": [{"speaker": s, "text": t, "beat": b} for s, t, b in LINES],
             "openings": [{"angle": a, "line": LINES[0][1] if i == 0 else f"Opening {a} line here", "card": "BALCONY PE BEST IDEA"}
                          for i, a in enumerate(writer.ANGLES)],
-            "end_card": "BHEJO US DOST KO", "send_to": "us dost ko jo bas paanch minute bolta hai"}
+            "end_card": "BHEJO US DOST KO", "send_to": "us dost ko jo bas paanch minute bolta hai",
+            "twist_card": "Tumhare saath bhi aisa hua hai?", "twist_at": 2,
+            "end_question": "Kya backup ke bina kaam karna chahiye?",
+            "caption": "Tumhare saath bhi aisa hua hai?\ncode, backup, AI, student",
+            "pinned_comment": "Aap hote toh kya karte?"}
 
 
 def viewer(score, swiped=None):

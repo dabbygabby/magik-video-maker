@@ -742,6 +742,8 @@ CSS = """
                   border:6px solid __ACCENT__; box-shadow:0 0 0 10px __ACCENT_RIM__, 0 20px 50px rgba(0,0,0,.6); }
   .card.cta .ct i { display:inline-block; width:58px; height:58px; margin-right:18px; vertical-align:-8px; border-radius:50%;
                     background:__ACCENT__; color:#160e09; font-style:normal; font-size:56px; line-height:52px; }
+  .card.twist .ct { font-size:64px; color:#160e09; background:__ACCENT__; padding:18px 34px 22px; border-radius:22px;
+                    transform:rotate(-2deg); box-shadow:0 12px 0 rgba(0,0,0,.35), 0 22px 50px rgba(0,0,0,.5); }
   .card.outro { left:0; top:0; width:1080px; height:1920px; background:#000; align-items:center; justify-content:center; }
   .card.outro .ct { font-size:76px; color:#fff; letter-spacing:1px; padding:0 60px; }
   #hud { position:absolute; left:50%; top:__HUDY__px; transform:translateX(-50%); display:flex; align-items:center; gap:14px;

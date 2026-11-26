@@ -249,6 +249,8 @@ def create_story(req: CreateStoryRequest) -> Story:
         raw["cast_from"] = cast_from
     if channel:
         raw["channel"] = channel["id"]
+    if req.mechanic != "none":
+        raw["mechanic"] = req.mechanic
     write_json(story_dir(story_id) / "story.json", raw)
     if channel:
         _preset_channel_narrator(story_id, channel)
@@ -459,6 +461,16 @@ def set_kind(story_id: str, format: str, production: str) -> Story:
                              (format, production) == (k["format"], k["production"]))
 
 
+def set_mechanic(story_id: str, mechanic: str) -> Story:
+    """Change a story's mechanic; same staleness rules as the kind (the script is written for it)."""
+    def change(raw: dict[str, Any]) -> None:
+        if mechanic == "none":
+            raw.pop("mechanic", None)
+        else:
+            raw["mechanic"] = mechanic
+    return _change_and_stale(story_id, "mechanic", change, mechanic == (load_raw(story_id).get("mechanic") or "none"))
+
+
 def set_channel(story_id: str, channel: str | None) -> Story:
     """Put a story on a channel (None: take it off); same staleness rules as the kind, since the genre picks rules."""
     ch = None
@@ -549,7 +561,7 @@ def _summary_fields(raw: dict[str, Any]) -> dict[str, Any]:
             "length_chosen": chosen_length(raw),
             "writer": "room" if raw.get("writer") == "room" else "classic", "telling": raw.get("telling") or "",
             "cast_from": raw.get("cast_from"), "format": reel_kind(raw)["format"], "production": reel_kind(raw)["production"],
-            "channel": raw.get("channel"), "genre": reel_kind(raw)["genre"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
+            "channel": raw.get("channel"), "mechanic": raw.get("mechanic") or "none", "genre": reel_kind(raw)["genre"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
             "updated_at": raw["updated_at"], "steps": _step_states(raw)}
 
 

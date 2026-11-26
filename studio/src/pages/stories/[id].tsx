@@ -47,7 +47,7 @@ function StoryWorkspace({ id }: { id: string }) {
           <Button variant="outline" onClick={() => story.refetch()}>
             <RefreshCw className={story.isFetching ? "animate-spin" : undefined} /> Retry
           </Button>
-          <Button variant="outline" render={<Link href="/stories" />}>All stories</Button>
+          <Button variant="outline" nativeButton={false} render={<Link href="/stories" />}>All stories</Button>
         </EmptyContent>
       </Empty>
     );

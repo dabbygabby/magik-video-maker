@@ -18,6 +18,7 @@ import { useCreateStory, useStories, useSuggestKind } from "@/features/stories/h
 import { NEW_CAST, NO_CHANNEL, createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
 import type { CreateStoryRequest } from "@/lib/api/types";
 import { LANGUAGES } from "@/features/stories/languages";
+import { MECHANICS } from "@/features/stories/mechanics";
 import { AUTO_LENGTH, DEFAULT_FORMAT, DEFAULT_PRODUCTION, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, genreLabel, lengthFromValue } from "@/lib/kinds";
 import { SourceSelect } from "./source-select";
 
@@ -35,6 +36,7 @@ function toRequest(v: CreateStoryValues): CreateStoryRequest {
     length_s: v.length,
     format: v.format,
     production: v.production,
+    ...(v.mechanic !== "none" ? { mechanic: v.mechanic } : {}),
     ...(v.parts === 1 && v.telling.trim() ? { telling: v.telling.trim() } : {}),
     ...(v.castFrom !== NEW_CAST ? { cast_from: v.castFrom } : {}),
     source: toSource(v),
@@ -54,7 +56,7 @@ export function CreateStoryForm() {
     formState: { errors },
   } = useForm<CreateStoryValues>({
     resolver: zodResolver(createStorySchema),
-    defaultValues: { channel: NO_CHANNEL, title: "", look: "", castFrom: NEW_CAST, parts: 3, language: "hinglish", length: null, format: DEFAULT_FORMAT, production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "", telling: "" },
+    defaultValues: { channel: NO_CHANNEL, title: "", look: "", castFrom: NEW_CAST, parts: 3, language: "hinglish", length: null, format: DEFAULT_FORMAT, mechanic: "none", production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "", telling: "" },
   });
 
   const [language, format, sourceKind, transcript, brief, parts, look, castFrom] = useWatch({
@@ -239,6 +241,15 @@ export function CreateStoryForm() {
               {!suggest.isPending && suggest.data && (
                 <p className="text-sm text-muted-foreground">Claude suggests about {suggest.data.length_s} s; leave “Claude decides” to let the writer choose after reading the whole story.</p>
               )}
+            </FormField>
+            <FormField label="Mechanic" htmlFor="story-mechanic" error={errors.mechanic} description="An extra the story is built around, if any.">
+              <Controller
+                control={control}
+                name="mechanic"
+                render={({ field }) => (
+                  <OptionSelect id="story-mechanic" items={MECHANICS} value={field.value} onValueChange={field.onChange} className="w-72" />
+                )}
+              />
             </FormField>
             <FormField label="Production" htmlFor="story-production" error={errors.production} description="Only animated reels can be made for now.">
               <Controller

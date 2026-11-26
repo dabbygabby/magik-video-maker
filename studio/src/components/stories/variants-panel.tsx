@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -29,10 +31,37 @@ export function RenderControl({ render, pending, disabled, onRender }: { render:
       {!rendering && render?.status === "done" && render.url && (
         <>
           <Button size="sm" nativeButton={false} render={<a href={render.url} download />}>Download video</Button>
+          {(["instagram", "youtube"] as const).map((p) =>
+            render.cuts?.[p] ? (
+              <Button key={p} size="sm" variant="outline" nativeButton={false} render={<a href={render.cuts[p]} download />}>
+                {p === "instagram" ? "Instagram cut" : "YouTube cut"}
+              </Button>
+            ) : null,
+          )}
           {render.made_at && <span className="text-xs text-muted-foreground">Made {madeAt(render.made_at)}</span>}
         </>
       )}
       {!rendering && render?.status === "failed" && <span className="text-xs text-destructive">The render failed. Try again.</span>}
+    </div>
+  );
+}
+
+/** A read-only box of text with a Copy button (the Instagram caption, the pinned comment). */
+export function CopyBox({ label, text }: { label: string; text: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    navigator.clipboard?.writeText(text).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    });
+  };
+  return (
+    <div className="space-y-1">
+      <div className="flex items-center gap-2">
+        <span className="text-xs font-medium">{label}</span>
+        <Button size="xs" variant="outline" onClick={copy}>{copied ? "Copied" : "Copy"}</Button>
+      </div>
+      <Textarea readOnly rows={3} value={text} aria-label={label} className="text-sm" />
     </div>
   );
 }

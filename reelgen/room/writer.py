@@ -46,6 +46,51 @@ SCHEMA = {
     },
 }
 
+SHARE_RULE = "room.share-moments"
+SHARE_FIELDS = {"twist_card": {"type": "string"}, "twist_at": {"type": "integer"}, "end_question": {"type": "string"},
+                "caption": {"type": "string"}, "pinned_comment": {"type": "string"}}
+
+
+def schema_for(strengths: dict | None) -> dict:
+    """The writer's answer shape; the share-moment fields are required only while their rule is published."""
+    if not rule_on(strengths, SHARE_RULE):
+        return SCHEMA
+    return {**SCHEMA, "required": SCHEMA["required"] + list(SHARE_FIELDS),
+            "properties": {**SCHEMA["properties"], **SHARE_FIELDS}}
+
+
+def share_problems(words: dict) -> list[str]:
+    errs: list[str] = []
+    n_lines = len(words.get("lines") or [])
+    tc = (words.get("twist_card") or "").strip()
+    n = len(_card_tokens(tc))
+    if not 5 <= n <= 9:
+        errs.append(f"twist_card '{tc}' has {n} words; it needs 5 to 9 (a question or send line shown at the twist)")
+    at = words.get("twist_at")
+    if not isinstance(at, int) or isinstance(at, bool) or not 2 <= at <= n_lines:
+        errs.append(f"twist_at {at!r} must be a line number from 2 to {n_lines} (the line the twist card appears on)")
+    eq = (words.get("end_question") or "").strip()
+    n = len(eq.split())
+    if not 4 <= n <= 12:
+        errs.append(f"end_question has {n} words; it needs 4 to 12 (the open question the Instagram cut ends on)")
+    cap = (words.get("caption") or "").strip()
+    rows = [r.strip() for r in cap.splitlines() if r.strip()]
+    if len(cap) > 300:
+        errs.append(f"caption is {len(cap)} characters; at most 300")
+    if len(rows) < 2:
+        errs.append("caption needs two lines: the question or send line, then 3 to 5 plain search words separated by commas")
+    else:
+        kws = [k.strip() for k in rows[1].split(",") if k.strip()]
+        if "#" in rows[1] or not 3 <= len(kws) <= 5:
+            errs.append(f"caption's second line needs 3 to 5 plain search words separated by commas, no hashtags "
+                        f"(got {len(kws)}: '{rows[1]}'); hashtags go on an optional third line")
+    if cap.count("#") > 2:
+        errs.append(f"caption has {cap.count('#')} hashtags; at most 2")
+    pc = (words.get("pinned_comment") or "").strip()
+    if not pc or len(pc) > 150:
+        errs.append(f"pinned_comment is {len(pc)} characters; it needs 1 to 150 (the debate question to pin first)")
+    return errs
+
 
 def _collapse(s: str) -> str:
     return " ".join((s or "").split())
@@ -56,6 +101,10 @@ def script_problems(words: dict, language: str | None) -> list[str]:
     (a model reel in another script must not pull the writer into it)."""
     lang_ = language and language.lower()
     texts = [ln.get("text") or "" for ln in words.get("lines") or []] + [o.get("line") or "" for o in words.get("openings") or []]
+    extra = " ".join(words.get(k) or "" for k in ("twist_card", "end_question", "caption", "pinned_comment"))
+    if lang_ in ("hinglish", "english") and re.search(r"[\u0900-\u097F]", extra):
+        return ["twist_card, end_question, caption and pinned_comment must be in Roman letters, not Devanagari."]
+    texts.append(extra)
     text = " ".join(texts)
     dev, lat = len(re.findall(r"[\u0900-\u097F]", text)), len(re.findall(r"[A-Za-z]", text))
     share = dev / max(1, dev + lat)
@@ -111,6 +160,8 @@ def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | N
         errs.append(f"end_card has {n} words; it needs 2 to 5")
     if not (words.get("send_to") or "").strip():
         errs.append("send_to is empty")
+    if rule_on(strengths, SHARE_RULE):
+        errs += share_problems(words)
 
     seconds = words.get("seconds")
     sec = length_s or seconds
@@ -181,10 +232,11 @@ def write(story: str, cfg: dict, inp: dict, take: dict, research: dict | None, m
         "audience": common.audience(cfg, inp), "kind": common.kind_text(inp.get("kind")),
         "length": common.length_text(cfg, length_s),
         **language.prompt_vars((inp.get("kind") or {}).get("language")),
+        "mechanic": common.mechanic_text(cfg, inp, "room_write.mechanic"),
         "caption_script": CAPTION_SCRIPT[language.normalise((inp.get("kind") or {}).get("language"))],
     }
     out = common.llm(cfg, story).ask(
-        "room_write", variables, schema=SCHEMA, model=model_name, effort=effort, max_tokens=16000, retries=2,
+        "room_write", variables, schema=schema_for(strengths), model=model_name, effort=effort, max_tokens=16000, retries=2,
         validate=lambda w: validate_words(w, cast_ids, cfg, length_s, known, strengths,
                                           (inp.get("kind") or {}).get("language")),
         note=note, previous=previous)

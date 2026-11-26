@@ -33,7 +33,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from reelgen import job as jobmod
-from reelgen import composer, pipeline, render, retime
+from reelgen import channels, composer, pipeline, platform_cuts, render, retime
 from reelgen.config import ROOT
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
@@ -476,6 +476,41 @@ def _mix(story_id: str, part: int, job: Job, cfg: dict, scene: str, main_len: in
 # ---------------------------------------------------------------------------------------------------- rendering
 
 
+def _end_question(story_id: str, part: int, folder: Path) -> str:
+    """The part's open question: the job's part.json first, else the story's script part ("" when neither has one)."""
+    def from_script() -> dict[str, Any] | None:
+        try:
+            return next((p for p in _script_parts(story_id) if int(p["part"]) == part), None)
+        except (KeyError, stories.Conflict):
+            return None
+    for src in (lambda: stories.read_json(folder / "part.json"), from_script):
+        q = (src() or {}).get("end_question")
+        if isinstance(q, str) and q.strip():
+            return q.strip()
+    return ""
+
+
+def _platform_cuts(story_id: str, part: int, folder: Path, base: Path, cfg: dict, step: Step) -> dict[str, Any]:
+    """The Instagram and YouTube cuts of a rendered video, as render.json fields (`cuts`, `cut_errors`); a story
+    without a channel gets none, and a cut that fails never fails the render."""
+    try:
+        cid = stories.load_raw(story_id).get("channel")
+        if not cid:
+            return {}
+        channel = channels.get_channel(cid)
+        plan = stories.read_json(folder / "plan.json") or {}
+        lines = stories.read_json(folder / "lines.json")
+        step("Making the Instagram and YouTube cuts")
+        cuts, errors = platform_cuts.make_cuts(folder, base, plan, lines if isinstance(lines, list) else None, channel,
+                                               _end_question(story_id, part, folder), cfg)
+    except Exception as exc:  # noqa: BLE001
+        return {"cuts": {}, "cut_errors": {"all": " ".join(str(exc).split())[:400]}}
+    out: dict[str, Any] = {"cuts": cuts}
+    if errors:
+        out["cut_errors"] = errors
+    return out
+
+
 def render_video(story_id: str, part: int, index: int | None, cfg: dict, step: Step) -> Path:
     """Render the main video (index None) or a variant to `work/<job>/<job>.mp4`; `render.json` records it."""
     if part not in {int(p["part"]) for p in _script_parts(story_id)}:
@@ -495,9 +530,10 @@ def render_video(story_id: str, part: int, index: int | None, cfg: dict, step: S
         stories.write_json(folder / "render.json", {"status": "failed", "error": " ".join(str(exc).split())[:600],
                                                     "made_at": _now()})
         raise
-    stories.write_json(folder / "render.json", {
-        "status": "done", "made_at": _now(), "made_ts": time.time(), "path": f"{folder.name}/{out.name}",
-        "output": f"{folder.name}/{out.name}", "seconds": round(float(res["seconds"]), 1), "verify": verify})
+    record = {"status": "done", "made_at": _now(), "made_ts": time.time(), "path": f"{folder.name}/{out.name}",
+              "output": f"{folder.name}/{out.name}", "seconds": round(float(res["seconds"]), 1), "verify": verify}
+    record.update(_platform_cuts(story_id, part, folder, out, cfg, step))
+    stories.write_json(folder / "render.json", record)
     step("Rendered")
     return out
 
@@ -589,8 +625,11 @@ def _render_info(folder: Path) -> RenderInfo | None:
     if status not in ("rendering", "done", "failed"):
         status = "done"
     mp4 = folder / f"{folder.name}.mp4"
+    cuts = {k: _url(mp4.parent / Path(str(v)).name) for k, v in (r.get("cuts") or {}).items()
+            if k in platform_cuts.PLATFORMS and isinstance(v, str)} if status == "done" else {}
     return RenderInfo(status=status, url=_url(mp4) if status == "done" else None, made_at=r.get("made_at"),
-                      seconds=r.get("seconds"), error=r.get("error"))
+                      seconds=r.get("seconds"), error=r.get("error"),
+                      cuts={k: v for k, v in cuts.items() if v}, cut_errors=r.get("cut_errors") or {})
 
 
 def _mtime(path: Path) -> float:
@@ -618,6 +657,9 @@ def variants_view(story_id: str) -> StoryVariants:
         mv = variants[main] if variants else {}
         item = MainVariant(index=main, angle=mv.get("angle", ""),
                            hook_text=mv.get("hook_text") or p.get("hook_text", ""), render=_render_info(main_dir))
+        pj = stories.read_json(main_dir / "part.json") or {}
+        item_caption = str(p.get("caption") or pj.get("caption") or "")
+        item_pinned = str(p.get("pinned_comment") or pj.get("pinned_comment") or "")
         views = []
         for i, v in enumerate(variants):
             if i == main:
@@ -636,5 +678,5 @@ def variants_view(story_id: str) -> StoryVariants:
                 src=_url(vdir / "composition" / "index.html") if made else None,
                 audio=(_url(vdir / "audio.wav") or _url(vdir / "audio_voice.wav")) if made else None,
                 render=_render_info(vdir) if made else None))
-        out.append(VariantsPart(part=n, main=item, variants=views))
+        out.append(VariantsPart(part=n, main=item, variants=views, caption=item_caption, pinned_comment=item_pinned))
     return StoryVariants(parts=out)

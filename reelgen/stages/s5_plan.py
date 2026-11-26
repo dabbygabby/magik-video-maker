@@ -1660,6 +1660,16 @@ def plan_cards(part: dict, lines: list[dict], duration: float, read_cfg: dict | 
     if part.get("hook_text") and ordered:
         end = min(3.5, max(2.0, float(ordered[0]["end"]) + 0.3))
         cards.append({"kind": "hook", "text": part["hook_text"], "start": 0.0, "end": round(min(end, duration), 3)})
+    tw = part.get("twist") or {}
+    if tw.get("text") and ordered:      # the share moment at the story's twist (rule room.share-moments)
+        at = next((ln for ln in ordered if ln.get("scene") == tw.get("scene") and ln.get("i") == tw.get("line")), None)
+        if at is not None:
+            hook_end = max((c["end"] for c in cards if c["kind"] == "hook"), default=0.0)
+            start = max(float(at["start"]), hook_end)
+            span = min(3.0, max(2.0, readtime.read_seconds(tw["text"], read_cfg) if read_cfg is not None else 2.5))
+            end = min(start + span, duration, outro_start if outro_start is not None else duration)
+            if end - start >= 1.0:
+                cards.append({"kind": "twist", "text": tw["text"], "start": round(start, 3), "end": round(end, 3)})
     if part.get("cta_text") and ordered:
         last = ordered[-1]
         start = float(last["start"])
