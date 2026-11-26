@@ -150,6 +150,17 @@ def _yt_now(rid: str, read_at: str | None, v: dict) -> dict:
     }
 
 
+def _local_iso(stamp: str | None) -> str | None:
+    """A YouTube time ("2026-11-25T13:51:27.000Z") as local time without a zone, like the other dates here."""
+    if not stamp:
+        return None
+    try:
+        from datetime import datetime
+        return datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone().replace(tzinfo=None).isoformat(timespec="seconds")
+    except ValueError:
+        return stamp
+
+
 def _is_before(post: dict, posted_at: str | None, started: str | None) -> bool:
     if post.get("before_test") is not None:
         return bool(post["before_test"])
@@ -182,11 +193,17 @@ def _build_posts(cid: str, started: str | None) -> list[dict]:
         mech = own_m if own_m is not None else (st["mechanic"] if st else "none")
         format_from = "post" if (own_f is not None or own_m is not None) else ("story" if st else "default")
 
+        # when it went up: the date set on the post, else YouTube's publish time (the real one), else the first
+        # Instagram recording (only a bound: it is made after posting). A post date that is just a recording's time
+        # gives way to YouTube's too (26 Nov: Jinn ka Nikah, posted on the 25th, was dated by a 02:47 recording on
+        # the 26th and landed inside the test).
+        recorded = [r.get("recorded_at") for r, _ in igh if r.get("recorded_at")]
+        published = next((_local_iso(v.get("published_at")) for _, v in yth if v.get("published_at")), None)
         posted_at = post.get("posted_at")
-        if not posted_at and igh:
-            posted_at = next((r.get("recorded_at") for r, _ in igh if r.get("recorded_at")), None)
-        if not posted_at:
-            posted_at = next((v.get("published_at") for _, v in yth if v.get("published_at")), None)
+        if published and (not posted_at or posted_at in recorded):
+            posted_at = published
+        elif not posted_at and recorded:
+            posted_at = recorded[0]
         before = _is_before(post, posted_at, started)
         group = mech if mech != "none" else fmt   # the format row; before-test posts are pooled apart
 

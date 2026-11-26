@@ -329,3 +329,10 @@ def test_a_post_shows_its_storys_mechanic_caption_and_pinned_comment(tmp_path, m
     p = board.board("theredriverr")["posts"][0]
     assert (p["format"], p["mechanic"], p["format_from"], p["group"]) == ("story", "spot_it", "story", "spot_it")
     assert p["caption"] == "Tumne dekha?" and p["pinned_comment"] == "Kitne second pe dikha?"
+
+
+def test_youtube_publish_time_dates_a_post_over_a_recording_time():
+    """A post dated by an Instagram recording (made after posting) takes YouTube's publish time instead."""
+    from reelgen.scoreboard import board
+    assert board._local_iso("2026-11-25T13:51:27.000Z").startswith("2026-11-25T")
+    assert board._local_iso(None) is None

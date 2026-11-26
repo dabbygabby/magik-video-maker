@@ -33,6 +33,18 @@ _LOG_LOCK = threading.Lock()
 _VAR = re.compile(r"\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}")
 
 RETRY_ECHO_MAX = 60000   # chars of a rejected answer echoed back on the retry
+# A dropped connection or a busy server is worth waiting out on the same backend (26 Nov: three drawings of one Sets
+# and props run died together on "Connection dropped (ECONNRESET)"). Only these errors are retried; a real error
+# (a refusal, a bad request, a timeout of a long call) still fails at once. Seconds to wait before each retry:
+NET_RETRY_WAITS = (10, 30, 60)
+_TRANSIENT = re.compile(r"ECONNRESET|ECONNREFUSED|ETIMEDOUT|EPIPE|EAI_AGAIN|Connection dropped|connection (?:error|reset|"
+                        r"closed|refused|aborted)|socket hang up|network error|fetch failed|overloaded|"
+                        r"internal server error|bad gateway|service unavailable|\b(?:500|502|503|504|529)\b", re.I)
+
+
+def transient(err: Exception | str) -> bool:
+    """Whether an LLM failure is a passing network or server trouble that a wait and a retry can fix."""
+    return bool(_TRANSIENT.search(str(err)))
 CC_SYSTEM = ("You are a careful expert assistant inside an automated video pipeline. Follow the instructions in the "
              "user message exactly and answer with the requested output only.")
 CC_TIMEOUT = 1800        # seconds for one Claude Code session call (big compose parts think for minutes)
@@ -227,6 +239,8 @@ class LLM:
             if b == "claude_code" and _CC_DOWN and not only_sessions:
                 errors.append(f"claude_code skipped: {_CC_DOWN['reason'][:120]}")
                 continue
+            net_tries = 0
+            waits = tuple(self.cfg.get("llm_net_retry_waits") or NET_RETRY_WAITS)
             while True:
                 try:
                     out = (self._call_cc if b == "claude_code" else self._call_api)(
@@ -248,6 +262,11 @@ class LLM:
                     break
                 except LLMError as e:
                     errors.append(f"{b}: {e}")
+                    if transient(e) and net_tries < len(waits):
+                        time.sleep(float(waits[net_tries]))     # a dropped connection: wait, then the same backend
+                        net_tries += 1
+                        rec["net_retries"] = rec.get("net_retries", 0) + 1
+                        continue
                     if b == self.backends[-1]:
                         rec["backend_errors"] = errors
                         raise
