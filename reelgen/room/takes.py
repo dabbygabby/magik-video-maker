@@ -24,6 +24,31 @@ SCHEMA = {
 }
 
 
+T_SCHEMA = {**SCHEMA, "properties": {**SCHEMA["properties"], "takes": {"type": "array", "items": {
+    "type": "object",
+    "properties": {**SCHEMA["properties"]["takes"]["items"]["properties"], "template": _S, "map": _S},
+    "required": _FIELDS + ["template", "map"], "additionalProperties": False}}}}
+
+
+def validate_templates(model: dict):
+    ids = list((model or {}).get("templates") or [])
+
+    def v(data: dict) -> None:
+        errs = []
+        try:
+            validate(data)
+        except ValueError as exc:
+            errs.append(str(exc))
+        for i, t in enumerate(data.get("takes") or []):
+            if i < len(ids) and t.get("template") != ids[i]:
+                errs.append(f"take {i + 1}: template must be {ids[i]!r}, got {t.get('template')!r}")
+            if not str(t.get("map", "")).strip():
+                errs.append(f"take {i + 1}: map is empty")
+        if errs:
+            raise ValueError("\n".join(errs))
+    return v
+
+
 def validate(data: dict) -> None:
     errs = []
     takes = data.get("takes") or []
@@ -67,9 +92,17 @@ def run(story: str, cfg: dict, inp: dict, research: dict, model: dict, note: str
         "model": common.model_text(model),
         "cast": inp.get("cast") or NO_CAST,
     }
+    prompt, schema, check = "room_takes", SCHEMA, validate
+    if common.template_mode(inp):
+        from reelgen import templates
+        variables.pop("model")
+        ids = list(model["templates"])
+        variables["templates"] = "\n\n".join(
+            f"## Template {i} ({tid})\n" + templates.skeleton_text(templates.load(tid)) for i, tid in enumerate(ids, 1))
+        prompt, schema, check = "room_t_takes", T_SCHEMA, validate_templates(model)
     m, effort = common.model_for(cfg, "write")
-    ans = common.llm(cfg, story).ask("room_takes", variables, schema=SCHEMA, model=m, effort=effort,
-                                     max_tokens=12000, validate=validate, retries=2, note=note, previous=previous)
+    ans = common.llm(cfg, story).ask(prompt, variables, schema=schema, model=m, effort=effort,
+                                     max_tokens=12000, validate=check, retries=2, note=note, previous=previous)
     data = {**ans, "chosen": None, "edited": None}
     common.write(story, "takes.json", data)
     return data

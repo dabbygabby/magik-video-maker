@@ -204,6 +204,148 @@ def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | N
         raise ValueError("\n".join(errs))
 
 
+# ------------------------------------------------------------------------------------------ on templates
+
+ASK_TEXT = {
+    "none": "The reel has no ask: no line asks anything; `send_line` is \"\" and `vote` is null.",
+    "send_text_after": "No spoken ask. Write `send_line`: one short send line (5-12 words) shown as text over the last frame after the story ends, naming the kind of person to send it to, the way the template does. `vote` is null.",
+    "spoken_vote": "After the last story line, the narrator asks one yes/no question that the next part will follow: it is the last line, beat \"ask\", at most 25 words (the question, the two answers, comment, and that the answer most people pick becomes the next part). Write `vote`: the question and the two options as the split card shows them (1-6 words each). `send_line` is \"\".",
+    "text_vote": "No spoken ask. Write `vote`: a yes/no question and its two options (1-6 words each), shown on a split card after the last line. `send_line` is \"\".",
+}
+T_ANGLES = ["skeleton", "sharper", "stranger"]
+TEMPLATE_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["title", "seconds", "seconds_why", "speakers", "lines", "openings", "send_line", "vote", "caption"],
+    "properties": {
+        "title": {"type": "string"}, "seconds": {"type": "integer"}, "seconds_why": {"type": "string"},
+        "speakers": SCHEMA["properties"]["speakers"],
+        "lines": SCHEMA["properties"]["lines"],
+        "openings": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False, "required": ["angle", "line", "card"],
+            "properties": {"angle": {"type": "string", "enum": T_ANGLES}, "line": {"type": "string"},
+                           "card": {"type": "string"}}}},
+        "send_line": {"type": "string"},
+        "vote": {"anyOf": [{"type": "null"}, {
+            "type": "object", "additionalProperties": False, "required": ["question", "yes", "no"],
+            "properties": {k: {"type": "string"} for k in ("question", "yes", "no")}}]},
+        "caption": {"type": "string"},
+    },
+}
+
+
+def effective_ask(t: dict | None) -> str:
+    kind = ((t or {}).get("ask") or {}).get("kind")
+    kind = {"spoken_follow": "none", "spoken_send": "send_text_after"}.get(kind, kind)
+    return kind if kind in ASK_TEXT else "none"
+
+
+def template_length_text(cfg: dict, length_s: int | None, t: dict) -> str:
+    if length_s:
+        return common.length_text(cfg, length_s)
+    d = float(t.get("duration_s") or 30)
+    return (f"about {round(d)} seconds, like the template (you may go from {round(0.6 * d)} to {round(1.4 * d)} "
+            "seconds if the story needs it)")
+
+
+def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | None, t: dict,
+                            language: str | None = None, known_text: str = "") -> None:
+    errs: list[str] = script_problems(words, language)
+    lines = words.get("lines") or []
+    ok_ids = set(cast_ids) | {"narrator"}
+    for s in words.get("speakers") or []:
+        if s.get("id") not in ok_ids:
+            errs.append(f"speakers: '{s.get('id')}' is not in the cast; use only {sorted(ok_ids)}")
+    for n, ln in enumerate(lines, 1):
+        if ln.get("speaker") not in ok_ids:
+            errs.append(f"line {n}: speaker '{ln.get('speaker')}' is not in the cast; use only {sorted(ok_ids)}")
+        if not (ln.get("text") or "").strip():
+            errs.append(f"line {n}: the text is empty")
+    if len(lines) < 4:
+        errs.append(f"the script has {len(lines)} lines; it needs at least 4")
+    ask = effective_ask(t)
+    spoken = ask == "spoken_vote"
+    if lines:
+        if lines[0].get("beat") != "hook":
+            errs.append("the first line's beat must be 'hook'")
+        if spoken:
+            if lines[-1].get("beat") != "ask" or lines[-1].get("speaker") != "narrator":
+                errs.append("the last line must be the narrator's 'ask' (the vote question)")
+            if len(lines) < 2 or lines[-2].get("beat") != "punchline":
+                errs.append("the line before the ask must have beat 'punchline'")
+        elif lines[-1].get("beat") != "punchline":
+            errs.append("the last line's beat must be 'punchline'")
+    asks = [i for i, ln in enumerate(lines) if ln.get("beat") == "ask"]
+    if not spoken and asks:
+        errs.append("no line may have beat 'ask' unless the template's ask is spoken")
+    if spoken and any(i != len(lines) - 1 for i in asks):
+        errs.append("only the last line may have beat 'ask'")
+    points = sum(1 for ln in lines if ln.get("beat") == "point")
+    if points > 1:
+        errs.append(f"at most one line with beat 'point' (found {points})")
+
+    ops = words.get("openings") or []
+    if [o.get("angle") for o in ops] != T_ANGLES:
+        errs.append(f"openings: exactly 3, with the angles {T_ANGLES} in that order (got {[o.get('angle') for o in ops]})")
+    if ops and lines and _collapse(ops[0].get("line")) != _collapse(lines[0].get("text")):
+        errs.append("openings[0].line must be exactly the first line of the script")
+    for o in ops:
+        card = (o.get("card") or "").strip()
+        n = len(_card_tokens(card))
+        if card and not 3 <= n <= 7:
+            errs.append(f"opening card '{card}' has {n} words; it needs 3 to 7 (or \"\" for no card)")
+        if not card and (t.get("hook") or {}).get("card"):
+            errs.append("the template's hook has a card; every opening needs a card of 3 to 7 words")
+    send = (words.get("send_line") or "").strip()
+    if ask == "send_text_after":
+        n = len(send.split())
+        if not 5 <= n <= 12:
+            errs.append(f"send_line has {n} words; it needs 5 to 12")
+    elif send:
+        errs.append("send_line must be \"\" for this template's ask")
+    vote = words.get("vote")
+    if ask in ("spoken_vote", "text_vote"):
+        if not isinstance(vote, dict):
+            errs.append("vote is required: {question, yes, no}")
+        else:
+            for k in ("question", "yes", "no"):
+                n = len((vote.get(k) or "").split())
+                if not 1 <= n <= 6:
+                    errs.append(f"vote.{k} has {n} words; it needs 1 to 6")
+    elif vote:
+        errs.append("vote must be null for this template's ask")
+    cap = (words.get("caption") or "").strip()
+    if not cap or len(cap) > 300:
+        errs.append(f"caption is {len(cap)} characters; it needs 1 to 300 (a title hook, then 3-5 search words)")
+    if cap.count("#") > 2:
+        errs.append(f"caption has {cap.count('#')} hashtags; at most 2")
+
+    dur = float(t.get("duration_s") or 30)
+    seconds = words.get("seconds")
+    sec = length_s or seconds
+    if not length_s:
+        lo = max(min(cfg.get("length_auto_min_s", 20), 8 if dur < 20 else 20), round(0.6 * dur))
+        hi = min(cfg.get("length_auto_max_s", 120), round(1.4 * dur))
+        if not isinstance(seconds, int) or not lo <= seconds <= hi:
+            errs.append(f"seconds {seconds} must be between {lo} and {hi} (0.6x to 1.4x the template's {dur:.0f} s)")
+    if isinstance(sec, int) and sec > 0:
+        pace = float(t.get("pace_wps") or 2.0)
+        total = sum(len(_words(ln.get("text") or "")) for ln in lines)
+        lo_w, hi_w = round(sec * pace * 0.8), round(sec * pace * 1.10)
+        if not lo_w <= total <= hi_w:
+            errs.append(f"the script has {total} words; for {sec} seconds at the template's pace of {pace:.2f} words a "
+                        f"second it needs {lo_w} to {hi_w}. " + (f"Add at least {lo_w - total} words." if total < lo_w
+                                                                  else f"Cut at least {total - hi_w} words."))
+        nums = [x for ln in lines for x in re.findall(r"\S*\d\S*", ln.get("text") or "")]
+        known = set(digit_groups(known_text or ""))
+        bad = [x for x in nums if not all(g in known for g in digit_groups(x))]
+        lim = cfg.get("speech_invented_numbers_per_min_max", 4)
+        if bad and ve.numbers_per_min(len(bad), sec) > lim:
+            errs.append(f"{len(bad)} numbers ({', '.join(bad[:6])}) are not in the story or the research; at most "
+                        f"{lim} a minute may be invented. Use only numbers from the source.")
+    if errs:
+        raise ValueError("\n".join(errs))
+
+
 def _speakers_text(cast: list[dict]) -> str:
     return "\n".join(f"- {c['id']}: {c.get('name', c['id'])}, {c.get('role', '')}. {c.get('look', '')}".strip()
                      for c in cast) or "- (none; the narrator tells it)"
@@ -226,6 +368,8 @@ def write(story: str, cfg: dict, inp: dict, take: dict, research: dict | None, m
     cast_ids = {c["id"] for c in cast}
     known = _known_text(inp, research)
     strengths = strengths_of(cfg)
+    if common.template_mode(inp):
+        return _write_template(story, cfg, inp, take, research, model, cast, note, previous, round_no, known)
     variables = {
         "take": common.take_text(take), "speakers": _speakers_text(cast),
         "research": common.research_text(research), "model": common.model_text(model),
@@ -246,11 +390,37 @@ def write(story: str, cfg: dict, inp: dict, take: dict, research: dict | None, m
     return out
 
 
+def _write_template(story, cfg, inp, take, research, t, cast, note, previous, round_no, known) -> dict:
+    from reelgen import templates
+    if not isinstance(t, dict) or "ask" not in t:
+        t = templates.load(take["template"])
+    length_s = inp.get("length_s")
+    model_name, effort = common.model_for(cfg, "write")
+    cast_ids = {c["id"] for c in cast}
+    lg = (inp.get("kind") or {}).get("language")
+    variables = {
+        "take": common.take_text(take), "speakers": _speakers_text(cast), "research": common.research_text(research),
+        "template": templates.skeleton_text(t), "audience": common.audience(cfg, inp),
+        "kind": common.kind_text(inp.get("kind")), "length": template_length_text(cfg, length_s, t),
+        **language.prompt_vars(lg), "caption_script": CAPTION_SCRIPT[language.normalise(lg)],
+        "ask": ASK_TEXT[effective_ask(t)], "mechanic": common.mechanic_text(cfg, inp, "room_write.mechanic"),
+    }
+    out = common.llm(cfg, story).ask(
+        "room_t_write", variables, schema=TEMPLATE_SCHEMA, model=model_name, effort=effort, max_tokens=16000, retries=2,
+        validate=lambda w: validate_template_words(w, cast_ids, cfg, length_s, t, lg, known),
+        note=note, previous=previous)
+    if length_s:
+        out["seconds"] = length_s
+    common.write(story, f"words_r{round_no}.json", out)
+    return out
+
+
 def moments(words: dict) -> list[int]:
     lines = words.get("lines") or []
     if not lines:
         return []
-    idx = [0] + [i for i, ln in enumerate(lines) if ln.get("beat") == "point"] + [len(lines) - 1]
+    last = next((i for i in range(len(lines) - 1, -1, -1) if lines[i].get("beat") != "ask"), len(lines) - 1)
+    idx = [0] + [i for i, ln in enumerate(lines) if ln.get("beat") == "point"] + [last]
     seen: list[int] = []
     for i in idx:
         if i not in seen:

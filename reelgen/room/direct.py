@@ -139,7 +139,42 @@ def _share(part: dict, words: dict, where: list[tuple[str, int]], inp: dict) -> 
     part["mechanic"] = mech
 
 
-def build(words: dict, answer: dict, take: dict, inp: dict, language: str) -> tuple[dict, dict, dict]:
+def template_text(t: dict | None) -> str:
+    """The `{{template}}` slot of room_direct: the template's pictures and on-screen devices ("" for the classic room)."""
+    if not t:
+        return ""
+    beats = "\n".join(f"- {float(b.get('t0', 0)):g}-{float(b.get('t1', 0)):g} s [{b.get('role', '')}] {b.get('on_screen', '')}"
+                      for b in t.get("beats") or [])
+    devices = "; ".join(f"{d.get('device', '')}: {d.get('use', '')}" for d in t.get("on_screen") or [])
+    return ("\n## The reel whose skeleton this follows\n"
+            f"Its first picture: {(t.get('hook') or {}).get('first_picture', '')}\n"
+            f"What it puts on screen, beat by beat:\n{beats}\n"
+            f"Devices: {devices}\n"
+            "Use the same kinds of pictures and on-screen devices where they fit this story; our look and characters "
+            "stay ours.\n")
+
+
+def _template_part(part: dict, words: dict, t: dict) -> str:
+    from reelgen.room.writer import effective_ask
+    ask = effective_ask(t)
+    send, vote = (words.get("send_line") or "").strip(), words.get("vote") or None
+    is_vote = ask in ("spoken_vote", "text_vote")
+    part["template"] = t["id"]
+    part["ask"] = {"kind": ask, "text": send, "vote": vote}
+    part["hook_text"] = (words["openings"][0].get("card") or "")
+    part["cta_text"] = send if ask == "send_text_after" else ((vote or {}).get("question", "") if is_vote else "")
+    part["cta_kind"] = "vote" if is_vote else "send"
+    part["cta_silent"] = ask != "spoken_vote"
+    part["send_to"] = ""
+    if words.get("caption"):
+        part["caption"] = words["caption"]
+    for k in ("twist", "end_question", "pinned_comment"):
+        part.pop(k, None)
+    return ask
+
+
+def build(words: dict, answer: dict, take: dict, inp: dict, language: str,
+          template: dict | None = None) -> tuple[dict, dict, dict]:
     wl = words["lines"]
     scenes = []
     for k, sc in enumerate(answer["scenes"], 1):
@@ -153,7 +188,7 @@ def build(words: dict, answer: dict, take: dict, inp: dict, language: str) -> tu
                      "rehooks": [w["text"] for w in wl if w.get("beat") == "rehook"]},
             "hook": wl[0]["text"], "cliffhanger": "", "send_to": words.get("send_to", ""),
             "send_reason": answer["send_reason"], "takeaway": answer["takeaway"], "hud": answer["hud"],
-            "hook_text": openings[0]["card"], "cta_text": words.get("end_card", ""), "cta_kind": "send",
+            "hook_text": openings[0].get("card") or "", "cta_text": words.get("end_card", ""), "cta_kind": "send",
             "scenes": scenes}
     where = [(sc["id"], j) for sc in scenes for j in range(len(sc["lines"]))]
     disguises = [{"id": d["character"], "as": d["looks_like"],
@@ -161,7 +196,11 @@ def build(words: dict, answer: dict, take: dict, inp: dict, language: str) -> tu
                  for d in answer.get("disguises") or [] if 1 <= d.get("until_line", 0) <= len(where)]
     if disguises:
         part["disguises"] = disguises
-    _share(part, words, where, inp)
+    if template:
+        _template_part(part, words, template)
+        part["mechanic"] = str((inp or {}).get("mechanic") or "none")
+    else:
+        _share(part, words, where, inp)
     script = {"title": words["title"], "logline": take.get("point", ""), "language": language,
               "reel_kind": inp.get("kind"), "room": {"take": take.get("title", "")}, "parts": [part]}
 
@@ -179,10 +218,11 @@ def build(words: dict, answer: dict, take: dict, inp: dict, language: str) -> tu
         a = ans_open[n]
         variants.append({"angle": o["angle"], "replace_first": 0, "opening": [
             {"speaker": wl[0]["speaker"], "hinglish": o["line"], "devanagari": a["devanagari"],
-             "delivery": a["delivery"], "picture": a["picture"]}], "hook_text": o["card"], "why": ""})
+             "delivery": a["delivery"], "picture": a["picture"]}], "hook_text": o.get("card") or "", "why": ""})
     hooks = {"parts": [{"part": 1, "variants": variants, "main": 0, "claude_main": 0, "replace_first": 0,
                         "opening": variants[0]["opening"], "hook_text": variants[0]["hook_text"], "why": "",
-                        "cta": cta, "cta_after": cta_after, "cta_kind": "send", "cta_text": words.get("end_card", "")}]}
+                        "cta": cta, "cta_after": cta_after, "cta_kind": part["cta_kind"] if template else "send",
+                        "cta_text": part["cta_text"] if template else words.get("end_card", "")}]}
     return script, hooks, before
 
 
@@ -208,14 +248,18 @@ def run(story: str, cfg: dict, inp: dict, words: dict, bible: dict | None, take:
     first = names.get(words["lines"][0]["speaker"], words["lines"][0]["speaker"]).upper()
     openings = "\n".join(f"{n}. {first}: {o['line']} ({o['angle']})" for n, o in enumerate(words["openings"], 1))
     cast = {c["id"] for c in (bible or {}).get("characters") or []}
+    template = None
+    if common.template_mode(inp):
+        from reelgen import templates
+        template = templates.load(take["template"])
     variables = {"lines": common.lines_text(words, beats=True), "openings": openings, "bible": _bible_text(bible),
                  "kind": common.kind_text(inp.get("kind")), "point": take.get("point", ""),
-                 "transitions": ", ".join(TRANSITIONS),
+                 "transitions": ", ".join(TRANSITIONS), "template": template_text(template),
                  "mechanic": common.mechanic_text(cfg, inp, "room_direct.mechanic"), "line_fields": lang.prompt_vars(language)["line_fields"]}
     model, effort = common.model_for(cfg, "write")
     answer = common.llm(cfg, story).ask(
         "room_direct", variables, schema=SCHEMA, model=model, effort=effort, max_tokens=24000, retries=2,
         validate=lambda a: validate(a, words, cast, language))
-    script, hooks, before = build(words, answer, take, inp, language)
+    script, hooks, before = build(words, answer, take, inp, language, template)
     save(story, (script, hooks, before))
     return {"script": script, "hooks": hooks, "before": before}

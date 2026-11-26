@@ -211,6 +211,7 @@ def make_cuts(folder: Path, base: Path, plan: dict[str, Any], lines: list[dict[s
     t0 = story_end(plan, lines)
     cuts: dict[str, str] = {}
     errors: dict[str, str] = {}
+    template = bool(plan.get("template")) or any(c.get("kind") in ("send_after", "vote") for c in plan.get("cards") or [])
     for platform in PLATFORMS:
         out = folder / f"{folder.name}.{platform}.mp4"
         try:
@@ -218,6 +219,8 @@ def make_cuts(folder: Path, base: Path, plan: dict[str, Any], lines: list[dict[s
             # itself, so the old cut is always removed first
             out.unlink(missing_ok=True)
             ending = ending_for(channel, platform, end_question)
+            if template:        # a template part carries its own ask on screen: the base cut only (docs/templates.md)
+                ending = "follow"
             if ending == "reveal":
                 _, expected = reveal_cut(base, out, t0)
             elif ending == "question":

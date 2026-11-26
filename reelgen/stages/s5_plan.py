@@ -1653,6 +1653,8 @@ def plan_cards(part: dict, lines: list[dict], duration: float, read_cfg: dict | 
     three times (`readtime.read_seconds`), at most from the last line's start."""
     cards = []
     ordered = sorted(lines, key=lambda ln: ln["start"])
+    if part.get("template"):
+        return _template_cards(part, ordered, duration)
     outro_start = None
     if part.get("outro_text") and ordered:
         last_end = max(float(ln["end"]) for ln in ordered)
@@ -1686,6 +1688,39 @@ def plan_cards(part: dict, lines: list[dict], duration: float, read_cfg: dict | 
     if outro_start is not None:
         cards.append({"kind": "outro", "text": part["outro_text"], "start": round(outro_start, 3),
                       "end": round(duration, 3)})
+    return cards
+
+
+def _template_cards(part: dict, ordered: list[dict], duration: float) -> list[dict]:
+    """A template part's cards (docs/templates.md): the hook card when the opening has one, then the ask card by kind:
+    `send_text_after` (small text over the held last frame), `spoken_vote` (from the ask line) or `text_vote` (after the
+    last line): a split vote card. No twist, outro or cta card."""
+    cards = []
+    if part.get("hook_text") and ordered:
+        end = min(3.5, max(2.0, float(ordered[0]["end"]) + 0.3))
+        cards.append({"kind": "hook", "text": part["hook_text"], "start": 0.0, "end": round(min(end, duration), 3)})
+    ask = part.get("ask") or {}
+    kind = ask.get("kind")
+    if not ordered or kind not in ("send_text_after", "spoken_vote", "text_vote"):
+        return cards
+    last_end = max(float(ln["end"]) for ln in ordered)
+    after = min(last_end + OUTRO_GAP, max(0.0, duration - 1.0))
+    if kind == "send_text_after":
+        if ask.get("text"):
+            cards.append({"kind": "send_after", "text": ask["text"], "start": round(after, 3),
+                          "end": round(duration, 3)})
+        return cards
+    vote = ask.get("vote") or {}
+    if not vote.get("question"):
+        return cards
+    start = after
+    if kind == "spoken_vote":
+        at = next((ln for ln in ordered if _line_beat(part, ln.get("scene"), ln.get("i")) == "cta"), ordered[-1])
+        start = float(at["start"])
+    english = str(part.get("language") or "") == "english"
+    cards.append({"kind": "vote", "question": vote["question"], "yes": vote.get("yes", ""), "no": vote.get("no", ""),
+                  "comment": "COMMENT YOUR ANSWER" if english else "COMMENT KARO",
+                  "start": round(start, 3), "end": round(duration, 3)})
     return cards
 
 
@@ -1764,6 +1799,7 @@ def run_series(job: Job, cfg: dict) -> None:
             "fps": cfg.get("fps", 30), "duration": duration, "part_label": select.get("part_label", "PART 1"),
             "title": select.get("title") or bible["story"]["title"], "shots": shots, "captions": captions,
             "cards": plan_cards(part, lines, duration, read_cfg=read_cfg(cfg, ctx.get("strengths"))),
+            "template": part.get("template"),
             "beats": beat_times(part, lines),
             "rulebook_version": (cfg.get("rulebook") or {}).get("version") or rulebook.version(),
             "reel_kind": cfg.get("reel_kind")}

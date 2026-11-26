@@ -203,6 +203,30 @@ def _preset_channel_narrator(story_id: str, channel: dict[str, Any]) -> None:
         story_audio.preset_narrator(story_id, narrator)
 
 
+def _template_choice(req: CreateStoryRequest, channel: dict[str, Any] | None, room: bool) -> tuple[bool, str | None]:
+    """(from_templates, template) for a new story (docs/templates.md): only a room story can be written on templates;
+    None means on when the channel (else the genre) has templates."""
+    from reelgen import templates   # lazily: templates imports the room's helpers
+    if not room:
+        if req.template:
+            raise ValueError("Only a writers'-room story can be written on a template")
+        return False, None
+    if req.template:
+        try:
+            templates.load(req.template)
+        except (KeyError, FileNotFoundError, ValueError) as exc:
+            raise ValueError(f"There is no template {req.template!r}") from exc
+        return True, req.template
+    if req.from_templates is not None:
+        return bool(req.from_templates), None
+    genre = (channel or {}).get("genre")
+    try:
+        found = templates.for_story((channel or {}).get("id"), genre)
+    except Exception:
+        found = []
+    return bool(found), None
+
+
 def create_story(req: CreateStoryRequest) -> Story:
     _check_production(req.production)
     channel = None
@@ -235,6 +259,7 @@ def create_story(req: CreateStoryRequest) -> Story:
     room = (req.writer or ("room" if req.parts == 1 else "classic")) == "room"   # one part: the writers' room (0024)
     if room and req.parts != 1:
         raise ValueError("The writers' room writes one-part reels for now; use the classic writer for a series")
+    on_templates, forced_template = _template_choice(req, channel, room)
     if source.kind != "brief" and not room:   # the classic writer outlines only a brief
         steps["outline"].update(status="approved", note="Skipped", updated_at=stamp, approved_at=stamp)
     if room:                                   # the room's judges read the script: no retention rewrites
@@ -251,6 +276,7 @@ def create_story(req: CreateStoryRequest) -> Story:
         raw["channel"] = channel["id"]
     if req.mechanic != "none":
         raw["mechanic"] = req.mechanic
+    raw["from_templates"], raw["template"] = on_templates, forced_template
     write_json(story_dir(story_id) / "story.json", raw)
     if channel:
         _preset_channel_narrator(story_id, channel)
@@ -342,7 +368,8 @@ def reel_kind(raw: dict[str, Any]) -> dict[str, str | None]:
             genre = channels.get_channel(raw["channel"]).get("genre") or genre
         except KeyError:
             pass
-    return rulebook.kind_of(k.get("format"), k.get("production"), raw.get("language"), genre)
+    writer = "template" if raw.get("writer") == "room" and raw.get("from_templates") else raw.get("writer")
+    return rulebook.kind_of(k.get("format"), k.get("production"), raw.get("language"), genre, writer)
 
 
 def chosen_length(raw: dict[str, Any]) -> int | None:
@@ -561,7 +588,8 @@ def _summary_fields(raw: dict[str, Any]) -> dict[str, Any]:
             "length_chosen": chosen_length(raw),
             "writer": "room" if raw.get("writer") == "room" else "classic", "telling": raw.get("telling") or "",
             "cast_from": raw.get("cast_from"), "format": reel_kind(raw)["format"], "production": reel_kind(raw)["production"],
-            "channel": raw.get("channel"), "mechanic": raw.get("mechanic") or "none", "genre": reel_kind(raw)["genre"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
+            "channel": raw.get("channel"), "from_templates": bool(raw.get("from_templates")),
+            "template": raw.get("template"), "mechanic": raw.get("mechanic") or "none", "genre": reel_kind(raw)["genre"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
             "updated_at": raw["updated_at"], "steps": _step_states(raw)}
 
 

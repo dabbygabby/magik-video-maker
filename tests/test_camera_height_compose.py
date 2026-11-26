@@ -130,7 +130,7 @@ def test_the_page_is_the_one_the_code_before_this_change_made(job, tmp_path, rul
     composer.assemble(job, cfg, copy.deepcopy(PLAN2), copy.deepcopy(bible), creative2(), tmp_path / "new")
     # later additions that every page carries and that have nothing to do with heights: the twist card's style
     # (channels-and-sharing, 26 Nov)
-    later = lambda s: re.sub(r"\n *\.card\.twist[^}]*\}", "", s)  # noqa: E731
+    later = lambda s: re.sub(r"\n *\.card\.(?:twist|send_after|vote)[^}]*\}", "", s)  # noqa: E731
     assert later((tmp_path / "old/index.html").read_text()) == later((tmp_path / "new/index.html").read_text())
 
 

@@ -383,6 +383,9 @@ def room(
     length: Optional[int] = typer.Option(None, "--length", help="Seconds; leave out to let the story decide."),
     take: Optional[int] = typer.Option(None, "--take", help="Which take to write (1-3); default: the recommended one."),
     stage: str = typer.Option("all", "--stage", help="plan (research, model reel, takes) | write | all"),
+    channel: Optional[str] = typer.Option(None, "--channel", help="A channel id: its audience, genre and templates (decision 0048)."),
+    template: Optional[str] = typer.Option(None, "--template", help="Write on this template (every take); needs --channel."),
+    no_templates: bool = typer.Option(False, "--no-templates", help="Model on the reel study even when the channel has templates."),
 ) -> None:
     """The writers' room (decision 0024): research, a winning reel to model on, three takes, then the words written
     alone, judged like a viewer and next to the winner, rewritten from their notes and directed. See docs/writers-room.md."""
@@ -393,7 +396,18 @@ def room(
     from reelgen import rulebook
     from reelgen.room import common, run as room_run, takes as room_takes
     from reelgen.transcript import load_transcript
-    kind = rulebook.kind_of(format, "animation", language)
+    ch = None
+    tids: list[str] = []
+    if channel:
+        from reelgen import channels, templates
+        ch = channels.get_channel(channel)
+        if not no_templates:
+            tids = [t["id"] for t in templates.for_story(channel, ch.get("genre"))]
+            if template and template not in tids:
+                raise typer.BadParameter(f"{template} is not one of the channel's templates: {', '.join(tids) or 'none'}")
+    elif template:
+        raise typer.BadParameter("--template needs --channel")
+    kind = rulebook.kind_of(format, "animation", language, (ch or {}).get("genre"), "template" if tids else "room")
     cfg = rulebook.for_kind(cfg, kind)
     say = lambda m: console.print(f"[dim]room[/dim] {m}", highlight=False)  # noqa: E731
     try:
@@ -402,7 +416,8 @@ def room(
             if not (brief or transcript):
                 raise StageError("give --brief or --transcript")
             source = brief or " ".join(s["text"] for s in load_transcript(transcript))
-            inp = room_run.room_input(story, source, "brief" if brief else "transcript", kind, telling, None, length)
+            inp = room_run.room_input(story, source, "brief" if brief else "transcript", kind, telling,
+                                      (ch or {}).get("audience") or None, length, templates=tids, template=template)
             out = room_run.plan_story(story, cfg, inp, say)
             for n, tk in enumerate(out["takes"]["takes"], 1):
                 mark = " (recommended)" if n - 1 == out["takes"]["recommended"] else ""
@@ -782,6 +797,69 @@ def camera_playbook_cmd(
     kind = {k: v for k, v in (("format", format_), ("production", production)) if v} or None
     text = cp.prompt_text(cp.for_look(look), cp.for_kind(kind) if kind else None)
     Console().print(text or "Nothing measured for this look and kind.", highlight=False, markup=False)
+
+
+template_app = typer.Typer(help="Templates (decision 0048): winning reels read into skeletons stories are written on.")
+app.add_typer(template_app, name="template")
+
+
+@template_app.command("add")
+def template_add(
+    urls: list[str] = typer.Argument(..., help="Instagram reel or YouTube Short links."),
+    channel: list[str] = typer.Option([], "--channel", help="Channel id that writes on it (repeatable)."),
+) -> None:
+    """Download, transcribe and read each reel into a template."""
+    from reelgen import templates
+    load_env()
+    cfg = load_config()
+    console = Console()
+    for u in urls:
+        try:
+            t = templates.add(u, list(channel), cfg, step=lambda m: console.print(f"[dim]template[/dim] {m}", highlight=False))
+            console.print(f"[green]{t['id']}[/green] {t['name']} ({t['duration_s']} s, {t['told_by']}, hook {t['hook']['type']})", highlight=False)
+        except (ValueError, RuntimeError, StageError) as e:
+            console.print(f"[red]error:[/red] {u}: {e}", highlight=False)
+            raise typer.Exit(1)
+
+
+@template_app.command("list")
+def template_list(channel: Optional[str] = typer.Option(None, "--channel")) -> None:
+    """Show the templates."""
+    from reelgen import templates
+    table = Table()
+    for c in ("id", "name", "account", "likes", "comments", "seconds", "told by", "hook", "ending", "ask"):
+        table.add_column(c)
+    for t in templates.list_templates(channel=channel):
+        st = t.get("stats") or {}
+        table.add_row(t["id"], t.get("name") or "", t.get("account") or "", str(st.get("likes")), str(st.get("comments")),
+                      str(t.get("duration_s")), t.get("told_by") or "", (t.get("hook") or {}).get("type") or "",
+                      (t.get("ending") or {}).get("type") or "", (t.get("ask") or {}).get("kind") or "")
+    Console().print(table)
+
+
+@template_app.command("show")
+def template_show(tid: str = typer.Argument(...)) -> None:
+    """Print a template's skeleton and every line it says."""
+    from reelgen import templates
+    try:
+        print(templates.skeleton_text(templates.load(tid), words=True))
+    except KeyError:
+        Console().print(f"[red]error:[/red] no template {tid}")
+        raise typer.Exit(1)
+
+
+@template_app.command("reread")
+def template_reread(tid: str = typer.Argument(...)) -> None:
+    """Read the kept media again (after a prompt change)."""
+    from reelgen import templates
+    load_env()
+    console = Console()
+    try:
+        t = templates.reread(tid, load_config(), step=lambda m: console.print(f"[dim]template[/dim] {m}", highlight=False))
+    except (KeyError, RuntimeError, StageError) as e:
+        console.print(f"[red]error:[/red] {e}")
+        raise typer.Exit(1)
+    console.print(f"[green]{t['id']}[/green] {t['name']}")
 
 
 @app.command("sound-profile")

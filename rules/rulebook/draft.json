@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -357,6 +357,27 @@
    "title": "Writers' room: the story's mechanic (director)",
    "joiner": "\n",
    "after": ""
+  },
+  "room_t_takes.rules": {
+   "prompt": "room_t_takes",
+   "step": "script",
+   "title": "On a template: the three takes",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_t_write.rules": {
+   "prompt": "room_t_write",
+   "step": "script",
+   "title": "On a template: the writer",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_t_judge.rules": {
+   "prompt": "room_t_vs_template",
+   "step": "script",
+   "title": "On a template: the judge next to the reel",
+   "joiner": "\n",
+   "after": "\n\n"
   }
  },
  "groups": {
@@ -2016,7 +2037,12 @@
    "title": "The reveal is a punch-in with the hook number",
    "source": "research",
    "evidence": "Retention rules 1-7 from the short-video research report (2026-11-19, CLAUDE.md).",
-   "kinds": {},
+   "kinds": {
+    "writer": [
+     "classic",
+     "room"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -2031,6 +2057,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Edited: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
     }
    ]
   },
@@ -2062,7 +2093,12 @@
    "title": "Big reacting faces and no long wides early",
    "source": "research",
    "evidence": "Retention rules 1-7 from the short-video research report (2026-11-19, CLAUDE.md).",
-   "kinds": {},
+   "kinds": {
+    "writer": [
+     "classic",
+     "room"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -2077,6 +2113,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Edited: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
     }
    ]
   },
@@ -3685,7 +3726,12 @@
    "title": "In the first 20 seconds every shot is a close or medium shot of a large, expressive face that…",
    "source": "reel_study",
    "evidence": "Reel study E08 (confirmed): held in 86% of 7 checks. Approved on Script improvements (playbook v1, 21 Nov 2026): Close and medium shots of expressive faces for the first 20 s, with wide shots of 2 s at most, would extend your hook-picture rule. Skip the 'looks at camera' part, which is for talking heads.",
-   "kinds": {},
+   "kinds": {
+    "writer": [
+     "classic",
+     "room"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -3715,6 +3761,11 @@
      "version": 5,
      "date": "2026-11-22",
      "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
+    },
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Edited: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
     }
    ],
    "strength": "should"
@@ -6373,7 +6424,12 @@
    "title": "A face in the first shot, no empty wide shots early",
    "source": "channel_data",
    "evidence": "TheRedRiverr's six horror Shorts (Jungle Ki Awaaz 1-3, Nainital Horror 1-3), YouTube Studio curves and an Instagram insights screen recording, read 25 Nov 2026 (performance/theredriverr/2026-11-25/findings.md, local). The two costliest early lines played over wide shots with nobody in frame (Nainital Horror 2 at 4.6 s, Jungle Ki Awaaz 1 at 7.4 s); Jungle Ki Awaaz 2 opened on the elder's close-up and kept the most viewers. SpeakEZ, 19 Nov: the leave points lined up with shots that had no face in focus.",
-   "kinds": {},
+   "kinds": {
+    "writer": [
+     "classic",
+     "room"
+    ]
+   },
    "status": "active",
    "strength": "should",
    "placements": [
@@ -6390,6 +6446,11 @@
      "version": 7,
      "date": "2026-11-25",
      "change": "Added: TheRedRiverr retention lessons (25 Nov 2026): the line after the opening moves it forward, open on what happened, a face first, the last spoken line belongs to the story"
+    },
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Edited: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
     }
    ]
   },
@@ -7713,6 +7774,379 @@
      "version": 23,
      "date": "2026-11-26",
      "change": "Added: Share moments (twist card, end question, caption, pinned comment) and the four mechanics (spot it, POV choice, comments decide, guess)"
+    }
+   ]
+  },
+  {
+   "id": "tpl.hook-premise",
+   "title": "The hook raises one question; it never tells what happened",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Five of the six open on a premise; the one that opened on a summary of the event got the fewest likes and comments by far.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 10,
+     "text": "- **The hook raises one question; it never tells what happened.** Each take opens on a rule, a belief, an impossible fact or a threat from its own world. A take that opens by summing up the event gives the story away."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 10,
+     "text": "- **The hook raises one question; it never tells what happened.** The first line is a rule, a belief, an impossible fact or a threat from this story's world (\"11 towers, 10 guards\"; \"when the dogs cry at night, don't say anyone's name\"; \"she disappeared last summer\"). A first line that sums up the event (\"On my wedding night my husband called me by another woman's name...\") gives the story away."
+    },
+    {
+     "section": "room_t_judge.rules",
+     "order": 10,
+     "text": "- Mark the hook down hard when the first line sums up what happened instead of raising one question."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.ending-turns-hook",
+   "title": "The ending turns the hook's own words, and stops",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Naam Mat Lena ends on the forbidden name, Tower 11 on the count of 11 out of 10, The missing girl on 'and I know they have too', Granite Waves on 'tired of pretending I don't see them'; Laal Choodiyan buried its best line and kept talking.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 20,
+     "text": "- **The ending turns the take's own hook** (the forbidden thing happens, the count breaks, the one you trusted is part of it), and the take stops there."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 20,
+     "text": "- **The last line turns the hook's own words, and the reel stops there.** The forbidden name is said, the count breaks, the girl they call dead is seen. No explanation, no moral, no recap after it."
+    },
+    {
+     "section": "room_t_judge.rules",
+     "order": 20,
+     "text": "- Mark the ending down hard when anything is said after the line that turns the hook, or when the ending doesn't answer to the hook at all."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.one-situation",
+   "title": "One night, one place, one ordinary want",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Every winning reel is one situation told as it happens; our weakest script read five rules out as a list.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 30,
+     "text": "- **One night, one place, one ordinary person with an ordinary want** (to see a girlfriend, to keep a job for the free house, to finish some work); the horror gets in the way of that want. Never a list of rules or facts read out."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 30,
+     "text": "- **One night, one place, one ordinary person with an ordinary want,** said early and simply; the horror gets in the way of it."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.one-rule",
+   "title": "Rules are handed over in one breath; the story tests one",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Tower 11 and Granite Waves give three rules in one go and test one; Naam Mat Lena gives one.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 40,
+     "text": "- **At most three rules, handed over in one breath inside the story** (an old hand, a grandmother), and the story breaks or tests one of them."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 40,
+     "text": "- **At most three rules, given in one breath by someone in the story,** never read to the camera one by one; the story breaks or tests one of them."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.open-loops",
+   "title": "Leave questions open",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). The lonely dhaba answers none of the five questions it raises and got 2.6K comments.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.rules",
+     "order": 50,
+     "text": "- **Leave questions open.** About every 10 seconds the viewer should be asking something the reel hasn't answered (why is the road this strange, why is he different when he comes back, how does the old man know). Some are never answered: people comment their theories."
+    },
+    {
+     "section": "room_t_judge.rules",
+     "order": 50,
+     "text": "- Note any line that answers a question the reel should have left open."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.personal-climax",
+   "title": "The climax is personal and physical",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Tower 11: a knock on his own trapdoor and his own voice on the wireless; Naam Mat Lena: his own name.",
+   "kinds": {
+    "writer": [
+     "template"
+    ],
+    "genre": [
+     "horror",
+     "mystery"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.rules",
+     "order": 60,
+     "text": "- **The climax is personal and physical:** under their feet, in their own voice, their own name, behind their own locked door."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.humour-first",
+   "title": "A light joke early makes the hero likeable",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Two of the six (Tower 11, Granite Waves) open the hero with a joke; both drew the most comments.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "idea",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 70,
+     "text": "- **A light, true-to-life joke early** can make the viewer like the hero before it turns, and gives people a reason to send it."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 70,
+     "text": "- **A light, true-to-life joke early** (a salesman who shouts 'sale!' into the guards' wireless; 'I'd rather take the scenic route') makes the viewer like the hero before it turns."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.leave-room",
+   "title": "Leave room for the sound",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). The six speak at 1.5-2.1 words a second including silences, 6-8 words a sentence, 10-24 % of sentences 1-3 words.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.rules",
+     "order": 80,
+     "text": "- **Leave room for the sound.** Short sentences (6-8 words on average). A short fragment as a beat after a full sentence is welcome (\"Dheemi. Saaf.\" \"Mera naam.\"); a line made only of notes or headlines is not."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.first-person",
+   "title": "Told by the one it happened to",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Four of the five spoken reels are first person; the fifth is pure dialogue.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 90,
+     "text": "- **Told by the one it happened to** (\"main\", \"meri dadi\") unless the skeleton is pure dialogue or an outside narrator."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 90,
+     "text": "- **Told by the one it happened to** (\"main\", \"meri dadi\", \"mere dost\") unless the skeleton is pure dialogue or an outside narrator: it makes it feel true."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.asks-out-of-story",
+   "title": "No spoken ask, except a vote the next part follows",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Three of the six ask nothing, one shows a send line as text after the end, one speaks a yes/no vote that decides Part 2 (4.8K comments); the one that spoke 'follow for Part 2' was the weakest.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.rules",
+     "order": 100,
+     "text": "- **No line asks for anything** (follow, send, comment, like) except a spoken yes/no vote when the next part really follows the answer. A send line is text after the story, never spoken."
+    },
+    {
+     "section": "room_t_judge.rules",
+     "order": 100,
+     "text": "- Any spoken follow, send or like request is a fix (only a yes/no vote that decides the next part may be spoken)."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.pictures-follow-the-reel",
+   "title": "The pictures follow the template's reel",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). The winners open on a crying dog's eye, a missing poster, a map with a red 11, a dark doorway; not on a face.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_direct.rules",
+     "order": 15,
+     "text": "- **The pictures follow the skeleton's reel.** Open on its kind of first picture (the threat, the odd thing, a close-up of what the hook names), which need not be a face; use its on-screen devices (coloured key words, labels, a counter, sound words) where this story has the same moments."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
     }
    ]
   }

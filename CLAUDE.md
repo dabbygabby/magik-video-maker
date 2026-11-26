@@ -307,6 +307,18 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > (studio stories and terminal series) are never retold. The creator approves on the studio's Weekly plan page and an
 > approved idea becomes a story (channel defaults, format, mechanic, brief), nothing run. `library/channel_plans/`.
 
+> Decided 2026-11-26 (templates, ADR 0048, docs/templates.md): the creator picks winning reels and each is read once
+> into a **template**, its skeleton (hook type and shape, want, beats with times, open loops, climax, ending, ask,
+> on-screen devices, measured pace; `reelgen/templates.py`, `prompts/template_read.md`, `library/templates/<id>/`,
+> studio Templates page, `reelgen template add`). A writers'-room story whose channel has templates is written on them
+> (`from_templates`, `template`): three takes each on one template, the writer follows the chosen skeleton beat by beat
+> with an original world and lines (`room_t_*` prompts), the judge compares it to the reel and lists anything copied.
+> The rules for these stories come only from the templates (kind dimension `writer`: classic | room | template; rules
+> `tpl.*`, rulebook v24); face-first and the faces-in-20-s storyboard rules no longer apply to them. Asks go where the
+> winners put them: none, a send line as text after the end (`send_after` card), or a spoken yes/no vote only when
+> the next part follows it (split `vote` card); no follow outro, no twist card. The weekly plan pitches ideas on named
+> templates instead of forcing test formats. Channels without templates are unchanged.
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

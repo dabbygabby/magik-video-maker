@@ -438,6 +438,8 @@ export interface CreateStoryRequest {
   telling?: string; // one-part stories: how the creator would tell it
   channel?: string | null; // the channel this story belongs to
   mechanic?: StoryMechanic; // default none
+  from_templates?: boolean; // one-part room stories: write on a winning reel's skeleton (default true when the channel has templates)
+  template?: string | null; // force this template; null = Claude picks 3
   cast_from?: string | null; // start from this story's cast and sets (same look; its cast must be drawn); omit = a new cast
   source: { kind: "transcript"; transcript: string } | { kind: "brief"; brief: string };
 }
@@ -670,6 +672,7 @@ export interface RoomFact {
 }
 
 export interface RoomModel {
+  mode?: "template"; // absent = a reel-study reel
   reel: string;
   why: string;
   format: string;
@@ -677,6 +680,8 @@ export interface RoomModel {
   views: number;
   duration: number;
   structure: string;
+  templates?: string[]; // mode "template": the 3 template ids
+  fit?: { id: string; why: string }[];
 }
 
 export interface RoomTake {
@@ -689,6 +694,9 @@ export interface RoomTake {
   send_to: string;
   uses: string[];
   shape: string;
+  template?: string; // the template this take is written on
+  template_name?: string;
+  map?: string; // how the story fills the skeleton
 }
 
 export interface RoomRound {
@@ -1899,7 +1907,7 @@ export interface StudyJobDetailsRequest {
 
 // ---- Rules (the single rulebook) ----
 
-export type RuleSource = "creator" | "channel_data" | "research" | "reel_study";
+export type RuleSource = "creator" | "channel_data" | "research" | "reel_study" | "template_reels";
 export type RuleStep = "script" | "hooks" | "retention" | "cast" | "storyboard" | "voices" | "sound" | "animation";
 
 export interface RulePlacement {
@@ -1933,7 +1941,7 @@ export interface RuleCheck {
   row?: { low?: number; high?: number; median?: number; n?: number };
 }
 
-export type KindDimension = "format" | "production" | "language" | "genre";
+export type KindDimension = "format" | "production" | "language" | "genre" | "writer";
 export type KindFilter = Partial<Record<KindDimension, string>>; // one chosen value per dimension
 export type RuleKinds = Partial<Record<KindDimension, string[]>>;
 

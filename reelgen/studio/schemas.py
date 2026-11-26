@@ -427,6 +427,8 @@ class StorySummary(BaseModel):
     production: str = "animation"
     channel: str | None = None       # the channel this story belongs to (library/channels)
     mechanic: StoryMechanic = "none"  # the story's mechanic (spot it, POV choice, ...); "none" for older stories
+    from_templates: bool = False     # written on a winning reel's skeleton (docs/templates.md)
+    template: str | None = None      # the one template the creator forced
     genre: str | None = None         # the channel's genre (None without a channel)
     origin: Literal["studio", "terminal"]
     current: StepName
@@ -461,6 +463,8 @@ class CreateStoryRequest(BaseModel):
     writer: Literal["room", "classic"] | None = None    # None: the writers' room for one part, classic for a series
     cast_from: str | None = None    # start from this story's cast and sets, drawings and all (decision 0025)
     channel: str | None = None      # the channel it belongs to (the frontend pre-fills the rest from it)
+    from_templates: bool | None = None   # None: on when a room story's channel has templates
+    template: str | None = None          # force one template id
     mechanic: StoryMechanic = "none"
     source: TranscriptSource | BriefSource = Field(discriminator="kind")
 
@@ -686,10 +690,21 @@ class RoomTake(BaseModel):
     send_to: str = ""
     uses: list[str] = Field(default_factory=list)
     shape: str = ""
+    template: str | None = None       # on templates: the template this take follows
+    template_name: str | None = None
+    map: str | None = None            # how the story fills the template's skeleton
+
+
+class RoomTemplateFit(BaseModel):
+    id: str
+    why: str = ""
 
 
 class RoomModelReel(BaseModel):
-    reel: str
+    reel: str = ""
+    mode: str | None = None           # "template" when written on templates
+    templates: list[str] = Field(default_factory=list)
+    fit: list[RoomTemplateFit] = Field(default_factory=list)
     why: str = ""
     format: str = ""
     language: str = ""
@@ -1253,7 +1268,7 @@ class StudyJobDetailsRequest(BaseModel):
 
 # ------------------------------------------------------------------------------------------ Rules (decision 0022)
 
-RuleSource = Literal["creator", "channel_data", "research", "reel_study"]
+RuleSource = Literal["creator", "channel_data", "research", "reel_study", "template_reels"]
 RuleStep = Literal["script", "hooks", "retention", "cast", "storyboard", "voices", "sound", "animation"]
 
 

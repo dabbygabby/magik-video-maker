@@ -33,6 +33,7 @@ WHISPER_TAG = "[whispers] "
 
 LEAD_IN = 0.3
 TAIL = 0.8
+_TAIL0 = TAIL     # configure() restarts from this, so one part's card padding never leaks into the next
 LINE_GAP = 0.25
 SCENE_GAP = 0.6
 SUDDEN_EXTRA = 0.35
@@ -80,7 +81,7 @@ def configure(cfg: dict) -> None:
     """Pacing from config: the clone reads ~2.2 words/s at speed 1.0 (Part 1 came out 86 s for a 60 s target)."""
     global LEAD_IN, TAIL, LINE_GAP, SCENE_GAP, SUDDEN_EXTRA
     LEAD_IN = float(cfg.get("voice_lead_in", LEAD_IN))
-    TAIL = float(cfg.get("voice_tail", TAIL))
+    TAIL = float(cfg.get("voice_tail", _TAIL0))
     LINE_GAP = float(cfg.get("voice_line_gap", LINE_GAP))
     SCENE_GAP = float(cfg.get("voice_scene_gap", SCENE_GAP))
     SUDDEN_EXTRA = float(cfg.get("voice_sudden_extra", SUDDEN_EXTRA))
@@ -450,6 +451,7 @@ def _synthesize_takes(job: Job, cfg: dict, lines: list[dict], voice_id: str, vdi
 
 # ---------------------------------------------------------------- main entry
 def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
+    global TAIL
     lines = flatten_lines(part)
     voice_id = part.get("voice_id") or cfg.get("narrator_voice_id")
     if not voice_id:
@@ -465,8 +467,20 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
         if voices.get(ln["speaker"]) and k not in own:
             ln["narrated"] = True
         ln["voice"] = voice_for(ln, voices, voice_id)
-    if part.get("outro_text"):          # the black "Follow for Part N" card needs silence after the last line
-        global TAIL
+    if part.get("template"):            # a template part's ask card needs silence to be read (docs/templates.md)
+        from reelgen import readtime
+        ask = part.get("ask") or {}
+        kind = ask.get("kind")
+        if kind == "send_text_after":
+            secs = max(2.0, readtime.read_seconds(str(ask.get("text") or ""), cfg))
+        elif kind == "text_vote":
+            v = ask.get("vote") or {}
+            secs = max(4.0, readtime.read_seconds(" ".join(str(v.get(k) or "") for k in ("question", "yes", "no")), cfg))
+        else:
+            secs = 0.0
+        if secs:
+            TAIL = max(TAIL, secs + OUTRO_PAD)
+    elif part.get("outro_text"):          # the black "Follow for Part N" card needs silence after the last line
         secs = float(cfg.get("outro_seconds") or 0)
         # long enough to read the card three times while its rule is published (decision 0039)
         from reelgen import readtime, scriptgen

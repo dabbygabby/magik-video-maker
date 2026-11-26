@@ -217,3 +217,16 @@ def test_a_narrated_quote_is_read_and_taken_with_the_narrator():
     assert voice_for(lines[1], {"ammi": "VA"}, "N") == "N"
     assert voice_for(lines[2], {"ammi": "VA"}, "N") == "VA"
     assert take_units(lines, {"ammi": "VA"}, "N") == [[0, 1], [2]]
+
+
+def test_template_part_pads_silence_for_its_ask_card(job, fake_tts):
+    base = voice.synthesize_part(job, CFG, PART)["duration"]
+    def dur(ask, **extra):
+        part = json.loads(json.dumps(PART)) | {"template": "t1", "ask": ask} | extra
+        return voice.synthesize_part(job, CFG, part)["duration"]
+    send = dur({"kind": "send_text_after", "text": "Send this to a friend", "vote": None})
+    assert send >= base + 1.5
+    vote = dur({"kind": "text_vote", "text": "", "vote": {"question": "Q?", "yes": "A", "no": "B"}})
+    assert vote >= base + 3.0
+    assert dur({"kind": "spoken_vote", "text": "", "vote": {"question": "Q?", "yes": "A", "no": "B"}}) == pytest.approx(base, abs=0.01)
+    assert dur({"kind": "none", "text": "", "vote": None}) == pytest.approx(base, abs=0.01)

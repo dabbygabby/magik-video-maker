@@ -80,7 +80,71 @@ def build(reel_id: str, why: str, also: list[str], runs=STUDY) -> dict:
     }
 
 
+PICK_SCHEMA = {
+    "type": "object", "additionalProperties": False, "required": ["templates", "why", "fit"],
+    "properties": {"templates": {"type": "array", "items": {"type": "string"}}, "why": {"type": "string"},
+                   "fit": {"type": "array", "items": {
+                       "type": "object", "additionalProperties": False, "required": ["id", "why"],
+                       "properties": {"id": {"type": "string"}, "why": {"type": "string"}}}}},
+}
+
+
+def _pick_validator(ids: set[str]):
+    def validate(data: dict) -> None:
+        errs = []
+        got = list(data.get("templates") or [])
+        if len(got) != 3:
+            errs.append(f"give exactly 3 template ids, got {len(got)}")
+        bad = [t for t in got if t not in ids]
+        if bad:
+            errs.append(f"unknown template ids {bad}; use only {sorted(ids)}")
+        if len(ids) >= 3 and len(set(got)) != len(got):
+            errs.append("the 3 templates must be different")
+        if errs:
+            raise ValueError("\n".join(errs))
+    return validate
+
+
+def _template_block(t: dict) -> str:
+    st = t.get("stats") or {}
+    hook, end, ask = t.get("hook") or {}, t.get("ending") or {}, t.get("ask") or {}
+    return (f"### {t['id']}: {t.get('name', '')} (@{t.get('account', '')})\n"
+            f"{st.get('likes', 0)} likes, {st.get('comments', 0)} comments, {t.get('duration_s', 0)} seconds, told by "
+            f"{t.get('told_by', '')}\nHook: {hook.get('type', '')}: {hook.get('shape', '')}\n"
+            f"Premise: {t.get('premise', '')}\nEnding: {end.get('type', '')}: {end.get('shape', '')}\n"
+            f"Ask: {ask.get('kind', '')}")
+
+
+def pick_templates(story: str, cfg: dict, inp: dict, research: dict | None) -> dict:
+    """Template mode: three templates (one per take) from the story's candidates; a forced one skips the model."""
+    from reelgen import templates
+    if inp.get("template"):
+        t = inp["template"]
+        data = {"mode": "template", "templates": [t, t, t], "why": "chosen by the creator", "fit": []}
+        common.write(story, "model.json", data)
+        return data
+    cands = [templates.load(i) for i in inp.get("templates") or []]
+    ids = {c["id"] for c in cands}
+    if not ids:
+        raise ValueError("there are no templates to write on")
+    desc = inp["source"][:3000]
+    if inp.get("telling"):
+        desc += f"\n\nThe creator's telling: {inp['telling']}"
+    if research and research.get("topic"):
+        desc += f"\n\nWhat it is about: {research['topic']}"
+    variables = {"story": desc, "kind": common.kind_text(inp["kind"]), "audience": common.audience(cfg, inp),
+                 "templates": "\n\n".join(_template_block(c) for c in cands)}
+    model, effort = common.model_for(cfg, "pick")
+    ans = common.llm(cfg, story).ask("room_t_pick", variables, schema=PICK_SCHEMA, model=model, effort=effort,
+                                     max_tokens=2000, validate=_pick_validator(ids), retries=2)
+    data = {"mode": "template", "templates": list(ans["templates"]), "why": ans["why"], "fit": list(ans["fit"])}
+    common.write(story, "model.json", data)
+    return data
+
+
 def run(story: str, cfg: dict, inp: dict, research: dict | None) -> dict:
+    if common.template_mode(inp):
+        return pick_templates(story, cfg, inp, research)
     cands = candidates(inp["kind"], inp.get("exclude_reels") or ())
     if not cands:
         raise ValueError("the reel study has no reels to model on")

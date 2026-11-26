@@ -30,11 +30,18 @@ export const PRODUCTIONS: KindOption[] = [
   { value: "mixed", label: "Mixed", disabled: true },
 ];
 
+export const WRITERS: KindOption[] = [
+  { value: "classic", label: "Classic writer" },
+  { value: "room", label: "Writers' room" },
+  { value: "template", label: "On a template" },
+];
+
 export const KIND_DIMENSIONS: { key: KindDimension; title: string; every: string; options: KindOption[] }[] = [
   { key: "format", title: "Format", every: "every format", options: FORMATS },
   { key: "production", title: "Production", every: "every production", options: PRODUCTIONS },
   { key: "language", title: "Language", every: "every language", options: LANGUAGES },
   { key: "genre", title: "Genre", every: "every genre", options: [] },
+  { key: "writer", title: "Writer", every: "every writer", options: WRITERS },
 ];
 
 /** Reel lengths in seconds; the word budget, scenes and length check follow the choice. */

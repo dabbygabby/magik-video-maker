@@ -15,16 +15,12 @@ Week starting {{week_start}} (Monday).
 Instagram ranks a reel on sends per viewer reached, and comments count too. People send a reel to one specific person for a reason:
 - Horror and folklore: shared fear ("tu raat ko akela mat jaana"), a dare, "this is us" (our village, our building, our family), local pride, a protective rule ("agar aisa dikhe toh yeh karna"), or an open question people want to answer ("tumhare gaon mein bhi aisa hua?").
 - Everyday AI and tech: useful (a shortcut someone will use tomorrow), "this is so you" (a habit a friend has), awe (what AI can now do), a mistake someone is about to make.
-- Never beg ("like, share, follow"), and never keyword votes ("comment A or B", "comment DELETE ya DEKHO"): Instagram treats them as engagement bait. Ask the open question the way a person would ask a friend, and let people answer in their own words. The send moment lives inside the story: the twist, the rule, the question.
+- Never beg ("like, share, follow"). A comment vote ("haan ya nahi?") only when the next part really follows the answer: a story that stops at a yes/no decision the viewer wants to make. Never a keyword vote for its own sake ("comment DELETE ya DEKHO"). The send moment lives inside the story: the twist, the rule, the question.
 Every idea names who a viewer would send it to and why (`send_to`), in one plain sentence.
 
-## The week's format test
-
-The week tests these formats against each other, so the scoreboard can compare them. Give exactly this many ideas of each, using the format and mechanic shown (where two are allowed, pick whichever fits the story):
+## What each idea is built on
 
 {{format_slots}}
-
-What the mechanics mean: `none` (the story or list carries its own share moment), `spot_it` (a detail hidden in the picture that viewers hunt for), `pov_choice` (the viewer is the character and picks what to do), `comments_decide` (the story stops at a decision and the comments decide what happens next), `guess` (the viewer guesses before the reveal).
 
 ## Where ideas come from
 
@@ -56,13 +52,14 @@ Do not use an idea twice, and do not repeat a story already made (listed below),
 - `day`: 1 to 7, each once.
 - `title`: a short working title.
 - `premise`: 2-3 plain sentences.
-- `format` and `mechanic`: from the week's format test.
+- `format` and `mechanic`: as the section "What each idea is built on" says.
+- `template`: the id of the template the idea is built on, when the channel writes on templates; else "".
 - `hook_line`: an opening line idea, in the channel's language, one claim a viewer cannot scroll past.
 - `twist`: what turns, one sentence.
 - `end_question`: the open question the reel ends on, in the channel's language.
 - `send_to`: who a viewer sends it to and why.
 - `source_kind` and `source_ref`.
-- `brief`: 120-500 words, everything the writers' room needs: the story beat by beat, the characters, the setting, the twist, the format and mechanic to use, and the share moment. Write it in English prose with the channel's own words quoted where they matter.
+- `brief`: 120-500 words, everything the writers' room needs: the story beat by beat, the characters, the setting, the twist, the format and mechanic to use (or, on a template, how the story fills its skeleton: the hook, the want, the escalation, the ending that turns the hook, the ask), and the share moment. Write it in English prose with the channel's own words quoted where they matter.
 - `why`: one sentence on why it should get sends or comments.
 
 Return only the JSON object.

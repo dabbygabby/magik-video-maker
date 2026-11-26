@@ -52,6 +52,10 @@ def run(job: Job, cfg: dict) -> None:
         part["outro_text"] = str(cfg.get("outro_text") or "Follow for Part {next}").format(next=n + 1)
     else:
         part.pop("outro_text", None)
+    if part.get("template"):            # a template part ends on its own ask card, never the black outro
+        part.pop("outro_text", None)
+    if script.get("language"):
+        part["language"] = script["language"]
     if not cfg.get("show_counter", True):
         part.pop("hud", None)
     if script.get("voice_id"):          # a story can be narrated by a different voice than config's narrator

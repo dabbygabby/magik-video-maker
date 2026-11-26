@@ -9,7 +9,7 @@ from typing import Any, Callable
 
 from reelgen.room import common, run as room_run, takes as room_takes
 from reelgen.studio import stories, story_reuse
-from reelgen.studio.schemas import (RatingRequest, RoomFact, RoomModelReel, RoomRating, RoomRound, RoomTake,
+from reelgen.studio.schemas import (RatingRequest, RoomFact, RoomModelReel, RoomRating, RoomRound, RoomTake, RoomTemplateFit,
                                     RoomViewerRead, StoryRoom, TakeChoice)
 from reelgen.transcript import load_transcript
 
@@ -21,8 +21,21 @@ def is_room(raw: dict[str, Any]) -> bool:
     return raw.get("writer") == "room"
 
 
+def _template_ids(raw: dict[str, Any]) -> tuple[list[str], str | None]:
+    """(candidate template ids, forced template) of a story written on templates ([], None otherwise)."""
+    if not raw.get("from_templates"):
+        return [], None
+    forced = raw.get("template") or None
+    if forced:
+        return [], forced
+    from reelgen import templates
+    genre = stories.reel_kind(raw).get("genre")
+    return [t["id"] for t in templates.for_story(raw.get("channel"), genre)], None
+
+
 def room_input(raw: dict[str, Any]) -> dict:
     """The room's input for a studio story: its source, the creator's telling, kind, audience and length."""
+    ids, forced = _template_ids(raw)
     src = raw.get("source") or {}
     try:
         text = " ".join(s["text"] for s in load_transcript(stories.abs_path(src.get("transcript"))))
@@ -31,7 +44,8 @@ def room_input(raw: dict[str, Any]) -> dict:
     return room_run.room_input(raw["id"], src.get("brief") or text, "brief" if src.get("kind") == "brief" else "transcript",
                                stories.reel_kind(raw), raw.get("telling") or "", raw.get("audience"),
                                None if raw.get("length_auto") and not raw.get("length_s") else raw.get("length_s"),
-                               cast=story_reuse.cast_text(raw), mechanic=str(raw.get("mechanic") or "none"))
+                               cast=story_reuse.cast_text(raw), mechanic=str(raw.get("mechanic") or "none"),
+                               templates=ids, template=forced)
 
 
 def run_story(raw: dict[str, Any], cfg: dict, note: str | None, item: dict | None, step: Step) -> None:
@@ -100,6 +114,12 @@ def rate(story_id: str, req: RatingRequest) -> StoryRoom:
     return room_view(story_id)
 
 
+def _fit_list(fit: Any) -> list[dict]:
+    if isinstance(fit, dict):
+        return [{"id": k, "why": str(v)} for k, v in fit.items()]
+    return [f for f in fit or [] if isinstance(f, dict) and f.get("id")]
+
+
 def room_view(story_id: str) -> StoryRoom:
     stories.load_raw(story_id)
     r = common.read(story_id, "research.json") or {}
@@ -108,15 +128,31 @@ def room_view(story_id: str) -> StoryRoom:
     summary = common.read(story_id, "room.json") or {}
     best = summary.get("best")
     judged = common.read(story_id, f"judged_r{best}.json") if isinstance(best, int) else None
+    tmpl_names: dict[str, str] = {}
+    for tid in {t.get("template") for t in tk.get("takes") or [] if t.get("template")}:
+        try:
+            from reelgen import templates
+            tmpl_names[tid] = templates.load(tid).get("name", "")
+        except Exception:
+            tmpl_names[tid] = ""
+    takes_out = []
+    for t in tk.get("takes") or []:
+        d = {k: t.get(k) for k in RoomTake.model_fields if t.get(k) is not None}
+        if t.get("template"):
+            d["template_name"] = tmpl_names.get(t["template"]) or None
+        takes_out.append(RoomTake(**d))
+    is_tmpl = bool(m) and m.get("mode") == "template"
     return StoryRoom(
         facts=[RoomFact(fact=f.get("fact", ""), source=f.get("source", ""), use=f.get("use", "")) for f in r.get("facts") or []],
         situations=[s.get("situation", "") for s in r.get("situations") or []],
         terms=[f"{x.get('term', '')}: {x.get('meaning', '')}" for x in r.get("terms") or []],
         risks=[x.get("risk", "") for x in r.get("risks") or []],
-        model=RoomModelReel(reel=m["reel"], why=m.get("why", ""), format=m.get("format", ""), language=m.get("language", ""),
-                            views=int(m.get("views") or 0), duration=float(m.get("duration") or 0),
-                            structure=m.get("structure", "")) if m else None,
-        takes=[RoomTake(**{k: t.get(k) for k in RoomTake.model_fields if t.get(k) is not None}) for t in tk.get("takes") or []],
+        model=(RoomModelReel(mode="template", templates=list(m.get("templates") or []), why=m.get("why", ""),
+                             fit=[RoomTemplateFit(**f) for f in _fit_list(m.get("fit"))]) if is_tmpl else
+               RoomModelReel(reel=m["reel"], why=m.get("why", ""), format=m.get("format", ""), language=m.get("language", ""),
+                             views=int(m.get("views") or 0), duration=float(m.get("duration") or 0),
+                             structure=m.get("structure", "")) if m else None),
+        takes=takes_out,
         recommended=int(tk.get("recommended") or 0), why=tk.get("why", ""), chosen=tk.get("chosen"), edited=tk.get("edited"),
         rounds=[RoomRound(**x) for x in summary.get("rounds") or []], best=best,
         viewers=[RoomViewerRead(score=int(v.get("score") or 0), swiped_at=v.get("swiped_at"), remember=v.get("remember", ""),

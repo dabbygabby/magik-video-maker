@@ -12,10 +12,12 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { FormField } from "@/components/forms/form-field";
 import { LookSelect } from "@/components/library/look-select";
 import { OptionSelect } from "@/components/library/option-select";
+import { Switch } from "@/components/ui/switch";
+import { useTemplates } from "@/features/templates/hooks";
 import { useChannels } from "@/features/channels/hooks";
 import { useLibraryItems } from "@/features/library/hooks";
 import { useCreateStory, useStories, useSuggestKind } from "@/features/stories/hooks";
-import { NEW_CAST, NO_CHANNEL, createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
+import { AUTO_TEMPLATE, NEW_CAST, NO_CHANNEL, createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
 import type { CreateStoryRequest } from "@/lib/api/types";
 import { LANGUAGES } from "@/features/stories/languages";
 import { MECHANICS } from "@/features/stories/mechanics";
@@ -26,8 +28,9 @@ function toSource(v: CreateStoryValues): CreateStoryRequest["source"] {
   return v.sourceKind === "transcript" ? { kind: "transcript", transcript: v.transcript } : { kind: "brief", brief: v.brief };
 }
 
-function toRequest(v: CreateStoryValues): CreateStoryRequest {
+function toRequest(v: CreateStoryValues, templated: boolean): CreateStoryRequest {
   return {
+    ...(templated ? { from_templates: v.fromTemplates, template: v.fromTemplates && v.template !== AUTO_TEMPLATE ? v.template : null } : {}),
     title: v.title,
     ...(v.channel !== NO_CHANNEL ? { channel: v.channel } : {}),
     look: v.look,
@@ -56,7 +59,7 @@ export function CreateStoryForm() {
     formState: { errors },
   } = useForm<CreateStoryValues>({
     resolver: zodResolver(createStorySchema),
-    defaultValues: { channel: NO_CHANNEL, title: "", look: "", castFrom: NEW_CAST, parts: 3, language: "hinglish", length: null, format: DEFAULT_FORMAT, mechanic: "none", production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "", telling: "" },
+    defaultValues: { channel: NO_CHANNEL, title: "", look: "", castFrom: NEW_CAST, parts: 3, language: "hinglish", length: null, format: DEFAULT_FORMAT, mechanic: "none", production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "", telling: "", fromTemplates: true, template: AUTO_TEMPLATE },
   });
 
   const [language, format, sourceKind, transcript, brief, parts, look, castFrom] = useWatch({
@@ -85,6 +88,13 @@ export function CreateStoryForm() {
     setValue("parts", c.defaults.parts);
     setValue("length", c.defaults.length_s);
   };
+  const templates = useTemplates(channel ? channel.id : "none-selected-channel");
+  const templated = parts === 1 && !!channel && (templates.data?.length ?? 0) > 0;
+  const fromTemplates = useWatch({ control, name: "fromTemplates" });
+  const templateOptions = [
+    { value: AUTO_TEMPLATE, label: "Let Claude pick 3 (default)" },
+    ...(templates.data ?? []).map((t) => ({ value: t.id, label: t.name || t.id })),
+  ];
   const castOptions = [
     { value: NEW_CAST, label: "A new cast, drawn for this story" },
     ...(stories ?? [])
@@ -126,7 +136,7 @@ export function CreateStoryForm() {
         <CardDescription>You review every step before the next one runs.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit((v) => create.mutate(toRequest(v)))} className="grid gap-6">
+        <form onSubmit={handleSubmit((v) => create.mutate(toRequest(v, templated)))} className="grid gap-6">
           <FieldGroup>
             <FormField
               label="Channel"
@@ -310,6 +320,28 @@ export function CreateStoryForm() {
                 </Tabs>
               )}
             />
+            {templated && (
+              <FormField
+                label="Write on a winning reel's skeleton"
+                htmlFor="story-from-templates"
+                description={`${templates.data?.length} template${templates.data?.length === 1 ? "" : "s"} for this channel: the story follows a proven reel's beats, hook and ending, in a new world.`}
+              >
+                <Controller
+                  control={control}
+                  name="fromTemplates"
+                  render={({ field }) => <Switch id="story-from-templates" checked={field.value} onCheckedChange={field.onChange} />}
+                />
+                {fromTemplates && (
+                  <Controller
+                    control={control}
+                    name="template"
+                    render={({ field }) => (
+                      <OptionSelect id="story-template" className="mt-2 w-full" items={templateOptions} value={field.value} onValueChange={field.onChange} />
+                    )}
+                  />
+                )}
+              </FormField>
+            )}
             {parts === 1 && (
               <FormField
                 label="Your telling (optional)"

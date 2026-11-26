@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 from test_studio_stories import env  # noqa: F401 - fixture
 
-from reelgen import channels, weekly_plan
+from reelgen import channels, templates, weekly_plan
 from reelgen.studio import server, stories, tasks
 
 BRIEF = " ".join(["word"] * 130)
@@ -25,6 +25,7 @@ def mk_channel(cid="theredriverr", genre="horror", language="hinglish"):
 def ch(env, monkeypatch):  # noqa: F811
     monkeypatch.setattr(channels, "DIR", env / "library" / "channels")
     monkeypatch.setattr(weekly_plan, "PLANS", env / "library" / "channel_plans")
+    monkeypatch.setattr(templates, "ROOT", env / "library" / "templates")   # the real library's templates stay out
     (env / "library" / "channels").mkdir(parents=True)
     c = mk_channel()
     (env / "library" / "channels" / "theredriverr.json").write_text(json.dumps(c))
@@ -264,3 +265,51 @@ def test_reels_made_outside_the_studio_count_as_made(tmp_path, monkeypatch):
     made = w.made_before()
     assert [m["title"] for m in made] == ["Kohre Wala Lodge"]
     assert made[0]["transcript"] == "input/uttarakhand.srt"
+
+
+# ------------------------------------------------------------------------------------------- on templates (0048)
+
+def mk_template(tid, channel="theredriverr"):
+    t = {"id": tid, "name": f"T {tid}", "account": "acct", "channels": [channel], "genre": "horror", "language": "hindi",
+         "told_by": "first_person", "duration_s": 60.0, "stats": {"likes": 1000, "comments": 50, "views": None},
+         "hook": {"type": "belief", "shape": "a belief and its rule", "first_picture": "a dog", "card": ""},
+         "premise": "a belief", "want": "safety", "beats": [{"t0": 0, "t1": 5, "role": "hook", "shape": "x"}], "ending": {"type": "hook_turned", "shape": "it happens"},
+         "ask": {"kind": "none", "shape": "", "text": ""}, "why_it_works": ["one rule"], "transcript": []}
+    templates.save(tid, t)
+    return t
+
+
+def template_ideas(ids):
+    return [idea(i + 1, "list", "spot_it", template=ids[i % len(ids)]) for i in range(7)]
+
+
+def test_template_week_names_a_template_per_idea(ch, monkeypatch):
+    ids = [mk_template(f"ig-t{k}")["id"] for k in range(4)]
+    f = stub(monkeypatch, template_ideas(ids))
+    plan = weekly_plan.make_plan("theredriverr", WEEK)
+    text = f.calls[0][1]["format_slots"]
+    assert "writes every story on a template" in text and all(i in text for i in ids)
+    assert [i["template"] for i in plan["ideas"]] == [ids[k % 4] for k in range(7)]
+    assert all(i["format"] == "story" and i["mechanic"] == "none" for i in plan["ideas"])   # the skeleton carries them
+
+
+def test_template_week_limits_each_template(ch, monkeypatch):
+    ids = [mk_template(f"ig-t{k}")["id"] for k in range(4)]
+    with pytest.raises(ValueError, match="at most 2 times"):
+        weekly_plan.validate_ideas({"ideas": [idea(i + 1, template=ids[0] if i < 3 else ids[i % 4]) for i in range(7)]},
+                                   [], "hinglish", "horror", template_ids=ids)
+    with pytest.raises(ValueError, match="not one of"):
+        weekly_plan.validate_ideas({"ideas": [idea(i + 1, template="ig-nope") for i in range(7)]}, [], "hinglish",
+                                   "horror", template_ids=ids)
+    with pytest.raises(ValueError, match="no templates"):
+        weekly_plan.validate_ideas({"ideas": [idea(i + 1, f, m, template="ig-t0") for i, (f, m) in enumerate(HORROR_WEEK)]},
+                                   weekly_plan.format_slots("theredriverr", "horror"), "hinglish", "horror")
+
+
+def test_approving_a_template_idea_forces_its_template(ch, monkeypatch):
+    ids = [mk_template(f"ig-t{k}")["id"] for k in range(4)]
+    stub(monkeypatch, template_ideas(ids))
+    weekly_plan.make_plan("theredriverr", WEEK)
+    sid = weekly_plan.approve("theredriverr", WEEK, 2)
+    raw = stories.load_raw(sid)
+    assert raw.get("from_templates") is True and raw.get("template") == ids[1]

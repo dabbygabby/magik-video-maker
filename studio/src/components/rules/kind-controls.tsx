@@ -16,7 +16,7 @@ export function KindFilterBar({ values, filter, onChange }: { values: RulesView[
         <OptionSelect
           key={d.key}
           className="w-44"
-          items={[{ value: ANY, label: `Any ${d.title.toLowerCase()}` }, ...(values[d.key] ?? []).map((v) => ({ value: v, label: dimensionLabel(d.key, v) }))]}
+          items={[{ value: ANY, label: `Any ${d.title.toLowerCase()}` }, ...(values[d.key] ?? d.options.map((o) => o.value)).map((v) => ({ value: v, label: dimensionLabel(d.key, v) }))]}
           value={filter[d.key] ?? ANY}
           onValueChange={(v) => onChange({ ...filter, [d.key]: v === ANY ? undefined : v })}
         />
@@ -42,7 +42,7 @@ export function AppliesTo({ values, kinds, onChange }: { values: RulesView["kind
         <div key={d.key} className="space-y-1">
           <p className="text-sm text-muted-foreground">{d.title}{!kinds[d.key]?.length && ` · ${d.every}`}</p>
           <ToggleGroup multiple variant="outline" size="sm" className="flex-wrap" value={kinds[d.key] ?? []} onValueChange={(v) => set(d.key, v)}>
-            {(values[d.key] ?? []).map((v) => (
+            {(values[d.key] ?? d.options.map((o) => o.value)).map((v) => (
               <ToggleGroupItem key={v} value={v}>{dimensionLabel(d.key, v)}</ToggleGroupItem>
             ))}
           </ToggleGroup>
