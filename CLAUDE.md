@@ -333,6 +333,16 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > Shorts links (`REEL_STUDY_YTDLP` for a recent yt-dlp). YouTube comments are sorted by why people wrote them
 > (`game/comments.py`, `runs/<reel>/comments.json`).
 
+> Decided 2026-11-26 (the scoreboard, ADR 0047): every posted reel's numbers per channel, in `performance/<channel>/`
+> (`posts.json` links each post to its story; `scoreboard.json` holds the accounts, the test start and the bar; every read
+> is kept). Instagram comes from the creator's daily screen recordings (`reelgen/scoreboard/instagram.py`: ffmpeg frames,
+> Haiku reads them, Sonnet reads the retention chart's touch labels and re-reads disagreements, every number checked
+> against Instagram's stated rates); YouTube from a read-only script in a signed-in Studio tab (`youtube.py`, Studio's own
+> `yta_web/join`, 100-point curves), run by the bookmark or by the "Refresh YouTube" task through Claude in Chrome in the
+> right browser (Chrome for TheRedRiverr, Edge for SpeakEZ). The Scoreboard page compares formats (mechanic, else format)
+> against a bar frozen before the test: 3x the before-test rate per 1,000 viewers, at least 1.0, with a 90 % Poisson lower
+> bound so one or two sends don't count; sample sizes are always shown. `python -m reelgen.scoreboard backfill | read | show`.
+
 > Decided 2026-11-26 (the eyes lead, the last piece of principle 2; all 12 principles are now in): just before a free
 > prop arrives in a shot or a reveal line's on-screen subject speaks, every other character there glances its way, a
 > small quick look that lands as it happens (`acting.add_look_before`, rule `storyboard.look-before`, rulebook v22);

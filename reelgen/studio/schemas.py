@@ -120,19 +120,27 @@ class VariantTaskResult(BaseModel):
     variant: int | None = None
 
 
+class ScoreboardTaskResult(BaseModel):
+    channel: str | None = None
+    read_id: str | None = None
+    reels: int | None = None
+    videos: int | None = None
+
+
 class Task(BaseModel):
     id: str
     action: Literal["draw_character", "redraw_character", "story_bible", "story_outline", "story_script", "story_hooks", "story_polish",
                     "story_cast", "story_kit", "story_voices", "story_sound", "story_retention",
                     "story_storyboard", "story_animate", "story_variant", "story_render", "design_voice", "make_look", "recreate_look", "trace_look",
-                    "rules_proposals", "rules_trial", "character_test", "weekly_plan", "weekly_plan_replace"]
+                    "rules_proposals", "rules_trial", "character_test", "weekly_plan", "weekly_plan_replace",
+                    "scoreboard_read", "scoreboard_youtube"]
     label: str
     status: TaskStatus
     step: str
     created_at: str
     finished_at: str | None = None
     error: str | None = None
-    result: TaskResult | StoryTaskResult | RulesTaskResult | VariantTaskResult | PlanTaskResult | None = None
+    result: TaskResult | StoryTaskResult | RulesTaskResult | VariantTaskResult | PlanTaskResult | ScoreboardTaskResult | None = None
 
 
 class DrawCharacterRequest(BaseModel):
