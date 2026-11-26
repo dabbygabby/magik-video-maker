@@ -309,3 +309,23 @@ def test_backfill_creates_and_is_idempotent(root):
 
     b = sb.board("theredriverr")
     assert b["posts"][0]["id"] == "jinn-ka-nikah" and b["formats"][0]["key"] == "before"
+
+
+def test_a_post_shows_its_storys_mechanic_caption_and_pinned_comment(tmp_path, monkeypatch):
+    """Main writes `mechanic` into story.json (only when it isn't none) and the room writes each part's caption and
+    pinned comment into script.json; the board shows them for the posted reel."""
+    import json
+
+    from reelgen.scoreboard import board, store
+    monkeypatch.setenv("REELGEN_SCOREBOARD_ROOT", str(tmp_path))
+    (tmp_path / "library" / "channels").mkdir(parents=True)
+    (tmp_path / "library" / "channels" / "theredriverr.json").write_text(json.dumps({"id": "theredriverr", "name": "RR"}))
+    d = tmp_path / "work" / "kuan"
+    d.mkdir(parents=True)
+    (d / "story.json").write_text(json.dumps({"title": "Kuan", "channel": "theredriverr", "mechanic": "spot_it"}))
+    (d / "script.json").write_text(json.dumps({"parts": [{"part": 1, "caption": "Tumne dekha?",
+                                                           "pinned_comment": "Kitne second pe dikha?"}]}))
+    store.create_post("theredriverr", {"title": "Kuan", "story": "kuan"})
+    p = board.board("theredriverr")["posts"][0]
+    assert (p["format"], p["mechanic"], p["format_from"], p["group"]) == ("story", "spot_it", "story", "spot_it")
+    assert p["caption"] == "Tumne dekha?" and p["pinned_comment"] == "Kitne second pe dikha?"

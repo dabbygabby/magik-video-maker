@@ -162,6 +162,9 @@ export interface BoardPost {
   title: string;
   notes: string;
   story: { id: string; title: string } | null;
+  /** what the story's part 1 was posted with (the writers' room writes both) */
+  caption?: string;
+  pinned_comment?: string;
   job: string | null;
   format: string;
   mechanic: string;

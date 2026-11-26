@@ -18,6 +18,12 @@ export function ReelDetails({ post }: { post: BoardPost }) {
   const ig = post.ig;
   return (
     <div className="grid gap-4 py-2 text-sm md:grid-cols-2">
+      {(post.caption || post.pinned_comment) && (
+        <Block title="Posted with">
+          {post.caption && <p className="whitespace-pre-line"><span className="text-muted-foreground">Caption: </span>{post.caption}</p>}
+          {post.pinned_comment && <p><span className="text-muted-foreground">Pinned comment: </span>{post.pinned_comment}</p>}
+        </Block>
+      )}
       <Block title="Instagram readings">
         {post.ig_history.length ? (
           <table className="w-full text-xs tabular-nums">

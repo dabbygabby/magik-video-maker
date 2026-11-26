@@ -151,13 +151,23 @@ def stories(cid: str | None = None) -> list[dict[str, Any]]:
 
 
 def story(sid: str | None) -> dict[str, Any] | None:
+    """A studio story with what it was posted with: format, mechanic, and part 1's caption and pinned comment
+    (script.json, else the part's folder: the writers' room writes both, ADR 0045)."""
     if not sid:
         return None
-    s = read_json(data_root() / "work" / sid / "story.json")
+    work = data_root() / "work"
+    s = read_json(work / sid / "story.json")
     if not isinstance(s, dict):
         return None
+    script = read_json(work / sid / "script.json", {})
+    parts = script.get("parts") if isinstance(script, dict) else None
+    part = parts[0] if isinstance(parts, list) and parts and isinstance(parts[0], dict) else {}
+    pj = read_json(work / f"{sid}-p1" / "part.json", {})
+    pj = pj if isinstance(pj, dict) else {}
     return {"id": sid, "title": s.get("title") or sid, "channel": s.get("channel"),
-            "format": s.get("format") or "story", "mechanic": s.get("mechanic") or "none"}
+            "format": s.get("format") or "story", "mechanic": s.get("mechanic") or "none",
+            "caption": str(part.get("caption") or pj.get("caption") or ""),
+            "pinned_comment": str(part.get("pinned_comment") or pj.get("pinned_comment") or "")}
 
 
 # ------------------------------------------------------------------------------------------------------ settings

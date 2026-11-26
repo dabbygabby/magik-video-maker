@@ -195,6 +195,7 @@ def _build_posts(cid: str, started: str | None) -> list[dict]:
         out.append({
             "id": pid, "title": post.get("title"), "notes": post.get("notes") or "",
             "story": {"id": st["id"], "title": st["title"]} if st else None, "job": post.get("job"),
+            "caption": (st or {}).get("caption") or "", "pinned_comment": (st or {}).get("pinned_comment") or "",
             "format": fmt, "mechanic": mech, "format_from": format_from,
             "group": group, "group_label": _label(group),
             "before_test": before, "posted_at": posted_at,
