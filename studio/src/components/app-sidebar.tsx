@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { BookMarked, BookOpen, Clapperboard, Film, Lightbulb, ListChecks, Plus, Scale, RefreshCw, Tv } from "lucide-react";
+import { BookMarked, CalendarDays, BookOpen, Clapperboard, Film, Lightbulb, ListChecks, Plus, Scale, RefreshCw, Tv } from "lucide-react";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -70,6 +70,12 @@ export function AppSidebar() {
                 <SidebarMenuButton isActive={pathname === "/channels/new"} tooltip="New channel" render={<Link href="/channels/new" />}>
                   <Plus />
                   <span>New channel</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive={pathname === "/plan"} tooltip="Weekly plan" render={<Link href="/plan" />}>
+                  <CalendarDays />
+                  <span>Weekly plan</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>

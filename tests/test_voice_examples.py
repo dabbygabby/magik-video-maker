@@ -124,7 +124,11 @@ def test_real_study():
     ve.load_reels.cache_clear()
     assert len(ve.load_reels()) >= 30
     kind = {"format": "story", "production": "animation", "language": "hinglish"}
-    assert ve.pick(kind, 1)[0]["id"] == "reel-037"
+    # the study keeps growing (reel-053, a 9.8M-view animated Hindi story, overtook reel-037 on 26 Nov), so the pick is
+    # checked for what it must be, not for one reel: the same format, production and language, most viewed first
+    picks = ve.pick(kind, 2)
+    assert all((r["format"], r["production"], r["language"]) == ("story", "animation", "hin") for r in picks)
+    assert picks[0]["views"] >= picks[1]["views"]
 
 
 def test_norms_read_each_reel_as_one_text(tmp_path):

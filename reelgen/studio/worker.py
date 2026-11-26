@@ -17,6 +17,22 @@ def _human(exc: Exception) -> str:
     return str(exc) if isinstance(exc, StageError) else f"{type(exc).__name__}: {exc}"
 
 
+def run_weekly_plan(task: dict, cfg: dict, step) -> dict:
+    from reelgen import weekly_plan
+    step("Reading the study, sources and viewers' stories, then asking Claude")
+    p = task["params"]
+    plan = weekly_plan.make_plan(p["channel"], p.get("week"))
+    return {"kind": "plan", "id": p["channel"], "week": plan["week"]}
+
+
+def run_weekly_plan_replace(task: dict, cfg: dict, step) -> dict:
+    from reelgen import weekly_plan
+    step("Asking Claude for a new idea")
+    p = task["params"]
+    weekly_plan.replace(p["channel"], p["week"], int(p["n"]))
+    return {"kind": "plan", "id": p["channel"], "week": p["week"]}
+
+
 def main(task_id: str) -> None:
     """Run one task to completion, recording status, step, result or a one-line error in task.json."""
     load_env()
@@ -34,6 +50,7 @@ def main(task_id: str) -> None:
                    "rules_proposals": proposals.run_refresh, "rules_trial": proposals.run_trial,
                    "story_variant": story_variants.run_variant_task, "story_render": story_variants.run_render_task,
                    "character_test": story_design.run_character_test,
+                   "weekly_plan": run_weekly_plan, "weekly_plan_replace": run_weekly_plan_replace,
                    **{name: story_steps.run_story_step for name in story_steps.ACTIONS}}
         if raw["action"] not in actions:
             raise ValueError(f"unknown action {raw['action']!r}")

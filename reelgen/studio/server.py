@@ -11,7 +11,7 @@ from reelgen import channels as channels_mod
 from reelgen import rulebook as rulebook_mod
 from reelgen.job import StageError
 from reelgen.studio import (
-    freesound, library, look_recreate, look_trace, looks, reel_study, rules, stories, story_animation, story_audio, story_design, story_hooks, story_kind, story_outline, story_retention, story_room, story_storyboard, story_variants, story_views, tasks, voices)
+    freesound, library, plans_api, look_recreate, look_trace, looks, reel_study, rules, stories, story_animation, story_audio, story_design, story_hooks, story_kind, story_outline, story_retention, story_room, story_storyboard, story_variants, story_views, tasks, voices)
 from reelgen.studio.schemas import (
     Channel,
     ChannelCreate,
@@ -80,6 +80,7 @@ load_env()
 app = FastAPI(title="ReelGen studio")
 app.include_router(reel_study.router)
 app.include_router(rules.router)
+app.include_router(plans_api.router)
 
 
 @app.exception_handler(KeyError)

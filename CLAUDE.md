@@ -301,6 +301,12 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > `s4_pose_svg.drawing`). Each runs only while its rule is published (`animation.smears`, `animation.fidgets`;
 > rulebook v21). "Watch it move" adds "Smears" and "Fidgets".
 
+> Decided 2026-11-26 (weekly plan, ADR 0046): once a week Claude proposes 7 ideas per channel (`reelgen/weekly_plan.py`,
+> `prompts/plan_week.md`, web search) from study winners of the channel's genre, the creator's unused sources, viewers'
+> stories and the web, covering the genre's test formats (each once, none more than twice); reels already made
+> (studio stories and terminal series) are never retold. The creator approves on the studio's Weekly plan page and an
+> approved idea becomes a story (channel defaults, format, mechanic, brief), nothing run. `library/channel_plans/`.
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

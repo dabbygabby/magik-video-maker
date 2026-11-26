@@ -107,6 +107,12 @@ class RulesTaskResult(BaseModel):
     id: str          # "proposals", or the trial's id (decision 0022)
 
 
+class PlanTaskResult(BaseModel):
+    kind: Literal["plan"]
+    id: str          # the channel
+    week: str
+
+
 class VariantTaskResult(BaseModel):
     kind: Literal["variant", "render"]
     id: str                   # the story
@@ -119,14 +125,14 @@ class Task(BaseModel):
     action: Literal["draw_character", "redraw_character", "story_bible", "story_outline", "story_script", "story_hooks", "story_polish",
                     "story_cast", "story_kit", "story_voices", "story_sound", "story_retention",
                     "story_storyboard", "story_animate", "story_variant", "story_render", "design_voice", "make_look", "recreate_look", "trace_look",
-                    "rules_proposals", "rules_trial", "character_test"]
+                    "rules_proposals", "rules_trial", "character_test", "weekly_plan", "weekly_plan_replace"]
     label: str
     status: TaskStatus
     step: str
     created_at: str
     finished_at: str | None = None
     error: str | None = None
-    result: TaskResult | StoryTaskResult | RulesTaskResult | VariantTaskResult | None = None
+    result: TaskResult | StoryTaskResult | RulesTaskResult | VariantTaskResult | PlanTaskResult | None = None
 
 
 class DrawCharacterRequest(BaseModel):

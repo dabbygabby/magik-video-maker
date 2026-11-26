@@ -99,7 +99,7 @@ function Actions({ job }: { job: StudyJob }) {
         </AlertDialog>
       )}
       {job.reel && s === "done" && (
-        <Button variant="outline" render={<Link href={`/reel-study/reels/${encodeURIComponent(job.reel)}`} />}>
+        <Button variant="outline" nativeButton={false} render={<Link href={`/reel-study/reels/${encodeURIComponent(job.reel)}`} />}>
           <Film /> Open the reel
         </Button>
       )}
@@ -118,7 +118,7 @@ export default function JobPage() {
     <>
       <Head><title>{`${job ? jobName(job) : "Job"} · ReelGen studio`}</title></Head>
       <div className="mx-auto max-w-[1800px] space-y-6">
-        <Button variant="ghost" size="sm" render={<Link href="/reel-study/reels" />}>
+        <Button variant="ghost" size="sm" nativeButton={false} render={<Link href="/reel-study/reels" />}>
           <ArrowLeft /> All reels
         </Button>
         {!id || q.isPending ? (

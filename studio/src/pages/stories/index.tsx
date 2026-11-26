@@ -9,7 +9,7 @@ import { StoryTable } from "@/components/stories/story-table";
 import { useStories } from "@/features/stories/hooks";
 
 const NewStoryButton = () => (
-  <Button render={<Link href="/stories/new" />}>
+  <Button nativeButton={false} render={<Link href="/stories/new" />}>
     <Plus /> New story
   </Button>
 );
