@@ -3074,8 +3074,14 @@ Return only the JSON object: {{"shots": [...your scenes' shots, in order], "emph
 # On the subscription backend a short planning call often wrote its JSON out as text and then again as the answer
 # (3 of 4 scene calls, 27 Nov): about a third more output.
 ONCE = "Write the JSON once, as your answer, with no draft of it before."
-WHOLE_TASK = ('## Your answer\n\nReturn only the JSON object: {"shots": [every shot of the part, in script order], '
-              '"emphasis": [...]}. ' + ONCE)
+# The short form names a shot by the line it starts on, and a call that does not think wrote one shot a line (jhaadu-2,
+# 27 Nov: 15 shots, four in the first 20 s, against 20 and eight for the full answer). Said plainly, the pace came back
+# in three of four stories without the thinking (16-67 s a call).
+PACE = ("Plan the rhythm before you write: from the style's motion notes and the rules above, decide how many pictures "
+        "each line needs. A line that runs longer than that pace holds two or three shots; start the later ones inside "
+        "the line with `word`, each on a new picture (another angle, framing or subject), not the same picture again.")
+WHOLE_TASK = ('## Your answer\n\n' + PACE + '\n\nReturn only the JSON object: {"shots": [every shot of the part, in '
+              'script order], "emphasis": [...]}. ' + ONCE)
 
 _QUOTE = re.compile(r"[\"“]([^\"”]{3,}?)[\"”]|(?:^|(?<=[\s(:]))['‘]([^'’\n]{3,}?)['’](?=[\s.,;:!?)]|$)")
 

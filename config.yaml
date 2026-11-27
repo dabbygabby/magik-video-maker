@@ -131,3 +131,8 @@ draw_effort:
 
 # Draw a story's missing cast front drawings in the background as soon as its bible is approved.
 run_cast_early: true
+
+# The storyboard's answer: full (every field written by the model) | slim (the creative choices only; code
+# fills in the rest, about half the output and time). plan_split: whole | scenes (scene groups planned side by side).
+plan_answer: slim
+plan_split: whole

@@ -50,6 +50,26 @@ def _voice_ok(text: str, language: str) -> bool:
     return bool(str(text or "").strip()) and (language == "english" or bool(_DEVANAGARI.search(text)))
 
 
+def repair(answer: dict, words: dict) -> dict:
+    """Numbers counted from 0 instead of 1 (the lines, the openings, a disguise's line) are put right in place: the
+    mistake needs no decision, and asking again made the model write its whole answer a second time (42 s, jhaadu-2)."""
+    lines = [ln for sc in answer.get("scenes") or [] if isinstance(sc, dict)
+             for ln in sc.get("lines") or [] if isinstance(ln, dict)]
+    n = len(words.get("lines") or [])
+    if n and [ln.get("i") for ln in lines] == list(range(n)):
+        for ln in lines:
+            ln["i"] += 1
+        for d in answer.get("disguises") or []:
+            if isinstance(d, dict) and isinstance(d.get("until_line"), int):
+                d["until_line"] += 1
+    opens = [o for o in answer.get("openings") or [] if isinstance(o, dict)]
+    want = len(words.get("openings") or [])
+    if want and [o.get("i") for o in opens] == list(range(want)):
+        for o in opens:
+            o["i"] += 1
+    return answer
+
+
 def validate(answer: dict, words: dict, cast_ids: set[str], language: str) -> None:
     problems: list[str] = []
     scenes = answer.get("scenes") or []
@@ -259,7 +279,7 @@ def run(story: str, cfg: dict, inp: dict, words: dict, bible: dict | None, take:
     model, effort = common.model_for(cfg, "write")
     answer = common.llm(cfg, story).ask(
         "room_direct", variables, schema=SCHEMA, model=model, effort=effort, max_tokens=24000, retries=2,
-        validate=lambda a: validate(a, words, cast, language))
+        validate=lambda a: validate(repair(a, words), words, cast, language))
     script, hooks, before = build(words, answer, take, inp, language, template)
     save(story, (script, hooks, before))
     return {"script": script, "hooks": hooks, "before": before}

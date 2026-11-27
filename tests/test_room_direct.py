@@ -57,6 +57,30 @@ def test_validate_good():
     direct.validate(_answer(), _words(), {"arjun", "narrator"}, "hinglish")
 
 
+def test_repair_puts_numbers_counted_from_zero_right():
+    a = copy.deepcopy(_answer())
+    for sc in a["scenes"]:
+        for ln in sc["lines"]:
+            ln["i"] -= 1
+    for o in a["openings"]:
+        o["i"] -= 1
+    a["disguises"] = [{"character": "arjun", "looks_like": "narrator", "until_line": 2}]
+    with pytest.raises(ValueError):
+        direct.validate(copy.deepcopy(a), _words(), {"arjun", "narrator"}, "hinglish")
+    direct.validate(direct.repair(a, _words()), _words(), {"arjun", "narrator"}, "hinglish")
+    assert [ln["i"] for sc in a["scenes"] for ln in sc["lines"]] == list(range(1, 7))
+    assert [o["i"] for o in a["openings"]] == list(range(1, 6))
+    assert a["disguises"][0]["until_line"] == 3
+
+
+def test_repair_leaves_a_right_answer_and_other_mistakes_alone():
+    good = _answer()
+    assert direct.repair(copy.deepcopy(good), _words()) == good
+    gap = copy.deepcopy(good)
+    gap["scenes"][1]["lines"].pop()            # a missing line is a real mistake: asked again
+    assert direct.repair(copy.deepcopy(gap), _words()) == gap
+
+
 def test_validate_failures():
     _bad(lambda a: a["scenes"][1]["lines"].pop())
     _bad(lambda a: a["scenes"][1]["lines"].append(_l(2)))

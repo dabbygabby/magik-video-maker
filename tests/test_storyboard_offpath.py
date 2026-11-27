@@ -299,7 +299,8 @@ def teen(tmp_path, monkeypatch):
     for name in ("classify_props", "ensure_prop_views", "ensure_set_heights", "ensure_height_views"):
         monkeypatch.setattr(design, name, no_call)
     from reelgen.config import load_config
-    yield job, json.loads(rec["response_text"]), load_config()
+    # the recorded answer is a full one: these tests replay the full-answer path whatever the config asks for today
+    yield job, json.loads(rec["response_text"]), dict(load_config(), plan_answer="full", plan_split="whole")
 
 
 @real
