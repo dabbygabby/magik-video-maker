@@ -585,3 +585,12 @@ def test_prompt_split_shares_the_kit_and_story_and_keeps_the_text():
     ss, so = s6_compose.prompt_split(llm, "s6_setting", dict(base, setting={"id": "x"}, setting_id="x", shots=[]))
     assert "THE STYLE" in ss and ".set-x" not in ss and ss + so == llm.render_prompt(
         "s6_setting", dict(base, setting={"id": "x"}, setting_id="x", shots=[]))
+
+
+def test_the_kits_own_faint_title_is_a_warning_not_an_error():
+    """No part draws #label, so its contrast on a bright set must not start fix rounds or fail the page."""
+    label = {"code": "contrast_aa_failure", "selector": "#label", "message": "Contrast is 2.26:1; WCAG AA requires 3:1."}
+    card = {"code": "contrast_aa_failure", "selector": ".s2-card", "message": "Contrast is 2:1"}
+    errors, warnings = s6_compose.kit_advisories([label, card], [{"code": "w"}])
+    assert errors == [card] and warnings == [{"code": "w"}, label]
+    assert s6_compose.kit_advisories([], []) == ([], [])

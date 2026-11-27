@@ -204,6 +204,20 @@ def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kin
 _MISSING = re.compile(r"k lookup '([^']*)' finds nothing: (.+?) is not in this shot")
 
 
+# Findings about the kit's own furniture that no part of the creative layer draws, so no fix round can change them:
+# shown as warnings, never errors. The small title at the top (#label) is low-opacity by design, and on a bright set
+# its contrast dips under the page check's bar (story namak, 27 Nov 2026: a morning kitchen behind the title failed
+# the whole reel after four rounds that could not touch it).
+KIT_ADVISORY = {("contrast_aa_failure", "#label")}
+
+
+def kit_advisories(errors: list[dict], warnings: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(errors, warnings) with the kit's advisory findings moved from the errors to the warnings."""
+    keep = [e for e in errors if (e.get("code"), e.get("selector")) not in KIT_ADVISORY]
+    moved = [e for e in errors if (e.get("code"), e.get("selector")) in KIT_ADVISORY]
+    return keep, [*warnings, *moved]
+
+
 def plain_part(kind: str, reason: str = "") -> dict:
     """A part with no creative code: the shell still plays the set, characters, captions, camera and transitions."""
     note = f"plain ({reason})" if reason else "plain"
@@ -1151,7 +1165,7 @@ def assemble_and_check(job: Job, cfg: dict, video: Path | None = None, sync: boo
             rendering["page_mtime_ns"] = (project / "index.html").stat().st_mtime_ns
             rendering["future"] = bg.submit(_render_page, cfg, project, Path(video), expected)
         report = render.check(cfg, project, timeout=render.scaled_timeout(300, dur, 4))
-        return render.findings(report)
+        return kit_advisories(*render.findings(report))
 
     def kit_failure(errs):
         kit_errs = [e for e in errs if KIT_ERROR.search(e.get("message") or "")]
