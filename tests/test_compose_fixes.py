@@ -411,9 +411,84 @@ def test_a_lookup_of_a_missing_class_gets_an_empty_stand_in_instead_of_plain(job
     stub.problems = problems
     s6_compose.run(job, CFG)
     c = job.read_json("compose.json")
+    # found nowhere: the stand-in would hide something the model meant to draw, so it is asked again first
     assert [w["part"] for w in c["part_warnings"]] == ["shot s2"] and "stand-ins" in c["part_warnings"][0]["fallback"]
     s2 = next(s for s in job.read_json("creative_r0.json")["shots"] if s["id"] == "s2")
     assert s2["js"] == js and s2["fx"] == '<div class="s2-dust"></div><i class="s2-warm" aria-hidden="true"></i>'
+
+
+MISS = ("shot s2 js: k lookup '{0}' finds nothing: {0} is not in this shot's props/fg/fx markup "
+        "(add the element there, or drop the lookup)")
+JS_WARM = "var w = k.el('.s2-warm'); tl.to(w, {opacity: 0.2}, k.start);"
+
+
+def _missing_problems(*lookups):
+    """A part check that reports each looked-up class its fx lacks (and any extra problem in `extra`)."""
+    def problems(kind, pid, part):
+        if pid != "s2":
+            return []
+        fx = part.get("fx") or ""
+        out = [MISS.format(l) for l in lookups if f'class="{l[1:]}"' not in fx]
+        if "WRONG" in (part.get("js") or ""):
+            out.append("shot s2 js: something else is wrong")
+        return out
+    return problems
+
+
+def test_a_class_only_the_answers_css_styles_is_drawn_as_a_div_and_not_asked_again(job, stub):
+    stub.answers["s2"] = lambda d, name: {**d, "js": JS_WARM, "css": ".s2-warm{opacity:.5}"}
+    stub.problems = _missing_problems(".s2-warm")
+    s6_compose.run(job, CFG)
+    c = job.read_json("compose.json")
+    w = c["part_warnings"][0]
+    assert w["fallback"] == "mended" and w["part"] == "shot s2"
+    assert w["reason"] == "Shot s2: added the missing element .s2-warm (it was styled but never drawn)"
+    s2 = next(s for s in job.read_json("creative_r0.json")["shots"] if s["id"] == "s2")
+    assert s2["fx"] == '<div class="s2-warm"></div>'
+    assert len([a for a in stub.asks if a[1] == "s2"]) == 1
+    assert job.path("compose_parts/shot_s2.json").exists()          # the mended answer is what is kept
+
+
+def test_a_mended_part_is_reused_on_the_next_run(job, stub):
+    stub.answers["s2"] = lambda d, name: {**d, "js": JS_WARM, "css": ".s2-warm{opacity:.5}"}
+    stub.problems = _missing_problems(".s2-warm")
+    s6_compose.write_shots(job, CFG)
+    stub.asks.clear()
+    s6_compose.write_shots(job, CFG)
+    assert [a for a in stub.asks if a[1] == "s2"] == []
+    assert job.read_json(s6_compose.SHOTS_FILE)["shots"]["s2"]["fx"].endswith('<div class="s2-warm"></div>')
+
+
+def test_an_id_lookup_is_not_mended_but_retried(job, stub):
+    def problems(kind, pid, part):
+        return ["shot s2 js: k lookup '#glow' finds nothing: #glow is not in this shot's props/fg/fx markup (add)"] \
+            if pid == "s2" else []
+    stub.problems = problems
+    s6_compose.run(job, CFG)
+    assert len([a for a in stub.asks if a[1] == "s2"]) == 1          # (the stub counts asks, a retry is inside one)
+    c = job.read_json("compose.json")
+    assert [(w["part"], w["fallback"]) for w in c["part_warnings"]] == [("shot s2", "played plain")]
+
+
+def test_mixed_problems_are_retried_not_mended():
+    ok = lambda kind, pid, d: []  # noqa: E731
+    probs = [MISS.format(".a"), "shot s2 js: something else is wrong"]
+    assert s6_compose.mend_lookups("shot", "s2", {"fx": "", "js": "x"}, probs, ok) is None
+    assert s6_compose.mend_lookups("shot", "s2", {"fx": ""}, [MISS.format("#a")], ok) is None
+    assert s6_compose.mend_lookups("setting", "room", {"html": ""}, [MISS.format(".a")], ok) is None
+    refuses = lambda kind, pid, d: ["still bad"]  # noqa: E731
+    assert s6_compose.mend_lookups("shot", "s2", {"fx": ""}, [MISS.format(".a")], refuses) is None
+
+
+def test_mend_lookups_names_what_it_added():
+    ok = lambda kind, pid, d: []  # noqa: E731
+    data, added = s6_compose.mend_lookups(
+        "shot", "s2", {"fx": "<b/>", "css": "#s2 .a{x:1}"}, [MISS.format(".a"), MISS.format(".b")], ok)
+    assert data["fx"] == '<b/><div class="a"></div><i class="b" aria-hidden="true"></i>'
+    assert added == [{"class": ".a", "styled": True}, {"class": ".b", "styled": False}]
+    assert s6_compose.mend_note("s2", added) == (
+        "Shot s2: added the missing elements .a (it was styled but never drawn); .b (it was looked up but never "
+        "drawn or styled, so an empty stand-in)")
 
 
 def test_salvage_stubs_only_classes_and_falls_back_to_plain_otherwise():

@@ -265,6 +265,15 @@ def test_a_part_on_a_fallback_shows_as_a_warning():
     assert sa.fallback_checks({}) == []
 
 
+def test_a_mended_shot_shows_as_a_quiet_note_not_a_warning():
+    comp = {"part_warnings": [{"part": "shot p1s4_a", "fallback": "mended", "rejected": None,
+                               "reason": "Shot p1s4_a: added the missing element .p1s4a-cone (it was styled but never drawn)"}]}
+    checks = sa.fallback_checks(comp)
+    assert [(c.id, c.status, c.title) for c in checks] == [
+        ("compose.mended.shot.p1s4_a", "pass", "Shot p1s4_a mended")]
+    assert ".p1s4a-cone" in checks[0].detail
+
+
 import subprocess  # noqa: E402
 
 _POPEN = subprocess.Popen       # the stories fixture stands in for Popen (task workers); ffmpeg needs the real one

@@ -299,8 +299,11 @@ def _compose(job: Job, main_job: Job, cfg: dict, reused: dict[str, float], note:
         i = shot_ids.index(sid)
         v = s6_compose.shot_variables(base, plan, bible, i, (settings.get(plan["shots"][i].get("setting")) or {}).get("html", ""), cfg)
         try:
-            return s6_compose._ask_part(llm, "s6_shot", v, s6_compose.SHOT_SCHEMA, cfg, "shot", sid, problems, None,
-                                        note=note)
+            res = s6_compose._ask_part(llm, "s6_shot", v, s6_compose.SHOT_SCHEMA, cfg, "shot", sid, problems, None,
+                                       note=note)
+            if res[1].get("mended"):
+                warn(f"shot {sid}", s6_compose.MENDED, res[1]["mended"])
+            return res
         except Exception as e:  # noqa: BLE001 - one bad shot plays salvaged or plain, as on the main path
             probs = getattr(e, "problems", []) or []
             data, how = s6_compose.salvage_part("shot", sid, getattr(e, "data", None), probs, problems)
@@ -382,7 +385,7 @@ def _compose(job: Job, main_job: Job, cfg: dict, reused: dict[str, float], note:
     job.write_json("creative_r0.json", creative)
     meta = {"variant": True, "rounds": rounds, "errors": _brief(errors),
             "warnings": [{"code": "part_fallback", "selector": w["part"], "message": f"{w['fallback']}: {w['reason']}"}
-                         for w in part_warnings] + _brief(warnings), "part_warnings": part_warnings,
+                         for w in part_warnings if w["fallback"] != s6_compose.MENDED] + _brief(warnings), "part_warnings": part_warnings,
             "asked": opening, "reused": reused, "calls": calls, "reel_kind": cfg.get("reel_kind")}
     job.write_json("compose.json", meta)
     return meta

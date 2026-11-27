@@ -148,6 +148,7 @@ def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kin
         if hit and hit.get("key") == key and not part_problems(kind, part_id, shell.tidy_part(kind, part_id, hit["data"])):
             return hit["data"], {"seconds": 0, "attempts": 0, "cached": True}
     attempts = [0]
+    mends: list[dict] = []
     rejected: dict = {}
     previous = variables.get("previous") if isinstance(variables.get("previous"), dict) else None
 
@@ -157,6 +158,12 @@ def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kin
         shell.tidy_part(kind, part_id, d)      # fonts and CSS scope are mended in code, never sent back to the model
         probs = part_problems(kind, part_id, d)
         if probs:
+            mended = mend_lookups(kind, part_id, d, probs, part_problems, styled_only=True)
+            if mended:                         # styled but never drawn: add the elements now, no second call
+                d.clear()
+                d.update(mended[0])
+                mends.extend(mended[1])
+                return
             rejected.update(data=json.loads(json.dumps(d)), problems=probs)
             raise ValueError("\n".join(probs))
 
@@ -187,7 +194,10 @@ def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kin
         shell.tidy_part(kind, part_id, data)   # the same mending, in case a backend hands back a copy
     if cfile is not None:
         cfile.write_text(json.dumps({"key": key, "data": data}, ensure_ascii=False))
-    return data, {"seconds": round(time.time() - t0, 1), "attempts": max(attempts[0], 1), "shared_chars": len(shared)}
+    meta = {"seconds": round(time.time() - t0, 1), "attempts": max(attempts[0], 1), "shared_chars": len(shared)}
+    if mends and isinstance(data, dict):
+        meta["mended"] = mend_note(part_id, mends)
+    return data, meta
 
 
 # ---------------------------------------------------------------- one bad part never stops the step
@@ -201,28 +211,73 @@ def plain_part(kind: str, reason: str = "") -> dict:
         {"props": "", "fg": "", "fx": "", "js": "", "css": "", "notes": note}
 
 
+MENDED = "mended"      # a part_warnings entry whose shot plays as written, with elements added (not a fallback)
+
+
+def missing_lookups(problems: list[str]) -> list[list[str]] | None:
+    """The class lists the part check reports as missing (['.a', '.b'] for a lookup '.a .b'), when EVERY problem is a
+    missing-element lookup of plain classes; None when anything else is wrong or a lookup names an id or other
+    selector (no empty element can stand in for it safely)."""
+    if not problems or not all(_MISSING.search(p) for p in problems):
+        return None
+    out: list[list[str]] = []
+    for p in problems:
+        names = [t.strip() for t in _MISSING.search(p).group(2).split(",")]
+        if not all(re.fullmatch(r"\.[\w-]+", n) for n in names):
+            return None
+        if names not in out:               # the same lookup reported twice gets one element
+            out.append(names)
+    return out
+
+
+def mend_lookups(kind: str, part_id: str, answer: dict | None, problems: list[str],
+                 part_problems, styled_only: bool = False) -> tuple[dict, list[dict]] | None:
+    """The answer with an empty element added to its fx layer for every class its code looks up that its markup
+    lacks, when those lookups are its ONLY problems and it then passes the part check: (mended copy, what was added,
+    [{"class": ".x", "styled": bool}]). A class the answer's own CSS styles gets a plain div (that CSS now applies to
+    it); a class found nowhere gets an empty `<i>` stand-in (the code animates nothing there, as if the lookup had
+    been dropped). None when this cannot be done: another problem, an id lookup, or the check still refuses.
+    `styled_only` (the first refusal): None too when a class is found nowhere, because the stand-in would hide
+    something the model meant to draw; that answer is asked again, and only salvaged with stand-ins after that."""
+    if kind != "shot" or not isinstance(answer, dict):
+        return None
+    groups = missing_lookups(problems)
+    if not groups:
+        return None
+    css = str(answer.get("css") or "")
+    added: list[dict] = []
+    html = ""
+    for names in groups:
+        inner = ""
+        for n in reversed(names):          # '.a .b' with both missing: b inside a
+            styled = bool(re.search(r"\." + re.escape(n[1:]) + r"(?![\w-])", css))
+            if styled_only and not styled:
+                return None
+            inner = (f'<div class="{n[1:]}">{inner}</div>' if styled
+                     else f'<i class="{n[1:]}" aria-hidden="true">{inner}</i>')
+            added.append({"class": n, "styled": styled})
+        html += inner
+    data = json.loads(json.dumps(answer))
+    data["fx"] = (data.get("fx") or "") + html
+    if part_problems(kind, part_id, data):
+        return None
+    return data, added
+
+
+def mend_note(part_id: str, added: list[dict]) -> str:
+    """What a creator reads about a mended shot."""
+    bits = [f"{a['class']} (it was styled but never drawn)" if a["styled"]
+            else f"{a['class']} (it was looked up but never drawn or styled, so an empty stand-in)" for a in added]
+    return f"Shot {part_id}: added the missing element{'s' if len(bits) > 1 else ''} " + "; ".join(bits)
+
+
 def salvage_part(kind: str, part_id: str, rejected: dict | None, problems: list[str], part_problems) -> tuple[dict, str]:
     """The best part we can play for an answer the part check rejected: ("stubbed") the answer itself when its only
     problems are lookups of classes its markup lacks, with an empty element of each class added to its fx layer
-    (the code then animates nothing there, exactly as if the lookup had been dropped, and nothing else changes);
-    else ("plain") no creative code at all."""
-    if kind == "shot" and isinstance(rejected, dict) and problems and all(_MISSING.search(p) for p in problems):
-        stubs = []
-        for p in problems:
-            names = [t.strip() for t in _MISSING.search(p).group(2).split(",")]
-            if not all(re.fullmatch(r"\.[\w-]+", n) for n in names):
-                stubs = None                   # an id or anything else: no stub can stand in for it safely
-                break
-            inner = ""
-            for n in reversed(names):          # '.a .b' with both missing: b inside a
-                inner = f'<i class="{n[1:]}" aria-hidden="true">{inner}</i>'
-            if inner not in stubs:             # the same lookup reported twice gets one stand-in
-                stubs.append(inner)
-        if stubs:
-            data = json.loads(json.dumps(rejected))
-            data["fx"] = (data.get("fx") or "") + "".join(stubs)
-            if not part_problems(kind, part_id, data):
-                return data, "stubbed"
+    (see mend_lookups); else ("plain") no creative code at all."""
+    mended = mend_lookups(kind, part_id, rejected, problems, part_problems)
+    if mended:
+        return mended[0], "stubbed"
     return plain_part(kind, "; ".join(problems)[:300] if problems else ""), "plain"
 
 
@@ -830,6 +885,9 @@ def write_shots(job: Job, cfg: dict, only: list[str] | None = None) -> dict:
         except Exception as e:  # noqa: BLE001 - one part's failure must not stop the others
             return fallback(kind, pid, e)
         store.put(kind, pid, key, data)
+        if meta.get("mended"):
+            part_warnings.append({"part": f"{kind} {pid}", "fallback": MENDED, "reason": meta["mended"], "rejected": None})
+            say(f"[dim]{meta['mended']}[/dim]")
         return data, meta
 
     for sid, (data, meta) in zip(asked, _parallel(
@@ -1151,7 +1209,7 @@ def assemble_and_check(job: Job, cfg: dict, video: Path | None = None, sync: boo
         lines = _problem_lines(errors)
         raise StageError(f"composition still has {len(errors)} errors after {rounds} fix round(s) "
                          f"(left in {rel(project)}):\n- " + "\n- ".join(lines[:20]))
-    fell_back = {w["part"] for w in part_warnings}
+    fell_back = {w["part"] for w in part_warnings if w.get("fallback") != MENDED}
     for key in keys:
         if key not in fell_back:
             kind, pid = key.split(" ", 1)
@@ -1186,7 +1244,7 @@ def assemble_and_check(job: Job, cfg: dict, video: Path | None = None, sync: boo
         "errors": _brief(errors),
         # the parts that play a fallback count as warnings of the step, so the studio shows them
         "warnings": [{"code": "part_fallback", "selector": w["part"], "message": f"{w['fallback']}: {w['reason']}"}
-                     for w in part_warnings] + _brief(warnings),
+                     for w in part_warnings if w.get("fallback") != MENDED] + _brief(warnings),
         "part_warnings": part_warnings,
         "snapshots": [str(p.relative_to(job.dir)) if p.is_relative_to(job.dir) else str(p) for p in snaps],
         "notes": creative.get("notes", ""),
@@ -1196,7 +1254,7 @@ def assemble_and_check(job: Job, cfg: dict, video: Path | None = None, sync: boo
     })
     store.set_finished(True)
     say(f"compose: {rounds} fix round(s), {len(errors)} errors, {len(warnings)} warnings"
-        + (f", {len(part_warnings)} part(s) on a fallback" if part_warnings else ""))
+        + (f", {n_fb} part(s) on a fallback" if (n_fb := sum(1 for w in part_warnings if w.get("fallback") != MENDED)) else ""))
     ok = video is not None and "error" not in made
     return {"video": Path(video) if ok else None, "render": made}
 

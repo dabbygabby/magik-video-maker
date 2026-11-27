@@ -232,6 +232,13 @@ def fallback_checks(comp: dict) -> list[RetentionCheck]:
         if not isinstance(w, dict) or not w.get("part"):
             continue
         part = str(w["part"])
+        if w.get("fallback") == "mended":      # plays as written, with elements added: a note, not a warning
+            out.append(RetentionCheck(
+                id=f"compose.mended.{part.replace(' ', '.')}", title=f"{part.capitalize()} mended", status="pass",
+                detail=str(w.get("reason") or "")[:600],
+                why="The animation code looked up an element its markup lacked, so the element was added in code "
+                    "and the shot plays as the model wrote it."))
+            continue
         out.append(RetentionCheck(
             id=f"compose.fallback.{part.replace(' ', '.')}", title=f"{part.capitalize()} {w.get('fallback') or 'played plain'}",
             status="warn", detail=str(w.get("reason") or "")[:600],
