@@ -147,13 +147,17 @@ def line_at(lines: list[dict], t: float, lead: float = 0.4) -> dict | None:
 
 
 def subject(shot: dict, line: dict | None) -> str | None:
-    """Who a moment of the shot is about: its only character, else the line's speaker when on screen, else the
-    character clearly nearest the camera's aim; None when nobody stands out."""
+    """Who a moment of the shot is about: its only character, else the shot's main subject when the planner named one
+    on screen (`shot.subject`, decision 0039), else the line's speaker when on screen, else the character clearly
+    nearest the camera's aim; None when nobody stands out. (26 Nov 2026: a narrated line about Nani was checked
+    against Amma, who only sat nearest the aim.)"""
     cast = [c for c in shot.get("characters") or [] if c.get("id")]
     if not cast:
         return None
     if len(cast) == 1:
         return cast[0]["id"]
+    if shot.get("subject") in {c["id"] for c in cast}:
+        return shot["subject"]
     if line and line.get("speaker") in {c["id"] for c in cast}:
         return line["speaker"]
     fx = float((shot.get("camera") or {}).get("focus_x", 0.5) or 0.5)

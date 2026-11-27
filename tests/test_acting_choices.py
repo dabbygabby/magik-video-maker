@@ -925,3 +925,11 @@ def test_the_library_check_passes_on_every_local_rig():
     p = subprocess.run([sys.executable, str(ROOT / "scripts/check_gestures.py")], capture_output=True, text=True,
                        timeout=600, cwd=ROOT)
     assert p.returncode == 0, p.stdout[-3000:] + p.stderr[-1000:]
+
+
+def test_subject_is_the_planners_named_subject_before_the_camera_aim():
+    from reelgen import acting
+    shot = {"subject": "dadi", "camera": {"focus_x": 0.3},
+            "characters": [{"id": "amma", "x": 0.3}, {"id": "dadi", "x": 0.7}]}
+    assert acting.subject(shot, {"speaker": "narrator"}) == "dadi"
+    assert acting.subject({**shot, "subject": None}, {"speaker": "narrator"}) == "amma"   # the aim, as before

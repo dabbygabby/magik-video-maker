@@ -424,8 +424,21 @@ def story_cfg(cfg: dict, raw: dict[str, Any]) -> dict:
         chosen = chosen_length(raw)
         out = sl.scale(cfg, chosen) if chosen else dict(cfg)
         out["length_auto"] = True
-        return out
-    return sl.scale(cfg, raw.get("length_s") or int(cfg.get("part_seconds") or sl.DEFAULT_S))
+        return own_settings(out, raw)
+    return own_settings(sl.scale(cfg, raw.get("length_s") or int(cfg.get("part_seconds") or sl.DEFAULT_S)), raw)
+
+
+def own_settings(cfg: dict, raw: dict[str, Any]) -> dict:
+    """The config with one story's own rule numbers (`settings` in story.json): a way to try a change on one reel
+    before it becomes a rule. Only numbers the config already has are taken; the story records them as
+    `own_settings` so a step's output says what it was made with."""
+    own = raw.get("settings")
+    if not isinstance(own, dict):
+        return cfg
+    ok = {k: v for k, v in own.items()
+          if isinstance(v, (int, float)) and not isinstance(v, bool)
+          and isinstance(cfg.get(k), (int, float)) and not isinstance(cfg.get(k), bool)}
+    return {**cfg, **ok, "own_settings": ok} if ok else cfg
 
 
 def load_raw(story_id: str) -> dict[str, Any]:

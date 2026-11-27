@@ -225,7 +225,9 @@ def test_template_part_pads_silence_for_its_ask_card(job, fake_tts):
         part = json.loads(json.dumps(PART)) | {"template": "t1", "ask": ask} | extra
         return voice.synthesize_part(job, CFG, part)["duration"]
     send = dur({"kind": "send_text_after", "text": "Send this to a friend", "vote": None})
-    assert send >= base + 1.5
+    assert base + 1.0 <= send <= base + 3.5          # read once, 2-3.5 s: the reel stops soon after the story
+    long = dur({"kind": "send_text_after", "text": " ".join(["word"] * 40), "vote": None})
+    assert long <= base + 3.5
     vote = dur({"kind": "text_vote", "text": "", "vote": {"question": "Q?", "yes": "A", "no": "B"}})
     assert vote >= base + 3.0
     assert dur({"kind": "spoken_vote", "text": "", "vote": {"question": "Q?", "yes": "A", "no": "B"}}) == pytest.approx(base, abs=0.01)

@@ -74,8 +74,14 @@ def test_v1_holds_the_rule_numbers_and_config_no_longer_does(v1):
     now = yaml.safe_load((ROOT / "config.yaml").read_text())
     assert not set(MOVED) & set(now)
     cfg = config.load_config()
-    current = rulebook.settings()                       # the config follows the newest published version's numbers
+    # the config follows the newest published version's numbers for its own kind of reel: a number tied to another
+    # kind (v27: the narrator reads every quote only in horror and mystery) reaches a story through `for_kind`
+    current = rulebook.settings(kind=cfg.get("reel_kind"))
     assert all(cfg[k] == current[k] for k in current)
+    horror = rulebook.for_kind(cfg, rulebook.kind_of("story", "animation", "hinglish", "horror"))
+    everywhere = rulebook.settings()
+    assert all(horror[k] == v for k, v in rulebook.settings(kind=horror["reel_kind"]).items())
+    assert set(everywhere) >= set(current)
 
 
 def test_every_slot_has_a_section_and_every_section_a_slot():

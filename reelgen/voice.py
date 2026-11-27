@@ -468,11 +468,13 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
             ln["narrated"] = True
         ln["voice"] = voice_for(ln, voices, voice_id)
     if part.get("template"):            # a template part's ask card needs silence to be read (docs/templates.md)
+        SEND_AFTER_MAX_S = 3.5          # 26 Nov 2026: read three times it held a still frame 7 s; Naam Mat Lena ends 1.8 s after its last word
         from reelgen import readtime
         ask = part.get("ask") or {}
         kind = ask.get("kind")
-        if kind == "send_text_after":
-            secs = max(2.0, readtime.read_seconds(str(ask.get("text") or ""), cfg))
+        if kind == "send_text_after":     # read once, the way the winners end: 2-3.5 s, then the reel stops
+            once = readtime.read_seconds(str(ask.get("text") or ""), {**(cfg or {}), "card_reads": 1})
+            secs = min(SEND_AFTER_MAX_S, max(2.0, once))
         elif kind == "text_vote":
             v = ask.get("vote") or {}
             secs = max(4.0, readtime.read_seconds(" ".join(str(v.get(k) or "") for k in ("question", "yes", "no")), cfg))

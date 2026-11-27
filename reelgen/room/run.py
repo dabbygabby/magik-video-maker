@@ -118,16 +118,26 @@ def write_script(story: str, cfg: dict, inp: dict, bible: dict | None = None, st
                                          "passed": j["passed"], "hold_up": j["winner"]["hold_up"]} for _, j in rounds]}
     common.write(story, "room.json", summary)
     step(f"Directing round {best} (words locked)")
+    built = direct_locked(story, cfg, inp, words, bible, take, model, summary)
+    step("Script ready")
+    return {"words": words, "judged": judged, "summary": summary, **built}
+
+
+def direct_locked(story: str, cfg: dict, inp: dict, words: dict, bible: dict, take: dict, model: dict,
+                  summary: dict) -> dict:
+    """Direct finished words (not a word changes) for this cast and save script.json, hooks.json and the rest; also
+    used to re-direct a script whose words were written before its cast existed."""
+    from reelgen.room import direct
     built = direct.run(story, cfg, inp, words, bible, take)
     script, hooks = built["script"], built["hooks"]
     part = script["parts"][0]
     if not common.template_mode(inp) and not hooks["parts"][0].get("cta"):
         part["cta_silent"] = True                      # the ask is the silent end card (plan_cards)
     tid = take.get("template") if common.template_mode(inp) else None
-    script["room"] = {**script.get("room", {}), "model": tid or model["reel"], **({"template": tid} if tid else {}), "take": take.get("title", ""),
-                      "rounds": summary["rounds"], "best": best}
+    script["room"] = {**script.get("room", {}), "model": tid or (model or {}).get("reel"),
+                      **({"template": tid} if tid else {}), "take": take.get("title", ""),
+                      "rounds": summary.get("rounds") or [], "best": summary.get("best", 0)}
     script["rulebook_version"] = (cfg.get("rulebook") or {}).get("version") or rulebook.version()
     script["language"] = lang.normalise(inp["kind"].get("language"))
     direct.save(story, built)
-    step("Script ready")
-    return {"words": words, "judged": judged, "summary": summary, **built}
+    return built

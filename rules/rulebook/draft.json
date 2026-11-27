@@ -1,5 +1,5 @@
 {
- "version": 24,
+ "version": 27,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -376,6 +376,13 @@
    "prompt": "room_t_vs_template",
    "step": "script",
    "title": "On a template: the judge next to the reel",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_viewer.rules": {
+   "prompt": "room_viewer",
+   "step": "script",
+   "title": "Writers' room: the viewer judge",
    "joiner": "\n",
    "after": "\n\n"
   }
@@ -6514,7 +6521,12 @@
    "title": "The narrator leads; a character's own voice only on the punch",
    "source": "creator",
    "evidence": "Creator, 25 Nov 2026, after watching the four TheRedRiverr horror shorts (Jinn Ka Nikah, Ammi Ki Awaaz, Chalawa, Aakhri Video Call). Narrator and character voices taking turns on every quote sounded odd: the narrator should be the main voice and the characters' own voices only land on the punch.",
-   "kinds": {},
+   "kinds": {
+    "genre": [
+     "horror",
+     "mystery"
+    ]
+   },
    "status": "active",
    "strength": "must",
    "placements": [],
@@ -6533,6 +6545,11 @@
      "version": 9,
      "date": "2026-11-25",
      "change": "Added: Narrator-led voices, no counter banner, black 'Follow for Part N' ending, scared faces, disguised characters (creator, 25 Nov)"
+    },
+    {
+     "version": 27,
+     "date": "2026-11-26",
+     "change": "Edited: The narrator reads every quote only in horror and mystery (where it came from, ADR 0026); skits and other genres give characters their own voice"
     }
    ]
   },
@@ -7779,9 +7796,9 @@
   },
   {
    "id": "tpl.hook-premise",
-   "title": "The hook raises one question; it never tells what happened",
+   "title": "The hook makes the viewer ask one question",
    "source": "template_reels",
-   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Five of the six open on a premise; the one that opened on a summary of the event got the fewest likes and comments by far.",
+   "evidence": "The creator's six picked reels, shares per 1,000 plays read 2026-11-26: Laal Choodiyan 11.0 (opens on two strange facts of what happened), Granite Waves 9.9 and Tower 11 7.2 (rules, an impossible count), Naam Mat Lena 6.6 (a belief), the lonely dhaba 5.4 (a scene), The missing girl 0.5. Every opening raises one question and holds back its answer; the kind of opening doesn't decide shares.",
    "kinds": {
     "writer": [
      "template"
@@ -7795,17 +7812,17 @@
     {
      "section": "room_t_takes.rules",
      "order": 10,
-     "text": "- **The hook raises one question; it never tells what happened.** Each take opens on a rule, a belief, an impossible fact or a threat from its own world. A take that opens by summing up the event gives the story away."
+     "text": "- **The hook makes the viewer ask one question.** A rule, a belief, an impossible fact or a threat does it; so do the two strangest facts of what happened, said plainly with the why held back. Never a summary that also gives the answer."
     },
     {
      "section": "room_t_write.rules",
      "order": 10,
-     "text": "- **The hook raises one question; it never tells what happened.** The first line is a rule, a belief, an impossible fact or a threat from this story's world (\"11 towers, 10 guards\"; \"when the dogs cry at night, don't say anyone's name\"; \"she disappeared last summer\"). A first line that sums up the event (\"On my wedding night my husband called me by another woman's name...\") gives the story away."
+     "text": "- **The hook makes the viewer ask one question.** A rule, a belief, an impossible fact or a threat from this story's world does it (\"11 towers, 10 guards\"; \"when the dogs cry at night, don't say anyone's name\"); so do the two strangest facts of what happened, said plainly with the why held back (\"On my wedding night my husband called me by another woman's name, and in the morning his mother put that woman's bangles on my wrists\"). Never a summary that also gives the answer."
     },
     {
      "section": "room_t_judge.rules",
      "order": 10,
-     "text": "- Mark the hook down hard when the first line sums up what happened instead of raising one question."
+     "text": "- Mark the hook down hard when the first line raises no question, or gives away the answer to the one it raises."
     }
    ],
    "history": [
@@ -7813,6 +7830,11 @@
      "version": 24,
      "date": "2026-11-26",
      "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    },
+    {
+     "version": 26,
+     "date": "2026-11-26",
+     "change": "Edited: The hook rule follows the share data: two strange facts of what happened, the why held back, are as good a hook as a premise"
     }
    ]
   },
@@ -8147,6 +8169,56 @@
      "version": 24,
      "date": "2026-11-26",
      "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "language.everyday-words",
+   "title": "Everyday words only, even in a village story",
+   "source": "creator",
+   "evidence": "The creator, 26 Nov 2026, on the first template story (Pauri, nani's village): \"what is goth or guldar or sankal\". The research and the writer had reached for local hill words; the audience is 18-24 and mostly urban.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 25,
+     "date": "2026-11-26",
+     "change": "Added: Everyday words only, even in a village story (the creator, 26 Nov 2026)"
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_write.rules",
+     "order": 5,
+     "text": "- **Everyday words only.** Every word is one a 20-year-old in Delhi, Lucknow or Mumbai uses in their own life. A regional, rural or old Hindi word they would have to guess (goth, guldar, sankal in a hill story) becomes the everyday word (gaushala, tendua, kundi). A place feels local through its names, customs and what people do there, never through words the viewer doesn't know."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 5,
+     "text": "- **Everyday words only.** Every word is one a 20-year-old in Delhi, Lucknow or Mumbai uses in their own life. A regional, rural or old Hindi word they would have to guess (goth, guldar, sankal in a hill story) becomes the everyday word (gaushala, tendua, kundi). A place feels local through its names, customs and what people do there, never through words the viewer doesn't know."
+    },
+    {
+     "section": "s0_script.voice",
+     "order": 5,
+     "text": "- **Everyday words only.** Every word is one a 20-year-old in Delhi, Lucknow or Mumbai uses in their own life. A regional, rural or old Hindi word they would have to guess (goth, guldar, sankal in a hill story) becomes the everyday word (gaushala, tendua, kundi). A place feels local through its names, customs and what people do there, never through words the viewer doesn't know."
+    },
+    {
+     "section": "room_t_takes.rules",
+     "order": 5,
+     "text": "- **Everyday words for things,** even in a village story: the leopard, the door latch, the cowshed, the way a young city viewer says them; never a regional word they would have to guess."
+    },
+    {
+     "section": "room_takes.rules",
+     "order": 5,
+     "text": "- **Everyday words for things,** even in a village story: the leopard, the door latch, the cowshed, the way a young city viewer says them; never a regional word they would have to guess."
+    },
+    {
+     "section": "room_viewer.rules",
+     "order": 5,
+     "text": "- **Words you don't use.** In `confusing`, list every word you wouldn't use yourself or would have to guess the meaning of (a regional, rural or old Hindi word), quoted, with its line number."
     }
    ]
   }

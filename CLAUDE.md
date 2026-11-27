@@ -319,6 +319,12 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > the next part follows it (split `vote` card); no follow outro, no twist card. The weekly plan pitches ideas on named
 > templates instead of forcing test formats. Channels without templates are unchanged.
 
+> Decided 2026-11-27 (a story's own numbers): a story may carry its own rule numbers in `settings` (story.json;
+> `stories.own_settings`, applied last in `story_cfg`, only numbers the config already has), so a change can be tried
+> on one reel before it becomes a rule. First use: the close, fast opening tried in the "Dadi Ke Niyam" reels
+> (`teen-seeti`, `nakhun`: captions 116 px, shots at most 3 s). It is a test, not a rule: see
+> `reports/reel-breakdowns/winners-vs-flops.md` for why.
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

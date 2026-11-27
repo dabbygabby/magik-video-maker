@@ -801,7 +801,9 @@ def _caption_css(css: str, cfg: dict) -> str:
     """Fill the caption look placeholders from the rulebook's `caption_*` settings (today's values by default)."""
     g = lambda k: ks.get(cfg, k)  # noqa: E731
     sc = g("caption_scrim_opacity")
-    css = css.replace("__SENDY__", "590").replace("__VOTEY__", "420")      # 31 % and 22 % of the frame height
+    # the send line sits at the top, above the part label (9.4 %, just under the platform's top bar), on the dark top
+    # of the frame: at 31 % it covered Nani's forehead and at 20 % her hood (26 Nov 2026); the vote card at 22 %
+    css = css.replace("__SENDY__", "180").replace("__VOTEY__", "420")
     return (css.replace("__CAPY__", _num(g("caption_band_y"))).replace("__CAPH__", _num(ks.CAPTION_BOX_H)).replace("__CAPW__", _num(g("caption_width")))
             .replace("__CAPFS__", _num(g("caption_font_size"))).replace("__CAPLH__", _num(g("caption_line_height")))
             .replace("__CAPS2__", _num(g("caption_stroke_px") + 1)).replace("__CAPS__", _num(g("caption_stroke_px")))
