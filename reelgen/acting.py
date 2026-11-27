@@ -668,3 +668,253 @@ def hold_problems(shots: list[dict], lines: list[dict] | None, cfg: dict | None 
             errs.append(f"{sid}: a reaction shot cuts away at {end:g} s without a held beat. Give {who} a `hold` from "
                         f"{end - beat:.2f} s for {beat:g} s (after its last move), so the reaction lands before the cut.")
     return errs
+
+
+# ------------------------------------------------------------------------------------------------ what a drawing can play
+# A rig gesture plays only on a drawing that is rigged in that shot (first-pass-right §8): the front drawing in a stance
+# the rig has, or a turned view with its own rig (the side rig, decision 0033) made from that very drawing. Anything
+# else plays as a drawing, where the kit has no such move: the planner's gesture would fail the animation step or be
+# dropped without a word. The composer decides the same way (composer.pose_asset).
+GESTURE_FALLBACK: dict[str, tuple[str, ...]] = {
+    # sided gestures keep their side; the drawn-arm moves (arm_raise, point) work on every drawing with arms
+    "explain": ("point",), "fist_pump": ("arm_raise",), "phone": ("head_tilt",), "hold_up": ("arm_raise",),
+    "hand_to_chin": ("eyes_narrow",), "hand_over_mouth": ("eyes_wide",), "wipe_tear": ("look_down",),
+    "scratch_head": ("head_tilt",), "facepalm": ("head_shake",), "shh": ("brows_raise",), "beckon": ("point",),
+    "wave": ("arm_raise",), "hand_on_heart": ("nod",), "finger_wag": ("point",), "forehead_slap": ("head_shake",),
+    # both-arm gestures: the face carries the feeling
+    "shrug": ("brows_raise",), "count": ("nod",), "hands_on_head": ("eyes_wide",), "slump": ("look_down",),
+    "rub_hands": ("eyes_narrow",), "clenched_fists": ("brows_furrow",), "hug_self": ("shiver",),
+    "cover_ears": ("flinch",), "arms_crossed": ("brows_furrow",), "hands_on_hips": ("brows_furrow",),
+    "clap": ("nod",), "namaste": ("nod",), "pleading": ("brows_raise",), "tauba": ("head_shake",),
+}
+SIDED_FALLBACK = frozenset({"point", "arm_raise"})     # these take the gesture's side: point_r, arm_raise_l
+TILTS = {"head_tilt": "head_tilt_right"}               # the kit's head tilt is sided too
+
+
+def rig_key(bible_char: dict | None, pose: str = "standing", view: str | None = "front") -> str | None:
+    """The rig that plays this character in this pose and view ("<id>" for the front rig, "<id>/<view>" for a view's
+    own rig), or None when the drawing plays as it is."""
+    bc = bible_char or {}
+    if not rigmod.hose_file(bc):
+        return None
+    pose = pose or "standing"
+    turned = ((bc.get("views") or {}).get(view)) if (view and view != "front" and pose == "standing") else None
+    if isinstance(turned, dict) and turned:
+        return f"{bc.get('id')}/{view}" if rigmod.hose_file(turned) else None
+    return bc.get("id") if pose == "standing" or pose in rigmod.bible_stances(bc) else None
+
+
+def is_rig_gesture(do: str) -> bool:
+    return do in set(rigmod.gesture_names())
+
+
+def playable(bible_char: dict | None, do: str, pose: str = "standing", view: str | None = "front",
+             fits: dict | None = None) -> bool:
+    """Can this character play the acting move `do` in this pose and view? Kit moves always can; a rig gesture needs a
+    rigged drawing (`rig_key`), and a view's rig must have been made from the drawing it shows (`fits`: {rig key:
+    bool}, from rig.fits; a key it doesn't list is taken as fitting)."""
+    if not is_rig_gesture(do):
+        return True
+    key = rig_key(bible_char, pose, view)
+    return key is not None and (fits or {}).get(key, True)
+
+
+def fallback_for(do: str, bible_char: dict | None, pose: str, view: str | None, fits: dict | None = None) -> str | None:
+    """The nearest move this drawing can play instead of the gesture `do` (GESTURE_FALLBACK), else None."""
+    g = rigmod.gesture_of(do)
+    m = rigmod._SIDE.match(do)
+    base, side = (m.group(1), m.group(2)) if (m and g and g.get("sided")) else (do, None)
+    for cand in GESTURE_FALLBACK.get(base, ()):
+        name = f"{cand}_{side or 'r'}" if cand in SIDED_FALLBACK else TILTS.get(cand, cand)
+        if playable(bible_char, name, pose, view, fits):
+            return name
+    return None
+
+
+def state_at(c: dict, t: float) -> tuple[str, str]:
+    """(pose, view) of a character at time t of its shot: its own, changed by every pose_to and turn before t."""
+    pose, view = c.get("pose") or "standing", c.get("view") or "front"
+    for a in sorted(c.get("actions") or [], key=lambda a: float(a.get("t") or 0)):
+        if not isinstance(a.get("t"), (int, float)) or float(a["t"]) > t + 1e-6:
+            continue
+        if a.get("kind") == "pose_to" and a.get("pose"):
+            pose = a["pose"]
+        elif a.get("kind") == "turn" and a.get("view"):
+            view = a["view"]
+    return pose, view
+
+
+def repair_unplayable(shots: list[dict], characters: dict, fits: dict | None = None,
+                      log: list | None = None) -> list[dict]:
+    """Every rig gesture a character can't play where it is (see `playable`) becomes the nearest move it can play, or
+    is dropped when there is none; each swap is kept on the move (`repaired`) and in `log`. In place; returns shots."""
+    for s in shots:
+        for c in s.get("characters") or []:
+            bc = characters.get(c.get("id"))
+            if bc is None:
+                continue                          # an unknown character is the planner's to fix
+            keep = []
+            for a in c.get("acting") or []:
+                do = a.get("do", "")
+                t = float(a["t"]) if isinstance(a.get("t"), (int, float)) else float(s.get("start", 0))
+                pose, view = state_at(c, t)
+                if playable(bc, do, pose, view, fits):
+                    keep.append(a)
+                    continue
+                why = f"{c.get('id')} {pose}, {view} view, has no rig for it"
+                new = fallback_for(do, bc, pose, view, fits)
+                if new is None:
+                    _note(log, "gesture", s, f"dropped {do} at {t:g} s ({why})")
+                    continue
+                a["repaired"] = f"{do} -> {new} ({why})"
+                a["do"] = new
+                _note(log, "gesture", s, a["repaired"])
+                keep.append(a)
+            if "acting" in c:
+                c["acting"] = keep
+    return shots
+
+
+def _note(log: list | None, kind: str, shot: dict | None, what: str) -> None:
+    if log is not None:
+        log.append({"kind": kind, "shot": (shot or {}).get("id"), "what": what})
+
+
+# ------------------------------------------------------------------------------------------------ repairs of the checks
+# The plan checks above used to send the whole plan back to the planner for a handful of fields. Where the fix is
+# clear and keeps what the planner chose, code makes it instead, and logs it.
+def repair_beat_moves(shots: list[dict], lines: list[dict] | None, beats: list[dict] | None,
+                      log: list | None = None) -> list[dict]:
+    """Every reveal and turn gets its big move on its subject (`beat_move_problems`): the subject's own move during the
+    line is raised to big; without one, the subject gets eyes_wide (big) as the line starts. In place."""
+    for b in beats or []:
+        if b.get("beat") not in CHECK_BEATS:
+            continue
+        b0, b1 = float(b["start"]), float(b["end"])
+        ln = line_at(lines or [], b0) or {"speaker": None}
+        first, moves, ok = None, [], False
+        for s in shots:
+            if not (float(s["start"]) < b1 and b0 < float(s["end"])):
+                continue
+            who = subject(s, ln)
+            c = next((x for x in s.get("characters") or [] if who and x.get("id") == who), None)
+            if c is None:
+                continue
+            first = first or (s, c)
+            for a in c.get("acting") or []:
+                t = a.get("t")
+                if isinstance(t, (int, float)) and b0 - 0.4 <= t <= b1 and a.get("do") not in NO_SIZE:
+                    ok = ok or size_of(a) in ("big", "huge")
+                    moves.append((s, c, a))
+        if ok or first is None:
+            continue
+        tag = b["beat"].upper()
+        if moves:
+            # a glance is the weakest carrier of a beat: raise any other move first
+            s, c, a = min(moves, key=lambda m: str(m[2].get("do", "")).startswith("look_"))
+            was = size_of(a)
+            a["size"] = "big"
+            _note(log, "beat_move", s, f"[{tag}] at {b0:g} s: {c['id']}'s {a.get('do')} {was} -> big")
+            continue
+        s, c = first
+        t = round(max(b0, float(s["start"])), 3)
+        if t > float(s["end"]) - 0.2:
+            continue
+        c.setdefault("acting", []).append({"t": t, "do": "eyes_wide", "dur": round(min(0.8, float(s["end"]) - t), 3),
+                                           "speed": default_speed("eyes_wide", ln), "size": "big"})
+        _note(log, "beat_move", s, f"[{tag}] at {b0:g} s: added eyes_wide (big) on {c['id']}")
+    return shots
+
+
+def _focus_spans(c: dict, cfg: dict | None) -> list[tuple[dict | None, float, float]]:
+    """(acting move or None for a reach, from, to) of each of a character's moves that take the focus (`focus_moves`)."""
+    gest = _gestures()
+    out: list[tuple[dict | None, float, float]] = []
+    for a in c.get("acting") or []:
+        if not isinstance(a.get("t"), (int, float)) or a.get("do") in NO_SIZE:
+            continue
+        sz = size_of(a)
+        if sz in ("big", "huge") or (a.get("do") in gest and sz != "small"):
+            out.append((a, float(a["t"]), release_t(a, cfg)))
+    for a in c.get("actions") or []:
+        if (a.get("kind") or a.get("do")) == "reach" and isinstance(a.get("t"), (int, float)):
+            t = float(a["t"])
+            out.append((None, t, t + rigmod.IN * timing(speed_of(a), cfg)["in"] + float(a.get("dur") or 1.0)))
+    return out
+
+
+def repair_focus(shots: list[dict], lines: list[dict] | None, cfg: dict | None = None,
+                 log: list | None = None) -> list[dict]:
+    """One focus at a time (`focus_problems`), the conservative part: when one of two competing characters is the
+    moment's subject, the other's acting move becomes small (a reach, which has no size, is left to the planner).
+    In place."""
+    tol = num(cfg, "focus_overlap_s")
+    for s in shots:
+        cast = [c for c in s.get("characters") or [] if c.get("id")]
+        for i, ca in enumerate(cast):
+            for cb in cast[i + 1:]:
+                for ma, a0, a1 in _focus_spans(ca, cfg):
+                    for mb, b0, b1 in _focus_spans(cb, cfg):
+                        o0, o1 = max(a0, b0), min(a1, b1)
+                        if o1 - o0 <= tol or (ma is not None and size_of(ma) == "small") \
+                                or (mb is not None and size_of(mb) == "small"):
+                            continue
+                        keep = moment_subject(s, line_at(lines or [], (o0 + o1) / 2))
+                        if keep not in (ca["id"], cb["id"]):
+                            continue
+                        other, m = (cb, mb) if keep == ca["id"] else (ca, ma)
+                        if m is None:
+                            continue
+                        was = size_of(m)
+                        m["size"] = "small"
+                        _note(log, "focus", s, f"{keep} has the moment: {other['id']}'s {m.get('do')} {was} -> small")
+    return shots
+
+
+def repair_face_cover(shots: list[dict], cfg: dict | None = None, log: list | None = None) -> list[dict]:
+    """A covering gesture that hides the face while a held expression is the point (`face_cover_problems`) waits until
+    that expression lets go, when it still fits in the shot. In place."""
+    for s in shots:
+        end = float(s.get("end", 0))
+        for c in s.get("characters") or []:
+            faces = [f for f in c.get("acting") or [] if f.get("do") in FACE_MOVES
+                     and isinstance(f.get("t"), (int, float)) and _the_point(f, c, s)]
+            for a in c.get("acting") or []:
+                if not rigmod.covers_face(a.get("do", "")) or not isinstance(a.get("t"), (int, float)):
+                    continue
+                for f in faces:
+                    f0, f1 = float(f["t"]), release_t(f, cfg)
+                    c0 = float(a["t"])
+                    c1 = release_t(a, cfg) + 0.5 * rigmod.OUT * timing(speed_of(a), cfg)["out"]
+                    if not (c0 < f1 - 0.05 and f0 < c1 - 0.05):
+                        continue
+                    t = round(f1 + 0.02, 3)
+                    if t + arrive_s(a, cfg) + 0.3 > end:
+                        continue
+                    a["t"] = t
+                    _note(log, "face_cover", s, f"{c['id']}'s {a.get('do')} moved to {t:g} s, after the {f.get('do')}")
+    return shots
+
+
+def repair_late_moves(shots: list[dict], lines: list[dict] | None, cfg: dict | None = None,
+                      log: list | None = None) -> list[dict]:
+    """A reaction shot's move that would still be arriving in the held beat before the cut (`hold_problems`, or no
+    room for `add_cut_holds`' hold) starts early enough to arrive before it, so the hold can keep it to the cut. In
+    place."""
+    beat = num(cfg, "hold_before_cut_s")
+    for i, who in reaction_shots(shots, lines, cfg):
+        s = shots[i]
+        a0, end = float(s["start"]), float(s["end"])
+        c = next(x for x in s["characters"] if x.get("id") == who)
+        if _held_to_cut(c.get("acting") or [], end, beat):
+            continue
+        for m in c.get("acting") or []:
+            if m.get("do") in NO_SIZE or not isinstance(m.get("t"), (int, float)) \
+                    or float(m["t"]) + arrive_s(m, cfg) <= end - beat + 1e-6:
+                continue
+            t = round(end - beat - arrive_s(m, cfg), 3)
+            if t < a0 + 0.05:
+                continue
+            _note(log, "hold_before_cut", s, f"{who}'s {m.get('do')} moved from {float(m['t']):g} to {t:g} s")
+            m["t"] = t
+    return shots

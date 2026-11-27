@@ -7,6 +7,7 @@ read from `cfg`; `DEFAULTS` holds the value used when a rulebook has not got the
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 DEFAULTS: dict[str, float] = {
@@ -181,28 +182,122 @@ def _octave_distance(bpm: float, ref: float) -> float:
     return min(abs(math.log2(bpm * 2 ** k / ref)) for k in (-1, 0, 1))
 
 
-_DARK = ("scary", "sad", "angry", "tender", "tense", "dark", "ominous")
-_BRIGHT = ("happy", "exciting", "funny", "bright")
+_DARK = ("scary", "sad", "angry", "tender", "tense", "dark", "ominous", "eerie", "creepy", "suspense")
+_BRIGHT = ("happy", "exciting", "funny", "bright", "playful", "light")
+
+# What each genre's music bed is like when no same-genre reference says otherwise: words for the search, whether a beat
+# is wanted (None: left open) and the tone. A channel can replace the words (`sound.bed_words` in its file). A genre
+# not listed here gets no words: the story's mood alone shapes the search.
+GENRE_BED: dict[str, dict] = {
+    "horror": {"words": "dark ambient drone, low and slow, unsettling texture", "beat": False, "tone": "dark"},
+    "mystery": {"words": "moody suspense underscore, sparse and slow", "beat": False, "tone": "dark"},
+    "drama": {"words": "soft emotional piano or strings underscore", "beat": False, "tone": None},
+    "comedy": {"words": "light playful bouncy instrumental", "beat": None, "tone": "bright"},
+    "tech": {"words": "modern light electronic, clean and curious", "beat": None, "tone": None},
+    "business": {"words": "calm modern instrumental, steady and confident", "beat": None, "tone": None},
+    "finance": {"words": "calm modern instrumental, steady and confident", "beat": None, "tone": None},
+    "education": {"words": "gentle curious light instrumental", "beat": None, "tone": "bright"},
+    "science": {"words": "gentle curious light instrumental", "beat": None, "tone": None},
+    "lifestyle": {"words": "warm relaxed acoustic instrumental", "beat": None, "tone": "bright"},
+    "health": {"words": "warm calm acoustic instrumental", "beat": None, "tone": None},
+    "news": {"words": "serious understated instrumental", "beat": None, "tone": None},
+}
+
+_BEAT_RE = re.compile(r"\b(beats?|grooves?|hip[- ]?hop|edm|techno|trap|disco|house|dance|drums?|percussion|808|funk)\b")
+_CALM_RE = re.compile(r"\b(drones?|ambient|ambience|atmosphere|atmospheric|atmo|pads?|textures?|soundscapes?)\b")
 
 
-def fit(c: dict, profile: dict | None) -> tuple[float, str]:
-    """How well a Freesound music candidate fits the measured bed (0..1) and why, in a few words."""
-    bed = _pooled(profile).get("bed") or {}
+def _ref_bed(profile: dict | None) -> dict:
+    return _pooled(profile).get("bed") or {}
+
+
+def bed_style(genre: str | None, mood: str | None, profile: dict | None, channel_words: str | None = None) -> dict:
+    """What the music bed should be like, from the story's own genre and mood. A beat is wanted only when a reference
+    of the same genre has one (a reference whose style was left out says nothing); else the genre's default."""
+    base = GENRE_BED.get((genre or "").lower(), {})
+    bed = _ref_bed(profile)
+    beat = base.get("beat")
+    if not bed.get("style_from_story") and bed.get("kind") == "music" and isinstance(bed.get("steady_beat"), bool):
+        beat = bed["steady_beat"]
+    return {"genre": genre or "", "mood": (mood or "").strip(), "words": (channel_words or "").strip() or base.get("words", ""),
+            "beat": beat, "tone": base.get("tone"),
+            "bpm": bed.get("tempo_bpm") if beat and not bed.get("style_from_story") else None}
+
+
+def style_text(style: dict | None) -> str:
+    """A markdown block for the sound-plan prompt: the bed's style, which wins over a reference's music."""
+    st = style or {}
+    if not (st.get("mood") or st.get("words")):
+        return ""
+    lines = ["## The music bed's style (from this story's own genre and mood; it wins over the reference reels' music)", ""]
+    gm = ", ".join(x for x in (f"genre {st['genre']}" if st.get("genre") else "",
+                               f"mood {st['mood']}" if st.get("mood") else "") if x)
+    if gm:
+        lines.append(f"- The story: {gm}.")
+    if st.get("words"):
+        lines.append(f"- Kind of music: {st['words']}.")
+    if st.get("beat") is False:
+        lines.append("- No steady beat: a drone, pad or texture. Do not ask for a beat, pulse, groove or drums.")
+    elif st.get("beat"):
+        lines.append("- A steady beat is welcome" + (f", about {round(st['bpm'])} BPM" if st.get("bpm") else "") + ".")
+    return "\n".join(lines) + "\n\n"
+
+
+def style_words(style: dict | None) -> str:
+    """The same style in a few words, for the judge's description of the bed."""
+    st = style or {}
+    parts = [st.get("words") or ""]
+    if st.get("beat") is False:
+        parts.append("no steady beat")
+    return ", ".join(p for p in parts if p)
+
+
+def _text(c: dict) -> str:
+    return " ".join([str(c.get("name") or ""), " ".join(str(t) for t in c.get("tags") or []),
+                     str(c.get("description") or "")]).lower()
+
+
+def _kind_fit(c: dict, beat: bool | None) -> float | None:
+    """How well a candidate's own words say it is the kind of music wanted: a drone for 'no beat', a beat for 'beat'."""
+    if beat is None:
+        return None
+    t = _text(c)
+    has_beat, calm = bool(_BEAT_RE.search(t)), bool(_CALM_RE.search(t))
+    if beat is False:
+        return 1.0 if calm and not has_beat else 0.5 if calm else 0.4 if not has_beat else 0.0
+    return 1.0 if has_beat else 0.5 if calm else 0.6
+
+
+def fit(c: dict, profile: dict | None, style: dict | None = None) -> tuple[float, str]:
+    """How well a Freesound music candidate fits the measured bed (0..1) and why, in a few words. With the story's
+    `style` its kind of music counts more than tempo (twice as much), so a drone beats a beat loop for a story that
+    wants no beat, whatever the reference's tempo."""
+    bed = _ref_bed(profile)
     parts: list[tuple[float, float]] = []
     why: list[str] = []
+    style = style or {}
+    want_beat = style.get("beat")
+    kf = _kind_fit(c, want_beat)
+    if kf is not None:
+        parts.append((0.4, kf))
+        if want_beat is False:
+            why.append("no beat wanted: " + ("fits" if kf >= 0.9 else "has a beat" if kf == 0.0 else "unclear"))
+        else:
+            why.append("beat wanted" + (": has one" if kf == 1.0 else ""))
     bpm, ref = c.get("bpm"), bed.get("tempo_bpm")
-    if _n(ref) and ref > 0 and _n(bpm) and bpm > 0:
-        parts.append((0.4, 1 - min(1.0, _octave_distance(bpm, ref) / 0.25)))
+    if _n(ref) and ref > 0 and _n(bpm) and bpm > 0 and want_beat is not False:
+        parts.append((0.2 if kf is not None else 0.4, 1 - min(1.0, _octave_distance(bpm, ref) / 0.25)))
         why.append(f"{round(bpm)} BPM (ref {round(ref)})")
     if bed.get("steady_beat") is False:
         conf = c.get("bpm_confidence")
         parts.append((0.15, 1.0 if (not _n(bpm) or (_n(conf) and conf < 0.5)) else 0.3))
     moods = bed.get("moods") or []
-    if moods:
-        top = (moods[0].get("label") or "").lower()
+    top = (moods[0].get("label") or "").lower() if moods else ""
+    dark = any(w in top for w in _DARK) or (not top and style.get("tone") == "dark")
+    bright = any(w in top for w in _BRIGHT) or (not top and style.get("tone") == "bright")
+    if moods or style.get("tone"):
         ton = (c.get("tonality") or "").lower()
         minor, major = "minor" in ton, "major" in ton
-        dark, bright = any(w in top for w in _DARK), any(w in top for w in _BRIGHT)
         if (dark and minor) or (bright and major):
             s = 1.0
         elif (dark and major) or (bright and minor):
@@ -219,17 +314,17 @@ def fit(c: dict, profile: dict | None) -> tuple[float, str]:
     cat = c.get("category")
     if cat is not None:
         is_music = str(cat).lower() == "music"
-        parts.append((0.1, 1.0 if (is_music if bed.get("kind") == "music" else not is_music) else 0.6))
+        parts.append((0.1, 1.0 if (is_music if bed.get("kind") not in ("ambience", "none") else not is_music) else 0.6))
     if not parts:
         return 0.5, ""
     tot = sum(w for w, _ in parts)
     return round(sum(w * s for w, s in parts) / tot, 4), ", ".join(why)
 
 
-def rank(cands: list[dict], profile: dict | None) -> list[dict]:
+def rank(cands: list[dict], profile: dict | None, style: dict | None = None) -> list[dict]:
     out = []
     for c in cands:
-        score, why = fit(c, profile)
+        score, why = fit(c, profile, style)
         out.append({**c, "_fit": score, "_fit_reason": why})
     return sorted(out, key=lambda c: -c["_fit"])
 
@@ -467,6 +562,9 @@ def describe(profile: dict | None) -> list[dict]:
     label = (profile.get("source") or {}).get("label")
     if label:
         rows.append({"label": "Learnt from", "value": label})
+    note = (profile.get("source") or {}).get("bed_note")
+    if note:
+        rows.append({"label": "Music style", "value": note})
     kind = bed.get("kind")
     if kind == "none":
         rows.append({"label": "Under the voice", "value": "nothing: the voice is alone"})

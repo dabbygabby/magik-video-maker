@@ -37,7 +37,9 @@ Caption groups that will appear on screen (fixed; you only choose emphasis, by t
 
 {{rules:s5_plan_script.directing}}
 
-Every field is always present: in an action, the fields its kind doesn't use are 0 (`dur`, `x`, `y`), "none" (`view`, `facing`, `hand`) or "" (`pose`, `to`); a `turn` that keeps the current view or facing says "none" for it.
+Leave out a shot's `transition_out`, and a character's `view` and `facing` when it has a `heading`: code sets them. Leave out `fidgets` too: idle characters fidget on their own. Write `fidgets: false` only on a character who must stay perfectly still in that shot (frozen with fear, hiding, a body, a statue) or on a shot that must be a still tableau.
+
+Every other field is always present: in an action, the fields its kind doesn't use are 0 (`dur`, `x`, `y`), "none" (`view`, `facing`, `hand`) or "" (`pose`, `to`); a `turn` that keeps the current view or facing says "none" for it.
 
 {{rules:s5_plan_script.camera-playbook}}## Beats
 

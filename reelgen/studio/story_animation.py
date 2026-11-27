@@ -88,11 +88,14 @@ def _animate_part(story_id: str, part: int, cfg: dict, note: str | None, workers
         job.extra["compose_note"] = note
     else:
         job.extra.pop("compose_note", None)
+    # shots whose prompt is unchanged keep their animation; pressing Animate with nothing changed still redoes all
+    job.extra["compose_reuse"] = "auto"
     job.save()
     try:
         pipeline.stage_module(job, "compose").run(job, part_cfg)
     finally:
         job.extra.pop("compose_note", None)
+        job.extra.pop("compose_reuse", None)
         job.save()
     _clear_after(job)
     measure_picture(job, cfg)

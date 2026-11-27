@@ -6,9 +6,12 @@ read and "adopted" (their story.json written) by the first write.
 """
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import re
+import threading
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -103,9 +106,42 @@ def read_json(path: Path) -> Any:
 
 def write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, path)
+    # one temp file per writer: with one shared name two writers interleave their bytes and leave broken JSON
+    # (the bug tasks._write fixed on 20 Nov)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+_LOCAL = threading.local()   # story ids whose lock this thread holds (update_raw may nest)
+
+
+@contextmanager
+def story_lock(story_id: str):
+    """An exclusive lock on one story's record, across threads and processes (a `story.json.lock` file beside it,
+    flock). Re-entrant within a thread."""
+    held = _LOCAL.__dict__.setdefault("held", {})
+    if held.get(story_id):
+        held[story_id] += 1
+        try:
+            yield
+        finally:
+            held[story_id] -= 1
+        return
+    folder = story_dir(story_id)
+    folder.mkdir(parents=True, exist_ok=True)
+    # flock locks belong to the open file, so every holder opens its own: threads of one process exclude each other too
+    with open(folder / "story.json.lock", "a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        held[story_id] = 1
+        try:
+            yield
+        finally:
+            held.pop(story_id, None)
+            fcntl.flock(f, fcntl.LOCK_UN)
 
 
 # ------------------------------------------------------------------------------------------------- ids and sources
@@ -449,22 +485,50 @@ def load_raw(story_id: str) -> dict[str, Any]:
         if not is_terminal_dir(folder):
             raise KeyError(story_id)
         return _synthesize(story_id)
-    if _reconcile(raw):
-        raw["updated_at"] = now()
-        write_json(folder / "story.json", raw)
+    if _reconcile(json.loads(json.dumps(raw))):   # a dry run on a copy: only take the lock when it changes
+        # re-read under the lock: another writer may have saved since (GETs call this too)
+        raw = update_raw(story_id, lambda r: False)   # update_raw reconciles and writes when that changed it
     return raw
 
 
+def update_raw(story_id: str, fn) -> dict[str, Any]:
+    """Read the story record, apply `fn(raw)` (it changes raw in place, or returns a new dict) and write it, all
+    under the story's lock, so concurrent writers (studio workers, the server, threads) never lose each other's
+    changes. The record is reconciled with its tasks first, as load_raw does. `fn` returning False means "nothing
+    changed" (written only when reconciling changed it). An exception from `fn` writes nothing. A terminal story is
+    adopted (its story.json written). Returns the record as saved."""
+    folder = story_dir(story_id)
+    if not (folder / "story.json").is_file() and not is_terminal_dir(folder):
+        raise KeyError(story_id)
+    with story_lock(story_id):
+        raw = read_json(folder / "story.json")
+        if isinstance(raw, dict):
+            changed = _reconcile(raw)
+        elif is_terminal_dir(folder):
+            raw, changed = _synthesize(story_id), False
+        else:
+            raise KeyError(story_id)
+        out = fn(raw)
+        if out is False and not changed:
+            return raw
+        if isinstance(out, dict):
+            raw = out
+        raw["updated_at"] = now()
+        write_json(folder / "story.json", raw)
+        return raw
+
+
 def save_raw(raw: dict[str, Any]) -> None:
-    raw["updated_at"] = now()
-    write_json(story_dir(raw["id"]) / "story.json", raw)
+    """Write a whole record loaded earlier. Prefer update_raw: a record held across a slow step overwrites what
+    others saved meanwhile. The lock here only keeps the write from landing inside someone's update_raw."""
+    with story_lock(raw["id"]):
+        raw["updated_at"] = now()
+        write_json(story_dir(raw["id"]) / "story.json", raw)
 
 
 def set_step(story_id: str, step: str, status: str, *, error: str | None = None, **extra: Any) -> None:
     """Update one step's status and save (adopting a terminal story)."""
-    raw = load_raw(story_id)
-    raw["steps"][step].update(status=status, error=error, updated_at=now(), **extra)
-    save_raw(raw)
+    update_raw(story_id, lambda raw: raw["steps"][step].update(status=status, error=error, updated_at=now(), **extra))
 
 
 LANGUAGE_STEPS = ("script", "hooks", "retention", "voices", "sound", "storyboard", "animate")
@@ -473,15 +537,15 @@ LANGUAGE_STEPS = ("script", "hooks", "retention", "voices", "sound", "storyboard
 def _change_and_stale(story_id: str, what: str, apply, unchanged: bool) -> Story:
     """Shared by language and kind changes: no-op when unchanged, 409 while a step runs, otherwise apply the change
     and mark the script and every step made from its words out of date (the drawings are not)."""
-    raw = load_raw(story_id)
     if unchanged:
         return get_story(story_id)
-    if any(raw["steps"][s]["status"] == "running" for s in raw["steps"]):
-        raise Conflict(f"Wait for the running step to finish before changing the {what}")
-    apply(raw)
-    raw["updated_at"] = now()
-    mark_stale(raw, [s for s in LANGUAGE_STEPS if s in raw["steps"]])
-    save_raw(raw)
+
+    def change(raw: dict[str, Any]) -> None:
+        if any(raw["steps"][s]["status"] == "running" for s in raw["steps"]):
+            raise Conflict(f"Wait for the running step to finish before changing the {what}")
+        apply(raw)
+        mark_stale(raw, [s for s in LANGUAGE_STEPS if s in raw["steps"]])
+    update_raw(story_id, change)
     return get_story(story_id)
 
 
@@ -642,27 +706,30 @@ def list_stories() -> list[StorySummary]:
 
 def run_step(story_id: str, step: str, note: str | None = None, item: dict[str, Any] | None = None) -> Task:
     """Start a step in a worker. `item` (cast and kit steps, once they have run) redraws only that picture."""
-    raw = load_raw(story_id)
     if step not in STEPS or step == "source":
+        load_raw(story_id)                     # an unknown story is a KeyError first, as before
         raise Conflict("The source step doesn't run" if step == "source" else f"Unknown step {step!r}")
-    if item is not None:
-        if item.get("kind") not in ITEM_KINDS.get(step, ()):
-            raise ValueError(f"{STEP_LABELS[step]} can't redo a {item.get('kind')}")
-        if raw["steps"][step]["status"] in ("not_started", "running"):
-            raise Conflict(f"Run {STEP_LABELS[step]} first")
-    running = [n for n in STEPS if raw["steps"][n]["status"] == "running"]
-    if running:
-        raise Conflict(f"{STEP_LABELS[running[0]]} is still running")
-    previous = gate_step(raw, step)
-    if raw["steps"][previous]["status"] != "approved":
-        raise Conflict(f"Approve {STEP_LABELS[previous]} first")
     note = (note or "").strip() or None
-    raw["steps"][step].update(status="running", task_id=None, note=note, error=None, updated_at=now(),
-                              approved_at=None)
-    if not (step in CHECK_ONLY and item is None):
-        steps = order(raw)
-        mark_stale(raw, [n for n in steps[steps.index(step) + 1:] if n not in UNAFFECTED.get(step, set())])
-    save_raw(raw)
+
+    def start(raw: dict[str, Any]) -> None:
+        # checked and marked under one lock, so two quick requests can't both start a step
+        if item is not None:
+            if item.get("kind") not in ITEM_KINDS.get(step, ()):
+                raise ValueError(f"{STEP_LABELS[step]} can't redo a {item.get('kind')}")
+            if raw["steps"][step]["status"] in ("not_started", "running"):
+                raise Conflict(f"Run {STEP_LABELS[step]} first")
+        running = [n for n in STEPS if raw["steps"][n]["status"] == "running"]
+        if running:
+            raise Conflict(f"{STEP_LABELS[running[0]]} is still running")
+        previous = gate_step(raw, step)
+        if raw["steps"][previous]["status"] != "approved":
+            raise Conflict(f"Approve {STEP_LABELS[previous]} first")
+        raw["steps"][step].update(status="running", task_id=None, note=note, error=None, updated_at=now(),
+                                  approved_at=None)
+        if not (step in CHECK_ONLY and item is None):
+            steps = order(raw)
+            mark_stale(raw, [n for n in steps[steps.index(step) + 1:] if n not in UNAFFECTED.get(step, set())])
+    raw = update_raw(story_id, start)
     title = _title(raw)
     label = f"{item_label(item, step)} · {title}" if item else f"{STEP_LABELS[step]} · {title}"
     params: dict[str, Any] = {"story": story_id, "note": note}
@@ -673,10 +740,12 @@ def run_step(story_id: str, step: str, note: str | None = None, item: dict[str, 
     except Exception as exc:
         set_step(story_id, step, "failed", error=f"Couldn't start the worker: {exc}")
         raise
-    raw = load_raw(story_id)
-    if raw["steps"][step]["status"] == "running" and not raw["steps"][step].get("task_id"):
-        raw["steps"][step]["task_id"] = task.id
-        save_raw(raw)
+    def link(raw: dict[str, Any]) -> bool | None:
+        if raw["steps"][step]["status"] == "running" and not raw["steps"][step].get("task_id"):
+            raw["steps"][step]["task_id"] = task.id
+            return None
+        return False
+    update_raw(story_id, link)
     return task
 
 
@@ -723,27 +792,27 @@ def picture_label(item: dict[str, Any]) -> str:
 
 def skip_step(story_id: str, step: str) -> Story:
     """Mark an optional step done without running it (the next step can then run)."""
-    raw = load_raw(story_id)
-    if step not in OPTIONAL_STEPS:
-        raise ValueError(f"{STEP_LABELS.get(step, step)} can't be skipped")
-    if any(raw["steps"][n]["status"] == "running" for n in STEPS):
-        raise Conflict("A step is still running")
-    previous = gate_step(raw, step)
-    if raw["steps"][previous]["status"] != "approved":
-        raise Conflict(f"Approve {STEP_LABELS[previous]} first")
-    stamp = now()
-    raw["steps"][step].update(status="approved", note="Skipped", error=None, updated_at=stamp, approved_at=stamp)
-    save_raw(raw)
+    def skip(raw: dict[str, Any]) -> None:
+        if step not in OPTIONAL_STEPS:
+            raise ValueError(f"{STEP_LABELS.get(step, step)} can't be skipped")
+        if any(raw["steps"][n]["status"] == "running" for n in STEPS):
+            raise Conflict("A step is still running")
+        previous = gate_step(raw, step)
+        if raw["steps"][previous]["status"] != "approved":
+            raise Conflict(f"Approve {STEP_LABELS[previous]} first")
+        stamp = now()
+        raw["steps"][step].update(status="approved", note="Skipped", error=None, updated_at=stamp, approved_at=stamp)
+    update_raw(story_id, skip)
     return get_story(story_id)
 
 
 def approve_step(story_id: str, step: str) -> Story:
-    raw = load_raw(story_id)
-    if step not in STEPS:
-        raise ValueError(f"Unknown step {step!r}")
-    if raw["steps"][step]["status"] != "review":
-        raise Conflict(f"{STEP_LABELS[step]} isn't waiting for approval")
-    stamp = now()
-    raw["steps"][step].update(status="approved", approved_at=stamp, updated_at=stamp)
-    save_raw(raw)
+    def approve(raw: dict[str, Any]) -> None:
+        if step not in STEPS:
+            raise ValueError(f"Unknown step {step!r}")
+        if raw["steps"][step]["status"] != "review":
+            raise Conflict(f"{STEP_LABELS[step]} isn't waiting for approval")
+        stamp = now()
+        raw["steps"][step].update(status="approved", approved_at=stamp, updated_at=stamp)
+    update_raw(story_id, approve)
     return get_story(story_id)

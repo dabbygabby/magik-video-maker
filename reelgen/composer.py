@@ -398,37 +398,264 @@ RENDERER_FONTS = frozenset((
     "nunito|open sans|optima|oswald|outfit|palatino|palatino linotype|playfair display|poppins|roboto|segoe ui|sf mono|"
     "sf pro|sf pro display|sf pro rounded|sf pro text|source code pro|space mono|tahoma|times|times new roman|"
     "trebuchet ms|verdana").split("|"))
-_CSS_FONT = re.compile(r"font-family\s*:\s*((?:\"[^\"]*\"|'[^']*'|[^;}\"'])+)", re.I)
-_STYLE_ATTR = re.compile(r"""style\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+# A family list in CSS runs to the end of its declaration (`;`, `}`) or of the attribute or tag it sits in.
+_DECL_VALUE = r"((?:\"[^\"]*\"|'[^']*'|[^;}{\"'<>`])+)"
+_CSS_FONT = re.compile(r"(?<![\w-])(font-family|font)\s*:\s*" + _DECL_VALUE, re.I)
+_STYLE_ATTR = re.compile(r"""(?<![\w-])style\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
 _STYLE_TAG = re.compile(r"<style[^>]*>(.*?)</style>", re.I | re.S)
-_JS_FONT = re.compile(r"""fontFamily\s*[:=]\s*(["'`])(.+?)\1""")
+_SVG_FONT_ATTR = re.compile(r"""(?<![\w-])font-family\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+_JS_FONT = re.compile(r"""(?<![\w$-])["']?(fontFamily|font-family|font)["']?\s*[:=]\s*(["'`])((?:(?!\2)[^\\]|\\.)*)\2""")
+_JS_STRING = re.compile(r""""(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`""")
+# In the `font:` shorthand the family list follows the size (and line height): `900 300px/1 "Arial Black", Impact`.
+_FONT_SIZE = re.compile(
+    r"(?<![\w.-])(?:\d*\.?\d+(?:px|em|rem|pt|pc|%|vh|vw|vmin|vmax|ex|ch|cm|mm|in|q|lh|rlh)|xx-small|x-small|small|"
+    r"medium|large|x-large|xx-large|xxx-large|smaller|larger|calc\([^)]*\))"
+    r"(?:\s*/\s*(?:\d*\.?\d+[a-z%]*|normal|calc\([^)]*\)))?\s+", re.I)
+_DEVA_HINT = re.compile(r"devanagari|mangal|mukta|kokila|aparajita|utsaah|sanskrit", re.I)
+
+
+def _family_span(prop: str, value: str) -> tuple[int, int] | None:
+    """Where the family list sits inside one declaration's value (None: none, e.g. `font: inherit`)."""
+    if "var(" in value.lower():
+        return None                    # a custom property: its value is checked where it is set, if at all
+    if prop.lower() in ("font-family", "fontfamily"):
+        return 0, len(value)
+    m = _FONT_SIZE.search(value)
+    return (m.end(), len(value)) if m else None
+
+
+def _font_spans(text: str, kind: str) -> list[tuple[int, int]]:
+    """(start, end) offsets of every font family list in one field (`kind`: css | html | js)."""
+    out: list[tuple[int, int]] = []
+    if not isinstance(text, str) or "ont" not in text:
+        return out
+
+    def css_in(a: int, b: int) -> None:
+        for m in _CSS_FONT.finditer(text, a, b):
+            sp = _family_span(m.group(1), m.group(2))
+            if sp:
+                out.append((m.start(2) + sp[0], m.start(2) + sp[1]))
+
+    if kind == "css":
+        css_in(0, len(text))
+    elif kind == "html":
+        for rx in (_STYLE_ATTR, _SVG_FONT_ATTR):
+            for m in rx.finditer(text):
+                g = 1 if m.group(1) is not None else 2
+                if rx is _STYLE_ATTR:
+                    css_in(m.start(g), m.end(g))
+                else:
+                    out.append((m.start(g), m.end(g)))
+        for m in _STYLE_TAG.finditer(text):
+            css_in(m.start(1), m.end(1))
+    else:
+        values = []
+        for m in _JS_FONT.finditer(text):
+            values.append(m.start(3))
+            sp = _family_span(m.group(1), m.group(3))
+            if sp:
+                out.append((m.start(3) + sp[0], m.start(3) + sp[1]))
+        for m in _JS_STRING.finditer(text):       # CSS written inside a string: "font: 700 50px Baloo"
+            if m.start() + 1 not in values:
+                css_in(m.start() + 1, m.end() - 1)
+    return sorted(set(out))
+
+
+def _split_families(value: str) -> list[str]:
+    return re.split(r",(?=(?:[^\"']|\"[^\"]*\"|'[^']*')*$)", value)
+
+
+def _family_name(part: str) -> str:
+    name = re.sub(r"\s*!important\s*$", "", part.strip(), flags=re.I).strip().replace("\\", "")
+    return name.strip("\"'").strip().lower()
+
+
+def _is_name(n: str) -> bool:
+    return bool(n) and "(" not in n and "$" not in n and "{" not in n
 
 
 def _font_names(value: str) -> list[str]:
     if "var(" in value.lower():
-        return []                      # a custom property: its value is checked where it is set, if at all
-    out = []
-    for part in re.split(r",(?=(?:[^\"']|\"[^\"]*\"|'[^']*')*$)", value):
-        name = re.sub(r"\s*!important\s*$", "", part.strip(), flags=re.I).strip().strip("\"'").strip().lower()
-        if name and "(" not in name and "$" not in name and "{" not in name:
-            out.append(name)
-    return out
+        return []
+    return [n for n in map(_family_name, _split_families(value)) if _is_name(n)]
+
+
+def _loadable(name: str) -> bool:
+    return name in KIT_FONTS or name in _GENERIC_FONTS or name in RENDERER_FONTS
+
+
+def font_names(text, kind: str) -> set[str]:
+    """Every font family one field names (`kind`: css | html | js), lower case."""
+    if not isinstance(text, str):
+        return set()
+    return {n for a, b in _font_spans(text, kind) for n in _font_names(text[a:b])}
 
 
 def font_problems(where: str, text, kind: str) -> list[str]:
     """Font families in one field (`kind`: css | html | js) that the render can't load."""
-    if not isinstance(text, str) or "ont" not in text:
-        return []
-    if kind == "js":
-        values = [m.group(2) for m in _JS_FONT.finditer(text)]
-    else:
-        blocks = [text] if kind == "css" else (
-            [m.group(1) or m.group(2) or "" for m in _STYLE_ATTR.finditer(text)] + _STYLE_TAG.findall(text))
-        values = [m.group(1) for b in blocks for m in _CSS_FONT.finditer(b)]
-    bad = sorted({n for v in values for n in _font_names(v)} - KIT_FONTS - _GENERIC_FONTS - RENDERER_FONTS)
+    bad = sorted(n for n in font_names(text, kind) if not _loadable(n))
     return [f"{where}: font '{n}' can't be loaded at render time; use the kit's fonts (\"ReelHead\" for titles and "
             f"numbers, \"ReelCaption\" for labels, \"ReelHand\" for handwriting, \"ReelDeva\" for Devanagari) or "
             f"sans-serif" for n in bad]
+
+
+def _repair_family_list(value: str) -> str:
+    """The list without the families the render can't load. The page already falls back past them, so this only
+    writes down what the render does; a list left with nothing gets the kit's head font (ReelDeva when the lost
+    family was a Devanagari one). Unquoted names: the list may sit inside a quoted attribute or JS string."""
+    if "var(" in value.lower():
+        return value
+    core = value.rstrip()
+    tail = value[len(core):]
+    imp = re.search(r"\s*!important\s*$", core, re.I)
+    if imp:
+        core, tail = core[:imp.start()], core[imp.start():] + tail
+    lead = core[:len(core) - len(core.lstrip())]
+    keep, lost = [], []
+    for p in _split_families(core):
+        n = _family_name(p)
+        if _is_name(n) and not _loadable(n):
+            lost.append(n)
+        else:
+            keep.append(p.strip())
+    if not lost:
+        return value
+    keep = [p for p in keep if p]
+    names = [_family_name(p) for p in keep]
+    if not any(n not in _GENERIC_FONTS for n in names):
+        # only a generic family is left: lead with the kit font closest to what was asked for
+        if any(_DEVA_HINT.search(n) for n in lost):
+            kit = ["ReelDeva"]
+        elif "cursive" in names:
+            kit = ["ReelHand"]
+        elif not names or names[0] in ("sans-serif", "system-ui", "ui-sans-serif", "ui-rounded", "fantasy"):
+            kit = ["ReelHead", "ReelDeva"]
+        else:
+            kit = []                   # serif, monospace: the generic is the intent
+        keep = kit + (keep or ["sans-serif"])
+    return lead + ", ".join(keep) + tail
+
+
+def repair_fonts(text, kind: str):
+    """`text` with every family the render can't load taken out of its font stacks (`kind`: css | html | js):
+    `font-family:` and the `font:` shorthand, style attributes, <style> tags, SVG attributes and JS."""
+    if not isinstance(text, str):
+        return text
+    spans = _font_spans(text, kind)
+    if not spans:
+        return text
+    out, pos = [], 0
+    for a, b in spans:
+        if a < pos:
+            continue
+        out += [text[pos:a], _repair_family_list(text[a:b])]
+        pos = b
+    out.append(text[pos:])
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- scoping a part's CSS
+_UNSCOPABLE = re.compile(r"^(?:html|body|:root|\*|&)(?![\w-])", re.I)
+_NESTING_AT = re.compile(r"@(media|supports|container|layer)\b", re.I)
+
+
+def _css_blocks(css: str) -> list[tuple[str, str]]:
+    """Top-level (head, body) pairs; a head with no braces after it comes back with body None."""
+    css = re.sub(r"/\*.*?\*/", "", css or "", flags=re.S)
+    out, pos = [], 0
+    while pos < len(css):
+        brace = css.find("{", pos)
+        if brace < 0:
+            if css[pos:].strip():
+                out.append((css[pos:], None))
+            break
+        depth, j = 1, brace + 1
+        while j < len(css) and depth:
+            depth += (css[j] == "{") - (css[j] == "}")
+            j += 1
+        out.append((css[pos:brace], css[brace + 1:j - 1]))
+        pos = j
+    return out
+
+
+def scope_css(css: str, scope: str) -> str:
+    """`css` with `scope` (`#<shot id>` or `.set-<id>`) put in front of every selector that lacks it, inside @media and
+    @supports too. Safe: the part's markup only ever lives inside that element. Selectors that start with `html`,
+    `body`, `:root`, `*` or another `#id` (another shot) are left alone, so the part check still names them."""
+    if not isinstance(css, str) or "{" not in css:
+        return css
+    tail = r"(?![\w-])" if scope.startswith(".") else r"(?![A-Za-z0-9_])"
+    own = re.compile(re.escape(scope) + tail)
+    changed = [False]
+
+    def walk(s: str) -> str:
+        out = []
+        for head, body in _css_blocks(s):
+            if body is None:
+                out.append(head)
+                continue
+            h = head.strip()
+            if h.startswith("@"):
+                out.append(f"{head}{{{walk(body) if _NESTING_AT.match(h) else body}}}")
+                continue
+            sels = []
+            for sel in (x.strip() for x in h.split(",")):
+                if sel and not (own.match(sel) or sel.startswith("#") or _UNSCOPABLE.match(sel)):
+                    sel, changed[0] = f"{scope} {sel}", True
+                if sel:
+                    sels.append(sel)
+            out.append(f"{', '.join(sels)}{{{body}}}")
+        return "\n".join(out)
+
+    new = walk(css)
+    return new if changed[0] else css
+
+
+def css_of_shot(css: str, sid: str) -> tuple[str, str]:
+    """(the rules of the combined creative CSS that belong to shot `sid`, the rest). A rule belongs to the shot when
+    every selector in it (inside @media too) starts with `#<sid>`."""
+    own = re.compile(rf"#{re.escape(sid)}(?![A-Za-z0-9_])")
+
+    def mine(head: str, body: str | None) -> bool:
+        h = head.strip()
+        if body is None or not h:
+            return False
+        if h.startswith("@"):
+            inner = [b for b in _css_blocks(body)] if _NESTING_AT.match(h) else []
+            return bool(inner) and all(mine(a, b) for a, b in inner)
+        sels = [x.strip() for x in h.split(",") if x.strip()]
+        return bool(sels) and all(own.match(x) for x in sels)
+
+    a, b = [], []
+    for head, body in _css_blocks(css or ""):
+        text = head.strip() if body is None else f"{head.strip()}{{{body}}}"
+        (a if mine(head, body) else b).append(text)
+    return "\n".join(a), "\n".join(x for x in b if x)
+
+
+def tidy_part(kind: str, part_id: str, part: dict) -> dict:
+    """Mend in code what the part check would otherwise send back to the model (in place, returned): font stacks that
+    name a family the render can't load, and CSS selectors not scoped under the part."""
+    if not isinstance(part, dict):
+        return part
+    fields = {"html": "html", "css": "css"} if kind == "setting" else \
+        {"props": "html", "fg": "html", "fx": "html", "css": "css", "js": "js"}
+    for f, k in fields.items():
+        if isinstance(part.get(f), str):
+            part[f] = repair_fonts(part[f], k)
+    if isinstance(part.get("css"), str) and part_id:
+        part["css"] = scope_css(part["css"], f".set-{part_id}" if kind == "setting" else f"#{part_id}")
+    return part
+
+
+def tidy_creative_fonts(creative: dict) -> dict:
+    """A copy of the creative layer with every font stack repaired (`repair_fonts`), for the assembled page."""
+    c = {**creative, "css": repair_fonts(creative.get("css", ""), "css")}
+    c["settings"] = [{**s, "css": repair_fonts(s.get("css", ""), "css"), "html": repair_fonts(s.get("html", ""), "html")}
+                     for s in creative.get("settings") or []]
+    c["shots"] = [{**s, **{f: repair_fonts(s.get(f, ""), "html") for f in ("props", "fg", "fx") if f in s},
+                   **({"js": repair_fonts(s["js"], "js")} if "js" in s else {})} for s in creative.get("shots") or []]
+    return c
 
 
 def shot_context(plan: dict, settings: dict | list, sid: str) -> dict:
@@ -780,7 +1007,7 @@ CSS = """
   .cap .em { position:relative; color:#160e09; text-shadow:none; padding:0 6px; margin:0 2px; isolation:isolate; }
   .cap .em > i { position:absolute; left:-6px; right:-6px; top:8%; bottom:4%; z-index:-1; border-radius:16px;
                  background:__ACCENT__; transform-origin:0% 50%; box-shadow:0 6px 0 rgba(0,0,0,.35); }
-  .sticker { filter: drop-shadow(0 0 0 #f4ead8) drop-shadow(5px 0 0 #f4ead8) drop-shadow(-5px 0 0 #f4ead8)
+  .sticker { color:#1b130d; filter: drop-shadow(0 0 0 #f4ead8) drop-shadow(5px 0 0 #f4ead8) drop-shadow(-5px 0 0 #f4ead8)
              drop-shadow(0 5px 0 #f4ead8) drop-shadow(0 -5px 0 #f4ead8) drop-shadow(0 14px 18px rgba(0,0,0,.45)); }
   .hl { position:relative; display:inline-block; isolation:isolate; }
   .hl > i { position:absolute; left:-8px; right:-8px; top:10%; bottom:2%; z-index:-1; border-radius:14px;
@@ -1316,7 +1543,9 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
              shifts: dict[str, float] | None = None) -> Path:
     """`shifts` ({shot id: seconds}, a hook variant): those shots' code was written for the main video's timeline and
     the kit runs it shifted by that many seconds (REEL.shift). No shifts: the page is exactly the main's."""
-    creative = _with_default_coords(creative)
+    # fonts the render can't load come out of every stack (the page falls back past them anyway), here on the creative
+    # layer and once more on the finished page, so the check never stops the clip for a name nobody sees
+    creative = tidy_creative_fonts(_with_default_coords(creative))
     # a `hold` keeps the moves it catches in their pose until it ends (decision 0038); the page and the rigs see that
     plan = {**plan, "shots": acting.apply_holds(plan["shots"], ks.with_dial(cfg))}
     # idle characters fidget now and then (decision 0042): seeded, planned here like blinks, only while the rule is published
@@ -1770,8 +1999,9 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     used_rigs = {v["rig_key"] for acts in reel_actors.values() for a in acts.values() for v in a["variants"] if v.get("rig")}
     if used_rigs:
         shutil.copy(ROOT / "assets/kit/hose.js", out_dir / "assets/kit/hose.js")
-        reel.update(rigs={c: hoses[c] for c in sorted(used_rigs)}, rig_poses={c: rig_tables[c] for c in sorted(used_rigs)},
-                    gestures=rigmod.gesture_names() + rigmod.fidget_names())
+        reel.update(rigs={c: hoses[c] for c in sorted(used_rigs)}, rig_poses={c: rig_tables[c] for c in sorted(used_rigs)})
+    # every page names the rig gestures, rigs or not, so the kit always knows a gesture from an unknown action
+    reel["gestures"] = rigmod.gesture_names() + rigmod.fidget_names()
     shot_fns = ",\n".join(
         f'{json.dumps(s["id"])}: function (tl, k) {{\n{cshots.get(s["id"], {}).get("js", "")}\n}}' for s in plan["shots"])
     cap_track = 3 if any_overlap else 2
@@ -1814,5 +2044,5 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
   </script>
 </body></html>
 """
-    (out_dir / "index.html").write_text(page, encoding="utf-8")
+    (out_dir / "index.html").write_text(repair_fonts(page, "html"), encoding="utf-8")
     return out_dir

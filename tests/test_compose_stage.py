@@ -146,8 +146,18 @@ def test_setting_error_fixes_setting(job, stub):
     assert fixes[0][2]["schema"] is s6_compose.SETTING_SCHEMA
 
 
-def test_global_error_goes_to_every_shot(job, stub):
-    stub.check_results = [_err("body"), OK]
+def test_page_wide_error_goes_to_the_shot_on_screen(job, stub):
+    stub.check_results = [_err("body"), OK]          # no part in the selector, but t=5.0 is inside s2
+    s6_compose.run(job, CFG)
+    fixes = [a for a in stub.asks if a[0] == "s6_fix_part"]
+    assert sorted(f[1]["part"] for f in fixes) == ["shot s2"]
+
+
+def test_runtime_error_that_cant_be_placed_goes_to_every_shot(job, stub):
+    crash = {"lint": {"findings": [{"code": "check_runtime_failure", "severity": "error",
+                                    "selector": "[data-composition-id]", "time": 0.0,
+                                    "message": "HyperFrames runtime failed: TypeError: x is null"}]}}
+    stub.check_results = [crash, OK]
     s6_compose.run(job, CFG)
     fixes = [a for a in stub.asks if a[0] == "s6_fix_part"]
     assert sorted(f[1]["part"] for f in fixes) == ["shot s1", "shot s2"]

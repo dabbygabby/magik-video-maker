@@ -117,10 +117,11 @@ def ctx(job):
 
 
 def fails(ctx, mut, text):
+    """The check itself (repairs off: many of these are repaired in code, see test_plan_repairs.py)."""
     d = good()
     mut(d)
     with pytest.raises(ValueError) as e:
-        s5.check_series(d, ctx)
+        s5.check_series(d, ctx, repair=False)
     assert text in str(e.value), str(e.value)
 
 
@@ -296,7 +297,9 @@ def test_schema_v2_closed_and_extended():
         if isinstance(n, dict):
             if n.get("type") == "object":
                 assert n["additionalProperties"] is False
-                assert sorted(n["required"]) == sorted(n["properties"])
+                # only fields code sets or defaults may be left out (each optional field grows the grammar)
+                assert set(n["required"]) <= set(n["properties"])
+                assert set(n["properties"]) - set(n["required"]) <= {"view", "facing", "fidgets", "transition_out"}
             for v in n.values():
                 walk(v)
         elif isinstance(n, list):
@@ -379,7 +382,7 @@ def test_cuts_inside_scene_limited(ctx):
     d3["shots"][3]["characters"] = [actor("mohit")]
     # boundaries 11.2 / 14.3 are not line starts; snapping can't fix them, so only the cut-count message is checked
     with pytest.raises(ValueError) as e:
-        s5.check_series(d3, ctx)
+        s5.check_series(d3, ctx, repair=False)
     assert "more than 2 hard cuts inside the scene" in str(e.value)
 
 
@@ -533,10 +536,13 @@ def test_run_script_mode_writes_valid_plan_v2(job, monkeypatch):
             kw["validate"](data)
             return data
 
+        def render_prompt(self, name, variables):
+            return "base"
+
     monkeypatch.setattr(s5, "LLM", FakeLLM)
     s5.run(job, {"model_default": "m", "fps": 30})
     plan = job.read_json("plan.json")
-    assert seen["name"] == "s5_plan_script" and seen["kw"]["schema"] is s5.PLAN_SCHEMA_V2 and seen["kw"]["retries"] == 2
+    assert seen["name"] == "s5_plan_script" and seen["kw"]["schema"] is s5.PLAN_SCHEMA_V2 and seen["kw"]["retries"] == 0
     assert plan["mode"] == "series" and plan["story"] == STORY and plan["part"] == 1
     assert plan["duration"] == DUR and plan["part_label"] == "PART 1" and plan["title"] == "Series T"
     assert plan["scenes"] == ["sA", "sB"]

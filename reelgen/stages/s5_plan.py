@@ -78,8 +78,10 @@ FX = ["dust", "fog", "flicker", "darken"]
 CAPTION_BAND = (1040, 1220)  # px
 
 
-def _obj(props: dict) -> dict:
-    return {"type": "object", "additionalProperties": False, "required": list(props), "properties": props}
+def _obj(props: dict, optional: tuple = ()) -> dict:
+    """A closed object; every property is required except `optional` (few: each one grows the output grammar)."""
+    return {"type": "object", "additionalProperties": False, "required": [k for k in props if k not in optional],
+            "properties": props}
 
 
 _S = {"type": "string"}
@@ -916,7 +918,8 @@ PLAN_SCHEMA_V2 = _obj({
             })),
             "speaking": _arr(_obj({"start": _N, "end": _N})),
             "fidgets": {"type": "boolean"},
-        })),
+        # code sets view and facing from the heading, and fidgets are on unless switched off (decision 0042)
+        }, optional=("view", "facing", "fidgets"))),
         "props": _arr(_obj({
             "id": _S, "x": _N, "y": _N, "scale": _N, "held_by": _S, "hand": _enum(HANDS + [KEEP]), "aim": _S,
             "enter_t": _N, "motion": _S, "heading": _enum(HEADINGS + [KEEP]),
@@ -928,9 +931,12 @@ PLAN_SCHEMA_V2 = _obj({
         # how high the camera stands (decision 0041): eye level, low (looking up) or high (looking down)
         "camera_height": _enum(list(camera_height.HEIGHTS)),
         "fidgets": {"type": "boolean"},
-    })),
+    # transition_out is dead in series plans (every shot has a transition_in; kit.js legacyTransitions)
+    }, optional=("transition_out", "fidgets"))),
     "emphasis": _arr(_obj({"id": _S, "word": _S})),
 })
+# a retry that asks for some shots only gets them back in the same shape
+FIX_SCHEMA = _obj({"shots": PLAN_SCHEMA_V2["properties"]["shots"]})
 
 
 def mid_line_points(lines: list[dict], words: list[dict], min_line: float = 3.0, edge: float = 1.0) -> list[float]:
@@ -1022,6 +1028,11 @@ def normalize_series_shots(shots: list[dict]) -> list[dict]:
                 c["fidgets"] = True
             if c.get("heading") in blank:
                 c["heading"] = None
+            # view and facing are optional (code sets them from the heading); every later step reads both
+            if c.get("view") in blank:
+                c["view"] = "front"
+            if c.get("facing") not in ("left", "right"):
+                c["facing"] = "right"
             for ac in c.get("actions", []):
                 for k in ("dur", "x", "y", "view", "facing", "heading", "pose", "hand", "to", "speed", "mood"):
                     if k not in ac and k in ("speed", "mood"):
@@ -1129,6 +1140,364 @@ def face_first(shots: list[dict], horizon: float = 20.0, wide_max: float = 2.0) 
     return out
 
 
+# ---------------------------------------------------------------- repairs (fix in code instead of asking again)
+# 50 of 62 first answers failed the plan's own checks, and each retry rewrote the whole plan (37 % of all planning
+# time) to fix a handful of fields. Where the fix is clear and keeps the planner's choice, code makes it; every
+# change is logged ({"kind", "shot", "what"}) and kept with the plan as `repairs`. What needs a creative decision
+# is left to a retry.
+_note = actmod._note
+FRAMING_STEP = {"close_up": "medium", "medium": "wide"}
+
+
+def _first_of_scenes(shots: list[dict]) -> set[int]:
+    """Indices of the shots that open a scene (the first of each run of one scene id)."""
+    return {i for i, s in enumerate(shots) if i == 0 or shots[i - 1].get("scene") != s.get("scene")}
+
+
+def repair_emphasis(data: dict, ctx: dict, log: list | None = None) -> None:
+    """Emphasis: drop entries for unknown caption groups, empty a word the group doesn't have, keep the first 40 %."""
+    ids, texts = ctx.get("caption_ids") or set(), ctx.get("caption_texts") or {}
+    out = []
+    for e in data.get("emphasis") or []:
+        if ids and e.get("id") not in ids:
+            _note(log, "emphasis", None, f"dropped {e.get('id')!r}: not a caption group")
+            continue
+        w = _norm(e.get("word") or "")
+        if w and texts.get(e["id"]) and w not in [_norm(t) for t in texts[e["id"]].split()]:
+            _note(log, "emphasis", None, f"{e['id']}: {e.get('word')!r} is not in the group; left unemphasised")
+            e = dict(e, word="")
+        out.append(e)
+    cap = int(0.4 * len(ids)) if ids else None
+    if cap is not None:
+        kept, n = [], 0
+        for e in out:
+            if (e.get("word") or "").strip():
+                n += 1
+                if n > cap:
+                    _note(log, "emphasis", None, f"{e['id']}: over the 40 % cap; left unemphasised")
+                    e = dict(e, word="")
+            kept.append(e)
+        out = kept
+    data["emphasis"] = out
+
+
+def repair_answer(data: dict, ctx: dict, log: list | None = None) -> dict:
+    """The answer-level repairs, before the shots are prepared: emphasis, each scene's first shot on the scene's first
+    line, numbers into their ranges, held props whose holder is not there. Returns a repaired copy."""
+    d = copy.deepcopy(data)
+    repair_emphasis(d, ctx, log)
+    shots = sorted(d.get("shots") or [], key=lambda s: float(s.get("start", 0)))
+    first_start = {sc["id"]: float(sc["first_start"]) for sc in ctx.get("scenes") or []}
+    seen = set()
+    for i, s in enumerate(shots):
+        sc = s.get("scene")
+        if sc in seen or sc not in first_start:
+            continue
+        seen.add(sc)
+        if i == 0:
+            continue                      # the first shot starts at 0 anyway (snap_to_lines)
+        want, a = first_start[sc], float(s.get("start", 0))
+        lo = float(shots[i - 1]["start"]) if i > 0 else -1.0
+        hi = float(shots[i + 1]["start"]) if i + 1 < len(shots) else float(ctx.get("duration", 1e9))
+        if abs(a - want) > 0.05 and lo < want < hi:
+            s["start"] = want
+            _note(log, "scene_start", s, f"start {a:g} -> {want:g} s, the first line of scene {sc}")
+    for s in shots:
+        cast = {c.get("id") for c in s.get("characters") or []}
+        for c in s.get("characters") or []:
+            for k, lo, hi in (("x", 0.0, 1.0), ("y", 0.3, 2.2), ("scale", 0.4, 3.0)):
+                _clamp_field(c, k, lo, hi, log, s, c.get("id"))
+            for ac in c.get("actions") or []:
+                if ac.get("kind") == "walk_to" and ac.get("dur"):
+                    _clamp_field(ac, "x", 0.0, 1.0, log, s, f"{c.get('id')} walk")
+                    _clamp_field(ac, "y", 0.3, 2.2, log, s, f"{c.get('id')} walk")
+        props = []
+        for p in s.get("props") or []:
+            _clamp_field(p, "scale", 0.2, 3.0, log, s, f"prop {p.get('id')}")
+            holder = p.get("held_by")
+            if holder not in (None, "", KEEP) and holder not in cast:
+                x, y = p.get("x"), p.get("y")
+                if isinstance(x, (int, float)) and isinstance(y, (int, float)) and 0 <= x <= 1 and 0.2 <= y <= 1:
+                    p.update(held_by="", hand=KEEP)
+                    _note(log, "held_prop", s, f"prop {p.get('id')}: {holder} is not in the shot; it stands free")
+                else:
+                    _note(log, "held_prop", s, f"prop {p.get('id')}: {holder} is not in the shot; dropped")
+                    continue
+            elif holder not in (None, "", KEEP) and p.get("hand") not in HANDS:
+                used = {q.get("hand") for q in s.get("props") or [] if q is not p and q.get("held_by") == holder}
+                p["hand"] = "l" if "r" in used else "r"
+                _note(log, "held_prop", s, f"prop {p.get('id')}: held by {holder} in hand {p['hand']}")
+            for k in ("x", "y"):
+                _clamp_field(p, k, 0.0, 1.0, log, s, f"prop {p.get('id')}")
+            props.append(p)
+        if "props" in s:
+            s["props"] = props
+    d["shots"] = shots
+    return d
+
+
+def _clamp_field(obj: dict, k: str, lo: float, hi: float, log, shot, who) -> None:
+    v = obj.get(k)
+    if isinstance(v, (int, float)) and not lo <= v <= hi:
+        obj[k] = _clamp(float(v), lo, hi)
+        _note(log, "range", shot, f"{who} {k} {v:g} -> {obj[k]:g}")
+
+
+def _bound_points(ctx: dict) -> list[float]:
+    return sorted(set(ctx.get("line_starts") or []) | set(ctx.get("split_points") or []))
+
+
+def repair_line_starts(shots: list[dict], ctx: dict, log: list | None = None) -> list[dict]:
+    """A shot start that snapping left between lines moves to the nearest line start (or a split point of a long line),
+    when that keeps the shot order. Ends follow the next start."""
+    pts = _bound_points(ctx)
+    if not pts:
+        return shots
+    for i in range(1, len(shots)):
+        a = float(shots[i]["start"])
+        if any(abs(a - t) < 0.01 for t in pts):
+            continue
+        lo = float(shots[i - 1]["start"])
+        hi = float(shots[i + 1]["start"]) if i + 1 < len(shots) else float(ctx["duration"])
+        near = [t for t in pts if lo < t < hi]
+        if not near:
+            continue
+        t = min(near, key=lambda c: abs(c - a))
+        shots[i]["start"] = round(t, 3)
+        shots[i - 1]["end"] = round(t, 3)
+        _note(log, "line_boundary", shots[i], f"start {a:g} -> {t:g} s (nearest line start)")
+    return shots
+
+
+def _too_long(s: dict, ctx: dict) -> bool:
+    smax = float(ctx.get("shot_max", SHOT_MAX))
+    slack = 0.5 if float(s["end"]) >= float(ctx["duration"]) - 0.001 else 0.3
+    return float(s["end"]) - float(s["start"]) > smax + slack
+
+
+def _spans(s: dict, p: float) -> bool:
+    """Does a walk or a reach of the shot run across time p? (An acting move may: inside a continuous group it plays
+    on across the boundary, as moves near any shot's end already do.)"""
+    for c in s.get("characters") or []:
+        for a in c.get("actions") or []:
+            t = a.get("t")
+            if isinstance(t, (int, float)) and t < p < t + float(a.get("dur") or 0) + 0.05:
+                return True
+    return False
+
+
+def _split_at(s: dict, p: float, new_id: str) -> tuple[dict, dict]:
+    """Two continuous halves of a shot at p: moves go to the half they start in, the second half starts where the
+    first left each character (walks, turns, pose changes), the camera move is shared out."""
+    a, b = float(s["start"]), float(s["end"])
+    one, two = copy.deepcopy(s), copy.deepcopy(s)
+    one["end"], two["start"] = round(p, 3), round(p, 3)
+    two.update(id=new_id, transition_in="continuous", split_from=s.get("id"))
+    two.pop("transition_out", None)
+    cam = s.get("camera") or {}
+    if isinstance(cam.get("from"), (int, float)) and isinstance(cam.get("to"), (int, float)):
+        mid = round(cam["from"] + (cam["to"] - cam["from"]) * (p - a) / max(b - a, 1e-6), 3)
+        one["camera"]["to"], two["camera"]["from"] = mid, mid
+    for c1, c2 in zip(one.get("characters") or [], two.get("characters") or []):
+        c1["acting"] = [m for m in c1.get("acting") or [] if float(m.get("t", a)) < p]
+        c2["acting"] = [m for m in c2.get("acting") or [] if float(m.get("t", a)) >= p]
+        c1["actions"] = [m for m in c1.get("actions") or [] if float(m.get("t", a)) < p]
+        c2["actions"] = [m for m in c2.get("actions") or [] if float(m.get("t", a)) >= p]
+        for m in sorted(c1["actions"], key=lambda m: float(m.get("t", a))):
+            k = m.get("kind")
+            if k == "walk_to" and m.get("x") is not None:
+                c2["x"], c2["y"] = m["x"], m.get("y", c2.get("y"))
+            elif k == "turn":
+                for f in ("heading", "view", "facing"):
+                    if m.get(f) not in (None, "", KEEP):
+                        c2[f] = m[f]
+            elif k == "pose_to" and m.get("pose"):
+                c2["pose"] = m["pose"]
+        for c, lo, hi in ((c1, a, p), (c2, p, b)):
+            c["speaking"] = [{"start": round(max(lo, sp["start"]), 3), "end": round(min(hi, sp["end"]), 3)}
+                             for sp in c.get("speaking") or [] if min(hi, sp["end"]) - max(lo, sp["start"]) >= 0.05]
+    one["props"] = [q for q in one.get("props") or [] if float(q.get("enter_t", a)) < p]
+    return one, two
+
+
+def split_long_shots(shots: list[dict], ctx: dict, log: list | None = None) -> list[dict]:
+    """A shot longer than shot_max is split as `continuous` at a line start (or a long line's split point) near its
+    middle where nothing is in motion. A camera move that is one moment (crash zoom, whip, orbit) or a held prop
+    (it would be drawn again) leaves it for the planner."""
+    smin = float(ctx.get("shot_min", SHOT_MIN))
+    pts = _bound_points(ctx)
+    ids = {s.get("id") for s in shots}
+    out: list[dict] = []
+    queue = list(shots)
+    while queue:
+        s = queue.pop(0)
+        a, b = float(s["start"]), float(s["end"])
+        if not _too_long(s, ctx) or (s.get("camera") or {}).get("type") in ("crash_zoom", "whip_pan", *orbit.TYPES) \
+                or any(p.get("held_by") not in (None, "", KEEP) for p in s.get("props") or []):
+            out.append(s)
+            continue
+        cands = sorted((t for t in pts if a + smin <= t <= b - smin and not _spans(s, t)),
+                       key=lambda t: abs(t - (a + b) / 2))
+        if not cands:
+            out.append(s)
+            continue
+        n = 2
+        while f"{s.get('id')}_{n}" in ids:
+            n += 1
+        new_id = f"{s.get('id')}_{n}"
+        ids.add(new_id)
+        one, two = _split_at(s, cands[0], new_id)
+        _note(log, "shot_length", s, f"{b - a:.2f} s split at {cands[0]:g} s into {s.get('id')} and {new_id} (continuous)")
+        out.append(one)
+        queue.insert(0, two)
+    return out
+
+
+def repair_transitions(shots: list[dict], ctx: dict, log: list | None = None) -> list[dict]:
+    """A scene's first shot takes the script's transition; inside a scene a transition that isn't continuous or a cut
+    becomes a cut."""
+    scenes = {sc["id"]: sc for sc in ctx.get("scenes") or []}
+    for i in range(len(shots)):
+        s = shots[i]
+        sc = scenes.get(s.get("scene"))
+        t = s.get("transition_in")
+        if sc is None:
+            continue
+        if i in _first_of_scenes(shots):
+            if t != sc["transition_in"]:
+                s["transition_in"] = sc["transition_in"]
+                _note(log, "transition", s, f"{t!r} -> {sc['transition_in']!r}, the script's for scene {sc['id']}")
+        elif t not in ("continuous", "cut"):
+            s["transition_in"] = "cut"
+            _note(log, "transition", s, f"{t!r} -> 'cut' (inside a scene)")
+    return shots
+
+
+def repair_times(shots: list[dict], ctx: dict, log: list | None = None) -> list[dict]:
+    """Actions inside their shot (a walk that would run past the end is shortened, or starts earlier), and speaking
+    clipped to the character's own lines (an interval on nobody's line of theirs is dropped)."""
+    lines = ctx.get("lines") or []
+    mids = [(float(w["start"]) + float(w["end"])) / 2 for w in ctx.get("words") or []]
+    for s in shots:
+        a, b = float(s["start"]), float(s["end"])
+        for c in s.get("characters") or []:
+            for ac in c.get("actions") or []:
+                t = ac.get("t")
+                if not isinstance(t, (int, float)):
+                    continue
+                if not a - 0.001 <= t <= b + 0.001:
+                    ac["t"] = _clamp(t, a, b)
+                    _note(log, "time", s, f"{c.get('id')} {ac.get('kind')} at {t:g} -> {ac['t']:g} s (inside the shot)")
+                    t = ac["t"]
+                dur = ac.get("dur")
+                if ac.get("kind") == "walk_to" and isinstance(dur, (int, float)) and dur > 0 and t + dur > b + 0.05:
+                    if b - t >= 0.5:
+                        ac["dur"] = round(b - t, 3)
+                    else:
+                        ac["dur"] = round(min(dur, b - a), 3)
+                        ac["t"] = round(max(a, b - ac["dur"]), 3)
+                    _note(log, "time", s, f"{c.get('id')} walk at {t:g} s for {dur:g} s -> at {ac['t']:g} s for "
+                                          f"{ac['dur']:g} s (ends inside the shot)")
+            if not c.get("speaking"):
+                continue
+            mine = [(float(ln["start"]), float(ln["end"])) for ln in lines if ln.get("speaker") == c.get("id")]
+            kept = []
+            for sp in c["speaking"]:
+                if sp["start"] >= sp["end"]:
+                    kept.append(sp)              # validate_plan reports it
+                    continue
+                covered = sum(max(0.0, min(sp["end"], e) - max(sp["start"], st)) for st, e in mine)
+                if covered >= (sp["end"] - sp["start"]) - 0.15:
+                    kept.append(sp)
+                    continue
+                parts = [{"start": round(max(sp["start"], st), 3), "end": round(min(sp["end"], e), 3)} for st, e in mine
+                         if min(sp["end"], e) - max(sp["start"], st) >= 0.05]
+                parts = [q for q in parts if any(q["start"] <= m <= q["end"] for m in mids)]
+                kept += parts
+                _note(log, "speaking", s, f"{c.get('id')} speaking {sp['start']:g}-{sp['end']:g} -> "
+                                          + (", ".join(f"{q['start']:g}-{q['end']:g}" for q in parts) or "removed")
+                                          + " (its own lines only)")
+            c["speaking"] = kept
+    return shots
+
+
+def _setup(s: dict) -> tuple:
+    return (s.get("setting"), s.get("angle"), camera_height.height_of(s), s.get("framing"),
+            tuple(sorted(c.get("id") for c in s.get("characters") or [])))
+
+
+def repair_cuts(shots: list[dict], ctx: dict, log: list | None = None) -> list[dict]:
+    """More than MAX_CUTS_PER_SCENE hard cuts in a scene: a cut to the very same set-up (place, angle, height, framing,
+    cast) becomes continuous, as many as needed. Cutting elsewhere needs a choice, left to the planner."""
+    firsts = _first_of_scenes(shots)
+    cuts: dict = {}
+    for i, s in enumerate(shots):
+        if i not in firsts and s.get("transition_in") == "cut" and not s.get("auto_cut"):
+            cuts.setdefault(s.get("scene"), []).append(i)
+    for scene, idx in cuts.items():
+        over = len(idx) - MAX_CUTS_PER_SCENE
+        for i in idx:
+            if over <= 0:
+                break
+            if _setup(shots[i]) == _setup(shots[i - 1]):
+                shots[i]["transition_in"] = "continuous"
+                over -= 1
+                _note(log, "cuts", shots[i], f"cut to the same set-up as {shots[i - 1].get('id')} -> continuous")
+    return shots
+
+
+def repair_views(shots: list[dict], ctx: dict, log: list | None = None) -> list[dict]:
+    """A view (or a turn's view) the character has no drawing for becomes the nearest it has (camera_angles.drawn)."""
+    views_of = ctx.get("views_of") or {}
+    for s in shots:
+        for c in s.get("characters") or []:
+            if c.get("id") not in views_of:
+                continue
+            have = views_of[c["id"]]
+            for obj in [c] + [a for a in c.get("actions") or [] if a.get("kind") == "turn"]:
+                v = obj.get("view")
+                if v is None or v in have:
+                    continue
+                obj["view"] = camera_angles.drawn(v, have) if v in camera_angles.FALLBACK else "front"
+                _note(log, "view", s, f"{c['id']} has no {v!r} drawing -> {obj['view']!r}")
+    return shots
+
+
+def repair_staging(before: list[dict], staged: list[dict], ctx: dict, log: list | None = None) -> list[dict]:
+    """A group staging could not fit is staged again one framing wider with its cast 0.9x, up to twice; the first try
+    that fits is kept. Dropping a character or moving the camera elsewhere is the planner's call."""
+    geo, args = staging_geo(ctx), staging_args(ctx)
+    groups = staging.groups_of(staged)
+    bad = [g for g in groups if staging.problems(g, geo, args["opts"])]
+    for g in bad:
+        ids = {s.get("id") for s in g}
+        trial = copy.deepcopy(before)
+        for step in (1, 2):
+            changed = False
+            for s in trial:
+                if s.get("id") not in ids:
+                    continue
+                if s.get("framing") in FRAMING_STEP:
+                    s["framing"] = FRAMING_STEP[s["framing"]]
+                    changed = True
+                for c in s.get("characters") or []:
+                    if isinstance(c.get("scale"), (int, float)) and c["scale"] > staging.SCALE_MIN:
+                        c["scale"] = round(max(staging.SCALE_MIN, c["scale"] * 0.9), 3)
+                        changed = True
+            if not changed:
+                break
+            again = staging.stage(trial, geo, **args)
+            mine = [s for s in again if s.get("id") in ids]
+            if mine and not staging.problems(mine, geo, args["opts"]):
+                pos = {s.get("id"): s for s in mine}
+                staged = [pos.get(s.get("id"), s) for s in staged]
+                for s in mine:
+                    _note(log, "staging", s, f"did not fit; staged {step} step(s) wider: {s.get('framing')}, cast 0.9x"
+                                             + ("" if step == 1 else " twice"))
+                break
+    return staged
+
+
 BEAT_TAGS = {"hook": "[HOOK] ", "proof": "[PROOF] ", "turn": "[TURN] ", "reveal": "[REVEAL] ", "cta": "[CTA] ",
              "rehook": "[HOOK] "}
 
@@ -1179,22 +1548,43 @@ def plan_hud(part: dict, lines: list[dict], cards: list[dict], duration: float) 
             "end": round(float(cta["start"]), 3) if cta else round(duration, 3)}
 
 
-def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
+def prepare_series_shots(raw: list[dict], ctx: dict, repair: bool = True, log: list | None = None) -> list[dict]:
     """Snap to lines, fold too-short shots into a neighbour, null what doesn't apply, clamp near-misses, then stage
     the groups as they will really play (reelgen.staging: kneel at the head, heads in the band, bodies in frame,
-    close-ups aimed)."""
+    close-ups aimed). With `repair` the clear fixes of the checks are made on the way (see the repairs above) and
+    listed in `log`; without it the shots are prepared as before the repairs (scripts/replay_plans.py compares)."""
+    st, scfg = ctx.get("strengths"), ctx.get("staging_cfg")
     snapped = snap_to_lines(raw, ctx["line_starts"], ctx["duration"], splits=ctx.get("split_points"))
+    if repair:
+        snapped = repair_line_starts(snapped, ctx, log)
     snapped = merge_short_shots(snapped, float(ctx.get("shot_min", SHOT_MIN)))
+    if repair:
+        snapped = split_long_shots(snapped, ctx, log)
     snapped = face_first(snapped, float(ctx.get("face_horizon", 20.0)))
     shots = repair_shots(normalize_series_shots(snapped))
+    if repair:
+        repair_transitions(shots, ctx, log)
+        repair_times(shots, ctx, log)
     # the camera's height (decision 0041): honoured while its rule is published; a height whose set could not be drawn
     # goes back to eye level
     shots = camera_height.normalize(shots, bool(ctx.get("height_on")), ctx.get("height_fallback"))
     shots = continuous_to_cut(shots)
+    if repair:
+        repair_cuts(shots, ctx, log)
     shots = apply_disguises(shots, ctx.get("disguises"))
+    if repair:
+        # a continuous shot across a disguise's reveal changes who is drawn there: it becomes a cut
+        was = {s.get("id"): s.get("transition_in") for s in shots}
+        for s in continuous_to_cut(shots):
+            if was.get(s.get("id")) == "continuous" and s.get("transition_in") == "cut":
+                _note(log, "cuts", s, "continuous across the disguise's reveal -> cut")
     # where each character faces in the place + the shot's camera -> its drawing and mirroring (decision 0031)
     shots = camera_angles.apply(shots, ctx.get("cameras") or {}, ctx.get("views_of") or {})
     shots = walks.add_walk_turns(shots, ctx.get("views_of") or {})     # a walk turns the way it goes (0032)
+    if repair:
+        repair_views(shots, ctx, log)
+        # a gesture the drawing it plays on can't do becomes the nearest move it can (first-pass-right §8)
+        actmod.repair_unplayable(shots, ctx.get("characters") or {}, ctx.get("rig_fits"), log)
     held = ctx.get("held_scale") or {}
     for s in shots:                      # a held prop's size in the hand is the bible's, not a guess
         for p in s.get("props", []):
@@ -1202,15 +1592,27 @@ def prepare_series_shots(raw: list[dict], ctx: dict) -> list[dict]:
                 p["scale"] = held[p["id"]]
     # the camera circles round the subject: the drawings follow it (0035); staging may calm a camera, so prune after
     shots = orbit.plan(shots, ctx.get("cameras") or {}, ctx.get("views_of") or {}, ctx.get("orbit_deg", orbit.ORBIT_DEG))
-    shots = orbit.prune(staging.stage(shots, staging_geo(ctx), **staging_args(ctx)), ctx.get("views_of") or {})
+    staged = staging.stage(shots, staging_geo(ctx), **staging_args(ctx))
+    if repair:
+        staged = repair_staging(shots, staged, ctx, log)
+    shots = orbit.prune(staged, ctx.get("views_of") or {})
     # every move's speed and size: the planner's, else the default from the script's beats (decision 0038)
     shots = actmod.apply_defaults(shots, ctx.get("lines"), ctx.get("beats"))
+    if repair:
+        if scriptgen.rule_on(st, "storyboard.acting-timing"):
+            actmod.repair_beat_moves(shots, ctx.get("lines"), ctx.get("beats"), log)
+        if scriptgen.rule_on(st, "storyboard.one-focus"):
+            actmod.repair_focus(shots, ctx.get("lines"), scfg, log)
+        if scriptgen.rule_on(st, "storyboard.secondary-action"):
+            actmod.repair_face_cover(shots, log=log)
     # the eyes lead: the others glance where something is about to happen (principle 2, rule storyboard.look-before)
-    if scriptgen.rule_on(ctx.get("strengths"), "storyboard.look-before"):
-        shots = actmod.add_look_before(shots, ctx.get("lines"), ctx.get("beats"), ctx.get("staging_cfg"))
+    if scriptgen.rule_on(st, "storyboard.look-before"):
+        shots = actmod.add_look_before(shots, ctx.get("lines"), ctx.get("beats"), scfg)
     # a reaction shot holds its reaction still for a beat before it cuts (decision 0039)
-    if scriptgen.rule_on(ctx.get("strengths"), "storyboard.hold-before-cut"):
-        shots = actmod.add_cut_holds(shots, ctx.get("lines"), ctx.get("staging_cfg"))
+    if scriptgen.rule_on(st, "storyboard.hold-before-cut"):
+        if repair:
+            actmod.repair_late_moves(shots, ctx.get("lines"), scfg, log)
+        shots = actmod.add_cut_holds(shots, ctx.get("lines"), scfg)
     return shots
 
 
@@ -1256,6 +1658,7 @@ def apply_disguises(shots: list[dict], disguises: list[dict] | None) -> list[dic
             for c in chars:
                 if c["id"] == d["id"]:
                     c["id"] = d["as"]
+                    c["disguise_of"] = d["id"]     # its own lines are still its own (the speaking check)
     return shots
 
 
@@ -1285,6 +1688,23 @@ def _angles(setting: dict) -> list[str]:
 def series_lines(job: Job) -> list[dict]:
     data = job.read_json("lines.json")
     return data["lines"] if isinstance(data, dict) else data
+
+
+def rig_fits(job: Job, bible: dict) -> dict[str, bool]:
+    """{"<character>/<view>": the view's rig was made from the drawing it shows} for every view with its own rig: a
+    redrawn angle plays as a drawing (composer.pose_asset), so its gestures can't play (acting.playable)."""
+    out = {}
+    for c in bible.get("characters") or []:
+        for v, e in (c.get("views") or {}).items():
+            if v == "front" or not isinstance(e, dict) or not rigmod.hose_file(e):
+                continue
+            try:
+                rig = rigmod.load(job.path(rigmod.hose_file(e)))
+                svg = job.path(e["svg"]).read_text(encoding="utf-8") if e.get("svg") else None
+            except OSError:
+                rig, svg = None, None
+            out[f"{c['id']}/{v}"] = bool(rig) and rigmod.fits(rig, svg)
+    return out
 
 
 def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, part: dict,
@@ -1326,8 +1746,9 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
             r"\b(robot|bot|ai agent|agent|mascot|app|machine|drone)\b",
             f"{c['id']} {c.get('role') or ''} {c.get('look') or ''}".lower().replace("_", " "))},
     )
+    ctx["rig_fits"] = rig_fits(job, bible)
     # camera height (decision 0041): the planner may raise or lower the camera; staging takes the horizon from it
-    ctx["height_on"] = scriptgen.rule_on(ctx["strengths"], camera_height.RULE)
+    ctx["height_on"] =scriptgen.rule_on(ctx["strengths"], camera_height.RULE)
     ctx["height_views_on"] = ctx["height_on"] and scriptgen.rule_on(ctx["strengths"], camera_height.VIEWS_RULE)
     if ctx["height_on"]:
         ctx["depth"].update(camera_height.depth_lines(bible["settings"], cfg))
@@ -1489,7 +1910,8 @@ def series_errors(shots: list[dict], ctx: dict) -> list[str]:
                         errs.append(f"{what}: can't reach {ac.get('to')!r}. Use a spot on its own body "
                                     f"({', '.join(rigmod.spot_names())})"
                                     + (f" or a prop of this shot that nobody holds ({', '.join(free)})." if free else "."))
-            mine = [(float(ln["start"]), float(ln["end"])) for ln in lines if ln["speaker"] == cid]
+            mine = [(float(ln["start"]), float(ln["end"])) for ln in lines
+                    if ln["speaker"] in (cid, c.get("disguise_of"))]
             for sp in c.get("speaking", []):
                 if sp["start"] >= sp["end"]:
                     continue                  # validate_plan reports it
@@ -1536,9 +1958,20 @@ def series_errors(shots: list[dict], ctx: dict) -> list[str]:
     return errs
 
 
-def check_series(data: dict, ctx: dict) -> list[dict]:
-    """Snap, repair and validate a script-mode plan; raises ValueError listing every problem. Returns the shots."""
-    shots = prepare_series_shots(data["shots"], ctx)
+class PlanProblems(ValueError):
+    """The problems of a plan that code could not repair, one per line, with the prepared shots they name."""
+
+    def __init__(self, errs: list[str], shots: list[dict]):
+        super().__init__("\n".join(errs))
+        self.errs, self.shots = errs, shots
+
+
+def check_series(data: dict, ctx: dict, repair: bool = True, log: list | None = None) -> list[dict]:
+    """Repair, snap and validate a script-mode plan; raises PlanProblems (a ValueError) listing every problem left.
+    Returns the shots. `log` collects the repairs made (see prepare_series_shots)."""
+    if repair:
+        data = repair_answer(data, ctx, log)
+    shots = prepare_series_shots(data["shots"], ctx, repair=repair, log=log)
     errs: list[str] = []
     geo = staging_geo(ctx)
     opts = staging_args(ctx)["opts"]
@@ -1551,7 +1984,7 @@ def check_series(data: dict, ctx: dict) -> list[dict]:
         errs.append(str(e))
     errs += series_errors(shots, ctx)
     if errs:
-        raise ValueError("\n".join(errs))
+        raise PlanProblems([ln for e in errs for ln in str(e).split("\n") if ln.strip()], shots)
     return shots
 
 
@@ -1756,6 +2189,135 @@ def draw_heights(job: Job, cfg: dict, data: dict, shots: list[dict], ctx: dict, 
     return rep | {"shots": shots}
 
 
+# ---------------------------------------------------------------- asking again for what failed only
+FIX_ROUNDS = 2              # extra calls when code can't repair the answer (as many as the old whole-plan retries)
+FIX_SHARE_MAX = 0.6         # asked about more of the plan than this, the whole plan is asked for again
+_SHOT_ERR = re.compile(r"^([\w.\-~]+): ")
+_SCENE_ERR = re.compile(r"^scene ([\w.\-~]+): ")
+
+
+def fix_targets(errs: list[str], data: dict, prepared: list[dict] | None = None) -> list[str] | None:
+    """The answer's shot ids a retry must fix: the shot each problem names (a split half names its whole shot), the
+    cuts of a scene for a scene's problem. None when a problem is about the whole plan (scenes missing or out of
+    order, emphasis, the shot count) or most of the plan failed: then the whole plan is asked for again."""
+    shots = data.get("shots") or []
+    ids = [s.get("id") for s in shots]
+    alias = {s.get("id"): s.get("split_from") or s.get("id") for s in prepared or []}
+    alias.update({i: i for i in ids})
+    out: list[str] = []
+    for e in errs:
+        m, sc = _SHOT_ERR.match(e), _SCENE_ERR.match(e)
+        if sc:                                     # too many cuts: the scene's cuts (the planner picks which stay)
+            mine = [s for s in (prepared or shots) if s.get("scene") == sc.group(1)]
+            cuts = [alias.get(s.get("id")) for s in mine[1:] if s.get("transition_in") == "cut"]
+            got = list(dict.fromkeys(i for i in cuts if i in ids)) \
+                or [s.get("id") for s in shots if s.get("scene") == sc.group(1)]
+        elif m and alias.get(m.group(1)) in ids:
+            got = [alias[m.group(1)]]
+        else:
+            return None
+        if not got:
+            return None
+        out += [g for g in got if g not in out]
+    if not out or len(out) > FIX_SHARE_MAX * max(1, len(shots)):
+        return None
+    return out
+
+
+def merge_fix(data: dict, fixed: list[dict]) -> dict:
+    """The answer with the retry's shots in place of the ones with the same id (a new id is a new shot)."""
+    d = copy.deepcopy(data)
+    by_id = {s.get("id"): s for s in fixed}
+    d["shots"] = [by_id.pop(s.get("id"), s) for s in d.get("shots") or []] + list(by_id.values())
+    d["shots"].sort(key=lambda s: float(s.get("start", 0)))
+    return d
+
+
+def _compact(shot: dict) -> str:
+    return json.dumps(shot, ensure_ascii=False, separators=(",", ":"))
+
+
+def fix_vars(base: str, data: dict, errs: list[str], targets: list[str] | None) -> dict:
+    """The fix prompt's variables: the planning prompt, the problems left, and either the shots to fix with their
+    neighbours (targets) or the whole answer."""
+    problems = "\n".join(f"- {e}" for e in errs)
+    if targets is None:
+        return {"base": base, "problems": problems,
+                "shots": "Your whole answer:\n\n```json\n" + json.dumps(data, ensure_ascii=False) + "\n```",
+                "ask": "Return the full corrected output (every shot and the emphasis), changing only what these "
+                       "problems need."}
+    shots = data.get("shots") or []
+    want = set(targets)
+    show = {i for i, s in enumerate(shots) if s.get("id") in want}
+    show |= {j for i in show for j in (i - 1, i + 1) if 0 <= j < len(shots)}
+    rows = [("FIX     " if shots[i].get("id") in want else "CONTEXT ") + _compact(shots[i]) for i in sorted(show)]
+    return {"base": base, "problems": problems,
+            "shots": "The shots to fix (FIX), each with the shots next to it (CONTEXT, kept as they are):\n\n"
+                     + "\n".join(rows),
+            "ask": f"Return only the shots {', '.join(targets)}, each in full and corrected, with their ids. Keep "
+                   "everything about them the problems don't mention. If a fix needs a CONTEXT shot changed too, "
+                   "return it as well; a shot you split in two returns both halves, the new one with a new id. Every "
+                   "other shot of your answer is kept as it is."}
+
+
+def plan_answer(llm: LLM, variables: dict, ctx: dict, cfg: dict, note: str | None = None,
+                previous: dict | None = None, say=print) -> dict:
+    """The storyboard from the planner: one answer, repaired in code (check_series); while problems are left, a retry
+    asks only for the shots they name (the whole plan when a problem is about the whole plan). Returns the answer
+    that passes; raises LLMError when none does after FIX_ROUNDS retries."""
+    from reelgen.llm import LLMError, NOTE_SECTION, PREVIOUS_SECTION
+    kw = dict(model=cfg.get("model_plan", cfg["model_default"]), effort=cfg.get("plan_effort", "medium"),
+              max_tokens=64000)
+    # the last answer that could be read (merged into the plan for a partial retry) and what was left wrong with it
+    last: dict = {"data": None, "errs": None, "shots": None, "read": False}
+
+    def check(d: dict) -> None:
+        last.update(data=d, errs=None, shots=None, read=True)
+        try:
+            check_series(d, ctx)
+        except PlanProblems as e:
+            last.update(errs=e.errs, shots=e.shots)
+            raise
+
+    def ask(name: str, vs: dict, schema: dict, merge=None, **extra) -> None:
+        """One call (logged with its problems by llm.ask); an answer that isn't JSON leaves `last` as it was."""
+        validate = (lambda d: check(merge(d))) if merge else check
+        try:
+            llm.ask(name, vs, schema=schema, validate=validate, retries=0, **kw, **extra)
+        except LLMError as e:
+            # llm.ask says "failed validation" both for our problems (already in `last`) and for unreadable JSON
+            if "failed validation" not in str(e):
+                raise
+
+    def passed() -> bool:
+        return last["read"] and last["errs"] is None
+
+    ask("s5_plan_script", variables, PLAN_SCHEMA_V2, note=note, previous=previous)
+    base = llm.render_prompt("s5_plan_script", variables)
+    if note and note.strip():
+        base += (PREVIOUS_SECTION.format(previous=json.dumps(previous, ensure_ascii=False, indent=1), note=note.strip())
+                 if previous is not None else NOTE_SECTION.format(note=note.strip()))
+    for _ in range(FIX_ROUNDS):
+        if passed():
+            return last["data"]
+        if not last["read"]:                      # nothing readable yet: plan it again from scratch
+            ask("s5_plan_script", variables, PLAN_SCHEMA_V2, note=note, previous=previous)
+            continue
+        data, errs = last["data"], last["errs"]
+        targets = fix_targets(errs, data, last["shots"])
+        say(f"storyboard: {len(errs)} problem(s) left after the code repairs; asking again for "
+            + (f"shots {', '.join(targets)}" if targets else "the whole plan"))
+        if targets is None:
+            ask("s5_plan_fix", fix_vars(base, data, errs, None), PLAN_SCHEMA_V2)
+        else:
+            ask("s5_plan_fix", fix_vars(base, data, errs, targets), FIX_SCHEMA,
+                merge=lambda d, cur=data: merge_fix(cur, d.get("shots") or []))
+    if passed():
+        return last["data"]
+    raise LLMError(f"s5_plan_script: the storyboard still has problems after {FIX_ROUNDS} retries: "
+                   + "\n".join(last["errs"] or ["the answer could not be read"]))
+
+
 def run_series(job: Job, cfg: dict) -> None:
     say = Console().print
     select = job.read_json("select.json")
@@ -1781,10 +2343,11 @@ def run_series(job: Job, cfg: dict) -> None:
         old = job.read_json("plan.json")
         previous = {"shots": old.get("shots") or [], "emphasis": [{"id": c["id"], "word": c.get("emphasis") or ""}
                                                                 for c in old.get("captions") or []]}
-    data = llm.ask("s5_plan_script", series_prompt_vars(select, bible, part, lines, ctx, cfg), schema=PLAN_SCHEMA_V2,
-                   model=cfg.get("model_plan", cfg["model_default"]), effort=cfg.get("plan_effort", "medium"),
-                   max_tokens=64000, validate=lambda d: check_series(d, ctx), retries=2, note=note, previous=previous)
-    shots = check_series(data, ctx)
+    data = plan_answer(llm, series_prompt_vars(select, bible, part, lines, ctx, cfg), ctx, cfg, note=note,
+                       previous=previous, say=lambda m: say(m, highlight=False))
+    repairs: list[dict] = []
+    shots = check_series(data, ctx, log=repairs)
+    data = repair_answer(data, ctx)          # the repaired emphasis (and the rest) for the captions and draw_heights
     # shots seen from low or high get their set (and characters) drawn from there, the first time (decision 0041)
     heights = draw_heights(job, cfg, data, shots, ctx, say=lambda m: say(m, highlight=False))
     if heights is not None:
@@ -1806,6 +2369,8 @@ def run_series(job: Job, cfg: dict) -> None:
     hud = plan_hud(part, lines, plan["cards"], duration)
     if hud:
         plan["hud"] = hud
+    if repairs:                          # what code changed in the planner's answer, so it can be seen and judged
+        plan["repairs"] = repairs
     if any(angles.values()):
         plan["prop_angles"] = angles
     if heights and (heights.get("drawn") or heights.get("failed")):

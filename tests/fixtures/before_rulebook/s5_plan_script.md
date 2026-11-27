@@ -45,7 +45,9 @@ Caption groups that will appear on screen (fixed; you only choose emphasis, by t
 - **Camera:** every shot has a move that serves the line (slow push for dread or curiosity, quick push for a shock or a punchline, drift for stillness, pan to follow a walk). Zoom 1.0–1.35. For `close_up` and `medium` shots the kit aims the camera at the shot's characters and sets the zoom itself (close-ups go up to 1.8x), so stage the faces you want close together; your `camera.type` sets the move. Someone kneeling by a person lying down is placed at their head automatically.
 - **Mouths:** a character's `speaking` intervals cover only the lines where they are the speaker.
 
-Every field is always present: in an action, the fields its kind doesn't use are 0 (`dur`, `x`, `y`), "none" (`view`, `facing`, `hand`) or "" (`pose`, `to`); a `turn` that keeps the current view or facing says "none" for it.
+Leave out a shot's `transition_out`, and a character's `view` and `facing` when it has a `heading`: code sets them. Leave out `fidgets` too: idle characters fidget on their own. Write `fidgets: false` only on a character who must stay perfectly still in that shot (frozen with fear, hiding, a body, a statue) or on a shot that must be a still tableau.
+
+Every other field is always present: in an action, the fields its kind doesn't use are 0 (`dur`, `x`, `y`), "none" (`view`, `facing`, `hand`) or "" (`pose`, `to`); a `turn` that keeps the current view or facing says "none" for it.
 
 ## Beats
 

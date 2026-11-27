@@ -227,6 +227,13 @@ may animate characters on twos (a new pose every other frame) while the camera s
 - Only `tl` tweens at absolute times inside the shot window; finite repeats only
   (`repeat: Math.max(0, Math.floor(k.dur / cycle) - 1)`).
 - Keep the caption band (y 1040–1220 px) free of anything bright or busy, and keep faces out of it.
+- Fonts: only "ReelHead" (titles, numbers), "ReelCaption" (labels), "ReelHand" (handwriting), "ReelDeva"
+  (Devanagari) or a generic family (sans-serif). Never name any other font, not even as a fallback or inside the
+  `font:` shorthand (no Arial Rounded, Baloo, Impact, Noto Sans Devanagari). Other names are removed from the page.
+- Every text element sets its own `color`: dark on light cards and light on dark ones (a `sticker` defaults to dark
+  ink, #1b130d), so text never lands on a background of its own shade; nothing light in the caption band.
+- A shot's CSS selectors start with `#<shot id>` (a selector without it is prefixed for you); never style `html`,
+  `body`, `:root`, `*` or another shot.
 
 ## Motion helpers (`k.m`, bang-motion craft)
 
@@ -243,7 +250,7 @@ from values, so seeking is exact. `target` is an element or a selector (resolved
 - `k.m.drawOn(target, t, {dur})` - draws an SVG stroke (shape or group) on; hidden before `t`. Use for arrows, underlines, circles.
 - `k.m.count(target, from, to, t, dur, {prefix, suffix, decimals, steps})` - seek-safe number counter (tabular figures).
 - `k.m.sway(target, t0, t1, {amp, per, origin})` - idle sway between `t0` and `t1` (finite repeat). Use on held props and signs.
-- `k.m.sticker(target)` - adds the `sticker` class (cream border + drop shadow). Build-time only.
+- `k.m.sticker(target)` - adds the `sticker` class (cream border + drop shadow, dark ink unless the element sets its own `color`). Build-time only.
 
 Usage rules:
 - Layered accretion: every voice-over phrase adds one element that stays; at most 5 elements on screen per scene.

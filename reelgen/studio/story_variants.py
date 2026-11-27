@@ -511,6 +511,59 @@ def _platform_cuts(story_id: str, part: int, folder: Path, base: Path, cfg: dict
     return out
 
 
+def _rebuild_page(job: Job, cfg: dict) -> None:
+    """Assemble the page again from the newest saved animation code with the current plan, bible, audio and drawings
+    (no model call). One small seam so tests can stub it. A hook variant's code runs on the main's timeline, so it
+    keeps its `reused` shifts."""
+    meta = stories.read_json(job.path("compose.json")) or {}
+    shifts = meta.get("reused") if meta.get("variant") else None
+    fn = getattr(s6_compose, "rebuild_page", None)       # written by the animation step; until then assemble directly
+    if fn is not None and not shifts:
+        fn(job, cfg)
+        return
+    _, creative = s7_qa.latest_creative(job)
+    plan, bible = job.read_json("plan.json"), job.read_json("bible.json")
+    project = job.path("composition")
+    composer.assemble(job, cfg, plan, bible, creative, project, shifts=shifts or None)
+    errors, _warnings = render.findings(render.check(cfg, project, timeout=render.scaled_timeout(
+        300, float(plan.get("duration") or 0), 4)))
+    if errors:
+        raise StageError("The rebuilt page has errors: " + "; ".join(s6_compose._problem_lines(errors)[:5]))
+
+
+def _page_inputs(job: Job) -> list[Path]:
+    """Every file the page was built from, in the job folder: the plan, the bible, the mixed audio, the saved
+    animation code and each drawing the bible points at."""
+    from reelgen.stages import s4_bible
+    files = [job.path(n) for n in ("plan.json", "bible.json", "audio.wav")]
+    files += list(job.dir.glob("creative_r*.json")) + list(job.dir.glob("creative_qa*.json"))
+    if job.path("bible.json").is_file():
+        files += [job.path(r) for r in set(s4_bible._svg_refs(job.read_json("bible.json")))]
+    return [f for f in files if f.is_file()]
+
+
+def ensure_page_current(folder: Path, cfg: dict, step: Step) -> bool:
+    """Before a render: bring the job's drawings up to date with the story's kit and rebuild the page when any of its
+    inputs is newer than it. Returns True when the page was rebuilt. A drawing whose size or ground changed after the
+    storyboard was staged is refused (the staging is wrong for it) instead of rendered silently."""
+    from reelgen.stages import s4_bible
+    job = Job.load(folder.name)
+    page = folder / "composition" / "index.html"
+    changed = s4_bible.sync_kit(job)
+    bad = s4_bible.geometry_block(job)
+    if bad:
+        raise stories.Conflict(
+            "These drawings changed size or ground line since the storyboard was staged: " + ", ".join(bad[:6])
+            + (f" and {len(bad) - 6} more" if len(bad) > 6 else "") + ". Stage the storyboard again, then animate.")
+    born = page.stat().st_mtime_ns
+    if not (any(changed[k] for k in ("sets", "props", "characters")) or changed["bible"]
+            or any(f.stat().st_mtime_ns > born for f in _page_inputs(job))):
+        return False
+    step("The drawings, sound or plan changed since the page was built: rebuilding it")
+    _rebuild_page(job, cfg)
+    return True
+
+
 def render_video(story_id: str, part: int, index: int | None, cfg: dict, step: Step) -> Path:
     """Render the main video (index None) or a variant to `work/<job>/<job>.mp4`; `render.json` records it."""
     if part not in {int(p["part"]) for p in _script_parts(story_id)}:
@@ -524,6 +577,7 @@ def render_video(story_id: str, part: int, index: int | None, cfg: dict, step: S
     step(f"Rendering {folder.name}")
     stories.write_json(folder / "render.json", {"status": "rendering", "started_at": _now()})
     try:
+        ensure_page_current(folder, cfg, step)
         res = render.render(cfg, folder / "composition", out, timeout=render.scaled_timeout(900, dur, 10))
         verify = render.verify_output(res["path"], dur, cfg)
     except Exception as exc:

@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
 import threading
@@ -47,12 +48,60 @@ def transient(err: Exception | str) -> bool:
     return bool(_TRANSIENT.search(str(err)))
 CC_SYSTEM = ("You are a careful expert assistant inside an automated video pipeline. Follow the instructions in the "
              "user message exactly and answer with the requested output only.")
+# A session's StructuredOutput tool is not held to the schema while the model writes (the API backend's is): the CLI
+# checks the answer afterwards and, on any mismatch, has the model write the whole answer again (measured 27 Nov:
+# a null in a string field cost two more requests). Say the rules up front.
+CC_SCHEMA_NOTE = ("When you call StructuredOutput, give every property its schema lists, each with its declared type "
+                  "(never null unless the type allows it) and, for an enum, one of the listed values exactly.")
 CC_TIMEOUT = 1800        # seconds for one Claude Code session call (big compose parts think for minutes)
 _CC_DOWN: dict = {}      # process-wide: once the subscription hits a usage limit, stop trying sessions
+# A session that prints nothing for this long is taken as stalled (a dropped connection left calls hanging for
+# minutes), killed and asked once more. With --include-partial-messages a healthy call prints every token.
+CC_IDLE = 300
+# Hard ceiling per session call: a base plus max_tokens at a slow output rate (the median is ~170 tokens/s).
+CC_CEILING_BASE, CC_CEILING_RATE = 180, 40
+MAX_CONCURRENT = 16      # model calls in flight per process (config `llm_max_concurrent`; 0 = no limit)
+PRIORITIES = ("critical", "background")
+
+
+class _Limiter:
+    """A process-wide cap on model calls in flight. Critical-path calls take a free slot before any waiting
+    background call. It does not coordinate separate processes (each studio worker has its own)."""
+
+    def __init__(self) -> None:
+        self._cond = threading.Condition()
+        self.active = 0
+        self.waiting = {p: 0 for p in PRIORITIES}
+
+    def acquire(self, limit: int, priority: str) -> float:
+        """Wait for a slot; returns the seconds waited."""
+        t0 = time.monotonic()
+        with self._cond:
+            self.waiting[priority] += 1
+            try:
+                while limit > 0 and (self.active >= limit or (priority != "critical" and self.waiting["critical"])):
+                    self._cond.wait()
+                self.active += 1
+            finally:
+                self.waiting[priority] -= 1
+                self._cond.notify_all()      # a background call may be next once no critical one waits
+        return time.monotonic() - t0
+
+    def release(self) -> None:
+        with self._cond:
+            self.active -= 1
+            self._cond.notify_all()
+
+
+LIMITER = _Limiter()
 
 
 class LLMError(StageError):
     pass
+
+
+class Stalled(LLMError):
+    """A session printed nothing for too long or ran past its ceiling; it was killed."""
 
 
 class SessionBlocked(LLMError):
@@ -189,79 +238,75 @@ class LLM:
         exe = shutil.which(self.cfg.get("claude_cli", "claude"))
         if not exe:
             raise LLMError("the claude CLI is not installed (npm i -g @anthropic-ai/claude-code)")
-        args = [exe, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
-                "--model", model, "--tools", WEB_TOOLS if web else "",
-                "--system-prompt", system or CC_SYSTEM, "--no-session-persistence", "--setting-sources", ""]
-        if web:
-            args += ["--allowedTools", WEB_TOOLS]
-        if effort:
-            args += ["--effort", effort]
-        if schema:
-            args += ["--json-schema", json.dumps(schema)]
-        env = dict(os.environ)
-        for k in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_USE_BEDROCK",
-                  "CLAUDE_CODE_USE_VERTEX"):
-            env.pop(k, None)                        # the session runs on the subscription token, nothing else
+        args = cc_args(exe, model, effort, schema, system, web)
+        env = cc_env(os.environ)
         tok = _dotenv_token()
         if tok:                                     # .env wins over a token inherited from a parent Claude app
             env["CLAUDE_CODE_OAUTH_TOKEN"] = tok
         elif mode(self.cfg) == "claude_code_only":
             raise LLMError("no CLAUDE_CODE_OAUTH_TOKEN in .env")
         line = json.dumps({"type": "user", "message": {"role": "user", "content": content}})
+        idle, ceiling = cc_limits(self.cfg, max_tokens, web)
+        t0 = time.monotonic()
         with tempfile.TemporaryDirectory(prefix="reelgen-cc-") as cwd:   # empty dir: no project CLAUDE.md
-            try:
-                p = subprocess.run(args, input=line + "\n", capture_output=True, text=True, cwd=cwd, env=env,
-                                   timeout=float(self.cfg.get("claude_cli_timeout", CC_TIMEOUT)))
-            except subprocess.TimeoutExpired:
-                raise LLMError("the Claude Code session timed out")
-        result = None
-        for ln in (p.stdout or "").splitlines():
-            try:
-                ev = json.loads(ln)
-            except ValueError:
-                continue
-            if ev.get("type") == "result":
-                result = ev
+            events, stderr, code, killed = _run_cli(args, line + "\n", cwd, env, idle=idle, ceiling=ceiling)
+        stats = cc_stats(events, model)
+        stats["wall_s"] = round(time.monotonic() - t0, 2)
+        result = next((ev for ev in reversed(events) if ev.get("type") == "result"), None)
+        if killed:
+            raise _with_stats(Stalled(f"the Claude Code session stalled ({killed}) and was stopped"), stats)
         if result is None:
-            tail = (p.stderr or p.stdout or "").strip()[-300:]
+            tail = (stderr or "").strip()[-300:] or json.dumps(events[-1:], ensure_ascii=False)[-300:]
             if _BLOCKED.search(tail):
                 raise SessionBlocked(f"the Claude subscription token can't be used: {tail}")
-            raise LLMError(f"the Claude Code session failed (exit {p.returncode}): {tail}")
+            raise _with_stats(LLMError(f"the Claude Code session failed (exit {code}): {tail}"), stats)
         if result.get("is_error") or result.get("subtype") != "success":
             msg = str(result.get("result") or result.get("subtype") or "error")[:300]
             if _BLOCKED.search(msg):
                 _CC_DOWN["reason"] = msg
                 _CC_DOWN["token"] = _dotenv_token()
                 raise SessionBlocked(f"the Claude subscription token can't be used: {msg}")
-            raise LLMError(f"the Claude Code session returned an error: {msg}")
+            raise _with_stats(LLMError(f"the Claude Code session returned an error: {msg}"), stats)
         if schema and result.get("structured_output") is not None:
             text = json.dumps(result["structured_output"], ensure_ascii=False)
         else:
             text = str(result.get("result") or "")
-        mu = result.get("modelUsage") or {}
         return {"text": text, "stop_reason": "end_turn", "stop_details": None, "usage": result.get("usage"),
-                "served_by": main_model(mu, model), "request_id": result.get("session_id"),
-                "list_cost_usd": result.get("total_cost_usd")}
+                "served_by": stats.get("served_by") or model, "request_id": result.get("session_id"),
+                "list_cost_usd": result.get("total_cost_usd"), "cc": stats}
 
     def _call(self, model, effort, schema, max_tokens, system, content, rec):
-        """Try the configured backends in order; record which one answered in rec["backend"]."""
+        """Try the configured backends in order; record which one answered in rec["backend"]. Every attempt holds
+        a slot of the process-wide limiter while it runs (not while it waits to retry); the wait is logged."""
         errors = []
         if _CC_DOWN and _dotenv_token() and _dotenv_token() != _CC_DOWN.get("token"):
             _CC_DOWN.clear()                         # a new token arrived: sessions are worth trying again
         only_sessions = self.backends == ["claude_code"]
+        priority = rec.get("priority") or self.cfg.get("llm_priority") or "background"
+        if priority not in PRIORITIES:
+            raise LLMError(f"unknown call priority {priority!r}; use one of: {', '.join(PRIORITIES)}")
+        limit = int(self.cfg.get("llm_max_concurrent", MAX_CONCURRENT) or 0)
+        rec["priority"] = priority
         for b in self.backends:
             if b == "claude_code" and _CC_DOWN and not only_sessions:
                 errors.append(f"claude_code skipped: {_CC_DOWN['reason'][:120]}")
                 continue
-            net_tries = 0
+            net_tries = stall_tries = 0
             waits = tuple(self.cfg.get("llm_net_retry_waits") or NET_RETRY_WAITS)
             while True:
                 try:
-                    out = (self._call_cc if b == "claude_code" else self._call_api)(
-                        model, effort, schema, max_tokens, system, content, web=bool(rec.get("web")))
+                    waited = LIMITER.acquire(limit, priority)
+                    rec["queue_s"] = round(rec.get("queue_s", 0) + waited, 2)
+                    try:
+                        out = (self._call_cc if b == "claude_code" else self._call_api)(
+                            model, effort, schema, max_tokens, system, content, web=bool(rec.get("web")))
+                    finally:
+                        LIMITER.release()
                     if b == "claude_code" and (_CC_DOWN or WAIT_FILE.exists()):
                         _resumed("Claude is available again")
                     rec["backend"] = b
+                    if out.get("cc"):
+                        rec["cc"] = out["cc"]
                     if errors:
                         rec["backend_errors"] = errors
                     return out
@@ -276,6 +321,13 @@ class LLM:
                     break
                 except LLMError as e:
                     errors.append(f"{b}: {e}")
+                    if getattr(e, "cc", None):
+                        rec["cc"] = e.cc
+                    if isinstance(e, Stalled) and stall_tries < 1:
+                        stall_tries += 1             # a hung session: kill it and ask once more, at once
+                        rec["stall_retries"] = rec.get("stall_retries", 0) + 1
+                        print(f"LLM call stalled, retrying once: {e}", flush=True)
+                        continue
                     if transient(e) and net_tries < len(waits):
                         time.sleep(float(waits[net_tries]))     # a dropped connection: wait, then the same backend
                         net_tries += 1
@@ -290,11 +342,14 @@ class LLM:
     def ask(self, name: str, variables: dict, *, schema: dict | None = None, model: str | None = None,
             effort: str | None = None, max_tokens: int = 16000, images: list[Path] | None = None,
             system: str | None = None, validate: Callable[[Any], None] | None = None,
-            retries: int = 1, note: str | None = None, previous: Any = None, web: bool = False) -> Any:
+            retries: int = 1, note: str | None = None, previous: Any = None, web: bool = False,
+            priority: str | None = None) -> Any:
         """`note`: the creator's feedback on the previous version of this output (from the studio's "redo with a
         note"); it is appended to the prompt as its own section. `previous`: that version (JSON-able), shown with the
         note so Claude changes only what the note asks. `web`: the model may search and read the web while answering
-        (research steps only; every other call sees exactly our prompt and nothing else)."""
+        (research steps only; every other call sees exactly our prompt and nothing else). `priority`: "critical"
+        (on the run's critical path: takes a free slot first) or "background"; default config `llm_priority`, else
+        background."""
         model = model or self.cfg["model_default"]
         base_prompt = self.render_prompt(name, variables)
         if note and note.strip():
@@ -317,7 +372,7 @@ class LLM:
                 attempt=attempt + 1, model=model, served_by=None, effort=effort,
                 max_tokens=max_tokens, system=system, prompt=prompt,
                 images=[str(i) for i in images or []], schema=schema, web=web, response_text=None,
-                stop_reason=None, usage=None, request_id=None, seconds=None, error=None)
+                stop_reason=None, usage=None, request_id=None, seconds=None, error=None, priority=priority)
             content = [*image_blocks, {"type": "text", "text": prompt}]
             try:
                 msg = self._call(model, effort, schema, max_tokens, system, content, rec)
@@ -370,6 +425,188 @@ class LLM:
 
 WEB_TOOLS = "WebSearch,WebFetch"            # a research session may search and read pages, nothing else
 WEB_SEARCH_TOOL = "web_search_20260209"     # the API's server-side web search (current models)
+
+# Never in a session's environment: any of these would move the call off the subscription token (in -p mode an
+# API key wins over the token and bills the API) or to another provider.
+CC_ENV_DROP = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_USE_BEDROCK",
+               "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY")
+# Set in every session's environment: no small-model call to name a terminal window nobody sees.
+CC_ENV_SET = {"CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1"}
+
+
+def cc_args(exe: str, model: str, effort: str | None, schema: dict | None, system: str | None, web: bool) -> list[str]:
+    """The `claude -p` command line. --include-partial-messages makes a live call print as it goes (the stall
+    watchdog's heartbeat); --strict-mcp-config skips looking for MCP servers. Neither changes the answer."""
+    sysprompt = system or CC_SYSTEM
+    if schema:
+        sysprompt += "\n\n" + CC_SCHEMA_NOTE
+    args = [exe, "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
+            "--include-partial-messages", "--model", model, "--tools", WEB_TOOLS if web else "",
+            "--system-prompt", sysprompt, "--no-session-persistence", "--setting-sources", "",
+            "--strict-mcp-config"]
+    if web:
+        args += ["--allowedTools", WEB_TOOLS]
+    if effort:
+        args += ["--effort", effort]
+    if schema:
+        args += ["--json-schema", json.dumps(schema)]
+    return args
+
+
+def cc_env(base: dict) -> dict:
+    env = {k: v for k, v in base.items() if k not in CC_ENV_DROP}
+    env.update(CC_ENV_SET)
+    return env
+
+
+def cc_limits(cfg: dict, max_tokens: int, web: bool) -> tuple[float, float]:
+    """(idle, ceiling) seconds for one session call. Research calls search the web for minutes on a small
+    max_tokens, so only the overall timeout bounds them."""
+    overall = float(cfg.get("claude_cli_timeout", CC_TIMEOUT))
+    idle = float(cfg.get("llm_idle_timeout", CC_IDLE))
+    if web:
+        return idle, overall
+    scaled = float(cfg.get("llm_ceiling_base", CC_CEILING_BASE)) + max_tokens / float(cfg.get("llm_ceiling_rate",
+                                                                                              CC_CEILING_RATE))
+    return idle, min(overall, scaled)
+
+
+def _with_stats(err: LLMError, stats: dict) -> LLMError:
+    err.cc = stats
+    return err
+
+
+def _kill(proc: subprocess.Popen, sig: int = signal.SIGKILL) -> None:
+    try:
+        os.killpg(proc.pid, sig)                # the CLI's own children too (it runs in its own session)
+    except (ProcessLookupError, PermissionError):
+        try:
+            proc.send_signal(sig)
+        except ProcessLookupError:
+            pass
+
+
+def _run_cli(args: list[str], stdin: str, cwd: str, env: dict, *, idle: float,
+             ceiling: float) -> tuple[list[dict], str, int | None, str | None]:
+    """Run the CLI, reading its stream-json events as they come. Returns (events, stderr, exit code, why it was
+    killed or None). Partial-message chunks only feed the heartbeat; they are not kept. Retry notices
+    (system/api_retry) are kept but are not progress, so a session stuck retrying a dead connection still stalls."""
+    proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                            cwd=cwd, env=env, start_new_session=True)
+    events: list[dict] = []
+    err_chunks: list[str] = []
+    last = [time.monotonic()]
+    done = threading.Event()
+
+    def read_out() -> None:
+        for ln in proc.stdout:
+            try:
+                ev = json.loads(ln)
+            except ValueError:
+                continue
+            if not isinstance(ev, dict):
+                continue
+            if ev.get("type") == "stream_event":
+                last[0] = time.monotonic()
+                sev = ev.get("event") or {}
+                if sev.get("type") == "message_start":     # one per model request: keep the count, drop the chunks
+                    events.append({"type": "_turn_start"})
+                elif sev.get("type") == "message_delta":   # the request's final output tokens
+                    events.append({"type": "_turn_end", "usage": sev.get("usage") or {}})
+                continue
+            if not (ev.get("type") == "system" and ev.get("subtype") == "api_retry"):
+                last[0] = time.monotonic()
+            events.append(ev)
+            if ev.get("type") == "result":
+                done.set()
+
+    def read_err() -> None:
+        err_chunks.append(proc.stderr.read())
+
+    readers = [threading.Thread(target=read_out, daemon=True), threading.Thread(target=read_err, daemon=True)]
+    for t in readers:
+        t.start()
+    try:
+        proc.stdin.write(stdin)
+        proc.stdin.close()
+    except (BrokenPipeError, OSError):
+        pass                                        # it exited early; its stderr says why
+    t0 = time.monotonic()
+    killed = None
+    while True:
+        try:
+            proc.wait(timeout=0.25 if done.is_set() else 1.0)
+            break
+        except subprocess.TimeoutExpired:
+            pass
+        if done.is_set():
+            # the answer is in: the CLI's own shutdown (language servers, telemetry flush) takes ~1-2 s more and
+            # nothing of it is ours (sessions aren't saved). Ask it to stop (SIGTERM lets it finish a config write),
+            # then make sure.
+            _kill(proc, signal.SIGTERM)
+            try:
+                proc.wait(timeout=1.0)
+            except subprocess.TimeoutExpired:
+                _kill(proc)
+                proc.wait()
+            break
+        now = time.monotonic()
+        if now - last[0] > idle:
+            killed = f"no output for {now - last[0]:.0f} s"
+        elif now - t0 > ceiling:
+            killed = f"still running after {ceiling:.0f} s"
+        if killed:
+            _kill(proc)
+            proc.wait()
+            break
+    for t in readers:
+        t.join(timeout=5)
+    return events, "".join(err_chunks), proc.returncode, killed
+
+
+def cc_stats(events: list[dict], model: str) -> dict:
+    """What the session did, for the call's log: turns (each model request with its output tokens and blocks),
+    StructuredOutput errors fed back to the model, the result's subtype and timings. A schema answer that took two
+    turns shows here as two StructuredOutput blocks or a tool error between them."""
+    turns: dict[str, dict] = {}
+    tool_errors: list[str] = []
+    retries = 0
+    for ev in events:
+        t = ev.get("type")
+        if t == "system" and ev.get("subtype") == "api_retry":
+            retries += 1
+        elif t == "assistant":
+            msg = ev.get("message") or {}
+            mid = msg.get("id") or f"m{len(turns)}"
+            turn = turns.setdefault(mid, {"blocks": []})
+            for b in msg.get("content") or []:
+                kind = b.get("type")
+                if kind == "tool_use":
+                    kind = f"tool_use:{b.get('name')}"
+                elif kind == "text":
+                    kind = f"text:{len(b.get('text') or '')}"
+                turn["blocks"].append(kind)
+        elif t == "user":
+            for b in (ev.get("message") or {}).get("content") or []:
+                if isinstance(b, dict) and b.get("type") == "tool_result" and b.get("is_error"):
+                    c = b.get("content")
+                    if isinstance(c, list):
+                        c = " ".join(x.get("text", "") for x in c if isinstance(x, dict))
+                    tool_errors.append(str(c)[:600])
+    result = next((ev for ev in reversed(events) if ev.get("type") == "result"), {})
+    mu = result.get("modelUsage") or {}
+    # modelUsage also lists side calls (a title, a summary): the model we asked for answered, when it is there
+    served = model if model in mu else (max(mu, key=lambda m: (mu[m] or {}).get("outputTokens", 0)) if mu else None)
+    # output tokens of each model request, from the stream's message_delta (the assistant events carry a partial count)
+    request_out = [(e.get("usage") or {}).get("output_tokens") for e in events if e.get("type") == "_turn_end"]
+    stats = {"num_turns": result.get("num_turns"), "subtype": result.get("subtype"),
+             "terminal_reason": result.get("terminal_reason"),
+             "requests": sum(1 for e in events if e.get("type") == "_turn_start"), "request_out_tokens": request_out,
+             "turns": list(turns.values()), "tool_errors": tool_errors, "api_retries": retries,
+             "duration_ms": result.get("duration_ms"), "duration_api_ms": result.get("duration_api_ms"),
+             "ttft_ms": result.get("ttft_ms"), "time_to_request_ms": result.get("time_to_request_ms"),
+             "models": {m: (u or {}).get("outputTokens") for m, u in mu.items()}, "served_by": served}
+    return {k: v for k, v in stats.items() if v not in (None, [], {})}
 
 _BLOCKED = re.compile(r"usage limit|session limit|weekly limit|limit reached|hit your (?:\w+ )?limit|"
                       r"out of (?:extra )?usage|quota|resets? (?:at |in )?\d|"

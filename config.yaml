@@ -19,7 +19,7 @@ look_effort: high           # studio looks: effort of the drawing calls (whole r
 model_qa: claude-sonnet-5-5   # S7 visual review (vision)
 qa_batch_frames: 10         # S7: max frames per vision call; more frames are reviewed in parallel batches
 qa_workers: 4               # S7: parallel review batches
-compose_workers: 12         # S6: parallel part calls
+compose_workers: 40         # S6: parallel part calls (one per shot; llm_max_concurrent is the real cap)
 qa_render_rounds: true      # S7: keep a draft MP4 of every reviewed round (out/<job>_qa<n>.mp4)
 render_preset: fast
 
@@ -48,6 +48,12 @@ llm_backend: auto              # auto: a Claude Code session (CLAUDE_CODE_OAUTH_
                                #   the API key when a session fails | claude_code | api
 claude_cli: claude             # the Claude Code CLI used for session calls
 claude_cli_timeout: 1800       # seconds per session call
+llm_max_concurrent: 16         # model calls in flight per process, all steps together (0 = no limit). One run saw calls
+                               #   slow down at 12 at once, another not at 30; 16 is above today's peak (compose 12).
+                               #   Critical-path calls (priority "critical") take a free slot first.
+llm_idle_timeout: 300          # a session that prints nothing this long is stalled: killed and asked once more (s)
+llm_ceiling_base: 180          # hard ceiling per session call: base + max_tokens / rate (s); never above claude_cli_timeout
+llm_ceiling_rate: 40           #   tokens/s (the median is ~170), so 64k tokens may take 30 min, 16k about 9.5 min
 claude_token_wait: 21600       # token_only: how long a run waits for a new token in .env after a limit (s)
 claude_token_retry: 600        # token_only: while waiting, retry the current token this often (s), in case the limit reset
 llm_fallbacks: default         # server-side refusal fallback ("default" | none)

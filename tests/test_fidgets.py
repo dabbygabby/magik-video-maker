@@ -281,9 +281,10 @@ def test_assemble_adds_fidgets_only_while_the_rule_is_published(tmp_path, monkey
 
 def test_the_plan_schema_has_the_fidget_switches_and_normalising_sets_them():
     shot_props = s5.PLAN_SCHEMA_V2["properties"]["shots"]["items"]
-    assert shot_props["properties"]["fidgets"] == {"type": "boolean"} and "fidgets" in shot_props["required"]
+    # optional: fidgets are on unless the planner switches them off (forced to say, it wrote false nine times in ten)
+    assert shot_props["properties"]["fidgets"] == {"type": "boolean"} and "fidgets" not in shot_props["required"]
     cprops = shot_props["properties"]["characters"]["items"]
-    assert cprops["properties"]["fidgets"] == {"type": "boolean"} and "fidgets" in cprops["required"]
+    assert cprops["properties"]["fidgets"] == {"type": "boolean"} and "fidgets" not in cprops["required"]
     s = {"id": "s1", "start": 0.0, "end": 4.0, "props": [], "characters": [
         {"id": "a", "actions": [], "acting": [], "speaking": []},
         {"id": "b", "actions": [], "acting": [], "speaking": [], "fidgets": False}]}

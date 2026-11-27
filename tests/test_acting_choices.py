@@ -360,10 +360,10 @@ def test_the_face_cover_check_runs_only_while_its_rule_is_published(ctx):  # noq
                                             {"t": 1.4, "do": "facepalm_r", "dur": 0.8}])
     ctx["strengths"] = {"storyboard.secondary-action": "must"}
     with pytest.raises(ValueError, match="covers the face"):
-        s5.check_series(copy.deepcopy(plan), ctx)
+        s5.check_series(copy.deepcopy(plan), ctx, repair=False)      # the check itself (code repairs it otherwise)
     ctx["strengths"] = {}
     try:
-        s5.check_series(copy.deepcopy(plan), ctx)
+        s5.check_series(copy.deepcopy(plan), ctx, repair=False)
     except ValueError as e:                  # it may fail for other reasons (a character without a rig can't facepalm)
         assert "covers the face" not in str(e)
 
@@ -375,14 +375,14 @@ def test_the_reveal_check_runs_only_while_its_rule_is_published(ctx):  # noqa: F
     plan = lambda size: _with_acting(good(), 1, "mohit", [{"t": 3.5, "do": "eyes_wide", "dur": 1.0, "size": size}])  # noqa: E731
     ctx["strengths"] = {"storyboard.acting-timing": "must"}
     with pytest.raises(ValueError, match="REVEAL"):
-        s5.check_series(plan("normal"), ctx)
+        s5.check_series(plan("normal"), ctx, repair=False)           # the check itself (code repairs it otherwise)
     try:
-        s5.check_series(plan("big"), ctx)
+        s5.check_series(plan("big"), ctx, repair=False)
     except ValueError as e:
         assert "REVEAL" not in str(e)
     ctx["strengths"] = {}
     try:
-        s5.check_series(plan("normal"), ctx)
+        s5.check_series(plan("normal"), ctx, repair=False)
     except ValueError as e:
         assert "REVEAL" not in str(e)
 

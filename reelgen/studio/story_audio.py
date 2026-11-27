@@ -18,6 +18,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Callable
 
+from reelgen import channels
 from reelgen import job as jobmod
 from reelgen import language as lang
 from reelgen import retime, rule_checks, rulebook, sound, sound_match, sound_profile, voice, voice_pace
@@ -617,6 +618,9 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
     story_info = bible.get("story") or {}
     mood = story_info.get("mood", "")
     ref = _reference(raw, cfg, step)          # the reference reels' measured sound, or None (decision 0036)
+    channel = _channel(raw)
+    style = sound_match.bed_style(stories.reel_kind(raw).get("genre"), mood, ref,
+                                  ((channel or {}).get("sound") or {}).get("bed_words"))
     settings = sound_match.settings(ref, cfg) if ref else {}
     cfg = {**cfg, **settings}
     hit_lines = _hit_lines(script) if ref is None else _reference_moments(story_id, script, ref, cfg)
@@ -626,7 +630,8 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
     llm = LLM(cfg, folder / "llm")
     chosen_plan = llm.ask(
         "studio_sound_plan", {"genre": story_info.get("genre", ""), "mood": mood, "lines": lines_text,
-                              "types": types_text, "reference": sound_match.reference_text(ref) if ref else ""},
+                              "types": types_text, "reference": sound_match.reference_text(ref) if ref else "",
+                              "bed_style": sound_match.style_text(style)},
         schema=_plan_schema(), model=cfg["model_default"], effort="low", max_tokens=8000,
         validate=_plan_validator([h["key"] for h in hit_lines]), retries=2, note=note)
     type_of = {h["key"]: h["type"] for h in chosen_plan["hits"]}
@@ -634,7 +639,9 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
 
     step("Finding sounds on Freesound")
     music_desc = f"instrumental music bed under narration: {mood}"
-    if ref:
+    if sound_match.style_words(style):
+        music_desc += f" (style: {sound_match.style_words(style)})"
+    if ref and _bed_words(ref):
         music_desc += f" (like the reference reels: {_bed_words(ref)})"
     needs: list[dict[str, Any]] = [{
         "key": "music", "role": "music", "scene": "all", "line": None, "label": "Music bed",
@@ -675,10 +682,18 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
     with ThreadPoolExecutor(max_workers=SEARCH_WORKERS) as pool:
         for need, cands in zip(needs, pool.map(search, needs)):
             need["cands"] = cands
-    if ref:      # the music candidates closest to the measured bed first (tempo, key, loops); the judge sees why
-        needs[0]["cands"] = sound_match.rank(needs[0]["cands"], ref)
+    if ref or style.get("words") or style.get("tone"):
+        # the music candidates that suit the story's kind of music and mood first, then tempo, key and loops
+        needs[0]["cands"] = sound_match.rank(needs[0]["cands"], ref, style)
+    old_plan = stories.read_json(folder / PLAN_FILE)
+    seeds = _known_beds(raw, old_plan if isinstance(old_plan, dict) else None, channel)
+    if seeds:        # the creator's pick, an earlier story's bed, the channel's bed: kept first, then the search
+        ids = {c["id"] for _, c in seeds}
+        needs[0]["cands"] = [c for _, c in seeds] + [c for c in needs[0]["cands"] if c["id"] not in ids]
     picks = sound.judge(cfg, SimpleNamespace(llm_dir=folder / "llm"), needs)
-    if ref and not sound_match.use_music(ref):
+    if seeds:
+        picks["music"] = seeds[0][1]
+    elif ref and not sound_match.use_music(ref):
         picks["music"] = None        # nothing plays under the reference reels' voices: no bed unless the creator picks one
 
     slots = {n["key"]: _slot(n["key"], n["slot_role"], n["label"], n["scene"] if n["slot_role"] in ("ambience", "sfx")
@@ -686,7 +701,10 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
                              picks.get(n["key"])) for n in needs}
     plan: dict[str, Any] = {"music": slots["music"], "hits": {t: slots[f"hit:{t}"] for t in used_types},
                             "parts": {}, "mix_stale": False, "rulebook_version": rulebook.version(),
-                            "reel_kind": cfg.get("reel_kind")}
+                            "reel_kind": cfg.get("reel_kind"),
+                            "music_source": seeds[0][0] if seeds else "search"}
+    if seeds and seeds[0][0] == "creator":
+        plan["music_pick"] = old_plan["music_pick"]
     if ref:
         plan["reference"] = _plan_reference(ref, settings)
     for p in script["parts"]:
@@ -711,6 +729,42 @@ def _reference(raw: dict[str, Any], cfg: dict, step: Step) -> dict[str, Any] | N
         return None
 
 
+def _channel(raw: dict[str, Any]) -> dict[str, Any] | None:
+    try:
+        return channels.get_channel(raw["channel"]) if raw.get("channel") else None
+    except KeyError:
+        return None
+
+
+def _as_search_result(c: dict[str, Any], why: str) -> dict[str, Any]:
+    """A kept bed (the shape the plan stores a candidate in) as a Freesound search result, for the pick and the mix."""
+    return {"id": c["freesound_id"], "name": c.get("name", ""), "username": c.get("username", ""),
+            "license": c.get("license_url") or c.get("license") or "", "duration": float(c.get("duration") or 0),
+            "previews": {"preview-hq-mp3": c.get("preview") or ""}, "tags": [], "description": "",
+            "_fit": 1.0, "_fit_reason": why}
+
+
+def _known_beds(raw: dict[str, Any], old_plan: dict[str, Any] | None,
+                channel: dict[str, Any] | None) -> list[tuple[str, dict[str, Any]]]:
+    """Music beds to offer before any search, best first: the creator's pick for this story (kept from the last Sound
+    run), the bed of the story whose cast this one uses (a series keeps its bed), the channel's own bed."""
+    out: list[tuple[str, dict[str, Any]]] = []
+    pick = (old_plan or {}).get("music_pick")
+    if isinstance(pick, dict) and pick.get("freesound_id"):
+        out.append(("creator", _as_search_result(pick, "your pick for this story")))
+    if raw.get("cast_from"):
+        before = stories.read_json(stories.story_dir(raw["cast_from"]) / PLAN_FILE)
+        slot = before.get("music") if isinstance(before, dict) else None
+        c = _chosen(slot) if isinstance(slot, dict) else None
+        if c:
+            out.append(("series", _as_search_result(c, "the bed of the story this cast comes from")))
+    bed = ((channel or {}).get("sound") or {}).get("bed")
+    if isinstance(bed, dict) and bed.get("freesound_id"):
+        out.append(("channel", _as_search_result(bed, "the channel's bed")))
+    seen: set[int] = set()
+    return [(k, c) for k, c in out if not (c["id"] in seen or seen.add(c["id"]))]
+
+
 def _plan_reference(ref: dict[str, Any], settings: dict[str, Any]) -> dict[str, Any]:
     """What the sound plan keeps of the reference: enough to mix and show it again without measuring anything."""
     return {"source": ref["source"], "reels": ref.get("reels") or [], "tracks": ref.get("tracks") or [],
@@ -726,7 +780,7 @@ def _bed_words(ref: dict[str, Any]) -> str:
         words.append(f"about {round(bed['tempo_bpm'])} BPM")
     elif bed.get("kind") == "music" and bed.get("steady_beat") is False:
         words.append("no steady beat")
-    return ", ".join(words) or str(bed.get("kind") or "")
+    return ", ".join(words) or (str(bed["kind"]) if bed.get("kind") else "")
 
 
 def _part_total(pdir: Path, lines: list[dict[str, Any]]) -> float:
@@ -1056,6 +1110,12 @@ def choose_sound(story_id: str, slot_id: str, freesound_id: int | None) -> Story
     if freesound_id is not None and freesound_id not in [c["freesound_id"] for c in slot["candidates"]]:
         raise ValueError("That sound isn't one of this slot's candidates")
     slot["chosen"] = freesound_id
+    if slot["id"] == "music":      # the creator's pick: the next Sound run keeps it first
+        pick = _chosen(slot)
+        if pick:
+            plan["music_pick"], plan["music_source"] = pick, "creator"
+        else:
+            plan.pop("music_pick", None)
     plan["mix_stale"] = True
     stories.write_json(stories.story_dir(story_id) / PLAN_FILE, plan)
     if raw["steps"]["sound"]["status"] == "approved":

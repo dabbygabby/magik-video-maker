@@ -9,7 +9,7 @@ Mood: {{mood}}
 
 {{lines}}
 
-{{reference}}## Hit types you can use
+{{bed_style}}{{reference}}## Hit types you can use
 
 {{types}}
 
