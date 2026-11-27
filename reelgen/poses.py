@@ -66,6 +66,12 @@ def _pose_order(names) -> list[str]:
     return sorted(names, key=lambda n: order.index(n) if n in order else 99)
 
 
+def _draw_call(cfg: dict) -> dict:
+    """Effort, model and token ceiling of a pose drawing, from the same setting the studio's path uses."""
+    from reelgen import design
+    return design.draw_call(cfg, "s4_pose_svg")
+
+
 def ensure_poses(bible_path: Path, cfg: dict, poses=DEFAULT_POSES, characters=None, force: bool = False,
                  briefs: dict | None = None) -> dict:
     """Draw the missing pose SVGs for the given characters, write them next to the bible, record them in
@@ -135,7 +141,8 @@ def ensure_poses(bible_path: Path, cfg: dict, poses=DEFAULT_POSES, characters=No
             data = llm.ask("s4_pose_svg", {
                 "character": char_info, "standing_svg": standing_txt[c["id"]], "pose": pose,
                 "pose_brief": (briefs or {}).get(pose) or spec["brief"], "viewbox": f"0 0 {vb[0]} {vb[1]}", "ground": f"{gr[0]} {gr[1]}",
-            }, schema=SVG_SCHEMA, model=model, effort="high", max_tokens=64000, validate=validate, retries=2)
+            }, schema=SVG_SCHEMA, validate=validate, retries=2,
+                **{"model": model, **_draw_call(cfg)})       # effort and model as set for pose drawings
         except StageError as e:
             say(f"[red]✗ {c['id']} {pose}[/red]  {e}", highlight=False)
             with lock:

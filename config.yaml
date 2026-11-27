@@ -117,3 +117,14 @@ compose_cache_gate: false
 compose_stills: failed
 # The studio's Animate renders the MP4 in the same pass as the page check (false: check only, render later).
 animate_renders: true
+
+# S4: how hard the model thinks on each kind of drawing (design.draw_call; anything not named here is high).
+# Decided 2026-11-27 after a side-by-side of nine drawings (reports/speed/less-thinking-*.png): poses, views,
+# props and the low/high camera drawings at medium were about 55% faster and looked the same. Character front
+# drawings and set angles stay at high (sets came out visibly simpler at medium; fronts were not tried).
+draw_effort:
+  pose_svg: medium
+  view_svg: medium
+  prop_svg: medium
+  set_height: medium
+  height_svg: medium
