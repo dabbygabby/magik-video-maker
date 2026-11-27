@@ -1,9 +1,11 @@
 """Replay every recorded first storyboard answer through the plan checks, with no model call.
 
-For each `<job>/llm/*s5_plan_script*.json` under --root whose attempt is 1, the model's answer is checked twice:
-the old way (prepare + validate, no repairs) and the new way (repair in code, then validate). It prints how many
-passed each way, the problems left by class, which of those a partial retry could ask for (shots named) and which
-need the whole plan again, and the repairs made by kind.
+For each `<job>/llm/*s5_plan_script.json` and `*s5_plan_slim.json` (expanded as the planner's code expands it) under
+--root whose attempt is 1, the model's answer is checked twice, with the story's config (stories.story_cfg): the old
+way (prepare + validate, no repairs) and the new way (repair in code, then validate). It prints how many passed each
+way, the problems left by class, which of those a partial retry could ask for (shots named) and which need the whole
+plan again, the repairs made by kind, and the follow-up calls each answer gets (a fix round, the opening's retry, or
+both in one call once s5_plan.with_opening exists).
 
 The job's files have moved on since the answer was written (the voice re-times every line), so the line, word and
 caption times are put back to the ones the prompt showed: line times are read from the prompt's scene list, word
@@ -152,25 +154,37 @@ def replay(path: str, root: Path, base_cfg: dict) -> dict:
         words, env = job.read_json("words.json"), job.read_json("envelope.json")
     except Exception as e:  # noqa: BLE001 - a job without its files is reported, not replayed
         return out | {"status": f"skipped ({type(e).__name__})"}
-    back = restore(lines, words["words"], float(env["duration"]), rec.get("prompt") or "")
+    back = restore(lines, words["words"], float(env["duration"]), (rec.get("system") or "") + (rec.get("prompt") or ""))
     if back is None:
         return out | {"status": "stale (the script changed since)"}
     lines, w2, duration, caps = back
     story = root / re.sub(r"-p\d+.*$", "", jid) / "story.json"
     cfg = dict(base_cfg)
     if story.exists():
+        # the story's config as the studio builds it (its kind's rules, length, look, own settings such as an
+        # opening rule); a story file this code can't read falls back to its kind's rules
+        from reelgen.studio import stories
+        raw = json.loads(story.read_text())
         try:
-            from reelgen.studio import stories
-            cfg = rulebook.for_kind(cfg, stories.reel_kind(json.loads(story.read_text())))
-        except Exception:  # noqa: BLE001 - the story's kind only narrows the rules
-            pass
+            cfg = stories.story_cfg(cfg, raw)
+        except Exception:  # noqa: BLE001
+            try:
+                cfg = rulebook.for_kind(cfg, stories.reel_kind(raw))
+            except Exception:  # noqa: BLE001 - the story's kind only narrows the rules
+                pass
     ctx = s5.series_ctx(job, cfg, bible, dict(words, words=w2), dict(env, duration=duration), part, lines)
     if caps:
         ctx["caption_ids"] = {c[0] for c in caps}
         ctx["caption_texts"] = {c[0]: c[3] for c in caps}
-    # where the raw answer breaks today's schema (a value; a field missing or unknown is an older schema's shape)
-    schema = [(re.sub(r"/\d+", "/*", p), why.split(":")[0]) for p, why in s5.schema_problems(data, s5.PLAN_SCHEMA_V2)
-              if why not in ("missing", "not allowed")]
+    shape = "slim" if "s5_plan_slim" in Path(path).name else "full"
+    if shape == "slim":
+        s5.slim_ctx(ctx, bible)
+        data = s5.expand_slim(s5.assign_ids(copy.deepcopy(data), ctx), ctx)
+        schema = []
+    else:
+        # where the raw answer breaks today's schema (a value; a field missing or unknown is an older schema's shape)
+        schema = [(re.sub(r"/\d+", "/*", p), why.split(":")[0])
+                  for p, why in s5.schema_problems(data, s5.PLAN_SCHEMA_V2) if why not in ("missing", "not allowed")]
     res = {}
     for way in ("old", "new"):
         log: list = []
@@ -182,7 +196,21 @@ def replay(path: str, root: Path, base_cfg: dict) -> dict:
                         "style_only": all(s5.style_rule(x) for x in e.errs),
                         "targets": s5.fix_targets(e.errs, s5.repair_answer(data, ctx) if way == "new" else data,
                                                   e.shots)}
-    return out | {"status": "ok", "res": res, "schema": schema, "nshots": len(data.get("shots") or []), "text": rec["response_text"]}
+    # the follow-up calls this first answer gets if every follow-up fixes what it is asked: a fix round while problems
+    # are left after the repairs, and the opening's one retry (rule storyboard.opening-pace) when a picture of the
+    # opening stays up too long and the shots behind it can be asked; with_opening sends both in one call
+    try:
+        oerrs, oshots = s5.opening_probe(data, ctx, shape)
+        otargets = s5.opening_targets(oshots, ctx, data) if oerrs else None
+    except Exception:  # noqa: BLE001 - an answer the opening probe can't prepare has its problems above
+        oerrs, otargets = [], None
+    fix, opening = not res["new"]["pass"], bool(oerrs and otargets)
+    combined = hasattr(s5, "with_opening")
+    calls = (1 if fix or opening else 0) if combined else int(fix) + int(opening)
+    kinds = sorted({cls(e) for e in res["new"]["errs"]} | ({"opening pace"} if opening else set()))
+    return out | {"status": "ok", "res": res, "schema": schema, "nshots": len(data.get("shots") or []),
+                  "text": rec["response_text"], "shape": shape, "calls": calls, "kinds": kinds,
+                  "opening": oerrs if opening else []}
 
 
 # ------------------------------------------------------------------------------------------------ plan numbers
@@ -396,7 +424,7 @@ def main_opening(root: Path, job_filter: str | None, secs: float, most: float) -
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent / "work"))
-    ap.add_argument("--job", help="only jobs whose id contains this")
+    ap.add_argument("--job", help="only answer files matching this regular expression (a job id works)")
     ap.add_argument("-v", "--verbose", action="store_true", help="print every problem left and every repair")
     ap.add_argument("--slim", action="store_true", help="measure the recorded answers in the slim shape instead")
     ap.add_argument("--opening", metavar="SECONDS,MAX",
@@ -404,7 +432,7 @@ def main() -> None:
                          "--job is a regular expression here")
     args = ap.parse_args()
     root = Path(args.root)
-    s5._measure_heads = lambda job, cfg, bible: {}      # headless Chrome; the bible's stored head boxes do
+    s5._measure_heads = lambda *a, **k: {}      # headless Chrome; the bible's stored head boxes do
     if args.slim:
         return main_slim(root, args.job)
     if args.opening:
@@ -412,23 +440,26 @@ def main() -> None:
         return main_opening(root, args.job, secs, most)
     base = load_config()
     rows, seen = [], {}
-    for f in sorted(glob.glob(str(root / "*/llm/*s5_plan_script*.json"))):
+    for f in sorted(glob.glob(str(root / "*/llm/*s5_plan_s*.json"))):
+        if not re.search(r"s5_plan_(script|slim)\.json$", f):
+            continue
         try:
             rec = json.loads(Path(f).read_text())
         except ValueError:
             continue
         if rec.get("attempt") != 1 or not rec.get("response_text"):
             continue
-        if args.job and args.job not in f:
+        if args.job and not re.search(args.job, f):
             continue
         r = replay(f, root, base)
         if r.get("status") == "ok":
             r["dup"] = seen.setdefault(r.pop("text"), r["job"]) != r["job"]
         rows.append(r)
 
-    print(f"{'job':34} {'#':3} {'rec':4} {'old':>5} {'new':>5}  retry  repairs")
+    print(f"{'job':34} {'#':3} {'rec':4} {'old':>5} {'new':>5}  retry  repairs  calls")
     old_n = new_n = n = 0
     left, rep_kinds, retry_kind = collections.Counter(), collections.Counter(), collections.Counter()
+    calls, ask_kinds = collections.Counter(), collections.Counter()
     ends, bad_paths = collections.Counter(), collections.Counter()
     for r in rows:
         if r["status"] != "ok":
@@ -438,15 +469,19 @@ def main() -> None:
         dup = " (copy)" if r["dup"] else ""
         retry = "-" if w["pass"] else ("whole" if w.get("targets") is None else f"{len(w['targets'])}/{r['nshots']}")
         print(f"{r['job'][:34]:34} {r['file']:3} {r['recorded'][:4]:4} {('pass' if o['pass'] else str(len(o['errs']))):>5} "
-              f"{('pass' if w['pass'] else str(len(w['errs']))):>5}  {retry:5}  {len(w['repairs'])}{dup}")
+              f"{('pass' if w['pass'] else str(len(w['errs']))):>5}  {retry:5}  {len(w['repairs']):7}  {r['calls']}"
+              f"{' ' + ', '.join(r['kinds']) if r['kinds'] else ''}{dup}")
         if args.verbose:
-            for e in w["errs"]:
+            for e in w["errs"] + r["opening"]:
                 print("      left:", e[:220])
             for x in w["repairs"]:
                 print("      fixed:", x["kind"], x.get("shot") or "", x["what"][:160])
         if r["dup"]:
             continue
         n += 1
+        calls[r["calls"]] += 1
+        for k in r["kinds"]:
+            ask_kinds[k] += 1
         old_n += o["pass"]
         new_n += w["pass"]
         if not w["pass"]:
@@ -462,6 +497,10 @@ def main() -> None:
     print(f"\nfirst answers replayed (copies left out): {n}")
     print(f"passing the checks: old path {old_n} of {n}, repair-then-validate {new_n} of {n}")
     print("retries still needed:", dict(retry_kind) or "none")
+    print("follow-up calls per first answer (if each follow-up fixes what it asks):",
+          {k: calls[k] for k in sorted(calls)}, f"= {sum(k * v for k, v in calls.items())} calls in all;",
+          "the opening's retry " + ("shares the fix round's call" if hasattr(s5, "with_opening") else "is a call of its own"))
+    print("answers asked again, by kind:", dict(ask_kinds.most_common()) or "none")
     print("if no retry fixed anything, the step:", dict(ends))
     print("\nvalues the schema refuses in the recorded answers, by path:", dict(bad_paths) or "none")
     empty = s5.empty_value_problems()

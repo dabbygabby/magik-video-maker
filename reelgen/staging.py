@@ -335,23 +335,50 @@ def _walk_upright(group: list[dict]) -> None:
 
 
 # ---------------------------------------------------------------- 1. kneel at the head of someone lying
+def _kneel_pairs(s: dict, sims: dict, geo: Geo) -> list[tuple[str, dict, str, dict, list[float]]]:
+    """(kneeler, its kneeling state, the one lying, her lying state, her head's frame box) for each person lying in
+    shot `s` and the one who kneels at her head: of those kneeling in the shot and not taken yet, the one nearest her
+    head. One kneeler a head: two kneelers sent to one head stood on each other (namak p1s2_c, 2026-11-27, asked
+    twice)."""
+    ids = [c["id"] for c in s.get("characters", [])]
+    kneels = {}
+    for a_id in ids:
+        kneel = next((st for st in sims[a_id] if st["pose"] == "kneeling"), None)
+        if kneel is not None:
+            kneels[a_id] = [st for st in sims[a_id] if abs(st["t"] - kneel["t"]) < EPS][-1]
+    out = []
+    for b_id in ids:
+        b = next((st for st in sims[b_id] if st["pose"] == "lying"), None)
+        free = [a for a in kneels if a != b_id and a not in {p[0] for p in out}]
+        if b is None or not free:
+            continue
+        gb = geo(b_id, "lying", b["view"])
+        hb = frame_box(gb["head"], gb["ground"], b)
+        hx = (hb[0] + hb[2]) / 2
+        a_id = min(free, key=lambda a: abs(kneels[a]["x"] * W - hx)) if len(free) > 1 else free[0]
+        out.append((a_id, kneels[a_id], b_id, b, hb))
+    return out
+
+
+def _anchored(group: list[dict], geo: Geo) -> set[str]:
+    """Who kneels at someone's head somewhere in the group (`_kneel_pairs`)."""
+    out: set[str] = set()
+    for s in group:
+        ids = [c["id"] for c in s.get("characters", [])]
+        if len(ids) < 2:
+            continue
+        sims = {cid: [st for st in simulate(group, cid) if group[st["shot"]] is s] for cid in ids}
+        out |= {p[0] for p in _kneel_pairs(s, sims, geo)}
+    return out
+
+
 def _place_kneelers(group: list[dict], geo: Geo) -> None:
     for s in group:
         ids = [c["id"] for c in s.get("characters", [])]
         if len(ids) < 2:
             continue
         sims = {cid: [st for st in simulate(group, cid) if group[st["shot"]] is s] for cid in ids}
-        for a_id in ids:
-            kneel = next((st for st in sims[a_id] if st["pose"] == "kneeling"), None)
-            if kneel is None:
-                continue
-            kneel = [st for st in sims[a_id] if abs(st["t"] - kneel["t"]) < EPS][-1]
-            b_id = next((b for b in ids if b != a_id and any(st["pose"] == "lying" for st in sims[b])), None)
-            if b_id is None:
-                continue
-            b = next(st for st in sims[b_id] if st["pose"] == "lying")
-            gb = geo(b_id, "lying", b["view"])
-            hb = frame_box(gb["head"], gb["ground"], b)
+        for a_id, kneel, b_id, b, hb in _kneel_pairs(s, sims, geo):
             hx = (hb[0] + hb[2]) / 2
             side = 1.0 if hx >= b["x"] * W else -1.0               # which end of her body the head is at
             ga = geo(a_id, "kneeling", kneel["view"])
@@ -526,6 +553,7 @@ def _separate(group: list[dict], geo: Geo, keep: float = 0.05) -> None:
     when the two can't stand side by side in the frame, the wider one shrinks (never below SCALE_MIN: past that the
     clash stays, and `problems` tells the planner)."""
     kneelers = {cid for cid in _cast(group) if any(x["pose"] == "kneeling" for x in simulate(group, cid))}
+    anchored = None
     for _ in range(24):
         clash = next(_clashes(group, geo, keep), None)
         if clash is None:
@@ -572,9 +600,23 @@ def _separate(group: list[dict], geo: Geo, keep: float = 0.05) -> None:
             if fits:
                 pick = (stm, fits)
                 break
-        if pick is None:
-            if all(m[0] in kneelers for m in order):
+        if pick is None and all(m[0] in kneelers for m in order):
+            # both kneel: when they overlap enough to be a problem (`problems`), one that kneels at nobody's head is
+            # free to slide clear (before, the clash was left to the planner, with a message about the frame's width
+            # that did not apply); a smaller overlap stays as it always has
+            if min(ba[2], bb[2]) - max(ba[0], bb[0]) <= CLASH_REPORT * min(ba[2] - ba[0], bb[2] - bb[0]):
                 return
+            if anchored is None:
+                anchored = _anchored(group, geo)
+            for mover, stm, mb, other in order:
+                if mover not in anchored:
+                    fits = room(mover, mb, other)
+                    if fits:
+                        pick = (stm, fits)
+                        break
+            if pick is None:
+                return
+        if pick is None:
             # no room beside the others: shrink the widest actor in the shot (all its entries in the group)
             wide = max(boxes, key=lambda c: boxes[c][2] - boxes[c][0])
             changed = False
@@ -636,9 +678,17 @@ def problems(group: list[dict], geo: Geo, opts: dict | None = None) -> list[str]
             out.append(f"{sid}: {cid} body {100 * _visible(b):.0f}% in frame (t={st['t']:g})")
     for (a, sa, ba), (b, sb, bb), si in _clashes(group, geo, CLASH_REPORT):
         sid, t = group[si].get("id"), max(sa["t"], sb["t"])
-        out.append(f"{sid}: {a} and {b} overlap at t={t:g} ({ba[2] - ba[0]:.0f} and {bb[2] - bb[0]:.0f} px wide at "
-                   f"scales {sa['scale']:g} and {sb['scale']:g}; side by side they need more than the {W:.0f} px frame:"
-                   f" use smaller scales, fewer characters in the shot, or put one further back)")
+        wa, wb = ba[2] - ba[0], bb[2] - bb[0]
+        if sa["pose"] == sb["pose"] == "kneeling" and wa + wb <= W - 2 * SIDE_MARGIN:
+            # two kneelers who would fit side by side: the frame's width is not why (namak p1s2_c was told it was,
+            # twice); kneelers are moved only when one is free (`_separate`)
+            why = ("they fit side by side, but neither could be moved apart: let one stand somewhere else in the shot, "
+                   "use fewer characters, or put one further back")
+        else:
+            why = (f"side by side they need more than the {W:.0f} px frame: use smaller scales, fewer characters in "
+                   f"the shot, or put one further back")
+        out.append(f"{sid}: {a} and {b} overlap at t={t:g} ({wa:.0f} and {wb:.0f} px wide at "
+                   f"scales {sa['scale']:g} and {sb['scale']:g}; {why})")
     return out
 
 

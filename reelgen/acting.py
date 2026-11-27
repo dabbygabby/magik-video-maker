@@ -561,6 +561,9 @@ def reaction_shots(shots: list[dict], lines: list[dict] | None, cfg: dict | None
     return out
 
 
+HOLD_SLACK = 0.05      # a hold a hair shorter than the beat still holds to the cut (as `_held_to_cut` counts it)
+
+
 def add_cut_holds(shots: list[dict], lines: list[dict] | None, cfg: dict | None = None) -> list[dict]:
     """A held beat before the cut (rule storyboard.hold-before-cut): every reaction shot's subject gets a `hold` that
     ends at the cut, from where its last reaction is in its pose (so the pose is kept), or the last
@@ -585,7 +588,7 @@ def add_cut_holds(shots: list[dict], lines: list[dict] | None, cfg: dict | None 
         if rel < h0 and end - rel <= longest:
             h0 = rel - 0.02                       # keep the reaction itself, not the rest pose after it
         h0 = max(h0, landed)
-        if end - h0 < beat - 1e-6:
+        if end - h0 < beat - HOLD_SLACK:
             continue
         acts.append({"t": round(h0, 3), "do": "hold", "dur": round(end - h0, 3), "speed": "normal",
                      "size": "normal"})
@@ -864,12 +867,38 @@ def _focus_spans(c: dict, cfg: dict | None) -> list[tuple[dict | None, float, fl
     return out
 
 
+def _beat_carriers(shots: list[dict], lines: list[dict] | None, beats: list[dict] | None) -> set[int]:
+    """id() of every big or huge move that carries a [TURN] or [REVEAL] on its subject (`beat_move_problems` wants
+    one there): making it small would trade one problem for another."""
+    out: set[int] = set()
+    for b in beats or []:
+        if b.get("beat") not in CHECK_BEATS:
+            continue
+        b0, b1 = float(b["start"]), float(b["end"])
+        ln = line_at(lines or [], b0) or {"speaker": None}
+        for s in shots:
+            if not (float(s["start"]) < b1 and b0 < float(s["end"])):
+                continue
+            who = subject(s, ln)
+            for c in s.get("characters") or []:
+                if not who or c.get("id") != who:
+                    continue
+                for a in c.get("acting") or []:
+                    t = a.get("t")
+                    if isinstance(t, (int, float)) and b0 - 0.4 <= t <= b1 and size_of(a) in ("big", "huge"):
+                        out.add(id(a))
+    return out
+
+
 def repair_focus(shots: list[dict], lines: list[dict] | None, cfg: dict | None = None,
-                 log: list | None = None) -> list[dict]:
-    """One focus at a time (`focus_problems`), the conservative part: when one of two competing characters is the
-    moment's subject, the other's acting move becomes small (a reach, which has no size, is left to the planner).
-    In place."""
+                 log: list | None = None, beats: list[dict] | None = None) -> list[dict]:
+    """One focus at a time (`focus_problems`): of two competing moves, the moment's subject keeps its move and the
+    other's acting move becomes small (a reach, which has no size, is left to the planner). When neither is the
+    moment's subject (nobody stands out, or a third character is), the shot's main subject keeps it, else the line's
+    speaker, else the move that starts first (the bigger one on a tie, else the first in the cast); a move that
+    carries a [TURN] or [REVEAL] on its subject is never the one made small. In place."""
     tol = num(cfg, "focus_overlap_s")
+    carriers = None
     for s in shots:
         cast = [c for c in s.get("characters") or [] if c.get("id")]
         for i, ca in enumerate(cast):
@@ -880,15 +909,38 @@ def repair_focus(shots: list[dict], lines: list[dict] | None, cfg: dict | None =
                         if o1 - o0 <= tol or (ma is not None and size_of(ma) == "small") \
                                 or (mb is not None and size_of(mb) == "small"):
                             continue
-                        keep = moment_subject(s, line_at(lines or [], (o0 + o1) / 2))
-                        if keep not in (ca["id"], cb["id"]):
+                        ln = line_at(lines or [], (o0 + o1) / 2)
+                        keep = moment_subject(s, ln)
+                        if keep in (ca["id"], cb["id"]):
+                            other, m = (cb, mb) if keep == ca["id"] else (ca, ma)
+                            if m is None:
+                                continue
+                            was = size_of(m)
+                            m["size"] = "small"
+                            _note(log, "focus", s, f"{keep} has the moment: {other['id']}'s {m.get('do')} {was} -> small")
                             continue
-                        other, m = (cb, mb) if keep == ca["id"] else (ca, ma)
-                        if m is None:
-                            continue
-                        was = size_of(m)
-                        m["size"] = "small"
-                        _note(log, "focus", s, f"{keep} has the moment: {other['id']}'s {m.get('do')} {was} -> small")
+                        # nobody of the two is the moment's subject: a fixed order decides, no creative choice
+                        if carriers is None:
+                            carriers = _beat_carriers(shots, lines, beats)
+                        ids = (ca["id"], cb["id"])
+                        if s.get("subject") in ids:
+                            first, why = s["subject"], "is the shot's subject"
+                        elif (ln or {}).get("speaker") in ids:
+                            first, why = ln["speaker"], "speaks the line"
+                        else:
+                            rank = lambda m, t: (t, -SIZE_WEIGHT.get(size_of(m), 1.0) if m is not None else 0.0)  # noqa: E731
+                            first = ca["id"] if rank(ma, a0) <= rank(mb, b0) else cb["id"]
+                            why = "moves first"
+                        order = [(ca, cb, mb), (cb, ca, ma)] if first == ca["id"] else [(cb, ca, ma), (ca, cb, mb)]
+                        for kc, oc, m in order:          # the other's move, else (when it can't be) the first's
+                            if m is None or id(m) in carriers:
+                                continue
+                            was = size_of(m)
+                            m["size"] = "small"
+                            note_why = why if kc["id"] == first else "the other move can't be made small"
+                            _note(log, "focus", s, f"{kc['id']} has the moment ({note_why}): {oc['id']}'s "
+                                                   f"{m.get('do')} {was} -> small")
+                            break
     return shots
 
 
@@ -927,11 +979,12 @@ def repair_late_moves(shots: list[dict], lines: list[dict] | None, cfg: dict | N
         s = shots[i]
         a0, end = float(s["start"]), float(s["end"])
         c = next(x for x in s["characters"] if x.get("id") == who)
-        if _held_to_cut(c.get("acting") or [], end, beat):
-            continue
+        # already held to the cut: only a move that starts inside the held beat is late (as `hold_problems` sees it)
+        held = _held_to_cut(c.get("acting") or [], end, beat)
         for m in c.get("acting") or []:
-            if m.get("do") in NO_SIZE or not isinstance(m.get("t"), (int, float)) \
-                    or float(m["t"]) + arrive_s(m, cfg) <= end - beat + 1e-6:
+            if m.get("do") in NO_SIZE or not isinstance(m.get("t"), (int, float)):
+                continue
+            if (float(m["t"]) <= end - beat + 1e-6) if held else (float(m["t"]) + arrive_s(m, cfg) <= end - beat + 1e-6):
                 continue
             t = round(end - beat - arrive_s(m, cfg), 3)
             if t < a0 + 0.05:

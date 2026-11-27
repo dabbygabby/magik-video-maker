@@ -1453,10 +1453,31 @@ def _split_at(s: dict, p: float, new_id: str) -> tuple[dict, dict]:
     return one, two
 
 
+SETTLED_CAMERA = {"crash_zoom": "drift", "whip_pan": "drift"}   # after its one moment, the move's rest
+SETTLED_CREEP = 0.02         # a held crash zoom creeps in this much (a drift with less range plays the kit's default)
+
+
+def _settle_camera(one: dict, two: dict, cam: dict) -> None:
+    """The halves of a split crash zoom or whip pan (`cam`: the shot's camera). The move happens at the shot's start
+    (kit.js crashSeq, whipIn): a crash zoom punches to its full zoom in the first half and the second holds it with a
+    slow creep (a `static` camera would become a drift from 1.0, repair_shots); a whip's second half drifts on as the
+    whip's rest does (the zoom shared out by _split_at)."""
+    typ = cam.get("type")
+    if typ == "crash_zoom" and isinstance(cam.get("to"), (int, float)):
+        z = float(cam["to"])
+        one["camera"]["to"] = z
+        two["camera"]["from"], two["camera"]["to"] = z, round(min(ZOOM_MAX, z + SETTLED_CREEP), 3)
+        if two["camera"]["to"] - z < 0.01:           # at the top of the range: creep out of it instead
+            two["camera"]["from"] = round(z - SETTLED_CREEP, 3)
+    two["camera"]["type"] = SETTLED_CAMERA[typ]
+
+
 def split_long_shots(shots: list[dict], ctx: dict, log: list | None = None) -> list[dict]:
     """A shot longer than shot_max is split as `continuous` at a line start (or a long line's split point) near its
-    middle where nothing is in motion. A camera move that is one moment (crash zoom, whip, orbit) or a held prop
-    (it would be drawn again) leaves it for the planner."""
+    middle where nothing is in motion. An orbit (it circles over the whole shot) leaves it for the planner. A crash
+    zoom or a whip pan is one moment at the shot's start: the second half keeps its rest (`_settle_camera`). A held
+    prop stays in the hand (the planner's own continuous shots repeat a held prop the same way: 55 times in work/ on
+    2026-11-28)."""
     smin = float(ctx.get("shot_min", SHOT_MIN))
     pts = _bound_points(ctx)
     ids = {s.get("id") for s in shots}
@@ -1465,8 +1486,8 @@ def split_long_shots(shots: list[dict], ctx: dict, log: list | None = None) -> l
     while queue:
         s = queue.pop(0)
         a, b = float(s["start"]), float(s["end"])
-        if not _too_long(s, ctx) or (s.get("camera") or {}).get("type") in ("crash_zoom", "whip_pan", *orbit.TYPES) \
-                or any(p.get("held_by") not in (None, "", KEEP) for p in s.get("props") or []):
+        typ = (s.get("camera") or {}).get("type")
+        if not _too_long(s, ctx) or typ in orbit.TYPES:
             out.append(s)
             continue
         cands = sorted((t for t in pts if a + smin <= t <= b - smin and not _spans(s, t)),
@@ -1480,7 +1501,12 @@ def split_long_shots(shots: list[dict], ctx: dict, log: list | None = None) -> l
         new_id = f"{s.get('id')}_{n}"
         ids.add(new_id)
         one, two = _split_at(s, cands[0], new_id)
-        _note(log, "shot_length", s, f"{b - a:.2f} s split at {cands[0]:g} s into {s.get('id')} and {new_id} (continuous)")
+        what = ""
+        if typ in SETTLED_CAMERA:
+            _settle_camera(one, two, s.get("camera") or {})
+            what = f"; the {typ.replace('_', ' ')} stays in {s.get('id')}, {new_id} {SETTLED_CAMERA[typ]}"
+        _note(log, "shot_length", s, f"{b - a:.2f} s split at {cands[0]:g} s into {s.get('id')} and {new_id} "
+                                     f"(continuous){what}")
         out.append(one)
         queue.insert(0, two)
     return out
@@ -1736,7 +1762,10 @@ def _setup(s: dict) -> tuple:
 
 def repair_cuts(shots: list[dict], ctx: dict, log: list | None = None) -> list[dict]:
     """More than MAX_CUTS_PER_SCENE hard cuts in a scene: a cut to the very same set-up (place, angle, height, framing,
-    cast) becomes continuous, as many as needed. Cutting elsewhere needs a choice, left to the planner."""
+    cast) becomes continuous, as many as needed. Still too many: a cut that only changes the framing (same place,
+    angle, height and cast) becomes continuous too, from the scene's last cut back (the cuts past the limit, as the
+    check names them): the camera moves to the new framing instead of cutting, which is the fix the planner is told to
+    make (fix_notes). Cutting elsewhere needs a choice, left to the planner."""
     firsts = _first_of_scenes(shots)
     cuts: dict = {}
     for i, s in enumerate(shots):
@@ -1751,6 +1780,16 @@ def repair_cuts(shots: list[dict], ctx: dict, log: list | None = None) -> list[d
                 shots[i]["transition_in"] = "continuous"
                 over -= 1
                 _note(log, "cuts", shots[i], f"cut to the same set-up as {shots[i - 1].get('id')} -> continuous")
+        for i in reversed(idx):
+            if over <= 0:
+                break
+            if shots[i].get("transition_in") == "cut" and _setup(shots[i])[:3] + _setup(shots[i])[4:] \
+                    == _setup(shots[i - 1])[:3] + _setup(shots[i - 1])[4:]:
+                shots[i]["transition_in"] = "continuous"
+                over -= 1
+                _note(log, "cuts", shots[i], f"scene {scene} had too many cuts: the cut from "
+                                             f"{shots[i - 1].get('framing')} to {shots[i].get('framing')} of the same "
+                                             f"place and cast as {shots[i - 1].get('id')} -> continuous (a camera move)")
     return shots
 
 
@@ -1917,7 +1956,7 @@ def prepare_series_shots(raw: list[dict], ctx: dict, repair: bool = True, log: l
         if scriptgen.rule_on(st, "storyboard.acting-timing"):
             actmod.repair_beat_moves(shots, ctx.get("lines"), ctx.get("beats"), log)
         if scriptgen.rule_on(st, "storyboard.one-focus"):
-            actmod.repair_focus(shots, ctx.get("lines"), scfg, log)
+            actmod.repair_focus(shots, ctx.get("lines"), scfg, log, beats=ctx.get("beats"))
         if scriptgen.rule_on(st, "storyboard.secondary-action"):
             actmod.repair_face_cover(shots, log=log)
     # the eyes lead: the others glance where something is about to happen (principle 2, rule storyboard.look-before)
@@ -2679,13 +2718,43 @@ def opening_targets(shots: list[dict], ctx: dict, data: dict) -> list[str] | Non
     return fix_targets(fake, data, shots) if fake else None
 
 
-def opening_reask(ask, accept, answer: dict, full: dict, ctx: dict, shape: str, say=print) -> tuple[dict, dict | None]:
+def with_opening(errs: list[str], targets: list[str] | None, full: dict, ctx: dict,
+                 shape: str) -> tuple[list[str], list[str] | None, dict]:
+    """A fix round's problems and shots with the opening's pace added (rule storyboard.opening-pace), so the problems
+    of one plan that are known at the same time go out in one follow-up call, not a fix round and then the opening's
+    own retry. Returns (problems, targets, what the opening asked: {} when it had nothing to ask or its long pictures
+    cover most of the plan, which `opening_reask` then handles as before)."""
+    oerrs, oshots = opening_probe(full, ctx, shape)
+    if not oerrs:
+        return errs, targets, {}
+    otargets = opening_targets(oshots, ctx, full)
+    if not otargets:
+        return errs, targets, {}
+    both = None if targets is None else list(dict.fromkeys(targets + otargets))
+    if both is not None and len(both) > FIX_SHARE_MAX * max(1, len(full.get("shots") or [])):
+        both = None
+    return errs + oerrs, both, {"problems": oerrs, "asked": otargets, "over_s_before": opening_excess(oshots, ctx),
+                                "with_fix": True}
+
+
+def opening_reask(ask, accept, answer: dict, full: dict, ctx: dict, shape: str, say=print,
+                  asked: dict | None = None) -> tuple[dict, dict | None]:
     """At most one targeted retry for the opening's pace. `answer` is the planner's answer in its own shape and `full`
     its full form; `ask(errs, targets)` makes the one call and returns the merged answer in the planner's shape (None
     when it could not be read), `accept(answer)` returns its full form when it passes the checks (style warnings
     allowed), else None. The new answer is kept when it passes and leaves less of the opening too long. Returns (the
     answer kept, what happened for the plan's meta, or None when nothing was too long)."""
     errs, shots = opening_probe(full, ctx, shape)
+    if asked:
+        # the opening had its one ask together with a fix round (`with_opening`): the fix round's answer stands and
+        # what is still too long is cut in code; the plan check's findings (off by default) still get their retry
+        done = dict(asked, over_s_after=opening_excess(shots, ctx), left=errs, kept=True,
+                    why="asked with the other problems: " + ("every picture of the opening changes in time" if not errs
+                                                              else f"{len(errs)} picture(s) still too long: cut in code"))
+        if not plan_check.reask_findings(full, ctx):
+            return answer, done
+        out, rec = opening_reask(ask, accept, answer, full, dict(ctx, opening_on=False), shape, say=say)
+        return out, (dict(done, plan_check=rec) if rec else done)
     found = plan_check.reask_findings(full, ctx)      # the plan check's must findings share this retry (off by default)
     if not errs and not found:
         return answer, None
@@ -2765,6 +2834,8 @@ def plan_answer(llm: LLM, variables: dict, ctx: dict, cfg: dict, note: str | Non
     def passed() -> bool:
         return last["read"] and last["errs"] is None
 
+    opening_asked: dict | None = None
+
     ask("s5_plan_script", variables, PLAN_SCHEMA_V2, note=note, previous=previous)
     base = llm.render_prompt("s5_plan_script", variables)
     if note and note.strip():
@@ -2787,7 +2858,7 @@ def plan_answer(llm: LLM, variables: dict, ctx: dict, cfg: dict, note: str | Non
             except PlanProblems:
                 return None
             return d
-        out, rec = opening_reask(again, accept, data, data, ctx, "full", say=say)
+        out, rec = opening_reask(again, accept, data, data, ctx, "full", say=say, asked=opening_asked or None)
         if rec is not None and meta is not None:
             meta["opening"] = rec
         return out
@@ -2801,6 +2872,8 @@ def plan_answer(llm: LLM, variables: dict, ctx: dict, cfg: dict, note: str | Non
         data, errs = last["data"], last["errs"]
         targets = fix_targets(errs, data, last["shots"])
         notes = fix_notes(errs, last["shots"], ctx)
+        if opening_asked is None:            # the opening's one ask goes with this call, not in a call of its own
+            errs, targets, opening_asked = with_opening(errs, targets, data, ctx, "full")
         say(f"storyboard: {len(errs)} problem(s) left after the code repairs; asking again for "
             + (f"shots {', '.join(targets)}" if targets else "the whole plan"))
         if targets is None:
@@ -3759,6 +3832,7 @@ def plan_answer_slim(llm: LLM, inp: dict, ctx: dict, cfg: dict, note: str | None
         raise LLMError("s5_plan_slim: the storyboard answer could not be read")
     group_of = {sc: gi for gi, g in enumerate(groups) for sc in g}
     errs: list[str] = []
+    opening_asked: dict | None = None
     for _ in range(FIX_ROUNDS):
         errs, prepared = slim_problems(state["data"], ctx)
         if not errs:
@@ -3775,6 +3849,8 @@ def plan_answer_slim(llm: LLM, inp: dict, ctx: dict, cfg: dict, note: str | None
                                         caps, prev_slim), slim_schema)
                     state["data"]["shots"] += (p or {}).get("shots") or []
                 continue
+        if opening_asked is None:            # the opening's one ask goes with this call, not in a call of its own
+            errs, targets, opening_asked = with_opening(errs, targets, full, ctx, "slim")
         say(f"storyboard: {len(errs)} problem(s) left after the code repairs; asking again for "
             + (f"shots {', '.join(targets)}" if targets else "the whole plan"))
         if targets is None:
@@ -3819,7 +3895,7 @@ def plan_answer_slim(llm: LLM, inp: dict, ctx: dict, cfg: dict, note: str | None
             bad, _ = slim_problems(d, ctx, warnings=[])
             return None if bad else expand_slim(d, ctx)
         state["data"], rec = opening_reask(again, accept, state["data"], expand_slim(state["data"], ctx), ctx,
-                                           "slim", say=say)
+                                           "slim", say=say, asked=opening_asked or None)
         if rec is not None:
             meta["opening"] = rec
     meta["slim"] = state["data"]

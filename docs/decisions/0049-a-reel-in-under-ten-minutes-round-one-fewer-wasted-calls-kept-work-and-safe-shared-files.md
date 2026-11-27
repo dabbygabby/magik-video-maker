@@ -26,3 +26,13 @@ Round one removes waste without changing what the models are asked to make.
 - On the recorded animation fix rounds, 182 fix calls become about 28, and the font-only rounds do not run.
 - Still to come: one unattended run that starts every step when its inputs exist, the storyboard planned per scene with a smaller answer, drawings started early and drawn only when used, and the plan checked on stills before animation is paid for.
 - Known gaps: several studio modules still save `story.json` without `update_raw`; the model-call limit does not span separate worker processes; `GENRE_BED` in `sound_match.py` is a table in code and belongs in the rulebook.
+
+## Addendum 2026-11-28: fewer follow-up calls
+
+The planner's first answer took 20-30 s, and the follow-ups after it (4-12 s each) decided whether the storyboard took one minute or two (namak: three follow-ups after a 26 s answer). What they asked that needs no creative choice is now done in code, each recorded in `repairs`:
+- a too-long shot with a crash zoom, a whip pan or a held prop is split like any other (`split_long_shots`): the move stays in the first half, the second half drifts on (a crash zoom holds its zoom); a held prop stays in the hand, as in the planner's own continuous shots. Only an orbit is left to the planner.
+- two big moves at once where neither is the moment's subject (`repair_focus`): the shot's subject keeps its move, else the line's speaker, else the move that starts first; a move that carries a [TURN] or [REVEAL] is never the one made small.
+- a reaction that could not land before its cut: the hold is added when the move lands within 50 ms of the beat (a rounding of repair_late_moves skipped it), and a move inside the planner's own hold starts earlier.
+- two kneelers and one person lying: only the nearer kneels at her head (both were sent there and stood on each other; the message blamed the frame's width); two kneelers overlapping past the reported share slide apart when one kneels at nobody's head.
+- a scene over its cut limit: a cut that only changes the framing (same place, angle, height, cast) becomes continuous, from the last cut back.
+The opening's one retry now goes out with the fix round when both are known at once (`with_opening`), and is not asked again. Replaying the 67 recorded first answers (`scripts/replay_plans.py`): 37 passed before, 46 now; follow-up calls 32 -> 23; answers the four recent reels (namak, nimbu-mirchi, nimbu-mirchi-2, jhaadu-2) recorded 8 follow-ups, now 2 (namak's opening, by design). A plan with no problem is unchanged (40 of 40 passing answers byte for byte).
