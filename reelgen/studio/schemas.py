@@ -1449,7 +1449,7 @@ class MakeRunNode(BaseModel):
     waits: list[str] = []
     status: MakeNodeStatus
     critical: bool = False
-    shape: str | None = None          # "piece" or "whole step" (what make_nodes calls today)
+    calls: dict | None = None         # its model calls: n, failed, seconds, queue_s, to_request_s
     started_at: str | None = None
     ended_at: str | None = None
     t0: float | None = None           # seconds from the run's start

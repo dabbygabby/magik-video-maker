@@ -96,9 +96,6 @@ def fakes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Fakes:
     f = Fakes(tmp_path)
     monkeypatch.setattr(make_nodes, "RUN", {b: f.node(b) for b in make_nodes.RUN})
     monkeypatch.setattr(make_nodes, "OUTPUTS", {b: f.outputs(b) for b in make_nodes.OUTPUTS})
-    monkeypatch.setattr(make_nodes, "extra_waits", lambda: {})
-    monkeypatch.setattr(make_nodes, "shapes", lambda: {})
-    monkeypatch.setattr(make_nodes, "character_ids", lambda ctx: list(CHARS))
     monkeypatch.setattr(make_nodes, "cast_drawn", lambda ctx: False)
     _story(work, tmp_path)
     return f
@@ -112,12 +109,12 @@ def _raw() -> dict:
     return json.loads((stories.WORK / "s" / "story.json").read_text())
 
 
-ALL = ["cast", "extras:aarav", "extras:meera", "hooks", "voices", "kit_plan", "sound_prep", "sets_props",
-       "storyboard", "plan_extras", "restage", "shots", "shots_redo", "sound_mix", "assemble", "render"]
+ALL = ["cast", "hooks", "voices", "kit_plan", "sets", "props", "sound_prep", "storyboard", "plan_drawings",
+       "plan_extras", "restage", "shots", "shots_redo", "sound_mix", "assemble", "render"]
 
 
 def test_order_follows_the_graph_and_independent_nodes_overlap(fakes):
-    fakes.sleep = {"extras:aarav": SLEEP * 4}     # a slow pose drawing
+    fakes.sleep = {"sets": SLEEP * 4}     # a slow set angle
     rec = _run()
     assert rec["status"] == "done"
     assert set(fakes.calls) == set(ALL) and all(v == 1 for v in fakes.calls.values())
@@ -128,10 +125,16 @@ def test_order_follows_the_graph_and_independent_nodes_overlap(fakes):
     # what waits only for the script starts together
     starts = [fakes.times[n][0] for n in ("cast", "hooks", "voices", "kit_plan", "sound_prep")]
     assert max(starts) - min(starts) < SLEEP / 2
-    # the shots are written while the drawings still land
+    # the plan and the shots don't wait for the sets: the shots are written while the sets still land
+    e0, e1 = fakes.times["sets"]
+    assert fakes.times["storyboard"][0] < e1
     s0, s1 = fakes.times["shots"]
-    e0, e1 = fakes.times["extras:aarav"]
     assert s0 < e1 and e0 < s1
+    # what the plan uses is drawn after it, beside the shot calls; restaging waits for every drawing
+    assert fakes.times["plan_drawings"][0] >= fakes.times["storyboard"][1] - 0.01
+    assert fakes.times["plan_drawings"][0] < s1
+    assert fakes.times["restage"][0] >= max(fakes.times[n][1] for n in ("sets", "props", "plan_drawings",
+                                                                        "plan_extras")) - 0.01
     assert rec["nodes"]["render"]["status"] == "done"
     assert rec["chain"][-1] == "render" and rec["chain"][0] in ("cast", "hooks", "voices", "kit_plan")
     assert json.loads((stories.WORK / "s" / "run.json").read_text())["status"] == "done"
@@ -140,7 +143,8 @@ def test_order_follows_the_graph_and_independent_nodes_overlap(fakes):
 def test_critical_nodes_get_the_critical_priority(fakes):
     _run()
     assert fakes.priority["storyboard"] == "critical" and fakes.priority["shots"] == "critical"
-    assert fakes.priority["sets_props"] == "background" and fakes.priority["sound_mix"] == "background"
+    assert fakes.priority["plan_drawings"] == "critical"
+    assert fakes.priority["sets"] == "background" and fakes.priority["sound_mix"] == "background"
 
 
 def test_steps_are_approved_by_the_run(fakes):
@@ -156,34 +160,34 @@ def test_steps_are_approved_by_the_run(fakes):
 
 
 def test_a_failing_node_is_retried_then_reported_while_the_rest_finishes(fakes):
-    fakes.fail = {"sets_props": 5, "voices": 1}
+    fakes.fail = {"sets": 5, "voices": 1}
     rec = _run()
-    assert rec["status"] == "failed" and rec["failed"] == ["sets_props"]
-    assert "Sets and props failed" in rec["error"] and "sets_props broke" in rec["error"]
+    assert rec["status"] == "failed" and rec["failed"] == ["sets"]
+    assert "Set angles failed" in rec["error"] and "sets broke" in rec["error"]
     n = rec["nodes"]
-    assert fakes.calls["sets_props"] == 2 and n["sets_props"]["attempts"] == 2
+    assert fakes.calls["sets"] == 2 and n["sets"]["attempts"] == 2
     assert n["voices"]["status"] == "done" and n["voices"]["attempts"] == 2
     assert any("tried again" in w for w in n["voices"]["warnings"])
-    for name in ("restage", "shots_redo", "assemble", "render"):
+    for name in ("plan_extras", "restage", "shots_redo", "assemble", "render"):
         assert n[name]["status"] == "blocked" and name not in fakes.calls
-    for name in ("voices", "storyboard", "shots", "sound_mix", "extras:aarav"):
+    for name in ("voices", "storyboard", "shots", "sound_mix", "plan_drawings", "props"):
         assert n[name]["status"] == "done"
     raw = _raw()
-    assert raw["steps"]["kit"]["status"] == "failed" and "Sets and props" in raw["steps"]["kit"]["error"]
+    assert raw["steps"]["kit"]["status"] == "failed" and "Set angles" in raw["steps"]["kit"]["error"]
     assert raw["steps"]["voices"]["status"] == "approved"
     assert raw["steps"]["animate"]["status"] == "not_started"
     assert raw["steps"]["storyboard"]["status"] == "not_started"   # its restaging waits for the sets
 
 
 def test_a_second_run_resumes_where_the_first_stopped(fakes):
-    fakes.fail = {"sets_props": 5}
+    fakes.fail = {"sets": 5}
     _run()
     first = dict(fakes.calls)
     fakes.fail = {}
     rec = _run()
     assert rec["status"] == "done"
     ran_again = {n for n in fakes.calls if fakes.calls[n] > first.get(n, 0)}
-    assert ran_again == {"sets_props", "restage", "shots_redo", "assemble", "render"}
+    assert ran_again == {"sets", "plan_extras", "restage", "shots_redo", "assemble", "render"}
     assert rec["nodes"]["voices"]["status"] == "kept" and rec["nodes"]["voices"]["reason"].startswith("Unchanged")
     assert _raw()["steps"]["kit"]["status"] == "approved"
     # a third run has nothing to do
@@ -199,8 +203,8 @@ def test_a_changed_input_reruns_what_depends_on_it(fakes):
     (stories.WORK / "s" / "voices.json").write_text('{"narrator": "two"}')   # another narrator
     rec = _run()
     ran_again = {n for n in fakes.calls if fakes.calls[n] > first[n]}
-    assert ran_again == {"voices", "storyboard", "plan_extras", "restage", "shots", "shots_redo", "sound_mix",
-                         "assemble", "render"}
+    assert ran_again == {"voices", "storyboard", "plan_drawings", "plan_extras", "restage", "shots",
+                         "shots_redo", "sound_mix", "assemble", "render"}
     assert rec["nodes"]["kit_plan"]["status"] == "kept" and rec["nodes"]["cast"]["status"] == "kept"
 
 
@@ -217,9 +221,9 @@ def test_a_node_made_again_with_the_same_result_keeps_what_follows(fakes):
 def test_a_deleted_output_is_made_again(fakes):
     _run()
     first = dict(fakes.calls)
-    fakes.marker("sets_props").unlink()
+    fakes.marker("sets").unlink()
     _run()
-    assert fakes.calls["sets_props"] == first["sets_props"] + 1
+    assert fakes.calls["sets"] == first["sets"] + 1
     assert fakes.calls["kit_plan"] == first["kit_plan"]
 
 
@@ -283,9 +287,6 @@ def _die_in_a_node(work: str, lib: str, root: str) -> None:
     f = Fakes(Path(root))
     make_nodes.RUN = {b: f.node(b) for b in make_nodes.RUN}
     make_nodes.OUTPUTS = {b: f.outputs(b) for b in make_nodes.OUTPUTS}
-    make_nodes.extra_waits = lambda: {}
-    make_nodes.shapes = lambda: {}
-    make_nodes.character_ids = lambda ctx: list(CHARS)
     make_nodes.cast_drawn = lambda ctx: False
     f.during = {"storyboard": lambda: os._exit(3)}
     task = tasks.register("story_make", "Make it", {"story": "s"})

@@ -28,18 +28,20 @@ from reelgen.studio import make_nodes, stories, tasks
 RUN_FILE = "run.json"
 
 STEP_OF: dict[str, str | None] = {
-    "cast": "cast", "extras": "kit", "hooks": "hooks", "voices": "voices", "kit_plan": "kit", "sets_props": "kit",
-    "sound_prep": "sound", "storyboard": "storyboard", "plan_extras": "storyboard", "restage": "storyboard",
-    "shots": "animate", "shots_redo": "animate", "sound_mix": "sound", "assemble": "animate", "render": None,
+    "cast": "cast", "hooks": "hooks", "voices": "voices", "kit_plan": "kit", "sets": "kit", "props": "kit",
+    "plan_drawings": "kit", "sound_prep": "sound", "storyboard": "storyboard", "plan_extras": "storyboard",
+    "restage": "storyboard", "shots": "animate", "shots_redo": "animate", "sound_mix": "sound", "assemble": "animate",
+    "render": None,
 }
-# model calls on the chain that sets the total take a free slot first (llm.py reads `llm_priority`)
-CRITICAL = {"hooks", "kit_plan", "storyboard", "shots", "shots_redo", "assemble"}
+# model calls on the chain that sets the total take a free slot first (llm.py reads `llm_priority`). The drawings a
+# plan uses are on it too: after the plan they hold up restaging and the page, beside the shot calls.
+CRITICAL = {"hooks", "kit_plan", "storyboard", "plan_drawings", "plan_extras", "shots", "shots_redo", "assemble"}
 LABELS = {
-    "cast": "Cast drawings", "extras": "Extra drawings of {cid}", "hooks": "Hooks", "voices": "Voices",
-    "kit_plan": "Kit plan", "sets_props": "Sets and props", "sound_prep": "Sound preparation",
-    "storyboard": "Storyboard plan", "plan_extras": "The plan's extra drawings", "restage": "Restaging",
+    "cast": "Cast fronts", "hooks": "Hooks", "voices": "Voices", "kit_plan": "Kit plan", "sets": "Set angles",
+    "props": "Props", "sound_prep": "Sound preparation", "storyboard": "Storyboard plan",
+    "plan_drawings": "Poses and views the plan uses", "plan_extras": "Heights and prop sides", "restage": "Restaging",
     "shots": "Shot animation", "shots_redo": "Stale shots written again", "sound_mix": "Sound mix",
-    "assemble": "Assemble and check", "render": "Render",
+    "assemble": "Page, check and video", "render": "Render and cuts",
 }
 FINISHED = ("done", "kept")
 NOT_MADE = ("failed", "blocked", "missing")
@@ -121,32 +123,28 @@ class Node:
 
 
 def build_graph(ctx: make_nodes.Ctx, raw: dict[str, Any]) -> dict[str, Node]:
-    """The run's nodes for this story, each with what it waits for."""
-    chars = make_nodes.character_ids(ctx)
-    extras = [f"extras:{c}" for c in chars]
+    """The run's nodes for this story, each with what it waits for. Poses and turned views are drawn only once the
+    storyboard says which it uses (plan_drawings); the planned set angles and props from the kit plan on."""
     after_script = [] if raw.get("writer") == "room" else ["hooks"]   # a classic Hooks step rewrites script.json
+    drawings = ["sets", "props", "plan_drawings", "plan_extras"]
     waits: dict[str, list[str]] = {
         "cast": [],
-        **{e: ["cast", "kit_plan"] for e in extras},
         "hooks": [],
         "voices": list(after_script),
         "kit_plan": list(after_script),
-        "sound_prep": list(after_script),
-        "sets_props": ["kit_plan"],
+        "sound_prep": list(after_script),             # the script only (cut hits are checked at the mix)
+        "sets": ["kit_plan"],
+        "props": ["kit_plan", "cast"],                 # a prop is drawn beside a drawn character
         "storyboard": ["kit_plan", "voices", "cast"],
-        "plan_extras": ["storyboard"],
-        "restage": ["storyboard", "sets_props", *extras, "plan_extras"],
+        "plan_drawings": ["storyboard"],
+        "plan_extras": ["storyboard", "sets", "props", "plan_drawings"],   # heights stand on the eye-level drawings
+        "restage": ["storyboard", *drawings],
         "shots": ["storyboard"],
         "shots_redo": ["shots", "restage"],
         "sound_mix": ["storyboard", "voices", "sound_prep"],
-        "assemble": ["shots_redo", "sets_props", *extras, "plan_extras", "sound_mix", "cast"],
+        "assemble": ["shots_redo", "restage", *drawings, "sound_mix", "cast"],
         "render": ["assemble"],
     }
-    for name, more in make_nodes.extra_waits().items():
-        for m in more:
-            for dep in (extras if m == "extras:*" else [m]):
-                if name in waits and dep not in waits[name]:
-                    waits[name].append(dep)
     graph = {n: Node(n, list(w), STEP_OF[_base(n)], _base(n) in CRITICAL, n.split(":", 1)[1] if ":" in n else None)
              for n, w in waits.items()}
     topo_order(graph)       # raises on a cycle
@@ -187,7 +185,7 @@ def ancestors(graph: dict[str, Node], names: set[str]) -> set[str]:
 def _expand(graph: dict[str, Node], names: list[str]) -> set[str]:
     out = set()
     for n in names:
-        hit = [g for g in graph if g == n or (n == "extras" and _base(g) == "extras")]
+        hit = [g for g in graph if g == n]
         if not hit:
             raise ValueError(f"There is no node {n!r} in the run; nodes: {', '.join(graph)}")
         out |= set(hit)
@@ -281,16 +279,15 @@ class Run:
         self._t0 = time.monotonic()
         self.record: dict[str, Any] = {"story": self.story_id, "task_id": self.task_id, "status": "running",
                                        "started_at": _now(), "finished_at": None, "seconds": None, "error": None,
-                                       "failed": [], "chain": [], "warnings": [], "shapes": make_nodes.shapes(),
+                                       "failed": [], "chain": [], "warnings": [],
                                        "selected": sorted(self.selected), "nodes": self.nodes}
-        shapes = self.record["shapes"]
         needed = ancestors(self.graph, self.selected)
         for name in topo_order(self.graph):
             if name not in needed:
                 continue
             node = self.graph[name]
             self.nodes[name] = {"name": name, "label": node.label, "step": node.step, "waits": node.waits,
-                                "status": "waiting", "critical": node.critical, "shape": shapes.get(_base(name)),
+                                "status": "waiting", "critical": node.critical, "calls": None,
                                 "runs": name in self.selected, "started_at": None, "ended_at": None, "t0": None,
                                 "t1": None, "seconds": None, "attempts": 0, "progress": None, "reason": None,
                                 "error": None, "warnings": [], "inputs": None, "outputs": {}, "output_key": None,
@@ -329,7 +326,7 @@ class Run:
         bible = lambda: fingerprint(ctx.bible_path())   # noqa: E731
         script = lambda: fingerprint(S / "script.json")   # noqa: E731
         hooks = lambda: fingerprint(S / "hooks.json")   # noqa: E731
-        if base in ("cast", "extras"):
+        if base == "cast":
             return {"bible": bible(), "look": raw.get("look")}
         if base == "hooks":
             src = S / "script_before_hooks.json"
@@ -462,6 +459,37 @@ class Run:
             return None
         stories.update_raw(self.story_id, fn)
 
+    # ---- model calls
+    def call_stats(self, name: str, rec: dict[str, Any]) -> dict[str, Any] | None:
+        """The model calls this node made, read from the call logs: those named for it (make_nodes.CALLS) that
+        ended while it ran. Count, seconds, seconds queued in the limiter, seconds before the request went out."""
+        names = make_nodes.CALLS.get(_base(name))
+        if not names or rec.get("started_ts") is None:
+            return None
+        t0, t1 = rec["started_ts"] - 1, time.time() + 1
+        out = {"n": 0, "failed": 0, "seconds": 0.0, "queue_s": 0.0, "to_request_s": 0.0}
+        try:
+            dirs = make_nodes.log_dirs(self.ctx(name))
+        except Exception:  # noqa: BLE001
+            return None
+        for d in dirs:
+            for f in d.glob("*.json") if d.is_dir() else []:
+                call = f.name.split("_", 1)[-1][:-5]
+                if not call.startswith(names):
+                    continue
+                try:
+                    if not t0 <= f.stat().st_mtime <= t1:
+                        continue
+                    data = json.loads(f.read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                out["n"] += 1
+                out["failed"] += 1 if data.get("error") else 0
+                out["seconds"] += float(data.get("seconds") or 0)
+                out["queue_s"] += float(data.get("queue_s") or 0)
+                out["to_request_s"] += float(((data.get("cc") or {}).get("time_to_request_ms") or 0)) / 1000
+        return {k: round(v, 1) if isinstance(v, float) else v for k, v in out.items()} if out["n"] else None
+
     # ---- running nodes
     def _progress(self, name: str) -> Callable[[str], None]:
         def step(text: str) -> None:
@@ -494,7 +522,7 @@ class Run:
     def _start(self, name: str) -> None:
         with self._lock:
             rec = self.nodes[name]
-            rec.update(status="running", started_at=_now(), t0=self.clock())
+            rec.update(status="running", started_at=_now(), t0=self.clock(), started_ts=time.time())
         self.save()
         self.emit("start", name)
 
@@ -508,6 +536,7 @@ class Run:
                     self._finish_fingerprints(rec, name)
                 except Exception as exc:  # noqa: BLE001 - outputs we can't read are a failure of the node
                     error = exc
+            rec["calls"] = self.call_stats(name, rec)
             if error is None:
                 rec["status"] = "done"
                 rec["warnings"] += list((result or {}).get("warnings") or [])
@@ -747,11 +776,15 @@ def timeline(record: dict[str, Any]) -> str:
     nodes = record.get("nodes") or {}
     rows = sorted(nodes.values(), key=lambda r: (r.get("t0") is None, r.get("t0") or 0, r["name"]))
     w = max([len(r.get("label") or r["name"]) for r in rows] + [4])
-    out = [f"| {'Node':<{w}} | Start   | End     | Seconds | State   |", f"|{'-' * (w + 2)}|---------|---------|---------|---------|"]
+    out = [f"| {'Node':<{w}} | Start   | End     | Seconds | State   | Calls | Call s | Queued s | To request s |",
+           f"|{'-' * (w + 2)}|---------|---------|---------|---------|-------|--------|----------|--------------|"]
     for r in rows:
         secs = "-" if r.get("seconds") is None else f"{r['seconds']:.1f}"
+        c = r.get("calls") or {}
+        n = f"{c['n']}" + (f" ({c['failed']} failed)" if c.get("failed") else "") if c else "-"
+        cs, qs, ts = ((f"{c['seconds']:.0f}", f"{c['queue_s']:.0f}", f"{c['to_request_s']:.0f}") if c else ("-", "-", "-"))
         out.append(f"| {r.get('label') or r['name']:<{w}} | {mmss(r.get('t0')):>7} | {mmss(r.get('t1')):>7} "
-                   f"| {secs:>7} | {r['status']:<7} |")
+                   f"| {secs:>7} | {r['status']:<7} | {n:>5} | {cs:>6} | {qs:>8} | {ts:>12} |")
     chain = record.get("chain") or []
     out.append("")
     out.append("Chain that set the total: " + (" -> ".join(nodes[n].get("label") or n for n in chain) or "-"))
