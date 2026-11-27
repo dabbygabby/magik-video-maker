@@ -1,5 +1,5 @@
 {
- "version": 32,
+ "version": 33,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -392,6 +392,12 @@
    "title": "The opening's pace",
    "joiner": "\n",
    "after": "\n\n"
+  },
+  "s5_plan_slim.touches": {
+   "prompt": "s5_plan_slim",
+   "step": "storyboard",
+   "title": "Touches: small extras code draws on a shot (config shot_touches: set)",
+   "joiner": "\n"
   }
  },
  "groups": {
@@ -8587,6 +8593,42 @@
      "version": 32,
      "date": "2026-11-27",
      "change": "Edited: Props as subjects: a shot may be about a prop, which is framed and kept in view; a prop too big for a hand stands beside its holder"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.touches",
+   "title": "The planner picks small per-shot touches (lights, fog, cards, notes, sound words) and code draws them",
+   "source": "creator",
+   "evidence": "Five finished reels (jhaadu-2, nimbu-mirchi-2, teen-seeti, nakhun, dadi ke niyam) had the shot step's model write each shot's lights and words as code: almost every shot a light, a few shots a number card, a name label, a note with an arrow or a sound word. Code now draws the same extras from a few parameters (reelgen/touches.py), so a shot costs no model call and the extras can't drift; the planner only chooses them.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_slim.touches",
+     "order": 10,
+     "text": "- `touches` (optional): small extras that code draws; you only choose. Each is {\"kind\": ..., \"t\": seconds from the start of the shot, ...}. Colours by name (warm, cold, accent, danger, ink) or a hex from the style; `on`, `near` and `to` are a character id, a prop id of the shot, or \"x, y\" as fractions of the frame.\n  - Lights and air: glow (`on`, `color`, `size` small/normal/big, `mode` steady/flicker/pulse/flare; a flare peaks at `t`), fog (`where` low/high/all, `color`, `amount` light/normal/heavy), steam (`on`), dust (`what` dust/sparks/glints, `on`, `color`), flash (`color`, `strength` soft/normal/strong), rings (`on`, `color`, `count`, `style` arcs/rings), shake (`strength`).\n  - Words, 1-3 words each: card (`text` a number or status, `sub` a small line above it, `tone` neutral/bad/good, `near`), label (`text`, `on` the thing it names), note (hand-written `text`, `to` what its arrow points at), word (`text`, `style` sound/stamp, `on`).\n  - Almost every shot has one light: a glow on the thing or the face the shot is about, flickering for a lantern, flaring on the word that lands. Add fog, dust or steam where the place calls for it. Put words on screen in about one shot in three, only where they carry the story (a number or status card, a name label, a note pointing at the thing, a sound word), at most one words-touch a shot. A flash, rings or a shake only on a hit. Nothing on a quiet beat that should stay still. At most {{cfg:touches_per_shot}} touches a shot."
+    }
+   ],
+   "settings": [
+    {
+     "key": "touches_per_shot",
+     "value": 3,
+     "step": "storyboard",
+     "label": "Touches kept on one shot (the planner's choice is cut to this many)",
+     "unit": "touches"
+    }
+   ],
+   "history": [
+    {
+     "version": 33,
+     "date": "2026-11-27",
+     "change": "Added: Touches: the planner picks small per-shot extras (lights, fog, number cards, notes, sound words) that code draws"
     }
    ]
   }

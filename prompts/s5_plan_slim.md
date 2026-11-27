@@ -68,7 +68,7 @@ A shot:
   - `fidgets` (optional): `false` only on a character who must stay perfectly still in that shot.
 - `props` (optional): `{"id": ...}` with only what applies: `x`, `y`, `scale` for a prop that stands free; `held_by` and `hand` for a held one (`aim` for a held light aimed at someone); `t` when it appears; `motion`; `heading`.
 - `fidgets` (optional): `false` on a shot that must be a still tableau.
-- `about` (optional): when the shot is about a thing rather than a person, the id of that prop in this shot (code frames it and keeps people off it).
+- `about` (optional): when the shot is about a thing rather than a person, the id of that prop in this shot (code frames it and keeps people off it).{{touches}}
 
 `emphasis`: only the caption groups you emphasise, each `{"id": <caption group id>, "word": <one word copied from that group>}`, at most 40 % of the groups.
 

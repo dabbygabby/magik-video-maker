@@ -137,3 +137,9 @@ run_cast_early: true
 # fills in the rest, about half the output and time). plan_split: whole | scenes (scene groups planned side by side).
 plan_answer: slim
 plan_split: whole
+
+# Small per-shot extras (a glow, fog, a number card, a hand-written note ...). model: the shot step's model writes each
+# shot's lights and words (as before) | set: the planner picks ready-made touches (reelgen/touches.py) and code draws
+# them, with no model call in the shot step. `set` takes effect only while the rulebook rule storyboard.touches is
+# published and the storyboard is planned in the short form (plan_answer: slim).
+shot_touches: model

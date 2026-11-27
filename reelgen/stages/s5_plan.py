@@ -21,6 +21,7 @@ from reelgen import rulebook, scriptgen
 from reelgen import acting as actmod
 from reelgen import rig as rigmod
 from reelgen import (camera_angles, camera_height, camera_playbook, orbit, plan_check, prop_angles, prop_staging, readtime,
+                     touches,
                      staging, walks)
 
 NAME = "plan"
@@ -1229,6 +1230,13 @@ def merge_short_shots(shots: list[dict], smin: float) -> list[dict]:
         if host is None:                  # alone in its scene: leave it for validation to report
             i += 1
             continue
+        if s.get("touches") or host.get("touches"):       # touches count from the shot's start: keep each on its moment
+            if host is nxt:
+                _retime_touches(host, host["start"] - s["start"])
+                host["touches"] = [*(s.get("touches") or []), *(host.get("touches") or [])]
+            else:
+                _retime_touches(s, s["start"] - host["start"])
+                host["touches"] = [*(host.get("touches") or []), *(s.get("touches") or [])]
         if host is nxt:
             host["start"], host["transition_in"] = s["start"], s.get("transition_in", host.get("transition_in"))
         else:
@@ -1315,6 +1323,7 @@ def repair_answer(data: dict, ctx: dict, log: list | None = None) -> dict:
         lo = float(shots[i - 1]["start"]) if i > 0 else -1.0
         hi = float(shots[i + 1]["start"]) if i + 1 < len(shots) else float(ctx.get("duration", 1e9))
         if abs(a - want) > 0.05 and lo < want < hi:
+            _retime_touches(s, a - want)
             s["start"] = want
             _note(log, "scene_start", s, f"start {a:g} -> {want:g} s, the first line of scene {sc}")
     for s in shots:
@@ -1378,6 +1387,7 @@ def repair_line_starts(shots: list[dict], ctx: dict, log: list | None = None) ->
         if not near:
             continue
         t = min(near, key=lambda c: abs(c - a))
+        _retime_touches(shots[i], a - round(t, 3))
         shots[i]["start"] = round(t, 3)
         shots[i - 1]["end"] = round(t, 3)
         _note(log, "line_boundary", shots[i], f"start {a:g} -> {t:g} s (nearest line start)")
@@ -1432,6 +1442,14 @@ def _split_at(s: dict, p: float, new_id: str) -> tuple[dict, dict]:
             c["speaking"] = [{"start": round(max(lo, sp["start"]), 3), "end": round(min(hi, sp["end"]), 3)}
                              for sp in c.get("speaking") or [] if min(hi, sp["end"]) - max(lo, sp["start"]) >= 0.05]
     one["props"] = [q for q in one.get("props") or [] if float(q.get("enter_t", a)) < p]
+    if s.get("touches"):                      # a touch stays with the half its time falls in (t counts from that half's start)
+        cut = p - a
+        one["touches"] = [t for t in one["touches"] if not isinstance(t.get("t"), (int, float)) or t["t"] < cut]
+        two["touches"] = [dict(t, t=round(max(0.0, t["t"] - cut), 3)) if isinstance(t.get("t"), (int, float)) else t
+                          for t in two["touches"] if not isinstance(t.get("t"), (int, float)) or t["t"] >= cut]
+        for h in (one, two):
+            if not h["touches"]:
+                h.pop("touches")
     return one, two
 
 
@@ -2076,6 +2094,9 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
                                           height=ctx["height_on"],
                                           walk_depth=scriptgen.rule_on(ctx["strengths"], camera_height.WALK_RULE))
     ctx["plan_check"] = plan_check.options(cfg, ctx["strengths"], bible)    # rule storyboard.plan-check
+    # small extras code draws per shot (rule storyboard.touches, config shot_touches: set); the short-form answer only
+    ctx["touches_on"] = touches_wanted(cfg, ctx["strengths"]) and answer_shape(cfg)[0] == "slim"
+    ctx["touches_limit"] = int(cfg.get("touches_per_shot") or TOUCHES_PER_SHOT)
     return ctx
 
 
@@ -2427,6 +2448,8 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
         "max_cuts": str(max_cuts(ctx)),
         # measured from real reels: the look's own and the study's best of this kind (decision 0035); "" when none
         "camera_playbook": camera_playbook.for_story(cfg or {}),
+        # the slim prompt's touches line: "" unless touches are on (rule storyboard.touches)
+        "touches": touches_text(ctx, cfg),
     }
 
 
@@ -2848,6 +2871,98 @@ SLIM_SCHEMA = _obj({"shots": _arr(_obj(_SLIM_SHOT_PROPS, optional=("id", *_SLIM_
 # a retry names the shots it returns by id (teen-seeti-2: a retry without ids came back as new shots)
 SLIM_FIX_SCHEMA = _obj({"shots": _arr(_obj(_SLIM_SHOT_PROPS, optional=_SLIM_OPTIONAL))})
 
+# Touches (reelgen/touches.py, config shot_touches: set, rule storyboard.touches): small extras code draws, chosen by the
+# planner per shot. Only the schema of a run with touches on carries them; every other run asks with the schemas above.
+# Free words (a mode, a colour, an id) are strings that touches.normalize maps; `t` is seconds from the shot's start.
+_SLIM_TOUCH_FIELDS = {"t": _N, "on": _S, "near": _S, "to": _S, "where": _S, "what": _S, "style": _S, "mode": _S,
+                      "size": _S, "strength": _S, "amount": _S, "tone": _S, "color": _S, "text": _S, "sub": _S,
+                      "count": _N, "dur": _N}
+_SLIM_TOUCH = _obj({"kind": _enum(touches.KINDS), **_SLIM_TOUCH_FIELDS}, optional=tuple(_SLIM_TOUCH_FIELDS))
+_SLIM_TOUCH_SHOT = {**_SLIM_SHOT_PROPS, "touches": _arr(_SLIM_TOUCH)}
+SLIM_TOUCH_SCHEMA = _obj({"shots": _arr(_obj(_SLIM_TOUCH_SHOT, optional=("id", *_SLIM_OPTIONAL, "touches"))),
+                          "emphasis": _arr(_obj({"id": _S, "word": _S}))}, optional=("emphasis",))
+SLIM_TOUCH_FIX_SCHEMA = _obj({"shots": _arr(_obj(_SLIM_TOUCH_SHOT, optional=(*_SLIM_OPTIONAL, "touches")))})
+TOUCHES_PER_SHOT = 3
+
+
+def touches_wanted(cfg: dict | None, strengths: dict | None) -> bool:
+    """Touches are planned and drawn by code only when the config says `shot_touches: set` and the rule storyboard.touches
+    is published; otherwise every plan and reel is exactly as before."""
+    return str((cfg or {}).get("shot_touches") or "model") == "set" and scriptgen.rule_on(strengths, touches.RULE)
+
+
+def slim_schemas(ctx: dict | None) -> tuple[dict, dict]:
+    """(answer schema, retry schema) of the slim shape: with touches on they carry the optional `touches` of a shot."""
+    return (SLIM_TOUCH_SCHEMA, SLIM_TOUCH_FIX_SCHEMA) if (ctx or {}).get("touches_on") else (SLIM_SCHEMA, SLIM_FIX_SCHEMA)
+
+
+def touches_text(ctx: dict | None, cfg: dict | None) -> str:
+    """The `{{touches}}` of the slim prompt: "" unless touches are on, then the rule's text (section
+    s5_plan_slim.touches of the rulebook) on new lines after the field list."""
+    if not (ctx or {}).get("touches_on"):
+        return ""
+    cfg = cfg or {}
+    text = rulebook.expand("{{rules:s5_plan_slim.touches}}", cfg.get("rulebook"), kind=cfg.get("reel_kind"), cfg=cfg)
+    return "\n" + text if text.strip() else ""
+
+
+def _retime_touches(shot: dict, delta: float) -> None:
+    """A shot that now starts `delta` s later than the time its touches count from (or earlier, negative) keeps each
+    touch on the same moment: t is seconds from the shot's start. In place."""
+    if not shot.get("touches") or not delta:
+        return
+    for t in shot["touches"]:
+        if isinstance(t, dict) and isinstance(t.get("t"), (int, float)) and not isinstance(t.get("t"), bool):
+            t["t"] = round(max(0.0, float(t["t"]) + delta), 3)
+
+
+def _compact_frame(frame: dict) -> dict:
+    """What touches.render needs of plan_check.frames for one shot, small: {"samples": [{"t", "actors": {id: {head,
+    face, body}}, "props": {inst: {"box", "id"}}}]}, boxes in frame px to 0.1."""
+    def box(b):
+        return [round(float(v), 1) for v in b]
+    out = []
+    for smp in frame.get("samples") or []:
+        out.append({"t": round(float(smp["t"]), 3),
+                    "actors": {cid: {k: box(a[k]) for k in ("head", "face", "body") if a.get(k)}
+                               for cid, a in (smp.get("actors") or {}).items()},
+                    "props": {inst: {"box": box(p["box"]), "id": p.get("id")}
+                              for inst, p in (smp.get("props") or {}).items()}})
+    return {"samples": out}
+
+
+def stage_touches(shots: list[dict], ctx: dict, bible: dict, log: list | None = None) -> None:
+    """After staging (touches on): clean every shot's touches (touches.normalize, the repairs go in `log` as kind
+    `touch`) and store on each shot that carries any the on-screen boxes touches.render places them by (`touch_frame`),
+    so the shot step needs no planner context. In place."""
+    style = bible.get("style") or {}
+    carrying = []
+    for s in shots:
+        if not s.get("touches"):
+            s.pop("touches", None)
+            s.pop("touch_frame", None)
+            continue
+        clean, notes = touches.normalize(s["touches"], s, style, ctx.get("touches_limit"))
+        for n in notes:
+            _note(log, "touch", s, n)
+        if clean:
+            s["touches"] = clean
+            carrying.append(s)
+        else:
+            s.pop("touches", None)
+            s.pop("touch_frame", None)
+    if not carrying:
+        return
+    try:
+        found = {f["shot"]["id"]: f for f in plan_check.frames(shots, staging_geo(ctx), ctx)}
+    except (ValueError, KeyError, TypeError, IndexError):      # touches.render then places by the plan's own positions
+        found = {}
+    for s in carrying:
+        if s["id"] in found:
+            s["touch_frame"] = _compact_frame(found[s["id"]])
+        else:
+            s.pop("touch_frame", None)
+
 
 def _number(v, default):
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else default
@@ -3097,6 +3212,8 @@ def expand_slim(slim: dict, ctx: dict, log: list | None = None) -> dict:
             shot["fidgets"] = s["fidgets"]
         # the prop the shot is about (rule storyboard.prop-subjects); "" when none, as the full shape always has it
         shot["about"] = s["about"] if s.get("about") not in (None, "", KEEP) else ""
+        if ctx.get("touches_on") and isinstance(s.get("touches"), list) and s["touches"]:
+            shot["touches"] = [dict(t) for t in s["touches"] if isinstance(t, dict)]       # seconds from the shot's start
         shots.append(shot)
     emph = [{"id": e.get("id"), "word": e.get("word") or ""} for e in slim.get("emphasis") or [] if isinstance(e, dict)]
     return {"shots": shots, "emphasis": emph}
@@ -3181,6 +3298,8 @@ def to_slim(data: dict, ctx: dict) -> dict:
             row["fidgets"] = False
         if s.get("about"):
             row["about"] = s["about"]
+        if ctx.get("touches_on") and s.get("touches"):
+            row["touches"] = [dict(t) for t in s["touches"]]
         setting, angle = s.get("setting"), s.get("angle")
         ground = (ctx.get("slim_grounds") or {}).get((setting, angle), ctx.get("slim_ground_hint", 0.70))
         cam = (ctx.get("cameras") or {}).get((setting, angle), "front")
@@ -3564,6 +3683,7 @@ def plan_answer_slim(llm: LLM, inp: dict, ctx: dict, cfg: dict, note: str | None
     that must be fixed are left after the retries."""
     from reelgen.llm import CacheGate, LLMError
     slim_ctx(ctx, inp["bible"])
+    slim_schema, fix_schema = slim_schemas(ctx)
     kw = dict(model=cfg.get("model_plan", cfg["model_default"]), effort=cfg.get("plan_effort", "medium"),
               max_tokens=64000, priority="critical")
     variables = series_prompt_vars(inp["select"], inp["bible"], inp["part"], inp["lines"], ctx, cfg, numbered=True)
@@ -3596,7 +3716,7 @@ def plan_answer_slim(llm: LLM, inp: dict, ctx: dict, cfg: dict, note: str | None
             errs, _ = slim_problems(d, ctx)
             if errs:
                 raise PlanProblems(errs, [])
-        d = call(WHOLE_TASK, SLIM_SCHEMA, validate=check, note=note,
+        d = call(WHOLE_TASK, slim_schema, validate=check, note=note,
                  previous=prev_slim if note and prev_slim else None)
         state["data"] = d if d is not None else seen.get("d")
         base = llm.render_prompt(SLIM_PROMPT, dict(variables, task=WHOLE_TASK))
@@ -3614,12 +3734,12 @@ def plan_answer_slim(llm: LLM, inp: dict, ctx: dict, cfg: dict, note: str | None
         routed = route_note(note, ctx, previous)
         tasks = [scene_task(g, ctx, outline, routed, caps, prev_slim) for g in groups]
         with ThreadPoolExecutor(max_workers=len(groups)) as pool:
-            pieces = list(pool.map(lambda t: call(t, SLIM_SCHEMA), tasks))
+            pieces = list(pool.map(lambda t: call(t, slim_schema), tasks))
         meta["pieces"] = [p is not None for p in pieces]
         # a piece that could not be read is asked again once, alone
         for gi, p in enumerate(pieces):
             if p is None:
-                pieces[gi] = call(tasks[gi], SLIM_SCHEMA)
+                pieces[gi] = call(tasks[gi], slim_schema)
         joined = {"shots": [], "emphasis": []}
         log = meta.setdefault("join", [])
         for g, p in zip(groups, pieces):
@@ -3649,14 +3769,14 @@ def plan_answer_slim(llm: LLM, inp: dict, ctx: dict, cfg: dict, note: str | None
             if missing:
                 for gi in sorted({group_of[sc] for sc in missing}):
                     p = call(scene_task(groups[gi], ctx, meta["outline"] or {}, route_note(note, ctx, previous),
-                                        caps, prev_slim), SLIM_SCHEMA)
+                                        caps, prev_slim), slim_schema)
                     state["data"]["shots"] += (p or {}).get("shots") or []
                 continue
         say(f"storyboard: {len(errs)} problem(s) left after the code repairs; asking again for "
             + (f"shots {', '.join(targets)}" if targets else "the whole plan"))
         if targets is None:
             whole = bases[0] if split == "whole" else llm.render_prompt(SLIM_PROMPT, dict(variables, task=WHOLE_TASK))
-            d = call_fix(llm, kw, slim_fix_vars(whole, state["data"], errs, None, ctx, notes), SLIM_SCHEMA, meta,
+            d = call_fix(llm, kw, slim_fix_vars(whole, state["data"], errs, None, ctx, notes), slim_schema, meta,
                          shared)
             if d and d.get("shots"):
                 state["data"] = d
@@ -3672,7 +3792,7 @@ def plan_answer_slim(llm: LLM, inp: dict, ctx: dict, cfg: dict, note: str | None
                     or (_SCENE_ERR.match(e) and _SCENE_ERR.match(e).group(1) in groups[gi])
                     or any(t in e for t in ts)] or errs
             return ts, call_fix(llm, kw, slim_fix_vars(bases.get(gi, bases[0]), state["data"], mine, ts, ctx, notes),
-                                SLIM_FIX_SCHEMA, meta, shared)
+                                fix_schema, meta, shared)
         with ThreadPoolExecutor(max_workers=len(by_group)) as pool:
             fixed = list(pool.map(fix_one, sorted(by_group.items())))
         for ts, d in fixed:
@@ -3688,7 +3808,7 @@ def plan_answer_slim(llm: LLM, inp: dict, ctx: dict, cfg: dict, note: str | None
         whole_base = bases[0] if split == "whole" else llm.render_prompt(SLIM_PROMPT, dict(variables, task=WHOLE_TASK))
 
         def again(errs_o, targets):
-            d = call_fix(llm, kw, slim_fix_vars(whole_base, state["data"], errs_o, targets, ctx), SLIM_FIX_SCHEMA,
+            d = call_fix(llm, kw, slim_fix_vars(whole_base, state["data"], errs_o, targets, ctx), fix_schema,
                          meta, shared)
             return merge_slim(state["data"], d["shots"], targets) if d and d.get("shots") else None
 
@@ -3932,6 +4052,8 @@ def stage_answer(job: Job, cfg: dict, answer: dict, ctx: dict, inp: dict, extras
     emph = {e["id"]: e["word"] for e in data["emphasis"] if e["word"].strip()}
     captions = [{"id": g["id"], "text": g["text"], "start": g["start"], "end": g["end"],
                  "words": [w["w"] for w in g["words"]], "emphasis": emph.get(g["id"])} for g in groups]
+    if ctx.get("touches_on"):            # small extras the shot step draws from the set, not a model (rule storyboard.touches)
+        stage_touches(shots, ctx, bible, repairs)
     plan = {"mode": "series", "story": job.extra.get("story"), "part": job.extra.get("part"),
             "scenes": [sc["id"] for sc in ctx["scenes"]],
             "fps": cfg.get("fps", 30), "duration": duration, "part_label": select.get("part_label", "PART 1"),
@@ -3944,6 +4066,8 @@ def stage_answer(job: Job, cfg: dict, answer: dict, ctx: dict, inp: dict, extras
     hud = plan_hud(part, lines, plan["cards"], duration)
     if hud:
         plan["hud"] = hud
+    if ctx.get("touches_on"):
+        plan["touches"] = {"mode": "set", "rule": touches.RULE, "limit": ctx.get("touches_limit")}
     if repairs:                          # what code changed in the planner's answer, so it can be seen and judged
         plan["repairs"] = repairs
     if warnings:                         # style problems accepted after the retries (shot or scene, rule, problem)
@@ -3990,6 +4114,9 @@ def plan_series(job: Job, cfg: dict, provisional: bool = False, say=None) -> dic
         previous = {"shots": old.get("shots") or [], "emphasis": [{"id": c["id"], "word": c.get("emphasis") or ""}
                                                                 for c in old.get("captions") or []]}
     shape, split = answer_shape(cfg)
+    if shape == "full" and str(cfg.get("shot_touches") or "model") == "set" \
+            and scriptgen.rule_on(ctx["strengths"], touches.RULE):
+        say("shot_touches: set needs the short-form storyboard (plan_answer: slim); planning without touches")
     more: dict = {}
     if shape == "full":
         meta: dict = {}
@@ -4094,6 +4221,8 @@ def shot_changes(old: list[dict], new: list[dict]) -> dict[str, dict]:
             out[sid] = {"moved_px": None, "fields": ["added" if sid not in a else "removed"], "matters": True}
             continue
         la, lb = dict(_leaves(a[sid])), dict(_leaves(b[sid]))
+        la = {k: v for k, v in la.items() if not k.startswith("touch_frame")}      # what touches.render places by
+        lb = {k: v for k, v in lb.items() if not k.startswith("touch_frame")}
         moved, geo, other = 0.0, [], []
         for p in sorted(set(la) | set(lb)):
             if p in la and p in lb:

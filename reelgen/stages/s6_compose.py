@@ -20,7 +20,7 @@ from pathlib import Path
 from rich.console import Console
 
 from reelgen import composer as shell
-from reelgen import render, rulebook
+from reelgen import render, rulebook, scriptgen, touches
 from reelgen.config import ROOT
 from reelgen.job import Job, StageError, rel
 from reelgen.llm import LLM, LLMError
@@ -815,6 +815,13 @@ def _part_checker(plan: dict, settings: dict):
     return part_problems
 
 
+def touches_set(cfg: dict, plan: dict) -> bool:
+    """Whether the shots come from the set of touches (reelgen/touches.py) and not from the model: the config says
+    `shot_touches: set`, the rule storyboard.touches is published and the plan was made with touches (its `touches`)."""
+    return (str(cfg.get("shot_touches") or "model") == "set" and (plan.get("touches") or {}).get("mode") == "set"
+            and scriptgen.rule_on(scriptgen.strengths_of(cfg), touches.RULE))
+
+
 def write_shots(job: Job, cfg: dict, only: list[str] | None = None) -> dict:
     """The model half: every setting and shot the plan needs (a part whose prompt is unchanged is reused, see
     reuse_mode), one bad part salvaged or played plain. Reads plan.json, bible.json (text only), the kit plan
@@ -911,19 +918,42 @@ def write_shots(job: Job, cfg: dict, only: list[str] | None = None) -> dict:
         settings[sid] = data
         parts[f"setting {sid}"] = meta
 
-    # 2. shots, in parallel
+    # 2. shots, in parallel (or, with touches on, drawn from the plan by code: instant, no call, nothing cached)
+    set_mode = touches_set(cfg, plan)
     shot_v = {}
-    for i, s in enumerate(shots_plan):
-        shot_v[i] = pr.shot_vars(i, settings[s.get("setting")].get("html", ""))
-        keys[f"shot {s['id']}"] = part_cache_key(cfg, llm.render_prompt("s6_shot", shot_v[i]) + pr.note_tail)
+    if not set_mode:
+        for i, s in enumerate(shots_plan):
+            shot_v[i] = pr.shot_vars(i, settings[s.get("setting")].get("html", ""))
+            keys[f"shot {s['id']}"] = part_cache_key(cfg, llm.render_prompt("s6_shot", shot_v[i]) + pr.note_tail)
 
     wanted = None if only is None else set(only)
     idx = [i for i in range(len(shots_plan)) if wanted is None or shot_ids[i] in wanted]
-    for i, (data, meta) in zip(idx, _parallel(
-            idx, lambda i: answer("shot", shot_ids[i], "s6_shot", shot_v[i], SHOT_SCHEMA, note=compose_note),
-            say, lambda i: f"shot {shot_ids[i]}", workers)):
-        shots[shot_ids[i]] = data
-        parts[f"shot {shot_ids[i]}"] = meta
+
+    def from_set(i):
+        """One shot's part from its touches (and the frame boxes the planner step stored); plain if it fails the check."""
+        sh = shots_plan[i]
+        try:
+            part = touches.render(sh, sh.get("touch_frame"), bible.get("style") or {}, int(cfg.get("fps", 30)))
+            problems = part_problems("shot", sh["id"], part)
+        except Exception as e:  # noqa: BLE001 - one shot's touches must not stop the step
+            part, problems = None, [f"{e.__class__.__name__}: {e}"]
+        if problems:
+            warn(f"shot {sh['id']}", "played plain", "touches: " + "; ".join(problems))
+            part = plain_part("shot", "touches failed")
+        return part, {"seconds": 0, "attempts": 0, "set": True, "skipped": True}
+
+    if set_mode:
+        for i in idx:
+            data, meta = from_set(i)
+            shots[shot_ids[i]] = data
+            parts[f"shot {shot_ids[i]}"] = meta
+        say(f"compose: {len(idx)} shot(s) drawn from the set of touches, no model call")
+    else:
+        for i, (data, meta) in zip(idx, _parallel(
+                idx, lambda i: answer("shot", shot_ids[i], "s6_shot", shot_v[i], SHOT_SCHEMA, note=compose_note),
+                say, lambda i: f"shot {shot_ids[i]}", workers)):
+            shots[shot_ids[i]] = data
+            parts[f"shot {shot_ids[i]}"] = meta
     reused = sum(1 for m in parts.values() if m.get("cached"))
     if reused:
         say(f"compose: reused {reused} part(s) whose prompt is unchanged")
@@ -950,6 +980,10 @@ def stale_shots(job: Job, plan_before: dict, plan_after: dict, cfg: dict | None 
     compose_reuse "all" then asks exactly these again."""
     from reelgen.config import load_config
     cfg = cfg or load_config()
+    if touches_set(cfg, plan_after):
+        # shots drawn from the set of touches cost nothing to draw again and depend on the staging (where the boxes
+        # are), so every shot is redrawn
+        return [s["id"] for s in plan_after["shots"]]
     bible = bible if bible is not None else job.read_json("bible.json")
     try:
         saved = job.read_json(SHOTS_FILE)
@@ -1156,6 +1190,10 @@ def assemble_and_check(job: Job, cfg: dict, video: Path | None = None, sync: boo
 
             def fix(key):
                 kind, pid = key.split(" ", 1)
+                if kind == "shot" and parts.get(key, {}).get("set"):
+                    # drawn by code from the plan's touches: no model rewrites it, the shot plays plain
+                    warn(key, "played plain", "page check: " + "; ".join(targets[key])[:400])
+                    return (key, plain_part("shot", "touches failed the page check"), None), {"seconds": 0, "attempts": 0}
                 prev = current(key)
                 schema = SETTING_SCHEMA if kind == "setting" else SHOT_SCHEMA
                 v = {"kit": kit, "part": key, "problems": "\n".join(targets[key]), "previous": prev}
@@ -1261,6 +1299,7 @@ def assemble_and_check(job: Job, cfg: dict, video: Path | None = None, sync: boo
         "warnings": [{"code": "part_fallback", "selector": w["part"], "message": f"{w['fallback']}: {w['reason']}"}
                      for w in part_warnings if w.get("fallback") != MENDED] + _brief(warnings),
         "part_warnings": part_warnings,
+        **({"shots_from": "set"} if any(m.get("set") for m in parts.values()) else {}),      # touches.render, no model
         "snapshots": [str(p.relative_to(job.dir)) if p.is_relative_to(job.dir) else str(p) for p in snaps],
         "notes": creative.get("notes", ""),
         "rulebook_version": rulebook.version(),   # the rules it was animated with (decision 0022)
