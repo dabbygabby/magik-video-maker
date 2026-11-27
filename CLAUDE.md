@@ -328,6 +328,18 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > drawings is synced before animating and rendering (`s4_bible.sync_kit`). The music bed follows the story's genre and
 > a series keeps its bed. `scripts/reel_timing.py <story>` shows where a reel's time went.
 
+> Decided 2026-11-27 (a reel in under ten minutes, round two, ADR 0050): `reelgen make-it <story>` (and
+> `POST /api/stories/{id}/make`) takes a story from an approved script to the rendered file in one process, as a graph
+> of nodes that each start when their inputs exist (`reelgen/studio/make_run.py`, `make_nodes.py`; `run.json`; running
+> again keeps what is still valid). Approving the bible draws the missing cast fronts in the background
+> (`run_cast_early`). The storyboard plans on provisional sizes and is restaged without a model call when drawings
+> land (`plan_raw.json`, `s5_plan.restage`); its answer is the short form code expands (`plan_answer: slim`,
+> `plan_split: scenes` is off). A pose, view, prop side or low/high drawing is drawn only when a plan uses it, side by
+> side; `draw_effort` sets the thinking per kind of drawing. Animation is `write_shots` + `assemble_and_check`; shots
+> whose drawings are not final are written after restaging. Sound is `prepare_sound` + `mix_sound`. Headless calls
+> poll instead of watching files (they waited minutes for macOS's file-event service). Measured: a 57 s reel with two
+> new characters and a new place took 19 min, now 11 min 19 s (run 8 min 49 s); the new place's drawing sets the time.
+
 > Decided 2026-11-27 (a story's own numbers): a story may carry its own rule numbers in `settings` (story.json;
 > `stories.own_settings`, applied last in `story_cfg`, only numbers the config already has), so a change can be tried
 > on one reel before it becomes a rule. First use: the close, fast opening tried in the "Dadi Ke Niyam" reels
