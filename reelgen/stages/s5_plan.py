@@ -3,6 +3,7 @@ shot boundaries snap to word starts."""
 from __future__ import annotations
 
 import copy
+import hashlib
 import inspect
 import json
 import math
@@ -1781,9 +1782,13 @@ def rig_fits(job: Job, bible: dict) -> dict[str, bool]:
 
 
 def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, part: dict,
-               lines: list[dict]) -> dict:
-    """Validation context for script-mode plans: build_ctx plus the part's scenes with their line times."""
+               lines: list[dict], provisional: dict | None = None) -> dict:
+    """Validation context for script-mode plans: build_ctx plus the part's scenes with their line times. With
+    `provisional` (the kit's plan, design_spec.json; {} for none) what is planned but not drawn yet is added to `bible`
+    in memory first (add_provisional; recorded as ctx["provisional"])."""
     ctx = build_ctx(job, cfg, bible, wdata["words"], envelope)
+    if provisional is not None:
+        ctx["provisional"] = add_provisional(job, bible, provisional)
     scenes = []
     for i, sc in enumerate(part["scenes"]):
         mine = sorted((ln for ln in lines if ln["scene"] == sc["id"]), key=lambda ln: ln["start"])
@@ -2131,7 +2136,7 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
                 ys.append(g)
             listed.append({"angle": name, "shows": a.get("description") or "", "ground_line_y": g,
                            "camera": camera_angles.CAMERA_LABELS[camera_angles.camera_of(name, a)]})
-            if ctx.get("height_on") and isinstance(a, dict) and a.get("svg"):
+            if ctx.get("height_on") and isinstance(a, dict) and (a.get("svg") or a.get("provisional")):
                 listed[-1]["camera_heights"] = heights_line(a, ctx.get("height_numbers") or camera_height.numbers(cfg))
         sets.append({"id": st["id"], "name": st.get("name"), "description": st.get("description"),
                      "time_of_day": st.get("time_of_day"), "lighting": st.get("lighting"),
@@ -2269,33 +2274,6 @@ def _template_cards(part: dict, ordered: list[dict], duration: float) -> list[di
 def read_cfg(cfg: dict | None, strengths: dict | None) -> dict | None:
     """The config for card read times while their rule is published (decision 0039), else None."""
     return (cfg or {}) if scriptgen.rule_on(strengths, "storyboard.card-read-time") else None
-
-
-def draw_heights(job: Job, cfg: dict, data: dict, shots: list[dict], ctx: dict, say=print) -> dict | None:
-    """After the storyboard is checked (decision 0041): draw the set angles (and, rule cast.height-views, the
-    characters) its low and high shots need, into the story's kit. A height whose set could not be drawn sends those
-    shots back to eye level and the plan is staged again with what was drawn (it never fails the storyboard: when the
-    second staging doesn't pass, the first is kept with those shots at eye level). None when no shot is low or high.
-    Returns the report plus "shots": the shots to keep."""
-    if not ctx.get("height_on") or not any(camera_height.height_of(s) != "eye" for s in shots):
-        return None
-    rep = camera_height.ensure(job, cfg, shots, views_on=bool(ctx.get("height_views_on")), say=say)
-    rep["failed_sets"] = [list(k) for k in rep.get("failed_sets") or []]
-    if not (rep["drawn"] or rep["failed_sets"]):
-        return rep | {"shots": shots}
-    bible = job.read_json("bible.json")
-    for c in bible.get("characters") or []:                 # the new drawings from below / above
-        if c.get("heights") and c["id"] in (ctx.get("characters") or {}):
-            ctx["characters"][c["id"]]["heights"] = c["heights"]
-    ctx["depth"].update(camera_height.depth_lines(bible["settings"], cfg))
-    ctx["height_fallback"] = {tuple(k) for k in rep["failed_sets"]}
-    try:
-        shots = check_series(data, ctx, warnings=[])
-    except ValueError as e:
-        camera_height.normalize(shots, True, ctx["height_fallback"])
-        rep["restaged"] = " ".join(f"kept the first staging: {e}".split())[:300]
-    rep["fallback"] = [s["id"] for s in shots if s.get("camera_height_wanted")]
-    return rep | {"shots": shots}
 
 
 # ---------------------------------------------------------------- asking again for what failed only
@@ -2467,43 +2445,214 @@ def plan_answer(llm: LLM, variables: dict, ctx: dict, cfg: dict, note: str | Non
                    + "\n".join(last["errs"] or ["the answer could not be read"]))
 
 
-def run_series(job: Job, cfg: dict) -> None:
-    say = Console().print
-    select = job.read_json("select.json")
-    part = job.read_json("part.json")
-    lines = series_lines(job)
-    wdata = job.read_json("words.json")
-    envelope = job.read_json("envelope.json")
-    bible = job.read_json("bible.json")
-    duration = envelope["duration"]
-    words = wdata["words"]
-    groups = caption_groups(words, cfg)
+# ---------------------------------------------------------------- off the drawing path: plan, extras, restage
+# The storyboard is three pieces (ADR 0049, round two): `plan_series` asks the planner (it can run on the kit's plan
+# before every drawing is there: `add_provisional`) and keeps the answer in plan_raw.json; `plan_extras` draws what the
+# plan uses and is missing (sets and characters seen from low or high, prop sides) at once; `restage` runs everything
+# code does after the answer again on the saved answer with the drawings as they are now, with no model call.
+RAW_FILE = "plan_raw.json"           # the planner's answer, with what it was planned on
+EXTRAS_FILE = "plan_extras.json"     # what plan_extras drew (or could not) for that answer
+SPEC_FILE = "design_spec.json"       # the kit's plan, beside the story's design bible (story_design.SPEC_FILE)
+SET_VIEWBOX = [1296, 2304]
+# A pose that is not drawn yet stands in with the front's head where drawn poses put it: medians of the drawn poses of
+# the 31 kits in work/ on 2026-11-27 (53 sitting, 19 kneeling, 24 lying), in front figure heights: the top of the figure
+# above the ground point, the body's width against the front's, the head centre's offset from the ground point.
+POSE_STANDIN = {"sitting": {"top": 0.90, "width": 1.33, "head_dx": 0.0},
+                "kneeling": {"top": 0.84, "width": 1.20, "head_dx": 0.0},
+                "lying": {"top": 0.45, "width": 2.74, "head_dx": -0.29}}
+# A view that is not drawn yet has the front's height, head and ground line (reelgen/views.py keeps a view only when
+# they match); only its width differs (medians of the same kits' views).
+VIEW_WIDTH = {"three_quarter": 0.985, "side": 0.73, "back": 0.99}
+# Restaging: a shot changed enough to matter (animation written for its old staging should be written again) when an
+# actor, prop or the camera moved more than RESTAGE_MOVE_PX frame pixels, or anything that isn't a position changed
+# (pose, view, height, timing past a frame, an action, the cast...).
+RESTAGE_MOVE_PX = 60.0
+RESTAGE_TIME_S = 1 / 30
+_GEO_PX = {"x": 1080.0, "y": 1920.0, "focus_x": 1080.0, "focus_y": 1920.0, "scale": 900.0, "depth_scale": 900.0}
+_ZOOM_PX = 960.0                     # a zoom change of 1.0 moves the frame's edge half a frame height
+_TIME_KEYS = {"start", "end", "t", "until", "enter_t", "at"}
+
+
+def kit_spec(job: Job) -> dict:
+    """The kit's plan (design_spec.json beside the story's design bible); {} for a job without one."""
+    if not job.bible:
+        return {}
     try:
-        ctx = series_ctx(job, cfg, bible, wdata, envelope, part, lines)
+        d = json.loads((prop_angles.kit_bible(job).parent / SPEC_FILE).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return d if isinstance(d, dict) else {}
+
+
+def _have(job: Job, rel: str | None) -> bool:
+    return bool(rel) and job.path(rel).is_file()
+
+
+def add_provisional(job: Job, bible: dict, spec: dict) -> dict:
+    """Add to `bible` (in memory) what the kit has planned but is not drawn in the job yet, so the planner and staging
+    can run before the drawings exist: set angles and props from the kit's plan (`spec`), poses the plan lists, and
+    the other angles (views.VIEWS) of every character whose front is drawn (the cast step always draws them). Each
+    gets geometry from the plan's numbers or from the front drawing (POSE_STANDIN, VIEW_WIDTH) and `provisional: True`.
+    Call it after the front's head was measured (build_ctx). Returns what was added: {"angles": ["setting/angle"],
+    "poses": ["id:pose"], "views": ["id@view"], "props": [id]} (empty lists left out)."""
+    from reelgen import poses as posemod
+    from reelgen import views as viewmod
+    out: dict = {"angles": [], "poses": [], "views": [], "props": []}
+    settings = {st["id"]: st for st in bible.get("settings") or []}
+    for sid, angs in (spec.get("angles") or {}).items():
+        st = settings.get(sid)
+        if st is None or not isinstance(angs, dict):
+            continue
+        for name, a in angs.items():
+            cur = (st.get("angles") or {}).get(name)
+            if (isinstance(cur, dict) and _have(job, cur.get("svg"))) or not isinstance(a, dict) or a.get("ground_y") is None:
+                continue
+            e = {"viewbox": list(a.get("viewbox") or SET_VIEWBOX), "ground_y": float(a["ground_y"]),
+                 "description": a.get("description") or "", "camera": camera_angles.camera_of(name, a),
+                 "heights_planned": list(a.get("heights") or []), "provisional": True}
+            for k in ("horizon_y", "depth"):
+                if a.get(k) is not None:
+                    e[k] = a[k]
+            if not isinstance(st.get("angles"), dict):
+                st["angles"] = {}
+            st["angles"][name] = e
+            out["angles"].append(f"{sid}/{name}")
+    spec_poses = spec.get("poses") or {}
+    for c in bible.get("characters") or []:
+        if not _have(job, c.get("svg")):
+            continue                      # nothing to stand in from: the cast step draws the front first
+        head = _head_bbox(c, "standing")
+        body = _body_bbox(c, "standing", None)
+        (vw, vh), (gx, gy) = pose_geometry(c, "standing")
+        fh = max(1.0, gy - min(float(body[1]), float(head[1])))
+        if not isinstance(c.get("views"), dict):
+            c["views"] = {}
+        for v in viewmod.VIEWS:
+            cur = c["views"].get(v)
+            if isinstance(cur, dict) and _have(job, cur.get("svg")):
+                continue
+            w = float(body[2]) * VIEW_WIDTH.get(v, 1.0)
+            c["views"][v] = {"viewbox": [vw, vh], "ground": [gx, gy], "provisional": True,
+                             "rig": {"head_bbox": [float(x) for x in head],
+                                     "bbox": [float(body[0]) + (float(body[2]) - w) / 2, float(body[1]), w, float(body[3])]}}
+            out["views"].append(f"{c['id']}@{v}")
+        stances = set(rigmod.bible_stances(c))
+        for pose in spec_poses.get(c["id"]) or []:
+            if pose not in POSE_STANDIN or pose in stances:
+                continue
+            cur = (c.get("poses") or {}).get(pose)
+            if isinstance(cur, dict) and _have(job, cur.get("svg")):
+                continue
+            cat = posemod.POSES.get(pose) or {}
+            (pw, ph), (px, py) = cat.get("viewbox") or (600, 900), cat.get("ground") or (300, 880)
+            k = POSE_STANDIN[pose]
+            top = float(py) - k["top"] * fh
+            hw, hh = (float(head[3]), float(head[2])) if pose == "lying" else (float(head[2]), float(head[3]))
+            bw = float(body[2]) * k["width"]
+            if not isinstance(c.get("poses"), dict):
+                c["poses"] = {}
+            c["poses"][pose] = {"viewbox": [float(pw), float(ph)], "ground": [float(px), float(py)], "provisional": True,
+                                "rig": {"head_bbox": [float(px) + k["head_dx"] * fh - hw / 2, top, hw, hh],
+                                        "bbox": [float(px) - bw / 2, top, bw, float(py) - top]}}
+            out["poses"].append(f"{c['id']}:{pose}")
+    lib = bible.get("props")
+    if lib is None or isinstance(lib, dict):
+        for pid, p in (spec.get("props") or {}).items():
+            cur = (lib or {}).get(pid)
+            if (isinstance(cur, dict) and _have(job, cur.get("svg"))) or not isinstance(p, dict):
+                continue
+            vb = [float(x) for x in (p.get("viewbox") or [100, 100])]
+            e = {"name": p.get("name") or pid, "description": p.get("name") or pid.replace("_", " "), "viewbox": vb,
+                 "ground": [float(x) for x in (p.get("ground") or [vb[0] / 2, vb[1]])], "provisional": True}
+            if (p.get("anchors") or {}).get("grip"):
+                e["grip"] = [vb[0] / 2, vb[1] / 2]        # holdable; the drawing says where
+            if lib is None:
+                lib = bible["props"] = {}
+            lib[pid] = e
+            out["props"].append(pid)
+    return {k: v for k, v in out.items() if v}
+
+
+def timing_key(lines: list[dict], duration: float) -> str:
+    """A short fingerprint of the line times (and length) a plan was made on."""
+    rows = sorted((str(ln.get("scene")), str(ln.get("i")), round(float(ln["start"]), 3), round(float(ln["end"]), 3))
+                  for ln in lines)
+    return hashlib.sha1(json.dumps([rows, round(float(duration), 3)]).encode()).hexdigest()[:16]
+
+
+def answer_id(data: dict) -> str:
+    return hashlib.sha1(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def _inputs(job: Job) -> dict:
+    return {"select": job.read_json("select.json"), "part": job.read_json("part.json"), "lines": series_lines(job),
+            "wdata": job.read_json("words.json"), "envelope": job.read_json("envelope.json"),
+            "bible": job.read_json("bible.json")}
+
+
+def _ctx(job: Job, cfg: dict, inp: dict, provisional_on: bool) -> dict:
+    try:
+        return series_ctx(job, cfg, inp["bible"], inp["wdata"], inp["envelope"], inp["part"], inp["lines"],
+                          provisional=kit_spec(job) if provisional_on else None)
     except ValueError as e:
         raise StageError(str(e)) from e
 
-    t0 = time.time()
-    llm = LLM(cfg, job.llm_dir)
-    # the studio's storyboard redo: a note on the current plan ("in shot s3, ..."); the previous shots go with it
-    note = (job.extra.get("plan_note") or "").strip() or None
-    previous = None
-    if note and job.path("plan.json").exists():
-        old = job.read_json("plan.json")
-        previous = {"shots": old.get("shots") or [], "emphasis": [{"id": c["id"], "word": c.get("emphasis") or ""}
-                                                                for c in old.get("captions") or []]}
-    data = plan_answer(llm, series_prompt_vars(select, bible, part, lines, ctx, cfg), ctx, cfg, note=note,
-                       previous=previous, say=lambda m: say(m, highlight=False))
+
+def staged_heights(shots: list[dict], ctx: dict, bible: dict) -> dict:
+    """What staging stood each low or high shot on (so a drawing that lands later is not shown on a staging made
+    without it): {"sets": ["setting/angle@height" drawn from there], "planned_sets": [... staged on set_spec's lines,
+    not drawn], "characters": ["id/view@height" drawn from there], "tilted": [... the eye-level figure tilted]}."""
+    sets = {st["id"]: st for st in bible.get("settings") or []}
+    out: dict = {"sets": set(), "planned_sets": set(), "characters": set(), "tilted": set()}
+    for s in shots:
+        h = camera_height.height_of(s)
+        if h == "eye":
+            continue
+        a = ((sets.get(s.get("setting")) or {}).get("angles") or {}).get(s.get("angle"))
+        key = f"{s.get('setting')}/{s.get('angle')}@{h}"
+        out["sets" if camera_height.set_entry(a if isinstance(a, dict) else None, h) else "planned_sets"].add(key)
+        for c in s.get("characters") or []:
+            bc = (ctx.get("characters") or {}).get(c.get("id"))
+            for v in camera_height.shot_views(s, c["id"]):
+                e = camera_height.char_entry(bc, v, h) if ctx.get("height_views_on") else None
+                rig = (e or {}).get("rig") or {}
+                out["characters" if rig.get("head_bbox") and rig.get("bbox") else "tilted"].add(f"{c['id']}/{v}@{h}")
+    return {k: sorted(v) for k, v in out.items() if v}
+
+
+def stage_answer(job: Job, cfg: dict, answer: dict, ctx: dict, inp: dict, extras: dict | None = None,
+                 previous: dict | None = None) -> dict:
+    """Everything code does after the planner answers, on `answer`: repairs, checks, staging, camera heights (with
+    what `extras` drew or could not: a height whose set failed goes back to eye level), prop sides, captions, cards.
+    Returns the plan (not written). When the checks fail on this geometry and there is a `previous` plan, its staging
+    is kept with those shots at eye level (as when a height could not be drawn) and the problems are listed in
+    `restage_problems`; without one the PlanProblems is raised."""
+    select, part, lines, bible = inp["select"], inp["part"], inp["lines"], inp["bible"]
+    duration = inp["envelope"]["duration"]
     repairs: list[dict] = []
     warnings: list[dict] = []
-    shots = check_series(data, ctx, log=repairs, warnings=warnings)
-    data = repair_answer(data, ctx)          # the repaired emphasis (and the rest) for the captions and draw_heights
-    # shots seen from low or high get their set (and characters) drawn from there, the first time (decision 0041)
-    heights = draw_heights(job, cfg, data, shots, ctx, say=lambda m: say(m, highlight=False))
-    if heights is not None:
-        shots = heights.pop("shots")
-    # props seen from another side get that side's drawing, drawn into the story's kit the first time (decision 0034)
-    angles = prop_angles.ensure(job, cfg, shots, say=lambda m: say(m, highlight=False))
+    heights = copy.deepcopy((extras or {}).get("heights")) or None
+    redrawn = bool(heights and (heights.get("drawn") or heights.get("failed_sets")))
+    if heights and heights.get("failed_sets"):
+        ctx["height_fallback"] = {tuple(k) for k in heights["failed_sets"]}
+    problems = None
+    try:
+        shots = check_series(copy.deepcopy(answer), ctx, log=repairs, warnings=warnings)
+    except ValueError as e:
+        if not previous or not previous.get("shots"):
+            raise
+        shots = copy.deepcopy(previous["shots"])
+        camera_height.normalize(shots, bool(ctx.get("height_on")) or bool(heights), ctx.get("height_fallback"))
+        repairs, warnings = list(previous.get("repairs") or []), list(previous.get("warnings") or [])
+        problems = list(getattr(e, "errs", None) or [str(e)])
+        if heights:
+            heights["restaged"] = " ".join(f"kept the first staging: {e}".split())[:300]
+    if heights and redrawn:
+        heights["fallback"] = [s["id"] for s in shots if s.get("camera_height_wanted")]
+    data = repair_answer(copy.deepcopy(answer), ctx)          # the repaired emphasis for the captions
+    # each placement's side of a prop (decision 0034), from the kit's props as plan_extras left them
+    prop_angles.apply(shots, json.loads(prop_angles.kit_bible(job).read_text(encoding="utf-8")).get("props") or {})
+    groups = caption_groups(ctx["words"], cfg)
     emph = {e["id"]: e["word"] for e in data["emphasis"] if e["word"].strip()}
     captions = [{"id": g["id"], "text": g["text"], "start": g["start"], "end": g["end"],
                  "words": [w["w"] for w in g["words"]], "emphasis": emph.get(g["id"])} for g in groups]
@@ -2523,11 +2672,223 @@ def run_series(job: Job, cfg: dict) -> None:
         plan["repairs"] = repairs
     if warnings:                         # style problems accepted after the retries (shot or scene, rule, problem)
         plan["warnings"] = warnings
-    if any(angles.values()):
-        plan["prop_angles"] = angles
+    props_rep = (extras or {}).get("props")
+    if props_rep and any(props_rep.values()):
+        plan["prop_angles"] = props_rep
     if heights and (heights.get("drawn") or heights.get("failed")):
         plan["camera_heights"] = heights
+    sh = staged_heights(shots, ctx, bible)
+    if sh:
+        plan["staged_heights"] = sh
+    if ctx.get("provisional"):           # staged on the kit's plan where these were not drawn yet
+        plan["provisional"] = ctx["provisional"]
+    if problems:
+        plan["restage_problems"] = problems
+    plan["answer_id"] = answer_id(answer)
+    return plan
+
+
+def plan_series(job: Job, cfg: dict, provisional: bool = False, say=None) -> dict:
+    """Ask the planner (with its retries) and stage its answer on the drawings the job has; with `provisional` also
+    on what the kit plans but has not drawn yet (add_provisional). Writes plan_raw.json (the answer) and plan.json,
+    and drops plan_extras.json (it belonged to the previous answer). Returns the plan."""
+    if say is None:
+        con = Console()
+        say = lambda m: con.print(m, highlight=False)  # noqa: E731
+    inp = _inputs(job)
+    ctx = _ctx(job, cfg, inp, provisional)
+    llm = LLM(cfg, job.llm_dir)
+    # the studio's storyboard redo: a note on the current plan ("in shot s3, ..."); the previous shots go with it
+    note = (job.extra.get("plan_note") or "").strip() or None
+    previous = None
+    if note and job.path("plan.json").exists():
+        old = job.read_json("plan.json")
+        previous = {"shots": old.get("shots") or [], "emphasis": [{"id": c["id"], "word": c.get("emphasis") or ""}
+                                                                for c in old.get("captions") or []]}
+    data = plan_answer(llm, series_prompt_vars(inp["select"], inp["bible"], inp["part"], inp["lines"], ctx, cfg), ctx,
+                       cfg, note=note, previous=previous, say=say)
+    job.path(EXTRAS_FILE).unlink(missing_ok=True)
+    job.write_json(RAW_FILE, {"id": answer_id(data), "answer": data, "provisional_on": bool(provisional),
+                              "provisional": ctx.get("provisional") or {},
+                              "timing": timing_key(inp["lines"], inp["envelope"]["duration"]), "note": note})
+    plan = stage_answer(job, cfg, data, ctx, inp)
     job.write_json("plan.json", plan)
+    return plan
+
+
+def plan_extras(job: Job, cfg: dict, say=None) -> dict:
+    """Draw what the plan uses and is missing, into the story's kit, all at once: set angles seen from low or high,
+    (rule cast.height-views) characters drawn from below or above, and the sides of props the shots turn (each prop
+    looked at first). Brings them into the part's bible. Never raises for a drawing that fails. Writes and returns
+    plan_extras.json: {"for": the answer's id, "heights": {"drawn", "failed", "failed_sets"} or None, "props":
+    {"looked_at", "drawn", "failed"}, "waiting": [[setting, angle, height]] (its eye-level angle isn't drawn yet: call
+    again once it is), "fallback_shots": shots that go back to eye level, "changed": restage should run}. Characters
+    from below or above are drawn for every low or high shot, also one whose set then fails (it runs alongside)."""
+    if say is None:
+        con = Console()
+        say = lambda m: con.print(m, highlight=False)  # noqa: E731
+    plan = job.read_json("plan.json")
+    raw = job.read_json(RAW_FILE) if job.path(RAW_FILE).is_file() else {}
+    shots = copy.deepcopy(plan.get("shots") or [])
+    st = scriptgen.strengths_of(cfg)
+    height_on = scriptgen.rule_on(st, camera_height.RULE)
+    views_on = height_on and scriptgen.rule_on(st, camera_height.VIEWS_RULE)
+    high = height_on and any(camera_height.height_of(s) != "eye" for s in shots)
+    tasks = {"props": lambda: prop_angles.draw(job, cfg, shots, say=say)}
+    if high:
+        tasks["sets"] = lambda: camera_height.draw_sets(job, cfg, shots, say=say)
+        if views_on:
+            tasks["views"] = lambda: camera_height.draw_views(job, cfg, shots, say=say)
+    with ThreadPoolExecutor(max_workers=len(tasks)) as pool:
+        futs = {k: pool.submit(f) for k, f in tasks.items()}
+        res = {k: f.result() for k, f in futs.items()}
+    props_out, pids, _lib = res["props"]
+    heights = None
+    if high:
+        sets = res["sets"]
+        heights = {"drawn": list(sets["drawn"]), "failed": dict(sets["failed"]),
+                   "failed_sets": [list(k) for k in sets["failed_sets"]]}
+        if "views" in res:
+            heights["drawn"] += res["views"]["drawn"]
+            heights["failed"].update(res["views"]["failed"])
+    src = prop_angles.kit_bible(job)
+    if src.resolve() != job.path("bible.json").resolve():
+        if high and (res["sets"]["needed"] or heights["drawn"]):
+            camera_height.refresh(job, src)
+        if pids:
+            prop_angles._refresh(job, src, pids)
+    failed = {tuple(k) for k in (heights or {}).get("failed_sets") or []}
+    rep = {"for": raw.get("id"), "heights": heights, "props": props_out,
+           "waiting": [list(k) for k in (res["sets"]["waiting"] if high else [])],
+           "fallback_shots": [s["id"] for s in shots
+                              if (s.get("setting"), s.get("angle"), camera_height.height_of(s)) in failed],
+           "changed": bool(any(props_out.values()) or (heights and (heights["drawn"] or heights["failed"])))}
+    job.write_json(EXTRAS_FILE, rep)
+    return rep
+
+
+def _leaves(node, path: str = ""):
+    """(path, value) of every leaf; list items with an id are keyed by it."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from _leaves(v, f"{path}.{k}" if path else str(k))
+    elif isinstance(node, list):
+        seen: dict = {}
+        for i, v in enumerate(node):
+            key = v.get("id") if isinstance(v, dict) and isinstance(v.get("id"), str) else i
+            n = seen[key] = seen.get(key, -1) + 1
+            yield from _leaves(v, f"{path}[{key}{f'#{n}' if n else ''}]")
+    else:
+        yield path, node
+
+
+def _num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def shot_changes(old: list[dict], new: list[dict]) -> dict[str, dict]:
+    """{shot id: {"moved_px", "fields", "matters"}} for every shot that differs between two stagings: how far (frame
+    px) its actors, props or camera moved, the fields that changed, and whether that is enough to matter
+    (RESTAGE_MOVE_PX, or any change that isn't a position; a shot added or removed always matters)."""
+    a = {s.get("id"): s for s in old or []}
+    b = {s.get("id"): s for s in new or []}
+    out: dict[str, dict] = {}
+    for sid in dict.fromkeys([*a, *b]):
+        if sid not in a or sid not in b:
+            out[sid] = {"moved_px": None, "fields": ["added" if sid not in a else "removed"], "matters": True}
+            continue
+        la, lb = dict(_leaves(a[sid])), dict(_leaves(b[sid]))
+        moved, geo, other = 0.0, [], []
+        for p in sorted(set(la) | set(lb)):
+            if p in la and p in lb:
+                x, y = la[p], lb[p]
+                if x == y:
+                    continue
+            else:
+                x = y = None
+            key = p.rsplit(".", 1)[-1]
+            if _num(x) and _num(y):
+                d = abs(float(y) - float(x))
+                if key in _GEO_PX or (key in ("from", "to") and p.startswith("camera.")):
+                    px = d * (_GEO_PX.get(key) or _ZOOM_PX)
+                    moved = max(moved, px)
+                    if px >= 0.5:
+                        geo.append(p)
+                    continue
+                if key in _TIME_KEYS and d <= RESTAGE_TIME_S:
+                    continue
+                if d < 1e-6:
+                    continue
+            other.append(p)
+        if not geo and not other:
+            continue
+        out[sid] = {"moved_px": round(moved, 1), "fields": (geo + other)[:20],
+                    "matters": moved > RESTAGE_MOVE_PX or bool(other)}
+    return out
+
+
+def _extras_left(job: Job, cfg: dict, shots: list[dict], extras: dict | None) -> list[str]:
+    """Drawings the restaged shots use that the kit has not got and plan_extras has not tried (or is waiting for)."""
+    kit = json.loads(prop_angles.kit_bible(job).read_text(encoding="utf-8"))
+    bdir = prop_angles.kit_bible(job).parent
+    hrep = (extras or {}).get("heights") or {}
+    tried = set((hrep.get("failed") or {})) | set(((extras or {}).get("props") or {}).get("failed") or {})
+    left = []
+    st = scriptgen.strengths_of(cfg)
+    if scriptgen.rule_on(st, camera_height.RULE):
+        for (sid, a), hs in camera_height.needed_sets(shots, kit.get("settings") or [], bdir).items():
+            left += [f"{sid}/{a}/{h}" for h in hs]
+        left += [f"{sid}/{a}/{h} (its angle is not drawn yet)"
+                 for sid, a, h in camera_height.waiting_sets(shots, kit.get("settings") or [], bdir)]
+        if scriptgen.rule_on(st, camera_height.VIEWS_RULE):
+            for cid, vs in camera_height.needed_views(shots, kit.get("characters") or [], bdir).items():
+                left += [f"{cid}/{v}@{h}" for v, h in vs]
+    lib = kit.get("props") or {}
+    left += [pid for pid in prop_angles.candidates(shots, lib) if not prop_angles.known(lib.get(pid))]
+    for pid, vs in prop_angles.needed(shots, lib).items():
+        left += [f"{pid}/{v}" for v in vs]
+    return [k for k in dict.fromkeys(left) if k.split(" ")[0] not in tried]
+
+
+def restage(job: Job, cfg: dict, sync: bool = True) -> dict:
+    """Stage the saved answer (plan_raw.json) again with the drawings the part has now, with no model call: everything
+    `stage_answer` does, with plan_extras.json's results. With `sync` the part's copy of the kit is brought up to date
+    first (s4_bible.sync_kit). Writes plan.json. Raises StageError when there is no saved answer or the part was
+    re-timed since (a new voice: plan it again). Returns {"changed": shot_changes(old, new), "redo": the shots whose
+    change matters, "provisional": what is still not drawn, "problems": checks that failed on the real geometry (the
+    old staging was kept), "extras_left": drawings the shots use that plan_extras has not made}."""
+    if not job.path(RAW_FILE).is_file():
+        raise StageError(f"{job.id}: no saved storyboard answer ({RAW_FILE}); plan the storyboard first")
+    raw = job.read_json(RAW_FILE)
+    if sync and job.bible:
+        from reelgen.stages import s4_bible
+        s4_bible.sync_kit(job)
+    inp = _inputs(job)
+    if raw.get("timing") and raw["timing"] != timing_key(inp["lines"], inp["envelope"]["duration"]):
+        raise StageError(f"{job.id}: the part was re-timed since its storyboard was planned (a new voice); plan it again")
+    previous = job.read_json("plan.json") if job.path("plan.json").is_file() else None
+    extras = job.read_json(EXTRAS_FILE) if job.path(EXTRAS_FILE).is_file() else None
+    if extras and extras.get("for") != raw.get("id"):
+        extras = None                      # drawn for another answer
+    ctx = _ctx(job, cfg, inp, bool(raw.get("provisional_on")))
+    plan = stage_answer(job, cfg, raw["answer"], ctx, inp, extras=extras, previous=previous)
+    job.write_json("plan.json", plan)
+    changes = shot_changes((previous or {}).get("shots") or [], plan["shots"])
+    return {"changed": changes, "redo": [sid for sid, c in changes.items() if c["matters"]],
+            "provisional": plan.get("provisional") or {}, "problems": plan.get("restage_problems") or [],
+            "extras_left": _extras_left(job, cfg, plan["shots"], extras)}
+
+
+def run_series(job: Job, cfg: dict) -> None:
+    """The storyboard step: plan on the drawings the job has, draw what the plan uses and is missing, then stage it
+    again on them (only when something was drawn, looked at or failed)."""
+    say = Console().print
+    t0 = time.time()
+    quiet = lambda m: say(m, highlight=False)  # noqa: E731
+    plan_series(job, cfg, provisional=False, say=quiet)
+    if plan_extras(job, cfg, say=quiet)["changed"]:
+        restage(job, cfg, sync=False)
+    shots = job.read_json("plan.json")["shots"]
 
     table = Table(title=f"plan v2 ({time.time() - t0:.0f}s)")
     for col in ("shot", "time", "scene", "in", "angle", "framing", "camera", "characters"):

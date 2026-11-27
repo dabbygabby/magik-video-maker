@@ -170,7 +170,8 @@ def depth_lines(settings: list[dict], cfg: dict | None = None) -> dict[tuple[str
     out = {}
     for st in settings or []:
         for name, a in (st.get("angles") or {}).items():
-            if not isinstance(a, dict) or not a.get("svg"):
+            # an angle the kit has planned but not drawn yet (s5_plan.add_provisional) is staged like a drawn one
+            if not isinstance(a, dict) or not (a.get("svg") or a.get("provisional")):
                 continue
             off = (_vb_h(a) - FRAME_H) / 2
             for h in DRAWN:
@@ -364,14 +365,13 @@ def tilt_css(height: str, n: dict | None = None, scale: float = 1.0) -> str | No
 
 
 # ------------------------------------------------------------------------------------------------ the storyboard
-def ensure(job, cfg: dict, shots: list[dict], views_on: bool = True, say=print) -> dict:
-    """After a storyboard is planned: draw the set angles the shots see from low or high that aren't drawn yet, then
-    (rule cast.height-views) the characters' drawings from below and above the shots show, into the story's kit so
-    every part shares them, and bring them into the part. Never fails the storyboard. Returns {"drawn": [...],
-    "failed": {key: why}, "failed_sets": [(setting, angle, height)]}: a height whose set could not be drawn sends its
-    shots back to eye level (the caller re-stages them)."""
+def draw_sets(job, cfg: dict, shots: list[dict], say=print) -> dict:
+    """Draw the set angles the shots see from low or high that aren't drawn yet, into the story's kit. Never raises.
+    Returns {"drawn", "failed": {key: why}, "failed_sets": [(setting, angle, height)], "needed", "waiting"}: `waiting`
+    lists heights of angles not drawn at eye level yet (a height is drawn from that drawing: ask again once it is
+    there). Nothing is copied into the part (`refresh` does that)."""
     from reelgen import design, prop_angles
-    out: dict = {"drawn": [], "failed": {}, "failed_sets": []}
+    out: dict = {"drawn": [], "failed": {}, "failed_sets": [], "needed": False, "waiting": []}
     src = prop_angles.kit_bible(job)
     bdir = src.parent
 
@@ -379,8 +379,10 @@ def ensure(job, cfg: dict, shots: list[dict], views_on: bool = True, say=print) 
         return json.loads(src.read_text(encoding="utf-8"))
 
     bible = load()
+    out["waiting"] = waiting_sets(shots, bible.get("settings") or [], bdir)
     need = needed_sets(shots, bible.get("settings") or [], bdir)
     if need:
+        out["needed"] = True
         try:
             res = design.ensure_set_heights(src, cfg, need)
             out["drawn"] += sorted(res["done"])
@@ -390,21 +392,64 @@ def ensure(job, cfg: dict, shots: list[dict], views_on: bool = True, say=print) 
         bible = load()
     missing = needed_sets(shots, bible.get("settings") or [], bdir)
     out["failed_sets"] = sorted((sid, a, h) for (sid, a), hs in missing.items() for h in hs)
-    if views_on:
-        gone = set(out["failed_sets"])
-        live = [s for s in shots if (s.get("setting"), s.get("angle"), height_of(s)) not in gone]
-        vneed = needed_views(live, bible.get("characters") or [], bdir)
-        if vneed:
-            try:
-                res = design.ensure_height_views(src, cfg, vneed)
-                out["drawn"] += sorted(res["done"])
-                out["failed"].update(res["failed"])
-            except Exception as e:  # noqa: BLE001 - a character without its drawing is tilted instead
-                out["failed"].update({f"{cid}/{v}@{h}": str(e) for cid, vs in vneed.items() for v, h in vs})
-    if src.resolve() != job.path("bible.json").resolve() and (need or out["drawn"]):
-        refresh(job, src)
     for k, v in out["failed"].items():
         say(f"· camera height {k}: {v}")
+    return out
+
+
+def draw_views(job, cfg: dict, shots: list[dict], skip_sets=(), say=print) -> dict:
+    """Rule cast.height-views: draw the characters' drawings from below and above that the shots show, into the
+    story's kit, leaving out shots on a (setting, angle, height) in `skip_sets`. Never raises. Returns {"drawn",
+    "failed"}."""
+    from reelgen import design, prop_angles
+    out: dict = {"drawn": [], "failed": {}}
+    src = prop_angles.kit_bible(job)
+    gone = {tuple(k) for k in skip_sets or ()}
+    live = [s for s in shots if (s.get("setting"), s.get("angle"), height_of(s)) not in gone]
+    vneed = needed_views(live, json.loads(src.read_text(encoding="utf-8")).get("characters") or [], src.parent)
+    if vneed:
+        try:
+            res = design.ensure_height_views(src, cfg, vneed)
+            out["drawn"] += sorted(res["done"])
+            out["failed"].update(res["failed"])
+        except Exception as e:  # noqa: BLE001 - a character without its drawing is tilted instead
+            out["failed"].update({f"{cid}/{v}@{h}": str(e) for cid, vs in vneed.items() for v, h in vs})
+    for k, v in out["failed"].items():
+        say(f"· camera height {k}: {v}")
+    return out
+
+
+def waiting_sets(shots: list[dict], settings: list[dict], bdir: Path | None = None) -> list[tuple[str, str, str]]:
+    """(setting, angle, height) of the shots' low and high angles whose eye-level drawing isn't there yet."""
+    by_id = {st["id"]: st for st in settings or []}
+    out = set()
+    for s in shots:
+        h = height_of(s)
+        if h == "eye":
+            continue
+        a = ((by_id.get(s.get("setting")) or {}).get("angles") or {}).get(s.get("angle"))
+        drawn = isinstance(a, dict) and a.get("svg") and (bdir is None or (Path(bdir) / a["svg"]).is_file())
+        if not drawn:
+            out.add((s.get("setting"), s.get("angle"), h))
+    return sorted(out)
+
+
+def ensure(job, cfg: dict, shots: list[dict], views_on: bool = True, say=print) -> dict:
+    """Draw the set angles the shots see from low or high that aren't drawn yet, then (rule cast.height-views) the
+    characters' drawings from below and above the shots show, into the story's kit so every part shares them, and
+    bring them into the part. Never fails. Returns {"drawn": [...], "failed": {key: why}, "failed_sets": [(setting,
+    angle, height)]}: a height whose set could not be drawn sends its shots back to eye level (the caller re-stages
+    them). The storyboard runs the two at once instead (s5_plan.plan_extras)."""
+    from reelgen import prop_angles
+    sets = draw_sets(job, cfg, shots, say=say)
+    out: dict = {"drawn": list(sets["drawn"]), "failed": dict(sets["failed"]), "failed_sets": sets["failed_sets"]}
+    if views_on:
+        vs = draw_views(job, cfg, shots, skip_sets=sets["failed_sets"], say=say)
+        out["drawn"] += vs["drawn"]
+        out["failed"].update(vs["failed"])
+    src = prop_angles.kit_bible(job)
+    if src.resolve() != job.path("bible.json").resolve() and (sets["needed"] or out["drawn"]):
+        refresh(job, src)
     return out
 
 

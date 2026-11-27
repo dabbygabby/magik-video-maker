@@ -234,6 +234,24 @@ def test_failures_collected(story, planner, monkeypatch):
     assert "Planned part 2" in steps
 
 
+def test_the_run_entry_points(story, planner, monkeypatch):
+    """plan asks the planner on the kit's plan (no extras, no restage); extras and restage run per part."""
+    from reelgen.stages import s5_plan
+    add_part2(story)
+    calls = []
+    monkeypatch.setattr(s5_plan, "plan_series", lambda job, cfg, provisional=False: calls.append(("plan", job.id, provisional)))
+    monkeypatch.setattr(s5_plan, "plan_extras", lambda job, cfg: calls.append(("extras", job.id)) or {"changed": False})
+    monkeypatch.setattr(s5_plan, "restage", lambda job, cfg: calls.append(("restage", job.id)) or {"redo": []})
+    raw = raw_of(story)
+    steps = []
+    sb.plan(raw, {}, None, steps.append)
+    assert sorted(calls) == [("plan", f"{story.id}-p1", True), ("plan", f"{story.id}-p2", True)]
+    assert [c[0] for c in planner] == ["bible", "bible"]          # the part's copy of the kit, no plan stage
+    assert sb.extras(raw, {}, steps.append) == {1: {"changed": False}, 2: {"changed": False}}
+    assert sb.restage(raw, {}, steps.append) == {1: {"redo": []}, 2: {"redo": []}}
+    assert "Restage: part 2 done" in steps
+
+
 def test_route(story):
     r = TestClient(server.app).get(f"/api/stories/{story.id}/storyboard")
     assert r.status_code == 200

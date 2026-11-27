@@ -8,6 +8,10 @@ estimated from the script (`write_estimated_timing`), and the voice step re-time
 (`s5_plan`, optionally with a note so only what the note asks changes) and drops the later stages' outputs so the
 animation is rebuilt from the new plan. `storyboard_view` places each shot's set, actors and props with the same
 formula the composer uses, so the browser can draw the frame without rendering anything.
+
+For a run that starts each piece as soon as its inputs exist, the step also comes in three pieces (`plan`, `extras`,
+`restage`, below): planning before every set, prop and pose is drawn, drawing the extras the plan uses on the side,
+and staging again on the real drawings with no model call. `run_storyboard` is the three in order.
 """
 from __future__ import annotations
 
@@ -20,7 +24,7 @@ from reelgen import acting, camera_height
 from reelgen import job as jobmod
 from reelgen import pipeline, prop_angles, retention, rule_checks
 from reelgen.job import Job, StageError
-from reelgen.stages import series_part
+from reelgen.stages import s5_plan, series_part
 from reelgen.stages.s3_words import build_sentences
 from reelgen.studio import stories, story_audio
 from reelgen.studio.schemas import (
@@ -101,7 +105,10 @@ def write_estimated_timing(job: Job, cfg: dict) -> None:
                                      "values": [0.0] * frames})
 
 
-def _plan_part(story_id: str, bible: str | None, part: int, cfg: dict, note: str | None) -> None:
+def _plan_part(story_id: str, bible: str | None, part: int, cfg: dict, note: str | None,
+               provisional: bool = False) -> None:
+    """Plan one part: the whole step (s5_plan.run: plan, extras, restage), or with `provisional` only the planner's
+    answer staged on what is drawn plus the kit's plan for the rest (s5_plan.plan_series)."""
     job = story_audio._job_for(story_id, part, bible)
     series_part.run(job, cfg)
     if not story_audio.voice_matches(job):   # not voiced yet, or voiced from older wording: plan on the estimate
@@ -113,7 +120,10 @@ def _plan_part(story_id: str, bible: str | None, part: int, cfg: dict, note: str
         job.extra.pop("plan_note", None)
     job.save()
     try:
-        pipeline.stage_module(job, "plan").run(job, cfg)
+        if provisional:
+            s5_plan.plan_series(job, cfg, provisional=True)
+        else:
+            pipeline.stage_module(job, "plan").run(job, cfg)
     finally:
         job.extra.pop("plan_note", None)
         job.save()
@@ -153,6 +163,84 @@ def run_storyboard(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[
                 errors.append(f"part {n}: {e}")
     if errors:
         raise StageError("Couldn't plan " + "; ".join(errors))
+
+
+# ---------------------------------------------------------------------------------------------------- for the run
+# The storyboard in three pieces, for a run that starts each one as soon as its inputs exist. Every part runs side by
+# side; each piece touches only its own part's folder (work/<story>-p<N>/) and, for `extras`, the story's kit. None
+# deletes anything another step writes, except `plan`, which drops the part's animation and render (they were made from
+# the old plan). Call `plan` after the part's voice is made (or with none being made): it writes estimated line times
+# when the part has no voice that matches the script.
+
+
+def _each_part(raw: dict[str, Any], what: str, fn: Callable[[Job], Any], step: Step) -> dict[int, Any]:
+    story_id = raw["id"]
+    parts = [int(p["part"]) for p in _script_parts(story_id)]
+    out: dict[int, Any] = {}
+    errors: list[str] = []
+    with ThreadPoolExecutor(max_workers=len(parts)) as pool:
+        futures = {n: pool.submit(lambda n=n: fn(Job.load(_pdir(story_id, n).name))) for n in parts}
+        for n, fut in futures.items():
+            try:
+                out[n] = fut.result()
+                step(f"{what}: part {n} done")
+            except Exception as e:  # noqa: BLE001 - reported together below
+                errors.append(f"part {n}: {e}")
+    if errors:
+        raise StageError(f"Couldn't {what.lower()} " + "; ".join(errors))
+    return out
+
+
+def plan(raw: dict[str, Any], cfg: dict, note: str | None = None, step: Step = print) -> None:
+    """Ask the planner for every part, before the kit is fully drawn: what is drawn is used, what the kit's plan
+    (design_spec.json) promises stands in for the rest (marked `provisional` in the plan). Needs the story's script,
+    the cast's front drawings and the kit's plan. No extras are drawn.
+
+    Reads: work/<story>/script.json; the part's job.json, voice files (audio_voice.wav, lines.json, words.json, to
+    tell whether its voice matches the script); the kit's bible.json, design_spec.json and drawings. Writes, in the
+    part's folder: job.json, part.json, select.json, transcript.json; lines.json, words.json, envelope.json only when
+    the part has no matching voice (estimated times); bible.json, characters/, props/, sets/ (its copy of the kit and
+    the preview PNGs); llm/ (the planner's calls); plan_raw.json, plan.json. Deletes plan_extras.json and the
+    animation and render outputs (composition/, compose.json, qa/, render.json)."""
+    note = (note or "").strip() or None
+    story_id, bible = raw["id"], raw.get("bible")
+    parts = [int(p["part"]) for p in _script_parts(story_id)]
+    step(f"Planning {len(parts)} part(s) on the kit's plan")
+    errors: list[str] = []
+    with ThreadPoolExecutor(max_workers=len(parts)) as pool:
+        futures = {n: pool.submit(_plan_part, story_id, bible, n, cfg, note, True) for n in parts}
+        for n, fut in futures.items():
+            try:
+                fut.result()
+                step(f"Planned part {n}")
+            except Exception as e:  # noqa: BLE001 - reported together below
+                errors.append(f"part {n}: {e}")
+    if errors:
+        raise StageError("Couldn't plan " + "; ".join(errors))
+
+
+def extras(raw: dict[str, Any], cfg: dict, step: Step = print) -> dict[int, dict]:
+    """Draw what each part's plan uses and is missing (sets and characters seen from low or high, prop sides), all at
+    once, into the story's kit (s5_plan.plan_extras). Call it once the set angles the plan's low and high shots stand
+    on are drawn (heights of an angle not drawn yet come back in `waiting`); call `restage` after it. Returns {part:
+    report} (`fallback_shots`: shots that go back to eye level; `changed`: restage has something to do).
+
+    Reads: the part's plan.json, plan_raw.json; the kit's bible.json and drawings. Writes: the kit's bible.json (under
+    the design module's lock, so only safe beside other drawing steps in the same process), its sets/, characters/,
+    props/ and llm/; the part's bible.json and the new drawings copied into its folder; plan_extras.json."""
+    return _each_part(raw, "Draw the extras", lambda job: s5_plan.plan_extras(job, cfg), step)
+
+
+def restage(raw: dict[str, Any], cfg: dict, step: Step = print) -> dict[int, dict]:
+    """Stage every part's saved answer again on the drawings there are now, with no model call (s5_plan.restage):
+    the part's copy of the kit is synced first. Returns {part: {"changed", "redo", "provisional", "problems",
+    "extras_left"}}: `redo` lists the shots whose staging changed enough that animation written for them should be
+    written again (s5_plan.RESTAGE_MOVE_PX), `provisional` what is still not drawn.
+
+    Reads: the kit's bible.json and drawings; the part's plan_raw.json, plan_extras.json, plan.json, part.json,
+    select.json, lines.json, words.json, envelope.json, bible.json. Writes, in the part's folder: bible.json and its
+    copies of the kit's drawings (s4_bible.sync_kit, which may also write kit_geometry.json), plan.json."""
+    return _each_part(raw, "Restage", lambda job: s5_plan.restage(job, cfg), step)
 
 
 # ---------------------------------------------------------------------------------------------------- the view
