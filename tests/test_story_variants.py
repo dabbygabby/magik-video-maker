@@ -470,3 +470,81 @@ def test_an_error_naming_no_shot_goes_to_the_opening_shots(book, fakes, monkeypa
     assert len(redone) == 1 and sorted(redone[0]) == sorted(f"shot {s}" for s in meta["asked"])
     assert all(any("baloo 2" in line for line in v) for v in redone[0].values())
     assert not set(meta["reused"]) & {k[5:] for k in redone[0]}                     # reused shots are never re-asked
+
+
+# ---------------------------------------------------------------- one bad opening shot never fails the variant
+def test_a_rejected_opening_shot_plays_plain_and_the_variant_is_made(book, fakes, monkeypatch):
+    real = s6_compose._ask_part
+
+    def ask_part(llm, name, variables, schema, cfg, kind, pid, part_problems, cache_dir=None, note=None):
+        if pid == "a":
+            raise s6_compose.PartRejected("bad", {"props": "", "fg": "", "fx": "", "js": "k.el('#gone')"},
+                                          ["shot a js: k lookup '#gone' finds nothing: #gone is not in this shot"])
+        return real(llm, name, variables, schema, cfg, kind, pid, part_problems, cache_dir, note)
+    monkeypatch.setattr(s6_compose, "_ask_part", ask_part)
+    vdir, _ = make(book)
+    meta = json.loads((vdir / "compose.json").read_text())
+    assert [w["part"] for w in meta["part_warnings"]] == ["shot a"]
+    assert meta["part_warnings"][0]["fallback"] == "played plain"
+    assert any(w["code"] == "part_fallback" for w in meta["warnings"])
+    js = {s["id"]: s["js"] for s in json.loads((vdir / "creative_r0.json").read_text())["shots"]}
+    assert js["a"] == "" and js["bh1"] == "NEW-bh1" and js["b"] == "JS-b"
+    assert json.loads((vdir / "variant.json").read_text())["status"] == "made"
+
+
+def test_every_opening_call_failing_is_the_model_not_a_shot(book, fakes, monkeypatch):
+    def ask_part(*a, **k):
+        raise s6_compose.PartRejected("session limit")
+    monkeypatch.setattr(s6_compose, "_ask_part", ask_part)
+    with pytest.raises(Exception, match="No opening shot could be asked"):
+        make(book)
+
+
+def test_a_failed_fix_keeps_the_shot_and_a_still_blamed_opening_shot_plays_plain(book, fakes, monkeypatch):
+    err = {"lint": {"findings": [{"code": "x", "severity": "error", "message": "boom", "selector": "#a-cam"}]}}
+    reports = [err, err, err, {}]
+    monkeypatch.setattr(render, "check", lambda cfg, project, timeout=None: reports.pop(0))
+    redone = []
+
+    def redo(llm, cfg, kit, creative, groups):
+        redone.append(sorted(groups))
+        return creative, [], [{"part": k, "reason": "no"} for k in groups]       # every fix fails
+    from reelgen.stages import s7_qa
+    monkeypatch.setattr(s7_qa, "redo_parts", redo)
+    vdir, _ = make(book)
+    assert redone == [["shot a"], ["shot a"]] and not reports
+    meta = json.loads((vdir / "compose.json").read_text())
+    assert [w["part"] for w in meta["part_warnings"]] == ["shot a"] and "boom" in meta["part_warnings"][0]["reason"]
+    assert fakes.composed[-1][1]["a"] == "" and fakes.composed[-1][1]["b"] == "JS-b"
+
+
+def test_an_error_in_a_reused_shot_is_not_sent_to_the_opening(book, fakes, monkeypatch):
+    err = {"lint": {"findings": [{"code": "x", "severity": "error", "message": "boom", "selector": "#b-cam"}]}}
+    monkeypatch.setattr(render, "check", lambda cfg, project, timeout=None: err)
+    redone = []
+
+    def redo(llm, cfg, kit, creative, groups):
+        redone.append(groups)
+        return creative, [], []
+    from reelgen.stages import s7_qa
+    monkeypatch.setattr(s7_qa, "redo_parts", redo)
+    with pytest.raises(Exception, match="still has errors"):
+        make(book)
+    assert redone == []
+
+
+def test_render_uses_the_video_made_with_the_animation(book, fakes, renders):
+    out = book.main / f"{book.main.name}.mp4"
+    out.write_bytes(b"mp4")
+    index = book.main / "composition" / "index.html"
+    (book.main / "video.json").write_text(json.dumps({"path": out.name, "page_mtime_ns": index.stat().st_mtime_ns,
+                                                      "verify": {"duration": 6.0}}))
+    sv.render_video(book.id, 1, None, {"fps": 30}, lambda s: None)
+    r = json.loads((book.main / "render.json").read_text())
+    assert renders == [] and r["status"] == "done" and r["reused_video"] and r["seconds"] == 0.0
+    # a page built again since is rendered again
+    index.write_text("<html>new</html>")
+    st = index.stat()
+    os.utime(index, ns=(st.st_atime_ns, st.st_mtime_ns + 10**9))
+    sv.render_video(book.id, 1, None, {"fps": 30}, lambda s: None)
+    assert len(renders) == 1 and "reused_video" not in json.loads((book.main / "render.json").read_text())

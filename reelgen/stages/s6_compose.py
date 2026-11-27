@@ -1,5 +1,8 @@
 """S6: the creative layer (settings art, props, per-shot choreography) written by the model,
-assembled with the deterministic kit shell (reelgen.composer) and checked with HyperFrames."""
+assembled with the deterministic kit shell (reelgen.composer) and checked with HyperFrames.
+
+Two halves: write_shots (the model calls; needs the plan and the bible's text only) and assemble_and_check (the
+drawings, audio, page, check and fix rounds). run() is both."""
 from __future__ import annotations
 
 import hashlib
@@ -9,6 +12,7 @@ import json
 import re
 import shutil
 import time
+import concurrent.futures
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
@@ -248,16 +252,22 @@ def _brief(items: list[dict], n: int = 30) -> list[dict]:
             for f in items[:n]]
 
 
-def _keep_iteration(job: Job, cfg: dict, project, rnd: int, times: list[float],
-                    errors: list[dict], warnings: list[dict], dur: float = 0.0) -> list[Path]:
-    """Keep each round's check result and shot-midpoint stills in iterations/r<n>/, because assemble()
-    wipes composition/ every round. Stills are best-effort: a broken round may not snapshot. Returns the stills."""
+def _keep_check(job: Job, rnd: int, errors: list[dict], warnings: list[dict]) -> Path:
+    """iterations/r<n>/ holding that round's check result only."""
     out = job.path(f"iterations/r{rnd}")
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     (out / "check.json").write_text(json.dumps(
         {"round": rnd, "errors": _brief(errors), "warnings": _brief(warnings)}, ensure_ascii=False, indent=2))
+    return out
+
+
+def _keep_iteration(job: Job, cfg: dict, project, rnd: int, times: list[float],
+                    errors: list[dict], warnings: list[dict], dur: float = 0.0) -> list[Path]:
+    """Keep each round's check result and shot-midpoint stills in iterations/r<n>/, because assemble()
+    wipes composition/ every round. Stills are best-effort: a broken round may not snapshot. Returns the stills."""
+    out = _keep_check(job, rnd, errors, warnings)
     try:
         return render.snapshot(cfg, project, times, out, timeout=render.scaled_timeout(300, dur, 2))
     except StageError as e:
@@ -629,41 +639,132 @@ def reuse_mode(job: Job) -> str | None:
     return m if m in REUSE_MODES else None
 
 
-def run(job: Job, cfg: dict) -> None:
-    _composer = importlib.import_module("reelgen.composer")   # looked up at run time: tests stand in for the shell
-    assemble, _part_problems = _composer.assemble, _composer.part_problems
-    shot_context = getattr(_composer, "shot_context", lambda plan, settings, sid: {})
+# ---------------------------------------------------------------- the two halves of the step
+# write_shots asks the model for every part (it needs the plan and the bible's text only) and saves them in
+# SHOTS_FILE; assemble_and_check syncs the drawings, builds the page, checks it, runs the fix rounds and writes
+# compose.json. run() calls both.
+SHOTS_FILE = "compose_shots.json"
+VIDEO_FILE = "video.json"        # an MP4 rendered from the checked page, with the page it shows (see assemble_and_check)
 
-    console = Console()
-    say = console.print
-    plan = job.read_json("plan.json")
-    bible = job.read_json("bible.json")
-    kit = (ROOT / "docs" / "compose-kit.md").read_text()
 
-    shots_plan = plan["shots"]
-    workers = max(1, int(cfg.get("compose_workers", 8)))
-    shot_ids = [s["id"] for s in shots_plan]
-    used_sets = []
-    for s in shots_plan:
-        if s.get("setting") not in used_sets:
-            used_sets.append(s.get("setting"))
-    bsets = {s["id"]: s for s in bible["settings"]}
-    from reelgen import styles
-    base = {"kit": kit, "story": bible["story"], "style": bible["style"],
-            "motion_rules": styles.section(styles.direction(bible), "Motion")}
+def _composer():
+    return importlib.import_module("reelgen.composer")   # looked up at run time: tests stand in for the shell
 
-    llm = LLM(cfg, job.llm_dir)
-    compose_note = (job.extra.get("compose_note") or "").strip() or None   # the studio's "redo with a note"
-    note_tail = f"\n\nNOTE: {compose_note}" if compose_note else ""
-    parts: dict[str, dict] = {}
-    settings: dict[str, dict] = {}
-    shots: dict[str, dict] = {}
-    keys: dict[str, str] = {}                 # part key -> the key of the prompt it was first asked with
+
+def kit_spec(job: Job) -> dict | None:
+    """The story's kit plan (design_spec.json next to the kit bible), or None."""
+    if not job.bible:
+        return None
+    p = Path(job.bible)
+    p = p if p.is_absolute() else ROOT / p
+    try:
+        spec = json.loads((p.parent / "design_spec.json").read_text())
+    except (OSError, ValueError):
+        return None
+    return spec if isinstance(spec, dict) else None
+
+
+def promised_angles(job: Job, bible: dict) -> tuple[dict[str, set[str]], dict[str, set[str]]]:
+    """({setting: angles the bible has}, {setting: angles the bible or the kit plan has}). A planned angle counts as
+    drawn before its picture exists: the kit draws it, never the model."""
+    drawn = {s["id"]: set((s.get("angles") or {}).keys()) for s in bible.get("settings") or [] if s.get("id")}
+    promised = {k: set(v) for k, v in drawn.items()}
+    for sid, angles in ((kit_spec(job) or {}).get("angles") or {}).items():
+        if isinstance(angles, dict):
+            promised.setdefault(sid, set()).update(angles)
+    return drawn, promised
+
+
+class _Prompts:
+    """Every part prompt the plan needs, as write_shots asks them (also used by stale_shots)."""
+
+    def __init__(self, job: Job, cfg: dict, plan: dict, bible: dict, render_prompt, kit: str | None = None):
+        from reelgen import styles
+        self.cfg, self.plan, self.bible, self.render_prompt = cfg, plan, bible, render_prompt
+        self.shots_plan = plan["shots"]
+        kit = kit if kit is not None else (ROOT / "docs" / "compose-kit.md").read_text()
+        self.base = {"kit": kit, "story": bible["story"], "style": bible["style"],
+                     "motion_rules": styles.section(styles.direction(bible), "Motion")}
+        self.note = (job.extra.get("compose_note") or "").strip() or None   # the studio's "redo with a note"
+        self.note_tail = f"\n\nNOTE: {self.note}" if self.note else ""
+        self.used_sets: list = []
+        for s in self.shots_plan:
+            if s.get("setting") not in self.used_sets:
+                self.used_sets.append(s.get("setting"))
+        self.bsets = {s["id"]: s for s in bible["settings"]}
+        drawn, promised = promised_angles(job, bible)
+
+        def by_angles(angles, sid):
+            used = [s for s in self.shots_plan if s.get("setting") == sid]
+            return bool(used) and all(s.get("angle") in angles.get(sid, ()) for s in used)
+
+        # a setting whose used angles all exist (or are planned) is drawn by the kit, so the model is not asked
+        self.skipped = [sid for sid in self.used_sets if by_angles(promised, sid)]
+        self.on_promise = [sid for sid in self.skipped if not by_angles(drawn, sid)]
+        self.asked = [sid for sid in self.used_sets if sid not in self.skipped]
+
+    def setting_vars(self, sid) -> dict:
+        used = [s for s in self.shots_plan if s.get("setting") == sid]
+        return dict(self.base, setting=self.bsets.get(sid, {"id": sid}), setting_id=sid, shots=[
+            {"id": s["id"], "start": s["start"], "end": s["end"], "framing": s.get("framing"),
+             "camera": s.get("camera"), "beat": s.get("beat"),
+             "props": [p.get("description") or p.get("id") for p in s.get("props", [])],
+             "fx": s.get("fx", [])} for s in used])
+
+    def setting_key(self, sid) -> str:
+        return part_cache_key(self.cfg, self.render_prompt("s6_setting", self.setting_vars(sid)))
+
+    def shot_vars(self, i, setting_html) -> dict:
+        return shot_variables(self.base, self.plan, self.bible, i, setting_html, self.cfg)
+
+    def shot_key(self, i, setting_html) -> str:
+        return part_cache_key(self.cfg, self.render_prompt("s6_shot", self.shot_vars(i, setting_html)) + self.note_tail)
+
+
+def _keep_rejected(job: Job, kind: str, pid: str, e: Exception) -> str | None:
+    """The model's rejected answer, kept on disk for later study."""
+    data = getattr(e, "data", None)
+    if data is None:
+        return None
+    d = job.path("compose_parts") / "rejected"
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / f"{kind}_{re.sub(r'[^A-Za-z0-9_.-]', '_', pid)}.json"
+    p.write_text(json.dumps({"part": f"{kind} {pid}", "problems": getattr(e, "problems", []), "error": str(e),
+                             "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "data": data}, ensure_ascii=False, indent=1))
+    return rel(p)
+
+
+def _part_checker(plan: dict, settings: dict):
+    _c = _composer()
+    shot_context = getattr(_c, "shot_context", lambda plan, settings, sid: {})
 
     def part_problems(kind, pid, part):
         # a shot's literal k.el lookups may also target its set art (and merged shots share a DOM): see shot_context
         ctx = shot_context(plan, settings, pid) if kind == "shot" else {}
-        return _part_problems(kind, pid, part, **ctx)
+        return _c.part_problems(kind, pid, part, **ctx)
+    return part_problems
+
+
+def write_shots(job: Job, cfg: dict) -> dict:
+    """The model half: every setting and shot the plan needs (a part whose prompt is unchanged is reused, see
+    reuse_mode), one bad part salvaged or played plain. Reads plan.json, bible.json (text only), the kit plan
+    (design_spec.json, for the set angles it promises), docs/compose-kit.md, the prompts and compose_parts/; needs no
+    drawing and no audio. Writes compose_parts/ (each answer), creative_r0.json and SHOTS_FILE. Returns SHOTS_FILE's
+    content."""
+    say = Console().print
+    plan = job.read_json("plan.json")
+    bible = job.read_json("bible.json")
+    llm = LLM(cfg, job.llm_dir)
+    pr = _Prompts(job, cfg, plan, bible, llm.render_prompt)
+    shots_plan = pr.shots_plan
+    workers = max(1, int(cfg.get("compose_workers", 8)))
+    shot_ids = [s["id"] for s in shots_plan]
+    compose_note = pr.note
+    parts: dict[str, dict] = {}
+    settings: dict[str, dict] = {}
+    shots: dict[str, dict] = {}
+    keys: dict[str, str] = {}                 # part key -> the key of the prompt it was first asked with
+    part_problems = _part_checker(plan, settings)
 
     store = PartStore(job.path("compose_parts"))
     mode = reuse_mode(job)
@@ -671,28 +772,14 @@ def run(job: Job, cfg: dict) -> None:
     was_finished = store.finished
     store.set_finished(False)
 
-    # 1. settings. A setting whose used angles all exist in the bible is drawn by the kit from the angle SVGs
-    # (kit v2), so the model is not asked for its art.
-    def drawn_by_angles(sid):
-        angles = (bsets.get(sid) or {}).get("angles") or {}
-        used = [s for s in shots_plan if s.get("setting") == sid]
-        return bool(used) and all(s.get("angle") in angles for s in used)
-
-    def setting_vars(sid):
-        used = [s for s in shots_plan if s.get("setting") == sid]
-        return dict(base, setting=bsets.get(sid, {"id": sid}), setting_id=sid, shots=[
-            {"id": s["id"], "start": s["start"], "end": s["end"], "framing": s.get("framing"),
-             "camera": s.get("camera"), "beat": s.get("beat"),
-             "props": [p.get("description") or p.get("id") for p in s.get("props", [])],
-             "fx": s.get("fx", [])} for s in used])
-
-    skipped = [sid for sid in used_sets if drawn_by_angles(sid)]
-    for sid in skipped:
+    # 1. settings
+    for sid in pr.skipped:
         settings[sid] = {"css": "", "html": "", "notes": "drawn from the bible's set angles"}
         parts[f"setting {sid}"] = {"seconds": 0, "attempts": 0, "skipped": True}
-        say(f"setting {sid}: drawn from set angles, no model call")
-    asked = [sid for sid in used_sets if sid not in skipped]
-    set_vars = {sid: setting_vars(sid) for sid in asked}
+        say(f"setting {sid}: drawn from set angles" + (" (planned, not drawn yet)" if sid in pr.on_promise else "")
+            + ", no model call")
+    asked = pr.asked
+    set_vars = {sid: pr.setting_vars(sid) for sid in asked}
     for sid in asked:
         keys[f"setting {sid}"] = part_cache_key(cfg, llm.render_prompt("s6_setting", set_vars[sid]))
     hits: dict[str, dict] = {}
@@ -702,32 +789,16 @@ def run(job: Job, cfg: dict) -> None:
             if rec:
                 hits[f"setting {sid}"] = rec
 
-    def shot_vars(i, setting_html):
-        return shot_variables(base, plan, bible, i, setting_html, cfg)
-
     if mode == "auto" and was_finished and len(hits) == len(asked):
         # every setting is unchanged: would every shot be reused too? Then this is a plain "do it again": fresh
         known = {**{sid: (hits[f"setting {sid}"]["data"]) for sid in asked}, **settings}
-        if all((rec := store.read("shot", shots_plan[i]["id"])) and rec.get("key") == part_cache_key(
-                cfg, llm.render_prompt("s6_shot", shot_vars(i, known[shots_plan[i].get("setting")].get("html", "")))
-                + note_tail) for i in range(len(shots_plan))):
+        if all((rec := store.read("shot", shots_plan[i]["id"])) and rec.get("key") == pr.shot_key(
+                i, known[shots_plan[i].get("setting")].get("html", "")) for i in range(len(shots_plan))):
             reuse, hits = False, {}
             say("compose: nothing changed since the last run, so every part is redone (fresh visuals)")
 
     part_warnings: list[dict] = []           # parts that play a fallback, with why (compose.json, the studio)
     call_failures: list[str] = []            # parts whose call failed outright (no answer to judge)
-    rejected_dir = job.path("compose_parts") / "rejected"
-
-    def keep_rejected(kind, pid, e: Exception) -> str | None:
-        """The model's rejected answer, kept on disk for later study."""
-        data = getattr(e, "data", None)
-        if data is None:
-            return None
-        rejected_dir.mkdir(parents=True, exist_ok=True)
-        p = rejected_dir / f"{kind}_{re.sub(r'[^A-Za-z0-9_.-]', '_', pid)}.json"
-        p.write_text(json.dumps({"part": f"{kind} {pid}", "problems": getattr(e, "problems", []), "error": str(e),
-                                 "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "data": data}, ensure_ascii=False, indent=1))
-        return rel(p)
 
     def warn(key, fallback, reason, rejected=None):
         part_warnings.append({"part": key, "fallback": fallback, "reason": reason[:600], "rejected": rejected})
@@ -740,7 +811,7 @@ def run(job: Job, cfg: dict) -> None:
         data = getattr(e, "data", None)
         if data is None:
             call_failures.append(key)
-        saved = keep_rejected(kind, pid, e)
+        saved = _keep_rejected(job, kind, pid, e)
         part, how = salvage_part(kind, pid, data, problems, part_problems)
         reason = "; ".join(problems) if problems else (str(e) or e.__class__.__name__)
         warn(key, "played with empty stand-ins for the elements it looks up" if how == "stubbed" else "played plain",
@@ -760,12 +831,6 @@ def run(job: Job, cfg: dict) -> None:
         store.put(kind, pid, key, data)
         return data, meta
 
-    def model_unreachable(asked_keys: list[str]) -> None:
-        # every call failed without an answer: that is the model (limit, backend, network), not one bad part
-        if asked_keys and len(call_failures) >= len(asked_keys):
-            raise StageError(f"no part could be asked ({len(call_failures)} call(s) failed): "
-                             + "; ".join(w["reason"] for w in part_warnings[:3]))
-
     for sid, (data, meta) in zip(asked, _parallel(
             asked, lambda sid: answer("setting", sid, "s6_setting", set_vars[sid], SETTING_SCHEMA),
             say, lambda sid: f"setting {sid}", workers)):
@@ -775,8 +840,8 @@ def run(job: Job, cfg: dict) -> None:
     # 2. shots, in parallel
     shot_v = {}
     for i, s in enumerate(shots_plan):
-        shot_v[i] = shot_vars(i, settings[s.get("setting")].get("html", ""))
-        keys[f"shot {s['id']}"] = part_cache_key(cfg, llm.render_prompt("s6_shot", shot_v[i]) + note_tail)
+        shot_v[i] = pr.shot_vars(i, settings[s.get("setting")].get("html", ""))
+        keys[f"shot {s['id']}"] = part_cache_key(cfg, llm.render_prompt("s6_shot", shot_v[i]) + pr.note_tail)
 
     idx = list(range(len(shots_plan)))
     for i, (data, meta) in zip(idx, _parallel(
@@ -787,11 +852,150 @@ def run(job: Job, cfg: dict) -> None:
     reused = sum(1 for m in parts.values() if m.get("cached"))
     if reused:
         say(f"compose: reused {reused} part(s) whose prompt is unchanged")
-    model_unreachable([k for k, m in parts.items() if not m.get("cached") and not m.get("skipped")])
+    asked_keys = [k for k, m in parts.items() if not m.get("cached") and not m.get("skipped")]
+    if asked_keys and len(call_failures) >= len(asked_keys):
+        # every call failed without an answer: that is the model (limit, backend, network), not one bad part
+        raise StageError(f"no part could be asked ({len(call_failures)} call(s) failed): "
+                         + "; ".join(w["reason"] for w in part_warnings[:3]))
+
+    job.write_json("creative_r0.json", _combine(settings, shots, plan))
+    out = {"shot_ids": shot_ids, "asked": asked, "on_promise": pr.on_promise, "settings": settings, "shots": shots,
+           "parts": parts, "keys": keys, "reused": reused, "part_warnings": part_warnings,
+           "written_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    job.write_json(SHOTS_FILE, out)
+    return out
+
+
+def stale_shots(job: Job, plan_before: dict, plan_after: dict, cfg: dict | None = None,
+                bible: dict | None = None) -> list[str]:
+    """The shots of `plan_after` whose code, written for `plan_before`, can no longer be trusted: a shot whose s6_shot
+    prompt (so its part key) changed, a new shot, and every shot of a setting whose own prompt changed or that moved
+    between drawn by the kit and drawn by the model. No model call. Re-running write_shots with
+    compose_reuse "all" then asks exactly these again."""
+    from reelgen.config import load_config
+    cfg = cfg or load_config()
+    bible = bible if bible is not None else job.read_json("bible.json")
+    try:
+        saved = job.read_json(SHOTS_FILE)
+    except (OSError, ValueError, StageError):
+        saved = {}
+    html = {k: (v or {}).get("html", "") for k, v in ((saved or {}).get("settings") or {}).items()}
+    holder = type("_P", (), {"cfg": cfg})()
+    render_prompt = lambda name, v: LLM.render_prompt(holder, name, v)    # noqa: E731 - no backend needed
+    kit = (ROOT / "docs" / "compose-kit.md").read_text()
+    pb = _Prompts(job, cfg, plan_before, bible, render_prompt, kit)
+    pa = _Prompts(job, cfg, plan_after, bible, render_prompt, kit)
+    before = {s["id"]: i for i, s in enumerate(plan_before["shots"])}
+    out = []
+    for i, s in enumerate(plan_after["shots"]):
+        sid, set_id = s["id"], s.get("setting")
+        if sid not in before:
+            out.append(sid)
+            continue
+        if (set_id in pa.asked) != (set_id in pb.asked) or plan_before["shots"][before[sid]].get("setting") != set_id \
+                or (set_id in pa.asked and pa.setting_key(set_id) != pb.setting_key(set_id)):
+            out.append(sid)
+            continue
+        h = html.get(set_id, "")
+        if pa.shot_key(i, h) != pb.shot_key(before[sid], h):
+            out.append(sid)
+    return out
+
+
+def sync_drawings(job: Job) -> dict:
+    """The part's copy of the kit's drawings and bible brought up to date (s4_bible.sync_kit); a drawing whose size or
+    ground line changed after the storyboard was staged stops the step (the staging is wrong for it)."""
+    from reelgen.stages import s4_bible
+    changed = s4_bible.sync_kit(job)
+    moved = s4_bible.geometry_block(job)
+    if moved:
+        raise StageError("These drawings changed size or ground line after the storyboard was made: "
+                         + ", ".join(moved[:6]) + ". Run the storyboard again, then animate.")
+    return changed
+
+
+def _render_page(cfg: dict, project: Path, video: Path, expected: float) -> dict:
+    """Render the checked page to `video` and verify it. {"seconds", "verify"} or {"error"}; never raises."""
+    try:
+        res = render.render(cfg, project, video, timeout=render.scaled_timeout(900, expected, 10))
+        verify = render.verify_output(res["path"], expected, cfg)
+        return {"seconds": round(float(res["seconds"]), 1), "verify": verify}
+    except Exception as e:  # noqa: BLE001 - the video is extra: the step stands on the page check
+        Path(video).unlink(missing_ok=True)
+        return {"error": " ".join(str(e).split())[:600]}
+
+
+def video_current(job: Job, video: Path | None = None) -> dict | None:
+    """VIDEO_FILE's record when its MP4 exists and shows the page in composition/ as it is now, else None."""
+    if not job.path(VIDEO_FILE).is_file():
+        return None
+    try:
+        rec = job.read_json(VIDEO_FILE)
+    except (OSError, ValueError):
+        return None
+    index = job.path("composition") / "index.html"
+    if not isinstance(rec, dict) or not index.is_file():
+        return None
+    path = job.dir / str(rec.get("path") or "")
+    if video is not None and Path(video).resolve() != path.resolve():
+        return None
+    if not path.is_file() or rec.get("page_mtime_ns") != index.stat().st_mtime_ns:
+        return None
+    return rec
+
+
+def assemble_and_check(job: Job, cfg: dict, video: Path | None = None, sync: bool = True) -> dict:
+    """The page half: sync the drawings, assemble the page from SHOTS_FILE, run the HyperFrames check and any fix
+    rounds, write compose.json. Reads SHOTS_FILE, plan.json, bible.json, the drawings (characters/, sets/, props/,
+    synced from the story's kit), audio.wav, envelope.json and compose_parts/. Writes composition/, creative_r<n>.json
+    for each fix round, iterations/r<n>/ (the check, and stills of a failed round, taken while its fix calls run),
+    compose_parts/ (fixed answers), compose.json; with `video`, also that MP4 (rendered alongside the first check, and
+    kept only for the page that passed) and VIDEO_FILE. `sync` False leaves the drawings as they are (the terminal's
+    compose stage). Returns {"video": path or None, "render": {...}}."""
+    _c = _composer()
+    assemble = _c.assemble
+    say = Console().print
+    if sync and job.bible:
+        sync_drawings(job)
+    plan = job.read_json("plan.json")
+    bible = job.read_json("bible.json")
+    if not job.path(SHOTS_FILE).is_file():
+        raise StageError(f"no shots written in work/{job.id}/ (write the shots first)")
+    saved = job.read_json(SHOTS_FILE)
+    shots_plan = plan["shots"]
+    shot_ids = [s["id"] for s in shots_plan]
+    settings: dict[str, dict] = dict(saved.get("settings") or {})
+    shots: dict[str, dict] = dict(saved.get("shots") or {})
+    missing = [sid for sid in shot_ids if sid not in shots] + \
+        [str(s.get("setting")) for s in shots_plan if s.get("setting") not in settings]
+    if missing:
+        raise StageError(f"the written shots don't match plan.json (missing: {', '.join(sorted(set(missing))[:8])}): "
+                         "write the shots again")
+    drawn, _promised = promised_angles(job, bible)
+    undrawn = sorted({f"{s.get('setting')}/{s.get('angle')}" for s in shots_plan
+                      if s.get("setting") in (saved.get("on_promise") or [])
+                      and s.get("angle") not in drawn.get(s.get("setting"), ())})
+    if undrawn:
+        raise StageError("the kit plan promised these set angles but they were never drawn: " + ", ".join(undrawn[:8])
+                         + ". Draw them on the Kit step, then animate.")
+    parts: dict[str, dict] = {k: dict(v) for k, v in (saved.get("parts") or {}).items()}
+    keys: dict[str, str] = dict(saved.get("keys") or {})
+    asked: list[str] = list(saved.get("asked") or [])
+    part_warnings: list[dict] = list(saved.get("part_warnings") or [])
+    reused = int(saved.get("reused") or 0)
+    kit = (ROOT / "docs" / "compose-kit.md").read_text()
+    workers = max(1, int(cfg.get("compose_workers", 8)))
+    llm = LLM(cfg, job.llm_dir)
+    part_problems = _part_checker(plan, settings)
+    store = PartStore(job.path("compose_parts"))
+    store.set_finished(False)
+    stills_always = str(cfg.get("compose_stills", "failed")).lower() == "always"
+
+    def warn(key, fallback, reason, rejected=None):
+        part_warnings.append({"part": key, "fallback": fallback, "reason": reason[:600], "rejected": rejected})
+        say(f"[yellow]{key}: {fallback} ({reason[:160]})[/yellow]")
 
     creative = _combine(settings, shots, plan)
-    job.write_json("creative_r0.json", creative)
-
     max_rounds = int(cfg.get("compose_fix_rounds", 2))
     project = job.path("composition")
     rounds = 0
@@ -801,6 +1005,10 @@ def run(job: Job, cfg: dict) -> None:
     glob: list[str] = []
     times = [round((s["start"] + s["end"]) / 2, 3) for s in shots_plan]
     dur = float(plan.get("duration") or 0)
+    try:
+        expected = float(job.read_json("envelope.json").get("duration") or dur)
+    except (OSError, ValueError, AttributeError, StageError):
+        expected = dur
     stills: list[Path] = []
     clean: dict[str, dict] = {}     # part key -> its latest version that was on a checked page the check didn't blame
 
@@ -812,8 +1020,26 @@ def run(job: Job, cfg: dict) -> None:
         kind, pid = key.split(" ", 1)
         (settings if kind == "setting" else shots)[pid] = data
 
+    # the page's stills of a failed round, and the MP4 of the first page, are made in the background; the next
+    # assemble waits for both, because it wipes composition/
+    bg = concurrent.futures.ThreadPoolExecutor(max_workers=2)     # not the part-call pool (compose_workers)
+    pending: list = []
+    rendering: dict = {}            # {"future", "page_mtime_ns"} of the MP4 being made from the page
+
+    def wait_bg():
+        while pending:
+            pending.pop().result()
+        if rendering.get("future") is not None:
+            rendering["result"] = rendering.pop("future").result()
+
     def check_page(rnd):
+        wait_bg()
         assemble(job, cfg, plan, bible, creative, project)
+        if video is not None and rnd == 0:
+            Path(video).unlink(missing_ok=True)
+            rendering.clear()
+            rendering["page_mtime_ns"] = (project / "index.html").stat().st_mtime_ns
+            rendering["future"] = bg.submit(_render_page, cfg, project, Path(video), expected)
         report = render.check(cfg, project, timeout=render.scaled_timeout(300, dur, 4))
         return render.findings(report)
 
@@ -824,21 +1050,21 @@ def run(job: Job, cfg: dict) -> None:
             raise StageError("the kit failed on the plan (a code or plan bug, so no fix round was spent):\n"
                              + "\n".join(_problem_lines(kit_errs)))
 
-    # a failed round's stills are taken while its fix calls run (they're only kept for looking back); the next
-    # assemble waits for them, because it wipes composition/
-    snap_pool = ThreadPoolExecutor(max_workers=1)
-    pending = None
+    def clean_round(rnd):
+        # a page that passes needs no stills unless asked for (config compose_stills: always)
+        if stills_always:
+            return _keep_iteration(job, cfg, project, rnd, times, errors, warnings, dur)
+        _keep_check(job, rnd, errors, warnings)
+        return []
+
     try:
         for rnd in range(max_rounds + 1):
             rounds = rnd
-            if pending is not None:
-                pending.result()
-                pending = None
             errors, warnings = check_page(rnd)
             if not errors:
-                stills = _keep_iteration(job, cfg, project, rnd, times, errors, warnings, dur)
+                stills = clean_round(rnd)
                 break
-            pending = snap_pool.submit(_keep_iteration, job, cfg, project, rnd, times, errors, warnings, dur)
+            pending.append(bg.submit(_keep_iteration, job, cfg, project, rnd, times, errors, warnings, dur))
             say(f"[yellow]compose round {rnd}: {len(errors)} errors[/yellow]")
             kit_failure(errors)
             all_parts = {**{f"setting {k}": v for k, v in settings.items() if k in asked},
@@ -860,7 +1086,7 @@ def run(job: Job, cfg: dict) -> None:
                 try:
                     data, meta = _ask_part(llm, "s6_fix_part", v, schema, cfg, kind, pid, part_problems)
                 except Exception as e:  # noqa: BLE001 - a failed fix keeps the version it was asked to fix
-                    keep_rejected(kind, pid, e)
+                    _keep_rejected(job, kind, pid, e)
                     reason = "; ".join(getattr(e, "problems", []) or []) or str(e)
                     return (key, None, reason), {"seconds": 0, "attempts": 0}
                 return (key, data, None), meta
@@ -871,7 +1097,8 @@ def run(job: Job, cfg: dict) -> None:
                     say(f"[yellow]fix {key} failed, kept the version before: {failed[:160]}[/yellow]")
                     continue
                 put_back(key, data)
-                store.put(kind, pid, keys[key], data, fixed=True)
+                if key in keys:
+                    store.put(kind, pid, keys[key], data, fixed=True)
                 m = parts.setdefault(key, {"seconds": 0, "attempts": 0})
                 m["seconds"] = round(m["seconds"] + meta["seconds"], 1)
                 m["attempts"] += meta["attempts"]
@@ -886,9 +1113,6 @@ def run(job: Job, cfg: dict) -> None:
                 break
             if not by or any(_is_runtime(x) for x in glob):
                 break
-            if pending is not None:
-                pending.result()
-                pending = None
             for key, lines in by.items():
                 kind, pid = key.split(" ", 1)
                 if clean.get(key) is not None and clean[key] is not current(key):
@@ -910,16 +1134,17 @@ def run(job: Job, cfg: dict) -> None:
                 by, glob = _error_parts(errors, shot_ids, asked, parts=all_parts, plan=plan,
                                         page=project / "index.html")
             else:
-                stills = _keep_iteration(job, cfg, project, rounds, times, errors, warnings, dur)
+                stills = clean_round(rounds)
     finally:
-        if pending is not None:
-            pending.result()
-        snap_pool.shutdown(wait=True)
+        wait_bg()
+        bg.shutdown(wait=True)
 
     if errors:
         for key in by:                 # what the last check still blames is asked afresh next time
             kind, pid = key.split(" ", 1)
             store.drop(kind, pid)
+        if video is not None:
+            Path(video).unlink(missing_ok=True)
         lines = _problem_lines(errors)
         raise StageError(f"composition still has {len(errors)} errors after {rounds} fix round(s) "
                          f"(left in {rel(project)}):\n- " + "\n- ".join(lines[:20]))
@@ -929,9 +1154,25 @@ def run(job: Job, cfg: dict) -> None:
             kind, pid = key.split(" ", 1)
             store.mark_checked(kind, pid)
 
-    snaps = _qa_stills(cfg, project, times, dur, stills)
+    snaps = _qa_stills(cfg, project, times, dur, stills) if stills_always else []
     for p in snaps:
         say(f"snapshot {rel(p)}")
+
+    made: dict = {}
+    if video is not None:
+        page_ns = (project / "index.html").stat().st_mtime_ns
+        made = rendering.get("result") or {}
+        if rendering.get("page_mtime_ns") != page_ns:
+            # the first page was fixed since: render the page that passed now
+            made = _render_page(cfg, project, Path(video), expected)
+        job.path(VIDEO_FILE).unlink(missing_ok=True)
+        if "error" in made:
+            say(f"[yellow]compose: the video couldn't be made ({made['error'][:160]})[/yellow]")
+        else:
+            job.write_json(VIDEO_FILE, {"path": Path(video).relative_to(job.dir).as_posix()
+                                        if Path(video).is_relative_to(job.dir) else str(video),
+                                        "page_mtime_ns": page_ns, "seconds": made.get("seconds"),
+                                        "verify": made.get("verify"), "made_ts": time.time()})
 
     job.write_json("compose.json", {
         "model": cfg["model_compose"],
@@ -948,10 +1189,19 @@ def run(job: Job, cfg: dict) -> None:
         "notes": creative.get("notes", ""),
         "rulebook_version": rulebook.version(),   # the rules it was animated with (decision 0022)
         "reel_kind": cfg.get("reel_kind"),
+        **({"video": made} if video is not None else {}),
     })
     store.set_finished(True)
     say(f"compose: {rounds} fix round(s), {len(errors)} errors, {len(warnings)} warnings"
         + (f", {len(part_warnings)} part(s) on a fallback" if part_warnings else ""))
+    ok = video is not None and "error" not in made
+    return {"video": Path(video) if ok else None, "render": made}
+
+
+def run(job: Job, cfg: dict) -> None:
+    """The whole step: write_shots, then assemble_and_check (no drawing sync and no video, as the terminal ran it)."""
+    write_shots(job, cfg)
+    assemble_and_check(job, cfg, sync=False)
 
 
 # ---------------------------------------------------------------- rebuilding the page without the model

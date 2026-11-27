@@ -190,7 +190,7 @@ def test_the_part_the_last_check_still_blames_is_asked_afresh(job, stub):
 
 # ---------------------------------------------------------------- stills
 def test_stills_are_taken_once_per_round(job, stub):
-    s6_compose.run(job, CFG)
+    s6_compose.run(job, {**CFG, "compose_stills": "always"})
     assert stub.snaps == 1                         # the clean round's stills are copied to composition/qa
     c = job.read_json("compose.json")
     assert len(c["snapshots"]) == 3 and all(job.path(p).is_file() for p in c["snapshots"])
@@ -221,7 +221,7 @@ def test_a_failed_rounds_stills_do_not_hold_up_its_fix_calls(job, stub, monkeypa
     stub.checks = [{"lint": {"findings": [{"code": "boom", "severity": "error", "selector": "#s1-x", "time": 1.0,
                                            "message": "m"}]}}, OK]
     s6_compose.run(job, CFG)
-    assert order == ["fix call", "stills r0", "stills r1"]
+    assert order == ["fix call", "stills r0"]     # the page that passed takes none
 
 
 # ---------------------------------------------------------------- the no-model rebuild

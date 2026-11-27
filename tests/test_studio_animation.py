@@ -263,3 +263,36 @@ def test_a_part_on_a_fallback_shows_as_a_warning():
     assert [(c.id, c.status) for c in checks] == [("compose.fallback.shot.p1s8_f1", "warn")]
     assert checks[0].title == "Shot p1s8_f1 played plain" and "p1s8f1-warm" in checks[0].detail
     assert sa.fallback_checks({}) == []
+
+
+import subprocess  # noqa: E402
+
+_POPEN = subprocess.Popen       # the stories fixture stands in for Popen (task workers); ffmpeg needs the real one
+
+
+def test_animating_in_halves_measures_the_picture_from_the_video(story, snaps, book, monkeypatch):
+    import shutil
+    if not shutil.which("ffmpeg"):
+        pytest.skip("no ffmpeg")
+    monkeypatch.setattr(subprocess, "Popen", _POPEN)
+    calls = []
+
+    def write_shots(j, cfg):
+        calls.append("write")
+
+    def assemble_and_check(j, cfg, video=None):
+        calls.append(("page", video.name if video else None))
+        animate(j.dir)
+        # a 6 s video whose picture changes like the snapshot fake's grey levels, one level a second
+        src = "+".join(f"between(T\\,{i}\\,{i + 0.999})*{v}" for i, v in enumerate([10, 10, 200, 60, 60, 140]))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=90x160:r=30:d=6",
+                        "-vf", f"geq=lum='{src}':cb=128:cr=128", "-pix_fmt", "yuv420p", str(video)], check=True)
+        return {"video": video}
+
+    monkeypatch.setattr(pipeline, "stage_module", lambda job, name: SimpleNamespace(
+        write_shots=write_shots, assemble_and_check=assemble_and_check, run=None, OUTPUTS=OUTS.get(name, [])))
+    sa.run_animation(raw_of(story), {"compose_workers": 12, "fps": 30}, None, None, lambda s: None)
+    assert calls == ["write", ("page", f"{story.id}-p1.mp4")]
+    assert snaps.times == []                                        # the page was never snapshotted
+    m = json.loads((story.pdir / "picture.json").read_text())
+    assert (m["seconds"], m["big_changes"], m["longest_still_s"]) == (6, 3, 1)
