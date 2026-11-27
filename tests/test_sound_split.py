@@ -104,10 +104,10 @@ def test_scene_searches_start_before_the_plan_call_ends(story, sfx, monkeypatch)
     real_cands = sound.candidates_for
     real_ask = LLM.ask
 
-    def cands(variants, lo, hi, used, limit=12):
+    def cands(variants, lo, hi, used, limit=12, **kw):
         if "night" in variants[0]:
             started.set()
-        return real_cands(variants, lo, hi, used, limit)
+        return real_cands(variants, lo, hi, used, limit, **kw)
 
     def ask(self, name, variables, **kw):
         assert started.wait(5), "the ambience search had not started when the plan call was made"

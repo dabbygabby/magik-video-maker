@@ -10,6 +10,7 @@ from __future__ import annotations
 import base64
 import json
 import re
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -26,7 +27,7 @@ from reelgen.config import load_config
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
 from reelgen.stages import series_part
-from reelgen.studio import library, stories, tasks, voices
+from reelgen.studio import library, sound_family, stories, tasks, voices
 from reelgen.studio.schemas import (
     CharacterVoice,
     HitLine,
@@ -651,7 +652,7 @@ def _scene_needs(story_id: str, script: dict[str, Any], cfg: dict) -> list[dict[
                 needs.append({"key": f"p{n}:{sc['id']}:amb", "role": "ambience", "scene": sc["id"], "line": None,
                               "label": "Ambience", "query": amb, "variants": sound.query_variants(amb), "desc": amb,
                               "min": min(w["end"] - w["start"], cap) if w else cap, "max": sound.mixv(cfg, "mix_amb_max"),
-                              "slot_role": "ambience", "part": n})
+                              "slot_role": "ambience", "part": n, "place": sc.get("place")})
             seen_lines: set[int] = set()
             for fx in sc.get("sfx") or []:
                 text = (fx.get("sound") or "").strip()
@@ -703,14 +704,23 @@ def prepare_sound(raw: dict[str, Any], cfg: dict, step: Step, note: str | None =
     pending = ref is not None and not voiced
     hit_lines = _hit_lines(script) if ref is None or pending else _reference_moments(story_id, script, ref, cfg)
 
-    def search(need: dict[str, Any]) -> list[dict[str, Any]]:
-        return sound.candidates_for(need["variants"], need["min"], need["max"], set(), limit=12)
+    empty = sound.EmptyLog()            # queries that found nothing: what holds all their words isn't searched
+    counts: dict[str, int] = {}
 
+    def search(need: dict[str, Any]) -> list[dict[str, Any]]:
+        stats: dict[str, int] = {}
+        out = sound.candidates_for(need["variants"], need["min"], need["max"], set(), limit=12, empty=empty, stats=stats)
+        for k, v in stats.items():
+            counts[k] = counts.get(k, 0) + v
+        return out
+
+    members = sound_family.family(raw) if cfg.get("sound_family_reuse", True) else []
     scene_needs = _scene_needs(story_id, script, cfg)
+    reused = _reuse_room_tones(scene_needs, members, float(cfg.get("sound_family_match", 0.5)))
     pool = ThreadPoolExecutor(max_workers=_setting(cfg, "sound_search_workers", SEARCH_WORKERS))
     try:
-        # the scene searches don't wait for the plan call
-        found = {n["key"]: pool.submit(search, n) for n in scene_needs}
+        # the scene searches don't wait for the plan call; a room tone the family already chose isn't searched
+        found = {n["key"]: pool.submit(search, n) for n in scene_needs if n["key"] not in reused}
         step("Planning the hits and music")
         lines_text = "\n".join(_moment_line(h) for h in hit_lines)
         types_text = "\n".join(f"- {t}: {HIT_MEANING[t]}" for t in HIT_TYPES)
@@ -743,33 +753,44 @@ def prepare_sound(raw: dict[str, Any], cfg: dict, step: Step, note: str | None =
         found.update({n["key"]: pool.submit(search, n) for n in needs})
         needs += scene_needs
         for need in needs:
-            need["cands"] = found[need["key"]].result()
+            need["cands"] = reused[need["key"]]["cands"] if need["key"] in reused else found[need["key"]].result()
     finally:
         pool.shutdown(wait=True, cancel_futures=True)
     if ref or style.get("words") or style.get("tone"):
         # the music candidates that suit the story's kind of music and mood first, then tempo, key and loops
         needs[0]["cands"] = sound_match.rank(needs[0]["cands"], ref, style)
     old_plan = stories.read_json(folder / PLAN_FILE)
-    seeds = _known_beds(raw, old_plan if isinstance(old_plan, dict) else None, channel)
+    seeds = _known_beds(raw, old_plan if isinstance(old_plan, dict) else None, channel, members)
     if seeds:        # the creator's pick, an earlier story's bed, the channel's bed: kept first, then the search
         ids = {c["id"] for _, c in seeds}
         needs[0]["cands"] = [c for _, c in seeds] + [c for c in needs[0]["cands"] if c["id"] not in ids]
-    picks = sound.judge(cfg, SimpleNamespace(llm_dir=folder / "llm"), needs)
+    picks = sound.judge(cfg, SimpleNamespace(llm_dir=folder / "llm"), [n for n in needs if n["key"] not in reused])
+    picks.update({k: r["pick"] for k, r in reused.items()})
     if seeds:
         picks["music"] = seeds[0][1]
     elif ref and not sound_match.use_music(ref):
         picks["music"] = None        # nothing plays under the reference reels' voices: no bed unless the creator picks one
-    _prefetch([(c["id"], (c.get("previews") or {}).get("preview-hq-mp3")) for c in picks.values() if c], cfg)
+    files = [(c["id"], (c.get("previews") or {}).get("preview-hq-mp3")) for c in picks.values() if c]
+    if cfg.get("sound_prefetch_background"):
+        # only the picks are fetched (alternates when the creator chooses one); nothing waits for them before the mix,
+        # which asks for the same files and waits for one still downloading (`sound.cached_preview` fetches each once)
+        threading.Thread(target=_prefetch, args=(files, cfg), name=f"sound-prefetch-{story_id}").start()
+    else:
+        _prefetch(files, cfg)
 
     slots = {n["key"]: _slot(n["key"], n["slot_role"], n["label"], n["scene"] if n["slot_role"] in ("ambience", "sfx")
                              else None, n["line"] if n["slot_role"] == "sfx" else None, n["query"], n["cands"],
                              picks.get(n["key"])) for n in needs}
+    for k, r in reused.items():
+        slots[k]["reused_from"] = r["from"]
     plan: dict[str, Any] = {"music": slots["music"], "hits": {t: slots[f"hit:{t}"] for t in used_types},
                             "parts": {}, "mix_stale": True, "hits_on": "script" if pending else "voice",
                             "rulebook_version": rulebook.version(), "reel_kind": cfg.get("reel_kind"),
                             "music_source": seeds[0][0] if seeds else "search"}
     if seeds and seeds[0][0] == "creator":
         plan["music_pick"] = old_plan["music_pick"]
+    plan["searches"] = {"searched": counts.get("searched", 0), "skipped": counts.get("skipped", 0),
+                        "room_tones_reused": len(reused)}
     if ref:
         plan["reference"] = _plan_reference(ref, settings)
     for p in script["parts"]:
@@ -885,24 +906,48 @@ def _as_search_result(c: dict[str, Any], why: str) -> dict[str, Any]:
 
 
 def _known_beds(raw: dict[str, Any], old_plan: dict[str, Any] | None,
-                channel: dict[str, Any] | None) -> list[tuple[str, dict[str, Any]]]:
+                channel: dict[str, Any] | None, members: list[str] | None = None) -> list[tuple[str, dict[str, Any]]]:
     """Music beds to offer before any search, best first: the creator's pick for this story (kept from the last Sound
-    run), the bed of the story whose cast this one uses (a series keeps its bed), the channel's own bed."""
+    run), the bed of the nearest story of its family (the story whose cast this one uses, else the one before it, else
+    another story made from the same world: a series keeps its bed), the channel's own bed."""
     out: list[tuple[str, dict[str, Any]]] = []
     pick = (old_plan or {}).get("music_pick")
     if isinstance(pick, dict) and pick.get("freesound_id"):
         out.append(("creator", _as_search_result(pick, "your pick for this story")))
     if raw.get("cast_from"):
-        before = stories.read_json(stories.story_dir(raw["cast_from"]) / PLAN_FILE)
-        slot = before.get("music") if isinstance(before, dict) else None
-        c = _chosen(slot) if isinstance(slot, dict) else None
-        if c:
-            out.append(("series", _as_search_result(c, "the bed of the story this cast comes from")))
+        found = sound_family.bed(members or [raw["cast_from"]])
+        if found:
+            why = ("the bed of the story this cast comes from" if found[0] == raw["cast_from"]
+                   else "the bed of an earlier story with this cast")
+            out.append(("series", _as_search_result(found[1], why)))
     bed = ((channel or {}).get("sound") or {}).get("bed")
     if isinstance(bed, dict) and bed.get("freesound_id"):
         out.append(("channel", _as_search_result(bed, "the channel's bed")))
     seen: set[int] = set()
     return [(k, c) for k, c in out if not (c["id"] in seen or seen.add(c["id"]))]
+
+
+def _reuse_room_tones(needs: list[dict[str, Any]], members: list[str],
+                      least: float = 0.5) -> dict[str, dict[str, Any]]:
+    """The scenes whose place an earlier story of the family gave a room tone in a scene that reads alike (`least`:
+    the share of this scene's words the earlier description must hold): {need key: {pick, cands, from}}. The pick is
+    that story's room tone and the alternates its other candidates (the creator can still change it)."""
+    if not members:
+        return {}
+    tones = sound_family.room_tones(members)
+    out: dict[str, dict[str, Any]] = {}
+    for n in needs:
+        if n["role"] != "ambience":
+            continue
+        t = sound_family.tone_for(n.get("place"), n["desc"], n["min"], tones, least)
+        if not t:
+            continue
+        why = f"the room tone {t['story']} used here"
+        pick = _as_search_result(sound_family.chosen(t["slot"]), why)
+        others = [_as_search_result(c, why) for c in t["slot"].get("candidates") or [] if c["freesound_id"] != pick["id"]]
+        out[n["key"]] = {"pick": pick, "cands": [pick, *others],
+                         "from": {"story": t["story"], "scene": t["scene"], "place": n.get("place")}}
+    return out
 
 
 def _plan_reference(ref: dict[str, Any], settings: dict[str, Any]) -> dict[str, Any]:

@@ -368,6 +368,19 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > (close_up <-> medium), not counted toward the scene's cut limit (nor are the planner's cuts inside the opening). The
 > planner's character list says where each rigged character's gestures play (`gestures_play`).
 
+> Decided 2026-11-28 (fewer follow-up calls, a shorter sound search; ADR 0049 addendum): what the storyboard's
+> follow-up calls asked that needs no creative choice is repaired in code: a too-long shot with a crash zoom, a whip
+> or a held prop is split (the move stays in the first half); of two big moves at once the shot's subject keeps its
+> move, else the line's speaker, else the earlier one; a late reaction is moved earlier and held; one kneeler a head
+> and a free kneeler slides clear; a framing-only cut over a scene's limit becomes a camera move. The opening's one
+> re-ask goes out with the fix round when both are known. Sound preparation searches in a burst (at most 55 a minute,
+> `freesound_searches_per_minute`), halves a description's shorter variants instead of trying each, skips a query
+> holding all the words of one that found nothing, and downloads the picks in the background
+> (`sound_prefetch_background`). A story's family (`cast_from`, through a world; `reelgen/studio/sound_family.py`)
+> lends its bed, and a room tone only to a scene of the same place that reads alike (`sound_family_match` 0.5).
+> Measured on a quick story: press to file 101 -> 76 s, sound preparation 137 -> 72 s, ready 139 -> 117 s (now the kit
+> plan and one new set angle, not sound).
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

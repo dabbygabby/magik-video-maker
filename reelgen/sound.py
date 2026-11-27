@@ -17,6 +17,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import wave
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -160,27 +161,41 @@ def _token() -> str:
     return key
 
 
-SEARCH_GAP_S = 1.1      # Freesound allows 60 searches a minute: space them out across threads
+# Freesound allows 60 searches a minute (and 2000 a day). The searches go out as they come, at most
+# SEARCHES_PER_MINUTE in any 60 s and SEARCH_GAP_S apart, instead of one every 1.1 s: a Sound run's 50-100 searches
+# took 1.1 s each, all of the step's waiting. A 429 still waits for the window to pass (`_search_net`).
+SEARCH_GAP_S = 0.1
+SEARCHES_PER_MINUTE = 55
+SEARCH_WINDOW_S = 60.0
 SEARCH_CACHE_DAYS = 14.0
 _search_lock = threading.Lock()
 _last_search = [0.0]
+_recent_searches: deque[float] = deque()
 
 
 def configure(cfg: dict | None) -> None:
-    """The step's named settings: `freesound_search_gap_s` (seconds between searches) and `freesound_cache_days`
-    (how long a saved search answer is used; 0 turns the saved answers off)."""
-    global SEARCH_GAP_S, SEARCH_CACHE_DAYS
+    """The step's named settings: `freesound_search_gap_s` (the least time between two searches),
+    `freesound_searches_per_minute` (at most this many in any minute) and `freesound_cache_days` (how long a saved
+    search answer is used; 0 turns the saved answers off)."""
+    global SEARCH_GAP_S, SEARCHES_PER_MINUTE, SEARCH_CACHE_DAYS
     cfg = cfg or {}
-    SEARCH_GAP_S = float(cfg.get("freesound_search_gap_s", 1.1))
+    SEARCH_GAP_S = float(cfg.get("freesound_search_gap_s", 0.1))
+    SEARCHES_PER_MINUTE = max(1, int(cfg.get("freesound_searches_per_minute", 55)))
     SEARCH_CACHE_DAYS = float(cfg.get("freesound_cache_days", 14.0))
 
 
 def _throttle() -> None:
     with _search_lock:
-        wait = _last_search[0] + SEARCH_GAP_S - time.monotonic()
+        now = time.monotonic()
+        while _recent_searches and now - _recent_searches[0] >= SEARCH_WINDOW_S:
+            _recent_searches.popleft()
+        wait = _last_search[0] + SEARCH_GAP_S - now
+        if len(_recent_searches) >= SEARCHES_PER_MINUTE:
+            wait = max(wait, _recent_searches[len(_recent_searches) - SEARCHES_PER_MINUTE] + SEARCH_WINDOW_S - now)
         if wait > 0:
             time.sleep(wait)
         _last_search[0] = time.monotonic()
+        _recent_searches.append(_last_search[0])
 
 
 # ---------------------------------------------------------------- the per-machine cache
@@ -317,12 +332,75 @@ def is_voice_like(desc: str) -> bool:
     return bool(set(re.findall(r"[a-z]+", (desc or "").lower())) & VOICE_WORDS)
 
 
-def candidates_for(variants: list[str], min_dur: float, max_dur: float, used: set[int], limit: int = 12) -> list[dict]:
-    """Up to `limit` licence/duration-valid candidates across the query variants (no name filter: the judge reads
-    names, tags and descriptions instead)."""
+def _words(q: str) -> frozenset[str]:
+    return frozenset(w.lower() for w in re.findall(r"[A-Za-z0-9']+", q))
+
+
+class EmptyLog:
+    """Queries Freesound answered with nothing, per search filter. Freesound matches every word of a query, so a
+    query holding all the words of one that found nothing finds nothing too: it is skipped, not searched. One log is
+    shared by the searches of one Sound run (thread-safe)."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._empty: dict[str, list[frozenset[str]]] = {}
+
+    def add(self, q: str, filt: str) -> None:
+        with self._lock:
+            self._empty.setdefault(filt, []).append(_words(q))
+
+    def covers(self, q: str, filt: str) -> bool:
+        ws = _words(q)
+        with self._lock:
+            return any(z <= ws for z in self._empty.get(filt, ()))
+
+
+def candidates_for(variants: list[str], min_dur: float, max_dur: float, used: set[int], limit: int = 12,
+                   empty: EmptyLog | None = None, stats: dict | None = None) -> list[dict]:
+    """Up to `limit` licence/duration-valid candidates across the query variants, in their order (no name filter:
+    the judge reads names, tags and descriptions instead). The first variant is searched first; when it finds
+    nothing, the run of ever-shorter variants after it is bisected (a longer one can't find what a shorter one
+    didn't), so the long descriptions that find nothing cost a few searches instead of one each. The candidates are
+    the same as searching every variant in turn. `stats` counts `searched` and `skipped`."""
+    filt = search_filter(min_dur, max_dur)
+    empty = empty if empty is not None else EmptyLog()
+    stats = stats if stats is not None else {}
+    answers: dict[int, list[dict]] = {}
+    words = [_words(q) for q in variants]
+
+    def ask(i: int) -> list[dict]:
+        if i not in answers:
+            if empty.covers(variants[i], filt):
+                stats["skipped"] = stats.get("skipped", 0) + 1
+                answers[i] = []
+            else:
+                stats["searched"] = stats.get("searched", 0) + 1
+                answers[i] = _search(variants[i], filt) or []
+                if not answers[i]:
+                    empty.add(variants[i], filt)
+        return answers[i]
+
+    def bisect_from(k: int) -> None:
+        """Before searching variant k (after one that found nothing): the later variants whose words each sit inside
+        the one before form a shrinking chain from k; find where it starts finding something by halving it."""
+        chain = [k]
+        for j in range(k + 1, len(variants)):
+            if words[j] <= words[chain[-1]]:
+                chain.append(j)
+        lo, hi = 0, len(chain) - 1
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if ask(chain[mid]):
+                hi = mid
+            else:
+                lo = mid + 1
+
     seen, out = set(), []
-    for q in variants:
-        for r in filter_candidates(_search(q, search_filter(min_dur, max_dur)), min_dur, max_dur, None):
+    for i, q in enumerate(variants):
+        if i > 0 and i not in answers and not answers.get(i - 1, True):
+            bisect_from(i)
+        res = ask(i)
+        for r in filter_candidates(res, min_dur, max_dur, None):
             if r["id"] in seen or r["id"] in used:
                 continue
             seen.add(r["id"])

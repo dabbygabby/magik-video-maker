@@ -143,3 +143,12 @@ plan_split: whole
 # them, with no model call in the shot step. `set` takes effect only while the rulebook rule storyboard.touches is
 # published and the storyboard is planned in the short form (plan_answer: slim).
 shot_touches: model
+
+# Sound preparation: the chosen sounds download in the background, so the step is done once the picks are made (the
+# mix, much later, waits for any file still coming). An earlier story of the same cast lends its room tone per place
+# and its music bed (reelgen/studio/sound_family.py); false searches every scene as before. A room tone is lent only
+# to a scene that reads alike: at least sound_family_match of the scene's own words are in the earlier scene's
+# description (the same kitchen at dawn and at midnight are searched separately).
+sound_prefetch_background: true
+sound_family_reuse: true
+sound_family_match: 0.5
