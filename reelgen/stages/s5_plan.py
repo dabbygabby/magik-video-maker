@@ -20,7 +20,8 @@ from reelgen.llm import LLM
 from reelgen import rulebook, scriptgen
 from reelgen import acting as actmod
 from reelgen import rig as rigmod
-from reelgen import camera_angles, camera_height, camera_playbook, orbit, plan_check, prop_angles, readtime, staging, walks
+from reelgen import (camera_angles, camera_height, camera_playbook, orbit, plan_check, prop_angles, prop_staging, readtime,
+                     staging, walks)
 
 NAME = "plan"
 OUTPUTS = ["plan.json"]
@@ -973,6 +974,7 @@ PLAN_SCHEMA_V2 = _obj({
         # how high the camera stands (decision 0041): eye level, low (looking up) or high (looking down)
         "camera_height": _enum(list(camera_height.HEIGHTS)),
         "fidgets": {"type": "boolean"},
+        "about": _S,         # the prop the shot is about, when it is not a person (rule storyboard.prop-subjects)
     # transition_out is dead in series plans (every shot has a transition_in; kit.js legacyTransitions)
     }, optional=("transition_out", "fidgets"))),
     "emphasis": _arr(_obj({"id": _S, "word": _S})),
@@ -1109,6 +1111,8 @@ def normalize_series_shots(shots: list[dict]) -> list[dict]:
         _absolute_times(s)
         if "looking_room" in s and s["looking_room"] not in LOOKING_ROOM:
             s["looking_room"] = "ahead"
+        if "about" in s and s["about"] in (None, "", KEEP):
+            s.pop("about")
         # idle characters fidget unless the shot (or a character) says otherwise (decision 0042, reelgen/fidgets.py)
         if not isinstance(s.get("fidgets"), bool):
             s["fidgets"] = True
@@ -1867,6 +1871,10 @@ def prepare_series_shots(raw: list[dict], ctx: dict, repair: bool = True, log: l
         # the opening's pace: what the planner's retry left too long is cut in code (rule storyboard.opening-pace)
         if ctx.get("opening_fallback", True):
             shots = split_opening_pictures(shots, ctx, log)
+    # a prop too big for a hand stands beside its holder (rule storyboard.prop-subjects, reelgen/prop_staging.py)
+    if scriptgen.rule_on(st, staging.PROPS_RULE):
+        prop_staging.stand_big_props(shots, staging_geo(ctx), ctx.get("prop_geo"), ctx.get("cameras"),
+                                     ctx.get("jointed"), ctx.get("staging_opts") or {}, log)
     # where each character faces in the place + the shot's camera -> its drawing and mirroring (decision 0031)
     shots = camera_angles.apply(shots, ctx.get("cameras") or {}, ctx.get("views_of") or {})
     shots = walks.add_walk_turns(shots, ctx.get("views_of") or {})     # a walk turns the way it goes (0032)
@@ -1908,7 +1916,8 @@ def prepare_series_shots(raw: list[dict], ctx: dict, repair: bool = True, log: l
 def staging_args(ctx: dict) -> dict:
     """staging.stage's keyword arguments for a series plan (decision 0039): the part's lines (each shot's main
     subject), the deep set angles and the options its published rules switch on."""
-    return {"lines": ctx.get("lines"), "depth": ctx.get("depth"), "opts": ctx.get("staging_opts")}
+    return {"lines": ctx.get("lines"), "depth": ctx.get("depth"), "opts": ctx.get("staging_opts"),
+            "props": ctx.get("prop_geo"), "names": ctx.get("names")}
 
 
 def depth_map(settings: list[dict]) -> dict:
@@ -2043,6 +2052,9 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
         # model in the old style, so it can't be used until its angles are drawn
         drawn_settings={st["id"] for st in bible["settings"] if st.get("angles")},
         zoom_max=max(staging.ZOOM_LIMIT.values()),
+        prop_geo=prop_staging.prop_geometry(bible),
+        jointed={c["id"] for c in bible["characters"] if rigmod.hose_file(c)},
+        names={c["id"]: [n for n in str(c.get("name") or "").split() if n] for c in bible["characters"]},
         staged=True,
         staging_cfg={k: cfg[k] for k in (*actmod.STAGING_DEFAULTS, *readtime.DEFAULTS) if k in cfg},
         nonhuman={c["id"] for c in bible["characters"] if re.search(
@@ -2829,8 +2841,8 @@ _SLIM_SHOT_PROPS = {"id": _S, "line": _N, "word": _S, "set": _S, "framing": _enu
                     "camera": _enum(CAMERA_TYPES), "strength": _S, "focus": _arr(_N), "shake": _N,
                     "height": _enum(list(camera_height.HEIGHTS)), "room": _enum(LOOKING_ROOM), "beat": _S,
                     "fx": _arr(_enum(FX)), "fidgets": {"type": "boolean"}, "cast": _arr(_SLIM_CHAR),
-                    "props": _arr(_SLIM_PROP)}
-_SLIM_OPTIONAL = ("word", "cut", "strength", "focus", "shake", "height", "room", "fx", "fidgets", "props")
+                    "props": _arr(_SLIM_PROP), "about": _S}
+_SLIM_OPTIONAL = ("word", "cut", "strength", "focus", "shake", "height", "room", "fx", "fidgets", "props", "about")
 SLIM_SCHEMA = _obj({"shots": _arr(_obj(_SLIM_SHOT_PROPS, optional=("id", *_SLIM_OPTIONAL))),
                     "emphasis": _arr(_obj({"id": _S, "word": _S}))}, optional=("emphasis",))
 # a retry names the shots it returns by id (teen-seeti-2: a retry without ids came back as new shots)
@@ -3083,6 +3095,8 @@ def expand_slim(slim: dict, ctx: dict, log: list | None = None) -> dict:
                 "camera_height": s.get("height") if s.get("height") in camera_height.HEIGHTS else "eye"}
         if isinstance(s.get("fidgets"), bool):
             shot["fidgets"] = s["fidgets"]
+        # the prop the shot is about (rule storyboard.prop-subjects); "" when none, as the full shape always has it
+        shot["about"] = s["about"] if s.get("about") not in (None, "", KEEP) else ""
         shots.append(shot)
     emph = [{"id": e.get("id"), "word": e.get("word") or ""} for e in slim.get("emphasis") or [] if isinstance(e, dict)]
     return {"shots": shots, "emphasis": emph}
@@ -3165,6 +3179,8 @@ def to_slim(data: dict, ctx: dict) -> dict:
             row["fx"] = list(s["fx"])
         if s.get("fidgets") is False:
             row["fidgets"] = False
+        if s.get("about"):
+            row["about"] = s["about"]
         setting, angle = s.get("setting"), s.get("angle")
         ground = (ctx.get("slim_grounds") or {}).get((setting, angle), ctx.get("slim_ground_hint", 0.70))
         cam = (ctx.get("cameras") or {}).get((setting, angle), "front")

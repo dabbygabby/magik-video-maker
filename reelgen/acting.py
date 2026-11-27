@@ -146,11 +146,24 @@ def line_at(lines: list[dict], t: float, lead: float = 0.4) -> dict | None:
     return best
 
 
+def thing_subject(shot: dict) -> str | None:
+    """The prop a shot is about (`shot.about`, rule storyboard.prop-subjects: named by the planner or inferred by
+    staging), when it is a prop of the shot that nobody holds; else None."""
+    pid = shot.get("about")
+    if not pid:
+        return None
+    free = {p.get("inst") or p.get("id") for p in shot.get("props") or [] if not p.get("held_by")}
+    return pid if pid in free else None
+
+
 def subject(shot: dict, line: dict | None) -> str | None:
     """Who a moment of the shot is about: its only character, else the shot's main subject when the planner named one
     on screen (`shot.subject`, decision 0039), else the line's speaker when on screen, else the character clearly
     nearest the camera's aim; None when nobody stands out. (26 Nov 2026: a narrated line about Nani was checked
-    against Amma, who only sat nearest the aim.)"""
+    against Amma, who only sat nearest the aim.) A shot about a prop (`thing_subject`) is about that prop: its id."""
+    thing = thing_subject(shot)
+    if thing is not None:
+        return thing
     cast = [c for c in shot.get("characters") or [] if c.get("id")]
     if not cast:
         return None
@@ -195,7 +208,10 @@ def moment_subject(shot: dict, line: dict | None) -> str | None:
     """Who one moment of a shot is about (decision 0039, staging): the quoted speaker when on screen, else the line's
     subject (`subject`: the only character, else the one clearly nearest the camera's aim), else the actor of the
     moment, the one clearly doing the most while the line plays (the whole shot when there is no line); None when
-    nobody stands out."""
+    nobody stands out. A shot about a prop is about that prop (`thing_subject`)."""
+    thing = thing_subject(shot)
+    if thing is not None:
+        return thing
     cast = [c for c in shot.get("characters") or [] if c.get("id")]
     if not cast:
         return None
@@ -407,8 +423,8 @@ def beat_move_problems(shots: list[dict], lines: list[dict] | None, beats: list[
             if not (float(s["start"]) < b1 and b0 < float(s["end"])):
                 continue
             who = subject(s, ln)
-            if who is None:
-                continue
+            if who is None or who not in {c.get("id") for c in s.get("characters") or []}:
+                continue                        # nobody, or a prop: a thing has no move to size
             whom.append((who, s.get("id", "?")))
             for c in s.get("characters") or []:
                 if c.get("id") != who:

@@ -216,6 +216,24 @@ def _order(group: list[dict]) -> dict[str, tuple]:
     return out
 
 
+def _spots(group: list[dict]) -> list[tuple]:
+    """(y, x, pose) of the group's actors where they start: what the composer's prop_depth is given."""
+    out = []
+    for cid in staging._cast(group):
+        first = next(c for s in group for c in s.get("characters") or [] if c.get("id") == cid)
+        out.append((float(first.get("y", 0.8) or 0.8), float(first.get("x", 0.5) or 0.5), first.get("pose") or "standing"))
+    return out
+
+
+def _prop_key(p: dict, entry: dict | None, spots: list[tuple], pi: int) -> tuple:
+    """A free prop's draw key, from the composer's own rule (a prop on someone's ground line is drawn in front of them
+    unless they sit, kneel or lie on it), so the check sees what the page draws."""
+    from reelgen import composer
+    hp = {"y": float(p.get("y", 0.8) or 0.8), "x": float(p.get("x", 0.5) or 0.5), "scale": p.get("scale"),
+          "held_by": p.get("held_by"), "entry": entry or {}}
+    return (*composer.prop_depth(hp, spots), pi)
+
+
 def frames(shots: list[dict], geo, ctx: dict) -> list[dict]:
     """What the frame shows for each shot at each sample: [{"shot", "framing", "subject", "samples": [{"t",
     "actors": {cid: {"head", "face", "body", "key"}}, "props": {inst: {"box", "key", "id"}}}]}], boxes on screen in
@@ -227,14 +245,14 @@ def frames(shots: list[dict], geo, ctx: dict) -> list[dict]:
     for group in staging.groups_of(shots):
         g_geo = staging._height_geo(geo, staging._group_height(group, sopts), sopts)
         sims = {cid: staging.simulate(group, cid) for cid in staging._cast(group)}
-        order = _order(group)
+        order, spots = _order(group), _spots(group)
         for si, shot in enumerate(group):
             here = [c.get("id") for c in shot.get("characters") or []]
             props = []
             for pi, p in enumerate(shot.get("props") or []):
                 d = prop_drawing(lib.get(p.get("id")), p.get("view")) if _free(p) else None
                 if d is not None:
-                    props.append((p.get("inst") or p.get("id"), p, d, (float(p.get("y", 0.8)), 0, pi)))
+                    props.append((p.get("inst") or p.get("id"), p, d, _prop_key(p, lib.get(p.get("id")), spots, pi)))
             samples = []
             for t in _times(shot):
                 cs = staging.cam_at(shot, t)

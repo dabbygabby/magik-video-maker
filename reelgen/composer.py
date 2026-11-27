@@ -1390,6 +1390,53 @@ def rig_items(cid: str, shots: list[dict], hose: dict, table: dict, sc: float, g
     return items
 
 
+SEAT_MIN_W = 400.0      # a free prop at least this wide (frame px) can be sat on: someone sitting on it stays in front
+PROP_LINE_TOL = 0.03    # a free prop within this share of the frame height of someone's feet stands on their ground line
+
+
+def prop_depth(hp: dict, spots: list[tuple], tol: float = PROP_LINE_TOL) -> tuple[float, int]:
+    """A free prop's place in the draw order (y, kind; actors are kind 1): in front of everyone standing on its ground
+    line (within `tol` of its y) who doesn't sit, kneel or lie on it, else where its y puts it (behind actors at equal
+    y, as before). `spots`: (y, x, pose) of the group's actors where they start."""
+    if hp.get("held_by"):
+        return float(hp["y"]), 0
+    py, px = float(hp["y"]), float(hp["x"])
+    e = hp.get("entry") or {}
+    vb = e.get("viewbox") or [100, 100]
+    gx = float((e.get("ground") or [vb[0] / 2])[0])
+    bx = (e.get("rig") or {}).get("bbox") or [0, 0, vb[0], vb[1]]
+    sc = float(hp.get("scale") or 1.0)
+    x0, x1 = px + (float(bx[0]) - gx) * sc / W, px + (float(bx[0]) + float(bx[2]) - gx) * sc / W
+    seat = (x1 - x0) * W >= SEAT_MIN_W               # big enough to sit or lie on (a charpai, a scooter; not a laptop)
+    front = [y for y, x, pose in spots
+             if abs(y - py) <= tol and not (seat and pose in ("sitting", "kneeling", "lying") and x0 <= x <= x1)]
+    if not front:
+        return py, 0
+    return max([py] + front), 2
+
+
+def follow_moves(hp: dict, members: list[dict]) -> list[dict]:
+    """A free prop that goes with someone (`follow`, reelgen/prop_staging.py: a prop too big to hold, stood beside its
+    holder) moves as that person walks: one move per walk, by the walk's offset from where the person started."""
+    cid = hp.get("follow")
+    if not cid or hp.get("held_by"):
+        return []
+    x0 = y0 = None
+    out = []
+    for s in members:
+        c = next((c for c in s.get("characters") or [] if c.get("id") == cid), None)
+        if c is None:
+            continue
+        if x0 is None:
+            x0, y0 = float(c.get("x", 0.5)), float(c.get("y", 0.8))
+        for a in c.get("actions") or []:
+            if (a.get("kind") or a.get("do")) == "walk_to" and a.get("x") is not None and a.get("y") is not None:
+                out.append({"t": float(a["t"]), "dx": round((float(a["x"]) - x0) * 1080, 2),
+                            "dy": round((float(a["y"]) - y0) * 1920, 2), "dur": float(a.get("dur") or 1.5),
+                            "ease": "power1.inOut"})
+    return sorted(out, key=lambda m: m["t"])
+
+
 def lib_props(shots: list[dict], bible: dict) -> list[dict]:
     """Library props of a group: [{"inst", "id", "shot", "entry", "held_by", "hand", "scale", "x", "y", "enter_t",
     "motion", "facing"}] with unique instance ids (`inst` field, else the library id, `_2`, `_3` for repeats)."""
@@ -1418,7 +1465,7 @@ def lib_props(shots: list[dict], bible: dict) -> list[dict]:
                         "x": float(p.get("x", 0.5)), "y": float(p.get("y", 0.8)),
                         "enter_t": float(et) if isinstance(et, (int, float)) else shot["start"],
                         "motion": p.get("motion") or "fade", "facing": p.get("facing"), "view": p.get("view"),
-                        "aim": p.get("aim"), "orbit_views": p.get("orbit_views") or []})
+                        "aim": p.get("aim"), "orbit_views": p.get("orbit_views") or [], "follow": p.get("follow")})
             if not p.get("held_by") and base not in placed:
                 placed[base] = out[-1]
     return out
@@ -1901,7 +1948,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                 "start": hp["shot"]["start"], "aim": hp.get("aim"), "end": hp["shot"]["end"],
                 "beam": "beam" in pa["anchors"],
                 "moves": [{"t": m["t"], "dx": round((m["x"] - hp["x"]) * 1080, 2), "dy": round((m["y"] - hp["y"]) * 1920, 2),
-                           "dur": m["dur"]} for m in hp.get("moves", [])]}
+                           "dur": m["dur"]} for m in hp.get("moves", [])] + follow_moves(hp, members)}
             if hp["held_by"]:
                 if hp["held_by"] not in aplan:
                     raise StageError(f"prop '{hp['inst']}' is held_by '{hp['held_by']}', who is not in shot {hid}")
@@ -1931,6 +1978,15 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             entries.append((hp["y"], 0, pi,
                 f'<div id="{pre}" class="prop" style="left:{pl:.1f}px;top:{pt:.1f}px;width:{vw * ps:.1f}px;height:{vh * ps:.1f}px">'
                 f'{inner}</div>'))
+        # a free prop on the same ground line as someone is drawn in front of them, unless they sit, kneel or lie on it
+        tol = PROP_LINE_TOL
+        spots = [(float(ap["first"].get("y", 0.8)), float(ap["first"].get("x", 0.5)), ap["first"].get("pose") or "standing")
+                 for ap in aplan.values()]
+        for k, e in enumerate(entries):
+            if e[1] != 0:
+                continue
+            hp = props[e[2]]
+            entries[k] = (*prop_depth(hp, spots, tol), e[2], e[3])
         entries.sort(key=lambda e: e[:3])
         actors_html = "".join(e[3] for e in entries)
 

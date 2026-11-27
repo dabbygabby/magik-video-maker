@@ -1,5 +1,5 @@
 {
- "version": 30,
+ "version": 32,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -8511,6 +8511,82 @@
      "version": 30,
      "date": "2026-11-27",
      "change": "Added: The plan check: each staged shot is judged for what its frame shows (subject hidden, out of frame, under captions)"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.prop-subjects",
+   "title": "A shot may be about a prop, and a prop is never hidden or hung from a hand it is too big for",
+   "source": "creator",
+   "evidence": "Measured on 17 stories' storyboards (27 Nov 2026): 35 of 87 free-standing props stood at least half behind a person (teen-seeti's pressure cooker was fixed by hand), and a scooter given to a hand (nimbu-mirchi-2) floated, tilted, over its holder's head. A shot's subject could only be a person. Now the planner may name the prop a shot is about (`about`), code infers it when plain (nobody in the shot and one free prop), frames it by its drawn box and moves people off it; a held prop bigger than its holder's hand allows stands beside them.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.shot-times",
+     "order": 20,
+     "text": "- `about`: when the shot is about a thing rather than a person, the id of that prop in this shot (code frames it and keeps people off it); \"\" otherwise."
+    }
+   ],
+   "settings": [
+    {
+     "key": "prop_close_height",
+     "value": 0.4,
+     "step": "storyboard",
+     "label": "A close-up about a prop: the prop's drawn height as a share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "prop_medium_height",
+     "value": 0.22,
+     "step": "storyboard",
+     "label": "A medium shot about a prop: the prop's drawn height as a share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "prop_centre_y",
+     "value": 0.32,
+     "step": "storyboard",
+     "label": "Where a subject prop's middle lands (share of the frame's height from the top), clear of the captions",
+     "unit": "share"
+    },
+    {
+     "key": "prop_clear_slide",
+     "value": 0.15,
+     "step": "storyboard",
+     "label": "People step at most this far (share of the width) off a subject prop to keep it in view",
+     "unit": "share"
+    },
+    {
+     "key": "prop_hand_max_area",
+     "value": 0.8,
+     "step": "storyboard",
+     "label": "A held prop drawn bigger than this share of its holder's body stands on the ground beside them",
+     "unit": "share"
+    },
+    {
+     "key": "prop_beside_overlap",
+     "value": 0.2,
+     "step": "storyboard",
+     "label": "... overlapping the holder's body by this share of the prop's width, on the side of the hand",
+     "unit": "share"
+    }
+   ],
+   "history": [
+    {
+     "version": 31,
+     "date": "2026-11-27",
+     "change": "Added: Props as subjects: a shot may be about a prop, which is framed and kept in view; a prop too big for a hand stands beside its holder"
+    },
+    {
+     "version": 32,
+     "date": "2026-11-27",
+     "change": "Edited: Props as subjects: a shot may be about a prop, which is framed and kept in view; a prop too big for a hand stands beside its holder"
     }
    ]
   }

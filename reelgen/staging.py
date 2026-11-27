@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import copy
 import itertools
+import re
 from typing import Callable
 
 from reelgen import acting as actmod
@@ -88,6 +89,18 @@ FRAMING_DEFAULTS: dict = {
     "framing_listener_out": 0.12,    # ... and as out of it with at most this share inside (anything between is a half face)
     "framing_listener_slide": 0.12,  # a still listener in a medium may slide this far (share of W) towards the subject
 }
+# a prop as a shot's subject (rule storyboard.prop-subjects): framed by its drawn box, kept clear of people, and a prop
+# too big for a hand standing beside its holder instead (reelgen/prop_staging.py)
+PROPS_RULE = "storyboard.prop-subjects"
+PROP_DEFAULTS: dict = {
+    "prop_close_height": 0.40,       # a close-up of a prop: its drawn height as a share of the frame height
+    "prop_medium_height": 0.22,      # a medium shot about a prop: the same
+    "prop_centre_y": 0.32,           # where a subject prop's middle lands (share of H), clear of the captions
+    "prop_clear_slide": 0.15,        # people may step this far (share of W) off a subject prop to keep it in view
+    "prop_hand_max_area": 0.8,       # a held prop drawn bigger than this share of its holder's body box stands on the ground
+    "prop_beside_overlap": 0.2,      # ... beside the holder, overlapping the holder's body box by this share of its width
+}
+PROP_BOTTOM = 0.85                   # a subject prop's drawing stays above the platform's bottom band (share of H)
 FACE_EST = (0.40, 0.82)              # no measured face: brows top and mouth bottom as shares of the head box, from the top
 FACE_ABOVE, FACE_BELOW = 0.30, 0.35  # the forehead and the chin round the brows-to-mouth box (shares of its height)
 
@@ -95,7 +108,7 @@ Geo = Callable[[str, str, str], dict]
 
 
 def options(cfg: dict | None = None, compose: bool = True, depth: bool = True, height: bool = False,
-            walk_depth: bool = False, framing: bool | None = None) -> dict:
+            walk_depth: bool = False, framing: bool | None = None, prop_subjects: bool | None = None) -> dict:
     """The staging options for `stage`: the composition and depth numbers (the config's, else the defaults), the camera
     height and walk depth numbers (decision 0041), the framing sizes, and which of the five run. `framing` None: on
     while the config's rulebook has storyboard.framing-sizes in force for its kind of reel (a config without a reel
@@ -103,18 +116,26 @@ def options(cfg: dict | None = None, compose: bool = True, depth: bool = True, h
     o = {k: float((cfg or {}).get(k, v)) for k, v in COMPOSE_DEFAULTS.items()}
     o.update(camera_height.numbers(cfg))
     o.update({k: float((cfg or {}).get(k, v)) for k, v in FRAMING_DEFAULTS.items()})
+    o.update({k: float((cfg or {}).get(k, v)) for k, v in PROP_DEFAULTS.items()})
     o.update(compose=bool(compose), depth=bool(depth), height=bool(height), walk_depth=bool(walk_depth),
-             framing=framing_on(cfg) if framing is None else bool(framing))
+             framing=framing_on(cfg) if framing is None else bool(framing),
+             prop_subjects=rule_in_force(cfg, PROPS_RULE) if prop_subjects is None else bool(prop_subjects))
     return o
 
 
 def framing_on(cfg: dict | None) -> bool:
     """Whether the closer framing runs for this config: its rule is in force in the config's rulebook (the newest
     published one when the config carries none) for the config's kind of reel."""
+    return rule_in_force(cfg, FRAMING_RULE)
+
+
+def rule_in_force(cfg: dict | None, rid: str) -> bool:
+    """Whether a staging rule is in force in the config's rulebook for its kind of reel (a config without a reel kind,
+    as tests pass, has none)."""
     if not cfg or "reel_kind" not in cfg:
         return False
     from reelgen import scriptgen                 # late: scriptgen pulls in the LLM wrapper
-    return scriptgen.rule_on(scriptgen.strengths_of(cfg), FRAMING_RULE)
+    return scriptgen.rule_on(scriptgen.strengths_of(cfg), rid)
 
 
 # ---------------------------------------------------------------- camera (mirror of kit.js camState)
@@ -1118,6 +1139,113 @@ class _Target:
                      min(self.head[3], f[3] + FACE_BELOW * self.size)]
 
 
+class _PropBox:
+    """A prop as the thing a shot frames: its drawn box (frame px before the camera) stands for head, face and body."""
+
+    def __init__(self, inst: str, box: list[float]):
+        self.cid, self.st = inst, {"pose": "prop", "view": None}
+        self.head = self.face = self.body = box
+        self.size = box[3] - box[1]
+
+
+def _prop_entry(shot: dict, inst: str) -> dict | None:
+    return next((p for p in shot.get("props") or [] if (p.get("inst") or p.get("id")) == inst and not p.get("held_by")),
+                None)
+
+
+def prop_box(p: dict, props: dict | None) -> list[float] | None:
+    """A free prop's drawn box [left, top, right, bottom] in frame px (before the camera), from its library geometry
+    (`props[id]`: {"ground", "box"} in its viewBox) and its place; None without geometry or a place."""
+    g = (props or {}).get(p.get("id"))
+    if not g or not isinstance(p.get("x"), (int, float)) or not isinstance(p.get("y"), (int, float)):
+        return None
+    st = {"x": float(p["x"]), "y": float(p["y"]), "scale": float(p.get("scale") or 1.0), "facing": p.get("facing")}
+    return frame_box(list(g["box"]), tuple(g["ground"]), st)
+
+
+def _prop_target(shot: dict, props: dict | None) -> "_PropBox | None":
+    inst = actmod.thing_subject(shot)
+    p = _prop_entry(shot, inst) if inst else None
+    box = prop_box(p, props) if p else None
+    return _PropBox(inst, box) if box else None
+
+
+def infer_about(shot: dict, props: dict | None = None, names: dict | None = None) -> str | None:
+    """The prop a shot is plainly about when the planner named none: the only free prop of a shot with nobody in it.
+    None otherwise. (Guessing from the beat's words was tried and dropped, 27 Nov: on teen-seeti p1s7_b it took a
+    close-up off the person it was about. With people in the shot only the planner's `about` makes a prop the subject.)"""
+    free = [p for p in shot.get("props") or [] if not p.get("held_by") and (p.get("inst") or p.get("id"))]
+    if len(free) != 1 or shot.get("characters"):
+        return None
+    return free[0].get("inst") or free[0]["id"]
+
+
+def _clear_props(group: list[dict], geo: Geo, props: dict | None, o: dict) -> None:
+    """Keep each shot's subject prop in view: the people standing over it at its depth or nearer step off it sideways,
+    each at most prop_clear_slide of the width, keeping their order and staying in frame (start places; someone who
+    walks in the group stays put). Undone if it makes a clash or any staging problem. The shot says what moved
+    (`prop_note`)."""
+    lim, tol = o["prop_clear_slide"] * W, o.get("staging_depth_tol", COMPOSE_DEFAULTS["staging_depth_tol"])
+    for si, s in enumerate(group):
+        thing = _prop_target(s, props)
+        if thing is None or not s.get("characters"):
+            continue
+        p = _prop_entry(s, thing.cid)
+        box = thing.body
+        sts = _start_states(group, si)
+        saved = copy.deepcopy([x.get("characters") for x in group])
+        moved, still = [], []
+        cx = (box[0] + box[2]) / 2
+        for side in (-1, 1):
+            # the people on this side of the prop's middle, nearest first: each clears the prop (or the one before it)
+            edge = box[0] if side < 0 else box[2]
+            near = sorted((c for c in sts if (_head_cx(c, sts[c], geo) - cx > 0) == (side > 0)),
+                          key=lambda c: side * _head_cx(c, sts[c], geo))
+            for cid in near:
+                st = sts[cid]
+                if float(st["y"]) < float(p["y"]) - tol:
+                    continue                             # further back: the prop is drawn over it
+                g = geo(cid, st["pose"], st["view"])
+                b = frame_box(g["body"], g["ground"], st)
+                cover = min(b[2], box[2]) - max(b[0], box[0])       # how much of the prop this body hides
+                # how far it must step (this side) to clear the prop, or the one before it on this side
+                over = (b[2] - edge) if side < 0 else (edge - b[0])
+                if cover <= 0.08 * (box[2] - box[0]) or over <= 0:
+                    edge = min(edge, b[0]) if side < 0 else max(edge, b[2])
+                    continue
+                srcs = _sources(group, cid)
+                if len(srcs) > 1:
+                    still.append(cid)
+                    continue
+                dx = side * min(over, lim)
+                h = frame_box(g["head"], g["ground"], st)
+                dx = max(SIDE_MARGIN - h[0], min(W - SIDE_MARGIN - h[2], dx)) if side else dx
+                if abs(dx) < 2:
+                    still.append(cid)
+                    continue
+                srcs[0]["x"] = round(min(1.0, max(0.0, float(srcs[0]["x"]) + dx / W)), 4)
+                moved.append(cid)
+                if abs(dx) < over - 1:
+                    still.append(cid)                    # stepped as far as allowed, still over part of it
+                edge = (b[0] + dx) if side < 0 else (b[2] + dx)
+        if moved:
+            _sync_entries(group)
+            if any(True for _ in _clashes(group, geo, 0.05)) or problems(group, geo):
+                for x, chars in zip(group, saved):
+                    x["characters"] = chars
+                still, moved = still + moved, []
+        words = []
+        if moved:
+            who = list(dict.fromkeys(moved))
+            words.append(f"{' and '.join(_say(c) for c in who)} {'steps' if len(who) == 1 else 'step'} aside so the "
+                         f"{_say(thing.cid).lower()} shows")
+        if still:
+            words.append(f"the {_say(thing.cid).lower()} is still partly behind "
+                         f"{', '.join(_say(c) for c in dict.fromkeys(still))}")
+        if words:
+            s["prop_note"] = "; ".join(words)
+
+
 def _axis(lo_edge: float, hi_edge: float, a: float, b: float, z: float) -> tuple[float, float] | None:
     """The zoom fixed points O (one axis) for which [a, b] zoomed by z about O lies inside [lo_edge, hi_edge]."""
     if z <= 1.0 + 1e-9:
@@ -1201,13 +1329,15 @@ def _bring_listener(group: list[dict], geo: Geo, o: dict) -> None:
             s["characters"] = chars
 
 
-def _frame_sizes(group: list[dict], geo: Geo, o: dict) -> None:
+def _frame_sizes(group: list[dict], geo: Geo, o: dict, props: dict | None = None) -> None:
     """The closer framing of a group (see the section's comment). Wide shots, insert angles, shots without a cast and
-    pans or tilts of a medium are aimed as before (_frame_subjects)."""
-    _bring_listener(group, geo, o)
+    pans or tilts of a medium are aimed as before (_frame_subjects). With the prop rule on, a shot about a prop is framed
+    for the prop's drawn box (with or without people); a character shot only while the framing rule is on."""
+    if o.get("framing"):
+        _bring_listener(group, geo, o)
     old = set()
     for si, s in enumerate(group):
-        if not _frame_shot(group, si, geo, o):
+        if not _frame_shot(group, si, geo, o, props):
             old.add(si)
     if old:
         _frame_subjects(group, geo, o, only=old)
@@ -1217,12 +1347,15 @@ def _say(cid: str) -> str:
     return cid.replace("_", " ").title()
 
 
-def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict) -> bool:
+def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict, props: dict | None = None) -> bool:
     """Frame one shot for its subject's size. False when the shot isn't one this pass frames."""
     s = group[si]
     framing, cam = s.get("framing"), s.get("camera")
     ids = [c["id"] for c in s.get("characters", [])]
-    if framing not in ("close_up", "medium") or not cam or not ids or s.get("angle") == "insert":
+    thing = _prop_target(s, props) if o.get("prop_subjects") else None
+    if framing not in ("close_up", "medium") or not cam or not (ids or thing) or s.get("angle") == "insert":
+        return False
+    if thing is None and not o.get("framing"):
         return False
     typ = cam.get("type") or "static"
     if framing == "close_up" and typ not in FRAMED:
@@ -1231,19 +1364,28 @@ def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict) -> bool:
         return False                                     # pans and tilts of a medium keep their planned move
     sims = {cid: [x for x in simulate(group, cid) if x["shot"] == si] for cid in ids}
     sims = {c: v for c, v in sims.items() if v}
-    if not sims:
+    if not sims and thing is None:
         return False
     tight_i = 0 if typ == "pull_out" else -1            # the state seen at the move's closest end
     tight = {c: _Target(c, v[tight_i], geo) for c, v in sims.items()}
     wide = {c: _Target(c, v[-1 - tight_i], geo) for c, v in sims.items()}
-    named = s.get("subject") in tight
-    sub = s.get("subject") if named else max(tight, key=lambda c: tight[c].size)
-    # the subject's every state in the shot (a walk, a turn, a pose change): its whole move stays in frame
-    sub_all = [_Target(sub, x, geo) for x in sims[sub]]
+    if thing is not None:                               # a prop: the box to frame, standing still in the shot
+        tight[thing.cid] = wide[thing.cid] = thing
+        sub, named, sub_all = thing.cid, True, [thing]
+    else:
+        named = s.get("subject") in tight
+        sub = s.get("subject") if named else max(tight, key=lambda c: tight[c].size)
+        # the subject's every state in the shot (a walk, a turn, a pose change): its whole move stays in frame
+        sub_all = [_Target(sub, x, geo) for x in sims[sub]]
     n = len(tight)
     share, eye = _framing_target(s, n, o)
+    if thing is not None:
+        share = o["prop_close_height"] if framing == "close_up" else o["prop_medium_height"]
+        eye = o["prop_centre_y"]
     T = tight[sub]
     z_want = share * H / max(1.0, T.size)
+    if thing is not None:                               # a wide prop: as much as fits across the frame
+        z_want = min(z_want, (W - 2 * SIDE_MARGIN) * 0.92 / max(1.0, T.head[2] - T.head[0]))
     fr0 = float(cam.get("from", 1) or 1)
     z_want = max(z_want, fr0, float(cam.get("to", fr0) or fr0))     # never wider than the planner asked
     stand = T.st["pose"] == "standing"
@@ -1262,7 +1404,10 @@ def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict) -> bool:
         for t in subs:                      # a medium keeps the whole head inside the sides, a close-up the face
             bx = t.head if framing == "medium" else t.face
             xs.append(_axis(SIDE_MARGIN, W - SIDE_MARGIN, bx[0], bx[2], z))
-            ys.append(_axis(top, bot, t.head[1] if framing == "medium" else t.face[1], t.face[3], z))
+            if isinstance(t, _PropBox):     # a prop may pass under the captions, never off the frame
+                ys.append(_axis(top, PROP_BOTTOM * H, t.face[1], t.face[3], z))
+            else:
+                ys.append(_axis(top, bot, t.head[1] if framing == "medium" else t.face[1], t.face[3], z))
         for c, way in zip(listeners, ways):
             t = targets[c]
             w = (t.head[2] - t.head[0]) * z
@@ -1282,7 +1427,7 @@ def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict) -> bool:
     hx = (T.head[0] + T.head[2]) / 2
     others = [(tight[c].head[0] + tight[c].head[2]) / 2 for c in listeners]
     tx = target_x(s, looks(T.st), n == 1, hx, sum(others) / len(others) if others else None, o) \
-        if o.get("compose") else hx
+        if o.get("compose") and thing is None else (W / 2 if thing is not None and n == 1 else hx)
     fy = (T.face[1] + T.face[3]) / 2
 
     def try_at(z: float, pool: list):
@@ -1325,8 +1470,9 @@ def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict) -> bool:
             break
     if found is None:
         _frame_subjects(group, geo, o, only={si})
-        s["framing_note"] = (f"{s.get('framing').replace('_', '-')} of {_say(sub)}: framed as before; at any zoom a "
-                             "face would reach the captions or the top band, or a head would leave the frame")
+        s["framing_note"] = (f"{s.get('framing').replace('_', '-')} of {_say(sub)}: framed as before; at any zoom "
+                             + ("it would leave the frame or a face would reach the captions" if thing is not None else
+                                "a face would reach the captions or the top band, or a head would leave the frame"))
         return True
     ox, oy, mv, ways, k = found
     done = dict(cam, type=typ, focus_x=round(ox / W, 4), focus_y=round(oy / H, 4), **mv)
@@ -1339,7 +1485,8 @@ def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict) -> bool:
         why = (f"the zoom stops at {zmax:g}x" if z_want > zmax + 0.01 and z >= zmax - 0.01 else
                _why(min(z_want, zmax), listeners, tight, T, o, framing, [w for w in found[3]]))
         if got < share - 0.005:
-            notes.append(f"{_say(sub)}'s face is {got:.2f} of the frame height (aim {share:.2f}): {why}")
+            what = "drawing is" if thing is not None else "face is"
+            notes.append(f"{_say(sub)}'s {what} {got:.2f} of the frame height (aim {share:.2f}): {why}")
         elif framing == "medium" and stand:
             notes.append(f"the frame shows {_say(sub)} lower down than a medium shot should: {why}")
     out = [c for c, w in zip(listeners, ways) if w != "in"]
@@ -1359,7 +1506,10 @@ def _why(z: float, listeners: list, tight: dict, T: "_Target", o: dict, framing:
     """Words for what stops the zoom at z (a creator reads them on the storyboard)."""
     top, bot = o["framing_face_top"] * H, o["framing_face_bottom"] * H
     span = (T.head[3] if framing == "medium" else T.face[3]) - (T.head[1] if framing == "medium" else T.face[1])
-    if span * z > bot - top:
+    if isinstance(T, _PropBox):
+        if span * z > PROP_BOTTOM * H - top:
+            return "the drawing would not fit between the top band and the bottom of the frame"
+    elif span * z > bot - top:
         return "the head would not fit between the top band and the captions" if framing == "medium" else \
             "the face would not fit between the top band and the captions"
     bx = T.head if framing == "medium" else T.face
@@ -1409,7 +1559,7 @@ def _sync_entries(group: list[dict]) -> None:
 
 
 def stage(shots: list[dict], geo: Geo, lines: list[dict] | None = None, depth: dict | None = None,
-          opts: dict | None = None) -> list[dict]:
+          opts: dict | None = None, props: dict | None = None, names: dict | None = None) -> list[dict]:
     """Deterministic staging for a series plan (see the module docstring). Returns new shots.
 
     With `lines` (the part's timed lines) each shot gets its main subject (`subject`). `opts` (see `options`) switches
@@ -1417,6 +1567,14 @@ def stage(shots: list[dict], geo: Geo, lines: list[dict] | None = None, depth: d
     "horizon"}} in frame px for the deep set angles. Without `opts` staging works as it did before decision 0039."""
     out = copy.deepcopy(shots)
     o = opts or {}
+    for s in out:                           # a shot about a prop (rule storyboard.prop-subjects): named or plain
+        if not o.get("prop_subjects"):
+            s.pop("about", None)
+        elif not actmod.thing_subject(s):
+            s.pop("about", None)
+            thing = infer_about(s, props, names)
+            if thing:
+                s["about"] = thing
     if lines is not None:
         for s in out:
             s["subject"] = actmod.main_subject(s, lines)
@@ -1459,8 +1617,10 @@ def stage(shots: list[dict], geo: Geo, lines: list[dict] | None = None, depth: d
             _fit_band(group, geo)
             _fit_sides(group, geo)
         _relax(group, geo)                 # still no fit: calm the camera, then shrink the cast a little
-        if o.get("framing"):
-            _frame_sizes(group, geo, o)    # closer framing: sizes from the rule; other shots as before
+        if o.get("prop_subjects"):
+            _clear_props(group, geo, props, o)     # a shot's subject prop is not hidden behind people
+        if o.get("framing") or o.get("prop_subjects"):
+            _frame_sizes(group, geo, o, props)     # closer framing: sizes from the rules; other shots as before
         else:
             _frame_subjects(group, geo, o)
         _sync_entries(group)
