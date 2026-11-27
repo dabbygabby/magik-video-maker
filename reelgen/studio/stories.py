@@ -178,6 +178,51 @@ def run_active(story_id: str) -> bool:
         return False
 
 
+CAST_LOCK = ".cast.lock"   # held while the cast is drawn in the background (make_run.run_cast_early)
+CAST_BUSY = ("The cast is being drawn in the background since the story bible was approved: wait for it to finish "
+             "before running the Story bible or Cast drawings step")
+
+
+@contextmanager
+def cast_lock(story_id: str):
+    """Hold the story's cast lock (flock, so it goes when the process dies); Conflict when it is held."""
+    folder = story_dir(story_id)
+    folder.mkdir(parents=True, exist_ok=True)
+    with open(folder / CAST_LOCK, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Conflict(CAST_BUSY) from None
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def cast_active(story_id: str) -> bool:
+    """The cast is being drawn in the background (in any process)."""
+    path = story_dir(story_id) / CAST_LOCK
+    if not path.is_file():
+        return False
+    with open(path, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        fcntl.flock(f, fcntl.LOCK_UN)
+        return False
+
+
+def wait_cast(story_id: str) -> None:
+    """Wait until the cast drawn in the background is finished (or its process died)."""
+    path = story_dir(story_id) / CAST_LOCK
+    if not path.is_file():
+        return
+    with open(path, "a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        fcntl.flock(f, fcntl.LOCK_UN)
+
+
 # ------------------------------------------------------------------------------------------------- ids and sources
 
 
@@ -749,6 +794,8 @@ def run_step(story_id: str, step: str, note: str | None = None, item: dict[str, 
         # checked and marked under one lock, so two quick requests can't both start a step
         if run_active(story_id):
             raise Conflict(RUN_BUSY)
+        if step in ("bible", "cast") and cast_active(story_id):   # every other step goes on meanwhile
+            raise Conflict(CAST_BUSY)
         if item is not None:
             if item.get("kind") not in ITEM_KINDS.get(step, ()):
                 raise ValueError(f"{STEP_LABELS[step]} can't redo a {item.get('kind')}")

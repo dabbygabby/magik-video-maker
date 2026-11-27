@@ -362,7 +362,10 @@ def stories_skip(story_id: str, step: StepName) -> Story:
 
 @app.post("/api/stories/{story_id}/steps/{step}/approve")
 def stories_approve(story_id: str, step: StepName) -> Story:
-    return stories.approve_step(story_id, step)
+    story = stories.approve_step(story_id, step)
+    if step == "bible":       # the cast is known now: its fronts are drawn while the script is written
+        make_run.start_cast_early(story_id)      # never raises; switched off by config run_cast_early: false
+    return story
 
 
 @app.get("/api/stories/{story_id}/bible")

@@ -152,6 +152,30 @@ def make_it(
     raise typer.Exit(0 if ok else 1)
 
 
+@app.command("cast-early")
+def cast_early(story: str = typer.Argument(..., help="Studio story id with an approved story bible.")) -> None:
+    """Draw the story's missing cast fronts now, before its script exists (what approving the bible starts in the
+    studio). Marks no step: the other steps can run meanwhile, and a run started meanwhile waits for it."""
+    from reelgen.studio import make_run, stories
+    load_env()
+    console = Console()
+    try:
+        why = make_run._cast_early_target(story, {**load_config(), make_run.CAST_EARLY: True})
+    except KeyError:
+        console.print(f"[red]There is no story {story!r}[/red]")
+        raise typer.Exit(1)
+    if why:
+        console.print(f"Nothing to draw: {why}")
+        raise typer.Exit(0)
+    try:
+        record = make_run.run_cast_early(story, load_config())
+    except stories.Conflict as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(1)
+    console.print(make_run.timeline(record), highlight=False, markup=False)
+    raise typer.Exit(0 if record["status"] == "done" else 1)
+
+
 def _now_iso() -> str:
     from datetime import datetime
     return datetime.now().isoformat(timespec="seconds")

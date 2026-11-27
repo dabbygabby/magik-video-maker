@@ -745,12 +745,13 @@ def _part_checker(plan: dict, settings: dict):
     return part_problems
 
 
-def write_shots(job: Job, cfg: dict) -> dict:
+def write_shots(job: Job, cfg: dict, only: list[str] | None = None) -> dict:
     """The model half: every setting and shot the plan needs (a part whose prompt is unchanged is reused, see
     reuse_mode), one bad part salvaged or played plain. Reads plan.json, bible.json (text only), the kit plan
     (design_spec.json, for the set angles it promises), docs/compose-kit.md, the prompts and compose_parts/; needs no
     drawing and no audio. Writes compose_parts/ (each answer), creative_r0.json and SHOTS_FILE. Returns SHOTS_FILE's
-    content."""
+    content. `only`: write just these shots now (a run holds the shots whose drawings are not final yet); the files
+    then list only them, and a later call without `only` reuses them and writes the rest."""
     say = Console().print
     plan = job.read_json("plan.json")
     bible = job.read_json("bible.json")
@@ -843,7 +844,8 @@ def write_shots(job: Job, cfg: dict) -> dict:
         shot_v[i] = pr.shot_vars(i, settings[s.get("setting")].get("html", ""))
         keys[f"shot {s['id']}"] = part_cache_key(cfg, llm.render_prompt("s6_shot", shot_v[i]) + pr.note_tail)
 
-    idx = list(range(len(shots_plan)))
+    wanted = None if only is None else set(only)
+    idx = [i for i in range(len(shots_plan)) if wanted is None or shot_ids[i] in wanted]
     for i, (data, meta) in zip(idx, _parallel(
             idx, lambda i: answer("shot", shot_ids[i], "s6_shot", shot_v[i], SHOT_SCHEMA, note=compose_note),
             say, lambda i: f"shot {shot_ids[i]}", workers)):
@@ -858,8 +860,9 @@ def write_shots(job: Job, cfg: dict) -> dict:
         raise StageError(f"no part could be asked ({len(call_failures)} call(s) failed): "
                          + "; ".join(w["reason"] for w in part_warnings[:3]))
 
-    job.write_json("creative_r0.json", _combine(settings, shots, plan))
-    out = {"shot_ids": shot_ids, "asked": asked, "on_promise": pr.on_promise, "settings": settings, "shots": shots,
+    done = plan if only is None else dict(plan, shots=[x for x in shots_plan if x["id"] in shots])
+    job.write_json("creative_r0.json", _combine(settings, shots, done))
+    out = {"shot_ids": shot_ids if only is None else [i for i in shot_ids if i in shots], "asked": asked, "on_promise": pr.on_promise, "settings": settings, "shots": shots,
            "parts": parts, "keys": keys, "reused": reused, "part_warnings": part_warnings,
            "written_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     job.write_json(SHOTS_FILE, out)

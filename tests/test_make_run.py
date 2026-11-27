@@ -109,8 +109,10 @@ def _raw() -> dict:
     return json.loads((stories.WORK / "s" / "story.json").read_text())
 
 
-ALL = ["cast", "hooks", "voices", "kit_plan", "sets", "props", "sound_prep", "storyboard", "plan_drawings",
-       "plan_extras", "restage", "shots", "shots_redo", "sound_mix", "assemble", "render"]
+PER_CHAR = [f"{b}:{c}" for b in ("plan_drawings", "heights") for c in CHARS]
+EXTRAS = ["prop_sides", "set_heights", *PER_CHAR]
+ALL = ["cast", "hooks", "voices", "kit_plan", "sets", "props", "sound_prep", "storyboard", *EXTRAS,
+       "restage", "shots", "shots_redo", "sound_mix", "assemble", "render"]
 
 
 def test_order_follows_the_graph_and_independent_nodes_overlap(fakes):
@@ -131,19 +133,42 @@ def test_order_follows_the_graph_and_independent_nodes_overlap(fakes):
     s0, s1 = fakes.times["shots"]
     assert s0 < e1 and e0 < s1
     # what the plan uses is drawn after it, beside the shot calls; restaging waits for every drawing
-    assert fakes.times["plan_drawings"][0] >= fakes.times["storyboard"][1] - 0.01
-    assert fakes.times["plan_drawings"][0] < s1
-    assert fakes.times["restage"][0] >= max(fakes.times[n][1] for n in ("sets", "props", "plan_drawings",
-                                                                        "plan_extras")) - 0.01
+    assert fakes.times["plan_drawings:aarav"][0] >= fakes.times["storyboard"][1] - 0.01
+    assert fakes.times["plan_drawings:aarav"][0] < s1
+    assert fakes.times["restage"][0] >= max(fakes.times[n][1] for n in ("sets", "props", *EXTRAS)) - 0.01
     assert rec["nodes"]["render"]["status"] == "done"
     assert rec["chain"][-1] == "render" and rec["chain"][0] in ("cast", "hooks", "voices", "kit_plan")
     assert json.loads((stories.WORK / "s" / "run.json").read_text())["status"] == "done"
 
 
+def test_the_extras_wait_only_for_what_they_are_drawn_from(fakes):
+    # aarav's turned views are slow; the sets are slower still
+    fakes.sleep = {"plan_drawings:aarav": SLEEP * 4, "sets": SLEEP * 6}
+    rec = _run()
+    assert rec["status"] == "done"
+    t = fakes.times
+    sb_end = t["storyboard"][1]
+    # a prop's sides need only the props, meera from below only meera's views: both go beside aarav's views
+    assert t["prop_sides"][0] < t["plan_drawings:aarav"][1] and t["prop_sides"][0] >= sb_end - 0.01
+    assert t["heights:meera"][0] < t["plan_drawings:aarav"][1]
+    # aarav from below waits for aarav's views, the sets from below for the set angles
+    assert t["heights:aarav"][0] >= t["plan_drawings:aarav"][1] - 0.01
+    assert t["set_heights"][0] >= t["sets"][1] - 0.01
+    assert t["restage"][0] >= max(t[n][1] for n in EXTRAS) - 0.01
+    assert "Drawn from low and high · aarav" in {r["label"] for r in rec["nodes"].values()}
+
+
+def test_only_a_base_name_means_every_character(fakes):
+    rec = _run(only=["plan_drawings"])
+    assert rec["status"] == "failed"         # their storyboard was never made in this run
+    assert {n for n, r in rec["nodes"].items() if r["runs"]} == {"plan_drawings:aarav", "plan_drawings:meera"}
+
+
 def test_critical_nodes_get_the_critical_priority(fakes):
     _run()
     assert fakes.priority["storyboard"] == "critical" and fakes.priority["shots"] == "critical"
-    assert fakes.priority["plan_drawings"] == "critical"
+    assert fakes.priority["plan_drawings:aarav"] == "critical" and fakes.priority["heights:meera"] == "critical"
+    assert fakes.priority["cast"] == "critical"
     assert fakes.priority["sets"] == "background" and fakes.priority["sound_mix"] == "background"
 
 
@@ -168,9 +193,10 @@ def test_a_failing_node_is_retried_then_reported_while_the_rest_finishes(fakes):
     assert fakes.calls["sets"] == 2 and n["sets"]["attempts"] == 2
     assert n["voices"]["status"] == "done" and n["voices"]["attempts"] == 2
     assert any("tried again" in w for w in n["voices"]["warnings"])
-    for name in ("plan_extras", "restage", "shots_redo", "assemble", "render"):
+    for name in ("set_heights", "restage", "shots_redo", "assemble", "render"):
         assert n[name]["status"] == "blocked" and name not in fakes.calls
-    for name in ("voices", "storyboard", "shots", "sound_mix", "plan_drawings", "props"):
+    for name in ("voices", "storyboard", "shots", "sound_mix", "plan_drawings:aarav", "props", "prop_sides",
+                 "heights:meera"):     # only the sets from low and high wait for the set angles
         assert n[name]["status"] == "done"
     raw = _raw()
     assert raw["steps"]["kit"]["status"] == "failed" and "Set angles" in raw["steps"]["kit"]["error"]
@@ -187,7 +213,7 @@ def test_a_second_run_resumes_where_the_first_stopped(fakes):
     rec = _run()
     assert rec["status"] == "done"
     ran_again = {n for n in fakes.calls if fakes.calls[n] > first.get(n, 0)}
-    assert ran_again == {"sets", "plan_extras", "restage", "shots_redo", "assemble", "render"}
+    assert ran_again == {"sets", "set_heights", "restage", "shots_redo", "assemble", "render"}
     assert rec["nodes"]["voices"]["status"] == "kept" and rec["nodes"]["voices"]["reason"].startswith("Unchanged")
     assert _raw()["steps"]["kit"]["status"] == "approved"
     # a third run has nothing to do
@@ -203,7 +229,7 @@ def test_a_changed_input_reruns_what_depends_on_it(fakes):
     (stories.WORK / "s" / "voices.json").write_text('{"narrator": "two"}')   # another narrator
     rec = _run()
     ran_again = {n for n in fakes.calls if fakes.calls[n] > first[n]}
-    assert ran_again == {"voices", "storyboard", "plan_drawings", "plan_extras", "restage", "shots",
+    assert ran_again == {"voices", "storyboard", *EXTRAS, "restage", "shots",
                          "shots_redo", "sound_mix", "assemble", "render"}
     assert rec["nodes"]["kit_plan"]["status"] == "kept" and rec["nodes"]["cast"]["status"] == "kept"
 
@@ -386,3 +412,108 @@ def test_the_cli_prints_a_line_per_node_and_the_timeline(fakes):
     assert "Chain that set the total:" in res.output and "Total:" in res.output
     task = tasks.list_tasks(5)[0]
     assert task.action == "story_make" and task.status == "done"
+
+
+# ---- the cast drawn in the background once the bible is approved
+
+
+def test_the_cast_is_drawn_early_without_marking_a_step(fakes, monkeypatch):
+    monkeypatch.setattr(tasks.subprocess, "Popen", lambda *a, **k: SimpleNamespace(pid=0))
+    monkeypatch.setattr(tasks, "_alive", lambda pid: True)
+    stories.update_raw("s", lambda r: r["steps"]["script"].update(status="not_started"))
+    seen: dict[str, object] = {}
+
+    def meanwhile():
+        seen["cast_busy"] = stories.cast_active("s") and not stories.run_active("s")
+        for step in ("cast", "bible"):
+            with pytest.raises(stories.Conflict, match="in the background"):
+                stories.run_step("s", step)
+        seen["script"] = stories.run_step("s", "script").action      # the creator goes on writing
+        seen["steps"] = {n: st["status"] for n, st in stories.load_raw("s")["steps"].items()}
+    fakes.during = {"cast": meanwhile}
+    rec = make_run.run_cast_early("s", {"x": 1}, task_id="t1")
+    assert rec["status"] == "done" and fakes.calls == {"cast": 1}
+    assert fakes.priority["cast"] == "background"
+    assert seen["cast_busy"] is True and seen["script"] == "story_script"
+    assert seen["steps"]["cast"] == "not_started"
+    raw = _raw()
+    assert raw["steps"]["cast"]["status"] == "not_started" and raw["cast_early"]["status"] == "done"
+    assert (stories.WORK / "s" / make_run.CAST_FILE).is_file() and not (stories.WORK / "s" / "run.json").exists()
+    assert stories.cast_active("s") is False
+
+
+def test_a_run_started_while_the_cast_is_drawn_waits_for_it(fakes, monkeypatch):
+    drawn, started = threading.Event(), threading.Event()
+    monkeypatch.setattr(make_nodes, "cast_drawn", lambda ctx: drawn.is_set())
+    fakes.sleep = {"cast": SLEEP * 4}
+    fakes.during = {"cast": started.set}
+    base = make_nodes.RUN["cast"]
+
+    def cast(ctx):
+        out = base(ctx)
+        drawn.set()
+        return out
+    monkeypatch.setitem(make_nodes.RUN, "cast", cast)
+    early = threading.Thread(target=make_run.run_cast_early, args=("s", {}))
+    early.start()
+    assert started.wait(5)
+    rec = _run()
+    early.join(10)
+    assert rec["status"] == "done"
+    assert fakes.calls["cast"] == 1                         # drawn once, by the early draw
+    assert rec["nodes"]["cast"]["status"] == "done"
+    # what waits for the cast waited for the early draw; the rest did not
+    assert fakes.times["storyboard"][0] >= fakes.times["cast"][1] - 0.01
+    assert fakes.times["kit_plan"][0] < fakes.times["cast"][1]
+    assert _raw()["steps"]["cast"]["status"] == "approved"
+
+
+def test_a_failed_early_draw_is_made_by_the_run(fakes):
+    fakes.fail = {"cast": 2}
+    rec = make_run.run_cast_early("s", {})
+    assert rec["status"] == "failed" and _raw()["cast_early"]["status"] == "failed"
+    assert _raw()["steps"]["cast"]["status"] == "not_started"
+    rec = _run()
+    assert rec["status"] == "done" and fakes.calls["cast"] == 3
+
+
+def test_approving_the_bible_starts_the_early_draw_and_it_can_be_switched_off(fakes, monkeypatch):
+    from fastapi.testclient import TestClient
+    from reelgen.studio import server
+    monkeypatch.setattr(tasks.subprocess, "Popen", lambda *a, **k: SimpleNamespace(pid=0))
+    monkeypatch.setattr(tasks, "_alive", lambda pid: True)
+    client = TestClient(server.app)
+
+    def review():
+        stories.update_raw("s", lambda r: r["steps"]["bible"].update(status="review"))
+    review()
+    assert client.post("/api/stories/s/steps/bible/approve").status_code == 200
+    assert [t.action for t in tasks.list_tasks(5)] == ["story_cast_early"]
+    assert make_run.start_cast_early("s", {make_run.CAST_EARLY: False}) is None
+    monkeypatch.setattr(make_nodes, "cast_drawn", lambda ctx: True)
+    assert make_run.start_cast_early("s", {}) is None           # nothing to draw
+    monkeypatch.setattr(make_nodes, "cast_drawn", lambda ctx: False)
+
+    def broken(*a, **k):
+        raise OSError("no worker")
+    monkeypatch.setattr(tasks, "create", broken)
+    review()
+    r = client.post("/api/stories/s/steps/bible/approve")        # never fails the approval
+    assert r.status_code == 200 and _raw()["steps"]["bible"]["status"] == "approved"
+
+
+def test_the_cli_draws_the_cast_early(fakes, monkeypatch):
+    from typer.testing import CliRunner
+    from reelgen.cli import app
+    res = CliRunner().invoke(app, ["cast-early", "s"])
+    assert res.exit_code == 0, res.output
+    assert fakes.calls == {"cast": 1} and "Cast fronts" in res.output
+    monkeypatch.setattr(make_nodes, "cast_drawn", lambda ctx: True)
+    res = CliRunner().invoke(app, ["cast-early", "s"])
+    assert res.exit_code == 0 and "Nothing to draw: the cast is drawn" in res.output
+
+
+def test_the_worker_runs_the_early_draw(fakes):
+    out = make_run.run_cast_task({"id": "t9", "params": {"story": "s"}}, {}, lambda text: None)
+    assert out == {"kind": "make", "id": "s", "status": "done", "failed": []} and fakes.calls == {"cast": 1}
+    assert _raw()["cast_early"]["task_id"] == "t9"

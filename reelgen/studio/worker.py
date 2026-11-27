@@ -73,6 +73,7 @@ def main(task_id: str) -> None:
                    "rules_proposals": proposals.run_refresh, "rules_trial": proposals.run_trial,
                    "story_variant": story_variants.run_variant_task, "story_render": story_variants.run_render_task,
                    "character_test": story_design.run_character_test, "story_make": make_run.run_task,
+                   "story_cast_early": make_run.run_cast_task,
                    "templates_add": run_templates_add, "template_reread": run_template_reread,
                    "weekly_plan": run_weekly_plan, "weekly_plan_replace": run_weekly_plan_replace,
                    "scoreboard_read": scoreboard_jobs.run_read_task, "scoreboard_youtube": scoreboard_jobs.run_youtube_task,

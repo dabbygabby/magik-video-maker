@@ -122,26 +122,139 @@ def test_plan_needs_and_ensure_for_plan(ctx, monkeypatch):
     assert make_nodes.outputs("plan_drawings", ctx) == [stories.WORK / "s-design" / "characters" / "a_sitting.svg"]
 
 
+def test_plan_drawings_of_one_character(ctx, monkeypatch):
+    stories.write_json(ctx.pdir(1) / "plan.json", {"shots": [
+        {"id": "p1s1", "characters": [{"id": "a", "view": "side"}, {"id": "b", "pose": "sitting"}]}]})
+    assert make_nodes.plan_needs(ctx, "b")["characters"] == [["b", "sitting", "front"]]
+    rec = Recorder({})
+    monkeypatch.setattr(story_design, "ensure_for_plan", rec)
+    make_nodes.run("plan_drawings:a", make_nodes.Ctx("s", CFG, ctx.step, cid="a"))
+    assert rec.calls[0][0][2] == {"characters": [["a", "standing", "side"]], "props": [], "sets": []}
+
+
 def test_an_old_storyboard_is_not_restaged(ctx, monkeypatch):
     rec = Recorder()
-    monkeypatch.setattr(story_storyboard, "extras", rec)
     monkeypatch.setattr(story_storyboard, "restage", rec)
-    assert make_nodes.run("plan_extras", ctx)["warnings"] == [make_nodes.OLD_PLAN]
+    for name in ("prop_sides", "set_heights"):
+        assert make_nodes.run(name, ctx)["warnings"] == [make_nodes.OLD_PLAN]
+    assert make_nodes.run("heights:a", make_nodes.Ctx("s", CFG, cid="a"))["warnings"] == [make_nodes.OLD_PLAN]
     assert make_nodes.run("restage", ctx)["warnings"] == [make_nodes.OLD_PLAN]
     assert not rec.calls and make_nodes.outputs("restage", ctx) == []
 
 
-def test_extras_and_restage_report_warnings(ctx, monkeypatch):
-    stories.write_json(ctx.pdir(1) / "plan_raw.json", {"answer": {}})
-    ex = Recorder({1: {"fallback_shots": ["p1s2"], "heights": {"failed": {"kothri/wide low": "bad ground"}},
-                       "props": {"failed": {}}, "waiting": [["rasoi", "wide", "low"]]}})
-    rs = Recorder({1: {"changed": {}, "redo": [], "problems": ["p1s1: head out of frame"], "extras_left": ["cooker/side"]}})
-    monkeypatch.setattr(story_storyboard, "extras", ex)
+LOW = [{"id": "p1s1", "setting": "kothri", "angle": "wide", "camera_height": "low",
+        "characters": [{"id": "a"}, {"id": "b"}], "props": [{"id": "cup"}]},
+       {"id": "p1s2", "setting": "rasoi", "angle": "wide", "camera_height": "eye", "characters": [{"id": "a"}]}]
+
+
+def _answered_plan(ctx, shots=LOW):
+    stories.write_json(ctx.pdir(1) / "plan_raw.json", {"id": "ans1", "answer": {}})
+    stories.write_json(ctx.pdir(1) / "plan.json", {"shots": shots})
+
+
+def test_each_extra_draws_only_its_own_kind(ctx, monkeypatch):
+    from reelgen import camera_height, prop_angles, scriptgen
+    _answered_plan(ctx)
+    monkeypatch.setattr(scriptgen, "strengths_of", lambda cfg: {camera_height.RULE: "must",
+                                                                 camera_height.VIEWS_RULE: "must"})
+    props = Recorder(({"looked_at": ["cup"], "drawn": ["cup/side"], "failed": {}}, {"cup"}, {}))
+    sets = Recorder({"drawn": ["kothri/wide/low"], "failed": {}, "failed_sets": [], "needed": True, "waiting": []})
+    views = Recorder({"drawn": ["a/front@low"], "failed": {"a/side@low": "too wide"}})
+    monkeypatch.setattr(prop_angles, "draw", props)
+    monkeypatch.setattr(camera_height, "draw_sets", sets)
+    monkeypatch.setattr(camera_height, "draw_views", views)
+    make_nodes.run("prop_sides", ctx)
+    make_nodes.run("set_heights", ctx)
+    w = make_nodes.run("heights:a", make_nodes.Ctx("s", CFG, cid="a"))["warnings"]
+    assert w == ["a/side@low not drawn: too wide"]
+    assert len(props.calls) == len(sets.calls) == 1 and props.calls[0][0][2] == LOW
+    # a character's node sees only the low and high shots, with only that character in them
+    (job, cfg, shots), _ = views.calls[0]
+    assert job.id == "s-p1" and [s["id"] for s in shots] == ["p1s1"] and shots[0]["characters"] == [{"id": "a"}]
+    # restaging merges them into the part's plan_extras.json, as s5_plan.plan_extras writes it
+    rs = Recorder({1: {}})
     monkeypatch.setattr(story_storyboard, "restage", rs)
-    w = make_nodes.run("plan_extras", ctx)["warnings"]
-    _check_story_call(ex, ctx, ctx.step)
-    assert w == ["part 1: back to eye level: p1s2", "part 1: kothri/wide low not drawn: bad ground",
-                 "part 1: heights waiting for their eye-level angle: rasoi/wide/low"]
+    make_nodes.run("restage", ctx)
+    rep = stories.read_json(ctx.pdir(1) / "plan_extras.json")
+    assert rep == {"for": "ans1", "heights": {"drawn": ["a/front@low", "kothri/wide/low"],
+                                              "failed": {"a/side@low": "too wide"}, "failed_sets": []},
+                   "props": {"looked_at": ["cup"], "drawn": ["cup/side"], "failed": {}}, "waiting": [],
+                   "fallback_shots": [], "changed": True}
+    assert ctx.pdir(1) / "plan_extras.json" in make_nodes.outputs("restage", ctx)
+
+
+def test_a_failed_set_height_sends_its_shots_back_and_old_answers_are_left_out(ctx, monkeypatch):
+    _answered_plan(ctx)
+    stories.write_json(stories.WORK / "s" / make_nodes.SET_HEIGHTS, {
+        "for": {"1": "ans1"}, "high": True, "drawn": [], "failed": {"kothri/wide/low": "bad ground"},
+        "failed_sets": [["kothri", "wide", "low"]], "waiting": []})
+    stories.write_json(stories.WORK / "s" / make_nodes.HEIGHT_VIEWS.format(cid="b"),
+                       {"for": {"1": "an older answer"}, "drawn": ["b/front@low"], "failed": {}})
+    rep = make_nodes.extras_report(ctx, 1, LOW)
+    assert rep["fallback_shots"] == ["p1s1"] and rep["heights"]["drawn"] == [] and rep["changed"] is True
+    assert rep["props"] == {"looked_at": [], "drawn": [], "failed": {}}
+
+
+def test_held_shots_wait_for_what_was_provisional():
+    shots = [
+        {"id": "s1", "setting": "kothri", "angle": "wide", "characters": [{"id": "a", "view": "front"}]},
+        {"id": "s2", "setting": "kothri", "angle": "wide", "transition_in": "continuous",
+         "characters": [{"id": "a", "actions": [{"kind": "turn", "t": 1, "view": "side"}]}]},   # a's side: not drawn
+        {"id": "s3", "setting": "rasoi", "angle": "wide", "characters": [{"id": "b", "pose": "kneeling"}]},
+        {"id": "s4", "setting": "rasoi", "angle": "wide", "camera_height": "low", "characters": [{"id": "b"}]},
+        {"id": "s5", "setting": "aangan", "angle": "door", "characters": [{"id": "b"}]},
+        {"id": "s6", "setting": "aangan", "angle": "door", "characters": [], "props": []},
+        {"id": "s7", "setting": "rasoi", "angle": "wide", "characters": [{"id": "b"}], "props": [{"id": "cup"}]},
+        {"id": "s8", "setting": "rasoi", "angle": "wide", "characters": [{"id": "a"}]},
+    ]
+    plan = {"shots": shots, "provisional": {"views": ["a@side"], "poses": ["b:kneeling"], "angles": ["aangan/door"],
+                                            "props": ["cup"]}}
+    # s1 continues into s2, which turns a to a side not drawn yet: the whole continuous shot waits
+    assert make_nodes.held_shots(plan) == ["s1", "s2", "s3", "s4", "s5", "s7"]
+    assert make_nodes.held_shots({"shots": shots}) == ["s4"]
+
+
+def test_shots_hold_what_waits_and_write_it_after_restaging(ctx, monkeypatch):
+    from reelgen.stages import s4_bible
+    shots = [{"id": "p1s1", "characters": [{"id": "a"}]},
+             {"id": "p1s2", "characters": [{"id": "a", "view": "side"}]}]
+    stories.write_json(ctx.pdir(1) / "plan_raw.json", {"id": "ans1"})
+    stories.write_json(ctx.pdir(1) / "plan.json", {"shots": shots, "provisional": {"views": ["a@side"]}})
+    seen, synced = [], Recorder({})
+    monkeypatch.setattr(s4_bible, "sync_kit", synced)
+
+    def write(job, cfg, only=None):
+        seen.append((only, cfg.get("llm_priority")))
+        return {}
+    monkeypatch.setattr(s6_compose, "write_shots", write)
+    make_nodes.run("shots", ctx)
+    # the final shot is written now, in the background; the one waiting for a's side is not
+    assert seen == [(["p1s1"], "background")] and len(synced.calls) == 1
+    assert stories.read_json(ctx.pdir(1) / make_nodes.SHOTS_PLAN)["run_held"] == ["p1s2"]
+    monkeypatch.setattr(s6_compose, "stale_shots", Recorder([]))
+    make_nodes.run("shots_redo", ctx)
+    assert seen[-1] == (None, "critical")              # nothing stale, but p1s2 waited: written now
+    assert "run_held" not in stories.read_json(ctx.pdir(1) / make_nodes.SHOTS_PLAN)
+    make_nodes.run("shots_redo", ctx)
+    assert len(seen) == 2                               # and only once
+
+
+def test_without_a_split_writer_every_shot_is_written(ctx, monkeypatch):
+    from reelgen.stages import s4_bible
+    stories.write_json(ctx.pdir(1) / "plan_raw.json", {"id": "ans1"})
+    stories.write_json(ctx.pdir(1) / "plan.json", {"shots": [{"id": "p1s1", "camera_height": "low"}]})
+    monkeypatch.setattr(s4_bible, "sync_kit", Recorder({}))
+    seen = []
+    monkeypatch.setattr(s6_compose, "write_shots", lambda job, cfg: seen.append(cfg.get("llm_priority")))
+    make_nodes.run("shots", ctx)
+    assert seen == ["background"]
+    assert "run_held" not in stories.read_json(ctx.pdir(1) / make_nodes.SHOTS_PLAN)
+
+
+def test_restage_reports_warnings(ctx, monkeypatch):
+    stories.write_json(ctx.pdir(1) / "plan_raw.json", {"answer": {}})
+    rs = Recorder({1: {"changed": {}, "redo": [], "problems": ["p1s1: head out of frame"], "extras_left": ["cooker/side"]}})
+    monkeypatch.setattr(story_storyboard, "restage", rs)
     w = make_nodes.run("restage", ctx)["warnings"]
     _check_story_call(rs, ctx, ctx.step)
     assert w == ["part 1: restaging kept the old staging: p1s1: head out of frame", "part 1: still not drawn: cooker/side"]

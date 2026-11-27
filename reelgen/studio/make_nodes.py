@@ -7,6 +7,8 @@ to tell whether a node is still valid, and a step made by hand is taken over whe
 """
 from __future__ import annotations
 
+import inspect
+import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
@@ -15,6 +17,18 @@ from reelgen.studio import stories
 
 Step = Callable[[str], None]
 SHOTS_PLAN = "run_shots_plan.json"   # the plan the shots were last written on (the run's own file, per part)
+# what the extras nodes drew, in the story's folder; restage merges them into each part's plan_extras.json
+PROP_SIDES = "run_prop_sides.json"
+SET_HEIGHTS = "run_set_heights.json"
+HEIGHT_VIEWS = "run_heights_{cid}.json"
+_PART_LOCKS: dict[str, threading.Lock] = {}
+_LOCKS_LOCK = threading.Lock()
+
+
+def part_lock(folder: Path) -> threading.Lock:
+    """One lock per part folder, so the run's own writes to a part's bible (a kit sync) never overlap."""
+    with _LOCKS_LOCK:
+        return _PART_LOCKS.setdefault(str(folder), threading.Lock())
 
 
 @dataclass
@@ -103,33 +117,42 @@ def _answered(ctx: Ctx) -> list[int]:
 OLD_PLAN = "planned before the storyboard kept its answer: staged on the drawings it had, nothing to restage"
 
 
-def plan_needs(ctx: Ctx) -> dict[str, list]:
-    """What the parts' plans show of each character: (id, pose, view) of every actor and of every turn or pose
-    change its actions make (walk turns and orbit swaps are turn actions in a staged plan). Only characters: the
-    planned set angles and props are drawn by their own nodes."""
+def shot_drawings(shot: dict) -> list[tuple[str, str, str]]:
+    """(id, pose, view) of every actor of a shot and of every turn or pose change its actions make (walk turns and
+    orbit swaps are turn actions in a staged plan)."""
+    seen: dict[tuple[str, str, str], None] = {}
+    for c in shot.get("characters") or []:
+        cid = c.get("id")
+        if not cid:
+            continue
+        pose, view = c.get("pose") or "standing", c.get("view") or "front"
+        seen[(cid, pose, view)] = None
+        for a in sorted(c.get("actions") or [], key=lambda a: float(a.get("t") or 0)):
+            if a.get("kind") == "pose_to" and a.get("pose"):
+                pose = a["pose"]
+            if a.get("kind") == "turn" and a.get("view"):
+                view = a["view"]
+            seen[(cid, pose, view if pose == "standing" else "front")] = None
+    return list(seen)
+
+
+def plan_needs(ctx: Ctx, cid: str | None = None) -> dict[str, list]:
+    """What the parts' plans show of each character (of `cid` alone when given). Only characters: the planned set
+    angles and props are drawn by their own nodes."""
     seen: dict[tuple[str, str, str], None] = {}
     for n in ctx.parts():
         plan = stories.read_json(ctx.pdir(n) / "plan.json") or {}
         for shot in plan.get("shots") or []:
-            for c in shot.get("characters") or []:
-                cid = c.get("id")
-                if not cid:
-                    continue
-                pose, view = c.get("pose") or "standing", c.get("view") or "front"
-                seen[(cid, pose, view)] = None
-                for a in sorted(c.get("actions") or [], key=lambda a: float(a.get("t") or 0)):
-                    if a.get("kind") == "pose_to" and a.get("pose"):
-                        pose = a["pose"]
-                    if a.get("kind") == "turn" and a.get("view"):
-                        view = a["view"]
-                    seen[(cid, pose, view if pose == "standing" else "front")] = None
+            for k in shot_drawings(shot):
+                if cid is None or k[0] == cid:
+                    seen[k] = None
     return {"characters": [list(k) for k in seen], "props": [], "sets": []}
 
 
 def _need_files(ctx: Ctx) -> list[Path]:
     bdir, chars = ctx.bible_path().parent, {c.get("id"): c for c in ctx.bible().get("characters") or []}
     out: list[Path] = []
-    for cid, pose, view in plan_needs(ctx)["characters"]:
+    for cid, pose, view in plan_needs(ctx, ctx.cid)["characters"]:
         c = chars.get(cid) or {}
         entry = (c.get("poses") or {}).get(pose) if pose != "standing" else (c.get("views") or {}).get(view)
         if pose == "standing" and view == "front":
@@ -148,8 +171,11 @@ OUTPUTS: dict[str, Callable[[Ctx], list[Path]]] = {
     "sound_prep": lambda ctx: [_story_file(ctx, "sound_plan.json")],
     "storyboard": lambda ctx: _plan_files(ctx),
     "plan_drawings": _need_files,
-    "plan_extras": lambda ctx: [ctx.pdir(n) / "plan_extras.json" for n in _answered(ctx)],
-    "restage": lambda ctx: [ctx.pdir(n) / "plan.json" for n in _answered(ctx)],
+    "prop_sides": lambda ctx: [_story_file(ctx, PROP_SIDES)],
+    "set_heights": lambda ctx: [_story_file(ctx, SET_HEIGHTS)],
+    "heights": lambda ctx: [_story_file(ctx, HEIGHT_VIEWS.format(cid=ctx.cid))],
+    # restage also writes plan_extras.json (it merges the extras into it), so it is that file's owner
+    "restage": lambda ctx: [ctx.pdir(n) / name for n in _answered(ctx) for name in ("plan.json", "plan_extras.json")],
     "shots": lambda ctx: _part_files(ctx, "compose_shots.json", SHOTS_PLAN),
     "shots_redo": lambda ctx: _part_files(ctx, "compose_shots.json", SHOTS_PLAN),
     "sound_mix": lambda ctx: _part_files(ctx, "audio.wav", "sound.json") + [_story_file(ctx, "sound_plan.json")],
@@ -174,7 +200,8 @@ def cast_drawn(ctx: Ctx) -> bool:
 
 
 def draw_cast(ctx: Ctx) -> Any:
-    """The fronts only; the other angles are drawn when a plan uses them (plan_drawings)."""
+    """The fronts only (each character without one); the other angles are drawn when a plan uses them
+    (plan_drawings)."""
     from reelgen.studio import story_design
     return story_design.draw_cast(ctx.raw(), ctx.cfg, ctx.step)
 
@@ -256,35 +283,140 @@ def plan_storyboard(ctx: Ctx) -> Any:
 
 
 def draw_for_plan(ctx: Ctx) -> Any:
-    """Only the poses and turned views the plan shows and the kit lacks (never raises for a picture)."""
+    """Only the poses and turned views the plan shows and the kit lacks, of one character when the node has one
+    (never raises for a picture)."""
     from reelgen.studio import story_design
-    res = story_design.ensure_for_plan(ctx.raw(), ctx.cfg, plan_needs(ctx), ctx.step) or {}
+    res = story_design.ensure_for_plan(ctx.raw(), ctx.cfg, plan_needs(ctx, ctx.cid), ctx.step) or {}
     return {"warnings": [f"{label} not drawn, falls back: {err}" for label, err in (res.get("failed") or {}).items()]}
 
 
-def plan_extras(ctx: Ctx) -> Any:
-    from reelgen.studio import story_storyboard
-    if not _answered(ctx):
+# ---- the extras: each waits only for what it is drawn from (decision: a set from below needs its eye-level angle,
+# a prop's side the prop, a character from below that character's view). restage merges what they drew into each
+# part's plan_extras.json, the file s5_plan.plan_extras writes for the step-by-step storyboard.
+
+
+def _answers(ctx: Ctx) -> dict[str, str | None]:
+    """{part: the id of the answer its first staging was made from}."""
+    return {str(n): (stories.read_json(ctx.pdir(n) / "plan_raw.json") or {}).get("id") for n in _answered(ctx)}
+
+
+def _plan_shots(ctx: Ctx) -> dict[int, list[dict]]:
+    return {n: list((stories.read_json(ctx.pdir(n) / "plan.json") or {}).get("shots") or []) for n in _answered(ctx)}
+
+
+def _rules(cfg: dict) -> tuple[bool, bool]:
+    """(camera heights on, characters drawn from below and above on)."""
+    from reelgen import camera_height, scriptgen
+    st = scriptgen.strengths_of(cfg)
+    on = scriptgen.rule_on(st, camera_height.RULE)
+    return on, on and scriptgen.rule_on(st, camera_height.VIEWS_RULE)
+
+
+def draw_prop_sides(ctx: Ctx) -> Any:
+    """Look at the props the shots could turn and draw the sides they show (into the kit, every part at once)."""
+    from reelgen import prop_angles
+    shots = _plan_shots(ctx)
+    if not shots:
         return {"warnings": [OLD_PLAN]}
-    reports = story_storyboard.extras(ctx.raw(), ctx.cfg, ctx.step) or {}
-    warnings: list[str] = []
-    for n, rep in sorted(reports.items()):
-        rep = rep or {}
-        if rep.get("fallback_shots"):
-            warnings.append(f"part {n}: back to eye level: {', '.join(map(str, rep['fallback_shots']))}")
-        for label, err in (((rep.get("heights") or {}).get("failed") or {}) | ((rep.get("props") or {}).get("failed") or {})).items():
-            warnings.append(f"part {n}: {label} not drawn: {err}")
-        if rep.get("waiting"):
-            warnings.append(f"part {n}: heights waiting for their eye-level angle: "
-                            + ", ".join("/".join(map(str, w)) for w in rep["waiting"]))
+    job = ctx.job(min(shots))
+    out, _pids, _lib = prop_angles.draw(job, ctx.cfg, [s for ss in shots.values() for s in ss], say=ctx.step)
+    stories.write_json(_story_file(ctx, PROP_SIDES), {"for": _answers(ctx), "props": out})
+    return {"warnings": [f"{label} not drawn: {err}" for label, err in (out.get("failed") or {}).items()]}
+
+
+def draw_set_heights(ctx: Ctx) -> Any:
+    """The set angles the low and high shots see, drawn from their eye-level angle (the sets node has drawn them)."""
+    from reelgen import camera_height
+    shots = _plan_shots(ctx)
+    if not shots:
+        return {"warnings": [OLD_PLAN]}
+    on, _views = _rules(ctx.cfg)
+    flat = [s for ss in shots.values() for s in ss]
+    rep: dict[str, Any] = {"for": _answers(ctx), "high": on and any(camera_height.height_of(s) != "eye" for s in flat)}
+    if rep["high"]:
+        res = camera_height.draw_sets(ctx.job(min(shots)), ctx.cfg, flat, say=ctx.step)
+        rep.update(drawn=list(res["drawn"]), failed=dict(res["failed"]),
+                   failed_sets=[list(k) for k in res["failed_sets"]], waiting=[list(k) for k in res["waiting"]])
+    stories.write_json(_story_file(ctx, SET_HEIGHTS), rep)
+    warnings = [f"{k} not drawn: {v}" for k, v in (rep.get("failed") or {}).items()]
+    if rep.get("waiting"):
+        warnings.append("heights whose eye-level angle isn't drawn: " + ", ".join("/".join(map(str, w))
+                                                                                 for w in rep["waiting"]))
     return {"warnings": warnings}
+
+
+def draw_height_views(ctx: Ctx) -> Any:
+    """One character's drawings from below and above the low and high shots show, once its turned views are drawn
+    (rule cast.height-views). Shots whose set height then fails are drawn too, as s5_plan.plan_extras does."""
+    from reelgen import camera_height
+    shots = _plan_shots(ctx)
+    if not shots:
+        return {"warnings": [OLD_PLAN]}
+    _on, views_on = _rules(ctx.cfg)
+    mine = [dict(s, characters=[c for c in s.get("characters") or [] if c.get("id") == ctx.cid])
+            for ss in shots.values() for s in ss if camera_height.height_of(s) != "eye"]
+    mine = [s for s in mine if s["characters"]]
+    res = {"drawn": [], "failed": {}}
+    if views_on and mine:
+        res = camera_height.draw_views(ctx.job(min(shots)), ctx.cfg, mine, say=ctx.step)
+    stories.write_json(_story_file(ctx, HEIGHT_VIEWS.format(cid=ctx.cid)),
+                       {"for": _answers(ctx), "drawn": list(res["drawn"]), "failed": dict(res["failed"])})
+    return {"warnings": [f"{k} not drawn: {v}" for k, v in (res.get("failed") or {}).items()]}
+
+
+def extras_report(ctx: Ctx, n: int, shots: list[dict]) -> dict | None:
+    """Part n's plan_extras.json, as s5_plan.plan_extras writes it, from what the extras nodes drew for its answer;
+    None when none of them did (an older run: the file is left as it is)."""
+    answer = _answers(ctx).get(str(n))
+    mine = lambda d: isinstance(d, dict) and (d.get("for") or {}).get(str(n)) == answer   # noqa: E731
+    props = stories.read_json(_story_file(ctx, PROP_SIDES))
+    sets = stories.read_json(_story_file(ctx, SET_HEIGHTS))
+    views = [stories.read_json(f) for f in sorted(stories.story_dir(ctx.story_id).glob(HEIGHT_VIEWS.format(cid="*")))]
+    views = [v for v in views if mine(v)]
+    if not mine(props) and not mine(sets) and not views:
+        return None
+    heights = None
+    if mine(sets) and sets.get("high"):
+        heights = {"drawn": list(sets.get("drawn") or []), "failed": dict(sets.get("failed") or {}),
+                   "failed_sets": [list(k) for k in sets.get("failed_sets") or []]}
+    for v in views:
+        if v.get("drawn") or v.get("failed"):
+            heights = heights or {"drawn": [], "failed": {}, "failed_sets": []}
+            heights["drawn"] += list(v.get("drawn") or [])
+            heights["failed"].update(v.get("failed") or {})
+    if heights:
+        heights["drawn"] = sorted(set(heights["drawn"]))
+    from reelgen import camera_height
+    failed = {tuple(k) for k in (heights or {}).get("failed_sets") or []}
+    p_out = (props or {}).get("props") if mine(props) else None
+    p_out = p_out or {"looked_at": [], "drawn": [], "failed": {}}
+    return {"for": answer, "heights": heights, "props": p_out,
+            "waiting": [list(k) for k in (sets.get("waiting") or [])] if mine(sets) else [],
+            "fallback_shots": [s["id"] for s in shots
+                               if (s.get("setting"), s.get("angle"), camera_height.height_of(s)) in failed],
+            "changed": bool(any(p_out.values()) or (heights and (heights["drawn"] or heights["failed"])))}
+
+
+def merge_extras(ctx: Ctx) -> None:
+    for n, shots in _plan_shots(ctx).items():
+        rep = extras_report(ctx, n, shots)
+        if rep is not None:
+            stories.write_json(ctx.pdir(n) / "plan_extras.json", rep)
 
 
 def restage(ctx: Ctx) -> Any:
     from reelgen.studio import story_storyboard
     if not _answered(ctx):
         return {"warnings": [OLD_PLAN]}
-    reports = story_storyboard.restage(ctx.raw(), ctx.cfg, ctx.step) or {}
+    merge_extras(ctx)
+    locks = [part_lock(ctx.pdir(n)) for n in ctx.parts()]
+    for lk in locks:
+        lk.acquire()
+    try:
+        reports = story_storyboard.restage(ctx.raw(), ctx.cfg, ctx.step) or {}
+    finally:
+        for lk in locks:
+            lk.release()
     warnings: list[str] = []
     for n, rep in sorted(reports.items()):
         rep = rep or {}
@@ -294,28 +426,119 @@ def restage(ctx: Ctx) -> Any:
     return {"warnings": warnings}
 
 
-def _write(ctx: Ctx, n: int) -> list[str]:
+# ---- the shots
+
+
+def _continuous_groups(shots: list[dict]) -> list[list[str]]:
     from reelgen.stages import s6_compose
+    groups: list[list[str]] = []
+    for i, s in enumerate(shots):
+        if groups and s6_compose.continues_of(shots, i):
+            groups[-1].append(s["id"])
+        else:
+            groups.append([s["id"]])
+    return groups
+
+
+def held_shots(plan: dict, props_lib: dict | None = None) -> list[str]:
+    """The shots whose staging can still change once the drawings land, judged on the storyboard's first staging:
+    a low or high camera, an actor (at any moment) in a pose or view that wasn't drawn when it was planned
+    (`provisional`), a provisional set angle with someone or something on it, a prop that was provisional or that may
+    still be turned (not looked at yet, or a side to draw). A continuous group goes together. The others are final:
+    their animation can be written at once."""
+    from reelgen import camera_height, prop_angles
+    prov = plan.get("provisional") or {}
+    poses, views = set(prov.get("poses") or []), set(prov.get("views") or [])
+    angles, props = set(prov.get("angles") or []), set(prov.get("props") or [])
+    lib = props_lib or {}
+    shots = plan.get("shots") or []
+    held: set[str] = set()
+    for s in shots:
+        why = camera_height.height_of(s) != "eye"
+        for cid, pose, view in shot_drawings(s):
+            why = why or (pose != "standing" and f"{cid}:{pose}" in poses) \
+                or (pose == "standing" and view != "front" and f"{cid}@{view}" in views)
+        if f"{s.get('setting')}/{s.get('angle')}" in angles and (s.get("characters") or s.get("props")):
+            why = True
+        pids = [p.get("id") for p in s.get("props") or []]
+        if any(pid in props for pid in pids):
+            why = True
+        if pids and lib:
+            turnable = [pid for pid in prop_angles.candidates([s], lib) if not prop_angles.known(lib.get(pid))]
+            why = why or bool(turnable) or bool(prop_angles.needed([s], lib))
+        if why:
+            held.add(s["id"])
+    out: list[str] = []
+    for g in _continuous_groups(shots):
+        if held & set(g):
+            out += g
+    return out
+
+
+def _takes_only() -> bool:
+    """s6_compose.write_shots can write some of the shots (an `only` argument)."""
+    from reelgen.stages import s6_compose
+    try:
+        return "only" in inspect.signature(s6_compose.write_shots).parameters
+    except (TypeError, ValueError):
+        return False
+
+
+def _sync(ctx: Ctx, n: int) -> list[str]:
+    """The part's copy of the kit brought up to date before shots are written: the storyboard copied it when it
+    started, before the props it plans with were drawn, and a shot's prompt lists its props' anchors."""
+    from reelgen.stages import s4_bible
+    try:
+        with part_lock(ctx.pdir(n)):
+            s4_bible.sync_kit(ctx.job(n))
+    except Exception as exc:  # noqa: BLE001 - restage syncs again; the shots are then judged on that copy
+        return [f"part {n}: the kit couldn't be synced before writing the shots: {exc}"]
+    return []
+
+
+def _write(ctx: Ctx, n: int, only: list[str] | None = None, cfg: dict | None = None) -> list[str]:
+    from reelgen.stages import s6_compose
+    cfg = cfg or ctx.cfg
+    warnings = _sync(ctx, n)
     job = ctx.job(n)
     job.extra["compose_reuse"] = "all"        # a shot whose prompt is unchanged keeps its animation
     job.save()
     try:
-        res = s6_compose.write_shots(job, ctx.cfg) or {}
+        res = s6_compose.write_shots(job, cfg, only=only) if only is not None else s6_compose.write_shots(job, cfg)
+        res = res or {}
     finally:
         job.extra.pop("compose_reuse", None)
         job.save()
-    stories.write_json(ctx.pdir(n) / SHOTS_PLAN, stories.read_json(ctx.pdir(n) / "plan.json"))
-    return _texts(res.get("part_warnings") if isinstance(res, dict) else None, f"part {n}: ")
+    plan = stories.read_json(ctx.pdir(n) / "plan.json") or {}
+    if only is not None:
+        plan["run_held"] = [s["id"] for s in plan.get("shots") or [] if s["id"] not in set(only)]
+    stories.write_json(ctx.pdir(n) / SHOTS_PLAN, plan)
+    return warnings + _texts(res.get("part_warnings") if isinstance(res, dict) else None, f"part {n}: ")
 
 
 def write_shots(ctx: Ctx) -> Any:
-    """Every shot, on the plan as the storyboard staged it (no drawing or sound needed)."""
-    return {"warnings": [w for n in ctx.parts() for w in _write(ctx, n)]}
+    """The shots that are final on the storyboard's first staging (held_shots); the others wait for restaging, so
+    they are written once. While some wait, the drawings they wait for set the total: these calls go in the
+    background. (With an s6_compose that can't write some of the shots, every shot is written.)"""
+    warnings: list[str] = []
+    plans = {n: stories.read_json(ctx.pdir(n) / "plan.json") or {} for n in ctx.parts()}
+    lib = ctx.bible().get("props") or {}
+    held = {n: held_shots(p, lib) if (ctx.pdir(n) / "plan_raw.json").is_file() else [] for n, p in plans.items()}
+    cfg = {**ctx.cfg, "llm_priority": "background"} if any(held.values()) else ctx.cfg
+    split = _takes_only()
+    for n in ctx.parts():
+        only = [s["id"] for s in plans[n].get("shots") or [] if s["id"] not in set(held[n])] if split else None
+        if only is not None and not held[n]:
+            only = None
+        if held[n]:
+            ctx.step(f"Part {n}: {len(held[n])} shot(s) wait for their drawings")
+        warnings += _write(ctx, n, only, cfg)
+    return {"warnings": warnings}
 
 
 def rewrite_stale_shots(ctx: Ctx) -> Any:
-    """Write again the shots whose code no longer fits the restaged plan (stale_shots names them; compose_reuse
-    "all" re-asks exactly those)."""
+    """Write the shots that waited (run_held) and again those whose code no longer fits the restaged plan
+    (stale_shots names them; compose_reuse "all" re-asks exactly those and the ones never written)."""
     from reelgen.stages import s6_compose
     warnings: list[str] = []
     for n in ctx.parts():
@@ -323,9 +546,11 @@ def rewrite_stale_shots(ctx: Ctx) -> Any:
         after = stories.read_json(ctx.pdir(n) / "plan.json")
         if not isinstance(before, dict) or not isinstance(after, dict):
             continue
+        held = list(before.get("run_held") or [])
         stale = s6_compose.stale_shots(ctx.job(n), before, after, ctx.cfg)
-        if stale:
-            ctx.step(f"Part {n}: writing again {', '.join(stale[:10])}")
+        todo = list(dict.fromkeys([*held, *stale]))
+        if todo:
+            ctx.step(f"Part {n}: writing {', '.join(todo[:10])}")
             warnings += _write(ctx, n)
     return {"warnings": warnings}
 
@@ -360,17 +585,20 @@ def render(ctx: Ctx) -> Any:
 RUN: dict[str, Callable[[Ctx], Any]] = {
     "cast": draw_cast, "hooks": hooks, "voices": voices, "kit_plan": plan_kit, "sets": draw_sets,
     "props": draw_props, "sound_prep": prepare_sound, "storyboard": plan_storyboard,
-    "plan_drawings": draw_for_plan, "plan_extras": plan_extras, "restage": restage, "shots": write_shots,
+    "plan_drawings": draw_for_plan, "prop_sides": draw_prop_sides, "set_heights": draw_set_heights,
+    "heights": draw_height_views, "restage": restage, "shots": write_shots,
     "shots_redo": rewrite_stale_shots, "sound_mix": mix_sound, "assemble": assemble_and_check, "render": render,
 }
 
-# the model calls each node makes (prompt names in the call logs), to put each call on its node in the timeline
+# the model calls each node makes (prompt names in the call logs), to put each call on its node in the timeline; a
+# node of one character counts only the calls whose prompt names it
 CALLS: dict[str, tuple[str, ...]] = {
     "cast": ("s4_character_svg", "studio_kit_character", "studio_character_spec", "s4_rig_upgrade", "s4_drag_parts"),
     "hooks": ("s0_hooks",), "kit_plan": ("studio_design_plan",), "sets": ("s4_set_angle",), "props": ("s4_prop_svg",),
     "sound_prep": ("studio_sound_plan", "s_sound_pick"), "storyboard": ("s5_plan",),
     "plan_drawings": ("s4_pose_svg", "s4_view_svg"),
-    "plan_extras": ("s4_set_height", "s4_height_svg", "s4_prop_side", "s4_prop_view_svg"),
+    "prop_sides": ("s4_prop_side", "s4_prop_view_svg"), "set_heights": ("s4_set_height",),
+    "heights": ("s4_height_svg",),
     "shots": ("s6_shot", "s6_setting"), "shots_redo": ("s6_shot", "s6_setting"), "assemble": ("s6_fix",),
 }
 

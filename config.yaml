@@ -128,3 +128,6 @@ draw_effort:
   prop_svg: medium
   set_height: medium
   height_svg: medium
+
+# Draw a story's missing cast front drawings in the background as soon as its bible is approved.
+run_cast_early: true

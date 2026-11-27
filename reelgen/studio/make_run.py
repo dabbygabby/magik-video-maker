@@ -26,21 +26,27 @@ from typing import Any, Callable
 from reelgen.studio import make_nodes, stories, tasks
 
 RUN_FILE = "run.json"
+CAST_FILE = "run_cast.json"      # the record of the cast drawn in the background, before the script exists
+CAST_EARLY = "run_cast_early"    # config switch (default on): draw the cast in the background once the bible is approved
 
 STEP_OF: dict[str, str | None] = {
     "cast": "cast", "hooks": "hooks", "voices": "voices", "kit_plan": "kit", "sets": "kit", "props": "kit",
-    "plan_drawings": "kit", "sound_prep": "sound", "storyboard": "storyboard", "plan_extras": "storyboard",
-    "restage": "storyboard", "shots": "animate", "shots_redo": "animate", "sound_mix": "sound", "assemble": "animate",
-    "render": None,
+    "plan_drawings": "kit", "sound_prep": "sound", "storyboard": "storyboard", "prop_sides": "storyboard",
+    "set_heights": "storyboard", "heights": "storyboard", "restage": "storyboard", "shots": "animate",
+    "shots_redo": "animate", "sound_mix": "sound", "assemble": "animate", "render": None,
 }
 # model calls on the chain that sets the total take a free slot first (llm.py reads `llm_priority`). The drawings a
-# plan uses are on it too: after the plan they hold up restaging and the page, beside the shot calls.
-CRITICAL = {"hooks", "kit_plan", "storyboard", "plan_drawings", "plan_extras", "shots", "shots_redo", "assemble"}
+# plan uses are on it: after the plan they hold up restaging and the page. The first shot calls are not, while some
+# shots wait for those drawings (make_nodes.write_shots then asks in the background). The cast holds up the plan
+# in a run; drawn in the background before the script exists it is background.
+CRITICAL = {"cast", "hooks", "kit_plan", "storyboard", "plan_drawings", "prop_sides", "set_heights", "heights",
+            "shots", "shots_redo", "assemble"}
 LABELS = {
     "cast": "Cast fronts", "hooks": "Hooks", "voices": "Voices", "kit_plan": "Kit plan", "sets": "Set angles",
     "props": "Props", "sound_prep": "Sound preparation", "storyboard": "Storyboard plan",
-    "plan_drawings": "Poses and views the plan uses", "plan_extras": "Heights and prop sides", "restage": "Restaging",
-    "shots": "Shot animation", "shots_redo": "Stale shots written again", "sound_mix": "Sound mix",
+    "plan_drawings": "Poses and views the plan uses", "prop_sides": "Prop sides",
+    "set_heights": "Sets from low and high", "heights": "Drawn from low and high", "restage": "Restaging",
+    "shots": "Shot animation", "shots_redo": "Waiting and stale shots written", "sound_mix": "Sound mix",
     "assemble": "Page, check and video", "render": "Render and cuts",
 }
 FINISHED = ("done", "kept")
@@ -119,14 +125,19 @@ class Node:
 
     @property
     def label(self) -> str:
-        return LABELS[_base(self.name)].format(cid=self.cid)
+        return LABELS[_base(self.name)] + (f" · {self.cid}" if self.cid else "")
 
 
 def build_graph(ctx: make_nodes.Ctx, raw: dict[str, Any]) -> dict[str, Node]:
     """The run's nodes for this story, each with what it waits for. Poses and turned views are drawn only once the
-    storyboard says which it uses (plan_drawings); the planned set angles and props from the kit plan on."""
+    storyboard says which it uses, one node per character (plan_drawings:<id>); the planned set angles and props from
+    the kit plan on. Each extra waits only for what it is drawn from: a set seen from low or high for the set angles,
+    a prop's sides for the props, a character from low or high for that character's views (heights:<id>)."""
     after_script = [] if raw.get("writer") == "room" else ["hooks"]   # a classic Hooks step rewrites script.json
-    drawings = ["sets", "props", "plan_drawings", "plan_extras"]
+    chars = list(dict.fromkeys(c["id"] for c in ctx.bible().get("characters") or [] if c.get("id")))
+    per_char = [f"plan_drawings:{c}" for c in chars] or ["plan_drawings"]
+    heights = [f"heights:{c}" for c in chars]
+    drawings = ["sets", "props", *per_char, "prop_sides", "set_heights", *heights]
     waits: dict[str, list[str]] = {
         "cast": [],
         "hooks": [],
@@ -136,10 +147,12 @@ def build_graph(ctx: make_nodes.Ctx, raw: dict[str, Any]) -> dict[str, Node]:
         "sets": ["kit_plan"],
         "props": ["kit_plan", "cast"],                 # a prop is drawn beside a drawn character
         "storyboard": ["kit_plan", "voices", "cast"],
-        "plan_drawings": ["storyboard"],
-        "plan_extras": ["storyboard", "sets", "props", "plan_drawings"],   # heights stand on the eye-level drawings
+        **{n: ["storyboard"] for n in per_char},
+        "prop_sides": ["storyboard", "props"],
+        "set_heights": ["storyboard", "sets"],         # drawn from the eye-level angle
+        **{f"heights:{c}": ["storyboard", f"plan_drawings:{c}"] for c in chars},   # from that character's views
         "restage": ["storyboard", *drawings],
-        "shots": ["storyboard"],
+        "shots": ["storyboard", "props"],              # a shot's prompt lists its props' anchors
         "shots_redo": ["shots", "restage"],
         "sound_mix": ["storyboard", "voices", "sound_prep"],
         "assemble": ["shots_redo", "restage", *drawings, "sound_mix", "cast"],
@@ -185,7 +198,7 @@ def ancestors(graph: dict[str, Node], names: set[str]) -> set[str]:
 def _expand(graph: dict[str, Node], names: list[str]) -> set[str]:
     out = set()
     for n in names:
-        hit = [g for g in graph if g == n]
+        hit = [g for g in graph if g == n or (":" not in n and _base(g) == n)]   # a base name means each one
         if not hit:
             raise ValueError(f"There is no node {n!r} in the run; nodes: {', '.join(graph)}")
         out |= set(hit)
@@ -273,6 +286,7 @@ class Run:
     nodes: dict[str, dict[str, Any]] = field(default_factory=dict)
     previous: dict[str, dict[str, Any]] = field(default_factory=dict)
     steps_before: dict[str, dict[str, Any]] = field(default_factory=dict)
+    background: bool = False      # the cast drawn before the script exists: no step is marked, its own record
 
     def __post_init__(self) -> None:
         self._lock = threading.RLock()
@@ -298,7 +312,7 @@ class Run:
         return round(time.monotonic() - self._t0, 1)
 
     def path(self) -> Path:
-        return stories.story_dir(self.story_id) / RUN_FILE
+        return stories.story_dir(self.story_id) / (CAST_FILE if self.background else RUN_FILE)
 
     def save(self) -> None:
         with self._lock:
@@ -418,7 +432,7 @@ class Run:
 
     # ---- the steps in the studio
     def settle_step(self, step: str | None) -> None:
-        if not step:
+        if not step or self.background:
             return
         names = [n for n, r in self.nodes.items() if r["step"] == step and r["runs"]]
         states = [self.nodes[n]["status"] for n in names]
@@ -462,10 +476,12 @@ class Run:
     # ---- model calls
     def call_stats(self, name: str, rec: dict[str, Any]) -> dict[str, Any] | None:
         """The model calls this node made, read from the call logs: those named for it (make_nodes.CALLS) that
-        ended while it ran. Count, seconds, seconds queued in the limiter, seconds before the request went out."""
+        ended while it ran (a node of one character: those whose prompt names it). Count, seconds (the limiter's
+        queue included), seconds queued in the limiter, seconds before the request went out."""
         names = make_nodes.CALLS.get(_base(name))
         if not names or rec.get("started_ts") is None:
             return None
+        cid = self.graph[name].cid
         t0, t1 = rec["started_ts"] - 1, time.time() + 1
         out = {"n": 0, "failed": 0, "seconds": 0.0, "queue_s": 0.0, "to_request_s": 0.0}
         try:
@@ -482,6 +498,8 @@ class Run:
                         continue
                     data = json.loads(f.read_text(encoding="utf-8"))
                 except (OSError, ValueError):
+                    continue
+                if cid and f'"{cid}"' not in str(data.get("prompt") or ""):
                     continue
                 out["n"] += 1
                 out["failed"] += 1 if data.get("error") else 0
@@ -505,6 +523,12 @@ class Run:
 
     def _execute(self, name: str) -> dict[str, Any]:
         """Run one node, trying once more when it fails (on this worker thread)."""
+        if _base(name) == "cast" and not self.background and stories.cast_active(self.story_id):
+            # the cast is being drawn in the background (the bible was approved): wait for it, draw only what it left
+            self._progress(name)("Waiting for the cast drawn in the background")
+            stories.wait_cast(self.story_id)
+            if make_nodes.cast_drawn(self.ctx(name)):
+                return {"warnings": []}
         last: Exception | None = None
         for attempt in (1, 2):
             with self._lock:
@@ -747,6 +771,97 @@ def run_task(task: dict, cfg: dict, step: Callable[[str], None]) -> dict[str, An
     if record["status"] != "done":
         raise StageError(record.get("error") or "The run failed")
     return {"kind": "make", "id": p["story"], "status": "done", "failed": []}
+
+
+# ------------------------------------------------------------------------------------- the cast, before the script
+# The cast is known once the bible is approved, long before the words are locked: its fronts are drawn then, in the
+# background, by the run's own cast node alone. No step is marked (the creator goes on writing; the Cast step and a
+# new bible refuse while it draws, stories.CAST_BUSY), it holds the story's cast lock (not the run lock), and a full
+# run started meanwhile waits for it in its cast node instead of drawing the same characters again.
+
+
+def cast_early_on(cfg: dict | None) -> bool:
+    return bool((cfg or {}).get(CAST_EARLY, True))
+
+
+def _cast_early_target(story_id: str, cfg: dict) -> str | None:
+    """Why the cast isn't drawn early now, or None when it should be."""
+    if not cast_early_on(cfg):
+        return f"switched off ({CAST_EARLY})"
+    raw = stories.load_raw(story_id)
+    if raw["steps"]["bible"]["status"] != "approved":
+        return "the bible isn't approved"
+    if raw["steps"]["cast"]["status"] == "running":
+        return "the Cast step is running"
+    if stories.run_active(story_id) or stories.cast_active(story_id):
+        return "a run is making the story"
+    ctx = make_nodes.Ctx(story_id, cfg)
+    if not ctx.bible().get("characters"):
+        return "the bible has no cast"
+    if make_nodes.cast_drawn(ctx):
+        return "the cast is drawn"
+    return None
+
+
+def start_cast_early(story_id: str, cfg: dict | None = None):
+    """Start drawing the story's missing fronts in a worker; the task, or None when there is nothing to do (or it is
+    switched off). Never raises: the approval that calls it must not fail because of it."""
+    try:
+        if cfg is None:
+            from reelgen.config import load_config
+            cfg = load_config()
+        if _cast_early_target(story_id, cfg):
+            return None
+        return tasks.create("story_cast_early", f"Cast drawn early · {stories._title(stories.load_raw(story_id))}",
+                            {"story": story_id})
+    except Exception as exc:  # noqa: BLE001 - the cast is drawn later by the step or the run instead
+        print(f"drawing the cast early didn't start: {exc}", flush=True)
+        return None
+
+
+def run_cast_early(story_id: str, cfg: dict, task_id: str | None = None,
+                   on_event: Callable[[str, str, dict], None] | None = None) -> dict[str, Any]:
+    """Draw the missing fronts now (the run's cast node alone, background priority), holding the cast lock. Records
+    run_cast.json and story.json `cast_early`; leaves every step as it is."""
+    with stories.cast_lock(story_id):
+        if stories.run_active(story_id):          # a run started first: its cast node draws them
+            _note_early(story_id, {"task_id": task_id, "status": "skipped", "error": None, "finished_at": stories.now()})
+            return {"story": story_id, "status": "done", "skipped": "a run is making the story", "nodes": {}}
+        raw = stories.load_raw(story_id)
+        scfg = stories.story_cfg(cfg, raw)
+        graph = {"cast": Node("cast", [], None, False)}
+        r = Run(story_id, scfg, graph, {"cast"}, task_id=task_id, on_event=on_event, background=True)
+        stamp = stories.now()
+        _note_early(story_id, {"task_id": task_id, "status": "running", "started_at": stamp})
+        try:
+            record = r.execute()
+        except BaseException as exc:
+            r.crashed(exc)
+            _note_early(story_id, {"status": "failed", "error": _one_line(exc), "finished_at": stories.now()})
+            raise
+        _note_early(story_id, {"status": record["status"], "error": record.get("error"),
+                               "finished_at": stories.now(), "seconds": record.get("seconds")})
+    return record
+
+
+def _note_early(story_id: str, fields: dict[str, Any]) -> None:
+    def fn(raw: dict[str, Any]) -> None:
+        raw["cast_early"] = {**(raw.get("cast_early") or {}), **fields}
+    try:
+        stories.update_raw(story_id, fn)
+    except Exception:  # noqa: BLE001 - a note only
+        pass
+
+
+def run_cast_task(task: dict, cfg: dict, step: Callable[[str], None]) -> dict[str, Any]:
+    """The worker's `story_cast_early` action."""
+    from reelgen.job import StageError
+    story = task["params"]["story"]
+    step("Drawing the cast in the background")
+    record = run_cast_early(story, cfg, task_id=task["id"])
+    if record["status"] != "done":
+        raise StageError(record.get("error") or "The cast couldn't be drawn")
+    return {"kind": "make", "id": story, "status": "done", "failed": []}
 
 
 # ------------------------------------------------------------------------------------------------------ timeline
