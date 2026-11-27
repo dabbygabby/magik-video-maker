@@ -935,3 +935,24 @@ def test_subject_is_the_planners_named_subject_before_the_camera_aim():
             "characters": [{"id": "amma", "x": 0.3}, {"id": "dadi", "x": 0.7}]}
     assert acting.subject(shot, {"speaker": "narrator"}) == "dadi"
     assert acting.subject({**shot, "subject": None}, {"speaker": "narrator"}) == "amma"   # the aim, as before
+
+
+def test_a_disguised_speaker_is_the_subject_as_the_figure_on_screen():
+    """The line is Nani's, but she is on screen as the woman in white: that figure is the subject, whether code swapped
+    her in (disguise_of) or the planner placed the disguise itself (the shot's stand_ins)."""
+    from reelgen import acting
+    line = {"speaker": "nani", "start": 1.0, "end": 3.0}
+    cast = [{"id": "safed_aurat", "x": 0.8}, {"id": "mama", "x": 0.3}, {"id": "chintu", "x": 0.5}]
+    plain = {"start": 0.0, "end": 4.0, "characters": copy.deepcopy(cast), "camera": {"focus_x": 0.5}}
+    assert acting.subject(plain, line) == "chintu"                         # nothing says who Nani is here
+    placed = dict(plain, stand_ins={"nani": "safed_aurat"})
+    assert acting.subject(placed, line) == "safed_aurat" and acting.main_subject(placed, [line]) == "safed_aurat"
+    swapped = copy.deepcopy(plain)
+    swapped["characters"][0]["disguise_of"] = "nani"
+    assert acting.subject(swapped, line) == "safed_aurat"
+    # apply_disguises marks a disguise the planner placed, only while the hidden one is off screen and unrevealed
+    d = [{"id": "nani", "as": "safed_aurat", "until_t": 10.0}]
+    shots = s5.apply_disguises([copy.deepcopy(plain), dict(copy.deepcopy(plain), start=12.0, end=14.0),
+                                dict(copy.deepcopy(plain), characters=cast + [{"id": "nani", "x": 0.1}])], d)
+    assert shots[0].get("stand_ins") == {"nani": "safed_aurat"}
+    assert "stand_ins" not in shots[1] and "stand_ins" not in shots[2]

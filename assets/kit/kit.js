@@ -2314,6 +2314,14 @@
         el: function (sel) { return root.querySelector(sel); },
         all: function (sel) { return root.querySelectorAll(sel); },
         cam: $(host + "-cam"),
+        // the layer fixed to the screen (outside the camera): cards, labels and stickers moved here keep their size
+        // and place whatever the camera does; coordinates are frame px
+        screen: $(host + "-screen"),
+        toScreen: function (sel) {
+          var els = root.querySelectorAll(sel), sc = $(host + "-screen");
+          for (var i = 0; sc && i < els.length; i++) sc.appendChild(els[i]);
+          return els;
+        },
         set: root.querySelector(".set"),
         props: root.querySelector(".props"),
         fg: root.querySelector(".fg"),

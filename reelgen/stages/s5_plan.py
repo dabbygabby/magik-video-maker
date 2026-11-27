@@ -557,10 +557,11 @@ def _prompt_vars(select: dict, words: dict, bible: dict, duration: float, groups
     }
 
 
-def _measure_heads(job: Job, cfg: dict, bible: dict) -> dict:
+def _measure_heads(job: Job, cfg: dict, bible: dict, face_boxes: dict | None = None) -> dict:
     """Measured head boxes (headless Chrome, ~1 s) keyed by head_key: the character id for standing, "id:pose"
     for the other poses. Poses whose SVG can't be measured keep the bible's stored head_bbox. Falls back to
-    estimates on failure."""
+    estimates on failure. `face_boxes` (a dict) is filled, from the same measurement, with each drawing's face box
+    (brows to mouth), which the closer framing sizes shots on (reelgen/faces.py, rule storyboard.framing-sizes)."""
     try:
         from reelgen import preview
         svgs, vbs, keys = {}, {}, {}
@@ -585,6 +586,12 @@ def _measure_heads(job: Job, cfg: dict, bible: dict) -> dict:
             return {}
         kw = {"viewboxes": vbs} if "viewboxes" in inspect.signature(preview.measure_svgs).parameters else {}
         out = preview.measure_svgs(cfg, svgs, **kw)
+        if face_boxes is not None:
+            from reelgen import faces
+            for k, m in out.items():
+                f = faces.from_parts(m.get("parts") or {})
+                if f:
+                    face_boxes[keys[k]] = f
         return {keys[k]: m["parts"]["head"] for k, m in out.items() if m.get("parts", {}).get("head")}
     except Exception as e:  # noqa: BLE001 - measurement improves the check but isn't required
         Console().print(f"[yellow]head measurement failed ({e}); using estimates[/yellow]")
@@ -596,12 +603,14 @@ def build_ctx(job: Job, cfg: dict, bible: dict, words: list[dict], envelope: dic
     (rig.head_bbox, poses[pose].rig.head_bbox; in memory only) so prompts quote the measurement, not the
     estimate."""
     groups = caption_groups(words, cfg)
+    face_boxes: dict = {}
     ctx = {
         "duration": envelope["duration"], "words": words, "caption_ids": {g["id"] for g in groups},
         "caption_texts": {g["id"]: g["text"] for g in groups},
         "characters": {c["id"]: c for c in bible["characters"]},
         "settings": {s["id"] for s in bible["settings"]},
-        "heads": _measure_heads(job, cfg, bible),
+        "heads": _measure_heads(job, cfg, bible, face_boxes),
+        "faces": face_boxes,
         "shot_min": float(cfg.get("shot_min", SHOT_MIN)), "shot_max": float(cfg.get("shot_max", SHOT_MAX)),
     }
     for c in bible["characters"]:
@@ -1174,7 +1183,8 @@ def staging_geo(ctx: dict):
 
     if ctx.get("height_views_on"):
         geo.height_drawing = height_drawing
-    return geo
+    from reelgen import faces
+    return faces.wrap(geo, ctx.get("faces"))       # the measured face of each drawing, when there is one
 
 
 def max_cuts(ctx: dict | None) -> int:
@@ -1932,7 +1942,13 @@ def apply_disguises(shots: list[dict], disguises: list[dict] | None) -> list[dic
             continue
         for s in shots:
             chars = s.get("characters") or []
-            if float(s["start"]) >= float(until) - 0.05 or any(c["id"] == d["as"] for c in chars):
+            if float(s["start"]) >= float(until) - 0.05:
+                continue
+            if any(c["id"] == d["as"] for c in chars):
+                if not any(c["id"] == d["id"] for c in chars):
+                    # the planner placed the disguise itself: the hidden one's lines are about that figure (staging's
+                    # subject; nimbu-mirchi, 27 Nov: the camera framed a bystander while the disguised Nani spoke)
+                    s.setdefault("stand_ins", {})[d["id"]] = d["as"]
                 continue
             for c in chars:
                 if c["id"] == d["id"]:

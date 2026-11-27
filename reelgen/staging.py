@@ -35,6 +35,7 @@ in the drawing's viewBox units (scale 1 = 1 unit per frame px).
 from __future__ import annotations
 
 import copy
+import itertools
 from typing import Callable
 
 from reelgen import acting as actmod
@@ -46,7 +47,10 @@ SIDE_MARGIN = 16.0
 BODY_VISIBLE = 0.85
 SCALE_MIN = 0.4        # the smallest scale a plan may use (s5_plan checks 0.4-3.0): staging never shrinks below it
 CLASH_REPORT = 0.2     # two upright bodies still overlapping by more than this share of the narrower one: a problem
-ZOOM_LIMIT = {"close_up": 1.8, "medium": 1.35}
+ZOOM_LIMIT = {"close_up": 1.8, "medium": 1.35,
+              # the framing pass's ceiling (rule storyboard.framing-sizes, framing_zoom_max); listed here so the plan
+              # check's zoom range (max of these values) admits it. No framing word is called "framing".
+              "framing": 3.0}
 PUSH = 0.15                      # a framed push-in starts this much wider than it ends
 CRASH = 0.35                     # a crash zoom with no real range punches in by this much (kit motion_crash_amount)
 ORBIT_ZOOM = 1.12                # an orbit zooms at least to this (kit motion_orbit_zoom)
@@ -65,17 +69,52 @@ COMPOSE_DEFAULTS: dict = {
 }
 LOOKING = ("three_quarter", "side")     # drawings that look to the side they face
 
+# closer framing (rule storyboard.framing-sizes): the size a close-up or medium shot gives its main subject. Faces are
+# measured brows-top to mouth-bottom (`geo(...)["face"]`, else estimated from the head box), as a share of H.
+FRAMING_RULE = "storyboard.framing-sizes"
+FRAMING_DEFAULTS: dict = {
+    "framing_close_face": 0.20,      # close-up: the subject's face (brows to mouth) as a share of the frame height
+    "framing_medium_face": 0.10,     # medium with one person
+    "framing_medium_face_2": 0.085,  # medium with two people
+    "framing_medium_face_3": 0.075,  # medium with three or more
+    "framing_medium_cut": 0.8,       # medium: the frame's lower edge cuts a standing subject at this share of its height
+    "framing_floor_max": 0.03,       # medium: at most this much floor (share of H) left under the subject's feet
+    "framing_zoom_max": 3.0,         # the most the camera zooms into a set angle for a framed shot
+    "framing_face_top": 0.07,        # no face above this line (share of H): the platform's top band
+    "framing_face_bottom": 0.515,    # no face below this line (share of H): the caption band starts under it
+    "framing_eye_close": 0.33,       # close-up: where the subject's face centre lands (share of H)
+    "framing_eye_medium": 0.30,      # medium: the same
+    "framing_listener_in": 0.67,     # a listener's head counts as in the frame with this share of its width inside
+    "framing_listener_out": 0.12,    # ... and as out of it with at most this share inside (anything between is a half face)
+    "framing_listener_slide": 0.12,  # a still listener in a medium may slide this far (share of W) towards the subject
+}
+FACE_EST = (0.40, 0.82)              # no measured face: brows top and mouth bottom as shares of the head box, from the top
+FACE_ABOVE, FACE_BELOW = 0.30, 0.35  # the forehead and the chin round the brows-to-mouth box (shares of its height)
+
 Geo = Callable[[str, str, str], dict]
 
 
 def options(cfg: dict | None = None, compose: bool = True, depth: bool = True, height: bool = False,
-            walk_depth: bool = False) -> dict:
+            walk_depth: bool = False, framing: bool | None = None) -> dict:
     """The staging options for `stage`: the composition and depth numbers (the config's, else the defaults), the camera
-    height and walk depth numbers (decision 0041), and which of the four run."""
+    height and walk depth numbers (decision 0041), the framing sizes, and which of the five run. `framing` None: on
+    while the config's rulebook has storyboard.framing-sizes in force for its kind of reel (a config without a reel
+    kind, as tests pass, leaves it off)."""
     o = {k: float((cfg or {}).get(k, v)) for k, v in COMPOSE_DEFAULTS.items()}
     o.update(camera_height.numbers(cfg))
-    o.update(compose=bool(compose), depth=bool(depth), height=bool(height), walk_depth=bool(walk_depth))
+    o.update({k: float((cfg or {}).get(k, v)) for k, v in FRAMING_DEFAULTS.items()})
+    o.update(compose=bool(compose), depth=bool(depth), height=bool(height), walk_depth=bool(walk_depth),
+             framing=framing_on(cfg) if framing is None else bool(framing))
     return o
+
+
+def framing_on(cfg: dict | None) -> bool:
+    """Whether the closer framing runs for this config: its rule is in force in the config's rulebook (the newest
+    published one when the config carries none) for the config's kind of reel."""
+    if not cfg or "reel_kind" not in cfg:
+        return False
+    from reelgen import scriptgen                 # late: scriptgen pulls in the LLM wrapper
+    return scriptgen.rule_on(scriptgen.strengths_of(cfg), FRAMING_RULE)
 
 
 # ---------------------------------------------------------------- camera (mirror of kit.js camState)
@@ -961,10 +1000,13 @@ def _reaimed(shot: dict) -> bool:
     return framing == "close_up" or (shot["camera"].get("type") or "static") in FRAMED
 
 
-def _frame_subjects(group: list[dict], geo: Geo, o: dict | None = None) -> None:
+def _frame_subjects(group: list[dict], geo: Geo, o: dict | None = None, only: set[int] | None = None) -> None:
     """Aim close-ups and mediums at the shot's heads. With composition on (`o["compose"]`), the zoom's fixed point is
-    the one that puts the main subject's face on its third or the centre (target_x), as near as the heads allow."""
+    the one that puts the main subject's face on its third or the centre (target_x), as near as the heads allow.
+    `only`: the indices of the shots to aim (all when None)."""
     for si, s in enumerate(group):
+        if only is not None and si not in only:
+            continue
         framing = s.get("framing")
         limit = ZOOM_LIMIT.get(framing)
         cam = s.get("camera")
@@ -1040,6 +1082,296 @@ def _frame_subjects(group: list[dict], geo: Geo, o: dict | None = None) -> None:
         if done is not None:
             cam.clear()
             cam.update(done)
+
+
+# ---------------------------------------------------------------- 3b. closer framing (rule storyboard.framing-sizes)
+# A close-up or a medium is framed for the size of its main subject: the zoom that gives the subject's face the rule's
+# share of the frame height (a medium also cuts a standing subject at framing_medium_cut of its height), aimed so the
+# face lands on its third or the centre (target_x) and on an eye line, inside hard limits: no face in the platform's
+# top band or the caption band, the subject's head inside the frame's sides (its whole head in a medium), and every
+# listener either mostly in the frame or out of it, never a half face at the edge. What can't be met is met as far as
+# it goes (a smaller zoom), and the shot says why in `framing_note`. The thing framed is a box (`_Target`): a
+# character's face today; a prop or a detail of the place can be one later.
+
+def _face_vb(g: dict) -> list[float]:
+    """The face (brows top to mouth bottom) in the drawing's viewBox [x, y, w, h]: measured (`g["face"]`) on an upright
+    drawing, else estimated from the head box (a tilted figure, a drawing with no measurement)."""
+    f = g.get("face")
+    if isinstance(f, (list, tuple)) and len(f) == 4 and f[3] > 0 and not g.get("tilted"):
+        return [float(v) for v in f]
+    h = g["head"]
+    return [h[0], h[1] + FACE_EST[0] * h[3], h[2], (FACE_EST[1] - FACE_EST[0]) * h[3]]
+
+
+class _Target:
+    """What a framed shot sizes and keeps in its limits, for one state of one actor, in frame px before the camera."""
+
+    def __init__(self, cid: str, st: dict, geo: Geo):
+        g = geo(cid, st["pose"], st["view"])
+        self.cid, self.st = cid, st
+        self.head = frame_box(g["head"], g["ground"], st)
+        self.body = frame_box(g["body"], g["ground"], st)
+        f = frame_box(_face_vb(g), g["ground"], st)
+        self.size = f[3] - f[1]                              # what the target share is measured on
+        # the face with its forehead and chin, inside the head: what must stay out of the top band and the captions
+        self.face = [f[0], max(self.head[1], f[1] - FACE_ABOVE * self.size), f[2],
+                     min(self.head[3], f[3] + FACE_BELOW * self.size)]
+
+
+def _axis(lo_edge: float, hi_edge: float, a: float, b: float, z: float) -> tuple[float, float] | None:
+    """The zoom fixed points O (one axis) for which [a, b] zoomed by z about O lies inside [lo_edge, hi_edge]."""
+    if z <= 1.0 + 1e-9:
+        return (-1e9, 1e9) if a >= lo_edge - 1e-6 and b <= hi_edge + 1e-6 else None
+    lo, hi = (b * z - hi_edge) / (z - 1), (a * z - lo_edge) / (z - 1)
+    return (lo, hi) if lo <= hi else None
+
+
+def _meet(ivs: list) -> tuple[float, float] | None:
+    if any(i is None for i in ivs):
+        return None
+    lo, hi = max(i[0] for i in ivs), min(i[1] for i in ivs)
+    return (lo, hi) if lo <= hi + 1e-9 else None
+
+
+def _framing_target(shot: dict, n: int, o: dict) -> tuple[float, float]:
+    """(face share, eye line) for a framed shot with n people."""
+    if shot.get("framing") == "close_up":
+        return o["framing_close_face"], o["framing_eye_close"]
+    key = "framing_medium_face" if n <= 1 else "framing_medium_face_2" if n == 2 else "framing_medium_face_3"
+    return o[key], o["framing_eye_medium"]
+
+
+def _move(cam: dict, typ: str, z: float, k: float = 1.0) -> dict:
+    """The planner's move with its settled end at zoom z: push in / pull out / crash zoom keep their planned ratio
+    (wide end = z × lo/hi, pulled towards z by k in [0, 1]: 1 the planned strength, 0 none), the others as
+    _frame_subjects sets them."""
+    fr = float(cam.get("from", 1) or 1)
+    to = float(cam.get("to", fr) or fr)
+    lo, hi = min(fr, to), max(fr, to)
+    if typ in ("push_in", "pull_out", "crash_zoom"):
+        ratio = lo / hi if hi > 0 and hi - lo >= (0.1 if typ == "crash_zoom" else 0.01) else \
+            (max(1.0, z - CRASH) / z if typ == "crash_zoom" else max(1.0, z - PUSH) / z)
+        wide = max(1.0, round(z * ratio ** k, 3))
+        if typ == "crash_zoom" and z - wide < 0.1:
+            wide = max(1.0, round(z - 0.1, 3))
+        z = round(z, 3)
+        return {"from": z, "to": wide} if typ == "pull_out" else {"from": wide, "to": z}
+    if typ == "static":
+        return {"from": max(1.0, round(z / 1.01, 3)), "to": max(1.0, round(z / 1.01, 3))}
+    return {"from": max(1.0, round(z - 0.02, 3)), "to": round(z, 3)}        # drift, whip_pan, orbits
+
+
+def _bring_listener(group: list[dict], geo: Geo, o: dict) -> None:
+    """In a group framed only in mediums and close-ups (no wide shot, nobody walks), the still listener nearest the
+    first framed shot's subject slides towards it, at most framing_listener_slide of the width, until their bodies
+    touch, so the two can share a closer frame. Undone if it makes a clash or any staging problem."""
+    cast_shots = [s for s in group if s.get("characters")]
+    if not cast_shots or any(s.get("framing") not in ("close_up", "medium") for s in cast_shots):
+        return
+    si = group.index(cast_shots[0])
+    sub = cast_shots[0].get("subject")
+    sts = _start_states(group, si)
+    if sub not in sts or len(sts) < 2:
+        return
+    if any(len(_sources(group, c)) > 1 for c in _cast(group)):
+        return                                           # a walk: the gap may be where someone goes
+    upright = [c for c in sts if c != sub and sts[c]["pose"] in ("standing", "sitting")]
+    if not upright:
+        return
+    near = min(upright, key=lambda c: abs(sts[c]["x"] - sts[sub]["x"]))
+    gs, gn = geo(sub, sts[sub]["pose"], sts[sub]["view"]), geo(near, sts[near]["pose"], sts[near]["view"])
+    sb = frame_box(gs["body"], gs["ground"], sts[sub])
+    nb = frame_box(gn["body"], gn["ground"], sts[near])
+    if nb[0] >= sb[2]:
+        dx = sb[2] - nb[0]                               # to the subject's right: move left
+    elif nb[2] <= sb[0]:
+        dx = sb[0] - nb[2]
+    else:
+        return
+    lim = o["framing_listener_slide"] * W
+    dx = max(-lim, min(lim, dx))
+    if abs(dx) < 2.0:
+        return
+    saved = copy.deepcopy([s.get("characters") for s in group])
+    src = _sources(group, near)[0]
+    src["x"] = round(min(1.0, max(0.0, src["x"] + dx / W)), 4)
+    _sync_entries(group)
+    if any(True for _ in _clashes(group, geo, 0.05)) or problems(group, geo):
+        for s, chars in zip(group, saved):
+            s["characters"] = chars
+
+
+def _frame_sizes(group: list[dict], geo: Geo, o: dict) -> None:
+    """The closer framing of a group (see the section's comment). Wide shots, insert angles, shots without a cast and
+    pans or tilts of a medium are aimed as before (_frame_subjects)."""
+    _bring_listener(group, geo, o)
+    old = set()
+    for si, s in enumerate(group):
+        if not _frame_shot(group, si, geo, o):
+            old.add(si)
+    if old:
+        _frame_subjects(group, geo, o, only=old)
+
+
+def _say(cid: str) -> str:
+    return cid.replace("_", " ").title()
+
+
+def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict) -> bool:
+    """Frame one shot for its subject's size. False when the shot isn't one this pass frames."""
+    s = group[si]
+    framing, cam = s.get("framing"), s.get("camera")
+    ids = [c["id"] for c in s.get("characters", [])]
+    if framing not in ("close_up", "medium") or not cam or not ids or s.get("angle") == "insert":
+        return False
+    typ = cam.get("type") or "static"
+    if framing == "close_up" and typ not in FRAMED:
+        typ = "push_in"
+    if typ not in FRAMED:
+        return False                                     # pans and tilts of a medium keep their planned move
+    sims = {cid: [x for x in simulate(group, cid) if x["shot"] == si] for cid in ids}
+    sims = {c: v for c, v in sims.items() if v}
+    if not sims:
+        return False
+    tight_i = 0 if typ == "pull_out" else -1            # the state seen at the move's closest end
+    tight = {c: _Target(c, v[tight_i], geo) for c, v in sims.items()}
+    wide = {c: _Target(c, v[-1 - tight_i], geo) for c, v in sims.items()}
+    named = s.get("subject") in tight
+    sub = s.get("subject") if named else max(tight, key=lambda c: tight[c].size)
+    # the subject's every state in the shot (a walk, a turn, a pose change): its whole move stays in frame
+    sub_all = [_Target(sub, x, geo) for x in sims[sub]]
+    n = len(tight)
+    share, eye = _framing_target(s, n, o)
+    T = tight[sub]
+    z_want = share * H / max(1.0, T.size)
+    fr0 = float(cam.get("from", 1) or 1)
+    z_want = max(z_want, fr0, float(cam.get("to", fr0) or fr0))     # never wider than the planner asked
+    stand = T.st["pose"] == "standing"
+    if framing == "medium" and stand:
+        span = T.body[3] - T.head[1]
+        z_want = max(z_want, (1 - o["framing_face_top"] - o["framing_floor_max"]) * H / max(1.0, o["framing_medium_cut"] * span))
+    zmax = max(1.0, o["framing_zoom_max"])
+    top, bot = o["framing_face_top"] * H, o["framing_face_bottom"] * H
+    f_in, f_out = o["framing_listener_in"], o["framing_listener_out"]
+    listeners = sorted((c for c in tight if c != sub), key=lambda c: abs(
+        (tight[c].head[0] + tight[c].head[2]) / 2 - (T.head[0] + T.head[2]) / 2))
+
+    def limits(z: float, targets: dict, subs: list, ways: tuple) -> tuple | None:
+        """The window of fixed points (x range, y range) at zoom z, each listener in or out as `ways` says."""
+        xs, ys = [(0.0, W)], [(0.0, H)]
+        for t in subs:                      # a medium keeps the whole head inside the sides, a close-up the face
+            bx = t.head if framing == "medium" else t.face
+            xs.append(_axis(SIDE_MARGIN, W - SIDE_MARGIN, bx[0], bx[2], z))
+            ys.append(_axis(top, bot, t.head[1] if framing == "medium" else t.face[1], t.face[3], z))
+        for c, way in zip(listeners, ways):
+            t = targets[c]
+            w = (t.head[2] - t.head[0]) * z
+            if way == "in":
+                xs.append(_axis(-(1 - f_in) * w, W + (1 - f_in) * w, t.head[0], t.head[2], z))
+                ys.append(_axis(top, bot, t.face[1], t.face[3], z))
+            elif way == "left":
+                xs.append(_axis(-1e9, f_out * w, t.head[0], t.head[2], z))
+            else:
+                xs.append(_axis(W - f_out * w, 1e9, t.head[0], t.head[2], z))
+        mx, my = _meet(xs), _meet(ys)
+        return (mx, my) if mx and my else None
+
+    # listeners' ways, best first: everyone in; then the farthest out first; in a medium the nearest stays in if it can
+    combos = sorted(itertools.product(("in", "left", "right"), repeat=len(listeners)),
+                    key=lambda w: (sum(x != "in" for x in w), -sum(i for i, x in enumerate(w) if x != "in")))
+    hx = (T.head[0] + T.head[2]) / 2
+    others = [(tight[c].head[0] + tight[c].head[2]) / 2 for c in listeners]
+    tx = target_x(s, looks(T.st), n == 1, hx, sum(others) / len(others) if others else None, o) \
+        if o.get("compose") else hx
+    fy = (T.face[1] + T.face[3]) / 2
+
+    def try_at(z: float, pool: list):
+        for ways in pool:
+            win = limits(z, tight, sub_all, ways)
+            if not win:
+                continue
+            (xlo, xhi), (ylo, yhi) = win
+            if z > 1.0 + 1e-9:
+                px, py = (hx * z - tx) / (z - 1), (fy * z - eye * H) / (z - 1)
+                if framing == "medium" and stand:
+                    py = min(py, (T.body[3] * z - H * (1 - o["framing_floor_max"])) / (z - 1))
+            else:
+                px, py = W / 2, H / 2
+            ox, oy = min(max(px, xlo), xhi), min(max(py, ylo), yhi)
+            for k in (1.0, 0.66, 0.33, 0.0):            # the planned strength, then a gentler move
+                mv = _move(cam, typ, z, k)
+                zw = mv["to"] if typ == "pull_out" else mv["from"]
+                ww = limits(zw, wide, [wide[sub]], ways)
+                if ww and ww[0][0] - 1e-6 <= ox <= ww[0][1] + 1e-6 and ww[1][0] - 1e-6 <= oy <= ww[1][1] + 1e-6:
+                    return ox, oy, mv, ways, k
+        return None
+
+    # a medium shares its frame with the nearest listener when it can (the zoom gives way); a close-up may leave
+    # listeners out to keep its subject close
+    pools = [combos]
+    if listeners and not named:
+        pools = [[w for w in combos if all(x == "in" for x in w)], combos]      # no subject: frame them all
+    elif framing == "medium" and listeners:
+        pools = [[w for w in combos if w[0] == "in"], combos]
+    found = None
+    for pool in pools:
+        z = min(max(1.0, z_want), zmax)
+        while found is None:
+            found = try_at(z, pool)
+            if found is not None or z <= 1.0 + 1e-9:
+                break
+            z = max(1.0, round(z - 0.05, 3))
+        if found is not None:
+            break
+    if found is None:
+        _frame_subjects(group, geo, o, only={si})
+        s["framing_note"] = (f"{s.get('framing').replace('_', '-')} of {_say(sub)}: framed as before; at any zoom a "
+                             "face would reach the captions or the top band, or a head would leave the frame")
+        return True
+    ox, oy, mv, ways, k = found
+    done = dict(cam, type=typ, focus_x=round(ox / W, 4), focus_y=round(oy / H, 4), **mv)
+    cam.clear()
+    cam.update(done)
+    s["framed"] = round(z, 3)                            # the settled zoom: the shot's animator is told (s6_compose)
+    got = round(T.size * z / H, 3)
+    notes = []
+    if z < min(z_want, zmax) - 0.01 or z_want > zmax + 0.01:
+        why = (f"the zoom stops at {zmax:g}x" if z_want > zmax + 0.01 and z >= zmax - 0.01 else
+               _why(min(z_want, zmax), listeners, tight, T, o, framing, [w for w in found[3]]))
+        if got < share - 0.005:
+            notes.append(f"{_say(sub)}'s face is {got:.2f} of the frame height (aim {share:.2f}): {why}")
+        elif framing == "medium" and stand:
+            notes.append(f"the frame shows {_say(sub)} lower down than a medium shot should: {why}")
+    out = [c for c, w in zip(listeners, ways) if w != "in"]
+    if out:
+        notes.append(f"{', '.join(_say(c) for c in out)} {'is' if len(out) == 1 else 'are'} left out of the frame "
+                     f"to keep {_say(sub)} close")
+    if k < 1.0:
+        notes.append("the camera move is gentler than planned, so both its ends stay in frame")
+    if notes:
+        s["framing_note"] = "; ".join(notes)
+    else:
+        s.pop("framing_note", None)
+    return True
+
+
+def _why(z: float, listeners: list, tight: dict, T: "_Target", o: dict, framing: str, ways: list) -> str:
+    """Words for what stops the zoom at z (a creator reads them on the storyboard)."""
+    top, bot = o["framing_face_top"] * H, o["framing_face_bottom"] * H
+    span = (T.head[3] if framing == "medium" else T.face[3]) - (T.head[1] if framing == "medium" else T.face[1])
+    if span * z > bot - top:
+        return "the head would not fit between the top band and the captions" if framing == "medium" else \
+            "the face would not fit between the top band and the captions"
+    bx = T.head if framing == "medium" else T.face
+    if (bx[2] - bx[0]) * z > W - 2 * SIDE_MARGIN:
+        return "it would be wider than the frame"
+    kept = [c for c, w in zip(listeners, ways) if w == "in"]
+    low = [c for c in kept if tight[c].face[3] > T.face[3] + 0.25 * (T.face[3] - T.face[1])]
+    if low:
+        return f"{_say(low[0])}'s face would reach the captions"
+    if kept:
+        return f"{_say(kept[0])} has to stay in the frame with them"
+    return "its move in the shot would leave the frame"
 
 
 def _union(boxes: list[list[float]]) -> list[float]:
@@ -1127,6 +1459,9 @@ def stage(shots: list[dict], geo: Geo, lines: list[dict] | None = None, depth: d
             _fit_band(group, geo)
             _fit_sides(group, geo)
         _relax(group, geo)                 # still no fit: calm the camera, then shrink the cast a little
-        _frame_subjects(group, geo, o)
+        if o.get("framing"):
+            _frame_sizes(group, geo, o)    # closer framing: sizes from the rule; other shots as before
+        else:
+            _frame_subjects(group, geo, o)
         _sync_entries(group)
     return out

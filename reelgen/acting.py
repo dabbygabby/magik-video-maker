@@ -160,6 +160,11 @@ def subject(shot: dict, line: dict | None) -> str | None:
         return shot["subject"]
     if line and line.get("speaker") in {c["id"] for c in cast}:
         return line["speaker"]
+    if line and line.get("speaker"):       # a speaker shown as someone else (a disguise) is that figure on screen
+        alias = (shot.get("stand_ins") or {}).get(line["speaker"])
+        for c in cast:
+            if c.get("disguise_of") == line["speaker"] or c["id"] == alias:
+                return c["id"]
     fx = float((shot.get("camera") or {}).get("focus_x", 0.5) or 0.5)
     near = sorted(cast, key=lambda c: abs(float(c.get("x", 0.5)) - fx))
     d0, d1 = abs(float(near[0].get("x", 0.5)) - fx), abs(float(near[1].get("x", 0.5)) - fx)

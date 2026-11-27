@@ -607,6 +607,21 @@ def kit_overlays(plan: dict, shot: dict, cfg: dict | None = None) -> str:
     return json.dumps(out, ensure_ascii=False) if out else "none"
 
 
+def camera_view(shot: dict) -> str | None:
+    """For a shot framed by its subject's size (staging's `framed` zoom, rule storyboard.framing-sizes): what the
+    camera shows once it settles, in words for the shot's animator. None for any other shot (its prompt is unchanged)."""
+    z = shot.get("framed")
+    cam = shot.get("camera") or {}
+    if not isinstance(z, (int, float)) or z <= 1.0:
+        return None
+    ox, oy = float(cam.get("focus_x", 0.5)) * 1080, float(cam.get("focus_y", 0.5)) * 1920
+    box = [round(ox - ox / z), round(oy - oy / z), round(ox + (1080 - ox) / z), round(oy + (1920 - oy) / z)]
+    return (f"the camera settles at {z:g}x: only the stage area x {box[0]}-{box[2]}, y {box[1]}-{box[3]} px is on "
+            f"screen, and everything in .props, .fx and .fg is magnified {z:g}x. Put cards, labels and stickers on the "
+            "screen layer instead (k.toScreen(selector) at build time; frame px, not magnified), above y 1000 or "
+            "below y 1260 so they stay off the captions")
+
+
 def shot_variables(base: dict, plan: dict, bible: dict, i: int, setting_html: str, cfg: dict | None = None) -> dict:
     """The s6_shot prompt variables of plan shot `i` (`base` = kit, story, style, motion_rules)."""
     shots_plan = plan["shots"]
@@ -622,7 +637,7 @@ def shot_variables(base: dict, plan: dict, bible: dict, i: int, setting_html: st
                 props_library=json.dumps({p["id"]: {k: bprops[p["id"]].get(k) for k in _PROP_KEYS if bprops[p["id"]].get(k) is not None}
                                           for p in s.get("props", []) if p.get("id") in bprops}, ensure_ascii=False),
                 continues=continues_of(shots_plan, i) or "no",
-                shot=s,
+                shot=dict(s, camera_view=camera_view(s)) if camera_view(s) else s,
                 neighbours={"previous": _neighbour(shots_plan[i - 1] if i > 0 else None),
                             "next": _neighbour(shots_plan[i + 1] if i + 1 < len(shots_plan) else None)},
                 captions=[c for c in caps if c["start"] < s["end"] and c["end"] > s["start"]],

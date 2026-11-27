@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -8285,6 +8285,126 @@
      "version": 28,
      "date": "2026-11-27",
      "change": "Added: The opening's pace: opening_seconds / opening_picture_max (off at 0) and the series storyboard's shot limits series_shot_min / series_shot_max as rule numbers a look or a story can set"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.framing-sizes",
+   "title": "Close-ups and medium shots are framed for the subject's size",
+   "source": "creator",
+   "evidence": "Measured on five reels (jhaadu-2, nimbu-mirchi, jhaadu, nakhun, teen-seeti, 27 Nov 2026): close-ups showed a face (brows to mouth) of 0.10 of the frame with the whole body in view, medium shots whole figures at 0.45 of the frame over 0.28 of empty floor. The winning animated reels the creator studies show close-up faces of about 0.2 cut at the chest and medium shots cut at the waist or thighs (reel study frames, read on a grid). Staging now zooms and aims each close-up and medium shot for these sizes, inside the caption band and the platform's top band; listeners are either mostly in the frame or out of it.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "settings": [
+    {
+     "key": "framing_close_face",
+     "value": 0.2,
+     "step": "storyboard",
+     "label": "A close-up's main subject: its face (brows to mouth) as a share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "framing_medium_face",
+     "value": 0.1,
+     "step": "storyboard",
+     "label": "A medium shot with one person: the face's share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "framing_medium_face_2",
+     "value": 0.085,
+     "step": "storyboard",
+     "label": "A medium shot with two people: the main subject's face's share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "framing_medium_face_3",
+     "value": 0.075,
+     "step": "storyboard",
+     "label": "A medium shot with three or more: the main subject's face's share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "framing_medium_cut",
+     "value": 0.8,
+     "step": "storyboard",
+     "label": "A medium shot's lower edge cuts a standing subject at this share of its height (no feet)",
+     "unit": "share"
+    },
+    {
+     "key": "framing_floor_max",
+     "value": 0.03,
+     "step": "storyboard",
+     "label": "A medium shot leaves at most this much floor under its subject's feet (share of the height)",
+     "unit": "share"
+    },
+    {
+     "key": "framing_zoom_max",
+     "value": 3.0,
+     "step": "storyboard",
+     "label": "The most the camera zooms into a set for a close-up or a medium shot",
+     "unit": "x"
+    },
+    {
+     "key": "framing_face_top",
+     "value": 0.07,
+     "step": "storyboard",
+     "label": "No face above this line (share of the frame's height from the top): the platform's top band",
+     "unit": "share"
+    },
+    {
+     "key": "framing_face_bottom",
+     "value": 0.515,
+     "step": "storyboard",
+     "label": "No face below this line (share of the frame's height): the captions start under it",
+     "unit": "share"
+    },
+    {
+     "key": "framing_eye_close",
+     "value": 0.33,
+     "step": "storyboard",
+     "label": "A close-up puts its subject's face centre on this line (share of the height)",
+     "unit": "share"
+    },
+    {
+     "key": "framing_eye_medium",
+     "value": 0.3,
+     "step": "storyboard",
+     "label": "A medium shot puts its subject's face centre on this line (share of the height)",
+     "unit": "share"
+    },
+    {
+     "key": "framing_listener_in",
+     "value": 0.67,
+     "step": "storyboard",
+     "label": "A listener counts as in the frame with at least this share of its head inside",
+     "unit": "share"
+    },
+    {
+     "key": "framing_listener_out",
+     "value": 0.12,
+     "step": "storyboard",
+     "label": "... and as out of it with at most this share inside; nothing in between (no half faces)",
+     "unit": "share"
+    },
+    {
+     "key": "framing_listener_slide",
+     "value": 0.12,
+     "step": "storyboard",
+     "label": "A still listener in a medium shot may step this far towards the subject to share the frame (share of the width)",
+     "unit": "share"
+    }
+   ],
+   "history": [
+    {
+     "version": 29,
+     "date": "2026-11-27",
+     "change": "Added: Closer framing: close-ups and medium shots are zoomed and aimed for the size of their main subject's face"
     }
    ]
   }

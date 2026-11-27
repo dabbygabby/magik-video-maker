@@ -263,7 +263,7 @@ _LIT_LOOKUP = re.compile(r"""\bk\s*\.\s*(?:(?:el|all)|m\s*\.\s*\w+)\s*\(\s*(['"]
 _DYNAMIC_DOM = re.compile(r"createElement|innerHTML|outerHTML|insertAdjacentHTML|appendChild|\.append\s*\(|\.prepend\s*\(|cloneNode|classList|className|setAttribute\s*\(\s*['\"]class|\.id\s*=")
 # classes / ids the shell, the kit or the k.m helpers always provide inside a shot
 _KIT_CLASSES = {"actor", "var", "flip", "prop", "props", "fx", "fg", "fg-edge", "fg-set", "set", "set-angle", "cam", "shot",
-                "shot-in", "w", "hl", "em", "sticker", "kit-light", "cont", "clip"}
+                "shot-in", "w", "hl", "em", "sticker", "kit-light", "cont", "clip", "screen"}
 _SIMPLE_SEL = re.compile(r"^[\w\s.#>+~-]+$")
 MAX_STICKER_WORDS = 3
 
@@ -1977,10 +1977,14 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         if needs_shake(members):            # the handheld layer and the crash zoom's kick live between -in and -cam
             shake_in, shake_out = f'<div id="{hid}-shake" class="cam-shake" style="position:absolute;inset:0">', "</div>"
             shakers.append(hid)
+        # the layer fixed to the screen (k.toScreen): only for a group with a shot framed by its subject's size
+        screen = (f'<div id="{hid}-screen" class="screen" style="position:absolute;inset:0;pointer-events:none"></div>'
+                  if any(m.get("framed") for m in members) else "")
         shot_html.append(
             f'<div id="{hid}" class="shot clip" data-start="{host["start"]}" data-duration="{round(g["clip_end"] - host["start"], 3)}" '
             f'data-track-index="{1 + gi % 2 if any_overlap else 1}">'
-            f'<div id="{hid}-in" class="shot-in">{shake_in}<div id="{hid}-cam" class="cam">{body}</div>{shake_out}</div></div>')
+            f'<div id="{hid}-in" class="shot-in">{shake_in}<div id="{hid}-cam" class="cam">{body}</div>{shake_out}'
+            f'{screen}</div></div>')
         if g["in"]:
             trans[hid] = {"type": g["in"], "dur": g["dur"], "overlap": g["overlap"], "t": host["start"],
                           "from": groups[gi - 1]["host"]["id"]}
