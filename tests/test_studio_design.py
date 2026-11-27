@@ -157,8 +157,8 @@ class Kit:
         monkeypatch.setattr(design, "ensure_props", lambda bp, cfg, props=None, force=False: self.rec("props", props=props))
         monkeypatch.setattr(design, "ensure_set_angles", lambda bp, cfg, sid, angles=None, force=False:
                             self.rec(f"angles:{sid}", angles=angles))
-        monkeypatch.setattr(poses, "ensure_poses", lambda bp, cfg, poses=(), characters=None, force=False, briefs=None:
-                            self.pose(characters[0], poses, briefs))
+        monkeypatch.setattr(design, "ensure_pose_drawings", lambda bp, cfg, cid, briefs, force=False:
+                            self.pose(cid, tuple(briefs), briefs))
 
     def ask(self, name, variables, **kw):
         assert name == "studio_design_plan"
@@ -195,7 +195,7 @@ class Kit:
                 self.write(f"characters/{cid}_{n}.svg")
 
         design._update(self.s.bp, fn)
-        return {"added": [], "failed": self.fail.get(f"pose:{cid}", []), "sheets": {}}
+        return {"done": {}, "failed": {f"{c} {p}": e for c, p, e in self.fail.get(f"pose:{cid}", [])}, "skipped": []}
 
     def write(self, rel):
         (self.s.bdir / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -291,7 +291,7 @@ def test_design_view_planned_and_drawn(story, monkeypatch):
     assert not d.planned and d.characters[0].front.src and "?v=" in d.characters[0].front.src
     k = Kit(story, monkeypatch, plan())
     k.rec = lambda key, **kw: {"done": {}, "failed": {}, "skipped": []}  # plan saved, nothing drawn
-    monkeypatch.setattr(poses, "ensure_poses", lambda *a, **kw: {"added": [], "failed": [], "sheets": {}})
+    monkeypatch.setattr(design, "ensure_pose_drawings", lambda *a, **kw: {"done": {}, "failed": {}, "skipped": []})
     kit(story)
     d = story_design.design_view(story.id)
     assert d.planned

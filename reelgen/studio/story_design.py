@@ -576,6 +576,21 @@ def _run_cast(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
         step("Every character is already drawn")
         _cast_views(bp, cfg, _missing_views(bp), step)
         return
+    failed = _draw_fronts(raw, cfg, note, targets, fresh, step)
+    if failed:
+        raise _failure(failed)
+    _cast_views(bp, cfg, _missing_views(bp), step)
+
+
+CAST_WORKERS = 4
+
+
+def _draw_fronts(raw: dict[str, Any], cfg: dict, note: str | None, targets: list[dict], fresh: set[str], step: Step,
+                 on_drawn: Callable[[str], None] | None = None) -> list[str]:
+    """Draw (or build from the look, or copy from the library) these characters' fronts at once, each with its rig;
+    "name: error" for each that failed. on_drawn(id) runs as each one is saved."""
+    bp = stories.abs_path(raw["bible"])
+    bdir, bible = bp.parent, design._load(bp)
     n = len(targets)
     look = _traced_look(raw) if fresh else None
     word = "Copying" if not fresh else ("Building" if look else "Drawing")
@@ -603,12 +618,44 @@ def _run_cast(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
         with lock:
             count["n"] += 1
             step(f"Drew {count['n']} of {n}: {c.get('name') or c['id']}")
+        if on_drawn is not None:
+            try:
+                on_drawn(c["id"])
+            except Exception as exc:  # noqa: BLE001 - the caller's follow-up never undoes a drawing
+                step(f"After {c.get('name') or c['id']}: {_one_line(exc)}")
 
-    with ThreadPoolExecutor(max_workers=4) as ex:
+    with ThreadPoolExecutor(max_workers=CAST_WORKERS) as ex:
         list(ex.map(one, targets))
-    if failed:
-        raise _failure(failed)
-    _cast_views(bp, cfg, _missing_views(bp), step)
+    return failed
+
+
+def draw_cast(raw: dict[str, Any], cfg: dict, step: Step, on_drawn: Callable[[str], None] | None = None,
+              views: tuple[str, ...] = ()) -> None:
+    """Draw the front of every character that has none (built from the look's drawings, or copied from the library,
+    as the Cast step does), each with its rig, and check the cast for look-alikes. Needs only the bible: it can run as
+    soon as the bible step is done, while the words are written. The other angles are left for when a plan uses them
+    (ensure_for_plan), unless named in `views`. on_drawn(id) runs as each front is saved (e.g. to start that
+    character's poses).
+    Reads: D/bible.json (characters, style, mood), the story's look. Writes: D/characters/<id>.svg and its rig
+    (<id>_hose.json); in D/bible.json only characters[<id>] (svg, design_notes, rig, hose, poses.standing,
+    views.front) and cast_check. Raises StageError naming every character that failed (the others stay saved)."""
+    bp = stories.abs_path(raw["bible"])
+    try:
+        bdir, bible = bp.parent, design._load(bp)
+        targets = [c for c in bible["characters"] if not _drawn(bdir, c.get("svg"))]
+        fresh = {c["id"] for c in targets if not c.get("library_id")}
+        if not targets:
+            step("Every character is already drawn")
+            failed: list[str] = []
+        else:
+            failed = _draw_fronts(raw, cfg, None, targets, fresh, step, on_drawn)
+        if views:
+            drawn = [c["id"] for c in design._load(bp)["characters"] if _drawn(bdir, c.get("svg"))]
+            _cast_views(bp, cfg, drawn, step, only=views)
+        if failed:
+            raise _failure(failed)
+    finally:
+        _check_cast(bp, cfg)
 
 
 def _missing_views(bp: Path) -> list[str]:
@@ -681,8 +728,8 @@ def _redraw_one(bp: Path, cfg: dict, spec: dict, note: str | None, item: dict[st
     elif kind == "pose":
         pose = item["pose"]
         brief = ((spec.get("pose_briefs_by_char") or {}).get(iid) or {}).get(pose) or poses.POSES[pose]["brief"]
-        res = poses.ensure_poses(bp, cfg, poses=(pose,), characters=[iid], force=True, briefs={pose: brief + extra})
-        failed, forget = {f"{c} {p}": e for c, p, e in res["failed"]}, (iid, f"characters/{iid}_{pose}.svg")
+        res = design.ensure_pose_drawings(bp, cfg, iid, {pose: brief + extra}, force=True)
+        failed, forget = res["failed"], (iid, f"characters/{iid}_{pose}.svg")
     else:
         raise ValueError(f"Can't redraw a {kind}")
     if failed:
@@ -721,112 +768,424 @@ def _plan_kit(raw: dict[str, Any], cfg: dict, note: str | None, bp: Path, bible:
     old_plan = stories.read_json(bdir / PLAN_FILE)
     llm = LLM(cfg, bdir / "llm")
     heights_on = scriptgen.rule_on(scriptgen.strengths_of(cfg), camera_height.RULE)
+    validate = plan_validator(bible)
+
+    def check(plan: dict) -> None:
+        repair_plan(plan)
+        validate(plan)
+
     plan = llm.ask("studio_design_plan", _plan_variables(bible, script), schema=plan_schema(heights_on), model=cfg["model_compose"],
-                   effort="medium", max_tokens=32000, validate=plan_validator(bible), retries=2, note=note,
+                   effort="medium", max_tokens=32000, validate=check, retries=2, note=note,
                    previous=old_plan if note and old_plan is not None else None)
     stories.write_json(bdir / PLAN_FILE, plan)
     return plan
 
 
-def _poses_job(bp: Path, cfg: dict, cid: str, briefs: dict[str, str]) -> dict:
-    """One character's planned poses, with failures keyed like the other jobs ("aarav sitting")."""
-    res = poses.ensure_poses(bp, cfg, poses=tuple(briefs), characters=[cid], force=True, briefs=briefs)
-    return {"failed": {f"{c} {p}": e for c, p, e in res["failed"]}}
+PROP_SIZE = (60, 700)     # a prop's planned width and height (viewBox units), as plan_validator checks them
 
 
-def run_kit(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, Any] | None, step: Step) -> None:
-    """Plan the sets, props, poses and views with Claude and draw what's new or changed; or redraw one picture."""
+def repair_plan(plan: dict) -> list[str]:
+    """Repairs made in code before the plan is checked: a prop's width or height outside PROP_SIZE is set to the
+    nearest bound (its canvas grows or shrinks; the brief and the drawing's fill rule are unchanged). Returns notes."""
+    notes = []
+    for p in plan.get("props") or []:
+        for dim in ("width", "height"):
+            v = p.get(dim)
+            if isinstance(v, (int, float)) and not PROP_SIZE[0] <= v <= PROP_SIZE[1]:
+                p[dim] = int(min(max(v, PROP_SIZE[0]), PROP_SIZE[1]))
+                notes.append(f"prop {p.get('id')}: {dim} {v:g} -> {p[dim]}")
+    return notes
+
+
+# --- what the kit still has to draw. design_spec.json is the plan; design_todo.json lists the planned pictures that
+# must be drawn (again) although a drawing may exist (a changed brief); a picture leaves it once drawn. A planned
+# picture with no drawing is always drawn.
+TODO_FILE = "design_todo.json"
+_EMPTY_TODO = {"angles": {}, "props": [], "views": [], "poses": {}}
+
+
+def _read_todo(bdir: Path) -> dict:
+    t = stories.read_json(bdir / TODO_FILE)
+    return {**json.loads(json.dumps(_EMPTY_TODO)), **t} if isinstance(t, dict) else json.loads(json.dumps(_EMPTY_TODO))
+
+
+def _done_todo(bdir: Path, angles: dict[str, list[str]] | None = None, props: list[str] | None = None,
+               views: list[str] | None = None, poses_: dict[str, list[str]] | None = None) -> None:
+    """Take these drawn pictures off design_todo.json (under the kit lock: other pieces update it too)."""
+    def fn(t: dict) -> None:
+        for k, v in _EMPTY_TODO.items():
+            t.setdefault(k, type(v)())
+        for sid, names in (angles or {}).items():
+            left = [n for n in t["angles"].get(sid, []) if n not in names]
+            t["angles"][sid] = left
+            if not left:
+                t["angles"].pop(sid, None)
+        t["props"] = [p for p in t["props"] if p not in (props or [])]
+        t["views"] = [c for c in t["views"] if c not in (views or [])]
+        for cid, names in (poses_ or {}).items():
+            left = [p for p in t["poses"].get(cid, []) if p not in names]
+            t["poses"][cid] = left
+            if not left:
+                t["poses"].pop(cid, None)
+
+    design.update_json(bdir / TODO_FILE, fn, _EMPTY_TODO)
+
+
+def _read_spec(bdir: Path) -> dict | None:
+    spec = stories.read_json(bdir / SPEC_FILE)
+    return spec if isinstance(spec, dict) else None
+
+
+def _setting(bible: dict, sid: str) -> dict:
+    return next((s for s in bible["settings"] if s["id"] == sid), {})
+
+
+def _pending(bdir: Path, bible: dict, spec: dict, todo: dict) -> dict:
+    """The planned pictures to draw now: in the todo list, or without a drawing."""
+    chars = {c["id"]: c for c in bible["characters"]}
+    angles = {}
+    for sid, planned in (spec.get("angles") or {}).items():
+        drawn = _setting(bible, sid).get("angles") or {}
+        a = {n: x for n, x in planned.items()
+             if n in todo["angles"].get(sid, []) or not _drawn(bdir, (drawn.get(n) or {}).get("svg"))}
+        if a:
+            angles[sid] = a
+    have = bible.get("props") or {}
+    props = {pid: p for pid, p in (spec.get("props") or {}).items()
+             if pid in todo["props"] or not _drawn(bdir, (have.get(pid) or {}).get("svg"))}
+    views_ = [cid for cid in spec.get("views") or [] if cid in chars and (
+        cid in todo["views"] or not _drawn(bdir, ((chars[cid].get("views") or {}).get("three_quarter") or {}).get("svg")))]
+    poses_: dict[str, dict[str, str]] = {}
+    for cid, names in (spec.get("poses") or {}).items():
+        for pose in names:
+            if cid in chars and (pose in todo["poses"].get(cid, []) or
+                                 not _drawn(bdir, ((chars[cid].get("poses") or {}).get(pose) or {}).get("svg"))):
+                poses_.setdefault(cid, {})[pose] = ((spec.get("pose_briefs_by_char") or {}).get(cid) or {}).get(pose) \
+                    or poses.POSES[pose]["brief"]
+    return {"angles": angles, "props": props, "views": views_, "poses": poses_}
+
+
+def plan_kit(raw: dict[str, Any], cfg: dict, note: str | None, step: Step) -> dict:
+    """The kit's planning call (studio_design_plan). Needs the bible and the directed script, no drawing.
+    Reads: S/script.json, D/bible.json, the last D/design_spec.json, D/design_plan.json (shown with a note) and
+    D/design_todo.json. Writes: D/design_plan.json, D/design_spec.json, D/design_todo.json (the planned pictures whose
+    brief changed, added to what was still to draw), and in D/bible.json it removes the pictures planned last time and
+    not now. Returns the spec."""
     bp = stories.abs_path(raw["bible"])
-    bdir, bible = bp.parent, design._load(bp)
-    if any(not _drawn(bdir, c.get("svg")) for c in bible["characters"]):
-        raise ValueError("Draw the cast first")
-    old = stories.read_json(bdir / SPEC_FILE)
-    if item is not None:
-        if not isinstance(old, dict):
-            raise ValueError("Run Sets and props first")
-        step(f"Redrawing {stories.picture_label(item)}")
-        _redraw_one(bp, cfg, old, note, item)
-        return
+    bdir = bp.parent
     step("Planning the sets and props")
-    spec = _to_spec(_plan_kit(raw, cfg, note, bp, bible), bp)
-    prev = old if isinstance(old, dict) else {}
+    spec = _to_spec(_plan_kit(raw, cfg, note, bp, design._load(bp)), bp)
+    bible = design._load(bp)        # fresh: other pieces may have drawn while the plan was written
     chars = {c["id"]: c for c in bible["characters"]}
 
-    # what to draw: new or changed or missing pictures. A picture drawn already is kept unless this story planned it
-    # before with another brief: poses and views copied from the library, and set angles and props that came with
-    # an earlier story's cast (decision 0025), are not redrawn.
-    def redraw(was: Any, now: Any, rel: str | None) -> bool:
-        if isinstance(was, dict) and isinstance(now, dict) and ("heights" in was or "heights" in now):
+    def changed(was: Any, now: Any) -> bool:
+        if isinstance(was, dict) and isinstance(now, dict):
             # a changed suggestion of heights to draw must not redraw the eye-level angle
             was = {k: v for k, v in was.items() if k != "heights"}
             now = {k: v for k, v in now.items() if k != "heights"}
-        return not _drawn(bdir, rel) or (was is not None and was != now)
+        return was is not None and was != now
 
-    todo_angles = {sid: {n: a for n, a in angles.items()
-                         if redraw((prev.get("angles") or {}).get(sid, {}).get(n), a,
-                                   ((next(s for s in bible["settings"] if s["id"] == sid).get("angles") or {}).get(n) or {}).get("svg"))}
-                   for sid, angles in spec["angles"].items()}
-    todo_angles = {sid: a for sid, a in todo_angles.items() if a}
-    todo_props = {pid: p for pid, p in spec["props"].items()
-                  if redraw((prev.get("props") or {}).get(pid), p, ((bible.get("props") or {}).get(pid) or {}).get("svg"))}
-    todo_views = [cid for cid in spec["views"]
-                  if not _drawn(bdir, ((chars[cid].get("views") or {}).get("three_quarter") or {}).get("svg"))]
-    todo_poses: dict[str, dict[str, str]] = {}
-    for cid, names in spec["poses"].items():
-        for pose in names:
-            brief = spec["pose_briefs_by_char"][cid][pose]
-            have = _drawn(bdir, ((chars[cid].get("poses") or {}).get(pose) or {}).get("svg"))
-            was = ((prev.get("pose_briefs_by_char") or {}).get(cid) or {}).get(pose)
-            if not have or (was is not None and was != brief):
-                todo_poses.setdefault(cid, {})[pose] = brief
-    # poses and views drawn already (e.g. copied from the library) stay out of the spec unless planned before
-    for cid in list(spec["poses"]):
-        keep = [p for p in spec["poses"][cid] if p in todo_poses.get(cid, {}) or p in (prev.get("poses") or {}).get(cid, [])]
-        for p in spec["poses"][cid]:
-            if p not in keep:
-                del spec["pose_briefs_by_char"][cid][p]
-        if keep:
-            spec["poses"][cid] = keep
-        else:
-            del spec["poses"][cid]
-            spec["pose_briefs_by_char"].pop(cid, None)
-    spec["views"] = [cid for cid in spec["views"] if cid in todo_views or cid in (prev.get("views") or [])]
-    stories.write_json(bdir / SPEC_FILE, spec)
-    _remove_dropped(bp, prev, spec)
+    with design.kit_lock(bdir):
+        prev = _read_spec(bdir) or {}
+        old_todo = _read_todo(bdir)
+        todo = json.loads(json.dumps(_EMPTY_TODO))
+        for sid, angles in spec["angles"].items():
+            names = [n for n, a in angles.items()
+                     if changed((prev.get("angles") or {}).get(sid, {}).get(n), a) or n in old_todo["angles"].get(sid, [])]
+            if names:
+                todo["angles"][sid] = names
+        todo["props"] = [pid for pid, p in spec["props"].items()
+                         if changed((prev.get("props") or {}).get(pid), p) or pid in old_todo["props"]]
+        todo["views"] = [cid for cid in spec["views"] if cid in old_todo["views"]]
+        for cid, names in spec["poses"].items():
+            for pose in names:
+                was = ((prev.get("pose_briefs_by_char") or {}).get(cid) or {}).get(pose)
+                if changed(was, spec["pose_briefs_by_char"][cid][pose]) or pose in old_todo["poses"].get(cid, []):
+                    todo["poses"].setdefault(cid, []).append(pose)
+        # poses and views drawn already (e.g. copied from the library) stay out of the spec unless planned before
+        for cid in list(spec["poses"]):
+            keep = [p for p in spec["poses"][cid]
+                    if p in todo["poses"].get(cid, []) or p in (prev.get("poses") or {}).get(cid, [])
+                    or not _drawn(bdir, (((chars.get(cid) or {}).get("poses") or {}).get(p) or {}).get("svg"))]
+            for p in spec["poses"][cid]:
+                if p not in keep:
+                    del spec["pose_briefs_by_char"][cid][p]
+            if keep:
+                spec["poses"][cid] = keep
+            else:
+                del spec["poses"][cid]
+                spec["pose_briefs_by_char"].pop(cid, None)
+        spec["views"] = [cid for cid in spec["views"] if cid in todo["views"] or cid in (prev.get("views") or [])
+                         or not _drawn(bdir, (((chars.get(cid) or {}).get("views") or {}).get("three_quarter") or {}).get("svg"))]
+        stories.write_json(bdir / SPEC_FILE, spec)
+        stories.write_json(bdir / TODO_FILE, todo)
+        _remove_dropped(bp, prev, spec)
+    return spec
 
-    n_angles = sum(len(a) for a in todo_angles.values())
-    n_poses = sum(len(p) for p in todo_poses.values())
-    if not (n_angles or todo_props or todo_views or n_poses):
-        step("Everything in the plan is already drawn")
-        return
-    step("Drawing " + _summary(n_angles, len(todo_props), len(todo_views), n_poses))
+
+def _jobs_result(jobs: list[tuple[Callable[[], dict], Callable[[str], str]]]) -> list[str]:
+    """Run drawing jobs at once; "label: error" for every picture that failed."""
     failed: list[str] = []
-    jobs: list[tuple[Callable[[], dict], Callable[[str], str]]] = []
-    if todo_views:
-        jobs.append((lambda: design.ensure_views(bp, cfg, characters=todo_views, force=True), _view_label))
-    if todo_props:
-        jobs.append((lambda: design.ensure_props(bp, cfg, props={k: _tuples(v) for k, v in todo_props.items()}, force=True),
-                     lambda k: f"prop {k}"))
-    for sid, angles in todo_angles.items():
-        jobs.append((lambda sid=sid, angles=angles: design.ensure_set_angles(bp, cfg, sid, angles=angles, force=True),
-                     lambda k, sid=sid: stories.picture_label({"kind": "angle", "setting": sid, "id": k})))
-    # poses merge into bible.json under the same lock as the others, so every picture is drawn at the same time
-    for cid, briefs in todo_poses.items():
-        jobs.append((lambda cid=cid, briefs=briefs: _poses_job(bp, cfg, cid, briefs), lambda k: k))
-    with ThreadPoolExecutor(max_workers=max(1, len(jobs))) as ex:
+    if not jobs:
+        return failed
+    with ThreadPoolExecutor(max_workers=len(jobs)) as ex:
         futs = [(ex.submit(fn), label) for fn, label in jobs]
         for fut, label in futs:
             try:
                 failed += [f"{label(k)}: {_one_line(v)}" for k, v in fut.result()["failed"].items()]
             except Exception as exc:  # noqa: BLE001
                 failed.append(_one_line(exc))
-    for cid in todo_views:
-        _forget_library(bp, cid, f"characters/{cid}_three_quarter.svg")
-    for cid, briefs in todo_poses.items():
-        for pose in briefs:
-            _forget_library(bp, cid, f"characters/{cid}_{pose}.svg")
+    return failed
+
+
+def _sets_props(raw: dict[str, Any], cfg: dict, step: Step, only: tuple[str, ...] = ("sets", "props")) -> list[str]:
+    bp = stories.abs_path(raw["bible"])
+    bdir = bp.parent
+    spec = _read_spec(bdir)
+    if spec is None:
+        raise ValueError("Plan the sets and props first")
+    todo = _pending(bdir, design._load(bp), spec, _read_todo(bdir))
+    angles = todo["angles"] if "sets" in only else {}
+    props = todo["props"] if "props" in only else {}
+    jobs: list[tuple[Callable[[], dict], Callable[[str], str]]] = []
+
+    def props_job() -> dict:
+        res = design.ensure_props(bp, cfg, props={k: _tuples(v) for k, v in props.items()}, force=True)
+        _done_todo(bdir, props=[k for k in props if k not in res["failed"]])
+        return res
+
+    def angles_job(sid: str, a: dict) -> dict:
+        res = design.ensure_set_angles(bp, cfg, sid, angles=a, force=True)
+        _done_todo(bdir, angles={sid: [n for n in a if n not in res["failed"]]})
+        return res
+
+    if props:
+        jobs.append((props_job, lambda k: f"prop {k}"))
+    for sid, a in angles.items():
+        jobs.append((lambda sid=sid, a=a: angles_job(sid, a),
+                     lambda k, sid=sid: stories.picture_label({"kind": "angle", "setting": sid, "id": k})))
+    return _jobs_result(jobs)
+
+
+def draw_sets_props(raw: dict[str, Any], cfg: dict, step: Step, only: tuple[str, ...] = ("sets", "props")) -> None:
+    """Draw the planned set angles and props that are new, changed or missing, all at once. Needs only the plan (no
+    character drawing: a prop is drawn next to the first drawn character for scale and style, or with a note when
+    none is drawn yet; `only=("sets",)` leaves the props for later).
+    Reads: D/design_spec.json, D/design_todo.json, D/bible.json. Writes: D/sets/<setting>_<angle>.svg,
+    D/props/<id>.svg; in D/bible.json only settings[<setting>].angles[<angle>] and props[<id>] of what it drew; takes
+    them off D/design_todo.json. Raises StageError naming every picture that failed (the others stay saved)."""
+    failed = _sets_props(raw, cfg, step, only)
     if failed:
         raise _failure(failed)
+
+
+def _character_extras(raw: dict[str, Any], cfg: dict, cid: str, step: Step,
+                      views_: tuple[str, ...] = ()) -> list[str]:
+    bp = stories.abs_path(raw["bible"])
+    bdir = bp.parent
+    bible = design._load(bp)
+    c = next((x for x in bible["characters"] if x["id"] == cid), None)
+    if c is None:
+        raise KeyError(f"character {cid}")
+    if not _drawn(bdir, c.get("svg")):
+        raise ValueError(f"Draw {c.get('name') or cid} first")
+    spec = _read_spec(bdir) or {}
+    todo = _pending(bdir, bible, spec, _read_todo(bdir))
+    briefs = todo["poses"].get(cid) or {}
+    planned_view = cid in todo["views"]
+    extra = tuple(v for v in views_ if v != "three_quarter" or not planned_view)
+    jobs: list[tuple[Callable[[], dict], Callable[[str], str]]] = []
+
+    def views_job() -> dict:
+        res = design.ensure_views(bp, cfg, characters=[cid], force=True)
+        if design.view_key(cid, "three_quarter") not in res["failed"]:
+            _done_todo(bdir, views=[cid])
+            _forget_library(bp, cid, f"characters/{cid}_three_quarter.svg")
+        return res
+
+    def poses_job() -> dict:
+        res = design.ensure_pose_drawings(bp, cfg, cid, briefs, force=True)
+        done = [p for p in briefs if design.pose_key(cid, p) not in res["failed"]]
+        _done_todo(bdir, poses_={cid: done})
+        for p in done:
+            _forget_library(bp, cid, f"characters/{cid}_{p}.svg")
+        return res
+
+    if planned_view:
+        jobs.append((views_job, _view_label))
+    if extra:          # other angles asked for by name: drawn when missing
+        jobs.append((lambda: design.ensure_views(bp, cfg, characters=[cid], views=extra), _view_label))
+    if briefs:
+        jobs.append((poses_job, lambda k: k))
+    return _jobs_result(jobs)
+
+
+def draw_character_extras(raw: dict[str, Any], cfg: dict, cid: str, step: Step, views: tuple[str, ...] = ()) -> None:
+    """Draw one character's planned poses and three-quarter view that are new, changed or missing, at once, plus the
+    other angles named in `views` that it lacks. Needs only that character's front drawing (and the plan, for poses).
+    Reads: D/design_spec.json, D/design_todo.json, D/bible.json, D/characters/<id>.svg. Writes:
+    D/characters/<id>_<pose|view>.svg (a side view's rig too); in D/bible.json only characters[<id>].poses[<pose>] and
+    .views[<view>] (and the pose sheet's previews entry); takes them off D/design_todo.json. Raises StageError naming
+    every picture that failed."""
+    failed = _character_extras(raw, cfg, cid, step, views)
+    if failed:
+        raise _failure(failed)
+
+
+def run_kit(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, Any] | None, step: Step) -> None:
+    """Plan the sets, props, poses and views with Claude and draw what's new or changed; or redraw one picture.
+    The same as plan_kit, then draw_sets_props and every character's draw_character_extras at the same time."""
+    bp = stories.abs_path(raw["bible"])
+    bdir, bible = bp.parent, design._load(bp)
+    if any(not _drawn(bdir, c.get("svg")) for c in bible["characters"]):
+        raise ValueError("Draw the cast first")
+    if item is not None:
+        old = _read_spec(bdir)
+        if old is None:
+            raise ValueError("Run Sets and props first")
+        step(f"Redrawing {stories.picture_label(item)}")
+        _redraw_one(bp, cfg, old, note, item)
+        return
+    spec = plan_kit(raw, cfg, note, step)
+    todo = _pending(bdir, design._load(bp), spec, _read_todo(bdir))
+    n_angles = sum(len(a) for a in todo["angles"].values())
+    n_poses = sum(len(p) for p in todo["poses"].values())
+    if not (n_angles or todo["props"] or todo["views"] or n_poses):
+        step("Everything in the plan is already drawn")
+        return
+    step("Drawing " + _summary(n_angles, len(todo["props"]), len(todo["views"]), n_poses))
+    cids = [c["id"] for c in bible["characters"] if c["id"] in todo["views"] or c["id"] in todo["poses"]]
+    jobs: list[Callable[[], list[str]]] = []
+    if n_angles or todo["props"]:
+        jobs.append(lambda: _sets_props(raw, cfg, step))
+    jobs += [lambda cid=cid: _character_extras(raw, cfg, cid, step) for cid in cids]
+    failed: list[str] = []
+    with ThreadPoolExecutor(max_workers=max(1, len(jobs))) as ex:
+        for fut in [ex.submit(fn) for fn in jobs]:
+            try:
+                failed += fut.result()
+            except Exception as exc:  # noqa: BLE001
+                failed.append(_one_line(exc))
+    if failed:
+        raise _failure(failed)
+
+
+# ------------------------------------------------------------------------------- drawing what a plan uses
+
+
+def _need_list(needs: dict | list) -> tuple[list, list, list]:
+    """needs: {"characters": [(id, pose, view)], "props": [id], "sets": [(setting, angle)]} (dicts with those keys
+    work too) -> (characters, props, sets) as tuples."""
+    if not isinstance(needs, dict):
+        raise ValueError("needs: {'characters': [...], 'props': [...], 'sets': [...]}")
+    chars = []
+    for x in needs.get("characters") or []:
+        cid, pose, view = (x.get("id") or x.get("character"), x.get("pose"), x.get("view")) if isinstance(x, dict) else tuple(x)
+        chars.append((cid, pose or "standing", view or "front"))
+    props = [x.get("id") if isinstance(x, dict) else x for x in needs.get("props") or []]
+    sets = [(x.get("setting"), x.get("angle")) if isinstance(x, dict) else tuple(x) for x in needs.get("sets") or []]
+    return chars, props, sets
+
+
+def ensure_for_plan(raw: dict[str, Any], cfg: dict, needs: dict, step: Step) -> dict:
+    """Draw only what a storyboard uses and the kit lacks, all at once: character poses and turned views, props and
+    set angles. A pose is drawn from its brief in the kit plan, else the catalogue's (poses.POSES), and is added to
+    the plan so the Kit page shows it; a pose is drawn facing as the catalogue says (its `view` is not used); props
+    and set angles must be in the kit plan. Never raises for a picture: returns {"drawn": [label], "had": [label],
+    "failed": {label: error}} so the caller can fall back (front / standing / another angle).
+    Reads: D/bible.json, D/design_spec.json, the characters' fronts. Writes: the pictures and their bible entries as
+    draw_sets_props and draw_character_extras do; D/design_spec.json (poses added)."""
+    bp = stories.abs_path(raw["bible"])
+    bdir = bp.parent
+    bible = design._load(bp)
+    chars = {c["id"]: c for c in bible["characters"]}
+    spec = _read_spec(bdir) or {}
+    want_c, want_p, want_s = _need_list(needs)
+    out: dict[str, Any] = {"drawn": [], "had": [], "failed": {}}
+    views_by: dict[str, list[str]] = {}
+    poses_by: dict[str, dict[str, str]] = {}
+    for cid, pose, view in want_c:
+        c = chars.get(cid)
+        label = f"{cid} {pose if pose != 'standing' else views.LABELS.get(view, view).lower()}"
+        if c is None:
+            out["failed"][label] = f"no character {cid!r} in the bible"
+            continue
+        if not _drawn(bdir, c.get("svg")):
+            out["failed"][label] = f"{c.get('name') or cid} isn't drawn yet"
+            continue
+        if pose != "standing":
+            if pose not in poses.POSES:
+                out["failed"][label] = f"unknown pose {pose!r}"
+            elif _drawn(bdir, ((c.get("poses") or {}).get(pose) or {}).get("svg")) or rigmod.bible_stances(c).count(pose):
+                out["had"].append(label)
+            else:
+                poses_by.setdefault(cid, {})[pose] = (((spec.get("pose_briefs_by_char") or {}).get(cid) or {}).get(pose)
+                                                      or poses.POSES[pose]["brief"])
+            continue
+        if view == "front":
+            out["had"].append(label)
+        elif view not in views.VIEWS:
+            out["failed"][label] = f"unknown view {view!r}"
+        elif _drawn(bdir, ((c.get("views") or {}).get(view) or {}).get("svg")):
+            out["had"].append(label)
+        elif view not in views_by.get(cid, []):
+            views_by.setdefault(cid, []).append(view)
+    have_props = bible.get("props") or {}
+    props_todo = {}
+    for pid in dict.fromkeys(want_p):
+        if _drawn(bdir, (have_props.get(pid) or {}).get("svg")):
+            out["had"].append(f"prop {pid}")
+        elif pid in (spec.get("props") or {}):
+            props_todo[pid] = _tuples(spec["props"][pid])
+        else:
+            out["failed"][f"prop {pid}"] = "not in the kit plan"
+    sets_todo: dict[str, dict] = {}
+    for sid, name in dict.fromkeys(want_s):
+        label = stories.picture_label({"kind": "angle", "setting": sid, "id": name})
+        if _drawn(bdir, ((_setting(bible, sid).get("angles") or {}).get(name) or {}).get("svg")):
+            out["had"].append(label)
+        elif name in ((spec.get("angles") or {}).get(sid) or {}):
+            sets_todo.setdefault(sid, {})[name] = spec["angles"][sid][name]
+        else:
+            out["failed"][label] = "not in the kit plan"
+    if poses_by:
+        def add(s: dict) -> None:
+            for cid, briefs in poses_by.items():
+                names = s.setdefault("poses", {}).setdefault(cid, [])
+                for pose, brief in briefs.items():
+                    if pose not in names:
+                        names.append(pose)
+                    s.setdefault("pose_briefs_by_char", {}).setdefault(cid, {}).setdefault(pose, brief)
+        if spec:
+            design.update_json(bdir / SPEC_FILE, add)
+
+    jobs: list[tuple[Callable[[], dict], Callable[[str], str], list[str]]] = []
+    for cid, vs in views_by.items():
+        jobs.append((lambda cid=cid, vs=vs: design.ensure_views(bp, cfg, characters=[cid], views=tuple(vs)), _view_label,
+                     [_view_label(design.view_key(cid, v)) for v in vs]))
+    for cid, briefs in poses_by.items():
+        jobs.append((lambda cid=cid, briefs=briefs: design.ensure_pose_drawings(bp, cfg, cid, briefs), lambda k: k,
+                     [design.pose_key(cid, p) for p in briefs]))
+    if props_todo:
+        jobs.append((lambda: design.ensure_props(bp, cfg, props=props_todo), lambda k: f"prop {k}",
+                     [f"prop {k}" for k in props_todo]))
+    for sid, a in sets_todo.items():
+        lab = lambda k, sid=sid: stories.picture_label({"kind": "angle", "setting": sid, "id": k})  # noqa: E731
+        jobs.append((lambda sid=sid, a=a: design.ensure_set_angles(bp, cfg, sid, angles=a), lab, [lab(k) for k in a]))
+    n = sum(len(j[2]) for j in jobs)
+    if not n:
+        return out
+    step(f"Drawing {n} picture{'' if n == 1 else 's'} the storyboard uses")
+    with ThreadPoolExecutor(max_workers=len(jobs)) as ex:
+        futs = [(ex.submit(fn), label, names) for fn, label, names in jobs]
+        for fut, label, names in futs:
+            try:
+                failed = {label(k): _one_line(v) for k, v in fut.result()["failed"].items()}
+            except Exception as exc:  # noqa: BLE001
+                failed = {nm: _one_line(exc) for nm in names}
+            out["failed"].update(failed)
+            out["drawn"] += [nm for nm in names if nm not in failed]
+    return out
 
 
 # ------------------------------------------------------------------------------------------------- the view

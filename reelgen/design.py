@@ -3,12 +3,14 @@ drawn once per story with Opus, validated and measured in HyperFrames' Chrome, r
 laid out on review sheets (see docs/series-mode.md, "Design kit v2")."""
 from __future__ import annotations
 
+import fcntl
 import html
 import json
 import os
 import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Callable
 
@@ -20,7 +22,8 @@ from reelgen.llm import LLM
 from reelgen.preview import (band_luma, geometry_problems, image_diff, measure_groups, measure_svgs,
                              render_html_sheets)
 from reelgen.stages.s4_bible import SVG_SCHEMA
-from reelgen.svgkit import (SET_BACK_GROUPS, SET_FG_GROUPS, SET_GROUPS, SET_VIEWBOX, fg_confinement_problems,
+from reelgen.svgkit import (SET_BACK_GROUPS, SET_FG_GROUPS, SET_GROUPS, SET_VIEWBOX, add_missing_hands,
+                            fg_confinement_problems, fit_fg,
                             drag_parts, drag_problems, inline_svg, parts_info, prop_anchors, prop_groups_info, rig_anchors, set_ground_y,
                             validate_prop_svg, validate_rig_extras, validate_set_svg, validate_svg)
 
@@ -32,7 +35,8 @@ CAPTION_X = (108, 1188)      # ... and the frame-centre crop
 CAPTION_MAX_LUMA = 0.30
 FRAME_X0, FRAME_Y0 = 108, 192   # where the 1080x1920 frame sits inside the 1296x2304 set viewBox
 
-_BIBLE_LOCK = threading.Lock()
+_BIBLE_LOCK = threading.RLock()
+_HELD = threading.local()
 
 # --------------------------------------------------------------------------- story defaults (lucknow-p1)
 RIG_CHARACTERS = ("mohit", "kavita", "tall_figure")
@@ -190,7 +194,7 @@ STORY_ANGLES = {
 
 
 def _atomic_write(path: Path, text: str) -> None:
-    tmp = path.with_name(path.name + ".tmp")
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")   # one per writer
     tmp.write_text(text, encoding="utf-8")
     os.replace(tmp, path)
 
@@ -199,9 +203,55 @@ def _load(bible_path: Path) -> dict:
     return json.loads(Path(bible_path).read_text(encoding="utf-8"))
 
 
-def _update(bible_path: Path, fn: Callable[[dict], None]) -> None:
-    """Reload bible.json, apply fn, write it back atomically (safe when several steps run in parallel)."""
+LOCK_FILE = ".kit.lock"
+
+
+@contextmanager
+def kit_lock(folder: Path):
+    """Hold the design folder's lock: threads of this process (a thread lock) and other processes (an flock on
+    <folder>/.kit.lock). Every read-modify-write of bible.json and the kit's plan files goes through it."""
+    folder = Path(folder).resolve()
+    held = _HELD.__dict__.setdefault("folders", set())
     with _BIBLE_LOCK:
+        if folder in held:              # this thread holds it already: a second flock would wait on itself
+            yield
+            return
+        folder.mkdir(parents=True, exist_ok=True)
+        with _flock(folder / LOCK_FILE):
+            held.add(folder)
+            try:
+                yield
+            finally:
+                held.discard(folder)
+
+
+@contextmanager
+def _flock(path: Path):
+    with open(path, "a+") as f:
+        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+
+
+_SHEET_LOCK = threading.Lock()
+
+
+def update_json(path: Path, fn: Callable[[dict], None], default: dict | None = None) -> dict:
+    """Reload a JSON file of the design folder under kit_lock, apply fn, write it back atomically; returns it."""
+    path = Path(path)
+    with kit_lock(path.parent):
+        data = _load(path) if path.is_file() else json.loads(json.dumps(default if default is not None else {}))
+        fn(data)
+        _atomic_write(path, json.dumps(data, ensure_ascii=False, indent=2))
+        return data
+
+
+def _update(bible_path: Path, fn: Callable[[dict], None]) -> None:
+    """Reload bible.json, apply fn, write it back atomically. Safe when several steps or processes draw into the same
+    kit at once, as long as fn changes only the entries its caller owns."""
+    with kit_lock(Path(bible_path).parent):
         bible = _load(bible_path)
         fn(bible)
         _atomic_write(Path(bible_path), json.dumps(bible, ensure_ascii=False, indent=2))
@@ -231,9 +281,34 @@ def _run(tasks: list, one: Callable) -> None:
             list(ex.map(one, tasks))
 
 
+DRAW_DEFAULTS = {"effort": "high", "max_tokens": 32000}
+DRAW_MAX_TOKENS = {"s4_pose_svg": 64000}
+
+
+def draw_call(cfg: dict, name: str) -> dict:
+    """Model, effort and max_tokens of one kind of drawing call (prompt name, e.g. "s4_pose_svg"). Config, all
+    optional: `draw_model` / `draw_effort` maps keyed by the prompt name without "s4_" ("pose_svg", "set_angle", ...)
+    or "default". Nothing set: the model_bible model at high effort, as before."""
+    short = name.removeprefix("s4_")
+
+    def pick(key: str, fallback):
+        m = cfg.get(key)
+        if isinstance(m, dict):
+            return m.get(short) or m.get(name) or m.get("default") or fallback
+        return m or fallback
+
+    return {"model": pick("draw_model", _model(cfg)), "effort": pick("draw_effort", DRAW_DEFAULTS["effort"]),
+            "max_tokens": DRAW_MAX_TOKENS.get(name, DRAW_DEFAULTS["max_tokens"])}
+
+
+# drawings of a whole figure: a missing data-hand is added in code (svgkit.add_missing_hands)
+HAND_KINDS = ("s4_character_svg", "s4_view_svg", "s4_height_svg", "s4_rig_upgrade")
+
+
 def _draw(llm, cfg: dict, name: str, variables: dict, check: Callable[[str], tuple]) -> tuple:
-    """Ask for an SVG, validating with check(svg) -> (problems, extra). Returns (svg, attempts, extra, notes);
-    raises StageError after the retries."""
+    """Ask for an SVG, validating with check(svg) -> (problems, extra) or (problems, extra, repaired_svg) when the
+    check repaired the drawing in code. Returns (svg, attempts, extra, notes); raises StageError after the retries.
+    The model, effort and length come from draw_call."""
     attempts = {"n": 0}
     last: dict = {}
 
@@ -242,13 +317,25 @@ def _draw(llm, cfg: dict, name: str, variables: dict, check: Callable[[str], tup
         svg = data.get("svg")
         if not isinstance(svg, str) or not svg.strip():
             raise ValueError("the answer has no svg")
-        probs, extra = check(svg)
+        fixes: list[str] = []
+        if name in HAND_KINDS:
+            svg, fixes = add_missing_hands(svg)
+        out = check(svg)
+        probs, extra = out[0], out[1]
+        if len(out) > 2 and out[2]:
+            svg = out[2]
+        if len(out) > 3:
+            fixes += list(out[3] or [])
         if probs:
             raise ValueError("; ".join(probs))
+        if svg != data["svg"]:
+            data["svg"] = svg
+            Console().print(f"· {name}: repaired in code: {'; '.join(fixes) or 'yes'}", highlight=False)
         last["extra"] = extra
 
-    data = llm.ask(name, variables, schema=SVG_SCHEMA, model=_model(cfg), effort="high", max_tokens=32000,
-                   validate=validate, retries=2)
+    call = draw_call(cfg, name)
+    data = llm.ask(name, variables, schema=SVG_SCHEMA, model=call["model"], effort=call["effort"],
+                   max_tokens=call["max_tokens"], validate=validate, retries=2)
     return data["svg"], attempts["n"], last.get("extra"), data.get("notes", "")
 
 
@@ -553,6 +640,103 @@ def rig_view(bible_path, cfg: dict, cid: str, view: str, force: bool = False) ->
     Console().print(f"{'✓' if hose else '·'} joints {cid} {view}: "
                     + ("rigged" if hose else (problems or ['not rigged'])[0]), highlight=False)
     return report
+
+
+# --------------------------------------------------------------------------- 2a. poses of one character
+def pose_key(cid: str, pose: str) -> str:
+    """How ensure_pose_drawings names one pose in its failures: "<character> <pose>" (as the kit step shows it)."""
+    return f"{cid} {pose}"
+
+
+def ensure_pose_drawings(bible_path, cfg: dict, cid: str, briefs: dict[str, str], force: bool = False) -> dict:
+    """Draw one character's poses ({pose: brief}; poses.POSES names) from its front drawing, all at once. Each pose is
+    saved as characters/<id>_<pose>.svg and merged into bible.json on its own (only characters[cid].poses[pose]), so
+    pieces drawing into the same kit at the same time lose nothing; then the character's pose sheet is rendered.
+    Model and effort: draw_call(cfg, "s4_pose_svg"). Returns {"done": {pose: info}, "failed": {"<id> <pose>": error},
+    "skipped": [pose]}."""
+    from reelgen import poses as ps
+    from reelgen.preview import render_pose_sheets
+    say = Console().print
+    bible_path = Path(bible_path).resolve()
+    bdir = bible_path.parent
+    c = next((x for x in _load(bible_path)["characters"] if x["id"] == cid), None)
+    if c is None:
+        raise ValueError(f"unknown character {cid!r}")
+    if not c.get("svg") or not (bdir / c["svg"]).is_file():
+        raise ValueError(f"{cid} has no front drawing yet")
+    for p in briefs:
+        if p not in ps.POSES or p == "standing":
+            raise ValueError(f"unknown pose {p!r}; choose from {', '.join(k for k in ps.POSES if k != 'standing')}")
+    res = _result()
+    have = c.get("poses") or {}
+    tasks = []
+    for p in briefs:
+        if not force and (have.get(p) or {}).get("svg") and (bdir / have[p]["svg"]).is_file():
+            res["skipped"].append(p)
+        else:
+            tasks.append(p)
+    if not tasks:
+        return res
+    standing = (bdir / c["svg"]).read_text(encoding="utf-8")
+    info = {k: v for k, v in c.items() if k not in ("svg", "rig", "poses")}
+    llm = LLM(cfg, bdir / "llm")
+    (bdir / "characters").mkdir(parents=True, exist_ok=True)
+
+    def one(pose: str) -> None:
+        spec = ps.POSES[pose]
+        vb, gr = spec["viewbox"], spec["ground"]
+
+        def check(svg):
+            probs = validate_svg(svg, viewbox=vb) + drag_problems(svg, vb)
+            if probs:
+                return probs, None
+            m = measure_svgs(cfg, {cid: svg}, {cid: vb})[cid]
+            return geometry_problems(m, viewbox=vb, min_fill=spec["min_fill"]), m
+
+        variables = {"character": info, "standing_svg": standing, "pose": pose, "pose_brief": briefs[pose] or spec["brief"],
+                     "viewbox": f"0 0 {vb[0]} {vb[1]}", "ground": f"{gr[0]} {gr[1]}"}
+        try:
+            svg, n, m, _ = _draw(llm, cfg, "s4_pose_svg", variables, check)
+        except StageError as e:
+            say(f"[red]✗ {cid} {pose}[/red]  {e}", highlight=False)
+            res["failed"][pose_key(cid, pose)] = str(e)
+            return
+        rel = f"characters/{cid}_{pose}.svg"
+        (bdir / rel).write_text(svg, encoding="utf-8")
+        entry = {"svg": rel, "viewbox": list(vb), "ground": list(gr), "rig": ps._rig(svg, m)}
+
+        def fn(b):
+            x = next(y for y in b["characters"] if y["id"] == cid)
+            got = {**(x.get("poses") or {}), pose: entry}
+            x["poses"] = {k: got[k] for k in ps._pose_order(got)}
+
+        _update(bible_path, fn)
+        res["done"][pose] = {"attempts": n, "kb": round(_kb(svg), 1)}
+        say(f"✓ {cid} {pose} {_kb(svg):.1f} KB {n} attempt{'s' if n != 1 else ''}", highlight=False)
+
+    _run(tasks, one)
+    if res["done"]:
+        _pose_sheet(bible_path, cfg, cid, render_pose_sheets)
+    return res
+
+
+def _pose_sheet(bible_path: Path, cfg: dict, cid: str, render_pose_sheets) -> None:
+    """The character's pose sheet (a preview only: a failure is printed, never raised). One at a time per folder: the
+    sheets share a scratch folder."""
+    bdir = bible_path.parent
+    try:
+        with _SHEET_LOCK, _flock(bdir / ".sheet.lock"):
+            bible = _load(bible_path)
+            c = next(x for x in bible["characters"] if x["id"] == cid)
+            draw = {cid: {k: ((bdir / v["svg"]).read_text(encoding="utf-8"), tuple(v["viewbox"]), tuple(v["ground"]))
+                          for k, v in (c.get("poses") or {}).items() if v.get("svg") and (bdir / v["svg"]).is_file()}}
+            if len(draw[cid]) < 2:
+                return
+            sheets = render_pose_sheets(cfg, bible, draw, bdir / "characters")
+        _update(bible_path, lambda b: b.setdefault("previews", {}).update(
+            {f"poses_{k}": f"characters/{Path(p).name}" for k, p in sheets.items()}))
+    except Exception as e:   # noqa: BLE001 - the sheet is for people to look at; the poses are saved
+        Console().print(f"[yellow]· pose sheet {cid}: {e}[/yellow]", highlight=False)
 
 
 # --------------------------------------------------------------------------- 2b. floppy parts (animation principle: drag)
@@ -913,6 +1097,18 @@ def _anchor_text(anchors: dict) -> str:
     return "Required attributes on the root `<svg>` element (viewBox units): " + "; ".join(parts) + "."
 
 
+NO_CHARACTER_YET = ("(No character of this story is drawn yet. Follow the house style above: flat shapes, soft shading, "
+                    "minimal outlines; an adult is about 820 units tall on a 600x900 canvas.)")
+
+
+def prop_reference(bible: dict, bdir: Path) -> str:
+    """The character a prop is drawn next to for scale and style: the first one drawn, else a note in its place."""
+    for c in bible.get("characters") or []:
+        if c.get("svg") and (bdir / c["svg"]).is_file():
+            return (bdir / c["svg"]).read_text(encoding="utf-8")
+    return NO_CHARACTER_YET
+
+
 def ensure_props(bible_path, cfg: dict, props: dict | None = None, force: bool = False) -> dict:
     """props: {id: {"brief", "viewbox": (w, h), "ground": (x, y), "groups": {gid: needs_pivot}, "anchors": {name: description},
     "min_fill"}} (defaults to STORY_PROPS) -> props/<id>.svg and bible["props"][id]."""
@@ -931,7 +1127,7 @@ def ensure_props(bible_path, cfg: dict, props: dict | None = None, force: bool =
             tasks.append(pid)
     llm = LLM(cfg, bdir / "llm") if tasks else None
     (bdir / "props").mkdir(parents=True, exist_ok=True)
-    ref = (bdir / bible["characters"][0]["svg"]).read_text(encoding="utf-8")
+    ref = prop_reference(bible, bdir)
 
     def reference_for(pid):
         """A prop with "same_as": <id> is drawn from the approved drawing of that prop (same animal, same look)."""
@@ -1104,13 +1300,14 @@ def ensure_set_angles(bible_path, cfg: dict, setting_id: str, angles: dict | Non
             if got is None or abs(got - gy) > 25:
                 probs.append(f'#ground data-ground-y must be {gy:g} (got {got})')
             m = measure_groups(cfg, {name: (svg, vb, list(SET_GROUPS))})[name]
-            probs += fg_confinement_problems({g: m["groups"].get(g) for g in SET_FG_GROUPS}, width=vb[0])
+            svg, fg, fixes = fit_fg(svg, {g: m["groups"].get(g) for g in SET_FG_GROUPS}, width=vb[0])
+            probs += fg_confinement_problems(fg, width=vb[0])
             luma = band_luma(cfg, svg, vb, (CAPTION_X[0], CAPTION_BAND[0], CAPTION_X[1], CAPTION_BAND[1]))
             if dark_band and luma >= CAPTION_MAX_LUMA:
                 probs.append(f"the caption band (viewBox y {CAPTION_BAND[0]}-{CAPTION_BAND[1]}, centre of the frame) is too bright "
                              f"(mean luma {luma:.2f}, must be < {CAPTION_MAX_LUMA}): make it the darkest, plainest ground, no sky, "
                              "horizon, glow or pale path there; darken the ground towards the bottom")
-            return probs, {"luma": luma}
+            return probs, {"luma": luma}, svg, fixes
 
         variables = {"style": bible["style"], "setting": info, "angle": name, "brief": spec["brief"],
                      "ground_y": f"{gy:g}", "ground_y_frame": f"{gy - FRAME_Y0:g}",
@@ -1230,7 +1427,8 @@ def ensure_set_heights(bible_path, cfg: dict, need: dict, force: bool = False, n
                 probs.append(f'#ground data-horizon-y must be {hy:g} (got {gh})')
             mk = f"{sid}__{name}__{h}"          # the measuring page uses it in ids and selectors: no "/"
             m = measure_groups(cfg, {mk: (svg, vb, list(SET_GROUPS))})[mk]
-            probs += fg_confinement_problems({g: m["groups"].get(g) for g in SET_FG_GROUPS}, width=vb[0])
+            svg, fg, fixes = fit_fg(svg, {g: m["groups"].get(g) for g in SET_FG_GROUPS}, width=vb[0])
+            probs += fg_confinement_problems(fg, width=vb[0])
             luma = band_luma(cfg, svg, vb, (CAPTION_X[0], CAPTION_BAND[0], CAPTION_X[1], CAPTION_BAND[1]))
             if dark_band and luma >= CAPTION_MAX_LUMA:
                 probs.append(f"the caption band (viewBox y {CAPTION_BAND[0]}-{CAPTION_BAND[1]}, centre of the frame) is too bright "
@@ -1240,7 +1438,7 @@ def ensure_set_heights(bible_path, cfg: dict, need: dict, force: bool = False, n
             if share < n["camera_set_colour_share"]:
                 probs.append(f"only {share:.0%} of the colours are the eye-level angle's: it is the same place, reuse its "
                              "exact palette")
-            return probs, {"luma": luma}
+            return probs, {"luma": luma}, svg, fixes
 
         label, brief = HEIGHT_SET_BRIEFS[h]
         horizon_note = ("The horizon lies above the top of the canvas: no sky and no top of the far wall show; the floor "
