@@ -348,6 +348,15 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > (`teen-seeti`, `nakhun`: captions 116 px, shots at most 3 s). It is a test, not a rule: see
 > `reports/reel-breakdowns/winners-vs-flops.md` for why.
 
+> Decided 2026-11-27 (the opening's pace, rulebook v28): the series storyboard's `series_shot_min/max` are rule
+> numbers (defaults 1.5 / 6 s), and a look (`style.opening` {seconds, picture_max}) or a story's own `settings` may set
+> `opening_seconds` (0 = no rule) and `opening_picture_max`. A picture is a run of shots joined by `continuous` (a
+> continuous whip or crash zoom starts a new one), counted inside the opening only, with 0.3 s slack. The planner is
+> told the numbers (rule `storyboard.opening-pace`, `{{cfg:<key>}}` in a rule's text, left out when the number is 0);
+> after the repairs a picture still too long is asked again once, alone; what is left is cut in code to another framing
+> (close_up <-> medium), not counted toward the scene's cut limit (nor are the planner's cuts inside the opening). The
+> planner's character list says where each rigged character's gestures play (`gestures_play`).
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

@@ -30,7 +30,7 @@ Caption groups that will appear on screen (fixed; you only choose emphasis, by t
 - Inside a scene, after its first shot, at most {{max_cuts}} shots start with a cut; the others are continuous. A continuous shot keeps the setting, angle, camera height and characters of the shot before it (people move through `actions`).
 {{rules:s5_plan_script.shot-characters}}
 
-{{rules:s5_plan_script.camera-playbook}}## Beats
+{{rules:s5_plan_script.opening-pace}}{{rules:s5_plan_script.camera-playbook}}## Beats
 
 Some script lines carry a tag in the list above:
 {{rules:s5_plan_script.beats}}

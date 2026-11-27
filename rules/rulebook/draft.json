@@ -1,5 +1,5 @@
 {
- "version": 27,
+ "version": 28,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -383,6 +383,13 @@
    "prompt": "room_viewer",
    "step": "script",
    "title": "Writers' room: the viewer judge",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "s5_plan_script.opening-pace": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "The opening's pace",
    "joiner": "\n",
    "after": "\n\n"
   }
@@ -3467,7 +3474,7 @@
    "id": "storyboard.shot-length",
    "title": "How short and long a shot may be",
    "source": "creator",
-   "evidence": "Planner limits from config.yaml (S5), before the rulebook.",
+   "evidence": "Planner limits from config.yaml (S5), before the rulebook. The series storyboard's own limits (series_shot_min/max) were code constants until v28; a look or a story can now set them.",
    "kinds": {
     "production": [
      "animation"
@@ -3489,6 +3496,20 @@
      "step": "storyboard",
      "label": "Longest shot",
      "unit": "s"
+    },
+    {
+     "key": "series_shot_min",
+     "value": 1.5,
+     "step": "storyboard",
+     "label": "Shortest shot (series storyboard)",
+     "unit": "s"
+    },
+    {
+     "key": "series_shot_max",
+     "value": 6.0,
+     "step": "storyboard",
+     "label": "Longest shot (series storyboard)",
+     "unit": "s"
     }
    ],
    "check": null,
@@ -3501,6 +3522,11 @@
      "version": 3,
      "date": "2026-11-21",
      "change": "Edited"
+    },
+    {
+     "version": 28,
+     "date": "2026-11-27",
+     "change": "Edited: The opening's pace: opening_seconds / opening_picture_max (off at 0) and the series storyboard's shot limits series_shot_min / series_shot_max as rule numbers a look or a story can set"
     }
    ]
   },
@@ -8219,6 +8245,46 @@
      "section": "room_viewer.rules",
      "order": 5,
      "text": "- **Words you don't use.** In `confusing`, list every word you wouldn't use yourself or would have to guess the meaning of (a regional, rural or old Hindi word), quoted, with its line number."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.opening-pace",
+   "title": "The opening changes picture often",
+   "source": "creator",
+   "evidence": "Measured on 17 stories (331 shots): 54 of 118 pictures in the first 20 s stayed up longer than 3 s, 20 of 49 in the Dadi Ke Niyam reels, whose style asks for a new picture every 2-3 s in the first 20 s (nimbu-mirchi opened on one picture for 8.1 s). Off until a look or a story sets opening_seconds.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.opening-pace",
+     "order": 0,
+     "text": "- The opening: for its first {{cfg:opening_seconds}} s the picture changes at least every {{cfg:opening_picture_max}} s, by a cut to a new angle, framing or subject (a `continuous` shot on the same picture is the same picture), so a line longer than that gets two or more shots. These cuts don't count toward a scene's cut limit."
+    }
+   ],
+   "settings": [
+    {
+     "key": "opening_seconds",
+     "value": 0,
+     "step": "storyboard",
+     "label": "How long the opening lasts (0: no opening rule)",
+     "unit": "s"
+    },
+    {
+     "key": "opening_picture_max",
+     "value": 3.0,
+     "step": "storyboard",
+     "label": "Longest one picture may stay up in the opening",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 28,
+     "date": "2026-11-27",
+     "change": "Added: The opening's pace: opening_seconds / opening_picture_max (off at 0) and the series storyboard's shot limits series_shot_min / series_shot_max as rule numbers a look or a story can set"
     }
    ]
   }

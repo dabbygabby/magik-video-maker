@@ -81,6 +81,9 @@ def apply(cfg: dict, look: str | None) -> dict:
     sm = smear(look)
     if sm and out.get(SMEAR_KEY) != sm:
         out = {**out, SMEAR_KEY: sm}
+    op = opening(look)
+    if op and any(out.get(k) != v for k, v in op.items()):
+        out = {**out, **op}
     return out
 
 
@@ -178,6 +181,24 @@ def smear(look: str | None) -> str | None:
         return None
     v = _look_style(look).get("smear")
     return v if v in ("stretch", "multiples") else None
+
+
+# ------------------------------------------------------------------------------------------------ the opening's pace
+# A look may ask for a fast opening (rule storyboard.opening-pace): style.json `style.opening` {"seconds": 20,
+# "picture_max": 3} sets the rulebook's `opening_seconds` / `opening_picture_max` for every story in it. A story's own
+# `settings` still win (stories.own_settings runs last).
+def opening(look: str | None) -> dict | None:
+    if not look:
+        return None
+    v = _look_style(look).get("opening")
+    if not isinstance(v, dict):
+        return None
+    out = {}
+    for src, key in (("seconds", "opening_seconds"), ("picture_max", "opening_picture_max")):
+        x = v.get(src)
+        if isinstance(x, (int, float)) and not isinstance(x, bool) and x >= 0:
+            out[key] = float(x)
+    return out or None
 
 
 def dial_text(value: float) -> str:

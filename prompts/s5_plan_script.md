@@ -42,7 +42,7 @@ Leave out a shot's `transition_out`, and a character's `view` and `facing` when 
 
 Every other field is always present. A field that doesn't apply is left empty: a number as 0 (an action's `dur`, `x`, `y`), a choice as "none" (an action's `view`, `facing`, `heading`, `hand`, `speed`, `mood`; a prop's `hand` and `heading`; a character's `heading` when you give a `view` instead) and free text as "" (an action's `pose`, `to`; a prop's `held_by`, `aim`, `motion`). "none" and "" both mean empty wherever a field may be empty. A `turn` that keeps the current view or facing says "none" for it.
 
-{{rules:s5_plan_script.camera-playbook}}## Beats
+{{rules:s5_plan_script.opening-pace}}{{rules:s5_plan_script.camera-playbook}}## Beats
 
 Some script lines carry a tag in the list above:
 {{rules:s5_plan_script.beats}}

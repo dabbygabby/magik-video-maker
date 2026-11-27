@@ -60,6 +60,7 @@ ACTION_HELP = {
 # Whole-arm gestures of a character with a rubber-hose rig (docs/rig.md). The kit plays them as poses of jointed
 # limbs; a character without a rig can't do them, and validate_plan says so.
 GESTURES = rigmod.gesture_help()
+GESTURE_PROBE = next(iter(GESTURES))     # any rig gesture: a drawing plays all of them or none (acting.playable)
 ACTIONS = ACTIONS + list(GESTURES)
 ACTION_HELP.update({k: f"{v}; only for a `jointed` character, standing or sitting in front view" for k, v in GESTURES.items()})
 # acting choices (decision 0038): every move's speed and size; "auto" takes the default from the script
@@ -207,6 +208,32 @@ def jointed_line(bible_char: dict | None) -> dict:
         return {}
     return {"jointed": "yes: its arms bend. Acting can use " + ", ".join(GESTURES) + "; a hand can `reach` to "
                        + ", ".join(rigmod.spot_names()) + " or to a prop nobody holds"}
+
+
+def gesture_where(bible_char: dict | None, fits: dict | None = None) -> dict:
+    """{"gestures_play": ...} for a rigged character: the poses and views whose drawing has a rig, so its gestures and
+    reaches play there (acting.playable decides the same way; elsewhere code swaps a gesture for a face move). {} for
+    a character without a rig (the move list already says gestures are for `jointed` characters only)."""
+    if not rigmod.hose_file(bible_char):
+        return {}
+    yes, no = [], []
+    views = view_names(bible_char)
+    for pose in pose_names(bible_char):
+        if pose == "standing":
+            ok = [v for v in views if actmod.playable(bible_char, GESTURE_PROBE, "standing", v, fits)]
+            bad = [v for v in views if v not in ok]
+            if ok:
+                yes.append("standing" + (f" ({', '.join(ok)} view{'s' if len(ok) > 1 else ''})" if bad else ""))
+            if bad:
+                no.append(f"standing in the {', '.join(bad)} view{'s' if len(bad) > 1 else ''}")
+        elif actmod.playable(bible_char, GESTURE_PROBE, pose, "front", fits):
+            yes.append(pose)
+        else:
+            no.append(pose)
+    text = (("only " if no else "") + " or ".join(yes)) if yes else "nowhere"
+    if no:
+        text += "; " + ", ".join(no) + ": face moves, point and arm_raise only"
+    return {"gestures_play": text}
 
 
 def pose_entry(bible_char: dict | None, pose: str = "standing") -> dict:
@@ -1427,6 +1454,181 @@ def split_long_shots(shots: list[dict], ctx: dict, log: list | None = None) -> l
     return out
 
 
+# ---------------------------------------------------------------- the opening's pace (rule storyboard.opening-pace)
+# A look or a story may ask for a fast opening: for its first `opening_seconds` s no picture stays up longer than
+# `opening_picture_max` s (rulebook numbers; opening_seconds 0 = no opening rule). A **picture** is a run of shots
+# joined by `continuous` transitions (code already turns a continuous shot that changes place, angle, camera height or
+# cast into a cut, so a run is one place, angle and cast); a continuous whip pan or crash zoom starts a new one. Only
+# the time inside the opening counts: a picture that starts at 18 s of a 20 s opening has 2 s in it. A picture may run
+# OPENING_SLACK past the limit, because shots start on line starts and the split points of long lines, so the limit
+# can only be met to about a word. The planner is told the numbers (the rule's text), the plan is checked after the
+# code repairs, the pictures still too long are asked again once (alone), and what is still too long is cut in code
+# (split_opening_pictures).
+OPENING_RULE = "storyboard.opening-pace"
+OPENING_PICTURE_MAX = 3.0
+OPENING_SLACK = 0.3
+SNAP_MOVES = ("whip_pan", "crash_zoom")     # a continuous shot with one of these moves shows a new picture
+OTHER_FRAMING = {"close_up": "medium", "medium": "close_up", "wide": "medium"}
+_OPENING_CAMERA = {"close_up": ("push_in", "gentle"), "medium": ("push_in", "normal")}
+
+
+def opening_limits(ctx: dict | None) -> tuple[float, float] | None:
+    """(opening seconds, longest picture) when the story has an opening rule and the rule is published, else None."""
+    c = ctx or {}
+    secs, most = float(c.get("opening_seconds") or 0.0), float(c.get("opening_picture_max") or 0.0)
+    if not c.get("opening_on") or secs <= 0 or most <= 0:
+        return None
+    return secs, most
+
+
+def in_opening(s: dict, ctx: dict | None) -> bool:
+    lim = opening_limits(ctx)
+    return lim is not None and float(s.get("start", 0)) < lim[0] - 1e-6
+
+
+def counts_as_cut(s: dict, ctx: dict | None) -> bool:
+    """Whether a shot's cut counts toward its scene's limit: not one code made (auto_cut), not one inside the opening
+    while the story has an opening rule (the rule asks for those cuts; its text says they don't count)."""
+    return s.get("transition_in") == "cut" and not s.get("auto_cut") and not in_opening(s, ctx)
+
+
+def pictures(shots: list[dict]) -> list[dict]:
+    """The plan's pictures in order: {"ids", "start", "end"} (see the comment above)."""
+    out: list[dict] = []
+    for s in shots:
+        same = (out and s.get("transition_in") == "continuous"
+                and (s.get("camera") or {}).get("type") not in SNAP_MOVES)
+        if same:
+            out[-1]["ids"].append(s.get("id"))
+            out[-1]["end"] = float(s["end"])
+        else:
+            out.append({"ids": [s.get("id")], "start": float(s["start"]), "end": float(s["end"])})
+    return out
+
+
+def opening_pictures(shots: list[dict], ctx: dict) -> list[dict]:
+    """The pictures that start inside the opening, each with `seconds`: how long it stays up inside the opening, and
+    `over`: whether that is longer than the limit (plus the slack). [] when there is no opening rule."""
+    lim = opening_limits(ctx)
+    if lim is None:
+        return []
+    secs, most = lim
+    out = []
+    for p in pictures(shots):
+        if p["start"] >= secs - 1e-6:
+            break
+        p["seconds"] = round(min(p["end"], secs) - p["start"], 2)
+        p["over"] = p["seconds"] > most + OPENING_SLACK + 1e-6
+        out.append(p)
+    return out
+
+
+def opening_problems(shots: list[dict], ctx: dict, shape: str = "full") -> list[str]:
+    """One line per picture of the opening that stays up too long, for a targeted retry. Each line starts with the
+    picture's first shot id (fix_targets reads it); `shape` "slim" words the fix in the short answer's fields."""
+    lim = opening_limits(ctx)
+    if lim is None:
+        return []
+    secs, most = lim
+    how = ("`cut`: true, and start a shot inside a long line with `word`" if shape == "slim"
+           else "`transition_in` cut, and start a shot at a word inside a long line")
+    out = []
+    for p in opening_pictures(shots, ctx):
+        if not p["over"]:
+            continue
+        n = max(2, math.ceil(p["seconds"] / most - 1e-6))
+        out.append(f"{p['ids'][0]}: {' + '.join(p['ids'])} show{'s' if len(p['ids']) == 1 else ''} the same "
+                   f"picture for {p['seconds']:.1f} s ({p['start']:.1f}-{p['start'] + p['seconds']:.1f} s); the opening "
+                   f"(its first {secs:g} s) changes picture at least every {most:g} s: give it {n} or more shots, each "
+                   f"a new angle, framing or subject ({how}).")
+    return out
+
+
+def _opening_camera(s: dict, framing: str) -> None:
+    typ, strength = _OPENING_CAMERA.get(framing, ("push_in", "normal"))
+    fr, to = ZOOM_PRESETS[typ][strength]
+    s["camera"] = dict(s.get("camera") or {}, type=typ, **{"from": fr, "to": to})
+
+
+def _reframe(s: dict, prev: dict) -> str:
+    """Make shot `s` a code-made cut from `prev` to another framing of the same subject; returns what it did."""
+    was = s.get("framing")
+    s["transition_in"], s["auto_cut"], s["opening_cut"] = "cut", True, True
+    if s.get("framing") == prev.get("framing"):
+        s["framing"] = OTHER_FRAMING.get(prev.get("framing"), "close_up")
+        _opening_camera(s, s["framing"])
+    if was != s["framing"]:
+        return f"framing {was} -> {s['framing']}"
+    return f"already a {s['framing']} after a {prev.get('framing')}"
+
+
+def split_opening_pictures(shots: list[dict], ctx: dict, log: list | None = None) -> list[dict]:
+    """The code's fallback for the opening (after the planner's retry): a picture that stays up longer than the limit
+    is cut, as late as the limit allows and never into a piece shorter than shot_min. Where two shots of the picture
+    meet, the later one becomes a cut; inside one shot it is split at a line start (or a long line's split point) where
+    nothing is in motion, as split_long_shots does. Either way the new piece is a real change of picture: a `cut` to
+    another framing of the same subject (close_up <-> medium, wide -> medium), marked `auto_cut` and `opening_cut`, so
+    it does not count toward the scene's cut limit. A picture with no such point is left as it is (and noted)."""
+    if opening_limits(ctx) is None:
+        return shots
+    secs, most = opening_limits(ctx)
+    smin = float(ctx.get("shot_min", SHOT_MIN))
+    pts = _bound_points(ctx)
+    ids = {s.get("id") for s in shots}
+    out = list(shots)
+    stuck: set = set()
+    for _ in range(4 * len(out) + 8):
+        long = next((p for p in opening_pictures(out, ctx) if p["over"] and p["ids"][0] not in stuck), None)
+        if long is None:
+            break
+        ps, limit = long["start"], long["start"] + most + OPENING_SLACK
+        members = [i for i, s in enumerate(out) if s.get("id") in set(long["ids"])]
+        cands = []                       # (time, "join" | "split", index in out)
+        for i in members[1:]:
+            cands.append((float(out[i]["start"]), "join", i))
+        for i in members:
+            s = out[i]
+            a, b = float(s["start"]), float(s["end"])
+            # a camera move that is one moment can't be cut in two; a held prop can (the cut shows it again)
+            if (s.get("camera") or {}).get("type") in ("crash_zoom", "whip_pan", *orbit.TYPES):
+                continue
+            cands += [(t, "split", i) for t in pts if a + smin <= t <= b - smin and not _spans(s, t)]
+        cands = [c for c in cands if ps + 0.5 < c[0] < min(long["end"], secs)]
+        if not cands:
+            stuck.add(long["ids"][0])
+            verb = "stays" if len(long["ids"]) == 1 else "stay"
+            _note(log, "opening", out[members[0]], f"{' + '.join(long['ids'])} {verb} on one picture for "
+                                                   f"{long['seconds']:.1f} s: no line start to cut on while nobody "
+                                                   f"walks or reaches (left for the planner)")
+            continue
+        fit = [c for c in cands if c[0] <= limit]
+        # as late as the limit allows, else as early as there is a point; a join beats a split at the same time
+        t, how, i = (max(fit, key=lambda c: (c[0], c[1] == "join")) if fit
+                     else min(cands, key=lambda c: (c[0], c[1] != "join")))
+        if how == "join":
+            what = _reframe(out[i], out[i - 1])
+            _note(log, "opening", out[i], f"{' + '.join(long['ids'])} stayed on one picture for {long['seconds']:.1f} s"
+                                          f"; {out[i].get('id')} becomes a cut at {t:g} s, {what} (the opening changes "
+                                          f"picture every {most:g} s)")
+            continue
+        s = out[i]
+        n = 2
+        while f"{s.get('id')}_{n}" in ids:
+            n += 1
+        new_id = f"{s.get('id')}_{n}"
+        ids.add(new_id)
+        one, two = _split_at(s, t, new_id)
+        for q in two.get("props") or []:          # a prop already in the picture is simply there after the cut
+            if float(q.get("enter_t") or 0.0) < t:
+                q["enter_t"], q["motion"] = round(t, 3), None
+        what = _reframe(two, one)
+        out[i:i + 1] = [one, two]
+        _note(log, "opening", s, f"{' + '.join(long['ids'])} stayed on one picture for {long['seconds']:.1f} s; "
+                                 f"split at {t:g} s, {new_id} cuts to the same subject, {what} (the opening changes "
+                                 f"picture every {most:g} s)")
+    return out
+
+
 def repair_transitions(shots: list[dict], ctx: dict, log: list | None = None) -> list[dict]:
     """A scene's first shot takes the script's transition; inside a scene a transition that isn't continuous or a cut
     becomes a cut."""
@@ -1506,7 +1708,7 @@ def repair_cuts(shots: list[dict], ctx: dict, log: list | None = None) -> list[d
     firsts = _first_of_scenes(shots)
     cuts: dict = {}
     for i, s in enumerate(shots):
-        if i not in firsts and s.get("transition_in") == "cut" and not s.get("auto_cut"):
+        if i not in firsts and counts_as_cut(s, ctx):
             cuts.setdefault(s.get("scene"), []).append(i)
     for scene, idx in cuts.items():
         over = len(idx) - max_cuts(ctx)
@@ -1652,6 +1854,9 @@ def prepare_series_shots(raw: list[dict], ctx: dict, repair: bool = True, log: l
         for s in continuous_to_cut(shots):
             if was.get(s.get("id")) == "continuous" and s.get("transition_in") == "cut":
                 _note(log, "cuts", s, "continuous across the disguise's reveal -> cut")
+        # the opening's pace: what the planner's retry left too long is cut in code (rule storyboard.opening-pace)
+        if ctx.get("opening_fallback", True):
+            shots = split_opening_pictures(shots, ctx, log)
     # where each character faces in the place + the shot's camera -> its drawing and mirroring (decision 0031)
     shots = camera_angles.apply(shots, ctx.get("cameras") or {}, ctx.get("views_of") or {})
     shots = walks.add_walk_turns(shots, ctx.get("views_of") or {})     # a walk turns the way it goes (0032)
@@ -1801,6 +2006,9 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
         shot_min=float(cfg.get("series_shot_min", SERIES_SHOT_MIN)),
         shot_max=float(cfg.get("series_shot_max", SERIES_SHOT_MAX)),
         max_cuts=int(cfg.get("plan_max_cuts_per_scene", MAX_CUTS_PER_SCENE)),
+        # the opening's pace (rule storyboard.opening-pace): rulebook numbers a look or a story may set
+        opening_seconds=float(cfg.get("opening_seconds") or 0.0),
+        opening_picture_max=float(cfg.get("opening_picture_max", OPENING_PICTURE_MAX) or 0.0),
         min_shots=len(scenes), max_shots=999, variety=False, min_framings=1,
         scenes=scenes, lines=lines, line_starts=sorted({round(float(ln["start"]), 3) for ln in lines}),
         disguises=disguise_times(part, lines),
@@ -1826,6 +2034,7 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
             f"{c['id']} {c.get('role') or ''} {c.get('look') or ''}".lower().replace("_", " "))},
     )
     ctx["rig_fits"] = rig_fits(job, bible)
+    ctx["opening_on"] = scriptgen.rule_on(ctx["strengths"], OPENING_RULE)
     # camera height (decision 0041): the planner may raise or lower the camera; staging takes the horizon from it
     ctx["height_on"] =scriptgen.rule_on(ctx["strengths"], camera_height.RULE)
     ctx["height_views_on"] = ctx["height_on"] and scriptgen.rule_on(ctx["strengths"], camera_height.VIEWS_RULE)
@@ -1912,7 +2121,7 @@ def series_errors(shots: list[dict], ctx: dict) -> list[str]:
                     errs.append(f"{sid}: inside scene {scene}, transition_in must be 'continuous' (or a rare 'cut'), "
                                 f"not {t!r}. Change it.")
                 if t == "cut":
-                    cuts[scene] = cuts.get(scene, 0) + (0 if s.get("auto_cut") else 1)
+                    cuts[scene] = cuts.get(scene, 0) + (1 if counts_as_cut(s, ctx) else 0)
                     if cuts[scene] == max_cuts(ctx) + 1:
                         errs.append(f"scene {scene}: more than {max_cuts(ctx)} hard cuts inside the scene; make "
                                     f"{sid} (and any further cut) 'continuous'.")
@@ -2119,6 +2328,7 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
              "acting_notes": c.get("acting_notes"), "scale": c.get("scale"),
              "poses": ", ".join(pose_names(c)), "views": ", ".join(view_names(c)), "head": _head_line(c)}
         e |= jointed_line(c)
+        e |= gesture_where(c, ctx.get("rig_fits"))      # where its gestures can play (first-pass-right §8)
         if view_names(c)[1:]:
             e["view_heads"] = _view_head_lines(c)
         chars.append(e)
@@ -2349,7 +2559,7 @@ def fix_notes(errs: list[str], prepared: list[dict] | None, ctx: dict) -> list[s
         mine = [s for s in prepared or [] if s.get("scene") == sc.group(1)]
         cuts = []
         for s in mine[1:]:
-            if s.get("transition_in") == "cut" and not s.get("auto_cut"):
+            if counts_as_cut(s, ctx):
                 joined = [i for i in s.get("merged_from") or [] if i]
                 cuts.append(s.get("id") + (f" (with {', '.join(joined)} joined to it: its transition is the cut)"
                                            if joined else ""))
@@ -2387,8 +2597,69 @@ def fix_vars(base: str, data: dict, errs: list[str], targets: list[str] | None,
                    "other shot of your answer is kept as it is."}
 
 
+def opening_probe(answer: dict, ctx: dict, shape: str = "full") -> tuple[list[str], list[dict]]:
+    """(one problem line per picture of the opening that stays up too long, the prepared shots) of a full answer
+    prepared with every code repair except the opening's own fallback; ([], []) with no opening rule."""
+    if opening_limits(ctx) is None:
+        return [], []
+    pctx = dict(ctx, opening_fallback=False)
+    try:
+        shots = prepare_series_shots(repair_answer(answer, pctx)["shots"], pctx, log=[])
+    except (ValueError, KeyError, TypeError, IndexError):
+        return [], []
+    return opening_problems(shots, pctx, shape), shots
+
+
+def opening_excess(shots: list[dict], ctx: dict) -> float:
+    """How many seconds the opening's pictures stay up past the limit, in all."""
+    lim = opening_limits(ctx)
+    return 0.0 if lim is None else round(sum(max(0.0, p["seconds"] - lim[1]) for p in opening_pictures(shots, ctx)
+                                             if p["over"]), 2)
+
+
+def opening_targets(shots: list[dict], ctx: dict, data: dict) -> list[str] | None:
+    """The answer's shot ids behind the opening's pictures that stay up too long (every shot of each, through the
+    splits and joins code made)."""
+    fake = [f"{i}: opening" for p in opening_pictures(shots, ctx) if p["over"] for i in p["ids"]]
+    return fix_targets(fake, data, shots) if fake else None
+
+
+def opening_reask(ask, accept, answer: dict, full: dict, ctx: dict, shape: str, say=print) -> tuple[dict, dict | None]:
+    """At most one targeted retry for the opening's pace. `answer` is the planner's answer in its own shape and `full`
+    its full form; `ask(errs, targets)` makes the one call and returns the merged answer in the planner's shape (None
+    when it could not be read), `accept(answer)` returns its full form when it passes the checks (style warnings
+    allowed), else None. The new answer is kept when it passes and leaves less of the opening too long. Returns (the
+    answer kept, what happened for the plan's meta, or None when nothing was too long)."""
+    errs, shots = opening_probe(full, ctx, shape)
+    if not errs:
+        return answer, None
+    before = opening_excess(shots, ctx)
+    targets = opening_targets(shots, ctx, full)
+    rec: dict = {"problems": errs, "asked": targets, "over_s_before": before}
+    if not targets:
+        rec.update(kept=False, why="the long pictures cover most of the plan: cut in code instead")
+        return answer, rec
+    say(f"storyboard: {len(errs)} picture(s) of the opening stay up too long; asking again for shots "
+        + ", ".join(targets))
+    new = ask(errs, targets)
+    new_full = accept(new) if new is not None else None
+    if new_full is None:
+        rec.update(kept=False, why=("the new shots failed the checks: cut in code instead" if new is not None
+                                    else "the answer could not be read: cut in code instead"))
+        return answer, rec
+    left, shots2 = opening_probe(new_full, ctx, shape)
+    after = opening_excess(shots2, ctx)
+    rec.update(over_s_after=after, left=left)
+    if after >= before - 1e-6:
+        rec.update(kept=False, why=f"the new shots left as much of the opening too long ({after:g} s): cut in code")
+        return answer, rec
+    rec.update(kept=True, why=("every picture of the opening changes in time" if not left else
+                               f"{len(left)} picture(s) still too long: cut in code"))
+    return new, rec
+
+
 def plan_answer(llm: LLM, variables: dict, ctx: dict, cfg: dict, note: str | None = None,
-                previous: dict | None = None, say=print) -> dict:
+                previous: dict | None = None, say=print, meta: dict | None = None) -> dict:
     """The storyboard from the planner: one answer, repaired in code (check_series); while problems are left, a retry
     asks only for the shots they name (the whole plan when a problem is about the whole plan). Returns the answer
     that passes; once FIX_ROUNDS retries are spent, an answer whose problems are all style problems is returned too
@@ -2425,9 +2696,31 @@ def plan_answer(llm: LLM, variables: dict, ctx: dict, cfg: dict, note: str | Non
     if note and note.strip():
         base += (PREVIOUS_SECTION.format(previous=json.dumps(previous, ensure_ascii=False, indent=1), note=note.strip())
                  if previous is not None else NOTE_SECTION.format(note=note.strip()))
+    def finish(data: dict) -> dict:
+        """The opening's one targeted retry (rule storyboard.opening-pace), recorded in `meta["opening"]`."""
+        def again(errs, targets):
+            try:
+                d = llm.ask("s5_plan_fix", fix_vars(base, data, errs, targets), schema=FIX_SCHEMA, retries=0, **kw)
+            except LLMError as e:
+                if "failed validation" not in str(e):
+                    raise
+                return None
+            return merge_fix(data, (d or {}).get("shots") or []) if (d or {}).get("shots") else None
+
+        def accept(d):
+            try:
+                check_series(copy.deepcopy(d), ctx, warnings=[])
+            except PlanProblems:
+                return None
+            return d
+        out, rec = opening_reask(again, accept, data, data, ctx, "full", say=say)
+        if rec is not None and meta is not None:
+            meta["opening"] = rec
+        return out
+
     for _ in range(FIX_ROUNDS):
         if passed():
-            return last["data"]
+            return finish(last["data"])
         if not last["read"]:                      # nothing readable yet: plan it again from scratch
             ask("s5_plan_script", variables, PLAN_SCHEMA_V2, note=note, previous=previous)
             continue
@@ -2442,10 +2735,10 @@ def plan_answer(llm: LLM, variables: dict, ctx: dict, cfg: dict, note: str | Non
             ask("s5_plan_fix", fix_vars(base, data, errs, targets, notes), FIX_SCHEMA,
                 merge=lambda d, cur=data: merge_fix(cur, d.get("shots") or []))
     if passed():
-        return last["data"]
+        return finish(last["data"])
     if last["read"] and all(style_rule(e) for e in last["errs"]):
         say(f"storyboard: kept with {len(last['errs'])} style warning(s) after {FIX_ROUNDS} retries")
-        return last["data"]
+        return finish(last["data"])
     raise LLMError(f"s5_plan_script: the storyboard still has problems after {FIX_ROUNDS} retries: "
                    + "\n".join(last["errs"] or ["the answer could not be read"]))
 
@@ -3339,6 +3632,21 @@ def plan_answer_slim(llm: LLM, inp: dict, ctx: dict, cfg: dict, note: str | None
         raise LLMError(f"{SLIM_PROMPT}: the storyboard still has problems after {FIX_ROUNDS} retries: " + "\n".join(errs))
     if errs:
         say(f"storyboard: kept with {len(errs)} style warning(s) after {FIX_ROUNDS} retries")
+    if opening_limits(ctx) is not None:          # the opening's one targeted retry (rule storyboard.opening-pace)
+        whole_base = bases[0] if split == "whole" else llm.render_prompt(SLIM_PROMPT, dict(variables, task=WHOLE_TASK))
+
+        def again(errs_o, targets):
+            d = call_fix(llm, kw, slim_fix_vars(whole_base, state["data"], errs_o, targets, ctx), SLIM_FIX_SCHEMA,
+                         meta, shared)
+            return merge_slim(state["data"], d["shots"], targets) if d and d.get("shots") else None
+
+        def accept(d):
+            bad, _ = slim_problems(d, ctx, warnings=[])
+            return None if bad else expand_slim(d, ctx)
+        state["data"], rec = opening_reask(again, accept, state["data"], expand_slim(state["data"], ctx), ctx,
+                                           "slim", say=say)
+        if rec is not None:
+            meta["opening"] = rec
     meta["slim"] = state["data"]
     full = expand_slim(state["data"], ctx, meta.setdefault("expand", []))
     try:
@@ -3632,17 +3940,22 @@ def plan_series(job: Job, cfg: dict, provisional: bool = False, say=None) -> dic
     shape, split = answer_shape(cfg)
     more: dict = {}
     if shape == "full":
+        meta: dict = {}
         data = plan_answer(llm, series_prompt_vars(inp["select"], inp["bible"], inp["part"], inp["lines"], ctx, cfg),
-                           ctx, cfg, note=note, previous=previous, say=say)
+                           ctx, cfg, note=note, previous=previous, say=say, meta=meta)
     else:
         data, meta = plan_answer_slim(llm, inp, ctx, cfg, note=note, previous=previous, say=say, split=split)
         more = {"shape": meta["shape"], "split": meta["split"], "slim": meta["slim"], "outline": meta["outline"],
                 "groups": meta["groups"], "calls": len(meta["calls"]), "continuity": meta.get("continuity")}
+    if meta.get("opening"):              # the opening's retry (rule storyboard.opening-pace)
+        more["opening"] = meta["opening"]
     job.path(EXTRAS_FILE).unlink(missing_ok=True)
     job.write_json(RAW_FILE, {"id": answer_id(data), "answer": data, "provisional_on": bool(provisional),
                               "provisional": ctx.get("provisional") or {},
                               "timing": timing_key(inp["lines"], inp["envelope"]["duration"]), "note": note, **more})
     plan = stage_answer(job, cfg, data, ctx, inp)
+    if more.get("opening"):              # beside the code's repairs; restage keeps it
+        plan["opening_retry"] = more["opening"]
     job.write_json("plan.json", plan)
     return plan
 
@@ -3803,6 +4116,8 @@ def restage(job: Job, cfg: dict, sync: bool = True) -> dict:
         extras = None                      # drawn for another answer
     ctx = _ctx(job, cfg, inp, bool(raw.get("provisional_on")))
     plan = stage_answer(job, cfg, raw["answer"], ctx, inp, extras=extras, previous=previous)
+    if raw.get("opening"):
+        plan["opening_retry"] = raw["opening"]
     job.write_json("plan.json", plan)
     changes = shot_changes((previous or {}).get("shots") or [], plan["shots"])
     return {"changed": changes, "redo": [sid for sid, c in changes.items() if c["matters"]],

@@ -76,7 +76,7 @@ class RJob(Job):
 
 
 # ------------------------------------------------------------------------------------------------ the prompt's times
-_ROW = re.compile(r"^(?:\[[A-Z]+(?: \d+/\d+)?\] )*\[(\d+(?:\.\d+)?)–(\d+(?:\.\d+)?)\] \(")
+_ROW = re.compile(r"^(?:L\d+ )?(?:\[[A-Z]+(?: \d+/\d+)?\] )*\[(\d+(?:\.\d+)?)–(\d+(?:\.\d+)?)\] \(")
 _CAP = re.compile(r"^(cap-\d+) \[(\d+(?:\.\d+)?)–(\d+(?:\.\d+)?)\] (.*)$")
 
 
@@ -294,17 +294,122 @@ def main_slim(root: Path, job_filter: str | None) -> None:
           f"({sc / max(1, n):.0f} a shot), {sc / max(1, fc):.0%} of today's characters")
 
 
+# ------------------------------------------------------------------------------------------------ the opening's pace
+def _pics(shots: list[dict], secs: float) -> list[float]:
+    """Each picture's seconds inside the first `secs` s (s5.pictures)."""
+    return [round(min(p["end"], secs) - p["start"], 1) for p in s5.pictures(shots) if p["start"] < secs - 1e-6]
+
+
+def replay_opening(path: str, root: Path, base_cfg: dict, secs: float, most: float) -> dict:
+    """One recorded first answer (full or slim) with an opening rule: the opening's pictures as the plan had them (no
+    opening rule), the pictures the check finds too long (what would be asked again, and which shots), and what the
+    code's fallback alone makes of them."""
+    rec = json.loads(Path(path).read_text())
+    jid = Path(path).parent.parent.name
+    out = {"job": jid, "file": Path(path).name[:3], "slim": "s5_plan_slim" in Path(path).name}
+    job = RJob(id=jid)
+    job.root = root
+    try:
+        data = json.loads(rec["response_text"])
+        bible, part = job.read_json("bible.json"), job.read_json("part.json")
+        lines = s5.series_lines(job)
+        words, env = job.read_json("words.json"), job.read_json("envelope.json")
+    except Exception as e:  # noqa: BLE001
+        return out | {"status": f"skipped ({type(e).__name__})"}
+    back = restore(lines, words["words"], float(env["duration"]), (rec.get("system") or "") + (rec.get("prompt") or ""))
+    if back is None:
+        return out | {"status": "stale (the script changed since)"}
+    lines, w2, duration, caps = back
+    cfg = dict(base_cfg)
+    story = root / re.sub(r"-p\d+.*$", "", jid) / "story.json"
+    if story.exists():
+        try:
+            from reelgen.studio import stories
+            cfg = stories.story_cfg(cfg, json.loads(story.read_text()))
+        except Exception:  # noqa: BLE001
+            pass
+    res = {}
+    for way, numbers in (("none", {"opening_seconds": 0}), ("rule", {"opening_seconds": secs,
+                                                                       "opening_picture_max": most})):
+        c = dict(cfg, **numbers)
+        ctx = s5.series_ctx(job, c, bible, dict(words, words=w2), dict(env, duration=duration), part, lines)
+        if caps:
+            ctx["caption_ids"] = {x[0] for x in caps}
+            ctx["caption_texts"] = {x[0]: x[3] for x in caps}
+        full = data
+        if out["slim"]:
+            s5.slim_ctx(ctx, bible)
+            full = s5.expand_slim(s5.assign_ids(copy.deepcopy(data), ctx), ctx)
+        log: list = []
+        try:
+            shots, ok = s5.check_series(copy.deepcopy(full), ctx, log=log, warnings=[]), True
+        except s5.PlanProblems as e:
+            shots, ok = e.shots, False
+        res[way] = {"pics": _pics(shots, secs), "pass": ok,
+                    "opening_repairs": [x for x in log if x["kind"] == "opening"]}
+        if way == "rule":
+            errs, probe = s5.opening_probe(full, ctx, "slim" if out["slim"] else "full")
+            res[way]["reask"] = errs
+            res[way]["targets"] = s5.opening_targets(probe, ctx, full) if errs else []
+            res[way]["over_after"] = [p["seconds"] for p in s5.opening_pictures(shots, ctx) if p["over"]]
+    return out | {"status": "ok", "res": res, "text": rec["response_text"]}
+
+
+def main_opening(root: Path, job_filter: str | None, secs: float, most: float) -> None:
+    base = load_config()
+    rows, seen = [], set()
+    for f in sorted(glob.glob(str(root / "*/llm/*s5_plan_s*.json"))):
+        if not re.search(r"s5_plan_(script|slim)\.json$", f) or (job_filter and not re.search(job_filter, f)):
+            continue
+        try:
+            rec = json.loads(Path(f).read_text())
+        except ValueError:
+            continue
+        if rec.get("attempt") != 1 or not rec.get("response_text"):
+            continue
+        r = replay_opening(f, root, base, secs, most)
+        if r.get("status") != "ok":
+            print(f"{r['job'][:30]:30} {r['file']:3} {r['status']}")
+            continue
+        if r["text"] in seen:
+            continue
+        seen.add(r.pop("text"))
+        rows.append(r)
+    lim = most + s5.OPENING_SLACK
+    print(f"opening {secs:g} s, a picture at most {most:g} s (+{s5.OPENING_SLACK:g} s slack)\n")
+    n_ask = n_fixed = 0
+    for r in rows:
+        a, b = r["res"]["none"], r["res"]["rule"]
+        n_ask += bool(b["reask"])
+        n_fixed += bool(b["reask"]) and not b["over_after"]
+        print(f"{r['job'][:30]:30} {r['file']:3} {'slim' if r['slim'] else 'full':4} pictures today: {a['pics']}")
+        print(f"{'':39} over {lim:g} s: {sum(p > lim for p in a['pics'])}, longest {max(a['pics'] or [0]):g} s; "
+              f"re-ask: {'shots ' + ', '.join(b['targets']) if b['reask'] else 'no'}")
+        print(f"{'':39} code fallback alone: {b['pics']}  still over: {b['over_after'] or 'none'}; "
+              f"{len(b['opening_repairs'])} repair(s); checks {'pass' if b['pass'] else 'FAIL'} (were "
+              f"{'pass' if a['pass'] else 'FAIL'})")
+        for x in b["opening_repairs"]:
+            print(f"{'':43}- {x['what']}")
+    print(f"\n{len(rows)} plans: {n_ask} would be asked again; the code fallback alone clears {n_fixed} of them")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent / "work"))
     ap.add_argument("--job", help="only jobs whose id contains this")
     ap.add_argument("-v", "--verbose", action="store_true", help="print every problem left and every repair")
     ap.add_argument("--slim", action="store_true", help="measure the recorded answers in the slim shape instead")
+    ap.add_argument("--opening", metavar="SECONDS,MAX",
+                    help="replay with an opening rule (e.g. 20,3.5): the pictures re-asked and the code's fallback; "
+                         "--job is a regular expression here")
     args = ap.parse_args()
     root = Path(args.root)
     s5._measure_heads = lambda job, cfg, bible: {}      # headless Chrome; the bible's stored head boxes do
     if args.slim:
         return main_slim(root, args.job)
+    if args.opening:
+        secs, most = (float(x) for x in args.opening.split(","))
+        return main_opening(root, args.job, secs, most)
     base = load_config()
     rows, seen = [], {}
     for f in sorted(glob.glob(str(root / "*/llm/*s5_plan_script*.json"))):

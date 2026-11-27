@@ -76,6 +76,10 @@ MEASURES = {"proof_s": "retention", "words_per_s": "retention", "turns_per_min":
             "words_per_caption": "animation", "caption_band_y": "animation", "caption_text_height": "animation"}
 PASSES = ("at_least_low", "at_most_high", "within", "is_true")
 SLOT = re.compile(r"\{\{rules:([A-Za-z0-9_.\-]+)\}\}")
+# a config number inside a rule's text ("{{cfg:opening_seconds}}"): filled from the step's config when the prompt is
+# expanded; a placement that names a number the config does not set (missing, 0 or off) is left out, so a rule can
+# speak only to the reels whose config asks for it. The colon keeps it out of a prompt's own {{variables}}.
+CFG = re.compile(r"\{\{cfg:([A-Za-z_][A-Za-z0-9_]*)\}\}")
 
 
 def _now() -> str:
@@ -233,13 +237,34 @@ def _weighed(text: str, strength: str) -> str:
     return first.rstrip() + note + sep + rest
 
 
-def section_text(book: dict, section: str, kind: dict | None = None) -> str:
+def _cfg_value(v) -> str | None:
+    """A config value as rule text, None when it is not set (missing, 0, off or empty)."""
+    if v is None or v is False or v == "" or (isinstance(v, (int, float)) and not isinstance(v, bool) and v == 0):
+        return None
+    if isinstance(v, float):
+        return f"{v:g}"
+    return str(v)
+
+
+def fill_cfg(text: str, cfg: dict | None) -> str | None:
+    """A placement's text with its {{cfg:<key>}} numbers filled from `cfg`; None when one of them is not set there
+    (then the placement is left out)."""
+    if "{{cfg:" not in text:
+        return text
+    vals = {k: _cfg_value((cfg or {}).get(k)) for k in CFG.findall(text)}
+    if any(v is None for v in vals.values()):
+        return None
+    return CFG.sub(lambda m: vals[m.group(1)], text)
+
+
+def section_text(book: dict, section: str, kind: dict | None = None, cfg: dict | None = None) -> str:
     sections = book.get("sections") or {}
     if section not in sections:
         return ""     # a slot newer than this version (the prompts follow the draft; a test checks the slots)
-    placed = sorted(((p.get("order", 0), r["id"], _weighed(p["text"], r.get("strength", "must")))
+    placed = sorted(((p.get("order", 0), r["id"], _weighed(t, r.get("strength", "must")))
                      for r in active(book, kind)
-                     for p in r.get("placements") or [] if p["section"] == section))
+                     for p in r.get("placements") or [] if p["section"] == section
+                     for t in [fill_cfg(p["text"], cfg)] if t is not None))
     sec = sections[section]
     if not placed:
         return ""
@@ -249,12 +274,13 @@ def section_text(book: dict, section: str, kind: dict | None = None) -> str:
     return text + sec.get("after", "")
 
 
-def expand(text: str, book: dict | None = None, kind: dict | None = None) -> str:
-    """Fill every `{{rules:<section>}}` slot of a prompt with that section's active rules for this kind of reel."""
+def expand(text: str, book: dict | None = None, kind: dict | None = None, cfg: dict | None = None) -> str:
+    """Fill every `{{rules:<section>}}` slot of a prompt with that section's active rules for this kind of reel (and
+    their {{cfg:<key>}} numbers from `cfg`)."""
     if "{{rules:" not in text:
         return text
     book = book if book is not None else current()
-    return SLOT.sub(lambda m: section_text(book, m.group(1), kind), text)
+    return SLOT.sub(lambda m: section_text(book, m.group(1), kind, cfg), text)
 
 
 def step_prompts(step: str, book: dict, kind: dict | None = None) -> list[tuple[str, str]]:
