@@ -317,7 +317,9 @@ def test_plan_schema_offers_speed_size_and_mood():
     ac = _props(s5.PLAN_SCHEMA_V2, "shots", "characters", "acting")
     assert ac["speed"]["enum"] == list(acting.SPEEDS) + ["auto"] and ac["size"]["enum"] == list(acting.SIZES) + ["auto"]
     an = _props(s5.PLAN_SCHEMA_V2, "shots", "characters", "actions")
-    assert an["mood"]["enum"] == list(acting.MOODS) + ["none"] and an["speed"]["enum"] == list(acting.SPEEDS) + ["auto"]
+    # "none" and "" both mean empty (s5_plan.BLANK): the CLI re-asks the whole plan for one refused value
+    assert an["mood"]["enum"] == list(acting.MOODS) + ["none", ""]
+    assert an["speed"]["enum"] == list(acting.SPEEDS) + ["auto", "none", ""]
 
 
 def test_normalize_keeps_walk_mood_and_reach_speed_and_blanks_the_rest():

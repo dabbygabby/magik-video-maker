@@ -879,7 +879,7 @@ ACTION_KINDS = ["walk_to", "turn", "pose_to", "reach"]
 HANDS = ["l", "r"]
 SERIES_SHOT_MIN, SERIES_SHOT_MAX = 1.5, 6.0
 LINE_SNAP_TOL = 0.3          # a shot start this close to a line start snaps onto it
-MAX_CUTS_PER_SCENE = 2
+MAX_CUTS_PER_SCENE = 2       # a style number: config `plan_max_cuts_per_scene` (a story or a look may raise it)
 SERIES_ACTION_HELP = {
     "walk_to": "walk to ground point x,y over dur seconds starting at t (cross the frame, approach, back away); "
                "`mood` gives the walk an attitude: " + ", ".join(actmod.MOODS) + " (\"none\": a plain walk)",
@@ -897,6 +897,11 @@ SERIES_ACTION_HELP = {
 KEEP = "none"
 # where the space opens round a shot's main subject (decision 0039): ahead of its gaze, or behind it (a sneak-up)
 LOOKING_ROOM = ["ahead", "behind"]
+# Every field the prompt lets be empty takes both words for "empty" ("none" and ""). On the subscription backend the
+# model is not held to the schema while it writes: the CLI checks afterwards and has it write the whole plan again
+# on one miss (teen-seeti-2: a prop's heading left "" cost a second 14k-token answer). normalize_series_shots cleans
+# both to None.
+BLANK = [KEEP, ""]
 
 PLAN_SCHEMA_V2 = _obj({
     "shots": _arr(_obj({
@@ -905,24 +910,24 @@ PLAN_SCHEMA_V2 = _obj({
         "camera": _obj({"type": _enum(CAMERA_TYPES), "from": _N, "to": _N, "focus_x": _N, "focus_y": _N,
                         "shake": _N}),
         "characters": _arr(_obj({
-            "id": _S, "pose": _enum(POSES), "view": _enum(VIEWS), "x": _N, "y": _N, "scale": _N,
-            "facing": _enum(["left", "right"]), "heading": _enum(HEADINGS + [KEEP]),
+            "id": _S, "pose": _enum(POSES), "view": _enum(VIEWS + BLANK), "x": _N, "y": _N, "scale": _N,
+            "facing": _enum(["left", "right"] + BLANK), "heading": _enum(HEADINGS + BLANK),
             "acting": _arr(_obj({"t": _N, "do": _enum(ACTIONS), "dur": _N,
                                  "speed": _enum(SPEEDS + [AUTO]), "size": _enum(SIZES + [AUTO])})),
             "actions": _arr(_obj({
                 "kind": _enum(ACTION_KINDS), "t": _N, "dur": _N, "x": _N, "y": _N,
-                "view": _enum(VIEWS + [KEEP]), "facing": _enum(["left", "right", KEEP]),
-                "heading": _enum(HEADINGS + [KEEP]), "pose": _S,
-                "hand": _enum(HANDS + [KEEP]), "to": _S,
-                "speed": _enum(SPEEDS + [AUTO]), "mood": _enum(MOODS + [KEEP]),
+                "view": _enum(VIEWS + BLANK), "facing": _enum(["left", "right"] + BLANK),
+                "heading": _enum(HEADINGS + BLANK), "pose": _S,
+                "hand": _enum(HANDS + BLANK), "to": _S,
+                "speed": _enum(SPEEDS + [AUTO] + BLANK), "mood": _enum(MOODS + BLANK),
             })),
             "speaking": _arr(_obj({"start": _N, "end": _N})),
             "fidgets": {"type": "boolean"},
         # code sets view and facing from the heading, and fidgets are on unless switched off (decision 0042)
         }, optional=("view", "facing", "fidgets"))),
         "props": _arr(_obj({
-            "id": _S, "x": _N, "y": _N, "scale": _N, "held_by": _S, "hand": _enum(HANDS + [KEEP]), "aim": _S,
-            "enter_t": _N, "motion": _S, "heading": _enum(HEADINGS + [KEEP]),
+            "id": _S, "x": _N, "y": _N, "scale": _N, "held_by": _S, "hand": _enum(HANDS + BLANK), "aim": _S,
+            "enter_t": _N, "motion": _S, "heading": _enum(HEADINGS + BLANK),
         })),
         "fx": _arr(_enum(FX)),
         "transition_out": _enum(TRANSITIONS),
@@ -937,6 +942,66 @@ PLAN_SCHEMA_V2 = _obj({
 })
 # a retry that asks for some shots only gets them back in the same shape
 FIX_SCHEMA = _obj({"shots": PLAN_SCHEMA_V2["properties"]["shots"]})
+
+
+# The fields the prompt lets the planner leave empty, and the empty values it names for them (s5_plan_script.md:
+# "a number as 0, a choice as "none", free text as ""; "none" and "" both mean empty"). The schema must take every
+# one of them (tests/test_plan_repairs.py, scripts/replay_plans.py).
+EMPTY_ALLOWED = {
+    "characters": {"heading": BLANK, "view": BLANK, "facing": BLANK},
+    "actions": {"dur": [0], "x": [0], "y": [0], "view": BLANK, "facing": BLANK, "heading": BLANK, "hand": BLANK,
+                "speed": BLANK, "mood": BLANK, "pose": BLANK, "to": BLANK},
+    "props": {"held_by": BLANK, "hand": BLANK, "aim": BLANK, "motion": BLANK, "heading": BLANK},
+    "emphasis": {"word": [""]},
+}
+
+
+def empty_value_problems(schema: dict = None) -> list[tuple[str, object, str]]:
+    """(field, empty value, problem) for each empty value the prompt names that `schema` refuses."""
+    schema = schema or PLAN_SCHEMA_V2
+    shot = schema["properties"]["shots"]["items"]["properties"]
+    objs = {"characters": shot["characters"]["items"],
+            "actions": shot["characters"]["items"]["properties"]["actions"]["items"],
+            "props": shot["props"]["items"], "emphasis": schema["properties"]["emphasis"]["items"]}
+    out = []
+    for obj, fields in EMPTY_ALLOWED.items():
+        for k, vals in fields.items():
+            sub = objs[obj]["properties"].get(k)
+            for v in vals:
+                for _, why in (schema_problems(v, sub) if sub else [("", "no such field")]):
+                    out.append((f"{obj}.{k}", v, why))
+    return out
+
+
+def schema_problems(value, schema: dict, path: str = "") -> list[tuple[str, str]]:
+    """(path, problem) for every place `value` breaks `schema`, for the subset of JSON Schema the plan schemas use
+    (type, enum, required, additionalProperties false, properties, items). On the subscription backend the CLI checks
+    the answer only after it is written and has the model write all of it again on any miss, so tests and
+    scripts/replay_plans.py use this to find the fields a model fills in ways the schema refuses."""
+    out: list[tuple[str, str]] = []
+    t = schema.get("type")
+    kinds = {"object": dict, "array": list, "string": str, "boolean": bool}
+    if t == "number":
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            return [(path, f"not a number: {value!r}")]
+    elif t in kinds and not isinstance(value, kinds[t]):
+        return [(path, f"not a {t}: {str(value)[:40]!r}")]
+    if "enum" in schema and value not in schema["enum"]:
+        out.append((path, f"not one of the allowed values: {value!r}"))
+    if t == "object":
+        props = schema.get("properties") or {}
+        for k in schema.get("required") or []:
+            if k not in value:
+                out.append((f"{path}/{k}", "missing"))
+        for k, v in value.items():
+            if k in props:
+                out += schema_problems(v, props[k], f"{path}/{k}")
+            elif schema.get("additionalProperties") is False:
+                out.append((f"{path}/{k}", "not allowed"))
+    elif t == "array" and "items" in schema:
+        for i, v in enumerate(value):
+            out += schema_problems(v, schema["items"], f"{path}/{i}")
+    return out
 
 
 def mid_line_points(lines: list[dict], words: list[dict], min_line: float = 3.0, edge: float = 1.0) -> list[float]:
@@ -1084,6 +1149,11 @@ def staging_geo(ctx: dict):
     return geo
 
 
+def max_cuts(ctx: dict | None) -> int:
+    """How many hard cuts a scene may have inside it (config `plan_max_cuts_per_scene`, default 2)."""
+    return int((ctx or {}).get("max_cuts", MAX_CUTS_PER_SCENE))
+
+
 def continuous_to_cut(shots: list[dict]) -> list[dict]:
     """A `continuous` shot must keep its setting, angle, camera height and cast; one that changes any of them is really
     a new set-up, so it becomes a plain `cut` (deterministic; the planner kept repeating this mistake instead of fixing
@@ -1121,6 +1191,9 @@ def merge_short_shots(shots: list[dict], smin: float) -> list[dict]:
             host["start"], host["transition_in"] = s["start"], s.get("transition_in", host.get("transition_in"))
         else:
             host["end"] = s["end"]
+        # the answer's shot it took over (a retry asked about the host must be shown this one too: its transition
+        # is the host's now)
+        host["merged_from"] = list(dict.fromkeys([*host.get("merged_from", []), s.get("id"), *s.get("merged_from", [])]))
         mine = {c["id"]: c for c in s.get("characters", [])}
         for c in host.get("characters", []):
             extra = (mine.get(c["id"]) or {}).get("speaking") or []
@@ -1435,7 +1508,7 @@ def repair_cuts(shots: list[dict], ctx: dict, log: list | None = None) -> list[d
         if i not in firsts and s.get("transition_in") == "cut" and not s.get("auto_cut"):
             cuts.setdefault(s.get("scene"), []).append(i)
     for scene, idx in cuts.items():
-        over = len(idx) - MAX_CUTS_PER_SCENE
+        over = len(idx) - max_cuts(ctx)
         for i in idx:
             if over <= 0:
                 break
@@ -1722,6 +1795,7 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
     ctx.update(
         shot_min=float(cfg.get("series_shot_min", SERIES_SHOT_MIN)),
         shot_max=float(cfg.get("series_shot_max", SERIES_SHOT_MAX)),
+        max_cuts=int(cfg.get("plan_max_cuts_per_scene", MAX_CUTS_PER_SCENE)),
         min_shots=len(scenes), max_shots=999, variety=False, min_framings=1,
         scenes=scenes, lines=lines, line_starts=sorted({round(float(ln["start"]), 3) for ln in lines}),
         disguises=disguise_times(part, lines),
@@ -1834,8 +1908,8 @@ def series_errors(shots: list[dict], ctx: dict) -> list[str]:
                                 f"not {t!r}. Change it.")
                 if t == "cut":
                     cuts[scene] = cuts.get(scene, 0) + (0 if s.get("auto_cut") else 1)
-                    if cuts[scene] == MAX_CUTS_PER_SCENE + 1:
-                        errs.append(f"scene {scene}: more than {MAX_CUTS_PER_SCENE} hard cuts inside the scene; make "
+                    if cuts[scene] == max_cuts(ctx) + 1:
+                        errs.append(f"scene {scene}: more than {max_cuts(ctx)} hard cuts inside the scene; make "
                                     f"{sid} (and any further cut) 'continuous'.")
         # continuous shots keep the staging
         if s.get("transition_in") == "continuous" and not first and prev is not None:
@@ -1966,9 +2040,39 @@ class PlanProblems(ValueError):
         self.errs, self.shots = errs, shots
 
 
-def check_series(data: dict, ctx: dict, repair: bool = True, log: list | None = None) -> list[dict]:
+# A problem the plan can be staged and played with is a style problem: once the retries are spent the plan is kept and
+# the problem recorded as a warning (an unattended run never dies on a style number). Everything else must be fixed:
+# unknown ids, missing or reordered scenes, staging that can't fit, times that make no sense. (pattern, rule or setting)
+STYLE_PROBLEMS = [
+    (r"hard cuts inside the scene", "storyboard.scenes-continuous"),
+    (r"take the focus at the same time", "storyboard.one-focus"),
+    (r"alone in the first 20 s", "storyboard.faces-and-motion"),
+    (r"lasts [\d.]+ s after snapping .* at most", "storyboard.shot-length"),
+    (r"lasts [\d.]+ s after snapping .* at least", "storyboard.shot-length"),
+    (r"has no big move on its subject", "storyboard.acting-timing"),
+    (r"without a held beat|so the reaction never lands", "storyboard.hold-before-cut"),
+    (r"covers the face", "storyboard.secondary-action"),
+    (r"repeats .* shot of|at least 2 different framings", "storyboard.shot-pace"),
+]
+
+
+def style_rule(err: str) -> str | None:
+    """The rule (or setting) of a style problem, None for a problem that must be fixed."""
+    return next((rule for pat, rule in STYLE_PROBLEMS if re.search(pat, err)), None)
+
+
+def as_warning(err: str) -> dict:
+    """A style problem kept with the plan: {"shot", "scene", "rule", "problem"}."""
+    m, sc = _SHOT_ERR.match(err), _SCENE_ERR.match(err)
+    return {"shot": m.group(1) if m and not sc else None, "scene": sc.group(1) if sc else None,
+            "rule": style_rule(err), "problem": err}
+
+
+def check_series(data: dict, ctx: dict, repair: bool = True, log: list | None = None,
+                 warnings: list | None = None) -> list[dict]:
     """Repair, snap and validate a script-mode plan; raises PlanProblems (a ValueError) listing every problem left.
-    Returns the shots. `log` collects the repairs made (see prepare_series_shots)."""
+    Returns the shots. `log` collects the repairs made (see prepare_series_shots). With `warnings` (a list) style
+    problems don't raise: they are added to it (`as_warning`), and only problems that must be fixed raise."""
     if repair:
         data = repair_answer(data, ctx, log)
     shots = prepare_series_shots(data["shots"], ctx, repair=repair, log=log)
@@ -1983,8 +2087,12 @@ def check_series(data: dict, ctx: dict, repair: bool = True, log: list | None = 
     except ValueError as e:
         errs.append(str(e))
     errs += series_errors(shots, ctx)
+    errs = [ln for e in errs for ln in str(e).split("\n") if ln.strip()]
+    if warnings is not None:
+        warnings += [as_warning(e) for e in errs if style_rule(e)]
+        errs = [e for e in errs if not style_rule(e)]
     if errs:
-        raise PlanProblems([ln for e in errs for ln in str(e).split("\n") if ln.strip()], shots)
+        raise PlanProblems(errs, shots)
     return shots
 
 
@@ -2067,6 +2175,7 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
                                     for g in caption_groups(ctx["words"], cfg)),
         "setting_ids": ", ".join(st["id"] for st in bible["settings"]),
         "scene_ids": ", ".join(sc["id"] for sc in ctx["scenes"]),
+        "max_cuts": str(max_cuts(ctx)),
         # measured from real reels: the look's own and the study's best of this kind (decision 0035); "" when none
         "camera_playbook": camera_playbook.for_story(cfg or {}),
     }
@@ -2181,7 +2290,7 @@ def draw_heights(job: Job, cfg: dict, data: dict, shots: list[dict], ctx: dict, 
     ctx["depth"].update(camera_height.depth_lines(bible["settings"], cfg))
     ctx["height_fallback"] = {tuple(k) for k in rep["failed_sets"]}
     try:
-        shots = check_series(data, ctx)
+        shots = check_series(data, ctx, warnings=[])
     except ValueError as e:
         camera_height.normalize(shots, True, ctx["height_fallback"])
         rep["restaged"] = " ".join(f"kept the first staging: {e}".split())[:300]
@@ -2204,16 +2313,19 @@ def fix_targets(errs: list[str], data: dict, prepared: list[dict] | None = None)
     ids = [s.get("id") for s in shots]
     alias = {s.get("id"): s.get("split_from") or s.get("id") for s in prepared or []}
     alias.update({i: i for i in ids})
+    # a prepared shot that took over a too-short neighbour carries that shot's transition: ask about both
+    absorbed = {s.get("id"): [i for i in s.get("merged_from") or [] if i in ids] for s in prepared or []}
     out: list[str] = []
     for e in errs:
         m, sc = _SHOT_ERR.match(e), _SCENE_ERR.match(e)
         if sc:                                     # too many cuts: the scene's cuts (the planner picks which stay)
             mine = [s for s in (prepared or shots) if s.get("scene") == sc.group(1)]
-            cuts = [alias.get(s.get("id")) for s in mine[1:] if s.get("transition_in") == "cut"]
+            cuts = [j for s in mine[1:] if s.get("transition_in") == "cut" and not s.get("auto_cut")
+                    for j in (*absorbed.get(s.get("id"), []), alias.get(s.get("id")))]
             got = list(dict.fromkeys(i for i in cuts if i in ids)) \
                 or [s.get("id") for s in shots if s.get("scene") == sc.group(1)]
         elif m and alias.get(m.group(1)) in ids:
-            got = [alias[m.group(1)]]
+            got = [*absorbed.get(m.group(1), []), alias[m.group(1)]]
         else:
             return None
         if not got:
@@ -2237,10 +2349,42 @@ def _compact(shot: dict) -> str:
     return json.dumps(shot, ensure_ascii=False, separators=(",", ":"))
 
 
-def fix_vars(base: str, data: dict, errs: list[str], targets: list[str] | None) -> dict:
-    """The fix prompt's variables: the planning prompt, the problems left, and either the shots to fix with their
-    neighbours (targets) or the whole answer."""
-    problems = "\n".join(f"- {e}" for e in errs)
+_FANCY = ", ".join(t for t in TRANSITIONS_V2 if t not in ("cut", "continuous"))
+
+
+def fix_notes(errs: list[str], prepared: list[dict] | None, ctx: dict) -> list[str]:
+    """What the planner needs to clear a scene's cut count, as code counts it: which shots start with a cut (a fancy
+    transition inside a scene is one; a too-short shot is joined to the next and its transition goes with it), and
+    what makes a shot continuous. teen-seeti-2: two retries changed the wrong shots because the cuts came from
+    joined short shots shown as context."""
+    notes = []
+    smin = float(ctx.get("shot_min", SHOT_MIN))
+    for e in errs:
+        sc = _SCENE_ERR.match(e)
+        if not sc or "hard cuts" not in e:
+            continue
+        mine = [s for s in prepared or [] if s.get("scene") == sc.group(1)]
+        cuts = []
+        for s in mine[1:]:
+            if s.get("transition_in") == "cut" and not s.get("auto_cut"):
+                joined = [i for i in s.get("merged_from") or [] if i]
+                cuts.append(s.get("id") + (f" (with {', '.join(joined)} joined to it: its transition is the cut)"
+                                           if joined else ""))
+        notes.append(
+            f"Scene {sc.group(1)} as code counts it: {len(cuts)} shots start with a cut after its first shot "
+            f"({'; '.join(cuts) or 'none'}); at most {max_cuts(ctx)} may. Inside a scene {_FANCY} also count as a "
+            f"cut, and a shot shorter than {smin:g} s is joined to the next shot and gives it its transition. To "
+            f"remove a cut make that shot `continuous`: the same setting, angle, camera height and characters as "
+            f"the shot before it (move people with actions, change the framing or camera move instead), or join it "
+            f"to the shot before it by giving that shot its time.")
+    return notes
+
+
+def fix_vars(base: str, data: dict, errs: list[str], targets: list[str] | None,
+             notes: list[str] | None = None) -> dict:
+    """The fix prompt's variables: the planning prompt, the problems left (with `notes` explaining them), and either
+    the shots to fix with their neighbours (targets) or the whole answer."""
+    problems = "\n".join(f"- {e}" for e in errs) + "".join(f"\n\n{n}" for n in notes or [])
     if targets is None:
         return {"base": base, "problems": problems,
                 "shots": "Your whole answer:\n\n```json\n" + json.dumps(data, ensure_ascii=False) + "\n```",
@@ -2264,7 +2408,8 @@ def plan_answer(llm: LLM, variables: dict, ctx: dict, cfg: dict, note: str | Non
                 previous: dict | None = None, say=print) -> dict:
     """The storyboard from the planner: one answer, repaired in code (check_series); while problems are left, a retry
     asks only for the shots they name (the whole plan when a problem is about the whole plan). Returns the answer
-    that passes; raises LLMError when none does after FIX_ROUNDS retries."""
+    that passes; once FIX_ROUNDS retries are spent, an answer whose problems are all style problems is returned too
+    (run_series keeps them as warnings); raises LLMError when problems that must be fixed are left."""
     from reelgen.llm import LLMError, NOTE_SECTION, PREVIOUS_SECTION
     kw = dict(model=cfg.get("model_plan", cfg["model_default"]), effort=cfg.get("plan_effort", "medium"),
               max_tokens=64000)
@@ -2305,14 +2450,18 @@ def plan_answer(llm: LLM, variables: dict, ctx: dict, cfg: dict, note: str | Non
             continue
         data, errs = last["data"], last["errs"]
         targets = fix_targets(errs, data, last["shots"])
+        notes = fix_notes(errs, last["shots"], ctx)
         say(f"storyboard: {len(errs)} problem(s) left after the code repairs; asking again for "
             + (f"shots {', '.join(targets)}" if targets else "the whole plan"))
         if targets is None:
-            ask("s5_plan_fix", fix_vars(base, data, errs, None), PLAN_SCHEMA_V2)
+            ask("s5_plan_fix", fix_vars(base, data, errs, None, notes), PLAN_SCHEMA_V2)
         else:
-            ask("s5_plan_fix", fix_vars(base, data, errs, targets), FIX_SCHEMA,
+            ask("s5_plan_fix", fix_vars(base, data, errs, targets, notes), FIX_SCHEMA,
                 merge=lambda d, cur=data: merge_fix(cur, d.get("shots") or []))
     if passed():
+        return last["data"]
+    if last["read"] and all(style_rule(e) for e in last["errs"]):
+        say(f"storyboard: kept with {len(last['errs'])} style warning(s) after {FIX_ROUNDS} retries")
         return last["data"]
     raise LLMError(f"s5_plan_script: the storyboard still has problems after {FIX_ROUNDS} retries: "
                    + "\n".join(last["errs"] or ["the answer could not be read"]))
@@ -2346,7 +2495,8 @@ def run_series(job: Job, cfg: dict) -> None:
     data = plan_answer(llm, series_prompt_vars(select, bible, part, lines, ctx, cfg), ctx, cfg, note=note,
                        previous=previous, say=lambda m: say(m, highlight=False))
     repairs: list[dict] = []
-    shots = check_series(data, ctx, log=repairs)
+    warnings: list[dict] = []
+    shots = check_series(data, ctx, log=repairs, warnings=warnings)
     data = repair_answer(data, ctx)          # the repaired emphasis (and the rest) for the captions and draw_heights
     # shots seen from low or high get their set (and characters) drawn from there, the first time (decision 0041)
     heights = draw_heights(job, cfg, data, shots, ctx, say=lambda m: say(m, highlight=False))
@@ -2371,6 +2521,8 @@ def run_series(job: Job, cfg: dict) -> None:
         plan["hud"] = hud
     if repairs:                          # what code changed in the planner's answer, so it can be seen and judged
         plan["repairs"] = repairs
+    if warnings:                         # style problems accepted after the retries (shot or scene, rule, problem)
+        plan["warnings"] = warnings
     if any(angles.values()):
         plan["prop_angles"] = angles
     if heights and (heights.get("drawn") or heights.get("failed")):

@@ -312,8 +312,8 @@ def test_schema_v2_closed_and_extended():
     assert set(shot["transition_in"]["enum"]) >= {"cut", "fade", "dip_to_black", "match_cut", "whip_pan", "zoom_through",
                                                  "cross_dissolve", "flash", "continuous"}
     actor_p = shot["characters"]["items"]["properties"]
-    assert actor_p["view"]["enum"] == ["front", "three_quarter", "side", "back"] and "acting" in actor_p
-    assert actor_p["heading"]["enum"][:2] == ["camera", "camera_right"] and actor_p["heading"]["enum"][-1] == "none"
+    assert actor_p["view"]["enum"] == ["front", "three_quarter", "side", "back", "none", ""] and "acting" in actor_p
+    assert actor_p["heading"]["enum"][:2] == ["camera", "camera_right"] and {"none", ""} <= set(actor_p["heading"]["enum"])
     assert set(actor_p["actions"]["items"]["properties"]) == {"kind", "t", "dur", "x", "y", "view", "facing", "heading", "pose",
                                                                    "hand", "to", "speed", "mood"}   # acting choices (0038)
     assert set(actor_p["acting"]["items"]["properties"]) == {"t", "do", "dur", "speed", "size"}

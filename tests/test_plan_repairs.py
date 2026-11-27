@@ -289,3 +289,94 @@ def test_the_plan_keeps_its_repairs(job, monkeypatch):  # noqa: F811
     s5.run(job, {"model_default": "m", "fps": 30})
     plan = job.read_json("plan.json")
     assert [r["kind"] for r in plan["repairs"]] == ["transition"] and plan["shots"][2]["transition_in"] == "cut"
+
+
+# ------------------------------------------------------------------------------------------------ empty values
+def test_the_schema_takes_every_empty_value_the_prompt_names():
+    """teen-seeti-2: a prop's heading left "" failed the CLI's schema check and the whole plan was written again."""
+    assert s5.empty_value_problems() == []
+    from reelgen.config import ROOT
+    assert '"none" and "" both mean empty' in (ROOT / "prompts" / "s5_plan_script.md").read_text()
+
+
+def test_an_answer_full_of_empty_values_is_valid_and_cleaned(ctx):  # noqa: F811
+    d = good()
+    c = d["shots"][0]["characters"][0]
+    c.update(heading="", view="none", facing="")
+    c["actions"] = [{"kind": "turn", "t": 1.0, "dur": 0, "x": 0, "y": 0, "view": "", "facing": "", "heading": "left",
+                     "pose": "", "hand": "", "to": "", "speed": "", "mood": ""}]
+    d["shots"][0]["props"] = [{"id": "phone_torch", "x": .5, "y": .7, "scale": 1, "held_by": "", "hand": "",
+                               "aim": "", "enter_t": 0, "motion": "", "heading": ""}]
+    # the fixture's shots predate some required fields; every value in it must be one the schema takes
+    assert [p for p in s5.schema_problems(d, s5.PLAN_SCHEMA_V2) if p[1] != "missing"] == []
+    shots = s5.check_series(d, ctx)
+    p, a = shots[0]["props"][0], shots[0]["characters"][0]["actions"][0]
+    assert p["heading"] is None and p["hand"] is None and p["held_by"] is None and p["aim"] is None
+    assert a["hand"] is None and a["mood"] is None and a["pose"] is None
+
+
+# ------------------------------------------------------------------------------------------------ the cut limit
+def _three_cuts():
+    d = good()
+    d["shots"][1].update(transition_in="cut", angle="reverse")
+    d["shots"][2].update(transition_in="cut")
+    return d
+
+
+def test_the_cut_limit_is_a_setting(job, ctx):  # noqa: F811
+    s5.check_series(_three_cuts(), ctx)                          # two cuts inside sA: the default allows them
+    ctx["max_cuts"] = 1
+    with pytest.raises(ValueError, match="more than 1 hard cuts"):
+        s5.check_series(_three_cuts(), ctx)
+    c4 = s5.series_ctx(job, {"plan_max_cuts_per_scene": 4}, job.read_json("bible.json"), job.read_json("words.json"),
+                       job.read_json("envelope.json"), job.read_json("part.json"), ctx["lines"])
+    assert c4["max_cuts"] == 4 and s5.max_cuts({}) == s5.MAX_CUTS_PER_SCENE == 2
+    v = s5.series_prompt_vars(job.read_json("select.json"), job.read_json("bible.json"), job.read_json("part.json"),
+                              ctx["lines"], c4)
+    assert v["max_cuts"] == "4"
+
+
+def test_style_problems_are_told_from_must_fix_ones():
+    assert s5.style_rule("scene p1s8: more than 2 hard cuts inside the scene; make p1s8_h ...")
+    assert s5.style_rule("s3: mohit's nod (big) and kavita's shrug (big) take the focus at the same time (1-2 s).")
+    assert s5.style_rule("s1: robo alone in the first 20 s; put the human lead in the shot")
+    assert s5.style_rule("s2: lasts 6.63 s after snapping to word boundaries; every shot must be at most 6 s.")
+    for must in ("s1: unknown angle 'x' for forest. Use one of: wide.", "no shot covers scene(s) sB; every scene",
+                 "s2: mohit head at y 100-300 (t=1, zoom 1.00): staging could not fit this; space them out.",
+                 "s1: mohit walk_to at t=9 is outside the shot (0-3.3). Use a time inside the shot."):
+        assert s5.style_rule(must) is None, must
+    w = s5.as_warning("scene sA: more than 1 hard cuts inside the scene; make s3 (and any further cut) 'continuous'.")
+    assert (w["scene"], w["shot"], w["rule"]) == ("sA", None, "storyboard.scenes-continuous")
+
+
+def test_style_problems_are_accepted_after_the_retries(ctx):  # noqa: F811
+    ctx["max_cuts"] = 1
+    first = _three_cuts()
+    still = [first["shots"][1], first["shots"][2]]
+    llm = FakeLLM([first, {"shots": still}, {"shots": still}])
+    out = s5.plan_answer(llm, {}, ctx, {"model_default": "m"}, say=lambda m: None)
+    assert len(llm.calls) == 1 + s5.FIX_ROUNDS and out["shots"][1]["transition_in"] == "cut"
+    warnings: list = []
+    s5.check_series(out, ctx, warnings=warnings)
+    assert [w["rule"] for w in warnings] == ["storyboard.scenes-continuous"]
+
+
+def test_the_plan_keeps_accepted_style_problems_as_warnings(job, monkeypatch):  # noqa: F811
+    first = _three_cuts()
+    still = [first["shots"][1], first["shots"][2]]
+    monkeypatch.setattr(s5, "LLM", lambda cfg, d: FakeLLM([first, {"shots": still}, {"shots": still}]))
+    s5.run(job, {"model_default": "m", "fps": 30, "plan_max_cuts_per_scene": 1})
+    plan = job.read_json("plan.json")
+    assert [(w["scene"], w["rule"]) for w in plan["warnings"]] == [("sA", "storyboard.scenes-continuous")]
+
+
+def test_a_retry_for_cuts_names_the_joined_short_shot_and_explains_the_count(ctx):  # noqa: F811
+    d = _three_cuts()
+    d["shots"][2:3] = [shot(31, 6.25, 6.9, "sA", "flash", angle="wide"), shot(3, 6.9, 9.6, "sA", "continuous")]
+    ctx["max_cuts"] = 1
+    with pytest.raises(s5.PlanProblems) as e:
+        s5.check_series(d, ctx)
+    targets = s5.fix_targets(e.value.errs, d, e.value.shots)
+    assert "s31" in targets and "s3" in targets                  # s31 is too short: joined to s3, its flash is the cut
+    [note] = s5.fix_notes(e.value.errs, e.value.shots, ctx)
+    assert "s3 (with s31 joined to it" in note and "at most 1" in note and "flash" in note

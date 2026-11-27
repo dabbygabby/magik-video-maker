@@ -167,6 +167,9 @@ def replay(path: str, root: Path, base_cfg: dict) -> dict:
     if caps:
         ctx["caption_ids"] = {c[0] for c in caps}
         ctx["caption_texts"] = {c[0]: c[3] for c in caps}
+    # where the raw answer breaks today's schema (a value; a field missing or unknown is an older schema's shape)
+    schema = [(re.sub(r"/\d+", "/*", p), why.split(":")[0]) for p, why in s5.schema_problems(data, s5.PLAN_SCHEMA_V2)
+              if why not in ("missing", "not allowed")]
     res = {}
     for way in ("old", "new"):
         log: list = []
@@ -175,9 +178,10 @@ def replay(path: str, root: Path, base_cfg: dict) -> dict:
             res[way] = {"pass": True, "errs": [], "repairs": log}
         except s5.PlanProblems as e:
             res[way] = {"pass": False, "errs": e.errs, "repairs": log,
+                        "style_only": all(s5.style_rule(x) for x in e.errs),
                         "targets": s5.fix_targets(e.errs, s5.repair_answer(data, ctx) if way == "new" else data,
                                                   e.shots)}
-    return out | {"status": "ok", "res": res, "nshots": len(data.get("shots") or []), "text": rec["response_text"]}
+    return out | {"status": "ok", "res": res, "schema": schema, "nshots": len(data.get("shots") or []), "text": rec["response_text"]}
 
 
 def main() -> None:
@@ -207,6 +211,7 @@ def main() -> None:
     print(f"{'job':34} {'#':3} {'rec':4} {'old':>5} {'new':>5}  retry  repairs")
     old_n = new_n = n = 0
     left, rep_kinds, retry_kind = collections.Counter(), collections.Counter(), collections.Counter()
+    ends, bad_paths = collections.Counter(), collections.Counter()
     for r in rows:
         if r["status"] != "ok":
             print(f"{r['job'][:34]:34} {r['file']:3} {r['recorded'][:4]:4}  {r['status']}")
@@ -228,6 +233,10 @@ def main() -> None:
         new_n += w["pass"]
         if not w["pass"]:
             retry_kind["shots only" if w.get("targets") else "whole plan"] += 1
+        # how the step ends if the retries fix nothing: style problems are kept as warnings, the rest fail it
+        ends["passes" if w["pass"] else "accepted with warnings" if w["style_only"] else "fails"] += 1
+        for k in r["schema"]:
+            bad_paths[k] += 1
         for e in w["errs"]:
             left[cls(e)] += 1
         for x in w["repairs"]:
@@ -235,6 +244,11 @@ def main() -> None:
     print(f"\nfirst answers replayed (copies left out): {n}")
     print(f"passing the checks: old path {old_n} of {n}, repair-then-validate {new_n} of {n}")
     print("retries still needed:", dict(retry_kind) or "none")
+    print("if no retry fixed anything, the step:", dict(ends))
+    print("\nvalues the schema refuses in the recorded answers, by path:", dict(bad_paths) or "none")
+    empty = s5.empty_value_problems()
+    print(f"empty values the prompt names that the schema refuses: {len(empty)}",
+          "".join(f"\n  {f} = {v!r}: {why}" for f, v, why in empty))
     print("\nproblems left (new path), by class:")
     for k, v in left.most_common():
         print(f"  {v:4}  {k}")

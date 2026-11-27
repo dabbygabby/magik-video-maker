@@ -30,6 +30,7 @@ Caption groups that will appear on screen (fixed; you only choose emphasis, by t
 - `setting`: the location id, one of: {{setting_ids}}. `angle`: one of that setting's angles listed above.
 - `beat`: one sentence saying what the picture shows (this is where the description goes).
 {{rules:s5_plan_script.shot-transition}}
+- Inside a scene, after its first shot, at most {{max_cuts}} shots start with a `cut`; the others are `continuous`. A whip_pan, match_cut, cross_dissolve, zoom_through, flash, fade or dip_to_black inside a scene counts as a cut. A `continuous` shot keeps the setting, angle, camera height and characters of the shot before it (people move through `actions`).
 {{rules:s5_plan_script.shot-characters}}
 - `emphasis`: `{"id": <caption group id from the list above>, "word": <one word copied from that group, or "">}`.
 
@@ -39,7 +40,7 @@ Caption groups that will appear on screen (fixed; you only choose emphasis, by t
 
 Leave out a shot's `transition_out`, and a character's `view` and `facing` when it has a `heading`: code sets them. Leave out `fidgets` too: idle characters fidget on their own. Write `fidgets: false` only on a character who must stay perfectly still in that shot (frozen with fear, hiding, a body, a statue) or on a shot that must be a still tableau.
 
-Every other field is always present: in an action, the fields its kind doesn't use are 0 (`dur`, `x`, `y`), "none" (`view`, `facing`, `hand`) or "" (`pose`, `to`); a `turn` that keeps the current view or facing says "none" for it.
+Every other field is always present. A field that doesn't apply is left empty: a number as 0 (an action's `dur`, `x`, `y`), a choice as "none" (an action's `view`, `facing`, `heading`, `hand`, `speed`, `mood`; a prop's `hand` and `heading`; a character's `heading` when you give a `view` instead) and free text as "" (an action's `pose`, `to`; a prop's `held_by`, `aim`, `motion`). "none" and "" both mean empty wherever a field may be empty. A `turn` that keeps the current view or facing says "none" for it.
 
 {{rules:s5_plan_script.camera-playbook}}## Beats
 
