@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import bisect
 import collections
+import copy
 import glob
 import json
 import re
@@ -184,14 +185,126 @@ def replay(path: str, root: Path, base_cfg: dict) -> dict:
     return out | {"status": "ok", "res": res, "schema": schema, "nshots": len(data.get("shots") or []), "text": rec["response_text"]}
 
 
+# ------------------------------------------------------------------------------------------------ plan numbers
+def plan_numbers(shots: list[dict], ctx: dict, planner_shots: list[dict] | None = None) -> dict:
+    """Numbers for comparing two plans of one script without watching them (storyboard-speed.md §7): shot count, hard
+    cuts per scene, the share of close-ups, camera moves by type, crash zooms, [TURN]/[REVEAL] lines with a big move on
+    their subject (as planned: `planner_shots`, prepared without repairs; and in the final plan), characters' jumps at
+    scene boundaries that keep the place, the first 20 s's shots that are close or medium."""
+    from reelgen import acting as actmod
+    scenes: dict = {}
+    for i, s in enumerate(shots):
+        scenes.setdefault(s.get("scene"), []).append(s)
+    cuts = [sum(1 for s in v[1:] if s.get("transition_in") != "continuous") for v in scenes.values()]
+    beats = [b for b in ctx.get("beats") or [] if b.get("beat") in ("turn", "reveal")]
+
+    def big_on(sh):
+        if not beats:
+            return None
+        left = actmod.beat_move_problems(sh, ctx.get("lines"), ctx.get("beats"))
+        return f"{len(beats) - len(left)}/{len(beats)}"
+    jumps = s5.boundary_jumps(shots)
+    early = [s for s in shots if float(s["start"]) < 20.0]
+    return {"shots": len(shots), "scenes": len(scenes), "cuts_per_scene": round(sum(cuts) / max(1, len(cuts)), 2),
+            "close_up_share": round(sum(s.get("framing") == "close_up" for s in shots) / max(1, len(shots)), 2),
+            "camera": dict(collections.Counter(s["camera"]["type"] for s in shots).most_common()),
+            "crash_zooms": sum(s["camera"]["type"] == "crash_zoom" for s in shots),
+            "low_high": sum((s.get("camera_height") or "eye") != "eye" for s in shots),
+            "big_move_on_turn_reveal_planned": big_on(planner_shots) if planner_shots is not None else None,
+            "big_move_on_turn_reveal_final": big_on(shots),
+            "boundaries_same_place": len(jumps), "boundaries_matching": sum(not j["jumps"] for j in jumps),
+            "boundary_jumps": [j for j in jumps if j["jumps"]],
+            "first20_close_or_medium": f"{sum(s.get('framing') != 'wide' for s in early)}/{len(early)}",
+            "longest_shot_s": round(max((float(s["end"]) - float(s["start"]) for s in shots), default=0.0), 2)}
+
+
+# ------------------------------------------------------------------------------------------------ the slim shape
+def slim_size(path: str, root: Path, base_cfg: dict) -> dict:
+    """One recorded answer in the slim shape: its size against the recorded text, and whether it plays the same
+    (expanded, repaired and checked like the answer itself)."""
+    rec = json.loads(Path(path).read_text())
+    jid = Path(path).parent.parent.name
+    out = {"job": jid, "file": Path(path).name[:3]}
+    try:
+        data = json.loads(rec["response_text"])
+    except (TypeError, ValueError):
+        return out | {"status": "unreadable"}
+    if not data.get("shots") or "camera_height" not in data["shots"][0]:
+        return out | {"status": "older schema"}
+    job = RJob(id=jid)
+    job.root = root
+    try:
+        bible, part = job.read_json("bible.json"), job.read_json("part.json")
+        lines = s5.series_lines(job)
+        words, env = job.read_json("words.json"), job.read_json("envelope.json")
+    except Exception as e:  # noqa: BLE001
+        return out | {"status": f"skipped ({type(e).__name__})"}
+    back = restore(lines, words["words"], float(env["duration"]), rec.get("prompt") or "")
+    if back is None:
+        return out | {"status": "stale (the script changed since)"}
+    lines, w2, duration, caps = back
+    ctx = s5.series_ctx(job, base_cfg, bible, dict(words, words=w2), dict(env, duration=duration), part, lines)
+    if caps:
+        ctx["caption_ids"] = {c[0] for c in caps}
+        ctx["caption_texts"] = {c[0]: c[3] for c in caps}
+    s5.slim_ctx(ctx, bible)
+    slim = s5.to_slim(data, ctx)
+    full_txt, slim_txt = rec["response_text"], json.dumps(slim, ensure_ascii=False)
+    # the slim answer as the model would write it: no ids (code gives them)
+    bare = {"shots": [{k: v for k, v in s.items() if k != "id"} for s in slim["shots"]], "emphasis": slim["emphasis"]}
+    res = {}
+    for way, d in (("full", data), ("slim", s5.expand_slim(s5.assign_ids(copy.deepcopy(slim), ctx), ctx))):
+        try:
+            res[way] = ("pass", s5.check_series(copy.deepcopy(d), ctx, warnings=[]))
+        except s5.PlanProblems as e:
+            res[way] = (f"{len(e.errs)} left", e.shots)
+    same = None
+    if res["full"][0] == "pass" and res["slim"][0] == "pass":
+        a, b = res["full"][1], res["slim"][1]
+        key = lambda s: (round(s["start"], 2), s["scene"], s["setting"], s["angle"], s["framing"], s["transition_in"],  # noqa: E731
+                         s["camera"]["type"], tuple(c["id"] for c in s["characters"]))
+        same = sum(key(x) == key(y) for x, y in zip(a, b)) / max(len(a), len(b))
+    return out | {"status": "ok", "shots": len(data["shots"]), "full_chars": len(full_txt),
+                  "slim_chars": len(json.dumps(bare, ensure_ascii=False)), "slim_with_ids": len(slim_txt),
+                  "full_check": res["full"][0], "slim_check": res["slim"][0], "same_setups": same,
+                  "text": full_txt}
+
+
+def main_slim(root: Path, job_filter: str | None) -> None:
+    base = load_config()
+    rows, seen = [], set()
+    for f in sorted(glob.glob(str(root / "*/llm/*s5_plan_script*.json"))):
+        if job_filter and job_filter not in f:
+            continue
+        r = slim_size(f, root, base)
+        if r.get("status") != "ok":
+            continue
+        if r["text"] in seen:
+            continue
+        seen.add(r.pop("text"))
+        rows.append(r)
+    print(f"{'job':34} {'#':3} {'shots':>5} {'full':>7} {'slim':>7} {'ratio':>6}  checks (full / slim)  same set-ups")
+    for r in rows:
+        same = "" if r["same_setups"] is None else f"{r['same_setups']:.2f}"
+        print(f"{r['job'][:34]:34} {r['file']:3} {r['shots']:5} {r['full_chars']:7} {r['slim_chars']:7} "
+              f"{r['slim_chars'] / r['full_chars']:6.2f}  {r['full_check']:>8} / {r['slim_check']:<8}  {same}")
+    n = sum(r["shots"] for r in rows)
+    fc, sc = sum(r["full_chars"] for r in rows), sum(r["slim_chars"] for r in rows)
+    print(f"\n{len(rows)} answers, {n} shots: full {fc} chars ({fc / max(1, n):.0f} a shot), slim {sc} "
+          f"({sc / max(1, n):.0f} a shot), {sc / max(1, fc):.0%} of today's characters")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--root", default=str(Path(__file__).resolve().parent.parent / "work"))
     ap.add_argument("--job", help="only jobs whose id contains this")
     ap.add_argument("-v", "--verbose", action="store_true", help="print every problem left and every repair")
+    ap.add_argument("--slim", action="store_true", help="measure the recorded answers in the slim shape instead")
     args = ap.parse_args()
     root = Path(args.root)
     s5._measure_heads = lambda job, cfg, bible: {}      # headless Chrome; the bible's stored head boxes do
+    if args.slim:
+        return main_slim(root, args.job)
     base = load_config()
     rows, seen = [], {}
     for f in sorted(glob.glob(str(root / "*/llm/*s5_plan_script*.json"))):

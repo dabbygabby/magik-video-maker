@@ -2110,7 +2110,9 @@ def _view_head_lines(c: dict) -> str:
 
 
 def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict], ctx: dict,
-                       cfg: dict | None = None) -> dict:
+                       cfg: dict | None = None, numbered: bool = False) -> dict:
+    """The planning prompt's variables. With `numbered` each line of the scene list starts with its number in the
+    part ("L7 "), the numbers a slim answer starts its shots on (slim_lines)."""
     chars = []
     for c in bible["characters"]:
         e = {"id": c["id"], "name": c.get("name"), "role": c.get("role"), "look": c.get("look"),
@@ -2151,6 +2153,7 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
     _items = [b for b in beat_times(part, lines) if b["beat"] == "item"]
     item_n = {(b["scene"], b["i"]): b["n"] for b in _items}
     item_total = (part.get("hud") or {}).get("total") or len(_items)
+    n_line = 0
     for sc in ctx["scenes"]:
         head = (f"### Scene {sc['id']} — place: {sc['place']}\n"
                 f"characters: {', '.join(sc['characters']) or '-'}; script transition_in: {sc['transition_in']}")
@@ -2164,8 +2167,10 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
             tag = BEAT_TAGS.get(_line_beat(part, sc["id"], ln["i"]), "")
             if _line_beat(part, sc["id"], ln["i"]) == "item":
                 tag = f"[ITEM {item_n.get((sc['id'], ln['i']), 0)}/{item_total}] "
-            rows.append(f"{tag}[{_fmt(ln['start'])}–{_fmt(ln['end'])}] ({ln['speaker']}, {ln.get('delivery', '')}) "
-                        f"{ln['hinglish']} — picture: {pic}")
+            n_line += 1
+            rows.append((f"L{n_line} " if numbered else "")
+                        + f"{tag}[{_fmt(ln['start'])}–{_fmt(ln['end'])}] ({ln['speaker']}, {ln.get('delivery', '')}) "
+                          f"{ln['hinglish']} — picture: {pic}")
         blocks.append(head + "\n" + "\n".join(rows))
     sl = part.get("series_title") or select.get("title", "")
     story = (f"{sl}. {part.get('title', '')}\nHook: {part.get('hook', '')}\n"
@@ -2445,6 +2450,911 @@ def plan_answer(llm: LLM, variables: dict, ctx: dict, cfg: dict, note: str | Non
                    + "\n".join(last["errs"] or ["the answer could not be read"]))
 
 
+# ---------------------------------------------------------------- a slim answer, and planning per scene
+# Both off by default (config `plan_answer: full`, `plan_split: whole`). `plan_answer: slim` asks for the creative
+# choices only (prompts/s5_plan_slim.md) and expand_slim turns them into the full answer every later piece takes, so
+# repairs, checks, staging and restage are unchanged. `plan_split: scenes` plans in the slim shape: a short outline call,
+# then one call per group of scenes at the same time; the pieces are joined and checked once, and a failing piece is
+# asked again alone. The time of a planning call is its output (about 164 tokens a second), so both cut seconds.
+SLIM_PROMPT = "s5_plan_slim"
+CAM_STRENGTHS = ("gentle", "normal", "strong")
+# words a model may use for a camera strength; anything else is "normal"
+_STRENGTH_WORDS = {"gentle": "gentle", "light": "gentle", "subtle": "gentle", "soft": "gentle", "slow": "gentle",
+                   "small": "gentle", "low": "gentle", "strong": "strong", "big": "strong", "hard": "strong",
+                   "fast": "strong", "huge": "strong", "high": "strong"}
+# the zoom (from, to) of a camera move by its strength: near the 25th / 50th / 75th percentile of what the planner
+# chose on the 19 answers of the current schema (2026-11-27); staging aims close-ups and medium shots itself
+ZOOM_PRESETS = {
+    "push_in": {"gentle": (1.0, 1.1), "normal": (1.0, 1.2), "strong": (1.0, 1.35)},
+    "pull_out": {"gentle": (1.1, 1.0), "normal": (1.2, 1.0), "strong": (1.35, 1.0)},
+    "crash_zoom": {"gentle": (1.0, 1.2), "normal": (1.0, 1.3), "strong": (1.0, 1.35)},
+    "drift": {"gentle": (1.05, 1.08), "normal": (1.05, 1.1), "strong": (1.05, 1.15)},
+    "static": {"gentle": (1.0, 1.0), "normal": (1.05, 1.05), "strong": (1.1, 1.1)},
+}
+ZOOM_OTHER = {"gentle": (1.1, 1.1), "normal": (1.15, 1.15), "strong": (1.25, 1.25)}    # pans, tilts, whips, orbits
+# an acting move's dur when the slim answer gives none: the planner's median for that move on the same 19 answers
+ACT_DUR = {"hold": 1.5, "scared": 2.0, "freeze": 2.0, "shiver": 2.0, "flinch": 0.5, "eyes_wide": 0.8, "nod": 0.8,
+           "look_left": 0.8, "look_right": 0.8, "brows_raise": 1.2}
+ACT_DUR_DEFAULT, ACT_DUR_GESTURE = 1.0, 1.6
+WALK_DUR = 1.5
+REACH_DUR = 1.0
+SPEAK_MIN = 0.15            # a derived speaking interval shorter than this is left out
+
+# Every optional field may be left out. Free words (a strength, a pose in an action) are strings mapped in code: on the
+# subscription backend a value the schema refuses makes the model write the whole answer again.
+_SLIM_ACTION = _obj({"kind": _enum(ACTION_KINDS), "t": _N, "dur": _N, "x": _N, "y": _N,
+                     "heading": _enum(HEADINGS + BLANK), "facing": _enum(["left", "right"] + BLANK), "pose": _S,
+                     "hand": _enum(HANDS + BLANK), "to": _S, "speed": _enum(SPEEDS + [AUTO] + BLANK),
+                     "mood": _enum(MOODS + BLANK)},
+                    optional=("dur", "x", "y", "heading", "facing", "pose", "hand", "to", "speed", "mood"))
+# `facing` stays: with heading `camera` (and in poses drawn only from the front) camera_angles keeps the planner's
+# facing, and staging gives the looking room by it
+_SLIM_CHAR = _obj({"id": _S, "x": _N, "scale": _N, "y": _N, "pose": _enum(POSES), "heading": _enum(HEADINGS + BLANK),
+                   "facing": _enum(["left", "right"] + BLANK), "acting": _arr(_S), "actions": _arr(_SLIM_ACTION),
+                   "quiet": {"type": "boolean"}, "fidgets": {"type": "boolean"}},
+                  optional=("y", "pose", "heading", "facing", "acting", "actions", "quiet", "fidgets"))
+_SLIM_PROP = _obj({"id": _S, "x": _N, "y": _N, "scale": _N, "held_by": _S, "hand": _enum(HANDS + BLANK), "aim": _S,
+                   "t": _N, "motion": _S, "heading": _enum(HEADINGS + BLANK)},
+                  optional=("x", "y", "scale", "held_by", "hand", "aim", "t", "motion", "heading"))
+_SLIM_SHOT_PROPS = {"id": _S, "line": _N, "word": _S, "set": _S, "framing": _enum(FRAMINGS), "cut": {"type": "boolean"},
+                    "camera": _enum(CAMERA_TYPES), "strength": _S, "focus": _arr(_N), "shake": _N,
+                    "height": _enum(list(camera_height.HEIGHTS)), "room": _enum(LOOKING_ROOM), "beat": _S,
+                    "fx": _arr(_enum(FX)), "fidgets": {"type": "boolean"}, "cast": _arr(_SLIM_CHAR),
+                    "props": _arr(_SLIM_PROP)}
+_SLIM_OPTIONAL = ("word", "cut", "strength", "focus", "shake", "height", "room", "fx", "fidgets", "props")
+SLIM_SCHEMA = _obj({"shots": _arr(_obj(_SLIM_SHOT_PROPS, optional=("id", *_SLIM_OPTIONAL))),
+                    "emphasis": _arr(_obj({"id": _S, "word": _S}))}, optional=("emphasis",))
+# a retry names the shots it returns by id (teen-seeti-2: a retry without ids came back as new shots)
+SLIM_FIX_SCHEMA = _obj({"shots": _arr(_obj(_SLIM_SHOT_PROPS, optional=_SLIM_OPTIONAL))})
+
+
+def _number(v, default):
+    return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else default
+
+
+def slim_lines(ctx: dict) -> list[dict]:
+    """[{"n", "scene", "line"}]: every line of the part numbered from 1 in scene order, as the slim prompt shows them."""
+    out = []
+    for sc in ctx["scenes"]:
+        for ln in sc["lines"]:
+            out.append({"n": len(out) + 1, "scene": sc["id"], "line": ln})
+    return out
+
+
+def slim_ctx(ctx: dict, bible: dict) -> dict:
+    """ctx plus what expand_slim needs from the bible: the numbered lines, each angle's ground line and each setting's
+    angles in order. Returns ctx (changed in place)."""
+    grounds, order, ys = {}, {}, []
+    for st in bible.get("settings") or []:
+        order[st["id"]] = _angles(st)
+        for name, a in (st.get("angles") or {}).items():
+            g = angle_ground(a) if isinstance(a, dict) else None
+            if g is not None:
+                grounds[(st["id"], name)] = g
+                ys.append(g)
+    ys.sort()
+    ctx.update(slim_lines=slim_lines(ctx), slim_grounds=grounds, slim_angle_order=order,
+               slim_ground_hint=ys[len(ys) // 2] if ys else 0.70)
+    return ctx
+
+
+def _act_dur(do: str) -> float:
+    return ACT_DUR.get(do) or (ACT_DUR_GESTURE if do in GESTURES else ACT_DUR_DEFAULT)
+
+
+_NUMTOK = re.compile(r"^\+?(\d+(?:\.\d+)?)s?$")
+
+
+def _rel_time(t: float, a: float, b: float, log, shot, who: str) -> float:
+    """A time from the shot's start in clip seconds. One that only makes sense as clip seconds (past the shot's length,
+    inside the shot) was meant that way."""
+    if t > (b - a) + 0.3 and a - 0.05 <= t <= b + 0.05:
+        _note(log, "slim", shot, f"{who}: t {t:g} read as clip seconds")
+        return round(t, 3)
+    return round(a + max(0.0, t), 3)
+
+
+def parse_acting(text, a: float, b: float, log=None, shot=None, who: str = "") -> dict | None:
+    """'<t> <move> [size] [speed] [dur]' (t from the shot's start; dur like "1.2s" or "end") -> a full acting entry
+    in clip seconds, or None (logged) when no known move is named. A lone "normal" is the size; "auto" holds a place."""
+    t = dur = do = size = speed = None
+    for tok in str(text).replace(",", " ").split():
+        low = tok.strip().strip(".;").lower()
+        if low.startswith("t="):
+            low = low[2:]
+        if low.startswith("dur="):
+            low = low[4:]
+        m = _NUMTOK.match(low)
+        if m:
+            if t is None:
+                t = float(m.group(1))
+            elif dur is None:
+                dur = float(m.group(1))
+            continue
+        if low in ("end", "to_end", "till_end"):
+            dur = "end"
+        elif do is None and low in ACTIONS:
+            do = low
+        elif low in (AUTO, "normal") or low in SIZES or low in SPEEDS:
+            if size is None and (low in SIZES or low == AUTO):
+                size = low
+            elif speed is None and (low in SPEEDS or low == AUTO):
+                speed = low
+    if do is None:
+        _note(log, "slim", shot, f"{who}: acting {str(text)[:40]!r} names no known move; left out")
+        return None
+    at = _rel_time(t or 0.0, a, b, log, shot, f"{who} {do}")
+    if dur == "end":
+        d = max(0.1, b - at)
+    else:
+        d = dur if dur is not None else _act_dur(do)
+    return {"t": at, "do": do, "dur": round(_clamp(float(d), 0.1, 6.0), 3), "speed": speed or AUTO, "size": size or AUTO}
+
+
+def _word_time(line: dict, word, words: list[dict], log, shot) -> float:
+    """The start of `word` ("text" or "text#n") inside `line`; the line's start when it is not found (logged)."""
+    a0, a1 = float(line["start"]), float(line["end"])
+    if not isinstance(word, str) or not word.strip():
+        return round(a0, 3)
+    txt, nth = word.strip(), 1
+    m = re.match(r"^(.*?)\s*#(\d+)$", txt)
+    if m:
+        txt, nth = m.group(1), max(1, int(m.group(2)))
+    want = _norm(txt.split()[0]) if txt.split() else ""
+    inside = [w for w in words if a0 - 0.05 <= float(w["start"]) <= a1]
+    hits = [w for w in inside if _norm(w["w"]) == want] if want else []
+    if not hits and len(want) >= 3:
+        hits = [w for w in inside if _norm(w["w"]).startswith(want) or want.startswith(_norm(w["w"]) or "\0")]
+    if not hits:
+        _note(log, "slim", shot, f"word {word!r} is not in its line; the shot starts with the line")
+        return round(a0, 3)
+    return round(float(hits[min(nth, len(hits)) - 1]["start"]), 3)
+
+
+def _set_of(v, ctx: dict) -> tuple[str, str]:
+    txt = str(v or "").strip()
+    for sep in ("/", ":", "|"):
+        if sep in txt:
+            st, ang = (x.strip() for x in txt.split(sep, 1))
+            break
+    else:
+        st, ang = txt, ""
+    if not ang:
+        ang = ((ctx.get("slim_angle_order") or {}).get(st) or ["default"])[0]
+    return st, ang
+
+
+def _strength(v) -> str:
+    w = str(v or "").strip().lower()
+    return w if w in CAM_STRENGTHS else _STRENGTH_WORDS.get(w, "normal")
+
+
+def assign_ids(slim: dict, ctx: dict) -> dict:
+    """Give every slim shot without an id one: its scene and a letter in order (p1s3_a, p1s3_b ...). In place."""
+    by_n = {e["n"]: e for e in ctx["slim_lines"]}
+    used = {s.get("id") for s in slim.get("shots") or [] if s.get("id")}
+    count: dict = {}
+    for s in slim.get("shots") or []:
+        if s.get("id"):
+            continue
+        e = by_n.get(int(_number(s.get("line"), 1)))
+        sc = e["scene"] if e else "s"
+        while True:
+            k = count[sc] = count.get(sc, -1) + 1
+            sid = f"{sc}_{chr(97 + k) if k < 26 else k}"
+            if sid not in used:
+                break
+        s["id"] = sid
+        used.add(sid)
+    return slim
+
+
+def _line_of(s: dict, ctx: dict, log) -> dict:
+    by_n = {e["n"]: e for e in ctx["slim_lines"]}
+    n = int(round(_number(s.get("line"), 1)))
+    if n not in by_n:
+        k = min(max(n, 1), len(ctx["slim_lines"]))
+        _note(log, "slim", s, f"line {s.get('line')!r} is not a line of the part; L{k}")
+        n = k
+    return by_n[n]
+
+
+def _speaking(cid: str, a: float, b: float, ctx: dict) -> list[dict]:
+    """Where `cid`'s own lines are heard inside [a, b]: its mouth moves there (series_errors' own-line rule)."""
+    out = []
+    for ln in ctx.get("lines") or []:
+        if ln.get("speaker") != cid:
+            continue
+        s0, s1 = max(a, float(ln["start"])), min(b, float(ln["end"]))
+        if s1 - s0 >= SPEAK_MIN:
+            out.append({"start": round(s0, 3), "end": round(s1, 3)})
+    return out
+
+
+def _expand_action(ac: dict, a: float, b: float, y0: float, log, shot, who: str) -> dict:
+    kind = ac.get("kind")
+    out = {"kind": kind, "t": _rel_time(_number(ac.get("t"), 0.0), a, b, log, shot, f"{who} {kind}"),
+           "dur": 0, "x": 0, "y": 0, "view": KEEP, "facing": KEEP, "heading": KEEP, "pose": "", "hand": KEEP,
+           "to": "", "speed": KEEP, "mood": KEEP}
+    if kind == "walk_to":
+        out.update(dur=_number(ac.get("dur"), WALK_DUR), x=_number(ac.get("x"), 0.5), y=_number(ac.get("y"), y0),
+                   mood=ac.get("mood") or KEEP)
+    elif kind == "turn":
+        out["heading"] = ac.get("heading") or KEEP
+        if out["heading"] in BLANK and ac.get("facing") in ("left", "right"):
+            out["facing"] = ac["facing"]          # a flip of the front drawing
+    elif kind == "pose_to":
+        out["pose"] = ac.get("pose") or ""
+    elif kind == "reach":
+        out.update(dur=_number(ac.get("dur"), REACH_DUR), hand=ac.get("hand") or KEEP, to=ac.get("to") or "",
+                   speed=ac.get("speed") if ac.get("speed") not in (None, "", KEEP) else AUTO)
+    return out
+
+
+def expand_slim(slim: dict, ctx: dict, log: list | None = None) -> dict:
+    """A slim answer -> the full answer (PLAN_SCHEMA_V2's shape): start from line + word, end at the next shot's start,
+    scene from the line, ids, transitions (a scene's first shot takes the script's), the camera's zoom from its strength,
+    view and facing left to the heading, y on the angle's ground line, speaking on the character's own lines, every
+    empty field filled. `slim` needs ids (assign_ids). Notes what it had to guess in `log`."""
+    scenes = {sc["id"]: sc for sc in ctx["scenes"]}
+    rows = []
+    for k, s in enumerate(slim.get("shots") or []):
+        e = _line_of(s, ctx, log)
+        rows.append((_word_time(e["line"], s.get("word"), ctx["words"], log, s), k, s, e))
+    rows.sort(key=lambda r: (r[0], r[1]))
+    duration = float(ctx["duration"])
+    shots, prev_scene = [], None
+    for i, (a, _k, s, e) in enumerate(rows):
+        a = 0.0 if i == 0 else a
+        b = rows[i + 1][0] if i + 1 < len(rows) else duration
+        b = max(b, a)
+        scene = e["scene"]
+        first = scene != prev_scene
+        prev_scene = scene
+        setting, angle = _set_of(s.get("set"), ctx)
+        ground = (ctx.get("slim_grounds") or {}).get((setting, angle), ctx.get("slim_ground_hint", 0.70))
+        typ = s.get("camera") if s.get("camera") in CAMERA_TYPES else "drift"
+        fr, to = ZOOM_PRESETS.get(typ, ZOOM_OTHER)[_strength(s.get("strength"))]
+        foc = s.get("focus")
+        fx, fy = ((float(foc[0]), float(foc[1])) if isinstance(foc, list) and len(foc) >= 2
+                  and all(isinstance(v, (int, float)) for v in foc[:2]) else (0.5, 0.5))
+        chars = []
+        for c in s.get("cast") or []:
+            cid = c.get("id")
+            y = _number(c.get("y"), ground)
+            heading = c.get("heading") if c.get("heading") not in (None, "", KEEP) else "camera"
+            acting = [x for x in (parse_acting(t, a, b, log, s, cid) for t in c.get("acting") or []) if x]
+            ch = {"id": cid, "pose": c.get("pose") or "standing", "x": _number(c.get("x"), 0.5), "y": y,
+                  "scale": _number(c.get("scale"), 1.0), "heading": heading, "acting": acting,
+                  "actions": [_expand_action(ac, a, b, y, log, s, cid) for ac in c.get("actions") or []
+                              if isinstance(ac, dict)],
+                  "speaking": [] if c.get("quiet") else _speaking(cid, a, b, ctx)}
+            if c.get("facing") in ("left", "right"):
+                ch["facing"] = c["facing"]
+            if isinstance(c.get("fidgets"), bool):
+                ch["fidgets"] = c["fidgets"]
+            chars.append(ch)
+        props = []
+        for p in s.get("props") or []:
+            props.append({"id": p.get("id"), "x": _number(p.get("x"), 0.5), "y": _number(p.get("y"), min(ground, 1.0)),
+                          "scale": _number(p.get("scale"), 1.0), "held_by": p.get("held_by") or "",
+                          "hand": p.get("hand") or KEEP, "aim": p.get("aim") or "",
+                          "enter_t": _rel_time(_number(p.get("t"), 0.0), a, b, log, s, f"prop {p.get('id')}"),
+                          "motion": p.get("motion") or "", "heading": p.get("heading") or KEEP})
+        if first:
+            tin = (scenes.get(scene) or {}).get("transition_in", "cut")
+        else:
+            tin = "cut" if s.get("cut") else "continuous"
+        shot = {"id": s.get("id"), "start": round(a, 3), "end": round(b, 3), "scene": scene, "angle": angle,
+                "setting": setting, "framing": s.get("framing") or "medium", "transition_in": tin,
+                "camera": {"type": typ, "from": fr, "to": to, "focus_x": round(fx, 3), "focus_y": round(fy, 3),
+                           "shake": round(_clamp(_number(s.get("shake"), 0.0), 0.0, 1.0), 3)},
+                "characters": chars, "props": props, "fx": list(s.get("fx") or []), "beat": s.get("beat") or "",
+                "looking_room": s.get("room") if s.get("room") in LOOKING_ROOM else "ahead",
+                "camera_height": s.get("height") if s.get("height") in camera_height.HEIGHTS else "eye"}
+        if isinstance(s.get("fidgets"), bool):
+            shot["fidgets"] = s["fidgets"]
+        shots.append(shot)
+    emph = [{"id": e.get("id"), "word": e.get("word") or ""} for e in slim.get("emphasis") or [] if isinstance(e, dict)]
+    return {"shots": shots, "emphasis": emph}
+
+
+def _nearest_strength(typ: str, fr: float, to: float) -> str:
+    table = ZOOM_PRESETS.get(typ, ZOOM_OTHER)
+    return min(CAM_STRENGTHS, key=lambda k: abs(table[k][0] - fr) + abs(table[k][1] - to))
+
+
+def _heading_of(view, facing, cam: str = "front") -> str | None:
+    """The heading that gives an older answer's view and facing from the angle's camera (only for to_slim)."""
+    for h in HEADINGS:
+        v, f = camera_angles.view_for(h, cam if cam in camera_angles.CAMERAS else "front")
+        if v == view and (f is None or f == facing):
+            return h
+    return None
+
+
+def _keeps_facing(heading: str | None, cam: str) -> bool:
+    """camera_angles keeps the planner's facing (a front or back drawing, mirrored or not)."""
+    return camera_angles.view_for(heading or "camera", cam if cam in camera_angles.CAMERAS else "front")[1] is None
+
+
+def _word_label(line: dict, t: float, words: list[dict], splits: list[float] | None = None) -> str | None:
+    """The word of `line` that starts nearest `t` (a split point of the line when one is within 0.6 s, where snapping
+    would put it), as a slim answer names it ("word" or "word#n")."""
+    a0, a1 = float(line["start"]), float(line["end"])
+    inside = [w for w in words if a0 - 0.05 <= float(w["start"]) <= a1]
+    if not inside:
+        return None
+    near = [p for p in splits or [] if a0 < p <= a1 and abs(p - t) <= 0.6]
+    if near:
+        t = min(near, key=lambda p: abs(p - t))
+    w = min(inside, key=lambda x: abs(float(x["start"]) - t))
+    label = re.sub(r"^[^\w]+|[^\w]+$", "", w["w"]) or w["w"]
+    n = sum(1 for x in inside[:inside.index(w) + 1] if _norm(x["w"]) == _norm(w["w"]))
+    return label if n <= 1 else f"{label}#{n}"
+
+
+def to_slim(data: dict, ctx: dict) -> dict:
+    """A full answer in the slim shape, as the slim prompt asks for it (defaults left out). For measuring the answer's
+    size, for showing a previous plan to a slim planner, and for the tests (expand_slim(to_slim(x)) plays like x)."""
+    idx = ctx["slim_lines"]
+    shots = sorted(data.get("shots") or [], key=lambda s: float(s.get("start", 0)))
+    out, prev_scene = [], None
+    for i, s in enumerate(shots):
+        a, b = float(s["start"]), float(s["end"])
+        mine = [e for e in idx if e["scene"] == s.get("scene")] or idx
+        e = max((e for e in mine if float(e["line"]["start"]) <= a + LINE_SNAP_TOL),
+                key=lambda e: float(e["line"]["start"]), default=mine[0])
+        row: dict = {"id": s.get("id"), "line": e["n"]}
+        if i > 0 and a - float(e["line"]["start"]) > LINE_SNAP_TOL:
+            w = _word_label(e["line"], a, ctx["words"], ctx.get("split_points"))
+            if w:
+                row["word"] = w
+        row["set"] = f"{s.get('setting')}/{s.get('angle')}"
+        row["framing"] = s.get("framing")
+        first = s.get("scene") != prev_scene
+        prev_scene = s.get("scene")
+        if not first and s.get("transition_in") not in ("continuous", None):
+            row["cut"] = True
+        cam = s.get("camera") or {}
+        typ = cam.get("type") or "drift"
+        row["camera"] = typ
+        st = _nearest_strength(typ, _number(cam.get("from"), 1.0), _number(cam.get("to"), 1.0))
+        if st != "normal":
+            row["strength"] = st
+        fx, fy = _number(cam.get("focus_x"), 0.5), _number(cam.get("focus_y"), 0.5)
+        if not s.get("characters") and (abs(fx - 0.5) > 0.05 or abs(fy - 0.5) > 0.05):
+            row["focus"] = [round(fx, 2), round(fy, 2)]
+        if _number(cam.get("shake"), 0.0) > 0:
+            row["shake"] = round(float(cam["shake"]), 2)
+        if s.get("camera_height") not in (None, "eye"):
+            row["height"] = s["camera_height"]
+        if s.get("looking_room") == "behind":
+            row["room"] = "behind"
+        row["beat"] = s.get("beat") or ""
+        if s.get("fx"):
+            row["fx"] = list(s["fx"])
+        if s.get("fidgets") is False:
+            row["fidgets"] = False
+        setting, angle = s.get("setting"), s.get("angle")
+        ground = (ctx.get("slim_grounds") or {}).get((setting, angle), ctx.get("slim_ground_hint", 0.70))
+        cam = (ctx.get("cameras") or {}).get((setting, angle), "front")
+        cast = []
+        for c in s.get("characters") or []:
+            r: dict = {"id": c.get("id"), "x": round(_number(c.get("x"), 0.5), 2),
+                       "scale": round(_number(c.get("scale"), 1.0), 2)}
+            y = _number(c.get("y"), ground)
+            if abs(y - ground) > 0.005:
+                r["y"] = round(y, 3)
+            if (c.get("pose") or "standing") != "standing":
+                r["pose"] = c["pose"]
+            h = c.get("heading") if c.get("heading") not in (None, "", KEEP) else _heading_of(
+                c.get("view") or "front", c.get("facing"), cam)
+            if h not in (None, "camera"):
+                r["heading"] = h
+            if c.get("facing") == "left" and _keeps_facing(h, cam):
+                r["facing"] = "left"
+            acts = []
+            for ac in c.get("acting") or []:
+                t = max(0.0, _number(ac.get("t"), a) - a)
+                txt = f"{round(t, 2):g} {ac.get('do')}"
+                size, speed = ac.get("size") or AUTO, ac.get("speed") or AUTO
+                if size != AUTO or speed == "normal":
+                    txt += f" {size}"
+                if speed != AUTO:
+                    txt += f" {speed}"
+                d = _number(ac.get("dur"), _act_dur(ac.get("do") or ""))
+                if abs(d - _act_dur(ac.get("do") or "")) > 0.05:
+                    txt += f" {round(d, 2):g}s"
+                acts.append(txt)
+            if acts:
+                r["acting"] = acts
+            moves = []
+            for ac in c.get("actions") or []:
+                kind = ac.get("kind")
+                m = {"kind": kind, "t": round(max(0.0, _number(ac.get("t"), a) - a), 2)}
+                use = {"walk_to": ("x", "y", "dur", "mood"), "turn": ("heading",), "pose_to": ("pose",),
+                       "reach": ("hand", "to", "dur", "speed")}.get(kind, ())
+                for k in use:
+                    v = ac.get(k)
+                    if v not in (None, "", KEEP, AUTO) and not (k in ("x", "y", "dur") and v == 0):
+                        m[k] = round(v, 3) if isinstance(v, float) else v
+                if kind == "turn" and "heading" not in m:
+                    h = _heading_of(ac.get("view"), ac.get("facing"), cam)
+                    if h:
+                        m["heading"] = h
+                    elif ac.get("facing") in ("left", "right"):
+                        m["facing"] = ac["facing"]
+                moves.append(m)
+            if moves:
+                r["actions"] = moves
+            if not c.get("speaking") and _speaking(c.get("id"), a, b, ctx):
+                r["quiet"] = True
+            if c.get("fidgets") is False:
+                r["fidgets"] = False
+            cast.append(r)
+        row["cast"] = cast
+        props = []
+        for p in s.get("props") or []:
+            r = {"id": p.get("id")}
+            held = p.get("held_by") not in (None, "", KEEP)
+            if not held:
+                r.update(x=round(_number(p.get("x"), 0.5), 2), y=round(_number(p.get("y"), 0.8), 2))
+                if abs(_number(p.get("scale"), 1.0) - 1.0) > 0.01:
+                    r["scale"] = round(float(p["scale"]), 2)
+            else:
+                r["held_by"] = p["held_by"]
+                if p.get("hand") in HANDS:
+                    r["hand"] = p["hand"]
+                if p.get("aim") not in (None, "", KEEP):
+                    r["aim"] = p["aim"]
+            if _number(p.get("enter_t"), a) - a > 0.05:
+                r["t"] = round(float(p["enter_t"]) - a, 2)
+            if p.get("motion") not in (None, "", KEEP):
+                r["motion"] = p["motion"]
+            if not held and p.get("heading") not in (None, "", KEEP):
+                r["heading"] = p["heading"]
+            props.append(r)
+        if props:
+            row["props"] = props
+        out.append(row)
+    return {"shots": out, "emphasis": [{"id": e.get("id"), "word": e.get("word")}
+                                       for e in data.get("emphasis") or [] if (e.get("word") or "").strip()]}
+
+
+def slim_problems(slim: dict, ctx: dict, warnings: list | None = None) -> tuple[list[str], list[dict]]:
+    """(problems left, prepared shots) of a slim answer once expanded and repaired; ([], shots) when it passes."""
+    assign_ids(slim, ctx)
+    try:
+        return [], check_series(expand_slim(slim, ctx), ctx, warnings=warnings)
+    except PlanProblems as e:
+        return e.errs, e.shots
+
+
+def merge_slim(data: dict, fixed: list[dict], targets: list[str] | None = None) -> dict:
+    """The slim answer with a retry's shots in place of the ones with the same id (a new id is a new shot). A returned
+    shot without an id takes the id of the target that starts on the same line and word, else of the targets in order
+    when as many came back."""
+    d = copy.deepcopy(data)
+    fixed = [copy.deepcopy(s) for s in fixed if isinstance(s, dict)]
+    want = [s for s in d.get("shots") or [] if s.get("id") in set(targets or [])]
+    free = [s for s in want if s.get("id") not in {f.get("id") for f in fixed}]
+    for f in fixed:
+        if f.get("id"):
+            continue
+        same = next((s for s in free if s.get("line") == f.get("line") and s.get("word") == f.get("word")), None)
+        if same is not None:
+            f["id"] = same["id"]
+            free.remove(same)
+    if len([f for f in fixed if not f.get("id")]) == len(free):
+        for f, s in zip([f for f in fixed if not f.get("id")], free):
+            f["id"] = s["id"]
+    by_id = {s.get("id"): s for s in fixed if s.get("id")}
+    by_id.update({f"new{i}": s for i, s in enumerate(f for f in fixed if not f.get("id"))})
+    d["shots"] = [by_id.pop(s.get("id"), s) for s in d.get("shots") or []] + list(by_id.values())
+    return d
+
+
+def slim_fix_vars(base: str, slim: dict, errs: list[str], targets: list[str] | None, ctx: dict,
+                  notes: list[str] | None = None) -> dict:
+    """fix_vars for a slim answer: the shots in the slim shape, each row with its clip seconds (the problems name clip
+    seconds and the full storyboard's fields)."""
+    full = {s["id"]: s for s in expand_slim(slim, ctx)["shots"]}
+    shots = slim.get("shots") or []
+    problems = ("\n".join(f"- {e}" for e in errs) + "".join(f"\n\n{n}" for n in notes or [])
+                + "\n\nThe problems name the full storyboard's fields and clip seconds; your answer keeps the short "
+                  "form (times in it are seconds from the shot's start).")
+    if targets is None:
+        return {"base": base, "problems": problems,
+                "shots": "Your whole answer:\n\n```json\n" + json.dumps(slim, ensure_ascii=False) + "\n```",
+                "ask": "Return the full corrected output (every shot and the emphasis) in the short form, changing only "
+                       "what these problems need."}
+    want = set(targets)
+    show = {i for i, s in enumerate(shots) if s.get("id") in want}
+    show |= {j for i in show for j in (i - 1, i + 1) if 0 <= j < len(shots)}
+
+    def when(s):
+        f = full.get(s.get("id"))
+        return f" ({f['start']:.2f}–{f['end']:.2f} s)" if f else ""
+    rows = [("FIX     " if shots[i].get("id") in want else "CONTEXT ") + f"{shots[i].get('id')}{when(shots[i])} "
+            + _compact(shots[i]) for i in sorted(show)]
+    return {"base": base, "problems": problems,
+            "shots": "The shots to fix (FIX), each with the shots next to it (CONTEXT, kept as they are):\n\n"
+                     + "\n".join(rows),
+            "ask": f"Return only the shots {', '.join(targets)}, each in full and corrected in the short form, with "
+                   "their ids. Keep everything about them the problems don't mention. If a fix needs a CONTEXT shot "
+                   "changed too, return it as well; a shot you split in two returns both halves, the new one with a new "
+                   "id. Every other shot of your answer is kept as it is."}
+
+
+# ---- planning per scene
+SCENE_CALLS_MAX = 4      # config plan_scene_calls_max: at most this many scene calls at once
+SCENE_SLACK = 0.25       # config plan_scene_slack: a group of short scenes may run this much longer than the longest
+
+
+def scene_windows(ctx: dict) -> list[tuple[str, float, float]]:
+    """(scene, start, end) in clip seconds: from the scene's first line (0 for the first) to the next scene's."""
+    scs = ctx["scenes"]
+    out = []
+    for i, sc in enumerate(scs):
+        end = float(scs[i + 1]["first_start"]) if i + 1 < len(scs) else float(ctx["duration"])
+        out.append((sc["id"], float(sc["first_start"]), end))
+    return out
+
+
+def _partition(d: list[float], k: int) -> tuple[float, list[list[int]]]:
+    """Split d (in order) into k runs with the smallest longest run: (that length, the runs as index lists)."""
+    n = len(d)
+    pre = [0.0]
+    for x in d:
+        pre.append(pre[-1] + x)
+    inf = float("inf")
+    best = [[inf] * (n + 1) for _ in range(k + 1)]
+    cut = [[0] * (n + 1) for _ in range(k + 1)]
+    best[0][0] = 0.0
+    for g in range(1, k + 1):
+        for i in range(g, n + 1):
+            for j in range(g - 1, i):
+                v = max(best[g - 1][j], pre[i] - pre[j])
+                if v < best[g][i] - 1e-9:
+                    best[g][i], cut[g][i] = v, j
+    runs, i = [], n
+    for g in range(k, 0, -1):
+        j = cut[g][i]
+        runs.insert(0, list(range(j, i)))
+        i = j
+    return best[k][n], runs
+
+
+def group_scenes(ctx: dict, calls_max: int = SCENE_CALLS_MAX, slack: float = SCENE_SLACK) -> list[list[str]]:
+    """The scene groups planned by one call each (rule: as few calls as keep every group within the longest scene's
+    length plus `slack`, or within an even share of the part when that is longer; never more than `calls_max`). The
+    longest group is the critical path; more calls than that would not make the plan sooner."""
+    win = scene_windows(ctx)
+    if not win:
+        return []
+    d = [max(0.0, b - a) for _, a, b in win]
+    target = max(max(d) * (1 + slack), sum(d) / max(1, calls_max))
+    top = max(1, min(calls_max, len(d)))
+    runs = None
+    for k in range(1, top + 1):
+        longest, runs = _partition(d, k)
+        if longest <= target + 1e-9:
+            break
+    return [[win[i][0] for i in run] for run in runs]
+
+
+# the outline: what the scene calls must agree on
+_OUT_CAST = _obj({"id": _S, "set": _S, "x": _N, "pose": _S, "heading": _S}, optional=("set", "pose", "heading"))
+OUTLINE_SLIM_SCHEMA = _obj({"scenes": _arr(_obj({
+    "scene": _S, "shots": _N, "sets": _arr(_S), "camera": _S, "big_moves": _arr(_S), "start": _arr(_OUT_CAST),
+    "end": _arr(_OUT_CAST), "notes": _arr(_S)}, optional=("sets", "big_moves", "notes")))})
+
+OUTLINE_TASK = """## Your job now: the outline
+
+This part is planned by {n} directors at the same time, one share of the scenes each ({shares}). Before they start, decide only what has to agree across scenes, for every scene of the part:
+- `shots`: about how many shots it gets; `sets`: the "setting/angle" it uses; `camera`: its camera idea in a few words.
+- `big_moves`: the reel's few big moves, given where the story peaks ("crash_zoom on L7", "low camera on L12", "orbit on L9", "whip_pan into L4"); a scene without one gets []. The other directors use only the big moves you give their scenes.
+- `start` and `end`: who is on screen when the scene starts and when it ends, each with `x`, `pose`, `heading` and `set`. When the next scene goes on in the same place with the same people (no jump in time), its `start` is the scene before's `end`.
+- `notes`: what the creator's notes ask of this scene, in the notes' own words: an instruction about one line or moment goes to that line's scene; a shot list that runs across scenes goes to each scene shot by shot; an instruction for the whole part goes to every scene it touches.
+{note}
+Return only the JSON object: {{"scenes": [{{"scene": "<id>", "shots": 3, "sets": ["<setting>/<angle>"], "camera": "...", "big_moves": [], "start": [{{"id": "<character id>", "x": 0.4, "pose": "standing", "heading": "camera", "set": "<setting>/<angle>"}}], "end": [...], "notes": []}}, ...]}} with every scene in script order."""
+
+SCENE_TASK = """## Your share of the work: {names} (lines L{first}–L{last}, {t0:.2f}–{t1:.2f} s)
+
+This part is planned by several directors at the same time, one share of the scenes each, from one outline; the shots are joined in script order. Write the shots of your scenes only: they cover lines L{first}–L{last}, each scene's first shot starts on its first line, and no shot starts on another share's line. Emphasis: only caption groups {caps} (at most {cap} of them).
+
+The outline of the whole part (your scenes are marked ◀):
+{outline}
+
+Keep to it: start and end each of your scenes with the cast where the outline puts it (who, x, pose, heading, set), so the joins with the scenes before and after match; use the big moves it gives your scenes and no other crash_zoom, orbit or whip_pan, and no other low or high camera.
+{notes}{previous}
+Return only the JSON object: {{"shots": [...your scenes' shots, in order], "emphasis": [...]}}. {once}"""
+
+# On the subscription backend a short planning call often wrote its JSON out as text and then again as the answer
+# (3 of 4 scene calls, 27 Nov): about a third more output.
+ONCE = "Write the JSON once, as your answer, with no draft of it before."
+WHOLE_TASK = ('## Your answer\n\nReturn only the JSON object: {"shots": [every shot of the part, in script order], '
+              '"emphasis": [...]}. ' + ONCE)
+
+_QUOTE = re.compile(r"[\"“]([^\"”]{3,}?)[\"”]|(?:^|(?<=[\s(:]))['‘]([^'’\n]{3,}?)['’](?=[\s.,;:!?)]|$)")
+
+
+def note_items(note: str) -> list[str]:
+    """The note's instructions: its lines, and each long line's sentences (never split inside a quote)."""
+    out = []
+    for ln in (note or "").splitlines():
+        ln = ln.strip()
+        if not ln:
+            continue
+        if len(ln) <= 240:
+            out.append(ln)
+            continue
+        hide, show = {".": "\x00", "!": "\x01", "?": "\x02"}, {"\x00": ".", "\x01": "!", "\x02": "?"}
+        masked = list(ln)
+        for m in _QUOTE.finditer(ln):
+            for i in range(m.start(), m.end()):
+                masked[i] = hide.get(masked[i], masked[i])
+        parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"'“‘(])", "".join(masked))
+        out += ["".join(show.get(ch, ch) for ch in p).strip() for p in parts if p.strip()]
+    return out
+
+
+def _words(text: str) -> list[str]:
+    return [w for w in (_norm(x) for x in str(text).split()) if w]
+
+
+def route_note(note: str | None, ctx: dict, previous: dict | None = None) -> dict:
+    """{"global": [items for every scene], "scenes": {scene: [items]}}: an item that quotes a line (fuzzy, by its
+    words), names a scene id or a shot of the previous plan goes to that scene; the rest are general."""
+    out: dict = {"global": [], "scenes": {}}
+    if not note or not note.strip():
+        return out
+    lines = [(e["scene"], _words(e["line"].get("hinglish", ""))) for e in ctx["slim_lines"]]
+    scene_ids = [sc["id"] for sc in ctx["scenes"]]
+    shot_scene = {s.get("id"): s.get("scene") for s in (previous or {}).get("shots") or []}
+    for item in note_items(note):
+        hit: list[str] = []
+        for m in _QUOTE.finditer(item):
+            q = _words(m.group(1) or m.group(2) or "")
+            if not q:
+                continue
+            for sc, lw in lines:
+                joined = " ".join(lw)
+                if " ".join(q) in joined or (len(q) >= 3 and sum(w in lw for w in q) >= 0.8 * len(q)):
+                    hit.append(sc)
+        toks = set(re.findall(r"[\w.\-~]+", item))
+        hit += [sc for sc in scene_ids if sc in toks]
+        hit += [shot_scene[t] for t in toks if t in shot_scene and shot_scene[t]]
+        hit = list(dict.fromkeys(hit))
+        if hit:
+            for sc in hit:
+                out["scenes"].setdefault(sc, []).append(item)
+        else:
+            out["global"].append(item)
+    return out
+
+
+def _outline_rows(outline: dict, mine: set) -> str:
+    rows = []
+    for e in outline.get("scenes") or []:
+        rows.append(("◀ " if e.get("scene") in mine else "  ")
+                    + json.dumps({k: v for k, v in e.items() if k != "notes"}, ensure_ascii=False,
+                                 separators=(",", ":")))
+    return "\n".join(rows)
+
+
+def scene_task(group: list[str], ctx: dict, outline: dict, routed: dict, caps: list[dict],
+               previous_slim: dict | None = None) -> str:
+    """The task section of one scene call."""
+    idx = [e for e in ctx["slim_lines"] if e["scene"] in group]
+    win = {sc: (a, b) for sc, a, b in scene_windows(ctx)}
+    t0, t1 = win[group[0]][0], win[group[-1]][1]
+    mine = [c for c in caps if t0 - 0.01 <= float(c["start"]) < t1 - 0.01]
+    notes = list(routed.get("global") or [])
+    for sc in group:
+        notes += [x for x in (routed.get("scenes") or {}).get(sc, []) if x not in notes]
+    for e in outline.get("scenes") or []:
+        if e.get("scene") in group:
+            notes += [f"({e['scene']}, from the outline) {x}" for x in e.get("notes") or []]
+    note_txt = ("\nThe creator's notes for these scenes (follow them exactly; times are clip seconds):\n"
+                + "\n".join(f"- {x}" for x in notes) + "\n") if notes else ""
+    prev = ""
+    if previous_slim:
+        ps = [s for s in previous_slim.get("shots") or [] if s.get("id") and any(
+            e["n"] == s.get("line") for e in idx)]
+        if ps:
+            prev = ("\nThe previous version of these scenes (change what the notes ask for and keep everything else as "
+                    "it is):\n" + "\n".join(_compact(s) for s in ps) + "\n")
+    caps_txt = f"{mine[0]['id']}–{mine[-1]['id']}" if mine else "(none)"
+    return SCENE_TASK.format(names=", ".join(f"scene {sc}" for sc in group), first=idx[0]["n"], last=idx[-1]["n"],
+                             t0=t0, t1=t1, caps=caps_txt, cap=int(0.4 * len(mine)), outline=_outline_rows(
+                                 outline, set(group)), notes=note_txt, previous=prev, once=ONCE)
+
+
+def boundary_jumps(shots: list[dict]) -> list[dict]:
+    """Where a character jumps at a scene boundary that keeps the setting: the last shot of one scene against the first
+    of the next, for each character in both (pose, x past 0.25, heading). A dip or fade may be a jump in time."""
+    out = []
+    for prev, cur in zip(shots, shots[1:]):
+        if prev.get("scene") == cur.get("scene") or prev.get("setting") != cur.get("setting"):
+            continue
+        before = {c["id"]: c for c in prev.get("characters") or []}
+        for c in cur.get("characters") or []:
+            p = before.get(c["id"])
+            if not p:
+                continue
+            x_end = p.get("x")
+            pose_end = p.get("pose") or "standing"
+            for ac in p.get("actions") or []:
+                if ac.get("kind") == "walk_to" and isinstance(ac.get("x"), (int, float)):
+                    x_end = ac["x"]
+                if ac.get("kind") == "pose_to" and ac.get("pose"):
+                    pose_end = ac["pose"]
+            what = []
+            if (c.get("pose") or "standing") != pose_end:
+                what.append(f"pose {pose_end}->{c.get('pose') or 'standing'}")
+            if (cur.get("angle") == prev.get("angle") and isinstance(x_end, (int, float))
+                    and isinstance(c.get("x"), (int, float)) and abs(c["x"] - x_end) > 0.25):
+                what.append(f"x {x_end:g}->{c['x']:g}")
+            if (c.get("heading") or "camera") != (p.get("heading") or "camera"):
+                what.append(f"heading {p.get('heading')}->{c.get('heading')}")
+            out.append({"at": cur.get("id"), "character": c["id"], "transition": cur.get("transition_in"),
+                        "jumps": what})
+    return out
+
+
+def plan_answer_slim(llm: LLM, inp: dict, ctx: dict, cfg: dict, note: str | None = None,
+                     previous: dict | None = None, say=print, split: str = "whole") -> tuple[dict, dict]:
+    """The storyboard in the slim shape: one call for the whole part (`split` "whole"), or an outline and one call per
+    group of scenes at the same time ("scenes"); joined, expanded and repaired in code, then the targeted retries of
+    plan_answer, each failing share asked again alone. Returns (the full answer, as plan_answer returns it; what went
+    into it: {"shape", "split", "slim", "outline", "groups", "calls", "continuity"}). Raises LLMError when problems
+    that must be fixed are left after the retries."""
+    from reelgen.llm import CacheGate, LLMError
+    slim_ctx(ctx, inp["bible"])
+    kw = dict(model=cfg.get("model_plan", cfg["model_default"]), effort=cfg.get("plan_effort", "medium"),
+              max_tokens=64000, priority="critical")
+    variables = series_prompt_vars(inp["select"], inp["bible"], inp["part"], inp["lines"], ctx, cfg, numbered=True)
+    shared = llm.render_prompt(SLIM_PROMPT, dict(variables, task=""))
+    prev_slim = to_slim(previous, ctx) if previous and previous.get("shots") else None
+    groups = group_scenes(ctx, int(cfg.get("plan_scene_calls_max", SCENE_CALLS_MAX)),
+                          float(cfg.get("plan_scene_slack", SCENE_SLACK))) if split == "scenes" else []
+    if len(groups) <= 1:
+        groups, split = [[sc["id"] for sc in ctx["scenes"]]], "whole"
+    meta: dict = {"shape": "slim", "split": split, "groups": groups, "outline": None, "calls": []}
+    gate = CacheGate()
+
+    def call(task: str, schema: dict, **extra) -> dict | None:
+        meta["calls"].append("plan")
+        try:
+            return llm.ask(SLIM_PROMPT, dict(variables, task=task), schema=schema, retries=0, shared=shared,
+                           cache_gate=gate, **kw, **extra)
+        except LLMError as e:
+            if "failed validation" not in str(e):
+                raise
+            return None
+
+    caps = caption_groups(ctx["words"], cfg)
+    state: dict = {"data": None}
+    if split == "whole":
+        seen: dict = {}
+
+        def check(d: dict) -> None:
+            seen["d"] = d
+            errs, _ = slim_problems(d, ctx)
+            if errs:
+                raise PlanProblems(errs, [])
+        d = call(WHOLE_TASK, SLIM_SCHEMA, validate=check, note=note,
+                 previous=prev_slim if note and prev_slim else None)
+        state["data"] = d if d is not None else seen.get("d")
+        base = llm.render_prompt(SLIM_PROMPT, dict(variables, task=WHOLE_TASK))
+        if note and note.strip():
+            from reelgen.llm import NOTE_SECTION, PREVIOUS_SECTION
+            base += (PREVIOUS_SECTION.format(previous=json.dumps(prev_slim, ensure_ascii=False, indent=1),
+                                             note=note.strip()) if prev_slim else NOTE_SECTION.format(note=note.strip()))
+        bases = {0: base}
+    else:
+        shares = "; ".join(", ".join(g) for g in groups)
+        note_txt = (f"\nThe creator's notes on this storyboard:\n\n{note.strip()}\n") if note and note.strip() else ""
+        say(f"storyboard: outline, then {len(groups)} scene calls at once ({shares})")
+        outline = call(OUTLINE_TASK.format(n=len(groups), shares=shares, note=note_txt), OUTLINE_SLIM_SCHEMA) or {}
+        meta["outline"] = outline
+        routed = route_note(note, ctx, previous)
+        tasks = [scene_task(g, ctx, outline, routed, caps, prev_slim) for g in groups]
+        with ThreadPoolExecutor(max_workers=len(groups)) as pool:
+            pieces = list(pool.map(lambda t: call(t, SLIM_SCHEMA), tasks))
+        meta["pieces"] = [p is not None for p in pieces]
+        # a piece that could not be read is asked again once, alone
+        for gi, p in enumerate(pieces):
+            if p is None:
+                pieces[gi] = call(tasks[gi], SLIM_SCHEMA)
+        joined = {"shots": [], "emphasis": []}
+        log = meta.setdefault("join", [])
+        for g, p in zip(groups, pieces):
+            for s in (p or {}).get("shots") or []:
+                e = {x["n"]: x for x in ctx["slim_lines"]}.get(int(round(_number(s.get("line"), 0))))
+                if e is None or e["scene"] not in g:
+                    _note(log, "join", s, f"starts on line {s.get('line')!r}, outside its share {', '.join(g)}; dropped")
+                    continue
+                joined["shots"].append(s)
+            joined["emphasis"] += (p or {}).get("emphasis") or []
+        state["data"] = joined
+        bases = {gi: llm.render_prompt(SLIM_PROMPT, dict(variables, task=t)) for gi, t in enumerate(tasks)}
+    if state["data"] is None:
+        raise LLMError("s5_plan_slim: the storyboard answer could not be read")
+    group_of = {sc: gi for gi, g in enumerate(groups) for sc in g}
+    errs: list[str] = []
+    for _ in range(FIX_ROUNDS):
+        errs, prepared = slim_problems(state["data"], ctx)
+        if not errs:
+            break
+        full = expand_slim(state["data"], ctx)
+        targets = fix_targets(errs, full, prepared)
+        notes = fix_notes(errs, prepared, ctx)
+        if targets is None and split == "scenes":
+            # a whole-plan problem: a scene nobody covered is asked for again with its share; anything else whole
+            missing = [sc for sc in group_of if sc not in {s.get("scene") for s in full["shots"]}]
+            if missing:
+                for gi in sorted({group_of[sc] for sc in missing}):
+                    p = call(scene_task(groups[gi], ctx, meta["outline"] or {}, route_note(note, ctx, previous),
+                                        caps, prev_slim), SLIM_SCHEMA)
+                    state["data"]["shots"] += (p or {}).get("shots") or []
+                continue
+        say(f"storyboard: {len(errs)} problem(s) left after the code repairs; asking again for "
+            + (f"shots {', '.join(targets)}" if targets else "the whole plan"))
+        if targets is None:
+            whole = bases[0] if split == "whole" else llm.render_prompt(SLIM_PROMPT, dict(variables, task=WHOLE_TASK))
+            d = call_fix(llm, kw, slim_fix_vars(whole, state["data"], errs, None, ctx, notes), SLIM_SCHEMA, meta,
+                         shared)
+            if d and d.get("shots"):
+                state["data"] = d
+            continue
+        sid_scene = {s["id"]: s.get("scene") for s in full["shots"]}
+        by_group: dict = {}
+        for t in targets:
+            by_group.setdefault(group_of.get(sid_scene.get(t), 0), []).append(t)
+
+        def fix_one(item):
+            gi, ts = item
+            mine = [e for e in errs if (_SHOT_ERR.match(e) and _SHOT_ERR.match(e).group(1) in ts)
+                    or (_SCENE_ERR.match(e) and _SCENE_ERR.match(e).group(1) in groups[gi])
+                    or any(t in e for t in ts)] or errs
+            return ts, call_fix(llm, kw, slim_fix_vars(bases.get(gi, bases[0]), state["data"], mine, ts, ctx, notes),
+                                SLIM_FIX_SCHEMA, meta, shared)
+        with ThreadPoolExecutor(max_workers=len(by_group)) as pool:
+            fixed = list(pool.map(fix_one, sorted(by_group.items())))
+        for ts, d in fixed:
+            if d and d.get("shots"):
+                state["data"] = merge_slim(state["data"], d["shots"], ts)
+    else:
+        errs, prepared = slim_problems(state["data"], ctx)
+    if errs and not all(style_rule(e) for e in errs):
+        raise LLMError(f"{SLIM_PROMPT}: the storyboard still has problems after {FIX_ROUNDS} retries: " + "\n".join(errs))
+    if errs:
+        say(f"storyboard: kept with {len(errs)} style warning(s) after {FIX_ROUNDS} retries")
+    meta["slim"] = state["data"]
+    full = expand_slim(state["data"], ctx, meta.setdefault("expand", []))
+    try:
+        meta["continuity"] = boundary_jumps(check_series(copy.deepcopy(full), ctx, warnings=[]))
+    except PlanProblems:
+        meta["continuity"] = None
+    return full, meta
+
+
+def call_fix(llm: LLM, kw: dict, vs: dict, schema: dict, meta: dict, shared: str | None = None) -> dict | None:
+    """One targeted retry (prompts/s5_plan_fix.md, which starts with the planning prompt: `shared` lets it read the
+    cached start); None when its answer can't be read."""
+    from reelgen.llm import LLMError
+    meta.setdefault("calls", []).append("fix")
+    try:
+        return llm.ask("s5_plan_fix", vs, schema=schema, retries=0, shared=shared, **kw)
+    except LLMError as e:
+        if "failed validation" not in str(e):
+            raise
+        return None
+
+
 # ---------------------------------------------------------------- off the drawing path: plan, extras, restage
 # The storyboard is three pieces (ADR 0049, round two): `plan_series` asks the planner (it can run on the kit's plan
 # before every drawing is there: `add_provisional`) and keeps the answer in plan_raw.json; `plan_extras` draws what the
@@ -2688,6 +3598,14 @@ def stage_answer(job: Job, cfg: dict, answer: dict, ctx: dict, inp: dict, extras
     return plan
 
 
+def answer_shape(cfg: dict) -> tuple[str, str]:
+    """(answer shape, split) from the config: ("full", "whole") by default; `plan_split: scenes` plans in the slim
+    shape (the scene calls only speak it)."""
+    shape = "slim" if str(cfg.get("plan_answer") or "full") == "slim" else "full"
+    split = "scenes" if str(cfg.get("plan_split") or "whole") == "scenes" else "whole"
+    return ("slim" if split == "scenes" else shape), split
+
+
 def plan_series(job: Job, cfg: dict, provisional: bool = False, say=None) -> dict:
     """Ask the planner (with its retries) and stage its answer on the drawings the job has; with `provisional` also
     on what the kit plans but has not drawn yet (add_provisional). Writes plan_raw.json (the answer) and plan.json,
@@ -2705,12 +3623,19 @@ def plan_series(job: Job, cfg: dict, provisional: bool = False, say=None) -> dic
         old = job.read_json("plan.json")
         previous = {"shots": old.get("shots") or [], "emphasis": [{"id": c["id"], "word": c.get("emphasis") or ""}
                                                                 for c in old.get("captions") or []]}
-    data = plan_answer(llm, series_prompt_vars(inp["select"], inp["bible"], inp["part"], inp["lines"], ctx, cfg), ctx,
-                       cfg, note=note, previous=previous, say=say)
+    shape, split = answer_shape(cfg)
+    more: dict = {}
+    if shape == "full":
+        data = plan_answer(llm, series_prompt_vars(inp["select"], inp["bible"], inp["part"], inp["lines"], ctx, cfg),
+                           ctx, cfg, note=note, previous=previous, say=say)
+    else:
+        data, meta = plan_answer_slim(llm, inp, ctx, cfg, note=note, previous=previous, say=say, split=split)
+        more = {"shape": meta["shape"], "split": meta["split"], "slim": meta["slim"], "outline": meta["outline"],
+                "groups": meta["groups"], "calls": len(meta["calls"]), "continuity": meta.get("continuity")}
     job.path(EXTRAS_FILE).unlink(missing_ok=True)
     job.write_json(RAW_FILE, {"id": answer_id(data), "answer": data, "provisional_on": bool(provisional),
                               "provisional": ctx.get("provisional") or {},
-                              "timing": timing_key(inp["lines"], inp["envelope"]["duration"]), "note": note})
+                              "timing": timing_key(inp["lines"], inp["envelope"]["duration"]), "note": note, **more})
     plan = stage_answer(job, cfg, data, ctx, inp)
     job.write_json("plan.json", plan)
     return plan
