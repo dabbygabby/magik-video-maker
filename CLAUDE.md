@@ -348,6 +348,17 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > (`teen-seeti`, `nakhun`: captions 116 px, shots at most 3 s). It is a test, not a rule: see
 > `reports/reel-breakdowns/winners-vs-flops.md` for why.
 
+> Decided 2026-11-27 (right the first time, round one, ADR 0051): staging sets the camera of every close-up and
+> medium so the main subject's measured face reaches a target share of the frame (rule `storyboard.framing-sizes`,
+> rulebook v29: close-up 0.20, medium 0.10 / 0.085 / 0.075 for one / two / three people, a medium cuts a standing
+> figure at 0.8, zoom up to 3.0; `reelgen/faces.py` measures faces with the heads); a listener ends mostly in or out
+> of the frame; a shot that cannot reach its target says why (`framing_note`); wide shots, inserts and shots with no
+> cast are unchanged. The shot writer is told the settled camera and puts cards in a screen layer (`k.toScreen`). A
+> disguised speaker is the subject as the figure on screen. A shot that styled an element and never drew it is mended
+> in code (a class found nowhere is still asked again). The studio has a "Make it" button and the run's live timeline
+> on the story page. Measured: the same words went from one 8.1 s opening picture and small figures to eight pictures
+> in 20 s and faces that fill the frame, in 9 min 5 s from locked words.
+
 > Decided 2026-11-27 (the opening's pace, rulebook v28): the series storyboard's `series_shot_min/max` are rule
 > numbers (defaults 1.5 / 6 s), and a look (`style.opening` {seconds, picture_max}) or a story's own `settings` may set
 > `opening_seconds` (0 = no rule) and `opening_picture_max`. A picture is a run of shots joined by `continuous` (a
