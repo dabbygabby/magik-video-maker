@@ -319,6 +319,15 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > the next part follows it (split `vote` card); no follow outro, no twist card. The weekly plan pitches ideas on named
 > templates instead of forcing test formats. Channels without templates are unchanged.
 
+> Decided 2026-11-27 (a reel in under ten minutes, round one, ADR 0049): the animation's page errors go only to the
+> parts that cause them and unloadable fonts are replaced in code; a part whose prompt is unchanged keeps its
+> animation (`compose_reuse`), and `s6_compose.rebuild_page` rebuilds the page with no model call. The storyboard's
+> answer is repaired in code before it is checked (`plan.json` `repairs`), a retry asks only for the failing shots,
+> fidgets are on by default and unplayable gestures are swapped (`acting.playable`). `story.json` is written under a
+> lock (`stories.update_raw`); model calls share one limit per process (`llm_max_concurrent`). The part's copy of the
+> drawings is synced before animating and rendering (`s4_bible.sync_kit`). The music bed follows the story's genre and
+> a series keeps its bed. `scripts/reel_timing.py <story>` shows where a reel's time went.
+
 > Decided 2026-11-27 (a story's own numbers): a story may carry its own rule numbers in `settings` (story.json;
 > `stories.own_settings`, applied last in `story_cfg`, only numbers the config already has), so a change can be tried
 > on one reel before it becomes a rule. First use: the close, fast opening tried in the "Dadi Ke Niyam" reels
