@@ -102,6 +102,13 @@ class StoryTaskResult(BaseModel):
     step: StepName
 
 
+class MakeTaskResult(BaseModel):
+    kind: Literal["make"]
+    id: str
+    status: Literal["done", "failed", "stopped"]
+    failed: list[str] = []
+
+
 class RulesTaskResult(BaseModel):
     kind: Literal["rules"]
     id: str          # "proposals", or the trial's id (decision 0022)
@@ -133,14 +140,14 @@ class Task(BaseModel):
                     "story_cast", "story_kit", "story_voices", "story_sound", "story_retention",
                     "story_storyboard", "story_animate", "story_variant", "story_render", "design_voice", "make_look", "recreate_look", "trace_look",
                     "rules_proposals", "rules_trial", "character_test", "weekly_plan", "weekly_plan_replace",
-                    "scoreboard_read", "scoreboard_youtube"]
+                    "scoreboard_read", "scoreboard_youtube", "story_make"]
     label: str
     status: TaskStatus
     step: str
     created_at: str
     finished_at: str | None = None
     error: str | None = None
-    result: TaskResult | StoryTaskResult | RulesTaskResult | VariantTaskResult | PlanTaskResult | ScoreboardTaskResult | None = None
+    result: TaskResult | StoryTaskResult | MakeTaskResult | RulesTaskResult | VariantTaskResult | PlanTaskResult | ScoreboardTaskResult | None = None
 
 
 class DrawCharacterRequest(BaseModel):
@@ -395,6 +402,7 @@ class StepState(BaseModel):
     note: str | None = None
     updated_at: str | None = None
     approved_at: str | None = None
+    approved_by: str | None = None     # "run" when the unattended run made and approved it
 
 
 class StorySource(BaseModel):
@@ -1421,3 +1429,49 @@ class ChannelOptions(BaseModel):
 
 class SetChannelRequest(BaseModel):
     channel: str | None = None
+
+
+MakeNodeStatus = Literal["waiting", "running", "done", "kept", "failed", "blocked", "missing", "stopped"]
+
+
+class MakeRequest(BaseModel):
+    """Start the unattended run. `from_scratch` ignores what is done; `until` stops after that node (with what it
+    waits for); `only` runs just these nodes (e.g. ["cast"] early, before the script)."""
+    from_scratch: bool = False
+    until: str | None = None
+    only: list[str] | None = None
+
+
+class MakeRunNode(BaseModel):
+    name: str
+    label: str
+    step: str | None = None
+    waits: list[str] = []
+    status: MakeNodeStatus
+    critical: bool = False
+    shape: str | None = None          # "piece" or "whole step" (what make_nodes calls today)
+    started_at: str | None = None
+    ended_at: str | None = None
+    t0: float | None = None           # seconds from the run's start
+    t1: float | None = None
+    seconds: float | None = None
+    attempts: int = 0
+    progress: str | None = None
+    reason: str | None = None         # why it was kept, or why it is blocked
+    error: str | None = None
+    warnings: list[str] = []
+
+
+class MakeRun(BaseModel):
+    story: str
+    task_id: str | None = None
+    status: Literal["running", "done", "failed", "stopped"]
+    started_at: str | None = None
+    finished_at: str | None = None
+    seconds: float | None = None
+    error: str | None = None
+    failed: list[str] = []
+    chain: list[str] = []             # the nodes that set the total, first to last
+    warnings: list[str] = []
+    nodes: list[MakeRunNode] = []
+

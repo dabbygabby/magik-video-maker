@@ -112,6 +112,16 @@ def create(action: str, label: str, params: dict[str, Any], lib: Path | None = N
     return _public(raw)
 
 
+def register(action: str, label: str, params: dict[str, Any], lib: Path | None = None) -> Task:
+    """A task this process runs itself (the CLI's make-it): no worker; it is marked failed if this process dies."""
+    task_id = f"{datetime.now():%Y%m%d-%H%M%S}-{secrets.token_hex(3)}"
+    raw = {"id": task_id, "action": action, "label": label, "status": "running", "step": "Starting",
+           "created_at": _now(), "finished_at": None, "error": None, "result": None, "params": params,
+           "pid": os.getpid()}
+    _write(task_dir(task_id, lib) / "task.json", raw)
+    return _public(raw)
+
+
 def get(task_id: str, lib: Path | None = None) -> Task:
     raw = read_raw(task_id, lib)
     if raw.get("status") in ("queued", "running") and not _alive(raw.get("pid")):

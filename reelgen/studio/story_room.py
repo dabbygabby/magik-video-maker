@@ -94,11 +94,14 @@ def choose_take(story_id: str, req: TakeChoice) -> StoryRoom:
     changed = req.chosen != data.get("chosen") or edited != data.get("edited")
     room_takes.choose(story_id, req.chosen, edited)
     if changed:
-        steps = stories.order(raw)
-        later = steps[steps.index("outline") + 1:]
-        if any(raw["steps"][s]["status"] != "not_started" for s in later):
-            stories.mark_stale(raw, later)
-            stories.save_raw(raw)
+        def stale(fresh: dict[str, Any]) -> bool | None:
+            steps = stories.order(fresh)
+            later = steps[steps.index("outline") + 1:]
+            if not any(fresh["steps"][s]["status"] != "not_started" for s in later):
+                return False
+            stories.mark_stale(fresh, later)
+            return None
+        stories.update_raw(story_id, stale)
     return room_view(story_id)
 
 

@@ -144,6 +144,40 @@ def story_lock(story_id: str):
             fcntl.flock(f, fcntl.LOCK_UN)
 
 
+RUN_LOCK = ".run.lock"     # held by the unattended run (make_run) for as long as it makes the story
+RUN_BUSY = "The unattended run is making this story: wait for it to finish before running a step by hand"
+
+
+@contextmanager
+def run_lock(story_id: str):
+    """Hold the story's run lock (flock, so it goes when the process dies); Conflict when a run holds it."""
+    folder = story_dir(story_id)
+    folder.mkdir(parents=True, exist_ok=True)
+    with open(folder / RUN_LOCK, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Conflict("The unattended run is already making this story") from None
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def run_active(story_id: str) -> bool:
+    """An unattended run holds this story's lock (in any process, this one included)."""
+    path = story_dir(story_id) / RUN_LOCK
+    if not path.is_file():
+        return False
+    with open(path, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        fcntl.flock(f, fcntl.LOCK_UN)
+        return False
+
+
 # ------------------------------------------------------------------------------------------------- ids and sources
 
 
@@ -650,7 +684,7 @@ def _title(raw: dict[str, Any]) -> str:
 
 def _step_states(raw: dict[str, Any]) -> list[StepState]:
     return [StepState(name=n, label=STEP_LABELS[n], **{k: raw["steps"][n].get(k) for k in
-            ("status", "task_id", "error", "note", "updated_at", "approved_at")}) for n in order(raw)]
+            ("status", "task_id", "error", "note", "updated_at", "approved_at", "approved_by")}) for n in order(raw)]
 
 
 def current_step(raw: dict[str, Any]) -> str:
@@ -713,6 +747,8 @@ def run_step(story_id: str, step: str, note: str | None = None, item: dict[str, 
 
     def start(raw: dict[str, Any]) -> None:
         # checked and marked under one lock, so two quick requests can't both start a step
+        if run_active(story_id):
+            raise Conflict(RUN_BUSY)
         if item is not None:
             if item.get("kind") not in ITEM_KINDS.get(step, ()):
                 raise ValueError(f"{STEP_LABELS[step]} can't redo a {item.get('kind')}")
@@ -725,7 +761,8 @@ def run_step(story_id: str, step: str, note: str | None = None, item: dict[str, 
         if raw["steps"][previous]["status"] != "approved":
             raise Conflict(f"Approve {STEP_LABELS[previous]} first")
         raw["steps"][step].update(status="running", task_id=None, note=note, error=None, updated_at=now(),
-                                  approved_at=None)
+                                  approved_at=None, approved_by=None)
+        raw["steps"][step].pop("before_run", None)   # left by an unattended run that never settled it
         if not (step in CHECK_ONLY and item is None):
             steps = order(raw)
             mark_stale(raw, [n for n in steps[steps.index(step) + 1:] if n not in UNAFFECTED.get(step, set())])
@@ -813,6 +850,7 @@ def approve_step(story_id: str, step: str) -> Story:
         if raw["steps"][step]["status"] != "review":
             raise Conflict(f"{STEP_LABELS[step]} isn't waiting for approval")
         stamp = now()
-        raw["steps"][step].update(status="approved", approved_at=stamp, updated_at=stamp)
+        raw["steps"][step].update(status="approved", approved_at=stamp, updated_at=stamp, approved_by=None)
+        raw["steps"][step].pop("before_run", None)
     update_raw(story_id, approve)
     return get_story(story_id)

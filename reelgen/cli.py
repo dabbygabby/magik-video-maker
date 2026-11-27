@@ -110,6 +110,53 @@ def make(
         raise typer.Exit(1)
 
 
+@app.command("make-it")
+def make_it(
+    story: str = typer.Argument(..., help="Studio story id (work/<story>/story.json) with an approved script."),
+    from_scratch: bool = typer.Option(False, "--from-scratch", help="Ignore what is done and make every node again."),
+    until: Optional[str] = typer.Option(None, "--until", help="Stop after this node (and what it waits for)."),
+    only: Optional[list[str]] = typer.Option(None, "--only", help="Run only this node (repeatable), e.g. cast."),
+) -> None:
+    """The unattended run: approved script to rendered reel, every piece started as soon as its inputs exist."""
+    from reelgen.studio import make_run, stories, tasks
+    load_env()
+    console = Console()
+    t0 = time.monotonic()
+
+    def show(event: str, name: str, rec: dict) -> None:
+        console.print(make_run.event_line(event, name, rec, time.monotonic() - t0), highlight=False)
+
+    try:
+        stories.load_raw(story)
+    except KeyError:
+        console.print(f"[red]There is no story {story!r}[/red]")
+        raise typer.Exit(1)
+    task = tasks.register("story_make", f"Make it · {story} (terminal)",
+                          {"story": story, "from_scratch": from_scratch, "until": until, "only": only})
+    try:
+        record = make_run.run(story, load_config(), task_id=task.id, from_scratch=from_scratch, until=until,
+                              only=list(only) if only else None, on_event=show)
+    except (stories.Conflict, ValueError, KeyError) as exc:
+        tasks.update(task.id, status="failed", error=str(exc), finished_at=_now_iso())
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(1)
+    except KeyboardInterrupt:
+        tasks.update(task.id, status="failed", error="Interrupted", finished_at=_now_iso())
+        console.print("[yellow]Interrupted[/yellow]")
+        raise typer.Exit(130)
+    ok = record["status"] == "done"
+    tasks.update(task.id, status="done" if ok else "failed", error=None if ok else record.get("error"),
+                 step="Done" if ok else "Failed", finished_at=_now_iso())
+    console.print()
+    console.print(make_run.timeline(record), highlight=False, markup=False)
+    raise typer.Exit(0 if ok else 1)
+
+
+def _now_iso() -> str:
+    from datetime import datetime
+    return datetime.now().isoformat(timespec="seconds")
+
+
 def _first_line(e: StageFailure) -> str:
     return str(e).split("\n", 1)[0].split(": ", 1)[1] if ": " in str(e).split("\n", 1)[0] else str(e)
 

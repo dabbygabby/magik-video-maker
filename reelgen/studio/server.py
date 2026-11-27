@@ -11,7 +11,7 @@ from reelgen import channels as channels_mod
 from reelgen import rulebook as rulebook_mod
 from reelgen.job import StageError
 from reelgen.studio import (
-    freesound, library, plans_api, templates_api, look_recreate, look_trace, looks, reel_study, rules, stories, story_animation, story_audio, story_design, story_hooks, story_kind, story_outline, story_retention, story_room, story_storyboard, story_variants, story_views, tasks, voices)
+    freesound, library, plans_api, templates_api, look_recreate, look_trace, looks, make_run, reel_study, rules, stories, story_animation, story_audio, story_design, story_hooks, story_kind, story_outline, story_retention, story_room, story_storyboard, story_variants, story_views, tasks, voices)
 from reelgen.studio.scoreboard import router as scoreboard_router
 from reelgen.studio.schemas import (
     Channel,
@@ -67,6 +67,8 @@ from reelgen.studio.schemas import (
     StoryAnimation,
     StoryVariants,
     RenderRequest,
+    MakeRequest,
+    MakeRun,
     StoryStoryboard,
     StoryVoices,
     StorySummary,
@@ -451,6 +453,23 @@ def stories_make_variant(story_id: str, part: int, index: int) -> Task:
 @app.post("/api/stories/{story_id}/render")
 def stories_render(story_id: str, req: RenderRequest) -> Task:
     return story_variants.start_render(story_id, req.part, req.variant)
+
+
+@app.post("/api/stories/{story_id}/make")
+def stories_make(story_id: str, req: MakeRequest | None = None) -> Task:
+    """Start the unattended run (approved script to rendered reel) in a worker."""
+    req = req or MakeRequest()
+    return make_run.start(story_id, from_scratch=req.from_scratch, until=req.until, only=req.only)
+
+
+@app.get("/api/stories/{story_id}/run")
+def stories_run_record(story_id: str) -> MakeRun:
+    """The unattended run's record (run.json), for a progress view."""
+    stories.load_raw(story_id)
+    rec = make_run.read_run(story_id)
+    if rec is None:
+        raise HTTPException(404, "This story has no run yet")
+    return make_run.as_model(rec)
 
 
 @app.get("/api/stories/{story_id}/storyboard")

@@ -1,0 +1,772 @@
+"""The unattended run: one command takes a story from an approved script to a rendered reel, nobody touching it.
+
+The run is a graph of nodes (make_nodes holds what each one calls), run in ONE process on threads, so the
+per-process limit on model calls holds for all of them. Every node starts as soon as the nodes it waits for are
+done. While it runs the story's run lock is held and the steps it makes are `running`, so no step can be started
+by hand. `work/<id>/run.json` records every node: state, times, a fingerprint of its inputs and outputs, errors and
+warnings. Running again keeps what is done and still valid and makes the rest.
+
+A node is still valid when: it finished before, the fingerprint of its inputs (the story files it reads, and the
+output fingerprints of the nodes it waits for) is the same now, and the files it made are still there and, where
+no later node rewrote them, unchanged. A node that fails is tried once more; if it fails again, everything that
+does not need it still finishes, and the run ends failed with that node named.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import threading
+import time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Callable
+
+from reelgen.studio import make_nodes, stories, tasks
+
+RUN_FILE = "run.json"
+
+STEP_OF: dict[str, str | None] = {
+    "cast": "cast", "extras": "kit", "hooks": "hooks", "voices": "voices", "kit_plan": "kit", "sets_props": "kit",
+    "sound_prep": "sound", "storyboard": "storyboard", "plan_extras": "storyboard", "restage": "storyboard",
+    "shots": "animate", "shots_redo": "animate", "sound_mix": "sound", "assemble": "animate", "render": None,
+}
+# model calls on the chain that sets the total take a free slot first (llm.py reads `llm_priority`)
+CRITICAL = {"hooks", "kit_plan", "storyboard", "shots", "shots_redo", "assemble"}
+LABELS = {
+    "cast": "Cast drawings", "extras": "Extra drawings of {cid}", "hooks": "Hooks", "voices": "Voices",
+    "kit_plan": "Kit plan", "sets_props": "Sets and props", "sound_prep": "Sound preparation",
+    "storyboard": "Storyboard plan", "plan_extras": "The plan's extra drawings", "restage": "Restaging",
+    "shots": "Shot animation", "shots_redo": "Stale shots written again", "sound_mix": "Sound mix",
+    "assemble": "Assemble and check", "render": "Render",
+}
+FINISHED = ("done", "kept")
+NOT_MADE = ("failed", "blocked", "missing")
+VOICE_KEYS = {"voice_id", "voices", "voice_take", "voice_note"}      # what Voices writes into script.json
+DRAWING_KEYS = {"svg", "rig", "poses", "views", "design_notes", "library_id", "library_drawings", "hose",
+                "hose_report", "lineup", "drag", "heights", "angles"}
+STORY_FIELDS = ("language", "kind", "channel", "length_s", "length_auto", "mechanic", "settings", "parts", "writer",
+                "look", "from_templates", "template", "genre")
+HARVEST = True       # refresh the library once at the end (tests switch it off)
+
+
+def _now() -> str:
+    return datetime.now().isoformat(timespec="seconds")
+
+
+def _base(name: str) -> str:
+    return name.split(":")[0]
+
+
+def _sha(data: Any) -> str:
+    return hashlib.sha1(json.dumps(data, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()[:16]
+
+
+# --------------------------------------------------------------------------------------------------- fingerprints
+
+
+def _strip(data: Any, keys: set[str]) -> Any:
+    if isinstance(data, dict):
+        return {k: _strip(v, keys) for k, v in data.items() if k not in keys}
+    if isinstance(data, list):
+        return [_strip(v, keys) for v in data]
+    return data
+
+
+def _bible_text(data: dict) -> dict:
+    """The bible without what drawings add to it, so a drawing landing doesn't look like a new story."""
+    return {k: _strip(v, DRAWING_KEYS) for k, v in data.items() if k not in ("props", "previews", "cast_check")}
+
+
+def fingerprint(path: Path) -> str | None:
+    """A file's fingerprint (None when missing). script.json leaves out what Voices writes into it, a design bible
+    what drawings add; a folder is its files' names, sizes and times."""
+    path = Path(path)
+    if path.is_dir():
+        items = sorted((str(p.relative_to(path)), p.stat().st_size, p.stat().st_mtime_ns)
+                       for p in path.rglob("*") if p.is_file())
+        return _sha(items)
+    if not path.is_file():
+        return None
+    if path.suffix == ".json" and (path.name.startswith("script") or path.name == "bible.json"):
+        data = stories.read_json(path)
+        if isinstance(data, dict):
+            return _sha(_bible_text(data) if path.name == "bible.json" else _strip(data, VOICE_KEYS))
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()[:16]
+
+
+def _rel(path: Path) -> str:
+    return stories.rel_path(Path(path))
+
+
+# ---------------------------------------------------------------------------------------------------------- graph
+
+
+@dataclass
+class Node:
+    name: str
+    waits: list[str]
+    step: str | None
+    critical: bool
+    cid: str | None = None
+
+    @property
+    def label(self) -> str:
+        return LABELS[_base(self.name)].format(cid=self.cid)
+
+
+def build_graph(ctx: make_nodes.Ctx, raw: dict[str, Any]) -> dict[str, Node]:
+    """The run's nodes for this story, each with what it waits for."""
+    chars = make_nodes.character_ids(ctx)
+    extras = [f"extras:{c}" for c in chars]
+    after_script = [] if raw.get("writer") == "room" else ["hooks"]   # a classic Hooks step rewrites script.json
+    waits: dict[str, list[str]] = {
+        "cast": [],
+        **{e: ["cast", "kit_plan"] for e in extras},
+        "hooks": [],
+        "voices": list(after_script),
+        "kit_plan": list(after_script),
+        "sound_prep": list(after_script),
+        "sets_props": ["kit_plan"],
+        "storyboard": ["kit_plan", "voices", "cast"],
+        "plan_extras": ["storyboard"],
+        "restage": ["storyboard", "sets_props", *extras, "plan_extras"],
+        "shots": ["storyboard"],
+        "shots_redo": ["shots", "restage"],
+        "sound_mix": ["storyboard", "voices", "sound_prep"],
+        "assemble": ["shots_redo", "sets_props", *extras, "plan_extras", "sound_mix", "cast"],
+        "render": ["assemble"],
+    }
+    for name, more in make_nodes.extra_waits().items():
+        for m in more:
+            for dep in (extras if m == "extras:*" else [m]):
+                if name in waits and dep not in waits[name]:
+                    waits[name].append(dep)
+    graph = {n: Node(n, list(w), STEP_OF[_base(n)], _base(n) in CRITICAL, n.split(":", 1)[1] if ":" in n else None)
+             for n, w in waits.items()}
+    topo_order(graph)       # raises on a cycle
+    return graph
+
+
+def topo_order(graph: dict[str, Node]) -> list[str]:
+    order, seen, busy = [], set(), set()
+
+    def visit(n: str) -> None:
+        if n in seen:
+            return
+        if n in busy:
+            raise ValueError(f"the run's graph has a cycle through {n}")
+        busy.add(n)
+        for d in graph[n].waits:
+            if d in graph:
+                visit(d)
+        busy.discard(n)
+        seen.add(n)
+        order.append(n)
+    for n in graph:
+        visit(n)
+    return order
+
+
+def ancestors(graph: dict[str, Node], names: set[str]) -> set[str]:
+    out, todo = set(), list(names)
+    while todo:
+        n = todo.pop()
+        if n in out:
+            continue
+        out.add(n)
+        todo += [d for d in graph[n].waits if d in graph]
+    return out
+
+
+def _expand(graph: dict[str, Node], names: list[str]) -> set[str]:
+    out = set()
+    for n in names:
+        hit = [g for g in graph if g == n or (n == "extras" and _base(g) == "extras")]
+        if not hit:
+            raise ValueError(f"There is no node {n!r} in the run; nodes: {', '.join(graph)}")
+        out |= set(hit)
+    return out
+
+
+def selection(graph: dict[str, Node], until: str | None, only: list[str] | None) -> set[str]:
+    """The nodes this run makes: all; or `until` and what it waits for; or exactly `only`."""
+    if only:
+        return _expand(graph, only)
+    if until:
+        return ancestors(graph, _expand(graph, [until]))
+    return set(graph)
+
+
+# ------------------------------------------------------------------------------------------------- story steps
+
+
+def _needs_script(nodes: set[str]) -> bool:
+    return any(_base(n) not in ("cast",) for n in nodes)
+
+
+def prepare(story_id: str, nodes: set[str], graph: dict[str, Node], task_id: str | None = None) -> None:
+    """Check the run may start and mark the steps it makes `running` (each remembers how it was, `before_run`),
+    so the step-by-step path refuses while it runs. Steps already marked for this run are left as they are."""
+    steps = sorted({graph[n].step for n in nodes if graph[n].step})
+
+    def mark(raw: dict[str, Any]) -> None:
+        if _needs_script(nodes) and raw["steps"]["script"]["status"] != "approved":
+            raise stories.Conflict("Approve the Script first: the run starts from an approved script")
+        if "cast" in nodes and raw["steps"]["bible"]["status"] != "approved":
+            raise stories.Conflict("Approve the Story bible first: the cast is drawn from it")
+        for name, st in raw["steps"].items():
+            ours = st.get("before_run") is not None and st.get("task_id") in (None, task_id)
+            if st["status"] == "running" and not (name in steps and ours):
+                raise stories.Conflict(f"{stories.STEP_LABELS[name]} is still running")
+        stamp = stories.now()
+        if _needs_script(nodes) and raw["steps"].get("retention", {}).get("status") != "approved":
+            raw["steps"]["retention"].update(status="approved", note="Skipped by the run", error=None,
+                                             updated_at=stamp, approved_at=stamp, approved_by="run")
+        for name in steps:
+            st = raw["steps"][name]
+            if st["status"] != "running":
+                st["before_run"] = {k: st.get(k) for k in ("status", "note", "error", "approved_at", "approved_by")}
+            st.update(status="running", task_id=task_id or st.get("task_id"), error=None,
+                      note="Waiting in the unattended run", updated_at=stamp)
+    stories.update_raw(story_id, mark)
+
+
+def link_task(story_id: str, task_id: str) -> None:
+    """Give the steps a prepared run marked the run's task, so a dead worker's steps are reconciled to failed."""
+    def link(raw: dict[str, Any]) -> bool | None:
+        hit = False
+        for st in raw["steps"].values():
+            if st["status"] == "running" and st.get("before_run") is not None and not st.get("task_id"):
+                st["task_id"], hit = task_id, True
+        return None if hit else False
+    stories.update_raw(story_id, link)
+
+
+def release(story_id: str, task_id: str | None = None) -> None:
+    """Put back the steps a run marked but never settled (it could not start)."""
+    def back(raw: dict[str, Any]) -> bool | None:
+        hit = False
+        for st in raw["steps"].values():
+            if st["status"] == "running" and st.get("before_run") is not None and st.get("task_id") in (None, task_id):
+                st.update(st.pop("before_run"), task_id=None, updated_at=stories.now())
+                hit = True
+        return None if hit else False
+    stories.update_raw(story_id, back)
+
+
+# -------------------------------------------------------------------------------------------------------- the run
+
+
+@dataclass
+class Run:
+    story_id: str
+    cfg: dict
+    graph: dict[str, Node]
+    selected: set[str]
+    task_id: str | None = None
+    from_scratch: bool = False
+    on_event: Callable[[str, str, dict], None] | None = None
+    nodes: dict[str, dict[str, Any]] = field(default_factory=dict)
+    previous: dict[str, dict[str, Any]] = field(default_factory=dict)
+    steps_before: dict[str, dict[str, Any]] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        self._lock = threading.RLock()
+        self._t0 = time.monotonic()
+        self.record: dict[str, Any] = {"story": self.story_id, "task_id": self.task_id, "status": "running",
+                                       "started_at": _now(), "finished_at": None, "seconds": None, "error": None,
+                                       "failed": [], "chain": [], "warnings": [], "shapes": make_nodes.shapes(),
+                                       "selected": sorted(self.selected), "nodes": self.nodes}
+        shapes = self.record["shapes"]
+        needed = ancestors(self.graph, self.selected)
+        for name in topo_order(self.graph):
+            if name not in needed:
+                continue
+            node = self.graph[name]
+            self.nodes[name] = {"name": name, "label": node.label, "step": node.step, "waits": node.waits,
+                                "status": "waiting", "critical": node.critical, "shape": shapes.get(_base(name)),
+                                "runs": name in self.selected, "started_at": None, "ended_at": None, "t0": None,
+                                "t1": None, "seconds": None, "attempts": 0, "progress": None, "reason": None,
+                                "error": None, "warnings": [], "inputs": None, "outputs": {}, "output_key": None,
+                                "made_ts": None}
+
+    # ---- helpers
+    def clock(self) -> float:
+        return round(time.monotonic() - self._t0, 1)
+
+    def path(self) -> Path:
+        return stories.story_dir(self.story_id) / RUN_FILE
+
+    def save(self) -> None:
+        with self._lock:
+            stories.write_json(self.path(), self.record)
+
+    def ctx(self, name: str, step: Callable[[str], None] | None = None) -> make_nodes.Ctx:
+        prio = "critical" if self.graph[name].critical else "background"
+        return make_nodes.Ctx(self.story_id, {**self.cfg, "llm_priority": prio}, step or (lambda t: None),
+                              cid=self.graph[name].cid)
+
+    def emit(self, event: str, name: str) -> None:
+        if self.on_event:
+            try:
+                self.on_event(event, name, dict(self.nodes[name]))
+            except Exception:  # noqa: BLE001 - printing never stops the run
+                pass
+
+    # ---- fingerprints
+    def _external(self, name: str) -> dict[str, Any]:
+        """The story files a node reads that no node of the run makes."""
+        ctx, base = self.ctx(name), _base(name)
+        raw = ctx.raw()
+        S = stories.story_dir(self.story_id)
+        fields = {k: raw.get(k) for k in STORY_FIELDS}
+        bible = lambda: fingerprint(ctx.bible_path())   # noqa: E731
+        script = lambda: fingerprint(S / "script.json")   # noqa: E731
+        hooks = lambda: fingerprint(S / "hooks.json")   # noqa: E731
+        if base in ("cast", "extras"):
+            return {"bible": bible(), "look": raw.get("look")}
+        if base == "hooks":
+            src = S / "script_before_hooks.json"
+            out = {"script": fingerprint(src if src.is_file() else S / "script.json"), "fields": fields}
+            return {**out, "hooks": hooks()} if raw.get("writer") == "room" else out
+        if base == "voices":
+            return {"script": script(), "hooks": hooks(), "voices": fingerprint(S / "voices.json"), "fields": fields}
+        if base == "kit_plan":
+            return {"script": script(), "bible": bible(), "look": raw.get("look")}
+        if base == "sound_prep":
+            return {"script": script(), "bible": bible(), "fields": fields}
+        if base == "storyboard":
+            return {"script": script(), "hooks": hooks(), "fields": fields}
+        if base == "sound_mix":
+            return {"fields": fields}
+        return {}
+
+    def input_key(self, name: str) -> str:
+        deps = {d: self.nodes[d]["output_key"] for d in self.graph[name].waits if d in self.nodes}
+        return _sha({"external": self._external(name), "deps": deps})
+
+    def _outputs(self, name: str) -> dict[str, str | None]:
+        return {_rel(p): fingerprint(p) for p in make_nodes.outputs(name, self.ctx(name))}
+
+    def _finish_fingerprints(self, rec: dict[str, Any], name: str) -> None:
+        rec["outputs"] = self._outputs(name)
+        rec["output_key"] = _sha(rec["outputs"])
+        rec["inputs"] = self.input_key(name)
+        rec["made_ts"] = time.time()
+
+    def _owner(self, path: str) -> str | None:
+        """The node that made this file last (only it checks the file is unchanged; the others that it exists)."""
+        best, at = None, -1.0
+        for n, p in self.previous.items():
+            if (p.get("outputs") or {}).get(path) is not None and float(p.get("made_ts") or 0) >= at:
+                best, at = n, float(p.get("made_ts") or 0)
+        return best
+
+    def _intact(self, name: str, prev: dict[str, Any]) -> bool:
+        for path, fp in (prev.get("outputs") or {}).items():
+            if fp is None:
+                continue
+            now = fingerprint(stories.abs_path(path))
+            if now is None or (self._owner(path) == name and now != fp):
+                return False
+        return True
+
+    def _adoptable(self, name: str) -> bool:
+        """Made by hand (its step approved by the creator since the last run made it, its files there): taken
+        over as done. What the run made itself is judged only by its fingerprints."""
+        if any(self.nodes[d]["status"] != "kept" for d in self.graph[name].waits if d in self.nodes):
+            return False
+        ctx = self.ctx(name)
+        prev = self.previous.get(name)
+        made = datetime.fromtimestamp(float(prev["made_ts"])).isoformat(timespec="seconds") \
+            if prev and prev.get("made_ts") else ""
+        if _base(name) == "render":
+            if prev:
+                return False
+            parts = ctx.parts()
+            for n in parts:
+                folder = ctx.pdir(n)
+                mp4, page = folder / f"{folder.name}.mp4", folder / "composition" / "index.html"
+                if (stories.read_json(folder / "render.json") or {}).get("status") != "done" or not mp4.is_file() \
+                        or not page.is_file() or mp4.stat().st_mtime < page.stat().st_mtime:
+                    return False
+            return bool(parts)
+        step = self.graph[name].step
+        st = self.steps_before.get(step) or {}
+        if not step or st.get("status") != "approved" or st.get("approved_by") == "run":
+            return False
+        if prev and (st.get("approved_at") or "") <= made:
+            return False
+        return all(Path(p).exists() for p in make_nodes.outputs(name, ctx))
+
+    def keep_reason(self, name: str) -> str | None:
+        """Why this node needs no work now, or None."""
+        if _base(name) == "cast" and make_nodes.cast_drawn(self.ctx(name)):
+            return "The cast is drawn"
+        if self.from_scratch:
+            return None
+        prev = self.previous.get(name)
+        if prev and prev.get("status") in FINISHED and prev.get("inputs") == self.input_key(name) \
+                and self._intact(name, prev):
+            return f"Unchanged since {prev.get('ended_at') or 'the last run'}"
+        if self._adoptable(name):
+            return "Made and approved before the run"
+        return None
+
+    # ---- the steps in the studio
+    def settle_step(self, step: str | None) -> None:
+        if not step:
+            return
+        names = [n for n, r in self.nodes.items() if r["step"] == step and r["runs"]]
+        states = [self.nodes[n]["status"] for n in names]
+        if not names or any(s in ("waiting", "running") for s in states):
+            return
+        failed = [self.nodes[n] for n in names if self.nodes[n]["status"] == "failed"]
+        not_made = [self.nodes[n] for n in names if self.nodes[n]["status"] in ("blocked", "missing")]
+        # a step is made only when all of its nodes are: one this run doesn't reach (`until`) leaves it unmade
+        not_made += [{"label": node.label, "reason": f"this run stops before {node.label}"}
+                     for n, node in self.graph.items()
+                     if node.step == step and n not in names
+                     and (self.nodes.get(n) or {}).get("status") not in FINISHED]
+        made = any(s == "done" for s in states)
+        stamp = stories.now()
+        clock = datetime.now().strftime("%H:%M")
+
+        def fn(raw: dict[str, Any]) -> bool | None:
+            st = raw["steps"][step]
+            if st["status"] != "running" or st.get("task_id") not in (self.task_id, None):
+                return False
+            before = st.pop("before_run", None) or {}
+            if failed:
+                st.update(status="failed", error=f"{failed[0]['label']}: {failed[0]['error']}", note=None,
+                          approved_at=None, approved_by=None)
+            elif not_made:
+                was = before.get("status") or "not_started"
+                st.update(status="not_started" if was == "not_started" else "stale", error=None,
+                          note=f"Not made by the run: {not_made[0]['reason']}", approved_at=None, approved_by=None)
+            elif made:
+                st.update(status="approved", error=None, note=f"Made by the run at {clock}", approved_at=stamp,
+                          approved_by="run")
+            elif before.get("status") == "approved":
+                st.update(before)
+            else:
+                st.update(status="approved", error=None, note=f"Checked by the run at {clock}", approved_at=stamp,
+                          approved_by="run")
+            st["updated_at"] = stamp
+            return None
+        stories.update_raw(self.story_id, fn)
+
+    # ---- running nodes
+    def _progress(self, name: str) -> Callable[[str], None]:
+        def step(text: str) -> None:
+            with self._lock:
+                self.nodes[name]["progress"] = str(text)[:200]
+                busy = [r["label"] for r in self.nodes.values() if r["status"] == "running"]
+            if self.task_id:
+                try:
+                    tasks.update(self.task_id, step=" · ".join(busy)[:300] or str(text)[:300])
+                except Exception:  # noqa: BLE001
+                    pass
+        return step
+
+    def _execute(self, name: str) -> dict[str, Any]:
+        """Run one node, trying once more when it fails (on this worker thread)."""
+        last: Exception | None = None
+        for attempt in (1, 2):
+            with self._lock:
+                self.nodes[name]["attempts"] = attempt
+            try:
+                return make_nodes.run(name, self.ctx(name, self._progress(name)))
+            except Exception as exc:  # noqa: BLE001 - retried once, then reported
+                last = exc
+                with self._lock:
+                    if attempt == 1:
+                        self.nodes[name]["warnings"].append(f"Failed once, tried again: {_one_line(exc)}")
+                self.save()
+        raise last  # type: ignore[misc]
+
+    def _start(self, name: str) -> None:
+        with self._lock:
+            rec = self.nodes[name]
+            rec.update(status="running", started_at=_now(), t0=self.clock())
+        self.save()
+        self.emit("start", name)
+
+    def _end(self, name: str, result: dict[str, Any] | None, error: Exception | None) -> None:
+        with self._lock:
+            rec = self.nodes[name]
+            rec.update(ended_at=_now(), t1=self.clock())
+            rec["seconds"] = round(rec["t1"] - rec["t0"], 1)
+            if error is None:
+                try:
+                    self._finish_fingerprints(rec, name)
+                except Exception as exc:  # noqa: BLE001 - outputs we can't read are a failure of the node
+                    error = exc
+            if error is None:
+                rec["status"] = "done"
+                rec["warnings"] += list((result or {}).get("warnings") or [])
+                self.record["warnings"] += [f"{rec['label']}: {w}" for w in (result or {}).get("warnings") or []]
+            else:
+                rec.update(status="failed", error=_one_line(error))
+        self.save()
+        self.emit("end", name)
+        self.settle_step(self.graph[name].step)
+
+    def _keep(self, name: str, reason: str) -> None:
+        with self._lock:
+            rec = self.nodes[name]
+            prev = self.previous.get(name) or {}
+            if reason.startswith("Unchanged") and prev:
+                rec.update(outputs=prev.get("outputs") or {}, output_key=prev.get("output_key"),
+                           inputs=prev.get("inputs"), warnings=list(prev.get("warnings") or []),
+                           made_ts=prev.get("made_ts"))
+            else:
+                self._finish_fingerprints(rec, name)
+            rec.update(status="kept", reason=reason)
+        self.save()
+        self.emit("kept", name)
+        self.settle_step(self.graph[name].step)
+
+    def _block(self, name: str, status: str, reason: str) -> None:
+        with self._lock:
+            self.nodes[name].update(status=status, reason=reason)
+        self.save()
+        self.emit(status, name)
+        self.settle_step(self.graph[name].step)
+
+    def execute(self) -> dict[str, Any]:
+        pending = [n for n in topo_order(self.graph) if n in self.nodes]
+        running: dict[Any, str] = {}
+        with ThreadPoolExecutor(max_workers=max(1, len(self.selected))) as pool:
+            while pending or running:
+                moved = True
+                while moved:
+                    moved = False
+                    for name in list(pending):
+                        deps = [d for d in self.graph[name].waits if d in self.nodes]
+                        bad = [d for d in deps if self.nodes[d]["status"] in NOT_MADE]
+                        if bad:
+                            pending.remove(name)
+                            self._block(name, "blocked", f"waits for {self.nodes[bad[0]]['label']}, which was not made")
+                            moved = True
+                            continue
+                        if not all(self.nodes[d]["status"] in FINISHED for d in deps):
+                            continue
+                        pending.remove(name)
+                        moved = True
+                        try:
+                            reason = self.keep_reason(name)
+                        except Exception as exc:  # noqa: BLE001 - can't judge it: make it
+                            reason = None
+                            self.nodes[name]["warnings"].append(f"Couldn't check the last run: {_one_line(exc)}")
+                        if reason:
+                            self._keep(name, reason)
+                        elif not self.nodes[name]["runs"]:
+                            self._block(name, "missing", "not made yet, and this run doesn't make it")
+                        else:
+                            self._start(name)
+                            running[pool.submit(self._execute, name)] = name
+                if not running:
+                    break
+                done, _ = wait(list(running), return_when=FIRST_COMPLETED)
+                for fut in done:
+                    name = running.pop(fut)
+                    try:
+                        self._end(name, fut.result(), None)
+                    except Exception as exc:  # noqa: BLE001
+                        self._end(name, None, exc)
+        return self.finish()
+
+    def crashed(self, exc: BaseException) -> None:
+        """The run itself stopped (not one node): what was running failed, the rest is not made."""
+        why = f"The run stopped: {_one_line(exc)}"
+        with self._lock:
+            for rec in self.nodes.values():
+                if rec["status"] == "running":
+                    rec.update(status="failed", error=why, ended_at=_now(), t1=self.clock())
+                elif rec["status"] == "waiting":
+                    rec.update(status="blocked", reason="the run stopped")
+            self.record.update(status="failed", error=why, finished_at=_now(), seconds=self.clock(),
+                               failed=[n for n, r in self.nodes.items() if r["status"] == "failed"])
+        self.save()
+        for step in {r["step"] for r in self.nodes.values() if r["step"]}:
+            try:
+                self.settle_step(step)
+            except Exception:  # noqa: BLE001 - release() below puts back whatever is left
+                pass
+
+    def finish(self) -> dict[str, Any]:
+        with self._lock:
+            failed = [n for n, r in self.nodes.items() if r["status"] == "failed"]
+            missing = [n for n, r in self.nodes.items() if r["status"] in ("blocked", "missing") and r["runs"]]
+            self.record.update(finished_at=_now(), seconds=self.clock(), failed=failed, chain=critical_chain(self.nodes))
+            if failed:
+                r = self.nodes[failed[0]]
+                self.record.update(status="failed", error=f"{r['label']} failed: {r['error']}")
+            elif missing:
+                r = self.nodes[missing[0]]
+                self.record.update(status="failed", error=f"{r['label']} was not made: {r['reason']}")
+            else:
+                self.record["status"] = "done"
+        self.save()
+        for step in {r["step"] for r in self.nodes.values() if r["step"]}:
+            self.settle_step(step)
+        return self.record
+
+
+def _one_line(exc: BaseException) -> str:
+    return " ".join(str(exc).split())[:600] or type(exc).__name__
+
+
+def critical_chain(nodes: dict[str, dict[str, Any]]) -> list[str]:
+    """The nodes that set the total: from the one that ended last, back through what each waited for longest."""
+    ran = {n: r for n, r in nodes.items() if r.get("t1") is not None}
+    if not ran:
+        return []
+    cur = max(ran, key=lambda n: ran[n]["t1"])
+    chain = [cur]
+    while True:
+        deps = [d for d in ran[cur]["waits"] if d in ran]
+        if not deps:
+            break
+        cur = max(deps, key=lambda d: ran[d]["t1"])
+        chain.append(cur)
+    return chain[::-1]
+
+
+# ------------------------------------------------------------------------------------------------------- entries
+
+
+def read_run(story_id: str) -> dict[str, Any] | None:
+    data = stories.read_json(stories.story_dir(story_id) / RUN_FILE)
+    return data if isinstance(data, dict) else None
+
+
+def _plan(story_id: str, cfg: dict, until: str | None, only: list[str] | None
+          ) -> tuple[dict[str, Any], dict, dict[str, Node], set[str]]:
+    raw = stories.load_raw(story_id)
+    scfg = stories.story_cfg(cfg, raw)
+    graph = build_graph(make_nodes.Ctx(story_id, scfg), raw)
+    return raw, scfg, graph, selection(graph, until, only)
+
+
+def run(story_id: str, cfg: dict | None = None, *, task_id: str | None = None, from_scratch: bool = False,
+        until: str | None = None, only: list[str] | None = None,
+        on_event: Callable[[str, str, dict], None] | None = None) -> dict[str, Any]:
+    """Make the story (or the chosen nodes) with nobody touching it; returns the run record (run.json)."""
+    if cfg is None:
+        from reelgen.config import load_config
+        cfg = load_config()
+    with stories.run_lock(story_id):
+        try:
+            raw, scfg, graph, selected = _plan(story_id, cfg, until, only)
+            prepare(story_id, selected, graph, task_id)
+        except Exception:
+            release(story_id, task_id)
+            raise
+        before = {n: dict(st.get("before_run") or st) for n, st in stories.load_raw(story_id)["steps"].items()}
+        last = read_run(story_id) or {}
+        r = Run(story_id, scfg, graph, selected, task_id=task_id, from_scratch=from_scratch, on_event=on_event,
+                previous={} if from_scratch else dict(last.get("nodes") or {}), steps_before=before)
+        try:
+            record = r.execute()
+        except BaseException as exc:
+            r.crashed(exc)
+            raise
+        finally:
+            release(story_id, task_id)     # nothing marked by this run stays `running`
+    if HARVEST:
+        try:
+            from reelgen.studio import library
+            library.harvest()
+        except Exception as exc:  # noqa: BLE001 - the work is made; a library refresh can be retried
+            print(f"library harvest after the run failed: {exc}", flush=True)
+    return record
+
+
+def start(story_id: str, from_scratch: bool = False, until: str | None = None, only: list[str] | None = None):
+    """Start the run in a worker (the studio's "Make it"); returns the task."""
+    from reelgen.config import load_config
+    if stories.run_active(story_id):
+        raise stories.Conflict(stories.RUN_BUSY)
+    raw, _cfg, graph, selected = _plan(story_id, load_config(), until, only)
+    prepare(story_id, selected, graph)
+    title = stories._title(raw)
+    try:
+        task = tasks.create("story_make", f"Make it · {title}",
+                            {"story": story_id, "from_scratch": from_scratch, "until": until, "only": only})
+    except Exception:
+        release(story_id)
+        raise
+    link_task(story_id, task.id)
+    return task
+
+
+def run_task(task: dict, cfg: dict, step: Callable[[str], None]) -> dict[str, Any]:
+    """The worker's `story_make` action."""
+    from reelgen.job import StageError
+    p = task["params"]
+    step("Starting the run")
+    record = run(p["story"], cfg, task_id=task["id"], from_scratch=bool(p.get("from_scratch")),
+                 until=p.get("until"), only=p.get("only"))
+    if record["status"] != "done":
+        raise StageError(record.get("error") or "The run failed")
+    return {"kind": "make", "id": p["story"], "status": "done", "failed": []}
+
+
+# ------------------------------------------------------------------------------------------------------ timeline
+
+
+def mmss(sec: float | None) -> str:
+    if sec is None:
+        return "-"
+    sec = max(0.0, float(sec))
+    return f"{int(sec // 60)}:{sec % 60:04.1f}"
+
+
+def event_line(event: str, name: str, rec: dict[str, Any], clock: float) -> str:
+    label = rec.get("label") or name
+    if event == "start":
+        return f"{mmss(clock):>7}  start  {label}"
+    if event == "end":
+        what = "done " if rec.get("status") == "done" else "FAIL "
+        extra = f"  {rec.get('error')}" if rec.get("status") == "failed" else ""
+        warn = f"  ({len(rec.get('warnings') or [])} warning(s))" if rec.get("warnings") else ""
+        return f"{mmss(clock):>7}  {what} {label}  {rec.get('seconds')} s{warn}{extra}"
+    return f"{mmss(clock):>7}  {event:<5}  {label}  {rec.get('reason') or ''}".rstrip()
+
+
+def timeline(record: dict[str, Any]) -> str:
+    """The run as a table (each node's start, end and seconds), the chain that set the total, and the total."""
+    nodes = record.get("nodes") or {}
+    rows = sorted(nodes.values(), key=lambda r: (r.get("t0") is None, r.get("t0") or 0, r["name"]))
+    w = max([len(r.get("label") or r["name"]) for r in rows] + [4])
+    out = [f"| {'Node':<{w}} | Start   | End     | Seconds | State   |", f"|{'-' * (w + 2)}|---------|---------|---------|---------|"]
+    for r in rows:
+        secs = "-" if r.get("seconds") is None else f"{r['seconds']:.1f}"
+        out.append(f"| {r.get('label') or r['name']:<{w}} | {mmss(r.get('t0')):>7} | {mmss(r.get('t1')):>7} "
+                   f"| {secs:>7} | {r['status']:<7} |")
+    chain = record.get("chain") or []
+    out.append("")
+    out.append("Chain that set the total: " + (" -> ".join(nodes[n].get("label") or n for n in chain) or "-"))
+    out.append(f"Total: {mmss(record.get('seconds'))}  ({record.get('status')})")
+    if record.get("error"):
+        out.append(f"Error: {record['error']}")
+    for wtext in record.get("warnings") or []:
+        out.append(f"Warning: {wtext}")
+    return "\n".join(out)
+
+
+def as_model(record: dict[str, Any]):
+    """run.json as the API's MakeRun (nodes in the order they started)."""
+    from reelgen.studio.schemas import MakeRun, MakeRunNode
+    keys = MakeRunNode.model_fields
+    nodes = sorted((record.get("nodes") or {}).values(), key=lambda r: (r.get("t0") is None, r.get("t0") or 0))
+    return MakeRun(**{k: record.get(k) for k in MakeRun.model_fields if k != "nodes" and record.get(k) is not None},
+                   nodes=[MakeRunNode(**{k: r.get(k) for k in keys if r.get(k) is not None}) for r in nodes])

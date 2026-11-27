@@ -10,7 +10,7 @@ from reelgen.config import load_config, load_env
 from reelgen.job import StageError
 from reelgen.scoreboard import jobs as scoreboard_jobs
 from reelgen.studio import (
-    drawing, look_recreate, look_trace, library, looks, proposals, story_audio, story_design, story_steps,
+    drawing, look_recreate, look_trace, library, looks, make_run, proposals, story_audio, story_design, story_steps,
     story_variants, tasks)
 
 
@@ -72,7 +72,7 @@ def main(task_id: str) -> None:
                    "recreate_look": look_recreate.recreate_look, "trace_look": look_trace.trace_look,
                    "rules_proposals": proposals.run_refresh, "rules_trial": proposals.run_trial,
                    "story_variant": story_variants.run_variant_task, "story_render": story_variants.run_render_task,
-                   "character_test": story_design.run_character_test,
+                   "character_test": story_design.run_character_test, "story_make": make_run.run_task,
                    "templates_add": run_templates_add, "template_reread": run_template_reread,
                    "weekly_plan": run_weekly_plan, "weekly_plan_replace": run_weekly_plan_replace,
                    "scoreboard_read": scoreboard_jobs.run_read_task, "scoreboard_youtube": scoreboard_jobs.run_youtube_task,

@@ -58,8 +58,8 @@ def _reapply(raw: dict[str, Any], hooks: dict[str, Any], before: dict[str, Any],
     check = hooks_check(before, {c["id"] for c in bible.get("characters") or []}, cfg, lang.normalise(raw.get("language")))
     check(hooks)   # every variant still obeys the rules (raises ValueError with the problems)
     write_hooks(folder, before, hooks, check.advice, cfg)
-    stories.mark_stale(raw, stories.STEPS[stories.STEPS.index(STEP) + 1:])
-    stories.save_raw(raw)
+    later = stories.STEPS[stories.STEPS.index(STEP) + 1:]
+    stories.update_raw(raw["id"], lambda fresh: stories.mark_stale(fresh, later))
 
 
 def _guard(raw: dict[str, Any]) -> None:
