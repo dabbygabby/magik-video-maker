@@ -123,6 +123,7 @@ animate_renders: true
 # props and the low/high camera drawings at medium were about 55% faster and looked the same. Character front
 # drawings and set angles stay at high (sets came out visibly simpler at medium; fronts were not tried).
 draw_effort:
+  set_angle: medium   # places too (the creator's yes on reports/speed/less-thinking-places.png, 27 Nov)
   pose_svg: medium
   view_svg: medium
   prop_svg: medium
