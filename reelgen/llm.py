@@ -68,6 +68,20 @@ PREVIOUS_SECTION = ("\n\n## The previous version\n\n```json\n{previous}\n```\n\n
                     "version as it is (names, wording, choices), while still following every rule above.\n")
 
 
+def main_model(model_usage: Any, requested: str) -> str:
+    """The model that wrote the answer: the modelUsage entry with the most output tokens (the CLI also lists small
+    helper models it used for housekeeping). Falls back to the requested model when there are no counts."""
+    best, best_n = None, 0
+    if isinstance(model_usage, dict):
+        for name, u in model_usage.items():
+            if not isinstance(u, dict):
+                continue
+            n = u.get("outputTokens", u.get("output_tokens", 0))
+            if isinstance(n, (int, float)) and n > best_n:
+                best, best_n = name, n
+    return best or requested
+
+
 class LLM:
     def __init__(self, cfg: dict, log_dir: Path):
         load_env()
@@ -226,7 +240,7 @@ class LLM:
             text = str(result.get("result") or "")
         mu = result.get("modelUsage") or {}
         return {"text": text, "stop_reason": "end_turn", "stop_details": None, "usage": result.get("usage"),
-                "served_by": next(iter(mu), model), "request_id": result.get("session_id"),
+                "served_by": main_model(mu, model), "request_id": result.get("session_id"),
                 "list_cost_usd": result.get("total_cost_usd")}
 
     def _call(self, model, effort, schema, max_tokens, system, content, rec):
