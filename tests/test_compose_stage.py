@@ -163,12 +163,23 @@ def test_runtime_error_that_cant_be_placed_goes_to_every_shot(job, stub):
     assert sorted(f[1]["part"] for f in fixes) == ["shot s1", "shot s2"]
 
 
-def test_errors_persist(job, stub):
-    stub.check_results = [ERR, ERR, ERR]
+def test_a_part_still_blamed_after_the_last_round_plays_plain(job, stub):
+    stub.check_results = [ERR, ERR, ERR, OK]
+    s6_compose.run(job, CFG)
+    assert [a[1]["part"] for a in stub.asks if a[0] == "s6_fix_part"] == ["shot s2", "shot s2"]
+    assert stub.kept == [0, 1, 2, 3]
+    c = job.read_json("compose.json")
+    assert [w["part"] for w in c["part_warnings"]] == ["shot s2"] and "kaput" in c["part_warnings"][0]["reason"]
+    assert c["warnings"][0]["code"] == "part_fallback"
+    last = stub.creatives[-1]["shots"]
+    assert next(s for s in last if s["id"] == "s2")["js"] == ""
+
+
+def test_errors_that_stay_with_the_part_plain_fail_the_page(job, stub):
+    stub.check_results = [ERR] * 5
     with pytest.raises(StageError, match="kaput"):
         s6_compose.run(job, CFG)
     assert [a[1]["part"] for a in stub.asks if a[0] == "s6_fix_part"] == ["shot s2", "shot s2"]
-    assert stub.kept == [0, 1, 2]
     assert not job.path("compose.json").exists()
     assert job.path("composition/index.html").exists()
 

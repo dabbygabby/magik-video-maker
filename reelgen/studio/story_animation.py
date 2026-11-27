@@ -18,7 +18,7 @@ from reelgen.job import Job, StageError
 from reelgen.llm import LLM
 from reelgen.stages import s6_compose, s7_qa
 from reelgen.studio import stories
-from reelgen.studio.schemas import AnimationPart, AnimationShot, StoryAnimation
+from reelgen.studio.schemas import AnimationPart, AnimationShot, RetentionCheck, StoryAnimation
 from reelgen.studio.story_storyboard import _pdir, _script_parts, _url
 
 Step = Callable[[str], None]
@@ -190,6 +190,22 @@ def run_animation(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[s
         raise StageError("Couldn't animate " + "; ".join(errors))
 
 
+def fallback_checks(comp: dict) -> list[RetentionCheck]:
+    """The parts the animation step had to play on a fallback (compose.json `part_warnings`), as warnings on the
+    Animation step: which shot or setting, what it plays instead, and why."""
+    out = []
+    for w in comp.get("part_warnings") or []:
+        if not isinstance(w, dict) or not w.get("part"):
+            continue
+        part = str(w["part"])
+        out.append(RetentionCheck(
+            id=f"compose.fallback.{part.replace(' ', '.')}", title=f"{part.capitalize()} {w.get('fallback') or 'played plain'}",
+            status="warn", detail=str(w.get("reason") or "")[:600],
+            why="Its animation code kept failing the check, so the shot plays without it (characters, captions and "
+                "camera still play). Redo the shot to try again."))
+    return out
+
+
 def animation_view(story_id: str) -> StoryAnimation:
     out = []
     for p in _script_parts(story_id):
@@ -206,6 +222,7 @@ def animation_view(story_id: str) -> StoryAnimation:
                      for s in plan.get("shots") or []]
             checks = rule_checks.animation_checks(plan, _measured(pdir), plan.get("reel_kind"),
                                                   plan.get("rulebook_version"), cfg=load_config())
+        checks = fallback_checks(comp) + list(checks)
         out.append(AnimationPart(
             part=n, title=p.get("title", ""),
             duration=float(env["duration"]) if isinstance(env, dict) and env.get("duration") is not None else None,

@@ -276,6 +276,21 @@ def _origin_problems(sid: str, js: str) -> list[str]:
     return out
 
 
+_CODE_TEXT = re.compile(r"\bk\s*\.\s*(?:el|all|m|actor|part|act|anchor)\s*\(|\btl\s*\.\s*(?:to|from|fromTo|set)\s*\(")
+
+
+def _code_in_markup_problems(where: str, text) -> list[str]:
+    """A markup field that holds the shot's JavaScript (seen: fx answered with the js again) would print the code
+    on screen as text."""
+    if not isinstance(text, str) or not text.strip():
+        return []
+    outside = re.sub(r"<(script|style)\b.*?</\1>", "", text, flags=re.S | re.I)
+    outside = re.sub(r"<[^>]*>", " ", outside)
+    if _CODE_TEXT.search(outside):
+        return [f"{where}: holds JavaScript, not markup (the code goes in js; this field takes elements only)"]
+    return []
+
+
 def _placeholder_problems(where: str, text) -> list[str]:
     if not isinstance(text, str) or not text.strip():
         return []
@@ -703,6 +718,8 @@ def part_problems(kind: str, part_id: str, part: dict, extra_markup: str = "", c
         probs += actor_move_problems(sid, js)
         for f in ("props", "fg", "fx", "css"):
             probs += _placeholder_problems(f"shot {sid} {f}", part.get(f))
+            if f != "css":
+                probs += _code_in_markup_problems(f"shot {sid} {f}", part.get(f))
             probs += font_problems(f"shot {sid} {f}", part.get(f), "css" if f == "css" else "html")
         probs += _placeholder_problems(f"shot {sid} js", js)
         probs += font_problems(f"shot {sid} js", js, "js")
@@ -1639,7 +1656,9 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         tq = ((bc or {}).get("views") or {}).get(view) if (view != "front" and pose == "standing") else None
         key = (cid, pose, view if tq else "front")
         rig_key = f"{cid}/{view}" if tq else cid
-        rigged = rig_key in hoses and (bool(tq) or pose in rigmod.stance_names(hoses[cid]))
+        # which rig plays this drawing is acting.rig_key's rule, the one the planner checks its gestures with; the
+        # rig file must also have loaded
+        rigged = rig_key in hoses and acting.rig_key(bc, pose, view if tq else "front") == rig_key
         if hd:                                    # drawn from that height: its own entry, rig and cache slot
             tq, key, rig_key, rigged = hd["e"], (cid, pose, view, height), hd["hk"], hd["rigged"]
         if key not in svgs:
@@ -1672,7 +1691,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                     if arm not in hands and arm in piv and arm in base["hands"] and arm in base["pivots"]:
                         hands[arm] = [piv[arm][0] + base["hands"][arm][0] - base["pivots"][arm][0],
                                       piv[arm][1] + base["hands"][arm][1] - base["pivots"][arm][1]]
-            if tq and not hd and rigged and not rigmod.fits(hoses[rig_key], svgs[key]):
+            if tq and not hd and rigged and not acting.playable(
+                    bc, rigmod.gesture_names()[0], pose, view, {rig_key: rigmod.fits(hoses[rig_key], svgs[key])}):
                 rigged = False                       # the angle was redrawn after it was rigged: play the drawing
             infos[key] = {"pivots": piv, "hands": hands, "vb": vb, "ground": ground, "rig": rigged,
                           "rig_key": rig_key if rigged else None, "height_drawn": bool(hd)}

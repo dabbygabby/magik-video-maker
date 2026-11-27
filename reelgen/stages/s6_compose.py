@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib
+import inspect
 import json
 import re
 import shutil
@@ -18,7 +19,7 @@ from reelgen import composer as shell
 from reelgen import render, rulebook
 from reelgen.config import ROOT
 from reelgen.job import Job, StageError, rel
-from reelgen.llm import LLM
+from reelgen.llm import LLM, LLMError
 
 NAME = "compose"
 OUTPUTS = ["composition/index.html", "compose.json"]
@@ -71,10 +72,51 @@ def _keep_markup(new: dict, previous: dict | None) -> None:
             new[k] = old
 
 
+# The prompt variables that are the same for every part of a run: the kit document, the story and style text, the
+# motion rules. They lead each prompt, so a shared prompt-cache entry can hold them (see prompt_split).
+SHARED_VARS = ("kit", "story", "style", "motion_rules")
+_PLACEHOLDER = re.compile(r"\{\{(rules:)?([\w.:-]+)\}\}")
+
+
+def prompt_split(llm, name: str, variables: dict) -> tuple[str, str]:
+    """(shared, own) of one part call's prompt, with shared + own exactly the prompt the model is sent. `shared` is
+    the template up to the paragraph holding its first per-part variable (or rules slot), filled with SHARED_VARS
+    only, so it is identical for every part of a run; `own` is the rest. ("", whole prompt) when the template can't
+    be split that way."""
+    full = llm.render_prompt(name, variables)
+    p = ROOT / "prompts" / f"{name}.md"
+    try:
+        raw = p.read_text()
+    except OSError:
+        return "", full
+    cut = min((m.start() for m in _PLACEHOLDER.finditer(raw) if m.group(1) or m.group(2) not in SHARED_VARS),
+              default=len(raw))
+    para = raw.rfind("\n\n", 0, cut)
+    cut = para + 2 if para >= 0 else 0
+    shared = raw[:cut]
+    for k in SHARED_VARS:
+        if k in variables:
+            v = variables[k]
+            shared = shared.replace("{{" + k + "}}", v if isinstance(v, str) else json.dumps(v, ensure_ascii=False, indent=2))
+    if not shared or _PLACEHOLDER.search(shared) or not full.startswith(shared):
+        return "", full
+    return shared, full[len(shared):]
+
+
+class PartRejected(LLMError):
+    """A part call whose every answer failed the part check (or that failed outright). `data` is the last rejected
+    answer (None when the call itself failed), `problems` what the check said about it."""
+
+    def __init__(self, message: str, data: dict | None = None, problems: list[str] | None = None):
+        super().__init__(message)
+        self.data, self.problems = data, list(problems or [])
+
+
 def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kind: str,
               part_id: str, part_problems, cache_dir: Path | None = None, note: str | None = None) -> tuple[dict, dict]:
-    """One part call. Returns (data, {"seconds", "attempts"}). With `cache_dir`, a part already answered for
-    the exact same prompt in an unfinished compose run is reused (see run: crash-resume only)."""
+    """One part call. Returns (data, {"seconds", "attempts", "shared_chars"}); raises PartRejected when every answer
+    failed the part check (carrying the last one). With `cache_dir`, a part already answered for the exact same
+    prompt in an unfinished compose run is reused (see run: crash-resume only)."""
     cfile = key = None
     if cache_dir is not None:
         key = part_cache_key(cfg, llm.render_prompt(name, variables) + (f"\n\nNOTE: {note}" if note else ""))
@@ -86,6 +128,7 @@ def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kin
         if hit and hit.get("key") == key and not part_problems(kind, part_id, shell.tidy_part(kind, part_id, hit["data"])):
             return hit["data"], {"seconds": 0, "attempts": 0, "cached": True}
     attempts = [0]
+    rejected: dict = {}
     previous = variables.get("previous") if isinstance(variables.get("previous"), dict) else None
 
     def validate(d):
@@ -94,18 +137,68 @@ def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kin
         shell.tidy_part(kind, part_id, d)      # fonts and CSS scope are mended in code, never sent back to the model
         probs = part_problems(kind, part_id, d)
         if probs:
+            rejected.update(data=json.loads(json.dumps(d)), problems=probs)
             raise ValueError("\n".join(probs))
 
+    shared, _own = prompt_split(llm, name, variables)
+    ask_kw = {}
+    # the shared prefix goes to the model as its own cacheable block once llm.ask takes it (`shared=`); the text the
+    # model reads is the same either way (shared + own)
+    try:
+        takes_shared = "shared" in inspect.signature(llm.ask).parameters
+    except (TypeError, ValueError):
+        takes_shared = False
+    if shared and takes_shared:
+        ask_kw["shared"] = shared
     t0 = time.time()
-    data = llm.ask(name, variables, schema=schema, model=cfg["model_compose"],
-                   effort=cfg.get("compose_effort", "medium"), max_tokens=64000,
-                   validate=validate, retries=1, note=note)
+    try:
+        data = llm.ask(name, variables, schema=schema, model=cfg["model_compose"],
+                       effort=cfg.get("compose_effort", "medium"), max_tokens=64000,
+                       validate=validate, retries=1, note=note, **ask_kw)
+    except LLMError as e:
+        raise PartRejected(str(e), rejected.get("data"), rejected.get("problems")) from e
     if isinstance(data, dict):
         _keep_markup(data, previous)
         shell.tidy_part(kind, part_id, data)   # the same mending, in case a backend hands back a copy
     if cfile is not None:
         cfile.write_text(json.dumps({"key": key, "data": data}, ensure_ascii=False))
-    return data, {"seconds": round(time.time() - t0, 1), "attempts": max(attempts[0], 1)}
+    return data, {"seconds": round(time.time() - t0, 1), "attempts": max(attempts[0], 1), "shared_chars": len(shared)}
+
+
+# ---------------------------------------------------------------- one bad part never stops the step
+_MISSING = re.compile(r"k lookup '([^']*)' finds nothing: (.+?) is not in this shot")
+
+
+def plain_part(kind: str, reason: str = "") -> dict:
+    """A part with no creative code: the shell still plays the set, characters, captions, camera and transitions."""
+    note = f"plain ({reason})" if reason else "plain"
+    return {"css": "", "html": "", "notes": note} if kind == "setting" else \
+        {"props": "", "fg": "", "fx": "", "js": "", "css": "", "notes": note}
+
+
+def salvage_part(kind: str, part_id: str, rejected: dict | None, problems: list[str], part_problems) -> tuple[dict, str]:
+    """The best part we can play for an answer the part check rejected: ("stubbed") the answer itself when its only
+    problems are lookups of classes its markup lacks, with an empty element of each class added to its fx layer
+    (the code then animates nothing there, exactly as if the lookup had been dropped, and nothing else changes);
+    else ("plain") no creative code at all."""
+    if kind == "shot" and isinstance(rejected, dict) and problems and all(_MISSING.search(p) for p in problems):
+        stubs = []
+        for p in problems:
+            names = [t.strip() for t in _MISSING.search(p).group(2).split(",")]
+            if not all(re.fullmatch(r"\.[\w-]+", n) for n in names):
+                stubs = None                   # an id or anything else: no stub can stand in for it safely
+                break
+            inner = ""
+            for n in reversed(names):          # '.a .b' with both missing: b inside a
+                inner = f'<i class="{n[1:]}" aria-hidden="true">{inner}</i>'
+            if inner not in stubs:             # the same lookup reported twice gets one stand-in
+                stubs.append(inner)
+        if stubs:
+            data = json.loads(json.dumps(rejected))
+            data["fx"] = (data.get("fx") or "") + "".join(stubs)
+            if not part_problems(kind, part_id, data):
+                return data, "stubbed"
+    return plain_part(kind, "; ".join(problems)[:300] if problems else ""), "plain"
 
 
 def _parallel(jobs: list, fn, say, label, workers: int = 8) -> list:
@@ -600,15 +693,57 @@ def run(job: Job, cfg: dict) -> None:
             reuse, hits = False, {}
             say("compose: nothing changed since the last run, so every part is redone (fresh visuals)")
 
+    part_warnings: list[dict] = []           # parts that play a fallback, with why (compose.json, the studio)
+    call_failures: list[str] = []            # parts whose call failed outright (no answer to judge)
+    rejected_dir = job.path("compose_parts") / "rejected"
+
+    def keep_rejected(kind, pid, e: Exception) -> str | None:
+        """The model's rejected answer, kept on disk for later study."""
+        data = getattr(e, "data", None)
+        if data is None:
+            return None
+        rejected_dir.mkdir(parents=True, exist_ok=True)
+        p = rejected_dir / f"{kind}_{re.sub(r'[^A-Za-z0-9_.-]', '_', pid)}.json"
+        p.write_text(json.dumps({"part": f"{kind} {pid}", "problems": getattr(e, "problems", []), "error": str(e),
+                                 "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "data": data}, ensure_ascii=False, indent=1))
+        return rel(p)
+
+    def warn(key, fallback, reason, rejected=None):
+        part_warnings.append({"part": key, "fallback": fallback, "reason": reason[:600], "rejected": rejected})
+        say(f"[yellow]{key}: {fallback} ({reason[:160]})[/yellow]")
+
+    def fallback(kind, pid, e: Exception):
+        """A part whose call failed: the salvaged answer, else a plain part, never the end of the step."""
+        key = f"{kind} {pid}"
+        problems = getattr(e, "problems", []) or []
+        data = getattr(e, "data", None)
+        if data is None:
+            call_failures.append(key)
+        saved = keep_rejected(kind, pid, e)
+        part, how = salvage_part(kind, pid, data, problems, part_problems)
+        reason = "; ".join(problems) if problems else (str(e) or e.__class__.__name__)
+        warn(key, "played with empty stand-ins for the elements it looks up" if how == "stubbed" else "played plain",
+             reason, saved)
+        return part, {"seconds": 0, "attempts": 2 if data is not None else 1, "fallback": how}
+
     def answer(kind, pid, name, v, schema, note=None):
         key = keys[f"{kind} {pid}"]
         if reuse:
             rec = hits.get(f"{kind} {pid}") or store.get(kind, pid, key, part_problems)
             if rec:
                 return rec["data"], {"seconds": 0, "attempts": 0, "cached": True}
-        data, meta = _ask_part(llm, name, v, schema, cfg, kind, pid, part_problems, None, note=note)
+        try:
+            data, meta = _ask_part(llm, name, v, schema, cfg, kind, pid, part_problems, None, note=note)
+        except Exception as e:  # noqa: BLE001 - one part's failure must not stop the others
+            return fallback(kind, pid, e)
         store.put(kind, pid, key, data)
         return data, meta
+
+    def model_unreachable(asked_keys: list[str]) -> None:
+        # every call failed without an answer: that is the model (limit, backend, network), not one bad part
+        if asked_keys and len(call_failures) >= len(asked_keys):
+            raise StageError(f"no part could be asked ({len(call_failures)} call(s) failed): "
+                             + "; ".join(w["reason"] for w in part_warnings[:3]))
 
     for sid, (data, meta) in zip(asked, _parallel(
             asked, lambda sid: answer("setting", sid, "s6_setting", set_vars[sid], SETTING_SCHEMA),
@@ -631,6 +766,7 @@ def run(job: Job, cfg: dict) -> None:
     reused = sum(1 for m in parts.values() if m.get("cached"))
     if reused:
         say(f"compose: reused {reused} part(s) whose prompt is unchanged")
+    model_unreachable([k for k, m in parts.items() if not m.get("cached") and not m.get("skipped")])
 
     creative = _combine(settings, shots, plan)
     job.write_json("creative_r0.json", creative)
@@ -641,9 +777,32 @@ def run(job: Job, cfg: dict) -> None:
     errors: list[dict] = []
     warnings: list[dict] = []
     by: dict[str, list[str]] = {}
+    glob: list[str] = []
     times = [round((s["start"] + s["end"]) / 2, 3) for s in shots_plan]
     dur = float(plan.get("duration") or 0)
     stills: list[Path] = []
+    clean: dict[str, dict] = {}     # part key -> its latest version that was on a checked page the check didn't blame
+
+    def current(key):
+        kind, pid = key.split(" ", 1)
+        return (settings if kind == "setting" else shots)[pid]
+
+    def put_back(key, data):
+        kind, pid = key.split(" ", 1)
+        (settings if kind == "setting" else shots)[pid] = data
+
+    def check_page(rnd):
+        assemble(job, cfg, plan, bible, creative, project)
+        report = render.check(cfg, project, timeout=render.scaled_timeout(300, dur, 4))
+        return render.findings(report)
+
+    def kit_failure(errs):
+        kit_errs = [e for e in errs if KIT_ERROR.search(e.get("message") or "")]
+        if kit_errs:
+            # the shell (kit.js / composer) failed on the plan: no model can fix that by rewriting its part
+            raise StageError("the kit failed on the plan (a code or plan bug, so no fix round was spent):\n"
+                             + "\n".join(_problem_lines(kit_errs)))
+
     # a failed round's stills are taken while its fix calls run (they're only kept for looking back); the next
     # assemble waits for them, because it wipes composition/
     snap_pool = ThreadPoolExecutor(max_workers=1)
@@ -654,44 +813,83 @@ def run(job: Job, cfg: dict) -> None:
             if pending is not None:
                 pending.result()
                 pending = None
-            assemble(job, cfg, plan, bible, creative, project)
-            report = render.check(cfg, project, timeout=render.scaled_timeout(300, dur, 4))
-            errors, warnings = render.findings(report)
+            errors, warnings = check_page(rnd)
             if not errors:
                 stills = _keep_iteration(job, cfg, project, rnd, times, errors, warnings, dur)
                 break
             pending = snap_pool.submit(_keep_iteration, job, cfg, project, rnd, times, errors, warnings, dur)
             say(f"[yellow]compose round {rnd}: {len(errors)} errors[/yellow]")
-            kit_errs = [e for e in errors if KIT_ERROR.search(e.get("message") or "")]
-            if kit_errs:
-                # the shell (kit.js / composer) failed on the plan: no model can fix that by rewriting its part
-                raise StageError("the kit failed on the plan (a code or plan bug, so no fix round was spent):\n"
-                                 + "\n".join(_problem_lines(kit_errs)))
+            kit_failure(errors)
             all_parts = {**{f"setting {k}": v for k, v in settings.items() if k in asked},
                          **{f"shot {k}": v for k, v in shots.items()}}
             by, glob = _error_parts(errors, shot_ids, asked, parts=all_parts, plan=plan, page=project / "index.html")
+            targets = fix_targets(by, glob, shot_ids)
+            for k in all_parts:
+                if k not in targets:
+                    clean[k] = all_parts[k]
             if rnd == max_rounds:
                 break
-            targets = fix_targets(by, glob, shot_ids)
             say(f"compose round {rnd}: re-asking {len(targets)} of {len(all_parts)} part(s)")
 
             def fix(key):
                 kind, pid = key.split(" ", 1)
-                prev = settings[pid] if kind == "setting" else shots[pid]
+                prev = current(key)
                 schema = SETTING_SCHEMA if kind == "setting" else SHOT_SCHEMA
                 v = {"kit": kit, "part": key, "problems": "\n".join(targets[key]), "previous": prev}
-                data, meta = _ask_part(llm, "s6_fix_part", v, schema, cfg, kind, pid, part_problems)
-                return (key, data), meta
+                try:
+                    data, meta = _ask_part(llm, "s6_fix_part", v, schema, cfg, kind, pid, part_problems)
+                except Exception as e:  # noqa: BLE001 - a failed fix keeps the version it was asked to fix
+                    keep_rejected(kind, pid, e)
+                    reason = "; ".join(getattr(e, "problems", []) or []) or str(e)
+                    return (key, None, reason), {"seconds": 0, "attempts": 0}
+                return (key, data, None), meta
 
-            for (key, data), meta in _parallel(list(targets), fix, say, lambda k: f"fix {k}", workers):
+            for (key, data, failed), meta in _parallel(list(targets), fix, say, lambda k: f"fix {k}", workers):
                 kind, pid = key.split(" ", 1)
-                (settings if kind == "setting" else shots)[pid] = data
+                if failed is not None:
+                    say(f"[yellow]fix {key} failed, kept the version before: {failed[:160]}[/yellow]")
+                    continue
+                put_back(key, data)
                 store.put(kind, pid, keys[key], data, fixed=True)
                 m = parts.setdefault(key, {"seconds": 0, "attempts": 0})
                 m["seconds"] = round(m["seconds"] + meta["seconds"], 1)
                 m["attempts"] += meta["attempts"]
             creative = _combine(settings, shots, plan)
             job.write_json(f"creative_r{rnd + 1}.json", creative)
+
+        # what the check still blames after the last round: its last unblamed version, else plain, then the page is
+        # checked again without the model. Only a page that fails as a whole (an error no part can be tied to, or one
+        # that stays with every blamed part plain) stops the step.
+        for _ in range(2):
+            if not errors:
+                break
+            if not by or any(_is_runtime(x) for x in glob):
+                break
+            if pending is not None:
+                pending.result()
+                pending = None
+            for key, lines in by.items():
+                kind, pid = key.split(" ", 1)
+                if clean.get(key) is not None and clean[key] is not current(key):
+                    put_back(key, clean.pop(key))
+                    how = "kept its last version the page check passed"
+                else:
+                    put_back(key, plain_part(kind, "; ".join(lines)[:300]))
+                    how = "played plain"
+                store.drop(kind, pid)          # asked afresh next time
+                warn(key, how, "page check: " + "; ".join(lines))
+            creative = _combine(settings, shots, plan)
+            rounds += 1
+            job.write_json(f"creative_r{rounds}.json", creative)
+            errors, warnings = check_page(rounds)
+            kit_failure(errors)
+            if errors:
+                all_parts = {**{f"setting {k}": v for k, v in settings.items() if k in asked},
+                             **{f"shot {k}": v for k, v in shots.items()}}
+                by, glob = _error_parts(errors, shot_ids, asked, parts=all_parts, plan=plan,
+                                        page=project / "index.html")
+            else:
+                stills = _keep_iteration(job, cfg, project, rounds, times, errors, warnings, dur)
     finally:
         if pending is not None:
             pending.result()
@@ -704,9 +902,11 @@ def run(job: Job, cfg: dict) -> None:
         lines = _problem_lines(errors)
         raise StageError(f"composition still has {len(errors)} errors after {rounds} fix round(s) "
                          f"(left in {rel(project)}):\n- " + "\n- ".join(lines[:20]))
+    fell_back = {w["part"] for w in part_warnings}
     for key in keys:
-        kind, pid = key.split(" ", 1)
-        store.mark_checked(kind, pid)
+        if key not in fell_back:
+            kind, pid = key.split(" ", 1)
+            store.mark_checked(kind, pid)
 
     snaps = _qa_stills(cfg, project, times, dur, stills)
     for p in snaps:
@@ -719,14 +919,18 @@ def run(job: Job, cfg: dict) -> None:
         "parts": parts,
         "reused": reused,
         "errors": _brief(errors),
-        "warnings": _brief(warnings),
+        # the parts that play a fallback count as warnings of the step, so the studio shows them
+        "warnings": [{"code": "part_fallback", "selector": w["part"], "message": f"{w['fallback']}: {w['reason']}"}
+                     for w in part_warnings] + _brief(warnings),
+        "part_warnings": part_warnings,
         "snapshots": [str(p.relative_to(job.dir)) if p.is_relative_to(job.dir) else str(p) for p in snaps],
         "notes": creative.get("notes", ""),
         "rulebook_version": rulebook.version(),   # the rules it was animated with (decision 0022)
         "reel_kind": cfg.get("reel_kind"),
     })
     store.set_finished(True)
-    say(f"compose: {rounds} fix round(s), {len(errors)} errors, {len(warnings)} warnings")
+    say(f"compose: {rounds} fix round(s), {len(errors)} errors, {len(warnings)} warnings"
+        + (f", {len(part_warnings)} part(s) on a fallback" if part_warnings else ""))
 
 
 # ---------------------------------------------------------------- rebuilding the page without the model

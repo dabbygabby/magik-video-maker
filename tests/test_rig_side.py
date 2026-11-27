@@ -225,6 +225,8 @@ def test_the_composer_mounts_the_side_views_own_rig(tmp_path):
     bible = copy.deepcopy(v2_bible(job_))
     hero = next(c for c in bible["characters"] if c["id"] == "hero")
     hero["views"] = {"side": {"svg": hero.get("svg") or "characters/hero.svg", "hose": {"file": "characters/hero_side_hose.json"}}}
+    # a side rig is made after the front one (rig_view), and acting.rig_key, the one rule, asks for the front rig too
+    hero["hose"] = {"file": "characters/hero_hose.json"}
     plan = copy.deepcopy(PLAN2)
     shot = next(s for s in plan["shots"] if any(c["id"] == "hero" for c in s["characters"]))
     next(c for c in shot["characters"] if c["id"] == "hero")["view"] = "side"

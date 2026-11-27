@@ -11,6 +11,7 @@ import pytest
 
 from reelgen import composer
 from reelgen.job import WORK, Job, StageError
+from reelgen.llm import LLM, LLMError
 from reelgen.stages import s6_compose, s7_qa
 
 PLAN = {"fps": 30, "duration": 12.0, "title": "T", "shots": [
@@ -55,12 +56,21 @@ def stub(monkeypatch):
             with s.lock:
                 s.asks.append((name, variables.get("shot_id") or variables.get("setting_id") or variables.get("part")))
                 n = len(s.asks)
-            if kw["schema"] is s6_compose.SETTING_SCHEMA:
-                d = {"css": "", "html": "<svg/>", "notes": f"a{n}"}
-            else:
-                d = {"props": "", "fg": "", "fx": "", "js": f"// answer {n}", "css": "", "notes": f"a{n}"}
-            kw["validate"](d)
-            return d
+            who = variables.get("shot_id") or variables.get("setting_id") or variables.get("part")
+            last = None
+            for _attempt in range(2):           # like llm.ask: a rejected answer is retried once, then it gives up
+                if kw["schema"] is s6_compose.SETTING_SCHEMA:
+                    d = {"css": "", "html": "<svg/>", "notes": f"a{n}"}
+                else:
+                    d = {"props": "", "fg": "", "fx": "", "js": f"// answer {n}", "css": "", "notes": f"a{n}"}
+                if who in s.answers:            # a scripted answer for this part (it may also raise)
+                    d = s.answers[who](d, name)
+                try:
+                    kw["validate"](d)
+                    return d
+                except ValueError as e:
+                    last = e
+            raise LLMError(f"{name}: model output failed validation after 2 attempts: {last}")
 
     def assemble(job, cfg, plan, bible, creative, out_dir, shifts=None):
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -77,7 +87,8 @@ def stub(monkeypatch):
 
     mod = types.ModuleType("reelgen.composer")
     mod.assemble = assemble
-    mod.part_problems = lambda kind, pid, part: []
+    mod.part_problems = lambda kind, pid, part, **kw: s.problems(kind, pid, part)
+    s.problems = lambda kind, pid, part: []
     mod.static_problems = lambda c, p: []
     monkeypatch.setitem(sys.modules, "reelgen.composer", mod)
     monkeypatch.setattr(s6_compose, "LLM", FakeLLM)
@@ -164,13 +175,13 @@ def test_a_fixed_part_is_reused_as_fixed(job, stub):
     assert r0["s2"]["js"] == fixed["data"]["js"]
 
 
-def test_the_part_a_failed_run_still_blames_is_asked_afresh(job, stub):
+def test_the_part_the_last_check_still_blames_is_asked_afresh(job, stub):
     job.extra["compose_reuse"] = "auto"
     err = {"lint": {"findings": [{"code": "boom", "severity": "error", "selector": "#s2-cam", "time": 5.0,
                                   "message": "kaput"}]}}
-    stub.checks = [err, err, err]
-    with pytest.raises(StageError):
-        s6_compose.run(job, CFG)
+    stub.checks = [err, err, err]               # then the page passes with s2 plain
+    s6_compose.run(job, CFG)
+    assert [w["part"] for w in job.read_json("compose.json")["part_warnings"]] == ["shot s2"]
     assert not job.path("compose_parts/shot_s2.json").exists() and job.path("compose_parts/shot_s1.json").exists()
     stub.asks.clear()
     s6_compose.run(job, CFG)
@@ -356,3 +367,146 @@ def test_qa_redo_gets_the_shots_real_css_and_replaces_it():
         s7_qa.s6_compose._ask_part = orig
     assert seen["previous"]["css"] == "#s1 .a{color:red}"
     assert "color:red" not in out["css"] and "#s1 .a{color:#1b130d}" in out["css"] and "#s2 .b{color:blue}" in out["css"]
+
+
+# ---------------------------------------------------------------- one bad part never stops the step
+def _bad_js(d, name):
+    return {**d, "js": "BAD " + d["js"]}
+
+
+def _reject_bad(kind, pid, part):
+    return [f"shot {pid} js: BAD code"] if "BAD" in (part.get("js") or "") else []
+
+
+def test_a_shot_that_keeps_failing_its_check_plays_plain_and_the_step_finishes(job, stub):
+    job.extra["compose_reuse"] = "auto"
+    stub.answers["s2"] = _bad_js
+    stub.problems = _reject_bad
+    s6_compose.run(job, CFG)                                   # finishes: one shot never fails the step
+    c = job.read_json("compose.json")
+    assert [(w["part"], w["fallback"]) for w in c["part_warnings"]] == [("shot s2", "played plain")]
+    assert "BAD code" in c["part_warnings"][0]["reason"] and c["warnings"][0]["code"] == "part_fallback"
+    shots = {s["id"]: s for s in job.read_json("creative_r0.json")["shots"]}
+    assert shots["s2"]["js"] == "" and shots["s2"]["fx"] == "" and shots["s1"]["js"].startswith("// answer")
+    kept = json.loads(job.path(c["part_warnings"][0]["rejected"].removeprefix(f"work/{job.id}/")).read_text())
+    assert kept["data"]["js"].startswith("BAD") and kept["problems"] == ["shot s2 js: BAD code"]
+    assert job.path("composition/index.html").exists()
+    assert not job.path("compose_parts/shot_s2.json").exists()      # a fallback is never reused: asked again
+    stub.asks.clear()
+    del stub.answers["s2"]
+    s6_compose.run(job, CFG)
+    assert [a[1] for a in _model_calls(stub)] == ["s2"]
+
+
+def test_a_lookup_of_a_missing_class_gets_an_empty_stand_in_instead_of_plain(job, stub):
+    js = ("var warm = k.el('.s2-warm');\nvar t = k.start;\nwhile (t < k.end) { tl.to(warm, {opacity: 0.2}, t); t += 0.5; }\n"
+          "tl.fromTo(k.el('.s2-dust'), {opacity: 0}, {opacity: 1, duration: 1}, k.start);")
+    stub.answers["s2"] = lambda d, name: {**d, "fx": '<div class="s2-dust"></div>', "js": js}
+
+    def problems(kind, pid, part):
+        if pid == "s2" and 'class="s2-warm"' not in (part.get("fx") or ""):
+            return ["shot s2 js: k lookup '.s2-warm' finds nothing: .s2-warm is not in this shot's props/fg/fx markup "
+                    "(add the element there, or drop the lookup)"]
+        return []
+    stub.problems = problems
+    s6_compose.run(job, CFG)
+    c = job.read_json("compose.json")
+    assert [w["part"] for w in c["part_warnings"]] == ["shot s2"] and "stand-ins" in c["part_warnings"][0]["fallback"]
+    s2 = next(s for s in job.read_json("creative_r0.json")["shots"] if s["id"] == "s2")
+    assert s2["js"] == js and s2["fx"] == '<div class="s2-dust"></div><i class="s2-warm" aria-hidden="true"></i>'
+
+
+def test_salvage_stubs_only_classes_and_falls_back_to_plain_otherwise():
+    ok = lambda kind, pid, d: []  # noqa: E731
+    miss = "shot s js: k lookup '{0}' finds nothing: {1} is not in this shot's props/fg/fx markup (add ...)"
+    data, how = s6_compose.salvage_part("shot", "s", {"fx": "", "js": "x"}, [miss.format(".a .b", ".a, .b")], ok)
+    assert how == "stubbed" and data["fx"] == '<i class="a" aria-hidden="true"><i class="b" aria-hidden="true"></i></i>'
+    data, how = s6_compose.salvage_part("shot", "s", {"fx": "", "js": "x"}, [miss.format("#glow", "#glow")], ok)
+    assert how == "plain" and data["js"] == "" and data["fx"] == ""
+    data, how = s6_compose.salvage_part("shot", "s", {"js": "x"}, [miss.format(".a", ".a"), "shot s js: other"], ok)
+    assert how == "plain"
+    data, how = s6_compose.salvage_part("setting", "room", {"html": "<svg/>"}, ["anything"], ok)
+    assert how == "plain" and data == {"css": "", "html": "", "notes": "plain (anything)"}
+
+
+def test_a_call_that_fails_outright_plays_plain_but_a_model_that_cant_be_reached_fails(job, stub):
+    def boom(d, name):
+        raise LLMError("connection reset")
+    stub.answers["s3"] = boom
+    s6_compose.run(job, CFG)
+    c = job.read_json("compose.json")
+    assert [(w["part"], w["reason"]) for w in c["part_warnings"]] == [("shot s3", "connection reset")]
+    for sid in ("forest", "s1", "s2"):
+        stub.answers[sid] = boom
+    job.extra["compose_reuse"] = "none"
+    with pytest.raises(StageError, match="no part could be asked"):
+        s6_compose.run(job, CFG)
+
+
+def test_a_setting_that_keeps_failing_plays_plain(job, stub):
+    stub.answers["forest"] = lambda d, name: {**d, "html": "BAD"}
+    stub.problems = lambda kind, pid, part: ["setting forest html: BAD"] if part.get("html") == "BAD" else []
+    s6_compose.run(job, CFG)
+    c = job.read_json("compose.json")
+    assert [w["part"] for w in c["part_warnings"]] == ["setting forest"]
+    assert job.read_json("creative_r0.json")["settings"][0]["html"] == ""
+
+
+def test_a_fix_call_that_fails_keeps_the_version_it_was_asked_to_fix(job, stub):
+    err = {"lint": {"findings": [{"code": "boom", "severity": "error", "selector": "#s2-cam", "time": 5.0,
+                                  "message": "kaput"}]}}
+    stub.checks = [err, OK]
+    stub.answers["shot s2"] = _bad_js                        # the fix call ("part": "shot s2") keeps failing
+    stub.problems = _reject_bad
+    s6_compose.run(job, CFG)
+    r1 = {s["id"]: s for s in job.read_json("creative_r1.json")["shots"]}
+    r0 = {s["id"]: s for s in job.read_json("creative_r0.json")["shots"]}
+    assert r1["s2"]["js"] == r0["s2"]["js"] and job.path("compose_parts/rejected/shot_s2.json").exists()
+
+
+def test_a_worker_exception_is_one_parts_problem(job, stub):
+    def crash(d, name):
+        raise KeyError("oops")
+    stub.answers["s1"] = crash
+    s6_compose.run(job, CFG)
+    assert [w["part"] for w in job.read_json("compose.json")["part_warnings"]] == ["shot s1"]
+
+
+def test_a_plain_shot_assembles_on_a_real_job(tmp_path):
+    from reelgen.config import ROOT, load_config
+    if not (WORK / "lucknow-p1" / "job.json").exists():
+        pytest.skip("needs work/lucknow-p1")
+    fix = ROOT / "tests/fixtures"
+    plan = json.loads((fix / "plan_sample.json").read_text())
+    creative = json.loads((fix / "creative_sample.json").read_text())
+    sid = creative["shots"][0]["id"]
+    creative["shots"][0] = {"id": sid, **s6_compose.plain_part("shot", "test")}
+    j = Job.load("lucknow-p1")
+    out = composer.assemble(j, load_config(), plan, j.read_json("bible.json"), creative, tmp_path / "c")
+    page = (out / "index.html").read_text()
+    assert f'id="{sid}"' in page and f'"{sid}": function (tl, k) {{\n\n}}' in page
+
+
+# ---------------------------------------------------------------- the shared prompt prefix
+def _bare_llm():
+    llm = LLM.__new__(LLM)        # render_prompt needs no backend
+    llm.cfg = {}
+    return llm
+
+
+def test_prompt_split_shares_the_kit_and_story_and_keeps_the_text():
+    llm = _bare_llm()
+    base = {"kit": "KIT DOC", "story": "THE STORY", "style": "THE STYLE", "motion_rules": "M"}
+    one = dict(base, characters=[], setting_html="", angle="a", props_library="{}", continues="no", shot={"id": "s1"},
+               neighbours={}, captions=[], overlays="none", turns="[]", start=0, end=1, dur="1", shot_id="s1")
+    two = dict(one, shot={"id": "s2"}, shot_id="s2", angle="b")
+    s1, o1 = s6_compose.prompt_split(llm, "s6_shot", one)
+    s2, o2 = s6_compose.prompt_split(llm, "s6_shot", two)
+    assert s1 == s2 and "KIT DOC" in s1 and "THE STORY" in s1 and "THE STYLE" in s1 and '"s1"' not in s1
+    assert s1 + o1 == llm.render_prompt("s6_shot", one) and o1.startswith("Characters in this shot")
+    fs, fo = s6_compose.prompt_split(llm, "s6_fix_part", {"kit": "KIT DOC", "part": "shot s1", "problems": "p",
+                                                           "previous": {}})
+    assert "KIT DOC" in fs and "shot s1" not in fs and "shot s1" in fo
+    ss, so = s6_compose.prompt_split(llm, "s6_setting", dict(base, setting={"id": "x"}, setting_id="x", shots=[]))
+    assert "THE STYLE" in ss and ".set-x" not in ss and ss + so == llm.render_prompt(
+        "s6_setting", dict(base, setting={"id": "x"}, setting_id="x", shots=[]))

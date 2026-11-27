@@ -254,3 +254,12 @@ def test_a_failed_measure_never_fails_the_animation(story, composer_calls, snaps
     sa.run_animation(raw_of(story), {"compose_workers": 12}, None, None, lambda s: None)
     assert (story.pdir / "composition" / "index.html").is_file() and not (story.pdir / "picture.json").exists()
     assert "study-N07" not in {c.id for c in sa.animation_view(story.id).parts[0].checks}
+
+
+def test_a_part_on_a_fallback_shows_as_a_warning():
+    comp = {"part_warnings": [{"part": "shot p1s8_f1", "fallback": "played plain",
+                               "reason": "k lookup '.p1s8f1-warm' finds nothing", "rejected": "x.json"}, {"bad": 1}]}
+    checks = sa.fallback_checks(comp)
+    assert [(c.id, c.status) for c in checks] == [("compose.fallback.shot.p1s8_f1", "warn")]
+    assert checks[0].title == "Shot p1s8_f1 played plain" and "p1s8f1-warm" in checks[0].detail
+    assert sa.fallback_checks({}) == []
