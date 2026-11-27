@@ -289,6 +289,7 @@ export interface Task {
     | "story_variant"
     | "story_render"
     | "character_test"
+    | "story_make"
   label: string; // e.g. "Drawing Riya"
   status: TaskStatus;
   step: string; // what it is doing now, e.g. "Writing the character sheet", "Drawing", "Checking the drawing"
@@ -296,7 +297,53 @@ export interface Task {
   finished_at: string | null;
   error: string | null;
   // the new library item, or the story whose step finished
-  result: { kind: LibraryKind; id: string } | { kind: "story"; id: string; step: StepName } | null;
+  result:
+    | { kind: LibraryKind; id: string }
+    | { kind: "story"; id: string; step: StepName }
+    | { kind: "make"; id: string; status: "done" | "failed" | "stopped"; failed: string[] }
+    | null;
+}
+
+export type MakeNodeStatus = "waiting" | "running" | "done" | "kept" | "failed" | "blocked" | "missing" | "stopped";
+
+export interface MakeRequest {
+  from_scratch?: boolean;
+  until?: string | null;
+  only?: string[] | null;
+}
+
+export interface MakeRunNode {
+  name: string;
+  label: string;
+  step: string | null;
+  waits: string[];
+  status: MakeNodeStatus;
+  critical: boolean;
+  calls: { n?: number; failed?: number; seconds?: number; queue_s?: number; to_request_s?: number } | null;
+  started_at: string | null;
+  ended_at: string | null;
+  t0: number | null; // seconds from the run's start
+  t1: number | null;
+  seconds: number | null;
+  attempts: number;
+  progress: string | null;
+  reason: string | null; // why it was kept, or why it is blocked
+  error: string | null;
+  warnings: string[];
+}
+
+export interface MakeRun {
+  story: string;
+  task_id: string | null;
+  status: "running" | "done" | "failed" | "stopped";
+  started_at: string | null; // local time, no zone
+  finished_at: string | null;
+  seconds: number | null;
+  error: string | null;
+  failed: string[];
+  chain: string[]; // the pieces that set the total time
+  warnings: string[];
+  nodes: MakeRunNode[];
 }
 
 export interface DrawCharacterRequest {

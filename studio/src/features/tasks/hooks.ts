@@ -72,6 +72,10 @@ export function useTaskNotifications() {
           ...STICKY,
           action: { label: "Open", onClick: () => router.push(storyHref(result.id, result.step)) },
         });
+      } else if (t.status === "done" && result?.kind === "make") {
+        qc.invalidateQueries({ queryKey: queryKeys.stories.all });
+        qc.invalidateQueries({ queryKey: queryKeys.library.all });
+        toast.success(`${t.label} is ready`, { ...STICKY, action: { label: "Open", onClick: () => router.push(storyHref(result.id)) } });
       } else if (t.status === "done" && (result as { kind?: string } | null)?.kind === "plan") {
         qc.invalidateQueries({ queryKey: ["plans"] });
         toast.success(`${t.label} is ready`, { ...STICKY, action: { label: "Open", onClick: () => router.push("/plan") } });
@@ -79,7 +83,7 @@ export function useTaskNotifications() {
         qc.invalidateQueries({ queryKey: queryKeys.library.all });
         toast.success(`${subject(t)} is ready`, {
           ...STICKY,
-          action: result && result.kind !== "story" ? { label: "Open", onClick: () => router.push(itemHref(result.kind, result.id)) } : undefined,
+          action: result && result.kind !== "story" && result.kind !== "make" ? { label: "Open", onClick: () => router.push(itemHref(result.kind, result.id)) } : undefined,
         });
       } else if (t.status === "failed") {
         if (!isDrawingTask(t)) qc.invalidateQueries({ queryKey: queryKeys.stories.all });
