@@ -112,6 +112,22 @@ class PartRejected(LLMError):
         self.data, self.problems = data, list(problems or [])
 
 
+def _cache_gate(llm, name: str):
+    """The cache gate shared by every `name` call this run's LLM makes; None when it is switched off (config
+    `compose_cache_gate`, off by default: the rest of a fan-out would wait for the first call to start answering,
+    which saves cache writes but costs that wait on the clock) or when the LLM (a test's fake) takes none."""
+    try:
+        from reelgen.llm import CacheGate
+        if not (getattr(llm, "cfg", None) or {}).get("compose_cache_gate"):
+            return None
+        if "cache_gate" not in inspect.signature(llm.ask).parameters:
+            return None
+        gates = llm.__dict__.setdefault("_cache_gates", {})
+        return gates.setdefault(name, CacheGate())
+    except (TypeError, ValueError, AttributeError, ImportError):
+        return None
+
+
 def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kind: str,
               part_id: str, part_problems, cache_dir: Path | None = None, note: str | None = None) -> tuple[dict, dict]:
     """One part call. Returns (data, {"seconds", "attempts", "shared_chars"}); raises PartRejected when every answer
@@ -150,6 +166,11 @@ def _ask_part(llm: LLM, name: str, variables: dict, schema: dict, cfg: dict, kin
         takes_shared = False
     if shared and takes_shared:
         ask_kw["shared"] = shared
+        # calls that start together would each write the shared text to the cache: the first of a fan-out goes
+        # ahead and the rest wait until it starts answering, then read it (one gate per run and prompt)
+        gate = _cache_gate(llm, name)
+        if gate is not None:
+            ask_kw["cache_gate"] = gate
     t0 = time.time()
     try:
         data = llm.ask(name, variables, schema=schema, model=cfg["model_compose"],

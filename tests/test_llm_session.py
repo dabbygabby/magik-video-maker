@@ -20,6 +20,8 @@ def cc(tmp_path, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(llm_mod, "load_env", lambda: None)
     monkeypatch.setattr(llm_mod, "backends", lambda cfg: ["claude_code"])
     monkeypatch.setattr(llm_mod, "LIMITER", llm_mod._Limiter())
+    monkeypatch.setattr(llm_mod, "CC_CONFIG_POOL", tmp_path / "ccfg")
+    monkeypatch.setattr(llm_mod, "CONFIG_POOL", llm_mod._ConfigPool())
     return tmp_path
 
 

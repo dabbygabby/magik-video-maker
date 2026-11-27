@@ -11,6 +11,7 @@ Two backends (config `llm_backend`):
 from __future__ import annotations
 
 import base64
+import fcntl
 import inspect
 import json
 import os
@@ -94,6 +95,34 @@ class _Limiter:
 
 
 LIMITER = _Limiter()
+
+CACHE_MIN_CHARS = 4000   # about the smallest prefix the prompt cache keeps (1-2k tokens)
+
+
+class CacheGate:
+    """For a fan-out of calls that share one long `system` text (see `ask`). The first call through the gate goes
+    at once; the others wait, holding no limiter slot, until that call's model starts answering. By then the shared
+    prefix is in the prompt cache, so they read it instead of each writing its own copy (calls that start together
+    all miss: nothing is cached yet). If the first call fails, or hasn't started after `timeout` seconds, the others
+    go anyway."""
+
+    def __init__(self, timeout: float = 180.0) -> None:
+        self.timeout = timeout
+        self._lock = threading.Lock()
+        self._led = False
+        self._open = threading.Event()
+
+    def enter(self) -> bool:
+        """True for the first caller (it leads and must call `open`); others block until it is open."""
+        with self._lock:
+            if not self._led:
+                self._led = True
+                return True
+        self._open.wait(self.timeout)
+        return False
+
+    def open(self) -> None:
+        self._open.set()
 
 
 class LLMError(StageError):
@@ -180,11 +209,11 @@ class LLM:
                 break
 
     # ---- request -----------------------------------------------------------
-    def _call_api(self, model, effort, schema, max_tokens, system, content, web=False):
+    def _call_api(self, model, effort, schema, max_tokens, system, content, web=False, on_start=None):
         if self.client is None:
             raise LLMError("ANTHROPIC_API_KEY is not set (add it to .env)")
         try:
-            return self._call_api_raw(model, effort, schema, max_tokens, system, content, web)
+            return self._call_api_raw(model, effort, schema, max_tokens, system, content, web, on_start)
         except anthropic.AuthenticationError:
             raise LLMError("ANTHROPIC_API_KEY was rejected")
         except anthropic.NotFoundError:
@@ -196,13 +225,15 @@ class LLM:
         except anthropic.APIConnectionError:
             raise LLMError("can't reach the Anthropic API")
 
-    def _call_api_raw(self, model, effort, schema, max_tokens, system, content, web=False):
+    def _call_api_raw(self, model, effort, schema, max_tokens, system, content, web=False, on_start=None):
         kwargs: dict[str, Any] = dict(
             model=model, max_tokens=max_tokens,
             messages=[{"role": "user", "content": content}],
         )
         if system:
-            kwargs["system"] = system
+            # a long system prompt is the text calls share (see `ask`): mark it for the prompt cache
+            kwargs["system"] = ([{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+                                if len(system) >= CACHE_MIN_CHARS else system)
         if web:
             kwargs["tools"] = [{"type": WEB_SEARCH_TOOL, "name": "web_search",
                                 "max_uses": int(self.cfg.get("research_max_searches", 8))}]
@@ -223,6 +254,8 @@ class LLM:
         else:
             stream_fn = self.client.messages.stream
         with stream_fn(**kwargs) as stream:
+            if on_start:
+                on_start()
             msg = stream.get_final_message()
         usage = None
         try:
@@ -233,8 +266,9 @@ class LLM:
                 "stop_details": getattr(msg, "stop_details", None), "usage": usage,
                 "served_by": getattr(msg, "model", None), "request_id": getattr(msg, "_request_id", None)}
 
-    def _call_cc(self, model, effort, schema, max_tokens, system, content, web=False):
-        """One headless Claude Code session call (see the module docstring). Raises LLMError on any failure."""
+    def _call_cc(self, model, effort, schema, max_tokens, system, content, web=False, on_start=None):
+        """One headless Claude Code session call (see the module docstring). Raises LLMError on any failure.
+        `on_start` is called once the model starts answering (the prompt is read, so its cache entry exists)."""
         exe = shutil.which(self.cfg.get("claude_cli", "claude"))
         if not exe:
             raise LLMError("the claude CLI is not installed (npm i -g @anthropic-ai/claude-code)")
@@ -247,9 +281,18 @@ class LLM:
             raise LLMError("no CLAUDE_CODE_OAUTH_TOKEN in .env")
         line = json.dumps({"type": "user", "message": {"role": "user", "content": content}})
         idle, ceiling = cc_limits(self.cfg, max_tokens, web)
+        own_config = bool(env.get("CLAUDE_CODE_OAUTH_TOKEN")) and self.cfg.get("claude_config_dir", "pool") != "inherit"
+        cfg_dir = CONFIG_POOL.take(CC_CONFIG_POOL) if own_config else None
+        if cfg_dir:
+            env["CLAUDE_CONFIG_DIR"] = str(cfg_dir)
         t0 = time.monotonic()
-        with tempfile.TemporaryDirectory(prefix="reelgen-cc-") as cwd:   # empty dir: no project CLAUDE.md
-            events, stderr, code, killed = _run_cli(args, line + "\n", cwd, env, idle=idle, ceiling=ceiling)
+        try:
+            with tempfile.TemporaryDirectory(prefix="reelgen-cc-") as cwd:   # empty dir: no project CLAUDE.md
+                events, stderr, code, killed = _run_cli(args, line + "\n", cwd, env, idle=idle, ceiling=ceiling,
+                                                        on_start=on_start)
+        finally:
+            if cfg_dir:
+                CONFIG_POOL.give(cfg_dir)
         stats = cc_stats(events, model)
         stats["wall_s"] = round(time.monotonic() - t0, 2)
         result = next((ev for ev in reversed(events) if ev.get("type") == "result"), None)
@@ -275,9 +318,24 @@ class LLM:
                 "served_by": stats.get("served_by") or model, "request_id": result.get("session_id"),
                 "list_cost_usd": result.get("total_cost_usd"), "cc": stats}
 
-    def _call(self, model, effort, schema, max_tokens, system, content, rec):
+    def _call(self, model, effort, schema, max_tokens, system, content, rec, gate: CacheGate | None = None):
         """Try the configured backends in order; record which one answered in rec["backend"]. Every attempt holds
-        a slot of the process-wide limiter while it runs (not while it waits to retry); the wait is logged."""
+        a slot of the process-wide limiter while it runs (not while it waits to retry); the wait is logged. With a
+        `gate`, a follower first waits for the leading call to start answering (logged as cache_wait_s)."""
+        if gate is None:
+            return self._call_backends(model, effort, schema, max_tokens, system, content, rec, None)
+        t0 = time.monotonic()
+        lead = gate.enter()
+        if not lead:
+            rec["cache_wait_s"] = round(time.monotonic() - t0, 2)
+            return self._call_backends(model, effort, schema, max_tokens, system, content, rec, None)
+        rec["cache_lead"] = True
+        try:
+            return self._call_backends(model, effort, schema, max_tokens, system, content, rec, gate.open)
+        finally:
+            gate.open()                              # failed or done: never keep the others waiting
+
+    def _call_backends(self, model, effort, schema, max_tokens, system, content, rec, on_start):
         errors = []
         if _CC_DOWN and _dotenv_token() and _dotenv_token() != _CC_DOWN.get("token"):
             _CC_DOWN.clear()                         # a new token arrived: sessions are worth trying again
@@ -298,8 +356,9 @@ class LLM:
                     waited = LIMITER.acquire(limit, priority)
                     rec["queue_s"] = round(rec.get("queue_s", 0) + waited, 2)
                     try:
-                        out = (self._call_cc if b == "claude_code" else self._call_api)(
-                            model, effort, schema, max_tokens, system, content, web=bool(rec.get("web")))
+                        fn = self._call_cc if b == "claude_code" else self._call_api
+                        kw = {"on_start": on_start} if on_start else {}
+                        out = fn(model, effort, schema, max_tokens, system, content, web=bool(rec.get("web")), **kw)
                     finally:
                         LIMITER.release()
                     if b == "claude_code" and (_CC_DOWN or WAIT_FILE.exists()):
@@ -343,15 +402,26 @@ class LLM:
             effort: str | None = None, max_tokens: int = 16000, images: list[Path] | None = None,
             system: str | None = None, validate: Callable[[Any], None] | None = None,
             retries: int = 1, note: str | None = None, previous: Any = None, web: bool = False,
-            priority: str | None = None) -> Any:
+            priority: str | None = None, cache_gate: CacheGate | None = None, shared: str | None = None) -> Any:
         """`note`: the creator's feedback on the previous version of this output (from the studio's "redo with a
         note"); it is appended to the prompt as its own section. `previous`: that version (JSON-able), shown with the
         note so Claude changes only what the note asks. `web`: the model may search and read the web while answering
         (research steps only; every other call sees exactly our prompt and nothing else). `priority`: "critical"
         (on the run's critical path: takes a free slot first) or "background"; default config `llm_priority`, else
-        background."""
+        background.
+
+        Prompt cache: a cache entry covers the request up to the end of the system prompt, so text shared by many
+        calls belongs in `system` (byte-identical in each) and the per-call text in the prompt. Calls that start
+        together all miss; give every call of a fan-out the same `cache_gate` (a CacheGate) and the first one
+        writes the entry while the rest wait for it to start answering, then read it. `shared`: the start of this
+        call's rendered prompt that every call of the fan-out has word for word; it is sent as system text (after the
+        usual system line) and the rest as the message, so the model reads the same words and the cache can hold
+        the shared part. Ignored when the prompt does not start with it."""
         model = model or self.cfg["model_default"]
         base_prompt = self.render_prompt(name, variables)
+        if shared and base_prompt.startswith(shared) and len(base_prompt) > len(shared):
+            system = (system or CC_SYSTEM) + "\n\n" + shared.rstrip()
+            base_prompt = base_prompt[len(shared):].lstrip("\n")
         if note and note.strip():
             base_prompt += (PREVIOUS_SECTION.format(previous=json.dumps(previous, ensure_ascii=False, indent=1),
                                                     note=note.strip()) if previous is not None
@@ -375,7 +445,8 @@ class LLM:
                 stop_reason=None, usage=None, request_id=None, seconds=None, error=None, priority=priority)
             content = [*image_blocks, {"type": "text", "text": prompt}]
             try:
-                msg = self._call(model, effort, schema, max_tokens, system, content, rec)
+                gate = {"gate": cache_gate} if cache_gate is not None and attempt == 0 else {}
+                msg = self._call(model, effort, schema, max_tokens, system, content, rec, **gate)
             except LLMError as err:
                 rec.update(seconds=round(time.time() - t0, 2), error=str(err))
                 self._log(name, **rec)
@@ -430,8 +501,53 @@ WEB_SEARCH_TOOL = "web_search_20260209"     # the API's server-side web search (
 # API key wins over the token and bills the API) or to another provider.
 CC_ENV_DROP = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_USE_BEDROCK",
                "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY")
-# Set in every session's environment: no small-model call to name a terminal window nobody sees.
-CC_ENV_SET = {"CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1"}
+# Set in every session's environment: no small-model call to name a terminal window nobody sees; and the CLI's
+# file watchers poll instead of registering macOS FSEvents streams. Measured 27 Nov: each start registers several
+# streams with fseventsd, the registration blocks the CLI until fseventsd answers, and with fseventsd busy (it sat
+# at 100% CPU on this machine) a burst of 16 calls waited a median 45 s before sending its request (28: 58 s,
+# max 96 s). Polling the few config files a short session watches costs nothing.
+CC_ENV_SET = {"CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1", "CHOKIDAR_USEPOLLING": "1"}
+# Each session gets a config folder of its own (CLAUDE_CONFIG_DIR) from a small reused pool, when it signs in with
+# a token from the environment: no user skills, plugins or settings to watch and load, and no shared ~/.claude.json
+# for many processes to rewrite at once. A session on the CLI's own login keeps ~/.claude (the login lives there).
+CC_CONFIG_POOL = ROOT / "work" / ".claude-cli"
+
+
+class _ConfigPool:
+    """Config folders `slot-<n>` for sessions: one session at a time per folder, across processes too (a file lock
+    claims a slot), reused from call to call so the pool stays as big as the most sessions ever run at once."""
+
+    def __init__(self) -> None:
+        self._held: dict[str, Any] = {}
+        self._lock = threading.Lock()
+
+    def take(self, base: Path) -> Path:
+        base.mkdir(parents=True, exist_ok=True)
+        n = 0
+        while True:
+            d = base / f"slot-{n}"
+            with self._lock:
+                if str(d) not in self._held:
+                    f = open(base / f"slot-{n}.lock", "a")
+                    try:
+                        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except OSError:
+                        f.close()           # another process has it
+                    else:
+                        self._held[str(d)] = f
+                        d.mkdir(exist_ok=True)
+                        return d
+            n += 1
+
+    def give(self, d: Path) -> None:
+        with self._lock:
+            f = self._held.pop(str(d), None)
+        if f:
+            fcntl.flock(f, fcntl.LOCK_UN)
+            f.close()
+
+
+CONFIG_POOL = _ConfigPool()
 
 
 def cc_args(exe: str, model: str, effort: str | None, schema: dict | None, system: str | None, web: bool) -> list[str]:
@@ -486,8 +602,8 @@ def _kill(proc: subprocess.Popen, sig: int = signal.SIGKILL) -> None:
             pass
 
 
-def _run_cli(args: list[str], stdin: str, cwd: str, env: dict, *, idle: float,
-             ceiling: float) -> tuple[list[dict], str, int | None, str | None]:
+def _run_cli(args: list[str], stdin: str, cwd: str, env: dict, *, idle: float, ceiling: float,
+             on_start: Callable[[], None] | None = None) -> tuple[list[dict], str, int | None, str | None]:
     """Run the CLI, reading its stream-json events as they come. Returns (events, stderr, exit code, why it was
     killed or None). Partial-message chunks only feed the heartbeat; they are not kept. Retry notices
     (system/api_retry) are kept but are not progress, so a session stuck retrying a dead connection still stalls."""
@@ -497,6 +613,7 @@ def _run_cli(args: list[str], stdin: str, cwd: str, env: dict, *, idle: float,
     err_chunks: list[str] = []
     last = [time.monotonic()]
     done = threading.Event()
+    started = [False]
 
     def read_out() -> None:
         for ln in proc.stdout:
@@ -511,6 +628,12 @@ def _run_cli(args: list[str], stdin: str, cwd: str, env: dict, *, idle: float,
                 sev = ev.get("event") or {}
                 if sev.get("type") == "message_start":     # one per model request: keep the count, drop the chunks
                     events.append({"type": "_turn_start"})
+                    if on_start and not started[0]:
+                        started[0] = True
+                        try:
+                            on_start()
+                        except Exception:  # noqa: BLE001 - a caller's hook must not break the call
+                            pass
                 elif sev.get("type") == "message_delta":   # the request's final output tokens
                     events.append({"type": "_turn_end", "usage": sev.get("usage") or {}})
                 continue
