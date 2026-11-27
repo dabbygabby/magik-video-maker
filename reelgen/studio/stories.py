@@ -389,6 +389,9 @@ def create_story(req: CreateStoryRequest) -> Story:
         raw["cast_from"] = cast_from
     if channel:
         raw["channel"] = channel["id"]
+        numbers = (channel.get("defaults") or {}).get("settings")
+        if numbers:                          # the channel's own rule numbers: the story starts with them
+            raw["settings"] = dict(numbers)
     if req.mechanic != "none":
         raw["mechanic"] = req.mechanic
     raw["from_templates"], raw["template"] = on_templates, forced_template

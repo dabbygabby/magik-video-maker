@@ -106,8 +106,14 @@ def validate(data: dict[str, Any], cid: str | None = None) -> dict[str, Any]:
     length = df.get("length_s")
     if length is not None and (isinstance(length, bool) or not isinstance(length, int) or not 15 <= length <= 180):
         raise ValueError("The length is 15 to 180 seconds")
+    numbers = df.get("settings") or {}
+    if not isinstance(numbers, dict) or any(not isinstance(k, str) or isinstance(v, bool) or not isinstance(v, (int, float))
+                                            for k, v in numbers.items()):
+        raise ValueError("A channel's story numbers are names with numbers")
+    # `settings`: rule numbers every new story of the channel starts with (the story's own numbers, story.json
+    # `settings`; stories.own_settings applies the ones the config knows). The channel's style, e.g. an opening rule.
     defaults = {"look": look, "narrator": narrator, "format": fmt, "production": production, "parts": parts,
-                "writer": writer, "length_s": length}
+                "writer": writer, "length_s": length, "settings": dict(numbers)}
 
     en = d.get("endings") or {}
     endings = {}
@@ -198,6 +204,9 @@ def update_channel(cid: str, data: dict[str, Any]) -> dict[str, Any]:
     data = {k: v for k, v in (data or {}).items() if k != "id"}
     if "sound" not in data and old.get("sound"):     # the studio's channel form has no sound fields: keep them
         data["sound"] = old["sound"]
+    kept = (old.get("defaults") or {}).get("settings")
+    if kept and isinstance(data.get("defaults"), dict) and data["defaults"].get("settings") is None:
+        data["defaults"] = {**data["defaults"], "settings": kept}       # nor fields for the story numbers
     ch = validate(data, cid)
     ch["created_at"] = old.get("created_at") or _now()
     ch["updated_at"] = _now()

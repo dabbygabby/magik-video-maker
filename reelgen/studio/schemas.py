@@ -1387,6 +1387,7 @@ class ChannelDefaults(BaseModel):
     parts: Literal[1, 3] = 1
     writer: Literal["room", "classic"] | None = None
     length_s: int | None = Field(default=None, ge=15, le=180)
+    settings: dict[str, float] | None = None   # rule numbers a new story starts with; None from the form: keep them
 
 
 class ChannelEndings(BaseModel):
