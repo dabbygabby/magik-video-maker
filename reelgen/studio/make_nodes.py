@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
+from reelgen import plan_check
 from reelgen.studio import stories
 
 Step = Callable[[str], None]
@@ -281,6 +282,7 @@ def plan_storyboard(ctx: Ctx) -> Any:
     for n in ctx.parts():
         plan = stories.read_json(ctx.pdir(n) / "plan.json") or {}
         warnings += _texts(plan.get("warnings"), f"part {n}: ")
+        warnings += plan_check.warning_lines(plan, f"part {n}: plan check: ")
     return {"warnings": warnings}
 
 
@@ -455,6 +457,8 @@ def restage(ctx: Ctx) -> Any:
         warnings += _texts(rep.get("problems"), f"part {n}: restaging kept the old staging: ")
         if rep.get("extras_left"):
             warnings.append(f"part {n}: still not drawn: {', '.join(map(str, rep['extras_left'][:12]))}")
+        warnings += plan_check.warning_lines(stories.read_json(ctx.pdir(n) / "plan.json") or {},
+                                             f"part {n}: plan check: ")
     return {"warnings": warnings}
 
 

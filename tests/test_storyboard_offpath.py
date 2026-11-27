@@ -19,7 +19,7 @@ from tests.test_series_plan import actor, good, shot  # noqa: F401
 from tests.test_series_plan import job  # noqa: F401 - fixture
 
 ROOT = Path(__file__).resolve().parent.parent
-NEW_KEYS = {"answer_id", "staged_heights", "provisional"}
+NEW_KEYS = {"answer_id", "staged_heights", "provisional", "checks"}   # checks: rule storyboard.plan-check
 
 
 def answer_is(monkeypatch, data: dict) -> None:

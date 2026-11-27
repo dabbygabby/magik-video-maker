@@ -1,5 +1,5 @@
 {
- "version": 29,
+ "version": 30,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -8405,6 +8405,112 @@
      "version": 29,
      "date": "2026-11-27",
      "change": "Added: Closer framing: close-ups and medium shots are zoomed and aimed for the size of their main subject's face"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.plan-check",
+   "title": "Each shot shows what it is about",
+   "source": "creator",
+   "evidence": "Read-only analysis of 17 stories (331 shots, 27 Nov 2026): 35 of 87 free props were at least half behind a body (the pressure cooker of teen-seeti behind three people in five shots), and the creator fixed such frames by hand after animation was paid for. The staged storyboard already holds every position, size and camera move, so what a frame shows can be measured with no render: the subject hidden or out of the frame, a face under the captions or in the top band, someone never in the frame. Thresholds were set on the 17 stories restaged with today's code, favouring few, certain findings.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "settings": [
+    {
+     "key": "check_face_covered",
+     "value": 0.5,
+     "step": "storyboard",
+     "label": "The subject's face counts as hidden with this share of it behind something drawn in front",
+     "unit": "share"
+    },
+    {
+     "key": "check_prop_covered",
+     "value": 0.5,
+     "step": "storyboard",
+     "label": "A prop that is the subject counts as hidden with this share of its drawing covered",
+     "unit": "share"
+    },
+    {
+     "key": "check_in_frame",
+     "value": 0.6,
+     "step": "storyboard",
+     "label": "The subject counts as out of the frame with less than this share of it inside",
+     "unit": "share"
+    },
+    {
+     "key": "check_face_top",
+     "value": 0.07,
+     "step": "storyboard",
+     "label": "The platform's top band: no subject face above this line (share of the frame's height)",
+     "unit": "share"
+    },
+    {
+     "key": "check_caption_top",
+     "value": 0.542,
+     "step": "storyboard",
+     "label": "The caption band's top (share of the frame's height)",
+     "unit": "share"
+    },
+    {
+     "key": "check_caption_bottom",
+     "value": 0.635,
+     "step": "storyboard",
+     "label": "The caption band's bottom (share of the frame's height)",
+     "unit": "share"
+    },
+    {
+     "key": "check_face_band_share",
+     "value": 0.5,
+     "step": "storyboard",
+     "label": "A face counts as in the caption or top band with this share of it inside the band",
+     "unit": "share"
+    },
+    {
+     "key": "check_free_prop_covered",
+     "value": 0.6,
+     "step": "storyboard",
+     "label": "Advice: a free prop with this share of its drawing behind a body",
+     "unit": "share"
+    },
+    {
+     "key": "check_close_face_min",
+     "value": 0.08,
+     "step": "storyboard",
+     "label": "Advice: a close-up's subject face smaller than this share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "check_medium_face_min",
+     "value": 0.035,
+     "step": "storyboard",
+     "label": "Advice: a medium shot's subject face smaller than this share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "check_hold_share",
+     "value": 0.5,
+     "step": "storyboard",
+     "label": "A fault counts only when it is true at this share of the shot's samples (camera move, walks)",
+     "unit": "share"
+    },
+    {
+     "key": "check_reask",
+     "value": 0,
+     "step": "storyboard",
+     "label": "1: a must finding left after staging asks the planner again for that shot (the one shared retry); 0: report only",
+     "unit": ""
+    }
+   ],
+   "history": [
+    {
+     "version": 30,
+     "date": "2026-11-27",
+     "change": "Added: The plan check: each staged shot is judged for what its frame shows (subject hidden, out of frame, under captions)"
     }
    ]
   }

@@ -20,7 +20,7 @@ from reelgen.llm import LLM
 from reelgen import rulebook, scriptgen
 from reelgen import acting as actmod
 from reelgen import rig as rigmod
-from reelgen import camera_angles, camera_height, camera_playbook, orbit, prop_angles, readtime, staging, walks
+from reelgen import camera_angles, camera_height, camera_playbook, orbit, plan_check, prop_angles, readtime, staging, walks
 
 NAME = "plan"
 OUTPUTS = ["plan.json"]
@@ -2063,6 +2063,7 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
                                           depth=scriptgen.rule_on(ctx["strengths"], "storyboard.depth-scale"),
                                           height=ctx["height_on"],
                                           walk_depth=scriptgen.rule_on(ctx["strengths"], camera_height.WALK_RULE))
+    ctx["plan_check"] = plan_check.options(cfg, ctx["strengths"], bible)    # rule storyboard.plan-check
     return ctx
 
 
@@ -2647,15 +2648,23 @@ def opening_reask(ask, accept, answer: dict, full: dict, ctx: dict, shape: str, 
     allowed), else None. The new answer is kept when it passes and leaves less of the opening too long. Returns (the
     answer kept, what happened for the plan's meta, or None when nothing was too long)."""
     errs, shots = opening_probe(full, ctx, shape)
-    if not errs:
+    found = plan_check.reask_findings(full, ctx)      # the plan check's must findings share this retry (off by default)
+    if not errs and not found:
         return answer, None
     before = opening_excess(shots, ctx)
-    targets = opening_targets(shots, ctx, full)
+    targets = opening_targets(shots, ctx, full) if errs else None
+    if found:
+        more = fix_targets([f"{i}: plan check" for i in found["ids"]], full, found["shots"]) or []
+        targets = list(dict.fromkeys((targets or []) + more)) or None
+        errs = errs + found["errs"]
     rec: dict = {"problems": errs, "asked": targets, "over_s_before": before}
+    if found:
+        rec["plan_check_before"] = found["count"]
     if not targets:
         rec.update(kept=False, why="the long pictures cover most of the plan: cut in code instead")
         return answer, rec
-    say(f"storyboard: {len(errs)} picture(s) of the opening stay up too long; asking again for shots "
+    say(f"storyboard: {len(errs) - (found['count'] if found else 0)} picture(s) of the opening stay up too long"
+        + (f", {found['count']} plan check finding(s)" if found else "") + "; asking again for shots "
         + ", ".join(targets))
     new = ask(errs, targets)
     new_full = accept(new) if new is not None else None
@@ -2666,6 +2675,17 @@ def opening_reask(ask, accept, answer: dict, full: dict, ctx: dict, shape: str, 
     left, shots2 = opening_probe(new_full, ctx, shape)
     after = opening_excess(shots2, ctx)
     rec.update(over_s_after=after, left=left)
+    if found:
+        again = plan_check.reask_findings(new_full, ctx)
+        rec["plan_check_after"] = again["count"] if again else 0
+        if after <= before + 1e-6 and rec["plan_check_after"] < found["count"]:
+            rec.update(kept=True, why=f"the plan check's must findings went from {found['count']} to "
+                                      f"{rec['plan_check_after']}")
+            return new, rec
+        if before <= 1e-6:
+            rec.update(kept=False, why=f"the new shots left {rec['plan_check_after']} plan check finding(s): kept the "
+                                       "first answer")
+            return answer, rec
     if after >= before - 1e-6:
         rec.update(kept=False, why=f"the new shots left as much of the opening too long ({after:g} s): cut in code")
         return answer, rec
@@ -3925,7 +3945,7 @@ def stage_answer(job: Job, cfg: dict, answer: dict, ctx: dict, inp: dict, extras
     if problems:
         plan["restage_problems"] = problems
     plan["answer_id"] = answer_id(answer)
-    return plan
+    return plan_check.attach(plan, ctx, staging_geo(ctx))     # what the frame shows (rule storyboard.plan-check)
 
 
 def answer_shape(cfg: dict) -> tuple[str, str]:
