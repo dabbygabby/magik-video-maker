@@ -1640,6 +1640,10 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         (then the rigged drawing plays, tilted)."""
         if height == "eye" or not views_on or pose != "standing":
             return None
+        # a drawing that landed after the plan was staged must not be shown on a staging made without it
+        staged = plan.get("staged_heights")
+        if staged is not None and f"{cid}/{view}@{height}" not in (staged.get("characters") or []):
+            return None
         e = camera_height.char_entry(bc, view, height)
         if not e or not job.path(e["svg"]).exists():
             return None

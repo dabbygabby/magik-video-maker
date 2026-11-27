@@ -112,3 +112,8 @@ plan_max_cuts_per_scene: 2
 # cache can hold it. With this on, the first call of a fan-out goes ahead and the rest wait until it starts
 # answering, so they read the cache instead of each writing it: cheaper, but that wait is on the clock.
 compose_cache_gate: false
+
+# S6: stills of each round are taken only when the round failed its check (always = every round).
+compose_stills: failed
+# The studio's Animate renders the MP4 in the same pass as the page check (false: check only, render later).
+animate_renders: true
