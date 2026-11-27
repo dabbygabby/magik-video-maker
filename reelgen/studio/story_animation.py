@@ -88,6 +88,14 @@ def _animate_part(story_id: str, part: int, cfg: dict, note: str | None, workers
         job.extra["compose_note"] = note
     else:
         job.extra.pop("compose_note", None)
+    # a picture redrawn since the storyboard must be the one the page uses. When its size or ground line changed,
+    # the shots were staged on the old drawing: say so before any animation is paid for
+    from reelgen.stages import s4_bible
+    s4_bible.sync_kit(job)
+    moved = s4_bible.geometry_block(job)
+    if moved:
+        raise ValueError("These drawings changed size or ground line after the storyboard was made: "
+                         + ", ".join(moved[:6]) + ". Run the storyboard again, then animate.")
     # shots whose prompt is unchanged keep their animation; pressing Animate with nothing changed still redoes all
     job.extra["compose_reuse"] = "auto"
     job.save()
