@@ -338,7 +338,9 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > side; `draw_effort` sets the thinking per kind of drawing. Animation is `write_shots` + `assemble_and_check`; shots
 > whose drawings are not final are written after restaging. Sound is `prepare_sound` + `mix_sound`. Headless calls
 > poll instead of watching files (they waited minutes for macOS's file-event service). Measured: a 57 s reel with two
-> new characters and a new place took 19 min, now 11 min 19 s (run 8 min 49 s); the new place's drawing sets the time.
+> new characters and a new place took 19 min, then 11 min 19 s; a story with nothing drawn before (four characters,
+> three places) takes 9 min 13 s from locked words (directing 82 s, run 7 min 51 s), with places at medium thinking and
+> a place's low/high angle no longer waiting for other places (`set_heights`, `set_heights_late`).
 
 > Decided 2026-11-27 (a story's own numbers): a story may carry its own rule numbers in `settings` (story.json;
 > `stories.own_settings`, applied last in `story_cfg`, only numbers the config already has), so a change can be tried
