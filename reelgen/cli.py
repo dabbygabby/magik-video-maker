@@ -176,6 +176,49 @@ def cast_early(story: str = typer.Argument(..., help="Studio story id with an ap
     raise typer.Exit(0 if record["status"] == "done" else 1)
 
 
+@app.command("prepare")
+def prepare(story: str = typer.Argument(..., help="Studio story id of a quick story (from a ready world) with an approved script.")) -> None:
+    """Prepare a quick story now (what approving its script starts in the studio): hooks, voices, kit plan, sets,
+    props, sound preparation and the cast when it isn't drawn. A make-it started meanwhile waits for it and keeps
+    what it made."""
+    from reelgen.studio import make_run, stories, tasks
+    load_env()
+    console = Console()
+    t0 = time.monotonic()
+    try:
+        why = make_run._prep_target(story, load_config())
+    except KeyError:
+        console.print(f"[red]There is no story {story!r}[/red]")
+        raise typer.Exit(1)
+    if why:
+        console.print(f"Nothing to prepare: {why}")
+        raise typer.Exit(0)
+
+    def show(event: str, name: str, rec: dict) -> None:
+        console.print(make_run.event_line(event, name, rec, time.monotonic() - t0), highlight=False)
+
+    task = tasks.register("story_prepare", f"Getting ready · {story} (terminal)", {"story": story})
+    try:
+        record = make_run.run_prep(story, load_config(), task_id=task.id, on_event=show)
+    except (stories.Conflict, ValueError, KeyError) as exc:
+        tasks.update(task.id, status="failed", error=str(exc), finished_at=_now_iso())
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(1)
+    except KeyboardInterrupt:
+        tasks.update(task.id, status="failed", error="Interrupted", finished_at=_now_iso())
+        console.print("[yellow]Interrupted[/yellow]")
+        raise typer.Exit(130)
+    ok = record["status"] == "done"
+    tasks.update(task.id, status="done" if ok else "failed", error=None if ok else record.get("error"),
+                 step="Done" if ok else "Failed", finished_at=_now_iso())
+    if record.get("skipped"):
+        console.print(f"Nothing prepared: {record['skipped']}")
+    else:
+        console.print()
+        console.print(make_run.timeline(record), highlight=False, markup=False)
+    raise typer.Exit(0 if ok else 1)
+
+
 def _now_iso() -> str:
     from datetime import datetime
     return datetime.now().isoformat(timespec="seconds")

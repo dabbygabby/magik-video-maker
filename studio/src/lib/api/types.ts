@@ -290,6 +290,8 @@ export interface Task {
     | "story_render"
     | "character_test"
     | "story_make"
+    | "story_cast_early"
+    | "story_prepare"
   label: string; // e.g. "Drawing Riya"
   status: TaskStatus;
   step: string; // what it is doing now, e.g. "Writing the character sheet", "Drawing", "Checking the drawing"
@@ -343,6 +345,27 @@ export interface MakeRun {
   failed: string[];
   chain: string[]; // the pieces that set the total time
   warnings: string[];
+  nodes: MakeRunNode[];
+  // a quick story (starts from a ready world): "prep" while this is its preparation (started when the script is
+  // approved), "make" once "Make it" runs; `queued` a "Make it" waiting for the preparation; `prep` the preparation
+  // a make run started from (its pieces, shown before the run's own)
+  kind: "make" | "prep";
+  quick: boolean;
+  queued: MakeRunQueued | null;
+  prep: MakeRunPrep | null;
+}
+
+export interface MakeRunQueued {
+  task_id: string | null;
+  queued_at: string | null; // local time, no zone
+}
+
+export interface MakeRunPrep {
+  status: "running" | "done" | "failed" | "stopped";
+  started_at: string | null;
+  finished_at: string | null;
+  seconds: number | null;
+  error: string | null;
   nodes: MakeRunNode[];
 }
 
@@ -452,6 +475,8 @@ export interface StorySummary {
   writer: "room" | "classic"; // one-part stories are written by the writers' room
   telling: string; // the creator's own telling of the story (may be empty)
   cast_from: string | null; // the story whose cast and sets (with their drawings) this story started from, or null
+  quick: boolean; // starts from a ready world: prepared when the script is approved, so "Make it" takes about a minute
+  prep_status: "queued" | "running" | "done" | "failed" | "skipped" | null; // that preparation; null before it starts
   id: string; // also the work/ folder name; the bible lives in work/<id>-design/
   title: string;
   look: string;

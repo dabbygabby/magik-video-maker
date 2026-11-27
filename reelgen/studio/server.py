@@ -365,6 +365,9 @@ def stories_approve(story_id: str, step: StepName) -> Story:
     story = stories.approve_step(story_id, step)
     if step == "bible":       # the cast is known now: its fronts are drawn while the script is written
         make_run.start_cast_early(story_id)      # never raises; switched off by config run_cast_early: false
+    if step == "script" and story.quick:   # a story from a ready world is prepared now: "Make it" has only the rest
+        if make_run.start_prep(story_id):    # never raises
+            story = stories.get_story(story_id)     # with its preparation queued
     return story
 
 
@@ -469,7 +472,7 @@ def stories_make(story_id: str, req: MakeRequest | None = None) -> Task:
 def stories_run_record(story_id: str) -> MakeRun:
     """The unattended run's record (run.json), for a progress view."""
     stories.load_raw(story_id)
-    rec = make_run.read_run(story_id)
+    rec = make_run.run_view(story_id)
     if rec is None:
         raise HTTPException(404, "This story has no run yet")
     return make_run.as_model(rec)

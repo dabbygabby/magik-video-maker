@@ -28,6 +28,13 @@ from reelgen.studio import make_nodes, stories, tasks
 RUN_FILE = "run.json"
 CAST_FILE = "run_cast.json"      # the record of the cast drawn in the background, before the script exists
 CAST_EARLY = "run_cast_early"    # config switch (default on): draw the cast in the background once the bible is approved
+# A quick story (stories.is_quick: it starts from a ready world) is prepared once its script is approved: these nodes
+# run in the background (run_prep), recorded in run.json with `kind: "prep"`; "Make it" then keeps them and makes the
+# rest. A "Make it" pressed meanwhile waits for the preparation (QUEUED_FILE says so) for up to PREP_WAIT seconds.
+PREP_NODES = ("cast", "hooks", "voices", "kit_plan", "sets", "props", "sound_prep")
+QUEUED_FILE = "run_queued.json"
+PREP_WAIT = "run_prep_wait_s"    # config: how long a queued "Make it" waits for the preparation (default 30 min)
+PREP_WAIT_DEFAULT = 1800.0
 
 STEP_OF: dict[str, str | None] = {
     "cast": "cast", "hooks": "hooks", "voices": "voices", "kit_plan": "kit", "sets": "kit", "props": "kit",
@@ -167,6 +174,44 @@ def build_graph(ctx: make_nodes.Ctx, raw: dict[str, Any]) -> dict[str, Node]:
     return graph
 
 
+def is_quick(cfg: dict | None) -> bool:
+    """The story's config asks for the quick run (stories.quick_settings: a story that starts from a ready world)."""
+    return bool((cfg or {}).get("run_quick"))
+
+
+def quick_graph(raw: dict[str, Any]) -> dict[str, Node]:
+    """The quick run's nodes: the preparation (cast, hooks, voices, kit plan, sets, props, sound preparation; made when
+    the script is approved, run_prep) and the rest. The storyboard waits for the drawings and is planned only on what
+    is drawn (no provisional sizes), so nothing is drawn after it: no plan_drawings, prop_sides, set_heights,
+    set_heights_late or heights nodes. A low or high shot whose drawing is missing goes back to eye level, a figure
+    with no drawing from that height is tilted (make_nodes.restage, as when such a drawing fails). Restaging applies
+    that; the shots are written after it, all of them at once, so no shot is held and there is no shots_redo."""
+    after_script = [] if raw.get("writer") == "room" else ["hooks"]
+    waits: dict[str, list[str]] = {
+        "cast": [],
+        "hooks": [],
+        "voices": list(after_script),
+        "kit_plan": list(after_script),
+        "sound_prep": list(after_script),
+        "sets": ["kit_plan"],
+        "props": ["kit_plan", "cast"],
+        "storyboard": ["kit_plan", "voices", "cast", "sets", "props"],   # planned on what is drawn: wait for it
+        "restage": ["storyboard"],
+        "shots": ["restage"],
+        "sound_mix": ["storyboard", "voices", "sound_prep"],
+        "assemble": ["shots", "restage", "sound_mix", "cast"],
+        "render": ["assemble"],
+    }
+    graph = {n: Node(n, list(w), STEP_OF[n], n in CRITICAL) for n, w in waits.items()}
+    topo_order(graph)
+    return graph
+
+
+def story_graph(ctx: make_nodes.Ctx, raw: dict[str, Any]) -> dict[str, Node]:
+    """The run's graph for this story: the quick one when its config asks for it, else build_graph's."""
+    return quick_graph(raw) if is_quick(ctx.cfg) else build_graph(ctx, raw)
+
+
 def topo_order(graph: dict[str, Node]) -> list[str]:
     order, seen, busy = [], set(), set()
 
@@ -290,6 +335,7 @@ class Run:
     previous: dict[str, dict[str, Any]] = field(default_factory=dict)
     steps_before: dict[str, dict[str, Any]] = field(default_factory=dict)
     background: bool = False      # the cast drawn before the script exists: no step is marked, its own record
+    kind: str = "make"            # "prep": a quick story's preparation (run.json `kind`)
 
     def __post_init__(self) -> None:
         self._lock = threading.RLock()
@@ -298,6 +344,8 @@ class Run:
                                        "started_at": _now(), "finished_at": None, "seconds": None, "error": None,
                                        "failed": [], "chain": [], "warnings": [],
                                        "selected": sorted(self.selected), "nodes": self.nodes}
+        if is_quick(self.cfg) and not self.background:      # only a quick story's record says what it is
+            self.record.update(kind=self.kind, quick=True)
         needed = ancestors(self.graph, self.selected)
         for name in topo_order(self.graph):
             if name not in needed:
@@ -708,28 +756,40 @@ def _plan(story_id: str, cfg: dict, until: str | None, only: list[str] | None
           ) -> tuple[dict[str, Any], dict, dict[str, Node], set[str]]:
     raw = stories.load_raw(story_id)
     scfg = stories.story_cfg(cfg, raw)
-    graph = build_graph(make_nodes.Ctx(story_id, scfg), raw)
+    graph = story_graph(make_nodes.Ctx(story_id, scfg), raw)
     return raw, scfg, graph, selection(graph, until, only)
 
 
 def run(story_id: str, cfg: dict | None = None, *, task_id: str | None = None, from_scratch: bool = False,
         until: str | None = None, only: list[str] | None = None,
-        on_event: Callable[[str, str, dict], None] | None = None) -> dict[str, Any]:
-    """Make the story (or the chosen nodes) with nobody touching it; returns the run record (run.json)."""
+        on_event: Callable[[str, str, dict], None] | None = None, kind: str = "make") -> dict[str, Any]:
+    """Make the story (or the chosen nodes) with nobody touching it; returns the run record (run.json). A quick
+    story's make waits first for its preparation when that is still running (wait_for_prep)."""
     if cfg is None:
         from reelgen.config import load_config
         cfg = load_config()
+    queued = False
+    if kind == "make" and stories.is_quick(stories.load_raw(story_id)) and prep_pending(story_id):
+        wait_for_prep(story_id, cfg, task_id)
+        queued = True
     with stories.run_lock(story_id):
         try:
             raw, scfg, graph, selected = _plan(story_id, cfg, until, only)
             prepare(story_id, selected, graph, task_id)
         except Exception:
             release(story_id, task_id)
+            if queued:
+                _unqueue(story_id)
             raise
         before = {n: dict(st.get("before_run") or st) for n, st in stories.load_raw(story_id)["steps"].items()}
         last = read_run(story_id) or {}
         r = Run(story_id, scfg, graph, selected, task_id=task_id, from_scratch=from_scratch, on_event=on_event,
-                previous={} if from_scratch else dict(last.get("nodes") or {}), steps_before=before)
+                previous={} if from_scratch else dict(last.get("nodes") or {}), steps_before=before, kind=kind)
+        if kind == "make" and is_quick(scfg):
+            _from_prep(r, last)
+            r.save()                       # the make's record replaces the preparation's before the queue note goes
+        if queued or (kind == "make" and is_quick(scfg)):
+            _unqueue(story_id)
         try:
             record = r.execute()
         except BaseException as exc:
@@ -737,7 +797,7 @@ def run(story_id: str, cfg: dict | None = None, *, task_id: str | None = None, f
             raise
         finally:
             release(story_id, task_id)     # nothing marked by this run stays `running`
-    if HARVEST:
+    if HARVEST and kind == "make":
         try:
             from reelgen.studio import library
             library.harvest()
@@ -747,8 +807,11 @@ def run(story_id: str, cfg: dict | None = None, *, task_id: str | None = None, f
 
 
 def start(story_id: str, from_scratch: bool = False, until: str | None = None, only: list[str] | None = None):
-    """Start the run in a worker (the studio's "Make it"); returns the task."""
+    """Start the run in a worker (the studio's "Make it"); returns the task. For a quick story whose preparation is
+    still running the run is queued: its worker waits for the preparation, then makes the rest (run)."""
     from reelgen.config import load_config
+    if stories.is_quick(stories.load_raw(story_id)) and prep_pending(story_id):
+        return _start_queued(story_id, from_scratch, until, only)
     if stories.run_active(story_id):
         raise stories.Conflict(stories.RUN_BUSY)
     raw, _cfg, graph, selected = _plan(story_id, load_config(), until, only)
@@ -867,6 +930,183 @@ def run_cast_task(task: dict, cfg: dict, step: Callable[[str], None]) -> dict[st
     return {"kind": "make", "id": story, "status": "done", "failed": []}
 
 
+# ------------------------------------------------------------------------------- a quick story's preparation
+# A quick story starts from a ready world (stories.is_quick), so once its script is approved everything "Make it"
+# needs before the storyboard can be made: the preparation (PREP_NODES), started by the approval in a worker. It is
+# an ordinary run of those nodes only (`only`), holding the run lock (the steps it makes are `running` and settle as
+# in any run) and the preparation lock (stories.prep_lock), recorded in run.json with `kind: "prep"` and in story.json
+# `prep`. "Make it" pressed meanwhile is queued (QUEUED_FILE): its run waits for the preparation, then keeps what it
+# made by the run's own resume (its fingerprints) and makes the rest; what the preparation could not make, the run
+# makes, and says so in its warnings.
+
+PREP_WAIT_MIN = 900.0       # a queued "Make it" never gives up before 15 minutes
+PREP_POLL = 0.5
+
+
+def _note_prep(story_id: str, fields: dict[str, Any]) -> None:
+    def fn(raw: dict[str, Any]) -> None:
+        raw["prep"] = {**(raw.get("prep") or {}), **fields}
+    try:
+        stories.update_raw(story_id, fn)
+    except Exception:  # noqa: BLE001 - a note only
+        pass
+
+
+def _task_alive(task_id: str | None) -> bool:
+    if not task_id:
+        return False
+    try:
+        return tasks.get(task_id).status in ("queued", "running")
+    except Exception:  # noqa: BLE001 - a task we can't read isn't waiting
+        return False
+
+
+def prep_pending(story_id: str) -> bool:
+    """The story's preparation is running, or its worker was started and has not begun yet."""
+    if stories.prep_active(story_id):
+        return True
+    note = stories.load_raw(story_id).get("prep") or {}
+    return note.get("status") == "queued" and _task_alive(note.get("task_id"))
+
+
+def _prep_target(story_id: str, cfg: dict | None = None) -> str | None:
+    """Why the story isn't prepared now, or None when it should be."""
+    raw = stories.load_raw(story_id)
+    if not stories.is_quick(raw):
+        return "it is not a quick story (it doesn't start from a ready world)"
+    if raw["steps"]["script"]["status"] != "approved":
+        return "the script isn't approved"
+    if stories.run_active(story_id) or stories.prep_active(story_id):
+        return "a run is making the story"
+    return None
+
+
+def start_prep(story_id: str, cfg: dict | None = None):
+    """Start a quick story's preparation in a worker; the task, or None when there is nothing to do (not a quick
+    story, ...). Never raises: the approval that calls it must not fail because of it."""
+    try:
+        if _prep_target(story_id, cfg):
+            return None
+        task = tasks.create("story_prepare", f"Getting ready · {stories._title(stories.load_raw(story_id))}",
+                            {"story": story_id})
+        _note_prep(story_id, {"task_id": task.id, "status": "queued", "queued_at": stories.now(), "started_at": None,
+                              "finished_at": None, "error": None, "seconds": None})
+        return task
+    except Exception as exc:  # noqa: BLE001 - "Make it" makes everything instead
+        print(f"preparing the story didn't start: {exc}", flush=True)
+        return None
+
+
+def run_prep(story_id: str, cfg: dict, task_id: str | None = None,
+             on_event: Callable[[str, str, dict], None] | None = None) -> dict[str, Any]:
+    """Make the preparation's nodes now (a run of PREP_NODES only, run.json `kind: "prep"`), holding the preparation
+    lock. A run that holds the story already makes them itself: then nothing is done (`skipped`)."""
+    with stories.prep_lock(story_id):
+        if stories.run_active(story_id):
+            _note_prep(story_id, {"task_id": task_id, "status": "skipped", "finished_at": stories.now()})
+            return {"story": story_id, "status": "done", "skipped": "a run is making the story", "nodes": {}}
+        _note_prep(story_id, {"task_id": task_id, "status": "running", "started_at": stories.now(), "error": None,
+                              "finished_at": None, "seconds": None})
+        try:
+            record = run(story_id, cfg, task_id=task_id, only=list(PREP_NODES), on_event=on_event, kind="prep")
+        except BaseException as exc:
+            busy = isinstance(exc, stories.Conflict) and stories.run_active(story_id)
+            _note_prep(story_id, {"status": "skipped" if busy else "failed", "error": None if busy else _one_line(exc),
+                                  "finished_at": stories.now()})
+            if busy:
+                return {"story": story_id, "status": "done", "skipped": "a run is making the story", "nodes": {}}
+            raise
+        _note_prep(story_id, {"status": record["status"], "error": record.get("error"), "finished_at": stories.now(),
+                              "seconds": record.get("seconds")})
+    return record
+
+
+def run_prep_task(task: dict, cfg: dict, step: Callable[[str], None]) -> dict[str, Any]:
+    """The worker's `story_prepare` action."""
+    from reelgen.job import StageError
+    story = task["params"]["story"]
+    step("Getting the story ready")
+    record = run_prep(story, cfg, task_id=task["id"])
+    if record["status"] != "done":
+        raise StageError(record.get("error") or "The preparation failed")
+    return {"kind": "make", "id": story, "status": "done", "failed": []}
+
+
+def _queue(story_id: str, task_id: str | None) -> None:
+    stories.write_json(stories.story_dir(story_id) / QUEUED_FILE, {"task_id": task_id, "queued_at": _now()})
+
+
+def _unqueue(story_id: str) -> None:
+    (stories.story_dir(story_id) / QUEUED_FILE).unlink(missing_ok=True)
+
+
+def wait_for_prep(story_id: str, cfg: dict, task_id: str | None) -> None:
+    """A quick story's "Make it" while its preparation runs: say so (QUEUED_FILE) and wait for it to end, for up to
+    `run_prep_wait_s` seconds (never less than 15 minutes); Conflict when it is still running then."""
+    _queue(story_id, task_id)
+    limit = max(PREP_WAIT_MIN, float(cfg.get(PREP_WAIT) or PREP_WAIT_DEFAULT))
+    if task_id:
+        try:
+            tasks.update(task_id, step="Getting ready: waiting for the preparation")
+        except Exception:  # noqa: BLE001
+            pass
+    end = time.monotonic() + limit
+    while prep_pending(story_id):
+        if time.monotonic() >= end:
+            _unqueue(story_id)
+            raise stories.Conflict(f"The story was still being prepared after {limit / 60:.0f} minutes: press Make it "
+                                   "again once it is ready")
+        time.sleep(PREP_POLL)
+
+
+def _start_queued(story_id: str, from_scratch: bool, until: str | None, only: list[str] | None):
+    """"Make it" for a quick story whose preparation runs: a worker that waits for it (no step is marked yet: the
+    preparation holds them)."""
+    from reelgen.config import load_config
+    raw = stories.load_raw(story_id)
+    if raw["steps"]["script"]["status"] != "approved":
+        raise stories.Conflict("Approve the Script first: the run starts from an approved script")
+    _plan(story_id, load_config(), until, only)         # the nodes asked for exist
+    task = tasks.create("story_make", f"Make it · {stories._title(raw)}",
+                        {"story": story_id, "from_scratch": from_scratch, "until": until, "only": only, "queued": True})
+    _queue(story_id, task.id)
+    return task
+
+
+def _from_prep(r: Run, last: dict[str, Any]) -> None:
+    """A quick make started after its preparation: the preparation's pieces go in the record (`prep`, shown before
+    the run's own), and when it did not finish the run says it makes what it left."""
+    if last.get("kind") != "prep":
+        return
+    r.record["prep"] = {k: last.get(k) for k in ("status", "started_at", "finished_at", "seconds", "error")}
+    r.record["prep"]["nodes"] = dict(last.get("nodes") or {})
+    if last.get("status") != "done":
+        why = last.get("error") or ("it stopped before the end" if last.get("status") == "running" else last.get("status"))
+        r.record["warnings"].append(f"The preparation did not finish ({why}): this run makes what it left")
+
+
+def read_queued(story_id: str, record: dict[str, Any] | None = None) -> dict[str, Any] | None:
+    """The "Make it" waiting for the preparation ({task_id, queued_at}), or None: only while run.json is the
+    preparation's record and that run's task is still alive."""
+    data = stories.read_json(stories.story_dir(story_id) / QUEUED_FILE)
+    rec = record if record is not None else read_run(story_id)
+    if not isinstance(data, dict) or (rec or {}).get("kind") != "prep" or not _task_alive(data.get("task_id")):
+        return None
+    return {"task_id": data.get("task_id"), "queued_at": data.get("queued_at")}
+
+
+def run_view(story_id: str) -> dict[str, Any] | None:
+    """run.json as the studio shows it: with `queued` while a quick story's "Make it" waits for its preparation."""
+    rec = read_run(story_id)
+    if rec is None:
+        return None
+    if rec.get("kind") == "prep":
+        q = read_queued(story_id, rec)
+        if q:
+            rec = {**rec, "queued": q}
+    return rec
+
+
 # ------------------------------------------------------------------------------------------------------ timeline
 
 
@@ -916,8 +1156,19 @@ def timeline(record: dict[str, Any]) -> str:
 
 def as_model(record: dict[str, Any]):
     """run.json as the API's MakeRun (nodes in the order they started)."""
-    from reelgen.studio.schemas import MakeRun, MakeRunNode
+    from reelgen.studio.schemas import MakeRun, MakeRunNode, MakeRunPrep, MakeRunQueued
     keys = MakeRunNode.model_fields
-    nodes = sorted((record.get("nodes") or {}).values(), key=lambda r: (r.get("t0") is None, r.get("t0") or 0))
-    return MakeRun(**{k: record.get(k) for k in MakeRun.model_fields if k != "nodes" and record.get(k) is not None},
-                   nodes=[MakeRunNode(**{k: r.get(k) for k in keys if r.get(k) is not None}) for r in nodes])
+
+    def node_list(nodes: dict) -> list:
+        rows = sorted((nodes or {}).values(), key=lambda r: (r.get("t0") is None, r.get("t0") or 0))
+        return [MakeRunNode(**{k: r.get(k) for k in keys if r.get(k) is not None}) for r in rows]
+    nested = ("nodes", "prep", "queued")
+    extra: dict[str, Any] = {}
+    if isinstance(record.get("prep"), dict):
+        p = record["prep"]
+        extra["prep"] = MakeRunPrep(**{k: p.get(k) for k in MakeRunPrep.model_fields
+                                       if k != "nodes" and p.get(k) is not None}, nodes=node_list(p.get("nodes")))
+    if isinstance(record.get("queued"), dict):
+        extra["queued"] = MakeRunQueued(**record["queued"])
+    return MakeRun(**{k: record.get(k) for k in MakeRun.model_fields if k not in nested and record.get(k) is not None},
+                   nodes=node_list(record.get("nodes")), **extra)

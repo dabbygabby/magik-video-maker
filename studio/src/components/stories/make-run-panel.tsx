@@ -87,20 +87,28 @@ export function MakeRunPanel({ storyId }: { storyId: string }) {
   const elapsedMs = useElapsedMs(run?.started_at, running);
   if (!run) return null;
 
-  const open = collapsed ?? running;
+  const open = collapsed ?? (running || !!run.queued);
   const elapsed = elapsedMs / 1000;
   const total = running ? elapsed : (run.seconds ?? Math.max(0, ...run.nodes.map((n) => n.t1 ?? 0)));
   const failedLabels = run.failed.map((name) => run.nodes.find((n) => n.name === name)?.label ?? name);
   const Chevron = open ? ChevronDown : ChevronRight;
+  // a quick story: run.json is first its preparation (kind "prep"); a make run then carries it as `prep`, shown
+  // first, and lists only its own pieces after it (not the ones it kept from the preparation)
+  const isPrep = run.kind === "prep";
+  const prep = run.kind === "make" ? run.prep : null;
+  const fromPrep = new Set(prep?.nodes.map((n) => n.name) ?? []);
+  const own = prep ? run.nodes.filter((n) => !(fromPrep.has(n.name) && n.status === "kept")) : run.nodes;
+  const prepTotal = prep ? (prep.seconds ?? Math.max(0, ...prep.nodes.map((n) => n.t1 ?? 0))) : 0;
+  const statusLabel = isPrep && run.status === "done" ? "Ready" : RUN_LABEL[run.status];
 
   return (
     <section className="rounded-xl border">
       <button type="button" className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-left" aria-expanded={open} onClick={() => setCollapsed(!open)}>
         <Chevron className="size-4 text-muted-foreground" />
-        <span className="text-sm font-medium">Run</span>
+        <span className="text-sm font-medium">{isPrep ? "Getting ready" : "Run"}</span>
         <Badge variant={run.status === "failed" ? "destructive" : run.status === "done" ? "secondary" : "outline"}>
           {running && <Spinner />}
-          {RUN_LABEL[run.status]}
+          {statusLabel}
         </Badge>
         <span className="text-sm text-muted-foreground tabular-nums">{formatElapsed(total * 1000)}</span>
         {run.warnings.length > 0 && <span className="text-xs text-muted-foreground">{run.warnings.length === 1 ? "1 warning" : `${run.warnings.length} warnings`}</span>}
@@ -118,8 +126,23 @@ export function MakeRunPanel({ storyId }: { storyId: string }) {
               {run.warnings.map((w, i) => <li key={i}>{w}</li>)}
             </ul>
           )}
+          {isPrep && run.queued && <p className="text-sm text-muted-foreground">Make it starts as soon as the story is ready.</p>}
+          {prep && (
+            <div className="space-y-1">
+              <p className="text-xs font-medium text-muted-foreground">
+                Getting ready · {formatElapsed(prepTotal * 1000)}
+                {prep.status !== "done" && ` · ${RUN_LABEL[prep.status].toLowerCase()}${prep.error ? `: ${prep.error}` : ""}`}
+              </p>
+              <div className="divide-y">
+                {orderNodes(prep.nodes).map((n) => (
+                  <NodeRow key={`prep-${n.name}`} node={n} total={prepTotal} now={0} chain={false} />
+                ))}
+              </div>
+              <p className="pt-2 text-xs font-medium text-muted-foreground">Make it</p>
+            </div>
+          )}
           <div className="divide-y">
-            {orderNodes(run.nodes).map((n) => (
+            {orderNodes(own).map((n) => (
               <NodeRow key={n.name} node={n} total={total} now={elapsed} chain={run.chain.includes(n.name)} />
             ))}
           </div>

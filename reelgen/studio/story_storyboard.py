@@ -106,9 +106,10 @@ def write_estimated_timing(job: Job, cfg: dict) -> None:
 
 
 def _plan_part(story_id: str, bible: str | None, part: int, cfg: dict, note: str | None,
-               provisional: bool = False) -> None:
+               provisional: bool = False, drawn_only: bool = False) -> None:
     """Plan one part: the whole step (s5_plan.run: plan, extras, restage), or with `provisional` only the planner's
-    answer staged on what is drawn plus the kit's plan for the rest (s5_plan.plan_series)."""
+    answer staged on what is drawn plus the kit's plan for the rest (s5_plan.plan_series); with `drawn_only` too,
+    the answer staged on what is drawn alone."""
     job = story_audio._job_for(story_id, part, bible)
     series_part.run(job, cfg)
     if not story_audio.voice_matches(job):   # not voiced yet, or voiced from older wording: plan on the estimate
@@ -121,7 +122,7 @@ def _plan_part(story_id: str, bible: str | None, part: int, cfg: dict, note: str
     job.save()
     try:
         if provisional:
-            s5_plan.plan_series(job, cfg, provisional=True)
+            s5_plan.plan_series(job, cfg, provisional=not drawn_only)
         else:
             pipeline.stage_module(job, "plan").run(job, cfg)
     finally:
@@ -191,10 +192,11 @@ def _each_part(raw: dict[str, Any], what: str, fn: Callable[[Job], Any], step: S
     return out
 
 
-def plan(raw: dict[str, Any], cfg: dict, note: str | None = None, step: Step = print) -> None:
+def plan(raw: dict[str, Any], cfg: dict, note: str | None = None, step: Step = print, provisional: bool = True) -> None:
     """Ask the planner for every part, before the kit is fully drawn: what is drawn is used, what the kit's plan
     (design_spec.json) promises stands in for the rest (marked `provisional` in the plan). Needs the story's script,
-    the cast's front drawings and the kit's plan. No extras are drawn.
+    the cast's front drawings and the kit's plan. No extras are drawn. With `provisional` off (the quick run) the
+    planner gets only what is drawn, so nothing has to be drawn after it.
 
     Reads: work/<story>/script.json; the part's job.json, voice files (audio_voice.wav, lines.json, words.json, to
     tell whether its voice matches the script); the kit's bible.json, design_spec.json and drawings. Writes, in the
@@ -205,10 +207,10 @@ def plan(raw: dict[str, Any], cfg: dict, note: str | None = None, step: Step = p
     note = (note or "").strip() or None
     story_id, bible = raw["id"], raw.get("bible")
     parts = [int(p["part"]) for p in _script_parts(story_id)]
-    step(f"Planning {len(parts)} part(s) on the kit's plan")
+    step(f"Planning {len(parts)} part(s) on " + ("the kit's plan" if provisional else "what is drawn"))
     errors: list[str] = []
     with ThreadPoolExecutor(max_workers=len(parts)) as pool:
-        futures = {n: pool.submit(_plan_part, story_id, bible, n, cfg, note, True) for n in parts}
+        futures = {n: pool.submit(_plan_part, story_id, bible, n, cfg, note, True, not provisional) for n in parts}
         for n, fut in futures.items():
             try:
                 fut.result()

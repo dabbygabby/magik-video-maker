@@ -281,35 +281,99 @@ def test_stale_shots_redraws_every_shot_in_set_mode(halves_job, stub):
 
 
 # ------------------------------------------------------------------------------------------------ the rule's script
-def test_the_rule_script_adds_the_rule_once_and_the_section(tmp_path):
+def _copy_before(tmp_path, rule=None):
+    """A copy of the real rulebook as it was before the rule: whatever the real one has published or drafted now, the
+    copy's newest version has no touches rule and no section (or, with `rule`, that older form of it), and its draft
+    is that version (no other unpublished change)."""
     import shutil
     folder = tmp_path / "rulebook"
     shutil.copytree(ROOT / "rules" / "rulebook", folder)
+    (folder / "draft.json").unlink(missing_ok=True)
+    newest = max(folder.glob("v*.json"), key=lambda p: int(p.stem[1:]))
+    for p in (newest,):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        d["rules"] = [r for r in d["rules"] if r["id"] != touches.RULE] + ([copy.deepcopy(rule)] if rule else [])
+        if rule:
+            d.setdefault("sections", {})[add_touches_rule.SECTION] = dict(add_touches_rule.SECTION_DEF)
+        else:
+            (d.get("sections") or {}).pop(add_touches_rule.SECTION, None)
+        p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    return folder
+
+
+def test_the_rule_script_adds_the_rule_once_and_the_section(tmp_path):
+    folder = _copy_before(tmp_path)
+    before = rulebook.published(folder=folder)["version"]
     assert add_touches_rule.main(["--folder", str(folder)]) == 0
     pub = rulebook.published(folder=folder)
+    assert pub["version"] == before + 1
     rule = next(r for r in pub["rules"] if r["id"] == touches.RULE)
     assert pub["sections"][add_touches_rule.SECTION]["prompt"] == "s5_plan_slim"
-    assert rule["placements"][0]["section"] == add_touches_rule.SECTION
+    assert {p["section"] for p in rule["placements"]} == {add_touches_rule.SECTION}
+    assert [p["order"] for p in rule["placements"]] == [10, 11, 12]
     assert rule["kinds"] == {"production": ["animation"]}
-    assert [(s["key"], s["value"]) for s in rule["settings"]] == [("touches_per_shot", 3)]
+    assert [(s["key"], s["value"]) for s in rule["settings"]] == [("touches_per_shot", 3), ("touch_words_per_shot", 0)]
     version = pub["version"]
     assert add_touches_rule.main(["--folder", str(folder)]) == 0               # idempotent
     assert rulebook.published(folder=folder)["version"] == version
     rulebook.validate(pub)
 
 
+def test_the_rule_script_updates_the_older_one_line_rule(tmp_path):
+    old = add_touches_rule.make_rule()
+    old["placements"] = [{"section": add_touches_rule.SECTION, "order": 10, "text": "- `touches` (optional): old"}]
+    old["settings"] = old["settings"][:1]
+    folder = _copy_before(tmp_path, rule=old)
+    before = rulebook.published(folder=folder)["version"]
+    assert add_touches_rule.main(["--folder", str(folder)]) == 0
+    pub = rulebook.published(folder=folder)
+    rule = next(r for r in pub["rules"] if r["id"] == touches.RULE)
+    assert pub["version"] == before + 1 and len(rule["placements"]) == 3
+    assert ("touch_words_per_shot", 0) in [(s["key"], s["value"]) for s in rule["settings"]]
+
+
+def test_words_off_leaves_the_words_lines_out_of_the_prompt():
+    book = book_with_rule()
+    expand = lambda **cfg: rulebook.expand("{{rules:s5_plan_slim.touches}}", book, cfg=dict(cfg, touches_per_shot=3))  # noqa: E731
+    off, on = expand(touch_words_per_shot=0), expand(touch_words_per_shot=1)
+    assert off.startswith("- `touches` (optional)") and "At most 3 touches a shot." in off
+    for word in ("card (", "label (", "note (", "`near`", "`to`", "words-touch"):
+        assert word not in off and word in on
+    assert "glow (" in off and "Lights and air" in off
+    assert "at most 1 words-touch a shot" in on
+    assert on.index("Lights and air") < on.index("Words, 1-3") < on.index("Almost every shot")
+
+
+def test_words_off_drops_the_word_kinds():
+    shot = {"id": "s1", "start": 0.0, "end": 3.0, "characters": [{"id": "mohit"}], "props": []}
+    raw = [{"kind": "glow", "on": "mohit"}, {"kind": "card", "text": "7 din", "near": "mohit"},
+           {"kind": "label", "text": "Dadi", "on": "mohit"}, {"kind": "note", "text": "yeh"},
+           {"kind": "word", "text": "dhadam", "on": "mohit"}, {"kind": "fog"}]
+    clean, notes = touches.normalize(raw, shot, None, 6, words=0)
+    assert [c["kind"] for c in clean] == ["glow", "fog"]
+    assert any("words are off" in n for n in notes)
+    one, _ = touches.normalize(raw, shot, None, 6, words=1)
+    assert [c["kind"] for c in one] == ["glow", "card", "fog"]
+    every, notes = touches.normalize(raw, shot, None, 6)                    # no setting: as before
+    assert [c["kind"] for c in every] == ["glow", "card", "label", "note", "word", "fog"]
+    assert not any("word touch" in n for n in notes)
+
+
+def test_stage_touches_drops_words_when_the_setting_is_0(job):
+    cfg = set_cfg(touch_words_per_shot=0)
+    ctx = ctx_for(job, cfg)
+    assert ctx["touch_words"] == 0
+    full = s5.expand_slim(s5.assign_ids(with_touches(slim_answer()), ctx), ctx)
+    log = []
+    shots = s5.check_series(copy.deepcopy(full), ctx, log=log)
+    s5.stage_touches(shots, ctx, bible(), log)
+    kinds = [t["kind"] for s in shots for t in s.get("touches") or []]
+    assert "card" not in kinds and "word" not in kinds and "glow" in kinds
+    assert ctx_for(job, set_cfg())["touch_words"] is None
+
+
 def test_the_rule_script_refuses_other_unpublished_changes(tmp_path):
-    import shutil
-    folder = tmp_path / "rulebook"
-    shutil.copytree(ROOT / "rules" / "rulebook", folder)
-    # as it was before the rule was published (the real rulebook has it now): take the rule and its section out of
-    # the copy's newest version and draft, so the script has something to add
-    newest = max(folder.glob("v*.json"), key=lambda p: int(p.stem[1:]))
-    for p in (newest, folder / "draft.json"):
-        d = json.loads(p.read_text(encoding="utf-8"))
-        d["rules"] = [r for r in d["rules"] if r["id"] != "storyboard.touches"]
-        (d.get("sections") or {}).pop("s5_plan_slim.touches", None)
-        p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    folder = _copy_before(tmp_path)
     draft = rulebook.draft(folder=folder)
     draft["rules"][0]["title"] = draft["rules"][0]["title"] + " (edited)"
     rulebook.save_draft(draft, folder=folder)

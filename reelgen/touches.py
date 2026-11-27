@@ -192,11 +192,13 @@ def _words(text, limit: int) -> str:
     return " ".join(text.split()[:limit])
 
 
-def normalize(touches, shot: dict, style: dict | None = None, limit: int | None = None) -> tuple[list[dict], list[str]]:
+def normalize(touches, shot: dict, style: dict | None = None, limit: int | None = None,
+              words: int | None = None) -> tuple[list[dict], list[str]]:
     """The clean touches of a shot and plain-words notes of what was changed. Never raises: unknown kinds are dropped,
     unknown ids are dropped or turned into a free place, texts are cut to their word limits, times are clamped into the
     shot, colours are resolved to hex and at most `limit` (the rule's touches_per_shot; never more than MAX_PER_SHOT)
-    are kept. Empty values (a short-form answer writes "" for what it leaves out) count as missing."""
+    are kept. `words` (the rule's touch_words_per_shot; None: no limit) is how many word touches (WORD_KINDS) a shot
+    keeps: 0 drops them all. Empty values (a short-form answer writes "" for what it leaves out) count as missing."""
     notes: list[str] = []
     if not isinstance(touches, (list, tuple)):
         return [], notes
@@ -293,6 +295,15 @@ def normalize(touches, shot: dict, style: dict | None = None, limit: int | None 
             c["style"] = want
         if not dropped:
             out.append(c)
+    if words is not None:
+        keep = max(0, int(words))
+        said = [c for c in out if c["kind"] in WORD_KINDS]
+        if len(said) > keep:
+            gone = said[keep:]
+            notes.append(f"dropped {len(gone)} word touch{'es' if len(gone) > 1 else ''} "
+                         f"({', '.join(c['kind'] for c in gone)}): "
+                         + ("words are off" if keep == 0 else f"at most {keep} a shot"))
+            out = [c for c in out if not any(c is g for g in gone)]
     cap = MAX_PER_SHOT if not limit else int(_clamp(int(limit), 1, MAX_PER_SHOT))
     if len(out) > cap:
         notes.append(f"kept the first {cap} touches of {len(out)}")

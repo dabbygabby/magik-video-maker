@@ -11,6 +11,7 @@ import json
 import os
 import re
 import threading
+import time
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -213,6 +214,49 @@ def cast_active(story_id: str) -> bool:
         return False
 
 
+PREP_LOCK = ".prep.lock"   # held while a quick story's preparation runs (make_run.run_prep), beside the run lock
+
+
+@contextmanager
+def prep_lock(story_id: str):
+    """Hold the story's preparation lock (flock, so it goes when the process dies); Conflict when it is held."""
+    folder = story_dir(story_id)
+    folder.mkdir(parents=True, exist_ok=True)
+    with open(folder / PREP_LOCK, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Conflict("The story is already being prepared") from None
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+
+
+def prep_active(story_id: str) -> bool:
+    """A quick story's preparation is running (in any process)."""
+    path = story_dir(story_id) / PREP_LOCK
+    if not path.is_file():
+        return False
+    with open(path, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        fcntl.flock(f, fcntl.LOCK_UN)
+        return False
+
+
+def wait_prep(story_id: str, timeout: float, poll: float = 0.5) -> bool:
+    """Wait until the preparation is finished (or its process died); False when it still runs after `timeout` s."""
+    end = time.monotonic() + max(0.0, float(timeout))
+    while prep_active(story_id):
+        if time.monotonic() >= end:
+            return False
+        time.sleep(poll)
+    return True
+
+
 def wait_cast(story_id: str) -> None:
     """Wait until the cast drawn in the background is finished (or its process died)."""
     path = story_dir(story_id) / CAST_LOCK
@@ -387,6 +431,8 @@ def create_story(req: CreateStoryRequest) -> Story:
            "source": {"kind": source.kind, "transcript": transcript, "brief": brief}, "steps": steps}
     if cast_from:
         raw["cast_from"] = cast_from
+        if load_raw(cast_from).get("world") is True:     # a ready world, all drawn: made the quick way
+            raw["quick"] = True
     if channel:
         raw["channel"] = channel["id"]
         numbers = (channel.get("defaults") or {}).get("settings")
@@ -542,8 +588,41 @@ def story_cfg(cfg: dict, raw: dict[str, Any]) -> dict:
         chosen = chosen_length(raw)
         out = sl.scale(cfg, chosen) if chosen else dict(cfg)
         out["length_auto"] = True
-        return own_settings(out, raw)
-    return own_settings(sl.scale(cfg, raw.get("length_s") or int(cfg.get("part_seconds") or sl.DEFAULT_S)), raw)
+        return own_settings(quick_settings(out, raw), raw)
+    scaled = sl.scale(cfg, raw.get("length_s") or int(cfg.get("part_seconds") or sl.DEFAULT_S))
+    return own_settings(quick_settings(scaled, raw), raw)
+
+
+QUICK = {"shot_touches": "set", "run_quick": True}
+
+
+def is_quick(raw: dict[str, Any]) -> bool:
+    """A story made the quick way: it starts from a ready world (`cast_from` a story with `world: true`, so
+    create_story set `quick: true`); its own `quick: false` switches it back."""
+    return raw.get("quick") is True
+
+
+def quick_settings(cfg: dict, raw: dict[str, Any]) -> dict:
+    """A quick story's config: shots drawn from the touch set (no model call in the shot step) and the quick run
+    (make_run: the storyboard on what is drawn, nothing drawn after it). Every other story's config is unchanged."""
+    return {**cfg, **QUICK} if is_quick(raw) else cfg
+
+
+def prep_state(raw: dict[str, Any]) -> str | None:
+    """Where a quick story's preparation is (story.json `prep`, written by make_run): queued, running, done, failed
+    or skipped; None when it never started. A queued or running one whose worker is gone is failed."""
+    note = raw.get("prep") if is_quick(raw) else None
+    if not isinstance(note, dict) or not note.get("status"):
+        return None
+    status = note["status"]
+    if status in ("queued", "running"):
+        try:
+            alive = bool(note.get("task_id")) and tasks.get(note["task_id"]).status in ("queued", "running")
+        except Exception:  # noqa: BLE001 - a task we can't read is gone
+            alive = False
+        if not alive:
+            return "failed"
+    return status
 
 
 def own_settings(cfg: dict, raw: dict[str, Any]) -> dict:
@@ -748,7 +827,7 @@ def _summary_fields(raw: dict[str, Any]) -> dict[str, Any]:
             "writer": "room" if raw.get("writer") == "room" else "classic", "telling": raw.get("telling") or "",
             "cast_from": raw.get("cast_from"), "format": reel_kind(raw)["format"], "production": reel_kind(raw)["production"],
             "channel": raw.get("channel"), "from_templates": bool(raw.get("from_templates")),
-            "template": raw.get("template"), "mechanic": raw.get("mechanic") or "none", "genre": reel_kind(raw)["genre"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
+            "template": raw.get("template"), "quick": is_quick(raw), "prep_status": prep_state(raw), "mechanic": raw.get("mechanic") or "none", "genre": reel_kind(raw)["genre"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
             "updated_at": raw["updated_at"], "steps": _step_states(raw)}
 
 

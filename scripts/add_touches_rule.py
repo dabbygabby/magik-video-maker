@@ -24,23 +24,32 @@ NOTE = "Touches: the planner picks small per-shot extras (lights, fog, number ca
 SECTION_DEF = {"prompt": "s5_plan_slim", "step": "storyboard",
                "title": "Touches: small extras code draws on a shot (config shot_touches: set)", "joiner": "\n"}
 
-TEXT = (
+# The rule's text in three placements of the section (joined by new lines, in this order): the words line names
+# {{cfg:touch_words_per_shot}}, so while that setting is 0 the planner is not told about word touches at all
+# (rulebook.fill_cfg leaves a placement out when a number it names is 0) and touches.normalize drops any it writes.
+TEXT_LIGHTS = (
     "- `touches` (optional): small extras that code draws; you only choose. Each is {\"kind\": ..., \"t\": seconds from the "
-    "start of the shot, ...}. Colours by name (warm, cold, accent, danger, ink) or a hex from the style; `on`, `near` "
-    "and `to` are a character id, a prop id of the shot, or \"x, y\" as fractions of the frame.\n"
+    "start of the shot, ...}. Colours by name (warm, cold, accent, danger, ink) or a hex from the style; `on` is a "
+    "character id, a prop id of the shot, or \"x, y\" as fractions of the frame.\n"
     "  - Lights and air: glow (`on`, `color`, `size` small/normal/big, `mode` steady/flicker/pulse/flare; a flare peaks "
     "at `t`), fog (`where` low/high/all, `color`, `amount` light/normal/heavy), steam (`on`), dust (`what` "
     "dust/sparks/glints, `on`, `color`), flash (`color`, `strength` soft/normal/strong), rings (`on`, `color`, `count`, "
-    "`style` arcs/rings), shake (`strength`).\n"
-    "  - Words, 1-3 words each: card (`text` a number or status, `sub` a small line above it, `tone` "
-    "neutral/bad/good, `near`), label (`text`, `on` the thing it names), note (hand-written `text`, `to` what its arrow "
-    "points at), word (`text`, `style` sound/stamp, `on`).\n"
-    "  - Almost every shot has one light: a glow on the thing or the face the shot is about, flickering for a lantern, "
-    "flaring on the word that lands. Add fog, dust or steam where the place calls for it. Put words on screen in about "
-    "one shot in three, only where they carry the story (a number or status card, a name label, a note pointing at the "
-    "thing, a sound word), at most one words-touch a shot. A flash, rings or a shake only on a hit. Nothing on a quiet "
-    "beat that should stay still. At most {{cfg:touches_per_shot}} touches a shot."
+    "`style` arcs/rings), shake (`strength`)."
 )
+TEXT_WORDS = (
+    "  - Words, 1-3 words each (`near` and `to` name a target as `on` does): card (`text` a number or status, `sub` a "
+    "small line above it, `tone` neutral/bad/good, `near`), label (`text`, `on` the thing it names), note (hand-written "
+    "`text`, `to` what its arrow points at), word (`text`, `style` sound/stamp, `on`). Put words on screen in about one "
+    "shot in three, only where they carry the story (a number or status card, a name label, a note pointing at the "
+    "thing, a sound word), at most {{cfg:touch_words_per_shot}} words-touch a shot."
+)
+TEXT_USE = (
+    "  - Almost every shot has one light: a glow on the thing or the face the shot is about, flickering for a lantern, "
+    "flaring on the word that lands. Add fog, dust or steam where the place calls for it. A flash, rings or a shake "
+    "only on a hit. Nothing on a quiet beat that should stay still. At most {{cfg:touches_per_shot}} touches a shot."
+)
+PLACEMENTS = [(10, TEXT_LIGHTS), (11, TEXT_WORDS), (12, TEXT_USE)]
+TEXT = "\n".join(t for _, t in PLACEMENTS)     # the whole text, as the planner reads it with words on
 
 
 def make_rule() -> dict:
@@ -56,9 +65,12 @@ def make_rule() -> dict:
         "kinds": {"production": ["animation"]},
         "status": "active",
         "strength": "must",
-        "placements": [{"section": SECTION, "order": 10, "text": TEXT}],
+        "placements": [{"section": SECTION, "order": order, "text": text} for order, text in PLACEMENTS],
         "settings": [{"key": "touches_per_shot", "value": 3, "step": "storyboard",
-                      "label": "Touches kept on one shot (the planner's choice is cut to this many)", "unit": "touches"}],
+                      "label": "Touches kept on one shot (the planner's choice is cut to this many)", "unit": "touches"},
+                     {"key": "touch_words_per_shot", "value": 0, "step": "storyboard",
+                      "label": "Word touches (card, label, note, word) kept on one shot; 0 = words off, the planner "
+                               "isn't told about them", "unit": "touches"}],
     }
 
 

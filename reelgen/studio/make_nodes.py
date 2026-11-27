@@ -275,9 +275,18 @@ def mix_sound(ctx: Ctx) -> Any:
     return {"warnings": warnings}
 
 
+def quick(ctx: Ctx) -> bool:
+    """The quick run (a story from a ready world, stories.quick_settings): planned on what is drawn, nothing drawn
+    after the plan."""
+    return bool(ctx.cfg.get("run_quick"))
+
+
 def plan_storyboard(ctx: Ctx) -> Any:
     from reelgen.studio import story_storyboard
-    story_storyboard.plan(ctx.raw(), ctx.cfg, None, ctx.step)
+    if quick(ctx):          # only what is drawn: nothing is drawn after the plan (make_run.quick_graph)
+        story_storyboard.plan(ctx.raw(), ctx.cfg, None, ctx.step, provisional=False)
+    else:
+        story_storyboard.plan(ctx.raw(), ctx.cfg, None, ctx.step)
     warnings: list[str] = []
     for n in ctx.parts():
         plan = stories.read_json(ctx.pdir(n) / "plan.json") or {}
@@ -438,11 +447,92 @@ def merge_extras(ctx: Ctx) -> None:
             stories.write_json(ctx.pdir(n) / "plan_extras.json", rep)
 
 
+QUICK_NOT_DRAWN = "not drawn: the quick run draws nothing after the storyboard"
+_FROM = {"low": "below", "high": "above"}
+
+
+def _ids(items: list[str]) -> str:
+    return ", ".join(items[:8]) + (f" and {len(items) - 8} more" if len(items) > 8 else "")
+
+
+def quick_extras(ctx: Ctx, n: int, shots: list[dict]) -> tuple[dict, list[str]]:
+    """The quick run's plan_extras.json for part n, with no drawing: every low or high set angle, drawing from below
+    or above and prop side the shots use that the kit has not got counts as failed, so restaging takes the path a
+    failed drawing takes (s5_plan.stage_answer: the shot goes back to eye level; a figure with no drawing from that
+    height is tilted; a prop shows its own drawing). Judged on the height each shot asked for (`camera_height_wanted`
+    once restaged), so restaging again gives the same plan. Returns (the report, the changes in plain words)."""
+    from reelgen import camera_height, prop_angles
+    kit, bdir = ctx.bible(), ctx.bible_path().parent
+    on, views_on = _rules(ctx.cfg)
+    asked = [dict(s, camera_height=s.get("camera_height_wanted") or s.get("camera_height")) for s in shots]
+    names = {c.get("id"): c.get("name") or c.get("id") for c in kit.get("characters") or []}
+    places = {st.get("id"): st.get("name") or st.get("id") for st in kit.get("settings") or []}
+    failed: dict[str, str] = {}
+    failed_sets: list[list[str]] = []
+    warnings: list[str] = []
+    if on:
+        settings = kit.get("settings") or []
+        missing = {(sid, a, h) for (sid, a), hs in camera_height.needed_sets(asked, settings, bdir).items() for h in hs}
+        missing |= set(camera_height.waiting_sets(asked, settings, bdir))
+        for sid, a, h in sorted(missing):
+            failed[f"{sid}/{a}/{h}"] = QUICK_NOT_DRAWN
+            failed_sets.append([sid, a, h])
+        for s in asked:
+            h = camera_height.height_of(s)
+            if (s.get("setting"), s.get("angle"), h) in missing:
+                warnings.append(f"part {n}: shot {s['id']} was planned from {_FROM[h]}, but "
+                                f"{places.get(s.get('setting')) or s.get('setting')} has no drawing from {_FROM[h]}: "
+                                "it is shot at eye level instead")
+        live = [s for s in asked if (s.get("setting"), s.get("angle"), camera_height.height_of(s)) not in missing]
+        if views_on:
+            for cid, vs in camera_height.needed_views(live, kit.get("characters") or [], bdir).items():
+                for v, h in vs:
+                    failed[f"{cid}/{v}@{h}"] = QUICK_NOT_DRAWN
+                    where = [s["id"] for s in live if camera_height.height_of(s) == h
+                             and v in camera_height.shot_views(s, cid)]
+                    warnings.append(f"part {n}: {names.get(cid) or cid} has no drawing from {_FROM[h]} "
+                                    f"({v.replace('_', '-')} view), so the eye-level drawing is tilted in shot "
+                                    f"{_ids(where)}")
+    lib = kit.get("props") or {}
+    pname = lambda pid: (lib.get(pid) or {}).get("name") or pid   # noqa: E731
+    p_failed: dict[str, str] = {}
+    for pid in prop_angles.candidates(shots, lib):
+        if not prop_angles.known(lib.get(pid)):
+            p_failed[pid] = "not looked at: the quick run draws nothing after the storyboard"
+            warnings.append(f"part {n}: which side the {pname(pid)} drawing shows isn't known, so it is never turned")
+    for pid, vs in prop_angles.needed(shots, lib).items():
+        for v in vs:
+            p_failed[f"{pid}/{v}"] = QUICK_NOT_DRAWN
+        warnings.append(f"part {n}: the {pname(pid)} has no drawing from the {', '.join(v.replace('_', '-') for v in vs)}"
+                        ": its own drawing is shown")
+    heights = {"drawn": [], "failed": failed, "failed_sets": failed_sets} if failed else None
+    answer = _answers(ctx).get(str(n))
+    rep = {"for": answer, "heights": heights, "props": {"looked_at": [], "drawn": [], "failed": p_failed},
+           "waiting": [], "fallback_shots": [s["id"] for s in asked if (s.get("setting"), s.get("angle"),
+                                                                        camera_height.height_of(s)) in
+                                             {tuple(k) for k in failed_sets}],
+           "changed": bool(failed or p_failed), "quick": True}
+    return rep, warnings
+
+
+def write_quick_extras(ctx: Ctx) -> list[str]:
+    out: list[str] = []
+    for n, shots in _plan_shots(ctx).items():
+        rep, warnings = quick_extras(ctx, n, shots)
+        stories.write_json(ctx.pdir(n) / "plan_extras.json", rep)
+        out += warnings
+    return out
+
+
 def restage(ctx: Ctx) -> Any:
     from reelgen.studio import story_storyboard
     if not _answered(ctx):
         return {"warnings": [OLD_PLAN]}
-    merge_extras(ctx)
+    warnings: list[str] = []
+    if quick(ctx):            # nothing was drawn after the plan: what it lacks takes a failed drawing's path
+        warnings += write_quick_extras(ctx)
+    else:
+        merge_extras(ctx)
     locks = [part_lock(ctx.pdir(n)) for n in ctx.parts()]
     for lk in locks:
         lk.acquire()
@@ -451,7 +541,6 @@ def restage(ctx: Ctx) -> Any:
     finally:
         for lk in locks:
             lk.release()
-    warnings: list[str] = []
     for n, rep in sorted(reports.items()):
         rep = rep or {}
         warnings += _texts(rep.get("problems"), f"part {n}: restaging kept the old staging: ")
@@ -560,6 +649,8 @@ def write_shots(ctx: Ctx) -> Any:
     plans = {n: stories.read_json(ctx.pdir(n) / "plan.json") or {} for n in ctx.parts()}
     lib = ctx.bible().get("props") or {}
     held = {n: held_shots(p, lib) if (ctx.pdir(n) / "plan_raw.json").is_file() else [] for n, p in plans.items()}
+    if quick(ctx):            # written after restaging, on what is drawn: every shot is final
+        held = {n: [] for n in plans}
     cfg = {**ctx.cfg, "llm_priority": "background"} if any(held.values()) else ctx.cfg
     split = _takes_only()
     for n in ctx.parts():

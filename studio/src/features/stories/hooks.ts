@@ -434,13 +434,19 @@ export function useSuggestKind() {
   return useMutation({ mutationFn: (source: StorySourceRequest) => api.suggestKind(source) });
 }
 
-/** The unattended run's record (null when the story never ran); polls every 2 s while it runs, and refreshes the story when it ends. */
-export function useMakeRun(id: string) {
+/** The unattended run's record (null when the story never ran); polls every 2 s while it runs (or a "Make it" waits
+ * for a quick story's preparation), and refreshes the story when it ends. `waitForPrep` (a quick story whose
+ * preparation was queued) polls until the preparation's record appears. */
+export function useMakeRun(id: string, waitForPrep = false) {
   const qc = useQueryClient();
   const query = useQuery({
     queryKey: queryKeys.stories.run(id),
     queryFn: () => api.makeRun(id),
-    refetchInterval: (q) => (q.state.data?.status === "running" ? 2000 : false),
+    refetchInterval: (q) => {
+      const run = q.state.data;
+      if (run?.status === "running" || run?.queued) return 2000;
+      return waitForPrep && run?.kind !== "prep" ? 2000 : false;
+    },
   });
   const status = query.data?.status;
   const before = useRef(status);

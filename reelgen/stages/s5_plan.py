@@ -2097,6 +2097,9 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
     # small extras code draws per shot (rule storyboard.touches, config shot_touches: set); the short-form answer only
     ctx["touches_on"] = touches_wanted(cfg, ctx["strengths"]) and answer_shape(cfg)[0] == "slim"
     ctx["touches_limit"] = int(cfg.get("touches_per_shot") or TOUCHES_PER_SHOT)
+    # word touches (card, label, note, word) a shot keeps: the rule's touch_words_per_shot; None (no setting) = any
+    words = cfg.get("touch_words_per_shot")
+    ctx["touch_words"] = int(words) if isinstance(words, (int, float)) and not isinstance(words, bool) else None
     return ctx
 
 
@@ -2942,7 +2945,7 @@ def stage_touches(shots: list[dict], ctx: dict, bible: dict, log: list | None = 
             s.pop("touches", None)
             s.pop("touch_frame", None)
             continue
-        clean, notes = touches.normalize(s["touches"], s, style, ctx.get("touches_limit"))
+        clean, notes = touches.normalize(s["touches"], s, style, ctx.get("touches_limit"), words=ctx.get("touch_words"))
         for n in notes:
             _note(log, "touch", s, n)
         if clean:

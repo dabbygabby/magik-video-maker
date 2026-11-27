@@ -140,7 +140,7 @@ class Task(BaseModel):
                     "story_cast", "story_kit", "story_voices", "story_sound", "story_retention",
                     "story_storyboard", "story_animate", "story_variant", "story_render", "design_voice", "make_look", "recreate_look", "trace_look",
                     "rules_proposals", "rules_trial", "character_test", "weekly_plan", "weekly_plan_replace",
-                    "scoreboard_read", "scoreboard_youtube", "story_make", "story_cast_early"]
+                    "scoreboard_read", "scoreboard_youtube", "story_make", "story_cast_early", "story_prepare"]
     label: str
     status: TaskStatus
     step: str
@@ -437,6 +437,8 @@ class StorySummary(BaseModel):
     mechanic: StoryMechanic = "none"  # the story's mechanic (spot it, POV choice, ...); "none" for older stories
     from_templates: bool = False     # written on a winning reel's skeleton (docs/templates.md)
     template: str | None = None      # the one template the creator forced
+    quick: bool = False              # starts from a ready world: prepared when the script is approved, made fast
+    prep_status: Literal["queued", "running", "done", "failed", "skipped"] | None = None   # that preparation
     genre: str | None = None         # the channel's genre (None without a channel)
     origin: Literal["studio", "terminal"]
     current: StepName
@@ -1463,6 +1465,20 @@ class MakeRunNode(BaseModel):
     warnings: list[str] = []
 
 
+class MakeRunQueued(BaseModel):
+    task_id: str | None = None
+    queued_at: str | None = None      # local time, no zone
+
+
+class MakeRunPrep(BaseModel):
+    status: Literal["running", "done", "failed", "stopped"]
+    started_at: str | None = None
+    finished_at: str | None = None
+    seconds: float | None = None
+    error: str | None = None
+    nodes: list[MakeRunNode] = []
+
+
 class MakeRun(BaseModel):
     story: str
     task_id: str | None = None
@@ -1475,4 +1491,11 @@ class MakeRun(BaseModel):
     chain: list[str] = []             # the nodes that set the total, first to last
     warnings: list[str] = []
     nodes: list[MakeRunNode] = []
+    # a quick story (starts from a ready world): `kind` "prep" while run.json is its preparation (started when the
+    # script is approved), "make" once "Make it" runs; `queued` a "Make it" waiting for the preparation to finish;
+    # `prep` the preparation a make run started from (its pieces and times, shown before the run's own)
+    kind: Literal["make", "prep"] = "make"
+    quick: bool = False
+    queued: MakeRunQueued | None = None
+    prep: MakeRunPrep | None = None
 

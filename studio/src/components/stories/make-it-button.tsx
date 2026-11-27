@@ -34,33 +34,59 @@ export function useElapsedMs(startedAt: string | null | undefined, active: boole
 
 /** "Make it": runs every step from the approved script to the rendered video. */
 export function MakeItButton({ story }: { story: Story }) {
-  const run = useMakeRun(story.id);
+  // a quick story (from a ready world) is prepared when its script is approved: that run is not "Making…"
+  const prepQueued = story.quick && (story.prep_status === "queued" || story.prep_status === "running");
+  const run = useMakeRun(story.id, prepQueued);
   const make = useMakeStory(story.id);
   const [open, setOpen] = useState(false);
   const [fromScratch, setFromScratch] = useState(false);
-  const running = run.data?.status === "running";
-  const active = running || make.isPending;
-  const elapsed = useElapsedMs(run.data?.started_at, running);
+  const prep = run.data?.kind === "prep" ? run.data : null;
+  const queued = run.data?.queued ?? null;
+  const running = run.data?.status === "running" && !prep;
+  const active = running || !!queued || make.isPending;
+  const elapsed = useElapsedMs(queued ? queued.queued_at : run.data?.started_at, running || !!queued);
   const scriptApproved = story.steps.find((s) => s.name === "script")?.status === "approved";
   const reason = active ? "Running" : !scriptApproved ? "Approve the script first" : undefined;
+  const ready = !story.quick || !scriptApproved
+    ? null
+    : prep?.status === "running" || (!prep && prepQueued)
+      ? "Getting ready…"
+      : prep?.status === "done"
+        ? "Ready"
+        : prep
+          ? "Not ready: Make it makes what is missing"
+          : null;
 
   const start = () => {
     setOpen(false);
     make.mutate({ from_scratch: fromScratch });
   };
 
+  const button = (
+    <Button size="sm" disabled={!!reason} title={reason} onClick={() => setOpen(true)}>
+      {active ? <Spinner /> : <Clapperboard />}
+      {queued ? `Getting ready… ${formatElapsed(elapsed)}` : active ? `Making… ${formatElapsed(elapsed)}` : "Make it"}
+    </Button>
+  );
+
   return (
     <>
-      <Button size="sm" disabled={!!reason} title={reason} onClick={() => setOpen(true)}>
-        {active ? <Spinner /> : <Clapperboard />}
-        {active ? `Making… ${formatElapsed(elapsed)}` : "Make it"}
-      </Button>
+      {story.quick ? (
+        <div className="flex flex-col items-end gap-0.5">
+          {button}
+          {ready && !queued && <span className="text-xs text-muted-foreground">{ready}</span>}
+        </div>
+      ) : (
+        button
+      )}
       <AlertDialog open={open} onOpenChange={setOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Make the whole reel?</AlertDialogTitle>
             <AlertDialogDescription>
-              Runs every step from here to the rendered video, about 10 minutes. You can leave this page.
+              {story.quick
+                ? "Plans the storyboard on the world's drawings and renders the video, about a minute once the story is ready (it waits if it is still getting ready). You can leave this page."
+                : "Runs every step from here to the rendered video, about 10 minutes. You can leave this page."}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <label className="flex items-center gap-2 text-sm">
