@@ -20,6 +20,7 @@ SHOTS_PLAN = "run_shots_plan.json"   # the plan the shots were last written on (
 # what the extras nodes drew, in the story's folder; restage merges them into each part's plan_extras.json
 PROP_SIDES = "run_prop_sides.json"
 SET_HEIGHTS = "run_set_heights.json"
+SET_HEIGHTS_LATE = "run_set_heights_late.json"   # the heights of angles the sets node was still drawing
 HEIGHT_VIEWS = "run_heights_{cid}.json"
 _PART_LOCKS: dict[str, threading.Lock] = {}
 _LOCKS_LOCK = threading.Lock()
@@ -173,6 +174,7 @@ OUTPUTS: dict[str, Callable[[Ctx], list[Path]]] = {
     "plan_drawings": _need_files,
     "prop_sides": lambda ctx: [_story_file(ctx, PROP_SIDES)],
     "set_heights": lambda ctx: [_story_file(ctx, SET_HEIGHTS)],
+    "set_heights_late": lambda ctx: [_story_file(ctx, SET_HEIGHTS_LATE)],
     "heights": lambda ctx: [_story_file(ctx, HEIGHT_VIEWS.format(cid=ctx.cid))],
     # restage also writes plan_extras.json (it merges the extras into it), so it is that file's owner
     "restage": lambda ctx: [ctx.pdir(n) / name for n in _answered(ctx) for name in ("plan.json", "plan_extras.json")],
@@ -324,8 +326,20 @@ def draw_prop_sides(ctx: Ctx) -> Any:
     return {"warnings": [f"{label} not drawn: {err}" for label, err in (out.get("failed") or {}).items()]}
 
 
+def _set_heights(ctx: Ctx, flat: list[dict], rep: dict[str, Any]) -> list[str]:
+    """Draw the low and high set angles that can be drawn now into `rep`; the warnings for the ones that failed."""
+    from reelgen import camera_height
+    res = camera_height.draw_sets(ctx.job(min(_plan_shots(ctx))), ctx.cfg, flat, say=ctx.step)
+    rep.update(drawn=list(res["drawn"]), failed=dict(res["failed"]),
+               failed_sets=[list(k) for k in res["failed_sets"]], waiting=[list(k) for k in res["waiting"]])
+    return [f"{k} not drawn: {v}" for k, v in (rep.get("failed") or {}).items()]
+
+
 def draw_set_heights(ctx: Ctx) -> Any:
-    """The set angles the low and high shots see, drawn from their eye-level angle (the sets node has drawn them)."""
+    """The set angles the low and high shots see, drawn from their eye-level angle, for every angle that is drawn
+    already. It does not wait for the sets node: a place drawn long ago is repainted while a new place is still being
+    drawn (jhaadu-2, 27 Nov: an old place's low angle waited 4 minutes for a new place it did not need). The angles
+    the sets node is still drawing are left `waiting` for set_heights_late."""
     from reelgen import camera_height
     shots = _plan_shots(ctx)
     if not shots:
@@ -333,15 +347,27 @@ def draw_set_heights(ctx: Ctx) -> Any:
     on, _views = _rules(ctx.cfg)
     flat = [s for ss in shots.values() for s in ss]
     rep: dict[str, Any] = {"for": _answers(ctx), "high": on and any(camera_height.height_of(s) != "eye" for s in flat)}
-    if rep["high"]:
-        res = camera_height.draw_sets(ctx.job(min(shots)), ctx.cfg, flat, say=ctx.step)
-        rep.update(drawn=list(res["drawn"]), failed=dict(res["failed"]),
-                   failed_sets=[list(k) for k in res["failed_sets"]], waiting=[list(k) for k in res["waiting"]])
+    warnings = _set_heights(ctx, flat, rep) if rep["high"] else []
     stories.write_json(_story_file(ctx, SET_HEIGHTS), rep)
-    warnings = [f"{k} not drawn: {v}" for k, v in (rep.get("failed") or {}).items()]
-    if rep.get("waiting"):
-        warnings.append("heights whose eye-level angle isn't drawn: " + ", ".join("/".join(map(str, w))
-                                                                                 for w in rep["waiting"]))
+    return {"warnings": warnings}
+
+
+def draw_late_set_heights(ctx: Ctx) -> Any:
+    """The low and high angles set_heights left waiting, now that the sets node has drawn their eye-level angles.
+    Nothing to do (and no model call) when none waited."""
+    shots = _plan_shots(ctx)
+    if not shots:
+        return {"warnings": [OLD_PLAN]}
+    first = stories.read_json(_story_file(ctx, SET_HEIGHTS)) or {}
+    rep: dict[str, Any] = {"for": _answers(ctx), "ran": False}
+    warnings: list[str] = []
+    if first.get("for") == rep["for"] and first.get("waiting"):
+        rep["ran"] = True
+        warnings = _set_heights(ctx, [s for ss in shots.values() for s in ss], rep)
+        if rep.get("waiting"):
+            warnings.append("heights whose eye-level angle isn't drawn: " + ", ".join("/".join(map(str, w))
+                                                                                     for w in rep["waiting"]))
+    stories.write_json(_story_file(ctx, SET_HEIGHTS_LATE), rep)
     return {"warnings": warnings}
 
 
@@ -371,6 +397,12 @@ def extras_report(ctx: Ctx, n: int, shots: list[dict]) -> dict | None:
     mine = lambda d: isinstance(d, dict) and (d.get("for") or {}).get(str(n)) == answer   # noqa: E731
     props = stories.read_json(_story_file(ctx, PROP_SIDES))
     sets = stories.read_json(_story_file(ctx, SET_HEIGHTS))
+    late = stories.read_json(_story_file(ctx, SET_HEIGHTS_LATE))
+    if mine(sets) and mine(late) and late.get("ran"):      # the second pass saw everything: its lists are the last word
+        failed = {**(sets.get("failed") or {}), **(late.get("failed") or {})}
+        drawn = sorted(set(sets.get("drawn") or []) | set(late.get("drawn") or []))
+        sets = dict(sets, drawn=drawn, failed={k: v for k, v in failed.items() if k not in drawn},
+                    failed_sets=late.get("failed_sets") or [], waiting=late.get("waiting") or [])
     views = [stories.read_json(f) for f in sorted(stories.story_dir(ctx.story_id).glob(HEIGHT_VIEWS.format(cid="*")))]
     views = [v for v in views if mine(v)]
     if not mine(props) and not mine(sets) and not views:
@@ -586,6 +618,7 @@ RUN: dict[str, Callable[[Ctx], Any]] = {
     "cast": draw_cast, "hooks": hooks, "voices": voices, "kit_plan": plan_kit, "sets": draw_sets,
     "props": draw_props, "sound_prep": prepare_sound, "storyboard": plan_storyboard,
     "plan_drawings": draw_for_plan, "prop_sides": draw_prop_sides, "set_heights": draw_set_heights,
+    "set_heights_late": draw_late_set_heights,
     "heights": draw_height_views, "restage": restage, "shots": write_shots,
     "shots_redo": rewrite_stale_shots, "sound_mix": mix_sound, "assemble": assemble_and_check, "render": render,
 }
@@ -598,6 +631,7 @@ CALLS: dict[str, tuple[str, ...]] = {
     "sound_prep": ("studio_sound_plan", "s_sound_pick"), "storyboard": ("s5_plan",),
     "plan_drawings": ("s4_pose_svg", "s4_view_svg"),
     "prop_sides": ("s4_prop_side", "s4_prop_view_svg"), "set_heights": ("s4_set_height",),
+    "set_heights_late": ("s4_set_height",),
     "heights": ("s4_height_svg",),
     "shots": ("s6_shot", "s6_setting"), "shots_redo": ("s6_shot", "s6_setting"), "assemble": ("s6_fix",),
 }

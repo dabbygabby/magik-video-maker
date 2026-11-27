@@ -32,20 +32,22 @@ CAST_EARLY = "run_cast_early"    # config switch (default on): draw the cast in 
 STEP_OF: dict[str, str | None] = {
     "cast": "cast", "hooks": "hooks", "voices": "voices", "kit_plan": "kit", "sets": "kit", "props": "kit",
     "plan_drawings": "kit", "sound_prep": "sound", "storyboard": "storyboard", "prop_sides": "storyboard",
-    "set_heights": "storyboard", "heights": "storyboard", "restage": "storyboard", "shots": "animate",
+    "set_heights": "storyboard", "set_heights_late": "storyboard", "heights": "storyboard", "restage": "storyboard",
+    "shots": "animate",
     "shots_redo": "animate", "sound_mix": "sound", "assemble": "animate", "render": None,
 }
 # model calls on the chain that sets the total take a free slot first (llm.py reads `llm_priority`). The drawings a
 # plan uses are on it: after the plan they hold up restaging and the page. The first shot calls are not, while some
 # shots wait for those drawings (make_nodes.write_shots then asks in the background). The cast holds up the plan
 # in a run; drawn in the background before the script exists it is background.
-CRITICAL = {"cast", "hooks", "kit_plan", "storyboard", "plan_drawings", "prop_sides", "set_heights", "heights",
-            "shots", "shots_redo", "assemble"}
+CRITICAL = {"cast", "hooks", "kit_plan", "storyboard", "plan_drawings", "prop_sides", "set_heights", "set_heights_late",
+            "heights", "shots", "shots_redo", "assemble"}
 LABELS = {
     "cast": "Cast fronts", "hooks": "Hooks", "voices": "Voices", "kit_plan": "Kit plan", "sets": "Set angles",
     "props": "Props", "sound_prep": "Sound preparation", "storyboard": "Storyboard plan",
     "plan_drawings": "Poses and views the plan uses", "prop_sides": "Prop sides",
-    "set_heights": "Sets from low and high", "heights": "Drawn from low and high", "restage": "Restaging",
+    "set_heights": "Sets from low and high", "set_heights_late": "New sets from low and high",
+    "heights": "Drawn from low and high", "restage": "Restaging",
     "shots": "Shot animation", "shots_redo": "Waiting and stale shots written", "sound_mix": "Sound mix",
     "assemble": "Page, check and video", "render": "Render and cuts",
 }
@@ -131,13 +133,13 @@ class Node:
 def build_graph(ctx: make_nodes.Ctx, raw: dict[str, Any]) -> dict[str, Node]:
     """The run's nodes for this story, each with what it waits for. Poses and turned views are drawn only once the
     storyboard says which it uses, one node per character (plan_drawings:<id>); the planned set angles and props from
-    the kit plan on. Each extra waits only for what it is drawn from: a set seen from low or high for the set angles,
-    a prop's sides for the props, a character from low or high for that character's views (heights:<id>)."""
+    the kit plan on. Each extra waits only for what it is drawn from: a set seen from low or high starts at once when
+    its eye-level angle is drawn (set_heights) and after the set angles when it is new (set_heights_late), a prop's sides for the props, a character from low or high for that character's views (heights:<id>)."""
     after_script = [] if raw.get("writer") == "room" else ["hooks"]   # a classic Hooks step rewrites script.json
     chars = list(dict.fromkeys(c["id"] for c in ctx.bible().get("characters") or [] if c.get("id")))
     per_char = [f"plan_drawings:{c}" for c in chars] or ["plan_drawings"]
     heights = [f"heights:{c}" for c in chars]
-    drawings = ["sets", "props", *per_char, "prop_sides", "set_heights", *heights]
+    drawings = ["sets", "props", *per_char, "prop_sides", "set_heights", "set_heights_late", *heights]
     waits: dict[str, list[str]] = {
         "cast": [],
         "hooks": [],
@@ -149,7 +151,8 @@ def build_graph(ctx: make_nodes.Ctx, raw: dict[str, Any]) -> dict[str, Node]:
         "storyboard": ["kit_plan", "voices", "cast"],
         **{n: ["storyboard"] for n in per_char},
         "prop_sides": ["storyboard", "props"],
-        "set_heights": ["storyboard", "sets"],         # drawn from the eye-level angle
+        "set_heights": ["storyboard"],                 # from eye-level angles that are drawn already
+        "set_heights_late": ["set_heights", "sets"],   # from the angles the sets node was still drawing
         **{f"heights:{c}": ["storyboard", f"plan_drawings:{c}"] for c in chars},   # from that character's views
         "restage": ["storyboard", *drawings],
         "shots": ["storyboard", "props"],              # a shot's prompt lists its props' anchors

@@ -135,7 +135,7 @@ def test_plan_drawings_of_one_character(ctx, monkeypatch):
 def test_an_old_storyboard_is_not_restaged(ctx, monkeypatch):
     rec = Recorder()
     monkeypatch.setattr(story_storyboard, "restage", rec)
-    for name in ("prop_sides", "set_heights"):
+    for name in ("prop_sides", "set_heights", "set_heights_late"):
         assert make_nodes.run(name, ctx)["warnings"] == [make_nodes.OLD_PLAN]
     assert make_nodes.run("heights:a", make_nodes.Ctx("s", CFG, cid="a"))["warnings"] == [make_nodes.OLD_PLAN]
     assert make_nodes.run("restage", ctx)["warnings"] == [make_nodes.OLD_PLAN]
@@ -150,6 +150,34 @@ LOW = [{"id": "p1s1", "setting": "kothri", "angle": "wide", "camera_height": "lo
 def _answered_plan(ctx, shots=LOW):
     stories.write_json(ctx.pdir(1) / "plan_raw.json", {"id": "ans1", "answer": {}})
     stories.write_json(ctx.pdir(1) / "plan.json", {"shots": shots})
+
+
+def test_a_new_places_low_angle_is_drawn_by_the_late_node(ctx, monkeypatch):
+    """set_heights draws what it can at once and leaves a still-undrawn place waiting; set_heights_late draws that
+    after the set angles, with no call at all when nothing waited; the part's report joins the two."""
+    from reelgen import camera_height, scriptgen
+    _answered_plan(ctx)
+    monkeypatch.setattr(scriptgen, "strengths_of", lambda cfg: {camera_height.RULE: "must",
+                                                                 camera_height.VIEWS_RULE: "must"})
+    first = {"drawn": ["kothri/wide/low"], "failed": {"rasoi/wide/low": "no ground"}, "failed_sets": [["rasoi", "wide", "low"]],
+             "needed": True, "waiting": [["naya", "wide", "low"]]}
+    second = {"drawn": ["naya/wide/low", "rasoi/wide/low"], "failed": {}, "failed_sets": [], "needed": True, "waiting": []}
+    sets = Recorder(first)
+    monkeypatch.setattr(camera_height, "draw_sets", sets)
+    assert make_nodes.run("set_heights", ctx)["warnings"] == ["rasoi/wide/low not drawn: no ground"]
+    sets.result = second
+    assert make_nodes.run("set_heights_late", ctx)["warnings"] == []
+    assert len(sets.calls) == 2
+    rep = make_nodes.extras_report(ctx, 1, LOW)
+    assert rep["heights"] == {"drawn": ["kothri/wide/low", "naya/wide/low", "rasoi/wide/low"], "failed": {},
+                              "failed_sets": []}
+    assert rep["waiting"] == [] and rep["fallback_shots"] == []
+    # nothing waited: the late node makes no call
+    sets2 = Recorder(dict(first, waiting=[]))
+    monkeypatch.setattr(camera_height, "draw_sets", sets2)
+    make_nodes.run("set_heights", ctx)
+    assert make_nodes.run("set_heights_late", ctx)["warnings"] == [] and len(sets2.calls) == 1
+    assert make_nodes.extras_report(ctx, 1, LOW)["heights"]["failed"] == {"rasoi/wide/low": "no ground"}
 
 
 def test_each_extra_draws_only_its_own_kind(ctx, monkeypatch):

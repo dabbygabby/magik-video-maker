@@ -110,7 +110,7 @@ def _raw() -> dict:
 
 
 PER_CHAR = [f"{b}:{c}" for b in ("plan_drawings", "heights") for c in CHARS]
-EXTRAS = ["prop_sides", "set_heights", *PER_CHAR]
+EXTRAS = ["prop_sides", "set_heights", "set_heights_late", *PER_CHAR]
 ALL = ["cast", "hooks", "voices", "kit_plan", "sets", "props", "sound_prep", "storyboard", *EXTRAS,
        "restage", "shots", "shots_redo", "sound_mix", "assemble", "render"]
 
@@ -153,7 +153,9 @@ def test_the_extras_wait_only_for_what_they_are_drawn_from(fakes):
     assert t["heights:meera"][0] < t["plan_drawings:aarav"][1]
     # aarav from below waits for aarav's views, the sets from below for the set angles
     assert t["heights:aarav"][0] >= t["plan_drawings:aarav"][1] - 0.01
-    assert t["set_heights"][0] >= t["sets"][1] - 0.01
+    # an old place from below starts with the plan, beside the slow set angles; only a new place's waits for them
+    assert sb_end - 0.01 <= t["set_heights"][0] < t["sets"][1]
+    assert t["set_heights_late"][0] >= max(t["sets"][1], t["set_heights"][1]) - 0.01
     assert t["restage"][0] >= max(t[n][1] for n in EXTRAS) - 0.01
     assert "Drawn from low and high · aarav" in {r["label"] for r in rec["nodes"].values()}
 
@@ -193,10 +195,10 @@ def test_a_failing_node_is_retried_then_reported_while_the_rest_finishes(fakes):
     assert fakes.calls["sets"] == 2 and n["sets"]["attempts"] == 2
     assert n["voices"]["status"] == "done" and n["voices"]["attempts"] == 2
     assert any("tried again" in w for w in n["voices"]["warnings"])
-    for name in ("set_heights", "restage", "shots_redo", "assemble", "render"):
+    for name in ("set_heights_late", "restage", "shots_redo", "assemble", "render"):
         assert n[name]["status"] == "blocked" and name not in fakes.calls
     for name in ("voices", "storyboard", "shots", "sound_mix", "plan_drawings:aarav", "props", "prop_sides",
-                 "heights:meera"):     # only the sets from low and high wait for the set angles
+                 "set_heights", "heights:meera"):     # only a new place from low and high waits for the set angles
         assert n[name]["status"] == "done"
     raw = _raw()
     assert raw["steps"]["kit"]["status"] == "failed" and "Set angles" in raw["steps"]["kit"]["error"]
@@ -213,7 +215,7 @@ def test_a_second_run_resumes_where_the_first_stopped(fakes):
     rec = _run()
     assert rec["status"] == "done"
     ran_again = {n for n in fakes.calls if fakes.calls[n] > first.get(n, 0)}
-    assert ran_again == {"sets", "set_heights", "restage", "shots_redo", "assemble", "render"}
+    assert ran_again == {"sets", "set_heights_late", "restage", "shots_redo", "assemble", "render"}
     assert rec["nodes"]["voices"]["status"] == "kept" and rec["nodes"]["voices"]["reason"].startswith("Unchanged")
     assert _raw()["steps"]["kit"]["status"] == "approved"
     # a third run has nothing to do
