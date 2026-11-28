@@ -1168,6 +1168,79 @@
    "steps": [
     "sound"
    ]
+  },
+  {
+   "id": "bt1-20261128T165745",
+   "lesson": {
+    "id": "BT1",
+    "kind": "proven",
+    "aspect": "words",
+    "applies_to": "horror",
+    "text": "Later parts of a series get far fewer views than one-off reels and Part 1s.",
+    "target": "",
+    "evidence": "blind test, 160 horror Shorts (114 stories): later parts 1.2x their channel's usual vs 9.8x, p 0.007, per channel p 0.05; Instagram 104 reels: fewer sends inside all 3 accounts with parts, p 0.19",
+    "support": 114
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "One complete story in one reel",
+   "section": "room_t_takes.rules",
+   "text": "- **Every take is one complete story in one reel,** unless the story is set up for more parts: it doesn't plan a Part 2, doesn't stop on a cliffhanger only a next part can answer, and doesn't retell an earlier reel.",
+   "kinds": {
+    "genre": [
+     "horror"
+    ]
+   },
+   "settings": [],
+   "check": null,
+   "recommendation": "approve",
+   "why": "In a blind test on 160 Hindi horror Shorts from this month, later parts (Part 2 and on) got 1.2x their channel's usual views, while one-off reels and Part 1s got 9.8x. Chance gives a gap that big under 1% of the time, and it still holds when each channel counts once. On Instagram, later parts got fewer sends inside all 3 accounts that post parts (weaker, could be chance). Our own YouTube shows the same: our Part 2s and 3s are at the bottom. Today one of the three takes was written as 'Part 1' for a one-reel story; this stops that.",
+   "overturns_your_decision": false,
+   "status": "open",
+   "made_at": "2026-11-28T16:57:45+05:30",
+   "came_back": "",
+   "steps": [
+    "script"
+   ]
+  },
+  {
+   "id": "bt2-20261128T165745",
+   "lesson": {
+    "id": "BT2",
+    "kind": "proven",
+    "aspect": "words",
+    "applies_to": "horror",
+    "text": "A question to the audience that decides nothing brings no more comments than no question.",
+    "target": "",
+    "evidence": "blind test, 104 Instagram horror reels: 0.18 vs 0.14 comments per 1,000 plays, p 0.42",
+    "support": 86
+   },
+   "action": "change",
+   "target": "room.share-moments",
+   "target_title": "Share moments: a twist card, an end question, a caption and a pinned comment",
+   "before": [
+    {
+     "section": "room_write.rules",
+     "text": "- **Share moments.** Besides the words, write five things the studio shows or posts; the narrator never says them and no spoken line may be an ask: `twist_card` (5-9 words on screen for 2-3 s at the twist, the peak while most viewers still watch: a question or send line that turns the moment into something to say or send, like \"Tumhare gaon mein bhi aisa hua?\"; it never gives away the ending that comes after it), `twist_at` (the number of the line it appears on, not line 1; normally the \"turn\" or the line where the big reveal lands), `end_question` (4-12 words: the story's open question, which the Instagram cut freezes its last frame on; something viewers want to answer or argue about), `caption` (first line: the question or send line; second line: 3-5 plain search words, comma-separated, in the language people search in; at most 2 hashtags, on an optional third line; at most 300 characters) and `pinned_comment` (at most 150 characters: the debate question the account pins first). The silent `end_card` stays as it is."
+    }
+   ],
+   "title": "Share moments: a twist card, an end question, a caption and a pinned comment",
+   "section": "room_write.rules",
+   "text": "- **Share moments.** Besides the words, write five things the studio shows or posts; the narrator never says them and no spoken line may be an ask: `twist_card` (5-9 words on screen for 2-3 s at the twist, the peak while most viewers still watch: a question or send line that turns the moment into something to say or send, like \"Tumhare gaon mein bhi aisa hua?\"; it never gives away the ending that comes after it), `twist_at` (the number of the line it appears on, not line 1; normally the \"turn\" or the line where the big reveal lands), `end_question` (4-12 words: the story's open question, which the Instagram cut freezes its last frame on; something viewers want to answer or argue about), `caption` (first line: a send line, never a question to the audience; second line: 3-5 plain search words, comma-separated, in the language people search in; at most 2 hashtags, on an optional third line; at most 300 characters) and `pinned_comment` (at most 150 characters: the debate question the account pins first). The silent `end_card` stays as it is.",
+   "kinds": {},
+   "settings": [],
+   "check": null,
+   "recommendation": "approve",
+   "why": "In a blind test on 104 Instagram horror reels, reels that asked viewers a question that decides nothing (in the caption or spoken: 'would you have opened it?', 'will she survive?') got 0.18 comments per 1,000 plays; reels with no question got 0.14. So the question in the caption's first line isn't earning comments. This changes only that line (a send line instead); the end question card, the twist card and the pinned comment stay as you decided on 26 Nov, because on-screen and pinned questions weren't tested. Evidence is from horror; this rule covers every story the room writes.",
+   "overturns_your_decision": true,
+   "status": "open",
+   "made_at": "2026-11-28T16:57:45+05:30",
+   "came_back": "",
+   "steps": [
+    "script"
+   ]
   }
  ],
  "covered": [
