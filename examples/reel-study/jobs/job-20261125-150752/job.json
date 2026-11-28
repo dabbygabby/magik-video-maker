@@ -1,0 +1,915 @@
+{
+  "id": "job-20261125-150752",
+  "created": "2026-11-25T15:07:52+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DQcfnswEnxu/",
+    "shortcode": "DQcfnswEnxu"
+  },
+  "video": {
+    "original_name": "ig-DQcfnswEnxu.mp4",
+    "file": "input/ig-DQcfnswEnxu.mp4",
+    "size": 16752087,
+    "duration": 58.0
+  },
+  "meta": {
+    "creator": "mytechceo",
+    "creator_name": "Jason Yeager",
+    "views": 2675735,
+    "likes": 79418,
+    "comments": 1460,
+    "shares": 18415,
+    "posted": "2025-10-30",
+    "duration": 57.900001525878906,
+    "creator_id": "58911019768",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 1730,
+    "counts_hidden": false,
+    "posted_at": "2025-10-30T19:35:05+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "mytechceo",
+      "reels_using_it": null,
+      "trend_rank": null
+    },
+    "collab_with": [
+      "joinrepublic",
+      "samwarach"
+    ],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 390.6,
+    "views_per_day": 6850,
+    "share_rate": 6.9,
+    "like_rate": 29.7,
+    "comment_rate": 0.5,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-25T15:08:01+05:30",
+    "caption": "Bro was doing founder math \n\n#ad",
+    "format": "skit",
+    "url": "https://www.instagram.com/reel/DQcfnswEnxu/",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 19,
+    "calls": 63,
+    "minutes": 8,
+    "jev_requests": 40
+  },
+  "reel": "reel-039",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-25T15:07:52+05:30",
+      "ended": "2026-11-25T15:08:01+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-25T15:08:02+05:30",
+      "ended": "2026-11-25T15:08:10+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-25T15:08:10+05:30",
+      "ended": "2026-11-25T15:08:10+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-25T15:08:14+05:30",
+      "ended": "2026-11-25T15:09:22+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 40,
+      "total": 40,
+      "started": "2026-11-25T15:08:14+05:30",
+      "ended": "2026-11-25T15:09:22+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-25T15:09:22+05:30",
+      "ended": "2026-11-25T15:09:22+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 20,
+      "total": 20,
+      "started": "2026-11-25T15:09:22+05:30",
+      "ended": "2026-11-25T15:09:38+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-25T15:09:38+05:30",
+      "ended": "2026-11-25T15:10:40+05:30"
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-25T15:10:40+05:30",
+      "ended": "2026-11-25T15:10:52+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-25T15:10:52+05:30",
+      "ended": "2026-11-25T15:10:52+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-25T15:10:52+05:30",
+      "ended": "2026-11-25T15:10:52+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-25T15:10:52+05:30",
+      "ended": "2026-11-25T15:10:52+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-25T15:10:52+05:30",
+      "ended": "2026-11-25T15:10:52+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Okay guys, I've got it. We're gonna buy TikTok.",
+      "twin_said": "Okay guys, big news. We're buying TikTok. — Not this again.",
+      "actual_said": "Yeah?",
+      "book_total": 5.1,
+      "twin_total": 4.77,
+      "lead": 0.33
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Okay, hear me out. What if we just bought them?",
+      "twin_said": "Guys, I have an idea. What if we acquire them?",
+      "actual_said": "We're gonna buy TikTok. Ugh. Again? Okay.",
+      "book_total": 5.36,
+      "twin_total": 6.07,
+      "lead": -0.71
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "How much is TikTok even worth? Like fifty billion?",
+      "twin_said": "So here's the plan. We just need like a hundred billion dollars.",
+      "actual_said": "What's it worth? $14 billion. $14 billion. $14",
+      "book_total": 5.71,
+      "twin_total": 4.15,
+      "lead": 1.56
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "billion. And how much do we have in the bank? Like forty grand.",
+      "twin_said": "billion. And how much do we have in the bank? Fourteen dollars.",
+      "actual_said": "billion, right? And we're worth $50 million. So essentially,",
+      "book_total": 4.93,
+      "twin_total": 4.59,
+      "lead": 0.34
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "we just need to raise like 14 billion dollars.",
+      "twin_said": "we just need to raise like $14 billion. Easy.",
+      "actual_said": "if we raise that at a $1 billion valuation, plus",
+      "book_total": 5.48,
+      "twin_total": 5.0,
+      "lead": 0.48
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "plus some debt, we can buy TikTok.",
+      "twin_said": "plus some debt financing, we can buy TikTok.",
+      "actual_said": "or minus 100 mil raise, which is very doable, but",
+      "book_total": 5.6,
+      "twin_total": 5.85,
+      "lead": -0.25
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "but that still leaves us about 13 billion short.",
+      "twin_said": "that still leaves us about 13 billion short.",
+      "actual_said": "we should essentially be able to buy TikTok for $14 billion.",
+      "book_total": 6.56,
+      "twin_total": 5.74,
+      "lead": 0.82
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Wait, where are we getting the other 13 billion?",
+      "twin_said": "Wait, how does that math work?",
+      "actual_said": "That doesn't make sense. Over leverage,",
+      "book_total": 5.42,
+      "twin_total": 5.49,
+      "lead": -0.07
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you'd never be able to pay back the debt on that.",
+      "twin_said": "the debt alone would kill us. No bank's lending that.",
+      "actual_said": "over leverage by 14. No. Right?",
+      "book_total": 5.32,
+      "twin_total": 5.65,
+      "lead": -0.33
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "I don't think that's how leverage works.",
+      "twin_said": "So here's how it actually works. They put in one billion,",
+      "actual_said": "How are you doing that math, bro? Okay, what",
+      "book_total": 5.01,
+      "twin_total": 4.67,
+      "lead": 0.34
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Okay, what does over leveraged even mean? Explain it.",
+      "twin_said": "Okay, what's the plan to actually make money off it?",
+      "actual_said": "about we create a token that",
+      "book_total": 3.68,
+      "twin_total": 3.21,
+      "lead": 0.47
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "that's backed by our own revenue? Like, a company coin.",
+      "twin_said": "that represents the debt, and we sell it to retail.",
+      "actual_said": "mirrors the performance of ByteDance and allows",
+      "book_total": 4.41,
+      "twin_total": 4.89,
+      "lead": -0.48
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "anyone in the world to invest in TikTok.",
+      "twin_said": "anyone to get exposure to TikTok",
+      "actual_said": "us to participate in the upside we would",
+      "book_total": 7.87,
+      "twin_total": 7.24,
+      "lead": 0.63
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "we would essentially own a piece of TikTok without buying the stock.",
+      "twin_said": "we would call it ByteCoin, and anyone could buy in",
+      "actual_said": "get from being ByteDance investors? Wait, that's literally what",
+      "book_total": 5.33,
+      "twin_total": 5.58,
+      "lead": -0.25
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Republic is doing. Exactly, that's why we're pitching it.",
+      "twin_said": "Republic is doing. You can invest in ByteDance on Republic right now.",
+      "actual_said": "Republic is doing. That's their product, the mirror token.",
+      "book_total": 7.29,
+      "twin_total": 6.08,
+      "lead": 1.21
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "It tracks the value of private companies, so anyone can get exposure.",
+      "twin_said": "It mirrors the performance of ByteDance, so anyone can get exposure.",
+      "actual_said": "We should buy Republic.",
+      "book_total": 4.36,
+      "twin_total": 3.61,
+      "lead": 0.75
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Meeting adjourned.",
+      "twin_said": "Wait... we are Republic.",
+      "actual_said": "No. Oh, my God. All right, you guys do the math. Figure",
+      "book_total": 4.48,
+      "twin_total": 4.67,
+      "lead": -0.19
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "out what it's worth. Let me know by end of day.",
+      "twin_said": "out what it's worth. I'll be back.",
+      "actual_said": "out what it's worth. This should make sense, okay?",
+      "book_total": 5.56,
+      "twin_total": 5.46,
+      "lead": 0.1
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "No, it doesn't. That makes zero sense.",
+      "twin_said": "TikTok's worth five hundred million, times ten, that's",
+      "actual_said": "Feed this into ChatGPT. I have to run.",
+      "book_total": 4.59,
+      "twin_total": 5.04,
+      "lead": -0.45
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 58.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Bye guys.",
+      "twin_said": "Good luck, guys.",
+      "actual_said": "",
+      "book_total": 5.09,
+      "twin_total": 4.79,
+      "lead": 0.3
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-25T15:08:01+05:30",
+      "text": "Downloaded: @mytechceo, 2,675,735 views, 79,418 likes, 1,460 comments, 18,415 shares, 0:58"
+    },
+    {
+      "t": "2026-11-25T15:08:10+05:30",
+      "text": "Breakdown done: 58.0 s, 58 screenshots, 149 words"
+    },
+    {
+      "t": "2026-11-25T15:08:10+05:30",
+      "text": "Dealt reel-039: 19 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-25T15:08:24+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:25+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:26+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:27+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:27+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:28+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-25T15:08:28+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:29+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:37+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:38+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:38+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:39+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:39+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:39+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:41+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:41+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:48+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:49+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:50+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:51+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:52+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:52+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:53+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:55+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:08:58+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:03+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:03+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:04+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:04+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:05+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:08+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:09+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:10+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:15+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:15+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:16+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:16+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:19+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:20+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:21+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:22+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-25T15:09:22+05:30",
+      "text": "Format: skit (the note-taker called it: office comedy skit; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-25T15:09:22+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-25T15:09:24+05:30",
+      "text": "Round 1 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-25T15:09:24+05:30",
+      "text": "Round 1 judged: with the rulebook 5.36, without it 6.07"
+    },
+    {
+      "t": "2026-11-25T15:09:24+05:30",
+      "text": "Round 2 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-25T15:09:24+05:30",
+      "text": "Round 2 judged: with the rulebook 5.71, without it 4.15"
+    },
+    {
+      "t": "2026-11-25T15:09:28+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:28+05:30",
+      "text": "Round 4 judged: with the rulebook 5.48, without it 5.00"
+    },
+    {
+      "t": "2026-11-25T15:09:29+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 3 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:29+05:30",
+      "text": "Round 3 judged: with the rulebook 4.93, without it 4.59"
+    },
+    {
+      "t": "2026-11-25T15:09:29+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:29+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 5.10, without it 4.77"
+    },
+    {
+      "t": "2026-11-25T15:09:29+05:30",
+      "text": "Round 10 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-25T15:09:29+05:30",
+      "text": "Round 10 judged: with the rulebook 3.68, without it 3.21"
+    },
+    {
+      "t": "2026-11-25T15:09:30+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:30+05:30",
+      "text": "Round 7 judged: with the rulebook 5.42, without it 5.49"
+    },
+    {
+      "t": "2026-11-25T15:09:30+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:30+05:30",
+      "text": "Round 5 judged: with the rulebook 5.60, without it 5.85"
+    },
+    {
+      "t": "2026-11-25T15:09:30+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:30+05:30",
+      "text": "Round 8 judged: with the rulebook 5.32, without it 5.65"
+    },
+    {
+      "t": "2026-11-25T15:09:31+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:31+05:30",
+      "text": "Round 9 judged: with the rulebook 5.01, without it 4.67"
+    },
+    {
+      "t": "2026-11-25T15:09:31+05:30",
+      "text": "Round 14 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-25T15:09:31+05:30",
+      "text": "Round 14 judged: with the rulebook 7.29, without it 6.08"
+    },
+    {
+      "t": "2026-11-25T15:09:32+05:30",
+      "text": "Round 6 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:32+05:30",
+      "text": "Round 6 judged: with the rulebook 6.56, without it 5.74"
+    },
+    {
+      "t": "2026-11-25T15:09:32+05:30",
+      "text": "Round 17 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-25T15:09:32+05:30",
+      "text": "Round 17 judged: with the rulebook 5.56, without it 5.46"
+    },
+    {
+      "t": "2026-11-25T15:09:34+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:34+05:30",
+      "text": "Round 13 judged: with the rulebook 5.33, without it 5.58"
+    },
+    {
+      "t": "2026-11-25T15:09:36+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:36+05:30",
+      "text": "Round 15 judged: with the rulebook 4.36, without it 3.61"
+    },
+    {
+      "t": "2026-11-25T15:09:36+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:36+05:30",
+      "text": "Round 12 judged: with the rulebook 7.87, without it 7.24"
+    },
+    {
+      "t": "2026-11-25T15:09:37+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:37+05:30",
+      "text": "Round 11 judged: with the rulebook 4.41, without it 4.89"
+    },
+    {
+      "t": "2026-11-25T15:09:37+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:37+05:30",
+      "text": "Round 16 judged: with the rulebook 4.48, without it 4.67"
+    },
+    {
+      "t": "2026-11-25T15:09:38+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:38+05:30",
+      "text": "Round 18 judged: with the rulebook 4.59, without it 5.04"
+    },
+    {
+      "t": "2026-11-25T15:09:38+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-25T15:09:38+05:30",
+      "text": "Round 19 judged: with the rulebook 5.09, without it 4.79"
+    },
+    {
+      "t": "2026-11-25T15:10:40+05:30",
+      "text": "Anatomy: skit, acted_skit, 9 beats, hook story_in_motion, ending punchline"
+    },
+    {
+      "t": "2026-11-25T15:10:46+05:30",
+      "text": "Media measured: sound, voice and movement"
+    },
+    {
+      "t": "2026-11-25T15:10:52+05:30",
+      "text": "Captions read from screenshots"
+    },
+    {
+      "t": "2026-11-25T15:10:52+05:30",
+      "text": "reel-039: teaches content creation 4%"
+    },
+    {
+      "t": "2026-11-25T15:10:52+05:30",
+      "text": "Scored: lead +0.23"
+    },
+    {
+      "t": "2026-11-25T15:10:52+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-25T15:10:52+05:30",
+      "text": "Research pass not due: 1 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-25T15:10:55+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-25T15:10:57+05:30",
+      "text": "Freed 112.4 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": 0.23,
+    "hook_lead": 0.33,
+    "book_total": 5.36,
+    "twin_total": 5.13,
+    "movements": [],
+    "new_entries": []
+  },
+  "calls_made": 56,
+  "cost_usd": 10.452759,
+  "jev_requests": 40,
+  "jev_tokens": 421279,
+  "jev_cost_usd": 0.017691,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-25T15:08:01+05:30",
+      "views": 2675735,
+      "likes": 79418,
+      "comments": 1460,
+      "shares": 18415,
+      "reposts": 1730,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": false,
+  "cleaned": {
+    "at": "2026-11-25T15:10:57+05:30",
+    "freed_mb": 112.4,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

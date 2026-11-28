@@ -1,0 +1,158 @@
+{
+  "id": "job-20261126-045244-16",
+  "created": "2026-11-26T04:52:44+05:30",
+  "status": "failed",
+  "source": {
+    "kind": "link",
+    "url": "https://www.youtube.com/shorts/Nfe5OCLeD38",
+    "shortcode": "yt-Nfe5OCLeD38",
+    "platform": "youtube",
+    "channel": "speakez",
+    "finder_id": "yt-Nfe5OCLeD38",
+    "comments_file": "/Users/saurabhdabral/Desktop/remotion.nosync/examples/reel-study/finder/speakez/comments/yt-Nfe5OCLeD38.json"
+  },
+  "video": null,
+  "meta": {
+    "creator": "",
+    "views": null,
+    "format": "auto",
+    "url": "https://www.youtube.com/shorts/Nfe5OCLeD38"
+  },
+  "estimate": null,
+  "reel": null,
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "failed",
+      "done": 0,
+      "total": 1,
+      "started": "2026-11-26T04:53:05+05:30",
+      "ended": null
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "pending",
+      "done": 0,
+      "total": 1,
+      "started": null,
+      "ended": null
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "pending",
+      "done": 0,
+      "total": 1,
+      "started": null,
+      "ended": null
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "pending",
+      "done": 0,
+      "total": 1,
+      "started": null,
+      "ended": null
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "pending",
+      "done": 0,
+      "total": 2,
+      "started": null,
+      "ended": null
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "pending",
+      "done": 0,
+      "total": 1,
+      "started": null,
+      "ended": null
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "pending",
+      "done": 0,
+      "total": 1,
+      "started": null,
+      "ended": null
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "pending",
+      "done": 0,
+      "total": 1,
+      "started": null,
+      "ended": null
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "pending",
+      "done": 0,
+      "total": 1,
+      "started": null,
+      "ended": null
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "pending",
+      "done": 0,
+      "total": 1,
+      "started": null,
+      "ended": null
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "pending",
+      "done": 0,
+      "total": 1,
+      "started": null,
+      "ended": null
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "pending",
+      "done": 0,
+      "total": 1,
+      "started": null,
+      "ended": null
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "pending",
+      "done": 0,
+      "total": 1,
+      "started": null,
+      "ended": null
+    }
+  ],
+  "rounds": [],
+  "log": [
+    {
+      "t": "2026-11-26T04:53:07+05:30",
+      "text": "Failed:  Some android_vr client https formats have been skipped as they are missing a URL. YouTube may have enabled the SABR-only streaming experiment for the current session. See  https://github.com/yt-dlp/yt-dlp/issues/12482  for more details\nERROR: unable to download video data: HTTP Error 403: Forbidden"
+    }
+  ],
+  "error": " Some android_vr client https formats have been skipped as they are missing a URL. YouTube may have enabled the SABR-only streaming experiment for the current session. See  https://github.com/yt-dlp/yt-dlp/issues/12482  for more details\nERROR: unable to download video data: HTTP Error 403: Forbidden",
+  "result": null,
+  "calls_made": 0,
+  "cost_usd": 0.0,
+  "jev_requests": 0,
+  "jev_tokens": 0,
+  "jev_cost_usd": 0.0
+}

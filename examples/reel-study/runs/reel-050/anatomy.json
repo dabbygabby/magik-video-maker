@@ -1,0 +1,553 @@
+{
+  "reel": "reel-050",
+  "version": 1,
+  "made": "2026-11-26T05:26:43+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 32.5,
+  "cost_usd": 0.2174,
+  "screenshots_sent": 44,
+  "format": "story",
+  "production": "mixed",
+  "genre": "mystery",
+  "measured": {
+    "duration_s": 43.61,
+    "words": 93,
+    "words_per_second": 2.13,
+    "words_per_second_by_third": [
+      2.41,
+      2.55,
+      1.44
+    ],
+    "first_word_s": 0.24,
+    "hook_words": "अगर मैं आपको यह बता दूं कि गौरव तिवारी",
+    "words_in_first_3s": 9,
+    "silences": 3,
+    "longest_silence_s": 0.94,
+    "silent_share": 0.06,
+    "silent_tail_s": 4.43,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [
+      {
+        "t": 41.0,
+        "tag": "[outro jingle]"
+      }
+    ],
+    "language": "hin",
+    "picture": {
+      "seconds": 44,
+      "big_changes": 19,
+      "change_seconds": [
+        1,
+        3,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        25,
+        26,
+        28,
+        29,
+        30,
+        34,
+        40
+      ],
+      "changes_per_10s": 4.32,
+      "longest_still_s": 3,
+      "mean_difference": 29.7
+    }
+  },
+  "read": {
+    "format": "story",
+    "format_detail": "Hindi talking-head mystery teaser about a real paranormal investigator's death, cut with AI-style horror b-roll and text slams, ending with a full-video-on-YouTube card",
+    "production": "mixed",
+    "genre": "mystery",
+    "topic": "The death of India's first scientific paranormal investigator, framed as caused by one 'silly mistake'",
+    "audience": "Hindi-speaking viewers who like paranormal, true-mystery and horror stories",
+    "hook": {
+      "said": "अगर मैं आपको यह बता दूं कि गौरव तिवारी जो India के सबसे पहले scientific paranormal investigator थे...",
+      "on_screen": "THE MYSTERY OF GAURAV TIWARI / Agar Me aapko YE Bta Du",
+      "picture": "Newspaper-collage poster of the investigator, then the presenter at a mic in front of a newspaper headline",
+      "type": "curiosity_gap",
+      "promise": "Learn the one silly mistake that cost a famous paranormal investigator his life",
+      "promise_clear_at": 13.9
+    },
+    "first_proof": {
+      "t": 14,
+      "what": "Lists the cause: thousands of cases, constant exposure, no proper protection (with '100' / '1000 Cases' on screen)"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 2.9,
+        "role": "hook",
+        "what": "'If I told you that Gaurav Tiwari'",
+        "picture": "Poster collage, then presenter at mic with word captions"
+      },
+      {
+        "t0": 2.9,
+        "t1": 9.3,
+        "role": "hook",
+        "what": "India's first scientific paranormal investigator made a mistake",
+        "picture": "Death mystery chalkboard ID card, then b-roll of investigator with device near a rocking chair"
+      },
+      {
+        "t0": 9.3,
+        "t1": 13.9,
+        "role": "promise",
+        "what": "'Not a mistake, a silly mistake that took his life'",
+        "picture": "Red 'GALTI' text card, presenter, 'ONE MISTAKE' dripping title, black-and-white presenter"
+      },
+      {
+        "t0": 13.9,
+        "t1": 18,
+        "role": "explain",
+        "what": "Thousands of cases, constant exposure, no protection",
+        "picture": "Blurred background with '100' then '1000 Cases', dark forest glitch, B&W presenter"
+      },
+      {
+        "t0": 18,
+        "t1": 21.5,
+        "role": "explain",
+        "what": "He had built a bridge to the other world",
+        "picture": "Presenter in front of bridge backdrop with typing captions"
+      },
+      {
+        "t0": 21.5,
+        "t1": 24.5,
+        "role": "turn",
+        "what": "'But he forgot to build a gate'",
+        "picture": "Same, caption 'lekin Wo Ek gate Banana Bhool Gy'"
+      },
+      {
+        "t0": 24.5,
+        "t1": 30.1,
+        "role": "payoff",
+        "what": "Technology can prove existence but cannot protect",
+        "picture": "B-roll of investigator with ghost meter, glowing blue spirit figure appears"
+      },
+      {
+        "t0": 30.1,
+        "t1": 35.7,
+        "role": "explain",
+        "what": "Sometimes the most dangerous thing is not the ghost",
+        "picture": "Presenter in red-lit vignette, then glitch-effect newspaper backdrop"
+      },
+      {
+        "t0": 35.7,
+        "t1": 39.2,
+        "role": "payoff",
+        "what": "'but the belief that they can't do anything to you'",
+        "picture": "Same glitch presenter shot"
+      },
+      {
+        "t0": 39.2,
+        "t1": 43.6,
+        "role": "ask",
+        "what": "Outro card to watch full video on YouTube",
+        "picture": "Black card with fiery text 'WATCH FULL VIDEO ON YOUTUBE'"
+      }
+    ],
+    "turns": [
+      {
+        "t": 9.7,
+        "kind": "escalation",
+        "what": "'Not a mistake, a silly mistake' that killed him"
+      },
+      {
+        "t": 14,
+        "kind": "so",
+        "what": "Explains the cause: endless exposure without protection"
+      },
+      {
+        "t": 22.1,
+        "kind": "but",
+        "what": "Built a bridge but forgot the gate"
+      },
+      {
+        "t": 27.6,
+        "kind": "contrast",
+        "what": "Technology proves but cannot protect"
+      },
+      {
+        "t": 34.3,
+        "kind": "twist",
+        "what": "The danger is not the ghost but the belief it can't harm you"
+      }
+    ],
+    "payoff": {
+      "t": 34.3,
+      "what": "The fatal mistake was believing ghosts couldn't harm him"
+    },
+    "retention_devices": [
+      {
+        "t": 0.2,
+        "device": "open_loop",
+        "what": "'If I told you...' sets up an unrevealed cause of death"
+      },
+      {
+        "t": 3,
+        "device": "new_visual",
+        "what": "Death mystery title card with investigator ID"
+      },
+      {
+        "t": 9,
+        "device": "pattern_interrupt",
+        "what": "Red 'GALTI' x3 text slam"
+      },
+      {
+        "t": 12,
+        "device": "new_visual",
+        "what": "Dripping 'ONE MISTAKE' horror title"
+      },
+      {
+        "t": 14,
+        "device": "other",
+        "what": "Counting-up numbers '100' to '1000 Cases'"
+      },
+      {
+        "t": 22.1,
+        "device": "cliffhanger_line",
+        "what": "'But he forgot to build a gate'"
+      },
+      {
+        "t": 28,
+        "device": "reveal",
+        "what": "Glowing ghost figure appears in b-roll"
+      },
+      {
+        "t": 30,
+        "device": "pattern_interrupt",
+        "what": "Red lighting shift on presenter"
+      },
+      {
+        "t": 34,
+        "device": "pattern_interrupt",
+        "what": "RGB glitch effect on presenter"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "THE MYSTERY OF GAURAV TIWARI GAURAV TIWARI - PARANORMAL INVESTIGATOR (1984-2016)",
+        "framing": "graphic"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "Agar Me aapko YE Bta Du",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "Agar Me aapko",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "DEATH MYSTERY: GAURAV TIWARI ? GAURAV TIWARI INDIAN PARANORMAL INVESTIGATOR",
+        "framing": "graphic"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "DEATH MYSTERY: GAURAV TIWARI ? GAURAV TIWARI INDIAN PARANORMAL INVESTIGATOR",
+        "framing": "graphic"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "DEATH MYSTERY: GAURAV TIWARI ? GAURAV TIWARI INDIAN PARANORMAL INVESTIGATOR",
+        "framing": "graphic"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": false,
+        "text": "GALTI GALTI GALTI",
+        "framing": "text_card"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "ONE MISTAKE",
+        "framing": "graphic"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 14,
+        "face": false,
+        "text": "100",
+        "framing": "graphic"
+      },
+      {
+        "t": 15,
+        "face": false,
+        "text": "1000 Cases",
+        "framing": "graphic"
+      },
+      {
+        "t": 16,
+        "face": false,
+        "text": "",
+        "framing": "other"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "in sab ki wajah Se unh",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "in sab ki wajah Se unhone Dusri Duniya tak",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "in sab ki wajah Se unhone Dusri Duniya tak ek Bridge bana li",
+        "framing": "medium"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "lekin Wo Ek gate",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "lekin Wo Ek gate Banana Bhool Gy",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "",
+        "framing": "other"
+      },
+      {
+        "t": 29,
+        "face": false,
+        "text": "",
+        "framing": "other"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": false,
+        "text": "",
+        "framing": "text_card"
+      },
+      {
+        "t": 41,
+        "face": false,
+        "text": "WATCH FULL VIDEO ON YOUTUBE @PRINCESINGHSTORIES",
+        "framing": "text_card"
+      },
+      {
+        "t": 42,
+        "face": false,
+        "text": "WATCH FULL VIDEO ON YOUTUBE @PRINCESINGHSTORIES",
+        "framing": "text_card"
+      },
+      {
+        "t": 43,
+        "face": false,
+        "text": "WATCH FULL VIDEO ON YOUTUBE @PRINCESINGHSTORIES",
+        "framing": "text_card"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "Single Hindi narrator at a mic; outro jingle tagged at 41 s; likely horror bed suggested by visuals but not confirmed"
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "बल्कि यह सोच होती है कि वह आपको कुछ कर नहीं सकते।",
+      "ask": "watch_next",
+      "ask_text": "WATCH FULL VIDEO ON YOUTUBE @PRINCESINGHSTORIES",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "dread",
+      "suspense",
+      "intrigue"
+    ],
+    "structure": "'What if I told you' setup about a real death, escalation to 'one silly mistake', the causes, a bridge-and-gate metaphor, a moral twist, then an off-platform full-video card",
+    "notable": [
+      "Opens with 'what if I told you' plus a real person's name and credentials to make a curiosity gap",
+      "Repeats and sharpens one word ('mistake' → 'silly mistake') and slams it on screen as horror text",
+      "Explains with a simple metaphor (built a bridge, forgot the gate) instead of facts",
+      "Cuts the talking head every 1-3 seconds with AI horror b-roll, colour shifts and glitch effects",
+      "Ends on a quotable moral line, then sends viewers to the full video on another platform"
+    ]
+  },
+  "derived": {
+    "face_share": 0.75,
+    "face_in_first_3s": true,
+    "text_share": 0.41,
+    "text_in_first_3s": true,
+    "framing_changes": 14,
+    "beats": 10,
+    "beat_length_s": 4.36,
+    "roles": {
+      "hook": 2,
+      "promise": 1,
+      "explain": 3,
+      "turn": 1,
+      "payoff": 2,
+      "ask": 1
+    },
+    "turns": 5,
+    "turns_per_min": 6.88,
+    "devices_per_min": 12.38,
+    "promise_clear_s": 13.9,
+    "first_proof_s": 14,
+    "payoff_position": 0.79
+  }
+}

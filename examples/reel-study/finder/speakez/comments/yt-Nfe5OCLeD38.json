@@ -1,0 +1,440 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/Nfe5OCLeD38",
+  "title": "NotebookLM is now bigger than Gemini",
+  "views": 148641
+ },
+ "fetched_at": "2026-11-26T04:52:47+05:30",
+ "sorted_at": "2026-11-26T04:52:55+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.012098699999999999,
+ "count": 46,
+ "why_counts": {
+  "own_story": 16,
+  "theory_or_question": 9,
+  "where_from": 0,
+  "tag_or_send": 0,
+  "correction": 1,
+  "part_2": 0,
+  "praise": 8,
+  "other": 12
+ },
+ "why_share": {
+  "own_story": 0.35,
+  "theory_or_question": 0.2,
+  "where_from": 0.0,
+  "tag_or_send": 0.0,
+  "correction": 0.02,
+  "part_2": 0.0,
+  "praise": 0.17,
+  "other": 0.26
+ },
+ "summary": "Most people commented to share how they personally use NotebookLM, such as for school, health tracking, work documents, engineering codes and meeting notes. The video's concrete example prompted viewers to compare it with their own workflows. A smaller group asked practical or comparison questions (Gemini vs NotebookLM vs ChatGPT, privacy, limits, file types), and others left short praise or pushback.",
+ "asks": [
+  "Video on data privacy and confidentiality",
+  "How NotebookLM works with Gems and Gemini",
+  "Release of the AI course",
+  "Folders in NotebookLM",
+  "Comparison of NotebookLM with Gemini and ChatGPT"
+ ],
+ "top": {
+  "own_story": [
+   "UgwvYhr_XiKVAFso-aB4AaABAg",
+   "UgwC0NC_dSx3R0xnj0h4AaABAg",
+   "Ugy8ihYuN3gD2ZtXQ8l4AaABAg"
+  ],
+  "theory_or_question": [
+   "Ugzpk6Knzf_pkKdtDph4AaABAg",
+   "Ugyc-Slsa8E3JZjkUFx4AaABAg",
+   "UgxHzrrrT-6Zvf5DBHd4AaABAg"
+  ],
+  "where_from": [],
+  "tag_or_send": [],
+  "correction": [
+   "UgzcyerGZ25OMgeawAB4AaABAg"
+  ],
+  "part_2": [],
+  "praise": [
+   "Ugyji-idA-CmQsrKeFF4AaABAg",
+   "Ugyk-v4ENFeIEbntdPJ4AaABAg",
+   "UgzbUgOPHGPlE52r5Ht4AaABAg"
+  ],
+  "other": [
+   "Ugxf7J7USj99bh6mNoV4AaABAg",
+   "UgzWuwuqLdQQhGZ_f6Z4AaABAg",
+   "UgwIWoQ5e32mSeg8uw54AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgwvYhr_XiKVAFso-aB4AaABAg",
+   "text": "Your example is literally what I did when our company switched insurance. Literally exact same steps: took the PDFs, the spreadsheets, dumped them into NotebookLM, and said, \"Figure it out\"",
+   "likes": 57,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwC0NC_dSx3R0xnj0h4AaABAg",
+   "text": "Putting a years worth of meeting minutes/zoom summaries for annual SMART goals is perfect for NotebookLM.   That's been my favorite use case so far.",
+   "likes": 31,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugy8ihYuN3gD2ZtXQ8l4AaABAg",
+   "text": "I use to help track progress through a health journey. I upload lab reports after visit notes treatment guidelines medication prescribing information clinical trials and it helps me make sense of a complicated topic.",
+   "likes": 16,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzjzST-Xa-urxEyfQt4AaABAg",
+   "text": "I sometimes use the research feature with several existing documents too",
+   "likes": 13,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugzpk6Knzf_pkKdtDph4AaABAg",
+   "text": "Even if the answer is not in those exact documents it's still the best approach using those docs as a basis for visual RAG search.",
+   "likes": 12,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugxf7J7USj99bh6mNoV4AaABAg",
+   "text": "When is your AI course coming out?? I’m on the wait list and READY TO PURCHASE IT!!",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzWuwuqLdQQhGZ_f6Z4AaABAg",
+   "text": "i just wish it had folders",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwIWoQ5e32mSeg8uw54AaABAg",
+   "text": "I genuinely need to use more notebook",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyji-idA-CmQsrKeFF4AaABAg",
+   "text": "I just love using notebooklm",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzuSmiiagTzjTh4nHh4AaABAg",
+   "text": "I have years of classes inside Gemini notebook. I have a note book for each class and each class notebook I’ve uploaded my textbooks, notes, lectures and class work through Google Drive. Having Google Drive, Google Docs, and Gemini notebook is very powerful. This is my forever library",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyZ3luC9IrRH79A8PB4AaABAg",
+   "text": "I have been working out a business start up from my phone…. When on the go mostly…. Unfortunately. This has led to stuff in notebooks, on computer, word docs, sheets, Apple Notes, AI platforms, and heck - even have notes written on my shower wall rn with whiteboard marker bc couldn’t forget them when showering. \n\nBecause I didn’t really anticipate this exploding in my head as fast as I did, I didn’t worry too much bc I could “go organize it all later.”    F. A. I. L. \nNow, I have all the stuff everywhere and need it organized, duplicates eliminated and just {insert loud scream}.  All of which was my fault. All of which has me extremely irritated. And all of which I’m hoping a day putting it in LM can fix???? 🤞🤞",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugz_URcEEnqplw08m394AaABAg",
+   "text": "I had great results requesting NotebookLM to find sources on an specific topic and potential sources. I had to validate that the collected sources were relevant and one this was done I was able to do a full report that might have taken me 1 month to prepare in about 3 days. And this is because I was very careful at checking the sources and citations. Surely enough writing needed some work as well.",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzjdEfor_ZUWSGCi294AaABAg",
+   "text": "Next level: use the notebookLM MCP & CLI 🔥",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyc-Slsa8E3JZjkUFx4AaABAg",
+   "text": "Are there any plans to make a video on data privacy? If you’re working with trade secrets or confidential client data, you want to make sure it doesn’t get leaked, so it is an important topic for many people.",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugwi7vDPDSlMFr0aOp14AaABAg",
+   "text": "I'm in PA school. I feed it all of my lecture material + syllabi, have Gemini make me prompts for audio reviews, data sheets, and quizzes. \n\nAI has made school so much easier to navigate compared to a decade ago. It allowed me to focus on what's important, lowering the friction of synthesizing new material. \n\nUsing Gemini with LMNB is such a game changer.",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugy-40xFQosym3PZz_J4AaABAg",
+   "text": "good for long complicated documents that you need answers from...  Have been able to read construction drawings lately",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxHzrrrT-6Zvf5DBHd4AaABAg",
+   "text": "Great use case example! Can you talk more about Gems, and how to use that with Notebook? I see Notebook is now in the side panel in Gemini as well.",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyIdQQ_seKFHZR9FxF4AaABAg",
+   "text": "Scientific studies in PDF + YouTube videos about training protocols + my own \"sports resume\" to build a custom training approach.",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugyk-v4ENFeIEbntdPJ4AaABAg",
+   "text": "I prefer NotebookLM for learning in general. It's fantastic!!!",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzbUgOPHGPlE52r5Ht4AaABAg",
+   "text": "🔥🔥",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgylUjB6k915wCnAbP94AaABAg",
+   "text": "Do you know the actual google subbed to you",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwEgdt8n0OHw4yxwnB4AaABAg",
+   "text": "Can't other AI perform the same task ?",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwTH96CL1kbNM3tFY14AaABAg",
+   "text": "I am starting to think of Notebook as its own kind of transformer.  It can take in different file types and output different file types.  Transforming data from differing types.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxpotMy_t7F7rll-wJ4AaABAg",
+   "text": "Could also ask it to produce a comparison table of the insurers..",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwpqKDyqEjkHGCwjZx4AaABAg",
+   "text": "put in power points from government meetings to produce summaries of the meeting going back numerous quarters...",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxCvQlvyqD4f21VZl14AaABAg",
+   "text": "uploading recorded lectures to ryne lecture lab to automatically generate full transcripts and structured study notes 🧠⚡️",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxUqP025SOLiRlklF54AaABAg",
+   "text": "Thanks a lot 👌",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx8YFG95shJ9ecB4ud4AaABAg",
+   "text": "What if the client sent us a brief and I have to setup the dashboards and architecture in the platform? Context - clients are usually from PR/Marketing and I work for a media intelligence/social listening SaaS company doing the operational tasks for our premium enterprise clients.. Going through the brief and their business objectives is taking so much time given that I had to do these with multiple clients hahaha",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxliSjnlEOUB8Qfald4AaABAg",
+   "text": "Isn’t it basically Gemini?",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwSaJ_rsR8sx9otuql4AaABAg",
+   "text": "Peep Claude Code Explainer",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwQvCEgyziha6Sr3M54AaABAg",
+   "text": "Business: We pulled all documents containing customer testimonials, case studies, surveys, and asked Notebook LM to identify certain characteristics. \n\nPersonal: A dyslexic student I know uploads all their written notes and class handouts to LM and asks it to create a podcast. Absolutely brilliant.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugztpqdq4wyms3k3Q2l4AaABAg",
+   "text": "Gemini gem và Gemini spark (hay Antigravity cloud) và Antigravity local có thể sử dụng tích hợp Gemini notebook như Agent memory, rất hay mà nhiều người không biết để khai thác. Đừng chỉ dùng Gemini notebook theo cách truyền thống.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwDu5gm_tMrMYT1YTx4AaABAg",
+   "text": "handsome and leaning every day",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxWyc9dPpgLbFqofIh4AaABAg",
+   "text": "Transcription",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwPWGGLL0fBgC01l9d4AaABAg",
+   "text": "Gold",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugw-bLVDWUGhasiVZ3F4AaABAg",
+   "text": "Free good 👍",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxXiOE1fXSTkneKPPt4AaABAg",
+   "text": "Going through legal documents",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxRQdgVAMuhEeh8UUh4AaABAg",
+   "text": "👌🏽",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwW9cQlLggf_rSnzbp4AaABAg",
+   "text": "NotebookLM is what AI should've been from the start. Straight, factual answers like a robot should. I've been loving it for my structural engineering work. I can upload all of my reference codes and standards and get straight answers with references I can check for myself.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxcL4dC9YPMIghLmvd4AaABAg",
+   "text": "This is limited. When over the limit we have to pay. Otherwise we cannot use this. But  gemini its not like that",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz0c_i9W4LaVav8ecR4AaABAg",
+   "text": "But you can do the exact same thing with good ol chatgpt",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugx4dlswJTMNV06L1wh4AaABAg",
+   "text": "My notebook do not read Excel files...",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyLjo_hrCLO8l9-Oxd4AaABAg",
+   "text": "Can I upload the same files to Gemini and have the same result? Does Gemini have the same file upload feature?",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzcyerGZ25OMgeawAB4AaABAg",
+   "text": "NotebookLM doesn't accept video files as sources.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgzfUqsQX8If4Jc5GId4AaABAg",
+   "text": "It totally hallucinates. It’s totally scammed me for hours.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxbTKEE9PWDRLMMYv54AaABAg",
+   "text": "AI owns the path of least resistance - don't use it.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  }
+ ]
+}

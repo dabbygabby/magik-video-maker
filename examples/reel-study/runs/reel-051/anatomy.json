@@ -1,0 +1,604 @@
+{
+  "reel": "reel-051",
+  "version": 1,
+  "made": "2026-11-26T05:28:56+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 34.1,
+  "cost_usd": 0.2361,
+  "screenshots_sent": 51,
+  "format": "story",
+  "production": "voiceover_broll",
+  "genre": "horror",
+  "measured": {
+    "duration_s": 50.11,
+    "words": 98,
+    "words_per_second": 1.96,
+    "words_per_second_by_third": [
+      2.63,
+      1.8,
+      1.44
+    ],
+    "first_word_s": 0.18,
+    "hook_words": "इस गाँव में शाम के 6:00 बजे के बाद कोई घर से नहीं निकलता",
+    "words_in_first_3s": 14,
+    "silences": 11,
+    "longest_silence_s": 7.82,
+    "silent_share": 0.41,
+    "silent_tail_s": 0.75,
+    "speakers": 2,
+    "speaker_switches": 2,
+    "sound_tags": [],
+    "language": "hin",
+    "picture": {
+      "seconds": 51,
+      "big_changes": 33,
+      "change_seconds": [
+        3,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        17,
+        19,
+        21,
+        23,
+        26,
+        29,
+        31,
+        33,
+        34,
+        36,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50
+      ],
+      "changes_per_10s": 6.47,
+      "longest_still_s": 0,
+      "mean_difference": 26.5
+    }
+  },
+  "read": {
+    "format": "story",
+    "format_detail": "Narrated Hindi folk-horror tale over AI-illustrated comic-style stills, with a twist ending",
+    "production": "voiceover_broll",
+    "genre": "horror",
+    "topic": "A village haunted by a woman in a black sari who takes a man every night, until someone writes \"O Stree, aaj hi aana\" on a wall",
+    "audience": "Hindi-speaking viewers who like short ghost and folk-horror stories",
+    "hook": {
+      "said": "इस गाँव में शाम के 6:00 बजे के बाद कोई घर से नहीं निकलता था",
+      "on_screen": "",
+      "picture": "Three-panel illustration of villagers running into their houses at night as a woman in a red sari walks down the lane",
+      "type": "story_in_motion",
+      "promise": "A ghost story about why nobody in this village leaves home after dark",
+      "promise_clear_at": 6.4
+    },
+    "first_proof": {
+      "t": 4,
+      "what": "The ghostly woman in a black sari is shown outside the window as the narrator says she came at 8 pm"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 4.7,
+        "role": "hook",
+        "what": "Nobody in the village left home after 6 pm, because at 8 pm...",
+        "picture": "Panels of villagers fleeing indoors, then a hand pulling a door shut"
+      },
+      {
+        "t0": 4.7,
+        "t1": 9.6,
+        "role": "promise",
+        "what": "That woman came and took one man with her every night",
+        "picture": "The woman seen through a window, frightened family, wall reading 'O STREE... KAL AANA' and a terrified close-up face"
+      },
+      {
+        "t0": 9.6,
+        "t1": 15.6,
+        "role": "explain",
+        "what": "What she looked like: black sari, loose hair, face always hidden",
+        "picture": "The woman in the lane, an empty lane, the faceless woman in a forest, villagers peering out a window"
+      },
+      {
+        "t0": 15.6,
+        "t1": 20.5,
+        "role": "story",
+        "what": "'Open the door', but no one in the village ever opened it",
+        "picture": "Door handle, the woman walking and floating, peeking around a door"
+      },
+      {
+        "t0": 20.5,
+        "t1": 27.5,
+        "role": "turn",
+        "what": "But one night someone wrote by mistake 'O Stree, aaj hi aana'",
+        "picture": "Empty lane, couple at the window with the woman behind them, a man writing on the wall by lamplight"
+      },
+      {
+        "t0": 27.5,
+        "t1": 36,
+        "role": "story",
+        "what": "'You called me, so I came'",
+        "picture": "The woman turns around, a young man writes the line in chalk and then backs away in fear"
+      },
+      {
+        "t0": 36,
+        "t1": 40.5,
+        "role": "story",
+        "what": "She repeats 'You called me, so I came'",
+        "picture": "The woman comes down the lane, close-up of the man's scream, her face, then a black screen"
+      },
+      {
+        "t0": 40.5,
+        "t1": 45.5,
+        "role": "story",
+        "what": "Morning: a new line was written on the wall",
+        "picture": "Daylight village lane, an open door, villagers gathered outside"
+      },
+      {
+        "t0": 45.5,
+        "t1": 48.3,
+        "role": "turn",
+        "what": "But nobody had written her name there",
+        "picture": "Close-up of an old man speaking, a shadow on the wall"
+      },
+      {
+        "t0": 48.3,
+        "t1": 50.1,
+        "role": "payoff",
+        "what": "'Tomorrow I'll come myself'",
+        "picture": "Wall reading 'KAL... MAIN KHUD AAUNGI', then the same words on a black card"
+      }
+    ],
+    "turns": [
+      {
+        "t": 17.1,
+        "kind": "but",
+        "what": "But nobody in the village opened the door"
+      },
+      {
+        "t": 20.6,
+        "kind": "twist",
+        "what": "But one night someone mistakenly wrote 'O Stree, aaj hi aana' instead of 'kal aana'"
+      },
+      {
+        "t": 28.6,
+        "kind": "escalation",
+        "what": "She answers: 'You called me, so I came'"
+      },
+      {
+        "t": 40,
+        "kind": "other",
+        "what": "Cut to black, then the next morning"
+      },
+      {
+        "t": 45.8,
+        "kind": "reveal",
+        "what": "Nobody had written the new line"
+      },
+      {
+        "t": 48.6,
+        "kind": "twist",
+        "what": "The new line says she will come by herself tomorrow"
+      }
+    ],
+    "payoff": {
+      "t": 49,
+      "what": "The wall now says 'Kal... main khud aaungi' (tomorrow I'll come myself), written by no one"
+    },
+    "retention_devices": [
+      {
+        "t": 2.7,
+        "device": "open_loop",
+        "what": "'Because at 8 pm...' holds back who came"
+      },
+      {
+        "t": 8,
+        "device": "new_visual",
+        "what": "Split screen with the wall writing 'O STREE... KAL AANA' and a terrified face"
+      },
+      {
+        "t": 15.7,
+        "device": "other",
+        "what": "The ghost's own line 'Open the door'"
+      },
+      {
+        "t": 26,
+        "device": "reveal",
+        "what": "The mistaken 'aaj hi aana' shown written on the wall"
+      },
+      {
+        "t": 30,
+        "device": "pattern_interrupt",
+        "what": "A silent gap of nearly 8 seconds that builds suspense before her line is repeated"
+      },
+      {
+        "t": 40,
+        "device": "pattern_interrupt",
+        "what": "Cut to a black screen"
+      },
+      {
+        "t": 43.3,
+        "device": "open_loop",
+        "what": "'A new line was written on the wall'"
+      },
+      {
+        "t": 49,
+        "device": "cliffhanger_line",
+        "what": "'Tomorrow I'll come myself' shown on the wall and then on a black card"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 3,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "O STREE... KAL AANA",
+        "framing": "close"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "O STREE... KAL AANA",
+        "framing": "close"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 13,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 21,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "O Stree... aaj hi aana",
+        "framing": "medium"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "O Stree... aaj hi aana",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "O Stree... aaj hi aana",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "O Stree... aaj hi aana.",
+        "framing": "wide"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "O Stree... aaj hi aana.",
+        "framing": "wide"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "O Stre aaj hi a hj",
+        "framing": "wide"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 40,
+        "face": false,
+        "text": "",
+        "framing": "other"
+      },
+      {
+        "t": 41,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 42,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 43,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "K",
+        "framing": "close"
+      },
+      {
+        "t": 49,
+        "face": false,
+        "text": "KAL... MAIN KHUD AAUNGI",
+        "framing": "close"
+      },
+      {
+        "t": 50,
+        "face": false,
+        "text": "KAL...MAIN KHUD AAUNGI",
+        "framing": "text_card"
+      }
+    ],
+    "on_screen_text_style": "labels",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "dialogue",
+      "notes": "There is no audio to check. The narrator, a second speaker for one line and the ghost's lines are in the transcript, and a long silence around 30–37 s probably carries ambient sound or music."
+    },
+    "ending": {
+      "type": "cliffhanger",
+      "last_line": "कल खुद कहूँ। (Kal... main khud aaungi)",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "fear",
+      "suspense",
+      "dread",
+      "curiosity"
+    ],
+    "structure": "A setup with a village rule and a monster, a description of the monster, a mistake that breaks the rule, the monster arrives, then the next morning and a final escalating twist written on the wall",
+    "notable": [
+      "Opens in the middle of a folklore premise (a curfew and a nightly victim) with no introduction",
+      "Writing on the wall is used as a running device: the protection line, the mistaken line and the ghost's reply mirror one another",
+      "Long silences and a cut to black stand in for the attack instead of showing it",
+      "Speech slows down in each third, so the pace eases into dread",
+      "Ends on a threatening line repeated on a black text card, with no call to action"
+    ]
+  },
+  "derived": {
+    "face_share": 0.73,
+    "face_in_first_3s": true,
+    "text_share": 0.22,
+    "text_in_first_3s": false,
+    "framing_changes": 16,
+    "beats": 10,
+    "beat_length_s": 5.01,
+    "roles": {
+      "hook": 1,
+      "promise": 1,
+      "explain": 1,
+      "story": 4,
+      "turn": 2,
+      "payoff": 1
+    },
+    "turns": 6,
+    "turns_per_min": 7.18,
+    "devices_per_min": 9.58,
+    "promise_clear_s": 6.4,
+    "first_proof_s": 4,
+    "payoff_position": 0.98
+  }
+}

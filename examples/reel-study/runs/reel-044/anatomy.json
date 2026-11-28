@@ -1,0 +1,368 @@
+{
+  "reel": "reel-044",
+  "version": 1,
+  "made": "2026-11-26T05:09:57+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 26.0,
+  "cost_usd": 0.1572,
+  "screenshots_sent": 27,
+  "format": "explainer",
+  "production": "talking_head",
+  "genre": "tech",
+  "measured": {
+    "duration_s": 26.82,
+    "words": 101,
+    "words_per_second": 3.77,
+    "words_per_second_by_third": [
+      3.58,
+      3.36,
+      4.36
+    ],
+    "first_word_s": 0.1,
+    "hook_words": "The craziest ChatGPT hack I've ever seen. Chat",
+    "words_in_first_3s": 8,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.12,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 27,
+      "big_changes": 0,
+      "change_seconds": [],
+      "changes_per_10s": 0.0,
+      "longest_still_s": 19,
+      "mean_difference": 2.9
+    }
+  },
+  "read": {
+    "format": "explainer",
+    "format_detail": "Podcast clip of a single speaker sharing one ChatGPT prompt. She reads it off her phone, and a fixed headline sits above the video.",
+    "production": "talking_head",
+    "genre": "tech",
+    "topic": "A \"ruthless mentor\" prompt that stops ChatGPT from agreeing with everything and makes it give honest criticism.",
+    "audience": "Everyday ChatGPT users, founders and people looking for advice or feedback on ideas",
+    "hook": {
+      "said": "The craziest ChatGPT hack I've ever seen.",
+      "on_screen": "The Only ChatGPT Prompt You Need! 🤯 / The craziest ChatGPT",
+      "picture": "Woman in a red striped shirt at a podcast mic, plants behind her, brand header above",
+      "type": "bold_claim",
+      "promise": "A ChatGPT hack worth using",
+      "promise_clear_at": 2.6
+    },
+    "first_proof": {
+      "t": 10.9,
+      "what": "She reads out the exact prompt to use"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 2.7,
+        "role": "hook",
+        "what": "\"The craziest ChatGPT hack I've ever seen\"",
+        "picture": "Speaker at the mic, headline banner"
+      },
+      {
+        "t0": 2.7,
+        "t1": 8.8,
+        "role": "explain",
+        "what": "The problem: ChatGPT is nice and agrees with everything because it's programmed to make you feel good",
+        "picture": "same, hand gestures"
+      },
+      {
+        "t0": 8.8,
+        "t1": 10.9,
+        "role": "turn",
+        "what": "\"So next time you use it, try this. Go to chat.\"",
+        "picture": "She points a finger and smiles"
+      },
+      {
+        "t0": 10.9,
+        "t1": 16.3,
+        "role": "proof",
+        "what": "Prompt: \"You're my ruthless mentor. Don't sugarcoat anything.\"",
+        "picture": "She picks up her phone and reads from it"
+      },
+      {
+        "t0": 16.3,
+        "t1": 21.8,
+        "role": "proof",
+        "what": "\"If my idea is weak, call it trash and tell me why. Test everything until I say it's bulletproof.\"",
+        "picture": "same, reading from the phone"
+      },
+      {
+        "t0": 21.8,
+        "t1": 25.8,
+        "role": "payoff",
+        "what": "The result: chat won't be your friend anymore and will give solid advice",
+        "picture": "She looks up from the phone"
+      },
+      {
+        "t0": 25.8,
+        "t1": 26.8,
+        "role": "payoff",
+        "what": "\"Life changer.\"",
+        "picture": "same"
+      }
+    ],
+    "turns": [
+      {
+        "t": 2.7,
+        "kind": "contrast",
+        "what": "Names the problem: ChatGPT flatters you"
+      },
+      {
+        "t": 8.8,
+        "kind": "so",
+        "what": "\"So next time you use it, try this\" leads into the fix"
+      },
+      {
+        "t": 21.8,
+        "kind": "reveal",
+        "what": "What happens: it stops being your friend and gives real advice"
+      }
+    ],
+    "payoff": {
+      "t": 21.8,
+      "what": "Using the prompt turns ChatGPT from a flatterer into a source of honest, solid advice"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "open_loop",
+        "what": "\"Craziest hack\" without saying what it is yet"
+      },
+      {
+        "t": 0,
+        "device": "promise_reminder",
+        "what": "Headline \"The Only ChatGPT Prompt You Need!\" stays on screen the whole time"
+      },
+      {
+        "t": 8.8,
+        "device": "cliffhanger_line",
+        "what": "\"Try this\" sets up the prompt"
+      },
+      {
+        "t": 13,
+        "device": "new_visual",
+        "what": "She brings out her phone to read the prompt"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 The craziest ChatGPT",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 The craziest ChatGPT",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 hack I've ever seen.",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 Chat has this habit",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 of being like",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 and agreeing with",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 everything you say.",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 It's programmed to",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 make you feel good.",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 So, next time you",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 use it try this.",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 Before you ask",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 your question,",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 You're my ruthless mentor.",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 You're my ruthless mentor.",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 Don't sugarcoat anything.",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 Don't sugarcoat anything.",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 If my idea is weak,",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 call it trash.",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 And tell me why.",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 everything",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 until I say it's bulletproof.",
+        "framing": "medium"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 You're gonna see that",
+        "framing": "medium"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 be your friend anymore.",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 And it's actually",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 solid advice.",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "The Only ChatGPT Prompt You Need! 🤯 Life changer.",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "One speaker with no pauses over 0.6 s. The transcript has no sound tags."
+    },
+    "ending": {
+      "type": "payoff",
+      "last_line": "Life changer.",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "surprise",
+      "empowerment"
+    ],
+    "structure": "Bold claim, then the problem, then the exact fix read out word for word, then the result and a short verdict",
+    "notable": [
+      "A clip from a podcast is reframed with a branded header and one fixed headline that keeps the promise on screen",
+      "The single tip is given word for word, so it can be copied right away",
+      "It names a familiar annoyance before giving the fix, which makes the fix feel needed",
+      "Picking up the phone to read the prompt is the only visual change in an otherwise static shot",
+      "It ends on a two-word verdict with no call to action"
+    ]
+  },
+  "derived": {
+    "face_share": 1.0,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 0,
+    "beats": 7,
+    "beat_length_s": 3.83,
+    "roles": {
+      "hook": 1,
+      "explain": 1,
+      "turn": 1,
+      "proof": 2,
+      "payoff": 2
+    },
+    "turns": 3,
+    "turns_per_min": 6.71,
+    "devices_per_min": 8.95,
+    "promise_clear_s": 2.6,
+    "first_proof_s": 10.9,
+    "payoff_position": 0.81
+  }
+}

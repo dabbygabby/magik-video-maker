@@ -35,12 +35,12 @@
       "contradicts": [],
       "match_p": {
         "P03": {
-          "agrees": 0.51,
+          "agrees": 0.43,
           "contradicts": 0.0
         },
         "E23": {
-          "agrees": 0.83,
-          "contradicts": 0.01
+          "agrees": 0.8,
+          "contradicts": 0.03
         }
       },
       "status": "backs"
@@ -57,8 +57,7 @@
       "id": "reel-034#3",
       "agrees": [
         "P01",
-        "E23",
-        "E94"
+        "E23"
       ],
       "contradicts": [],
       "match_p": {
@@ -67,20 +66,20 @@
           "contradicts": 0.0
         },
         "P02": {
-          "agrees": 0.49,
+          "agrees": 0.52,
           "contradicts": 0.0
         },
         "P05": {
-          "agrees": 0.4,
-          "contradicts": 0.0
-        },
-        "E23": {
-          "agrees": 0.66,
+          "agrees": 0.41,
           "contradicts": 0.01
         },
-        "E94": {
-          "agrees": 0.78,
-          "contradicts": 0.0
+        "E23": {
+          "agrees": 0.67,
+          "contradicts": 0.01
+        },
+        "E101": {
+          "agrees": 0.56,
+          "contradicts": 0.04
         }
       },
       "status": "backs"
@@ -111,22 +110,25 @@
       "followed_why": "Each new failing graph builds up toward the question of what a good graph looks like.",
       "id": "reel-034#5",
       "agrees": [
-        "P03",
-        "E79"
+        "P03"
       ],
       "contradicts": [],
       "match_p": {
         "P03": {
-          "agrees": 0.99,
+          "agrees": 0.98,
           "contradicts": 0.0
         },
+        "P09": {
+          "agrees": 0.41,
+          "contradicts": 0.01
+        },
         "E41": {
-          "agrees": 0.44,
+          "agrees": 0.45,
           "contradicts": 0.01
         },
         "E79": {
-          "agrees": 0.64,
-          "contradicts": 0.02
+          "agrees": 0.59,
+          "contradicts": 0.04
         }
       },
       "status": "backs"
@@ -145,7 +147,6 @@
         "P01",
         "P02",
         "P03",
-        "P10",
         "P15",
         "E02",
         "E23",
@@ -154,52 +155,60 @@
       "contradicts": [],
       "match_p": {
         "P01": {
-          "agrees": 0.85,
-          "contradicts": 0.0
-        },
-        "P02": {
-          "agrees": 0.81,
-          "contradicts": 0.01
-        },
-        "P03": {
-          "agrees": 0.7,
-          "contradicts": 0.02
-        },
-        "P06": {
-          "agrees": 0.4,
-          "contradicts": 0.01
-        },
-        "P10": {
-          "agrees": 0.68,
-          "contradicts": 0.01
-        },
-        "P11": {
-          "agrees": 0.36,
-          "contradicts": 0.01
-        },
-        "P15": {
-          "agrees": 0.7,
-          "contradicts": 0.01
-        },
-        "E74": {
-          "agrees": 0.39,
-          "contradicts": 0.0
-        },
-        "E02": {
-          "agrees": 0.68,
-          "contradicts": 0.0
-        },
-        "E14": {
-          "agrees": 0.38,
-          "contradicts": 0.02
-        },
-        "E23": {
           "agrees": 0.86,
           "contradicts": 0.0
         },
-        "E41": {
-          "agrees": 0.6,
+        "P02": {
+          "agrees": 0.9,
           "contradicts": 0.01
+        },
+        "P03": {
+          "agrees": 0.79,
+          "contradicts": 0.02
+        },
+        "P06": {
+          "agrees": 0.35,
+          "contradicts": 0.02
+        },
+        "P10": {
+          "agrees": 0.52,
+          "contradicts": 0.01
+        },
+        "P11": {
+          "agrees": 0.3,
+          "contradicts": 0.01
+        },
+        "P15": {
+          "agrees": 0.65,
+          "contradicts": 0.01
+        },
+        "P18": {
+          "agrees": 0.53,
+          "contradicts": 0.01
+        },
+        "E02": {
+          "agrees": 0.65,
+          "contradicts": 0.0
+        },
+        "E14": {
+          "agrees": 0.43,
+          "contradicts": 0.01
+        },
+        "E23": {
+          "agrees": 0.86,
+          "contradicts": 0.01
+        },
+        "E41": {
+          "agrees": 0.62,
+          "contradicts": 0.01
+        },
+        "E95": {
+          "agrees": 0.34,
+          "contradicts": 0.04
+        },
+        "E102": {
+          "agrees": 0.36,
+          "contradicts": 0.09
         }
       },
       "status": "backs"
@@ -223,24 +232,24 @@
       ],
       "match_p": {
         "P08": {
-          "agrees": 0.61,
+          "agrees": 0.66,
           "contradicts": 0.02
         },
         "P09": {
-          "agrees": 0.34,
-          "contradicts": 0.01
-        },
-        "E08": {
-          "agrees": 0.31,
-          "contradicts": 0.03
+          "agrees": 0.5,
+          "contradicts": 0.02
         },
         "E09": {
-          "agrees": 0.77,
+          "agrees": 0.84,
           "contradicts": 0.02
         },
         "E14": {
           "agrees": 0.02,
-          "contradicts": 0.88
+          "contradicts": 0.9
+        },
+        "E23": {
+          "agrees": 0.32,
+          "contradicts": 0.11
         }
       },
       "status": "clashes"
@@ -261,23 +270,23 @@
       "contradicts": [],
       "match_p": {
         "P02": {
-          "agrees": 0.4,
-          "contradicts": 0.03
+          "agrees": 0.5,
+          "contradicts": 0.04
         },
         "P03": {
-          "agrees": 0.98,
+          "agrees": 0.96,
           "contradicts": 0.01
         },
-        "P10": {
-          "agrees": 0.37,
-          "contradicts": 0.03
-        },
         "P11": {
-          "agrees": 0.39,
-          "contradicts": 0.12
+          "agrees": 0.37,
+          "contradicts": 0.09
         },
         "E93": {
-          "agrees": 0.41,
+          "agrees": 0.52,
+          "contradicts": 0.03
+        },
+        "E95": {
+          "agrees": 0.32,
           "contradicts": 0.06
         }
       },
@@ -297,18 +306,26 @@
       "contradicts": [],
       "match_p": {
         "P03": {
-          "agrees": 0.31,
+          "agrees": 0.3,
           "contradicts": 0.0
         },
         "P11": {
-          "agrees": 0.57,
+          "agrees": 0.45,
+          "contradicts": 0.01
+        },
+        "E95": {
+          "agrees": 0.31,
+          "contradicts": 0.0
+        },
+        "E102": {
+          "agrees": 0.34,
           "contradicts": 0.01
         }
       },
       "status": "new"
     }
   ],
-  "jev_tokens": 176633,
+  "jev_tokens": 361084,
   "extract": {
     "model": "claude-opus-5-5",
     "seconds": 15.5,
@@ -316,5 +333,5 @@
     "attempts": 1,
     "left_out": []
   },
-  "matched": "2026-11-21T21:51:27+05:30"
+  "matched": "2026-11-26T05:33:22+05:30"
 }

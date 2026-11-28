@@ -1,0 +1,218 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/stuMfx2jouA",
+  "title": "Gaurav Tiwari Unsolved Mysterious Death Case #shorts #shortsfeed #horror",
+  "views": 44363
+ },
+ "fetched_at": "2026-11-26T04:11:43+05:30",
+ "sorted_at": "2026-11-26T04:11:48+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0121326,
+ "count": 18,
+ "why_counts": {
+  "own_story": 3,
+  "theory_or_question": 1,
+  "where_from": 1,
+  "tag_or_send": 0,
+  "correction": 0,
+  "part_2": 3,
+  "praise": 3,
+  "other": 7
+ },
+ "why_share": {
+  "own_story": 0.17,
+  "theory_or_question": 0.06,
+  "where_from": 0.06,
+  "tag_or_send": 0.0,
+  "correction": 0.0,
+  "part_2": 0.17,
+  "praise": 0.17,
+  "other": 0.39
+ },
+ "summary": "Most commenters are regular fans of the creator, so they write to greet him, claim a first-comment spot, or leave a heart or fire emoji. Several want to share their own horror stories or ask for more content, such as longer videos and love-story horror. Only one person engages with the case itself, wondering whether the creator knew Gaurav Tiwari personally. The comments are driven by the creator relationship more than by the mystery.",
+ "asks": [
+  "1 hour horror story video",
+  "New video",
+  "Love story horror",
+  "Reply to comments",
+  "Chance to share own story"
+ ],
+ "top": {
+  "own_story": [
+   "Ugwgb14t51JZVrtgMCp4AaABAg",
+   "UgyOyWW-5ZrmcbV_URN4AaABAg",
+   "UgxnN7zcV6aLBKhdpA14AaABAg"
+  ],
+  "theory_or_question": [
+   "UgyglxtETcOvJ_hFffd4AaABAg"
+  ],
+  "where_from": [
+   "UgyJXm6ot-AshkR02KN4AaABAg"
+  ],
+  "tag_or_send": [],
+  "correction": [],
+  "part_2": [
+   "Ugx1fRErX0VhJ8jFZrB4AaABAg",
+   "UgytDgVMOP0u4jpaoel4AaABAg",
+   "Ugy1XJu11VaCAlqUV8V4AaABAg"
+  ],
+  "praise": [
+   "Ugz5wGnhGvo4QrVsVlJ4AaABAg",
+   "Ugz5uym4Hj6RLcsyAaB4AaABAg",
+   "UgwsPJd4ghqNHMnn6Wl4AaABAg"
+  ],
+  "other": [
+   "UgxdNlhLuKF4AAgdzF14AaABAg",
+   "Ugx4GgYlQ72DoMYWHux4AaABAg",
+   "UgzW9CqUSP6q4tPte0R4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgxdNlhLuKF4AAgdzF14AaABAg",
+   "text": "Sir 1st comment ❤",
+   "likes": 7,
+   "pinned": true,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx4GgYlQ72DoMYWHux4AaABAg",
+   "text": "Per sir aap toh reply hi nhi dete😢😢",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwgb14t51JZVrtgMCp4AaABAg",
+   "text": "Hii sir mere pass bhi ek story h",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugx1fRErX0VhJ8jFZrB4AaABAg",
+   "text": "Prince sir 1 hour's ka horror stories laeiye \nSir 😊",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgyOyWW-5ZrmcbV_URN4AaABAg",
+   "text": "Sir once I show you at new kota station and I want to tell a real horror story that happened with my sister, but you were with your father and your little daughter I think, so I avoided it 😍",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzW9CqUSP6q4tPte0R4AaABAg",
+   "text": "Sahi kaha Sir aapne",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx2EVdl16HJrQ8tBft4AaABAg",
+   "text": "Hirihki❤",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz5wGnhGvo4QrVsVlJ4AaABAg",
+   "text": "🔥🔥",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzXMu-M3x4vYTjnVpZ4AaABAg",
+   "text": "Radha Radha 🙏",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyglxtETcOvJ_hFffd4AaABAg",
+   "text": "Ok gaurav Tiwari ko Jante the kya itne najdik se?? Protection rakhte too honge 😮 aaj kal ka online tantrik bhi bolta hain ki mere pass protection hain guru ji ka diya hua",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugz5uym4Hj6RLcsyAaB4AaABAg",
+   "text": "❤️",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgytDgVMOP0u4jpaoel4AaABAg",
+   "text": "Sir new video lao naa",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgxnN7zcV6aLBKhdpA14AaABAg",
+   "text": "Hamri khud ki",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyJXm6ot-AshkR02KN4AaABAg",
+   "text": "Love from Nepal Prince sir❤❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "UgwsPJd4ghqNHMnn6Wl4AaABAg",
+   "text": "❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugy1XJu11VaCAlqUV8V4AaABAg",
+   "text": "Sir love story horror laiye ❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugyg4BreRdij67ntX1h4AaABAg",
+   "text": "Sarthak",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzLfLvkQoo7TqWQ_n94AaABAg",
+   "text": "I claim no negative energy from this video jai Shri mahakal",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  }
+ ]
+}

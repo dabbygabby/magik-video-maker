@@ -1,0 +1,513 @@
+{
+  "reel": "reel-048",
+  "version": 1,
+  "made": "2026-11-26T05:19:16+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 29.4,
+  "cost_usd": 0.1953,
+  "screenshots_sent": 39,
+  "format": "list",
+  "production": "mixed",
+  "genre": "tech",
+  "measured": {
+    "duration_s": 38.42,
+    "words": 144,
+    "words_per_second": 3.75,
+    "words_per_second_by_third": [
+      3.59,
+      3.98,
+      3.67
+    ],
+    "first_word_s": 0.14,
+    "hook_words": "I was today years old when I found this out. Did you know Roku TVs",
+    "words_in_first_3s": 15,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.28,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 39,
+      "big_changes": 20,
+      "change_seconds": [
+        1,
+        3,
+        5,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        21,
+        22,
+        23,
+        24,
+        25,
+        32,
+        33,
+        34,
+        35,
+        36,
+        38
+      ],
+      "changes_per_10s": 5.13,
+      "longest_still_s": 1,
+      "mean_difference": 24.4
+    }
+  },
+  "read": {
+    "format": "list",
+    "format_detail": "Tip list showing three hidden button-combo menus on a smart TV. Each combo is said out loud, shown as an on-screen text overlay over a close-up of the remote, and then the resulting menu is shown.",
+    "production": "mixed",
+    "genre": "tech",
+    "topic": "Secret hidden menus on Roku TVs reached with remote button codes",
+    "audience": "Roku TV owners and people who like tech tricks and hidden features",
+    "hook": {
+      "said": "I was today years old when I found this out. Did you know Roku TVs have secret menus they don't tell you?",
+      "on_screen": "I Was Today Years Old When I Found This Out",
+      "picture": "Excited man in a headband holds a remote up to the camera in front of a TV",
+      "type": "curiosity_gap",
+      "promise": "How to open the secret menus hidden in Roku TVs",
+      "promise_clear_at": 5
+    },
+    "first_proof": {
+      "t": 11,
+      "what": "The Platform Secret Screen appears on the TV after the first code"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 2.1,
+        "role": "hook",
+        "what": "\"I was today years old when I found this out\"",
+        "picture": "Presenter holds a remote to the camera; headline caption"
+      },
+      {
+        "t0": 2.1,
+        "t1": 5,
+        "role": "promise",
+        "what": "Roku TVs have secret menus",
+        "picture": "Cut to the TV with a hand gesturing; caption \"Roku Has Secret Menus\""
+      },
+      {
+        "t0": 5,
+        "t1": 10.9,
+        "role": "list_item",
+        "what": "First code: home x5, FF, down, RW, down, FF",
+        "picture": "Close-up of the remote over the home screen; button sequence overlay"
+      },
+      {
+        "t0": 10.9,
+        "t1": 15.6,
+        "role": "proof",
+        "what": "Platform secret screen with more menus to customize",
+        "picture": "TV shows Platform Secret Screen; camera zooms in on the menu list"
+      },
+      {
+        "t0": 15.6,
+        "t1": 20.9,
+        "role": "list_item",
+        "what": "Second code: home x5, FF x3, RW x2",
+        "picture": "Close-up of the remote; new button overlay"
+      },
+      {
+        "t0": 20.9,
+        "t1": 24.9,
+        "role": "proof",
+        "what": "Secret screen for resets and tests",
+        "picture": "Secret Screen with factory reset options; zoom in"
+      },
+      {
+        "t0": 24.9,
+        "t1": 27.4,
+        "role": "other",
+        "what": "More codes in comments, \"this one's my favorite\"",
+        "picture": "Home screen with the remote held up"
+      },
+      {
+        "t0": 27.4,
+        "t1": 31.6,
+        "role": "list_item",
+        "what": "Third code: home x5, up, right, down, left, up",
+        "picture": "Close-up of the remote; direction overlay"
+      },
+      {
+        "t0": 31.6,
+        "t1": 37.8,
+        "role": "payoff",
+        "what": "Secret Screen 2, including control over which ads you see",
+        "picture": "Secret Screen 2 with ad banner options; zoom in"
+      },
+      {
+        "t0": 37.8,
+        "t1": 38.4,
+        "role": "other",
+        "what": "\"Easy.\"",
+        "picture": "same"
+      }
+    ],
+    "turns": [
+      {
+        "t": 2.2,
+        "kind": "reveal",
+        "what": "Names the secret: Roku has hidden menus"
+      },
+      {
+        "t": 11,
+        "kind": "reveal",
+        "what": "First secret screen appears"
+      },
+      {
+        "t": 21,
+        "kind": "reveal",
+        "what": "Second secret screen with resets appears"
+      },
+      {
+        "t": 25,
+        "kind": "escalation",
+        "what": "\"This one's my favorite\" sets up the best code as the last one"
+      },
+      {
+        "t": 32,
+        "kind": "reveal",
+        "what": "Secret Screen 2 lets you change the ads you see"
+      }
+    ],
+    "payoff": {
+      "t": 33.8,
+      "what": "The favorite menu lets you customize which ads appear on the main dashboard"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "open_loop",
+        "what": "\"I was today years old\" teases a discovery without saying what it is"
+      },
+      {
+        "t": 3,
+        "device": "new_visual",
+        "what": "Cut from the presenter to the TV, with a caption and a shushing emoji"
+      },
+      {
+        "t": 6,
+        "device": "other",
+        "what": "Button-sequence text overlay that viewers can copy or save"
+      },
+      {
+        "t": 11,
+        "device": "reveal",
+        "what": "Hidden menu appears on screen"
+      },
+      {
+        "t": 15.6,
+        "device": "list_counter",
+        "what": "\"For the next one\""
+      },
+      {
+        "t": 25,
+        "device": "open_loop",
+        "what": "\"I'll put more secret codes in the comments\""
+      },
+      {
+        "t": 26.9,
+        "device": "promise_reminder",
+        "what": "\"This one's my favorite\" saves the best for last"
+      },
+      {
+        "t": 32,
+        "device": "reveal",
+        "what": "Secret Screen 2 appears"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "I Was Today Years Old When I Found This Out",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "I Was Today Years Old When I Found This Out",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "I Was Today Years Old When I Found This Out",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": false,
+        "text": "Roku Has Secret Menus 🤫",
+        "framing": "wide"
+      },
+      {
+        "t": 4,
+        "face": false,
+        "text": "Roku Has Secret Menus 🤫",
+        "framing": "wide"
+      },
+      {
+        "t": 5,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 6,
+        "face": false,
+        "text": "Home x 5 FF Down RW Down FF",
+        "framing": "close"
+      },
+      {
+        "t": 7,
+        "face": false,
+        "text": "Home x 5 FF Down RW Down FF",
+        "framing": "close"
+      },
+      {
+        "t": 8,
+        "face": false,
+        "text": "Home x 5 FF Down RW Down FF",
+        "framing": "close"
+      },
+      {
+        "t": 9,
+        "face": false,
+        "text": "Home x 5 FF Down RW Down FF",
+        "framing": "close"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "Home x 5 FF Down RW Down FF",
+        "framing": "close"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 15,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 16,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 17,
+        "face": false,
+        "text": "Home x 5 FF x 3 RW x 2",
+        "framing": "close"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "Home x 5 FF x 3 RW x 2",
+        "framing": "close"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "Home x 5 FF x 3 RW x 2",
+        "framing": "close"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "Home x 5 FF x 3 RW x 2",
+        "framing": "close"
+      },
+      {
+        "t": 21,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 23,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "Home x 5 Up Right Down Left Up",
+        "framing": "close"
+      },
+      {
+        "t": 29,
+        "face": false,
+        "text": "Home x 5 Up Right Down Left Up",
+        "framing": "close"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "Home x 5 Up Right Down Left Up",
+        "framing": "close"
+      },
+      {
+        "t": 31,
+        "face": false,
+        "text": "Home x 5 Up Right Down Left Up",
+        "framing": "close"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 33,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 38,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "One fast voice with no pauses over 0.6 s; the transcript has no sound tags."
+    },
+    "ending": {
+      "type": "payoff",
+      "last_line": "Easy.",
+      "ask": "comment",
+      "ask_text": "I'll put more secret codes in the comments",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "surprise",
+      "satisfaction"
+    ],
+    "structure": "Curiosity hook with the presenter's face, then three code-and-result pairs (each code shown as an overlay, then the hidden screen revealed), with the favorite saved for last, ending on a one-word sign-off",
+    "notable": [
+      "The presenter's face appears only in the hook; the rest is hands-only footage of the device",
+      "Each step repeats the same rhythm: say the code, show it as stacked text over the remote, then cut to the result",
+      "The best item is set up as \"my favorite\" and saved for last, ending on a relatable benefit (controlling the ads you see)",
+      "A mid-reel line about more codes in the comments pushes viewers to comment without a direct ask at the end",
+      "The camera pushes in on each hidden menu so the options can be read and keep the screen moving"
+    ]
+  },
+  "derived": {
+    "face_share": 0.08,
+    "face_in_first_3s": true,
+    "text_share": 0.46,
+    "text_in_first_3s": true,
+    "framing_changes": 13,
+    "beats": 10,
+    "beat_length_s": 3.84,
+    "roles": {
+      "hook": 1,
+      "promise": 1,
+      "list_item": 3,
+      "proof": 2,
+      "other": 2,
+      "payoff": 1
+    },
+    "turns": 5,
+    "turns_per_min": 7.81,
+    "devices_per_min": 12.49,
+    "promise_clear_s": 5,
+    "first_proof_s": 11,
+    "payoff_position": 0.88
+  }
+}

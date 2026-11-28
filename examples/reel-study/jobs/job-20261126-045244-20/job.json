@@ -1,0 +1,871 @@
+{
+  "id": "job-20261126-045244-20",
+  "created": "2026-11-26T04:52:44+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.youtube.com/shorts/tNKAebAfm9Q",
+    "shortcode": "yt-tNKAebAfm9Q",
+    "platform": "youtube",
+    "channel": "speakez",
+    "finder_id": "yt-tNKAebAfm9Q",
+    "comments_file": "/Users/saurabhdabral/Desktop/remotion.nosync/examples/reel-study/finder/speakez/comments/yt-tNKAebAfm9Q.json"
+  },
+  "video": {
+    "original_name": "yt-tNKAebAfm9Q.mp4",
+    "file": "input/yt-tNKAebAfm9Q.mp4",
+    "size": 3051818,
+    "duration": 53.78
+  },
+  "meta": {
+    "platform": "youtube",
+    "video_id": "tNKAebAfm9Q",
+    "creator": "whatlfHubra-f7b",
+    "creator_name": "What If Hub ",
+    "creator_id": "UCivK9c0B5TWGDPJJzEc6hDg",
+    "creator_url": "https://www.youtube.com/@whatlfHubra-f7b",
+    "subscribers": 2950,
+    "verified": null,
+    "views": 1065767,
+    "likes": 42235,
+    "comments": 94,
+    "shares": null,
+    "reposts": null,
+    "posted": "2026-07-12",
+    "posted_at": "2026-07-12T16:00:17+00:00",
+    "language": "hi",
+    "captions_orig": [
+      "hi"
+    ],
+    "duration": 54,
+    "title": "Create An App Without Coding 😱#factoholic #facts #factholic #replit",
+    "tags": [
+      "create app without coding",
+      "no code app",
+      "replit",
+      "app builder",
+      "build app with",
+      "app development",
+      "coding",
+      "technology facts",
+      "tools",
+      "productivity",
+      "science facts",
+      "youtube shorts",
+      "viral shorts",
+      "what if hub"
+    ],
+    "categories": [
+      "Education"
+    ],
+    "media_type": "short",
+    "thumbnail": "https://i.ytimg.com/vi/tNKAebAfm9Q/maxresdefault.jpg",
+    "width": 360,
+    "height": 640,
+    "age_days": 136.3,
+    "views_per_day": 7819,
+    "share_rate": null,
+    "like_rate": 39.6,
+    "comment_rate": 0.1,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-26T04:53:19+05:30",
+    "caption": "Want to create your own app without writing a single line of code? 🤯\n\nIn this video, discover how AI-powered no-code tools like Replit can help you build apps faster than ever.\n\n\n🚀 Like • Comment • Subscribe for more amazing AI, Tech & Science videos!\n\n#factoholic #facts #factholic",
+    "format": "demo",
+    "url": "https://www.youtube.com/shorts/tNKAebAfm9Q",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 17,
+    "calls": 57,
+    "minutes": 8,
+    "jev_requests": 36
+  },
+  "reel": "reel-049",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:53:17+05:30",
+      "ended": "2026-11-26T04:53:19+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:22:21+05:30",
+      "ended": "2026-11-26T05:22:26+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:22:26+05:30",
+      "ended": "2026-11-26T05:22:26+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:22:28+05:30",
+      "ended": "2026-11-26T05:23:26+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 36,
+      "total": 36,
+      "started": "2026-11-26T05:22:28+05:30",
+      "ended": "2026-11-26T05:23:26+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:23:26+05:30",
+      "ended": "2026-11-26T05:23:26+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 18,
+      "total": 18,
+      "started": "2026-11-26T05:23:26+05:30",
+      "ended": "2026-11-26T05:23:46+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:23:46+05:30",
+      "ended": "2026-11-26T05:24:30+05:30"
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:24:30+05:30",
+      "ended": "2026-11-26T05:24:38+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:24:38+05:30",
+      "ended": "2026-11-26T05:24:38+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:24:38+05:30",
+      "ended": "2026-11-26T05:24:38+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:24:38+05:30",
+      "ended": "2026-11-26T05:24:38+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:24:38+05:30",
+      "ended": "2026-11-26T05:24:38+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Ek aisi website jahan aap sirf type karke poora app bana sakte ho",
+      "twin_said": "Ye website aapko bina coding ke poora app bana ke degi",
+      "actual_said": "भाई यह चीज मुझे पहले क्यों नहीं पता चली? मतलब",
+      "book_total": 5.18,
+      "twin_total": 5.31,
+      "lead": -0.13
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "मतलब बस एक prompt लिखो और पूरा app खुद बन जाता है",
+      "twin_said": "मतलब सिर्फ एक prompt लिखो और Replit पूरा app बना देता है",
+      "actual_said": "यह एक ऐसी website है जहां पर तुम केवल type करके कोई भी app",
+      "book_total": 7.25,
+      "twin_total": 7.01,
+      "lead": 0.24
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "बना सकते हो, वो भी बिना किसी coding के। जैसे मैंने यहाँ",
+      "twin_said": "या website बना सकते हो, वो भी बिना कोई coding किए।",
+      "actual_said": "बना सकते हो। पूरा एक app जो mobile में भी",
+      "book_total": 5.38,
+      "twin_total": 5.62,
+      "lead": -0.24
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "चलेगा और laptop में भी। इस website का नाम है Replit",
+      "twin_said": "चलेगा और laptop में भी चलेगा। और सबसे अच्छी",
+      "actual_said": "चलता हो और मुझे coding का C भी नहीं आता तब भी app बना",
+      "book_total": 4.97,
+      "twin_total": 6.42,
+      "lead": -1.45
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "लिया। तो चलो मैं तुम्हें दिखाता हूँ कि यह कैसे काम करता है।",
+      "twin_said": "लिया। तो इस website का नाम है, और इसे use कैसे करना है",
+      "actual_said": "लिया। बताता हूं कैसे। देखो इस website का नाम तो",
+      "book_total": 6.54,
+      "twin_total": 7.26,
+      "lead": -0.72
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "मैं आपको last में बताऊंगा, पहले देखो ये करती क्या है।",
+      "twin_said": "है Rork. यहां पर बस आपको लिखना है कि आपको कैसा app चाहिए",
+      "actual_said": "मैं तुम्हें last में बताऊंगा पर जब तुम इस website पर जाओगे तुम्हें",
+      "book_total": 6.72,
+      "twin_total": 6.14,
+      "lead": 0.58
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "ऐसा एक box दिखेगा, इसमें तुम्हें बस अपना idea लिखना है",
+      "twin_said": "ऐसा interface दिखेगा। यहां बस तुम्हें अपने app का idea लिखना है",
+      "actual_said": "दो option दिखेंगे app और design। design मतलब website",
+      "book_total": 5.67,
+      "twin_total": 6.15,
+      "lead": -0.48
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "बनाने के लिए और app मतलब app बनाने के लिए। तो हम app पर",
+      "twin_said": "बनाने के लिए, और app मतलब पूरा app। तो हम app पर click करेंगे",
+      "actual_said": "भी बना सकते हो। अब यहां app पर click करके type कर दो",
+      "book_total": 7.91,
+      "twin_total": 8.35,
+      "lead": -0.44
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "कि तुम्हें कौन सा app चाहिए। जैसे मैंने लिखा मुझे एक",
+      "twin_said": "कि तुम्हें कौन सा app बनाना है, जैसे मैंने लिखा",
+      "actual_said": "तुम्हें जैसा भी app चाहिए और यहां नीचे से select भी कर सकते हो",
+      "book_total": 7.26,
+      "twin_total": 7.29,
+      "lead": -0.03
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "web app या mobile app, जो भी तुम्हें चाहिए। फिर start पर click कर दो",
+      "twin_said": "कि तुम्हें web app चाहिए या mobile app, और फिर",
+      "actual_said": "कि web app चाहिए या mobile app। मैं mobile app पर click कर देता हूं।",
+      "book_total": 7.13,
+      "twin_total": 6.67,
+      "lead": 0.46
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "अब यहां अपना prompt लिख दो और start पर click कर दो।",
+      "twin_said": "अब अपना prompt type करो और start पर click कर दो।",
+      "actual_said": "बस और start कर दो। भाई यह website सब कुछ संभाल",
+      "book_total": 8.51,
+      "twin_total": 8.26,
+      "lead": 0.25
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "लेती है। Design से लेकर code तक, सब कुछ यह खुद लिख देगी।",
+      "twin_said": "लेगी। यह खुद ही code लिखेगी, design बनाएगी और app तैयार",
+      "actual_said": "लेगी और ऊपर से तुम्हें बताएगी भी सही कि app बनाते वक्त",
+      "book_total": 7.83,
+      "twin_total": 7.62,
+      "lead": 0.21
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "कौन-कौन से features होने चाहिए। देखो इसने पूरा plan बना दिया।",
+      "twin_said": "तुम कहाँ गलती कर रहे हो, और उसे कैसे ठीक करना है।",
+      "actual_said": "क्या-क्या किया जा रहा है। भले ही हमें कुछ भी समझ में ना आए,",
+      "book_total": 5.37,
+      "twin_total": 5.05,
+      "lead": 0.32
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "लेकिन देखने में बहुत cool लगता है। और कुछ ही minutes में तुम्हारा app",
+      "twin_said": "लेकिन देखने में बड़ा मज़ा आता है। और कुछ ही minutes में",
+      "actual_said": "जबरदस्ती बताएगी। और कुछ ही मिनटों में app बन के तैयार।",
+      "book_total": 7.26,
+      "twin_total": 6.85,
+      "lead": 0.41
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "देखो, ये रहा हमारा habit tracker app, यहां से हम अपनी habits add कर सकते हैं",
+      "twin_said": "देखो, ये रहा हमारा habit tracker app, बिल्कुल ready to use।",
+      "actual_said": "अब अगर तुम इसे customize, edit करना चाहते हो तो वो",
+      "book_total": 5.37,
+      "twin_total": 6.49,
+      "lead": -1.12
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "भी बस chat में बोल दो, ये खुद ही कर देगा।",
+      "twin_said": "भी बस एक prompt देकर कर सकते हो। जैसे",
+      "actual_said": "भी हो जाएगा। बस यहां type कर दो और main चीज तो यह है",
+      "book_total": 8.32,
+      "twin_total": 8.05,
+      "lead": 0.27
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "कि तुम इसे अपने phone पे भी use कर सकते हो। बस यह QR code scan करो",
+      "twin_said": "कि तुम इसे अपने phone पर भी चला सकते हो, बस यह QR code scan करो",
+      "actual_said": "यहां पर तुम यह steps follow करके इस app को mobile में भी चला सकते",
+      "book_total": 8.1,
+      "twin_total": 8.4,
+      "lead": -0.3
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 53.78,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "हो। तो ऐसी और videos के लिए follow कर लो।",
+      "twin_said": "हो। बस Expo Go download करो और यह QR code scan कर दो।",
+      "actual_said": "हो और इस website का नाम है Replit.",
+      "book_total": 4.58,
+      "twin_total": 4.29,
+      "lead": 0.29
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-26T04:53:19+05:30",
+      "text": "Downloaded: @whatlfHubra-f7b, 1,065,767 views, 42,235 likes, 94 comments, 0:54"
+    },
+    {
+      "t": "2026-11-26T05:22:26+05:30",
+      "text": "Breakdown done: 53.8 s, 54 screenshots, 218 words"
+    },
+    {
+      "t": "2026-11-26T05:22:26+05:30",
+      "text": "Dealt reel-049: 17 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-26T05:22:37+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:37+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:38+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:39+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-26T05:22:40+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:40+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:40+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:40+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:47+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:47+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:50+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:50+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:51+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:52+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:52+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:54+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:56+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:22:59+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:00+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:01+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:02+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:02+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:03+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:06+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:08+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:11+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:11+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:12+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:13+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:13+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:15+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:19+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:20+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:22+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:23+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:26+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:26+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:23:26+05:30",
+      "text": "Format: demo (the note-taker called it: talking-head demo with screen recordings; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-26T05:23:26+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-26T05:23:27+05:30",
+      "text": "Round 6 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:23:27+05:30",
+      "text": "Round 5 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:23:27+05:30",
+      "text": "Round 6 judged: with the rulebook 5.67, without it 6.15"
+    },
+    {
+      "t": "2026-11-26T05:23:27+05:30",
+      "text": "Round 5 judged: with the rulebook 6.72, without it 6.14"
+    },
+    {
+      "t": "2026-11-26T05:23:27+05:30",
+      "text": "Round 7 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:23:27+05:30",
+      "text": "Round 7 judged: with the rulebook 7.91, without it 8.35"
+    },
+    {
+      "t": "2026-11-26T05:23:32+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:32+05:30",
+      "text": "Round 8 judged: with the rulebook 7.26, without it 7.29"
+    },
+    {
+      "t": "2026-11-26T05:23:32+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:32+05:30",
+      "text": "Round 9 judged: with the rulebook 7.13, without it 6.67"
+    },
+    {
+      "t": "2026-11-26T05:23:34+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:34+05:30",
+      "text": "Round 2 judged: with the rulebook 5.38, without it 5.62"
+    },
+    {
+      "t": "2026-11-26T05:23:34+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:34+05:30",
+      "text": "Round 1 judged: with the rulebook 7.25, without it 7.01"
+    },
+    {
+      "t": "2026-11-26T05:23:35+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:35+05:30",
+      "text": "Round 10 judged: with the rulebook 8.51, without it 8.26"
+    },
+    {
+      "t": "2026-11-26T05:23:35+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 3 of 3 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:35+05:30",
+      "text": "Round 4 judged: with the rulebook 6.54, without it 7.26"
+    },
+    {
+      "t": "2026-11-26T05:23:35+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:35+05:30",
+      "text": "Round 3 judged: with the rulebook 4.97, without it 6.42"
+    },
+    {
+      "t": "2026-11-26T05:23:36+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 4 of 4 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:36+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 5.18, without it 5.31"
+    },
+    {
+      "t": "2026-11-26T05:23:41+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:41+05:30",
+      "text": "Round 11 judged: with the rulebook 7.83, without it 7.62"
+    },
+    {
+      "t": "2026-11-26T05:23:42+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:42+05:30",
+      "text": "Round 13 judged: with the rulebook 7.26, without it 6.85"
+    },
+    {
+      "t": "2026-11-26T05:23:42+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:42+05:30",
+      "text": "Round 12 judged: with the rulebook 5.37, without it 5.05"
+    },
+    {
+      "t": "2026-11-26T05:23:43+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:43+05:30",
+      "text": "Round 15 judged: with the rulebook 8.32, without it 8.05"
+    },
+    {
+      "t": "2026-11-26T05:23:44+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:44+05:30",
+      "text": "Round 14 judged: with the rulebook 5.37, without it 6.49"
+    },
+    {
+      "t": "2026-11-26T05:23:45+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:45+05:30",
+      "text": "Round 16 judged: with the rulebook 8.10, without it 8.40"
+    },
+    {
+      "t": "2026-11-26T05:23:46+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:23:46+05:30",
+      "text": "Round 17 judged: with the rulebook 4.58, without it 4.29"
+    },
+    {
+      "t": "2026-11-26T05:24:30+05:30",
+      "text": "Anatomy: demo, mixed, 14 beats, hook curiosity_gap, ending payoff"
+    },
+    {
+      "t": "2026-11-26T05:24:32+05:30",
+      "text": "Media measured: sound, voice and movement"
+    },
+    {
+      "t": "2026-11-26T05:24:38+05:30",
+      "text": "Captions read from screenshots"
+    },
+    {
+      "t": "2026-11-26T05:24:38+05:30",
+      "text": "reel-049: teaches content creation 3%"
+    },
+    {
+      "t": "2026-11-26T05:24:38+05:30",
+      "text": "Comments copied from the finder"
+    },
+    {
+      "t": "2026-11-26T05:24:38+05:30",
+      "text": "Scored: lead -0.11"
+    },
+    {
+      "t": "2026-11-26T05:24:38+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-26T05:24:38+05:30",
+      "text": "Research pass not due: 1 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-26T05:24:41+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-26T05:24:41+05:30",
+      "text": "Freed 14.4 MB: full-size screenshots, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.11,
+    "hook_lead": -0.13,
+    "book_total": 6.63,
+    "twin_total": 6.74,
+    "movements": [],
+    "new_entries": []
+  },
+  "calls_made": 52,
+  "cost_usd": 2.78098,
+  "jev_requests": 36,
+  "jev_tokens": 259058,
+  "jev_cost_usd": 0.010882,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-26T04:53:19+05:30",
+      "views": 1065767,
+      "likes": 42235,
+      "comments": 94,
+      "shares": null,
+      "reposts": null,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": false,
+  "cleaned": {
+    "at": "2026-11-26T05:24:41+05:30",
+    "freed_mb": 14.4,
+    "removed": [
+      "full-size screenshots",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots"
+    ],
+    "dry_run": false
+  }
+}

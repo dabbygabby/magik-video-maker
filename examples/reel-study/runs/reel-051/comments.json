@@ -1,0 +1,373 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/pI0-oDFyTuw",
+  "title": "“O Stree… Kal Aana” 😨 | The Haunted Village Where Men Disappeared Every Night | Horror Story",
+  "views": 7283413
+ },
+ "fetched_at": "2026-11-26T04:35:44+05:30",
+ "sorted_at": "2026-11-26T04:35:51+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.015938400000000002,
+ "count": 38,
+ "why_counts": {
+  "own_story": 1,
+  "theory_or_question": 1,
+  "where_from": 0,
+  "tag_or_send": 0,
+  "correction": 1,
+  "part_2": 1,
+  "praise": 11,
+  "other": 23
+ },
+ "why_share": {
+  "own_story": 0.03,
+  "theory_or_question": 0.03,
+  "where_from": 0.0,
+  "tag_or_send": 0.0,
+  "correction": 0.03,
+  "part_2": 0.03,
+  "praise": 0.29,
+  "other": 0.61
+ },
+ "summary": "Most commenters left quick support for the channel: praise, heart emojis, and encouragement. Many others posted names or hashtags like Shivani, religious phrases, or links to their own videos, which looks like self-promotion or engagement-seeking more than a reaction to the story. Few engaged with the horror plot itself. One asked who the woman was, and one asked for part 2.",
+ "asks": [
+  "Part 2 / next episode",
+  "Collaboration with other creators",
+  "Disconnect story part",
+  "Who is the woman's name"
+ ],
+ "top": {
+  "own_story": [
+   "Ugx9YWnCFifOg0saSwB4AaABAg"
+  ],
+  "theory_or_question": [
+   "UgwvkIu9s8nx-iv0gLJ4AaABAg"
+  ],
+  "where_from": [],
+  "tag_or_send": [],
+  "correction": [
+   "UgyV_p2uxvcMhcFKYrx4AaABAg"
+  ],
+  "part_2": [
+   "UgxitYDfha4djtroFBh4AaABAg"
+  ],
+  "praise": [
+   "UgwyRmvVqNtFGBtTnYp4AaABAg",
+   "UgzGHPOdR53c26b8m8F4AaABAg",
+   "Ugyt4Xln31oabDVrY3J4AaABAg"
+  ],
+  "other": [
+   "UgwYFmP7KzqJsodyMP94AaABAg",
+   "Ugy-4c5jSu2YAhpnsx94AaABAg",
+   "UgwJJdKZpGxCq0XZhz54AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgwyRmvVqNtFGBtTnYp4AaABAg",
+   "text": "बहुत ही अच्छी वीडियो है  ❤️👏 ऐसे ही शानदार और मनोरंजक वीडियो बनाते रहिए। आपकी हर वीडियो देखने में बहुत मजा आता है। ढेर सारा प्यार और सपोर्ट! ❤️🙏❤❤❤❤❤",
+   "likes": 58,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwYFmP7KzqJsodyMP94AaABAg",
+   "text": "#Shivan",
+   "likes": 45,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzGHPOdR53c26b8m8F4AaABAg",
+   "text": "Bhai aap ki video bahut acchi lagti hai",
+   "likes": 13,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugy-4c5jSu2YAhpnsx94AaABAg",
+   "text": "Collaboration kar lo na please 😢",
+   "likes": 10,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwvkIu9s8nx-iv0gLJ4AaABAg",
+   "text": "Kaun aurat vah bhi Raat 8:00 kya Kisi Ko uska naam pata hai",
+   "likes": 9,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwJJdKZpGxCq0XZhz54AaABAg",
+   "text": "Jai shree ram",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy9QqlOy2wPHXfq6694AaABAg",
+   "text": "#shivani",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyt4Xln31oabDVrY3J4AaABAg",
+   "text": "❤❤❤❤",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwD4U1kUgY_B6iHphZ4AaABAg",
+   "text": "Aapka channel abhi monetize kyu nhi hua bhai....kaam to aapka bahut accha h",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxs2VyEAMOnysM7BUd4AaABAg",
+   "text": "Open the door",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxFXwIDxZNh2EJrwG54AaABAg",
+   "text": "https://youtu.be/HebFzHCWr3Y?si=YFxzR-MvREU8x9IU",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz-vHPSkq8TNgvRwpx4AaABAg",
+   "text": "Bad pq❤❤❤❤❤❤❤❤",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw4rsaZuu1uqkNLbKh4AaABAg",
+   "text": "❤",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwhOLNzHW1TyL50ndZ4AaABAg",
+   "text": "🎉🎉🎉",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgymK3lt9EU08yJuTWN4AaABAg",
+   "text": "😮😮😮😮😮😮",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyPpit8Fv_p7pJNpIl4AaABAg",
+   "text": "Bhoot",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxitYDfha4djtroFBh4AaABAg",
+   "text": "डिस्कनेक्ट पार्ट कब डालोगे❤❤😮😮 इसका दूसरा पाठकब डालो",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgzXhaZ6iFMp8aW-nT14AaABAg",
+   "text": "Nice❤ \nme bhi ek mazedar shorts upload ki  hun",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzUG0gaKB2-djyicK94AaABAg",
+   "text": "Shivani",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw2F-9VPvzf8MoswS14AaABAg",
+   "text": "😂😂😂😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw8Purs6QjrvClt28Z4AaABAg",
+   "text": "Jai shree Ram ji ki jai 🙏",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgybXpKntTTpynxuGVZ4AaABAg",
+   "text": "https://youtube.com/shorts/UbkYh4kLhcU?feature=share",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz4dZgJXsk3t3dUkTJ4AaABAg",
+   "text": "https://youtube.com/shorts/7CYME-lARiA?si=F76u1V29RSmyA_Vr",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxHMCphBPktHwguKqR4AaABAg",
+   "text": "❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwT7E5AqKlJm6557114AaABAg",
+   "text": "❤❤❤❤❤❤❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxXMBuvZ_b2UTorzr94AaABAg",
+   "text": "#adesh",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz1PD-9DqgsmgPFTLZ4AaABAg",
+   "text": "😮😮😮😮😢😢",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy5DUyRCk7agFDwOTt4AaABAg",
+   "text": "🥶🥶🥶",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgybJaCqrv1Kbz0_Za14AaABAg",
+   "text": "உன்🎉",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwgQLhk3Lkr3cVWM3J4AaABAg",
+   "text": "பூவெண்டன்ற",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyIM_FDjvFGhpb_qsR4AaABAg",
+   "text": "😡😡😡😡",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyV_p2uxvcMhcFKYrx4AaABAg",
+   "text": "Fakevedio😮😮😮",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugx9YWnCFifOg0saSwB4AaABAg",
+   "text": "Main v aise hi video banaya hai",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyS8NeupoY8M0ekG2p4AaABAg",
+   "text": "❤❤❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwaRbBCKR6J--Sc-zJ4AaABAg",
+   "text": "❤❤❤❤❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzqXucHKcxuMDnLTdN4AaABAg",
+   "text": "❤❤❤❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugz2ouCQaIJo1hZ4Qal4AaABAg",
+   "text": "Apka channel monitize ho gya h",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzi9F1JyTF0CzvUJix4AaABAg",
+   "text": "❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  }
+ ]
+}

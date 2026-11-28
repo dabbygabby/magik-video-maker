@@ -1,0 +1,557 @@
+{
+  "reel": "reel-054",
+  "version": 1,
+  "made": "2026-11-26T05:37:43+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 28.7,
+  "cost_usd": 0.2245,
+  "screenshots_sent": 54,
+  "format": "story",
+  "production": "mixed",
+  "genre": "mystery",
+  "measured": {
+    "duration_s": 53.67,
+    "words": 104,
+    "words_per_second": 1.94,
+    "words_per_second_by_third": [
+      3.3,
+      2.52,
+      0.0
+    ],
+    "first_word_s": 0.14,
+    "hook_words": "मुझे Facebook पर एक ऐसी अजीब सी video मिला",
+    "words_in_first_3s": 9,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 21.31,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [
+      {
+        "t": 33.0,
+        "tag": "[background noise]"
+      }
+    ],
+    "language": "hin",
+    "picture": {
+      "seconds": 54,
+      "big_changes": 4,
+      "change_seconds": [
+        13,
+        14,
+        33,
+        44
+      ],
+      "changes_per_10s": 0.74,
+      "longest_still_s": 2,
+      "mean_difference": 13.1
+    }
+  },
+  "read": {
+    "audience": "Hindi-speaking viewers who like strange, unexplained or paranormal viral clips",
+    "format": "story",
+    "format_detail": "The creator talks to camera to set up a strange viral clip, then shows the clip with no talking: overhead night footage of a parked scooter that seems to drive off by itself.",
+    "production": "mixed",
+    "genre": "mystery",
+    "topic": "A parked scooter that appears to start and ride away by itself at around 2–3 a.m.",
+    "hook": {
+      "said": "मुझे Facebook पर एक ऐसी अजीब सी video मिला जिसको देखने के बाद मुझे यकीन नहीं हुआ",
+      "on_screen": "",
+      "picture": "Man in a plaid shirt at a microphone in a dark room lit with coloured lights, gesturing",
+      "type": "curiosity_gap",
+      "promise": "A strange video that may be real or may be an illusion",
+      "promise_clear_at": 9.7
+    },
+    "first_proof": {
+      "t": 33,
+      "what": "Overhead night footage with a red box around a scooter parked in a lane"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 9.7,
+        "role": "hook",
+        "what": "Found a strange video on Facebook and can't tell if it's real or a trick of the eyes",
+        "picture": "Talking head at the microphone"
+      },
+      {
+        "t0": 9.7,
+        "t1": 17.1,
+        "role": "promise",
+        "what": "When you watch it, you'll also feel there's some truth in it",
+        "picture": "same"
+      },
+      {
+        "t0": 17.1,
+        "t1": 22,
+        "role": "story",
+        "what": "A man's scooter was parked below his house",
+        "picture": "same"
+      },
+      {
+        "t0": 22,
+        "t1": 27.2,
+        "role": "story",
+        "what": "Around 2–3 a.m. the scooter starts moving by itself",
+        "picture": "same"
+      },
+      {
+        "t0": 27.2,
+        "t1": 32.4,
+        "role": "turn",
+        "what": "\"Don't know how it happened, but it did. Watch this video\"",
+        "picture": "same"
+      },
+      {
+        "t0": 32.4,
+        "t1": 46,
+        "role": "proof",
+        "what": "Footage of the parked scooter in a dark lane",
+        "picture": "Cut to overhead night footage, red box around the scooter"
+      },
+      {
+        "t0": 46,
+        "t1": 53.7,
+        "role": "payoff",
+        "what": "The scooter's lights come on and it moves off down the lane by itself",
+        "picture": "Scooter tail light glows and it rolls away, red box follows it"
+      }
+    ],
+    "turns": [
+      {
+        "t": 9.8,
+        "kind": "but",
+        "what": "\"लेकिन\" — the viewer will also feel some truth in it"
+      },
+      {
+        "t": 22,
+        "kind": "escalation",
+        "what": "The scooter starts moving by itself at night"
+      },
+      {
+        "t": 33,
+        "kind": "reveal",
+        "what": "Switch from talking head to the actual footage"
+      },
+      {
+        "t": 46,
+        "kind": "reveal",
+        "what": "The scooter lights up and starts moving"
+      }
+    ],
+    "payoff": {
+      "t": 46,
+      "what": "The parked scooter lights up and drives away down the empty lane on its own"
+    },
+    "retention_devices": [
+      {
+        "t": 0.1,
+        "device": "open_loop",
+        "what": "Is it real or a trick of the eyes?"
+      },
+      {
+        "t": 27.2,
+        "device": "open_loop",
+        "what": "\"How it happened, we don't know\""
+      },
+      {
+        "t": 31.4,
+        "device": "promise_reminder",
+        "what": "\"यह video देखो आप\""
+      },
+      {
+        "t": 33,
+        "device": "new_visual",
+        "what": "Cut to night footage with a red box"
+      },
+      {
+        "t": 33,
+        "device": "other",
+        "what": "Red box points the eye at the scooter and follows it as it moves"
+      },
+      {
+        "t": 46,
+        "device": "reveal",
+        "what": "The scooter starts moving"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 33,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 38,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 39,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 40,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 41,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 42,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 43,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 44,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 45,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 46,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 47,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 48,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 49,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 50,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 51,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 52,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 53,
+        "face": false,
+        "text": "",
+        "framing": "wide"
+      }
+    ],
+    "on_screen_text_style": "none",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "Talking only in the first 32 s. During the footage the transcript only has a [background noise] tag."
+    },
+    "ending": {
+      "type": "payoff",
+      "last_line": "यह video देखो आप।",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "suspense",
+      "eeriness",
+      "disbelief"
+    ],
+    "structure": "A doubtful setup (real or illusion?), a short summary of the event, \"watch this\", then about 20 seconds of raw footage with no talking that ends on the eerie moment.",
+    "notable": [
+      "The setup takes up the first 60% of the reel; the clip itself plays at the end with no commentary",
+      "The narrator says outright he doesn't know how it happened, which leaves the mystery open for the viewer",
+      "A red box guides the eye in dark, grainy footage and follows the moving object",
+      "About 13 seconds of nothing happening before the movement builds suspense",
+      "No captions or on-screen text at any point"
+    ]
+  },
+  "derived": {
+    "face_share": 0.61,
+    "face_in_first_3s": true,
+    "text_share": 0.0,
+    "text_in_first_3s": false,
+    "framing_changes": 1,
+    "beats": 7,
+    "beat_length_s": 7.67,
+    "roles": {
+      "hook": 1,
+      "promise": 1,
+      "story": 2,
+      "turn": 1,
+      "proof": 1,
+      "payoff": 1
+    },
+    "turns": 4,
+    "turns_per_min": 4.47,
+    "devices_per_min": 6.71,
+    "promise_clear_s": 9.7,
+    "first_proof_s": 33,
+    "payoff_position": 0.86
+  }
+}

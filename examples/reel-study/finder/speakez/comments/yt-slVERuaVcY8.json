@@ -1,0 +1,870 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/slVERuaVcY8",
+  "title": "Turn your television into the 90s",
+  "views": 1898154
+ },
+ "fetched_at": "2026-11-26T04:52:50+05:30",
+ "sorted_at": "2026-11-26T04:53:01+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.019602900000000003,
+ "count": 99,
+ "why_counts": {
+  "own_story": 22,
+  "theory_or_question": 3,
+  "where_from": 0,
+  "tag_or_send": 3,
+  "correction": 22,
+  "part_2": 0,
+  "praise": 16,
+  "other": 33
+ },
+ "why_share": {
+  "own_story": 0.22,
+  "theory_or_question": 0.03,
+  "where_from": 0.0,
+  "tag_or_send": 0.03,
+  "correction": 0.22,
+  "part_2": 0.0,
+  "praise": 0.16,
+  "other": 0.33
+ },
+ "summary": "Many commenters jumped in to correct the creator's slips: calling Bob Vila \"Tim the Tool Man\" and the Gummi Bears \"the Smurfs\". Others shared 90s TV memories, such as the scrolling guide, three channels and falling asleep to the guide. Many also thanked the creator for the find, and said they'd installed it or would show family. Nostalgia and the irony of wanting old commercials drove most of the comments.",
+ "asks": [
+  "Retro channels for other countries (Aussie TV)",
+  "More free nostalgic TV apps",
+  "Part showing more channels",
+  "Ad-free version",
+  "Rock and music video channels"
+ ],
+ "top": {
+  "own_story": [
+   "UgwQIH0b2klYiQYNiLJ4AaABAg",
+   "UgzZPzpWzbEnh9ruy8h4AaABAg",
+   "UgxaXA3DllXyOHyGpNp4AaABAg"
+  ],
+  "theory_or_question": [
+   "Ugy1FNgJCk5jp6JJtUN4AaABAg",
+   "UgwEGR0S-3hrxwzlgpB4AaABAg",
+   "Ugw8BGCDnTZxBMqxqfl4AaABAg"
+  ],
+  "where_from": [],
+  "tag_or_send": [
+   "UgyGtPgrx9_RVtP4z7h4AaABAg",
+   "Ugwd9n1avcoNT_L7mKx4AaABAg",
+   "UgxOreGNZ5RSa8yxV7V4AaABAg"
+  ],
+  "correction": [
+   "UgwflvLIxcp34mNJNqx4AaABAg",
+   "UgwYBSZtVJPlV9ThwvV4AaABAg",
+   "UgwJ_z6BdSVOdBz8_7Z4AaABAg"
+  ],
+  "part_2": [],
+  "praise": [
+   "UgziCThVFhi9mkmVbiB4AaABAg",
+   "UgwbSHr6dN58AYOBZl14AaABAg",
+   "UgziasuWNIYmIlGlvuB4AaABAg"
+  ],
+  "other": [
+   "Ugyi9gicC-jr92mKNa94AaABAg",
+   "UgzKgq6NuFjBgHmHh9l4AaABAg",
+   "UgwPOMrpg1WHApKKqSF4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgwQIH0b2klYiQYNiLJ4AaABAg",
+   "text": "Cant wait to scroll through it for an hour not finding anything to watch, just like i did in the 90s!!",
+   "likes": 7400,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwflvLIxcp34mNJNqx4AaABAg",
+   "text": "Nah in the 90s there was no scrolling. You watched the guide channel for 15 minutes only to miss the channel you were waiting for.",
+   "likes": 2600,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwYBSZtVJPlV9ThwvV4AaABAg",
+   "text": "Thats Bob Vila, from This Old House at the end, not Tim the tool man Taylor",
+   "likes": 1300,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwJ_z6BdSVOdBz8_7Z4AaABAg",
+   "text": "Come on bro... Smurfs? You know that was the Gummy Bears",
+   "likes": 816,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugyi9gicC-jr92mKNa94AaABAg",
+   "text": "Who knew 30 years later we would actively watch commercials lol",
+   "likes": 417,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxvLYFFVXTpt-0mmBt4AaABAg",
+   "text": "This man has never watched an episode of \"This Old House\"",
+   "likes": 289,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugwaz66ANiMcTybDgO54AaABAg",
+   "text": "That was Bob Vila sir.",
+   "likes": 218,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugy_gnxn3oUGtUqllBN4AaABAg",
+   "text": "\"I got the smurfs on right now\" shows The Gummi Bears.",
+   "likes": 203,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgzKgq6NuFjBgHmHh9l4AaABAg",
+   "text": "The fact that  content in 2026 is so depressing that we're excited to watch old tv commercials 🤣",
+   "likes": 177,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwPOMrpg1WHApKKqSF4AaABAg",
+   "text": "You calling that the smurfs HAS to be ragebait. Aint no way",
+   "likes": 176,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy1FNgJCk5jp6JJtUN4AaABAg",
+   "text": "Funny how we always hate present day commercials, but love watching commercials from the past decades.\n\nEdit: Everyone is giving opinions on why this is the case. With all due respect, i think the correct answer is the simplest: present day ads are interrupting what we want to watch, but if were watching old ads, its because we actively sought it out. Those ads arent interrupting anything",
+   "likes": 100,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw06v4Xbot-2NnD25p4AaABAg",
+   "text": "I actually miss old commercials. Not the ads you get nowadays",
+   "likes": 71,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwEGR0S-3hrxwzlgpB4AaABAg",
+   "text": "When you see its just streaming youtube videos, and free content the nostalgia gets lost.",
+   "likes": 70,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzuIX0TAToNaqTrDr94AaABAg",
+   "text": "The rage bait is hilarious",
+   "likes": 70,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzZPzpWzbEnh9ruy8h4AaABAg",
+   "text": "BOB VILA!!! This Old House!!! I miss that and The New Yankee Workshop!!!",
+   "likes": 48,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxaXA3DllXyOHyGpNp4AaABAg",
+   "text": "I just pulled it up.\nAs a first year GenX, this is much cool.",
+   "likes": 41,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugw0xbwXCXuW0LOzUil4AaABAg",
+   "text": "All it needs now is a feature that plays George Lopez at 3AM",
+   "likes": 34,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwpwodWpqknuZbzTWp4AaABAg",
+   "text": "So youre telling me I dont have to search YouTube for TV broadcasts from the 90s-2010s to get my weird nostalgia blast anymore? Nice.",
+   "likes": 32,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgziCThVFhi9mkmVbiB4AaABAg",
+   "text": "Holy crap! Just turned it on! This is awesome",
+   "likes": 17,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugw1dYV88E3qAKf6P254AaABAg",
+   "text": "Tomorrow it's going down because I'm already in bed and the Roku TV is in the living room 😂",
+   "likes": 11,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzvGQBEBBlGmofKtTF4AaABAg",
+   "text": "The gummy bears homie",
+   "likes": 11,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugz__w_STaXJqNxfUot4AaABAg",
+   "text": "I’m from the TV guide days.  Remember when they had them at the checkout at the grocery store?  I do.",
+   "likes": 10,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxK6Ektb1QwuPcSVQ54AaABAg",
+   "text": "This is actually fantastic for dementia patients",
+   "likes": 9,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzziNb4DhYyKrh95Mt4AaABAg",
+   "text": "the lighting for commercials back then looked so much better",
+   "likes": 9,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyGtPgrx9_RVtP4z7h4AaABAg",
+   "text": "My god this is great! My folks just hit 85 and 67, they are gonna love this",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "tag_or_send"
+  },
+  {
+   "id": "UgxmRP6Z1pzLcYrNuqd4AaABAg",
+   "text": "That's not Tim! That's Bob! Tim hated Bob 😂",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgzFvn8RimRLeQsw33F4AaABAg",
+   "text": "The best part for me is there is an entire channel dedicated to computer chronicles.   If you love retro tech, you gotta get this app just for that!",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzX76I4dMXTpZRg6-x4AaABAg",
+   "text": "I added this app to my Roku last week. So happy that I did , my mom and I are really enjoying it!",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugx7rShuWGJkDjdCA154AaABAg",
+   "text": "Hahah retro only if you had cable money my friend. To be like my retro it would only have access to three channels and one of them was mostly static lmao",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugz1FWe4lTV_Qm9j-gR4AaABAg",
+   "text": "It's so crazy how we miss the old ads now...",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxSYU8PFm7gTH4zIC14AaABAg",
+   "text": "That was Bob Villa.",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgzbdgKCBWN__hIeqLl4AaABAg",
+   "text": "Bro my tv has done that and its a regular ass Vizio 😂😅😂😅😂😅😂😅😂😅😂😅😂",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwbSHr6dN58AYOBZl14AaABAg",
+   "text": "I am so happy you made this video. I think you found a holy Grail for kids who grew up during this era. Thank you.",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgziasuWNIYmIlGlvuB4AaABAg",
+   "text": "It is literally a blast from the past….makes me feel like a kid again…",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwQR1co06IpmsGP2Zh4AaABAg",
+   "text": "you were 40 years old when found this out",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwrHhExRYUs3RQLTpt4AaABAg",
+   "text": "Roku tv pictures so bad they finally made an app to more accurately reflect it",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw4ZgIhYe-HWCuAD0B4AaABAg",
+   "text": "Love it!\nIts a bad thing when you have to go back in time for quality TV.😉",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyRI7BBcSg3eQ7Kb6p4AaABAg",
+   "text": "This is why we have Plex and Emby now. Just watch what you want when you want to with no ads. I do not miss the 90s.",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxJYgay5Hfb2TpCdOV4AaABAg",
+   "text": "That wasn’t smurfs guy, that was gummy bears.",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugyku5qjjHewYZVcZpJ4AaABAg",
+   "text": "I want to watch it like when I was a kid. Black and white rabbit ears and 3 stations",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxOCXvwzQkt2a4dbcB4AaABAg",
+   "text": "Those TV commercials can cure sleeplessness.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzSMvi_6nxnAoW4oHh4AaABAg",
+   "text": "And then you went back and forth from Disney to Nickelodeon to skip the commercials 😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugy48vOaehsIu9Ot9dN4AaABAg",
+   "text": "Scrollable tv guides in the 90s? Naw, you got that in the mail.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwMqdCRi1gZcW_hbLB4AaABAg",
+   "text": "My wife found this the other day.  She was so excited for us",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugwr8AfMdgwgpLkx-dh4AaABAg",
+   "text": "ooh the Jackie Chan Adventures, I LOVE that show",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwHu_rMnZHxssdLHIN4AaABAg",
+   "text": "Nah bro, that wasn't the Smurfs. It was Gummi Bears",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgxaAu7BSgS0Yn4qbDx4AaABAg",
+   "text": "I'm so glad this is getting the eyes and support it needs😊",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugzlsk8p3hpLj6r3uox4AaABAg",
+   "text": "The MTV person singing is Jeff Lynne of the Electric light Orchestra. You may remember his song Mr. Blue Sky and Evil Woman.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyPB4n76iO9K4KjIid4AaABAg",
+   "text": "I'm a 2000s kid but I never downloaded something so fast reminding me of old comcast",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugyudnpx8q1Rk8PcggR4AaABAg",
+   "text": "\"I even got The Smurfs on!\"\n\nHomie, those are the Gummy Bears.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyeMeujPUA5Le7CDBR4AaABAg",
+   "text": "I do miss the early 2000s 😢",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyRKAY76CKMYX-pOLN4AaABAg",
+   "text": "Back in the 90s you didn't have control over the TV guide that thing just scrolled and you had to wait for the station that you were looking for and if you missed it you waited again",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwWGeRSigX_ekVbhGJ4AaABAg",
+   "text": "\"Help! I've fallen and I can't get up!\"",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwCM7rltlz4wGRSFdN4AaABAg",
+   "text": "Love that they play Toonami and I can watch Dragon Ball the lowest quality ever",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyxpEK4dWWT5zH7oSJ4AaABAg",
+   "text": "I might get this on my roku tv",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyjEm60wElkYDfSbWR4AaABAg",
+   "text": "That was not Tim the Tool Man Taylor.. Tim was probably fresh out of prison during that commercial",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyhMWaEsudabKQnbBh4AaABAg",
+   "text": "Now we just need a store called \"Back-In-The-Day\" where they have reasonable prices for everything.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwTWzDtwmj9EtWeT154AaABAg",
+   "text": "Oh boy, cant wait to get ads while watching old ads 😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyRHh-Ed97iuH5MFH94AaABAg",
+   "text": "That was Bob Villa....Good one 😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugwd9n1avcoNT_L7mKx4AaABAg",
+   "text": "Oh, I am definitely going to troll my family with this on Thanksgiving.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "tag_or_send"
+  },
+  {
+   "id": "Ugzlly9PeiKlqlxeDvR4AaABAg",
+   "text": "Some of us in the 90s still had three channels 😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyHD19NOfKxjmy0Ak94AaABAg",
+   "text": "90s?  its still like that today, Xfinity on demand is still a thing",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgweTDCQu9Dy1d6B6714AaABAg",
+   "text": "Calling Gummi Bears The Smurfs hurt my soul",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyvUmX6WsreqHv4cZR4AaABAg",
+   "text": "That's not Tim \"The Toolman\" Taylor that's either Bob Villa or Al Borland but pretty sure it's Bob Villa",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyNs0d0y10MrOXYryp4AaABAg",
+   "text": "Thank you! I've been watching the Dukes of Hazard all evening. Only two commercials per episode and even they're old. This is great!",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzUfXVMAFpxduCUSbV4AaABAg",
+   "text": "That tool man comment flooded my brain with lost memories, took all of .5 sec for the reference to hit and even that felt so long. Glad to know my brain still has some of that in there.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugz0JSTaREGhCDmPt5R4AaABAg",
+   "text": "Thank you so much for this and the new Rock Unstoppable (72) channel featuring rock & metal videos!! Much obliged.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwjO5D9mcqnqeBkdht4AaABAg",
+   "text": "Infomercials were my JAM!! I legit had favorites and would be STOKED to put them on to fall asleep to.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwY_NtJBWUsqhXZv754AaABAg",
+   "text": "Bro!! This is what I have been needing 😅 I appreciate you for this very much.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyvAuLj-6s7jHH7SH54AaABAg",
+   "text": "Thank you so much for sharing this! Oh my god I feel like a kid all over again!",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzxIdW__N4d62bipOx4AaABAg",
+   "text": "Lol immediate download. Loved watching it with my son. Thanks for sharing",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugyt0kgmH5IhFKnexgd4AaABAg",
+   "text": "Thank you so much for sharing this with us 🎉",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyLMrSF2wbHRqQG44Z4AaABAg",
+   "text": "So your telling me I'm gonna channel surf for an hour and end up on commercials 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyqzHxS5xxUf94jn4t4AaABAg",
+   "text": "Awesome! Can't wait to do this tomorrow when I get up, thanks dude!",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugw-2_oFoEsQddltxQd4AaABAg",
+   "text": "Can't believe you just mixed up Gummie Bears with the smurfs",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugw8BGCDnTZxBMqxqfl4AaABAg",
+   "text": "When people ask me why I don't like streaming anything, I point out how Netflix and the other services haven't truly \"cut the cable\" and are just on-demand content. This video makes me so happy.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyiH8Y-k8qaep93cMp4AaABAg",
+   "text": "As a 90's kid, im astonished we really have channels that are just ads now...and I'm into it",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugz-xbc_vpp4fajhNy94AaABAg",
+   "text": "That's cool those setup makes it so much easier to read",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwT-VkIsJGChHJ6lcd4AaABAg",
+   "text": "Spawns ragebait is unmatched.. lol I come straight to the commente every time just to bask in the confusion 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy607Ea8bo2jbObCEp4AaABAg",
+   "text": "Back then we used to wish we could skip the commercials. Now they have channels that just show nothing but commercials for your viewing entertainment.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxUS9d8YZZ72b7ty3B4AaABAg",
+   "text": "Just did it thanks the videos are what sold me",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx9Xk9Eml_fN3_cS-F4AaABAg",
+   "text": "That’s crazy blast from the past of my childhood of the early 2000s 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzbLphcb_ZGciDgxMB4AaABAg",
+   "text": "My jaw was on the floor when it worked on my tv. Thanks for telling us about it!!!!",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgziYBppuJ5Ga2wEzcV4AaABAg",
+   "text": "Oh my gosh we need this for Aussie TV! I miss the Ferals so much",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyDvVNdUpy0uodvCW94AaABAg",
+   "text": "Added it immediately, thanks for sharing.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugxh_fK-jfGOhTEO-Bp4AaABAg",
+   "text": "Done, aaaand it freaking rocks! Thanks.  \nLooks like one you made it and there’s a QR code to contribute on one of the pages and I’ll certainly be participating. \nNice find. \nCool share!",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxcFXQ3Of_yfwPpWFd4AaABAg",
+   "text": "Aaaahhh OMG!! Yyyyyyooooooo, yyyyeeessss!!❤ This is so awesome! Thank yyyoooouuu Sir 🫂❤️👏🏽🙌🏽",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzKgMVzGhUIUJFBHEB4AaABAg",
+   "text": "I was born in the 2000's but still vividly remember the mono blue Comcast interface. And how I could only use the space button once when searching for a show.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxyeK2Sl2Fyc8hOWxt4AaABAg",
+   "text": "Those ad channels might be amazing sleep noise",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwO9fMuDGbkLIWGC5V4AaABAg",
+   "text": "Thanks so much! I just got up while watching this and downloaded the app on my Roku TV. Its cool. Old soap operas (Another World, Guiding light...black and white shows like Laurel and Hardy, My husband loves that A Team has their own channel.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzvcqO3nLPVcMqIh6t4AaABAg",
+   "text": "Cat dog?! No way! That was the one thing I could never find on torrents back in the day. I’m sold",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwK6Vn-hD7GRnXBQi94AaABAg",
+   "text": "Needed this!!!!! Ready to give my kids that nostalgic experience and they’re only 3&4😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxePMJopiVm9IlCx6d4AaABAg",
+   "text": "Back when - demolition man showed future radio playing old commercials as music and now we have tv channels playing old commercials 😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwt-81_8uXM3hTlh1h4AaABAg",
+   "text": "That wasn't Tim the tool man😂 it was Bob Vila construction guy on PBS and did Sears commercials",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwD0Dbe7xYOWMEYlOx4AaABAg",
+   "text": "I really like to have those 80/90's Ads running as background sound",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxCY_Y6jo6B4G-yfnx4AaABAg",
+   "text": "Literally just downloaded after watching this and watching Batman the animated series. Thanks so much you’re awesome!",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxOreGNZ5RSa8yxV7V4AaABAg",
+   "text": "Perfect app to have when you have older family members, my grandma would genuinely love this",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "tag_or_send"
+  },
+  {
+   "id": "UgxK2XjbBAVXITMHo6N4AaABAg",
+   "text": "Thank you so freaking much this is awesome thank you Brother. I did not know this. I just downloaded it. This is awesome rock ‘n’ roll.💯💙😎",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgziHP_KZ1ssSvjkp1h4AaABAg",
+   "text": "I used to fall asleep to the tv guide and I was so into watching when the current show block would move over to the left and disappear",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  }
+ ]
+}

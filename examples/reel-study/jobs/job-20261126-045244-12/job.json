@@ -1,0 +1,825 @@
+{
+  "id": "job-20261126-045244-12",
+  "created": "2026-11-26T04:52:44+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DYj6ipGFFvb/",
+    "shortcode": "DYj6ipGFFvb",
+    "platform": "instagram",
+    "channel": "speakez",
+    "finder_id": "ig-DYj6ipGFFvb",
+    "comments_file": null
+  },
+  "video": {
+    "original_name": "ig-DYj6ipGFFvb.mp4",
+    "file": "input/ig-DYj6ipGFFvb.mp4",
+    "size": 4660441,
+    "duration": 46.88
+  },
+  "meta": {
+    "creator": "mr.eflow",
+    "creator_name": "Matt Wolfe",
+    "views": 1703849,
+    "likes": 116118,
+    "comments": 1273,
+    "shares": 36132,
+    "posted": "2026-05-20",
+    "duration": 46.875,
+    "creator_id": "58614051644",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 2893,
+    "counts_hidden": false,
+    "posted_at": "2026-05-20T12:56:04+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "mr.eflow",
+      "reels_using_it": null,
+      "trend_rank": null,
+      "start_ms": null,
+      "asset_id": null,
+      "can_use": null,
+      "voice_over": false
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 189.4,
+    "views_per_day": 8996,
+    "share_rate": 21.2,
+    "like_rate": 68.2,
+    "comment_rate": 0.7,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-26T04:53:02+05:30",
+    "caption": "Internet art critics just took the biggest L of the year 💀⁠\n⁠\nA user on X posted a REAL Monet painting, slapped an \"AI Generated\" tag on it, and asked people to critique it.⁠\n⁠\nPeople wrote whole essays about how the painting was \"soulless,\" \"lacked human touch,\" and \"obviously a computer.\" But they were roasting a real Monet painting...⁠\n⁠\nIt just goes to show that yeah, some people may hype up AI, but some people are also hype HATING on it too.⁠\n⁠\nSend this to the biggest AI hater you know and see how they react...⁠\n⁠\n#ai #ainews #aiart #genai",
+    "format": "story",
+    "url": "https://www.instagram.com/reel/DYj6ipGFFvb/",
+    "format_source": "anatomy",
+    "format_notes": "talking-head commentary over screen reco"
+  },
+  "estimate": {
+    "rounds": 15,
+    "calls": 51,
+    "minutes": 7,
+    "jev_requests": 32
+  },
+  "reel": "reel-043",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:52:55+05:30",
+      "ended": "2026-11-26T04:53:02+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:01:45+05:30",
+      "ended": "2026-11-26T05:01:50+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:01:50+05:30",
+      "ended": "2026-11-26T05:01:50+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:01:52+05:30",
+      "ended": "2026-11-26T05:02:55+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 32,
+      "total": 32,
+      "started": "2026-11-26T05:01:52+05:30",
+      "ended": "2026-11-26T05:02:55+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:02:55+05:30",
+      "ended": "2026-11-26T05:02:55+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 16,
+      "total": 16,
+      "started": "2026-11-26T05:02:55+05:30",
+      "ended": "2026-11-26T05:03:05+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:03:05+05:30",
+      "ended": "2026-11-26T05:03:44+05:30"
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:03:44+05:30",
+      "ended": "2026-11-26T05:03:55+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:03:55+05:30",
+      "ended": "2026-11-26T05:03:55+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:03:55+05:30",
+      "ended": "2026-11-26T05:03:56+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:03:56+05:30",
+      "ended": "2026-11-26T05:03:56+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:03:56+05:30",
+      "ended": "2026-11-26T05:08:27+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Someone on X just pulled off the most genius art troll ever.",
+      "twin_said": "Someone on X posted this AI image in the style of Monet",
+      "actual_said": "So this account put this image up on X and said,",
+      "book_total": 6.74,
+      "twin_total": 7.69,
+      "lead": -0.95
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "\"I just generated an image in the style of a Monet painting using AI.",
+      "twin_said": "\"I just generated an image in the style of a Monet painting using AI,",
+      "actual_said": "\"I just generated an image in the style of a Monet painting",
+      "book_total": 8.86,
+      "twin_total": 8.55,
+      "lead": 0.31
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "using AI. Please describe, in as much detail as possible, what makes this",
+      "twin_said": "using AI. Please describe, in as much detail as possible,",
+      "actual_said": "using AI. Please describe in as much detail as possible",
+      "book_total": 8.48,
+      "twin_total": 9.38,
+      "lead": -0.9
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "what makes this inferior to a real Monet painting.\" And the replies",
+      "twin_said": "what makes this inferior to a real Monet painting.\" And people",
+      "actual_said": "what makes this inferior to a real Monet painting.\" Now, the",
+      "book_total": 9.05,
+      "twin_total": 8.37,
+      "lead": 0.68
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Now, the catch is, this wasn't AI at all. It's a real Monet.",
+      "twin_said": "Now, the catch is, this is an actual real Monet painting.",
+      "actual_said": "funny thing is, this is a real Monet painting.",
+      "book_total": 6.67,
+      "twin_total": 8.11,
+      "lead": -1.44
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "And people in the replies went off explaining why it's so bad.",
+      "twin_said": "And people in the replies absolutely tore it apart.",
+      "actual_said": "They just said that they generated it, and they added the Made with AI",
+      "book_total": 5.04,
+      "twin_total": 4.19,
+      "lead": 0.85
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "tag to it, and people started ripping it apart in the replies.",
+      "twin_said": "tag to it, and people started picking it apart, saying it has no soul.",
+      "actual_said": "tag, which is just a checkbox in X. You just check a Made",
+      "book_total": 5.17,
+      "twin_total": 5.73,
+      "lead": -0.56
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "with AI box and it puts that label on there. It doesn't actually detect anything.",
+      "twin_said": "with AI box when you post. And people went nuts in the replies.",
+      "actual_said": "with AI box, and it adds that to it, even if it wasn't really made",
+      "book_total": 7.07,
+      "twin_total": 6.1,
+      "lead": 0.97
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "with AI. And this was actually a real Monet painting.",
+      "twin_said": "with AI. Because this is actually a real Monet painting.",
+      "actual_said": "with AI. And pretty much everybody on X explained",
+      "book_total": 6.25,
+      "twin_total": 6.94,
+      "lead": -0.69
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "why it was so obviously AI. Like this guy saying the reflection is just noise.",
+      "twin_said": "why this was obviously AI and how it could never compare to Monet.",
+      "actual_said": "why it didn't look like a Monet at all and how it lacked",
+      "book_total": 6.41,
+      "twin_total": 7.26,
+      "lead": -0.85
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the depth and the emotion of a real Monet. But here's the thing, it was a real Monet.",
+      "twin_said": "the depth and the soul of a real Monet. But it was",
+      "actual_said": "soul, and how you can see that the colors",
+      "book_total": 6.57,
+      "twin_total": 6.3,
+      "lead": 0.27
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "were all wrong and the brushstrokes were fake. The problem is",
+      "twin_said": "were all wrong. The only problem? It was a real Monet.",
+      "actual_said": "weren't the same as what Monet would have used, and all sorts",
+      "book_total": 5.35,
+      "twin_total": 5.54,
+      "lead": -0.19
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "of other reasons. But the thing is, it was actually a real Monet.",
+      "twin_said": "of other things. But the funny thing is, it",
+      "actual_said": "of just, like, negative comments and giant descriptions",
+      "book_total": 4.88,
+      "twin_total": 6.09,
+      "lead": -1.21
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "about why it was so much worse than a real Monet. But here's the thing,",
+      "twin_said": "about why it was so inferior to a real Monet. But",
+      "actual_said": "about why this art is actually",
+      "book_total": 5.9,
+      "twin_total": 5.81,
+      "lead": 0.09
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "inferior to a real Monet. But here's the thing,",
+      "twin_said": "inferior to a real Monet. But here's the thing,",
+      "actual_said": "soulless when, in reality, it was literally",
+      "book_total": 5.67,
+      "twin_total": 6.12,
+      "lead": -0.45
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 46.88,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "a real Monet painting. Like, an actual Monet.",
+      "twin_said": "a real Monet painting. Like, an actual Monet.",
+      "actual_said": "a real Monet",
+      "book_total": 8.52,
+      "twin_total": 8.45,
+      "lead": 0.07
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-26T04:53:02+05:30",
+      "text": "Downloaded: @mr.eflow, 1,703,849 views, 116,118 likes, 1,273 comments, 36,132 shares, 0:47"
+    },
+    {
+      "t": "2026-11-26T05:01:50+05:30",
+      "text": "Breakdown done: 46.9 s, 47 screenshots, 162 words"
+    },
+    {
+      "t": "2026-11-26T05:01:50+05:30",
+      "text": "Dealt reel-043: 15 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-26T05:02:04+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:05+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:05+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:06+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:07+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:09+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:10+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:10+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-26T05:02:18+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:18+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:19+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:19+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:23+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:24+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:27+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:30+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:31+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:31+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:32+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:34+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:35+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:37+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:38+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:42+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:42+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:45+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:46+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:48+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:49+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:50+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:50+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:55+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:55+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:02:55+05:30",
+      "text": "Format: talking-head commentary over screen reco (the note-taker called it: talking-head commentary over screen recordings; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-26T05:02:55+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "The opening judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 6.74, without it 7.69"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "Round 6 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "Round 1 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "Round 6 judged: with the rulebook 5.17, without it 5.73"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "Round 1 judged: with the rulebook 8.86, without it 8.55"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "Round 2 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "Round 2 judged: with the rulebook 8.48, without it 9.38"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "Round 3 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "Round 3 judged: with the rulebook 9.05, without it 8.37"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "Round 7 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:02:56+05:30",
+      "text": "Round 7 judged: with the rulebook 7.07, without it 6.10"
+    },
+    {
+      "t": "2026-11-26T05:02:57+05:30",
+      "text": "Round 8 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:02:57+05:30",
+      "text": "Round 8 judged: with the rulebook 6.25, without it 6.94"
+    },
+    {
+      "t": "2026-11-26T05:02:57+05:30",
+      "text": "Round 10 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:02:57+05:30",
+      "text": "Round 10 judged: with the rulebook 6.57, without it 6.30"
+    },
+    {
+      "t": "2026-11-26T05:02:57+05:30",
+      "text": "Round 14 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:02:57+05:30",
+      "text": "Round 14 judged: with the rulebook 5.67, without it 6.12"
+    },
+    {
+      "t": "2026-11-26T05:02:57+05:30",
+      "text": "Round 13 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:02:57+05:30",
+      "text": "Round 13 judged: with the rulebook 5.90, without it 5.81"
+    },
+    {
+      "t": "2026-11-26T05:02:58+05:30",
+      "text": "Round 15 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:02:58+05:30",
+      "text": "Round 15 judged: with the rulebook 8.52, without it 8.45"
+    },
+    {
+      "t": "2026-11-26T05:03:03+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:03:03+05:30",
+      "text": "Round 4 judged: with the rulebook 6.67, without it 8.11"
+    },
+    {
+      "t": "2026-11-26T05:03:03+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:03:03+05:30",
+      "text": "Round 9 judged: with the rulebook 6.41, without it 7.26"
+    },
+    {
+      "t": "2026-11-26T05:03:04+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:03:04+05:30",
+      "text": "Round 12 judged: with the rulebook 4.88, without it 6.09"
+    },
+    {
+      "t": "2026-11-26T05:03:05+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:03:05+05:30",
+      "text": "Round 11 judged: with the rulebook 5.35, without it 5.54"
+    },
+    {
+      "t": "2026-11-26T05:03:05+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:03:05+05:30",
+      "text": "Round 5 judged: with the rulebook 5.04, without it 4.19"
+    },
+    {
+      "t": "2026-11-26T05:03:44+05:30",
+      "text": "Anatomy: story, mixed, 9 beats, hook story_in_motion, ending punchline"
+    },
+    {
+      "t": "2026-11-26T05:03:44+05:30",
+      "text": "Format: story (from the anatomy; the note-taker's word was talking-head commentary over screen reco)"
+    },
+    {
+      "t": "2026-11-26T05:03:47+05:30",
+      "text": "Media measured: sound, voice and movement"
+    },
+    {
+      "t": "2026-11-26T05:03:55+05:30",
+      "text": "Captions read from screenshots"
+    },
+    {
+      "t": "2026-11-26T05:03:55+05:30",
+      "text": "reel-043: teaches content creation 7%"
+    },
+    {
+      "t": "2026-11-26T05:03:56+05:30",
+      "text": "E96: active to retired (lost on 3 reels and won on 0; net -3.0 (1 wins, 4 losses))"
+    },
+    {
+      "t": "2026-11-26T05:03:56+05:30",
+      "text": "Scored: lead -0.25"
+    },
+    {
+      "t": "2026-11-26T05:03:56+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-26T05:04:13+05:30",
+      "text": "Creator advice compared again with 31 patterns and beliefs (14 reels)"
+    },
+    {
+      "t": "2026-11-26T05:04:13+05:30",
+      "text": "Research pass 8: reading 43 anatomies"
+    },
+    {
+      "t": "2026-11-26T05:05:58+05:30",
+      "text": "Research pass 8: answer 1 had 1 problems; asking again"
+    },
+    {
+      "t": "2026-11-26T05:08:27+05:30",
+      "text": "Research pass 8 done in 254 s: 0 new patterns, 0 changed, 16 kept, 0 dropped; new hypotheses for the game: E100, E101, E102, E103, E104"
+    },
+    {
+      "t": "2026-11-26T05:08:30+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-26T05:08:31+05:30",
+      "text": "Freed 85.3 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.25,
+    "hook_lead": -0.95,
+    "book_total": 6.66,
+    "twin_total": 6.91,
+    "movements": [
+      {
+        "id": "E96",
+        "statement": "When the hook claims a result, the finished result is shown on screen (the working product, a before/after count or the payoff screenshot) within the first 4 s, before any step is explained. The steps that follow are framed as how that result was reached.",
+        "from": "active",
+        "to": "retired",
+        "why": "lost on 3 reels and won on 0; net -3.0 (1 wins, 4 losses)"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 38,
+  "cost_usd": 7.586584,
+  "jev_requests": 21,
+  "jev_tokens": 267157,
+  "jev_cost_usd": 0.01122,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-26T04:53:02+05:30",
+      "views": 1703849,
+      "likes": 116118,
+      "comments": 1273,
+      "shares": 36132,
+      "reposts": 2893,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": false,
+  "research_pass": 8,
+  "cleaned": {
+    "at": "2026-11-26T05:08:31+05:30",
+    "freed_mb": 85.3,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

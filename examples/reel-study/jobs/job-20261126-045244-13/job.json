@@ -1,0 +1,588 @@
+{
+  "id": "job-20261126-045244-13",
+  "created": "2026-11-26T04:52:44+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.youtube.com/shorts/C29zBvMhxuA",
+    "shortcode": "yt-C29zBvMhxuA",
+    "platform": "youtube",
+    "channel": "speakez",
+    "finder_id": "yt-C29zBvMhxuA",
+    "comments_file": "/Users/saurabhdabral/Desktop/remotion.nosync/examples/reel-study/finder/speakez/comments/yt-C29zBvMhxuA.json"
+  },
+  "video": {
+    "original_name": "yt-C29zBvMhxuA.mp4",
+    "file": "input/yt-C29zBvMhxuA.mp4",
+    "size": 2009571,
+    "duration": 26.82
+  },
+  "meta": {
+    "platform": "youtube",
+    "video_id": "C29zBvMhxuA",
+    "creator": "mdscae",
+    "creator_name": "mdscae",
+    "creator_id": "UCHcWIp_7HdTlBAYUMAl1V_w",
+    "creator_url": "https://www.youtube.com/@mdscae",
+    "subscribers": 697000,
+    "verified": null,
+    "views": 5003366,
+    "likes": 148667,
+    "comments": 2100,
+    "shares": null,
+    "reposts": null,
+    "posted": "2026-02-25",
+    "posted_at": "2026-02-25T23:02:39+00:00",
+    "language": "en",
+    "captions_orig": [
+      "de-DE",
+      "en",
+      "es-US",
+      "fr-FR",
+      "hi",
+      "id",
+      "it",
+      "pt-BR"
+    ],
+    "duration": 27,
+    "title": "The ChatGPT Prompt That Turns It Into a Ruthless Mentor 👇",
+    "tags": [],
+    "categories": [
+      "Entertainment"
+    ],
+    "media_type": "short",
+    "thumbnail": "https://i.ytimg.com/vi/C29zBvMhxuA/sd2.jpg?sqp=-oaymwEoCIAFEOAD8quKqQMcGADwAQH4AbYIgAKAD4oCDAgAEAEYfyBNKBcwDw==&rs=AOn4CLC9flsRY8n1Axfvhj5wGZSxQunguA",
+    "width": 360,
+    "height": 640,
+    "age_days": 273.0,
+    "views_per_day": 18327,
+    "share_rate": null,
+    "like_rate": 29.7,
+    "comment_rate": 0.4,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-26T04:53:02+05:30",
+    "caption": "The ChatGPT Prompt That Turns It Into a Ruthless Mentor 👇\n\nA creator shared a prompt she calls a game changer for getting brutally honest feedback from ChatGPT.\n\nThe prompt:\n\n“You are my ruthless mentor. Don’t sugarcoat anything. If my idea is weak, call it trash and tell me why. Your job is to test everything I say until it’s bulletproof.”\n\nInstead of polite, surface-level advice, this forces pressure testing.\n\nIt challenges assumptions.\nIt exposes weak logic.\nIt pushes you to defend your thinking.\n\nMost people don’t fail because they lack ideas.\n\nThey fail because no one stress-tests those ideas early.\n\nWhen you tell AI to act like a critic instead of a cheerleader, the quality of feedback shifts.\n\nYou stop looking for validation.\n\nYou start looking for flaws.\n\nAnd that’s how concepts get stronger.\n\nBecause refinement beats motivation every time.\n\nSource: galikasher_ (Instagram)\n\n⚠️ DM for credit or removal request (no copyright intended) ⚠️\n.\n.\n.\n.\n#aiproductivity #creatortools #ai #chatgpt #openai",
+    "format": "explainer",
+    "url": "https://www.youtube.com/shorts/C29zBvMhxuA",
+    "format_source": "anatomy",
+    "format_notes": "talking-head podcast clip, single tip"
+  },
+  "estimate": {
+    "rounds": 8,
+    "calls": 30,
+    "minutes": 4,
+    "jev_requests": 18
+  },
+  "reel": "reel-044",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:52:59+05:30",
+      "ended": "2026-11-26T04:53:02+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:08:33+05:30",
+      "ended": "2026-11-26T05:08:36+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:08:36+05:30",
+      "ended": "2026-11-26T05:08:36+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:08:38+05:30",
+      "ended": "2026-11-26T05:09:16+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 18,
+      "total": 18,
+      "started": "2026-11-26T05:08:38+05:30",
+      "ended": "2026-11-26T05:09:16+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:09:16+05:30",
+      "ended": "2026-11-26T05:09:16+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 9,
+      "total": 9,
+      "started": "2026-11-26T05:09:16+05:30",
+      "ended": "2026-11-26T05:09:31+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:09:31+05:30",
+      "ended": "2026-11-26T05:09:57+05:30"
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:09:57+05:30",
+      "ended": "2026-11-26T05:10:04+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:10:04+05:30",
+      "ended": "2026-11-26T05:10:05+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:10:05+05:30",
+      "ended": "2026-11-26T05:10:05+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:10:05+05:30",
+      "ended": "2026-11-26T05:10:05+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:10:05+05:30",
+      "ended": "2026-11-26T05:10:05+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "If you use ChatGPT, you need to hear this.",
+      "twin_said": "Did you know ChatGPT is basically just telling you what you want to hear?",
+      "actual_said": "The craziest ChatGPT hack I've ever seen. Chat",
+      "book_total": 6.06,
+      "twin_total": 5.38,
+      "lead": 0.68
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "ChatGPT now remembers everything you've told it, so you can ask it",
+      "twin_said": "ChatGPT, you tell it to ask you questions first",
+      "actual_said": "has this habit of being, like, really nice to you and agreeing with everything",
+      "book_total": 6.03,
+      "twin_total": 5.32,
+      "lead": 0.71
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "you say. So what you want to do is tell it to be brutally honest with you",
+      "twin_said": "you say. So what you want to do is tell it",
+      "actual_said": "you say. It's programmed to make you feel good. So next",
+      "book_total": 6.43,
+      "twin_total": 6.46,
+      "lead": -0.03
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "time you ask it for advice, tell it to be brutally honest with you",
+      "twin_said": "time you use it, tell it to be brutally honest with you",
+      "actual_said": "time you use it, try this. Go to chat. Before you ask your question,",
+      "book_total": 6.56,
+      "twin_total": 6.46,
+      "lead": 0.1
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "tell it, \"I want you to be brutally honest with me and",
+      "twin_said": "type in: \"I want you to be brutally honest with me and",
+      "actual_said": "say this: \"You're my ruthless mentor. Don't",
+      "book_total": 6.85,
+      "twin_total": 7.55,
+      "lead": -0.7
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Don't sugarcoat anything. Tell me the truth, even if it hurts.",
+      "twin_said": "sugarcoat anything. If my idea is weak, call it",
+      "actual_said": "sugarcoat anything. If my idea is weak, call it",
+      "book_total": 8.13,
+      "twin_total": 9.87,
+      "lead": -1.74
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "out. If I'm making excuses, tell me. Push me",
+      "twin_said": "out. If I'm wasting my time, tell me why.",
+      "actual_said": "trash and tell me why. Your job is to test everything until I say it's",
+      "book_total": 6.23,
+      "twin_total": 6.3,
+      "lead": -0.07
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "bulletproof. Then help me make it better.\" And honestly, it's brutal.",
+      "twin_said": "bulletproof. Push me to think bigger and challenge",
+      "actual_said": "bulletproof.\" You're gonna see that chat is not gonna be your friend anymore, and it's actually",
+      "book_total": 6.1,
+      "twin_total": 5.67,
+      "lead": 0.43
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 26.82,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "gonna push back on you, which is exactly what you need to get better.",
+      "twin_said": "gonna challenge you. It's gonna make your ideas so much better.",
+      "actual_said": "gonna give you solid advice. Life changer.",
+      "book_total": 7.27,
+      "twin_total": 7.11,
+      "lead": 0.16
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-26T04:53:02+05:30",
+      "text": "Downloaded: @mdscae, 5,003,366 views, 148,667 likes, 2,100 comments, 0:27"
+    },
+    {
+      "t": "2026-11-26T05:08:36+05:30",
+      "text": "Breakdown done: 26.8 s, 27 screenshots, 101 words"
+    },
+    {
+      "t": "2026-11-26T05:08:36+05:30",
+      "text": "Dealt reel-044: 8 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-26T05:08:50+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:08:51+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:08:51+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-26T05:08:52+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:08:53+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:08:55+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:08:56+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:08:56+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:01+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:01+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:02+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:04+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:07+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:08+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:09+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:10+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:11+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:15+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:16+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:09:16+05:30",
+      "text": "Format: talking-head podcast clip, single tip (the note-taker called it: talking-head podcast clip, single tip; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-26T05:09:16+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-26T05:09:16+05:30",
+      "text": "Round 6 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:09:17+05:30",
+      "text": "Round 6 judged: with the rulebook 6.23, without it 6.30"
+    },
+    {
+      "t": "2026-11-26T05:09:17+05:30",
+      "text": "Round 7 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:09:17+05:30",
+      "text": "Round 7 judged: with the rulebook 6.10, without it 5.67"
+    },
+    {
+      "t": "2026-11-26T05:09:24+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:09:24+05:30",
+      "text": "Round 4 judged: with the rulebook 6.85, without it 7.55"
+    },
+    {
+      "t": "2026-11-26T05:09:25+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:09:25+05:30",
+      "text": "Round 3 judged: with the rulebook 6.56, without it 6.46"
+    },
+    {
+      "t": "2026-11-26T05:09:26+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:09:26+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 6.06, without it 5.38"
+    },
+    {
+      "t": "2026-11-26T05:09:26+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:09:26+05:30",
+      "text": "Round 5 judged: with the rulebook 8.13, without it 9.87"
+    },
+    {
+      "t": "2026-11-26T05:09:27+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:09:27+05:30",
+      "text": "Round 8 judged: with the rulebook 7.27, without it 7.11"
+    },
+    {
+      "t": "2026-11-26T05:09:29+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:09:29+05:30",
+      "text": "Round 2 judged: with the rulebook 6.43, without it 6.46"
+    },
+    {
+      "t": "2026-11-26T05:09:31+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-26T05:09:31+05:30",
+      "text": "Round 1 judged: with the rulebook 6.03, without it 5.32"
+    },
+    {
+      "t": "2026-11-26T05:09:57+05:30",
+      "text": "Anatomy: explainer, talking_head, 7 beats, hook bold_claim, ending payoff"
+    },
+    {
+      "t": "2026-11-26T05:09:57+05:30",
+      "text": "Format: explainer (from the anatomy; the note-taker's word was talking-head podcast clip, single tip)"
+    },
+    {
+      "t": "2026-11-26T05:09:58+05:30",
+      "text": "Media measured: sound, voice and movement"
+    },
+    {
+      "t": "2026-11-26T05:10:04+05:30",
+      "text": "Captions read from screenshots"
+    },
+    {
+      "t": "2026-11-26T05:10:05+05:30",
+      "text": "reel-044: teaches content creation 6%"
+    },
+    {
+      "t": "2026-11-26T05:10:05+05:30",
+      "text": "Comments copied from the finder"
+    },
+    {
+      "t": "2026-11-26T05:10:05+05:30",
+      "text": "Scored: lead -0.05"
+    },
+    {
+      "t": "2026-11-26T05:10:05+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-26T05:10:05+05:30",
+      "text": "Research pass not due: 1 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-26T05:10:07+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-26T05:10:08+05:30",
+      "text": "Freed 11.8 MB: full-size screenshots, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.05,
+    "hook_lead": 0.68,
+    "book_total": 6.63,
+    "twin_total": 6.68,
+    "movements": [],
+    "new_entries": []
+  },
+  "calls_made": 26,
+  "cost_usd": 1.364398,
+  "jev_requests": 17,
+  "jev_tokens": 119971,
+  "jev_cost_usd": 0.005038,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-26T04:53:02+05:30",
+      "views": 5003366,
+      "likes": 148667,
+      "comments": 2100,
+      "shares": null,
+      "reposts": null,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": false,
+  "cleaned": {
+    "at": "2026-11-26T05:10:08+05:30",
+    "freed_mb": 11.8,
+    "removed": [
+      "full-size screenshots",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots"
+    ],
+    "dry_run": false
+  }
+}

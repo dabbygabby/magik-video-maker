@@ -1,0 +1,572 @@
+{
+  "reel": "reel-047",
+  "version": 1,
+  "made": "2026-11-26T05:17:36+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 55.5,
+  "cost_usd": 0.3501,
+  "screenshots_sent": 54,
+  "format": "explainer",
+  "production": "mixed",
+  "genre": "tech",
+  "measured": {
+    "duration_s": 53.5,
+    "words": 153,
+    "words_per_second": 2.86,
+    "words_per_second_by_third": [
+      2.75,
+      3.14,
+      2.69
+    ],
+    "first_word_s": 0.14,
+    "hook_words": "Copilot is getting a major upgrade, and I partnered",
+    "words_in_first_3s": 9,
+    "silences": 2,
+    "longest_silence_s": 0.74,
+    "silent_share": 0.03,
+    "silent_tail_s": 0.16,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 54,
+      "big_changes": 21,
+      "change_seconds": [
+        1,
+        2,
+        3,
+        5,
+        9,
+        11,
+        13,
+        14,
+        15,
+        16,
+        21,
+        22,
+        26,
+        27,
+        28,
+        31,
+        32,
+        41,
+        44,
+        46,
+        51
+      ],
+      "changes_per_10s": 3.89,
+      "longest_still_s": 4,
+      "mean_difference": 33.0
+    }
+  },
+  "read": {
+    "format": "explainer",
+    "format_detail": "Sponsored product walkthrough: a presenter introduces a software upgrade, names three features, shows each one in a screen demo on a laptop mockup, then adds a bonus feature and points to the link in bio",
+    "production": "mixed",
+    "genre": "tech",
+    "topic": "New features in an AI assistant app: Home, Code, Autopilot, and built-in office apps",
+    "audience": "Office workers and general tech users curious about AI productivity tools",
+    "hook": {
+      "said": "Copilot is getting a major upgrade, and I partnered with them to show you what's new.",
+      "on_screen": "NEW Copilot (title card), then captions 'getting a major' / 'upgrade, and I'",
+      "picture": "Branded title card with the logo, then the presenter talking to camera with the logo floating in front of him",
+      "type": "bold_claim",
+      "promise": "A tour of what's new in the upgraded app",
+      "promise_clear_at": 4.4
+    },
+    "first_proof": {
+      "t": 5,
+      "what": "Laptop mockup shows the new app interface, then a close-up of the Home / Code / Autopilot tabs"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 4.4,
+        "role": "hook",
+        "what": "\"Copilot is getting a major upgrade\", a partnered tour",
+        "picture": "Title card, then presenter with logo overlay, then event footage in a tilted frame"
+      },
+      {
+        "t0": 4.4,
+        "t1": 12.7,
+        "role": "promise",
+        "what": "Everything in one place with three experiences: Home, Code, Autopilot",
+        "picture": "Laptop mockup of the app zooms into the sidebar; each tab is highlighted as it is named"
+      },
+      {
+        "t0": 12.7,
+        "t1": 20.6,
+        "role": "list_item",
+        "what": "Home: ask a quick question or hand off a complex task",
+        "picture": "Presenter to camera, then a prompt being typed: 'Summarize my meetings for today'"
+      },
+      {
+        "t0": 20.6,
+        "t1": 30.4,
+        "role": "list_item",
+        "what": "Code: turn an idea into a working tool even if you can't code",
+        "picture": "Presenter, then the Code screen, generated text, a desktop widget and a map dashboard"
+      },
+      {
+        "t0": 30.4,
+        "t1": 40,
+        "role": "list_item",
+        "what": "Autopilot: a personal AI agent that runs recurring tasks such as status updates in Teams",
+        "picture": "Presenter, then agent setup with a mascot, routines, a loading screen and a chat posting"
+      },
+      {
+        "t0": 40,
+        "t1": 50.7,
+        "role": "turn",
+        "what": "Bonus: Office apps (Word, Excel, PowerPoint) built into the app",
+        "picture": "Presenter, then app icons popping in, then document, sheet and slide demos"
+      },
+      {
+        "t0": 50.7,
+        "t1": 53.5,
+        "role": "ask",
+        "what": "\"Check out the link in my bio to learn more.\"",
+        "picture": "Presenter to camera"
+      }
+    ],
+    "turns": [
+      {
+        "t": 5.1,
+        "kind": "so",
+        "what": "From the announcement into the three-part overview"
+      },
+      {
+        "t": 13.2,
+        "kind": "other",
+        "what": "The list walkthrough begins with Home"
+      },
+      {
+        "t": 28.9,
+        "kind": "escalation",
+        "what": "\"even if you don't know how to code\""
+      },
+      {
+        "t": 40.8,
+        "kind": "escalation",
+        "what": "\"Microsoft is even bringing Office into Copilot\", a bonus feature"
+      },
+      {
+        "t": 51.2,
+        "kind": "other",
+        "what": "Switch to the call to action"
+      }
+    ],
+    "payoff": {
+      "t": 29,
+      "what": "A working map dashboard built from a description, without writing code"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "new_visual",
+        "what": "Bright branded 'NEW' title card"
+      },
+      {
+        "t": 9.5,
+        "device": "list_counter",
+        "what": "\"three main experiences\" sets up a list of three"
+      },
+      {
+        "t": 11,
+        "device": "new_visual",
+        "what": "Each tab is highlighted as it is named"
+      },
+      {
+        "t": 13,
+        "device": "pattern_interrupt",
+        "what": "Regular cuts back and forth between the presenter and the screen demo"
+      },
+      {
+        "t": 40.8,
+        "device": "reveal",
+        "what": "\"even\" introduces a bonus feature beyond the three"
+      },
+      {
+        "t": 44,
+        "device": "new_visual",
+        "what": "App icons pop in one by one, in time with the words"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": false,
+        "text": "NEW Copilot",
+        "framing": "text_card"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "getting a major",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "upgrade, and I",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "partnered with",
+        "framing": "other"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "what's new.",
+        "framing": "other"
+      },
+      {
+        "t": 5,
+        "face": false,
+        "text": "The new Copilot",
+        "framing": "screen"
+      },
+      {
+        "t": 6,
+        "face": false,
+        "text": "The new Copilot",
+        "framing": "screen"
+      },
+      {
+        "t": 7,
+        "face": false,
+        "text": "together in one",
+        "framing": "screen"
+      },
+      {
+        "t": 8,
+        "face": false,
+        "text": "place, with three",
+        "framing": "screen"
+      },
+      {
+        "t": 9,
+        "face": false,
+        "text": "place, with three",
+        "framing": "screen"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "main experiences",
+        "framing": "screen"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "Home, Code, and",
+        "framing": "screen"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "Home, Code, and",
+        "framing": "screen"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "starting point.",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": false,
+        "text": "You can ask",
+        "framing": "screen"
+      },
+      {
+        "t": 16,
+        "face": false,
+        "text": "Copilot a quick",
+        "framing": "screen"
+      },
+      {
+        "t": 17,
+        "face": false,
+        "text": "question, or hand",
+        "framing": "screen"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "off a more",
+        "framing": "screen"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "complex task for",
+        "framing": "screen"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "it to work on.",
+        "framing": "screen"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "With Code, you",
+        "framing": "screen"
+      },
+      {
+        "t": 23,
+        "face": false,
+        "text": "you want and turn",
+        "framing": "screen"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "you want and turn",
+        "framing": "screen"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "an idea into a",
+        "framing": "screen"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "tool, like",
+        "framing": "screen"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "let's say a dashboard or",
+        "framing": "screen"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "let's say a dashboard or",
+        "framing": "screen"
+      },
+      {
+        "t": 29,
+        "face": false,
+        "text": "tracker, even if",
+        "framing": "screen"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "how to code.",
+        "framing": "screen"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "And Autopilot",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "gives you a",
+        "framing": "screen"
+      },
+      {
+        "t": 33,
+        "face": false,
+        "text": "personal AI agent",
+        "framing": "screen"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "that can work in",
+        "framing": "screen"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "",
+        "framing": "screen"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "tasks like",
+        "framing": "screen"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "",
+        "framing": "screen"
+      },
+      {
+        "t": 38,
+        "face": false,
+        "text": "team status",
+        "framing": "screen"
+      },
+      {
+        "t": 39,
+        "face": false,
+        "text": "posting",
+        "framing": "screen"
+      },
+      {
+        "t": 40,
+        "face": false,
+        "text": "them in Teams.",
+        "framing": "screen"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "Microsoft is even",
+        "framing": "medium"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "bringing Office",
+        "framing": "medium"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "into Copilot,",
+        "framing": "medium"
+      },
+      {
+        "t": 44,
+        "face": false,
+        "text": "like Word, Excel,",
+        "framing": "graphic"
+      },
+      {
+        "t": 45,
+        "face": false,
+        "text": "and PowerPoint,",
+        "framing": "graphic"
+      },
+      {
+        "t": 46,
+        "face": false,
+        "text": "so you can",
+        "framing": "screen"
+      },
+      {
+        "t": 47,
+        "face": false,
+        "text": "create and edit",
+        "framing": "screen"
+      },
+      {
+        "t": 48,
+        "face": false,
+        "text": "spreadsheets, and",
+        "framing": "screen"
+      },
+      {
+        "t": 49,
+        "face": false,
+        "text": "presentations",
+        "framing": "screen"
+      },
+      {
+        "t": 50,
+        "face": false,
+        "text": "directly",
+        "framing": "screen"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "link in my bio to",
+        "framing": "medium"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "learn more.",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "word_captions",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "One presenter speaks throughout at an even pace; the transcript has no sound tags"
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "Check out the link in my bio to learn more.",
+      "ask": "link_in_bio",
+      "ask_text": "Check out the link in my bio to learn more.",
+      "loops": false
+    },
+    "emotions": [
+      "curiosity",
+      "excitement",
+      "reassurance"
+    ],
+    "structure": "News-style announcement, then a list of three named features, each shown in a demo, then a bonus feature, then a link-in-bio call to action",
+    "notable": [
+      "Names the number of features up front and highlights each name on screen as it is said, so the list is easy to follow",
+      "Each feature opens with a short shot of the presenter, then cuts to a screen demo, a steady back-and-forth that resets attention",
+      "Screen recordings sit inside a laptop mockup on a gradient background, with zoom-ins on key interface parts",
+      "Says it is a partnership in the first line",
+      "An 'even' bonus item after the promised list gives a late step up before the call to action"
+    ]
+  },
+  "derived": {
+    "face_share": 0.26,
+    "face_in_first_3s": true,
+    "text_share": 0.91,
+    "text_in_first_3s": true,
+    "framing_changes": 13,
+    "beats": 7,
+    "beat_length_s": 7.64,
+    "roles": {
+      "hook": 1,
+      "promise": 1,
+      "list_item": 3,
+      "turn": 1,
+      "ask": 1
+    },
+    "turns": 5,
+    "turns_per_min": 5.61,
+    "devices_per_min": 6.73,
+    "promise_clear_s": 4.4,
+    "first_proof_s": 5,
+    "payoff_position": 0.54
+  }
+}

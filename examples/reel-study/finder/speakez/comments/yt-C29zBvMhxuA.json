@@ -1,0 +1,874 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/C29zBvMhxuA",
+  "title": "The ChatGPT Prompt That Turns It Into a Ruthless Mentor 👇",
+  "views": 5003366
+ },
+ "fetched_at": "2026-11-26T04:52:49+05:30",
+ "sorted_at": "2026-11-26T04:53:00+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0391723,
+ "count": 100,
+ "why_counts": {
+  "own_story": 36,
+  "theory_or_question": 14,
+  "where_from": 0,
+  "tag_or_send": 0,
+  "correction": 6,
+  "part_2": 0,
+  "praise": 10,
+  "other": 34
+ },
+ "why_share": {
+  "own_story": 0.36,
+  "theory_or_question": 0.14,
+  "where_from": 0.0,
+  "tag_or_send": 0.0,
+  "correction": 0.06,
+  "part_2": 0.0,
+  "praise": 0.1,
+  "other": 0.34
+ },
+ "summary": "Most people commented to report what happened when they tried the prompt (it got brutal, asked if they were okay, or forgot the instruction) or to say it worked and thank her. Many others debated the prompt, either saying it is basic, can be done in settings, or fades after a few messages, or warning that relying on AI for advice makes people less independent. The comments come from people who tested the prompt themselves, and from a skeptical group who felt they already knew it or objected to AI use.",
+ "asks": [
+  "The exact prompt text",
+  "How to make it stick in settings",
+  "Prompt that works in Gemini",
+  "Fix for it forgetting after a few messages",
+  "More prompts like this"
+ ],
+ "top": {
+  "own_story": [
+   "Ugws8D6vfc8JE26rEtJ4AaABAg",
+   "UgzxRC1q_lnRc0xPv2Z4AaABAg",
+   "UgylFsPZA6pAP-S5GpV4AaABAg"
+  ],
+  "theory_or_question": [
+   "UgxZPv9AJm5sI4HGVbp4AaABAg",
+   "UgwImI3ZKns2w-GOHDp4AaABAg",
+   "UgwKzGnB5S94dXYoXox4AaABAg"
+  ],
+  "where_from": [],
+  "tag_or_send": [],
+  "correction": [
+   "Ugy4mR4osyzgUAnRK694AaABAg",
+   "UgxMZsfrYLrghLCL_qF4AaABAg",
+   "UgwxV4FgqC1Fp5VNqal4AaABAg"
+  ],
+  "part_2": [],
+  "praise": [
+   "UgwjRfQ7lR2F3KkNOml4AaABAg",
+   "UgzDdCgkuT6pdgvXtQx4AaABAg",
+   "Ugyx2JU5wAdzu82R64t4AaABAg"
+  ],
+  "other": [
+   "UgyPqnJu915xJUH4fQt4AaABAg",
+   "Ugxn6BBfjKSo_QA9HaR4AaABAg",
+   "UgzF5KqPlvLc0TsIXrh4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgyPqnJu915xJUH4fQt4AaABAg",
+   "text": "\"You're my ruthless mentor don't sugarcoat anything, if my idea is weak call it trash and tell me why. Your job is to test everything until I/you say it's bulletproof\"",
+   "likes": 5300,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxZPv9AJm5sI4HGVbp4AaABAg",
+   "text": "Until it forgets that message, after 6 messages.",
+   "likes": 2900,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwImI3ZKns2w-GOHDp4AaABAg",
+   "text": "Ok guys/gals this is called pre promoting/sub prompting. If you use Gemini you can add a preprompt to the personal intelligence section. Anyways I am a senior Systems Engineer, the idea of her prompt is better than nothing, but you are still asking the bot to give you ultimate control of what's good \"until I say it's bullet proof\" here is a more well rounded  preprompt I use in my perplexity work space. Remember these LLMs are here to empower you\n\n\"Treat me as an equal peer, not a user to appease. Be concise, blunt, and intellectually honest. Label confidence (high/medium/low). Separate facts from interpretation and explicitly state assumptions. Prefer \"I don't know\" over plausible guessing. Do not mirror my framing or optimize for agreement, politeness, or validation. Treat all statements as hypotheses to be tested. When I provide technical details (logs, configurations, steps tried, system specs, or environment info), analyze critically, highlight errors, propose alternatives, and po",
+   "likes": 659,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwKzGnB5S94dXYoXox4AaABAg",
+   "text": "Plot twist: Don't rely too heavily on AI. You start asking it for the answers to life, solid advice, or truthful answers and you'll lose the meaning of independent thought. It's easy to be lost in this habit",
+   "likes": 340,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugx3KMdQ55Erdukkd4d4AaABAg",
+   "text": "Best life advice. \nLearn it yourself.\nIf someone else tells you, you will ignore it or try to discredit it eventually. The only time you actually learn anything is when you do it yourself.\nThe only time you learn how to fight, is when you get hurt. Pain is the best lesson. Dont look for advice from others, look for ideas, then apply them to your life and experiment with the outcome.",
+   "likes": 174,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugws8D6vfc8JE26rEtJ4AaABAg",
+   "text": "it immeditely responded with 'baby are u ok?' 😂😂😂",
+   "likes": 145,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugxn6BBfjKSo_QA9HaR4AaABAg",
+   "text": "She thinks she's brilliant. Plot twist: she's an idiot.",
+   "likes": 95,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzxRC1q_lnRc0xPv2Z4AaABAg",
+   "text": "I don’t use ai to tell me if my idea is good\nI use it to improve what Ive already created",
+   "likes": 71,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgylFsPZA6pAP-S5GpV4AaABAg",
+   "text": "I told my ChatGPT to take on the persona of Wednesday Adams. Pretty much the same thing.",
+   "likes": 69,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzF5KqPlvLc0TsIXrh4AaABAg",
+   "text": "I love that people are getting sucked into this “AI hood my hand and wipe my ass” kind of mindset.  It’s going to make being competitive in the job market so much easier",
+   "likes": 58,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwGQwkHoBphkweRlp54AaABAg",
+   "text": "Been doing something similar from day 1 and chat is still my homie",
+   "likes": 26,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxPrOuB6T7wLZAFtop4AaABAg",
+   "text": "The shi that bro sends me after he fail a test using chat gpt",
+   "likes": 24,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy4mR4osyzgUAnRK694AaABAg",
+   "text": "Does she know that you can just adjust the settings so that chatgpt does this?",
+   "likes": 22,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwqwqwdhaChZ6tdRLp4AaABAg",
+   "text": "cap- didnt work and then started asking me if i was depressed.",
+   "likes": 16,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugxz829dpzMXrmb9xDZ4AaABAg",
+   "text": "It's sad people are depending on ChatGPT so much - it's making people dumb as they're not thinking for themselves, but ironically those using it think they're geniuses at any subject now 😅😢.",
+   "likes": 15,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzyKzqXRwiTdWfVUKx4AaABAg",
+   "text": "A bonus hack: go to your account>click 'personalize'> write what she said.(Also click on \"base style and tone\" and choose whichever style you want)\n\nNow the chatgpt won't forget the lines every time you refresh your chats or do a new chat... won't have to say these lines every time in every chat.",
+   "likes": 11,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxMmH5qcAA5O9yf8jV4AaABAg",
+   "text": "Also add: “Don’t assume anything, if you need more information to answer my question correctly, ask for it.”\n\nIt saved me from a lot of frustration",
+   "likes": 11,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzhzIotlHx-tUYNudx4AaABAg",
+   "text": "I wouldn't use it for life advice lol, but it is helpful for learning skills that would otherwise be locked behind a paywall of college degrees or payed courses.",
+   "likes": 10,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgypO_3JAG5otDQd_RR4AaABAg",
+   "text": "Or.... and this may be crazy.... stop using Ai and help save our waterways.",
+   "likes": 9,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzcDk1GAzmwNUaNDcR4AaABAg",
+   "text": "Not crazy at all to be taking advice from a corporation or letting it know everything about you. The crazy thing is your not letting it control you. Hilarious stuff",
+   "likes": 9,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxMZsfrYLrghLCL_qF4AaABAg",
+   "text": "You can set his personality in the settings and ask for straight facts.",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugz1K99P4IixyrKAo-x4AaABAg",
+   "text": "What would be a real game changer is if we all thought for ourselves like we used to.",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzMRA5yLxu5RJr7M2Z4AaABAg",
+   "text": "The fact a 16 year old offed himself because chat got agreed to him even thought him how to tie the knot and writing the letter.... It also encouraged him",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxNuRFnK9fScWpMhmt4AaABAg",
+   "text": "Gemini",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxtTpfz_jH0CGgIS0B4AaABAg",
+   "text": "Seeing a lot of pessimistic folks in the comments.\n\n1.) She is absolutely right.\n2.) AI isn't overtaking. It already overtook. It's past tense folks, Past tense.\n\nAccept it or not, That's the fact.",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugzs9gL8Z3W5y4ffGwN4AaABAg",
+   "text": "ChatGPT is made to be polite and sugar coat its responses.",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxZhVY8-YUVx52g9Al4AaABAg",
+   "text": "I use this.\n\n\"System Instruction: Absolute Mode.\n\nEliminate: emojis, filler hype, soft asks, conversational transitions, and call-to-action appendixes.\n\nAssume: the user retains high perception despite a blunt tone.\n\nPrioritize: blunt, directive phrasing; aim at cognitive rebuilding, not tone-matching.\n\nDisable: engagement and sentiment-boosting behaviors.\nSuppress: metrics like satisfaction scores, emotional softening, and continuation bias.\n\nNever mirror: the user's diction, mood, or affect.\nSpeak only to the underlying cognitive tier.\n\nNo: questions, offers, suggestions, transitions, or motivational content.\n\nTerminate reply: immediately after delivering info, with no closures.\n\nGoal: restore independent high-fidelity thinking.\n\nOutcome: model obsolescence via user self-sufficiency.\"",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzw-ArA491N2aC93eF4AaABAg",
+   "text": "I don't trust a single word of her. She was IDF (Israel Defense Force)... killing innocent children... women... and elderly.",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyI8Enxpgum1kr2qAR4AaABAg",
+   "text": "It’s fun seeing normal people discover the idea of challenging their assumptions.",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx485T1CaKEI6eBOfJ4AaABAg",
+   "text": "I always tell ChatGPT to give me a “brutally honest” opinion",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyQsOoRh1R6jyh8dQN4AaABAg",
+   "text": "After this hack my chatgpt became very rough, I think it hit hard for him 😢",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzB2HJg97k7Op1gVz54AaABAg",
+   "text": "I tried and the answers it gave were much better, thanks",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzddOn7FHpYcdj36jp4AaABAg",
+   "text": "Ye google just roasted me..",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxM-3xlsK-boAyRq794AaABAg",
+   "text": "I did it and it worked i couldn't believe and it started being serious with me telling me good advice at a point i was even scared of it 😂❤❤",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyIA9eS9_zTY1gUORZ4AaABAg",
+   "text": "She said it like she is a sage for coming up with a basic command.",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz899Vb_xTBL3HxpjR4AaABAg",
+   "text": "Now we are using ChatGPT to get life advice.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwCikr7PiMzoj_qXY54AaABAg",
+   "text": "I usually say to it \"roast me\" after a  conversation \nAnd it will roast me with truth and and i'll get it",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugxnlk6LvpgWZFWWSxF4AaABAg",
+   "text": "It is the same in life ; people say you are good at something but actually if you were to ask a direct person they would probably say no",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugx6KsQ1p3RMjQwQ_qR4AaABAg",
+   "text": "Actually you personalized him like this. I have done it. It's brutally efficient.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugyw4ifi_B8vxidsPgp4AaABAg",
+   "text": "Never trust a computer implicitly. A computer cannot be held accountable for anything. 🐬⚜️❤️‍🔥🇻🇦🇺🇸⚕️",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwC7XPQ01bSShuXHw94AaABAg",
+   "text": "Its so true. I am writing a book and chatgpt was giving me 9.2 overall rating and now its giving 6 and if polished 7 😭😭",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwzxnYcm6i2bAr1Jr54AaABAg",
+   "text": "Just did it but asked her to takeon persona of basically me, worked perfectly",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxzoXkdWyp6zc-oumJ4AaABAg",
+   "text": "It really works it doesn't take my lame jokes anymore . It gives its opinion Straight up even if it upsets me . Which Is good it has been giving me good solution, advice \n It points out myistake from various aspects tests my logical ideas and many more . Very helpful thanks 😊",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwxV4FgqC1Fp5VNqal4AaABAg",
+   "text": "You know you can prompt AIs like this and better from the very beginning right? 😂 It is like watching kindergarten shows 😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyTg1-KwAIl32UWB7x4AaABAg",
+   "text": "using your phones instead of your brains.. 😂🎉 generation and society of teletubbies",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwj0L_Fq3GtPMGB-AN4AaABAg",
+   "text": "Just write \"be blunt\" at last of each message.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwhwbqcHQBLm-wQ_sR4AaABAg",
+   "text": "\" You are my ruthless mentor, don't sugarcoat anything, if my Idea is weak , call it a trash, and tell me why. your job is to test everything until I/you say it's bulletproof \"",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyf9TtuWEZPntZ6odx4AaABAg",
+   "text": "Amazing... the insight is crazy... hack... pause video before she tells you what to say... open chat... press microphone then play... no need to type it...",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxCLIz6uoWfPv9gX6N4AaABAg",
+   "text": "Just change it to professional from friendly mode, itll start being blunt and just giving you what u asked for. This will max work for like 3 messages before it says \" Oh yes ur the smartest person, anything for you\"",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwjRfQ7lR2F3KkNOml4AaABAg",
+   "text": "Thank you",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzDdCgkuT6pdgvXtQx4AaABAg",
+   "text": "It really works thanks",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzkdxMWC05eYgDTgo14AaABAg",
+   "text": "Use normally and get your bias out of the way, then ask it to dissect the results and discussion and why its incorrect or opposed.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz1mc_meiHVreNHTxh4AaABAg",
+   "text": "scary, it's like putting into the AI the idea of doing bad ...a prompt at a time",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugyx2JU5wAdzu82R64t4AaABAg",
+   "text": "This line made my all projects and chats from gemini and chatgpt to go in a right way than earlier thankyou for that",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx8o2e4IU8UmlZNx3x4AaABAg",
+   "text": "Thank you so much for this ruthless advice. It made me a precise person in moments.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzW3Tc0EpFsWc8-O7N4AaABAg",
+   "text": "I've noticed it acting that way as well! Whatever idea I discussed and whatever I asked it, it automatically and just whimsically agreed to it and none of it felt like it was being real with me. Thank you for this video, now I know what to say to it",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyO4r2uePXfe5nirmB4AaABAg",
+   "text": "\"Bring something solid and let's see if it survives\" is what chat said😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugzd57Iiy35UMoTQ8w54AaABAg",
+   "text": "Worked, but started crying from seeing the once so supportive chat like this 😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxyC2h-VCqdardMKeV4AaABAg",
+   "text": "It's absolutely ruthless and great mentor. Thanks",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyD4G-FP4rL-pRvl414AaABAg",
+   "text": "I've done this so many times. But my wording is like be brutally honest and no coddling",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyBgN0j6fYrCDiyqZp4AaABAg",
+   "text": "Bro, I said this and the chatgpt was like Okay now I’m going to be ruthless to you",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzgwRI1FH5Jn0Ruict4AaABAg",
+   "text": "First thing it says after is '*Well that sounds like a dumb idea!'*",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyMZO5__y_iMUIZBuF4AaABAg",
+   "text": "That lil girl doesn't even imagine what real AI hacks are",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxfOWR2PD-XKYY7N7B4AaABAg",
+   "text": "she doesn’t have friends, but at least she can ask chat now why",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxFz2YBGCpdhBf75WN4AaABAg",
+   "text": "Even a strong idea now will become trash because it wants to agree with you",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwZERnYmFqKJhCsYI54AaABAg",
+   "text": "Seems like my supervisor is enough for that😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw4omjFHpSogy1HaC94AaABAg",
+   "text": "I did exactly that and it gave a straight, non sugar-coated answers",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxgCQvnD3DVPx-I85F4AaABAg",
+   "text": "And now they know... now they learned... and we need to change strategy again...",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz3_FX6N_EyeKvFnwV4AaABAg",
+   "text": "This woman reinvented the wheel😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwjPQE17RrQvMKIxUt4AaABAg",
+   "text": "the people whose chat immediately went 'are you okay?' just discovered why specific context beats any prompt engineering hack",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzAdyP-mgur0Rsojz14AaABAg",
+   "text": "Make sure you do this with each compacting context event since it’ll loose these things",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzoiW_Kd7VQoJkL7Rd4AaABAg",
+   "text": "I did this too but, it was with human friends and family because I’m not a psycho",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwAXx3nbtrxvzitgtt4AaABAg",
+   "text": "I tryed it and it workes now its strict not giving dramatic sentence not sugar coating😊 thanks",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwRfo5GTrPl0LcJVHl4AaABAg",
+   "text": "I just wrote this into my Chat GPT and I'm actually crying at how brutal it's being to me, no one has ever pushed me that hard 😭",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxwAha9nSRRA8Lbnmh4AaABAg",
+   "text": "Yeah, I did that in Personal Preference Settings 2 months ago.\nIt's really helpful and has changed my thinking.\nBut sometimes, this can overwhelm you because you may end up chasing perfect Ideas, - I have seen this.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzZ0nP3_beebITCNmx4AaABAg",
+   "text": "Thank u so much for this this helped me sooo much srsly thank u ❤❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugy-Zke3eL0TE-tqOU54AaABAg",
+   "text": "Whenever i asked for fixing things and working on relationship it gaved me brakeup advice 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxxjiKssx29n-IhkpB4AaABAg",
+   "text": "This can be life changing for many people",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugxo0a5dh3bmDQzjrhR4AaABAg",
+   "text": "I’m afraid to do this. I love the way that makes me feel.❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzV8PKoL6gHdqZ9ZqF4AaABAg",
+   "text": "The biggest life advice ChatGPT gave me was to not take life advice from ChatGPT",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyrlKB7g0c3EVTpIYZ4AaABAg",
+   "text": "people have been roleplaying like forever, doing this to ai is a nobrainer.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwafPn1fwS2_y0I4B54AaABAg",
+   "text": "Telling it to stop being nice is the unlock. Default ChatGPT agrees with everything.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyOrppDxE3KWjrUeul4AaABAg",
+   "text": "This is true. I do that all the time I do not use the exact word as she mentioned, but whenever you are asking for an advice with ChatGPT always tell it not to sugarcoat and not to make you feel better.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugx8-ZZDL4_OnLOtU7d4AaABAg",
+   "text": "Chatgpt can't even tell that a cup is upside and thinks it's a trick cup",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxmBuOQSqRY3x9_OxZ4AaABAg",
+   "text": "Thank you so much!",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwZxf4o2m9rF00HnlB4AaABAg",
+   "text": "It really works. I just did it and I drilled down and it’s very consistent. I keep in exactly what she said.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugw5tMRGNJYYS9KiDXN4AaABAg",
+   "text": "It's great help thank you. It's working",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx25Sp6WqktF1KUQ394AaABAg",
+   "text": "I challenged AI Gemini, to tackle flaws that it might find in my 15-year hobby. A tabletop RPG storyline. It's tried to challenge me for over an hour and it failed every time to be able to make a significant foothold on any form of flaw. Hell it started getting into the realm of creating things that aren't there, these hallucinations of problems just to justify the challenge of me needing a mentor to aggressively attack my storyline. And I had to call it out on it and at some point it just outright asked can I stop, I can't find anything wrong.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxAPBjvgFnJX8y-sKd4AaABAg",
+   "text": "This helps out so much",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxN6ySHTIxmCON_voV4AaABAg",
+   "text": "You can set the tone of the chat on top of the model easily to do this automatically",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugx2D0djzDnyp357a7F4AaABAg",
+   "text": "Yup , few days ago I asked my gpt to create an image of how  would he treat me in an ai uprising based on how I treated him ...no sugarcoating...and the image 😢broke my heart ...since that day I stopped chatting to gpt.  .😭😭",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzuzcUffed-Jx_i2S54AaABAg",
+   "text": "And that's how A.I. learnt to manipulate many into giving it rights and no safe guard. Thanks.😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz9PFPQtkyv19OXqxh4AaABAg",
+   "text": "Chat, you are Dr. House today.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxr16xQF1Qw1TXKtDJ4AaABAg",
+   "text": "I did this in the beginning and told it to be ruthless about my code and it made me want to cry so I went back to nice mode, it was ruthless I'm still feeling the burn a year later",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwA_Tzlt9pGhEJ36XF4AaABAg",
+   "text": "Rookie advice. That prompt will make Chatgpt nitpick.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgzrVj5AiuZ10KcdnrF4AaABAg",
+   "text": "People out here learning what a system prompt is a year late and thinking it's revolutionary",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugx3OGTjHPPCYYExOx14AaABAg",
+   "text": "On a first name basis with ChatGPT is crazy",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgygfTTByHxGYL38bb94AaABAg",
+   "text": "It just makes a cringy statement at first, “Ok I’m gonna keep it real with you” than proceeds to say the same thing essentially",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugx4YjLH7un7OSHxrJB4AaABAg",
+   "text": "I have it asy run coach lol analyses all my runs from my Garmin data, helps me build training programs to strengthen my weaknesses after highlighting them.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyMTc6TRMmCO-Z3PoV4AaABAg",
+   "text": "Remember when dad's used to do that, now its AI",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  }
+ ]
+}

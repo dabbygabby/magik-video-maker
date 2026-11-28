@@ -1,0 +1,1048 @@
+{
+  "id": "job-20261126-045244-11",
+  "created": "2026-11-26T04:52:44+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DZddnLvOmMC/",
+    "shortcode": "DZddnLvOmMC",
+    "platform": "instagram",
+    "channel": "speakez",
+    "finder_id": "ig-DZddnLvOmMC",
+    "comments_file": null
+  },
+  "video": {
+    "original_name": "ig-DZddnLvOmMC.mp4",
+    "file": "input/ig-DZddnLvOmMC.mp4",
+    "size": 22955987,
+    "duration": 72.9
+  },
+  "meta": {
+    "creator": "rowancheung",
+    "creator_name": "Rowan Cheung",
+    "views": 1322982,
+    "likes": 91910,
+    "comments": 339,
+    "shares": 29710,
+    "posted": "2026-06-11",
+    "duration": 72.9000015258789,
+    "creator_id": "58394680560",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 2802,
+    "counts_hidden": false,
+    "posted_at": "2026-06-11T21:18:22+00:00",
+    "language": "en",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "rowancheung",
+      "reels_using_it": null,
+      "trend_rank": null,
+      "start_ms": null,
+      "asset_id": null,
+      "can_use": null,
+      "voice_over": false
+    },
+    "collab_with": [],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 167.1,
+    "views_per_day": 7917,
+    "share_rate": 22.5,
+    "like_rate": 69.5,
+    "comment_rate": 0.3,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-26T04:52:57+05:30",
+    "caption": "Hiroki Tomiyasu, a broccoli farmer in Hokkaido, Japan, has automated much of his 100-hectare operation using ChatGPT and Codex, despite having no background in engineering or agriculture.\n\nA former public servant who taught himself to farm, Tomiyasu uses AI to diagnose crop diseases from photos, build remote-control systems for greenhouse vents, integrate satellite vegetation data into field maps, and design farm-management databases.\n\nHe likens the tools to having a skilled engineer constantly available.\n\nBy replacing expensive proprietary machinery and specialized labor with accessible AI, Tomiyasu demonstrates how such technology is lowering barriers for small-scale farmers in rural regions worldwide.\n\nIt’s a glimpse of how AI has the potential to empower people in any field, far beyond the tech world.",
+    "format": "story",
+    "url": "https://www.instagram.com/reel/DZddnLvOmMC/",
+    "format_source": "anatomy",
+    "format_notes": "explainer"
+  },
+  "estimate": {
+    "rounds": 23,
+    "calls": 75,
+    "minutes": 10,
+    "jev_requests": 48
+  },
+  "reel": "reel-042",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:52:49+05:30",
+      "ended": "2026-11-26T04:52:57+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:58:33+05:30",
+      "ended": "2026-11-26T04:58:40+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:58:40+05:30",
+      "ended": "2026-11-26T04:58:41+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:58:42+05:30",
+      "ended": "2026-11-26T05:00:14+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 48,
+      "total": 48,
+      "started": "2026-11-26T04:58:42+05:30",
+      "ended": "2026-11-26T05:00:14+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:00:14+05:30",
+      "ended": "2026-11-26T05:00:14+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 24,
+      "total": 24,
+      "started": "2026-11-26T05:00:14+05:30",
+      "ended": "2026-11-26T05:00:31+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:00:31+05:30",
+      "ended": "2026-11-26T05:01:24+05:30"
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:01:24+05:30",
+      "ended": "2026-11-26T05:01:38+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:01:38+05:30",
+      "ended": "2026-11-26T05:01:38+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:01:38+05:30",
+      "ended": "2026-11-26T05:01:39+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:01:39+05:30",
+      "ended": "2026-11-26T05:01:39+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:01:39+05:30",
+      "ended": "2026-11-26T05:01:39+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "This Japanese farmer with zero engineering experience is using ChatGPT to automate his farm.",
+      "twin_said": "This farmer in Japan has zero engineering experience, but he just automated his farm with AI.",
+      "actual_said": "So this broccoli farmer in northern Japan automated his own",
+      "book_total": 7.02,
+      "twin_total": 7.05,
+      "lead": -0.03
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "farm using AI, and he had zero coding experience.",
+      "twin_said": "farm using AI, and he didn't hire a single engineer.",
+      "actual_said": "farm by writing software, and the craziest part is that he's never",
+      "book_total": 7.15,
+      "twin_total": 7.2,
+      "lead": -0.05
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "written a single line of code in his life. He built it all with AI.",
+      "twin_said": "learned how to code. He built the whole thing using AI tools like",
+      "actual_said": "even studied engineering or even agriculture. Hiroki Tamiyasu",
+      "book_total": 6.71,
+      "twin_total": 6.38,
+      "lead": 0.33
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "took over his family's farm after quitting his office job in Tokyo",
+      "twin_said": "took over his family's farm in Hokkaido, and he",
+      "actual_said": "was a public servant before teaching himself",
+      "book_total": 5.83,
+      "twin_total": 7.23,
+      "lead": -1.4
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "to code using free online tutorials and ChatGPT.",
+      "twin_said": "how to code and taking over his family's farm.",
+      "actual_said": "how to farm. Today, he oversees almost two hundred fifty acres",
+      "book_total": 6.03,
+      "twin_total": 5.95,
+      "lead": 0.08
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "of farmland in Hokkaido, almost entirely by himself.",
+      "twin_said": "of farmland in Hokkaido, almost entirely by himself.",
+      "actual_said": "of broccoli, pumpkins, green onions, and soybeans in Hokkaido.",
+      "book_total": 5.55,
+      "twin_total": 5.72,
+      "lead": -0.17
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "But he says farming in Japan is in serious trouble.",
+      "twin_said": "But he's one of the few young farmers left in Japan.",
+      "actual_said": "Farming at that scale can be brutal. It's physically",
+      "book_total": 5.97,
+      "twin_total": 5.77,
+      "lead": 0.2
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "demanding, the hours are long, and the margins are thin.",
+      "twin_said": "physically demanding, and the hours are long. But Hiroki",
+      "actual_said": "demanding, operationally complex, and hard to staff.",
+      "book_total": 7.57,
+      "twin_total": 7.47,
+      "lead": 0.1
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "But Hiroki found a way around that.",
+      "twin_said": "The average farmer in Japan is now almost 70 years old,",
+      "actual_said": "Normally, automating requires expensive proprietary",
+      "book_total": 5.47,
+      "twin_total": 5.87,
+      "lead": -0.4
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "machinery and big budgets. But Hiroki found another way.",
+      "twin_said": "machinery. But Hiroki decided to build his own.",
+      "actual_said": "machinery and specialized engineers. So Hiroki",
+      "book_total": 6.17,
+      "twin_total": 5.97,
+      "lead": 0.2
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "decided to build it himself, using cheap off-the-shelf parts",
+      "twin_said": "So Hiroki decided to build his own robots using AI.",
+      "actual_said": "turned to ChatGPT, and Codex specifically, instead.",
+      "book_total": 7.2,
+      "twin_total": 7.79,
+      "lead": -0.59
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Despite having no coding experience, he described what he wanted",
+      "twin_said": "He had it write code for a cheap ESP32 board",
+      "actual_said": "He describes it like having an elite engineer always",
+      "book_total": 5.71,
+      "twin_total": 5.64,
+      "lead": 0.07
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "by his side, who he can ask anything at any time.",
+      "twin_said": "by his side, one that never gets tired and never charges overtime.",
+      "actual_said": "by his side. Now he photographs diseased broccoli in the",
+      "book_total": 6.87,
+      "twin_total": 6.72,
+      "lead": 0.15
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "field and asks ChatGPT what's wrong and how to treat it.",
+      "twin_said": "field and asks ChatGPT whether it's a disease and how to treat it.",
+      "actual_said": "field and gets a diagnosis in seconds. He built a bot",
+      "book_total": 6.96,
+      "twin_total": 7.4,
+      "lead": -0.44
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "on LINE that opens and closes his greenhouse vents",
+      "twin_said": "on LINE that manages his workers' shift schedules",
+      "actual_said": "that controls his greenhouse vents remotely through a messaging",
+      "book_total": 8.68,
+      "twin_total": 6.4,
+      "lead": 2.28
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "app. He taps a button and the vents open. He never wrote",
+      "twin_said": "app. And he never wrote a single line of code.",
+      "actual_said": "app. He pulls satellite vegetation data and overlays it",
+      "book_total": 4.99,
+      "twin_total": 4.95,
+      "lead": 0.04
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "on his own field maps to see which plots are struggling.",
+      "twin_said": "on his field maps to spot weak areas.",
+      "actual_said": "on maps of his own fields to judge how each plot",
+      "book_total": 8.8,
+      "twin_total": 8.48,
+      "lead": 0.32
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "is growing, so he knows exactly where to fertilize. And he",
+      "twin_said": "is growing. He's not an engineer, he's a farmer",
+      "actual_said": "is doing, and he even used AI to understand GPS",
+      "book_total": 6.12,
+      "twin_total": 5.89,
+      "lead": 0.23
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "auto-steer systems for his tractor, so he could build his own.",
+      "twin_said": "auto-steer systems for tractors, so he could build one himself.",
+      "actual_said": "auto-steering, then realized he could build a system for himself",
+      "book_total": 9.57,
+      "twin_total": 9.34,
+      "lead": 0.23
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "for a fraction of the price of the expensive commercial ones.",
+      "twin_said": "for just a few hundred thousand yen, a fraction of the cost.",
+      "actual_said": "at a fraction of the cost of buying one. Moral of the story",
+      "book_total": 7.24,
+      "twin_total": 8.3,
+      "lead": -1.06
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "is AI isn't just for tech people. It's for anyone who",
+      "twin_said": "is, AI isn't just for tech people. Anyone can use it",
+      "actual_said": "is that as AI adoption continues to spread, even",
+      "book_total": 5.61,
+      "twin_total": 5.35,
+      "lead": 0.26
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "the most traditional industries like farming are being completely transformed.",
+      "twin_said": "the most traditional industries like farming are being transformed,",
+      "actual_said": "farmers at the most rural corners of the world are gaining these engineering",
+      "book_total": 6.6,
+      "twin_total": 6.54,
+      "lead": 0.06
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 69.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "superpowers that were once reserved for big companies.",
+      "twin_said": "superpowers that used to be reserved for big tech companies.",
+      "actual_said": "skills that were once completely out of reach.",
+      "book_total": 6.89,
+      "twin_total": 7.02,
+      "lead": -0.13
+    },
+    {
+      "round": 23,
+      "hook": false,
+      "t0": 69.0,
+      "t1": 72.9,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Follow for more stories like this.",
+      "twin_said": "And honestly, that's the future I'm most excited about.",
+      "actual_said": "If you wanna stay in the loop with the latest in AI and robotics, follow for more.",
+      "book_total": 4.79,
+      "twin_total": 4.36,
+      "lead": 0.43
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-26T04:52:57+05:30",
+      "text": "Downloaded: @rowancheung, 1,322,982 views, 91,910 likes, 339 comments, 29,710 shares, 1:13"
+    },
+    {
+      "t": "2026-11-26T04:58:40+05:30",
+      "text": "Breakdown done: 72.9 s, 73 screenshots, 230 words"
+    },
+    {
+      "t": "2026-11-26T04:58:41+05:30",
+      "text": "Dealt reel-042: 23 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-26T04:58:54+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:58:56+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:58:56+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:58:56+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:58:58+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:58:59+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:00+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-26T04:59:01+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:05+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:09+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:09+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:11+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:12+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:14+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:15+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:18+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:18+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:22+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:23+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:25+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:25+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:28+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:29+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:29+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:33+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:35+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:36+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:38+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:39+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:41+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:42+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:44+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:46+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:50+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:50+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:51+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:52+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:55+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:55+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:58+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:59:59+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:00:02+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:00:04+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:00:05+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:00:05+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:00:06+05:30",
+      "text": "Round 23, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:00:08+05:30",
+      "text": "Round 23, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:00:10+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:00:14+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:00:14+05:30",
+      "text": "Format: explainer (the note-taker called it: talking-head explainer with B-roll; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-26T05:00:14+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-26T05:00:15+05:30",
+      "text": "Round 7 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:15+05:30",
+      "text": "Round 7 judged: with the rulebook 7.57, without it 7.47"
+    },
+    {
+      "t": "2026-11-26T05:00:15+05:30",
+      "text": "Round 6 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:15+05:30",
+      "text": "Round 6 judged: with the rulebook 5.97, without it 5.77"
+    },
+    {
+      "t": "2026-11-26T05:00:15+05:30",
+      "text": "The opening judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:15+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 7.02, without it 7.05"
+    },
+    {
+      "t": "2026-11-26T05:00:15+05:30",
+      "text": "Round 5 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:15+05:30",
+      "text": "Round 5 judged: with the rulebook 5.55, without it 5.72"
+    },
+    {
+      "t": "2026-11-26T05:00:16+05:30",
+      "text": "Round 4 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:16+05:30",
+      "text": "Round 4 judged: with the rulebook 6.03, without it 5.95"
+    },
+    {
+      "t": "2026-11-26T05:00:16+05:30",
+      "text": "Round 8 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:16+05:30",
+      "text": "Round 8 judged: with the rulebook 5.47, without it 5.87"
+    },
+    {
+      "t": "2026-11-26T05:00:16+05:30",
+      "text": "Round 9 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:16+05:30",
+      "text": "Round 9 judged: with the rulebook 6.17, without it 5.97"
+    },
+    {
+      "t": "2026-11-26T05:00:16+05:30",
+      "text": "Round 11 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:16+05:30",
+      "text": "Round 11 judged: with the rulebook 5.71, without it 5.64"
+    },
+    {
+      "t": "2026-11-26T05:00:22+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:22+05:30",
+      "text": "Round 1 judged: with the rulebook 7.15, without it 7.20"
+    },
+    {
+      "t": "2026-11-26T05:00:23+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:23+05:30",
+      "text": "Round 12 judged: with the rulebook 6.87, without it 6.72"
+    },
+    {
+      "t": "2026-11-26T05:00:23+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:23+05:30",
+      "text": "Round 3 judged: with the rulebook 5.83, without it 7.23"
+    },
+    {
+      "t": "2026-11-26T05:00:24+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:24+05:30",
+      "text": "Round 2 judged: with the rulebook 6.71, without it 6.38"
+    },
+    {
+      "t": "2026-11-26T05:00:24+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:24+05:30",
+      "text": "Round 10 judged: with the rulebook 7.20, without it 7.79"
+    },
+    {
+      "t": "2026-11-26T05:00:24+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:24+05:30",
+      "text": "Round 14 judged: with the rulebook 8.68, without it 6.40"
+    },
+    {
+      "t": "2026-11-26T05:00:24+05:30",
+      "text": "Round 20 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:24+05:30",
+      "text": "Round 20 judged: with the rulebook 5.61, without it 5.35"
+    },
+    {
+      "t": "2026-11-26T05:00:24+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:24+05:30",
+      "text": "Round 13 judged: with the rulebook 6.96, without it 7.40"
+    },
+    {
+      "t": "2026-11-26T05:00:25+05:30",
+      "text": "Round 15 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:25+05:30",
+      "text": "Round 15 judged: with the rulebook 4.99, without it 4.95"
+    },
+    {
+      "t": "2026-11-26T05:00:25+05:30",
+      "text": "Round 23 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:25+05:30",
+      "text": "Round 23 judged: with the rulebook 4.79, without it 4.36"
+    },
+    {
+      "t": "2026-11-26T05:00:25+05:30",
+      "text": "Round 22 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:25+05:30",
+      "text": "Round 22 judged: with the rulebook 6.89, without it 7.02"
+    },
+    {
+      "t": "2026-11-26T05:00:25+05:30",
+      "text": "Round 19 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:00:25+05:30",
+      "text": "Round 19 judged: with the rulebook 7.24, without it 8.30"
+    },
+    {
+      "t": "2026-11-26T05:00:29+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:29+05:30",
+      "text": "Round 16 judged: with the rulebook 8.80, without it 8.48"
+    },
+    {
+      "t": "2026-11-26T05:00:30+05:30",
+      "text": "Round 18 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:30+05:30",
+      "text": "Round 18 judged: with the rulebook 9.57, without it 9.34"
+    },
+    {
+      "t": "2026-11-26T05:00:30+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:30+05:30",
+      "text": "Round 17 judged: with the rulebook 6.12, without it 5.89"
+    },
+    {
+      "t": "2026-11-26T05:00:31+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:00:31+05:30",
+      "text": "Round 21 judged: with the rulebook 6.60, without it 6.54"
+    },
+    {
+      "t": "2026-11-26T05:01:24+05:30",
+      "text": "Anatomy: story, mixed, 14 beats, hook story_in_motion, ending ask"
+    },
+    {
+      "t": "2026-11-26T05:01:24+05:30",
+      "text": "Format: story (from the anatomy; the note-taker's word was explainer)"
+    },
+    {
+      "t": "2026-11-26T05:01:30+05:30",
+      "text": "Media measured: sound, voice and movement"
+    },
+    {
+      "t": "2026-11-26T05:01:38+05:30",
+      "text": "Captions read from screenshots"
+    },
+    {
+      "t": "2026-11-26T05:01:38+05:30",
+      "text": "reel-042: teaches content creation 5%"
+    },
+    {
+      "t": "2026-11-26T05:01:39+05:30",
+      "text": "Scored: lead +0.03"
+    },
+    {
+      "t": "2026-11-26T05:01:39+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-26T05:01:39+05:30",
+      "text": "Research pass not due: 4 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-26T05:01:41+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-26T05:01:44+05:30",
+      "text": "Freed 213.7 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": 0.03,
+    "hook_lead": -0.03,
+    "book_total": 6.65,
+    "twin_total": 6.62,
+    "movements": [],
+    "new_entries": []
+  },
+  "calls_made": 61,
+  "cost_usd": 11.979644,
+  "jev_requests": 38,
+  "jev_tokens": 448950,
+  "jev_cost_usd": 0.018856,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-26T04:52:57+05:30",
+      "views": 1322982,
+      "likes": 91910,
+      "comments": 339,
+      "shares": 29710,
+      "reposts": 2802,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": false,
+  "cleaned": {
+    "at": "2026-11-26T05:01:44+05:30",
+    "freed_mb": 213.7,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

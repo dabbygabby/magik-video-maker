@@ -1,0 +1,1049 @@
+{
+  "id": "job-20261126-045244",
+  "created": "2026-11-26T04:52:44+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.instagram.com/reel/DfSGb2UzB2p/",
+    "shortcode": "DfSGb2UzB2p",
+    "platform": "instagram",
+    "channel": "theredriverr",
+    "finder_id": "ig-DfSGb2UzB2p",
+    "comments_file": null
+  },
+  "video": {
+    "original_name": "ig-DfSGb2UzB2p.mp4",
+    "file": "input/ig-DfSGb2UzB2p.mp4",
+    "size": 14822714,
+    "duration": 68.8
+  },
+  "meta": {
+    "creator": "scarypumpkin07",
+    "creator_name": "Scary Pumpkin",
+    "views": 37363,
+    "likes": 2756,
+    "comments": 29,
+    "shares": 961,
+    "posted": "2026-11-03",
+    "duration": 68.80000305175781,
+    "creator_id": "12164113019",
+    "verified": true,
+    "account_type": "creator",
+    "reposts": 125,
+    "counts_hidden": false,
+    "posted_at": "2026-11-03T14:30:07+00:00",
+    "language": "hi",
+    "has_audio": true,
+    "audio": {
+      "kind": "original",
+      "title": "Original audio",
+      "artist": "scarypumpkin07",
+      "reels_using_it": null,
+      "trend_rank": null,
+      "start_ms": null,
+      "asset_id": null,
+      "can_use": null,
+      "voice_over": false
+    },
+    "collab_with": [
+      "shivshakti_siddeshwar_akhada01"
+    ],
+    "paid_partnership": false,
+    "affiliate": false,
+    "ai_label": null,
+    "remixed": false,
+    "from_template": false,
+    "age_days": 22.4,
+    "views_per_day": 1667,
+    "share_rate": 25.7,
+    "like_rate": 73.8,
+    "comment_rate": 0.8,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-26T04:52:53+05:30",
+    "caption": "Dhutani Masani\n\n#scarypumpkin #dhutanimasaani",
+    "format": "story",
+    "url": "https://www.instagram.com/reel/DfSGb2UzB2p/",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 22,
+    "calls": 72,
+    "minutes": 9,
+    "jev_requests": 46
+  },
+  "reel": "reel-041",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:52:45+05:30",
+      "ended": "2026-11-26T04:52:53+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:54:58+05:30",
+      "ended": "2026-11-26T04:55:06+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:55:06+05:30",
+      "ended": "2026-11-26T04:55:06+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:55:08+05:30",
+      "ended": "2026-11-26T04:56:33+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 46,
+      "total": 46,
+      "started": "2026-11-26T04:55:08+05:30",
+      "ended": "2026-11-26T04:56:33+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:56:33+05:30",
+      "ended": "2026-11-26T04:56:33+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 23,
+      "total": 23,
+      "started": "2026-11-26T04:56:33+05:30",
+      "ended": "2026-11-26T04:56:53+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:56:53+05:30",
+      "ended": "2026-11-26T04:58:16+05:30"
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:58:16+05:30",
+      "ended": "2026-11-26T04:58:27+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:58:27+05:30",
+      "ended": "2026-11-26T04:58:27+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:58:27+05:30",
+      "ended": "2026-11-26T04:58:27+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:58:27+05:30",
+      "ended": "2026-11-26T04:58:27+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:58:27+05:30",
+      "ended": "2026-11-26T04:58:28+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Is masani ko koi baba, koi yogi, koi nath nahi nikal sakta",
+      "twin_said": "Ek ladki ko masani lagi hui thi, bahut pareshan thi.",
+      "actual_said": "मसानी क्या करती है? blood पीती है। अब देखो मैं हूँ या कोई दूसरा",
+      "book_total": 5.41,
+      "twin_total": 5.76,
+      "lead": -0.35
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "कोई भी इंसान हो, उसके शरीर से धीरे धीरे blood खींच लेती है",
+      "twin_said": "जो भी इसकी साधना करेगा, उसको अपना blood देना पड़ेगा।",
+      "actual_said": "बाबा है। चाहे योगी है, चाहे नाथ है, चाहे कोई भी है। भूतनी को कोई भी नहीं हटा",
+      "book_total": 6.68,
+      "twin_total": 6.95,
+      "lead": -0.27
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "सकता। वो जिसके पीछे लग जाती है, उसका खून पी के ही छोड़ती है।",
+      "twin_said": "सकता। वो जिसको पकड़ लेती है ना, उसका खून पी पी के उसको खत्म कर देती है।",
+      "actual_said": "सकता। मैं भी नहीं हटा सकता। कैसे हटेगी? उसको",
+      "book_total": 6.57,
+      "twin_total": 6.59,
+      "lead": -0.02
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "उसको उसका भोग देना पड़ेगा। जो वो माँगती है, वो देना पड़ेगा।",
+      "twin_said": "उसको मनाना पड़ता है। उसको उसका भोग देना पड़ता है, तब जाती है।",
+      "actual_said": "मनाएंगे। उसका भोग प्रसाद देंगे तब",
+      "book_total": 6.83,
+      "twin_total": 6.91,
+      "lead": -0.08
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "जाकर वो हटेगी। वो खुश होगी तो अपने आप चली जाएगी।",
+      "twin_said": "वो खुश होकर अपने आप चली जाएगी।",
+      "actual_said": "उसको हटा सकते हैं। और मेरे जीवन",
+      "book_total": 6.95,
+      "twin_total": 7.33,
+      "lead": -0.38
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "में ऐसे बहुत सारे केस आए हैं, जहाँ",
+      "twin_said": "में ऐसे बहुत सारे केस आए हैं, जहाँ",
+      "actual_said": "में कम से कम मैंने 500 case solve किए हैं ऐसे",
+      "book_total": 6.62,
+      "twin_total": 6.93,
+      "lead": -0.31
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "जहाँ पर लोगों के घर में आत्मा का साया था, और वो चली गई।",
+      "twin_said": "जहाँ पर लोगों को बाधा थी, और वो सब ठीक हो गए।",
+      "actual_said": "भूतनी मसानी के और उसको मना के गंगा माता",
+      "book_total": 6.1,
+      "twin_total": 6.5,
+      "lead": -0.4
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "में विदा किया है। उनको मुक्ति दी है।",
+      "twin_said": "में प्रवाहित किया है। तो ये सब संभव है।",
+      "actual_said": "से या किसी चौका मसानी से उसका भोग देकर",
+      "book_total": 5.83,
+      "twin_total": 5.78,
+      "lead": 0.05
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "उसको वहाँ से विदा किया है, और वो परिवार आज खुश है",
+      "twin_said": "उसको वहाँ से विदा किया है, उस इंसान को छुड़ाया है",
+      "actual_said": "ही मनेगी। वैसे नहीं मनेगी। तो लड़की",
+      "book_total": 6.13,
+      "twin_total": 6.15,
+      "lead": -0.02
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "तो लड़की को वहाँ ले जाकर भोग दिलवाया, तब जाकर वो ठीक हुई।",
+      "twin_said": "तो लड़की को वहाँ ले जाना पड़ेगा, गंगा किनारे।",
+      "actual_said": "को मैंने बोला कि तू एक बार जा, इसके",
+      "book_total": 5.89,
+      "twin_total": 6.12,
+      "lead": -0.23
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "पास जाके इसका भोग लगा के आ, फिर देख।",
+      "twin_said": "इसके नाम से मसानी पे जाके भोग लगा के आ।",
+      "actual_said": "मंदिर जा। मंदिर पर दर्शन कर और मंदिर पर दर्शन करके",
+      "book_total": 6.85,
+      "twin_total": 6.72,
+      "lead": 0.13
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "वहाँ से प्रसाद लेकर आ, और वो प्रसाद उसको खिला दे।",
+      "twin_said": "उसके सामने जाकर खड़ी हो जा, फिर देख वो खुद मान जाएगा।",
+      "actual_said": "पांच नारियल फोड़ के। वो वहाँ पे गई। पांच नारियल फोड़े",
+      "book_total": 5.7,
+      "twin_total": 4.84,
+      "lead": 0.86
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "और जैसे ही पांचवां नारियल फोड़ा, उसकी तबियत ठीक हो गई।",
+      "twin_said": "और जैसे ही पांचवा नारियल फोड़ा, उसके अंदर से",
+      "actual_said": "तो वो 20-30 percent ठीक हो गई।",
+      "book_total": 7.91,
+      "twin_total": 6.25,
+      "lead": 1.66
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "फिर मैंने उसको बोला, अब तू लगातार सात मंगलवार जा।",
+      "twin_said": "फिर मैंने बोला अब दोबारा जा, और इस बार",
+      "actual_said": "फिर मैंने उसको बोला कि भाई तू अपने पति के पास जाना पड़ेगा।",
+      "book_total": 7.66,
+      "twin_total": 7.34,
+      "lead": 0.32
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "वो अपने पति के पास गई, तो पति ने उसको माफ़ कर दिया।",
+      "twin_said": "क्योंकि जो चीज़ है ना, वो तेरे पति के घर से आई है।",
+      "actual_said": "ठीक होना तो पति के पास जाना पड़ेगा। या तो",
+      "book_total": 7.73,
+      "twin_total": 7.66,
+      "lead": 0.07
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "या तो तू पति के पास जा, या तो ये ऐसे ही रहेगी, ठीक नहीं होगी।",
+      "twin_said": "पति को यहाँ लेके आओ, या तो तुम उसके पास जाओ। तभी ठीक होगी।",
+      "actual_said": "तू इस कुलदेवी की तेरी पद्धति को वैसा पूजा पाठ कर या फिर इसकी",
+      "book_total": 5.55,
+      "twin_total": 5.66,
+      "lead": -0.11
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "पूजा बंद कर दे, इसको वापस मायके भेज दे। तब जाके वो ठीक हुई।",
+      "twin_said": "या फिर इसकी पूजा बंद कर, इसको तेरे पति के घर वापस छोड़ के आ।",
+      "actual_said": "साधना कर। अब उसका कहना क्या था कि गुरुजी देखो मैं तो",
+      "book_total": 6.08,
+      "twin_total": 6.51,
+      "lead": -0.43
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 54.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "नहीं मानती ये सब। मेरे पति ही पूजा पाठ नहीं करते, तो मैं कैसे करूँ?",
+      "twin_said": "इन सब चीजों को मानती ही नहीं हूं, मुझे पूजा पाठ नहीं आता।",
+      "actual_said": "बलि नहीं दे सकती। मैंने कहा फिर तू इसको मना।",
+      "book_total": 5.34,
+      "twin_total": 6.79,
+      "lead": -1.45
+    },
+    {
+      "round": 18,
+      "hook": false,
+      "t0": 54.0,
+      "t1": 57.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "अगर वो मान जाती है तो ठीक है, नहीं तो वो लेके जाएगी।",
+      "twin_said": "कि माँ मैं बलि नहीं दे सकती, मैं तुझे सात्विक भोग लगाऊंगी।",
+      "actual_said": "फिर मैंने उसको साधना दी 45 दिन की एक बार",
+      "book_total": 6.99,
+      "twin_total": 6.56,
+      "lead": 0.43
+    },
+    {
+      "round": 19,
+      "hook": false,
+      "t0": 57.0,
+      "t1": 60.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "एक बार भोग लगाना है, खीर पूरी का, रोज़ रात को।",
+      "twin_said": "एक बार तू इसको मना ले, फिर देख क्या होता है।",
+      "actual_said": "दी, दोबारा दी, तीन बार दी। उसके बाद जब वो 90 दिन",
+      "book_total": 5.83,
+      "twin_total": 5.33,
+      "lead": 0.5
+    },
+    {
+      "round": 20,
+      "hook": false,
+      "t0": 60.0,
+      "t1": 63.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "की साधना पूरी हुई, तब जाके उसको सिद्धि मिली।",
+      "twin_said": "की साधना पूरी हुई, तब जाकर वो मानी और बलि दे दी।",
+      "actual_said": "साधना कर ली ना, इसे 45-45 दिन की साधना कर ली। तब जाके",
+      "book_total": 6.99,
+      "twin_total": 6.67,
+      "lead": 0.32
+    },
+    {
+      "round": 21,
+      "hook": false,
+      "t0": 63.0,
+      "t1": 66.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "उसको वो सिद्धि प्राप्त हुई, उसको अनुभव होने लगे। फिर उसने",
+      "twin_said": "तब जाके उसको सिद्धि मिली, उसको दर्शन हुए।",
+      "actual_said": "मनाया। मैंने उसका एक अनुष्ठान किया। पूरा तरीके से अनुष्ठान",
+      "book_total": 6.42,
+      "twin_total": 6.45,
+      "lead": -0.03
+    },
+    {
+      "round": 22,
+      "hook": false,
+      "t0": 66.0,
+      "t1": 68.8,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "किया, विधि-विधान से। उसके बाद वो प्रसन्न हुई और",
+      "twin_said": "किया, उसके बाद वो मेरे सामने प्रकट हुई।",
+      "actual_said": "करने के बाद तब जाके वो relief हुई।",
+      "book_total": 7.13,
+      "twin_total": 7.51,
+      "lead": -0.38
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-26T04:52:53+05:30",
+      "text": "Downloaded: @scarypumpkin07, 37,363 views, 2,756 likes, 29 comments, 961 shares, 1:09"
+    },
+    {
+      "t": "2026-11-26T04:55:06+05:30",
+      "text": "Breakdown done: 68.8 s, 69 screenshots, 240 words"
+    },
+    {
+      "t": "2026-11-26T04:55:06+05:30",
+      "text": "Dealt reel-041: 22 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-26T04:55:18+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:18+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:20+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:22+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:22+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:22+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-26T04:55:22+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:23+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:29+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:32+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:33+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:34+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:35+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:37+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:38+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:39+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:41+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:46+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:47+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:48+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:48+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:49+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:51+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:53+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:53+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:55:59+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:00+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:02+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:03+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:03+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:04+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:05+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:09+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:13+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:13+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:14+05:30",
+      "text": "Round 19, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:16+05:30",
+      "text": "Round 18, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:18+05:30",
+      "text": "Round 19, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:18+05:30",
+      "text": "Round 18, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:19+05:30",
+      "text": "Round 20, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:19+05:30",
+      "text": "Round 20, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:24+05:30",
+      "text": "Round 21, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:27+05:30",
+      "text": "Round 21, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:28+05:30",
+      "text": "Round 22, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:29+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:30+05:30",
+      "text": "Round 22, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:33+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T04:56:33+05:30",
+      "text": "Format: story (the note-taker called it: podcast clip, talking-head story; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-26T04:56:33+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-26T04:56:34+05:30",
+      "text": "Round 4 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T04:56:34+05:30",
+      "text": "Round 4 judged: with the rulebook 6.95, without it 7.33"
+    },
+    {
+      "t": "2026-11-26T04:56:35+05:30",
+      "text": "Round 6 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T04:56:35+05:30",
+      "text": "Round 6 judged: with the rulebook 6.10, without it 6.50"
+    },
+    {
+      "t": "2026-11-26T04:56:35+05:30",
+      "text": "Round 3 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T04:56:35+05:30",
+      "text": "Round 3 judged: with the rulebook 6.83, without it 6.91"
+    },
+    {
+      "t": "2026-11-26T04:56:35+05:30",
+      "text": "Round 5 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T04:56:35+05:30",
+      "text": "Round 5 judged: with the rulebook 6.62, without it 6.93"
+    },
+    {
+      "t": "2026-11-26T04:56:35+05:30",
+      "text": "Round 8 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T04:56:35+05:30",
+      "text": "Round 8 judged: with the rulebook 6.13, without it 6.15"
+    },
+    {
+      "t": "2026-11-26T04:56:35+05:30",
+      "text": "Round 7 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T04:56:35+05:30",
+      "text": "Round 7 judged: with the rulebook 5.83, without it 5.78"
+    },
+    {
+      "t": "2026-11-26T04:56:39+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:39+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 5.41, without it 5.76"
+    },
+    {
+      "t": "2026-11-26T04:56:41+05:30",
+      "text": "Round 14 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-26T04:56:41+05:30",
+      "text": "Round 14 judged: with the rulebook 7.73, without it 7.66"
+    },
+    {
+      "t": "2026-11-26T04:56:42+05:30",
+      "text": "Round 15 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-26T04:56:42+05:30",
+      "text": "Round 15 judged: with the rulebook 5.55, without it 5.66"
+    },
+    {
+      "t": "2026-11-26T04:56:42+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:42+05:30",
+      "text": "Round 9 judged: with the rulebook 5.89, without it 6.12"
+    },
+    {
+      "t": "2026-11-26T04:56:44+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:44+05:30",
+      "text": "Round 2 judged: with the rulebook 6.57, without it 6.59"
+    },
+    {
+      "t": "2026-11-26T04:56:45+05:30",
+      "text": "Round 18 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-26T04:56:45+05:30",
+      "text": "Round 18 judged: with the rulebook 6.99, without it 6.56"
+    },
+    {
+      "t": "2026-11-26T04:56:45+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:45+05:30",
+      "text": "Round 11 judged: with the rulebook 5.70, without it 4.84"
+    },
+    {
+      "t": "2026-11-26T04:56:45+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:45+05:30",
+      "text": "Round 1 judged: with the rulebook 6.68, without it 6.95"
+    },
+    {
+      "t": "2026-11-26T04:56:45+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:45+05:30",
+      "text": "Round 13 judged: with the rulebook 7.66, without it 7.34"
+    },
+    {
+      "t": "2026-11-26T04:56:46+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:46+05:30",
+      "text": "Round 10 judged: with the rulebook 6.85, without it 6.72"
+    },
+    {
+      "t": "2026-11-26T04:56:46+05:30",
+      "text": "Round 22 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T04:56:46+05:30",
+      "text": "Round 22 judged: with the rulebook 7.13, without it 7.51"
+    },
+    {
+      "t": "2026-11-26T04:56:46+05:30",
+      "text": "Round 20 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-26T04:56:46+05:30",
+      "text": "Round 20 judged: with the rulebook 6.99, without it 6.67"
+    },
+    {
+      "t": "2026-11-26T04:56:47+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:47+05:30",
+      "text": "Round 12 judged: with the rulebook 7.91, without it 6.25"
+    },
+    {
+      "t": "2026-11-26T04:56:52+05:30",
+      "text": "Round 21 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:52+05:30",
+      "text": "Round 21 judged: with the rulebook 6.42, without it 6.45"
+    },
+    {
+      "t": "2026-11-26T04:56:52+05:30",
+      "text": "Round 17 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:52+05:30",
+      "text": "Round 17 judged: with the rulebook 5.34, without it 6.79"
+    },
+    {
+      "t": "2026-11-26T04:56:52+05:30",
+      "text": "Round 19 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:52+05:30",
+      "text": "Round 19 judged: with the rulebook 5.83, without it 5.33"
+    },
+    {
+      "t": "2026-11-26T04:56:53+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T04:56:53+05:30",
+      "text": "Round 16 judged: with the rulebook 6.08, without it 6.51"
+    },
+    {
+      "t": "2026-11-26T04:58:16+05:30",
+      "text": "Anatomy: story, mixed, 11 beats, hook question, ending payoff"
+    },
+    {
+      "t": "2026-11-26T04:58:20+05:30",
+      "text": "Media measured: sound, voice and movement"
+    },
+    {
+      "t": "2026-11-26T04:58:27+05:30",
+      "text": "Captions read from screenshots"
+    },
+    {
+      "t": "2026-11-26T04:58:27+05:30",
+      "text": "reel-041: teaches content creation 2%"
+    },
+    {
+      "t": "2026-11-26T04:58:27+05:30",
+      "text": "E89: active to retired (net -14.0 (0 wins, 14 losses), lost on 2 reels and won on 0: plainly wrong)"
+    },
+    {
+      "t": "2026-11-26T04:58:27+05:30",
+      "text": "E94: active to retired (lost on 3 reels and won on 0; net -3.0 (0 wins, 3 losses))"
+    },
+    {
+      "t": "2026-11-26T04:58:27+05:30",
+      "text": "E97: active to retired (net -11.0 (0 wins, 11 losses), lost on 2 reels and won on 0: plainly wrong)"
+    },
+    {
+      "t": "2026-11-26T04:58:27+05:30",
+      "text": "Scored: lead +0.00"
+    },
+    {
+      "t": "2026-11-26T04:58:27+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-26T04:58:28+05:30",
+      "text": "Research pass not due: 3 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-26T04:58:30+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-26T04:58:32+05:30",
+      "text": "Freed 163.1 MB: full-size screenshots, screenshot size, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots, the video"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": 0.0,
+    "hook_lead": -0.35,
+    "book_total": 6.49,
+    "twin_total": 6.49,
+    "movements": [
+      {
+        "id": "E89",
+        "statement": "In a problem-and-fix chain, each new problem is a direct side effect of the fix just given, and it comes at a cost to the subject. A player can predict the next problem by asking what the last fix breaks. Examples of the shape: [added heat] leads to [overheating], [added food] leads to [thirst], [shipping fast] leads to [being copied].",
+        "from": "active",
+        "to": "retired",
+        "why": "net -14.0 (0 wins, 14 losses), lost on 2 reels and won on 0: plainly wrong"
+      },
+      {
+        "id": "E94",
+        "statement": "In a talking-head reel, a picture of the hook's object (a graph, an example ad, a grid of reels, a screenshot) appears above the speaker's head within the first 1.5 s, while the hook sentence is still being spoken. The speaker points at it or calls it 'this'.",
+        "from": "active",
+        "to": "retired",
+        "why": "lost on 3 reels and won on 0; net -3.0 (0 wins, 3 losses)"
+      },
+      {
+        "id": "E97",
+        "statement": "Within the first third, the speaker states the view most viewers hold (the obvious advice, or what 'everyone' does) and in the very next line flips it with a 'but' or 'it's not X, it's Y'. A player can predict that the line after any stated common view is its contradiction.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -11.0 (0 wins, 11 losses), lost on 2 reels and won on 0: plainly wrong"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 59,
+  "cost_usd": 10.231558,
+  "jev_requests": 39,
+  "jev_tokens": 453571,
+  "jev_cost_usd": 0.019049,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-26T04:52:53+05:30",
+      "views": 37363,
+      "likes": 2756,
+      "comments": 29,
+      "shares": 961,
+      "reposts": 125,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": false,
+  "cleaned": {
+    "at": "2026-11-26T04:58:32+05:30",
+    "freed_mb": 163.1,
+    "removed": [
+      "full-size screenshots",
+      "screenshot size",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots",
+      "the video"
+    ],
+    "dry_run": false
+  }
+}

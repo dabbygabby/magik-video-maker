@@ -1,0 +1,712 @@
+{
+  "reel": "reel-041",
+  "version": 1,
+  "made": "2026-11-26T04:58:16+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 82.1,
+  "cost_usd": 0.5812,
+  "screenshots_sent": 69,
+  "format": "story",
+  "production": "mixed",
+  "genre": "horror",
+  "measured": {
+    "duration_s": 68.8,
+    "words": 240,
+    "words_per_second": 3.49,
+    "words_per_second_by_third": [
+      3.44,
+      3.36,
+      3.66
+    ],
+    "first_word_s": 0.14,
+    "hook_words": "मसानी क्या करती है? blood पीती है। अब देखो मैं हूँ या कोई दूसरा",
+    "words_in_first_3s": 14,
+    "silences": 14,
+    "longest_silence_s": 1.58,
+    "silent_share": 0.21,
+    "silent_tail_s": 0.14,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "hin",
+    "picture": {
+      "seconds": 69,
+      "big_changes": 16,
+      "change_seconds": [
+        5,
+        6,
+        11,
+        14,
+        21,
+        23,
+        29,
+        30,
+        31,
+        33,
+        37,
+        38,
+        47,
+        49,
+        57,
+        60
+      ],
+      "changes_per_10s": 2.32,
+      "longest_still_s": 2,
+      "mean_difference": 25.7
+    }
+  },
+  "read": {
+    "format": "story",
+    "format_detail": "Podcast clip: a guru on camera explains what a spirit called 'masani' is and how it can only be appeased, then tells one case story of a woman cured through offerings and long rituals. AI-made devotional pictures are cut in as b-roll.",
+    "production": "mixed",
+    "genre": "horror",
+    "topic": "How a guru says a female spirit (bhootni/masani) is removed by appeasing it, shown through one woman's case",
+    "audience": "Hindi-speaking viewers interested in ghosts, the occult and spiritual remedies",
+    "hook": {
+      "said": "मसानी क्या करती है? blood पीती है। अब देखो मैं हूँ या कोई दूसरा बाबा है।",
+      "on_screen": "धूतानी मसानी",
+      "picture": "Bearded guru in white with pearl necklaces at a podcast mic, with a Halloween pumpkin and a skull on the shelf behind him",
+      "type": "question",
+      "promise": "What a masani is and how it can (or cannot) be removed",
+      "promise_clear_at": 7.8
+    },
+    "first_proof": {
+      "t": 14.5,
+      "what": "Claims he has solved at least 500 such cases; '500' appears on screen"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 1.6,
+        "role": "hook",
+        "what": "Asks what a masani does and answers: it drinks blood",
+        "picture": "Guru talking head with caption 'धूतानी मसानी'"
+      },
+      {
+        "t0": 1.6,
+        "t1": 7.2,
+        "role": "turn",
+        "what": "No baba, yogi or nath can remove her, not even him",
+        "picture": "same, with a brief fade at 5s"
+      },
+      {
+        "t0": 7.2,
+        "t1": 12.9,
+        "role": "explain",
+        "what": "How she is removed: appease her and give her food offerings",
+        "picture": "Caption goes; cut to an AI image of a plate of offerings at 11s"
+      },
+      {
+        "t0": 12.9,
+        "t1": 19.3,
+        "role": "proof",
+        "what": "Says he has solved at least 500 such cases",
+        "picture": "Back on the guru with '500' on screen"
+      },
+      {
+        "t0": 19.3,
+        "t1": 25.2,
+        "role": "explain",
+        "what": "She is appeased only with an offering at Ganga Mata or a masani shrine",
+        "picture": "AI image of a woman praying at the river at 21s, then back on the guru"
+      },
+      {
+        "t0": 25.2,
+        "t1": 36.1,
+        "role": "story",
+        "what": "Told the girl to go to the temple and break five coconuts; she did",
+        "picture": "Guru, then an AI image of a Kali idol with coconuts from 33s"
+      },
+      {
+        "t0": 36.1,
+        "t1": 39.3,
+        "role": "story",
+        "what": "She got 20-30 percent better",
+        "picture": "Back on the guru"
+      },
+      {
+        "t0": 39.3,
+        "t1": 49.1,
+        "role": "story",
+        "what": "Told her to go to her husband and worship the family goddess or do a sadhana",
+        "picture": "Guru; AI image of a woman praying with offerings at 47s"
+      },
+      {
+        "t0": 49.1,
+        "t1": 54.4,
+        "role": "turn",
+        "what": "She refused to make an animal sacrifice, so he told her to appease the spirit",
+        "picture": "Back on the guru"
+      },
+      {
+        "t0": 54.4,
+        "t1": 63.5,
+        "role": "story",
+        "what": "Gave her 45-day sadhanas several times; after 90 days the spirit was appeased",
+        "picture": "AI image of a female ascetic with a skull and a fire at 57s, then the guru"
+      },
+      {
+        "t0": 63.5,
+        "t1": 68.8,
+        "role": "payoff",
+        "what": "After he performed a full ritual, she finally got relief",
+        "picture": "Guru talking head"
+      }
+    ],
+    "turns": [
+      {
+        "t": 5.2,
+        "kind": "contrast",
+        "what": "No one can remove a bhootni, not even him"
+      },
+      {
+        "t": 7.3,
+        "kind": "question",
+        "what": "So how does she leave? By being appeased"
+      },
+      {
+        "t": 14.5,
+        "kind": "escalation",
+        "what": "The 500 cases claim"
+      },
+      {
+        "t": 26.6,
+        "kind": "so",
+        "what": "Moves into one woman's case"
+      },
+      {
+        "t": 37.6,
+        "kind": "reveal",
+        "what": "Only 20-30 percent better"
+      },
+      {
+        "t": 49.1,
+        "kind": "but",
+        "what": "She will not make a sacrifice"
+      },
+      {
+        "t": 67.4,
+        "kind": "reveal",
+        "what": "Final relief after the ritual"
+      }
+    ],
+    "payoff": {
+      "t": 68.1,
+      "what": "After 90 days of sadhana and a full ritual, the woman got relief"
+    },
+    "retention_devices": [
+      {
+        "t": 0.1,
+        "device": "question_to_viewer",
+        "what": "Opens with 'what does a masani do?'"
+      },
+      {
+        "t": 7.3,
+        "device": "open_loop",
+        "what": "'How will she leave?' is asked, then answered after a pause"
+      },
+      {
+        "t": 11,
+        "device": "new_visual",
+        "what": "AI image of offerings"
+      },
+      {
+        "t": 16,
+        "device": "reveal",
+        "what": "'500' shown on screen"
+      },
+      {
+        "t": 21,
+        "device": "new_visual",
+        "what": "AI image of a river prayer"
+      },
+      {
+        "t": 33,
+        "device": "new_visual",
+        "what": "AI image of a Kali idol with coconuts"
+      },
+      {
+        "t": 37.6,
+        "device": "open_loop",
+        "what": "Only partly cured, so the story goes on"
+      },
+      {
+        "t": 47,
+        "device": "new_visual",
+        "what": "AI image of a woman praying"
+      },
+      {
+        "t": 57,
+        "device": "new_visual",
+        "what": "Dark AI image of an ascetic with a skull"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "धूतानी मसानी Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "धूतानी मसानी Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "धूतानी मसानी Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "धूतानी मसानी Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "धूतानी मसानी Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "धूतानी मसानी Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "धूतानी मसानी Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "धूतानी मसानी Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "धूतानी मसानी Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 13,
+        "face": false,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "500 Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "500 Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "500 Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "500 Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "other"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 63,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 65,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 67,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      },
+      {
+        "t": 68,
+        "face": true,
+        "text": "Scary Pumpkin",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "labels",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "There are no sound tags in the transcript. It is one man speaking Hindi with some English words mixed in, in a podcast setting."
+    },
+    "ending": {
+      "type": "payoff",
+      "last_line": "अनुष्ठान करने के बाद तब जाके वो relief हुई।",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "fear",
+      "curiosity",
+      "awe",
+      "relief"
+    ],
+    "structure": "A scary question, then a claim that nobody can remove the spirit, then the method (appease it), then a credibility number, then one case told step by step with partial progress and a setback, then the cure",
+    "notable": [
+      "It opens with a short question answered by a shocking line (it drinks blood)",
+      "The speaker says even he cannot remove the spirit, which builds tension before he gives the method",
+      "A single big number is put on screen as a credibility claim",
+      "AI-made devotional pictures are cut in every 10-12 seconds to break up a single talking head",
+      "The case story moves forward in steps (temple, 20-30% better, refusal, 90 days, ritual) and holds the relief back until the last word"
+    ]
+  },
+  "derived": {
+    "face_share": 0.96,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 10,
+    "beats": 11,
+    "beat_length_s": 6.25,
+    "roles": {
+      "hook": 1,
+      "turn": 2,
+      "explain": 2,
+      "proof": 1,
+      "story": 4,
+      "payoff": 1
+    },
+    "turns": 7,
+    "turns_per_min": 6.1,
+    "devices_per_min": 7.85,
+    "promise_clear_s": 7.8,
+    "first_proof_s": 14.5,
+    "payoff_position": 0.99
+  }
+}

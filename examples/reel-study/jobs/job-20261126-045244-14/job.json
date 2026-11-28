@@ -1,0 +1,733 @@
+{
+  "id": "job-20261126-045244-14",
+  "created": "2026-11-26T04:52:44+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.youtube.com/shorts/slVERuaVcY8",
+    "shortcode": "yt-slVERuaVcY8",
+    "platform": "youtube",
+    "channel": "speakez",
+    "finder_id": "yt-slVERuaVcY8",
+    "comments_file": "/Users/saurabhdabral/Desktop/remotion.nosync/examples/reel-study/finder/speakez/comments/yt-slVERuaVcY8.json"
+  },
+  "video": {
+    "original_name": "yt-slVERuaVcY8.mp4",
+    "file": "input/yt-slVERuaVcY8.mp4",
+    "size": 3001297,
+    "duration": 39.89
+  },
+  "meta": {
+    "platform": "youtube",
+    "video_id": "slVERuaVcY8",
+    "creator": "SetupSpawn",
+    "creator_name": "Matty McTech",
+    "creator_id": "UC51UPs8iqgC6ugVROBcUQEQ",
+    "creator_url": "https://www.youtube.com/@SetupSpawn",
+    "subscribers": 1490000,
+    "verified": true,
+    "views": 1898154,
+    "likes": 66229,
+    "comments": 1400,
+    "shares": null,
+    "reposts": null,
+    "posted": "2026-11-11",
+    "posted_at": "2026-11-11T23:47:09+00:00",
+    "language": "ar",
+    "captions_orig": [
+      "ar",
+      "bn",
+      "de",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "it",
+      "iw",
+      "ja",
+      "ko",
+      "ml",
+      "nl",
+      "pa",
+      "pl",
+      "pt",
+      "ru",
+      "ta",
+      "te",
+      "uk"
+    ],
+    "duration": 40,
+    "title": "Turn your television into the 90s",
+    "tags": [],
+    "categories": [
+      "Science & Technology"
+    ],
+    "media_type": "short",
+    "thumbnail": "https://i.ytimg.com/vi/slVERuaVcY8/maxresdefault.jpg",
+    "width": 360,
+    "height": 640,
+    "age_days": 14.0,
+    "views_per_day": 135582,
+    "share_rate": null,
+    "like_rate": 34.9,
+    "comment_rate": 0.7,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-26T04:53:06+05:30",
+    "caption": "Turn your TV into what it was like during the 90s\n\nWhat will you search for? This Roku app changes your tv into a retro tv guide. It can also work with fire stick and android but requires some extra work.\n\n#roku #television #technology",
+    "format": "demo",
+    "url": "https://www.youtube.com/shorts/slVERuaVcY8",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 12,
+    "calls": 42,
+    "minutes": 6,
+    "jev_requests": 26
+  },
+  "reel": "reel-045",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:53:03+05:30",
+      "ended": "2026-11-26T04:53:06+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:10:10+05:30",
+      "ended": "2026-11-26T05:10:13+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:10:13+05:30",
+      "ended": "2026-11-26T05:10:13+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:10:16+05:30",
+      "ended": "2026-11-26T05:11:03+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 26,
+      "total": 26,
+      "started": "2026-11-26T05:10:16+05:30",
+      "ended": "2026-11-26T05:11:03+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:11:03+05:30",
+      "ended": "2026-11-26T05:11:04+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 13,
+      "total": 13,
+      "started": "2026-11-26T05:11:04+05:30",
+      "ended": "2026-11-26T05:11:19+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:11:19+05:30",
+      "ended": "2026-11-26T05:11:53+05:30"
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:11:53+05:30",
+      "ended": "2026-11-26T05:12:01+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:12:01+05:30",
+      "ended": "2026-11-26T05:12:02+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:12:02+05:30",
+      "ended": "2026-11-26T05:12:02+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:12:02+05:30",
+      "ended": "2026-11-26T05:12:02+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:12:02+05:30",
+      "ended": "2026-11-26T05:12:02+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "If you have a Roku TV, you need this free app.",
+      "twin_said": "If you have a Roku TV, you need to download this free app.",
+      "actual_said": "I was today years old when I found this out. Did you know if you have a Roku",
+      "book_total": 2.96,
+      "twin_total": 3.0,
+      "lead": -0.04
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "TV, you can watch hundreds of free live TV channels? All you have to do is",
+      "twin_said": "you get hundreds of free live TV channels? All you have to do is",
+      "actual_said": "TV and you go to the search bar and you search for Backwin,",
+      "book_total": 3.26,
+      "twin_total": 3.96,
+      "lead": -0.7
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "it brings up this channel that plays old TV from the nineties",
+      "twin_said": "you get access to this free channel that plays",
+      "actual_said": "and then you go over to this app and you click on",
+      "book_total": 5.89,
+      "twin_total": 6.17,
+      "lead": -0.28
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "it, and it's a free channel that plays old cartoons with the original commercials,",
+      "twin_said": "BackWhen TV, and it plays old VHS recordings of cartoons with the original commercials",
+      "actual_said": "it, and then you add the app, it will turn your TV into what it",
+      "book_total": 5.89,
+      "twin_total": 7.02,
+      "lead": -1.13
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "looked like back in the 90s, with all your old Saturday morning cartoons",
+      "twin_said": "looked like back in the 90s, with Saturday morning cartoons and all",
+      "actual_said": "was like watching TV back in the '90s. You'll be able to scroll",
+      "book_total": 8.42,
+      "twin_total": 7.55,
+      "lead": 0.87
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "through all the channels, Cartoon Network, Nickelodeon, and watch all the shows you grew up with",
+      "twin_said": "through the guide and watch all your favorite '90s shows",
+      "actual_said": "through this classic TV retro guide and find old school cartoons",
+      "book_total": 8.14,
+      "twin_total": 9.23,
+      "lead": -1.09
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "like CatDog and The Fairly OddParents, and even old commercials from back in the day.",
+      "twin_said": "like CatDog, Drake and Josh, and even the old school commercials.",
+      "actual_said": "like CatDog, Drake & Josh, and I got The Smurfs on",
+      "book_total": 6.04,
+      "twin_total": 8.16,
+      "lead": -2.12
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "right now. It's totally free, no ads, no accounts. Just go to",
+      "twin_said": "right now. It even has the old commercial breaks, just like",
+      "actual_said": "right now. They even got some of my favorite shows from back in the day, like Mr. Rogers'",
+      "book_total": 4.68,
+      "twin_total": 5.11,
+      "lead": -0.43
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Neighborhood, Reading Rainbow, and even Captain Kangaroo.",
+      "twin_said": "Neighborhood, Reading Rainbow, and The Magic School Bus.",
+      "actual_said": "Neighborhood and Reading Rainbow. It's got music videos and",
+      "book_total": 7.46,
+      "twin_total": 8.08,
+      "lead": -0.62
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "old commercials from the 80s and 90s. And the best part,",
+      "twin_said": "old MTV from the 80s and 90s, all completely free.",
+      "actual_said": "old school MTV when it was actually music television.",
+      "book_total": 5.12,
+      "twin_total": 7.62,
+      "lead": -2.5
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "And the best part is it's completely free, no subscription.",
+      "twin_said": "And the best part is it's completely free.",
+      "actual_said": "Old school movie channels. But my favorite might be these ad channels",
+      "book_total": 4.34,
+      "twin_total": 5.21,
+      "lead": -0.87
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "that just play old commercials from the fifties all the way to the nineties.",
+      "twin_said": "that just play old commercials from the fifties all the way to the nineties.",
+      "actual_said": "where you can select one of the decades, and when you click Okay, and now you can watch",
+      "book_total": 6.88,
+      "twin_total": 6.21,
+      "lead": 0.67
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.89,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "commercials from the nineties all day long. It's so nostalgic.",
+      "twin_said": "commercials from the 1990s all day long. It's so nostalgic.",
+      "actual_said": "commercials from what it was like in that decade. Who remembers Tim the Toolman Taylor?",
+      "book_total": 8.04,
+      "twin_total": 8.21,
+      "lead": -0.17
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-26T04:53:06+05:30",
+      "text": "Downloaded: @SetupSpawn, 1,898,154 views, 66,229 likes, 1,400 comments, 0:40"
+    },
+    {
+      "t": "2026-11-26T05:10:13+05:30",
+      "text": "Breakdown done: 39.9 s, 40 screenshots, 174 words"
+    },
+    {
+      "t": "2026-11-26T05:10:13+05:30",
+      "text": "Dealt reel-045: 12 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-26T05:10:28+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:29+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-26T05:10:29+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:30+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:31+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:32+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:32+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:33+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:39+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:40+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:40+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:45+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:45+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:47+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:47+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:51+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:52+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:52+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:52+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:56+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:59+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:10:59+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:11:01+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:11:01+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:11:01+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:11:03+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:11:03+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:11:03+05:30",
+      "text": "Format: demo (the note-taker called it: screen demo with voiceover; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-26T05:11:04+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-26T05:11:04+05:30",
+      "text": "Round 6 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:11:04+05:30",
+      "text": "Round 6 judged: with the rulebook 6.04, without it 8.16"
+    },
+    {
+      "t": "2026-11-26T05:11:05+05:30",
+      "text": "Round 4 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:11:05+05:30",
+      "text": "Round 4 judged: with the rulebook 8.42, without it 7.55"
+    },
+    {
+      "t": "2026-11-26T05:11:05+05:30",
+      "text": "Round 8 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:11:05+05:30",
+      "text": "Round 8 judged: with the rulebook 7.46, without it 8.08"
+    },
+    {
+      "t": "2026-11-26T05:11:06+05:30",
+      "text": "Round 10 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:11:06+05:30",
+      "text": "Round 10 judged: with the rulebook 4.34, without it 5.21"
+    },
+    {
+      "t": "2026-11-26T05:11:11+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:11:11+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 2.96, without it 3.00"
+    },
+    {
+      "t": "2026-11-26T05:11:12+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:11:12+05:30",
+      "text": "Round 3 judged: with the rulebook 5.89, without it 7.02"
+    },
+    {
+      "t": "2026-11-26T05:11:13+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:11:13+05:30",
+      "text": "Round 5 judged: with the rulebook 8.14, without it 9.23"
+    },
+    {
+      "t": "2026-11-26T05:11:14+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:11:14+05:30",
+      "text": "Round 7 judged: with the rulebook 4.68, without it 5.11"
+    },
+    {
+      "t": "2026-11-26T05:11:14+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:11:14+05:30",
+      "text": "Round 9 judged: with the rulebook 5.12, without it 7.62"
+    },
+    {
+      "t": "2026-11-26T05:11:14+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:11:14+05:30",
+      "text": "Round 2 judged: with the rulebook 5.89, without it 6.17"
+    },
+    {
+      "t": "2026-11-26T05:11:14+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 2 of 3 claims"
+    },
+    {
+      "t": "2026-11-26T05:11:14+05:30",
+      "text": "Round 1 judged: with the rulebook 3.26, without it 3.96"
+    },
+    {
+      "t": "2026-11-26T05:11:15+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:11:15+05:30",
+      "text": "Round 11 judged: with the rulebook 6.88, without it 6.21"
+    },
+    {
+      "t": "2026-11-26T05:11:19+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:11:19+05:30",
+      "text": "Round 12 judged: with the rulebook 8.04, without it 8.21"
+    },
+    {
+      "t": "2026-11-26T05:11:53+05:30",
+      "text": "Anatomy: demo, mixed, 9 beats, hook curiosity_gap, ending punchline"
+    },
+    {
+      "t": "2026-11-26T05:11:55+05:30",
+      "text": "Media measured: sound, voice and movement"
+    },
+    {
+      "t": "2026-11-26T05:12:01+05:30",
+      "text": "Captions read from screenshots"
+    },
+    {
+      "t": "2026-11-26T05:12:02+05:30",
+      "text": "reel-045: teaches content creation 4%"
+    },
+    {
+      "t": "2026-11-26T05:12:02+05:30",
+      "text": "Comments copied from the finder"
+    },
+    {
+      "t": "2026-11-26T05:12:02+05:30",
+      "text": "E104: active to retired (net -15.0 (0 wins, 15 losses), lost on 2 reels and won on 0: plainly wrong)"
+    },
+    {
+      "t": "2026-11-26T05:12:02+05:30",
+      "text": "Scored: lead -0.65"
+    },
+    {
+      "t": "2026-11-26T05:12:02+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-26T05:12:02+05:30",
+      "text": "Research pass not due: 2 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-26T05:12:04+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-26T05:12:05+05:30",
+      "text": "Freed 16.8 MB: full-size screenshots, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.65,
+    "hook_lead": -0.04,
+    "book_total": 5.93,
+    "twin_total": 6.58,
+    "movements": [
+      {
+        "id": "E104",
+        "statement": "Between sections, a teaching reel uses one short signpost line of under 8 words, spoken to the viewer, that announces what is coming next (the method, the consequence for the viewer, a breakdown) and gives no content itself. The content starts in the next line.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -15.0 (0 wins, 15 losses), lost on 2 reels and won on 0: plainly wrong"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 36,
+  "cost_usd": 1.906362,
+  "jev_requests": 26,
+  "jev_tokens": 186833,
+  "jev_cost_usd": 0.007849,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-26T04:53:06+05:30",
+      "views": 1898154,
+      "likes": 66229,
+      "comments": 1400,
+      "shares": null,
+      "reposts": null,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": false,
+  "cleaned": {
+    "at": "2026-11-26T05:12:05+05:30",
+    "freed_mb": 16.8,
+    "removed": [
+      "full-size screenshots",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots"
+    ],
+    "dry_run": false
+  }
+}

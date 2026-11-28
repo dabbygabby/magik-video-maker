@@ -36,40 +36,44 @@
       "status": "backs",
       "match_p": {
         "P01": {
-          "agrees": 0.57,
-          "contradicts": 0.0
-        },
-        "P02": {
-          "agrees": 0.31,
+          "agrees": 0.5,
           "contradicts": 0.0
         },
         "P03": {
-          "agrees": 0.95,
+          "agrees": 0.96,
           "contradicts": 0.0
         },
         "P09": {
-          "agrees": 0.48,
+          "agrees": 0.5,
           "contradicts": 0.0
         },
         "P10": {
-          "agrees": 0.3,
-          "contradicts": 0.0
-        },
-        "P11": {
-          "agrees": 0.34,
-          "contradicts": 0.12
-        },
-        "P16": {
-          "agrees": 0.38,
-          "contradicts": 0.03
-        },
-        "E23": {
-          "agrees": 0.55,
+          "agrees": 0.39,
           "contradicts": 0.01
         },
-        "E89": {
+        "P11": {
           "agrees": 0.32,
-          "contradicts": 0.0
+          "contradicts": 0.08
+        },
+        "P16": {
+          "agrees": 0.33,
+          "contradicts": 0.07
+        },
+        "E23": {
+          "agrees": 0.59,
+          "contradicts": 0.01
+        },
+        "E79": {
+          "agrees": 0.49,
+          "contradicts": 0.01
+        },
+        "E95": {
+          "agrees": 0.33,
+          "contradicts": 0.01
+        },
+        "E102": {
+          "agrees": 0.35,
+          "contradicts": 0.01
         }
       }
     },
@@ -93,7 +97,7 @@
       "status": "backs",
       "match_p": {
         "P01": {
-          "agrees": 0.68,
+          "agrees": 0.61,
           "contradicts": 0.0
         },
         "P03": {
@@ -101,20 +105,24 @@
           "contradicts": 0.0
         },
         "P10": {
-          "agrees": 0.5,
-          "contradicts": 0.02
+          "agrees": 0.53,
+          "contradicts": 0.01
         },
         "P11": {
-          "agrees": 0.48,
-          "contradicts": 0.11
+          "agrees": 0.4,
+          "contradicts": 0.07
         },
         "E23": {
-          "agrees": 0.69,
-          "contradicts": 0.1
+          "agrees": 0.64,
+          "contradicts": 0.16
         },
         "E93": {
-          "agrees": 0.75,
-          "contradicts": 0.05
+          "agrees": 0.89,
+          "contradicts": 0.03
+        },
+        "E102": {
+          "agrees": 0.41,
+          "contradicts": 0.02
         }
       }
     },
@@ -161,12 +169,7 @@
       "agrees": [],
       "contradicts": [],
       "status": "new",
-      "match_p": {
-        "E79": {
-          "agrees": 0.34,
-          "contradicts": 0.01
-        }
-      }
+      "match_p": {}
     },
     {
       "advice": "Make sure each video gives viewers at least one kind of value: entertainment, education, or emotion.",
@@ -199,7 +202,7 @@
       "match_p": {}
     }
   ],
-  "jev_tokens": 153789,
+  "jev_tokens": 259310,
   "extract": {
     "model": "claude-opus-5-5",
     "seconds": 39.8,
@@ -207,5 +210,5 @@
     "attempts": 2,
     "left_out": []
   },
-  "matched": "2026-11-21T21:51:21+05:30"
+  "matched": "2026-11-26T05:33:16+05:30"
 }

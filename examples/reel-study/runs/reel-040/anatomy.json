@@ -1,0 +1,697 @@
+{
+  "reel": "reel-040",
+  "version": 1,
+  "made": "2026-11-26T04:54:48+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 32.3,
+  "cost_usd": 0.2588,
+  "screenshots_sent": 60,
+  "format": "skit",
+  "production": "acted_skit",
+  "genre": "horror",
+  "measured": {
+    "duration_s": 59.48,
+    "words": 140,
+    "words_per_second": 2.35,
+    "words_per_second_by_third": [
+      1.46,
+      2.27,
+      3.33
+    ],
+    "first_word_s": 0.22,
+    "hook_words": "हा हा हा हा हा हा। रुक जा!",
+    "words_in_first_3s": 8,
+    "silences": 9,
+    "longest_silence_s": 3.82,
+    "silent_share": 0.25,
+    "silent_tail_s": 0.04,
+    "speakers": 3,
+    "speaker_switches": 12,
+    "sound_tags": [
+      {
+        "t": 7.0,
+        "tag": "[चोpping sound]"
+      },
+      {
+        "t": 11.1,
+        "tag": "[crying]"
+      },
+      {
+        "t": 14.0,
+        "tag": "[background music]"
+      },
+      {
+        "t": 17.0,
+        "tag": "[चोpping sound]"
+      },
+      {
+        "t": 41.0,
+        "tag": "[crying]"
+      }
+    ],
+    "language": "hin",
+    "picture": {
+      "seconds": 60,
+      "big_changes": 46,
+      "change_seconds": [
+        2,
+        3,
+        5,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        25,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        34,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "changes_per_10s": 7.67,
+      "longest_still_s": 1,
+      "mean_difference": 44.0
+    }
+  },
+  "read": {
+    "format": "skit",
+    "format_detail": "Hindi horror-comedy skit: a bald witch lures children with chocolate and gouges their eyes, a costumed baba gives a remedy, a boy confronts her and she reveals a tragic backstory; ends asking for comments for part 2",
+    "production": "acted_skit",
+    "genre": "horror",
+    "topic": "A bald witch blinds children who once mocked her blindness, and a baba's holy water is used to confront her",
+    "audience": "Hindi-speaking short-video viewers who like low-budget horror-comedy skits",
+    "hook": {
+      "said": "हा हा हा... रुक जा! ले बेटे चॉकलेट खाएगा।",
+      "on_screen": "",
+      "picture": "Bald woman in a white shawl laughing in a dark alley holding a knife and a chocolate",
+      "type": "story_in_motion",
+      "promise": "A creepy witch is luring a child with chocolate; something bad is about to happen",
+      "promise_clear_at": 4.6
+    },
+    "first_proof": {
+      "t": 9,
+      "what": "Boy shown with bloody gouged eyes screaming 'मेरी आंखें फोड़ दी'"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3,
+        "role": "hook",
+        "what": "Witch laughs menacingly in a dark alley",
+        "picture": "Bald woman with knife and chocolate walking toward camera"
+      },
+      {
+        "t0": 3,
+        "t1": 7,
+        "role": "story",
+        "what": "Witch offers a boy chocolate; he accepts",
+        "picture": "Cuts between witch and boy"
+      },
+      {
+        "t0": 7,
+        "t1": 11.5,
+        "role": "story",
+        "what": "Witch attacks; boy screams 'मेरी आंखें फोड़ दी'",
+        "picture": "Blurred lunge, then boy with bloody eyes"
+      },
+      {
+        "t0": 11.5,
+        "t1": 16,
+        "role": "other",
+        "what": "Baba introduces himself: 'मैं परमात्मा'",
+        "picture": "Costumed baba with skull, red lightning effects"
+      },
+      {
+        "t0": 16,
+        "t1": 21,
+        "role": "story",
+        "what": "Witch strikes another child",
+        "picture": "Witch indoors, second boy with bloody eyes crying"
+      },
+      {
+        "t0": 21,
+        "t1": 28,
+        "role": "story",
+        "what": "Young man runs to baba: the bald witch is blinding all the kids",
+        "picture": "Baba on throne, man approaches, man talking to camera"
+      },
+      {
+        "t0": 28,
+        "t1": 37,
+        "role": "explain",
+        "what": "Baba says there is only one way to stop her: do as I say",
+        "picture": "Baba with glowing eyes, cuts to listening man"
+      },
+      {
+        "t0": 37,
+        "t1": 42,
+        "role": "story",
+        "what": "Witch threatens a third boy who begs",
+        "picture": "Witch with knife at boy's face, crying boy"
+      },
+      {
+        "t0": 42,
+        "t1": 48.5,
+        "role": "turn",
+        "what": "Man arrives threatening her with baba's holy water; she recoils",
+        "picture": "Man runs in under tree, holds up water bottle"
+      },
+      {
+        "t0": 48.5,
+        "t1": 50.5,
+        "role": "story",
+        "what": "Man asks why she blinds everyone",
+        "picture": "Witch and man exchange"
+      },
+      {
+        "t0": 50.5,
+        "t1": 57.7,
+        "role": "payoff",
+        "what": "Backstory: kids mocked her blindness and caused her death",
+        "picture": "Flashback of blind woman in sunglasses with stick, kids teasing, her crying"
+      },
+      {
+        "t0": 57.7,
+        "t1": 59.5,
+        "role": "ask",
+        "what": "Like the video, comment for next part",
+        "picture": "Man to camera, then witch"
+      }
+    ],
+    "turns": [
+      {
+        "t": 9,
+        "kind": "reveal",
+        "what": "Chocolate offer turns into eye-gouging"
+      },
+      {
+        "t": 11.9,
+        "kind": "other",
+        "what": "Cut to baba character, new location"
+      },
+      {
+        "t": 31.9,
+        "kind": "so",
+        "what": "Baba offers the only way to stop her"
+      },
+      {
+        "t": 42.1,
+        "kind": "contrast",
+        "what": "Man confronts the witch with holy water"
+      },
+      {
+        "t": 51,
+        "kind": "twist",
+        "what": "Witch revealed as a blind woman mocked to death by children"
+      }
+    ],
+    "payoff": {
+      "t": 51,
+      "what": "Flashback reveals the witch was a blind woman whose mockery by children led to her death"
+    },
+    "retention_devices": [
+      {
+        "t": 7,
+        "device": "sound_hit",
+        "what": "Chopping sound on the attack"
+      },
+      {
+        "t": 9,
+        "device": "reveal",
+        "what": "Gory bloody-eyes makeup shot"
+      },
+      {
+        "t": 14,
+        "device": "new_visual",
+        "what": "Red lightning effects on baba"
+      },
+      {
+        "t": 28,
+        "device": "new_visual",
+        "what": "Glowing eyes effect on baba"
+      },
+      {
+        "t": 31.9,
+        "device": "open_loop",
+        "what": "'Only one way to stop her' teases the remedy"
+      },
+      {
+        "t": 48.5,
+        "device": "question_to_viewer",
+        "what": "'Why are you blinding everyone?' sets up backstory"
+      },
+      {
+        "t": 57.7,
+        "device": "cliffhanger_line",
+        "what": "Comment for next part"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      }
+    ],
+    "on_screen_text_style": "none",
+    "sound": {
+      "music": "quiet_bed",
+      "sound_effects": "yes",
+      "voice": "dialogue",
+      "notes": "Sound tags show chopping sounds at attacks, crying, and background music from about 14 s; three speakers in dialogue"
+    },
+    "ending": {
+      "type": "cliffhanger",
+      "last_line": "Video को like करें next part के लिए comment करें।",
+      "ask": "comment",
+      "ask_text": "Like the video and comment for the next part",
+      "loops": false
+    },
+    "emotions": [
+      "fear",
+      "shock",
+      "amusement",
+      "sympathy"
+    ],
+    "structure": "Villain attacks victims, hero gets a remedy from a mystic, confrontation, tragic backstory reveal, then a request to comment for part 2",
+    "notable": [
+      "Opens on the villain mid-action with a laugh, with no setup",
+      "Shocking gore makeup shows up within 9 seconds as the first payoff",
+      "Cheap visual effects (lightning, glowing eyes) mark the mystic character",
+      "A sympathetic backstory twist comes right before the end",
+      "Ends on an unresolved conflict and asks viewers to comment for the next part"
+    ]
+  },
+  "derived": {
+    "face_share": 1.0,
+    "face_in_first_3s": true,
+    "text_share": 0.0,
+    "text_in_first_3s": false,
+    "framing_changes": 18,
+    "beats": 12,
+    "beat_length_s": 4.96,
+    "roles": {
+      "hook": 1,
+      "story": 6,
+      "other": 1,
+      "explain": 1,
+      "turn": 1,
+      "payoff": 1,
+      "ask": 1
+    },
+    "turns": 5,
+    "turns_per_min": 5.04,
+    "devices_per_min": 7.06,
+    "promise_clear_s": 4.6,
+    "first_proof_s": 9,
+    "payoff_position": 0.86
+  }
+}

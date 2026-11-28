@@ -1,0 +1,547 @@
+{
+  "reel": "reel-043",
+  "version": 1,
+  "made": "2026-11-26T05:03:44+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 38.3,
+  "cost_usd": 0.3311,
+  "screenshots_sent": 47,
+  "format": "story",
+  "production": "mixed",
+  "genre": "tech",
+  "measured": {
+    "duration_s": 46.88,
+    "words": 162,
+    "words_per_second": 3.46,
+    "words_per_second_by_third": [
+      3.65,
+      3.97,
+      2.75
+    ],
+    "first_word_s": 0.12,
+    "hook_words": "So this account put this image up on X and said,",
+    "words_in_first_3s": 11,
+    "silences": 1,
+    "longest_silence_s": 0.8,
+    "silent_share": 0.02,
+    "silent_tail_s": 0.09,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [
+      {
+        "t": 14.2,
+        "tag": "[laughs]"
+      }
+    ],
+    "language": "eng",
+    "picture": {
+      "seconds": 47,
+      "big_changes": 12,
+      "change_seconds": [
+        4,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15,
+        18,
+        25,
+        34,
+        41,
+        43
+      ],
+      "changes_per_10s": 2.55,
+      "longest_still_s": 8,
+      "mean_difference": 22.1
+    }
+  },
+  "read": {
+    "format": "story",
+    "format_detail": "Creator reaction/commentary on a viral social-media prank: split screen of posts on top and the creator at his desk below, with full-screen cuts to the painting and to reply screenshots",
+    "production": "mixed",
+    "genre": "tech",
+    "topic": "An X account posted a real Monet as \"AI-generated\" with a Made with AI tag, and people wrote long critiques of why it was soulless",
+    "audience": "People who follow AI and internet culture and the AI-art debate",
+    "hook": {
+      "said": "So this account put this image up on X and said, \"I just generated an image...",
+      "on_screen": "so this account / put this image / up on X, over a screenshot of the X profile and post",
+      "picture": "Split screen: the X post with the water-lily painting on top, the creator at a mic with headphones and a cap below",
+      "type": "story_in_motion",
+      "promise": "The story of what happened with this 'AI' Monet post",
+      "promise_clear_at": 13.1
+    },
+    "first_proof": {
+      "t": 13.1,
+      "what": "Reveal that the image is a real Monet painting, shown full-screen on a white background"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 3.2,
+        "role": "hook",
+        "what": "This account put this image up on X and said",
+        "picture": "Split screen of the X profile, then the post, over the creator"
+      },
+      {
+        "t0": 3.3,
+        "t1": 10.3,
+        "role": "story",
+        "what": "Reads the post: 'generated in the style of Monet using AI, describe what makes this inferior'",
+        "picture": "Zoomed post with the words highlighted as they are read, slow pan"
+      },
+      {
+        "t0": 10.3,
+        "t1": 14.2,
+        "role": "turn",
+        "what": "'The funny thing is, this is a real Monet painting'",
+        "picture": "Close-up of creator, then the painting full-screen on white"
+      },
+      {
+        "t0": 14.2,
+        "t1": 20.2,
+        "role": "explain",
+        "what": "They added the Made with AI tag, just a checkbox in X",
+        "picture": "Back to split screen; zoom to the Made with AI label with a cursor"
+      },
+      {
+        "t0": 20.2,
+        "t1": 24.5,
+        "role": "explain",
+        "what": "It adds the tag even if it wasn't really made with AI",
+        "picture": "Same; creator gestures"
+      },
+      {
+        "t0": 24.7,
+        "t1": 35.2,
+        "role": "proof",
+        "what": "Everybody explained why it didn't look like a Monet, lacked soul, wrong colors",
+        "picture": "Full-screen reply screenshots on black, changing every 1-2 s, one with red eye-line drawings"
+      },
+      {
+        "t0": 35.7,
+        "t1": 40.3,
+        "role": "proof",
+        "what": "All sorts of negative comments and giant descriptions",
+        "picture": "Reply calling it slop, then a huge wall-of-text critique"
+      },
+      {
+        "t0": 40.3,
+        "t1": 42.9,
+        "role": "explain",
+        "what": "Why this art is actually soulless",
+        "picture": "Split screen with a recap carousel post about the 'experts'"
+      },
+      {
+        "t0": 43,
+        "t1": 46.8,
+        "role": "payoff",
+        "what": "'When in reality it was literally a real Monet'",
+        "picture": "Close-up of the creator"
+      }
+    ],
+    "turns": [
+      {
+        "t": 10.3,
+        "kind": "reveal",
+        "what": "'The funny thing is, this is a real Monet painting'"
+      },
+      {
+        "t": 15,
+        "kind": "so",
+        "what": "Explains how the fake AI tag was added with a checkbox"
+      },
+      {
+        "t": 24.7,
+        "kind": "escalation",
+        "what": "Everyone pours in confident critiques of the 'AI' image"
+      },
+      {
+        "t": 43,
+        "kind": "contrast",
+        "what": "'When in reality' it was a real Monet, the critics' certainty set against the truth"
+      }
+    ],
+    "payoff": {
+      "t": 13.1,
+      "what": "The supposedly AI image is a real Monet painting"
+    },
+    "retention_devices": [
+      {
+        "t": 4,
+        "device": "new_visual",
+        "what": "Zoom into the post with the words highlighted as they are read"
+      },
+      {
+        "t": 12,
+        "device": "pattern_interrupt",
+        "what": "Cut to a close-up of the creator for 'the funny thing is'"
+      },
+      {
+        "t": 13,
+        "device": "reveal",
+        "what": "Painting shown full-screen on white as the real Monet"
+      },
+      {
+        "t": 14.2,
+        "device": "joke",
+        "what": "Creator laughs"
+      },
+      {
+        "t": 18,
+        "device": "new_visual",
+        "what": "Zoom with cursor on the Made with AI label"
+      },
+      {
+        "t": 25,
+        "device": "new_visual",
+        "what": "Quick run of reply screenshots, one every 1-2 s"
+      },
+      {
+        "t": 38,
+        "device": "new_visual",
+        "what": "Huge wall-of-text reply to show how long the critiques are"
+      },
+      {
+        "t": 43,
+        "device": "pattern_interrupt",
+        "what": "Cut to a close-up for the final line"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "so this account",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "i just generated an image in the style of a Monet painting using AI put this image",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "i just generated an image in the style of a Monet painting using AI up on X",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "i just generated an image in the style of a Monet painting using AI and said",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": false,
+        "text": "i just generated an image in the style of a Monet painting us an image",
+        "framing": "screen"
+      },
+      {
+        "t": 5,
+        "face": false,
+        "text": "ated an image in the style of a Monet painting using AI of a Monet painting",
+        "framing": "screen"
+      },
+      {
+        "t": 6,
+        "face": false,
+        "text": "an image in the style of a Monet painting using AI of a Monet painting",
+        "framing": "screen"
+      },
+      {
+        "t": 7,
+        "face": false,
+        "text": "please describe, in as much detail as possible, what m please describe it",
+        "framing": "screen"
+      },
+      {
+        "t": 8,
+        "face": false,
+        "text": "describe, in as much detail as possible, what makes this infe as much detail",
+        "framing": "screen"
+      },
+      {
+        "t": 9,
+        "face": false,
+        "text": "as much detail as possible, what makes this inferior to a what makes",
+        "framing": "screen"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "uch detail as possible, what makes this inferior to a this inferior",
+        "framing": "screen"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "please describe, in as much detail as possible... real Monet painting",
+        "framing": "screen"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "funny thing is",
+        "framing": "close"
+      },
+      {
+        "t": 13,
+        "face": false,
+        "text": "this is a real",
+        "framing": "close"
+      },
+      {
+        "t": 14,
+        "face": false,
+        "text": "Monet painting",
+        "framing": "close"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "they just said",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "that they generated it",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "and they added",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "Made with AI the made with AI tag",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "Made with AI just a check box",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "Made with AI in X",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "Made with AI made with AI box",
+        "framing": "medium"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "Made with AI and it adds",
+        "framing": "medium"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "Made with AI even if it",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "Made with AI really made with AI",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "the reflection in AI art is just noise splattered right. and pretty much",
+        "framing": "screen"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "the reflection in AI art is just noise splattered right. everybody on X",
+        "framing": "screen"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "I'm disappointed I have to even point it out. explained why",
+        "framing": "screen"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "The choice of color in places e.g. the purple around the lily pads it didn't look like",
+        "framing": "screen"
+      },
+      {
+        "t": 29,
+        "face": false,
+        "text": "The choice of color in places e.g. the purple around the lily pads at all",
+        "framing": "screen"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "no frame, no sense of the threshold between subject and object lacked soul and",
+        "framing": "screen"
+      },
+      {
+        "t": 31,
+        "face": false,
+        "text": "no frame, no sense of the threshold between subject and object lacked soul and",
+        "framing": "screen"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "Sure. It feels less lively. It lacks the texture how you can see",
+        "framing": "screen"
+      },
+      {
+        "t": 33,
+        "face": false,
+        "text": "Sure. It feels less lively. It lacks the texture weren't the same",
+        "framing": "screen"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "I present you with my eye lines, thickness denotes how quickly as what Monet",
+        "framing": "screen"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "I present you with my eye lines, thickness denotes how quickly would have used",
+        "framing": "screen"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "The fact that it looks like shit and is shit. Slop. and all sorts of",
+        "framing": "screen"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "The fact that it looks like shit and is shit. Slop. negative comments and",
+        "framing": "screen"
+      },
+      {
+        "t": 38,
+        "face": false,
+        "text": "Fair warning before I dig in: this image is actually a very comp giant descriptions",
+        "framing": "screen"
+      },
+      {
+        "t": 39,
+        "face": false,
+        "text": "Fair warning before I dig in: this image is actually a very comp giant descriptions",
+        "framing": "screen"
+      },
+      {
+        "t": 40,
+        "face": false,
+        "text": "Fair warning before I dig in: this image is actually a very comp giant descriptions",
+        "framing": "screen"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "The \"experts\" gave their opinions why this art is",
+        "framing": "medium"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "This is where this story started. The \"Made with AI\" tag actually soulless",
+        "framing": "medium"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "when in reality",
+        "framing": "close"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "when in reality",
+        "framing": "close"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "literally a",
+        "framing": "close"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "real Monet",
+        "framing": "close"
+      }
+    ],
+    "on_screen_text_style": "word_captions",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "One continuous narrator; a laugh tagged at 14.2 s right after the reveal; no music or effect tags"
+    },
+    "ending": {
+      "type": "punchline",
+      "last_line": "when, in reality, it was literally a real Monet",
+      "ask": "none",
+      "ask_text": "",
+      "loops": false
+    },
+    "emotions": [
+      "amusement",
+      "irony",
+      "surprise",
+      "schadenfreude"
+    ],
+    "structure": "Set up the prank post, reveal the twist early, explain how it was faked, pile up the overconfident reactions as evidence, then restate the twist as the punchline",
+    "notable": [
+      "The twist comes about 13 seconds in, and the rest of the reel enjoys the irony instead of holding it back",
+      "The post is read aloud while its words are highlighted on screen, so the viewer reads along",
+      "A fast run of real reply screenshots, changing every 1-2 seconds, works as proof and builds momentum",
+      "A huge wall-of-text reply shows how far the overconfidence went, without anyone needing to read it",
+      "It ends by repeating the twist as a punchline on a close-up, with no call to action"
+    ]
+  },
+  "derived": {
+    "face_share": 0.45,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 6,
+    "beats": 9,
+    "beat_length_s": 5.1,
+    "roles": {
+      "hook": 1,
+      "story": 1,
+      "turn": 1,
+      "explain": 3,
+      "proof": 2,
+      "payoff": 1
+    },
+    "turns": 4,
+    "turns_per_min": 5.12,
+    "devices_per_min": 10.24,
+    "promise_clear_s": 13.1,
+    "first_proof_s": 13.1,
+    "payoff_position": 0.28
+  }
+}

@@ -1,0 +1,738 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/tNKAebAfm9Q",
+  "title": "Create An App Without Coding 😱#factoholic #facts #factholic #replit",
+  "views": 1065767
+ },
+ "fetched_at": "2026-11-26T04:52:48+05:30",
+ "sorted_at": "2026-11-26T04:53:05+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0369904,
+ "count": 83,
+ "why_counts": {
+  "own_story": 4,
+  "theory_or_question": 19,
+  "where_from": 0,
+  "tag_or_send": 0,
+  "correction": 20,
+  "part_2": 0,
+  "praise": 13,
+  "other": 27
+ },
+ "why_share": {
+  "own_story": 0.05,
+  "theory_or_question": 0.23,
+  "where_from": 0.0,
+  "tag_or_send": 0.0,
+  "correction": 0.24,
+  "part_2": 0.0,
+  "praise": 0.16,
+  "other": 0.33
+ },
+ "summary": "Most people wrote to call out problems: they accused the channel of copying another creator's video, said the tool (Replit) isn't free, or called the video fake. Many others simply named the tool or asked practical questions like whether it's free, whether it works on mobile, and whether apps can be published on the Play Store. The rest were short reactions, jokes and emoji, which suggests the video pushed people to check its honesty and cost rather than share stories.",
+ "asks": [
+  "Is it free?",
+  "Link to the tool",
+  "Can it be done on mobile?",
+  "How to make an app",
+  "Can I publish on Play Store?"
+ ],
+ "top": {
+  "own_story": [
+   "UgyvOT0TSWWJj3Hr4GR4AaABAg",
+   "UgwGYFI9kJs-5sFnFy14AaABAg",
+   "UgzREUWXNkWB_VOvIrZ4AaABAg"
+  ],
+  "theory_or_question": [
+   "Ugy5KgjmJ1yxm6SAV-14AaABAg",
+   "UgxB2YyFnAj04Hm0jUp4AaABAg",
+   "UgwHiqYP-SJAfhiNRGJ4AaABAg"
+  ],
+  "where_from": [],
+  "tag_or_send": [],
+  "correction": [
+   "UgwP-hP5x8YBxdYvRpt4AaABAg",
+   "Ugz2L79DmFKOsuXUWpl4AaABAg",
+   "UgxYhDJQP0y0CUIIR614AaABAg"
+  ],
+  "part_2": [],
+  "praise": [
+   "UgwQLIxPomJNDIcBnol4AaABAg",
+   "UgxnU45qAhNC8C7xAoB4AaABAg",
+   "UgyRmgK4Zexim3xhFrh4AaABAg"
+  ],
+  "other": [
+   "Ugy007b9n3IMe_LnJeF4AaABAg",
+   "UgyRVG3HjXShMmkDhw54AaABAg",
+   "UgyLDFLOthjAhfZ3DRZ4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgwQLIxPomJNDIcBnol4AaABAg",
+   "text": "Nice guy 🤔🌚☠️☠️💦🌚👽",
+   "likes": 25,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwP-hP5x8YBxdYvRpt4AaABAg",
+   "text": "This is fake channel so do not support this",
+   "likes": 16,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugy007b9n3IMe_LnJeF4AaABAg",
+   "text": "GUYS don't do vibe coding (making apps from ai) until you have made 1 or 2 apps yourself because ai lacks security and privacy and the vulnerability of your app can cause legal trouble",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyRVG3HjXShMmkDhw54AaABAg",
+   "text": "I knew it first",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyLDFLOthjAhfZ3DRZ4AaABAg",
+   "text": "Har Dusra Website me Horha hai Even Mere whatsapp per bhi meta ai Yeh Kar parha h Bekar h yeh sab Faltu apps Already Bhut Hai world me",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzi0F59v840FtBkHJB4AaABAg",
+   "text": "Bro I am not lazy",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxnU45qAhNC8C7xAoB4AaABAg",
+   "text": "Bawal cheezj hai be😮❤️",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyvOT0TSWWJj3Hr4GR4AaABAg",
+   "text": "Guy's Ye Website Free Nahi Hai, Paisa Lagta Hai!\n\nMaine Ye Short Dekhke Khud Bhi App Banane K Chakkar Mai 4 Ganta Barbad Kar Diya! \n\nTry Mat Karo, Ye Waste Of Time Hai!\n\nIske Baad Bhi Try Karna Hai Toh \"Mubarak Ho Time Waste Hone Wala Hai!\"",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugx6Ohkhl0H7DiE6mhR4AaABAg",
+   "text": "Ek joke kahta hun are bhaiya vah sab to theek hai main aapka are seen nahin aata to bol hi kyon Diya😂😂😂😂😂😂😂😂😂😂😂😂😂❤❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyRmgK4Zexim3xhFrh4AaABAg",
+   "text": "Nice guy shivam bhaiya 😜",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugz2L79DmFKOsuXUWpl4AaABAg",
+   "text": "Bhai 'App' ka pronunciation sunte sunte kaan dard ho gaya. Aap jo pronounce kar rhe ho wo 'Ape' ho raha hai(Human species)pls App bola karo",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugy5KgjmJ1yxm6SAV-14AaABAg",
+   "text": "Bhai mana game bana kar pasa kamna suru kar daya real web site ha ya😊",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxB2YyFnAj04Hm0jUp4AaABAg",
+   "text": "Aur bugs ka kya😂😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxYhDJQP0y0CUIIR614AaABAg",
+   "text": "Report him he is stealing others videos",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwHiqYP-SJAfhiNRGJ4AaABAg",
+   "text": "Lekin ye to chatgpt bhi karsakta hia na 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwGYFI9kJs-5sFnFy14AaABAg",
+   "text": "I use this repeat app for making a project in first semester",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugxp1oECGZAbBL04OD14AaABAg",
+   "text": "😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwHJwLeKSNv7ltCQXp4AaABAg",
+   "text": "🎉🎉",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwCHj3ElqvgK0Tu1fh4AaABAg",
+   "text": "Kya yah Play Store per launch Kiya Ja sakta hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugxp9u_Efrc-7N-AH1J4AaABAg",
+   "text": "Nice guy 🧐😎🌚",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugxa7J_P6npdQI3WTGp4AaABAg",
+   "text": "Bhaiya batao na itna unique t-shirt kaha sa lata ho 😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxG3aFYp7R9Hj9kTod4AaABAg",
+   "text": "❤❤❤❤😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxzGdKbhoXiRXYQBxF4AaABAg",
+   "text": "If you are a Muslim please don’t use music",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy9gUpX9nL86hnwP9J4AaABAg",
+   "text": "Jo bhi Kaho t-shirt Badi mast hai.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugz79OqTX1j5ct7Q8wB4AaABAg",
+   "text": "Nice guy",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx3Hyu1Y2Z8Z9JEH5J4AaABAg",
+   "text": "😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxQFwILCR--fFhiual4AaABAg",
+   "text": "❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxAa1DuTeylwtAVAXp4AaABAg",
+   "text": "Thanks",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugxi3ogPjfSlEUDDFxx4AaABAg",
+   "text": "Please tell me how to make a app",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxvM3WY9AkoJyffHJp4AaABAg",
+   "text": "Astrocade😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzABA1h7DFbceTpGaF4AaABAg",
+   "text": "Chai Piyoge?😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwEGeQXLrDYj-8Br2R4AaABAg",
+   "text": "Bhai mobile mein bhi banaa sakte hain kya❤❤❤❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxvVwXp9ljn9nE7Vyl4AaABAg",
+   "text": "And sekei",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzk1h04CeFdNYa2zLV4AaABAg",
+   "text": "Bhai maine bhi aaj comment kar diya",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzREUWXNkWB_VOvIrZ4AaABAg",
+   "text": "Thanks Bhai I earn money short but my phone recharge ke liye tho ho gaya❤❤❤❤❤❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgybqRubutlIJgC-0qx4AaABAg",
+   "text": "Iska naam rapid hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugy6HofRjdB7ukO2veR4AaABAg",
+   "text": "Hello bhaiya",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxkES4yMzt3kD2ECN54AaABAg",
+   "text": "Replit",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxrF0h9gqALOChdQfR4AaABAg",
+   "text": "C",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxX7dZdpcyLzHWJK0p4AaABAg",
+   "text": "🌚 t shirt",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzKrvV619dyBRPNEE54AaABAg",
+   "text": "Link",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxYFhIuGEk08r7EALx4AaABAg",
+   "text": "Ye to paise mang rahe he",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgxuvYib2u5VRU5cIU54AaABAg",
+   "text": "Replit😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwVOQZ9-l9h2vFUKhp4AaABAg",
+   "text": "Vempire",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzCSx6hD-pQlX0TS3l4AaABAg",
+   "text": "Ye site app chalne ke paise leti h",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugz5L4ssCZPVopEwt9N4AaABAg",
+   "text": "😢😢😢😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxFud6-uOMUwMVmLjp4AaABAg",
+   "text": "Yrr ye free nahi hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwjUNUVIl2aAeJaD554AaABAg",
+   "text": "Game vi bota yo",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwIpVz5cVt45EH_Pvp4AaABAg",
+   "text": "Mat kar lala copyright strike pd jyegi..",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgxKQARWIciFKuGjmsF4AaABAg",
+   "text": "Replig kya",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwFFIjrx9qz9PZUDud4AaABAg",
+   "text": "Ye to replit hai mein use karta hun",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxX0mKht94PbH1tf7J4AaABAg",
+   "text": "J",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx8AuvN6032QUQXQR14AaABAg",
+   "text": "App ka logo",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugy0iSGLEsBbyDLN5tZ4AaABAg",
+   "text": "Bhai dhire bol...tere dat ke taraha ankh ankh vi bahar a jayega...",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxSQFSpiBC4kzrkqzF4AaABAg",
+   "text": "Hum dusro ke playstore se download kar sakte h",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw0bUSSe26DcbPSdz54AaABAg",
+   "text": "Copy mat karo",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyMGTP0e-mMvYkVEkV4AaABAg",
+   "text": "Bhyia nahi a raha he",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxTP1h8kPQRM9AA4cp4AaABAg",
+   "text": "Bhai copy karne ka brand Abhi Abhi aaya aur tumne Itni puri video copy Kar Li matlab",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugx-hj69eg72vCfQ-Tt4AaABAg",
+   "text": "Ryshe",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw1MbTE_nMk9Zy7Pa94AaABAg",
+   "text": "Hhh",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyukHKlMS7jAeTwK-Z4AaABAg",
+   "text": "Bhai apna khud ka content banao❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyNnXksqlsXBnpTbJZ4AaABAg",
+   "text": "bro free ha?",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxqJVWCzXVn4DqrK8F4AaABAg",
+   "text": "Tunne uss ki video copy ki",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugwk4PTpnv4edY5EkXt4AaABAg",
+   "text": "Bhai bohot sare bnde aap ka content copy kar rahe hai 😢😢😢😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwHHlla1cWhYMKjXSV4AaABAg",
+   "text": "Replit app paid",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgxCDyY2axtjKuBR3Kx4AaABAg",
+   "text": "Bro he is literally stealing the whole video",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgzeW_K53Q8Zs5eEF_t4AaABAg",
+   "text": "Copyright",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugx-xdp1WlgS4TXR45d4AaABAg",
+   "text": "English nhi aatiiii dikkat ye hhh 😭😭",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzQea18l2X_Ai8f8tZ4AaABAg",
+   "text": "Fake hai yeh",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugzr9TeX55dzug8atl54AaABAg",
+   "text": "Bhai tumhara dat chuha le gya hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx7ZIzR5BZrh2YyDEN4AaABAg",
+   "text": ":▄︻̷̿┻̿═━一",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzj4Csuyntc5AO1lwZ4AaABAg",
+   "text": "Abee 😂😂yrr kya kya video banate ho 😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx6O5iVQugKYpUJU2J4AaABAg",
+   "text": "Are khud ka content bna copy mat kar dusre ki mahant ka fayda utha rha he",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyrSS9WcZnBsMFysUB4AaABAg",
+   "text": "It lier and fake",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyakCuvb10h1NiGXR54AaABAg",
+   "text": "Copy Kar le hemat he to apne khod Ki video bana",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugy9_mLZQ-YFzg7txw54AaABAg",
+   "text": "Ooy video delete kr de Nahi to complain crdunga copy Krta he chor",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugx6F3-jlQVzZ_RWr0N4AaABAg",
+   "text": "Replit .app",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxEmTiuK4I87IfuA4V4AaABAg",
+   "text": "❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugxjrnwog63HWROVYYh4AaABAg",
+   "text": "Chai Piyoge?😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzkmMROvAgNAooDSON4AaABAg",
+   "text": "Replit",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugz0c7Si84mcSUskdKx4AaABAg",
+   "text": "❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugz7RbBv1M0kle0N-JJ4AaABAg",
+   "text": "Replit",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwTD--aOTMA3KgmE6B4AaABAg",
+   "text": "Replit",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  }
+ ]
+}
