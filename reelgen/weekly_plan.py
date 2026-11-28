@@ -217,13 +217,29 @@ def study_winners(genre: str, limit: int = 8, runs: Path | None = None, db: Path
     return found[:limit]
 
 
+def _archived(name: str) -> list[tuple[Path, dict[str, Any]]]:
+    """(folder, the file read) for every story removed from the studio whose words were kept
+    (`stories.archive_dir()/<folder>/<name>`)."""
+    from reelgen.studio import stories
+    root, out = stories.archive_dir(), []
+    for f in sorted(root.glob(f"*/{name}")) if root.is_dir() else []:
+        d = stories.read_json(f)
+        if isinstance(d, dict):
+            out.append((f.parent, d))
+    return out
+
+
 def _channel_stories(cid: str) -> list[dict[str, Any]]:
+    """The channel's stories: the ones in the studio, then the removed ones whose words were kept, so a plan neither
+    retells them nor reuses their source."""
     from reelgen.studio import stories
     out = []
     for sid in channels.stories_using(cid):
         raw = stories.read_json(stories.story_dir(sid) / "story.json")
         if isinstance(raw, dict):
             out.append(raw)
+    live = {r.get("id") for r in out}
+    out += [raw for folder, raw in _archived("story.json") if raw.get("channel") == cid and folder.name not in live]
     return out
 
 
@@ -232,9 +248,10 @@ def made_before() -> list[dict[str, str]]:
     e.g. Jungle Ki Awaaz and Nainital Horror), with their title, logline and source transcript, so a plan neither
     retells a posted reel nor reuses its source (26 Nov: a first plan retold both)."""
     from reelgen.studio import stories
-    out = []
-    for f in sorted(stories.WORK.glob("*/script.json")):
-        if (f.parent / "story.json").is_file():
+    out, seen = [], set()
+    scripts = [f for f in sorted(stories.WORK.glob("*/script.json"))] + [f / "script.json" for f, _ in _archived("script.json")]
+    for f in scripts:                    # the archive: a series removed from this machine was still made
+        if (f.parent / "story.json").is_file() or f.parent.name in seen:
             continue                     # a studio story: _channel_stories has it
         try:
             d = json.loads(f.read_text(encoding="utf-8"))
@@ -242,6 +259,7 @@ def made_before() -> list[dict[str, str]]:
             continue
         if not isinstance(d, dict) or not d.get("title"):
             continue
+        seen.add(f.parent.name)
         out.append({"title": str(d.get("title") or ""), "logline": str(d.get("logline") or "")[:160],
                     "transcript": str((d.get("source") or {}).get("transcript") or "")})
     return out

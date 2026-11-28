@@ -34,6 +34,13 @@ from reelgen.transcript import load_transcript
 WORK = ROOT / "work"
 INPUT = ROOT / "input"
 
+
+def archive_dir() -> Path:
+    """Where the words of stories removed from the studio are kept (`library/archive/stories/<folder>/`: story file,
+    script, shot plan, bible and drawings). Their videos, frames and voices were deleted to free disk space
+    (28 Nov 2026); a removed story is not listed and cannot be opened, but what was already told is still known."""
+    return WORK.parent / "library" / "archive" / "stories"
+
 # the retention check comes before Voices: its rewrites only edit text, so no voice is made twice
 # the creator's order (2026-11-20): the script work and its retention check first, then the pictures, the storyboard
 # (on estimated timing; re-timed when the voice exists), the voice, the sound and the animation. Polish left the
