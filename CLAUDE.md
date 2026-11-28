@@ -381,6 +381,16 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > Measured on a quick story: press to file 101 -> 76 s, sound preparation 137 -> 72 s, ready 139 -> 117 s (now the kit
 > plan and one new set angle, not sound).
 
+> Decided 2026-11-28 (clean-up, to free disk space): every story, older series and test folder was removed from `work/`
+> and every finished video from `out/`. What stays: the Dadi Ke Niyam world, the design folders of the older series
+> (`lucknow-series-design`, `uttarakhand-design`, `agents-design`, `they-did-it-design`) and `work/lucknow-p1` (text
+> only, with a silent `audio.wav`: the composer tests' sample job). The words and drawings of each removed folder are
+> in `library/archive/stories/<folder>/` (`stories.archive_dir()`); the weekly plan reads them so it neither retells a
+> removed story nor reuses its source. Every library character, place, prop, look and voice has a `user.json` with
+> `kept: true`, so the library's refresh never removes it. The series' music bed lives in the world's
+> `sound_plan.json`. Looks keep their rules, numbers and reference pictures only; reel-study media, template reels,
+> downloaded sounds and scoreboard recordings were deleted (findings, skeletons and numbers stay).
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

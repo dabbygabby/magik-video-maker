@@ -267,6 +267,33 @@ def test_reels_made_outside_the_studio_count_as_made(tmp_path, monkeypatch):
     assert made[0]["transcript"] == "input/uttarakhand.srt"
 
 
+def test_a_removed_story_is_still_known_as_made(tmp_path, monkeypatch):
+    """Stories removed from the studio keep their words in library/archive/stories/: a removed studio story of the
+    channel and a removed terminal series still count as made, and one that is also live is not counted twice."""
+    import json as _json
+    from reelgen import channels as ch_mod
+    from reelgen import weekly_plan as w
+    from reelgen.studio import stories
+    work, arch = tmp_path / "work", tmp_path / "library" / "archive" / "stories"
+    for d in (work / "live", arch / "namak", arch / "other-channel", arch / "lodge", arch / "live", arch / "namak-p1"):
+        d.mkdir(parents=True)
+    (work / "live" / "story.json").write_text(_json.dumps({"id": "live", "title": "Live one", "channel": "red"}))
+    (arch / "live" / "story.json").write_text(_json.dumps({"id": "live", "title": "Live one (old copy)", "channel": "red"}))
+    (arch / "namak" / "story.json").write_text(_json.dumps(
+        {"id": "namak", "title": "Namak", "channel": "red", "source": {"transcript": "input/a.srt"}}))
+    (arch / "namak" / "script.json").write_text(_json.dumps({"title": "Namak"}))
+    (arch / "other-channel" / "story.json").write_text(_json.dumps({"id": "other-channel", "title": "Elsewhere", "channel": "blue"}))
+    (arch / "lodge" / "script.json").write_text(_json.dumps(
+        {"title": "Kohre Wala Lodge", "logline": "Fog", "source": {"transcript": "input/u.srt"}}))
+    (arch / "namak-p1" / "bible.json").write_text("{}")
+    monkeypatch.setattr(stories, "WORK", work)
+    monkeypatch.setattr(ch_mod, "stories_using", lambda cid: ["live"] if cid == "red" else [])
+    assert stories.archive_dir() == arch
+    assert [s["title"] for s in w._channel_stories("red")] == ["Live one", "Namak"]
+    assert [m["title"] for m in w.made_before()] == ["Kohre Wala Lodge"]
+    assert w.made_before()[0]["transcript"] == "input/u.srt"
+
+
 # ------------------------------------------------------------------------------------------- on templates (0048)
 
 def mk_template(tid, channel="theredriverr"):
