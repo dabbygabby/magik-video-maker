@@ -37,6 +37,8 @@ All times are **absolute seconds on the clip timeline** (0 = first audio sample)
           .fx                   the creative `fx` (beams, fog, flicker): full frame, above actors, below the set's fg
           .fg-set               the set angle's #fg-left / #fg-right (front copy of the angle SVG)
           .fg(.fg-edge)         the creative `fg`; on angle shots clipped to the outer 18 % of the width
+        #<sid>-screen.screen    fixed to the screen, outside the camera (after -cam / -shake): never zoomed or moved by
+                                the camera; `k.toScreen(selector)` moves the shot's cards, labels and stickers here
   #dust  #grain  #vignette  #dip  #flash   global seeded dust motes, paper grain, vignette, black / white overlays
   #label                        part label ("THE VOICE IN THE FOREST · PART 1")
   #captions.clip                caption groups (exact timings, emphasis word in the accent colour)
@@ -173,6 +175,7 @@ variant) is drawn inside its hand, and `k.anchor(inst, name, t)` returns its anc
 | `k.id`, `k.host`, `k.start`, `k.end`, `k.dur` | shot id, the id of the DOM shot it lives in (differs for continuous shots) and its window in clip seconds |
 | `k.el(sel)`, `k.all(sel)` | `querySelector` / `querySelectorAll` scoped to this shot |
 | `k.cam`, `k.set`, `k.props`, `k.fx`, `k.fg` | this shot's camera, set, props, fx and foreground elements |
+| `k.screen`, `k.toScreen(selector)` | the layer fixed to the screen (outside the camera), and a build-time move of the shot's elements matching `selector` into it: a card, label or sticker there keeps its size and place whatever the camera does (coordinates are frame px) |
 | `k.actor(cid)` | the actor wrapper: animate `x`, `y`, `scale`, `rotation` (transformOrigin "50% 100%" = feet) |
 | `k.prop(inst)` | a library prop instance's element (wrapper div, or the `<g>` in the holder's arm) |
 | `k.anchor(inst, name, t)` | `{x, y}` of the prop's anchor (`beam`, `flame`, `grip`...) at absolute time t, in stage space (see above); null if unknown |
@@ -227,6 +230,13 @@ may animate characters on twos (a new pose every other frame) while the camera s
 - Only `tl` tweens at absolute times inside the shot window; finite repeats only
   (`repeat: Math.max(0, Math.floor(k.dur / cycle) - 1)`).
 - Keep the caption band (y 1040–1220 px) free of anything bright or busy, and keep faces out of it.
+- Fonts: only "ReelHead" (titles, numbers), "ReelCaption" (labels), "ReelHand" (handwriting), "ReelDeva"
+  (Devanagari) or a generic family (sans-serif). Never name any other font, not even as a fallback or inside the
+  `font:` shorthand (no Arial Rounded, Baloo, Impact, Noto Sans Devanagari). Other names are removed from the page.
+- Every text element sets its own `color`: dark on light cards and light on dark ones (a `sticker` defaults to dark
+  ink, #1b130d), so text never lands on a background of its own shade; nothing light in the caption band.
+- A shot's CSS selectors start with `#<shot id>` (a selector without it is prefixed for you); never style `html`,
+  `body`, `:root`, `*` or another shot.
 
 ## Motion helpers (`k.m`, bang-motion craft)
 
@@ -243,7 +253,7 @@ from values, so seeking is exact. `target` is an element or a selector (resolved
 - `k.m.drawOn(target, t, {dur})` - draws an SVG stroke (shape or group) on; hidden before `t`. Use for arrows, underlines, circles.
 - `k.m.count(target, from, to, t, dur, {prefix, suffix, decimals, steps})` - seek-safe number counter (tabular figures).
 - `k.m.sway(target, t0, t1, {amp, per, origin})` - idle sway between `t0` and `t1` (finite repeat). Use on held props and signs.
-- `k.m.sticker(target)` - adds the `sticker` class (cream border + drop shadow). Build-time only.
+- `k.m.sticker(target)` - adds the `sticker` class (cream border + drop shadow, dark ink unless the element sets its own `color`). Build-time only.
 
 Usage rules:
 - Layered accretion: every voice-over phrase adds one element that stays; at most 5 elements on screen per scene.
@@ -254,3 +264,12 @@ Usage rules:
 - Hold 0.45-0.7 s between big moves; nothing jittery.
 - Never more than two text levels in a shot; text at least 44 px.
 - Keep text out of y 1040-1220 (captions) and out of the top 8% and bottom 15% of the frame.
+
+## Shots framed by their subject's size (rule storyboard.framing-sizes)
+
+While the rule is published, staging sets the zoom and aim of close-ups and medium shots from the main subject's
+face size (`reelgen/staging.py`, `_frame_sizes`), up to 3x. Such a shot carries `framed` (its settled zoom) and, when
+a target was not met, `framing_note`. Its shot prompt gets `camera_view` inside the shot: the stage area on screen once
+the camera settles and the zoom everything inside the camera is magnified by. Cards, labels and stickers in those shots
+go on the screen layer (`k.toScreen`), off the caption band (y 1040-1220), so the zoom neither magnifies them nor
+pushes them onto the captions.

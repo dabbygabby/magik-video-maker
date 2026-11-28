@@ -30,6 +30,7 @@ Caption groups that will appear on screen (fixed; you only choose emphasis, by t
 - `setting`: the location id, one of: {{setting_ids}}. `angle`: one of that setting's angles listed above.
 - `beat`: one sentence saying what the picture shows (this is where the description goes).
 - `transition_in`: how this shot starts. A `continuous` shot keeps the previous shot's setting, angle and characters (they may move through `actions`); anything else that changes needs a cut-type transition.
+- Inside a scene, after its first shot, at most {{max_cuts}} shots start with a `cut`; the others are `continuous`. A whip_pan, match_cut, cross_dissolve, zoom_through, flash, fade or dip_to_black inside a scene counts as a cut. A `continuous` shot keeps the setting, angle, camera height and characters of the shot before it (people move through `actions`).
 - `characters`: at most 3 per shot. `speaking`: intervals where that character's own line is heard; usually empty.
 - `emphasis`: `{"id": <caption group id from the list above>, "word": <one word copied from that group, or "">}`.
 
@@ -45,7 +46,9 @@ Caption groups that will appear on screen (fixed; you only choose emphasis, by t
 - **Camera:** every shot has a move that serves the line (slow push for dread or curiosity, quick push for a shock or a punchline, drift for stillness, pan to follow a walk). Zoom 1.0–1.35. For `close_up` and `medium` shots the kit aims the camera at the shot's characters and sets the zoom itself (close-ups go up to 1.8x), so stage the faces you want close together; your `camera.type` sets the move. Someone kneeling by a person lying down is placed at their head automatically.
 - **Mouths:** a character's `speaking` intervals cover only the lines where they are the speaker.
 
-Every field is always present: in an action, the fields its kind doesn't use are 0 (`dur`, `x`, `y`), "none" (`view`, `facing`, `hand`) or "" (`pose`, `to`); a `turn` that keeps the current view or facing says "none" for it.
+Leave out a shot's `transition_out`, and a character's `view` and `facing` when it has a `heading`: code sets them. Leave out `fidgets` too: idle characters fidget on their own. Write `fidgets: false` only on a character who must stay perfectly still in that shot (frozen with fear, hiding, a body, a statue) or on a shot that must be a still tableau.
+
+Every other field is always present. A field that doesn't apply is left empty: a number as 0 (an action's `dur`, `x`, `y`), a choice as "none" (an action's `view`, `facing`, `heading`, `hand`, `speed`, `mood`; a prop's `hand` and `heading`; a character's `heading` when you give a `view` instead) and free text as "" (an action's `pose`, `to`; a prop's `held_by`, `aim`, `motion`). "none" and "" both mean empty wherever a field may be empty. A `turn` that keeps the current view or facing says "none" for it.
 
 ## Beats
 

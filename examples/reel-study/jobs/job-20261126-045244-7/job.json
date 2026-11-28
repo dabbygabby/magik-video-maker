@@ -1,0 +1,905 @@
+{
+  "id": "job-20261126-045244-7",
+  "created": "2026-11-26T04:52:44+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.youtube.com/shorts/eTieVl-YJWE",
+    "shortcode": "yt-eTieVl-YJWE",
+    "platform": "youtube",
+    "channel": "theredriverr",
+    "finder_id": "yt-eTieVl-YJWE",
+    "comments_file": "/Users/saurabhdabral/Desktop/remotion.nosync/examples/reel-study/finder/theredriverr/comments/yt-eTieVl-YJWE.json"
+  },
+  "video": {
+    "original_name": "yt-eTieVl-YJWE.mp4",
+    "file": "input/yt-eTieVl-YJWE.mp4",
+    "size": 3983982,
+    "duration": 53.67
+  },
+  "meta": {
+    "platform": "youtube",
+    "video_id": "eTieVl-YJWE",
+    "creator": "BhootCastYT",
+    "creator_name": "Bhoot Cast - Horror Shows",
+    "creator_id": "UCKStWN_i-71Q6oQSN2tXtRQ",
+    "creator_url": "https://www.youtube.com/@BhootCastYT",
+    "subscribers": 196000,
+    "verified": true,
+    "views": 5695488,
+    "likes": 46849,
+    "comments": 931,
+    "shares": null,
+    "reposts": null,
+    "posted": "2026-08-13",
+    "posted_at": "2026-08-13T05:31:23+00:00",
+    "language": "hi",
+    "captions_orig": [
+      "hi"
+    ],
+    "duration": 54,
+    "title": "Horror Story of A Scooty | Khooni Monday Horror Story | Scary Pumpkin Horror Story | Horror Stories",
+    "tags": [],
+    "categories": [
+      "Entertainment"
+    ],
+    "media_type": "short",
+    "thumbnail": "https://i.ytimg.com/vi/eTieVl-YJWE/maxresdefault.jpg",
+    "width": 360,
+    "height": 640,
+    "age_days": 104.7,
+    "views_per_day": 54398,
+    "share_rate": null,
+    "like_rate": 8.2,
+    "comment_rate": 0.2,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-26T04:53:27+05:30",
+    "caption": "Horror Story of A Scooty | Khooni Monday Horror Story | Scary Pumpkin Horror Story | Horror Stories\n\n#ghost #hauntingtalks #paranormal #haunted #creepy #demon #doll #horrorstories",
+    "format": "story",
+    "url": "https://www.youtube.com/shorts/eTieVl-YJWE",
+    "format_source": "anatomy",
+    "format_notes": "talking-head intro followed by viral cli"
+  },
+  "estimate": {
+    "rounds": 17,
+    "calls": 57,
+    "minutes": 8,
+    "jev_requests": 36
+  },
+  "reel": "reel-054",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:53:25+05:30",
+      "ended": "2026-11-26T04:53:27+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:35:48+05:30",
+      "ended": "2026-11-26T05:35:53+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:35:53+05:30",
+      "ended": "2026-11-26T05:35:53+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:35:55+05:30",
+      "ended": "2026-11-26T05:37:06+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 36,
+      "total": 36,
+      "started": "2026-11-26T05:35:55+05:30",
+      "ended": "2026-11-26T05:37:06+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:37:06+05:30",
+      "ended": "2026-11-26T05:37:06+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 18,
+      "total": 18,
+      "started": "2026-11-26T05:37:06+05:30",
+      "ended": "2026-11-26T05:37:15+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:37:15+05:30",
+      "ended": "2026-11-26T05:37:43+05:30"
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:37:43+05:30",
+      "ended": "2026-11-26T05:37:51+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:37:51+05:30",
+      "ended": "2026-11-26T05:37:52+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:37:52+05:30",
+      "ended": "2026-11-26T05:37:52+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:37:52+05:30",
+      "ended": "2026-11-26T05:37:52+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:37:52+05:30",
+      "ended": "2026-11-26T05:37:52+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Doston, raat ke teen baje ek scooter apne aap chalne laga!",
+      "twin_said": "Doston, aaj maine ek aisi video dekhi jis par yakeen nahi hua",
+      "actual_said": "मुझे Facebook पर एक ऐसी अजीब सी video मिला",
+      "book_total": 6.71,
+      "twin_total": 6.69,
+      "lead": 0.02
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "जिसमें एक आदमी कुछ ऐसा कर रहा है जो",
+      "twin_said": "जिसमें एक आदमी कुछ ऐसा कर रहा था कि",
+      "actual_said": "जिसको देखने के बाद मुझे यकीन नहीं हुआ कि क्या यह",
+      "book_total": 5.8,
+      "twin_total": 5.53,
+      "lead": 0.27
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "सच में हो सकता है? तो इस video में एक आदमी",
+      "twin_said": "सच में possible है? तो चलिए आपको दिखाता हूँ",
+      "actual_said": "सच में सच है या फिर just आंखों का",
+      "book_total": 5.77,
+      "twin_total": 5.62,
+      "lead": 0.15
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "धोखा है। तो चलिए पहले वो video देखते हैं।",
+      "twin_said": "धोखा। तो चलिए पहले वो video देख लेते हैं।",
+      "actual_said": "धोखा है। लेकिन जब आप इस video को देखोगे तो",
+      "book_total": 6.39,
+      "twin_total": 6.42,
+      "lead": -0.03
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "आपके भी होश उड़ जाएंगे। तो चलिए देखते हैं",
+      "twin_said": "आप भी हैरान रह जाओगे। तो चलिए देखते हैं",
+      "actual_said": "आपको भी ऐसा एहसास होगा कि हो सकता है इसमें",
+      "book_total": 6.59,
+      "twin_total": 6.5,
+      "lead": 0.09
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "कुछ ना कुछ सच्चाई ज़रूर है। तो चलिए देखते हैं",
+      "twin_said": "कुछ तो सच्चाई है। तो चलिए शुरू करते हैं।",
+      "actual_said": "कहीं ना कहीं सच तो है। अब होता क्या है कि",
+      "book_total": 7.27,
+      "twin_total": 7.09,
+      "lead": 0.18
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "जब भी हम ऐसी कोई चीज़ देखते हैं तो हमें लगता है",
+      "twin_said": "बहुत सारे लोग इसको सिर्फ एक अंधविश्वास मानते हैं",
+      "actual_said": "एक बंदे का scooter उसके घर के नीचे park",
+      "book_total": 5.05,
+      "twin_total": 5.15,
+      "lead": -0.1
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "होता था। और रोज़ रात को कोई उसके scooter में से",
+      "twin_said": "होता था। एक दिन सुबह उठ के देखता है तो scooter",
+      "actual_said": "किया हुआ था। अब रात के almost दो तीन बजे",
+      "book_total": 9.12,
+      "twin_total": 8.67,
+      "lead": 0.45
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "एक चोर आता है और उसका scooter चुराने की कोशिश करता है",
+      "twin_said": "एक चोर आता है और उसका scooter चुराने लगता है।",
+      "actual_said": "वो scooter अपने आप चलने लगती",
+      "book_total": 7.39,
+      "twin_total": 6.8,
+      "lead": 0.59
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "है। और ये पूरा CCTV camera में record हो गया",
+      "twin_said": "थी। और थोड़ी दूर जाकर अपने आप रुक जाती थी।",
+      "actual_said": "है। अब यह कैसे हुआ यह तो नहीं पता लेकिन यह",
+      "book_total": 6.42,
+      "twin_total": 6.6,
+      "lead": -0.18
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "पूरी घटना वहाँ लगे CCTV camera में record हो गई।",
+      "twin_said": "पूरी घटना CCTV camera में record हो गई और यह video",
+      "actual_said": "हुआ यह पता है। यह video देखो आप।",
+      "book_total": 7.08,
+      "twin_total": 6.21,
+      "lead": 0.87
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "यहाँ scooter खड़ी है और देखो कोई नहीं है,",
+      "twin_said": "देखो, scooter खड़ी हुई है और अचानक से",
+      "actual_said": "",
+      "book_total": 6.76,
+      "twin_total": 6.42,
+      "lead": 0.34
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "",
+      "twin_said": "",
+      "actual_said": "",
+      "book_total": 5.78,
+      "twin_total": 7.08,
+      "lead": -1.3
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "",
+      "twin_said": "",
+      "actual_said": "",
+      "book_total": 5.82,
+      "twin_total": 7.34,
+      "lead": -1.52
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "",
+      "twin_said": "(nothing said)",
+      "actual_said": "",
+      "book_total": 6.84,
+      "twin_total": 6.38,
+      "lead": 0.46
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "",
+      "twin_said": "",
+      "actual_said": "",
+      "book_total": 5.79,
+      "twin_total": 6.73,
+      "lead": -0.94
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 51.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "(nothing is said)",
+      "twin_said": "(nothing is said)",
+      "actual_said": "",
+      "book_total": 9.07,
+      "twin_total": 8.37,
+      "lead": 0.7
+    },
+    {
+      "round": 17,
+      "hook": false,
+      "t0": 51.0,
+      "t1": 53.67,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "",
+      "twin_said": "",
+      "actual_said": "",
+      "book_total": 7.76,
+      "twin_total": 8.44,
+      "lead": -0.68
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-26T04:53:27+05:30",
+      "text": "Downloaded: @BhootCastYT, 5,695,488 views, 46,849 likes, 931 comments, 0:54"
+    },
+    {
+      "t": "2026-11-26T05:35:53+05:30",
+      "text": "Breakdown done: 53.7 s, 54 screenshots, 104 words"
+    },
+    {
+      "t": "2026-11-26T05:35:53+05:30",
+      "text": "Dealt reel-054: 17 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-26T05:36:06+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:07+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:07+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-26T05:36:08+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:08+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:08+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:09+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:12+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:17+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:18+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:19+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:20+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:20+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:21+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:23+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:24+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:31+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:32+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:34+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:35+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:35+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:35+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:36+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:37+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:42+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:45+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:45+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:46+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:47+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:48+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:49+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:49+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:52+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:52+05:30",
+      "text": "Round 17, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:36:55+05:30",
+      "text": "Round 17, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:37:02+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:37:06+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:37:06+05:30",
+      "text": "Format: talking-head intro followed by viral cli (the note-taker called it: talking-head intro followed by viral clip; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-26T05:37:06+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 6 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 6 judged: with the rulebook 5.05, without it 5.15"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "The opening judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 6.71, without it 6.69"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 4 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 4 judged: with the rulebook 6.59, without it 6.50"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 2 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 2 judged: with the rulebook 5.77, without it 5.62"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 7 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 7 judged: with the rulebook 9.12, without it 8.67"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 5 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 5 judged: with the rulebook 7.27, without it 7.09"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 8 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 8 judged: with the rulebook 7.39, without it 6.80"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 1 judged by Jev; all 2 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 1 judged: with the rulebook 5.80, without it 5.53"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 12 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 12 judged: with the rulebook 5.78, without it 7.08"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 13 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:07+05:30",
+      "text": "Round 13 judged: with the rulebook 5.82, without it 7.34"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 9 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 9 judged: with the rulebook 6.42, without it 6.60"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 17 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 17 judged: with the rulebook 7.76, without it 8.44"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 16 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 3 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 16 judged: with the rulebook 9.07, without it 8.37"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 3 judged: with the rulebook 6.39, without it 6.42"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 15 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 15 judged: with the rulebook 5.79, without it 6.73"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 10 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:08+05:30",
+      "text": "Round 10 judged: with the rulebook 7.08, without it 6.21"
+    },
+    {
+      "t": "2026-11-26T05:37:09+05:30",
+      "text": "Round 14 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:37:09+05:30",
+      "text": "Round 14 judged: with the rulebook 6.84, without it 6.38"
+    },
+    {
+      "t": "2026-11-26T05:37:15+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:37:15+05:30",
+      "text": "Round 11 judged: with the rulebook 6.76, without it 6.42"
+    },
+    {
+      "t": "2026-11-26T05:37:43+05:30",
+      "text": "Anatomy: story, mixed, 7 beats, hook curiosity_gap, ending payoff"
+    },
+    {
+      "t": "2026-11-26T05:37:43+05:30",
+      "text": "Format: story (from the anatomy; the note-taker's word was talking-head intro followed by viral cli)"
+    },
+    {
+      "t": "2026-11-26T05:37:45+05:30",
+      "text": "Media measured: sound, voice and movement"
+    },
+    {
+      "t": "2026-11-26T05:37:51+05:30",
+      "text": "Captions read from screenshots"
+    },
+    {
+      "t": "2026-11-26T05:37:52+05:30",
+      "text": "reel-054: teaches content creation 3%"
+    },
+    {
+      "t": "2026-11-26T05:37:52+05:30",
+      "text": "Comments copied from the finder"
+    },
+    {
+      "t": "2026-11-26T05:37:52+05:30",
+      "text": "E92: active to retired (made no claim on its last 5 story reels: it never applies)"
+    },
+    {
+      "t": "2026-11-26T05:37:52+05:30",
+      "text": "E95: active to retired (made no claim on its last 5 story reels: it never applies)"
+    },
+    {
+      "t": "2026-11-26T05:37:52+05:30",
+      "text": "E101: active to retired (made no claim on its last 5 story reels: it never applies)"
+    },
+    {
+      "t": "2026-11-26T05:37:52+05:30",
+      "text": "E108: active to retired (made no claim on its last 5 story reels: it never applies)"
+    },
+    {
+      "t": "2026-11-26T05:37:52+05:30",
+      "text": "Scored: lead -0.03"
+    },
+    {
+      "t": "2026-11-26T05:37:52+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-26T05:37:52+05:30",
+      "text": "Research pass not due: 1 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-26T05:37:55+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-26T05:37:56+05:30",
+      "text": "Freed 27.9 MB: full-size screenshots, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.03,
+    "hook_lead": 0.02,
+    "book_total": 6.75,
+    "twin_total": 6.78,
+    "movements": [
+      {
+        "id": "E92",
+        "statement": "A comment-keyword offer always names two things, the material from the reel and an extra the reel never showed ('[the list] plus [N bonus items / a prompt / a skill / cheat sheets]'). The extra is said in the same sentence, after 'and I'll send you'.",
+        "from": "active",
+        "to": "retired",
+        "why": "made no claim on its last 5 story reels: it never applies"
+      },
+      {
+        "id": "E95",
+        "statement": "In an animated story or skit that teaches a concept, the lesson is carried by one character's concrete situation with numbers shown on screen. The concept's proper name, or the tool's name, is said only after that situation has made the point, at about 40-60% of the runtime, and never in the first 10 s.",
+        "from": "active",
+        "to": "retired",
+        "why": "made no claim on its last 5 story reels: it never applies"
+      },
+      {
+        "id": "E101",
+        "statement": "In a teaching reel, the on-screen headline in the first 3 s is a shorter, title-style label (4-8 words) that rewords the promise. It does not copy the first spoken sentence, which is longer and more personal.",
+        "from": "active",
+        "to": "retired",
+        "why": "made no claim on its last 5 story reels: it never applies"
+      },
+      {
+        "id": "E108",
+        "statement": "When an item is something the viewer can copy (a template, a prompt, a button code, an email), the full exact string appears on screen as one stacked text block at the item's start and stays up for at least 3 s. The voice reads it slowly and often lags behind the card or paraphrases it, for example by saying the placeholder in different words.",
+        "from": "active",
+        "to": "retired",
+        "why": "made no claim on its last 5 story reels: it never applies"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 38,
+  "cost_usd": 2.262443,
+  "jev_requests": 23,
+  "jev_tokens": 206425,
+  "jev_cost_usd": 0.00867,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-26T04:53:27+05:30",
+      "views": 5695488,
+      "likes": 46849,
+      "comments": 931,
+      "shares": null,
+      "reposts": null,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": false,
+  "cleaned": {
+    "at": "2026-11-26T05:37:56+05:30",
+    "freed_mb": 27.9,
+    "removed": [
+      "full-size screenshots",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots"
+    ],
+    "dry_run": false
+  }
+}

@@ -1,0 +1,874 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/GhIdVJbIx80",
+  "title": "This Smart TV trick is Insane",
+  "views": 1419270
+ },
+ "fetched_at": "2026-11-26T04:52:49+05:30",
+ "sorted_at": "2026-11-26T04:53:00+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.019717000000000002,
+ "count": 100,
+ "why_counts": {
+  "own_story": 19,
+  "theory_or_question": 14,
+  "where_from": 0,
+  "tag_or_send": 0,
+  "correction": 3,
+  "part_2": 0,
+  "praise": 6,
+  "other": 58
+ },
+ "why_share": {
+  "own_story": 0.19,
+  "theory_or_question": 0.14,
+  "where_from": 0.0,
+  "tag_or_send": 0.0,
+  "correction": 0.03,
+  "part_2": 0.0,
+  "praise": 0.06,
+  "other": 0.58
+ },
+ "summary": "Most commenters were reminded of video game cheat codes, especially the Konami code, Contra, GTA and Mortal Kombat. They responded with jokes, quoted codes, or nostalgic memories rather than engaging with the TV trick itself. A smaller group asked practical questions about Roku (ads, resets, cache, remapping buttons) or shared their own experience using the menus. The remote-button-sequence format triggered the gaming association and made people want to riff on it.",
+ "asks": [
+  "Code to remove ads",
+  "How to remap remote app buttons",
+  "Reset, factory reset or clear cache codes",
+  "Codes for Fire Stick",
+  "Sideload or developer mode"
+ ],
+ "top": {
+  "own_story": [
+   "UgzRmPsnoe8DSUxCyXN4AaABAg",
+   "Ugybb9mDtPPIL9R2T-B4AaABAg",
+   "UgxxaQrT0hYsAEIpfal4AaABAg"
+  ],
+  "theory_or_question": [
+   "UgwrrkKcM-B4xhocjJZ4AaABAg",
+   "Ugyfklo4CyNIDP0fSCx4AaABAg",
+   "UgwuL1DxpYf0XlF29p54AaABAg"
+  ],
+  "where_from": [],
+  "tag_or_send": [],
+  "correction": [
+   "UgxoLLSIIlHCaj5V8354AaABAg",
+   "UgxYP-LWF7KXs_Aixjx4AaABAg",
+   "UgxV_OlfN8jOLYYzqKl4AaABAg"
+  ],
+  "part_2": [],
+  "praise": [
+   "UgzddwbEYq-TpWvPvZJ4AaABAg",
+   "Ugy3z87vmFQqLNiHzgN4AaABAg",
+   "UgwsUnN3DsvYnGmUVGF4AaABAg"
+  ],
+  "other": [
+   "UgwxQ6t-Gfd4IooeV-Z4AaABAg",
+   "UgwuFjRaONZ323XdhLt4AaABAg",
+   "UgzxigBpBfmTOsTecPt4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgwxQ6t-Gfd4IooeV-Z4AaABAg",
+   "text": "press Down, R, Up, L, Y, B on Controller 1. A chime will sound, allowing both players to pick the same character in 2-Player VS Mode on Nintendo street fighter. \nEdit : Thanks for the 500 likes 👍!",
+   "likes": 571,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwuFjRaONZ323XdhLt4AaABAg",
+   "text": "Bros putting in cheats like its San Andreas.",
+   "likes": 569,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwrrkKcM-B4xhocjJZ4AaABAg",
+   "text": "What's the code for no ads?",
+   "likes": 535,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxoLLSIIlHCaj5V8354AaABAg",
+   "text": "Also, Roku and all their 3rd party partners can access this same info remotely. Your IP, location, ISP, name, email, even your SSN, political party, etc.",
+   "likes": 175,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgzddwbEYq-TpWvPvZJ4AaABAg",
+   "text": "Stuff I didn’t think I needed. Now I’m certain.",
+   "likes": 99,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzxigBpBfmTOsTecPt4AaABAg",
+   "text": "Works only on full moon from next to a wheeping willow while spelling your tv's name backwards.",
+   "likes": 47,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwZcAHIX2eUUeImf2d4AaABAg",
+   "text": "We need a side load option.",
+   "likes": 36,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzrnnDewkBePyvphTZ4AaABAg",
+   "text": "Still no secret codes in the comments 😢",
+   "likes": 35,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyfklo4CyNIDP0fSCx4AaABAg",
+   "text": "Cool, but what about cracking the preset buttons?",
+   "likes": 33,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxfCYNG0kxKl7Qpw_14AaABAg",
+   "text": "Up, Up, Down, Down, Left, Right, Left, Right, B, A, Select, Start...",
+   "likes": 31,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyG3sh-LLOncsxRWjl4AaABAg",
+   "text": "What's the secret code for charging Roku for filling MY TV with their ads?",
+   "likes": 20,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzRmPsnoe8DSUxCyXN4AaABAg",
+   "text": "Reminds me of playing Contra back in the day",
+   "likes": 17,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwMm4q4qXzDIZhgrSF4AaABAg",
+   "text": "I think I messed up, my child is walking on the ceiling",
+   "likes": 15,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwuL1DxpYf0XlF29p54AaABAg",
+   "text": "If only there were a way to change those app buttons (Apple TV, Paramount, etc.) and make them open different apps.",
+   "likes": 13,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugybb9mDtPPIL9R2T-B4AaABAg",
+   "text": "Reminds me of pressing ABACABB while playing Mortal Kombat on the Sega Genesis to unlock Fatalities",
+   "likes": 11,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxxaQrT0hYsAEIpfal4AaABAg",
+   "text": "This reminds me of how games use to be back then",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwJFQFS1LfwEqvJ5CJ4AaABAg",
+   "text": "Up up down down right left \nright left A B select start",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgybUu1BNbo_ivW6vux4AaABAg",
+   "text": "Bro was probably looking for something to watch and accidentally stumbled on this 😭💀🥀",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyWc8_f23gyYWDRjH14AaABAg",
+   "text": "Took me back to twisted metal cheats on the ps1…",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugy_cETPmx-oPTds0lp4AaABAg",
+   "text": "Left, left, right, right, right, left, left: automatic homerun",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxMvjLIc85SjDwXtid4AaABAg",
+   "text": "R1, R2, L1, X, Left, Down, Right, Up, Left, Down, Right, Up",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxhOF3rXY1f7gSad0B4AaABAg",
+   "text": "Shame you didn’t include developer mode",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyQ6qn4Yj64275Z5st4AaABAg",
+   "text": "L, R, up, up, down, down, L1, select....aaaand now my TV is a decepticon",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxOZu2N_myTy2b9aXh4AaABAg",
+   "text": "This is also how you become immortal in Contra.",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzd36Yn8Jo_3E69DA54AaABAg",
+   "text": "My fav is the Contra unlimited lives code.",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwU5YauoZp3VsaWnIR4AaABAg",
+   "text": "Press up, down, left, right, and you’ll hear a ring chime, which unlocks the level select menu.",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz8A_ocYZVMDAO861x4AaABAg",
+   "text": "Damn, it’s like contra cheat code",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwHfsQ5dtl-cLUokU94AaABAg",
+   "text": "Reminds me of the old games console controller cheat menus 🏠 x5, ⏩ ⬇️⏪️⬇️⏩️. 🏠 x5, ⬆️➡️⬇️⬅️⬆️ 😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwtZlqcVjbm4otwdVV4AaABAg",
+   "text": "How to get infinite life and ammo?",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgykwzFitScK2D4COOl4AaABAg",
+   "text": "Its got a Konami code 😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzclqvnF6a8axjeg_l4AaABAg",
+   "text": "If you do Up, Up, Down, Down, Left, Right, Left, Right, B, A, Start, you will never die",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz6kiO6ykSEe6SHJWN4AaABAg",
+   "text": "It's a cheat code like in those old video games.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxHyljUZ-7zQdjWM_x4AaABAg",
+   "text": "Up, down, left, right, hold down A and press start. This allows you to open up any sonic the hedgehog level on Sega.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxISySscmqprcJlQQR4AaABAg",
+   "text": "In angel Island act 1, on the swinging bars, press left, left, left, right, right, right, up, up, up, then start + A to return to the main menu, then you can enter the sound test, furthermore, putting the same code on the pulleys in Mushroom hill act 1 will unlock debug mode if you hold A when entering a zone.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw1u1Si_icPvu0aTOp4AaABAg",
+   "text": "And if you hit L1, R1, SQUARE, R1, LEFT, R2, R1, LEFT, SQUARE, DOWN, L1, L1, youll have unlimited ammo.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyQ9gXUkkWe5jJZjg94AaABAg",
+   "text": "Don’t go into remote button presses, you can’t escape",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyR7Nb6Yob8hLK0pLx4AaABAg",
+   "text": "We got TV cheat codes before GTA 6",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxPTa78LrfDmJF8f0t4AaABAg",
+   "text": "Wait until you find the screen of you standing in front of the TV from the camera.😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw9LEAt_JRabhez2lx4AaABAg",
+   "text": "Roku got their own konami code lol",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy3z87vmFQqLNiHzgN4AaABAg",
+   "text": "I love this...its like contra for Nintendo !",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwsUnN3DsvYnGmUVGF4AaABAg",
+   "text": "Holy F. I've had a problem with my roku for years and you just fixed it.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugw07wLM6fip6UyORSd4AaABAg",
+   "text": "Don't go to \"view button presses\" \nHad to unplug my tv to get out of it.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyhDa5ktWc2RHM2Xeh4AaABAg",
+   "text": "Reminds me of The Konami Code.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzKpJoH6U8y9aw7Fa54AaABAg",
+   "text": "L1, L1, R1, R1, L1, R1, L2, R2, Triangle, Circle, Square, Cross...",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgznD-mUFaNf1udC4wF4AaABAg",
+   "text": "Up, down, left, right, L1, L2, R1, R2, Up, Down, Left, Right",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyXbSYr3cXS5P5gVUZ4AaABAg",
+   "text": "This actually works",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzIm_p1UcmGIJXMZMx4AaABAg",
+   "text": "When somebody actually reads the manual",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx68zCmoBpVF8Flj7t4AaABAg",
+   "text": "There's a lot of things about your 'smart' tv that they don't tell you.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyhLFhs3YhW9YQXdsl4AaABAg",
+   "text": "Thank you mang",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxNjrN1fGGK488QlSV4AaABAg",
+   "text": "Ikari warriors up up down down left right left right 😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyaENT3SI3SSzDpfd94AaABAg",
+   "text": "I knew this but I was yesterday years old, not today😑",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugziflphiq0EgDxq_vB4AaABAg",
+   "text": "Triangle, Triangle, Square, Circle, X, L1, L1, Down, Up to spawn a Hydra in GTA San Andreas",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzDaQlx8NXx0iwFDAF4AaABAg",
+   "text": "Subzeros fatality? 😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy-Xc3mBJ2__65dni14AaABAg",
+   "text": "Will any of this help me bring Aquatic Life Screensaver back to life?",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyrLSgB7xFIDk_9Py54AaABAg",
+   "text": "What do you input for the JETPACK?",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzeHu0PauCPXda46Y94AaABAg",
+   "text": "wait, you're not going to show them U,U,D,D,Left, Right,Left, Right, A, B, Select, Start",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzTHtJeFWv51rUTC5l4AaABAg",
+   "text": "Isn’t this the Konami code?😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugzoon4KvBepDI2sXGJ4AaABAg",
+   "text": "They also spy on you",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyoj10pOtqYTfn5v2p4AaABAg",
+   "text": "I want to buy a Roku tv just to try this",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzf36dKWRxUJvSCB_x4AaABAg",
+   "text": "Wow that’s wild. The reset might actually help me out on Monday at work",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxnUGIVsXnF_YbWcr14AaABAg",
+   "text": "Woah! Finally, something I already knew! (Thanks Jordan) but still, you seem to have lots of forbidden knowledge, and love your channel.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxxIT3QyNn2tWWF2iF4AaABAg",
+   "text": "i’ve always been into Roku’s TVs, but i had no idea they had their own Konami Codes",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwHuf4pqapYXKrm4OF4AaABAg",
+   "text": "Hey man this was really helpful I even donated to the dude that made the app on my TV stays on you and TV raps all day",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugwgyzbbur6csm5q1H94AaABAg",
+   "text": "I'll have to try these on my 2018 Roku box.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwI3QUNt5lLXSm_n9d4AaABAg",
+   "text": "Thank you, Matty.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugxw_PNZiBnfmdgxGmp4AaABAg",
+   "text": "There's another one that allows you to do a hard reset if your tv is frozen or has any other problems",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyFlBzIMWrbpXt5Bl14AaABAg",
+   "text": "His favorite one works the problem is that you can't do anything about the ads you can press on it but it doesn't do anything. The middle one he says to do doesn't work at all for me",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxYP-LWF7KXs_Aixjx4AaABAg",
+   "text": "Every TV has these screens, but every TV does not use the same formula of buttons to push, but yes every TV has this.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyHnNot9BbqJe6FGmF4AaABAg",
+   "text": "My wife showed me this when our TV was glitching she punched in a cheat code and it did a restart automatically and cleared the cache",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzaWFocBMVs7NRY9e94AaABAg",
+   "text": "I'm not falling for this tricks!! Wait they work lol",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyQQPjppPd3B0dWhGl4AaABAg",
+   "text": "Reminds me of playing stick and hoop back in the day",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxHuVx8iOJi5Mz_fe14AaABAg",
+   "text": "This is how the guy hacked GTA 6 on a Roku stick",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzQ5GmCFb8ZGZaNTtt4AaABAg",
+   "text": "So we just trying to summon Akuma",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxK-ubvCbb4PBRf65p4AaABAg",
+   "text": "It’s like a GTA cheat code",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxTKTNpyIax_MYW6kV4AaABAg",
+   "text": "When everything turns into Contra opening screen 😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxK6fVXlhsHWYOSwxF4AaABAg",
+   "text": "lol saved to my playlist for things i'm way too stupid to remember when I need it",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz93ldW7fZmQN-3GwZ4AaABAg",
+   "text": "I’m testing this out. 😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxV_OlfN8jOLYYzqKl4AaABAg",
+   "text": "Every tv has a service menu",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwvjnEUfUWagVf1saR4AaABAg",
+   "text": "pushing the second button down on the right side at the gas station 9 inch screen mutes it :)",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugw5T-OBTfVI80nS6Zd4AaABAg",
+   "text": "I never knew this until now",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwXBupDWJGH569szIl4AaABAg",
+   "text": "If you do the first one just unplug your tv and replug it to exit",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgynzrnWTy6rQB-5s_Z4AaABAg",
+   "text": "I just go system settings to find these",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyrNFP_u-pDak4HZ-R4AaABAg",
+   "text": "I was today years when I realized my 4K Roku stick doesn’t really support 4K. Works great for 1080 tho",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxzKyzTUvhpLmpoprh4AaABAg",
+   "text": "Reset  and test wow",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgznPQuFTvlXTEHfnPR4AaABAg",
+   "text": "there should be one that factory resets it",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw68JrW4wG6szAl2_B4AaABAg",
+   "text": "Is it just me or did the clicking sound on ROKU TV used to creep you out? because it does with me and I get disturbed by it.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxOyThfWwxeJFOgOLF4AaABAg",
+   "text": "I was waiting for him to put up the Konami code. 😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwXFmTzqL9nk_CAG854AaABAg",
+   "text": "So this is how the hacker got into rock star and leaked gta6",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyyRpypV_fhGWtKfMZ4AaABAg",
+   "text": "When did reading the manual become a secret code?",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzkCSzSBA-NMzxOIqx4AaABAg",
+   "text": "They tell us devs lmfao",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwqCwXv9Xa7mf_8Ktx4AaABAg",
+   "text": "Do you know how to reset the casting or the tv mirroring?",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzultHavpFdDMO0Kgd4AaABAg",
+   "text": "Where’s the old Roku golf game? That’s all I wanna know",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgycJolgW-go5-pI3_t4AaABAg",
+   "text": "you shouldn’t be connecting Roku OS to the Internet. While you have a chance. Disconnect from the Internet and use another stream box and connect to the HDMI port.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgycXqc2sEZ-ATjLpNx4AaABAg",
+   "text": "Crazy",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyO5NFN-Cj_mNGaOcp4AaABAg",
+   "text": "Is there one to clear cache?",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxUqlrBvxVNGTGLmr94AaABAg",
+   "text": "Are you able to change information for UK Netflix shows",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugzi6PZp1Mn0KwW_fKx4AaABAg",
+   "text": "You got a code to fix a Roku TV after three years they go out",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugwjt8cw4slo6h_FkOx4AaABAg",
+   "text": "Extra super menu:\nPut you left foot in...\n\n....\n\nHoooooooky poky...😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgySXOWqc00HHjWIfL94AaABAg",
+   "text": "If they exist, please tell us there are ones for the 🔥stick!!!",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwoWGeKNeAMTuV4V-V4AaABAg",
+   "text": "How do I change the buttons on the remote to different aps",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  }
+ ]
+}

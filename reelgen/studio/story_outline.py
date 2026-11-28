@@ -109,10 +109,12 @@ def choose(story_id: str, req: OutlineChoice) -> StoryOutline:
     data.update(chosen=req.chosen, edited=edited)
     stories.write_json(_path(story_id), data)
     if changed:
-        raw = stories.load_raw(story_id)
-        if raw["steps"]["script"]["status"] != "not_started":
+        def stale(raw: dict[str, Any]) -> bool | None:
+            if raw["steps"]["script"]["status"] == "not_started":
+                return False
             stories.mark_stale(raw, [s for s in stories.STEPS[stories.STEPS.index("script"):]])
-            stories.save_raw(raw)
+            return None
+        stories.update_raw(story_id, stale)
     return _view(data)
 
 

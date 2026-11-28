@@ -1,0 +1,764 @@
+{
+  "version": 1,
+  "made": "2026-11-26T05:09:57+05:30",
+  "sound": {
+    "duration_s": 26.82,
+    "speech_share": 0.72,
+    "silence_share": 0.0,
+    "music_share": 1.0,
+    "music_under_voice": 1.0,
+    "music_level_db": null,
+    "music_labels": [
+      "Tender music",
+      "Background music",
+      "Music for children",
+      "New-age music",
+      "Sad music"
+    ],
+    "top_classes": [
+      "Music",
+      "Speech",
+      "Narration, monologue",
+      "Tender music",
+      "Background music",
+      "Music for children",
+      "New-age music",
+      "Sad music"
+    ],
+    "sfx": [],
+    "sfx_per_10s": 0.0,
+    "sfx_labels": {},
+    "hit_on_turn_share": 0.0,
+    "hit_on_beat_share": 0.0,
+    "yamnet": true
+  },
+  "voice": {
+    "words": 101,
+    "loudness_range_db": 9.0,
+    "loudness_median_db": -16.4,
+    "pitch_median_hz": 246.6,
+    "pitch_range_st": 5.9,
+    "voiced_words": 50,
+    "emphasis_per_10s": 5.97,
+    "emphasised": [
+      {
+        "t": 0.1,
+        "word": "The"
+      },
+      {
+        "t": 0.26,
+        "word": "craziest"
+      },
+      {
+        "t": 2.74,
+        "word": "Chat"
+      },
+      {
+        "t": 3.0,
+        "word": "has"
+      },
+      {
+        "t": 3.16,
+        "word": "this"
+      },
+      {
+        "t": 3.34,
+        "word": "habit"
+      },
+      {
+        "t": 9.14,
+        "word": "time"
+      },
+      {
+        "t": 10.14,
+        "word": "Go"
+      },
+      {
+        "t": 11.26,
+        "word": "you"
+      },
+      {
+        "t": 12.3,
+        "word": "say"
+      },
+      {
+        "t": 13.46,
+        "word": "ruthless"
+      },
+      {
+        "t": 15.14,
+        "word": "sugarcoat"
+      },
+      {
+        "t": 17.7,
+        "word": "call"
+      },
+      {
+        "t": 18.1,
+        "word": "trash"
+      },
+      {
+        "t": 19.32,
+        "word": "job"
+      },
+      {
+        "t": 25.92,
+        "word": "Life"
+      }
+    ],
+    "speed_by_third": [
+      3.72,
+      3.27,
+      4.4
+    ],
+    "pauses": 0,
+    "pause_before_payoff_s": 0.2,
+    "per_word": [
+      {
+        "t": 0.1,
+        "w": "The",
+        "db": -13.4,
+        "hz": null
+      },
+      {
+        "t": 0.26,
+        "w": "craziest",
+        "db": -15.4,
+        "hz": 249.6
+      },
+      {
+        "t": 1.14,
+        "w": "ChatGPT",
+        "db": -18.9,
+        "hz": null
+      },
+      {
+        "t": 1.9,
+        "w": "hack",
+        "db": -21.2,
+        "hz": null
+      },
+      {
+        "t": 2.1,
+        "w": "I've",
+        "db": -23.4,
+        "hz": null
+      },
+      {
+        "t": 2.24,
+        "w": "ever",
+        "db": -23.6,
+        "hz": null
+      },
+      {
+        "t": 2.46,
+        "w": "seen.",
+        "db": -23.4,
+        "hz": null
+      },
+      {
+        "t": 2.74,
+        "w": "Chat",
+        "db": -12.7,
+        "hz": null
+      },
+      {
+        "t": 3.0,
+        "w": "has",
+        "db": -15.5,
+        "hz": 355.8
+      },
+      {
+        "t": 3.16,
+        "w": "this",
+        "db": -17.3,
+        "hz": 333.4
+      },
+      {
+        "t": 3.34,
+        "w": "habit",
+        "db": -12.6,
+        "hz": 234.4
+      },
+      {
+        "t": 3.56,
+        "w": "of",
+        "db": -20.2,
+        "hz": 238.5
+      },
+      {
+        "t": 3.68,
+        "w": "being,",
+        "db": -17.3,
+        "hz": 216.5
+      },
+      {
+        "t": 3.88,
+        "w": "like,",
+        "db": -20.1,
+        "hz": null
+      },
+      {
+        "t": 4.14,
+        "w": "really",
+        "db": -16.4,
+        "hz": 208.4
+      },
+      {
+        "t": 4.4,
+        "w": "nice",
+        "db": -19.8,
+        "hz": null
+      },
+      {
+        "t": 4.7,
+        "w": "to",
+        "db": -18.7,
+        "hz": null
+      },
+      {
+        "t": 4.86,
+        "w": "you",
+        "db": -17.1,
+        "hz": 230.5
+      },
+      {
+        "t": 5.0,
+        "w": "and",
+        "db": -18.2,
+        "hz": 220.5
+      },
+      {
+        "t": 5.18,
+        "w": "agreeing",
+        "db": -18.6,
+        "hz": 219.0
+      },
+      {
+        "t": 5.62,
+        "w": "with",
+        "db": -16.3,
+        "hz": 213.9
+      },
+      {
+        "t": 5.74,
+        "w": "everything",
+        "db": -20.1,
+        "hz": null
+      },
+      {
+        "t": 6.06,
+        "w": "you",
+        "db": -21.4,
+        "hz": null
+      },
+      {
+        "t": 6.22,
+        "w": "say.",
+        "db": -17.9,
+        "hz": null
+      },
+      {
+        "t": 6.58,
+        "w": "It's",
+        "db": -21.2,
+        "hz": null
+      },
+      {
+        "t": 6.86,
+        "w": "programmed",
+        "db": -17.2,
+        "hz": null
+      },
+      {
+        "t": 7.58,
+        "w": "to",
+        "db": -20.8,
+        "hz": null
+      },
+      {
+        "t": 7.74,
+        "w": "make",
+        "db": -20.1,
+        "hz": null
+      },
+      {
+        "t": 8.12,
+        "w": "you",
+        "db": -20.3,
+        "hz": null
+      },
+      {
+        "t": 8.32,
+        "w": "feel",
+        "db": -18.7,
+        "hz": null
+      },
+      {
+        "t": 8.56,
+        "w": "good.",
+        "db": -21.6,
+        "hz": null
+      },
+      {
+        "t": 8.82,
+        "w": "So",
+        "db": -16.7,
+        "hz": null
+      },
+      {
+        "t": 8.94,
+        "w": "next",
+        "db": -17.8,
+        "hz": 236.8
+      },
+      {
+        "t": 9.14,
+        "w": "time",
+        "db": -13.0,
+        "hz": 265.5
+      },
+      {
+        "t": 9.3,
+        "w": "you",
+        "db": -12.6,
+        "hz": 246.3
+      },
+      {
+        "t": 9.4,
+        "w": "use",
+        "db": -16.2,
+        "hz": 245.8
+      },
+      {
+        "t": 9.52,
+        "w": "it,",
+        "db": -17.6,
+        "hz": null
+      },
+      {
+        "t": 9.64,
+        "w": "try",
+        "db": -14.1,
+        "hz": 218.1
+      },
+      {
+        "t": 9.84,
+        "w": "this.",
+        "db": -18.4,
+        "hz": null
+      },
+      {
+        "t": 10.14,
+        "w": "Go",
+        "db": -9.3,
+        "hz": 226.1
+      },
+      {
+        "t": 10.26,
+        "w": "to",
+        "db": -15.9,
+        "hz": null
+      },
+      {
+        "t": 10.46,
+        "w": "chat.",
+        "db": -13.7,
+        "hz": 300.8
+      },
+      {
+        "t": 10.94,
+        "w": "Before",
+        "db": -11.9,
+        "hz": 289.6
+      },
+      {
+        "t": 11.26,
+        "w": "you",
+        "db": -10.5,
+        "hz": 339.1
+      },
+      {
+        "t": 11.38,
+        "w": "ask",
+        "db": -20.4,
+        "hz": null
+      },
+      {
+        "t": 11.54,
+        "w": "your",
+        "db": -17.4,
+        "hz": null
+      },
+      {
+        "t": 11.74,
+        "w": "question,",
+        "db": -14.4,
+        "hz": 267.5
+      },
+      {
+        "t": 12.3,
+        "w": "say",
+        "db": -10.1,
+        "hz": 257.8
+      },
+      {
+        "t": 12.5,
+        "w": "this:",
+        "db": -16.5,
+        "hz": null
+      },
+      {
+        "t": 12.92,
+        "w": "\"You're",
+        "db": -12.0,
+        "hz": 263.5
+      },
+      {
+        "t": 13.14,
+        "w": "my",
+        "db": -11.5,
+        "hz": 256.1
+      },
+      {
+        "t": 13.46,
+        "w": "ruthless",
+        "db": -15.5,
+        "hz": 334.3
+      },
+      {
+        "t": 14.04,
+        "w": "mentor.",
+        "db": -15.7,
+        "hz": null
+      },
+      {
+        "t": 14.78,
+        "w": "Don't",
+        "db": -13.7,
+        "hz": 233.7
+      },
+      {
+        "t": 15.14,
+        "w": "sugarcoat",
+        "db": -14.1,
+        "hz": 281.7
+      },
+      {
+        "t": 15.8,
+        "w": "anything.",
+        "db": -17.6,
+        "hz": null
+      },
+      {
+        "t": 16.36,
+        "w": "If",
+        "db": -22.7,
+        "hz": null
+      },
+      {
+        "t": 16.52,
+        "w": "my",
+        "db": -14.5,
+        "hz": 217.1
+      },
+      {
+        "t": 16.68,
+        "w": "idea",
+        "db": -12.4,
+        "hz": 261.8
+      },
+      {
+        "t": 16.94,
+        "w": "is",
+        "db": -16.3,
+        "hz": 257.8
+      },
+      {
+        "t": 17.24,
+        "w": "weak,",
+        "db": -16.0,
+        "hz": null
+      },
+      {
+        "t": 17.7,
+        "w": "call",
+        "db": -10.8,
+        "hz": 222.2
+      },
+      {
+        "t": 17.92,
+        "w": "it",
+        "db": -20.4,
+        "hz": null
+      },
+      {
+        "t": 18.1,
+        "w": "trash",
+        "db": -12.6,
+        "hz": 332.9
+      },
+      {
+        "t": 18.44,
+        "w": "and",
+        "db": -15.8,
+        "hz": 254.2
+      },
+      {
+        "t": 18.6,
+        "w": "tell",
+        "db": -13.9,
+        "hz": 247.8
+      },
+      {
+        "t": 18.78,
+        "w": "me",
+        "db": -14.6,
+        "hz": 245.1
+      },
+      {
+        "t": 18.94,
+        "w": "why.",
+        "db": -17.1,
+        "hz": null
+      },
+      {
+        "t": 19.18,
+        "w": "Your",
+        "db": -12.5,
+        "hz": 233.4
+      },
+      {
+        "t": 19.32,
+        "w": "job",
+        "db": -10.4,
+        "hz": 246.0
+      },
+      {
+        "t": 19.46,
+        "w": "is",
+        "db": -17.2,
+        "hz": 264.6
+      },
+      {
+        "t": 19.58,
+        "w": "to",
+        "db": -15.6,
+        "hz": null
+      },
+      {
+        "t": 19.78,
+        "w": "test",
+        "db": -14.4,
+        "hz": null
+      },
+      {
+        "t": 20.06,
+        "w": "everything",
+        "db": -15.2,
+        "hz": 271.7
+      },
+      {
+        "t": 20.38,
+        "w": "until",
+        "db": -18.5,
+        "hz": null
+      },
+      {
+        "t": 20.64,
+        "w": "I",
+        "db": -20.0,
+        "hz": null
+      },
+      {
+        "t": 20.74,
+        "w": "say",
+        "db": -16.7,
+        "hz": null
+      },
+      {
+        "t": 20.86,
+        "w": "it's",
+        "db": -22.4,
+        "hz": null
+      },
+      {
+        "t": 21.02,
+        "w": "bulletproof.\"",
+        "db": -21.4,
+        "hz": null
+      },
+      {
+        "t": 21.7,
+        "w": "You're",
+        "db": -10.7,
+        "hz": 259.8
+      },
+      {
+        "t": 21.84,
+        "w": "gonna",
+        "db": -11.5,
+        "hz": 278.3
+      },
+      {
+        "t": 22.0,
+        "w": "see",
+        "db": -12.2,
+        "hz": 277.7
+      },
+      {
+        "t": 22.12,
+        "w": "that",
+        "db": -12.6,
+        "hz": null
+      },
+      {
+        "t": 22.28,
+        "w": "chat",
+        "db": -14.6,
+        "hz": 221.7
+      },
+      {
+        "t": 22.48,
+        "w": "is",
+        "db": -19.1,
+        "hz": null
+      },
+      {
+        "t": 22.6,
+        "w": "not",
+        "db": -16.0,
+        "hz": null
+      },
+      {
+        "t": 22.7,
+        "w": "gonna",
+        "db": -15.4,
+        "hz": 239.4
+      },
+      {
+        "t": 22.8,
+        "w": "be",
+        "db": -14.0,
+        "hz": 241.8
+      },
+      {
+        "t": 22.88,
+        "w": "your",
+        "db": -15.1,
+        "hz": 247.0
+      },
+      {
+        "t": 23.02,
+        "w": "friend",
+        "db": -14.1,
+        "hz": 255.0
+      },
+      {
+        "t": 23.18,
+        "w": "anymore,",
+        "db": -15.8,
+        "hz": 202.1
+      },
+      {
+        "t": 23.64,
+        "w": "and",
+        "db": -16.8,
+        "hz": 97.9
+      },
+      {
+        "t": 23.74,
+        "w": "it's",
+        "db": -21.1,
+        "hz": null
+      },
+      {
+        "t": 23.96,
+        "w": "actually",
+        "db": -19.6,
+        "hz": null
+      },
+      {
+        "t": 24.24,
+        "w": "gonna",
+        "db": -18.9,
+        "hz": null
+      },
+      {
+        "t": 24.42,
+        "w": "give",
+        "db": -20.1,
+        "hz": null
+      },
+      {
+        "t": 24.52,
+        "w": "you",
+        "db": -22.5,
+        "hz": null
+      },
+      {
+        "t": 24.82,
+        "w": "solid",
+        "db": -16.2,
+        "hz": 189.8
+      },
+      {
+        "t": 25.28,
+        "w": "advice.",
+        "db": -19.9,
+        "hz": null
+      },
+      {
+        "t": 25.92,
+        "w": "Life",
+        "db": -13.5,
+        "hz": null
+      },
+      {
+        "t": 26.28,
+        "w": "changer.",
+        "db": -20.3,
+        "hz": null
+      }
+    ]
+  },
+  "movement": {
+    "fps": 6,
+    "seconds": 27,
+    "labels": [
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "still",
+      "still",
+      "moving",
+      "moving",
+      "still",
+      "moving",
+      "still",
+      "still",
+      "still",
+      "still",
+      "still",
+      "still",
+      "still",
+      "moving",
+      "still",
+      "still",
+      "still",
+      "moving",
+      "still",
+      "still",
+      "still",
+      "still",
+      "still"
+    ],
+    "cuts_per_10s": 0.0,
+    "zooms_per_10s": 0.0,
+    "pans_per_10s": 0.0,
+    "camera_move_share": 0.0,
+    "still_share": 0.667,
+    "mean_motion": 1.85
+  }
+}

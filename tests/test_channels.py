@@ -120,3 +120,20 @@ def test_api(chans):
     assert c.delete("/api/channels/theredriverr").status_code == 400
     assert c.put(f"/api/stories/{s.id}/channel", json={"channel": None}).json()["channel"] is None
     assert c.delete("/api/channels/theredriverr").json() == {"ok": True}
+
+
+def test_a_channels_story_numbers_reach_its_new_stories(chans):
+    nums = {"opening_seconds": 20, "opening_picture_max": 3.5}
+    channels.create_channel(mk(defaults={"narrator": "minku", "settings": nums}))
+    assert channels.get_channel("theredriverr")["defaults"]["settings"] == nums
+    s = new_story(channel="theredriverr")
+    assert stories.load_raw(s.id)["settings"] == nums
+    # the studio's form sends no numbers: saving it keeps them
+    u = channels.update_channel("theredriverr", mk(defaults={"narrator": "minku"}))
+    assert u["defaults"]["settings"] == nums
+    u = channels.update_channel("theredriverr", mk(defaults={"narrator": "minku", "settings": None}))   # as the API sends
+    assert u["defaults"]["settings"] == nums
+    assert channels.update_channel("theredriverr", mk(defaults={"settings": {}}))["defaults"]["settings"] == {}
+    with pytest.raises(ValueError):
+        channels.validate(mk(defaults={"settings": {"opening_seconds": "soon"}}), "x")
+    assert "settings" not in stories.load_raw(new_story(title="Plain").id)

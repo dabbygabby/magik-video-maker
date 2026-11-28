@@ -111,9 +111,17 @@ def test_clean_first_round(job, stub):
     assert c["rounds"] == 0 and c["errors"] == [] and c["warnings"][0]["code"] == "w1"
     assert set(c["parts"]) == {"setting forest", "shot s1", "shot s2"}
     assert c["parts"]["shot s1"]["attempts"] >= 1 and "seconds" in c["parts"]["shot s1"]
-    assert len(c["snapshots"]) == 2
+    # a page that passes the first time takes no stills (nobody reads them); its check result is still kept
+    assert c["snapshots"] == [] and stub.kept == []
+    assert job.read_json("iterations/r0/check.json")["round"] == 0
     r0 = job.read_json("creative_r0.json")
     assert [x["id"] for x in r0["shots"]] == ["s1", "s2"] and r0["settings"][0]["id"] == "forest"
+
+
+def test_clean_first_round_stills_when_asked(job, stub):
+    stub.check_results = [OK]
+    s6_compose.run(job, {**CFG, "compose_stills": "always"})
+    assert len(job.read_json("compose.json")["snapshots"]) == 2
     assert stub.kept == [0]
 
 
@@ -127,7 +135,7 @@ def test_shot_error_fixes_only_that_shot(job, stub):
     assert "boom" in probs and "#s2-cam" in probs and "kaput" in probs
     assert job.path("creative_r1.json").exists()
     assert job.read_json("compose.json")["rounds"] == 1
-    assert stub.kept == [0, 1]
+    assert stub.kept == [0]                     # the page that passed takes no stills
     assert job.read_json("compose.json")["parts"]["shot s2"]["attempts"] >= 2
 
 
@@ -146,19 +154,40 @@ def test_setting_error_fixes_setting(job, stub):
     assert fixes[0][2]["schema"] is s6_compose.SETTING_SCHEMA
 
 
-def test_global_error_goes_to_every_shot(job, stub):
-    stub.check_results = [_err("body"), OK]
+def test_page_wide_error_goes_to_the_shot_on_screen(job, stub):
+    stub.check_results = [_err("body"), OK]          # no part in the selector, but t=5.0 is inside s2
+    s6_compose.run(job, CFG)
+    fixes = [a for a in stub.asks if a[0] == "s6_fix_part"]
+    assert sorted(f[1]["part"] for f in fixes) == ["shot s2"]
+
+
+def test_runtime_error_that_cant_be_placed_goes_to_every_shot(job, stub):
+    crash = {"lint": {"findings": [{"code": "check_runtime_failure", "severity": "error",
+                                    "selector": "[data-composition-id]", "time": 0.0,
+                                    "message": "HyperFrames runtime failed: TypeError: x is null"}]}}
+    stub.check_results = [crash, OK]
     s6_compose.run(job, CFG)
     fixes = [a for a in stub.asks if a[0] == "s6_fix_part"]
     assert sorted(f[1]["part"] for f in fixes) == ["shot s1", "shot s2"]
 
 
-def test_errors_persist(job, stub):
-    stub.check_results = [ERR, ERR, ERR]
+def test_a_part_still_blamed_after_the_last_round_plays_plain(job, stub):
+    stub.check_results = [ERR, ERR, ERR, OK]
+    s6_compose.run(job, CFG)
+    assert [a[1]["part"] for a in stub.asks if a[0] == "s6_fix_part"] == ["shot s2", "shot s2"]
+    assert stub.kept == [0, 1, 2]
+    c = job.read_json("compose.json")
+    assert [w["part"] for w in c["part_warnings"]] == ["shot s2"] and "kaput" in c["part_warnings"][0]["reason"]
+    assert c["warnings"][0]["code"] == "part_fallback"
+    last = stub.creatives[-1]["shots"]
+    assert next(s for s in last if s["id"] == "s2")["js"] == ""
+
+
+def test_errors_that_stay_with_the_part_plain_fail_the_page(job, stub):
+    stub.check_results = [ERR] * 5
     with pytest.raises(StageError, match="kaput"):
         s6_compose.run(job, CFG)
     assert [a[1]["part"] for a in stub.asks if a[0] == "s6_fix_part"] == ["shot s2", "shot s2"]
-    assert stub.kept == [0, 1, 2]
     assert not job.path("compose.json").exists()
     assert job.path("composition/index.html").exists()
 

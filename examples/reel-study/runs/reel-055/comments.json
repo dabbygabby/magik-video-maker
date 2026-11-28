@@ -1,0 +1,875 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/VXml42c1T8M",
+  "title": "Jinn Wedding Story Part 2 | Hindi Horror Story | Scary Pumpkin",
+  "views": 538712
+ },
+ "fetched_at": "2026-11-26T04:52:48+05:30",
+ "sorted_at": "2026-11-26T04:53:04+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0378214,
+ "count": 100,
+ "why_counts": {
+  "own_story": 0,
+  "theory_or_question": 6,
+  "where_from": 1,
+  "tag_or_send": 0,
+  "correction": 2,
+  "part_2": 12,
+  "praise": 7,
+  "other": 72
+ },
+ "why_share": {
+  "own_story": 0.0,
+  "theory_or_question": 0.06,
+  "where_from": 0.01,
+  "tag_or_send": 0.0,
+  "correction": 0.02,
+  "part_2": 0.12,
+  "praise": 0.07,
+  "other": 0.72
+ },
+ "summary": "Most commenters were answering the video's invitation to a jinn wedding. They replied with yes or no, joked about going for the food, or teased others, which is playful banter and not discussion of the story. A second group asked for the full story or more stories in the same style, which shows they wanted more of it. A few explained the ending (the power of the azan) or pointed out where the video differs from the real story.",
+ "asks": [
+  "Full story video",
+  "Part 2 / more stories",
+  "Scary Pumpkin style full story",
+  "Story on other ghosts (Mae Nak, anime)",
+  "Is it real? Tell the true story"
+ ],
+ "top": {
+  "own_story": [],
+  "theory_or_question": [
+   "UgwNCuRXJ9X_BUw6WIF4AaABAg",
+   "Ugw_6U8zcgAY561uqE54AaABAg",
+   "UgztXnPxXFKh5YpKH154AaABAg"
+  ],
+  "where_from": [
+   "UgyXRlE8NZdb2_4oWvF4AaABAg"
+  ],
+  "tag_or_send": [],
+  "correction": [
+   "UgwzgK97hHzZANvlVSl4AaABAg",
+   "UgygMHBPSWWY672WTol4AaABAg"
+  ],
+  "part_2": [
+   "Ugwv0OwXBCTqB8rf2_N4AaABAg",
+   "Ugw5nIkwjCq_B8jf50p4AaABAg",
+   "Ugx1Cn7w8OqPIHMG5Et4AaABAg"
+  ],
+  "praise": [
+   "UgyF4s7R0zSzAv_SDjJ4AaABAg",
+   "UgwCuRO76O_C-TbzmyV4AaABAg",
+   "UgwzNNU_xbFN6eaV_I94AaABAg"
+  ],
+  "other": [
+   "UgwNOQev5wlNPUOw6p14AaABAg",
+   "UgwX2DS5l8XXPTtF3eJ4AaABAg",
+   "UgzD_aaoTPmcyZXa-Bh4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "Ugwv0OwXBCTqB8rf2_N4AaABAg",
+   "text": "Is par puri story post karo",
+   "likes": 53,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwNCuRXJ9X_BUw6WIF4AaABAg",
+   "text": "The power of Aazan",
+   "likes": 37,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwNOQev5wlNPUOw6p14AaABAg",
+   "text": "Nhi apa ap hi chali jy humare ps time nhi h ap jao enjoy your time 😂🎉",
+   "likes": 12,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw5nIkwjCq_B8jf50p4AaABAg",
+   "text": "Can you make Thailand Ghost Mae Nak",
+   "likes": 9,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwX2DS5l8XXPTtF3eJ4AaABAg",
+   "text": "Pani puri ho ga toh zarur jayenge😂",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzD_aaoTPmcyZXa-Bh4AaABAg",
+   "text": "Meri thodi se help kar do banvane mein",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx1Cn7w8OqPIHMG5Et4AaABAg",
+   "text": "Didi aap scary pumkin jaisa full story banayi na plz",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugykzzbm9Gv9wNIwhcx4AaABAg",
+   "text": "aap jao🤣",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwFm9VCVO9sumGSkRJ4AaABAg",
+   "text": "Jaenge inshallah 😂",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzPFGLJM7hdheVe3Oh4AaABAg",
+   "text": "Gulab jamun milega to jaaungi 😛",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxs3jVWFZ73DuNSCy14AaABAg",
+   "text": "Make This story for eid ko release Karo madam 😊",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgzSJzPQwn3RopqlOFR4AaABAg",
+   "text": "Full video",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgyfMKiJb-wQqieuoq54AaABAg",
+   "text": "❤😂chalo sab milke Chalte😂he❤❤",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzFvwVdnowPe54PYG94AaABAg",
+   "text": "Isprr bhi story banaiye pls",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgzvgAVpQAfrcS6BTi14AaABAg",
+   "text": "Koi baat nahin hai tum Chali jao jinki shaadi mein Ham logon Ko nahin Jana😂😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxAiLLg-LAi6Ybj5g14AaABAg",
+   "text": "Bhai mujhe bhi bata do please",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyioFl8Ew-mHdd0Tsp4AaABAg",
+   "text": "Bhai yah video kaise banate Ho",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyF4s7R0zSzAv_SDjJ4AaABAg",
+   "text": "Good",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyRUlb1mdG75El_DQ14AaABAg",
+   "text": "😮😮😮",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzxFEG9784Bbao-lYN4AaABAg",
+   "text": "Yah wali story please Apne channel per upload karo Puri video Banakar",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgzEFOWKEh5fdT8Xkp94AaABAg",
+   "text": "😢",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwCuRO76O_C-TbzmyV4AaABAg",
+   "text": "Op ❤❤❤❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugwo3DlwPZdddcj0p1d4AaABAg",
+   "text": "Yes",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwF5Q-lvp2wWHSejA94AaABAg",
+   "text": "yes",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxq8FXaX4y8EhwOx7l4AaABAg",
+   "text": "Noo😢",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwzgK97hHzZANvlVSl4AaABAg",
+   "text": "Ending thoda glt bataya nora waha se wapis aaie thi apne ghar",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwzNNU_xbFN6eaV_I94AaABAg",
+   "text": "❤️",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxEphGpyWUnVP0KigB4AaABAg",
+   "text": "No 😮😮",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzBruBs7w3pT3nGIoh4AaABAg",
+   "text": "YES👹👹",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwD9rPSH9Z_E56WttR4AaABAg",
+   "text": "Aus",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyO1VMObhs5rG7fECp4AaABAg",
+   "text": "Anime story post karo",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugxto5yKBjMV4WPAncB4AaABAg",
+   "text": "Ha",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyXRlE8NZdb2_4oWvF4AaABAg",
+   "text": "Kalpanic from Iraq..",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "UgyPx8d8b2_P6qUM22B4AaABAg",
+   "text": "Han main jaaungi ❤❤❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgydmtKuTEtMdMBjk7R4AaABAg",
+   "text": "Aur wo jo gents dance kar rahe te uka suits  kitna achha hai kas kar black wala",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzWZ77bKa5I02b08vp4AaABAg",
+   "text": "Puri story please 😊❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgzpU6VXDEphs3SU0wd4AaABAg",
+   "text": "Yes 😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwEubQV6qnY1fxEqVt4AaABAg",
+   "text": "Scary pumpkin laki ka part 2",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgxzHDphtx5vinaUZ194AaABAg",
+   "text": "Yes yes jana chahugi me to 😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyNyxgixQXVI3nAh1J4AaABAg",
+   "text": "yes",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxdmX31Ug9eoHc6adN4AaABAg",
+   "text": "Is ka full video upload karo",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugx0yLUiPo0OEuZbbtR4AaABAg",
+   "text": "😮 yas main jaaungi",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx94hGkvvazEjrUNmR4AaABAg",
+   "text": "✅ yes",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyt_ml6B7tWCNr5hI14AaABAg",
+   "text": "Yes also",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwfg-NlGEDVqgwt4Ox4AaABAg",
+   "text": "Agar invite kare toh alag baat hai warana toh bin bulaye mehmaan he chale gayenge😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxxL49Z9z6yLx2Ap-d4AaABAg",
+   "text": "mujhe ismein bahut jyada dar Laga hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz3w92XLL81qsG19xp4AaABAg",
+   "text": "❤❤❤❤❤❤❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyvNrd9nE4oNLZk7JF4AaABAg",
+   "text": "😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx4QYDuR1YYOncawCZ4AaABAg",
+   "text": "Bulange to kyu nhi jayenge bhai😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyIIShSO5ZjUoSsjYx4AaABAg",
+   "text": "❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwbnwKcl5Qs8dB5Cyp4AaABAg",
+   "text": "Ha jayenge agar shadi k kard aya to jaroor jayenge ❤❤❤❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw_kfkWtnJs8Z3_pjN4AaABAg",
+   "text": "Han main jaaungi jinke pass",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyZSIItPEwld9RZmQd4AaABAg",
+   "text": "Kitna bacshas h na aisa bhi ho sakta h chalo ham donho chalte h",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgynlvbPhpCmgP7mV4d4AaABAg",
+   "text": "Paise mile 😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwMmOM-weg58k7Bfj54AaABAg",
+   "text": "Ha",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwL5iinOkRT7S-Ak_t4AaABAg",
+   "text": "Hii",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxbm0ywgtxu8GUoFXh4AaABAg",
+   "text": "Nurra to apki jaise dekh rhi h bs aap Brown girl dekh rhi h or nurra burka lagai h 😊🙌",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwauRx7RaWcGyCHBFJ4AaABAg",
+   "text": "Goku ha ha ha ha 😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzVNcG1xNXRyypy1lR4AaABAg",
+   "text": "Imagine you are gojo💀☠️☠️",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzSE3wZq5xoZFKP-1V4AaABAg",
+   "text": "😢😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyG31rZUa5vje2BdZt4AaABAg",
+   "text": "Han Jaenge Dawat khane",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzx3PiHrjAFNjp46294AaABAg",
+   "text": "Didi vahan per kaun kaun si dawat hoti hai agar mere favourite kaju katli Barfi aur aalu ke pakode aur paneer ke pakode honge to to main jaunga",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxBDDUJNuVFJ6g0j-J4AaABAg",
+   "text": "Yes😂😂😂😂😂😂😂😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwU8xtX2oyHK9VrtlB4AaABAg",
+   "text": "😢😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgygMHBPSWWY672WTol4AaABAg",
+   "text": "Yah asali ghatna Nahin Hai asali Thoda alag hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugx2j630cz8rmIiG52d4AaABAg",
+   "text": "😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw_6U8zcgAY561uqE54AaABAg",
+   "text": "Bhai ye real hai to bata",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw2nklZYdtTOMYwJBd4AaABAg",
+   "text": "Tu Hi Chali Ja Morni Ko Nahin Jana",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzbHq00flM1LV63pTt4AaABAg",
+   "text": "Naji 😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzVfh_Dwa1DRzF8BwZ4AaABAg",
+   "text": "Ok challo",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyUK6_3jAPmnwdHVRN4AaABAg",
+   "text": "😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx3PlSK-aO0cSzyznp4AaABAg",
+   "text": "Han of course wo bola ye tb na 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyhMRLdy_JqzlIaAN54AaABAg",
+   "text": "Yes😈😈😈😈😈😈👿😈😈😈😈😈👿👿",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyiQ861SFDIrautnTZ4AaABAg",
+   "text": "Iska",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyrzr1smRNAKRAMUud4AaABAg",
+   "text": "Tui ja na tor jete icha korche to",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyws9g53U9c5loq9xJ4AaABAg",
+   "text": "😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx0s5ttM_EbMGRqz3V4AaABAg",
+   "text": "Ha me JAUGAHA babu",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwQINM6pjmyWzXnQ5B4AaABAg",
+   "text": "Ha ha",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxmZweO6NP3Cu8m1F14AaABAg",
+   "text": "No😮😮😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwVoj6aG19Bf4UBRwR4AaABAg",
+   "text": "Invitation card nahin mila Varna pakka Jaate",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy1QxYqiMmaV0nzXdt4AaABAg",
+   "text": "mai to jaunga",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzyZcoZxHpOaNXCYgJ4AaABAg",
+   "text": "no",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwkYAzpxkkW7OA9u_h4AaABAg",
+   "text": "🙂‍↔️😮😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyIIYieehCF4SXVB3p4AaABAg",
+   "text": "Is u",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzanvuK39Uvi8M57vR4AaABAg",
+   "text": "paise nhi mila 😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgztXnPxXFKh5YpKH154AaABAg",
+   "text": "Han yah Jin ki shaadi Hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugx6y-Q_ZjoMee5yAUt4AaABAg",
+   "text": "😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzPEUX6nY8I_6tC7pt4AaABAg",
+   "text": "Asli Jinn Ko Bulao Lyari Wale ☠️ Laali",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwH3vcgdNVvN-mBhtB4AaABAg",
+   "text": "Main to jaaungi khana to khane milega FIR bhag jaaungi registan ka rasta kahan se khatm hota hai vah mujhe Bata Dena kabhi😊😊😊😊😊🎉",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxnn0ywgHSuv7jaO_R4AaABAg",
+   "text": "Yes jinn scard from Allah",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw--Y4rMVGAy5_tK_x4AaABAg",
+   "text": "Fajar ki azan",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzejoLf_-rNG4Docqh4AaABAg",
+   "text": "Aap use registan mein Elon Musk apna property banaega",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw4qYHhuXZLISM-KV54AaABAg",
+   "text": "Ha Babu me Jaunga tension mat lena Meri I love u main Tumhare ko bahut pyar karta hun pahli bar Mein Pasand a Gai tum mujhe",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzdMPolkGzA4JqaH7B4AaABAg",
+   "text": "Power of Azan❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzFgoMSH48vgjeBTsl4AaABAg",
+   "text": "Yes",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzNBoNWDP4otAMVZQJ4AaABAg",
+   "text": "Never ever is very scary just like your horror story",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgytDujx2WCcahaNFCR4AaABAg",
+   "text": "🎉🎉🎉❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugy0ZCo4w_VNcNv0GAB4AaABAg",
+   "text": "Ai hai ye lullu",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgysDbbm5sl4iy_SLQd4AaABAg",
+   "text": "Tere pita ji paisa dege to jaunge",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwzyxK3nu-bV_xjNXF4AaABAg",
+   "text": "Iski puri story banaiye naa",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  }
+ ]
+}

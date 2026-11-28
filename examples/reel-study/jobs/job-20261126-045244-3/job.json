@@ -1,0 +1,797 @@
+{
+  "id": "job-20261126-045244-3",
+  "created": "2026-11-26T04:52:44+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.youtube.com/shorts/stuMfx2jouA",
+    "shortcode": "yt-stuMfx2jouA",
+    "platform": "youtube",
+    "channel": "theredriverr",
+    "finder_id": "yt-stuMfx2jouA",
+    "comments_file": "/Users/saurabhdabral/Desktop/remotion.nosync/examples/reel-study/finder/theredriverr/comments/yt-stuMfx2jouA.json"
+  },
+  "video": {
+    "original_name": "yt-stuMfx2jouA.mp4",
+    "file": "input/yt-stuMfx2jouA.mp4",
+    "size": 3224400,
+    "duration": 43.61
+  },
+  "meta": {
+    "platform": "youtube",
+    "video_id": "stuMfx2jouA",
+    "creator": "PrinceSinghStories",
+    "creator_name": "Prince Singh",
+    "creator_id": "UCH3pkLXHGkc64_kOaqym4lg",
+    "creator_url": "https://www.youtube.com/@PrinceSinghStories",
+    "subscribers": 565000,
+    "verified": true,
+    "views": 44373,
+    "likes": 1534,
+    "comments": 22,
+    "shares": null,
+    "reposts": null,
+    "posted": "2026-01-30",
+    "posted_at": "2026-01-30T13:16:32+00:00",
+    "language": "hi",
+    "captions_orig": [
+      "hi"
+    ],
+    "duration": 44,
+    "title": "Gaurav Tiwari Unsolved Mysterious Death Case #shorts #shortsfeed #horror",
+    "tags": [
+      "prince singh",
+      "prince sir horror story",
+      "horror story",
+      "hindi horror stories",
+      "prince sir haunted story",
+      "real horror story prince sir",
+      "gaurav tiwari",
+      "gaurav tiwari case",
+      "gaurav tiwari horror story",
+      "bhoot aaya",
+      "Paranormal investigation",
+      "ghost hunters",
+      "The Gaurav Tiwari Mystery",
+      "india most haunted story",
+      "Indian Paranormal Society",
+      "gaurav tiwari last case",
+      "paranormal expert gaurav tiwari"
+    ],
+    "categories": [
+      "Entertainment"
+    ],
+    "media_type": "short",
+    "thumbnail": "https://i.ytimg.com/vi/stuMfx2jouA/sd2.jpg?sqp=-oaymwEoCIAFEOAD8quKqQMcGADwAQH4AbYIgAKAD4oCDAgAEAEYHSBnKHIwDw==&rs=AOn4CLBpqnuWXIMd769mJGbnkC098Yr3JQ",
+    "width": 360,
+    "height": 640,
+    "age_days": 299.4,
+    "views_per_day": 148,
+    "share_rate": null,
+    "like_rate": 34.6,
+    "comment_rate": 0.5,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-26T04:53:20+05:30",
+    "caption": "Welcome to Prince Singh Stories, India’s most chilling corner for real horror, paranormal, and supernatural storytelling.\n\nI’m Prince Singh — your storyteller, narrator, and guide through the unseen world.\nEach episode on this channel brings you closer to the mysteries hidden inside haunted villages, black-magic rituals, cursed families, jinn encounters, witchcraft legends, and true ghost experiences collected from every part of India.\n\nWhether you believe in spirits or not, once you step in… you won’t leave without goosebumps.\n\n\n---\n\n🎙️ What You’ll Experience\n\n🩸 True Horror Stories in Hindi & Hinglish — inspired by real incidents and eyewitness accounts.\n👁️‍🗨️ Paranormal & Supernatural Encounters — jinns, spirits, witches, possessions, haunted houses, and unexplained mysteries.\n🕯️ Indian Folklore & Ritual Horror — cursed temples, tribal worship, dark tantra sadhna, Kala Jadu & Vashikaran stories.\n🔮 Real-Life Mystery & Crime Cases — true stories that blur the line between horror and reality.\n🎧 Horror Podcasts & Cinematic Narrations — immersive background sound, realistic effects, and powerful voice storytelling.\n\nEvery story is crafted to make you see the fear, feel the chill, and believe the unbelievable.\n\n\n---\n\n🕸️ Join the Community\n\n💀 Subscribe & Become Part of India’s Largest Horror Story Family.\nEach week, I upload brand-new horror episodes that combine realism, emotion, and mythology.\nYour likes & comments keep the spirits alive — so never forget to share your thoughts or your own real-life horror experiences in the comments.\n\n\n---\n\n🔗 Follow Prince Singh Stories Everywhere\n\n🎯 Become a Member & Unlock Exclusive Perks:\n👉 Join Now\n\n📸 Instagram: @princemnit1987\n📘 Facebook: Prince Singh – The Story Teller\n🎧 Spotify: Prince Singh - The Horror Podcast\n\n⚗️ Facing issues in Chemistry? Join my other channel 👉 Prince Sir Chemistry\n\n🎬 [Editor & VFX Artist – (https://www.instagram.com/rahul_vfx__ai/)\n\n---\n\n💀 Popular Themes & Series\n\nReal Horror Stories in Hindi\nHaunted Places of India (Andaman, Bhangarh, Shimla Tunnels & more)\nJinn Encounters & Possession Cases\nCursed Villages & Witchcraft Legends\nBlack Magic & Tantrik Rituals\nSupernatural Mystery Series (Pishach Gaatha • Komiko & Kimoki • Kaala Jinn Chronicles)\nReal Ghost Experiences of Viewers\n\n\n\n---\n\n⚡ Why Viewers Love Prince Singh Stories\n\n✅ Authentic storytelling based on true events and Indian folklore.\n✅ High-quality narration with cinematic sound and AI-generated visuals.\n✅ Perfect blend of fear, emotion, and realism.\n✅ Community driven — you can submit your own real stories to be featured.",
+    "format": "story",
+    "url": "https://www.youtube.com/shorts/stuMfx2jouA",
+    "format_source": "anatomy",
+    "format_notes": "talking-head narration with dramatized c"
+  },
+  "estimate": {
+    "rounds": 14,
+    "calls": 48,
+    "minutes": 6,
+    "jev_requests": 30
+  },
+  "reel": "reel-050",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:53:17+05:30",
+      "ended": "2026-11-26T04:53:20+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:24:42+05:30",
+      "ended": "2026-11-26T05:24:46+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:24:46+05:30",
+      "ended": "2026-11-26T05:24:46+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:24:48+05:30",
+      "ended": "2026-11-26T05:25:51+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 30,
+      "total": 30,
+      "started": "2026-11-26T05:24:48+05:30",
+      "ended": "2026-11-26T05:25:51+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:25:51+05:30",
+      "ended": "2026-11-26T05:25:51+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 15,
+      "total": 15,
+      "started": "2026-11-26T05:25:51+05:30",
+      "ended": "2026-11-26T05:26:11+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:26:11+05:30",
+      "ended": "2026-11-26T05:26:43+05:30"
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:26:43+05:30",
+      "ended": "2026-11-26T05:26:52+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:26:52+05:30",
+      "ended": "2026-11-26T05:26:52+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:26:52+05:30",
+      "ended": "2026-11-26T05:26:52+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:26:52+05:30",
+      "ended": "2026-11-26T05:26:52+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:26:52+05:30",
+      "ended": "2026-11-26T05:26:52+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Gaurav Tiwari ki death kaise hui? Ek chhoti si galti ki wajah se.",
+      "twin_said": "Gaurav Tiwari ki maut kaise hui? India ke first scientific paranormal investigator...",
+      "actual_said": "अगर मैं आपको यह बता दूं कि गौरव तिवारी",
+      "book_total": 5.2,
+      "twin_total": 5.48,
+      "lead": -0.28
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "जो भारत के सबसे मशहूर पैरानॉर्मल इन्वेस्टिगेटर थे, उनकी मौत",
+      "twin_said": "जो इंडिया के सबसे फेमस पैरानॉर्मल इन्वेस्टिगेटर थे, उनकी मौत",
+      "actual_said": "जो India के सबसे पहले scientific",
+      "book_total": 5.5,
+      "twin_total": 5.68,
+      "lead": -0.18
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "paranormal investigator थे, उनकी मौत",
+      "twin_said": "paranormal investigator थे, उनकी मौत",
+      "actual_said": "paranormal investigator थे, उनसे एक ऐसी गलती,",
+      "book_total": 6.41,
+      "twin_total": 6.58,
+      "lead": -0.17
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "हो गई थी, जिसकी वजह से उनकी जान चली गई।",
+      "twin_said": "हो गई थी जिसकी कीमत उन्हें अपनी जान",
+      "actual_said": "गलती नहीं एक ऐसी silly mistake हुई",
+      "book_total": 5.67,
+      "twin_total": 5.86,
+      "lead": -0.19
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "जिसकी वजह से उनकी जान चली गई। आज की कहानी",
+      "twin_said": "जिसकी वजह से उनकी जान चली गई।",
+      "actual_said": "जिसने उनकी जान ले ली। हजारों cases,",
+      "book_total": 6.28,
+      "twin_total": 8.11,
+      "lead": -1.83
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "हजारों cases, सैकड़ों haunted जगहें, लेकिन फिर भी",
+      "twin_said": "solve किए, सैकड़ों haunted जगहों पर गए, लेकिन",
+      "actual_said": "constant exposure, कोई proper protection नहीं।",
+      "book_total": 5.77,
+      "twin_total": 5.9,
+      "lead": -0.13
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "और फिर एक दिन, सब कुछ बदल गया।",
+      "twin_said": "और फिर 7 July 2016 की सुबह, Gaurav Tiwari",
+      "actual_said": "इन सबके जैसे उन्होंने दूसरी दुनिया तक एक bridge बना लिया",
+      "book_total": 5.02,
+      "twin_total": 4.65,
+      "lead": 0.37
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "था। और उस bridge से कुछ ऐसा आया जो वापस नहीं गया।",
+      "twin_said": "था। और वो bridge आज तक बंद नहीं हुआ।",
+      "actual_said": "था। लेकिन वह एक gate बनाना भूल",
+      "book_total": 6.35,
+      "twin_total": 6.66,
+      "lead": -0.31
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "गए। और उसी bridge से कुछ चीज़ें इस तरफ आने लगीं।",
+      "twin_said": "गए। जिससे दूसरी तरफ की चीज़ें यहाँ आने लगीं।",
+      "actual_said": "गए थे। Technology existence prove कर सकती है",
+      "book_total": 5.58,
+      "twin_total": 6.19,
+      "lead": -0.61
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "लेकिन उसे रोक नहीं सकती। और फिर",
+      "twin_said": "लेकिन उसे control नहीं कर सकती। और यहीं से",
+      "actual_said": "लेकिन वह protect नहीं कर सकती।",
+      "book_total": 7.22,
+      "twin_total": 6.48,
+      "lead": 0.74
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "और उसी रात वो दूसरी दुनिया का दरवाज़ा खुल गया।",
+      "twin_said": "और उसी रात वह चीज़ bridge पार करके आ गई।",
+      "actual_said": "कभी-कभी सबसे खतरनाक चीज भूत",
+      "book_total": 5.56,
+      "twin_total": 4.8,
+      "lead": 0.76
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "नहीं होता, बल्कि हमारी अपनी गलती होती है।",
+      "twin_said": "नहीं होता, बल्कि वो दरवाज़ा होता है जो कभी बंद",
+      "actual_said": "नहीं होती बल्कि यह सोच होती है",
+      "book_total": 6.99,
+      "twin_total": 6.33,
+      "lead": 0.66
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "कि हम सुरक्षित हैं। ऐसी और कहानियों के लिए follow करें।",
+      "twin_said": "कि हम उन्हें काबू में कर सकते हैं।",
+      "actual_said": "कि वह आपको कुछ कर नहीं सकते।",
+      "book_total": 5.67,
+      "twin_total": 6.97,
+      "lead": -1.3
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "ऐसी ही और डरावनी कहानियों के लिए फॉलो करें।",
+      "twin_said": "ऐसी ही और डरावनी कहानियों के लिए फॉलो करें।",
+      "actual_said": "",
+      "book_total": 3.01,
+      "twin_total": 3.01,
+      "lead": 0.0
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 43.61,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "",
+      "twin_said": "",
+      "actual_said": "",
+      "book_total": 9.76,
+      "twin_total": 9.38,
+      "lead": 0.38
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-26T04:53:20+05:30",
+      "text": "Downloaded: @PrinceSinghStories, 44,373 views, 1,534 likes, 22 comments, 0:44"
+    },
+    {
+      "t": "2026-11-26T05:24:46+05:30",
+      "text": "Breakdown done: 43.6 s, 44 screenshots, 93 words"
+    },
+    {
+      "t": "2026-11-26T05:24:46+05:30",
+      "text": "Dealt reel-050: 14 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-26T05:24:59+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:01+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:02+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:02+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:02+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-26T05:25:04+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:05+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:08+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:13+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:15+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:16+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:17+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:17+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:19+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:20+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:22+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:23+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:28+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:29+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:32+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:33+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:34+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:34+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:39+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:39+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:41+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:42+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:42+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:42+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:47+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:51+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:25:51+05:30",
+      "text": "Format: talking-head narration with dramatized c (the note-taker called it: talking-head narration with dramatized cutaways; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-26T05:25:51+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-26T05:25:51+05:30",
+      "text": "Round 7 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:25:51+05:30",
+      "text": "Round 7 judged: with the rulebook 6.35, without it 6.66"
+    },
+    {
+      "t": "2026-11-26T05:25:51+05:30",
+      "text": "Round 6 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:25:51+05:30",
+      "text": "Round 6 judged: with the rulebook 5.02, without it 4.65"
+    },
+    {
+      "t": "2026-11-26T05:25:52+05:30",
+      "text": "Round 8 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:25:52+05:30",
+      "text": "Round 8 judged: with the rulebook 5.58, without it 6.19"
+    },
+    {
+      "t": "2026-11-26T05:25:52+05:30",
+      "text": "Round 10 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:25:52+05:30",
+      "text": "Round 10 judged: with the rulebook 5.56, without it 4.80"
+    },
+    {
+      "t": "2026-11-26T05:26:00+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:26:00+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 5.20, without it 5.48"
+    },
+    {
+      "t": "2026-11-26T05:26:02+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:26:02+05:30",
+      "text": "Round 4 judged: with the rulebook 6.28, without it 8.11"
+    },
+    {
+      "t": "2026-11-26T05:26:03+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:26:03+05:30",
+      "text": "Round 3 judged: with the rulebook 5.67, without it 5.86"
+    },
+    {
+      "t": "2026-11-26T05:26:03+05:30",
+      "text": "Round 13 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:26:03+05:30",
+      "text": "Round 13 judged: with the rulebook 3.01, without it 3.01"
+    },
+    {
+      "t": "2026-11-26T05:26:03+05:30",
+      "text": "Round 5 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:26:03+05:30",
+      "text": "Round 5 judged: with the rulebook 5.77, without it 5.90"
+    },
+    {
+      "t": "2026-11-26T05:26:03+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:26:03+05:30",
+      "text": "Round 2 judged: with the rulebook 6.41, without it 6.58"
+    },
+    {
+      "t": "2026-11-26T05:26:04+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:26:04+05:30",
+      "text": "Round 1 judged: with the rulebook 5.50, without it 5.68"
+    },
+    {
+      "t": "2026-11-26T05:26:05+05:30",
+      "text": "Round 9 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:26:05+05:30",
+      "text": "Round 9 judged: with the rulebook 7.22, without it 6.48"
+    },
+    {
+      "t": "2026-11-26T05:26:05+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:26:05+05:30",
+      "text": "Round 11 judged: with the rulebook 6.99, without it 6.33"
+    },
+    {
+      "t": "2026-11-26T05:26:09+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:26:09+05:30",
+      "text": "Round 12 judged: with the rulebook 5.67, without it 6.97"
+    },
+    {
+      "t": "2026-11-26T05:26:11+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:26:11+05:30",
+      "text": "Round 14 judged: with the rulebook 9.76, without it 9.38"
+    },
+    {
+      "t": "2026-11-26T05:26:43+05:30",
+      "text": "Anatomy: story, mixed, 10 beats, hook curiosity_gap, ending ask"
+    },
+    {
+      "t": "2026-11-26T05:26:43+05:30",
+      "text": "Format: story (from the anatomy; the note-taker's word was talking-head narration with dramatized c)"
+    },
+    {
+      "t": "2026-11-26T05:26:45+05:30",
+      "text": "Media measured: sound, voice and movement"
+    },
+    {
+      "t": "2026-11-26T05:26:52+05:30",
+      "text": "Captions read from screenshots"
+    },
+    {
+      "t": "2026-11-26T05:26:52+05:30",
+      "text": "reel-050: teaches content creation 5%"
+    },
+    {
+      "t": "2026-11-26T05:26:52+05:30",
+      "text": "Comments copied from the finder"
+    },
+    {
+      "t": "2026-11-26T05:26:52+05:30",
+      "text": "E105: active to retired (net -9.0 (0 wins, 9 losses), lost on 2 reels and won on 0: plainly wrong)"
+    },
+    {
+      "t": "2026-11-26T05:26:52+05:30",
+      "text": "Scored: lead -0.14"
+    },
+    {
+      "t": "2026-11-26T05:26:52+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-26T05:26:52+05:30",
+      "text": "Research pass not due: 2 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-26T05:26:54+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-26T05:26:55+05:30",
+      "text": "Freed 18.6 MB: full-size screenshots, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.14,
+    "hook_lead": -0.28,
+    "book_total": 6.0,
+    "twin_total": 6.14,
+    "movements": [
+      {
+        "id": "E105",
+        "statement": "When a reel ends without an ask, the very last line is a 1-4 word verdict or sign-off spoken after the payoff sentence ('Easy.', 'Life changer.', 'God bless you.', '[name], [short jab].'). It is not a full sentence that sums up the reel.",
+        "from": "active",
+        "to": "retired",
+        "why": "net -9.0 (0 wins, 9 losses), lost on 2 reels and won on 0: plainly wrong"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 41,
+  "cost_usd": 2.291594,
+  "jev_requests": 26,
+  "jev_tokens": 190236,
+  "jev_cost_usd": 0.007989,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-26T04:53:20+05:30",
+      "views": 44373,
+      "likes": 1534,
+      "comments": 22,
+      "shares": null,
+      "reposts": null,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": false,
+  "cleaned": {
+    "at": "2026-11-26T05:26:55+05:30",
+    "freed_mb": 18.6,
+    "removed": [
+      "full-size screenshots",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots"
+    ],
+    "dry_run": false
+  }
+}

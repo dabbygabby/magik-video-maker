@@ -74,16 +74,23 @@ def test_v1_holds_the_rule_numbers_and_config_no_longer_does(v1):
     now = yaml.safe_load((ROOT / "config.yaml").read_text())
     assert not set(MOVED) & set(now)
     cfg = config.load_config()
-    current = rulebook.settings()                       # the config follows the newest published version's numbers
+    # the config follows the newest published version's numbers for its own kind of reel: a number tied to another
+    # kind (v27: the narrator reads every quote only in horror and mystery) reaches a story through `for_kind`
+    current = rulebook.settings(kind=cfg.get("reel_kind"))
     assert all(cfg[k] == current[k] for k in current)
+    horror = rulebook.for_kind(cfg, rulebook.kind_of("story", "animation", "hinglish", "horror"))
+    everywhere = rulebook.settings()
+    assert all(horror[k] == v for k, v in rulebook.settings(kind=horror["reel_kind"]).items())
+    assert set(everywhere) >= set(current)
 
 
 def test_every_slot_has_a_section_and_every_section_a_slot():
     slots = set()
     for f in (ROOT / "prompts").glob("*.md"):
         slots |= set(rulebook.SLOT.findall(f.read_text(encoding="utf-8")))
-    # the mechanic sections are filled by code (common.mechanic_text) for the story's mechanic, not by a slot
-    coded = lambda book: {s for s in book["sections"] if s.endswith(".mechanic")}
+    # the mechanic sections are filled by code (common.mechanic_text) for the story's mechanic, not by a slot; the touches
+    # section by s5_plan (`{{touches}}`, only while touches are on)
+    coded = lambda book: {s for s in book["sections"] if s.endswith((".mechanic", ".touches"))}
     assert slots == set(rulebook.draft()["sections"]) - coded(rulebook.draft())            # the prompts follow the draft
     assert set(rulebook.current()["sections"]) - coded(rulebook.current()) <= slots           # and still hold every published section
 
@@ -187,8 +194,8 @@ def _vars(name: str) -> dict:
 
 # ------------------------------------------------------------------------------------------ rules by kind of reel
 
-STORY = {"format": "story", "production": "animation", "language": "hinglish", "genre": None}
-LIST_EN = {"format": "list", "production": "animation", "language": "english", "genre": None}
+STORY = {"format": "story", "production": "animation", "language": "hinglish", "genre": None, "writer": "room"}
+LIST_EN = {"format": "list", "production": "animation", "language": "english", "genre": None, "writer": "room"}
 
 
 def tagged(book: dict, rid: str, **kinds) -> dict:
@@ -257,4 +264,4 @@ def test_a_story_config_carries_its_kind_and_the_prompt_follows_it(book_dir):
 
 def test_the_command_line_uses_the_config_kind():
     cfg = config.load_config()
-    assert cfg["reel_kind"] == {k: v for k, v in STORY.items() if k != "genre"}   # config.yaml names no genre
+    assert cfg["reel_kind"] == {k: v for k, v in STORY.items() if k not in ("genre", "writer")}   # config.yaml names no genre or writer

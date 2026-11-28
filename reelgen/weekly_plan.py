@@ -286,9 +286,48 @@ def format_slots(cid: str, genre: str) -> list[dict[str, Any]]:
     return [{**s, "options": [list(o) for o in s["options"]], "count": counts[s["key"]]} for s in slots]
 
 
+MECHANICS_HELP = ("What the mechanics mean: `none` (the story or list carries its own share moment), `spot_it` (a detail "
+                  "hidden in the picture that viewers hunt for), `pov_choice` (the viewer is the character and picks what "
+                  "to do), `comments_decide` (the story stops at a decision and the comments decide what happens next), "
+                  "`guess` (the viewer guesses before the reveal).")
+TEMPLATE_MAX = 2          # a template carries at most this many of the week's ideas (decision 0048)
+
+
 def _slots_text(slots: list[dict[str, Any]]) -> str:
-    return "\n".join(f"- {s['count']} x {s['label']}: " + " or ".join(f"format `{f}`, mechanic `{m}`" for f, m in s["options"])
-                     for s in slots)
+    lines = "\n".join(f"- {s['count']} x {s['label']}: " + " or ".join(f"format `{f}`, mechanic `{m}`" for f, m in s["options"])
+                      for s in slots)
+    return ("The week tests these formats against each other, so the scoreboard can compare them. Give exactly this many "
+            "ideas of each, using the format and mechanic shown (where two are allowed, pick whichever fits the story), "
+            "and set `template` to \"\":\n\n" + lines + "\n\n" + MECHANICS_HELP)
+
+
+def channel_templates(cid: str, genre: str) -> list[dict[str, Any]]:
+    """The skeletons this channel writes on (decision 0048); [] when it has none (then the week tests formats)."""
+    from reelgen import templates
+    try:
+        return templates.for_story(cid, genre)
+    except FileNotFoundError:
+        return []
+
+
+def _templates_text(tpls: list[dict[str, Any]]) -> str:
+    rows = []
+    for t in tpls:
+        st = t.get("stats") or {}
+        why = (t.get("why_it_works") or [""])[0]
+        rows.append(f"- `{t['id']}` **{t.get('name', '')}** (@{t.get('account', '')}, {st.get('likes') or '?'} likes, "
+                    f"{st.get('comments') or '?'} comments, {round(float(t.get('duration_s') or 0))} s, told by "
+                    f"{t.get('told_by', '')}). Hook ({(t.get('hook') or {}).get('type', '')}): "
+                    f"{(t.get('hook') or {}).get('shape', '')} Premise: {t.get('premise', '')} Ending "
+                    f"({(t.get('ending') or {}).get('type', '')}): {(t.get('ending') or {}).get('shape', '')} Ask: "
+                    f"{(t.get('ask') or {}).get('kind', '')}. Why it works: {why}")
+    n = min(4, len(tpls))
+    return ("This channel writes every story on a template: a reel that worked, read into its skeleton (below). Each "
+            "idea is a new, original story built on one of them: set `template` to its id and give the idea that "
+            "skeleton's kind of hook, want, ending and ask, in this channel's own world. Never retell the template's "
+            f"own story, characters, place or lines. Use each template at most {TEMPLATE_MAX} times this week and at "
+            f"least {n} different ones. Set `format` to \"story\" and `mechanic` to \"none\" (the skeleton carries its "
+            "own ask).\n\n" + "\n".join(rows))
 
 
 def _language_rules(language: str) -> str:
@@ -310,9 +349,14 @@ def gather(cid: str, week: str, runs: Path | None = None, db: Path | None = None
     for p in list_plans(cid):
         if p["week"] != week:
             recent += [i["title"] for i in p.get("ideas", []) if i.get("status") != "rejected"]
-    slots = format_slots(cid, ch["genre"])
+    tpls = channel_templates(cid, ch["genre"])
+    slots = [] if tpls else format_slots(cid, ch["genre"])
     return {"channel": ch, "study": winners, "sources": sources, "viewers": viewers,
-            "recent": [t for t in recent if t][:40], "slots": slots}
+            "recent": [t for t in recent if t][:40], "slots": slots, "templates": tpls}
+
+
+def _week_text(g: dict[str, Any]) -> str:
+    return _templates_text(g["templates"]) if g.get("templates") else _slots_text(g["slots"])
 
 
 # ------------------------------------------------------------------------------------------------------ the call
@@ -321,7 +365,8 @@ def _idea_schema() -> dict[str, Any]:
     s = {"type": "string"}
     props = {"day": {"type": "integer"}, "title": s, "premise": s, "format": {"type": "string", "enum": list(rulebook.FORMATS)},
              "mechanic": {"type": "string", "enum": list(MECHANICS)}, "hook_line": s, "twist": s, "end_question": s,
-             "send_to": s, "source_kind": {"type": "string", "enum": list(SOURCE_KINDS)}, "source_ref": s, "brief": s, "why": s}
+             "send_to": s, "source_kind": {"type": "string", "enum": list(SOURCE_KINDS)}, "source_ref": s, "brief": s, "why": s,
+             "template": s}
     return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
 
 
@@ -355,7 +400,10 @@ def idea_problems(idea: dict[str, Any], language: str, genre: str) -> list[str]:
     return errs
 
 
-def validate_ideas(data: Any, slots: list[dict[str, Any]], language: str, genre: str, count: int = IDEAS) -> None:
+def validate_ideas(data: Any, slots: list[dict[str, Any]], language: str, genre: str, count: int = IDEAS,
+                   template_ids: list[str] | None = None) -> None:
+    """`template_ids`: the channel writes on templates (decision 0048): each idea names one, none more than
+    TEMPLATE_MAX times, and the format test is off."""
     ideas = data.get("ideas") if isinstance(data, dict) else None
     if not isinstance(ideas, list) or len(ideas) != count:
         raise ValueError(f"give exactly {count} ideas, got {len(ideas) if isinstance(ideas, list) else 0}")
@@ -365,8 +413,27 @@ def validate_ideas(data: Any, slots: list[dict[str, Any]], language: str, genre:
         if days != list(range(1, IDEAS + 1)):
             errs.append("days must be 1 to 7, each once")
     got: dict[str, int] = {}
+    if template_ids is not None:
+        for i in ideas:
+            errs += idea_problems(i, language, genre)
+            t = str(i.get("template", "")).strip()
+            if t not in template_ids:
+                errs.append(f"idea {i.get('day')}: template {t!r} is not one of {', '.join(template_ids)}")
+            got[t] = got.get(t, 0) + 1
+        if count == IDEAS:
+            over = [t for t, c in got.items() if c > TEMPLATE_MAX]
+            if over:
+                errs.append(f"use each template at most {TEMPLATE_MAX} times; too many on {', '.join(over)}")
+            need = min(4, len(template_ids))
+            if len(got) < need:
+                errs.append(f"use at least {need} different templates this week, not {len(got)}")
+        if errs:
+            raise ValueError("\n".join(errs))
+        return
     for i in ideas:
         errs += idea_problems(i, language, genre)
+        if str(i.get("template", "")).strip():
+            errs.append(f"idea {i.get('day')}: this channel has no templates; set template to \"\"")
         k = slot_of(genre, i.get("format", ""), i.get("mechanic", ""))
         if k is None:
             errs.append(f"idea {i.get('day')}: format {i.get('format')!r} with mechanic {i.get('mechanic')!r} is not one of the week's test formats")
@@ -400,7 +467,11 @@ def _variables(g: dict[str, Any], week: str, count: int, slots_text: str) -> dic
 def _new_idea(raw: dict[str, Any], n: int) -> dict[str, Any]:
     keep = ("day", "title", "premise", "format", "mechanic", "hook_line", "twist", "end_question", "send_to",
             "source_kind", "source_ref", "brief", "why")
-    return {"n": n, **{k: raw[k] for k in keep}, "status": "proposed", "story_id": None}
+    idea = {"n": n, **{k: raw[k] for k in keep}, "template": str(raw.get("template") or "").strip() or None,
+            "status": "proposed", "story_id": None}
+    if idea["template"]:                       # the skeleton carries the format and the ask (decision 0048)
+        idea.update(format="story", mechanic="none")
+    return idea
 
 
 def make_plan(cid: str, week: str | None = None, runs: Path | None = None, db: Path | None = None) -> dict[str, Any]:
@@ -411,9 +482,11 @@ def make_plan(cid: str, week: str | None = None, runs: Path | None = None, db: P
     ch = g["channel"]
     llm = _llm(cid)
     cfg = load_config()
-    variables = _variables(g, week, IDEAS, _slots_text(g["slots"]))
+    variables = _variables(g, week, IDEAS, _week_text(g))
+    tids = [t["id"] for t in g["templates"]] or None
     data = llm.ask("plan_week", variables, schema=schema(), model=cfg["model_default"], effort="medium", max_tokens=16000,
-                   web=True, retries=2, validate=lambda d: validate_ideas(d, g["slots"], ch["language"], ch["genre"]))
+                   web=True, retries=2,
+                   validate=lambda d: validate_ideas(d, g["slots"], ch["language"], ch["genre"], template_ids=tids))
     ideas = sorted(data["ideas"], key=lambda i: i["day"])
     plan = {"channel": cid, "week": week, "made_at": _now(), "model": cfg["model_default"],
             "ideas": [_new_idea(i, k) for k, i in enumerate(ideas, 1)]}
@@ -429,11 +502,25 @@ def replace(cid: str, week: str, n: int, runs: Path | None = None, db: Path | No
         raise ValueError("That idea is already a story; reject it first or make a new story")
     g = gather(cid, week, runs=runs, db=db)
     ch = g["channel"]
+    g["recent"] += [i["title"] for i in plan["ideas"] if i["n"] != n]
+    if g["templates"]:                          # the new idea keeps the old one's template when it still exists
+        keep = [t for t in g["templates"] if t["id"] == old.get("template")] or g["templates"]
+        tids = [t["id"] for t in keep]
+        variables = _variables(g, week, 1, _templates_text(keep))
+        variables["recent_titles"] += f"\n- {old['title']} (the idea being replaced)"
+        cfg = load_config()
+        data = _llm(cid).ask("plan_week", variables, schema=schema(), model=cfg["model_default"], effort="medium",
+                             max_tokens=8000, web=True, retries=2,
+                             validate=lambda d: validate_ideas(d, [], ch["language"], ch["genre"], count=1, template_ids=tids))
+        new = {**_new_idea({**data["ideas"][0], "day": old["day"]}, n)}
+        plan["ideas"] = [new if i["n"] == n else i for i in plan["ideas"]]
+        _save(plan)
+        return new
     k = slot_of(ch["genre"], old["format"], old["mechanic"])
     slot = next((s for s in g["slots"] if s["key"] == k), None)
     one = [{**slot, "count": 1}] if slot else []
-    g["recent"] += [i["title"] for i in plan["ideas"] if i["n"] != n]
-    variables = _variables(g, week, 1, _slots_text(one) or f"- 1 x format `{old['format']}`, mechanic `{old['mechanic']}`")
+    variables = _variables(g, week, 1, _slots_text(one) if one else
+                           _slots_text([{"count": 1, "label": "the same format", "options": [(old["format"], old["mechanic"])]}]))
     variables["recent_titles"] += f"\n- {old['title']} (the idea being replaced)"
     cfg = load_config()
 
@@ -476,6 +563,7 @@ def approve(cid: str, week: str, n: int, edits: dict[str, Any] | None = None) ->
         title=idea["title"], look=d["look"], parts=1, language=ch["language"], length_s=d.get("length_s"),
         format=idea["format"], production=d.get("production") or "animation", telling=idea["premise"][:4000],
         writer=d.get("writer") or "room", channel=cid, mechanic=idea["mechanic"],
+        from_templates=True if idea.get("template") else None, template=idea.get("template") or None,
         source=BriefSource(kind="brief", brief=idea["brief"])))
     idea.update(status="approved", story_id=story.id)
     _save(plan)

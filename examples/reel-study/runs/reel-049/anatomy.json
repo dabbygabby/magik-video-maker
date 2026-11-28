@@ -1,0 +1,632 @@
+{
+  "reel": "reel-049",
+  "version": 1,
+  "made": "2026-11-26T05:24:30+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 44.7,
+  "cost_usd": 0.2725,
+  "screenshots_sent": 54,
+  "format": "demo",
+  "production": "mixed",
+  "genre": "tech",
+  "measured": {
+    "duration_s": 53.78,
+    "words": 218,
+    "words_per_second": 4.05,
+    "words_per_second_by_third": [
+      3.96,
+      4.07,
+      4.13
+    ],
+    "first_word_s": 0.16,
+    "hook_words": "भाई यह चीज मुझे पहले क्यों नहीं पता चली? मतलब",
+    "words_in_first_3s": 10,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.24,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "hin",
+    "picture": {
+      "seconds": 54,
+      "big_changes": 10,
+      "change_seconds": [
+        2,
+        3,
+        6,
+        7,
+        14,
+        23,
+        38,
+        41,
+        45,
+        52
+      ],
+      "changes_per_10s": 1.85,
+      "longest_still_s": 8,
+      "mean_difference": 20.7
+    }
+  },
+  "read": {
+    "format": "demo",
+    "format_detail": "Hindi talking-head tool reveal: an excited creator cuts between his face and screen recordings while he walks through building a mobile app by typing a prompt. He holds back the tool's name until the last line.",
+    "production": "mixed",
+    "genre": "tech",
+    "topic": "An AI website (Replit) that builds web or mobile apps from a typed prompt, with no coding needed",
+    "audience": "Hindi-speaking non-coders and students who want to make apps or websites without learning to program",
+    "hook": {
+      "said": "भाई यह चीज मुझे पहले क्यों नहीं पता चली?",
+      "on_screen": "Replit",
+      "picture": "Creator close to the camera with wide eyes, then throws his hands up in disbelief",
+      "type": "curiosity_gap",
+      "promise": "A website where you can build any app just by typing, even without knowing how to code",
+      "promise_clear_at": 7.1
+    },
+    "first_proof": {
+      "t": 3,
+      "what": "Screen recording of a prompt being typed ('Create a very simple flappy bird like game'), followed at 6 s by the finished game running on a phone"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 2.6,
+        "role": "hook",
+        "what": "\"Why didn't I know about this earlier?\"",
+        "picture": "Creator's face, wide-eyed, hands raised"
+      },
+      {
+        "t0": 2.6,
+        "t1": 7.1,
+        "role": "promise",
+        "what": "A website where you can build any app just by typing",
+        "picture": "Cut to a screen recording of a prompt being typed, then a flappy-bird-style game on a phone mockup"
+      },
+      {
+        "t0": 7.1,
+        "t1": 12.7,
+        "role": "promise",
+        "what": "A full app that runs on mobile, made without knowing the C of coding",
+        "picture": "Back to the talking head, pointing at himself"
+      },
+      {
+        "t0": 12.7,
+        "t1": 13.8,
+        "role": "promise",
+        "what": "\"I'll tell you how\"",
+        "picture": "same"
+      },
+      {
+        "t0": 13.8,
+        "t1": 20,
+        "role": "explain",
+        "what": "He will give the name at the end; the site shows two options, App and Design",
+        "picture": "Screen recording of the site's start page, cursor moving between the tabs"
+      },
+      {
+        "t0": 20,
+        "t1": 22,
+        "role": "explain",
+        "what": "Design means you can build websites too",
+        "picture": "Design tab with 'DESIGN A WEBSITE FOR ME' typed in"
+      },
+      {
+        "t0": 22,
+        "t1": 28.8,
+        "role": "explain",
+        "what": "Click App, type the app you want, and choose web app or mobile app",
+        "picture": "Light-themed page with a prompt being typed, then a zoom-in on the web/mobile dropdown"
+      },
+      {
+        "t0": 28.8,
+        "t1": 31.5,
+        "role": "explain",
+        "what": "Pick mobile app and press start",
+        "picture": "Mobile app selected, then the screen goes white"
+      },
+      {
+        "t0": 31.5,
+        "t1": 37.4,
+        "role": "explain",
+        "what": "The site handles everything and tells you what it is doing while it builds",
+        "picture": "Agent chat listing its build plan and actions"
+      },
+      {
+        "t0": 37.4,
+        "t1": 40.4,
+        "role": "other",
+        "what": "Joke: it will explain anyway, even if we understand none of it",
+        "picture": "Cut back to the talking head, gesturing"
+      },
+      {
+        "t0": 40.4,
+        "t1": 42.5,
+        "role": "payoff",
+        "what": "The app is ready in a few minutes",
+        "picture": "Habit tracker app shown in a phone mockup, switching tabs"
+      },
+      {
+        "t0": 42.5,
+        "t1": 45.7,
+        "role": "explain",
+        "what": "You can customise and edit it too",
+        "picture": "same app screen, then the chat with a box to type edits"
+      },
+      {
+        "t0": 45.7,
+        "t1": 51.3,
+        "role": "proof",
+        "what": "Follow these steps to run the app on your own phone",
+        "picture": "Blur transition to a 'Preview on your phone' panel with a QR code"
+      },
+      {
+        "t0": 51.3,
+        "t1": 53.8,
+        "role": "payoff",
+        "what": "\"And this website is called Replit\"",
+        "picture": "Talking head with a 'Replit' caption"
+      }
+    ],
+    "turns": [
+      {
+        "t": 7.1,
+        "kind": "escalation",
+        "what": "Steps up from 'any app' to a full app that runs on mobile, made with zero coding"
+      },
+      {
+        "t": 13.8,
+        "kind": "other",
+        "what": "Holds back the site's name until the end"
+      },
+      {
+        "t": 37.5,
+        "kind": "contrast",
+        "what": "Jokes that it explains everything even though we understand nothing"
+      },
+      {
+        "t": 40.5,
+        "kind": "reveal",
+        "what": "The finished app is shown"
+      },
+      {
+        "t": 45.8,
+        "kind": "escalation",
+        "what": "\"Main चीज\": the app can run on your own phone"
+      },
+      {
+        "t": 51.8,
+        "kind": "reveal",
+        "what": "The tool is named: Replit"
+      }
+    ],
+    "payoff": {
+      "t": 40.5,
+      "what": "A finished mobile habit-tracker app built in minutes, followed by the tool's name, Replit, at 51.8 s"
+    },
+    "retention_devices": [
+      {
+        "t": 0.2,
+        "device": "open_loop",
+        "what": "\"Why didn't I know this earlier\" makes the viewer wonder what 'this' is"
+      },
+      {
+        "t": 6,
+        "device": "new_visual",
+        "what": "Quick flash of the finished game running on a phone"
+      },
+      {
+        "t": 12.7,
+        "device": "open_loop",
+        "what": "\"I'll tell you how\""
+      },
+      {
+        "t": 13.8,
+        "device": "open_loop",
+        "what": "\"I'll tell you the website's name at the end\""
+      },
+      {
+        "t": 26,
+        "device": "new_visual",
+        "what": "Zoom-in on the web/mobile dropdown"
+      },
+      {
+        "t": 37.5,
+        "device": "joke",
+        "what": "\"It'll explain anyway, even if we don't get any of it\""
+      },
+      {
+        "t": 41,
+        "device": "reveal",
+        "what": "The finished app is shown in a phone mockup"
+      },
+      {
+        "t": 47,
+        "device": "pattern_interrupt",
+        "what": "Blur transition to the QR code panel"
+      },
+      {
+        "t": 51.8,
+        "device": "reveal",
+        "what": "The site's name is revealed with a caption"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "Replit",
+        "framing": "close"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": false,
+        "text": "Hi shivam, what do you want to make? Create a very",
+        "framing": "screen"
+      },
+      {
+        "t": 4,
+        "face": false,
+        "text": "Hi shivam, what do you want to make? Create a very simple flappy bird like game",
+        "framing": "screen"
+      },
+      {
+        "t": 5,
+        "face": false,
+        "text": "Hi shivam, what do you want to make? Create a very simple flappy bird like game ",
+        "framing": "screen"
+      },
+      {
+        "t": 6,
+        "face": false,
+        "text": "",
+        "framing": "screen"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": false,
+        "text": "",
+        "framing": "screen"
+      },
+      {
+        "t": 15,
+        "face": false,
+        "text": "Hi shivam, what do you want to make?",
+        "framing": "screen"
+      },
+      {
+        "t": 16,
+        "face": false,
+        "text": "Hi shivam, what do you want to make?",
+        "framing": "screen"
+      },
+      {
+        "t": 17,
+        "face": false,
+        "text": "Hi shivam, what do you want to make?",
+        "framing": "screen"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "Hi shivam, what do you want to make?",
+        "framing": "screen"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "Hi shivam, what do you want to make?",
+        "framing": "screen"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "Hi shivam, what do you want to make?",
+        "framing": "screen"
+      },
+      {
+        "t": 21,
+        "face": false,
+        "text": "Hi shivam, what do you want to make? DESIGN A WEBS",
+        "framing": "screen"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "Hi shivam, what do you want to make? DESIGN A WEBSITE FOR ME",
+        "framing": "screen"
+      },
+      {
+        "t": 23,
+        "face": false,
+        "text": "Hi shivam, what do you want to make? Introducing Replit Animation",
+        "framing": "screen"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "Hi shivam, what do you want to make? generate an app where i can",
+        "framing": "screen"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "Hi shivam, what do you want to make? generate an app where i can track my daily m",
+        "framing": "screen"
+      },
+      {
+        "t": 26,
+        "face": false,
+        "text": "App Describe your idea, '/' for integration Build Web app",
+        "framing": "screen"
+      },
+      {
+        "t": 27,
+        "face": false,
+        "text": "App Describe your idea, '/' for integration Build Web app",
+        "framing": "screen"
+      },
+      {
+        "t": 28,
+        "face": false,
+        "text": "Web app Mobile app Animation New Data app 3D Game Automation Start from scratch",
+        "framing": "screen"
+      },
+      {
+        "t": 29,
+        "face": false,
+        "text": "App Describe your idea, '/' for integration Build Mobile app",
+        "framing": "screen"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "App Describe your idea, '/' for integration Build Mobile app",
+        "framing": "screen"
+      },
+      {
+        "t": 31,
+        "face": false,
+        "text": "",
+        "framing": "screen"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "Routine Tracker generate an mobile app that can track my daily routine and habits",
+        "framing": "screen"
+      },
+      {
+        "t": 33,
+        "face": false,
+        "text": "Here's what I'll build for your Daily Routine & Habit Tracker:",
+        "framing": "screen"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "Here's what I'll build for your Daily Routine & Habit Tracker: Let me get started!",
+        "framing": "screen"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "Here's what I'll build for your Daily Routine & Habit Tracker: Let me get started!",
+        "framing": "screen"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "Now let me install the font and set up everything in parallel.",
+        "framing": "screen"
+      },
+      {
+        "t": 37,
+        "face": false,
+        "text": "Now I'll build all the files. Let me start with the foundation.",
+        "framing": "screen"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 41,
+        "face": false,
+        "text": "No habits today Today's Progress No habits scheduled",
+        "framing": "screen"
+      },
+      {
+        "t": 42,
+        "face": false,
+        "text": "Habits Start your first habit + Add Habit",
+        "framing": "screen"
+      },
+      {
+        "t": 43,
+        "face": false,
+        "text": "No habits today Today's Progress No habits scheduled",
+        "framing": "screen"
+      },
+      {
+        "t": 44,
+        "face": false,
+        "text": "No habits today Today's Progress No habits scheduled",
+        "framing": "screen"
+      },
+      {
+        "t": 45,
+        "face": false,
+        "text": "Routine Tracker - Replit How does the habit tracker look? Worked for 5 minutes",
+        "framing": "screen"
+      },
+      {
+        "t": 46,
+        "face": false,
+        "text": "Routine Tracker - Replit can you",
+        "framing": "screen"
+      },
+      {
+        "t": 47,
+        "face": false,
+        "text": "",
+        "framing": "screen"
+      },
+      {
+        "t": 48,
+        "face": false,
+        "text": "Preview on your phone 1 Download Expo Go 2 Scan the QR code",
+        "framing": "screen"
+      },
+      {
+        "t": 49,
+        "face": false,
+        "text": "Preview on your phone 1 Download Expo Go 2 Scan the QR code",
+        "framing": "screen"
+      },
+      {
+        "t": 50,
+        "face": false,
+        "text": "Preview on your phone 1 Download Expo Go 2 Scan the QR code",
+        "framing": "screen"
+      },
+      {
+        "t": 51,
+        "face": false,
+        "text": "Preview on your phone 1 Download Expo Go 2 Scan the QR code",
+        "framing": "screen"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "Replit",
+        "framing": "medium"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "Replit",
+        "framing": "close"
+      }
+    ],
+    "on_screen_text_style": "headline_only",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "One fast Hindi-English narrator speaks without stopping (no pauses over 0.6 s). The transcript has no sound tags, so music and sound effects cannot be determined."
+    },
+    "ending": {
+      "type": "payoff",
+      "last_line": "और इस website का नाम है Replit।",
+      "ask": "none",
+      "ask_text": "",
+      "loops": true
+    },
+    "emotions": [
+      "surprise",
+      "curiosity",
+      "excitement",
+      "amusement"
+    ],
+    "structure": "An amazed hook, then the promise of a no-code result, then the tool's name held back, then a step-by-step screen demo, then the finished result and running it on your phone, then the name revealed.",
+    "notable": [
+      "Holding back the tool's name until the last line keeps an open loop running through the whole reel, and the reveal at the end leads back into the first frame, which shows the same name caption.",
+      "The finished result flashes on screen in the first 6 seconds, before the walkthrough begins.",
+      "Talking-head moments are used only for hype and jokes; every instruction is shown in a screen recording.",
+      "Speech is dense and never pauses, with frequent cuts and zooms on screen.",
+      "A self-deprecating joke in the middle of the demo breaks up the tutorial."
+    ]
+  },
+  "derived": {
+    "face_share": 0.28,
+    "face_in_first_3s": true,
+    "text_share": 0.7,
+    "text_in_first_3s": true,
+    "framing_changes": 8,
+    "beats": 14,
+    "beat_length_s": 3.84,
+    "roles": {
+      "hook": 1,
+      "promise": 3,
+      "explain": 6,
+      "other": 1,
+      "payoff": 2,
+      "proof": 1
+    },
+    "turns": 6,
+    "turns_per_min": 6.69,
+    "devices_per_min": 10.04,
+    "promise_clear_s": 7.1,
+    "first_proof_s": 3,
+    "payoff_position": 0.75
+  }
+}

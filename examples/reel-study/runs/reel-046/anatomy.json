@@ -1,0 +1,725 @@
+{
+  "reel": "reel-046",
+  "version": 1,
+  "made": "2026-11-26T05:14:54+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 52.1,
+  "cost_usd": 0.4802,
+  "screenshots_sent": 69,
+  "format": "explainer",
+  "production": "mixed",
+  "genre": "tech",
+  "measured": {
+    "duration_s": 68.57,
+    "words": 249,
+    "words_per_second": 3.63,
+    "words_per_second_by_third": [
+      4.07,
+      3.76,
+      3.06
+    ],
+    "first_word_s": 0.06,
+    "hook_words": "So this might be the coolest thing you see today. This motorcycle",
+    "words_in_first_3s": 12,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.07,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 69,
+      "big_changes": 33,
+      "change_seconds": [
+        2,
+        3,
+        4,
+        6,
+        8,
+        10,
+        11,
+        12,
+        13,
+        16,
+        18,
+        21,
+        24,
+        27,
+        28,
+        32,
+        34,
+        35,
+        40,
+        41,
+        42,
+        43,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        53,
+        56,
+        58,
+        62,
+        64
+      ],
+      "changes_per_10s": 4.78,
+      "longest_still_s": 0,
+      "mean_difference": 27.1
+    }
+  },
+  "read": {
+    "format": "explainer",
+    "format_detail": "Product showcase: a creator reacts to and explains a gadget (an AR motorcycle helmet) in a split screen, with the product's footage on top and the creator on camera below.",
+    "production": "mixed",
+    "genre": "tech",
+    "topic": "A motorcycle helmet with an AR heads-up display that shows navigation arrows and speed, has a built-in dash cam, and costs about $2,000",
+    "audience": "Tech-curious viewers and motorcycle riders",
+    "hook": {
+      "said": "So this might be the coolest thing you see today. This motorcycle helmet puts your, like, GPS arrows",
+      "on_screen": "SO THIS MIGHT / BE THE COOLEST / TODAY. over helmet-view footage with glowing chevron arrows",
+      "picture": "Split screen: rider's-eye footage with glowing AR arrows on the road on top; the creator below, pointing up",
+      "type": "bold_claim",
+      "promise": "See a very cool motorcycle helmet that puts GPS arrows in your line of sight",
+      "promise_clear_at": 5.2
+    },
+    "first_proof": {
+      "t": 0,
+      "what": "Footage shot through the helmet shows AR arrows on the road from the very first frame; it is labelled as real footage at 11 s"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 2.1,
+        "role": "hook",
+        "what": "\"this might be the coolest thing you see today\"",
+        "picture": "Split screen: AR arrow footage on top, creator pointing below"
+      },
+      {
+        "t0": 2.1,
+        "t1": 7.4,
+        "role": "promise",
+        "what": "The helmet puts GPS arrows in your line of sight",
+        "picture": "Product shot of the helmet, then rider-view HUD footage"
+      },
+      {
+        "t0": 7.4,
+        "t1": 12.8,
+        "role": "proof",
+        "what": "Product name; this is real footage shot through the helmet",
+        "picture": "Studio render of the helmet, then a rider putting the helmet on"
+      },
+      {
+        "t0": 12.8,
+        "t1": 15.6,
+        "role": "explain",
+        "what": "The display shows speed and the next turn",
+        "picture": "HUD footage with SPEED and NEXT TURN labels popping on"
+      },
+      {
+        "t0": 15.6,
+        "t1": 20.6,
+        "role": "explain",
+        "what": "The display stays anchored to the bike when he turns his head",
+        "picture": "Plane in the sky, then a 3D animation: ANCHORED TO THE BIKE vs STUCK TO YOUR HEAD"
+      },
+      {
+        "t0": 20.6,
+        "t1": 26.7,
+        "role": "turn",
+        "what": "Riders kept taking off older helmets whose HUD followed their head",
+        "picture": "Old footage of a man taking off a competitor's helmet; a close-up of an eye-level prism"
+      },
+      {
+        "t0": 26.7,
+        "t1": 33.5,
+        "role": "list_item",
+        "what": "Yellow arrows show exactly which corner to take",
+        "picture": "HUD footage at an intersection and a village road with arrows"
+      },
+      {
+        "t0": 33.5,
+        "t1": 40.8,
+        "role": "list_item",
+        "what": "Chin camera doubles as a dash cam with about 20 hours of storage",
+        "picture": "Dash-cam REC frame with an hour counter counting up from 2 to 20 HOURS"
+      },
+      {
+        "t0": 40.8,
+        "t1": 42.1,
+        "role": "list_item",
+        "what": "Works with any kind of bike",
+        "picture": "Different motorcycles riding"
+      },
+      {
+        "t0": 42.2,
+        "t1": 48.6,
+        "role": "turn",
+        "what": "Costs about two grand, but riders spend that on exhausts",
+        "picture": "$1,999 price tag on the helmet, close-up of the creator, an exhaust with a dB meter going to MAX"
+      },
+      {
+        "t0": 48.7,
+        "t1": 50.6,
+        "role": "explain",
+        "what": "Available for preorder now",
+        "picture": "Rider leaning into a corner with a PREORDERS OPEN banner"
+      },
+      {
+        "t0": 50.7,
+        "t1": 63.3,
+        "role": "payoff",
+        "what": "Founder has a PhD in self-driving cars yet built something for riders who want control",
+        "picture": "Name card over robotaxi footage, mountain-road riding, a SELF-DRIVING toggle switching OFF"
+      },
+      {
+        "t0": 63.5,
+        "t1": 68.5,
+        "role": "ask",
+        "what": "Share this with a friend who loves motorcycles",
+        "picture": "Full-screen close-up of the creator"
+      }
+    ],
+    "turns": [
+      {
+        "t": 20.7,
+        "kind": "contrast",
+        "what": "Older HUD helmets that followed the head made riders take them off"
+      },
+      {
+        "t": 33.5,
+        "kind": "escalation",
+        "what": "Bonus feature: the chin camera is also a dash cam"
+      },
+      {
+        "t": 42.2,
+        "kind": "but",
+        "what": "The price is about two grand, softened by comparing it to exhaust spending"
+      },
+      {
+        "t": 50.7,
+        "kind": "twist",
+        "what": "The founder's PhD is in self-driving cars, yet the helmet keeps the rider in control"
+      }
+    ],
+    "payoff": {
+      "t": 55.3,
+      "what": "Ironic twist: an expert in self-driving cars built a tool for people who want to keep control of their vehicle"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "new_visual",
+        "what": "Striking AR arrow footage in the very first frame"
+      },
+      {
+        "t": 14,
+        "device": "new_visual",
+        "what": "Animated callout labels for SPEED and NEXT TURN"
+      },
+      {
+        "t": 18,
+        "device": "new_visual",
+        "what": "3D animation comparing a bike-anchored display with a head-locked one"
+      },
+      {
+        "t": 37,
+        "device": "new_visual",
+        "what": "Dash-cam frame with an hour counter counting up to 20"
+      },
+      {
+        "t": 44,
+        "device": "reveal",
+        "what": "$1,999 price tag drops in"
+      },
+      {
+        "t": 45,
+        "device": "pattern_interrupt",
+        "what": "Cut to a full-screen close-up of the creator"
+      },
+      {
+        "t": 47,
+        "device": "joke",
+        "what": "Riders spend that much on exhausts, shown with a dB meter going to MAX"
+      },
+      {
+        "t": 62,
+        "device": "new_visual",
+        "what": "SELF-DRIVING toggle switching off"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "SO THIS MIGHT",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "BE THE COOLEST",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "TODAY.",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": true,
+        "text": "HELMET PUTS YOUR",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "LIKE GPS ARROWS",
+        "framing": "medium"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "LIKE GPS ARROWS",
+        "framing": "medium"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "LINE OF SIGHT",
+        "framing": "medium"
+      },
+      {
+        "t": 7,
+        "face": true,
+        "text": "IN FRONT OF",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": true,
+        "text": "AEGIS RIDER",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "AEGIS RIDER",
+        "framing": "medium"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "AND THEY'RE SAYING",
+        "framing": "medium"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "THIS IS ACTUAL",
+        "framing": "medium"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "SHOT THROUGH THE",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "SO HERE IT",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "SPEED SPEED AND HIS",
+        "framing": "medium"
+      },
+      {
+        "t": 15,
+        "face": true,
+        "text": "SPEED NEXT TURN NEXT TURN.",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": true,
+        "text": "TURNS HIS HEAD",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "THE PLANE,",
+        "framing": "medium"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "ANCHORED TO THE BIKE IT ALL STAYS",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "ANCHORED TO THE BIKE BIKE INSTEAD OF",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": true,
+        "text": "ANCHORED TO THE BIKE STUCK TO YOUR HEAD MOVING WITH HIS",
+        "framing": "medium"
+      },
+      {
+        "t": 21,
+        "face": true,
+        "text": "THEY SAID THAT",
+        "framing": "medium"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "KEEP TAKING OFF",
+        "framing": "medium"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "THE HELMET.",
+        "framing": "medium"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "THE HEADS-UP",
+        "framing": "medium"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "DISPLAY THAT",
+        "framing": "medium"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "EYES IN THEIR",
+        "framing": "medium"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "AND WHEN HE'S",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "A TURN,",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "ARROWS SHOW UP",
+        "framing": "medium"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "RIGHT IN HIS",
+        "framing": "medium"
+      },
+      {
+        "t": 31,
+        "face": true,
+        "text": "LINE OF SIGHT",
+        "framing": "medium"
+      },
+      {
+        "t": 32,
+        "face": true,
+        "text": "SEE EXACTLY WHICH",
+        "framing": "medium"
+      },
+      {
+        "t": 33,
+        "face": true,
+        "text": "SUPPOSED TO TAKE.",
+        "framing": "medium"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "AND THE CAMERA",
+        "framing": "medium"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "IT ACTUALLY",
+        "framing": "medium"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "REC DASH CAM 00:00:01 DOUBLES AS A",
+        "framing": "medium"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "REC DASH CAM 00:00:02 2 HOURS OF RIDING ON 128 GB DASH CAM WITH",
+        "framing": "medium"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "REC DASH CAM 00:00:03 16 HOURS OF RIDING ON 128 GB ABOUT 20 HOURS",
+        "framing": "medium"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "REC DASH CAM 00:00:04 20 HOURS OF RIDING ON 128 GB OF STORAGE.",
+        "framing": "medium"
+      },
+      {
+        "t": 40,
+        "face": true,
+        "text": "AND IT DOESN'T",
+        "framing": "medium"
+      },
+      {
+        "t": 41,
+        "face": true,
+        "text": "OF BIKE YOU'RE",
+        "framing": "medium"
+      },
+      {
+        "t": 42,
+        "face": true,
+        "text": "RIDING.",
+        "framing": "medium"
+      },
+      {
+        "t": 43,
+        "face": true,
+        "text": "THE HELMET DOES",
+        "framing": "medium"
+      },
+      {
+        "t": 44,
+        "face": true,
+        "text": "$1,999 HELMET + AR OPTICS COST ABOUT TWO",
+        "framing": "medium"
+      },
+      {
+        "t": 45,
+        "face": true,
+        "text": "BUT I KNOW",
+        "framing": "close"
+      },
+      {
+        "t": 46,
+        "face": true,
+        "text": "MOTORCYCLES WHO",
+        "framing": "close"
+      },
+      {
+        "t": 47,
+        "face": true,
+        "text": "dB WILL SPEND LIKE",
+        "framing": "medium"
+      },
+      {
+        "t": 48,
+        "face": true,
+        "text": "MAX THEIR EXHAUST,",
+        "framing": "medium"
+      },
+      {
+        "t": 49,
+        "face": true,
+        "text": "BUT THEY ARE",
+        "framing": "medium"
+      },
+      {
+        "t": 50,
+        "face": true,
+        "text": "PREORDERS OPEN aegisrider.com PRE-ORDER RIGHT",
+        "framing": "medium"
+      },
+      {
+        "t": 51,
+        "face": true,
+        "text": "SIMON HECKER FOUNDER · PHD, ETH ZURICH THE FOUNDER OF",
+        "framing": "medium"
+      },
+      {
+        "t": 52,
+        "face": true,
+        "text": "SIMON HECKER FOUNDER · PHD, ETH ZURICH ACTUALLY GOT HIS",
+        "framing": "medium"
+      },
+      {
+        "t": 53,
+        "face": true,
+        "text": "SIMON HECKER FOUNDER · PHD, ETH ZURICH PHD IN",
+        "framing": "medium"
+      },
+      {
+        "t": 54,
+        "face": true,
+        "text": "SELF-DRIVING CARS,",
+        "framing": "medium"
+      },
+      {
+        "t": 55,
+        "face": true,
+        "text": "SELF-DRIVING CARS,",
+        "framing": "medium"
+      },
+      {
+        "t": 56,
+        "face": true,
+        "text": "BUT HE INVENTED",
+        "framing": "medium"
+      },
+      {
+        "t": 57,
+        "face": true,
+        "text": "SOMETHING FOR",
+        "framing": "medium"
+      },
+      {
+        "t": 58,
+        "face": true,
+        "text": "MUCH WANT TO",
+        "framing": "medium"
+      },
+      {
+        "t": 59,
+        "face": true,
+        "text": "KEEP CONTROL OF",
+        "framing": "medium"
+      },
+      {
+        "t": 60,
+        "face": true,
+        "text": "KEEP CONTROL OF",
+        "framing": "medium"
+      },
+      {
+        "t": 61,
+        "face": true,
+        "text": "THEIR VEHICLE",
+        "framing": "medium"
+      },
+      {
+        "t": 62,
+        "face": true,
+        "text": "SELF-DRIVING INSTEAD OF HANDING",
+        "framing": "medium"
+      },
+      {
+        "t": 63,
+        "face": true,
+        "text": "SELF-DRIVING OFF AN AUTOMATION.",
+        "framing": "medium"
+      },
+      {
+        "t": 64,
+        "face": true,
+        "text": "SHARE THIS WITH",
+        "framing": "close"
+      },
+      {
+        "t": 65,
+        "face": true,
+        "text": "LOVES MOTORCYCLES",
+        "framing": "close"
+      },
+      {
+        "t": 66,
+        "face": true,
+        "text": "AND WOULD PROBABLY",
+        "framing": "close"
+      },
+      {
+        "t": 67,
+        "face": true,
+        "text": "REALLY DIG",
+        "framing": "close"
+      },
+      {
+        "t": 68,
+        "face": true,
+        "text": "SOMETHING LIKE",
+        "framing": "close"
+      }
+    ],
+    "on_screen_text_style": "mixed",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "One fast narrator with no pauses over 0.6 s; there are no sound tags in the transcript, so music and sound effects can't be determined."
+    },
+    "ending": {
+      "type": "ask",
+      "last_line": "So share this with a friend who loves motorcycles and would probably really dig something like this.",
+      "ask": "share_send",
+      "ask_text": "Share this with a friend who loves motorcycles",
+      "loops": false
+    },
+    "emotions": [
+      "wonder",
+      "excitement",
+      "curiosity",
+      "amusement"
+    ],
+    "structure": "Bold claim over striking footage, then a feature walkthrough (display, why it's anchored to the bike, arrows, dash cam, fits any bike), then the price handled as an objection, availability, an ironic founder story, and finally a request to share",
+    "notable": [
+      "The split screen keeps the product footage on top the whole time while the presenter reacts below, so the proof is always on screen",
+      "Each spoken claim is matched with a custom graphic (callout labels, a 3D comparison animation, a counter, a price tag, a toggle switch)",
+      "The price is raised as an objection and defused at once with a relatable, joking comparison",
+      "Saves a human-interest irony about the founder for the end as the final reward, after the specs",
+      "Fast captions of a few words at a time, with no pauses, keep the pace high throughout"
+    ]
+  },
+  "derived": {
+    "face_share": 1.0,
+    "face_in_first_3s": true,
+    "text_share": 1.0,
+    "text_in_first_3s": true,
+    "framing_changes": 3,
+    "beats": 13,
+    "beat_length_s": 5.23,
+    "roles": {
+      "hook": 1,
+      "promise": 1,
+      "proof": 1,
+      "explain": 3,
+      "turn": 2,
+      "list_item": 3,
+      "payoff": 1,
+      "ask": 1
+    },
+    "turns": 4,
+    "turns_per_min": 3.5,
+    "devices_per_min": 7.0,
+    "promise_clear_s": 5.2,
+    "first_proof_s": 0,
+    "payoff_position": 0.81
+  }
+}

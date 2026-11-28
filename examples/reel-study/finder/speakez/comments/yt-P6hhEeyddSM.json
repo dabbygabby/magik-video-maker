@@ -1,0 +1,876 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/P6hhEeyddSM",
+  "title": "Make Money From YouTube Clips Using Claude + OpusClip | Comment \"CLIP\"",
+  "views": 662302
+ },
+ "fetched_at": "2026-11-26T04:52:48+05:30",
+ "sorted_at": "2026-11-26T04:53:00+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0297899,
+ "count": 100,
+ "why_counts": {
+  "own_story": 4,
+  "theory_or_question": 2,
+  "where_from": 0,
+  "tag_or_send": 0,
+  "correction": 2,
+  "part_2": 13,
+  "praise": 66,
+  "other": 13
+ },
+ "why_share": {
+  "own_story": 0.04,
+  "theory_or_question": 0.02,
+  "where_from": 0.0,
+  "tag_or_send": 0.0,
+  "correction": 0.02,
+  "part_2": 0.13,
+  "praise": 0.66,
+  "other": 0.13
+ },
+ "summary": "Most commenters thanked the creator and called the video informative or useful, many in Hinglish and often with a one-line \"thanks bhai\". A large group also wrote to get the promised resources (the DM, prompts, links) or to ask for a longer, full tutorial. A few people shared their own experience (India region limits, views without payment) or raised practical doubts like tier-1 audiences, copyright and Claude's pro plan. This suggests the \"comment CLIP\" call-to-action and the money-making hook drove most of the commenting.",
+ "asks": [
+  "Send the DM or link",
+  "Full detailed tutorial video",
+  "Share the prompts and setup",
+  "Put the info in the description or a pinned comment",
+  "Help for India and region limits"
+ ],
+ "top": {
+  "own_story": [
+   "UgymeSerzQRCatYR6kZ4AaABAg",
+   "UgxTYzdfB1Xe7CQ_Nzh4AaABAg",
+   "Ugz15YGQxelttIgfKpZ4AaABAg"
+  ],
+  "theory_or_question": [
+   "Ugz-Dxzeh6yuNeW0aKF4AaABAg",
+   "Ugw46SPX8QEI0LPOm8h4AaABAg"
+  ],
+  "where_from": [],
+  "tag_or_send": [],
+  "correction": [
+   "UgwYHKo1Ue0ObeBthc54AaABAg",
+   "UgwMmkjywikDMS_TWXV4AaABAg"
+  ],
+  "part_2": [
+   "UgyfiQgm9a8Gsu9utvJ4AaABAg",
+   "Ugx1Ur5BDWn74NWgs_J4AaABAg",
+   "UgzGPLTrnjrKWMSlyxN4AaABAg"
+  ],
+  "praise": [
+   "UgxDR3RmNct8v70Tue54AaABAg",
+   "Ugwbd0_N9-qcb8g2waJ4AaABAg",
+   "UgyvJGrJoOdogmH7d_Z4AaABAg"
+  ],
+  "other": [
+   "Ugx-LPDPwsUoRsUFf-14AaABAg",
+   "UgwgH1DGXhiyTPQNPFR4AaABAg",
+   "Ugxuz90I9Bg4sauIm-R4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgxDR3RmNct8v70Tue54AaABAg",
+   "text": "Thanks Bhai for these types of information's Videos",
+   "likes": 116,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx-LPDPwsUoRsUFf-14AaABAg",
+   "text": "You can try scalereach.ai for cheaper price and better results",
+   "likes": 96,
+   "pinned": true,
+   "by_creator": true,
+   "why": "other"
+  },
+  {
+   "id": "UgwgH1DGXhiyTPQNPFR4AaABAg",
+   "text": "Bhai abh do wakt ki roti kama sakta hu ty😂",
+   "likes": 64,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgymeSerzQRCatYR6kZ4AaABAg",
+   "text": "Listen all this not really helpful for our region 😭 because we come from India \nAnd we can't do clipping from vyro and also from whop😢\nUnfortunately 😕",
+   "likes": 38,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxTYzdfB1Xe7CQ_Nzh4AaABAg",
+   "text": "Bro I tried it I get 2 million views also but I didn't get money this is full waste of time improve your skill that it more better",
+   "likes": 35,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugwbd0_N9-qcb8g2waJ4AaABAg",
+   "text": "Use ful information. Need such more vedios",
+   "likes": 32,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugz-Dxzeh6yuNeW0aKF4AaABAg",
+   "text": "Hi I am thinking about starting my new journey with youtube but there are soo many confusions like channel names , etc can u help me",
+   "likes": 25,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwYHKo1Ue0ObeBthc54AaABAg",
+   "text": "most of the campaign me tier 1 audiance chiye hoti h indian nhi",
+   "likes": 22,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyvJGrJoOdogmH7d_Z4AaABAg",
+   "text": "You give very easy explanation of everything in an interesting way",
+   "likes": 16,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugw46SPX8QEI0LPOm8h4AaABAg",
+   "text": "Bhaiya kya ham movie clip nhi le sakte aese ? Copyright aa jata hai",
+   "likes": 11,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw5MpBUtn8XcQWSH714AaABAg",
+   "text": "Bhai ye too kamal ki idea h 😮",
+   "likes": 10,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugxuz90I9Bg4sauIm-R4AaABAg",
+   "text": "Bhai jo Instagram use nahi karte unka kiya DM nahi hota, to please youtube ke liye Description nahi to comment me pin kar do, please 🙏",
+   "likes": 9,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyfiQgm9a8Gsu9utvJ4AaABAg",
+   "text": "Very informative, need more details Sir",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugz15YGQxelttIgfKpZ4AaABAg",
+   "text": "Thanks bhaiya, this video is so helpful for me I am struggling rn with so many financial problems",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwMmkjywikDMS_TWXV4AaABAg",
+   "text": "SURPRISE---- You must have pro plan of claude",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugx7KLT7bype-LmDh5B4AaABAg",
+   "text": "❤❤❤❤❤❤❤ good job",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwofiM6ZtJmzkaRCKd4AaABAg",
+   "text": "Very useful video, who want to start earning",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyPA8KU8gxMGKPgnVJ4AaABAg",
+   "text": "Very informative video \nThanks",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyrFoahxfsacdO3Zvp4AaABAg",
+   "text": "Thanks Bhai for these types of information's Videos",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyWyjZ8kszVGPzrMB14AaABAg",
+   "text": "Very informative and nicely explained..",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyfmBmRHQG-vAX7jTJ4AaABAg",
+   "text": "Hello Big brother thanks for the information❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugwit4cgZfQQy-o-YDd4AaABAg",
+   "text": "Awesome  bhai sahi bola apne 😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzJ0juSQrnuyZXidP54AaABAg",
+   "text": "VERY USE FUL VIDEO FOR EARNING MONEY AS A STUDENT",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxGyenEN3dmUQ8G9_Z4AaABAg",
+   "text": "Thanks bhai gajab ka information Diya hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzVJ517WRyBieyVVHF4AaABAg",
+   "text": "Thank you bhai for such type of information",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugylm_hT2ZobFLL3MYV4AaABAg",
+   "text": "Good knowledge bro thanks",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugwca6moLJ_b6qKN4pd4AaABAg",
+   "text": "Full informative video",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx-C9_nP9sVIlZRIGx4AaABAg",
+   "text": "Very informative video ❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugxxtxdyw15kQeHj6b54AaABAg",
+   "text": "Useful information bro❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwJQDBFV1wa1Hst6Mt4AaABAg",
+   "text": "Thanks for your sharing with us",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxJxDE1x22A6JSTzXJ4AaABAg",
+   "text": "Bahut sahi bataya bhai.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxjHIrg5if4sIBADfJ4AaABAg",
+   "text": "This is informative bro.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx1Ur5BDWn74NWgs_J4AaABAg",
+   "text": "Very informative, need more details",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgzZ0IrSdaeFORzJ3gx4AaABAg",
+   "text": "Great information ❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyD8G26gxe3TX8TRuN4AaABAg",
+   "text": "Useful Information",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugzt0JZtw5gPB2ltg0x4AaABAg",
+   "text": "Good information 👍",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzpgNZPv35GweC98Dl4AaABAg",
+   "text": "Thanks for informing 😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyYjeanUx-Dtfb2G8l4AaABAg",
+   "text": "Very informative",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxJmocpiGHPrhkoHCh4AaABAg",
+   "text": "Nice information",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzOOreNR5iM28iXbEt4AaABAg",
+   "text": "Nice and well info",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxH3M7KXCel1_vtywd4AaABAg",
+   "text": "Good knowledge",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxXMExhXnBxC6zQ3XV4AaABAg",
+   "text": "Good information",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxdGF_DmOaqtSeIO9V4AaABAg",
+   "text": "Good knowledge Please send",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzGPLTrnjrKWMSlyxN4AaABAg",
+   "text": "Thanks for the information.All info please!!!",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgxujVlfSZStKkmywAx4AaABAg",
+   "text": "Great video, thanks",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwUQK3nA3Qv0wUJ78J4AaABAg",
+   "text": "Full information sir",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwK9GcmeCseceQ6ddB4AaABAg",
+   "text": "Thanks for your help",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugy5UJLfyJFjKy4L_ih4AaABAg",
+   "text": "Thnx for info❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugws0AEJtkyc4XUSUFR4AaABAg",
+   "text": "maja aagaya sir.❤❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxWkjrgKEVjnUX_SeB4AaABAg",
+   "text": "Hii \nThanks bro ❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugw_kJwUeYE4OO0AiFB4AaABAg",
+   "text": "Ye to sahi jugad hai...",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwzaiHSjOcs4_GGZHR4AaABAg",
+   "text": "You are correct 💯 bro",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzZ4Lz1lZs_cWhBVON4AaABAg",
+   "text": "Nice info",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxFr0X5MBLtAO--_tN4AaABAg",
+   "text": "Usefull video",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwBR3Vtv5pORHB4REZ4AaABAg",
+   "text": "Thanks bro..more info pls",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgzIceIiUsEWnU5jwFB4AaABAg",
+   "text": "Good bro 🎉",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxRcrUm5XrUm70lkyB4AaABAg",
+   "text": "Thanks bro 👍",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyWgZRF_AXshF_NZ4t4AaABAg",
+   "text": "Sir descriptive video bana do na 🙏😇 ya fir share everything",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgzvZXJFA94bYDVpQ4N4AaABAg",
+   "text": "Love u vai❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyDaJrfHgaIDp5jeER4AaABAg",
+   "text": "Bhej de Bhai Jaldi.. aaj hi subscribe Kiya h",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwVRf6onFytu1hUjSF4AaABAg",
+   "text": "yes bhaiya bilkul chahiye",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwfJx1IGnOD_TNeS7d4AaABAg",
+   "text": "Thanks bhai ❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzC_B068tCLZ6KnNjx4AaABAg",
+   "text": "thanks for informatic videos can you shre prompts",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgxuBMCK-v3sEPCM-HR4AaABAg",
+   "text": "Bro you are good man",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwPEidIGGS-cTnOQWF4AaABAg",
+   "text": "Bhaii ek full detail long video banadoo please",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugxteo-IhVHgasdhJeZ4AaABAg",
+   "text": "Bhejo bhai❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwOaPxjBOkKWX1tXWt4AaABAg",
+   "text": "Useful hai bhai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyhsfmrozZzwHtY_d94AaABAg",
+   "text": "hi sir, thanks for this very helpful info, please send",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwqUaOWXlWmZXEf9gl4AaABAg",
+   "text": "information video",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxVzqcptPii4SwVoVt4AaABAg",
+   "text": "Thank bro 😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwpToi5tmznHEeyXah4AaABAg",
+   "text": "Thank you ❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugze48uTQIgWxqO-dPd4AaABAg",
+   "text": "Good info",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugzl5CM5IIngiFTydoF4AaABAg",
+   "text": "good job😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxOwcZibC41FaVby5h4AaABAg",
+   "text": "Thank you 👍🏻",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwivKxQ4SiTHb7Rvsd4AaABAg",
+   "text": "Thanks you 👍",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxRiGc6dfqDK3FhrRl4AaABAg",
+   "text": "Hi bhaiya \nCan u share some more information and setup prompts and linnks",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgyJFkK7UUO9d6jmBl54AaABAg",
+   "text": "Superb",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugxr_6QMwR_uayQD1hR4AaABAg",
+   "text": "Thanks bro",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzDz58A1UrM6ztwDK54AaABAg",
+   "text": "very helpful",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzXGCHNHtQZh8TxMbh4AaABAg",
+   "text": "This is something useful for me when I am starting my from scratch after 6 years of hard work 👍. DM kardo bhai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwwpZcfEClAS_gRWGF4AaABAg",
+   "text": "nice bro",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx0Awsf2fhAQ12ZD9F4AaABAg",
+   "text": "Very good",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxZkUm7rN02Se4jcsN4AaABAg",
+   "text": "Good 👍",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyM22feZGqqB26xYCJ4AaABAg",
+   "text": "Thanks 🎉",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx3dR45_q8PYFJKgnh4AaABAg",
+   "text": "Mujhe bhi bhej do😂❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyj_ztyq874XRkGHuJ4AaABAg",
+   "text": "Appreciate it",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugzkn4yv7IN8DG2jgAZ4AaABAg",
+   "text": "Thanks bro 😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxUQKdHU8s1tJ5z3hd4AaABAg",
+   "text": "Bhai isska full video banao please full explane ❤❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugy0P4oyEgawJsV86394AaABAg",
+   "text": "Thankyou bhai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx0pnhwMIA6FBfQzXt4AaABAg",
+   "text": "Thank you",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugwxr9qJhK0ND2S_daV4AaABAg",
+   "text": "Full tutorial video banao sir me dekhana chahata hu.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgyV-aNsnpHbLYgs59t4AaABAg",
+   "text": "Make full video on it.❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgzSUtFE_6PViWTHKcJ4AaABAg",
+   "text": "Nice ❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwQ4BQhu0W4kL4UboR4AaABAg",
+   "text": "Thank bro",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzLhlM4urny7uKefyp4AaABAg",
+   "text": "Looking forward for the DM",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzZG-5s2oqRAgNCkGx4AaABAg",
+   "text": "Just wow I have to do that 🎉",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzXFd_ooepGthIRYWR4AaABAg",
+   "text": "Need your helpful videos brother.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgzHERTddgtC26x0BoV4AaABAg",
+   "text": "Bhai tu ek hi video apne saare channel pe daalta hai?😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxbeS_HrkY1v1ZTw314AaABAg",
+   "text": "Thnx bro",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgybP4zcECFMgLa7lc54AaABAg",
+   "text": "Give it bro🎉",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  }
+ ]
+}

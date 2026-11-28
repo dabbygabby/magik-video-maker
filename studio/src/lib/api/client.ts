@@ -39,6 +39,8 @@ import type {
   LibrarySummary,
   RedrawCharacterRequest,
   CreateStoryRequest,
+  MakeRequest,
+  MakeRun,
   Rule,
   RulePrompts,
   RulesView,
@@ -183,6 +185,15 @@ export const api = {
     request<Task>(`/api/stories/${encodeURIComponent(id)}/steps/${step}/run`, send("POST", body)),
   approveStep: (id: string, step: StepName) =>
     request<Story>(`/api/stories/${encodeURIComponent(id)}/steps/${step}/approve`, send("POST")),
+  makeStory: (id: string, body: MakeRequest = {}) =>
+    request<Task>(`/api/stories/${encodeURIComponent(id)}/make`, send("POST", body)),
+  /** The unattended run's record; null when the story never ran (404). */
+  makeRun: async (id: string): Promise<MakeRun | null> => {
+    const res = await fetch(`/api/stories/${encodeURIComponent(id)}/run`);
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(await errorMessage(res));
+    return (await res.json()) as MakeRun;
+  },
   storyBible: (id: string) => request<StoryBible>(`/api/stories/${encodeURIComponent(id)}/bible`),
   swapCharacter: (id: string, characterId: string, body: SwapCharacterRequest) =>
     request<StoryBible>(

@@ -1,0 +1,838 @@
+{
+  "id": "job-20261126-045244-4",
+  "created": "2026-11-26T04:52:44+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.youtube.com/shorts/pI0-oDFyTuw",
+    "shortcode": "yt-pI0-oDFyTuw",
+    "platform": "youtube",
+    "channel": "theredriverr",
+    "finder_id": "yt-pI0-oDFyTuw",
+    "comments_file": "/Users/saurabhdabral/Desktop/remotion.nosync/examples/reel-study/finder/theredriverr/comments/yt-pI0-oDFyTuw.json"
+  },
+  "video": {
+    "original_name": "yt-pI0-oDFyTuw.mp4",
+    "file": "input/yt-pI0-oDFyTuw.mp4",
+    "size": 3714323,
+    "duration": 50.11
+  },
+  "meta": {
+    "platform": "youtube",
+    "video_id": "pI0-oDFyTuw",
+    "creator": "ytshadowpyre11",
+    "creator_name": "Shadow Pyre",
+    "creator_id": "UCWH3HYdm5fvDjB99J3mSunw",
+    "creator_url": "https://www.youtube.com/@ytshadowpyre11",
+    "subscribers": 21800,
+    "verified": null,
+    "views": 7283530,
+    "likes": 100127,
+    "comments": 46,
+    "shares": null,
+    "reposts": null,
+    "posted": "2026-08-26",
+    "posted_at": "2026-08-26T07:23:27+00:00",
+    "language": "en-US",
+    "captions_orig": [
+      "en-US",
+      "hi"
+    ],
+    "duration": 50,
+    "title": "“O Stree… Kal Aana” 😨 | The Haunted Village Where Men Disappeared Every Night | Horror Story",
+    "tags": [],
+    "categories": [
+      "Entertainment"
+    ],
+    "media_type": "short",
+    "thumbnail": "https://i.ytimg.com/vi/pI0-oDFyTuw/maxresdefault.jpg",
+    "width": 360,
+    "height": 640,
+    "age_days": 91.7,
+    "views_per_day": 79427,
+    "share_rate": null,
+    "like_rate": 13.7,
+    "comment_rate": 0.0,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-26T04:53:21+05:30",
+    "caption": "“O Stree… Kal Aana.”\nIs gaon mein raat 8 baje ke baad koi ghar se bahar nahi nikalta tha… kyunki har raat ek mysterious aurat aati thi—and ek mard ko apne saath le jaati thi. 😨\nGaon walon ne usse bachne ke liye har ghar ke bahar likhna shuru kiya—\n“O Stree… Kal Aana.”\nLekin ek raat kisi ne galti se likh diya…\n“O Stree… Aaj Hi Aana.”\nUske baad jo hua… usne poore gaon ka raaz badal diya. 👁️\nWatch till the end… because the final message changes everything.\n⚠️ Fictional horror story created for entertainment.\n🎬 2D Graphic-Novel Horror Animation | Hindi/Hinglish Horror | Mystery | Suspense\n\nhaunted village story, o stree kal aana horror story, Indian horror story, Hindi horror story, scary village story, haunted village, ghost story Hindi, horror shorts, scary shorts, Indian ghost story, supernatural story, mysterious woman horror, haunted woman story, horror animation, 2D horror animation, Hindi scary story, paranormal story, suspense horror story, creepy village story, viral horror shorts, scary Hindi shorts\n\n#HorrorStory #OStreeKalAana #HauntedVillage #HindiHorror #HorrorShorts #GhostStory #IndianHorror #ScaryStory #HorrorAnimation #2DHorror #Paranormal #Supernatural #HauntedStory #ScaryShorts #MysteryStory #Suspense #CreepyStory #ViralShorts #YouTubeShorts #Horror",
+    "format": "story",
+    "url": "https://www.youtube.com/shorts/pI0-oDFyTuw",
+    "format_source": "anatomy",
+    "format_notes": null
+  },
+  "estimate": {
+    "rounds": 16,
+    "calls": 54,
+    "minutes": 7,
+    "jev_requests": 34
+  },
+  "reel": "reel-051",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:53:19+05:30",
+      "ended": "2026-11-26T04:53:21+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:26:56+05:30",
+      "ended": "2026-11-26T05:27:00+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:27:00+05:30",
+      "ended": "2026-11-26T05:27:00+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:27:02+05:30",
+      "ended": "2026-11-26T05:28:06+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 34,
+      "total": 34,
+      "started": "2026-11-26T05:27:02+05:30",
+      "ended": "2026-11-26T05:28:06+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:28:06+05:30",
+      "ended": "2026-11-26T05:28:06+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 17,
+      "total": 17,
+      "started": "2026-11-26T05:28:06+05:30",
+      "ended": "2026-11-26T05:28:22+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:28:22+05:30",
+      "ended": "2026-11-26T05:28:56+05:30"
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:28:56+05:30",
+      "ended": "2026-11-26T05:29:04+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:29:04+05:30",
+      "ended": "2026-11-26T05:29:04+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:29:04+05:30",
+      "ended": "2026-11-26T05:29:04+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:29:04+05:30",
+      "ended": "2026-11-26T05:29:04+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:29:04+05:30",
+      "ended": "2026-11-26T05:29:04+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Ek gaon mein har raat ek aurat aati thi.",
+      "twin_said": "Ek gaon tha, jahan har raat ek aurat aati thi...",
+      "actual_said": "इस गाँव में शाम के 6:00 बजे के बाद कोई घर से नहीं निकलता",
+      "book_total": 5.22,
+      "twin_total": 5.37,
+      "lead": -0.15
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "और जो एक बार निकल गया, वो कभी वापस नहीं लौटा।",
+      "twin_said": "और जो निकलता है, वो कभी वापस नहीं लौटता। लोग कहते हैं कि",
+      "actual_said": "था क्योंकि रात 8:00 बजे वह औरत आती थी।",
+      "book_total": 4.49,
+      "twin_total": 5.08,
+      "lead": -0.59
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "वह हर घर का दरवाज़ा खटखटाती थी और नाम लेकर बुलाती थी।",
+      "twin_said": "वह हर घर का दरवाज़ा खटखटाती थी और",
+      "actual_said": "हर रात एक आदमी को अपने साथ ले जाती",
+      "book_total": 5.59,
+      "twin_total": 6.05,
+      "lead": -0.46
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "थी। इसलिए लोग अपने घरों की दीवार पर लिखते थे, ओ स्त्री कल आना।",
+      "twin_said": "थी। इसलिए गाँव वालों ने हर दीवार पर लिख दिया, ओ स्त्री कल आना।",
+      "actual_said": "है। काली साड़ी,",
+      "book_total": 5.3,
+      "twin_total": 4.9,
+      "lead": 0.4
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "लंबे खुले बाल और उल्टे पैर।",
+      "twin_said": "लंबे खुले बाल और उल्टे पैर।",
+      "actual_said": "खुले बाल और चेहरा हमेशा छुपा",
+      "book_total": 7.81,
+      "twin_total": 7.87,
+      "lead": -0.06
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "रहता था। वो दरवाज़े पर आकर नाम लेकर पुकारती थी",
+      "twin_said": "रहता था। लोग कहते थे वो नाम लेकर पुकारती है",
+      "actual_said": "हुआ। दरवाजा खोलो। लेकिन गांव में कोई",
+      "book_total": 6.83,
+      "twin_total": 5.58,
+      "lead": 1.25
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "भी दरवाजा नहीं खोलता था। क्योंकि सब जानते थे",
+      "twin_said": "दरवाजा नहीं खोलता था। क्योंकि",
+      "actual_said": "दरवाजा नहीं खोलता था। लेकिन",
+      "book_total": 6.62,
+      "twin_total": 7.2,
+      "lead": -0.58
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "एक रात एक घर का दरवाजा खुल गया।",
+      "twin_said": "एक रात एक औरत ने गलती से दरवाजा खोल दिया।",
+      "actual_said": "एक रात किसी ने गलती से न गलती से लिख दिया।",
+      "book_total": 4.86,
+      "twin_total": 6.44,
+      "lead": -1.58
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "ओ स्त्री, आज आना। और उस रात",
+      "twin_said": "\"ओ स्त्री कल आना\" की जगह \"ओ स्त्री आज आना\"।",
+      "actual_said": "ओ स्त्री! आज ही आना",
+      "book_total": 6.15,
+      "twin_total": 6.45,
+      "lead": -0.3
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "और उस रात स्त्री गाँव में आ गई।",
+      "twin_said": "और उस रात वो सच में आई।",
+      "actual_said": "बुलाया है तो आ गई।",
+      "book_total": 6.92,
+      "twin_total": 6.91,
+      "lead": 0.01
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "",
+      "twin_said": "उस रात वो पूरे गाँव में घूमती रही।",
+      "actual_said": "",
+      "book_total": 5.41,
+      "twin_total": 3.78,
+      "lead": 1.63
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "लेकिन किसी ने गलती से 'कल' की जगह 'आज' लिख दिया।",
+      "twin_said": "उस रात गाँव के एक लड़के ने गलती से लिख दिया",
+      "actual_said": "",
+      "book_total": 3.71,
+      "twin_total": 3.72,
+      "lead": -0.01
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 39.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "गलती हो गई, माफ़ कर दो!",
+      "twin_said": "",
+      "actual_said": "बुलाया है तो आ",
+      "book_total": 5.66,
+      "twin_total": 3.64,
+      "lead": 2.02
+    },
+    {
+      "round": 13,
+      "hook": false,
+      "t0": 39.0,
+      "t1": 42.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "गई… अब चल मेरे साथ।",
+      "twin_said": "गई मैं... अब चल मेरे साथ!",
+      "actual_said": "गई।",
+      "book_total": 6.96,
+      "twin_total": 6.58,
+      "lead": 0.38
+    },
+    {
+      "round": 14,
+      "hook": false,
+      "t0": 42.0,
+      "t1": 45.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "अगली सुबह गाँव में रमेश का कोई पता नहीं था।",
+      "twin_said": "अगली सुबह गाँव में उसका कोई पता नहीं था।",
+      "actual_said": "दीवार पर नई line लिखी थी।",
+      "book_total": 4.55,
+      "twin_total": 5.3,
+      "lead": -0.75
+    },
+    {
+      "round": 15,
+      "hook": false,
+      "t0": 45.0,
+      "t1": 48.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "\"अब अगली बारी तेरी है।\"",
+      "twin_said": "\"अब अगली बारी तेरी है।\"",
+      "actual_said": "पर उसका नाम तो किसी ने लिखा ही नहीं था।",
+      "book_total": 4.45,
+      "twin_total": 4.92,
+      "lead": -0.47
+    },
+    {
+      "round": 16,
+      "hook": false,
+      "t0": 48.0,
+      "t1": 50.11,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "गाँव के बूढ़े बाबा ने काँपती आवाज़ में कहा,",
+      "twin_said": "लिखा था… अगली बारी तुम्हारी है।",
+      "actual_said": "कल खुद कहूँ।",
+      "book_total": 4.74,
+      "twin_total": 5.98,
+      "lead": -1.24
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-26T04:53:21+05:30",
+      "text": "Downloaded: @ytshadowpyre11, 7,283,530 views, 100,127 likes, 46 comments, 0:50"
+    },
+    {
+      "t": "2026-11-26T05:27:00+05:30",
+      "text": "Breakdown done: 50.1 s, 51 screenshots, 98 words"
+    },
+    {
+      "t": "2026-11-26T05:27:00+05:30",
+      "text": "Dealt reel-051: 16 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-26T05:27:13+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:14+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:14+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:15+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-26T05:27:17+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:17+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:17+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:17+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:23+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:25+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:27+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:29+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:29+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:31+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:32+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:33+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:36+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:38+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:40+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:40+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:42+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:45+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:45+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:45+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:48+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:51+05:30",
+      "text": "Round 13, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:51+05:30",
+      "text": "Round 13, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:53+05:30",
+      "text": "Round 14, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:54+05:30",
+      "text": "Round 14, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:56+05:30",
+      "text": "Round 15, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:57+05:30",
+      "text": "Round 15, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:27:59+05:30",
+      "text": "Round 16, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:28:01+05:30",
+      "text": "Round 16, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:28:05+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:28:06+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:28:06+05:30",
+      "text": "Format: story (the note-taker called it: animated narrated horror story; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-26T05:28:06+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-26T05:28:07+05:30",
+      "text": "Round 6 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:28:07+05:30",
+      "text": "Round 6 judged: with the rulebook 6.62, without it 7.20"
+    },
+    {
+      "t": "2026-11-26T05:28:07+05:30",
+      "text": "Round 4 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:28:07+05:30",
+      "text": "Round 4 judged: with the rulebook 7.81, without it 7.87"
+    },
+    {
+      "t": "2026-11-26T05:28:07+05:30",
+      "text": "Round 5 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:28:07+05:30",
+      "text": "Round 5 judged: with the rulebook 6.83, without it 5.58"
+    },
+    {
+      "t": "2026-11-26T05:28:07+05:30",
+      "text": "Round 7 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:28:07+05:30",
+      "text": "Round 7 judged: with the rulebook 4.86, without it 6.44"
+    },
+    {
+      "t": "2026-11-26T05:28:07+05:30",
+      "text": "Round 9 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:28:07+05:30",
+      "text": "Round 9 judged: with the rulebook 6.92, without it 6.91"
+    },
+    {
+      "t": "2026-11-26T05:28:12+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:28:12+05:30",
+      "text": "Round 2 judged: with the rulebook 5.59, without it 6.05"
+    },
+    {
+      "t": "2026-11-26T05:28:13+05:30",
+      "text": "Round 3 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:28:13+05:30",
+      "text": "Round 3 judged: with the rulebook 5.30, without it 4.90"
+    },
+    {
+      "t": "2026-11-26T05:28:13+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:28:13+05:30",
+      "text": "Round 11 judged: with the rulebook 3.71, without it 3.72"
+    },
+    {
+      "t": "2026-11-26T05:28:13+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:28:13+05:30",
+      "text": "Round 8 judged: with the rulebook 6.15, without it 6.45"
+    },
+    {
+      "t": "2026-11-26T05:28:13+05:30",
+      "text": "Round 15 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:28:13+05:30",
+      "text": "Round 15 judged: with the rulebook 4.45, without it 4.92"
+    },
+    {
+      "t": "2026-11-26T05:28:14+05:30",
+      "text": "Round 1 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:28:14+05:30",
+      "text": "Round 1 judged: with the rulebook 4.49, without it 5.08"
+    },
+    {
+      "t": "2026-11-26T05:28:14+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:28:14+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 5.22, without it 5.37"
+    },
+    {
+      "t": "2026-11-26T05:28:15+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:28:15+05:30",
+      "text": "Round 10 judged: with the rulebook 5.41, without it 3.78"
+    },
+    {
+      "t": "2026-11-26T05:28:15+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:28:15+05:30",
+      "text": "Round 12 judged: with the rulebook 5.66, without it 3.64"
+    },
+    {
+      "t": "2026-11-26T05:28:18+05:30",
+      "text": "Round 14 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:28:18+05:30",
+      "text": "Round 14 judged: with the rulebook 4.55, without it 5.30"
+    },
+    {
+      "t": "2026-11-26T05:28:18+05:30",
+      "text": "Round 13 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:28:18+05:30",
+      "text": "Round 13 judged: with the rulebook 6.96, without it 6.58"
+    },
+    {
+      "t": "2026-11-26T05:28:22+05:30",
+      "text": "Round 16 judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:28:22+05:30",
+      "text": "Round 16 judged: with the rulebook 4.74, without it 5.98"
+    },
+    {
+      "t": "2026-11-26T05:28:56+05:30",
+      "text": "Anatomy: story, voiceover_broll, 10 beats, hook story_in_motion, ending cliffhanger"
+    },
+    {
+      "t": "2026-11-26T05:28:58+05:30",
+      "text": "Media measured: sound, voice and movement"
+    },
+    {
+      "t": "2026-11-26T05:29:04+05:30",
+      "text": "Captions read from screenshots"
+    },
+    {
+      "t": "2026-11-26T05:29:04+05:30",
+      "text": "reel-051: teaches content creation 4%"
+    },
+    {
+      "t": "2026-11-26T05:29:04+05:30",
+      "text": "Comments copied from the finder"
+    },
+    {
+      "t": "2026-11-26T05:29:04+05:30",
+      "text": "E99: active to retired (made no claim on its last 5 story reels: it never applies)"
+    },
+    {
+      "t": "2026-11-26T05:29:04+05:30",
+      "text": "Scored: lead -0.03"
+    },
+    {
+      "t": "2026-11-26T05:29:04+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-26T05:29:04+05:30",
+      "text": "Research pass not due: 3 new reels since the last pass (one every 5)"
+    },
+    {
+      "t": "2026-11-26T05:29:08+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-26T05:29:08+05:30",
+      "text": "Freed 23.0 MB: full-size screenshots, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.03,
+    "hook_lead": -0.15,
+    "book_total": 5.6,
+    "twin_total": 5.63,
+    "movements": [
+      {
+        "id": "E99",
+        "statement": "When a reel explains a technical term through an analogy, the key line maps the term onto one everyday role in a single short sentence ('the [everyday role] is the [term]'). The next lines reuse the same analogy for 2-3 related terms rather than starting a new example.",
+        "from": "active",
+        "to": "retired",
+        "why": "made no claim on its last 5 story reels: it never applies"
+      }
+    ],
+    "new_entries": []
+  },
+  "calls_made": 46,
+  "cost_usd": 2.518525,
+  "jev_requests": 28,
+  "jev_tokens": 216096,
+  "jev_cost_usd": 0.009077,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-26T04:53:21+05:30",
+      "views": 7283530,
+      "likes": 100127,
+      "comments": 46,
+      "shares": null,
+      "reposts": null,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": false,
+  "cleaned": {
+    "at": "2026-11-26T05:29:08+05:30",
+    "freed_mb": 23.0,
+    "removed": [
+      "full-size screenshots",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots"
+    ],
+    "dry_run": false
+  }
+}

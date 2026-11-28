@@ -12,6 +12,7 @@ export const SOURCE_LABELS: Record<RuleSource, string> = {
   channel_data: "Your channel’s numbers",
   research: "Research report",
   reel_study: "Reel study",
+  template_reels: "Your picked reels",
 };
 
 export const STRENGTH_LABELS: Record<RuleStrength, string> = { must: "Must", should: "Should", idea: "Idea" };

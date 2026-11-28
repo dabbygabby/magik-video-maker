@@ -47,6 +47,11 @@ WINNER_SCHEMA = {
 }
 
 
+TEMPLATE_WINNER_SCHEMA = {
+    **WINNER_SCHEMA, "required": WINNER_SCHEMA["required"] + ["copied"],
+    "properties": {**WINNER_SCHEMA["properties"], "copied": {"type": "array", "items": {"type": "string"}}}}
+
+
 def _viewer_validator(words: dict):
     n = len(words.get("lines") or [])
 
@@ -74,12 +79,19 @@ def viewer(story: str, cfg: dict, inp: dict, words: dict) -> dict:
     model, effort = common.model_for(cfg, "judge")
     return common.llm(cfg, story).ask(
         "room_viewer", {"audience": common.audience(cfg, inp), "setting": common.setting_text(words),
-                        "card": words["openings"][0]["card"], "lines": common.lines_text(words)},
+                        "card": words["openings"][0].get("card") or "(no card)", "lines": common.lines_text(words)},
         schema=VIEWER_SCHEMA, model=model, effort=effort, max_tokens=6000, validate=_viewer_validator(words))
 
 
 def vs_winner(story: str, cfg: dict, inp: dict, words: dict, model: dict | None) -> dict:
     m, effort = common.model_for(cfg, "judge")
+    if common.template_mode(inp):
+        from reelgen import templates
+        t = model if isinstance(model, dict) and "ask" in model else templates.load(model["id"] if isinstance(model, dict) else model)
+        return common.llm(cfg, story).ask(
+            "room_t_vs_template", {"audience": common.audience(cfg, inp), "setting": common.setting_text(words),
+                                   "lines": common.lines_text(words), "template": templates.skeleton_text(t, words=True)},
+            schema=TEMPLATE_WINNER_SCHEMA, model=m, effort=effort, max_tokens=8000, validate=_winner_validator)
     return common.llm(cfg, story).ask(
         "room_vs_winner", {"audience": common.audience(cfg, inp), "setting": common.setting_text(words),
                            "lines": common.lines_text(words), "winner": common.model_text(model)},
@@ -96,7 +108,7 @@ def judge_round(story: str, cfg: dict, inp: dict, words: dict, model: dict | Non
     m = round(mean(v["score"] for v in views), 2) if views else 0.0
     swiped = any(v.get("swiped_at") is not None for v in views)
     out = {"round": round_no, "viewer": views, "winner": winner, "mean": m, "swiped": swiped,
-           "passed": m >= cfg.get("room_pass_score", 7) and not swiped}
+           "passed": m >= cfg.get("room_pass_score", 7) and not swiped and not winner.get("copied")}
     common.write(story, f"judged_r{round_no}.json", out)
     return out
 
@@ -123,6 +135,8 @@ def notes(judged: dict) -> str:
     out.append(f"Next to the winning reel, it holds up: {w.get('hold_up')}. {w.get('verdict', '')}".strip())
     if w.get("missing"):
         out.append("It is missing:\n" + "\n".join(f"- {m}" for m in w["missing"]))
+    if w.get("copied"):
+        out.append("Copied from the template (must be rewritten as your own):\n" + "\n".join(f"- {c}" for c in w["copied"]))
     if w.get("drag"):
         out.append("Lines that drag:\n" + "\n".join(f"- line {d['line']}: {d['why']}" for d in w["drag"]))
     if w.get("fixes"):

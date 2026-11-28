@@ -1,0 +1,483 @@
+{
+  "reel": "reel-045",
+  "version": 1,
+  "made": "2026-11-26T05:11:53+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 33.9,
+  "cost_usd": 0.2074,
+  "screenshots_sent": 40,
+  "format": "demo",
+  "production": "mixed",
+  "genre": "tech",
+  "measured": {
+    "duration_s": 39.89,
+    "words": 174,
+    "words_per_second": 4.36,
+    "words_per_second_by_third": [
+      4.66,
+      4.29,
+      4.14
+    ],
+    "first_word_s": 0.2,
+    "hook_words": "I was today years old when I found this out. Did you know if you have a Roku",
+    "words_in_first_3s": 18,
+    "silences": 0,
+    "longest_silence_s": 0.0,
+    "silent_share": 0.0,
+    "silent_tail_s": 0.07,
+    "speakers": 1,
+    "speaker_switches": 0,
+    "sound_tags": [],
+    "language": "eng",
+    "picture": {
+      "seconds": 40,
+      "big_changes": 16,
+      "change_seconds": [
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        18,
+        20,
+        22,
+        26,
+        30,
+        31,
+        32,
+        36
+      ],
+      "changes_per_10s": 4.0,
+      "longest_still_s": 0,
+      "mean_difference": 22.5
+    }
+  },
+  "read": {
+    "format": "demo",
+    "format_detail": "Phone-filmed tip demo: a quick talking-head opener, then the camera points at the TV while the narrator shows how to find and use a free retro TV app.",
+    "production": "mixed",
+    "genre": "tech",
+    "topic": "A free Roku app (BackWhen TV) that turns your TV into a 90s-style retro channel guide with old cartoons, MTV, movies and old commercials",
+    "audience": "Roku TV owners and nostalgic millennials and Gen X viewers who grew up with 80s and 90s TV",
+    "hook": {
+      "said": "I was today years old when I found this out. Did you know if you have a Roku TV...",
+      "on_screen": "I Was Today Years Old When I Found This Out",
+      "picture": "Excited man in a bandana and glasses, close to the camera, holding a Roku remote in front of a TV showing a retro guide",
+      "type": "curiosity_gap",
+      "promise": "A hidden Roku trick that turns your TV into 90s TV",
+      "promise_clear_at": 14.5
+    },
+    "first_proof": {
+      "t": 8,
+      "what": "The search results show the BackWhen TV app on the Roku screen"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 2.1,
+        "role": "hook",
+        "what": "\"I was today years old when I found this out\"",
+        "picture": "Man with the remote in front of the TV, headline caption"
+      },
+      {
+        "t0": 2.1,
+        "t1": 9.6,
+        "role": "explain",
+        "what": "Search for BackWhen on the Roku and open the app",
+        "picture": "Cut to the TV: search keyboard, typing \"back when\", the results"
+      },
+      {
+        "t0": 9.6,
+        "t1": 14.5,
+        "role": "promise",
+        "what": "Add the app and it turns the TV into 90s TV",
+        "picture": "App page with Add app, the logo splash, a community board"
+      },
+      {
+        "t0": 14.5,
+        "t1": 21.4,
+        "role": "list_item",
+        "what": "Retro guide with CatDog, Drake & Josh, The Smurfs",
+        "picture": "Scrolling through the blue channel guide with a cartoon in the preview"
+      },
+      {
+        "t0": 21.5,
+        "t1": 25.3,
+        "role": "list_item",
+        "what": "Mr. Rogers' Neighborhood and Reading Rainbow",
+        "picture": "Guide jumps to the puppet channels with a Mister Rogers clip"
+      },
+      {
+        "t0": 25.4,
+        "t1": 30,
+        "role": "list_item",
+        "what": "Music videos and old-school MTV",
+        "picture": "MTV channels with a concert clip, then a beer ad"
+      },
+      {
+        "t0": 30.1,
+        "t1": 31.5,
+        "role": "list_item",
+        "what": "Old-school movie channels",
+        "picture": "VHS Vault channels"
+      },
+      {
+        "t0": 31.6,
+        "t1": 35.7,
+        "role": "turn",
+        "what": "\"My favorite might be these ad channels\", where you pick a decade",
+        "picture": "Ads channels listed by decade, scrolling to the 1990s"
+      },
+      {
+        "t0": 35.7,
+        "t1": 39.9,
+        "role": "payoff",
+        "what": "Watch old commercials; \"Who remembers Tim the Toolman Taylor?\"",
+        "picture": "Full-screen 90s Sears commercial on the TV"
+      }
+    ],
+    "turns": [
+      {
+        "t": 9.7,
+        "kind": "reveal",
+        "what": "Adding the app turns the TV into 90s-era TV"
+      },
+      {
+        "t": 31.6,
+        "kind": "escalation",
+        "what": "\"But my favorite might be\" the ad channels by decade"
+      },
+      {
+        "t": 38.4,
+        "kind": "reveal",
+        "what": "A real 90s commercial plays, with a nostalgic question"
+      }
+    ],
+    "payoff": {
+      "t": 36,
+      "what": "Picking a decade's ad channel plays a vintage 90s Sears commercial full screen"
+    },
+    "retention_devices": [
+      {
+        "t": 0,
+        "device": "open_loop",
+        "what": "\"I was today years old\" caption holds back what the discovery is"
+      },
+      {
+        "t": 3,
+        "device": "new_visual",
+        "what": "Cut from the face to a hands-on demo on the TV screen"
+      },
+      {
+        "t": 14.6,
+        "device": "list_counter",
+        "what": "A running list of nostalgic shows and channels, each with its own visual"
+      },
+      {
+        "t": 31.6,
+        "device": "promise_reminder",
+        "what": "\"My favorite might be\" signals the best part is coming"
+      },
+      {
+        "t": 38.4,
+        "device": "question_to_viewer",
+        "what": "\"Who remembers Tim the Toolman Taylor?\""
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "I Was Today Years Old When I Found This Out",
+        "framing": "medium"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "I Was Today Years Old When I Found This Out",
+        "framing": "medium"
+      },
+      {
+        "t": 2,
+        "face": true,
+        "text": "I Was Today Years Old When I Found This Out",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": false,
+        "text": "TCL • Roku TV • Search back wh",
+        "framing": "screen"
+      },
+      {
+        "t": 4,
+        "face": false,
+        "text": "TCL • Roku TV back when",
+        "framing": "screen"
+      },
+      {
+        "t": 5,
+        "face": false,
+        "text": "TCL • Roku TV back when",
+        "framing": "screen"
+      },
+      {
+        "t": 6,
+        "face": false,
+        "text": "TCL • Roku TV • Search back when",
+        "framing": "screen"
+      },
+      {
+        "t": 7,
+        "face": false,
+        "text": "TCL • Roku TV • Search back when Top Results Watch For Free",
+        "framing": "screen"
+      },
+      {
+        "t": 8,
+        "face": false,
+        "text": "Results for \"back when\" BackWhen TV",
+        "framing": "screen"
+      },
+      {
+        "t": 9,
+        "face": false,
+        "text": "",
+        "framing": "screen"
+      },
+      {
+        "t": 10,
+        "face": false,
+        "text": "BackWhen TV Travel back to the golden era of television! Add app",
+        "framing": "screen"
+      },
+      {
+        "t": 11,
+        "face": false,
+        "text": "BackWhen TV",
+        "framing": "screen"
+      },
+      {
+        "t": 12,
+        "face": false,
+        "text": "BackWhen TV",
+        "framing": "screen"
+      },
+      {
+        "t": 13,
+        "face": false,
+        "text": "CH 1 COMMUNITY BOARD KEEP THE LIGHTS ON",
+        "framing": "screen"
+      },
+      {
+        "t": 14,
+        "face": false,
+        "text": "CH 1 COMMUNITY BOARD COMMUNITY BOARD SUPPORT",
+        "framing": "screen"
+      },
+      {
+        "t": 15,
+        "face": false,
+        "text": "CH 3 Newswire Retro Newswire",
+        "framing": "screen"
+      },
+      {
+        "t": 16,
+        "face": false,
+        "text": "CH 4 HOLIDAY TV KARE - November",
+        "framing": "screen"
+      },
+      {
+        "t": 17,
+        "face": false,
+        "text": "CH 5 CHECKERBOARD CatDog: Party An",
+        "framing": "screen"
+      },
+      {
+        "t": 18,
+        "face": false,
+        "text": "CH 6 90s KIDS 2 Drake and J",
+        "framing": "screen"
+      },
+      {
+        "t": 19,
+        "face": false,
+        "text": "CH 6 90s KIDS Drake and",
+        "framing": "screen"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "CH 6 90s KI Drake and",
+        "framing": "screen"
+      },
+      {
+        "t": 21,
+        "face": false,
+        "text": "CH 6 90s KI Drake and",
+        "framing": "screen"
+      },
+      {
+        "t": 22,
+        "face": false,
+        "text": "CH 16 PUPP Mister R",
+        "framing": "screen"
+      },
+      {
+        "t": 23,
+        "face": false,
+        "text": "CH 16 PUI Mister",
+        "framing": "screen"
+      },
+      {
+        "t": 24,
+        "face": false,
+        "text": "CH 16 PUI Mister",
+        "framing": "screen"
+      },
+      {
+        "t": 25,
+        "face": false,
+        "text": "CH 16 PUPP Mister Ro",
+        "framing": "screen"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "CH 65 YO! Yo! MTV",
+        "framing": "screen"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "CH 66 MTV Mtv Nov.",
+        "framing": "screen"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "CH 66 MTV Mtv Nov.",
+        "framing": "screen"
+      },
+      {
+        "t": 29,
+        "face": false,
+        "text": "Tonight, let it be Löwenbräu. CH 66 MTV",
+        "framing": "screen"
+      },
+      {
+        "t": 30,
+        "face": false,
+        "text": "Tonight, let it be Löwenbräu. CH 66 MT",
+        "framing": "screen"
+      },
+      {
+        "t": 31,
+        "face": false,
+        "text": "VHS VAULT 1... Barney & Friends Dennis The Men",
+        "framing": "screen"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "TUE 11/10 3:30P ADS: 1990s ADS: 1980s ADS: 1970s",
+        "framing": "screen"
+      },
+      {
+        "t": 33,
+        "face": false,
+        "text": "TUE 11/10 3:30P ADS: 1990s ADS: 1980s ADS: 1970s",
+        "framing": "screen"
+      },
+      {
+        "t": 34,
+        "face": false,
+        "text": "TUE 11/10 3:30P COMPUTER C... ADS: 1990s ADS: 1980s",
+        "framing": "screen"
+      },
+      {
+        "t": 35,
+        "face": false,
+        "text": "TUE 11/10 3:30P TRAIL & TREE... ADS: 1990s",
+        "framing": "screen"
+      },
+      {
+        "t": 36,
+        "face": true,
+        "text": "SEARS 1 800 378-3773",
+        "framing": "screen"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "SEARS 1 800 378-3773",
+        "framing": "screen"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "SEARS 1 800 378-3773",
+        "framing": "screen"
+      },
+      {
+        "t": 39,
+        "face": true,
+        "text": "SEARS 1 800 378-3773",
+        "framing": "screen"
+      }
+    ],
+    "on_screen_text_style": "headline_only",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "one_narrator",
+      "notes": "Fast, unbroken narration with no pauses over 0.6 s; no sound tags in the transcript"
+    },
+    "ending": {
+      "type": "punchline",
+      "last_line": "Who remembers Tim the Toolman Taylor?",
+      "ask": "comment",
+      "ask_text": "Who remembers Tim the Toolman Taylor?",
+      "loops": false
+    },
+    "emotions": [
+      "nostalgia",
+      "surprise",
+      "delight"
+    ],
+    "structure": "A discovery hook, then step-by-step setup, then a list of nostalgic things you can watch, then a 'favorite' feature as the top item, ending on a nostalgic question",
+    "notable": [
+      "The face is on screen for only about 3 seconds; the rest is a handheld phone shot of the TV, with a hand and remote pointing at things",
+      "The setup steps are spoken in one long run-on sentence while the screen shows each step, so the how-to is over in about 12 seconds",
+      "The list items are named examples of nostalgic shows, and each comes with its own guide screen",
+      "The best feature is held for last and introduced with 'my favorite might be'",
+      "It ends on a recognizable throwback clip and a 'who remembers' question that invites comments"
+    ]
+  },
+  "derived": {
+    "face_share": 0.25,
+    "face_in_first_3s": true,
+    "text_share": 0.97,
+    "text_in_first_3s": true,
+    "framing_changes": 1,
+    "beats": 9,
+    "beat_length_s": 4.39,
+    "roles": {
+      "hook": 1,
+      "explain": 1,
+      "promise": 1,
+      "list_item": 4,
+      "turn": 1,
+      "payoff": 1
+    },
+    "turns": 3,
+    "turns_per_min": 4.51,
+    "devices_per_min": 7.52,
+    "promise_clear_s": 14.5,
+    "first_proof_s": 8,
+    "payoff_position": 0.9
+  }
+}

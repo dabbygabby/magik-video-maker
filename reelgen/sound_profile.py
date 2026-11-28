@@ -446,6 +446,31 @@ def study_reels(kind: dict | None, n: int = 3, runs: Path | None = None, jobs: P
     return rows[:max(0, n)]
 
 
+# The bed's *style* is the part of the measured bed that says what the music is like. The rest (levels, ducking, hit
+# places) carries across genres; the style does not (a business reel's beat is not a horror story's bed).
+BED_STYLE_KEYS = ("tempo_bpm", "steady_beat", "moods", "genres", "brightness_hz", "contour_db", "arc")
+
+
+def _with_bed_style(pooled: dict | None, same_genre: list[dict], genre: str) -> tuple[dict | None, str]:
+    """The pooled measure with its bed's style taken only from reels of the story's genre. With fewer than GENRE_MIN
+    of them the style is left out (`style_from_story`: the story's own genre and mood choose the music, as they did
+    before references existed). Returns the pooled measure and a plain note for the Sound step."""
+    if not pooled:
+        return pooled, ""
+    bed = dict(pooled.get("bed") or {})
+    if len(same_genre) >= GENRE_MIN:
+        own = (pool([r["measure"] for r in same_genre]) or {}).get("bed") or {}
+        for k in ("kind", "music_reels", *BED_STYLE_KEYS):
+            bed[k] = own.get(k)
+        return {**pooled, "bed": bed}, f"from {len(same_genre)} {genre} reels"
+    bed.update({"kind": None, "music_reels": 0, "tempo_bpm": None, "steady_beat": None, "moods": [], "genres": [],
+                "brightness_hz": None, "contour_db": [None] * 10, "arc": None, "style_from_story": True})
+    n = len(same_genre)
+    return ({**pooled, "bed": bed},
+            f"not copied: the study has {n if n else 'no'} {genre} reel{'s' if n != 1 else ''} with a sound measure, "
+            "so the music follows the story's genre and mood")
+
+
 def _genre_of(reel: str, runs: Path | None) -> str:
     """A study reel's genre (anatomy, else the audit list)."""
     d = Path(runs or STUDY_RUNS) / reel
@@ -456,19 +481,24 @@ def kind_profile(kind: dict | None, n: int = 3, runs: Path | None = None, jobs: 
     got = study_reels(kind, n, runs, jobs)
     if not got:
         return None
+    for r in got:
+        r["genre"] = _genre_of(r["id"], runs)
     genre = kind.get("genre") or ""
-    if genre and all(_genre_of(r["id"], runs) == genre for r in got):
+    if genre and all(r["genre"] == genre for r in got):
         label = f"the reel study's {len(got)} best {genre} {kind['format']} reel{'s' if len(got) != 1 else ''}"
     else:
         label = f"the reel study's {len(got)} best {kind['format']} reel{'s' if len(got) != 1 else ''}"
     rows = [{"reel": r["id"], "creator": r["creator"], "views": r["views"], "url": r["url"], "audio": r["audio"]}
             for r in got]
+    pooled = pool([r["measure"] for r in got])
+    note = ""
+    if genre:      # a story with a genre copies a reference's music only from reels of that genre
+        pooled, note = _with_bed_style(pooled, [r for r in got if r["genre"] == genre], genre)
     return {
-        "source": {"kind": "study", "look": None, "reel_kind": kind,
-                   "label": label},
+        "source": {"kind": "study", "look": None, "reel_kind": kind, "label": label, "bed_note": note},
         "reels": [{"id": r["id"], "creator": r["creator"], "views": r["views"], "url": r["url"],
-                   "seconds": r["measure"].get("duration_s")} for r in got],
-        "pooled": pool([r["measure"] for r in got]),
+                   "seconds": r["measure"].get("duration_s"), "genre": r["genre"]} for r in got],
+        "pooled": pooled,
         "tracks": tracks(rows), "notes": notes(rows),
     }
 

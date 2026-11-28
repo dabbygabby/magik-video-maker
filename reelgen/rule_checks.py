@@ -187,7 +187,9 @@ def storyboard_checks(plan: dict, kind: dict | None, version: int | None = None,
     if not plan.get("shots") or float(plan.get("duration") or 0) <= 0:
         return []
     rules, v = _rules("storyboard", kind, version, book)
-    return evaluate(rules, faces(plan), v) + staging_checks(plan, kind, version, book, lines)
+    from reelgen import plan_check           # what the staged frame shows, saved with the plan (rule storyboard.plan-check)
+    return evaluate(rules, faces(plan), v) + staging_checks(plan, kind, version, book, lines) \
+        + plan_check.as_checks(plan, plan.get("rulebook_version") or v)
 
 
 def _book(version: int | None, book: dict | None) -> dict | None:

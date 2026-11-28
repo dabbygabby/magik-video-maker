@@ -1,0 +1,708 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/x83X0aEgcNA",
+  "title": "ज़ंजीर वाले ईमाम साहब और गंजी चुड़ैल 😭😱Part 30 #emotional #horror #bhoot #short #ganjichudail #maa",
+  "views": 30391772
+ },
+ "fetched_at": "2026-11-26T04:52:48+05:30",
+ "sorted_at": "2026-11-26T04:52:57+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.023787600000000002,
+ "count": 80,
+ "why_counts": {
+  "own_story": 0,
+  "theory_or_question": 1,
+  "where_from": 0,
+  "tag_or_send": 1,
+  "correction": 0,
+  "part_2": 19,
+  "praise": 11,
+  "other": 48
+ },
+ "why_share": {
+  "own_story": 0.0,
+  "theory_or_question": 0.01,
+  "where_from": 0.0,
+  "tag_or_send": 0.01,
+  "correction": 0.0,
+  "part_2": 0.24,
+  "praise": 0.14,
+  "other": 0.6
+ },
+ "summary": "Most commenters left quick reactions: strings of emojis (shock, crying, laughing, cheering) or one-word remarks, with little discussion of the story. The clearest purpose was asking for the next part, since this is part 30 of a series people follow. A few wrote about the characters or called the comments bots, but almost nobody shared a story or a theory.",
+ "asks": [
+  "Next part / Part 2",
+  "Part 3",
+  "More episodes of the series"
+ ],
+ "top": {
+  "own_story": [],
+  "theory_or_question": [
+   "UgzFARXU0x5vEnDiZo54AaABAg"
+  ],
+  "where_from": [],
+  "tag_or_send": [
+   "UgwncTXHGSDKHWPHyLx4AaABAg"
+  ],
+  "correction": [],
+  "part_2": [
+   "UgwjEJhtD-4p2eo4nap4AaABAg",
+   "UgwtxY_najD74V6tT5Z4AaABAg",
+   "UgyRLhUf6T_U1Fw7P214AaABAg"
+  ],
+  "praise": [
+   "UgwlPxq3DVzdBKk2PGZ4AaABAg",
+   "Ugzl2lh4fniIZL_UaOl4AaABAg",
+   "UgyLHnslI1OXlg6Ztmp4AaABAg"
+  ],
+  "other": [
+   "UgxZRVSJjRr7oy2-Ntx4AaABAg",
+   "UgweB7VbTxEMvaXZ-lZ4AaABAg",
+   "UgwtAorG2pyy-DJ5ptV4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgwlPxq3DVzdBKk2PGZ4AaABAg",
+   "text": "Suber🎉🎉🎉🎉🎉🎉😢😢😢😢😢😮😮😮😮😮",
+   "likes": 574,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwjEJhtD-4p2eo4nap4AaABAg",
+   "text": "Next part 2",
+   "likes": 63,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwtxY_najD74V6tT5Z4AaABAg",
+   "text": "Please next Part❤❤❤❤😊",
+   "likes": 32,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgxZRVSJjRr7oy2-Ntx4AaABAg",
+   "text": "#sarthi",
+   "likes": 32,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgweB7VbTxEMvaXZ-lZ4AaABAg",
+   "text": "G'night",
+   "likes": 31,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzl2lh4fniIZL_UaOl4AaABAg",
+   "text": "❤❤",
+   "likes": 18,
+   "pinned": false,
+   "by_creator": true,
+   "why": "praise"
+  },
+  {
+   "id": "UgzFARXU0x5vEnDiZo54AaABAg",
+   "text": "Is aurat mein Koi galti nahin Hai aurat ko sirf khana hai🎉😂❤😅😊",
+   "likes": 12,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyRLhUf6T_U1Fw7P214AaABAg",
+   "text": "प्लीज पार्ट 2😭😭😊❤🎉👍🏻",
+   "likes": 11,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugy74bBw7rpgPdnzSFV4AaABAg",
+   "text": "2",
+   "likes": 11,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwAT9MgdePivCPtOgp4AaABAg",
+   "text": "Palte2😂❤🎉",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwtAorG2pyy-DJ5ptV4AaABAg",
+   "text": "😰",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyLHnslI1OXlg6Ztmp4AaABAg",
+   "text": "🎉",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugw59Q4qdP3_D4uu7eh4AaABAg",
+   "text": "😮😮😮😮😮",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxCuOcp18IvWsKESWN4AaABAg",
+   "text": "❤️❤😂4😊",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyeNnITM3tV0c8hmeJ4AaABAg",
+   "text": "🎉🎉🎉🎉🎉🎉😢😢😢😢😢😮",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzhfyhRpSrylDGANUx4AaABAg",
+   "text": "😂😂🎉😂😂😅😅😅😅😅",
+   "likes": 6,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy6hB_EaYnvbtqj_fJ4AaABAg",
+   "text": "Bhoot ho gya",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz6gFmXMPcDP6ywkSh4AaABAg",
+   "text": "❤❤❤❤❤❤❤❤",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwPZMDvKXdOib5qjtR4AaABAg",
+   "text": "Shusabh Bobli",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwgijWUTXxP8--YoEd4AaABAg",
+   "text": "Yes I see next part",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgzBPNTPW2NSiADWEuB4AaABAg",
+   "text": "Prince",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwQHTibxkAIaCn0toZ4AaABAg",
+   "text": "Next part",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgylPoySOKtQMB6-wtN4AaABAg",
+   "text": "😢😢😢😢😢😮😮😮😮😮😮",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwjMvAdvXpKqpPyly94AaABAg",
+   "text": "Rishi in Princy",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyK8X9fLby8Rg__emp4AaABAg",
+   "text": "😮",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzk7umSCn10HB78F014AaABAg",
+   "text": "😮😮😮🎉🎉🎉🎉🎉🎉🎉",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxervoobWXBXDqBjm14AaABAg",
+   "text": "❤️❤❤😂🎉😢😮😅",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyUEmWe0frQSZr3tuZ4AaABAg",
+   "text": "री🎉\n😢😢😢😢😢😢😅😅❤😂😂",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx3y2ZVF2-bHk-7uHZ4AaABAg",
+   "text": "😂",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyFAQmXAcm7oc1bdMl4AaABAg",
+   "text": "🙏🙏🙏😡😡😡",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwVNdu1U52m7FM3b-14AaABAg",
+   "text": "भूत आने वाला दिन खराब चलने वाला सारे बच्चों की आपकी कोनी वाला😂❤",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwHzSvMbYkbfIFAYpt4AaABAg",
+   "text": "Hi😊",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxrd5XwOwcCRQ0N_bN4AaABAg",
+   "text": "😊😊😢😊😊",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzePK0N_BGTjMNQgRt4AaABAg",
+   "text": "Part2",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgyV6rntwdm4b-1BMKZ4AaABAg",
+   "text": "The fake",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxfenz9fIq-DQQpK9d4AaABAg",
+   "text": "𝓗𝓾𝓽𝓱𝓮",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxTQUv-xKO9vDhvMot4AaABAg",
+   "text": "🤭🤭🤭🤭😂😂😂😂🖐️",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxATqcpnptdLPAPxYd4AaABAg",
+   "text": "Hello",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzLWWpP_gU-edMiORx4AaABAg",
+   "text": "Part 2",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugw_etCx8edi_zEpvmp4AaABAg",
+   "text": "🎉🎉🎉🎉🎉🎉🎉",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgySNqZyBGTAzT0rPRN4AaABAg",
+   "text": "We want to see next part🎉",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwncTXHGSDKHWPHyLx4AaABAg",
+   "text": "#aryan",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "tag_or_send"
+  },
+  {
+   "id": "UgxRSS9QFGTyO_UfU614AaABAg",
+   "text": "Tu p\n\n\nQ😢",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwFOUZozid6c5OjlVh4AaABAg",
+   "text": "🥰😘🥰😘😘😘😘🥰🥰😘😘🥰🥰😘🥰🥰😘🥰🥰😘",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzZ1TB4XUiQzahldDx4AaABAg",
+   "text": "🎉🎉🎉🎉🎉🎉🎉🎉",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxgJXkQFfDoxxdsTep4AaABAg",
+   "text": "2",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwKaFlNJYE0fJMuUG94AaABAg",
+   "text": "Part2",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugw40OzB5v9T51iJl8J4AaABAg",
+   "text": "Nextpart2",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwKtGsp8qhNedo59wZ4AaABAg",
+   "text": "Monster 👺👺👺👺👺",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwIfO615lBnt9H1aYB4AaABAg",
+   "text": "😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzwPXZoTqo8zKbiO0p4AaABAg",
+   "text": "Ha ha ha",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzZXbpegHxlWEv0lKh4AaABAg",
+   "text": "🎉😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxR8ydsrIGJcGL99-94AaABAg",
+   "text": "😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwSLgPjGHusoSEY9-d4AaABAg",
+   "text": "Kk",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxYWkJTPnkzc9sbpJR4AaABAg",
+   "text": "🎉🎉🎉🎉🎉🎉😢😢😢😢😢😢😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxQbW0i_76M35EbdvF4AaABAg",
+   "text": "Not even 🎉❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzAD8sCPj5kBHHgEZp4AaABAg",
+   "text": "Bapre",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzvQmuH5ju3KdYdy5N4AaABAg",
+   "text": "😅😅😅😅😂❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxsAUx61IDQxZKDlS14AaABAg",
+   "text": "😮😮😮😮😮😮😮😮😮😮😮😮😮😮😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzKb7_Q8zoy5Ng6eNZ4AaABAg",
+   "text": "❤❤❤❤❤❤😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwuTmVl7jqosGBViMx4AaABAg",
+   "text": "❤❤❤❤❤❤❤❤❤❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyA9PUUeutuS4vSdCt4AaABAg",
+   "text": "😢😢😢😢😢😢🎉🎉❤❤❤❤😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgydrxICeUlZAWPTt554AaABAg",
+   "text": "All are bots 🥀✌️😭",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzHBG9CQyNAx26wPlx4AaABAg",
+   "text": "😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxKpeU6NhHTHPPF0X54AaABAg",
+   "text": "😅😅😅😅😅😅😅 sala boot",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzPKm7lRKblNLGLTHh4AaABAg",
+   "text": "Next part",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgxcitWt3Cbjjs_-o054AaABAg",
+   "text": "Part 3",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgyivmDxoc9UtJpQfFN4AaABAg",
+   "text": "Part2",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugzi-9Nd7tSP1gcc4yB4AaABAg",
+   "text": "❤️",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxjPjv1g6BIVZo4NiJ4AaABAg",
+   "text": "😮😮😮😮😮😮😮😮😮😮😮😮😮😮😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx45831rWVdtJNZCrV4AaABAg",
+   "text": "😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgymXeknKuYh05Q_f014AaABAg",
+   "text": "😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyhxfoxwcfsMeX5S6J4AaABAg",
+   "text": "Part 2",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwIiPaltKraMzJYAqp4AaABAg",
+   "text": "😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy96gZheA6_cQFSEbh4AaABAg",
+   "text": "Next part",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgxydVfyIOSo-cs1coR4AaABAg",
+   "text": "😮😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzOG9exPjhvy0jfa6x4AaABAg",
+   "text": "❤️",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugyr0TMT0LCoiKuqjEB4AaABAg",
+   "text": "😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwChZ1woN-Gq7fkpxh4AaABAg",
+   "text": "Part2",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugz7yzPDT9Z9diIUbql4AaABAg",
+   "text": "❤️",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  }
+ ]
+}

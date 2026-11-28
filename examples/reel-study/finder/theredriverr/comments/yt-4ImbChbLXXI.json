@@ -1,0 +1,864 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/4ImbChbLXXI",
+  "title": "Bhutiya Grandmother | Horror Stories In Hindi | Khooni Monday | Scary Pumpkin | Horrorstories",
+  "views": 6180212
+ },
+ "fetched_at": "2026-11-26T04:52:48+05:30",
+ "sorted_at": "2026-11-26T04:53:05+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0421321,
+ "count": 99,
+ "why_counts": {
+  "own_story": 1,
+  "theory_or_question": 17,
+  "where_from": 0,
+  "tag_or_send": 0,
+  "correction": 4,
+  "part_2": 0,
+  "praise": 3,
+  "other": 74
+ },
+ "why_share": {
+  "own_story": 0.01,
+  "theory_or_question": 0.17,
+  "where_from": 0.0,
+  "tag_or_send": 0.0,
+  "correction": 0.04,
+  "part_2": 0.0,
+  "praise": 0.03,
+  "other": 0.75
+ },
+ "summary": "Most people wrote a quick, in-the-moment reaction: they were scared (\"dar lag raha hai\"), or they boasted that they weren't, often with jokes or pleas to the creator. A smaller group tried to explain the scene, saying the grandmother was alive or that it was grandmotherly love, and a few disputed the \"dead\" reading. The comments are short emotional reactions to the scare and the ambiguous ending, not stories or discussion.",
+ "asks": [
+  "Don't make such scary videos",
+  "Explain what really happened to the grandmother",
+  "Show the full video or ending",
+  "Protect me, I'm scared",
+  "Explain why ghosts appear"
+ ],
+ "top": {
+  "own_story": [
+   "UgyiWrc3xbJJ52o2XUN4AaABAg"
+  ],
+  "theory_or_question": [
+   "UgydBWOaZ8tK8iJqN5F4AaABAg",
+   "UgzJUiLHoIQS6r0yyHh4AaABAg",
+   "Ugx5B9o7hfAim33mxlZ4AaABAg"
+  ],
+  "where_from": [],
+  "tag_or_send": [],
+  "correction": [
+   "Ugz8_PgpsOTu-3i_hF14AaABAg",
+   "UgwDKlcytLXG7AtIgOx4AaABAg",
+   "UgzAVUmzkQevovEtQN14AaABAg"
+  ],
+  "part_2": [],
+  "praise": [
+   "UgwNm4KeJmWqvHrWRNB4AaABAg",
+   "Ugwl4GZDHG8RP_RPl1x4AaABAg",
+   "Ugy4R8b3wtZObVc7QDZ4AaABAg"
+  ],
+  "other": [
+   "UgylRuZc80vUe2p3cVl4AaABAg",
+   "UgyTPT2LAbFZcxpzHnB4AaABAg",
+   "Ugz2rB9YE_mGGxZkCp14AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgylRuZc80vUe2p3cVl4AaABAg",
+   "text": "I love that my parents taught me Grey so I can understand this",
+   "likes": 74,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgydBWOaZ8tK8iJqN5F4AaABAg",
+   "text": "Maine Gaur Se dekha to mere ko ek activity aur dikhao aap Jara dadi ka munh Ko dekhe dadi ka munh apne aap khula hai",
+   "likes": 29,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyTPT2LAbFZcxpzHnB4AaABAg",
+   "text": "Oh mein tho dar gaya 😂😂😂😂💀😑🙏",
+   "likes": 21,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzJUiLHoIQS6r0yyHh4AaABAg",
+   "text": "Grandmother's love❤",
+   "likes": 14,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugz2rB9YE_mGGxZkCp14AaABAg",
+   "text": "Dadi ke kaan phat gye the isliye chup krwane ke liye jinda ho gai dadi 🤡🥀😂",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzTi_2gvO2W6oMwCw94AaABAg",
+   "text": "Bhai dar lag raha hai 😷🙀🛋️🕉️",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxwhVc04ZKM3ADejo94AaABAg",
+   "text": "I can feel the pain through which he is suffering.😢😢",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy0fJrpUEV1ya4Fngx4AaABAg",
+   "text": "Didi thoda sa dar lag raha tha Khali mujhe thoda sa dar lag raha tha😢😢😢😢",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyTNnHafpzkKJ-15sF4AaABAg",
+   "text": "Ho jata to Main Kya Karun",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwIhSJkrcfEZn73ECp4AaABAg",
+   "text": "Sach mein bahut dar Laga hamen😮😮😮",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwJZ_l8sHDa680yj-d4AaABAg",
+   "text": "Bhai dar lagta hai😮😮😮😮",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzyBr3iACyWQCwxobN4AaABAg",
+   "text": "😊😅",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz78GX9DZM-ZbZ-KSl4AaABAg",
+   "text": "😢😢",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwbSEY3gfZUpcYuzq14AaABAg",
+   "text": "Aaj pahli bar dekha maine😮😮😮😮😮",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz28R-we1g-q-hQMr14AaABAg",
+   "text": "Mujhe bahut jyada dar lag raha hai tumne aise video kyon laya 😱😭😭",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwp7m1nHtdCXl1eTD14AaABAg",
+   "text": "Ham Subah Mein dekh liya",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx3Yayn4m_sB0Cipj14AaABAg",
+   "text": "Didi dar lag raha hai videos kyon banati Ho",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx5B9o7hfAim33mxlZ4AaABAg",
+   "text": "Its means information \nDadi Jinda Thi aur aadami sirf aise hi gana gunguna raha tha aur pyar pyar mein dadi Ne pair per hath Rakh Diya farak sirf song ka hai agar koi aur song Laga dete to use per bhi fit ho jata hai yah video😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxqSvx1TZBq7hPKJgN4AaABAg",
+   "text": "Main bahut Khatarnak hai please aisi video mat bnao yaar bahut Khatarnak Raat ke 1:00 baje😮😮😮😮😮😮😮😮😱😱😱😱😱",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxTM_1Xn8hfzgxA5bJ4AaABAg",
+   "text": "Didi Ham log yahan per to subah Hai",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwXrz9mn4n-9K7dMh14AaABAg",
+   "text": "Me tume kyu bataunga ki mujhe der lag rha hai",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxYOV1NKNubJYaJ2PJ4AaABAg",
+   "text": "DJ Motu patalu dar Gaya😢😢",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw5tje7BX8BYPrb0TZ4AaABAg",
+   "text": "Grandmother love ❤️❤️😢😢😢😢😢😢😢😢",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw5-XSA1MuqZ05yUZ14AaABAg",
+   "text": "यह कैसे हो सकता है",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw8nO__i8vnF0kbB9t4AaABAg",
+   "text": "Maine Raat ke time hi Dekha Thoda Sa Bhi Dar Nahin Laga 🚲🚲🙏",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgydVrx93IZyk5-QpkF4AaABAg",
+   "text": "Dar lg ra h",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw-_r_P966HVbw7qzB4AaABAg",
+   "text": "😮😮ohhhhhhhhhhhhhhhhhhh",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgymuAMYx3eeHccBlgt4AaABAg",
+   "text": "😊 lag raha mmmmmmm",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzAxK9jLW75hwwwo4N4AaABAg",
+   "text": "Kya dar lag raha hai mujhe to dar hi nahin lag raha kaise video Laga kar😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwAiUDsjOPNAU1N48d4AaABAg",
+   "text": "Kya vaar dar laga hamko😅😅😅😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgylqNjP2HrqQjxshzl4AaABAg",
+   "text": "Dar lag raha hai power kaise video banati hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyBF56j4Gu0SgStCoV4AaABAg",
+   "text": "Dar lag Raha Hai mujhko😅😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzSafIt2HFg0aJvV6B4AaABAg",
+   "text": "दिस इस रॉन्ग टर्नक्या होता है😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw1VCVPUKjHatsYvKx4AaABAg",
+   "text": "Kabhi kabhi human body marne ke bad move kar ta hain",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugwz5TCkWwHtNfmmQZN4AaABAg",
+   "text": "Didi Aaj Mera yahan chhath hai aur mere ko aap yah sab dikha rahe ho",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwNm4KeJmWqvHrWRNB4AaABAg",
+   "text": "Beta bahut majedar video hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzCcQ2uE3q4Rba5s894AaABAg",
+   "text": "Bhai mujhe dar lag raha hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyiWrc3xbJJ52o2XUN4AaABAg",
+   "text": "Mere Ghar ke bistar ke niche kuchh to Hai Bhai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzVfvmNrpRVUbBxh-J4AaABAg",
+   "text": "Mai tushar mujhe dar lag raha hai mere pass aaja ❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw86yhfFUZMWtVF8YJ4AaABAg",
+   "text": "Hey Ram",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzvXTDgztPXPXEjd2p4AaABAg",
+   "text": "Shayad yah apni shaadi se bahut pyar karta hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugz61-oZG71M9L-5ZjV4AaABAg",
+   "text": "Main to dar hi gaya tha kyon Aisa video banati Ho",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzZZQOMGVCEHAUMfOl4AaABAg",
+   "text": "Mujhe bahut dar lag raha hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwEO1T5da8FlgtY0o94AaABAg",
+   "text": "AI wali juti video abhi kaun sa Tarika Hai like marne wala pic ka",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz8_PgpsOTu-3i_hF14AaABAg",
+   "text": "Bro she is not dead yet you haven't watched the full video the boy says she is feeling cold or what something😂 pls stop making fake rumours.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugx0rjxQ_GmOZ5cCevR4AaABAg",
+   "text": "Didi mujhko bacha lo mujhe dar lag raha hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgylOXjifCmCLm3mFlt4AaABAg",
+   "text": "Main thodi aisi aisi video mein ro Raha to 3:00",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgweaHeby4supR4nOix4AaABAg",
+   "text": "Oo sach me dar gaye bahut dar lag raha h kanha chhupu",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwvislLousq5PqJ3mF4AaABAg",
+   "text": "Is video mein dalne wali Kaun si baat Hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugytg4XHOE6mRQJ3ZrN4AaABAg",
+   "text": "दीदी डर लग रहा है😮😮😮😢😢😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugye8RYV7A9KnzMqA_J4AaABAg",
+   "text": "Didi Mujhe Dar lag raha hai aisa mat karo meri jaan",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzb3meE2q2KHG1UQDd4AaABAg",
+   "text": "did the est but for tha kya joske pairon ke niche toh mere khade hue thae niche mein purani dikha apne",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyNBVMSAHLbGCH7HT14AaABAg",
+   "text": "Mein raat ko thakh raha hu",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzdr7H1aCyAwVk-Z5R4AaABAg",
+   "text": "Dar lag raha hai mujhe",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxic3zF8Qn_mJI8mK94AaABAg",
+   "text": "Bhai darane wali kahan hai to pyar ki baat Hai uski man Ne mare hue bhi usko hath se chhua😮😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzD0JhPd1nbWlfEq6F4AaABAg",
+   "text": "Dadi gana Sunkar dar gai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugz4HTn_n8maQrzX8e54AaABAg",
+   "text": "Yahi nahin tha UN logon ke niche to Dekho",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugwl4GZDHG8RP_RPl1x4AaABAg",
+   "text": "Very scary",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzC6n0foT6XEQ2nw394AaABAg",
+   "text": "Didi you are name",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw4Fp18D0_3c2Bs2bh4AaABAg",
+   "text": "😮 bahan dar lag raha hai thoda bata do ek Kisi de do",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy38UVVq_XVW0c1QkN4AaABAg",
+   "text": "भूत क्यों दिखता है",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugx-GslsRqg7f7MSRtx4AaABAg",
+   "text": "डोरेमोन डोरेमोन😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw7kaV-jy3WlbOy0HJ4AaABAg",
+   "text": "Dar lag raha hai sabse Khatarnak video mat bnao Yes Bank kar rahe ho Sach kuchh nahin Hai Tum hamen fansa rahi ho",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwyJGCcUgHMzasd06N4AaABAg",
+   "text": "Mujhe dar lag raha hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzokMiN5cG29yxWt1V4AaABAg",
+   "text": "Sorry medam par sach hai unse डरावनी आप लग re ho",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwVMvYPBDEeVWOqZft4AaABAg",
+   "text": "Tumne hamen Dara Diya",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzAZLawloMJTUMk8ch4AaABAg",
+   "text": "Aap ki shadi ho gayi kya",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx_IFpY5c1vIPNb4mp4AaABAg",
+   "text": "Dadi ka pyar hai vo",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugxe4ao8qCiQchvcQ3p4AaABAg",
+   "text": "Dar lag raha hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwllNbVVu6tCZtutw54AaABAg",
+   "text": "Dar lag Raha madam sai ba",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy-HoGjNDwry3QXYHd4AaABAg",
+   "text": "Dar To Lag Raha Hai Lekin Mere Sath Sath BTS member hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyiiBr-FuGQBRM-_tJ4AaABAg",
+   "text": "Ap say kion kahangey aisa mat bolein ap.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzCLRYxEKP-FsolDlp4AaABAg",
+   "text": "O may god me to dar gai😂😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxFSFfc0bhjM-4c4Jl4AaABAg",
+   "text": "Are didi ham log Pattu Thodi Na Hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxBzzjc52Jj5UTRE5J4AaABAg",
+   "text": "Mini home decorative",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyPlPaSTTdYDld6JjR4AaABAg",
+   "text": "Dar lagta hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwHgSpkx3FIwwpX73J4AaABAg",
+   "text": "Oi mein toh dar  gai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxU7QJE0IQ_LH6Ebh14AaABAg",
+   "text": "डर लग रहा है",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyiLTzi3EPLukjvwZp4AaABAg",
+   "text": "डर लग रहा है बचा ले",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwDKlcytLXG7AtIgOx4AaABAg",
+   "text": "Woh zinda hai uski Dadi",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgzAVUmzkQevovEtQN14AaABAg",
+   "text": "She was alive lips dekho",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgzboAinPi4szABRwBZ4AaABAg",
+   "text": "Didi dar gayi didi dar gayi",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwfat1gtjklBXLbfCV4AaABAg",
+   "text": "usse bhi dar nahin lagta",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyOunAPCQXtQcCe2114AaABAg",
+   "text": "Eme nai dar lga jisko dar nai lagara \n👇👇👇",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy-p3bkzYNRI5doES14AaABAg",
+   "text": "She is alive man",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyQ4EjucKUlKfTglrN4AaABAg",
+   "text": "Didi didi mujhe heart attack agaya",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyAXwnTuckFwcQN4z14AaABAg",
+   "text": "Main pagal kaise video banate dar lag raha hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy4R8b3wtZObVc7QDZ4AaABAg",
+   "text": "So Haunted😮😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxP55Ciu4N6j7K7T5B4AaABAg",
+   "text": "So funny 🤣🤣🤣🤣",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyFlj1xAlS7Lm0Fef54AaABAg",
+   "text": "So funny😂😂😂😂😂😂😅😅😅❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy1c85u5lCWyD_huPN4AaABAg",
+   "text": "Dada ka pyar",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugxp1vbVz_s2JkWgouh4AaABAg",
+   "text": "Ham darte nahin Hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzRK_l7oxQjH0HWob54AaABAg",
+   "text": "America mujhe nahin Laga dar",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyz5iA_Mb0ipNBeHj54AaABAg",
+   "text": "Bhains ki dadi mar gai Thi lekin uske pair ke niche ek bhoot",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyDizktOvfZ6E3QcIR4AaABAg",
+   "text": "Muje to dar hi nhi laga",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzeEGbhQMdhB3jEeBx4AaABAg",
+   "text": "वह महीना",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzs9OJkdAY2P7C8O054AaABAg",
+   "text": "Dadi ka pyaar 😅😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugzbvix1xYZJU82obU14AaABAg",
+   "text": "Dar lag raha hai😢😢😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugznq2wI5eHfxrU_BdF4AaABAg",
+   "text": "Taiwan Ne bhoot banaa video",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  }
+ ]
+}

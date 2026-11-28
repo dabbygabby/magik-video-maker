@@ -1652,7 +1652,7 @@
       var p = P[inst], el = p.held_by ? null : $(propPrefix(host, inst, 0)), px = 0, py = 0;
       if (!el || !p.moves || !p.moves.length) return;
       p.moves.forEach(function (m) {
-        tl.fromTo(el, { x: px, y: py }, { x: m.dx, y: m.dy, duration: num(m.dur, 0.8), ease: "power2.inOut", immediateRender: false }, m.t);
+        tl.fromTo(el, { x: px, y: py }, { x: m.dx, y: m.dy, duration: num(m.dur, 0.8), ease: m.ease || "power2.inOut", immediateRender: false }, m.t);
         px = m.dx; py = m.dy;
       });
     });
@@ -2255,6 +2255,21 @@
         tl.fromTo(inner, { scale: 0.7 }, { scale: 1, duration: 0.3, ease: "back.out(1.6)", immediateRender: false }, a);
         tl.to(el, { opacity: 0, y: -30, duration: Math.max(0.05, r3(b - tOut)), ease: "power2.in" }, tOut);
         tl.set(el, { opacity: 0 }, b);
+      } else if (c.kind === "send_after") {
+        // the small ask over the held last frame: a light scrim and the text fade in together, then stay to the end
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, a);
+        tl.fromTo(inner, { y: 18 }, { y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, a);
+        if (label) tl.set(label, { opacity: 0 }, a);
+      } else if (c.kind === "vote") {
+        // the split vote card: question, then the two halves 0.1 s apart; it carries the words, so captions step aside
+        var vq = inner.querySelector(".vq"), vh = inner.querySelectorAll(".vh"), vc = inner.querySelector(".vc");
+        tl.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, a);
+        tl.fromTo(vq, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)", immediateRender: false }, a);
+        tl.fromTo(vh, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.4)", stagger: 0.1, immediateRender: false }, r3(a + 0.1));
+        if (vc) tl.fromTo(vc, { opacity: 0 }, { opacity: 0.85, duration: 0.3, ease: "power2.out", immediateRender: false }, r3(a + 0.35));
+        var capsEl = $("captions");
+        if (capsEl) tl.set(capsEl, { opacity: 0 }, a);
+        if (label) tl.set(label, { opacity: 0 }, a);
       } else if (c.kind === "outro") {
         tl.set(el, { opacity: 1 }, a);
         tl.fromTo(inner, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", immediateRender: false }, r3(a + 0.35));
@@ -2299,6 +2314,14 @@
         el: function (sel) { return root.querySelector(sel); },
         all: function (sel) { return root.querySelectorAll(sel); },
         cam: $(host + "-cam"),
+        // the layer fixed to the screen (outside the camera): cards, labels and stickers moved here keep their size
+        // and place whatever the camera does; coordinates are frame px
+        screen: $(host + "-screen"),
+        toScreen: function (sel) {
+          var els = root.querySelectorAll(sel), sc = $(host + "-screen");
+          for (var i = 0; sc && i < els.length; i++) sc.appendChild(els[i]);
+          return els;
+        },
         set: root.querySelector(".set"),
         props: root.querySelector(".props"),
         fg: root.querySelector(".fg"),

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Link from "next/link";
 import { Check, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,23 @@ function List({ title, items }: { title: string; items: string[] }) {
   );
 }
 
-function ModelReel({ model }: { model: RoomModel }) {
+function ModelReel({ model, names }: { model: RoomModel; names: Map<string, string> }) {
+  if (model.mode === "template") {
+    return (
+      <section aria-label="Templates" className="space-y-2 rounded-xl border p-4">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-sm font-semibold">The skeletons to write on</h3>
+          {(model.templates ?? []).map((id, i) => (
+            <Badge key={`${id}-${i}`} variant="outline" render={<Link href={`/templates/${encodeURIComponent(id)}`} />}>
+              {names.get(id) ?? id}
+            </Badge>
+          ))}
+        </div>
+        {model.why && <p className="text-sm">{model.why}</p>}
+        {(model.fit ?? []).map((f) => <Line key={f.id} label={names.get(f.id) ?? f.id}>{f.why}</Line>)}
+      </section>
+    );
+  }
   return (
     <section aria-label="Model reel" className="space-y-2 rounded-xl border p-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -109,12 +126,13 @@ function TakesForm({ storyId, room, canEdit }: { storyId: string; room: StoryRoo
   const save = useChooseTake(storyId);
   const [text, setText] = useState(room.edited ?? room.takes[room.chosen ?? -1]?.story ?? "");
   const { takes, chosen, recommended } = room;
+  const names = new Map<string, string>(takes.filter((t) => t.template).map((t) => [t.template as string, t.template_name || (t.template as string)]));
   const edited = chosen != null && text.trim() && text.trim() !== takes[chosen]?.story ? text.trim() : null;
   const dirty = chosen != null && edited !== (room.edited ?? null);
 
   return (
     <div className="space-y-4">
-      {room.model && <ModelReel model={room.model} />}
+      {room.model && <ModelReel model={room.model} names={names} />}
       {room.why && (
         <p className="text-sm text-muted-foreground">
           The room recommends “{takes[recommended]?.title}”: {room.why}
@@ -141,6 +159,13 @@ function TakesForm({ storyId, room, canEdit }: { storyId: string; room: StoryRoo
                     )}
                   </div>
                 )}
+                {t.template && (
+                  <p className="text-xs">
+                    <Link href={`/templates/${encodeURIComponent(t.template)}`} className="underline underline-offset-2">
+                      On: {t.template_name || t.template}
+                    </Link>
+                  </p>
+                )}
                 <p className="text-xs text-muted-foreground">
                   {t.angle}
                   {t.tone && <> · {t.tone}</>}
@@ -156,6 +181,7 @@ function TakesForm({ storyId, room, canEdit }: { storyId: string; room: StoryRoo
                   <p className="text-sm">{t.story}</p>
                 )}
                 <div className="space-y-0.5">
+                  <Line label="The skeleton">{t.map}</Line>
                   <Line label="Point">{t.point}</Line>
                   <Line label="Value">{t.value}</Line>
                   <Line label="Send to">{t.send_to}</Line>

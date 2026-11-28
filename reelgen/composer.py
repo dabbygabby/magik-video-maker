@@ -263,7 +263,7 @@ _LIT_LOOKUP = re.compile(r"""\bk\s*\.\s*(?:(?:el|all)|m\s*\.\s*\w+)\s*\(\s*(['"]
 _DYNAMIC_DOM = re.compile(r"createElement|innerHTML|outerHTML|insertAdjacentHTML|appendChild|\.append\s*\(|\.prepend\s*\(|cloneNode|classList|className|setAttribute\s*\(\s*['\"]class|\.id\s*=")
 # classes / ids the shell, the kit or the k.m helpers always provide inside a shot
 _KIT_CLASSES = {"actor", "var", "flip", "prop", "props", "fx", "fg", "fg-edge", "fg-set", "set", "set-angle", "cam", "shot",
-                "shot-in", "w", "hl", "em", "sticker", "kit-light", "cont", "clip"}
+                "shot-in", "w", "hl", "em", "sticker", "kit-light", "cont", "clip", "screen"}
 _SIMPLE_SEL = re.compile(r"^[\w\s.#>+~-]+$")
 MAX_STICKER_WORDS = 3
 
@@ -274,6 +274,21 @@ def _origin_problems(sid: str, js: str) -> list[str]:
         out.append(f"shot {sid} js: {m.group(1)}: {m.group(2)} crashes GSAP when the tween starts (and stops the whole clip); "
                    f"use a string like '50% 50%', k.pivot(...) only after checking it is not null, or drop the key")
     return out
+
+
+_CODE_TEXT = re.compile(r"\bk\s*\.\s*(?:el|all|m|actor|part|act|anchor)\s*\(|\btl\s*\.\s*(?:to|from|fromTo|set)\s*\(")
+
+
+def _code_in_markup_problems(where: str, text) -> list[str]:
+    """A markup field that holds the shot's JavaScript (seen: fx answered with the js again) would print the code
+    on screen as text."""
+    if not isinstance(text, str) or not text.strip():
+        return []
+    outside = re.sub(r"<(script|style)\b.*?</\1>", "", text, flags=re.S | re.I)
+    outside = re.sub(r"<[^>]*>", " ", outside)
+    if _CODE_TEXT.search(outside):
+        return [f"{where}: holds JavaScript, not markup (the code goes in js; this field takes elements only)"]
+    return []
 
 
 def _placeholder_problems(where: str, text) -> list[str]:
@@ -398,37 +413,264 @@ RENDERER_FONTS = frozenset((
     "nunito|open sans|optima|oswald|outfit|palatino|palatino linotype|playfair display|poppins|roboto|segoe ui|sf mono|"
     "sf pro|sf pro display|sf pro rounded|sf pro text|source code pro|space mono|tahoma|times|times new roman|"
     "trebuchet ms|verdana").split("|"))
-_CSS_FONT = re.compile(r"font-family\s*:\s*((?:\"[^\"]*\"|'[^']*'|[^;}\"'])+)", re.I)
-_STYLE_ATTR = re.compile(r"""style\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+# A family list in CSS runs to the end of its declaration (`;`, `}`) or of the attribute or tag it sits in.
+_DECL_VALUE = r"((?:\"[^\"]*\"|'[^']*'|[^;}{\"'<>`])+)"
+_CSS_FONT = re.compile(r"(?<![\w-])(font-family|font)\s*:\s*" + _DECL_VALUE, re.I)
+_STYLE_ATTR = re.compile(r"""(?<![\w-])style\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
 _STYLE_TAG = re.compile(r"<style[^>]*>(.*?)</style>", re.I | re.S)
-_JS_FONT = re.compile(r"""fontFamily\s*[:=]\s*(["'`])(.+?)\1""")
+_SVG_FONT_ATTR = re.compile(r"""(?<![\w-])font-family\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
+_JS_FONT = re.compile(r"""(?<![\w$-])["']?(fontFamily|font-family|font)["']?\s*[:=]\s*(["'`])((?:(?!\2)[^\\]|\\.)*)\2""")
+_JS_STRING = re.compile(r""""(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`""")
+# In the `font:` shorthand the family list follows the size (and line height): `900 300px/1 "Arial Black", Impact`.
+_FONT_SIZE = re.compile(
+    r"(?<![\w.-])(?:\d*\.?\d+(?:px|em|rem|pt|pc|%|vh|vw|vmin|vmax|ex|ch|cm|mm|in|q|lh|rlh)|xx-small|x-small|small|"
+    r"medium|large|x-large|xx-large|xxx-large|smaller|larger|calc\([^)]*\))"
+    r"(?:\s*/\s*(?:\d*\.?\d+[a-z%]*|normal|calc\([^)]*\)))?\s+", re.I)
+_DEVA_HINT = re.compile(r"devanagari|mangal|mukta|kokila|aparajita|utsaah|sanskrit", re.I)
+
+
+def _family_span(prop: str, value: str) -> tuple[int, int] | None:
+    """Where the family list sits inside one declaration's value (None: none, e.g. `font: inherit`)."""
+    if "var(" in value.lower():
+        return None                    # a custom property: its value is checked where it is set, if at all
+    if prop.lower() in ("font-family", "fontfamily"):
+        return 0, len(value)
+    m = _FONT_SIZE.search(value)
+    return (m.end(), len(value)) if m else None
+
+
+def _font_spans(text: str, kind: str) -> list[tuple[int, int]]:
+    """(start, end) offsets of every font family list in one field (`kind`: css | html | js)."""
+    out: list[tuple[int, int]] = []
+    if not isinstance(text, str) or "ont" not in text:
+        return out
+
+    def css_in(a: int, b: int) -> None:
+        for m in _CSS_FONT.finditer(text, a, b):
+            sp = _family_span(m.group(1), m.group(2))
+            if sp:
+                out.append((m.start(2) + sp[0], m.start(2) + sp[1]))
+
+    if kind == "css":
+        css_in(0, len(text))
+    elif kind == "html":
+        for rx in (_STYLE_ATTR, _SVG_FONT_ATTR):
+            for m in rx.finditer(text):
+                g = 1 if m.group(1) is not None else 2
+                if rx is _STYLE_ATTR:
+                    css_in(m.start(g), m.end(g))
+                else:
+                    out.append((m.start(g), m.end(g)))
+        for m in _STYLE_TAG.finditer(text):
+            css_in(m.start(1), m.end(1))
+    else:
+        values = []
+        for m in _JS_FONT.finditer(text):
+            values.append(m.start(3))
+            sp = _family_span(m.group(1), m.group(3))
+            if sp:
+                out.append((m.start(3) + sp[0], m.start(3) + sp[1]))
+        for m in _JS_STRING.finditer(text):       # CSS written inside a string: "font: 700 50px Baloo"
+            if m.start() + 1 not in values:
+                css_in(m.start() + 1, m.end() - 1)
+    return sorted(set(out))
+
+
+def _split_families(value: str) -> list[str]:
+    return re.split(r",(?=(?:[^\"']|\"[^\"]*\"|'[^']*')*$)", value)
+
+
+def _family_name(part: str) -> str:
+    name = re.sub(r"\s*!important\s*$", "", part.strip(), flags=re.I).strip().replace("\\", "")
+    return name.strip("\"'").strip().lower()
+
+
+def _is_name(n: str) -> bool:
+    return bool(n) and "(" not in n and "$" not in n and "{" not in n
 
 
 def _font_names(value: str) -> list[str]:
     if "var(" in value.lower():
-        return []                      # a custom property: its value is checked where it is set, if at all
-    out = []
-    for part in re.split(r",(?=(?:[^\"']|\"[^\"]*\"|'[^']*')*$)", value):
-        name = re.sub(r"\s*!important\s*$", "", part.strip(), flags=re.I).strip().strip("\"'").strip().lower()
-        if name and "(" not in name and "$" not in name and "{" not in name:
-            out.append(name)
-    return out
+        return []
+    return [n for n in map(_family_name, _split_families(value)) if _is_name(n)]
+
+
+def _loadable(name: str) -> bool:
+    return name in KIT_FONTS or name in _GENERIC_FONTS or name in RENDERER_FONTS
+
+
+def font_names(text, kind: str) -> set[str]:
+    """Every font family one field names (`kind`: css | html | js), lower case."""
+    if not isinstance(text, str):
+        return set()
+    return {n for a, b in _font_spans(text, kind) for n in _font_names(text[a:b])}
 
 
 def font_problems(where: str, text, kind: str) -> list[str]:
     """Font families in one field (`kind`: css | html | js) that the render can't load."""
-    if not isinstance(text, str) or "ont" not in text:
-        return []
-    if kind == "js":
-        values = [m.group(2) for m in _JS_FONT.finditer(text)]
-    else:
-        blocks = [text] if kind == "css" else (
-            [m.group(1) or m.group(2) or "" for m in _STYLE_ATTR.finditer(text)] + _STYLE_TAG.findall(text))
-        values = [m.group(1) for b in blocks for m in _CSS_FONT.finditer(b)]
-    bad = sorted({n for v in values for n in _font_names(v)} - KIT_FONTS - _GENERIC_FONTS - RENDERER_FONTS)
+    bad = sorted(n for n in font_names(text, kind) if not _loadable(n))
     return [f"{where}: font '{n}' can't be loaded at render time; use the kit's fonts (\"ReelHead\" for titles and "
             f"numbers, \"ReelCaption\" for labels, \"ReelHand\" for handwriting, \"ReelDeva\" for Devanagari) or "
             f"sans-serif" for n in bad]
+
+
+def _repair_family_list(value: str) -> str:
+    """The list without the families the render can't load. The page already falls back past them, so this only
+    writes down what the render does; a list left with nothing gets the kit's head font (ReelDeva when the lost
+    family was a Devanagari one). Unquoted names: the list may sit inside a quoted attribute or JS string."""
+    if "var(" in value.lower():
+        return value
+    core = value.rstrip()
+    tail = value[len(core):]
+    imp = re.search(r"\s*!important\s*$", core, re.I)
+    if imp:
+        core, tail = core[:imp.start()], core[imp.start():] + tail
+    lead = core[:len(core) - len(core.lstrip())]
+    keep, lost = [], []
+    for p in _split_families(core):
+        n = _family_name(p)
+        if _is_name(n) and not _loadable(n):
+            lost.append(n)
+        else:
+            keep.append(p.strip())
+    if not lost:
+        return value
+    keep = [p for p in keep if p]
+    names = [_family_name(p) for p in keep]
+    if not any(n not in _GENERIC_FONTS for n in names):
+        # only a generic family is left: lead with the kit font closest to what was asked for
+        if any(_DEVA_HINT.search(n) for n in lost):
+            kit = ["ReelDeva"]
+        elif "cursive" in names:
+            kit = ["ReelHand"]
+        elif not names or names[0] in ("sans-serif", "system-ui", "ui-sans-serif", "ui-rounded", "fantasy"):
+            kit = ["ReelHead", "ReelDeva"]
+        else:
+            kit = []                   # serif, monospace: the generic is the intent
+        keep = kit + (keep or ["sans-serif"])
+    return lead + ", ".join(keep) + tail
+
+
+def repair_fonts(text, kind: str):
+    """`text` with every family the render can't load taken out of its font stacks (`kind`: css | html | js):
+    `font-family:` and the `font:` shorthand, style attributes, <style> tags, SVG attributes and JS."""
+    if not isinstance(text, str):
+        return text
+    spans = _font_spans(text, kind)
+    if not spans:
+        return text
+    out, pos = [], 0
+    for a, b in spans:
+        if a < pos:
+            continue
+        out += [text[pos:a], _repair_family_list(text[a:b])]
+        pos = b
+    out.append(text[pos:])
+    return "".join(out)
+
+
+# ---------------------------------------------------------------- scoping a part's CSS
+_UNSCOPABLE = re.compile(r"^(?:html|body|:root|\*|&)(?![\w-])", re.I)
+_NESTING_AT = re.compile(r"@(media|supports|container|layer)\b", re.I)
+
+
+def _css_blocks(css: str) -> list[tuple[str, str]]:
+    """Top-level (head, body) pairs; a head with no braces after it comes back with body None."""
+    css = re.sub(r"/\*.*?\*/", "", css or "", flags=re.S)
+    out, pos = [], 0
+    while pos < len(css):
+        brace = css.find("{", pos)
+        if brace < 0:
+            if css[pos:].strip():
+                out.append((css[pos:], None))
+            break
+        depth, j = 1, brace + 1
+        while j < len(css) and depth:
+            depth += (css[j] == "{") - (css[j] == "}")
+            j += 1
+        out.append((css[pos:brace], css[brace + 1:j - 1]))
+        pos = j
+    return out
+
+
+def scope_css(css: str, scope: str) -> str:
+    """`css` with `scope` (`#<shot id>` or `.set-<id>`) put in front of every selector that lacks it, inside @media and
+    @supports too. Safe: the part's markup only ever lives inside that element. Selectors that start with `html`,
+    `body`, `:root`, `*` or another `#id` (another shot) are left alone, so the part check still names them."""
+    if not isinstance(css, str) or "{" not in css:
+        return css
+    tail = r"(?![\w-])" if scope.startswith(".") else r"(?![A-Za-z0-9_])"
+    own = re.compile(re.escape(scope) + tail)
+    changed = [False]
+
+    def walk(s: str) -> str:
+        out = []
+        for head, body in _css_blocks(s):
+            if body is None:
+                out.append(head)
+                continue
+            h = head.strip()
+            if h.startswith("@"):
+                out.append(f"{head}{{{walk(body) if _NESTING_AT.match(h) else body}}}")
+                continue
+            sels = []
+            for sel in (x.strip() for x in h.split(",")):
+                if sel and not (own.match(sel) or sel.startswith("#") or _UNSCOPABLE.match(sel)):
+                    sel, changed[0] = f"{scope} {sel}", True
+                if sel:
+                    sels.append(sel)
+            out.append(f"{', '.join(sels)}{{{body}}}")
+        return "\n".join(out)
+
+    new = walk(css)
+    return new if changed[0] else css
+
+
+def css_of_shot(css: str, sid: str) -> tuple[str, str]:
+    """(the rules of the combined creative CSS that belong to shot `sid`, the rest). A rule belongs to the shot when
+    every selector in it (inside @media too) starts with `#<sid>`."""
+    own = re.compile(rf"#{re.escape(sid)}(?![A-Za-z0-9_])")
+
+    def mine(head: str, body: str | None) -> bool:
+        h = head.strip()
+        if body is None or not h:
+            return False
+        if h.startswith("@"):
+            inner = [b for b in _css_blocks(body)] if _NESTING_AT.match(h) else []
+            return bool(inner) and all(mine(a, b) for a, b in inner)
+        sels = [x.strip() for x in h.split(",") if x.strip()]
+        return bool(sels) and all(own.match(x) for x in sels)
+
+    a, b = [], []
+    for head, body in _css_blocks(css or ""):
+        text = head.strip() if body is None else f"{head.strip()}{{{body}}}"
+        (a if mine(head, body) else b).append(text)
+    return "\n".join(a), "\n".join(x for x in b if x)
+
+
+def tidy_part(kind: str, part_id: str, part: dict) -> dict:
+    """Mend in code what the part check would otherwise send back to the model (in place, returned): font stacks that
+    name a family the render can't load, and CSS selectors not scoped under the part."""
+    if not isinstance(part, dict):
+        return part
+    fields = {"html": "html", "css": "css"} if kind == "setting" else \
+        {"props": "html", "fg": "html", "fx": "html", "css": "css", "js": "js"}
+    for f, k in fields.items():
+        if isinstance(part.get(f), str):
+            part[f] = repair_fonts(part[f], k)
+    if isinstance(part.get("css"), str) and part_id:
+        part["css"] = scope_css(part["css"], f".set-{part_id}" if kind == "setting" else f"#{part_id}")
+    return part
+
+
+def tidy_creative_fonts(creative: dict) -> dict:
+    """A copy of the creative layer with every font stack repaired (`repair_fonts`), for the assembled page."""
+    c = {**creative, "css": repair_fonts(creative.get("css", ""), "css")}
+    c["settings"] = [{**s, "css": repair_fonts(s.get("css", ""), "css"), "html": repair_fonts(s.get("html", ""), "html")}
+                     for s in creative.get("settings") or []]
+    c["shots"] = [{**s, **{f: repair_fonts(s.get(f, ""), "html") for f in ("props", "fg", "fx") if f in s},
+                   **({"js": repair_fonts(s["js"], "js")} if "js" in s else {})} for s in creative.get("shots") or []]
+    return c
 
 
 def shot_context(plan: dict, settings: dict | list, sid: str) -> dict:
@@ -476,6 +718,8 @@ def part_problems(kind: str, part_id: str, part: dict, extra_markup: str = "", c
         probs += actor_move_problems(sid, js)
         for f in ("props", "fg", "fx", "css"):
             probs += _placeholder_problems(f"shot {sid} {f}", part.get(f))
+            if f != "css":
+                probs += _code_in_markup_problems(f"shot {sid} {f}", part.get(f))
             probs += font_problems(f"shot {sid} {f}", part.get(f), "css" if f == "css" else "html")
         probs += _placeholder_problems(f"shot {sid} js", js)
         probs += font_problems(f"shot {sid} js", js, "js")
@@ -746,6 +990,22 @@ CSS = """
                     transform:rotate(-2deg); box-shadow:0 12px 0 rgba(0,0,0,.35), 0 22px 50px rgba(0,0,0,.5); }
   .card.outro { left:0; top:0; width:1080px; height:1920px; background:#000; align-items:center; justify-content:center; }
   .card.outro .ct { font-size:76px; color:#fff; letter-spacing:1px; padding:0 60px; }
+  .card.send_after { left:0; top:0; width:1080px; height:1920px; background:rgba(0,0,0,.25); align-items:flex-start; padding-top:__SENDY__px; box-sizing:border-box; }
+  .card.send_after .ct { font-size:40px; font-weight:700; color:#fff; letter-spacing:1px; max-width:780px; line-height:1.2;
+                         text-shadow:0 3px 14px rgba(0,0,0,.85), 0 1px 3px rgba(0,0,0,.9); }
+  .card.vote { left:0; top:0; width:1080px; height:1920px; background:rgba(0,0,0,.55); flex-direction:column; align-items:center;
+               justify-content:flex-start; box-sizing:border-box; padding-top:__VOTEY__px; }
+  .card.vote .vbox { display:flex; flex-direction:column; align-items:center; }
+  .card.vote .vq { max-width:900px; text-align:center; font-family:"ReelCaption","ReelDeva",sans-serif; font-weight:800; font-size:70px;
+                   line-height:1.1; color:#fff; text-wrap:balance; text-shadow:0 6px 24px rgba(0,0,0,.8); }
+  .card.vote .vrow { display:flex; gap:28px; margin-top:64px; width:960px; justify-content:center; }
+  .card.vote .vh { flex:1 1 0; height:360px; border-radius:36px; border:5px solid rgba(255,255,255,.9); display:flex; align-items:center;
+                   justify-content:center; text-align:center; padding:0 24px; box-sizing:border-box; color:#fff;
+                   font-family:"ReelCaption","ReelDeva",sans-serif; font-weight:800; font-size:62px; line-height:1.1; text-wrap:balance; }
+  .card.vote .vy { background:rgba(46,160,90,.82); }
+  .card.vote .vn { background:rgba(205,64,64,.82); }
+  .card.vote .vc { margin-top:56px; font-family:"ReelCaption","ReelDeva",sans-serif; font-weight:800; font-size:34px; letter-spacing:5px;
+                   color:#fff; opacity:.85; text-shadow:0 3px 14px rgba(0,0,0,.8); }
   #hud { position:absolute; left:50%; top:__HUDY__px; transform:translateX(-50%); display:flex; align-items:center; gap:14px;
          padding:12px 34px 14px; border-radius:999px; background:rgba(22,14,9,.86); border:5px solid __ACCENT__; opacity:0;
          pointer-events:none; font-family:"ReelCaption","ReelDeva",sans-serif; font-weight:800; font-size:46px; color:#fff;
@@ -764,7 +1024,7 @@ CSS = """
   .cap .em { position:relative; color:#160e09; text-shadow:none; padding:0 6px; margin:0 2px; isolation:isolate; }
   .cap .em > i { position:absolute; left:-6px; right:-6px; top:8%; bottom:4%; z-index:-1; border-radius:16px;
                  background:__ACCENT__; transform-origin:0% 50%; box-shadow:0 6px 0 rgba(0,0,0,.35); }
-  .sticker { filter: drop-shadow(0 0 0 #f4ead8) drop-shadow(5px 0 0 #f4ead8) drop-shadow(-5px 0 0 #f4ead8)
+  .sticker { color:#1b130d; filter: drop-shadow(0 0 0 #f4ead8) drop-shadow(5px 0 0 #f4ead8) drop-shadow(-5px 0 0 #f4ead8)
              drop-shadow(0 5px 0 #f4ead8) drop-shadow(0 -5px 0 #f4ead8) drop-shadow(0 14px 18px rgba(0,0,0,.45)); }
   .hl { position:relative; display:inline-block; isolation:isolate; }
   .hl > i { position:absolute; left:-8px; right:-8px; top:10%; bottom:2%; z-index:-1; border-radius:14px;
@@ -785,6 +1045,9 @@ def _caption_css(css: str, cfg: dict) -> str:
     """Fill the caption look placeholders from the rulebook's `caption_*` settings (today's values by default)."""
     g = lambda k: ks.get(cfg, k)  # noqa: E731
     sc = g("caption_scrim_opacity")
+    # the send line sits at the top, above the part label (9.4 %, just under the platform's top bar), on the dark top
+    # of the frame: at 31 % it covered Nani's forehead and at 20 % her hood (26 Nov 2026); the vote card at 22 %
+    css = css.replace("__SENDY__", "180").replace("__VOTEY__", "420")
     return (css.replace("__CAPY__", _num(g("caption_band_y"))).replace("__CAPH__", _num(ks.CAPTION_BOX_H)).replace("__CAPW__", _num(g("caption_width")))
             .replace("__CAPFS__", _num(g("caption_font_size"))).replace("__CAPLH__", _num(g("caption_line_height")))
             .replace("__CAPS2__", _num(g("caption_stroke_px") + 1)).replace("__CAPS__", _num(g("caption_stroke_px")))
@@ -797,6 +1060,14 @@ def _cards_html(plan: dict) -> str:
     out = []
     for c in plan.get("cards") or []:
         if c["kind"] == "outro":
+            continue
+        if c["kind"] == "vote":
+            e = html.escape
+            out.append(f'<div id="card-vote" class="card vote" data-layout-ignore><div class="vbox">'
+                       f'<div class="vq">{e(str(c.get("question", "")))}</div>'
+                       f'<div class="vrow"><div class="vh vy">{e(str(c.get("yes", "")))}</div>'
+                       f'<div class="vh vn">{e(str(c.get("no", "")))}</div></div>'
+                       f'<div class="vc">{e(str(c.get("comment") or "COMMENT KARO"))}</div></div></div>')
             continue
         icon = f'<i>{html.escape(str(c.get("icon", "+")))}</i>' if c["kind"] == "cta" else ""
         out.append(f'<div id="card-{c["kind"]}" class="card {c["kind"]}" data-layout-ignore>'
@@ -1119,6 +1390,53 @@ def rig_items(cid: str, shots: list[dict], hose: dict, table: dict, sc: float, g
     return items
 
 
+SEAT_MIN_W = 400.0      # a free prop at least this wide (frame px) can be sat on: someone sitting on it stays in front
+PROP_LINE_TOL = 0.03    # a free prop within this share of the frame height of someone's feet stands on their ground line
+
+
+def prop_depth(hp: dict, spots: list[tuple], tol: float = PROP_LINE_TOL) -> tuple[float, int]:
+    """A free prop's place in the draw order (y, kind; actors are kind 1): in front of everyone standing on its ground
+    line (within `tol` of its y) who doesn't sit, kneel or lie on it, else where its y puts it (behind actors at equal
+    y, as before). `spots`: (y, x, pose) of the group's actors where they start."""
+    if hp.get("held_by"):
+        return float(hp["y"]), 0
+    py, px = float(hp["y"]), float(hp["x"])
+    e = hp.get("entry") or {}
+    vb = e.get("viewbox") or [100, 100]
+    gx = float((e.get("ground") or [vb[0] / 2])[0])
+    bx = (e.get("rig") or {}).get("bbox") or [0, 0, vb[0], vb[1]]
+    sc = float(hp.get("scale") or 1.0)
+    x0, x1 = px + (float(bx[0]) - gx) * sc / W, px + (float(bx[0]) + float(bx[2]) - gx) * sc / W
+    seat = (x1 - x0) * W >= SEAT_MIN_W               # big enough to sit or lie on (a charpai, a scooter; not a laptop)
+    front = [y for y, x, pose in spots
+             if abs(y - py) <= tol and not (seat and pose in ("sitting", "kneeling", "lying") and x0 <= x <= x1)]
+    if not front:
+        return py, 0
+    return max([py] + front), 2
+
+
+def follow_moves(hp: dict, members: list[dict]) -> list[dict]:
+    """A free prop that goes with someone (`follow`, reelgen/prop_staging.py: a prop too big to hold, stood beside its
+    holder) moves as that person walks: one move per walk, by the walk's offset from where the person started."""
+    cid = hp.get("follow")
+    if not cid or hp.get("held_by"):
+        return []
+    x0 = y0 = None
+    out = []
+    for s in members:
+        c = next((c for c in s.get("characters") or [] if c.get("id") == cid), None)
+        if c is None:
+            continue
+        if x0 is None:
+            x0, y0 = float(c.get("x", 0.5)), float(c.get("y", 0.8))
+        for a in c.get("actions") or []:
+            if (a.get("kind") or a.get("do")) == "walk_to" and a.get("x") is not None and a.get("y") is not None:
+                out.append({"t": float(a["t"]), "dx": round((float(a["x"]) - x0) * 1080, 2),
+                            "dy": round((float(a["y"]) - y0) * 1920, 2), "dur": float(a.get("dur") or 1.5),
+                            "ease": "power1.inOut"})
+    return sorted(out, key=lambda m: m["t"])
+
+
 def lib_props(shots: list[dict], bible: dict) -> list[dict]:
     """Library props of a group: [{"inst", "id", "shot", "entry", "held_by", "hand", "scale", "x", "y", "enter_t",
     "motion", "facing"}] with unique instance ids (`inst` field, else the library id, `_2`, `_3` for repeats)."""
@@ -1147,7 +1465,7 @@ def lib_props(shots: list[dict], bible: dict) -> list[dict]:
                         "x": float(p.get("x", 0.5)), "y": float(p.get("y", 0.8)),
                         "enter_t": float(et) if isinstance(et, (int, float)) else shot["start"],
                         "motion": p.get("motion") or "fade", "facing": p.get("facing"), "view": p.get("view"),
-                        "aim": p.get("aim"), "orbit_views": p.get("orbit_views") or []})
+                        "aim": p.get("aim"), "orbit_views": p.get("orbit_views") or [], "follow": p.get("follow")})
             if not p.get("held_by") and base not in placed:
                 placed[base] = out[-1]
     return out
@@ -1289,7 +1607,9 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
              shifts: dict[str, float] | None = None) -> Path:
     """`shifts` ({shot id: seconds}, a hook variant): those shots' code was written for the main video's timeline and
     the kit runs it shifted by that many seconds (REEL.shift). No shifts: the page is exactly the main's."""
-    creative = _with_default_coords(creative)
+    # fonts the render can't load come out of every stack (the page falls back past them anyway), here on the creative
+    # layer and once more on the finished page, so the check never stops the clip for a name nobody sees
+    creative = tidy_creative_fonts(_with_default_coords(creative))
     # a `hold` keeps the moves it catches in their pose until it ends (decision 0038); the page and the rigs see that
     plan = {**plan, "shots": acting.apply_holds(plan["shots"], ks.with_dial(cfg))}
     # idle characters fidget now and then (decision 0042): seeded, planned here like blinks, only while the rule is published
@@ -1367,6 +1687,10 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         (then the rigged drawing plays, tilted)."""
         if height == "eye" or not views_on or pose != "standing":
             return None
+        # a drawing that landed after the plan was staged must not be shown on a staging made without it
+        staged = plan.get("staged_heights")
+        if staged is not None and f"{cid}/{view}@{height}" not in (staged.get("characters") or []):
+            return None
         e = camera_height.char_entry(bc, view, height)
         if not e or not job.path(e["svg"]).exists():
             return None
@@ -1383,7 +1707,9 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         tq = ((bc or {}).get("views") or {}).get(view) if (view != "front" and pose == "standing") else None
         key = (cid, pose, view if tq else "front")
         rig_key = f"{cid}/{view}" if tq else cid
-        rigged = rig_key in hoses and (bool(tq) or pose in rigmod.stance_names(hoses[cid]))
+        # which rig plays this drawing is acting.rig_key's rule, the one the planner checks its gestures with; the
+        # rig file must also have loaded
+        rigged = rig_key in hoses and acting.rig_key(bc, pose, view if tq else "front") == rig_key
         if hd:                                    # drawn from that height: its own entry, rig and cache slot
             tq, key, rig_key, rigged = hd["e"], (cid, pose, view, height), hd["hk"], hd["rigged"]
         if key not in svgs:
@@ -1416,7 +1742,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                     if arm not in hands and arm in piv and arm in base["hands"] and arm in base["pivots"]:
                         hands[arm] = [piv[arm][0] + base["hands"][arm][0] - base["pivots"][arm][0],
                                       piv[arm][1] + base["hands"][arm][1] - base["pivots"][arm][1]]
-            if tq and not hd and rigged and not rigmod.fits(hoses[rig_key], svgs[key]):
+            if tq and not hd and rigged and not acting.playable(
+                    bc, rigmod.gesture_names()[0], pose, view, {rig_key: rigmod.fits(hoses[rig_key], svgs[key])}):
                 rigged = False                       # the angle was redrawn after it was rigged: play the drawing
             infos[key] = {"pivots": piv, "hands": hands, "vb": vb, "ground": ground, "rig": rigged,
                           "rig_key": rig_key if rigged else None, "height_drawn": bool(hd)}
@@ -1621,7 +1948,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                 "start": hp["shot"]["start"], "aim": hp.get("aim"), "end": hp["shot"]["end"],
                 "beam": "beam" in pa["anchors"],
                 "moves": [{"t": m["t"], "dx": round((m["x"] - hp["x"]) * 1080, 2), "dy": round((m["y"] - hp["y"]) * 1920, 2),
-                           "dur": m["dur"]} for m in hp.get("moves", [])]}
+                           "dur": m["dur"]} for m in hp.get("moves", [])] + follow_moves(hp, members)}
             if hp["held_by"]:
                 if hp["held_by"] not in aplan:
                     raise StageError(f"prop '{hp['inst']}' is held_by '{hp['held_by']}', who is not in shot {hid}")
@@ -1651,6 +1978,15 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
             entries.append((hp["y"], 0, pi,
                 f'<div id="{pre}" class="prop" style="left:{pl:.1f}px;top:{pt:.1f}px;width:{vw * ps:.1f}px;height:{vh * ps:.1f}px">'
                 f'{inner}</div>'))
+        # a free prop on the same ground line as someone is drawn in front of them, unless they sit, kneel or lie on it
+        tol = PROP_LINE_TOL
+        spots = [(float(ap["first"].get("y", 0.8)), float(ap["first"].get("x", 0.5)), ap["first"].get("pose") or "standing")
+                 for ap in aplan.values()]
+        for k, e in enumerate(entries):
+            if e[1] != 0:
+                continue
+            hp = props[e[2]]
+            entries[k] = (*prop_depth(hp, spots, tol), e[2], e[3])
         entries.sort(key=lambda e: e[:3])
         actors_html = "".join(e[3] for e in entries)
 
@@ -1697,10 +2033,14 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
         if needs_shake(members):            # the handheld layer and the crash zoom's kick live between -in and -cam
             shake_in, shake_out = f'<div id="{hid}-shake" class="cam-shake" style="position:absolute;inset:0">', "</div>"
             shakers.append(hid)
+        # the layer fixed to the screen (k.toScreen): only for a group with a shot framed by its subject's size
+        screen = (f'<div id="{hid}-screen" class="screen" style="position:absolute;inset:0;pointer-events:none"></div>'
+                  if any(m.get("framed") for m in members) else "")
         shot_html.append(
             f'<div id="{hid}" class="shot clip" data-start="{host["start"]}" data-duration="{round(g["clip_end"] - host["start"], 3)}" '
             f'data-track-index="{1 + gi % 2 if any_overlap else 1}">'
-            f'<div id="{hid}-in" class="shot-in">{shake_in}<div id="{hid}-cam" class="cam">{body}</div>{shake_out}</div></div>')
+            f'<div id="{hid}-in" class="shot-in">{shake_in}<div id="{hid}-cam" class="cam">{body}</div>{shake_out}'
+            f'{screen}</div></div>')
         if g["in"]:
             trans[hid] = {"type": g["in"], "dur": g["dur"], "overlap": g["overlap"], "t": host["start"],
                           "from": groups[gi - 1]["host"]["id"]}
@@ -1743,8 +2083,9 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     used_rigs = {v["rig_key"] for acts in reel_actors.values() for a in acts.values() for v in a["variants"] if v.get("rig")}
     if used_rigs:
         shutil.copy(ROOT / "assets/kit/hose.js", out_dir / "assets/kit/hose.js")
-        reel.update(rigs={c: hoses[c] for c in sorted(used_rigs)}, rig_poses={c: rig_tables[c] for c in sorted(used_rigs)},
-                    gestures=rigmod.gesture_names() + rigmod.fidget_names())
+        reel.update(rigs={c: hoses[c] for c in sorted(used_rigs)}, rig_poses={c: rig_tables[c] for c in sorted(used_rigs)})
+    # every page names the rig gestures, rigs or not, so the kit always knows a gesture from an unknown action
+    reel["gestures"] = rigmod.gesture_names() + rigmod.fidget_names()
     shot_fns = ",\n".join(
         f'{json.dumps(s["id"])}: function (tl, k) {{\n{cshots.get(s["id"], {}).get("js", "")}\n}}' for s in plan["shots"])
     cap_track = 3 if any_overlap else 2
@@ -1787,5 +2128,5 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
   </script>
 </body></html>
 """
-    (out_dir / "index.html").write_text(page, encoding="utf-8")
+    (out_dir / "index.html").write_text(repair_fonts(page, "html"), encoding="utf-8")
     return out_dir

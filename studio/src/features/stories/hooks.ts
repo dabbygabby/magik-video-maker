@@ -1,8 +1,9 @@
+import { useEffect, useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
 import { api } from "@/lib/api/client";
-import type { CreateStoryRequest, SetKindRequest, StorySourceRequest, DesignVoiceRequest, HookVariantEdit, KeepVoiceRequest, LineEdit, OutlineChoice, RatingRequest, RunStepRequest, TakeChoice, StepItem, StepName, Story, StoryLanguage } from "@/lib/api/types";
+import type { CreateStoryRequest, MakeRequest, SetKindRequest, StorySourceRequest, DesignVoiceRequest, HookVariantEdit, KeepVoiceRequest, LineEdit, OutlineChoice, RatingRequest, RunStepRequest, TakeChoice, StepItem, StepName, Story, StoryLanguage } from "@/lib/api/types";
 import { queryKeys } from "@/lib/query/keys";
 import { isPassedOver, nextStep, stepConfig, storyHref } from "./steps";
 
@@ -431,4 +432,44 @@ export function useSetStoryLength(storyId: string) {
 /** Claude reads the chosen source and suggests a format; failure is silent (the form just keeps its choice). */
 export function useSuggestKind() {
   return useMutation({ mutationFn: (source: StorySourceRequest) => api.suggestKind(source) });
+}
+
+/** The unattended run's record (null when the story never ran); polls every 2 s while it runs (or a "Make it" waits
+ * for a quick story's preparation), and refreshes the story when it ends. `waitForPrep` (a quick story whose
+ * preparation was queued) polls until the preparation's record appears. */
+export function useMakeRun(id: string, waitForPrep = false) {
+  const qc = useQueryClient();
+  const query = useQuery({
+    queryKey: queryKeys.stories.run(id),
+    queryFn: () => api.makeRun(id),
+    refetchInterval: (q) => {
+      const run = q.state.data;
+      if (run?.status === "running" || run?.queued) return 2000;
+      return waitForPrep && run?.kind !== "prep" ? 2000 : false;
+    },
+  });
+  const status = query.data?.status;
+  const before = useRef(status);
+  useEffect(() => {
+    if (before.current === "running" && status && status !== "running") {
+      qc.invalidateQueries({ queryKey: queryKeys.stories.all });
+      qc.invalidateQueries({ queryKey: queryKeys.library.all });
+    }
+    before.current = status;
+  }, [status, qc]);
+  return query;
+}
+
+/** Starts the whole run ("Make it"); the task shows in the app's task list. */
+export function useMakeStory(id: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: MakeRequest) => api.makeStory(id, body),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: queryKeys.stories.all });
+      qc.invalidateQueries({ queryKey: queryKeys.tasks.all });
+      toast.success("Making the reel");
+    },
+    onError,
+  });
 }

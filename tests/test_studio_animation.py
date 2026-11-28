@@ -254,3 +254,54 @@ def test_a_failed_measure_never_fails_the_animation(story, composer_calls, snaps
     sa.run_animation(raw_of(story), {"compose_workers": 12}, None, None, lambda s: None)
     assert (story.pdir / "composition" / "index.html").is_file() and not (story.pdir / "picture.json").exists()
     assert "study-N07" not in {c.id for c in sa.animation_view(story.id).parts[0].checks}
+
+
+def test_a_part_on_a_fallback_shows_as_a_warning():
+    comp = {"part_warnings": [{"part": "shot p1s8_f1", "fallback": "played plain",
+                               "reason": "k lookup '.p1s8f1-warm' finds nothing", "rejected": "x.json"}, {"bad": 1}]}
+    checks = sa.fallback_checks(comp)
+    assert [(c.id, c.status) for c in checks] == [("compose.fallback.shot.p1s8_f1", "warn")]
+    assert checks[0].title == "Shot p1s8_f1 played plain" and "p1s8f1-warm" in checks[0].detail
+    assert sa.fallback_checks({}) == []
+
+
+def test_a_mended_shot_shows_as_a_quiet_note_not_a_warning():
+    comp = {"part_warnings": [{"part": "shot p1s4_a", "fallback": "mended", "rejected": None,
+                               "reason": "Shot p1s4_a: added the missing element .p1s4a-cone (it was styled but never drawn)"}]}
+    checks = sa.fallback_checks(comp)
+    assert [(c.id, c.status, c.title) for c in checks] == [
+        ("compose.mended.shot.p1s4_a", "pass", "Shot p1s4_a mended")]
+    assert ".p1s4a-cone" in checks[0].detail
+
+
+import subprocess  # noqa: E402
+
+_POPEN = subprocess.Popen       # the stories fixture stands in for Popen (task workers); ffmpeg needs the real one
+
+
+def test_animating_in_halves_measures_the_picture_from_the_video(story, snaps, book, monkeypatch):
+    import shutil
+    if not shutil.which("ffmpeg"):
+        pytest.skip("no ffmpeg")
+    monkeypatch.setattr(subprocess, "Popen", _POPEN)
+    calls = []
+
+    def write_shots(j, cfg):
+        calls.append("write")
+
+    def assemble_and_check(j, cfg, video=None):
+        calls.append(("page", video.name if video else None))
+        animate(j.dir)
+        # a 6 s video whose picture changes like the snapshot fake's grey levels, one level a second
+        src = "+".join(f"between(T\\,{i}\\,{i + 0.999})*{v}" for i, v in enumerate([10, 10, 200, 60, 60, 140]))
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=90x160:r=30:d=6",
+                        "-vf", f"geq=lum='{src}':cb=128:cr=128", "-pix_fmt", "yuv420p", str(video)], check=True)
+        return {"video": video}
+
+    monkeypatch.setattr(pipeline, "stage_module", lambda job, name: SimpleNamespace(
+        write_shots=write_shots, assemble_and_check=assemble_and_check, run=None, OUTPUTS=OUTS.get(name, [])))
+    sa.run_animation(raw_of(story), {"compose_workers": 12, "fps": 30}, None, None, lambda s: None)
+    assert calls == ["write", ("page", f"{story.id}-p1.mp4")]
+    assert snaps.times == []                                        # the page was never snapshotted
+    m = json.loads((story.pdir / "picture.json").read_text())
+    assert (m["seconds"], m["big_changes"], m["longest_still_s"]) == (6, 3, 1)

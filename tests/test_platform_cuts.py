@@ -155,3 +155,16 @@ def test_a_new_cut_never_writes_through_an_old_hard_link_into_the_base(tmp_path)
     cuts, errs = pc.make_cuts(folder, base, plan, None, {"endings": {"instagram": "follow", "youtube": "reveal"}}, "", {})
     assert not errs and base.stat().st_size == size
     assert abs(pc._info(base)[0] - 2.0) < 0.1
+
+
+@needs_ffmpeg
+def test_a_template_part_gets_only_the_base_cut(tmp_path):
+    folder = tmp_path / "job"
+    folder.mkdir()
+    base = _mp4(folder / "job.mp4", 6.0)
+    ch = {"endings": {"instagram": "question", "youtube": "reveal"}}
+    plan = {"duration": 6.0, "template": "t1", "captions": [{"end": 4.0}], "cards": [{"kind": "send_after", "start": 4.2, "end": 6.0}]}
+    cuts, errors = pc.make_cuts(folder, base, plan, None, ch, "Kya?", CFG, shot=lambda *a: 1 / 0)
+    assert errors == {} and set(cuts) == {"instagram", "youtube"}
+    for p in ("instagram", "youtube"):
+        assert media.duration(folder / f"job.{p}.mp4") == pytest.approx(6.0, abs=0.1)

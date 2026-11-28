@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 34,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -357,6 +357,47 @@
    "title": "Writers' room: the story's mechanic (director)",
    "joiner": "\n",
    "after": ""
+  },
+  "room_t_takes.rules": {
+   "prompt": "room_t_takes",
+   "step": "script",
+   "title": "On a template: the three takes",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_t_write.rules": {
+   "prompt": "room_t_write",
+   "step": "script",
+   "title": "On a template: the writer",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_t_judge.rules": {
+   "prompt": "room_t_vs_template",
+   "step": "script",
+   "title": "On a template: the judge next to the reel",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_viewer.rules": {
+   "prompt": "room_viewer",
+   "step": "script",
+   "title": "Writers' room: the viewer judge",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "s5_plan_script.opening-pace": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "The opening's pace",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "s5_plan_slim.touches": {
+   "prompt": "s5_plan_slim",
+   "step": "storyboard",
+   "title": "Touches: small extras code draws on a shot (config shot_touches: set)",
+   "joiner": "\n"
   }
  },
  "groups": {
@@ -2016,7 +2057,12 @@
    "title": "The reveal is a punch-in with the hook number",
    "source": "research",
    "evidence": "Retention rules 1-7 from the short-video research report (2026-11-19, CLAUDE.md).",
-   "kinds": {},
+   "kinds": {
+    "writer": [
+     "classic",
+     "room"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -2031,6 +2077,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Edited: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
     }
    ]
   },
@@ -2062,7 +2113,12 @@
    "title": "Big reacting faces and no long wides early",
    "source": "research",
    "evidence": "Retention rules 1-7 from the short-video research report (2026-11-19, CLAUDE.md).",
-   "kinds": {},
+   "kinds": {
+    "writer": [
+     "classic",
+     "room"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -2077,6 +2133,11 @@
     {
      "version": 1,
      "change": "Moved in from prompts/s5_plan_script.md"
+    },
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Edited: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
     }
    ]
   },
@@ -3419,7 +3480,7 @@
    "id": "storyboard.shot-length",
    "title": "How short and long a shot may be",
    "source": "creator",
-   "evidence": "Planner limits from config.yaml (S5), before the rulebook.",
+   "evidence": "Planner limits from config.yaml (S5), before the rulebook. The series storyboard's own limits (series_shot_min/max) were code constants until v28; a look or a story can now set them.",
    "kinds": {
     "production": [
      "animation"
@@ -3441,6 +3502,20 @@
      "step": "storyboard",
      "label": "Longest shot",
      "unit": "s"
+    },
+    {
+     "key": "series_shot_min",
+     "value": 1.5,
+     "step": "storyboard",
+     "label": "Shortest shot (series storyboard)",
+     "unit": "s"
+    },
+    {
+     "key": "series_shot_max",
+     "value": 6.0,
+     "step": "storyboard",
+     "label": "Longest shot (series storyboard)",
+     "unit": "s"
     }
    ],
    "check": null,
@@ -3453,6 +3528,11 @@
      "version": 3,
      "date": "2026-11-21",
      "change": "Edited"
+    },
+    {
+     "version": 28,
+     "date": "2026-11-27",
+     "change": "Edited: The opening's pace: opening_seconds / opening_picture_max (off at 0) and the series storyboard's shot limits series_shot_min / series_shot_max as rule numbers a look or a story can set"
     }
    ]
   },
@@ -3685,7 +3765,12 @@
    "title": "In the first 20 seconds every shot is a close or medium shot of a large, expressive face that…",
    "source": "reel_study",
    "evidence": "Reel study E08 (confirmed): held in 86% of 7 checks. Approved on Script improvements (playbook v1, 21 Nov 2026): Close and medium shots of expressive faces for the first 20 s, with wide shots of 2 s at most, would extend your hook-picture rule. Skip the 'looks at camera' part, which is for talking heads.",
-   "kinds": {},
+   "kinds": {
+    "writer": [
+     "classic",
+     "room"
+    ]
+   },
    "status": "active",
    "placements": [
     {
@@ -3715,6 +3800,11 @@
      "version": 5,
      "date": "2026-11-22",
      "change": "Edited: Script quality pass: rule strengths (must / should / idea; turn chain, proof by word 12, exact numbers and the study lessons become should; act-it-out becomes an idea) and the turn rule reworded so linking words fit the logic."
+    },
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Edited: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
     }
    ],
    "strength": "should"
@@ -6373,7 +6463,12 @@
    "title": "A face in the first shot, no empty wide shots early",
    "source": "channel_data",
    "evidence": "TheRedRiverr's six horror Shorts (Jungle Ki Awaaz 1-3, Nainital Horror 1-3), YouTube Studio curves and an Instagram insights screen recording, read 25 Nov 2026 (performance/theredriverr/2026-11-25/findings.md, local). The two costliest early lines played over wide shots with nobody in frame (Nainital Horror 2 at 4.6 s, Jungle Ki Awaaz 1 at 7.4 s); Jungle Ki Awaaz 2 opened on the elder's close-up and kept the most viewers. SpeakEZ, 19 Nov: the leave points lined up with shots that had no face in focus.",
-   "kinds": {},
+   "kinds": {
+    "writer": [
+     "classic",
+     "room"
+    ]
+   },
    "status": "active",
    "strength": "should",
    "placements": [
@@ -6390,6 +6485,11 @@
      "version": 7,
      "date": "2026-11-25",
      "change": "Added: TheRedRiverr retention lessons (25 Nov 2026): the line after the opening moves it forward, open on what happened, a face first, the last spoken line belongs to the story"
+    },
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Edited: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
     }
    ]
   },
@@ -6453,7 +6553,12 @@
    "title": "The narrator leads; a character's own voice only on the punch",
    "source": "creator",
    "evidence": "Creator, 25 Nov 2026, after watching the four TheRedRiverr horror shorts (Jinn Ka Nikah, Ammi Ki Awaaz, Chalawa, Aakhri Video Call). Narrator and character voices taking turns on every quote sounded odd: the narrator should be the main voice and the characters' own voices only land on the punch.",
-   "kinds": {},
+   "kinds": {
+    "genre": [
+     "horror",
+     "mystery"
+    ]
+   },
    "status": "active",
    "strength": "must",
    "placements": [],
@@ -6472,6 +6577,11 @@
      "version": 9,
      "date": "2026-11-25",
      "change": "Added: Narrator-led voices, no counter banner, black 'Follow for Part N' ending, scared faces, disguised characters (creator, 25 Nov)"
+    },
+    {
+     "version": 27,
+     "date": "2026-11-26",
+     "change": "Edited: The narrator reads every quote only in horror and mystery (where it came from, ADR 0026); skits and other genres give characters their own voice"
     }
    ]
   },
@@ -7713,6 +7823,834 @@
      "version": 23,
      "date": "2026-11-26",
      "change": "Added: Share moments (twist card, end question, caption, pinned comment) and the four mechanics (spot it, POV choice, comments decide, guess)"
+    }
+   ]
+  },
+  {
+   "id": "tpl.hook-premise",
+   "title": "The hook makes the viewer ask one question",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, shares per 1,000 plays read 2026-11-26: Laal Choodiyan 11.0 (opens on two strange facts of what happened), Granite Waves 9.9 and Tower 11 7.2 (rules, an impossible count), Naam Mat Lena 6.6 (a belief), the lonely dhaba 5.4 (a scene), The missing girl 0.5. Every opening raises one question and holds back its answer; the kind of opening doesn't decide shares.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 10,
+     "text": "- **The hook makes the viewer ask one question.** A rule, a belief, an impossible fact or a threat does it; so do the two strangest facts of what happened, said plainly with the why held back. Never a summary that also gives the answer."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 10,
+     "text": "- **The hook makes the viewer ask one question.** A rule, a belief, an impossible fact or a threat from this story's world does it (\"11 towers, 10 guards\"; \"when the dogs cry at night, don't say anyone's name\"); so do the two strangest facts of what happened, said plainly with the why held back (\"On my wedding night my husband called me by another woman's name, and in the morning his mother put that woman's bangles on my wrists\"). Never a summary that also gives the answer."
+    },
+    {
+     "section": "room_t_judge.rules",
+     "order": 10,
+     "text": "- Mark the hook down hard when the first line raises no question, or gives away the answer to the one it raises."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    },
+    {
+     "version": 26,
+     "date": "2026-11-26",
+     "change": "Edited: The hook rule follows the share data: two strange facts of what happened, the why held back, are as good a hook as a premise"
+    }
+   ]
+  },
+  {
+   "id": "tpl.ending-turns-hook",
+   "title": "The ending turns the hook's own words, and stops",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Naam Mat Lena ends on the forbidden name, Tower 11 on the count of 11 out of 10, The missing girl on 'and I know they have too', Granite Waves on 'tired of pretending I don't see them'; Laal Choodiyan buried its best line and kept talking.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 20,
+     "text": "- **The ending turns the take's own hook** (the forbidden thing happens, the count breaks, the one you trusted is part of it), and the take stops there."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 20,
+     "text": "- **The last line turns the hook's own words, and the reel stops there.** The forbidden name is said, the count breaks, the girl they call dead is seen. No explanation, no moral, no recap after it."
+    },
+    {
+     "section": "room_t_judge.rules",
+     "order": 20,
+     "text": "- Mark the ending down hard when anything is said after the line that turns the hook, or when the ending doesn't answer to the hook at all."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.one-situation",
+   "title": "One night, one place, one ordinary want",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Every winning reel is one situation told as it happens; our weakest script read five rules out as a list.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 30,
+     "text": "- **One night, one place, one ordinary person with an ordinary want** (to see a girlfriend, to keep a job for the free house, to finish some work); the horror gets in the way of that want. Never a list of rules or facts read out."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 30,
+     "text": "- **One night, one place, one ordinary person with an ordinary want,** said early and simply; the horror gets in the way of it."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.one-rule",
+   "title": "Rules are handed over in one breath; the story tests one",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Tower 11 and Granite Waves give three rules in one go and test one; Naam Mat Lena gives one.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 40,
+     "text": "- **At most three rules, handed over in one breath inside the story** (an old hand, a grandmother), and the story breaks or tests one of them."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 40,
+     "text": "- **At most three rules, given in one breath by someone in the story,** never read to the camera one by one; the story breaks or tests one of them."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.open-loops",
+   "title": "Leave questions open",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). The lonely dhaba answers none of the five questions it raises and got 2.6K comments.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.rules",
+     "order": 50,
+     "text": "- **Leave questions open.** About every 10 seconds the viewer should be asking something the reel hasn't answered (why is the road this strange, why is he different when he comes back, how does the old man know). Some are never answered: people comment their theories."
+    },
+    {
+     "section": "room_t_judge.rules",
+     "order": 50,
+     "text": "- Note any line that answers a question the reel should have left open."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.personal-climax",
+   "title": "The climax is personal and physical",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Tower 11: a knock on his own trapdoor and his own voice on the wireless; Naam Mat Lena: his own name.",
+   "kinds": {
+    "writer": [
+     "template"
+    ],
+    "genre": [
+     "horror",
+     "mystery"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.rules",
+     "order": 60,
+     "text": "- **The climax is personal and physical:** under their feet, in their own voice, their own name, behind their own locked door."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.humour-first",
+   "title": "A light joke early makes the hero likeable",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Two of the six (Tower 11, Granite Waves) open the hero with a joke; both drew the most comments.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "idea",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 70,
+     "text": "- **A light, true-to-life joke early** can make the viewer like the hero before it turns, and gives people a reason to send it."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 70,
+     "text": "- **A light, true-to-life joke early** (a salesman who shouts 'sale!' into the guards' wireless; 'I'd rather take the scenic route') makes the viewer like the hero before it turns."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.leave-room",
+   "title": "Leave room for the sound",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). The six speak at 1.5-2.1 words a second including silences, 6-8 words a sentence, 10-24 % of sentences 1-3 words.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.rules",
+     "order": 80,
+     "text": "- **Leave room for the sound.** Short sentences (6-8 words on average). A short fragment as a beat after a full sentence is welcome (\"Dheemi. Saaf.\" \"Mera naam.\"); a line made only of notes or headlines is not."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.first-person",
+   "title": "Told by the one it happened to",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Four of the five spoken reels are first person; the fifth is pure dialogue.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_takes.rules",
+     "order": 90,
+     "text": "- **Told by the one it happened to** (\"main\", \"meri dadi\") unless the skeleton is pure dialogue or an outside narrator."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 90,
+     "text": "- **Told by the one it happened to** (\"main\", \"meri dadi\", \"mere dost\") unless the skeleton is pure dialogue or an outside narrator: it makes it feel true."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.asks-out-of-story",
+   "title": "No spoken ask, except a vote the next part follows",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Three of the six ask nothing, one shows a send line as text after the end, one speaks a yes/no vote that decides Part 2 (4.8K comments); the one that spoke 'follow for Part 2' was the weakest.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.rules",
+     "order": 100,
+     "text": "- **No line asks for anything** (follow, send, comment, like) except a spoken yes/no vote when the next part really follows the answer. A send line is text after the story, never spoken."
+    },
+    {
+     "section": "room_t_judge.rules",
+     "order": 100,
+     "text": "- Any spoken follow, send or like request is a fix (only a yes/no vote that decides the next part may be spoken)."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "tpl.pictures-follow-the-reel",
+   "title": "The pictures follow the template's reel",
+   "source": "template_reels",
+   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). The winners open on a crying dog's eye, a missing poster, a map with a red 11, a dark doorway; not on a face.",
+   "kinds": {
+    "writer": [
+     "template"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_direct.rules",
+     "order": 15,
+     "text": "- **The pictures follow the skeleton's reel.** Open on its kind of first picture (the threat, the odd thing, a close-up of what the hook names), which need not be a face; use its on-screen devices (coloured key words, labels, a counter, sound words) where this story has the same moments."
+    }
+   ],
+   "history": [
+    {
+     "version": 24,
+     "date": "2026-11-26",
+     "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    }
+   ]
+  },
+  {
+   "id": "language.everyday-words",
+   "title": "Everyday words only, even in a village story",
+   "source": "creator",
+   "evidence": "The creator, 26 Nov 2026, on the first template story (Pauri, nani's village): \"what is goth or guldar or sankal\". The research and the writer had reached for local hill words; the audience is 18-24 and mostly urban.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 25,
+     "date": "2026-11-26",
+     "change": "Added: Everyday words only, even in a village story (the creator, 26 Nov 2026)"
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_write.rules",
+     "order": 5,
+     "text": "- **Everyday words only.** Every word is one a 20-year-old in Delhi, Lucknow or Mumbai uses in their own life. A regional, rural or old Hindi word they would have to guess (goth, guldar, sankal in a hill story) becomes the everyday word (gaushala, tendua, kundi). A place feels local through its names, customs and what people do there, never through words the viewer doesn't know."
+    },
+    {
+     "section": "room_t_write.rules",
+     "order": 5,
+     "text": "- **Everyday words only.** Every word is one a 20-year-old in Delhi, Lucknow or Mumbai uses in their own life. A regional, rural or old Hindi word they would have to guess (goth, guldar, sankal in a hill story) becomes the everyday word (gaushala, tendua, kundi). A place feels local through its names, customs and what people do there, never through words the viewer doesn't know."
+    },
+    {
+     "section": "s0_script.voice",
+     "order": 5,
+     "text": "- **Everyday words only.** Every word is one a 20-year-old in Delhi, Lucknow or Mumbai uses in their own life. A regional, rural or old Hindi word they would have to guess (goth, guldar, sankal in a hill story) becomes the everyday word (gaushala, tendua, kundi). A place feels local through its names, customs and what people do there, never through words the viewer doesn't know."
+    },
+    {
+     "section": "room_t_takes.rules",
+     "order": 5,
+     "text": "- **Everyday words for things,** even in a village story: the leopard, the door latch, the cowshed, the way a young city viewer says them; never a regional word they would have to guess."
+    },
+    {
+     "section": "room_takes.rules",
+     "order": 5,
+     "text": "- **Everyday words for things,** even in a village story: the leopard, the door latch, the cowshed, the way a young city viewer says them; never a regional word they would have to guess."
+    },
+    {
+     "section": "room_viewer.rules",
+     "order": 5,
+     "text": "- **Words you don't use.** In `confusing`, list every word you wouldn't use yourself or would have to guess the meaning of (a regional, rural or old Hindi word), quoted, with its line number."
+    }
+   ]
+  },
+  {
+   "id": "storyboard.opening-pace",
+   "title": "The opening changes picture often",
+   "source": "creator",
+   "evidence": "Measured on 17 stories (331 shots): 54 of 118 pictures in the first 20 s stayed up longer than 3 s, 20 of 49 in the Dadi Ke Niyam reels, whose style asks for a new picture every 2-3 s in the first 20 s (nimbu-mirchi opened on one picture for 8.1 s). Off until a look or a story sets opening_seconds.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.opening-pace",
+     "order": 0,
+     "text": "- The opening: for its first {{cfg:opening_seconds}} s the picture changes at least every {{cfg:opening_picture_max}} s, by a cut to a new angle, framing or subject (a `continuous` shot on the same picture is the same picture), so a line longer than that gets two or more shots. These cuts don't count toward a scene's cut limit."
+    }
+   ],
+   "settings": [
+    {
+     "key": "opening_seconds",
+     "value": 0,
+     "step": "storyboard",
+     "label": "How long the opening lasts (0: no opening rule)",
+     "unit": "s"
+    },
+    {
+     "key": "opening_picture_max",
+     "value": 3.0,
+     "step": "storyboard",
+     "label": "Longest one picture may stay up in the opening",
+     "unit": "s"
+    }
+   ],
+   "check": null,
+   "history": [
+    {
+     "version": 28,
+     "date": "2026-11-27",
+     "change": "Added: The opening's pace: opening_seconds / opening_picture_max (off at 0) and the series storyboard's shot limits series_shot_min / series_shot_max as rule numbers a look or a story can set"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.framing-sizes",
+   "title": "Close-ups and medium shots are framed for the subject's size",
+   "source": "creator",
+   "evidence": "Measured on five reels (jhaadu-2, nimbu-mirchi, jhaadu, nakhun, teen-seeti, 27 Nov 2026): close-ups showed a face (brows to mouth) of 0.10 of the frame with the whole body in view, medium shots whole figures at 0.45 of the frame over 0.28 of empty floor. The winning animated reels the creator studies show close-up faces of about 0.2 cut at the chest and medium shots cut at the waist or thighs (reel study frames, read on a grid). Staging now zooms and aims each close-up and medium shot for these sizes, inside the caption band and the platform's top band; listeners are either mostly in the frame or out of it.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "settings": [
+    {
+     "key": "framing_close_face",
+     "value": 0.2,
+     "step": "storyboard",
+     "label": "A close-up's main subject: its face (brows to mouth) as a share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "framing_medium_face",
+     "value": 0.1,
+     "step": "storyboard",
+     "label": "A medium shot with one person: the face's share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "framing_medium_face_2",
+     "value": 0.085,
+     "step": "storyboard",
+     "label": "A medium shot with two people: the main subject's face's share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "framing_medium_face_3",
+     "value": 0.075,
+     "step": "storyboard",
+     "label": "A medium shot with three or more: the main subject's face's share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "framing_medium_cut",
+     "value": 0.8,
+     "step": "storyboard",
+     "label": "A medium shot's lower edge cuts a standing subject at this share of its height (no feet)",
+     "unit": "share"
+    },
+    {
+     "key": "framing_floor_max",
+     "value": 0.03,
+     "step": "storyboard",
+     "label": "A medium shot leaves at most this much floor under its subject's feet (share of the height)",
+     "unit": "share"
+    },
+    {
+     "key": "framing_zoom_max",
+     "value": 3.0,
+     "step": "storyboard",
+     "label": "The most the camera zooms into a set for a close-up or a medium shot",
+     "unit": "x"
+    },
+    {
+     "key": "framing_face_top",
+     "value": 0.07,
+     "step": "storyboard",
+     "label": "No face above this line (share of the frame's height from the top): the platform's top band",
+     "unit": "share"
+    },
+    {
+     "key": "framing_face_bottom",
+     "value": 0.515,
+     "step": "storyboard",
+     "label": "No face below this line (share of the frame's height): the captions start under it",
+     "unit": "share"
+    },
+    {
+     "key": "framing_eye_close",
+     "value": 0.33,
+     "step": "storyboard",
+     "label": "A close-up puts its subject's face centre on this line (share of the height)",
+     "unit": "share"
+    },
+    {
+     "key": "framing_eye_medium",
+     "value": 0.3,
+     "step": "storyboard",
+     "label": "A medium shot puts its subject's face centre on this line (share of the height)",
+     "unit": "share"
+    },
+    {
+     "key": "framing_listener_in",
+     "value": 0.67,
+     "step": "storyboard",
+     "label": "A listener counts as in the frame with at least this share of its head inside",
+     "unit": "share"
+    },
+    {
+     "key": "framing_listener_out",
+     "value": 0.12,
+     "step": "storyboard",
+     "label": "... and as out of it with at most this share inside; nothing in between (no half faces)",
+     "unit": "share"
+    },
+    {
+     "key": "framing_listener_slide",
+     "value": 0.12,
+     "step": "storyboard",
+     "label": "A still listener in a medium shot may step this far towards the subject to share the frame (share of the width)",
+     "unit": "share"
+    }
+   ],
+   "history": [
+    {
+     "version": 29,
+     "date": "2026-11-27",
+     "change": "Added: Closer framing: close-ups and medium shots are zoomed and aimed for the size of their main subject's face"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.plan-check",
+   "title": "Each shot shows what it is about",
+   "source": "creator",
+   "evidence": "Read-only analysis of 17 stories (331 shots, 27 Nov 2026): 35 of 87 free props were at least half behind a body (the pressure cooker of teen-seeti behind three people in five shots), and the creator fixed such frames by hand after animation was paid for. The staged storyboard already holds every position, size and camera move, so what a frame shows can be measured with no render: the subject hidden or out of the frame, a face under the captions or in the top band, someone never in the frame. Thresholds were set on the 17 stories restaged with today's code, favouring few, certain findings.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "settings": [
+    {
+     "key": "check_face_covered",
+     "value": 0.5,
+     "step": "storyboard",
+     "label": "The subject's face counts as hidden with this share of it behind something drawn in front",
+     "unit": "share"
+    },
+    {
+     "key": "check_prop_covered",
+     "value": 0.5,
+     "step": "storyboard",
+     "label": "A prop that is the subject counts as hidden with this share of its drawing covered",
+     "unit": "share"
+    },
+    {
+     "key": "check_in_frame",
+     "value": 0.6,
+     "step": "storyboard",
+     "label": "The subject counts as out of the frame with less than this share of it inside",
+     "unit": "share"
+    },
+    {
+     "key": "check_face_top",
+     "value": 0.07,
+     "step": "storyboard",
+     "label": "The platform's top band: no subject face above this line (share of the frame's height)",
+     "unit": "share"
+    },
+    {
+     "key": "check_caption_top",
+     "value": 0.542,
+     "step": "storyboard",
+     "label": "The caption band's top (share of the frame's height)",
+     "unit": "share"
+    },
+    {
+     "key": "check_caption_bottom",
+     "value": 0.635,
+     "step": "storyboard",
+     "label": "The caption band's bottom (share of the frame's height)",
+     "unit": "share"
+    },
+    {
+     "key": "check_face_band_share",
+     "value": 0.5,
+     "step": "storyboard",
+     "label": "A face counts as in the caption or top band with this share of it inside the band",
+     "unit": "share"
+    },
+    {
+     "key": "check_free_prop_covered",
+     "value": 0.6,
+     "step": "storyboard",
+     "label": "Advice: a free prop with this share of its drawing behind a body",
+     "unit": "share"
+    },
+    {
+     "key": "check_close_face_min",
+     "value": 0.08,
+     "step": "storyboard",
+     "label": "Advice: a close-up's subject face smaller than this share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "check_medium_face_min",
+     "value": 0.035,
+     "step": "storyboard",
+     "label": "Advice: a medium shot's subject face smaller than this share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "check_hold_share",
+     "value": 0.5,
+     "step": "storyboard",
+     "label": "A fault counts only when it is true at this share of the shot's samples (camera move, walks)",
+     "unit": "share"
+    },
+    {
+     "key": "check_reask",
+     "value": 0,
+     "step": "storyboard",
+     "label": "1: a must finding left after staging asks the planner again for that shot (the one shared retry); 0: report only",
+     "unit": ""
+    }
+   ],
+   "history": [
+    {
+     "version": 30,
+     "date": "2026-11-27",
+     "change": "Added: The plan check: each staged shot is judged for what its frame shows (subject hidden, out of frame, under captions)"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.prop-subjects",
+   "title": "A shot may be about a prop, and a prop is never hidden or hung from a hand it is too big for",
+   "source": "creator",
+   "evidence": "Measured on 17 stories' storyboards (27 Nov 2026): 35 of 87 free-standing props stood at least half behind a person (teen-seeti's pressure cooker was fixed by hand), and a scooter given to a hand (nimbu-mirchi-2) floated, tilted, over its holder's head. A shot's subject could only be a person. Now the planner may name the prop a shot is about (`about`), code infers it when plain (nobody in the shot and one free prop), frames it by its drawn box and moves people off it; a held prop bigger than its holder's hand allows stands beside them.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_script.shot-times",
+     "order": 20,
+     "text": "- `about`: when the shot is about a thing rather than a person, the id of that prop in this shot (code frames it and keeps people off it); \"\" otherwise."
+    }
+   ],
+   "settings": [
+    {
+     "key": "prop_close_height",
+     "value": 0.4,
+     "step": "storyboard",
+     "label": "A close-up about a prop: the prop's drawn height as a share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "prop_medium_height",
+     "value": 0.22,
+     "step": "storyboard",
+     "label": "A medium shot about a prop: the prop's drawn height as a share of the frame's height",
+     "unit": "share"
+    },
+    {
+     "key": "prop_centre_y",
+     "value": 0.32,
+     "step": "storyboard",
+     "label": "Where a subject prop's middle lands (share of the frame's height from the top), clear of the captions",
+     "unit": "share"
+    },
+    {
+     "key": "prop_clear_slide",
+     "value": 0.15,
+     "step": "storyboard",
+     "label": "People step at most this far (share of the width) off a subject prop to keep it in view",
+     "unit": "share"
+    },
+    {
+     "key": "prop_hand_max_area",
+     "value": 0.8,
+     "step": "storyboard",
+     "label": "A held prop drawn bigger than this share of its holder's body stands on the ground beside them",
+     "unit": "share"
+    },
+    {
+     "key": "prop_beside_overlap",
+     "value": 0.2,
+     "step": "storyboard",
+     "label": "... overlapping the holder's body by this share of the prop's width, on the side of the hand",
+     "unit": "share"
+    }
+   ],
+   "history": [
+    {
+     "version": 31,
+     "date": "2026-11-27",
+     "change": "Added: Props as subjects: a shot may be about a prop, which is framed and kept in view; a prop too big for a hand stands beside its holder"
+    },
+    {
+     "version": 32,
+     "date": "2026-11-27",
+     "change": "Edited: Props as subjects: a shot may be about a prop, which is framed and kept in view; a prop too big for a hand stands beside its holder"
+    }
+   ]
+  },
+  {
+   "id": "storyboard.touches",
+   "title": "The planner picks small per-shot touches (lights, fog, cards, notes, sound words) and code draws them",
+   "source": "creator",
+   "evidence": "Five finished reels (jhaadu-2, nimbu-mirchi-2, teen-seeti, nakhun, dadi ke niyam) had the shot step's model write each shot's lights and words as code: almost every shot a light, a few shots a number card, a name label, a note with an arrow or a sound word. Code now draws the same extras from a few parameters (reelgen/touches.py), so a shot costs no model call and the extras can't drift; the planner only chooses them.",
+   "kinds": {
+    "production": [
+     "animation"
+    ]
+   },
+   "status": "active",
+   "strength": "must",
+   "placements": [
+    {
+     "section": "s5_plan_slim.touches",
+     "order": 10,
+     "text": "- `touches` (optional): small extras that code draws; you only choose. Each is {\"kind\": ..., \"t\": seconds from the start of the shot, ...}. Colours by name (warm, cold, accent, danger, ink) or a hex from the style; `on` is a character id, a prop id of the shot, or \"x, y\" as fractions of the frame.\n  - Lights and air: glow (`on`, `color`, `size` small/normal/big, `mode` steady/flicker/pulse/flare; a flare peaks at `t`), fog (`where` low/high/all, `color`, `amount` light/normal/heavy), steam (`on`), dust (`what` dust/sparks/glints, `on`, `color`), flash (`color`, `strength` soft/normal/strong), rings (`on`, `color`, `count`, `style` arcs/rings), shake (`strength`)."
+    },
+    {
+     "section": "s5_plan_slim.touches",
+     "order": 11,
+     "text": "  - Words, 1-3 words each (`near` and `to` name a target as `on` does): card (`text` a number or status, `sub` a small line above it, `tone` neutral/bad/good, `near`), label (`text`, `on` the thing it names), note (hand-written `text`, `to` what its arrow points at), word (`text`, `style` sound/stamp, `on`). Put words on screen in about one shot in three, only where they carry the story (a number or status card, a name label, a note pointing at the thing, a sound word), at most {{cfg:touch_words_per_shot}} words-touch a shot."
+    },
+    {
+     "section": "s5_plan_slim.touches",
+     "order": 12,
+     "text": "  - Almost every shot has one light: a glow on the thing or the face the shot is about, flickering for a lantern, flaring on the word that lands. Add fog, dust or steam where the place calls for it. A flash, rings or a shake only on a hit. Nothing on a quiet beat that should stay still. At most {{cfg:touches_per_shot}} touches a shot."
+    }
+   ],
+   "settings": [
+    {
+     "key": "touches_per_shot",
+     "value": 3,
+     "step": "storyboard",
+     "label": "Touches kept on one shot (the planner's choice is cut to this many)",
+     "unit": "touches"
+    },
+    {
+     "key": "touch_words_per_shot",
+     "value": 0,
+     "step": "storyboard",
+     "label": "Word touches (card, label, note, word) kept on one shot; 0 = words off, the planner isn't told about them",
+     "unit": "touches"
+    }
+   ],
+   "history": [
+    {
+     "version": 33,
+     "date": "2026-11-27",
+     "change": "Added: Touches: the planner picks small per-shot extras (lights, fog, number cards, notes, sound words) that code draws"
+    },
+    {
+     "version": 34,
+     "date": "2026-11-27",
+     "change": "Edited: Touches: the planner picks small per-shot extras (lights, fog, number cards, notes, sound words) that code draws"
     }
    ]
   }

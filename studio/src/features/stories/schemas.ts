@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const NEW_CAST = "new";
 export const NO_CHANNEL = "none";
+export const AUTO_TEMPLATE = "auto";
 
 export const createStorySchema = z
   .object({
@@ -19,6 +20,8 @@ export const createStorySchema = z
     transcript: z.string(),
     brief: z.string().trim(),
     telling: z.string().max(4000, "4000 characters at most"),
+    fromTemplates: z.boolean(),
+    template: z.string(), // AUTO_TEMPLATE = Claude picks 3; else a template id
   })
   .superRefine((v, ctx) => {
     if (v.sourceKind === "transcript" && !v.transcript) {

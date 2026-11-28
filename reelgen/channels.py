@@ -3,6 +3,10 @@
 A channel is one file, `library/channels/<id>.json`. `validate` fills defaults and rejects anything off in plain
 English; the studio pre-fills New story from a channel and a story records `channel: <id>`. Nothing here knows
 about particular channels: a new topical channel may bring a new genre (`rulebook.genres` lists them).
+
+Optional `sound` (the Sound step's defaults): `bed_words` (text, replaces the genre's music words in the bed search) and
+`bed` (a music bed offered first when the creator and an earlier story of the series gave none): the sound as the
+Sound step keeps it, `{freesound_id, name, username, license_url, duration, preview}` (id and name are required).
 """
 from __future__ import annotations
 
@@ -102,8 +106,14 @@ def validate(data: dict[str, Any], cid: str | None = None) -> dict[str, Any]:
     length = df.get("length_s")
     if length is not None and (isinstance(length, bool) or not isinstance(length, int) or not 15 <= length <= 180):
         raise ValueError("The length is 15 to 180 seconds")
+    numbers = df.get("settings") or {}
+    if not isinstance(numbers, dict) or any(not isinstance(k, str) or isinstance(v, bool) or not isinstance(v, (int, float))
+                                            for k, v in numbers.items()):
+        raise ValueError("A channel's story numbers are names with numbers")
+    # `settings`: rule numbers every new story of the channel starts with (the story's own numbers, story.json
+    # `settings`; stories.own_settings applies the ones the config knows). The channel's style, e.g. an opening rule.
     defaults = {"look": look, "narrator": narrator, "format": fmt, "production": production, "parts": parts,
-                "writer": writer, "length_s": length}
+                "writer": writer, "length_s": length, "settings": dict(numbers)}
 
     en = d.get("endings") or {}
     endings = {}
@@ -121,7 +131,31 @@ def validate(data: dict[str, Any], cid: str | None = None) -> dict[str, Any]:
               "seed_instagram": _strings(f.get("seed_instagram"), "Seed Instagram accounts", 40),
               "seed_youtube": _strings(f.get("seed_youtube"), "Seed YouTube channels", 40), "weekly_cap": cap}
     return {"id": cid, "name": name, "language": language, "genre": genre, "topics": topics, "audience": audience,
-            "accounts": accounts, "defaults": defaults, "endings": endings, "finder": finder}
+            "accounts": accounts, "defaults": defaults, "endings": endings, "finder": finder,
+            "sound": _sound(d.get("sound"))}
+
+
+def _sound(value: Any) -> dict[str, Any]:
+    s = value or {}
+    if not isinstance(s, dict):
+        raise ValueError("Sound must be a set of names")
+    words = s.get("bed_words") or ""
+    if not isinstance(words, str) or len(words) > 200:
+        raise ValueError("The music words are text of 200 characters or fewer")
+    bed = s.get("bed") or None
+    if bed is not None:
+        if not isinstance(bed, dict) or isinstance(bed.get("freesound_id"), bool) \
+                or not isinstance(bed.get("freesound_id"), int) or bed["freesound_id"] < 1:
+            raise ValueError("The channel's music bed needs a Freesound id")
+        if not isinstance(bed.get("name"), str) or not bed["name"].strip():
+            raise ValueError("The channel's music bed needs a name")
+        dur = bed.get("duration")
+        if dur is not None and (isinstance(dur, bool) or not isinstance(dur, (int, float)) or dur <= 0):
+            raise ValueError("The channel's music bed duration is a number of seconds")
+        bed = {"freesound_id": bed["freesound_id"], "name": bed["name"].strip(),
+               "username": str(bed.get("username") or ""), "license_url": str(bed.get("license_url") or ""),
+               "duration": float(dur) if dur else None, "preview": str(bed.get("preview") or "")}
+    return {"bed": bed, "bed_words": words.strip()}
 
 
 def _path(cid: str) -> Path:
@@ -167,7 +201,13 @@ def create_channel(data: dict[str, Any]) -> dict[str, Any]:
 
 def update_channel(cid: str, data: dict[str, Any]) -> dict[str, Any]:
     old = get_channel(cid)
-    ch = validate({k: v for k, v in (data or {}).items() if k != "id"}, cid)
+    data = {k: v for k, v in (data or {}).items() if k != "id"}
+    if "sound" not in data and old.get("sound"):     # the studio's channel form has no sound fields: keep them
+        data["sound"] = old["sound"]
+    kept = (old.get("defaults") or {}).get("settings")
+    if kept and isinstance(data.get("defaults"), dict) and data["defaults"].get("settings") is None:
+        data["defaults"] = {**data["defaults"], "settings": kept}       # nor fields for the story numbers
+    ch = validate(data, cid)
     ch["created_at"] = old.get("created_at") or _now()
     ch["updated_at"] = _now()
     _write(_path(cid), ch)

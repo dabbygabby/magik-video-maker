@@ -201,5 +201,96 @@
     "italic": false,
     "file": "assets/fonts/google/SquadaOne-400.ttf",
     "source": "https://fonts.google.com/specimen/Squada+One"
+  },
+  {
+    "family": "Inter",
+    "weight": 500,
+    "italic": false,
+    "file": "assets/fonts/google/Inter-500.ttf",
+    "source": "https://fonts.google.com/specimen/Inter"
+  },
+  {
+    "family": "Figtree",
+    "weight": 400,
+    "italic": false,
+    "file": "assets/fonts/google/Figtree-400.ttf",
+    "source": "https://fonts.google.com/specimen/Figtree"
+  },
+  {
+    "family": "TikTok Sans",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/TikTokSans-700.ttf",
+    "source": "https://fonts.google.com/specimen/TikTok+Sans"
+  },
+  {
+    "family": "Libre Caslon Text",
+    "weight": 400,
+    "italic": false,
+    "file": "assets/fonts/google/LibreCaslonText-400.ttf",
+    "source": "https://fonts.google.com/specimen/Libre+Caslon+Text"
+  },
+  {
+    "family": "Inter",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/Inter-700.ttf",
+    "source": "https://fonts.google.com/specimen/Inter"
+  },
+  {
+    "family": "Libre Baskerville",
+    "weight": 400,
+    "italic": false,
+    "file": "assets/fonts/google/LibreBaskerville-400.ttf",
+    "source": "https://fonts.google.com/specimen/Libre+Baskerville"
+  },
+  {
+    "family": "Inter",
+    "weight": 900,
+    "italic": false,
+    "file": "assets/fonts/google/Inter-900.ttf",
+    "source": "https://fonts.google.com/specimen/Inter"
+  },
+  {
+    "family": "Titan One",
+    "weight": 400,
+    "italic": false,
+    "file": "assets/fonts/google/TitanOne-400.ttf",
+    "source": "https://fonts.google.com/specimen/Titan+One"
+  },
+  {
+    "family": "Luckiest Guy",
+    "weight": 400,
+    "italic": false,
+    "file": "assets/fonts/google/LuckiestGuy-400.ttf",
+    "source": "https://fonts.google.com/specimen/Luckiest+Guy"
+  },
+  {
+    "family": "Bangers",
+    "weight": 400,
+    "italic": false,
+    "file": "assets/fonts/google/Bangers-400.ttf",
+    "source": "https://fonts.google.com/specimen/Bangers"
+  },
+  {
+    "family": "PT Sans",
+    "weight": 700,
+    "italic": false,
+    "file": "assets/fonts/google/PTSans-700.ttf",
+    "source": "https://fonts.google.com/specimen/PT+Sans"
+  },
+  {
+    "family": "Grand Hotel",
+    "weight": 400,
+    "italic": false,
+    "file": "assets/fonts/google/GrandHotel-400.ttf",
+    "source": "https://fonts.google.com/specimen/Grand+Hotel"
+  },
+  {
+    "family": "Cookie",
+    "weight": 400,
+    "italic": false,
+    "file": "assets/fonts/google/Cookie-400.ttf",
+    "source": "https://fonts.google.com/specimen/Cookie"
   }
 ]

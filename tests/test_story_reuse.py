@@ -149,3 +149,22 @@ def test_the_reused_cast_keeps_its_voices(earlier, env, monkeypatch):  # noqa: F
     story_steps._run_bible(stories.load_raw(s.id), {"model_compose": "m"}, None)
     got = json.loads((stories.story_dir(s.id) / "voices.json").read_text())
     assert got == {"narrator": "minku", "characters": {"sir": "v-sir"}, "designs": {}, "scenes": {}}
+
+
+def test_a_story_from_a_ready_world_is_quick(earlier):
+    plain = new_story(title="Plain", writer="room", parts=1, cast_from=earlier)
+    raw = stories.load_raw(plain.id)
+    assert "quick" not in raw and plain.quick is False
+    cfg = {"part_seconds": 40, "shot_touches": "model"}
+    assert stories.story_cfg(cfg, raw) == stories.story_cfg(cfg, dict(raw, quick=False))
+    assert stories.story_cfg(cfg, raw)["shot_touches"] == "model" and "run_quick" not in stories.story_cfg(cfg, raw)
+    stories.update_raw(earlier, lambda r: r.update(world=True))
+    fast = new_story(title="Fast", writer="room", parts=1, cast_from=earlier)
+    raw = stories.load_raw(fast.id)
+    assert raw["quick"] is True and fast.quick is True and raw["cast_from"] == earlier
+    out = stories.story_cfg(cfg, raw)
+    assert out["shot_touches"] == "set" and out["run_quick"] is True
+    off = stories.story_cfg(cfg, dict(raw, quick=False))       # the story's own `quick: false` switches it back
+    assert off["shot_touches"] == "model" and "run_quick" not in off
+    assert {k: v for k, v in out.items() if k not in stories.QUICK} == {k: v for k, v in off.items() if k not in stories.QUICK}
+    assert "quick" not in stories.load_raw(new_story(title="Own").id)     # a new cast: never quick

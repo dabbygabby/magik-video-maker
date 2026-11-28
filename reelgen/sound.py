@@ -4,10 +4,12 @@ See docs/series-mode.md ("Sound"). Network access is isolated in `_search` and `
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
 import re
+import shutil
 import subprocess
 import threading
 import time
@@ -15,6 +17,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import wave
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from reelgen import media
@@ -157,20 +161,96 @@ def _token() -> str:
     return key
 
 
-SEARCH_GAP_S = 1.1      # Freesound allows 60 searches a minute: space them out across threads
+# Freesound allows 60 searches a minute (and 2000 a day). The searches go out as they come, at most
+# SEARCHES_PER_MINUTE in any 60 s and SEARCH_GAP_S apart, instead of one every 1.1 s: a Sound run's 50-100 searches
+# took 1.1 s each, all of the step's waiting. A 429 still waits for the window to pass (`_search_net`).
+SEARCH_GAP_S = 0.1
+SEARCHES_PER_MINUTE = 55
+SEARCH_WINDOW_S = 60.0
+SEARCH_CACHE_DAYS = 14.0
 _search_lock = threading.Lock()
 _last_search = [0.0]
+_recent_searches: deque[float] = deque()
+
+
+def configure(cfg: dict | None) -> None:
+    """The step's named settings: `freesound_search_gap_s` (the least time between two searches),
+    `freesound_searches_per_minute` (at most this many in any minute) and `freesound_cache_days` (how long a saved
+    search answer is used; 0 turns the saved answers off)."""
+    global SEARCH_GAP_S, SEARCHES_PER_MINUTE, SEARCH_CACHE_DAYS
+    cfg = cfg or {}
+    SEARCH_GAP_S = float(cfg.get("freesound_search_gap_s", 0.1))
+    SEARCHES_PER_MINUTE = max(1, int(cfg.get("freesound_searches_per_minute", 55)))
+    SEARCH_CACHE_DAYS = float(cfg.get("freesound_cache_days", 14.0))
 
 
 def _throttle() -> None:
     with _search_lock:
-        wait = _last_search[0] + SEARCH_GAP_S - time.monotonic()
+        now = time.monotonic()
+        while _recent_searches and now - _recent_searches[0] >= SEARCH_WINDOW_S:
+            _recent_searches.popleft()
+        wait = _last_search[0] + SEARCH_GAP_S - now
+        if len(_recent_searches) >= SEARCHES_PER_MINUTE:
+            wait = max(wait, _recent_searches[len(_recent_searches) - SEARCHES_PER_MINUTE] + SEARCH_WINDOW_S - now)
         if wait > 0:
             time.sleep(wait)
         _last_search[0] = time.monotonic()
+        _recent_searches.append(_last_search[0])
+
+
+# ---------------------------------------------------------------- the per-machine cache
+# Freesound answers and files are kept once per machine (not per story): a search answer for SEARCH_CACHE_DAYS,
+# a preview file for good (a Freesound id's file never changes), and a file's loudness by its content.
+_flights: dict[str, threading.Lock] = {}
+_flights_lock = threading.Lock()
+
+
+def cache_root() -> Path:
+    return Path(os.environ.get("REELGEN_SOUND_CACHE") or Path.home() / ".cache" / "reelgen" / "freesound")
+
+
+def _flight(key: str) -> threading.Lock:
+    """One lock per thing being fetched, so two threads asking for the same search or file make one request."""
+    with _flights_lock:
+        return _flights.setdefault(key, threading.Lock())
+
+
+def _read_cached(path: Path, max_age_s: float | None = None):
+    try:
+        if max_age_s is not None and time.time() - path.stat().st_mtime > max_age_s:
+            return None
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _write_cached(path: Path, data) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+        tmp.write_text(json.dumps(data), encoding="utf-8")
+        os.replace(tmp, path)
+    except OSError:
+        pass        # a cache that can't be written is only a cache that doesn't help
 
 
 def _search(query: str, filt: str, page_size: int = 15) -> list[dict]:
+    """One Freesound search, answered from the machine's saved answers when a fresh one exists."""
+    key = hashlib.sha1(json.dumps([query, filt, page_size, FIELDS]).encode()).hexdigest()
+    path = cache_root() / "search" / f"{key}.json"
+    days = SEARCH_CACHE_DAYS
+    with _flight("search:" + key):
+        if days > 0:
+            hit = _read_cached(path, days * 86400)
+            if isinstance(hit, list):
+                return hit
+        res = _search_net(query, filt, page_size)
+        if days > 0:
+            _write_cached(path, res)
+        return res
+
+
+def _search_net(query: str, filt: str, page_size: int = 15) -> list[dict]:
     qs = urllib.parse.urlencode({"query": query, "filter": filt, "fields": FIELDS, "sort": "score",
                                  "page_size": page_size})
     req = urllib.request.Request(f"{SEARCH_URL}?{qs}", headers={"Authorization": f"Token {_token()}"})
@@ -209,6 +289,38 @@ def _download(url: str, dest: Path) -> None:
         tmp.unlink(missing_ok=True)
 
 
+def cached_preview(freesound_id: int, url: str) -> Path:
+    """The preview file of a Freesound id from the machine's cache, downloaded once (by any story, any thread)."""
+    path = cache_root() / "previews" / f"{int(freesound_id)}.mp3"
+    with _flight(f"preview:{freesound_id}"):
+        if not (path.is_file() and path.stat().st_size > 0):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            _download(url, path)
+    return path
+
+
+def fetch_preview(freesound_id: int, url: str, dest: Path) -> Path:
+    """`dest` holds the preview of a Freesound id: already there, else linked (or copied) from the machine's cache."""
+    if dest.is_file() and dest.stat().st_size > 0:
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        src = cached_preview(freesound_id, url)
+    except OSError:             # the cache folder can't be used: download straight into place
+        _download(url, dest)
+        return dest
+    tmp = dest.with_name(f".{dest.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        try:
+            os.link(src, tmp)
+        except OSError:
+            shutil.copyfile(src, tmp)
+        os.replace(tmp, dest)
+    finally:
+        tmp.unlink(missing_ok=True)
+    return dest
+
+
 # Voice-type effects are never fetched: the cloned narration already speaks every whisper, call and breath, and on
 # lucknow-series-p1 these queries returned a gunshot, a "woman war call" and an evil laugh.
 VOICE_WORDS = {"whisper", "whispers", "whispering", "voice", "voices", "calling", "call", "calls", "shout", "shouting",
@@ -220,12 +332,75 @@ def is_voice_like(desc: str) -> bool:
     return bool(set(re.findall(r"[a-z]+", (desc or "").lower())) & VOICE_WORDS)
 
 
-def candidates_for(variants: list[str], min_dur: float, max_dur: float, used: set[int], limit: int = 12) -> list[dict]:
-    """Up to `limit` licence/duration-valid candidates across the query variants (no name filter: the judge reads
-    names, tags and descriptions instead)."""
+def _words(q: str) -> frozenset[str]:
+    return frozenset(w.lower() for w in re.findall(r"[A-Za-z0-9']+", q))
+
+
+class EmptyLog:
+    """Queries Freesound answered with nothing, per search filter. Freesound matches every word of a query, so a
+    query holding all the words of one that found nothing finds nothing too: it is skipped, not searched. One log is
+    shared by the searches of one Sound run (thread-safe)."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._empty: dict[str, list[frozenset[str]]] = {}
+
+    def add(self, q: str, filt: str) -> None:
+        with self._lock:
+            self._empty.setdefault(filt, []).append(_words(q))
+
+    def covers(self, q: str, filt: str) -> bool:
+        ws = _words(q)
+        with self._lock:
+            return any(z <= ws for z in self._empty.get(filt, ()))
+
+
+def candidates_for(variants: list[str], min_dur: float, max_dur: float, used: set[int], limit: int = 12,
+                   empty: EmptyLog | None = None, stats: dict | None = None) -> list[dict]:
+    """Up to `limit` licence/duration-valid candidates across the query variants, in their order (no name filter:
+    the judge reads names, tags and descriptions instead). The first variant is searched first; when it finds
+    nothing, the run of ever-shorter variants after it is bisected (a longer one can't find what a shorter one
+    didn't), so the long descriptions that find nothing cost a few searches instead of one each. The candidates are
+    the same as searching every variant in turn. `stats` counts `searched` and `skipped`."""
+    filt = search_filter(min_dur, max_dur)
+    empty = empty if empty is not None else EmptyLog()
+    stats = stats if stats is not None else {}
+    answers: dict[int, list[dict]] = {}
+    words = [_words(q) for q in variants]
+
+    def ask(i: int) -> list[dict]:
+        if i not in answers:
+            if empty.covers(variants[i], filt):
+                stats["skipped"] = stats.get("skipped", 0) + 1
+                answers[i] = []
+            else:
+                stats["searched"] = stats.get("searched", 0) + 1
+                answers[i] = _search(variants[i], filt) or []
+                if not answers[i]:
+                    empty.add(variants[i], filt)
+        return answers[i]
+
+    def bisect_from(k: int) -> None:
+        """Before searching variant k (after one that found nothing): the later variants whose words each sit inside
+        the one before form a shrinking chain from k; find where it starts finding something by halving it."""
+        chain = [k]
+        for j in range(k + 1, len(variants)):
+            if words[j] <= words[chain[-1]]:
+                chain.append(j)
+        lo, hi = 0, len(chain) - 1
+        while lo < hi:
+            mid = (lo + hi) // 2
+            if ask(chain[mid]):
+                hi = mid
+            else:
+                lo = mid + 1
+
     seen, out = set(), []
-    for q in variants:
-        for r in filter_candidates(_search(q, search_filter(min_dur, max_dur)), min_dur, max_dur, None):
+    for i, q in enumerate(variants):
+        if i > 0 and i not in answers and not answers.get(i - 1, True):
+            bisect_from(i)
+        res = ask(i)
+        for r in filter_candidates(res, min_dur, max_dur, None):
             if r["id"] in seen or r["id"] in used:
                 continue
             seen.add(r["id"])
@@ -548,7 +723,30 @@ def parse_ebur128(stderr: str) -> tuple[float | None, float | None]:
     return f(i), f(p)
 
 
+def _file_hash(path: Path) -> str:
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
 def measure(path: Path) -> tuple[float | None, float | None]:
+    """(integrated LUFS, sample peak) of a file, measured once per content: the answer is kept by the file's hash,
+    so a second mix (or another story using the same Freesound file) doesn't run ffmpeg again."""
+    try:
+        cache = cache_root() / "loudness" / f"{_file_hash(Path(path))}.json"
+    except OSError:
+        return _measure(path)
+    hit = _read_cached(cache)
+    if isinstance(hit, list) and len(hit) == 2:
+        return hit[0], hit[1]
+    res = _measure(path)
+    _write_cached(cache, list(res))
+    return res
+
+
+def _measure(path: Path) -> tuple[float | None, float | None]:
     p = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-nostats", "-i", str(path), "-af",
                         "ebur128=peak=sample", "-f", "null", "-"], capture_output=True, text=True)
     return parse_ebur128(p.stderr or "")
@@ -577,9 +775,10 @@ def mix(job: Job, cfg: dict, part: dict, lines: list[dict], sounds: list[dict],
                                 {s["scene"] for s in sounds if s["role"] == "ambience"})
 
     ambs, sfxs = [], []
-    for s in sounds:
-        f = job.path(s["file"])
-        lufs, peak = measure(f)
+    files = [job.path(s["file"]) for s in sounds]
+    with ThreadPoolExecutor(max_workers=max(1, min(6, len(files)))) as pool:     # one ffmpeg run per file, side by side
+        levels = list(pool.map(lambda f: measure(f), files))
+    for s, f, (lufs, peak) in zip(sounds, files, levels):
         if s["role"] == "music":       # one bed under the whole part, looped, faded at both ends
             ambs.append({"file": str(f), "start": 0.0, "end": total, "fade_in": mixv(cfg, "mix_music_fade_in"),
                          "fade_out": (moves["end_fade"] if moves and isinstance(moves.get("end_fade"), (int, float))

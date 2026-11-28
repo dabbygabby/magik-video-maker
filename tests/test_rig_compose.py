@@ -59,7 +59,9 @@ def variant(reel, hid, cid, vid):
 def test_without_hose_nothing_rig_related(plain):
     out, html = plain
     reel = _reel(html)
-    assert not ({"rigs", "rig_poses", "gestures"} & set(reel))
+    assert not ({"rigs", "rig_poses"} & set(reel))
+    # the gesture names are on every page, so the kit can tell a gesture from an unknown action without a rig
+    assert reel["gestures"] == rigmod.gesture_names() + rigmod.fidget_names()
     assert "hose.js" not in html and "-rigmount" not in html
     assert not (out / "assets/kit/hose.js").exists()
     assert (out / "assets/kit/kit.js").exists()

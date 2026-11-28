@@ -1,0 +1,733 @@
+{
+  "id": "job-20261126-045244-19",
+  "created": "2026-11-26T04:52:44+05:30",
+  "status": "done",
+  "source": {
+    "kind": "link",
+    "url": "https://www.youtube.com/shorts/GhIdVJbIx80",
+    "shortcode": "yt-GhIdVJbIx80",
+    "platform": "youtube",
+    "channel": "speakez",
+    "finder_id": "yt-GhIdVJbIx80",
+    "comments_file": "/Users/saurabhdabral/Desktop/remotion.nosync/examples/reel-study/finder/speakez/comments/yt-GhIdVJbIx80.json"
+  },
+  "video": {
+    "original_name": "yt-GhIdVJbIx80.mp4",
+    "file": "input/yt-GhIdVJbIx80.mp4",
+    "size": 2869347,
+    "duration": 38.42
+  },
+  "meta": {
+    "platform": "youtube",
+    "video_id": "GhIdVJbIx80",
+    "creator": "SetupSpawn",
+    "creator_name": "Matty McTech",
+    "creator_id": "UC51UPs8iqgC6ugVROBcUQEQ",
+    "creator_url": "https://www.youtube.com/@SetupSpawn",
+    "subscribers": 1490000,
+    "verified": true,
+    "views": 1419270,
+    "likes": 34688,
+    "comments": 356,
+    "shares": null,
+    "reposts": null,
+    "posted": "2026-11-06",
+    "posted_at": "2026-11-06T20:28:30+00:00",
+    "language": "bn",
+    "captions_orig": [
+      "bn",
+      "de",
+      "en",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "it",
+      "iw",
+      "ja",
+      "ko",
+      "ml",
+      "nl",
+      "pa",
+      "pl",
+      "pt",
+      "ru",
+      "ta",
+      "te",
+      "uk"
+    ],
+    "duration": 38,
+    "title": "This Smart TV trick is Insane",
+    "tags": [],
+    "categories": [
+      "Science & Technology"
+    ],
+    "media_type": "short",
+    "thumbnail": "https://i.ytimg.com/vi/GhIdVJbIx80/maxresdefault.jpg",
+    "width": 360,
+    "height": 640,
+    "age_days": 19.1,
+    "views_per_day": 74307,
+    "share_rate": null,
+    "like_rate": 24.4,
+    "comment_rate": 0.3,
+    "followers": null,
+    "views_per_follower": null,
+    "stats_fetched_at": "2026-11-26T04:53:16+05:30",
+    "caption": "Did you know this smart TV secret?\n\nRoku has hidden secret menus that allow you to customize your smart TV. There’s also some other useful features to check out.\n\nEnjoy!\n\n#roku #television #technology",
+    "format": "list",
+    "url": "https://www.youtube.com/shorts/GhIdVJbIx80",
+    "format_source": "anatomy",
+    "format_notes": "demo"
+  },
+  "estimate": {
+    "rounds": 12,
+    "calls": 42,
+    "minutes": 6,
+    "jev_requests": 26
+  },
+  "reel": "reel-048",
+  "pid": null,
+  "stage": null,
+  "stages": [
+    {
+      "key": "fetch",
+      "label": "Downloading the reel and its stats",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T04:53:13+05:30",
+      "ended": "2026-11-26T04:53:16+05:30"
+    },
+    {
+      "key": "breakdown",
+      "label": "Breaking the reel down",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:17:50+05:30",
+      "ended": "2026-11-26T05:17:53+05:30"
+    },
+    {
+      "key": "deal",
+      "label": "Locking the reel away",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:17:53+05:30",
+      "ended": "2026-11-26T05:17:53+05:30"
+    },
+    {
+      "key": "notes",
+      "label": "Note-taker writes notes for the hook round",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:17:55+05:30",
+      "ended": "2026-11-26T05:18:38+05:30"
+    },
+    {
+      "key": "guesses",
+      "label": "Guessing every round",
+      "status": "done",
+      "done": 26,
+      "total": 26,
+      "started": "2026-11-26T05:17:55+05:30",
+      "ended": "2026-11-26T05:18:38+05:30"
+    },
+    {
+      "key": "lock",
+      "label": "Fingerprinting the guesses and unlocking the reel",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:18:38+05:30",
+      "ended": "2026-11-26T05:18:38+05:30"
+    },
+    {
+      "key": "judges",
+      "label": "Judging every round (Jev; Opus re-checks the claims Jev is unsure of)",
+      "status": "done",
+      "done": 13,
+      "total": 13,
+      "started": "2026-11-26T05:18:38+05:30",
+      "ended": "2026-11-26T05:18:47+05:30"
+    },
+    {
+      "key": "anatomy",
+      "label": "Taking the whole reel apart (this also names its format)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:18:47+05:30",
+      "ended": "2026-11-26T05:19:16+05:30"
+    },
+    {
+      "key": "media",
+      "label": "Measuring how it sounds, is voiced and moves",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:19:16+05:30",
+      "ended": "2026-11-26T05:19:24+05:30"
+    },
+    {
+      "key": "advice",
+      "label": "Does it teach content creation? (Jev) If so, noting its advice",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:19:24+05:30",
+      "ended": "2026-11-26T05:19:24+05:30"
+    },
+    {
+      "key": "score",
+      "label": "Scoring and moving the beliefs",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:19:24+05:30",
+      "ended": "2026-11-26T05:19:24+05:30"
+    },
+    {
+      "key": "propose",
+      "label": "New hypotheses from this reel (off: research passes make them)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:19:24+05:30",
+      "ended": "2026-11-26T05:19:24+05:30"
+    },
+    {
+      "key": "research",
+      "label": "Research pass across all reels (every 5 reels)",
+      "status": "done",
+      "done": 1,
+      "total": 1,
+      "started": "2026-11-26T05:19:24+05:30",
+      "ended": "2026-11-26T05:22:15+05:30"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 0,
+      "hook": true,
+      "t0": 0.0,
+      "t1": 3.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "Here are three secret codes for your TCL Roku TV.",
+      "twin_said": "Here are three secret codes for your TCL Roku TV.",
+      "actual_said": "I was today years old when I found this out. Did you know Roku TVs",
+      "book_total": 4.1,
+      "twin_total": 4.06,
+      "lead": 0.04
+    },
+    {
+      "round": 1,
+      "hook": false,
+      "t0": 3.0,
+      "t1": 6.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "have a secret hidden menu? All you have to do is press the home button five times",
+      "twin_said": "have a secret hidden menu? All you have to do is press the home button five times,",
+      "actual_said": "have secret menus they don't tell you? For the first one, press the home",
+      "book_total": 6.87,
+      "twin_total": 6.27,
+      "lead": 0.6
+    },
+    {
+      "round": 2,
+      "hook": false,
+      "t0": 6.0,
+      "t1": 9.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "button five times, fast forward three times, rewind two times,",
+      "twin_said": "button five times, then fast forward three times, then rewind",
+      "actual_said": "button five times, then fast-forward, down, rewind,",
+      "book_total": 7.92,
+      "twin_total": 8.8,
+      "lead": -0.88
+    },
+    {
+      "round": 3,
+      "hook": false,
+      "t0": 9.0,
+      "t1": 12.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "down, fast-forward, and this pulls up a secret menu where you can",
+      "twin_said": "down, fast-forward, and boom, this secret menu pops up.",
+      "actual_said": "down, fast-forward, and it'll take you to this platform",
+      "book_total": 8.46,
+      "twin_total": 8.97,
+      "lead": -0.51
+    },
+    {
+      "round": 4,
+      "hook": false,
+      "t0": 12.0,
+      "t1": 15.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "secret screen, where you can see your TV's temperature, CPU speed and Wi-Fi signal.",
+      "twin_said": "secret screen, where you can see your Wi-Fi signal strength and",
+      "actual_said": "secret screen where you can get to other menus that you can",
+      "book_total": 7.19,
+      "twin_total": 8.55,
+      "lead": -1.36
+    },
+    {
+      "round": 5,
+      "hook": false,
+      "t0": 15.0,
+      "t1": 18.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "normally not access, like the system operations menu, or the wireless secret screen.",
+      "twin_said": "normally can't get to, like the System Operations Menu,",
+      "actual_said": "customize. For the next one, again, press home button five times,",
+      "book_total": 5.38,
+      "twin_total": 5.12,
+      "lead": 0.26
+    },
+    {
+      "round": 6,
+      "hook": false,
+      "t0": 18.0,
+      "t1": 21.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "fast-forward three times, rewind two times, and it'll take you",
+      "twin_said": "fast-forward three times, rewind two times, and it'll take you",
+      "actual_said": "then do fast-forward three times and rewind twice,",
+      "book_total": 8.41,
+      "twin_total": 8.64,
+      "lead": -0.23
+    },
+    {
+      "round": 7,
+      "hook": false,
+      "t0": 21.0,
+      "t1": 24.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "and this brings up another secret menu where you can",
+      "twin_said": "and that'll bring up this second secret screen where you can",
+      "actual_said": "and it'll take you to this secret screen where you can do other resets",
+      "book_total": 8.77,
+      "twin_total": 8.54,
+      "lead": 0.23
+    },
+    {
+      "round": 8,
+      "hook": false,
+      "t0": 24.0,
+      "t1": 27.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "like a soft factory reset, or even update your software from here.",
+      "twin_said": "like a soft factory reset or update the software.",
+      "actual_said": "and tests. And I'll put more secret codes in the comments, but this one's my",
+      "book_total": 5.79,
+      "twin_total": 5.61,
+      "lead": 0.18
+    },
+    {
+      "round": 9,
+      "hook": false,
+      "t0": 27.0,
+      "t1": 30.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "favorite.",
+      "twin_said": "favorite. Follow for more TV tips.",
+      "actual_said": "favorite. Do the home button again five times, then do up,",
+      "book_total": 6.06,
+      "twin_total": 5.54,
+      "lead": 0.52
+    },
+    {
+      "round": 10,
+      "hook": false,
+      "t0": 30.0,
+      "t1": 33.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "right, down, left, up, and it'll bring up this hidden menu",
+      "twin_said": "right, down, left, up, and it'll bring up this",
+      "actual_said": "right, down, left, up, and it'll take you to secret screen",
+      "book_total": 8.57,
+      "twin_total": 9.03,
+      "lead": -0.46
+    },
+    {
+      "round": 11,
+      "hook": false,
+      "t0": 33.0,
+      "t1": 36.0,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "two, where you can change your ad banner and remote settings.",
+      "twin_said": "two, where you can change the screenshot format, the ad banner server and more.",
+      "actual_said": "two where you can do other customizations, including what ads",
+      "book_total": 7.58,
+      "twin_total": 7.17,
+      "lead": 0.41
+    },
+    {
+      "round": 12,
+      "hook": false,
+      "t0": 36.0,
+      "t1": 38.42,
+      "book": "done",
+      "twin": "done",
+      "judge": "done",
+      "book_said": "show up on your home screen banner and which image service it uses.",
+      "twin_said": "you see on your home screen, and the ad channel.",
+      "actual_said": "you see on the main dashboard. Easy.",
+      "book_total": 5.5,
+      "twin_total": 6.13,
+      "lead": -0.63
+    }
+  ],
+  "log": [
+    {
+      "t": "2026-11-26T04:53:16+05:30",
+      "text": "Downloaded: @SetupSpawn, 1,419,270 views, 34,688 likes, 356 comments, 0:38"
+    },
+    {
+      "t": "2026-11-26T05:17:53+05:30",
+      "text": "Breakdown done: 38.4 s, 39 screenshots, 144 words"
+    },
+    {
+      "t": "2026-11-26T05:17:53+05:30",
+      "text": "Dealt reel-048: 12 rounds and the opening, locked away"
+    },
+    {
+      "t": "2026-11-26T05:18:05+05:30",
+      "text": "Round 2, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:06+05:30",
+      "text": "Round 1, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:06+05:30",
+      "text": "Note-taker: notes for the hook round written"
+    },
+    {
+      "t": "2026-11-26T05:18:07+05:30",
+      "text": "Round 3, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:07+05:30",
+      "text": "Round 3, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:08+05:30",
+      "text": "Round 2, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:08+05:30",
+      "text": "Round 1, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:10+05:30",
+      "text": "Round 4, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:13+05:30",
+      "text": "Round 4, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:17+05:30",
+      "text": "Round 5, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:17+05:30",
+      "text": "Round 6, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:18+05:30",
+      "text": "Round 6, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:18+05:30",
+      "text": "Round 5, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:20+05:30",
+      "text": "Round 7, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:20+05:30",
+      "text": "Round 7, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:22+05:30",
+      "text": "Round 8, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:22+05:30",
+      "text": "Round 8, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:26+05:30",
+      "text": "Round 9, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:27+05:30",
+      "text": "Round 9, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:27+05:30",
+      "text": "Round 10, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:30+05:30",
+      "text": "Round 11, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:32+05:30",
+      "text": "Round 11, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:32+05:30",
+      "text": "Round 10, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:33+05:30",
+      "text": "Round 12, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:33+05:30",
+      "text": "Round 12, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:37+05:30",
+      "text": "Round 0, with the rulebook: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:38+05:30",
+      "text": "Round 0, without it: guessed"
+    },
+    {
+      "t": "2026-11-26T05:18:38+05:30",
+      "text": "Format: demo (the note-taker called it: Hands-on demo with voiceover; the anatomy names it after the judges)"
+    },
+    {
+      "t": "2026-11-26T05:18:38+05:30",
+      "text": "Guesses fingerprinted; the reel is unlocked"
+    },
+    {
+      "t": "2026-11-26T05:18:39+05:30",
+      "text": "Round 1 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:18:39+05:30",
+      "text": "Round 1 judged: with the rulebook 6.87, without it 6.27"
+    },
+    {
+      "t": "2026-11-26T05:18:39+05:30",
+      "text": "Round 3 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:18:39+05:30",
+      "text": "Round 3 judged: with the rulebook 8.46, without it 8.97"
+    },
+    {
+      "t": "2026-11-26T05:18:39+05:30",
+      "text": "Round 6 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:18:39+05:30",
+      "text": "Round 6 judged: with the rulebook 8.41, without it 8.64"
+    },
+    {
+      "t": "2026-11-26T05:18:39+05:30",
+      "text": "Round 5 judged by Jev; all 1 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:18:39+05:30",
+      "text": "Round 5 judged: with the rulebook 5.38, without it 5.12"
+    },
+    {
+      "t": "2026-11-26T05:18:39+05:30",
+      "text": "Round 9 judged by Jev; all 0 claims were clear"
+    },
+    {
+      "t": "2026-11-26T05:18:39+05:30",
+      "text": "Round 9 judged: with the rulebook 6.06, without it 5.54"
+    },
+    {
+      "t": "2026-11-26T05:18:44+05:30",
+      "text": "Round 4 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:18:44+05:30",
+      "text": "Round 4 judged: with the rulebook 7.19, without it 8.55"
+    },
+    {
+      "t": "2026-11-26T05:18:44+05:30",
+      "text": "Round 2 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:18:44+05:30",
+      "text": "Round 2 judged: with the rulebook 7.92, without it 8.80"
+    },
+    {
+      "t": "2026-11-26T05:18:44+05:30",
+      "text": "Round 7 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:18:44+05:30",
+      "text": "Round 7 judged: with the rulebook 8.77, without it 8.54"
+    },
+    {
+      "t": "2026-11-26T05:18:45+05:30",
+      "text": "Round 10 judged by Jev; Opus re-checked 1 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:18:45+05:30",
+      "text": "Round 10 judged: with the rulebook 8.57, without it 9.03"
+    },
+    {
+      "t": "2026-11-26T05:18:45+05:30",
+      "text": "Round 8 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:18:45+05:30",
+      "text": "Round 8 judged: with the rulebook 5.79, without it 5.61"
+    },
+    {
+      "t": "2026-11-26T05:18:45+05:30",
+      "text": "The opening judged by Jev; Opus re-checked 2 of 2 claims"
+    },
+    {
+      "t": "2026-11-26T05:18:45+05:30",
+      "text": "Round 0 judged (the opening): with the rulebook 4.10, without it 4.06"
+    },
+    {
+      "t": "2026-11-26T05:18:46+05:30",
+      "text": "Round 11 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:18:46+05:30",
+      "text": "Round 11 judged: with the rulebook 7.58, without it 7.17"
+    },
+    {
+      "t": "2026-11-26T05:18:47+05:30",
+      "text": "Round 12 judged by Jev; Opus re-checked 1 of 1 claims"
+    },
+    {
+      "t": "2026-11-26T05:18:47+05:30",
+      "text": "Round 12 judged: with the rulebook 5.50, without it 6.13"
+    },
+    {
+      "t": "2026-11-26T05:19:16+05:30",
+      "text": "Anatomy: list, mixed, 10 beats, hook curiosity_gap, ending payoff"
+    },
+    {
+      "t": "2026-11-26T05:19:16+05:30",
+      "text": "Format: list (from the anatomy; the note-taker's word was demo)"
+    },
+    {
+      "t": "2026-11-26T05:19:18+05:30",
+      "text": "Media measured: sound, voice and movement"
+    },
+    {
+      "t": "2026-11-26T05:19:24+05:30",
+      "text": "Captions read from screenshots"
+    },
+    {
+      "t": "2026-11-26T05:19:24+05:30",
+      "text": "reel-048: teaches content creation 3%"
+    },
+    {
+      "t": "2026-11-26T05:19:24+05:30",
+      "text": "Comments copied from the finder"
+    },
+    {
+      "t": "2026-11-26T05:19:24+05:30",
+      "text": "Scored: lead -0.14"
+    },
+    {
+      "t": "2026-11-26T05:19:24+05:30",
+      "text": "No hypotheses from this reel alone: new ones come from the research passes across all reels"
+    },
+    {
+      "t": "2026-11-26T05:19:42+05:30",
+      "text": "Creator advice compared again with 34 patterns and beliefs (14 reels)"
+    },
+    {
+      "t": "2026-11-26T05:19:42+05:30",
+      "text": "Research pass 9: reading 48 anatomies"
+    },
+    {
+      "t": "2026-11-26T05:22:15+05:30",
+      "text": "Research pass 9 done in 153 s: 1 new patterns, 1 changed, 15 kept, 0 dropped; new hypotheses for the game: E105, E106, E107, E108, E109"
+    },
+    {
+      "t": "2026-11-26T05:22:19+05:30",
+      "text": "Done"
+    },
+    {
+      "t": "2026-11-26T05:22:20+05:30",
+      "text": "Freed 15.6 MB: full-size screenshots, the audio, the guessers' screenshot copies, the judges' copies of earlier screenshots"
+    }
+  ],
+  "error": null,
+  "result": {
+    "lead": -0.14,
+    "hook_lead": 0.04,
+    "book_total": 6.97,
+    "twin_total": 7.11,
+    "movements": [],
+    "new_entries": []
+  },
+  "calls_made": 35,
+  "cost_usd": 1.833936,
+  "jev_requests": 24,
+  "jev_tokens": 168745,
+  "jev_cost_usd": 0.007087,
+  "stats_history": [
+    {
+      "fetched_at": "2026-11-26T04:53:16+05:30",
+      "views": 1419270,
+      "likes": 34688,
+      "comments": 356,
+      "shares": null,
+      "reposts": null,
+      "followers": null
+    }
+  ],
+  "anatomy": true,
+  "teaches": false,
+  "research_pass": 9,
+  "cleaned": {
+    "at": "2026-11-26T05:22:20+05:30",
+    "freed_mb": 15.6,
+    "removed": [
+      "full-size screenshots",
+      "the audio",
+      "the guessers' screenshot copies",
+      "the judges' copies of earlier screenshots"
+    ],
+    "dry_run": false
+  }
+}

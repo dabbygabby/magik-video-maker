@@ -289,6 +289,9 @@ export interface Task {
     | "story_variant"
     | "story_render"
     | "character_test"
+    | "story_make"
+    | "story_cast_early"
+    | "story_prepare"
   label: string; // e.g. "Drawing Riya"
   status: TaskStatus;
   step: string; // what it is doing now, e.g. "Writing the character sheet", "Drawing", "Checking the drawing"
@@ -296,7 +299,74 @@ export interface Task {
   finished_at: string | null;
   error: string | null;
   // the new library item, or the story whose step finished
-  result: { kind: LibraryKind; id: string } | { kind: "story"; id: string; step: StepName } | null;
+  result:
+    | { kind: LibraryKind; id: string }
+    | { kind: "story"; id: string; step: StepName }
+    | { kind: "make"; id: string; status: "done" | "failed" | "stopped"; failed: string[] }
+    | null;
+}
+
+export type MakeNodeStatus = "waiting" | "running" | "done" | "kept" | "failed" | "blocked" | "missing" | "stopped";
+
+export interface MakeRequest {
+  from_scratch?: boolean;
+  until?: string | null;
+  only?: string[] | null;
+}
+
+export interface MakeRunNode {
+  name: string;
+  label: string;
+  step: string | null;
+  waits: string[];
+  status: MakeNodeStatus;
+  critical: boolean;
+  calls: { n?: number; failed?: number; seconds?: number; queue_s?: number; to_request_s?: number } | null;
+  started_at: string | null;
+  ended_at: string | null;
+  t0: number | null; // seconds from the run's start
+  t1: number | null;
+  seconds: number | null;
+  attempts: number;
+  progress: string | null;
+  reason: string | null; // why it was kept, or why it is blocked
+  error: string | null;
+  warnings: string[];
+}
+
+export interface MakeRun {
+  story: string;
+  task_id: string | null;
+  status: "running" | "done" | "failed" | "stopped";
+  started_at: string | null; // local time, no zone
+  finished_at: string | null;
+  seconds: number | null;
+  error: string | null;
+  failed: string[];
+  chain: string[]; // the pieces that set the total time
+  warnings: string[];
+  nodes: MakeRunNode[];
+  // a quick story (starts from a ready world): "prep" while this is its preparation (started when the script is
+  // approved), "make" once "Make it" runs; `queued` a "Make it" waiting for the preparation; `prep` the preparation
+  // a make run started from (its pieces, shown before the run's own)
+  kind: "make" | "prep";
+  quick: boolean;
+  queued: MakeRunQueued | null;
+  prep: MakeRunPrep | null;
+}
+
+export interface MakeRunQueued {
+  task_id: string | null;
+  queued_at: string | null; // local time, no zone
+}
+
+export interface MakeRunPrep {
+  status: "running" | "done" | "failed" | "stopped";
+  started_at: string | null;
+  finished_at: string | null;
+  seconds: number | null;
+  error: string | null;
+  nodes: MakeRunNode[];
 }
 
 export interface DrawCharacterRequest {
@@ -405,6 +475,8 @@ export interface StorySummary {
   writer: "room" | "classic"; // one-part stories are written by the writers' room
   telling: string; // the creator's own telling of the story (may be empty)
   cast_from: string | null; // the story whose cast and sets (with their drawings) this story started from, or null
+  quick: boolean; // starts from a ready world: prepared when the script is approved, so "Make it" takes about a minute
+  prep_status: "queued" | "running" | "done" | "failed" | "skipped" | null; // that preparation; null before it starts
   id: string; // also the work/ folder name; the bible lives in work/<id>-design/
   title: string;
   look: string;
@@ -438,6 +510,8 @@ export interface CreateStoryRequest {
   telling?: string; // one-part stories: how the creator would tell it
   channel?: string | null; // the channel this story belongs to
   mechanic?: StoryMechanic; // default none
+  from_templates?: boolean; // one-part room stories: write on a winning reel's skeleton (default true when the channel has templates)
+  template?: string | null; // force this template; null = Claude picks 3
   cast_from?: string | null; // start from this story's cast and sets (same look; its cast must be drawn); omit = a new cast
   source: { kind: "transcript"; transcript: string } | { kind: "brief"; brief: string };
 }
@@ -670,6 +744,7 @@ export interface RoomFact {
 }
 
 export interface RoomModel {
+  mode?: "template"; // absent = a reel-study reel
   reel: string;
   why: string;
   format: string;
@@ -677,6 +752,8 @@ export interface RoomModel {
   views: number;
   duration: number;
   structure: string;
+  templates?: string[]; // mode "template": the 3 template ids
+  fit?: { id: string; why: string }[];
 }
 
 export interface RoomTake {
@@ -689,6 +766,9 @@ export interface RoomTake {
   send_to: string;
   uses: string[];
   shape: string;
+  template?: string; // the template this take is written on
+  template_name?: string;
+  map?: string; // how the story fills the skeleton
 }
 
 export interface RoomRound {
@@ -1899,7 +1979,7 @@ export interface StudyJobDetailsRequest {
 
 // ---- Rules (the single rulebook) ----
 
-export type RuleSource = "creator" | "channel_data" | "research" | "reel_study";
+export type RuleSource = "creator" | "channel_data" | "research" | "reel_study" | "template_reels";
 export type RuleStep = "script" | "hooks" | "retention" | "cast" | "storyboard" | "voices" | "sound" | "animation";
 
 export interface RulePlacement {
@@ -1933,7 +2013,7 @@ export interface RuleCheck {
   row?: { low?: number; high?: number; median?: number; n?: number };
 }
 
-export type KindDimension = "format" | "production" | "language" | "genre";
+export type KindDimension = "format" | "production" | "language" | "genre" | "writer";
 export type KindFilter = Partial<Record<KindDimension, string>>; // one chosen value per dimension
 export type RuleKinds = Partial<Record<KindDimension, string[]>>;
 

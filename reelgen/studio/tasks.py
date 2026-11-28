@@ -4,6 +4,7 @@ Layout: `library/.tasks/<task_id>/task.json` (Task fields plus private `params` 
 """
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import secrets
@@ -77,10 +78,18 @@ def _alive(pid: int | None) -> bool:
 
 
 def update(task_id: str, lib: Path | None = None, **fields: Any) -> dict[str, Any]:
-    """Atomically merge fields into task.json (safe to call from several threads of the worker)."""
-    with _UPDATE_LOCK:
-        raw = {**read_raw(task_id, lib), **fields}
-        _write(task_dir(task_id, lib) / "task.json", raw)
+    """Atomically merge fields into task.json (safe from several threads of the worker, and against the server,
+    which marks a dead worker's task failed: a file lock beside it)."""
+    folder = task_dir(task_id, lib)
+    if not folder.is_dir():
+        raise KeyError(task_id)
+    with _UPDATE_LOCK, open(folder / "task.json.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            raw = {**read_raw(task_id, lib), **fields}
+            _write(folder / "task.json", raw)
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
     return raw
 
 
@@ -100,6 +109,16 @@ def create(action: str, label: str, params: dict[str, Any], lib: Path | None = N
         proc = subprocess.Popen([sys.executable, "-m", "reelgen.studio.worker", task_id], cwd=ROOT,
                                 start_new_session=True, stdout=log, stderr=log, env=env)
     raw = update(task_id, lib, pid=proc.pid)
+    return _public(raw)
+
+
+def register(action: str, label: str, params: dict[str, Any], lib: Path | None = None) -> Task:
+    """A task this process runs itself (the CLI's make-it): no worker; it is marked failed if this process dies."""
+    task_id = f"{datetime.now():%Y%m%d-%H%M%S}-{secrets.token_hex(3)}"
+    raw = {"id": task_id, "action": action, "label": label, "status": "running", "step": "Starting",
+           "created_at": _now(), "finished_at": None, "error": None, "result": None, "params": params,
+           "pid": os.getpid()}
+    _write(task_dir(task_id, lib) / "task.json", raw)
     return _public(raw)
 
 

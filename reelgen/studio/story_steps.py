@@ -126,9 +126,13 @@ def _name_story(raw: dict[str, Any]) -> None:
     if raw.get("title"):
         return
     bible = stories.read_json(_bible_path(raw)) or {}
-    fresh = stories.load_raw(raw["id"])
-    fresh["title"] = (bible.get("story") or {}).get("title", "")
-    stories.save_raw(fresh)
+
+    def name(fresh: dict[str, Any]) -> bool | None:
+        if fresh.get("title"):        # named meanwhile: keep it
+            return False
+        fresh["title"] = (bible.get("story") or {}).get("title", "")
+        return None
+    stories.update_raw(raw["id"], name)
 
 
 def _run_script(raw: dict[str, Any], cfg: dict, note: str | None) -> None:
@@ -179,15 +183,21 @@ ROOM_RUNNERS = {"story_outline": story_room.run_story, "story_script": story_roo
 LENGTH_NOTE_ACTIONS = ("story_script", "story_hooks")
 
 
-def _apply_note_length(raw: dict[str, Any], step: str, note: str | None) -> None:
+def _apply_note_length(raw: dict[str, Any], step: str, note: str | None) -> dict[str, Any]:
     """A redo note that names a length ("make it 60 seconds") sets the story's length first; the other steps made
-    from the script go out of date, the step being run does not."""
+    from the script go out of date, the step being run does not. Changed on the record as it is now (under the
+    lock), not on the copy loaded when the step started; returns the record to go on with."""
     length = story_length.length_from_note(note)
-    if length is None or (length == stories.story_length(raw) and not raw.get("length_auto")):
-        return
-    raw["length_s"], raw["length_auto"] = length, False     # a length in the note is the creator's override
-    stories.mark_stale(raw, [s for s in stories.LANGUAGE_STEPS if s != step])
-    stories.save_raw(raw)
+    if length is None:
+        return raw
+
+    def change(fresh: dict[str, Any]) -> bool | None:
+        if length == stories.story_length(fresh) and not fresh.get("length_auto"):
+            return False
+        fresh["length_s"], fresh["length_auto"] = length, False   # a length in the note is the creator's override
+        stories.mark_stale(fresh, [s for s in stories.LANGUAGE_STEPS if s != step])
+        return None
+    return stories.update_raw(raw["id"], change)
 
 
 def run_story_step(task: dict, cfg: dict, step_cb: Step) -> dict[str, Any]:
@@ -201,7 +211,7 @@ def run_story_step(task: dict, cfg: dict, step_cb: Step) -> dict[str, Any]:
     try:
         raw = stories.load_raw(story_id)
         if action in LENGTH_NOTE_ACTIONS:
-            _apply_note_length(raw, step, note)
+            raw = _apply_note_length(raw, step, note)
         cfg = stories.story_cfg(cfg, raw)   # this story's rules and numbers, scaled to its length (decision 0022)
         if story_room.is_room(raw) and action in ROOM_RUNNERS:   # the writers' room (decision 0024)
             ROOM_RUNNERS[action](raw, cfg, note, item, step_cb)

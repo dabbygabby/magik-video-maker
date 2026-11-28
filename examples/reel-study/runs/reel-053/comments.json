@@ -1,0 +1,406 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/xCOZ8Z-hCeM",
+  "title": "😱 छत से उल्टी लटकी खूनी चुड़ैल! 😨 | True Horror Story | Hindi Horror Cartoon",
+  "views": 9832941
+ },
+ "fetched_at": "2026-11-26T04:52:47+05:30",
+ "sorted_at": "2026-11-26T04:52:55+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0166583,
+ "count": 43,
+ "why_counts": {
+  "own_story": 0,
+  "theory_or_question": 0,
+  "where_from": 0,
+  "tag_or_send": 0,
+  "correction": 0,
+  "part_2": 1,
+  "praise": 4,
+  "other": 38
+ },
+ "why_share": {
+  "own_story": 0.0,
+  "theory_or_question": 0.0,
+  "where_from": 0.0,
+  "tag_or_send": 0.0,
+  "correction": 0.0,
+  "part_2": 0.02,
+  "praise": 0.09,
+  "other": 0.88
+ },
+ "summary": "Most people left quick emotional reactions: emoji strings showing shock or sadness, scared remarks, laughing at the ghost, and short taunts at it. A few praised the video or thanked the creator, and one person asked for more ghost stories. Overall the comments were gut reactions to the scare rather than stories, theories or questions, and one comment was a spam-style script-writing pitch.",
+ "asks": [
+  "More ghost stories",
+  "More videos like this",
+  "Please in Hindi"
+ ],
+ "top": {
+  "own_story": [],
+  "theory_or_question": [],
+  "where_from": [],
+  "tag_or_send": [],
+  "correction": [],
+  "part_2": [
+   "UgySRSuE-Y8TeM932kl4AaABAg"
+  ],
+  "praise": [
+   "UgySArsAThhw_nvkxpV4AaABAg",
+   "UgxGjiL0W_2PislDE5t4AaABAg",
+   "UgzenMl45qpiFl25Zmt4AaABAg"
+  ],
+  "other": [
+   "Ugw3QrSlt1xDYE6KED54AaABAg",
+   "Ugycyuba4WGPLiCzAhp4AaABAg",
+   "UgwGodml5cuADQX3ydx4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgySArsAThhw_nvkxpV4AaABAg",
+   "text": "I am so scared😱😱😱😰😰😰🙀🙀🙀",
+   "likes": 94,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugw3QrSlt1xDYE6KED54AaABAg",
+   "text": "Ohh we got scared 😨 ehehhehehehehhehehehe",
+   "likes": 36,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugycyuba4WGPLiCzAhp4AaABAg",
+   "text": "Zeue",
+   "likes": 12,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwGodml5cuADQX3ydx4AaABAg",
+   "text": "Bhai visuals top-notch hai, 298k wala concept mast tha 👌 Main horror script writer hu, 1000 me original ready-to-voiceover script dunga. Need ho to bolo, ek sample bhej du?",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxGjiL0W_2PislDE5t4AaABAg",
+   "text": "ऐसी और वीडियो देने के लिए थैंक यू",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugyw1x1KWuLDRS6P16p4AaABAg",
+   "text": "Y😢",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzbVbGSN_AOBW0yvf94AaABAg",
+   "text": "Bhai terifier dekh le",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzXuG1XhLVoiWQngfN4AaABAg",
+   "text": "Isase to mere ko kuchh dar nahin Laga",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzC5txX8ufUxDCn42t4AaABAg",
+   "text": "Jai Mata di ❤❤❤❤❤❤❤❤❤❤❤❤😊😊😊😊😊😊😊😅😊",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugys8RsgNqIw8Ei-xQ14AaABAg",
+   "text": "Dha ha😂😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwk67ozBMxEUcM0uAF4AaABAg",
+   "text": "Har tere eise. Ki tase😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwG6JFIvqWLPpTBESp4AaABAg",
+   "text": "😁😁😁",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzenMl45qpiFl25Zmt4AaABAg",
+   "text": "❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugz7dxjzOIaTER0oGwx4AaABAg",
+   "text": "Main upar",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzAF-Rp2UriJS1SOCN4AaABAg",
+   "text": "😢😢😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgySRSuE-Y8TeM932kl4AaABAg",
+   "text": "Aisi aur acchi acchi Kahani batao na bhoot wali",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugxu0fEAVbyhZZ9D1AR4AaABAg",
+   "text": "😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz0aaHbXG7LEFP77W14AaABAg",
+   "text": "😮😮😮😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy3vk8BIESTo7RKWr14AaABAg",
+   "text": "Mere ghar aaya to me bolunga ladle meo ghoop ghoop bolunga",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyNL2DxeHs4xTU7xsV4AaABAg",
+   "text": "AI 😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx5TXc2ZVMTSYylT0x4AaABAg",
+   "text": "❤❤🎉🎉😅😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugybk2HJt9kSRVFEwUl4AaABAg",
+   "text": "🧠",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw_aX9cmIJnuHJ4xYZ4AaABAg",
+   "text": "😂😂😂😢😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyJnPO5P6iZMqyymJl4AaABAg",
+   "text": "💌💸",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyYDzqS-TLtjnTvsW54AaABAg",
+   "text": "Are beta Ham bahut dur chala do roti na jyada Hussain",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyJWx6hf6CBKchn6g14AaABAg",
+   "text": "😮😢😮😮😮😮😮😮😮😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxChqbV5sb32zHxk1B4AaABAg",
+   "text": "Bhoot Pret jab nikat nahin Ave mahaveer jab Naam sunave \nJay Shri Ram❤❤❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwrgW1Vq-8GPkRXRFh4AaABAg",
+   "text": "Aise darvaje mat kholna",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy8VhFKBdX8qWx7vIV4AaABAg",
+   "text": "😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzuha8J38-6NcFTBNB4AaABAg",
+   "text": "😮😮😮😮😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzlK7vfCCk1kqyPq8x4AaABAg",
+   "text": "ये",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxxRfs61olkVY2HPMN4AaABAg",
+   "text": "नहीं खोलूंगा",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgybJZIFnEWrYbCS1YV4AaABAg",
+   "text": "তোর নানীর ঘর না",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxB4PgUDmZsapVCExd4AaABAg",
+   "text": "😮😮😮😮😮😮😮😮😮😮😮😮😮😮😮😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢😢",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzU3ZBQc7RgaFJphkR4AaABAg",
+   "text": "Bhag😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzMVyHdZOL2NruyhHl4AaABAg",
+   "text": "Aaja aaja mere ghar per jo karna hai vah kar le hi hi hi hi hi hi hi😂😂😂😂😂😂😂😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzKazq6paPXTtl81fh4AaABAg",
+   "text": "Please Hindi",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzINNdKxVIgGDEZs-t4AaABAg",
+   "text": "Mara garnd saa suud.  Dalunga",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwt_YxHZuI99z39y4V4AaABAg",
+   "text": "😨😨",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy9azNHf5D-dz5s-L94AaABAg",
+   "text": "❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyEjG9mwpW0Bd5uCSF4AaABAg",
+   "text": "😮😮😮😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwDlMlVtY_e_8DcYXN4AaABAg",
+   "text": "Zeue",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz3CtBy2MFB8DwhBLJ4AaABAg",
+   "text": "😮😮😮😮😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  }
+ ]
+}

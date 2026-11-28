@@ -6,6 +6,7 @@ import { RefreshCw, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
+import { MakeRunPanel } from "@/components/stories/make-run-panel";
 import { StepPanel } from "@/components/stories/step-panel";
 import { StepRail } from "@/components/stories/step-rail";
 import { StoryHeader } from "@/components/stories/story-header";
@@ -68,6 +69,7 @@ function StoryWorkspace({ id }: { id: string }) {
         <title>{`${data.title || id} · ReelGen studio`}</title>
       </Head>
       <StoryHeader story={data} />
+      <MakeRunPanel storyId={id} />
       <div className="grid items-start gap-6 md:grid-cols-[220px_minmax(0,1fr)]">
         <StepRail story={data} selected={step.name} />
         <StepPanel key={step.name} story={data} step={step} editable={furthest?.name === step.name} />

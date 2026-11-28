@@ -26,7 +26,7 @@
         },
         "E79": {
           "agrees": 0.05,
-          "contradicts": 0.62
+          "contradicts": 0.6
         }
       }
     },
@@ -44,17 +44,17 @@
       "contradicts": [],
       "status": "new",
       "match_p": {
-        "P05": {
-          "agrees": 0.36,
-          "contradicts": 0.01
-        },
-        "P13": {
-          "agrees": 0.31,
+        "E41": {
+          "agrees": 0.3,
           "contradicts": 0.0
         },
-        "E41": {
-          "agrees": 0.37,
-          "contradicts": 0.01
+        "E79": {
+          "agrees": 0.33,
+          "contradicts": 0.04
+        },
+        "E108": {
+          "agrees": 0.32,
+          "contradicts": 0.0
         }
       }
     },
@@ -73,11 +73,11 @@
       "status": "new",
       "match_p": {
         "P05": {
-          "agrees": 0.38,
-          "contradicts": 0.0
+          "agrees": 0.43,
+          "contradicts": 0.01
         },
         "E09": {
-          "agrees": 0.33,
+          "agrees": 0.37,
           "contradicts": 0.01
         }
       }
@@ -98,7 +98,7 @@
       "match_p": {}
     }
   ],
-  "jev_tokens": 116026,
+  "jev_tokens": 195241,
   "extract": {
     "model": "claude-opus-5-5",
     "seconds": 26.2,
@@ -106,5 +106,5 @@
     "attempts": 2,
     "left_out": []
   },
-  "matched": "2026-11-21T21:51:19+05:30"
+  "matched": "2026-11-26T05:33:15+05:30"
 }

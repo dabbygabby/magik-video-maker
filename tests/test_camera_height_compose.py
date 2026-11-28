@@ -129,8 +129,10 @@ def test_the_page_is_the_one_the_code_before_this_change_made(job, tmp_path, rul
         pytest.skip(f"the composer of {BEFORE_0041} no longer runs against today's modules: {e}")
     composer.assemble(job, cfg, copy.deepcopy(PLAN2), copy.deepcopy(bible), creative2(), tmp_path / "new")
     # later additions that every page carries and that have nothing to do with heights: the twist card's style
-    # (channels-and-sharing, 26 Nov)
-    later = lambda s: re.sub(r"\n *\.card\.twist[^}]*\}", "", s)  # noqa: E731
+    # (channels-and-sharing, 26 Nov); the sticker's dark default ink and the gesture names on every page (27 Nov)
+    later = lambda s: re.sub(r',"gestures":\[[^\]]*\]', "",  # noqa: E731
+                             re.sub(r"\n *\.card\.(?:twist|send_after|vote)[^}]*\}", "", s)
+                             .replace(".sticker { color:#1b130d; ", ".sticker { "))
     assert later((tmp_path / "old/index.html").read_text()) == later((tmp_path / "new/index.html").read_text())
 
 

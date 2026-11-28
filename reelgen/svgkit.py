@@ -1,6 +1,7 @@
 """SVG contract for generated characters: validation, id prefixing, inlining. Pure stdlib."""
 from __future__ import annotations
 
+import math
 import re
 import xml.etree.ElementTree as ET
 
@@ -560,3 +561,151 @@ def fg_confinement_problems(bboxes: dict, width: float = 1296, frac: float = 0.1
         probs.append(f"#fg-right starts at x={bb[0]:.0f}; it must stay within the outer {frac * 100:.0f}% "
                      f"(x > {width - lim:.0f}). Shrink it or move it to the edge")
     return probs
+
+
+# ------------------------------------------------------------------ repairs made in code instead of a redraw
+# Each rewrites only what its check rejects and leaves every drawn shape as it is. They run inside the drawing checks
+# (design._draw), so a repaired drawing is checked again like any other.
+
+def _mul(a: tuple, b: tuple) -> tuple:
+    return (a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3],
+            a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5])
+
+
+_ID = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+
+
+def _transform(value: str | None) -> tuple:
+    """An SVG transform list as one matrix (a, b, c, d, e, f)."""
+    m = _ID
+    for name, args in re.findall(r"([a-zA-Z]+)\s*\(([^)]*)\)", value or ""):
+        v = [float(x) for x in re.findall(r"-?\d*\.?\d+(?:[eE][-+]?\d+)?", args)]
+        if name == "translate" and v:
+            t = (1, 0, 0, 1, v[0], v[1] if len(v) > 1 else 0)
+        elif name == "scale" and v:
+            t = (v[0], 0, 0, v[1] if len(v) > 1 else v[0], 0, 0)
+        elif name == "rotate" and v:
+            a = math.radians(v[0])
+            t = (math.cos(a), math.sin(a), -math.sin(a), math.cos(a), 0, 0)
+            if len(v) >= 3:
+                t = _mul(_mul((1, 0, 0, 1, v[1], v[2]), t), (1, 0, 0, 1, -v[1], -v[2]))
+        elif name == "matrix" and len(v) == 6:
+            t = tuple(v)
+        else:
+            continue
+        m = _mul(m, t)
+    return m
+
+
+def _apply(m: tuple, x: float, y: float) -> tuple[float, float]:
+    return m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]
+
+
+HAND_MIN_REACH = 40       # the hand must sit at least this far from the shoulder pivot
+
+
+def guess_hands(text: str) -> dict[str, tuple[float, float]]:
+    """For each of #arm-l / #arm-r without a data-hand: the palm, taken as the centre of the arm's circle or ellipse
+    furthest from its shoulder pivot (this style draws a hand as one), in viewBox units like data-pivot. Arms with no
+    pivot, or no circle or ellipse clearly away from the shoulder, are left out."""
+    try:
+        root = _parse(text)
+    except ET.ParseError:
+        return {}
+    found: dict[str, dict] = {}
+
+    def walk(el, m, arm, held):
+        m = _mul(m, _transform(el.get("transform")))
+        if el.get("id") in ("arm-l", "arm-r") and not parse_xy(el.get("data-hand")):
+            arm = el.get("id")
+            found[arm] = {"pivot": _pivot(el), "pts": []}
+        elif arm and el.get("id"):
+            held = True            # a named group inside the arm is a thing it holds (a phone, a rabbit), not the hand
+        if arm and not held and _local(el.tag) in ("circle", "ellipse") and not _hidden(el):
+            try:
+                found[arm]["pts"].append(_apply(m, float(el.get("cx") or 0), float(el.get("cy") or 0)))
+            except ValueError:
+                pass
+        for ch in el:
+            walk(ch, m, arm, held)
+
+    walk(root, _ID, None, False)
+    out = {}
+    for arm, f in found.items():
+        if not f["pts"] or not f["pivot"]:
+            continue
+        px, py = f["pivot"]
+        x, y = max(f["pts"], key=lambda p: math.hypot(p[0] - px, p[1] - py))
+        if math.hypot(x - px, y - py) >= HAND_MIN_REACH:
+            out[arm[-1]] = (round(x), round(y))
+    return out
+
+
+def _open_tag(text: str, gid: str):
+    return re.search(rf"""<g\b[^>]*?\bid=["']{re.escape(gid)}["'][^>]*?(/?)>""", text)
+
+
+def add_missing_hands(text: str) -> tuple[str, list[str]]:
+    """Add data-hand="x y" to an arm that has none (guess_hands); returns (svg, what was added). Only the arm's
+    opening tag changes."""
+    notes = []
+    for side, (x, y) in guess_hands(text).items():
+        m = _open_tag(text, f"arm-{side}")
+        if not m:
+            continue
+        end = m.end() - (2 if m.group(1) else 1)
+        text = text[:end] + f' data-hand="{x:g} {y:g}"' + text[end:]
+        notes.append(f"#arm-{side} data-hand set to {x:g} {y:g} (the centre of its hand)")
+    return text, notes
+
+
+def _group_span(text: str, gid: str) -> tuple[int, int] | None:
+    """(end of the group's opening tag, start of its closing tag) for <g id=gid>...</g>; None if self-closing."""
+    m = _open_tag(text, gid)
+    if not m or m.group(1):
+        return None
+    depth, pos = 1, m.end()
+    for t in re.finditer(r"<(/?)g\b[^>]*?(/?)>", text[pos:]):
+        if t.group(1):
+            depth -= 1
+        elif not t.group(2):
+            depth += 1
+        if depth == 0:
+            return pos, pos + t.start()
+    return None
+
+
+FG_FIT_MAX = 40.0        # a foreground edge at most this far over its limit is narrowed in code, not redrawn
+FG_FIT_MIN_SCALE = 0.85
+
+
+def fit_fg(text: str, bboxes: dict, width: float = 1296, frac: float = 0.18, tol: float = 2.0,
+           max_over: float = FG_FIT_MAX) -> tuple[str, dict, list[str]]:
+    """A #fg-left / #fg-right that reaches a little past the outer `frac` of the width (fg_confinement_problems) is
+    narrowed horizontally about its outer edge until it ends at the limit: its children are wrapped in one
+    <g transform="matrix(k 0 0 1 e 0)">, so the group itself keeps no transform (the kit moves it). Returns (svg, the
+    new bboxes, notes). An overshoot over `max_over`, or one needing more than 15% narrowing, is left to the check."""
+    lim = frac * width
+    out, notes = dict(bboxes), []
+    for gid in ("fg-left", "fg-right"):
+        bb = bboxes.get(gid)
+        if not bb or bb[2] <= 0:
+            continue
+        x0, x1 = bb[0], bb[0] + bb[2]
+        if gid == "fg-left":
+            over, anchor, target, k = x1 - lim, x0, lim, (lim - x0) / (x1 - x0)
+        else:
+            over, anchor, target, k = (width - lim) - x0, x1, width - lim, (x1 - (width - lim)) / (x1 - x0)
+        if over <= tol or over > max_over or k < FG_FIT_MIN_SCALE:
+            continue
+        span = _group_span(text, gid)
+        if span is None:
+            continue
+        k = math.floor(k * 1000) / 1000           # round down: never end past the limit
+        e = round(anchor * (1 - k), 2)
+        a, b = span
+        text = text[:a] + f'<g transform="matrix({k:g} 0 0 1 {e:g} 0)">' + text[a:b] + "</g>" + text[b:]
+        nx0, nx1 = anchor + k * (x0 - anchor), anchor + k * (x1 - anchor)
+        out[gid] = [nx0, bb[1], nx1 - nx0, bb[3]]
+        notes.append(f"#{gid} narrowed to {k:g}x about x={anchor:.0f} (it reached {over:.0f} past x={target:.0f})")
+    return text, out, notes

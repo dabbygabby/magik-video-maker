@@ -307,6 +307,80 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > (studio stories and terminal series) are never retold. The creator approves on the studio's Weekly plan page and an
 > approved idea becomes a story (channel defaults, format, mechanic, brief), nothing run. `library/channel_plans/`.
 
+> Decided 2026-11-26 (templates, ADR 0048, docs/templates.md): the creator picks winning reels and each is read once
+> into a **template**, its skeleton (hook type and shape, want, beats with times, open loops, climax, ending, ask,
+> on-screen devices, measured pace; `reelgen/templates.py`, `prompts/template_read.md`, `library/templates/<id>/`,
+> studio Templates page, `reelgen template add`). A writers'-room story whose channel has templates is written on them
+> (`from_templates`, `template`): three takes each on one template, the writer follows the chosen skeleton beat by beat
+> with an original world and lines (`room_t_*` prompts), the judge compares it to the reel and lists anything copied.
+> The rules for these stories come only from the templates (kind dimension `writer`: classic | room | template; rules
+> `tpl.*`, rulebook v24); face-first and the faces-in-20-s storyboard rules no longer apply to them. Asks go where the
+> winners put them: none, a send line as text after the end (`send_after` card), or a spoken yes/no vote only when
+> the next part follows it (split `vote` card); no follow outro, no twist card. The weekly plan pitches ideas on named
+> templates instead of forcing test formats. Channels without templates are unchanged.
+
+> Decided 2026-11-27 (a reel in under ten minutes, round one, ADR 0049): the animation's page errors go only to the
+> parts that cause them and unloadable fonts are replaced in code; a part whose prompt is unchanged keeps its
+> animation (`compose_reuse`), and `s6_compose.rebuild_page` rebuilds the page with no model call. The storyboard's
+> answer is repaired in code before it is checked (`plan.json` `repairs`), a retry asks only for the failing shots,
+> fidgets are on by default and unplayable gestures are swapped (`acting.playable`). `story.json` is written under a
+> lock (`stories.update_raw`); model calls share one limit per process (`llm_max_concurrent`). The part's copy of the
+> drawings is synced before animating and rendering (`s4_bible.sync_kit`). The music bed follows the story's genre and
+> a series keeps its bed. `scripts/reel_timing.py <story>` shows where a reel's time went.
+
+> Decided 2026-11-27 (a reel in under ten minutes, round two, ADR 0050): `reelgen make-it <story>` (and
+> `POST /api/stories/{id}/make`) takes a story from an approved script to the rendered file in one process, as a graph
+> of nodes that each start when their inputs exist (`reelgen/studio/make_run.py`, `make_nodes.py`; `run.json`; running
+> again keeps what is still valid). Approving the bible draws the missing cast fronts in the background
+> (`run_cast_early`). The storyboard plans on provisional sizes and is restaged without a model call when drawings
+> land (`plan_raw.json`, `s5_plan.restage`); its answer is the short form code expands (`plan_answer: slim`,
+> `plan_split: scenes` is off). A pose, view, prop side or low/high drawing is drawn only when a plan uses it, side by
+> side; `draw_effort` sets the thinking per kind of drawing. Animation is `write_shots` + `assemble_and_check`; shots
+> whose drawings are not final are written after restaging. Sound is `prepare_sound` + `mix_sound`. Headless calls
+> poll instead of watching files (they waited minutes for macOS's file-event service). Measured: a 57 s reel with two
+> new characters and a new place took 19 min, then 11 min 19 s; a story with nothing drawn before (four characters,
+> three places) takes 9 min 13 s from locked words (directing 82 s, run 7 min 51 s), with places at medium thinking and
+> a place's low/high angle no longer waiting for other places (`set_heights`, `set_heights_late`).
+
+> Decided 2026-11-27 (a story's own numbers): a story may carry its own rule numbers in `settings` (story.json;
+> `stories.own_settings`, applied last in `story_cfg`, only numbers the config already has), so a change can be tried
+> on one reel before it becomes a rule. First use: the close, fast opening tried in the "Dadi Ke Niyam" reels
+> (`teen-seeti`, `nakhun`: captions 116 px, shots at most 3 s). It is a test, not a rule: see
+> `reports/reel-breakdowns/winners-vs-flops.md` for why.
+
+> Decided 2026-11-27 (right the first time, round one, ADR 0051): staging sets the camera of every close-up and
+> medium so the main subject's measured face reaches a target share of the frame (rule `storyboard.framing-sizes`,
+> rulebook v29: close-up 0.20, medium 0.10 / 0.085 / 0.075 for one / two / three people, a medium cuts a standing
+> figure at 0.8, zoom up to 3.0; `reelgen/faces.py` measures faces with the heads); a listener ends mostly in or out
+> of the frame; a shot that cannot reach its target says why (`framing_note`); wide shots, inserts and shots with no
+> cast are unchanged. The shot writer is told the settled camera and puts cards in a screen layer (`k.toScreen`). A
+> disguised speaker is the subject as the figure on screen. A shot that styled an element and never drew it is mended
+> in code (a class found nowhere is still asked again). The studio has a "Make it" button and the run's live timeline
+> on the story page. Measured: the same words went from one 8.1 s opening picture and small figures to eight pictures
+> in 20 s and faces that fill the frame, in 9 min 5 s from locked words.
+
+> Decided 2026-11-27 (the opening's pace, rulebook v28): the series storyboard's `series_shot_min/max` are rule
+> numbers (defaults 1.5 / 6 s), and a look (`style.opening` {seconds, picture_max}) or a story's own `settings` may set
+> `opening_seconds` (0 = no rule) and `opening_picture_max`. A picture is a run of shots joined by `continuous` (a
+> continuous whip or crash zoom starts a new one), counted inside the opening only, with 0.3 s slack. The planner is
+> told the numbers (rule `storyboard.opening-pace`, `{{cfg:<key>}}` in a rule's text, left out when the number is 0);
+> after the repairs a picture still too long is asked again once, alone; what is left is cut in code to another framing
+> (close_up <-> medium), not counted toward the scene's cut limit (nor are the planner's cuts inside the opening). The
+> planner's character list says where each rigged character's gestures play (`gestures_play`).
+
+> Decided 2026-11-28 (fewer follow-up calls, a shorter sound search; ADR 0049 addendum): what the storyboard's
+> follow-up calls asked that needs no creative choice is repaired in code: a too-long shot with a crash zoom, a whip
+> or a held prop is split (the move stays in the first half); of two big moves at once the shot's subject keeps its
+> move, else the line's speaker, else the earlier one; a late reaction is moved earlier and held; one kneeler a head
+> and a free kneeler slides clear; a framing-only cut over a scene's limit becomes a camera move. The opening's one
+> re-ask goes out with the fix round when both are known. Sound preparation searches in a burst (at most 55 a minute,
+> `freesound_searches_per_minute`), halves a description's shorter variants instead of trying each, skips a query
+> holding all the words of one that found nothing, and downloads the picks in the background
+> (`sound_prefetch_background`). A story's family (`cast_from`, through a world; `reelgen/studio/sound_family.py`)
+> lends its bed, and a room tone only to a scene of the same place that reads alike (`sound_family_match` 0.5).
+> Measured on a quick story: press to file 101 -> 76 s, sound preparation 137 -> 72 s, ready 139 -> 117 s (now the kit
+> plan and one new set angle, not sound).
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

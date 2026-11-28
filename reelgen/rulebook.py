@@ -30,7 +30,7 @@ from typing import Any
 from reelgen.config import ROOT
 
 FOLDER = ROOT / "rules" / "rulebook"
-SOURCES = ("creator", "channel_data", "research", "reel_study")
+SOURCES = ("creator", "channel_data", "research", "reel_study", "template_reels")
 STEPS = ("script", "hooks", "retention", "cast", "storyboard", "voices", "sound", "animation")
 STATUSES = ("active", "retired")
 # how hard a rule is: "must" = a hard check that sends a script back, "should" = guidance the writer balances against a
@@ -38,14 +38,15 @@ STATUSES = ("active", "retired")
 STRENGTHS = ("must", "should", "idea")
 STRENGTH_NOTES = {"should": " *(Aim for this, but a clear story that makes sense comes first.)*",
                   "idea": " *(Optional idea: use it only where it fits.)*"}
-KIND_DIMS = ("format", "production", "language", "genre")
+WRITERS = ("classic", "room", "template")
+KIND_DIMS = ("format", "production", "language", "genre", "writer")
 # the reel study's names (examples/reel-study/game/anatomy.py), so a lesson and a story speak the same words
 FORMATS = ("list", "story", "explainer", "demo", "skit", "opinion", "news", "other")
 PRODUCTIONS = ("animation", "talking_head", "voiceover_broll", "screen_recording", "acted_skit", "text_only", "mixed")
 LANGUAGES = ("hinglish", "english", "hindi")
 GENRES = ("horror", "mystery", "tech", "business", "finance", "education", "science", "comedy", "drama", "lifestyle",
           "health", "news", "other")
-VOCAB = {"format": FORMATS, "production": PRODUCTIONS, "language": LANGUAGES, "genre": GENRES}
+VOCAB = {"format": FORMATS, "production": PRODUCTIONS, "language": LANGUAGES, "genre": GENRES, "writer": WRITERS}
 
 
 def genres() -> tuple[str, ...]:
@@ -75,6 +76,10 @@ MEASURES = {"proof_s": "retention", "words_per_s": "retention", "turns_per_min":
             "words_per_caption": "animation", "caption_band_y": "animation", "caption_text_height": "animation"}
 PASSES = ("at_least_low", "at_most_high", "within", "is_true")
 SLOT = re.compile(r"\{\{rules:([A-Za-z0-9_.\-]+)\}\}")
+# a config number inside a rule's text ("{{cfg:opening_seconds}}"): filled from the step's config when the prompt is
+# expanded; a placement that names a number the config does not set (missing, 0 or off) is left out, so a rule can
+# speak only to the reels whose config asks for it. The colon keeps it out of a prompt's own {{variables}}.
+CFG = re.compile(r"\{\{cfg:([A-Za-z_][A-Za-z0-9_]*)\}\}")
 
 
 def _now() -> str:
@@ -192,7 +197,8 @@ def applies(r: dict, kind: dict | None) -> bool:
     if not kind:
         return True
     want = r.get("kinds") or {}
-    return all(not want.get(d) or kind.get(d) in want[d] for d in KIND_DIMS)
+    # a kind without a writer (old stored kinds) counts as the writers' room
+    return all(not want.get(d) or ((kind.get(d) or ("room" if d == "writer" else None)) in want[d]) for d in KIND_DIMS)
 
 
 def specificity(r: dict) -> int:
@@ -231,13 +237,34 @@ def _weighed(text: str, strength: str) -> str:
     return first.rstrip() + note + sep + rest
 
 
-def section_text(book: dict, section: str, kind: dict | None = None) -> str:
+def _cfg_value(v) -> str | None:
+    """A config value as rule text, None when it is not set (missing, 0, off or empty)."""
+    if v is None or v is False or v == "" or (isinstance(v, (int, float)) and not isinstance(v, bool) and v == 0):
+        return None
+    if isinstance(v, float):
+        return f"{v:g}"
+    return str(v)
+
+
+def fill_cfg(text: str, cfg: dict | None) -> str | None:
+    """A placement's text with its {{cfg:<key>}} numbers filled from `cfg`; None when one of them is not set there
+    (then the placement is left out)."""
+    if "{{cfg:" not in text:
+        return text
+    vals = {k: _cfg_value((cfg or {}).get(k)) for k in CFG.findall(text)}
+    if any(v is None for v in vals.values()):
+        return None
+    return CFG.sub(lambda m: vals[m.group(1)], text)
+
+
+def section_text(book: dict, section: str, kind: dict | None = None, cfg: dict | None = None) -> str:
     sections = book.get("sections") or {}
     if section not in sections:
         return ""     # a slot newer than this version (the prompts follow the draft; a test checks the slots)
-    placed = sorted(((p.get("order", 0), r["id"], _weighed(p["text"], r.get("strength", "must")))
+    placed = sorted(((p.get("order", 0), r["id"], _weighed(t, r.get("strength", "must")))
                      for r in active(book, kind)
-                     for p in r.get("placements") or [] if p["section"] == section))
+                     for p in r.get("placements") or [] if p["section"] == section
+                     for t in [fill_cfg(p["text"], cfg)] if t is not None))
     sec = sections[section]
     if not placed:
         return ""
@@ -247,12 +274,13 @@ def section_text(book: dict, section: str, kind: dict | None = None) -> str:
     return text + sec.get("after", "")
 
 
-def expand(text: str, book: dict | None = None, kind: dict | None = None) -> str:
-    """Fill every `{{rules:<section>}}` slot of a prompt with that section's active rules for this kind of reel."""
+def expand(text: str, book: dict | None = None, kind: dict | None = None, cfg: dict | None = None) -> str:
+    """Fill every `{{rules:<section>}}` slot of a prompt with that section's active rules for this kind of reel (and
+    their {{cfg:<key>}} numbers from `cfg`)."""
     if "{{rules:" not in text:
         return text
     book = book if book is not None else current()
-    return SLOT.sub(lambda m: section_text(book, m.group(1), kind), text)
+    return SLOT.sub(lambda m: section_text(book, m.group(1), kind, cfg), text)
 
 
 def step_prompts(step: str, book: dict, kind: dict | None = None) -> list[tuple[str, str]]:
@@ -272,12 +300,14 @@ def settings(book: dict | None = None, kind: dict | None = None) -> dict[str, An
     return out
 
 
-def kind_of(fmt: str | None, production: str | None, language: str | None, genre: str | None = None) -> dict:
+def kind_of(fmt: str | None, production: str | None, language: str | None, genre: str | None = None,
+            writer: str | None = None) -> dict:
     """A reel's kind; unknown or missing parts fall back to story, animation and Hinglish (what ReelGen makes today)."""
     return {"format": fmt if fmt in FORMATS else "story",
             "production": production if production in PRODUCTIONS else "animation",
             "language": language if language in LANGUAGES else "hinglish",
-            "genre": genre if genre else None}
+            "genre": genre if genre else None,
+            "writer": writer if writer in WRITERS else "room"}
 
 
 def for_kind(cfg: dict, kind: dict, book: dict | None = None) -> dict:

@@ -52,6 +52,12 @@ def audience(cfg: dict, inp: dict | None = None) -> str:
     return str((inp or {}).get("audience") or cfg.get("audience") or DEFAULT_AUDIENCE).strip()
 
 
+def template_mode(inp: dict | None) -> bool:
+    """A story written on winning reels' skeletons (docs/templates.md): its input names templates or one template."""
+    i = inp or {}
+    return bool(i.get("templates") or i.get("template"))
+
+
 def kind_text(kind: dict | None) -> str:
     k = kind or {}
     return f"{k.get('format', 'story')} ({k.get('production', 'animation')}, {k.get('language', 'hinglish')})"
@@ -136,8 +142,11 @@ def chosen_take(takes: dict | None) -> dict:
 
 
 def take_text(t: dict) -> str:
-    return (f"{t.get('title', '')}\n\n{t.get('story', '')}\n\nThe point: {t.get('point', '')}\n"
-            f"What the viewer leaves with: {t.get('value', '')}\nWho they send it to: {t.get('send_to', '')}")
+    out = (f"{t.get('title', '')}\n\n{t.get('story', '')}\n\nThe point: {t.get('point', '')}\n"
+           f"What the viewer leaves with: {t.get('value', '')}\nWho they send it to: {t.get('send_to', '')}")
+    if t.get("map"):
+        out += f"\nThe skeleton it follows: {t['map']}"
+    return out
 
 
 def speaker_names(words: dict) -> dict[str, str]:

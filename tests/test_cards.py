@@ -107,3 +107,35 @@ def test_outro_html_and_cards_skip():
     h = composer._outro_html(plan)
     assert 'id="card-outro" class="card outro"' in h and "Follow &lt;3" in h
     assert composer._outro_html({"cards": []}) == ""
+
+
+_TL = [{"start": 0.3, "end": 1.4, "scene": "a", "i": 0}, {"start": 1.6, "end": 5.0, "scene": "a", "i": 1},
+       {"start": 6.0, "end": 8.0, "scene": "a", "i": 2}]
+
+
+def _tp(kind, **extra):
+    vote = {"question": "Kya sahi?", "yes": "HAAN", "no": "NAHI"}
+    return {"template": "t1", "hook_text": "", "cta_text": "x", "cta_kind": "send", "twist": {"text": "T", "scene": "a", "line": 1},
+            "outro_text": "Follow", "scenes": [{"id": "a", "lines": [{"beat": ""}, {"beat": ""}, {"beat": "cta" if kind == "spoken_vote" else ""}]}],
+            "ask": {"kind": kind, "text": "Bhejo dost ko" if kind == "send_text_after" else "", "vote": vote if "vote" in kind else None}} | extra
+
+
+def test_template_cards_per_ask_kind():
+    c = plan_cards(_tp("send_text_after"), _TL, 12.0)
+    assert c == [{"kind": "send_after", "text": "Bhejo dost ko", "start": 8.15, "end": 12.0}]
+    c = plan_cards(_tp("text_vote", hook_text="H"), _TL, 12.0)
+    assert [x["kind"] for x in c] == ["hook", "vote"] and c[1]["start"] == 8.15 and c[1]["end"] == 12.0
+    assert (c[1]["yes"], c[1]["no"], c[1]["comment"]) == ("HAAN", "NAHI", "COMMENT KARO")
+    c = plan_cards(_tp("spoken_vote", language="english"), _TL, 12.0)
+    assert c == [{"kind": "vote", "question": "Kya sahi?", "yes": "HAAN", "no": "NAHI", "comment": "COMMENT YOUR ANSWER",
+                  "start": 6.0, "end": 12.0}]
+    assert plan_cards(_tp("none"), _TL, 12.0) == []
+    assert plan_cards(_tp("send_text_after"), _TL, 8.5)[0]["start"] == 7.5      # at least 1 s remains
+
+
+def test_new_cards_markup():
+    html = composer._cards_html({"cards": [
+        {"kind": "send_after", "text": "A <b>", "start": 1, "end": 2},
+        {"kind": "vote", "question": "Q?", "yes": "Y", "no": "N", "comment": "COMMENT KARO", "start": 1, "end": 2}]})
+    assert 'id="card-send_after"' in html and "A &lt;b&gt;" in html
+    assert 'class="vh vy">Y<' in html and 'class="vh vn">N<' in html and "COMMENT KARO" in html

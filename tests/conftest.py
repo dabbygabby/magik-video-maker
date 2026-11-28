@@ -27,3 +27,9 @@ def _no_real_study_sound(monkeypatch, tmp_path_factory):
     empty = tmp_path_factory.mktemp("no-study")
     monkeypatch.setattr(sound_profile, "STUDY_RUNS", empty / "runs")
     monkeypatch.setattr(sound_profile, "STUDY_JOBS", empty / "jobs")
+
+
+@pytest.fixture(autouse=True)
+def _own_sound_cache(monkeypatch, tmp_path_factory):
+    """Freesound answers and files are cached once per machine; a test must never read or fill the real cache."""
+    monkeypatch.setenv("REELGEN_SOUND_CACHE", str(tmp_path_factory.mktemp("sound-cache")))

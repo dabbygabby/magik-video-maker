@@ -302,3 +302,127 @@ def run(job: Job, cfg: dict) -> None:
     bible["model"] = model
     bible["source"] = {"video": job.video, "transcript": job.transcript}
     job.write_json("bible.json", bible)
+
+
+# ---------------------------------------------------------------------------------------------------- kit sync
+# A part's job folder keeps its own copy of the story's drawings (made by `_reuse` when the storyboard is planned).
+# `sync_kit` brings that copy up to date without a model call, so a redrawn set, prop or character reaches the reel.
+
+SYNC_DIRS = ("characters", "props", "sets")
+SYNC_SUFFIXES = (".svg", ".json")                # drawings and rig files; previews (.png) and logs stay behind
+GEO_KEYS = ("viewbox", "ground", "ground_y", "horizon_y", "grip")
+GEO_MARK = "kit_geometry.json"                   # written when a sync changes what the staging was built on
+
+
+def _sha1(path: Path) -> str | None:
+    import hashlib
+    try:
+        return hashlib.sha1(path.read_bytes()).hexdigest()
+    except OSError:
+        return None
+
+
+def _replace_file(src: Path, dst: Path) -> None:
+    """Write a new file and rename it over `dst`: a hook variant's hard link to the old file keeps the old bytes
+    instead of being written through (so a variant's sync never changes the main's drawing)."""
+    import os
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_name(f".{dst.name}.sync-tmp")
+    shutil.copyfile(src, tmp)
+    os.replace(tmp, dst)
+
+
+def _merge(kit, job):
+    """The kit's value wins; whatever only the part added (its own fields, entries and drawings) is kept."""
+    if isinstance(kit, dict) and isinstance(job, dict):
+        out = {k: _merge(v, job[k]) if k in job else v for k, v in kit.items()}
+        out.update({k: v for k, v in job.items() if k not in kit})
+        return out
+    if (isinstance(kit, list) and isinstance(job, list)
+            and all(isinstance(x, dict) and "id" in x for x in kit + job)):
+        by_job = {x["id"]: x for x in job}
+        have = {x["id"] for x in kit}
+        return [_merge(x, by_job[x["id"]]) if x["id"] in by_job else x for x in kit] \
+            + [x for x in job if x["id"] not in have]
+    return kit
+
+
+def _geometry(node, path: str = "") -> dict[str, dict]:
+    """The numbers staging was built on, for every drawing entry of a bible, by a stable path."""
+    out: dict[str, dict] = {}
+    if isinstance(node, dict):
+        if isinstance(node.get("svg"), str):
+            sig = {k: node[k] for k in GEO_KEYS if k in node}
+            rig = node.get("rig") if isinstance(node.get("rig"), dict) else {}
+            sig.update({f"rig.{k}": rig[k] for k in ("bbox", "head_bbox") if k in rig})
+            out[path or "."] = sig
+        for k, v in node.items():
+            out.update(_geometry(v, f"{path}.{k}" if path else str(k)))
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            key = v.get("id") if isinstance(v, dict) and isinstance(v.get("id"), str) else i
+            out.update(_geometry(v, f"{path}[{key}]"))
+    return out
+
+
+def sync_kit(job: Job, design_dir: Path | None = None) -> dict:
+    """Bring the job folder's drawings and bible up to date with the story's design folder (content hashes, so an
+    unchanged file is not rewritten). No model call. Returns what changed:
+    {"sets": [...], "props": [...], "characters": [...], "bible": bool, "geometry_changed": [...]}.
+    Drawings only the part has (low/high camera sets, prop sides, drawings from below) and fields only its bible has
+    are kept. `geometry_changed` names drawings whose size, ground line or head box moved: the storyboard's staging
+    is no longer valid for them (also saved as `kit_geometry.json`, see `geometry_block`)."""
+    import json
+    import os
+    out: dict = {"sets": [], "props": [], "characters": [], "bible": False, "geometry_changed": []}
+    if design_dir is None:
+        if not job.bible:
+            return out
+        design_dir = _abs(job.bible).parent
+    design_dir = Path(design_dir)
+    kit_path = design_dir / "bible.json"
+    if not kit_path.is_file():
+        return out
+    for sub in SYNC_DIRS:
+        base = design_dir / sub
+        if not base.is_dir():
+            continue
+        for f in sorted(base.rglob("*")):
+            if not f.is_file() or f.suffix not in SYNC_SUFFIXES or f.name.startswith(("_", ".", "preview_")):
+                continue
+            dst = job.dir / f.relative_to(design_dir)
+            if _sha1(f) != _sha1(dst):
+                _replace_file(f, dst)
+                out[sub].append(str(f.relative_to(base)))
+    kit = json.loads(kit_path.read_text())
+    old = json.loads(job.path("bible.json").read_text()) if job.path("bible.json").is_file() else {}
+    merged = _merge(kit, old)
+    for k in ("previews", "reused_from"):          # the part's own: its previews, and where its bible came from
+        if k in old:
+            merged[k] = old[k]
+    if merged != old:
+        tmp = job.dir / ".bible.sync-tmp"
+        tmp.write_text(json.dumps(merged, indent=2, ensure_ascii=False))
+        os.replace(tmp, job.path("bible.json"))
+        out["bible"] = True
+    if old:
+        before, after = _geometry(old), _geometry(merged)
+        out["geometry_changed"] = sorted(p for p, sig in after.items() if p in before and before[p] != sig)
+    if out["geometry_changed"]:
+        job.write_json(GEO_MARK, {"changed": out["geometry_changed"]})
+    return out
+
+
+def geometry_block(job: Job) -> list[str]:
+    """Drawings a sync changed the size or ground of after the storyboard was staged; empty once the plan was written
+    again (staged on the new drawings)."""
+    import json
+    mark, plan = job.path(GEO_MARK), job.path("plan.json")
+    if not mark.is_file():
+        return []
+    if plan.is_file() and plan.stat().st_mtime_ns > mark.stat().st_mtime_ns:
+        return []
+    try:
+        return list(json.loads(mark.read_text()).get("changed") or [])
+    except ValueError:
+        return []

@@ -56,7 +56,8 @@ SOUND_PLAN = "sound_plan.json"
 MAKING_TIMEOUT = 3 * 3600      # a variant "making" for longer than this was left by a worker that died
 # what a variant job does not inherit from the part's job (rebuilt, or about the main's own state)
 SKIP = {"llm", "composition", "iterations", "qa", "picture_frames", "picture.json", "render.json", "variant.json",
-        "compose_parts", "compose.json", "voice_measure.json", "sound_measure.json", "job.json"}
+        "compose_parts", "compose.json", "voice_measure.json", "sound_measure.json", "job.json",
+        "compose_shots.json", "video.json"}
 COPY_DIRS = {"voice", "sound"}  # written into by the voicing and the mix: real copies, never hard links
 
 
@@ -288,46 +289,103 @@ def _compose(job: Job, main_job: Job, cfg: dict, reused: dict[str, float], note:
         ctx = shot_context(plan, settings, pid) if kind == "shot" else {}
         return composer.part_problems(kind, pid, part, **ctx)
 
+    part_warnings: list[dict[str, Any]] = []
+
+    def warn(key: str, fallback: str, reason: str) -> None:
+        part_warnings.append({"part": key, "fallback": fallback, "reason": reason[:600], "rejected": None})
+        step(f"{key}: {fallback}")
+
     def ask(sid):
         i = shot_ids.index(sid)
         v = s6_compose.shot_variables(base, plan, bible, i, (settings.get(plan["shots"][i].get("setting")) or {}).get("html", ""), cfg)
-        return s6_compose._ask_part(llm, "s6_shot", v, s6_compose.SHOT_SCHEMA, cfg, "shot", sid, problems, None, note=note)
+        try:
+            res = s6_compose._ask_part(llm, "s6_shot", v, s6_compose.SHOT_SCHEMA, cfg, "shot", sid, problems, None,
+                                       note=note)
+            if res[1].get("mended"):
+                warn(f"shot {sid}", s6_compose.MENDED, res[1]["mended"])
+            return res
+        except Exception as e:  # noqa: BLE001 - one bad shot plays salvaged or plain, as on the main path
+            probs = getattr(e, "problems", []) or []
+            data, how = s6_compose.salvage_part("shot", sid, getattr(e, "data", None), probs, problems)
+            warn(f"shot {sid}", "played with empty stand-ins for the elements it looks up" if how == "stubbed"
+                 else "played plain", "; ".join(probs) or str(e) or e.__class__.__name__)
+            return data, {"seconds": 0, "attempts": 0, "fallback": how,
+                          "answered": getattr(e, "data", None) is not None}
 
     step(f"Animating {len(opening)} opening shot(s), reusing {len(reused)}")
     from concurrent.futures import ThreadPoolExecutor
     calls = len(opening)
     with ThreadPoolExecutor(max_workers=max(1, min(int(cfg.get("compose_workers", 8)), len(opening) or 1))) as ex:
         answers = list(ex.map(ask, opening))
-    for sid, (data, _meta) in zip(opening, answers):
+    if opening and all(m.get("fallback") and not m.get("answered") for _d, m in answers):
+        # every call failed without an answer: that is the model (limit, backend, network), not one bad shot
+        raise StageError("No opening shot could be asked: " + "; ".join(w["reason"] for w in part_warnings[:3]))
+
+    def put(sid: str, data: dict[str, Any]) -> None:
         entry = next(x for x in creative["shots"] if x["id"] == sid)
         entry.update({k: data.get(k, "") for k in ("props", "fg", "fx", "js")})
+        _old, rest = composer.css_of_shot(creative.get("css", ""), sid)
+        creative["css"] = (rest + "\n" + (data.get("css") or "")).strip() if (data.get("css") or "").strip() else rest
+
+    for sid, (data, _meta) in zip(opening, answers):
         if (data.get("css") or "").strip():
             creative["css"] = (creative.get("css", "") + "\n" + data["css"]).strip()
+        entry = next(x for x in creative["shots"] if x["id"] == sid)
+        entry.update({k: data.get(k, "") for k in ("props", "fg", "fx", "js")})
+
+    def shot_part(sid: str) -> dict[str, Any]:
+        entry = next(x for x in creative["shots"] if x["id"] == sid)
+        css, _rest = composer.css_of_shot(creative.get("css", ""), sid)
+        return {**{k: entry.get(k, "") for k in ("props", "fg", "fx", "js")}, "css": css}
+
+    def blame(errs: list[dict]) -> tuple[dict[str, list[str]], list[str]]:
+        all_parts = {f"shot {sid}": shot_part(sid) for sid in shot_ids}
+        all_parts.update({f"setting {k}": v for k, v in settings.items()})
+        return s6_compose._error_parts(errs, shot_ids, list(settings), parts=all_parts, plan=plan,
+                                       page=project / "index.html")
+
+    def opening_targets(by: dict[str, list[str]], glob: list[str]) -> dict[str, list[str]]:
+        groups = {k: v for k, v in s6_compose.fix_targets(by, glob, shot_ids).items()
+                  if k.startswith("shot ") and k[5:] in opening}
+        if not groups and glob and not by:   # the main passed this check and only the opening is new: theirs
+            groups = {f"shot {sid}": list(glob) for sid in opening}
+        return groups
 
     project, dur = job.path("composition"), float(plan.get("duration") or 0)
     rounds, errors, warnings = 0, [], []
+    by: dict[str, list[str]] = {}
+    glob: list[str] = []
     max_rounds = int(cfg.get("compose_fix_rounds", 2))
     for rnd in range(max_rounds + 1):
         rounds = rnd
         composer.assemble(job, cfg, plan, bible, creative, project, shifts=reused)
         errors, warnings = render.findings(render.check(cfg, project, timeout=render.scaled_timeout(300, dur, 4)))
-        if not errors or rnd == max_rounds:
+        if not errors:
             break
-        by, glob = s6_compose._error_parts(errors, shot_ids, list(settings))
-        groups = {k: v for k, v in by.items() if k.startswith("shot ") and k[5:] in opening}
-        if not by and glob:            # the main passed this check and only the opening is new: the error is theirs
-            groups = {f"shot {sid}": [] for sid in opening}
-        groups = {k: v + glob for k, v in groups.items()}
-        if not groups:
-            break                      # the errors are not in a shot this variant wrote: re-asking cannot fix them
+        by, glob = blame(errors)
+        groups = opening_targets(by, glob)
+        if not groups or rnd == max_rounds:
+            break                      # nothing this variant wrote is blamed (re-asking cannot fix it), or no rounds left
         creative, _done, failed = s7_qa.redo_parts(llm, cfg, kit, creative, groups)
         calls += len(groups)
-        if failed:
-            raise StageError(f"Couldn't fix shot {failed[0]['part']}: {failed[0]['reason']}")
+        for f in failed:               # a failed fix keeps the version it was asked to fix
+            step(f"Couldn't fix {f['part']}, kept the version before: {str(f['reason'])[:160]}")
+    if errors:
+        # what the check still blames among the opening shots plays plain, then the page is checked once more
+        blamed = [k for k in opening_targets(by, glob) if k in by]
+        if blamed and not any(s6_compose._is_runtime(x) for x in glob):
+            for key in blamed:
+                put(key[5:], s6_compose.plain_part("shot", "; ".join(by[key])[:300]))
+                warn(key, "played plain", "page check: " + "; ".join(by[key]))
+            rounds += 1
+            composer.assemble(job, cfg, plan, bible, creative, project, shifts=reused)
+            errors, warnings = render.findings(render.check(cfg, project, timeout=render.scaled_timeout(300, dur, 4)))
     if errors:
         raise StageError("The variant's composition still has errors: " + "; ".join(s6_compose._problem_lines(errors)[:5]))
     job.write_json("creative_r0.json", creative)
-    meta = {"variant": True, "rounds": rounds, "errors": _brief(errors), "warnings": _brief(warnings),
+    meta = {"variant": True, "rounds": rounds, "errors": _brief(errors),
+            "warnings": [{"code": "part_fallback", "selector": w["part"], "message": f"{w['fallback']}: {w['reason']}"}
+                         for w in part_warnings if w["fallback"] != s6_compose.MENDED] + _brief(warnings), "part_warnings": part_warnings,
             "asked": opening, "reused": reused, "calls": calls, "reel_kind": cfg.get("reel_kind")}
     job.write_json("compose.json", meta)
     return meta
@@ -511,6 +569,59 @@ def _platform_cuts(story_id: str, part: int, folder: Path, base: Path, cfg: dict
     return out
 
 
+def _rebuild_page(job: Job, cfg: dict) -> None:
+    """Assemble the page again from the newest saved animation code with the current plan, bible, audio and drawings
+    (no model call). One small seam so tests can stub it. A hook variant's code runs on the main's timeline, so it
+    keeps its `reused` shifts."""
+    meta = stories.read_json(job.path("compose.json")) or {}
+    shifts = meta.get("reused") if meta.get("variant") else None
+    fn = getattr(s6_compose, "rebuild_page", None)       # written by the animation step; until then assemble directly
+    if fn is not None and not shifts:
+        fn(job, cfg)
+        return
+    _, creative = s7_qa.latest_creative(job)
+    plan, bible = job.read_json("plan.json"), job.read_json("bible.json")
+    project = job.path("composition")
+    composer.assemble(job, cfg, plan, bible, creative, project, shifts=shifts or None)
+    errors, _warnings = render.findings(render.check(cfg, project, timeout=render.scaled_timeout(
+        300, float(plan.get("duration") or 0), 4)))
+    if errors:
+        raise StageError("The rebuilt page has errors: " + "; ".join(s6_compose._problem_lines(errors)[:5]))
+
+
+def _page_inputs(job: Job) -> list[Path]:
+    """Every file the page was built from, in the job folder: the plan, the bible, the mixed audio, the saved
+    animation code and each drawing the bible points at."""
+    from reelgen.stages import s4_bible
+    files = [job.path(n) for n in ("plan.json", "bible.json", "audio.wav")]
+    files += list(job.dir.glob("creative_r*.json")) + list(job.dir.glob("creative_qa*.json"))
+    if job.path("bible.json").is_file():
+        files += [job.path(r) for r in set(s4_bible._svg_refs(job.read_json("bible.json")))]
+    return [f for f in files if f.is_file()]
+
+
+def ensure_page_current(folder: Path, cfg: dict, step: Step) -> bool:
+    """Before a render: bring the job's drawings up to date with the story's kit and rebuild the page when any of its
+    inputs is newer than it. Returns True when the page was rebuilt. A drawing whose size or ground changed after the
+    storyboard was staged is refused (the staging is wrong for it) instead of rendered silently."""
+    from reelgen.stages import s4_bible
+    job = Job.load(folder.name)
+    page = folder / "composition" / "index.html"
+    changed = s4_bible.sync_kit(job)
+    bad = s4_bible.geometry_block(job)
+    if bad:
+        raise stories.Conflict(
+            "These drawings changed size or ground line since the storyboard was staged: " + ", ".join(bad[:6])
+            + (f" and {len(bad) - 6} more" if len(bad) > 6 else "") + ". Stage the storyboard again, then animate.")
+    born = page.stat().st_mtime_ns
+    if not (any(changed[k] for k in ("sets", "props", "characters")) or changed["bible"]
+            or any(f.stat().st_mtime_ns > born for f in _page_inputs(job))):
+        return False
+    step("The drawings, sound or plan changed since the page was built: rebuilding it")
+    _rebuild_page(job, cfg)
+    return True
+
+
 def render_video(story_id: str, part: int, index: int | None, cfg: dict, step: Step) -> Path:
     """Render the main video (index None) or a variant to `work/<job>/<job>.mp4`; `render.json` records it."""
     if part not in {int(p["part"]) for p in _script_parts(story_id)}:
@@ -524,14 +635,25 @@ def render_video(story_id: str, part: int, index: int | None, cfg: dict, step: S
     step(f"Rendering {folder.name}")
     stories.write_json(folder / "render.json", {"status": "rendering", "started_at": _now()})
     try:
-        res = render.render(cfg, folder / "composition", out, timeout=render.scaled_timeout(900, dur, 10))
-        verify = render.verify_output(res["path"], dur, cfg)
+        ensure_page_current(folder, cfg, step)
+        # the animation step renders the page alongside its check: that MP4 is used while the page is unchanged
+        made = s6_compose.video_current(Job.load(folder.name), out) if hasattr(s6_compose, "video_current") else None
+        if made and made.get("verify"):
+            step("The video made with the animation shows this page: using it")
+            res, verify = {"path": out, "seconds": 0.0, "reused": True}, made["verify"]
+        else:
+            res = render.render(cfg, folder / "composition", out, timeout=render.scaled_timeout(900, dur, 10))
+            verify = render.verify_output(res["path"], dur, cfg)
     except Exception as exc:
         stories.write_json(folder / "render.json", {"status": "failed", "error": " ".join(str(exc).split())[:600],
                                                     "made_at": _now()})
         raise
     record = {"status": "done", "made_at": _now(), "made_ts": time.time(), "path": f"{folder.name}/{out.name}",
               "output": f"{folder.name}/{out.name}", "seconds": round(float(res["seconds"]), 1), "verify": verify}
+    if res.get("reused"):
+        record["reused_video"] = True
+    # the video is ready before its platform cuts (the cuts are re-encodes): show it, then add the cuts
+    stories.write_json(folder / "render.json", record)
     record.update(_platform_cuts(story_id, part, folder, out, cfg, step))
     stories.write_json(folder / "render.json", record)
     step("Rendered")

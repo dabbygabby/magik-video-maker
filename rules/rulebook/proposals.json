@@ -1,6 +1,6 @@
 {
- "last_version": 7,
- "made_at": "2026-11-21T21:57:28+05:30",
+ "last_version": 10,
+ "made_at": "2026-11-26T05:37:19+05:30",
  "failed_version": null,
  "proposals": [
   {
@@ -1013,6 +1013,161 @@
    ],
    "edited": {},
    "decided_at": "2026-11-22T02:30:00+05:30"
+  },
+  {
+   "id": "p18-20261126T052637",
+   "lesson": {
+    "id": "P18",
+    "kind": "pattern",
+    "aspect": "language",
+    "applies_to": "all",
+    "text": "When one narrator speaks, do not stop for a dramatic pause before the payoff. Say [the payoff line] straight on from the line before it, and let emphasis and the picture change mark it.",
+    "target": "pause before the payoff at most 0.4 s",
+    "evidence": "most: 37 of 48 reels",
+    "support": 48
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "No dramatic pause before the payoff",
+   "section": "s0_script.structure",
+   "text": "- **No pause before the payoff.** When one narrator tells the part, the [REVEAL] line follows straight on from the line before it, in the same scene: no dramatic silence, no trailing \"...\" and no delivery like \"long pause\" or \"slow, after a beat\" before it. Let the reveal stand out through its `delivery` (one leaned-on word, a sudden lift in the voice) and through its picture (the punch-in, the number slamming on screen), never through a gap.",
+   "kinds": {
+    "format": [
+     "list",
+     "story",
+     "explainer",
+     "demo",
+     "opinion",
+     "news",
+     "other"
+    ]
+   },
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "voices",
+    "id": "P18",
+    "measure": "pause_before_payoff_s",
+    "unit": "",
+    "pass": "at_most_high",
+    "row": {
+     "low": 0,
+     "high": 0.4,
+     "median": 0,
+     "n": 48
+    }
+   },
+   "recommendation": "approve",
+   "why": "Right now nothing stops a script from putting a dramatic pause before the reveal. For example, a reveal that starts a new scene gets a 0.45 s gap. In 37 of 48 winning reels, the narrator said the payoff straight on, with a pause of 0.4 s or less, and let emphasis and the picture mark it. This new rule leaves out skits, since their comic pauses are a separate lesson, and a voices-step check flags pauses over 0.4 s. The lesson gives only that 0.4 s limit, so the check's median is a placeholder (0), not a measured value. A 'sudden' delivery's extra gap still lands right at the limit. The guess mechanic's held beat comes from the picture, not a silence in the voice. I recommend approving it.",
+   "overturns_your_decision": false,
+   "status": "open",
+   "made_at": "2026-11-26T05:26:37+05:30",
+   "came_back": "",
+   "steps": [
+    "script",
+    "voices"
+   ]
+  },
+  {
+   "id": "p17-20261126T053719",
+   "lesson": {
+    "id": "P17",
+    "kind": "pattern",
+    "aspect": "sound",
+    "applies_to": "all",
+    "text": "Let the voice carry the reel. Use no music, or keep any music bed under the voice. Use few sound effects, and do not place them on the turns.",
+    "target": "music never louder than the voice; under 2 sound effects per 10 s; sound effects on at most 10% of turns",
+    "evidence": "most: 42 of 53 reels",
+    "support": 53
+   },
+   "action": "change",
+   "target": "sound.turn-hits",
+   "target_title": "A sound hit on every turn and reveal",
+   "before": [],
+   "title": "Let the voice carry it: few sound hits, not on turns",
+   "section": "studio_sound_plan.hits",
+   "text": "  **Let the voice carry the reel.** Sound effects are rare: fewer than 2 every 10 s, kept for the moments that need them (the reveal, a jump in place or time, a scare). A turn is carried by the voice and the picture, not by a hit: at most 1 turn in 10 gets one. The music bed always stays under the voice.",
+   "kinds": {},
+   "settings": [
+    {
+     "key": "turn_hits",
+     "value": false,
+     "before": true,
+     "label": "A sound hit on every turn and reveal line",
+     "unit": "",
+     "step": "sound"
+    }
+   ],
+   "check": {
+    "engine": "measure",
+    "step": "sound",
+    "id": "P17",
+    "measure": "hit_on_turn_share",
+    "unit": "",
+    "pass": "at_most_high",
+    "row": {
+     "low": 0,
+     "high": 0.1,
+     "median": 0,
+     "n": 53
+    }
+   },
+   "recommendation": "approve",
+   "why": "Right now every turn gets a sound hit. That rule came from a general research report, not from your own numbers, and your own retention data found turns made no difference either way. Most winning reels in the study (42 of 53, across every format) let the voice carry the reel, used fewer than 2 sound effects every 10 s and almost never put one on a turn. I recommend approving this, which switches off the automatic turn hit. The sound step's 'one hit per line' wording will then need loosening so most lines can go without a hit.",
+   "overturns_your_decision": false,
+   "status": "open",
+   "made_at": "2026-11-26T05:37:19+05:30",
+   "came_back": "",
+   "steps": [
+    "sound"
+   ]
+  },
+  {
+   "id": "n17-20261126T053719",
+   "lesson": {
+    "id": "N17",
+    "kind": "number",
+    "aspect": "",
+    "applies_to": "all",
+    "text": "Music-only moments are louder than the speech by",
+    "target": "middle half -4.6 dB to -0.45 dB",
+    "evidence": "median -1.9 dB on 23 reels",
+    "support": 23
+   },
+   "action": "add",
+   "target": null,
+   "target_title": "",
+   "before": [],
+   "title": "Music comes up to just under the voice in the gaps",
+   "section": "studio_sound_plan.music",
+   "text": "- **In the gaps, the music comes up.** Where the voice pauses and only music plays, the bed rises to just under the level of the speech: about 0.5 to 4.5 dB quieter than the voice (measured: middle half -4.6 to -0.45 dB, median -1.9, 23 reels), never louder than the voice and never so low the reel goes dead. Pick a bed that still sounds good brought up that far.",
+   "kinds": {},
+   "settings": [],
+   "check": {
+    "engine": "measure",
+    "step": "sound",
+    "id": "N17",
+    "measure": "music_level_db",
+    "unit": "dB",
+    "pass": "within",
+    "row": {
+     "low": -4.6,
+     "high": -0.45,
+     "median": -1.9,
+     "n": 23
+    }
+   },
+   "recommendation": "approve",
+   "why": "No rule sets how loud the music is when nobody is talking. Your mix keeps it about 8 dB under the voice the whole time, so those gaps probably sound flat. In 23 winning reels, music-only moments sat only about 2 dB under the speech (middle half -4.6 to -0.45 dB). This adds a measured check so we can see where our mix lands. The evidence is moderate: only 23 reels, and the spread was wide. I recommend approving it and adjusting the mix levels only if the check keeps flagging them.",
+   "overturns_your_decision": false,
+   "status": "open",
+   "made_at": "2026-11-26T05:37:19+05:30",
+   "came_back": "You rejected this on 2026-11-22 when 15 reels or checks backed it; now 23.",
+   "steps": [
+    "sound"
+   ]
   }
  ],
  "covered": [
@@ -1090,21 +1245,6 @@
    "rule": "script.turn-chain",
    "rule_title": "A turn every 5-8 seconds",
    "note": "Your rules already ask for a turn every 5-8 s, which works out to about 7-12 turns a minute, and check R11 catches gaps over 8 s. That is stricter than this lesson's 4 turns a minute."
-  },
-  {
-   "lesson": {
-    "id": "P10",
-    "kind": "pattern",
-    "aspect": "ending_ask",
-    "applies_to": "all",
-    "text": "End within a few seconds of the payoff on either one short ask (comment [keyword] or follow for [next part]) or a punchline. Never recap the body.",
-    "target": "ask at most 6 s",
-    "evidence": "most: 23 of 36 reels",
-    "support": 36
-   },
-   "rule": "hooks.cta",
-   "rule_title": "Write the closing call to action",
-   "note": "The reel already ends on one short ask right after the reveal (check R8 keeps it under 3 s), with no recap. The 'comment keyword' and 'follow' asks this lesson mentions are banned on purpose: Instagram treats them as engagement bait, and sends rank higher. Lesson E07 also found winning reels never use 'comment keyword'. Keep your rule."
   },
   {
    "lesson": {
@@ -1438,21 +1578,6 @@
   },
   {
    "lesson": {
-    "id": "P05",
-    "kind": "pattern",
-    "aspect": "on_screen_text",
-    "applies_to": "all",
-    "text": "Keep text on screen almost the whole reel. Caption the spoken words in small chunks of 1-4 words, white with a shadow, about two-thirds down the frame. Add labels on cards and a headline for the promise or section. In a skit, caption whole lines near the top instead.",
-    "target": "text on at least 90% of seconds; 1-4 caption words at once; captions about 60-75% down the frame",
-    "evidence": "nearly all: 36 of 38 reels",
-    "support": 38
-   },
-   "rule": "animation.caption-style",
-   "rule_title": "How captions are chunked, look and move",
-   "note": "Every spoken word is already captioned in chunks of at most 4 words (caption_max_words = 4), bold with a stroke and shadow, in a band in the lower-middle of the frame, plus stickers, cards and a hook card. That covers text on screen almost all the time. The skit variant (whole lines at the top) is not a kind ReelGen makes."
-  },
-  {
-   "lesson": {
     "id": "P08",
     "kind": "pattern",
     "aspect": "visuals",
@@ -1468,21 +1593,6 @@
   },
   {
    "lesson": {
-    "id": "P17",
-    "kind": "pattern",
-    "aspect": "sound",
-    "applies_to": "all",
-    "text": "Let the voice carry the reel: no music, or only a brief sting. If a music bed runs, keep it under the voice, and don't count on sound effects to mark the turns.",
-    "target": "music under at most 10% of the speech, or at least 2 dB below the voice",
-    "evidence": "about half: 21 of 38 reels",
-    "support": 38
-   },
-   "rule": "sound.mix-levels",
-   "rule_title": "Sound mix levels, ducking and fades",
-   "note": "The lesson's target is music under at most 10% of the speech, or at least 2 dB below the voice. Your mix already puts the bed at -24 dB against a -16 LUFS voice and ducks it while the voice speaks, so it is far more than 2 dB below. The part about not relying on sound effects held in only about half the reels (21 of 38), which is weaker than the research decision behind your turn hits, so keep the hits."
-  },
-  {
-   "lesson": {
     "id": "N24",
     "kind": "number",
     "aspect": "",
@@ -1495,6 +1605,36 @@
    "rule": "storyboard.scenes-continuous",
    "rule_title": "Scenes play as continuous moments",
    "note": "Winning reels cut 1.5 to 3.6 times per 10 s. Your parts have 3-5 scene transitions plus one or two hard cuts per scene, which comes to about 5-13 cuts in a 30-40 s part, the same range. Camera reframes then add more picture changes, and study.n07 already checks those. Nothing to change."
+  },
+  {
+   "lesson": {
+    "id": "P05",
+    "kind": "pattern",
+    "aspect": "on_screen_text",
+    "applies_to": "all",
+    "text": "Keep text on screen almost the whole reel. Caption the spoken words in small chunks of 1-4 words, white with a shadow or a dark box, about two-thirds down the frame. Add labels on cards and a headline for the promise or section. In a skit, caption whole lines near the top instead.",
+    "target": "text on at least 90% of seconds; 1-4 caption words at once; captions about 60-75% down the frame",
+    "evidence": "nearly all: 41 of 48 reels",
+    "support": 48
+   },
+   "rule": "study.n28",
+   "rule_title": "Caption words on screen at once",
+   "note": "Your captions already follow this lesson. They show every spoken word in chunks of at most 4 words (caption_max_words = 4), with a stroke, a shadow and a dark box behind them. Measured checks (N28 for words per caption, N29 for where captions sit at 54-72% down the frame) already keep them in the winning range. Because the narration runs almost the whole reel, text is on screen for nearly every second, and the hook card, stickers and cards add the labels and headline. Only the skit tip about putting captions near the top is new, and the lesson gives no separate evidence for it, so nothing needs to change."
+  },
+  {
+   "lesson": {
+    "id": "P10",
+    "kind": "pattern",
+    "aspect": "ending_ask",
+    "applies_to": "all",
+    "text": "End within a few seconds of the payoff on one of three things: one short ask (comment [keyword], follow for [next part], or share with [a friend who…]), a punchline, or a 1-4 word sign-off. Never recap the body.",
+    "target": "close at most 6 s after the payoff",
+    "evidence": "most: 33 of 48 reels",
+    "support": 48
+   },
+   "rule": "script.reveal-last",
+   "rule_title": "Biggest reveal is the last line",
+   "note": "Your rules already end the reel right on its payoff. The biggest reveal is the last line (also measured by check R9), the last spoken line must belong to the story with no recap or ask, and after it comes only the 2-second 'Follow for Part N' black screen or a short silent card (check R8 keeps the ask under 3 s). That closes well inside the lesson's 6 seconds after the payoff, so nothing needs to change."
   }
  ],
  "no_step": [

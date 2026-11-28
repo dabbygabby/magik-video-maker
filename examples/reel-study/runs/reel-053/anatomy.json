@@ -1,0 +1,515 @@
+{
+  "reel": "reel-053",
+  "version": 1,
+  "made": "2026-11-26T05:33:01+05:30",
+  "model": "claude-opus-5-5",
+  "seconds": 55.4,
+  "cost_usd": 0.3057,
+  "screenshots_sent": 39,
+  "format": "story",
+  "production": "animation",
+  "genre": "horror",
+  "measured": {
+    "duration_s": 38.38,
+    "words": 136,
+    "words_per_second": 3.54,
+    "words_per_second_by_third": [
+      3.83,
+      2.97,
+      3.83
+    ],
+    "first_word_s": 0.24,
+    "hook_words": "सुनो आधी रात को अगर कोई तुम्हारे दरवाजे पर दस्तक",
+    "words_in_first_3s": 10,
+    "silences": 1,
+    "longest_silence_s": 0.76,
+    "silent_share": 0.02,
+    "silent_tail_s": 0.08,
+    "speakers": 3,
+    "speaker_switches": 5,
+    "sound_tags": [],
+    "language": "hin",
+    "picture": {
+      "seconds": 39,
+      "big_changes": 23,
+      "change_seconds": [
+        2,
+        4,
+        5,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        20,
+        22,
+        23,
+        25,
+        27,
+        29,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "changes_per_10s": 5.9,
+      "longest_still_s": 1,
+      "mean_difference": 28.6
+    }
+  },
+  "read": {
+    "format": "story",
+    "format_detail": "Narrated Hindi village horror tale with AI-style illustrated animation, a warning from an old woman as a cold open, voiced dialogue for the witch",
+    "production": "animation",
+    "genre": "horror",
+    "topic": "A bloody witch (chudail) knocks on village doors on new-moon nights and kills a couple who see her",
+    "audience": "Hindi-speaking viewers who like short supernatural horror stories",
+    "hook": {
+      "said": "सुनो, आधी रात को अगर कोई तुम्हारे दरवाजे पर दस्तक दे तो भूल कर भी दरवाजा मत खोलना।",
+      "on_screen": "",
+      "picture": "Frightened old village woman at night, then pointing at a dark wooden door, then close-up of her terrified face",
+      "type": "direct_you",
+      "promise": "A scary story about why you must never open the door to a midnight knock",
+      "promise_clear_at": 5
+    },
+    "first_proof": {
+      "t": 8.2,
+      "what": "Narrator names the bloody witch who knocks on doors every new-moon night, shown walking down the village lane and reaching a door"
+    },
+    "beats": [
+      {
+        "t0": 0,
+        "t1": 5,
+        "role": "hook",
+        "what": "Old woman warns: never open the door to a midnight knock",
+        "picture": "Old woman, then pointing at door, then close-up of her face"
+      },
+      {
+        "t0": 5,
+        "t1": 10.7,
+        "role": "story",
+        "what": "In a Maharashtra village a bloody witch knocks every new-moon night",
+        "picture": "Witch walks down night lane, shadow on door, clawed hand on door"
+      },
+      {
+        "t0": 10.7,
+        "t1": 13.3,
+        "role": "story",
+        "what": "One night a woman calls at Ramesh's house",
+        "picture": "Ramesh on cot with lantern, sweating close-up"
+      },
+      {
+        "t0": 13.3,
+        "t1": 16.2,
+        "role": "story",
+        "what": "Witch's voice: 'Open the door, I want to come in'",
+        "picture": "Witch's face at door, Ramesh facing door with shadow"
+      },
+      {
+        "t0": 16.2,
+        "t1": 21.7,
+        "role": "turn",
+        "what": "Through the window a beautiful woman with blood dripping from her hair",
+        "picture": "Ramesh at window, witch behind bars, blood dripping hair close-up"
+      },
+      {
+        "t0": 21.7,
+        "t1": 23.1,
+        "role": "story",
+        "what": "Ramesh backs away in fear",
+        "picture": "Ramesh recoils screaming"
+      },
+      {
+        "t0": 23.2,
+        "t1": 26.1,
+        "role": "turn",
+        "what": "Witch: 'If you won't open the door, I'll come from the roof'",
+        "picture": "Snarling fanged witch close-up, then couple looking up at roof"
+      },
+      {
+        "t0": 26.1,
+        "t1": 32.2,
+        "role": "turn",
+        "what": "Wife looks up: witch hangs upside down from the roof, blood from her nails",
+        "picture": "Terrified wife, witch hanging from beam, clawed bloody hands"
+      },
+      {
+        "t0": 32.2,
+        "t1": 35.4,
+        "role": "story",
+        "what": "Next morning villagers find the couple's bodies",
+        "picture": "Daylight, villagers outside the house"
+      },
+      {
+        "t0": 35.4,
+        "t1": 38.4,
+        "role": "payoff",
+        "what": "Blood on wall: 'Tonight, the next house is yours'",
+        "picture": "Clawed hand writing in blood, then wall message with scared villagers"
+      }
+    ],
+    "turns": [
+      {
+        "t": 5.1,
+        "kind": "other",
+        "what": "Switch from warning to narrated story"
+      },
+      {
+        "t": 16.2,
+        "kind": "reveal",
+        "what": "The woman at the door has blood dripping from her hair"
+      },
+      {
+        "t": 23.2,
+        "kind": "escalation",
+        "what": "Witch threatens to come through the roof"
+      },
+      {
+        "t": 28.2,
+        "kind": "reveal",
+        "what": "Witch is already hanging upside down from the roof"
+      },
+      {
+        "t": 32.3,
+        "kind": "twist",
+        "what": "Couple found dead next morning"
+      },
+      {
+        "t": 35.4,
+        "kind": "escalation",
+        "what": "Blood message threatens the next house / the viewer"
+      }
+    ],
+    "payoff": {
+      "t": 35.4,
+      "what": "Blood-written wall message: 'Tonight... the next house is yours!'"
+    },
+    "retention_devices": [
+      {
+        "t": 0.2,
+        "device": "question_to_viewer",
+        "what": "'Listen' plus a direct warning to you"
+      },
+      {
+        "t": 8,
+        "device": "new_visual",
+        "what": "Monster shadow appears on door"
+      },
+      {
+        "t": 13.4,
+        "device": "other",
+        "what": "Separate creepy voice for the witch's lines"
+      },
+      {
+        "t": 20,
+        "device": "reveal",
+        "what": "Close-up of blood dripping from hair"
+      },
+      {
+        "t": 23.2,
+        "device": "cliffhanger_line",
+        "what": "'Then I'll come from the roof'"
+      },
+      {
+        "t": 29,
+        "device": "reveal",
+        "what": "Witch hanging upside down from beam"
+      },
+      {
+        "t": 37,
+        "device": "reveal",
+        "what": "Blood message shown as text on wall"
+      }
+    ],
+    "frames": [
+      {
+        "t": 0,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 1,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 2,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 3,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 4,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 5,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 6,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 7,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 8,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 9,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 10,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 11,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 12,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 13,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 14,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 15,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 16,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 17,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 18,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 19,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 20,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 21,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 22,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 23,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 24,
+        "face": true,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 25,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 26,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 27,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 28,
+        "face": true,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 29,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 30,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 31,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 32,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 33,
+        "face": false,
+        "text": "",
+        "framing": "medium"
+      },
+      {
+        "t": 34,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 35,
+        "face": true,
+        "text": "",
+        "framing": "wide"
+      },
+      {
+        "t": 36,
+        "face": false,
+        "text": "",
+        "framing": "close"
+      },
+      {
+        "t": 37,
+        "face": true,
+        "text": "आज रात... अगला घर तुम्हारा है!",
+        "framing": "wide"
+      },
+      {
+        "t": 38,
+        "face": true,
+        "text": "आज रात... अगला घर तुम्हारा है!",
+        "framing": "wide"
+      }
+    ],
+    "on_screen_text_style": "none",
+    "sound": {
+      "music": "unknown",
+      "sound_effects": "unknown",
+      "voice": "dialogue",
+      "notes": "Three voices: old woman's warning, narrator, and the witch's lines; no sound tags in transcript"
+    },
+    "ending": {
+      "type": "cliffhanger",
+      "last_line": "दीवार पर खून से लिखा था, आज रात अगला घर तुम्हारा है।",
+      "ask": "none",
+      "ask_text": "",
+      "loops": true
+    },
+    "emotions": [
+      "fear",
+      "suspense",
+      "dread",
+      "shock"
+    ],
+    "structure": "Direct warning to the viewer, then folk legend setup, a knock, escalating reveals of the monster, the victims' deaths, and a threatening final line aimed at the viewer",
+    "notable": [
+      "Opens with a character speaking a warning straight to the viewer before the story starts",
+      "Picture changes nearly every second, with a new illustrated shot for each line",
+      "The monster speaks in its own voice, separate from the narrator",
+      "Each reveal is bigger than the last: blood in the hair, a threat about the roof, hanging from the roof, the deaths",
+      "The last line is written on screen in blood and points back at the viewer, which ties into the opening warning"
+    ]
+  },
+  "derived": {
+    "face_share": 0.69,
+    "face_in_first_3s": true,
+    "text_share": 0.05,
+    "text_in_first_3s": false,
+    "framing_changes": 22,
+    "beats": 10,
+    "beat_length_s": 3.83,
+    "roles": {
+      "hook": 1,
+      "story": 5,
+      "turn": 3,
+      "payoff": 1
+    },
+    "turns": 6,
+    "turns_per_min": 9.38,
+    "devices_per_min": 10.94,
+    "promise_clear_s": 5,
+    "first_proof_s": 8.2,
+    "payoff_position": 0.92
+  }
+}

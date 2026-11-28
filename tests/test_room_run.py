@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import copy
 import json
-import subprocess
-from types import SimpleNamespace
 
 from reelgen import llm as llm_mod
 from reelgen.room import common, run, writer
@@ -118,14 +116,13 @@ def test_stops_after_a_passing_first_round(tmp_path, monkeypatch):
 def _cc_args(tmp_path, monkeypatch, web):
     seen = {}
 
-    def fake_run(args, **kw):
+    def fake_run(args, stdin, cwd, env, **kw):
         seen["args"] = args
         ev = {"type": "result", "subtype": "success", "is_error": False, "result": "{}", "structured_output": {"a": 1}}
-        return SimpleNamespace(stdout=json.dumps(ev) + "\n", stderr="", returncode=0)
+        return [ev], "", 0, None
     monkeypatch.setattr(llm_mod.shutil, "which", lambda name: "/bin/claude")
     monkeypatch.setattr(llm_mod, "_dotenv_token", lambda: "tok")
-    monkeypatch.setattr(subprocess, "run", fake_run)
-    monkeypatch.setattr(llm_mod.subprocess, "run", fake_run)
+    monkeypatch.setattr(llm_mod, "_run_cli", fake_run)
     obj = object.__new__(llm_mod.LLM)
     obj.cfg = {}
     obj._call_cc("m", None, {"type": "object"}, 100, None, [{"type": "text", "text": "hi"}], web=web)

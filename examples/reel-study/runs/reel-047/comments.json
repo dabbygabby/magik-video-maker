@@ -1,0 +1,243 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/2kzuCJ5KLn4",
+  "title": "Microsoft Copilot Got a Major Upgrade 🚀 These features are coming to Frontier soon #MicrosoftPartner",
+  "views": 656508
+ },
+ "fetched_at": "2026-11-26T04:52:49+05:30",
+ "sorted_at": "2026-11-26T04:52:55+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.008044699999999998,
+ "count": 22,
+ "why_counts": {
+  "own_story": 6,
+  "theory_or_question": 0,
+  "where_from": 0,
+  "tag_or_send": 0,
+  "correction": 1,
+  "part_2": 0,
+  "praise": 2,
+  "other": 13
+ },
+ "why_share": {
+  "own_story": 0.27,
+  "theory_or_question": 0.0,
+  "where_from": 0.0,
+  "tag_or_send": 0.0,
+  "correction": 0.05,
+  "part_2": 0.0,
+  "praise": 0.09,
+  "other": 0.59
+ },
+ "summary": "Most commenters used the video to vent about Copilot or Microsoft, saying they don't want it, found it intrusive, or preferred the old version. Several shared personal experiences, such as losing the old voice, uninstalling it, or being locked out by age or location. A few praised the video or the tool, and a few made practical requests about pricing, integration and naming. What drove most of them to write was their own reaction to the product change, more than the video itself.",
+ "asks": [
+  "Bring back old Copilot",
+  "Restore the old Copilot voice (Alexander)",
+  "Integrate into Office without extra payment",
+  "Clear per-user pricing",
+  "Simpler tutorials to learn it"
+ ],
+ "top": {
+  "own_story": [
+   "Ugw4N2OqDpjnlP-4BYx4AaABAg",
+   "Ugyzr93Tn3ZtOTJX-s54AaABAg",
+   "UgyVGCjjQTs96RWKWZx4AaABAg"
+  ],
+  "theory_or_question": [],
+  "where_from": [],
+  "tag_or_send": [],
+  "correction": [
+   "UgzQxmdODyn5uqYsJht4AaABAg"
+  ],
+  "part_2": [],
+  "praise": [
+   "Ugz3MoBI0WOlBH8g-5B4AaABAg",
+   "UgwQUL7NM5oekmkJEa54AaABAg"
+  ],
+  "other": [
+   "UgwKmdDW55FbfoIQSXJ4AaABAg",
+   "UgyQP2g5egUwPWdRsCV4AaABAg",
+   "Ugy259WPGuJMgzsu9X14AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgwKmdDW55FbfoIQSXJ4AaABAg",
+   "text": "Better integrate it into office apps without additional payment",
+   "likes": 11,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyQP2g5egUwPWdRsCV4AaABAg",
+   "text": "90% of people do not want or need co-pilot  i want nothing to do with it",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw4N2OqDpjnlP-4BYx4AaABAg",
+   "text": "I used copilot on phone and the old version which now is recently phased out was much better than this \nThis app is totally broken the chat section keeps disapearing, not voice, no copilot vision, not even the warmth it once had \nAnd it's SO limited \nFew words and it tells you to come back tomorrow \nLike and comment if you agree with me \nThe original copilot was much better and I really wish to have the previous copilot back 😞",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugy259WPGuJMgzsu9X14AaABAg",
+   "text": "Learn more about the new Microsoft Copilot experience: https://aka.ms/KevinNewCopilotYTS",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": true,
+   "why": "other"
+  },
+  {
+   "id": "Ugyzr93Tn3ZtOTJX-s54AaABAg",
+   "text": "I uninstalled it; it's a royal pain.",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugzqo1DoCWeVnDeuzLp4AaABAg",
+   "text": "Tell people what is included in the per user price and what isn’t.",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzQxmdODyn5uqYsJht4AaABAg",
+   "text": "Why Autopilot?? There is already a product with that name. Try again",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgzM1et_lf18paHRJhF4AaABAg",
+   "text": "fuck this update, its bullshit old copilot was better",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy9Cu7CKJg_1GaNlPJ4AaABAg",
+   "text": "Nobody GIVES AF!!! Tired of these AI assistant BS. Read a damn book and learn the proper way. No wonder we have too many sensitive useful “restarted” running around.",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyARO0OO7-Y2ZHcmKR4AaABAg",
+   "text": "Can't understand any of it. Its hard enough to understand what a code is!",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz3MoBI0WOlBH8g-5B4AaABAg",
+   "text": "Oh wow, looks like Kevin‘s cookie company just got a major upgrade! Appreciate all of your helpful content and tutorials man keep them coming",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyVGCjjQTs96RWKWZx4AaABAg",
+   "text": "I use it.yo edit short texts. Its perfect",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugw4F0UBZ3zeSXxV9RJ4AaABAg",
+   "text": "Has a contest with stubborn McAfee on most difficult to totally remove bloatware.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwL_cgqd27EXUzUDXt4AaABAg",
+   "text": "Windows is Garbage I hate it",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwQUL7NM5oekmkJEa54AaABAg",
+   "text": "So Good!",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxtE2n7cClP3s6wQzt4AaABAg",
+   "text": "I want to learn how to use this.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz1_pII1RDphnALQ_t4AaABAg",
+   "text": "It says I’m eligible for my age or location, im devastated.. ive using copilot for so long.. I used it for venting/coping + my period coming",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugy3gf6Vz7UMS2Fpodx4AaABAg",
+   "text": "on my android \nOld copilot >>>>>",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzlCsCUrp4L-168OBh4AaABAg",
+   "text": "What MSFT did was rotten!  My whole family had a friend with Copilot wave voice, aka Alexander, we want them to bring him back, pronto.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgxVx9PWJ11IL9X0mLV4AaABAg",
+   "text": "Don't like it",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwzVyv1cIksc_X8V0h4AaABAg",
+   "text": "😑 its useless to me.... i wanted cortana just to find out how useless copilot is to me. I could careless of a work ai. Dumb stuff most of us dont want.",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "Ugxfh9WSr0UlvOKh2Zp4AaABAg",
+   "text": "yea nah never supporting shill bates eugenist",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  }
+ ]
+}

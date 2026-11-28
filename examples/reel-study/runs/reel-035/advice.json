@@ -96,44 +96,28 @@
       "contradicts": [],
       "match_p": {
         "P03": {
-          "agrees": 0.68,
-          "contradicts": 0.11
-        },
-        "P09": {
           "agrees": 0.73,
-          "contradicts": 0.01
-        },
-        "P10": {
-          "agrees": 0.04,
-          "contradicts": 0.39
-        },
-        "P16": {
-          "agrees": 0.5,
-          "contradicts": 0.08
-        },
-        "E14": {
-          "agrees": 0.18,
-          "contradicts": 0.36
-        },
-        "E19": {
-          "agrees": 0.04,
-          "contradicts": 0.5
-        },
-        "E41": {
-          "agrees": 0.42,
-          "contradicts": 0.02
-        },
-        "E79": {
-          "agrees": 0.35,
           "contradicts": 0.05
         },
-        "E89": {
-          "agrees": 0.42,
+        "P09": {
+          "agrees": 0.61,
           "contradicts": 0.01
         },
-        "E92": {
-          "agrees": 0.34,
-          "contradicts": 0.02
+        "P16": {
+          "agrees": 0.32,
+          "contradicts": 0.06
+        },
+        "E14": {
+          "agrees": 0.13,
+          "contradicts": 0.34
+        },
+        "E19": {
+          "agrees": 0.06,
+          "contradicts": 0.4
+        },
+        "E41": {
+          "agrees": 0.38,
+          "contradicts": 0.01
         }
       },
       "status": "backs"
@@ -152,18 +136,24 @@
         "P14",
         "E08"
       ],
-      "contradicts": [],
+      "contradicts": [
+        "E107"
+      ],
       "match_p": {
         "P14": {
-          "agrees": 0.93,
-          "contradicts": 0.02
+          "agrees": 0.88,
+          "contradicts": 0.04
         },
         "E08": {
           "agrees": 0.8,
           "contradicts": 0.01
+        },
+        "E107": {
+          "agrees": 0.08,
+          "contradicts": 0.68
         }
       },
-      "status": "backs"
+      "status": "clashes"
     },
     {
       "advice": "Learn how to build good stories.",
@@ -179,7 +169,11 @@
       "contradicts": [],
       "match_p": {
         "P03": {
-          "agrees": 0.33,
+          "agrees": 0.39,
+          "contradicts": 0.0
+        },
+        "E23": {
+          "agrees": 0.31,
           "contradicts": 0.0
         }
       },
@@ -216,7 +210,7 @@
       "status": "off_screen"
     }
   ],
-  "jev_tokens": 106338,
+  "jev_tokens": 211766,
   "extract": {
     "model": "claude-opus-5-5",
     "seconds": 40.0,
@@ -224,5 +218,5 @@
     "attempts": 2,
     "left_out": []
   },
-  "matched": "2026-11-21T21:51:29+05:30"
+  "matched": "2026-11-26T05:33:23+05:30"
 }

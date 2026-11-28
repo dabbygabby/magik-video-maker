@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 import shutil
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
@@ -18,7 +19,7 @@ from reelgen.job import Job, StageError
 from reelgen.llm import LLM
 from reelgen.stages import s6_compose, s7_qa
 from reelgen.studio import stories
-from reelgen.studio.schemas import AnimationPart, AnimationShot, StoryAnimation
+from reelgen.studio.schemas import AnimationPart, AnimationShot, RetentionCheck, StoryAnimation
 from reelgen.studio.story_storyboard import _pdir, _script_parts, _url
 
 Step = Callable[[str], None]
@@ -45,9 +46,24 @@ def _frame_index(path: Path) -> int:
     return int(m.group(1)) if m else 0
 
 
-def measure_picture(job: Job, cfg: dict) -> dict | None:
+def video_frames(video: Path, times: list[float], fps: float, out_dir: Path) -> list[Path]:
+    """The frames of `video` at whole-frame `times` (exact frame numbers, so the same pictures the page shows at
+    those times), as PNGs in `out_dir`."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    nums = "+".join(f"eq(n\\,{round(t * fps)})" for t in times)
+    p = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-vf", f"select='{nums}'", "-fps_mode", "vfr",
+                        "-start_number", "0", str(out_dir / "frame-%02d.png")], capture_output=True, text=True,
+                       timeout=300)
+    frames = sorted(out_dir.glob("frame-*.png"), key=_frame_index)
+    if p.returncode != 0 or len(frames) != len(times):
+        raise StageError(f"ffmpeg gave {len(frames)} of {len(times)} frames: " + " ".join((p.stderr or "").split())[-300:])
+    return frames
+
+
+def measure_picture(job: Job, cfg: dict, video: Path | None = None) -> dict | None:
     """One frame a second of the part's animation, measured the way the reel study measures a winning reel
-    (`rule_checks.frame_changes`), saved as picture.json with the composition it was measured on. Advice for the
+    (`rule_checks.frame_changes`), saved as picture.json with the composition it was measured on. With `video` (an
+    MP4 of the current page) the frames are read from it with ffmpeg, else the page is snapshotted. Advice for the
     Animation step: a failure here never fails the animation (None, and no picture.json)."""
     index = job.path("composition") / "index.html"
     plan = job.read_json("plan.json") if job.path("plan.json").is_file() else {}
@@ -56,9 +72,18 @@ def measure_picture(job: Job, cfg: dict) -> dict | None:
         return None
     frames_dir = job.path("picture_frames")
     shutil.rmtree(frames_dir, ignore_errors=True)
+    times = [float(t) for t in range(int(dur - 0.05) + 1)]
     try:
-        frames = render.snapshot(cfg, job.path("composition"), [float(t) for t in range(int(dur - 0.05) + 1)],
-                                 frames_dir, timeout=render.scaled_timeout(300, dur, 4))
+        frames = None
+        if video is not None and Path(video).is_file():
+            try:
+                frames = video_frames(Path(video), times, float(cfg.get("fps") or 30), frames_dir)
+            except (StageError, OSError, subprocess.SubprocessError) as e:
+                print(f"[animation] reading frames from {Path(video).name} failed, snapshotting the page: {e}")
+                shutil.rmtree(frames_dir, ignore_errors=True)
+        if frames is None:
+            frames = render.snapshot(cfg, job.path("composition"), times, frames_dir,
+                                     timeout=render.scaled_timeout(300, dur, 4))
         m = rule_checks.frame_changes(sorted(frames, key=_frame_index))
     except Exception as e:  # noqa: BLE001 - advice only
         job.path("picture.json").unlink(missing_ok=True)
@@ -88,14 +113,34 @@ def _animate_part(story_id: str, part: int, cfg: dict, note: str | None, workers
         job.extra["compose_note"] = note
     else:
         job.extra.pop("compose_note", None)
-    job.save()
+    # the page half syncs the drawings too; doing it here first means a drawing whose size or ground line changed
+    # since the storyboard (the shots were staged on the old one) is refused before any animation is paid for
     try:
-        pipeline.stage_module(job, "compose").run(job, part_cfg)
+        s6_compose.sync_drawings(job)
+    except StageError as e:
+        raise ValueError(str(e)) from e
+    # shots whose prompt is unchanged keep their animation; pressing Animate with nothing changed still redoes all
+    job.extra["compose_reuse"] = "auto"
+    job.save()
+    mod = pipeline.stage_module(job, "compose")
+    video = None
+    try:
+        if hasattr(mod, "write_shots") and hasattr(mod, "assemble_and_check"):
+            mod.write_shots(job, part_cfg)
+            # the MP4 is rendered alongside the page check, so the picture is measured from it and Render reuses it
+            want = job.dir / f"{job.id}.mp4" if cfg.get("animate_renders", True) else None
+            video = mod.assemble_and_check(job, part_cfg, video=want).get("video")
+        else:
+            mod.run(job, part_cfg)
     finally:
         job.extra.pop("compose_note", None)
+        job.extra.pop("compose_reuse", None)
         job.save()
     _clear_after(job)
-    measure_picture(job, cfg)
+    if video is not None:
+        measure_picture(job, cfg, video=video)
+    else:
+        measure_picture(job, cfg)
 
 
 def _reanimate_shot(story_id: str, part: int, shot_id: str, cfg: dict, note: str, step: Step) -> None:
@@ -179,6 +224,29 @@ def run_animation(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[s
         raise StageError("Couldn't animate " + "; ".join(errors))
 
 
+def fallback_checks(comp: dict) -> list[RetentionCheck]:
+    """The parts the animation step had to play on a fallback (compose.json `part_warnings`), as warnings on the
+    Animation step: which shot or setting, what it plays instead, and why."""
+    out = []
+    for w in comp.get("part_warnings") or []:
+        if not isinstance(w, dict) or not w.get("part"):
+            continue
+        part = str(w["part"])
+        if w.get("fallback") == "mended":      # plays as written, with elements added: a note, not a warning
+            out.append(RetentionCheck(
+                id=f"compose.mended.{part.replace(' ', '.')}", title=f"{part.capitalize()} mended", status="pass",
+                detail=str(w.get("reason") or "")[:600],
+                why="The animation code looked up an element its markup lacked, so the element was added in code "
+                    "and the shot plays as the model wrote it."))
+            continue
+        out.append(RetentionCheck(
+            id=f"compose.fallback.{part.replace(' ', '.')}", title=f"{part.capitalize()} {w.get('fallback') or 'played plain'}",
+            status="warn", detail=str(w.get("reason") or "")[:600],
+            why="Its animation code kept failing the check, so the shot plays without it (characters, captions and "
+                "camera still play). Redo the shot to try again."))
+    return out
+
+
 def animation_view(story_id: str) -> StoryAnimation:
     out = []
     for p in _script_parts(story_id):
@@ -195,6 +263,7 @@ def animation_view(story_id: str) -> StoryAnimation:
                      for s in plan.get("shots") or []]
             checks = rule_checks.animation_checks(plan, _measured(pdir), plan.get("reel_kind"),
                                                   plan.get("rulebook_version"), cfg=load_config())
+        checks = fallback_checks(comp) + list(checks)
         out.append(AnimationPart(
             part=n, title=p.get("title", ""),
             duration=float(env["duration"]) if isinstance(env, dict) and env.get("duration") is not None else None,

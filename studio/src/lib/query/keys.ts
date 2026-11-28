@@ -25,6 +25,7 @@ export const queryKeys = {
     storyboard: (id: string) => [...queryKeys.stories.all, "storyboard", id] as const,
     animation: (id: string) => [...queryKeys.stories.all, "animation", id] as const,
     sound: (id: string) => [...queryKeys.stories.all, "sound", id] as const,
+    run: (id: string) => [...queryKeys.stories.all, "run", id] as const,
     variants: (id: string) => [...queryKeys.stories.all, "variants", id] as const,
   },
   channels: {

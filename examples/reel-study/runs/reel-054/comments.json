@@ -1,0 +1,874 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/eTieVl-YJWE",
+  "title": "Horror Story of A Scooty | Khooni Monday Horror Story | Scary Pumpkin Horror Story | Horror Stories",
+  "views": 5695488
+ },
+ "fetched_at": "2026-11-26T04:52:48+05:30",
+ "sorted_at": "2026-11-26T04:53:04+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0435302,
+ "count": 100,
+ "why_counts": {
+  "own_story": 1,
+  "theory_or_question": 27,
+  "where_from": 1,
+  "tag_or_send": 0,
+  "correction": 4,
+  "part_2": 0,
+  "praise": 7,
+  "other": 60
+ },
+ "why_share": {
+  "own_story": 0.01,
+  "theory_or_question": 0.27,
+  "where_from": 0.01,
+  "tag_or_send": 0.0,
+  "correction": 0.04,
+  "part_2": 0.0,
+  "praise": 0.07,
+  "other": 0.6
+ },
+ "summary": "Most people wrote to joke about the ghost, such as it wanting a joyride, stealing the scooty, or being a \"scooty lover\". A large group instead explained the video away, saying it was AI, editing, green screen or a remote-controlled scooty. Some pointed out slips like the visible left foot or the edited start sound. Very few shared their own story or showed real fear, so the video drew mocking and debunking more than scared reactions.",
+ "asks": [
+  "Say if it's real or AI",
+  "Explain how the scooty moved",
+  "Where did the ghost get the key?",
+  "Show the visible foot or shadow",
+  "Make more scooty ghost videos"
+ ],
+ "top": {
+  "own_story": [
+   "Ugy15rajPgCI6Ja8V6B4AaABAg"
+  ],
+  "theory_or_question": [
+   "UgypIFz-oHzGeYHiU1Z4AaABAg",
+   "UgxMFGlnFboSitkVJcV4AaABAg",
+   "Ugwvn5TZchYYm-61lsl4AaABAg"
+  ],
+  "where_from": [
+   "UgyWhKSfGJtO5-PM-ih4AaABAg"
+  ],
+  "tag_or_send": [],
+  "correction": [
+   "Ugy0hVX9RqlVcEVPECZ4AaABAg",
+   "UgwiwxZtV9Ck_Uy9Irp4AaABAg",
+   "Ugw5v60iDNROuEkP4cZ4AaABAg"
+  ],
+  "part_2": [],
+  "praise": [
+   "UgyHukIDkliU5e7AfQt4AaABAg",
+   "UgzW1m1-jhCQ92ot_yF4AaABAg",
+   "UgzjSY7ZhLyFSie7Rqd4AaABAg"
+  ],
+  "other": [
+   "UgyS4-XtvOqbIDkwlht4AaABAg",
+   "UgwLjma-mUT-XqSxnil4AaABAg",
+   "UgxFP9hCBHOpQR-75DR4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgyS4-XtvOqbIDkwlht4AaABAg",
+   "text": "Sumsung galaxy ka khel aadmi ko earase     kar diya hoga😂😂😂😂😂",
+   "likes": 119,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwLjma-mUT-XqSxnil4AaABAg",
+   "text": "Bhoot ko scooti chalane ka mnn tha 😂😂😂",
+   "likes": 93,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy0hVX9RqlVcEVPECZ4AaABAg",
+   "text": "Kisi na note kia h k jesy hi scooty start hoti h tw left  side per Pao nazer ata h start hi ma lagta osko remove kerna Bhool gye",
+   "likes": 79,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgxFP9hCBHOpQR-75DR4AaABAg",
+   "text": "Me after reading comments:matlab mujhe darna nhi tha?",
+   "likes": 62,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw3olbQ9P5ksdoopc54AaABAg",
+   "text": "Bhoot ne Chala ke chala gaya",
+   "likes": 53,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwvS4jOcAqQ4JeQJWt4AaABAg",
+   "text": "shaayad bhoot garib hai",
+   "likes": 44,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw8tP5g269oZP95ZX94AaABAg",
+   "text": "Scooty lover ghost😂jarur papa ki pari hogii wo bhoot😂",
+   "likes": 40,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxYYr2Zgeu0Os9YKe94AaABAg",
+   "text": "Vo doremon or Nobita hai transperant cover lga ke😂😂",
+   "likes": 28,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgypIFz-oHzGeYHiU1Z4AaABAg",
+   "text": "Ai ka jamana hai ye! 😂😅",
+   "likes": 27,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxMFGlnFboSitkVJcV4AaABAg",
+   "text": "ये एडिटिंग का कमाल है। आजकल ऐ आई से बनाना और भी आसान है।",
+   "likes": 14,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw86x5mcUJsjjBy3np4AaABAg",
+   "text": "Bhai bhut ke per dard karrahe honge isliye gadi churai😅😅😅😅",
+   "likes": 10,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxqkO176O_8jCXcNj94AaABAg",
+   "text": "Ghost be like:I am transparent let me steal the Scooter😂😂😂😂",
+   "likes": 9,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwvn5TZchYYm-61lsl4AaABAg",
+   "text": "Scooty rimote se bhi cantrol ho shkti he",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw3sApKEaSifR9CnGx4AaABAg",
+   "text": "Bhoot ne socha chaloo scooty  chalate hain raat mein bichari bore horahi hai Khali 😂😂😂😂",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwAeJjyuS_xh0oy33x4AaABAg",
+   "text": "Are bhai Tum purane jamane ke log ho kya digital scooty bike hai remote control mein ho sakta hai Bluetooth nahin hota a digital jamana hai bhai tumhara Dada per Dada ke jamana nahin Hai scooty bhoot chala",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwOdzdnHgF68p4_s-d4AaABAg",
+   "text": "Power of ai😂",
+   "likes": 7,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyHukIDkliU5e7AfQt4AaABAg",
+   "text": "Wa bhai well editor",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxK1pZsuJLrVE0l1z14AaABAg",
+   "text": "AI hai",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugyf7B7UfzUUJ2-aYPd4AaABAg",
+   "text": "AI hai😂😂😂😂😂",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyhqCbtBFYD1SpctnR4AaABAg",
+   "text": "Ai video",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugy3ONrYkhczjXHO-gB4AaABAg",
+   "text": "Scooti ko tarzan le gaya",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzjoygfLoHi5QObddt4AaABAg",
+   "text": "टारझन..... 😂",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzbJHPBco4yVjCKD9V4AaABAg",
+   "text": "Ben stokes lagta bhoot awara gardi karte karte mara tha💀",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy89rqiyNkzUYqUd_J4AaABAg",
+   "text": "Activa  ki atma activate ho gyi 😅",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwiwxZtV9Ck_Uy9Irp4AaABAg",
+   "text": "Editing to mast kari par left foot dikh Gaya\n😅😅😅😅😅😅😅😂😂😂😂😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugwdd0klzm-0ZWuzosd4AaABAg",
+   "text": "Ai hai Bhai 😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyWhKSfGJtO5-PM-ih4AaABAg",
+   "text": "Raigarh duniya aata Hai😮😮😮",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "UgyOfcnuINnbUZO9yr14AaABAg",
+   "text": "Bhoot: Mene tumara scooty chori kar li to tum kya karonge? \nMe: Me video otr rha hoon",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyD1_MecNnQHpV7Hj54AaABAg",
+   "text": "Shabdon mein bhi pata nahin chal raha agar koi Baitha ho to Shadow mein bhi dikh Jata yah asali bhoot Hai Hathon Mein😮",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugx3lWR7CJ0_7SO5PVJ4AaABAg",
+   "text": "Bhoot ride pe nikla hain😅😅😅😅😅😂\n\n\nActiva acitva activa subhe sham bus activa😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzW1m1-jhCQ92ot_yF4AaABAg",
+   "text": "Kya Khatarnak video hai😮😮",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyMm4AMRoAxm6nXiTd4AaABAg",
+   "text": "Yah AI per hai kitna funny horror story hai",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwwswcITT0XtBWE90p4AaABAg",
+   "text": "Bhai sabse badi baat wo scooty khud se chal rhi thi 😱",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugzt_y3YvNMOavVH8QJ4AaABAg",
+   "text": "Yaar sumsung phone ka khel gai bhoot nhi hote hai 😂😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx7tKUJ-YvYCAXRMdd4AaABAg",
+   "text": "Dekho jara bhoot bhi scooty chalane lag gaye aur aap log 😂😂😂 desh pragati 😅😅😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy15rajPgCI6Ja8V6B4AaABAg",
+   "text": "Yea hamari  private  teacher  ki sath bhi hui hai woh ak seocend hand  scooter liya tha par woh jab sab lok so jate tab bo akela chalu ho jate thi",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgyhPhAI65jbEoqTZrJ4AaABAg",
+   "text": "Scooty ka sabi kaha gira para tha",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyEe4KGX2b0UVWfTYd4AaABAg",
+   "text": "Lekin bhoot ko  Scooty ki chabi kha se mili 😅😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxpXE9o-Me1VxQF0MF4AaABAg",
+   "text": "Darjan hai bhai khud chlta hai",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwEwQtaQ0Uyr5QbkGF4AaABAg",
+   "text": "Good depression mein Chala Gaya Hai lahra ke chala raha bahut jyada depression ho gaya kya",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxB9wbrvBtTFOeynyF4AaABAg",
+   "text": "Bhoot : NO\n\nScooty chor :  YES",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzGJUDTC7U6b5i6Qkd4AaABAg",
+   "text": "Duniya mei ai to hota hi nahi hai",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyDqeo-KKkCENutEot4AaABAg",
+   "text": "Momina commetsd boot willa story",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyaREuemj-n6bcCuYt4AaABAg",
+   "text": "Yah Koi match hai kya koi bhoot nahin Hai isko remote Se control Kiya gaya hai😂🎉",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw5v60iDNROuEkP4cZ4AaABAg",
+   "text": "Bhoot ki gadi chalu karne ka sound edited hai but mast the yar😅😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgwAY7rL4z5H_PC91YR4AaABAg",
+   "text": "Is his scooty with nobody it's driving by itself",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxEKRnmvbnu3EiMYhR4AaABAg",
+   "text": "Green screen ka jadu bhai😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzZzo8U4L45svsNBDp4AaABAg",
+   "text": "Relax!! It was Mr. India😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzjSY7ZhLyFSie7Rqd4AaABAg",
+   "text": "My god bahut Dar lag raha hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyBRYfsHzvdGSXCx9h4AaABAg",
+   "text": "Auto pilot mood on hi Rahe gya tha Bhai 😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxceau1RInVfy1jtYB4AaABAg",
+   "text": "AI is getting real day by day",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyCCCyBMXARmpPQ0Et4AaABAg",
+   "text": "Aajkal bhoot bhi scootie chalabe lge",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxFOErjOrcieGbELtB4AaABAg",
+   "text": "Khud ham Raat 2 2 Baje Ramen le Kar ate hai Bhoot bechara 12 Baje Bhi Nahi scooty chala sak ta 😭😭😂😂😂❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwW-58LZW_Fp2n-SlR4AaABAg",
+   "text": "Bahut horror video isliye mere ko dar lagta hai Hamen main Agali bar se",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwsRU1Blu2z1eCu1M14AaABAg",
+   "text": "Vah bhaiya Kitna Achcha editing Kiya Hai😂😂😂😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgxuLY6jtQ3GfDguRgJ4AaABAg",
+   "text": "Vo alag hi level ka banda tha 😅😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx8mzKemhGDdNwC4N54AaABAg",
+   "text": "Bhoot ne skuti chura Li bhai ki 😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz1cLmYjlMuWBQavrF4AaABAg",
+   "text": "God bless you 🙏🙏",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzj5jRMIFWQy4CW_bd4AaABAg",
+   "text": "That was a clear AI",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugwh1SdAE3L8KRqODBh4AaABAg",
+   "text": "Koi bat nh bhooto k pas b Dil hota he 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzjjm90e3i7a-LZMxl4AaABAg",
+   "text": "Bhoot kya scooty bhi nahi chala sakta, uska mann kar raha hoga 😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy9Va1H_AgM_uVe8TV4AaABAg",
+   "text": "😂 क्या पैर सिर्फ मुझे ही दिखा या किसी और को भी 😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgyPgr1Jg097rzRI8Lt4AaABAg",
+   "text": "Jarur ye koi driver bhoot hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzoGuGvGI8XNipXgK94AaABAg",
+   "text": "Bhoot ji scooty ka test drive karne le gye😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzBolXoYF6lyMmSQLZ4AaABAg",
+   "text": "Bhoot ko ice cream khaki thi😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzsFs7MYJvvRPXpPl54AaABAg",
+   "text": "Bhoot ko kahi urgent main jana hoga bhai 😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxyTrqGc9y4NBDrLdF4AaABAg",
+   "text": "Pahli baat to remote control hai vah",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzZ_aVLgz8WiB43S-V4AaABAg",
+   "text": "Bhai ki remote control scooty bhag gayi😂😂😂😂😂😂😂😅😅😅😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwUwKltj5AVh127dvV4AaABAg",
+   "text": "just my blacky friend driving scooty",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzqFwuI07vONCoyEKd4AaABAg",
+   "text": "Bhoot ko ghoomi ghoomi jana tha 😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzVAeAS_LSlzLg-KIR4AaABAg",
+   "text": "bhai escuty ka auto pilot mode on ho gya hoga 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzIvHnQQRu6mOzSDgR4AaABAg",
+   "text": "Bhai pale baat kaise chlo hu😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzjFsvLJ-n_GCNcJ5F4AaABAg",
+   "text": "Taarzan the wonder scooty😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz9fMU8-quqsKqhiNl4AaABAg",
+   "text": "OMG \nHOOOOOOOOOOOO BRO DIL KER RAHA THa bhoot ka",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyxwiysPzyujcIbdFB4AaABAg",
+   "text": "😮  video 📷 kis  nabanai😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwYcnmCHRsZG8kkcxN4AaABAg",
+   "text": "Bhoot long drive pe nikla hai bhai 😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz-Uq_MXq_pvdu1Opd4AaABAg",
+   "text": "Bhoot to scooty😂😂 dhire chala raha tha",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwpfUl5l79RMnRgf5l4AaABAg",
+   "text": "Bhai ye to AI hai 😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugw-UtcCZhhpTXnbGf94AaABAg",
+   "text": "bhoot  chlo kuch tufaani karte hai😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxQm3N63SjcR_a1XsF4AaABAg",
+   "text": "Ha sach h isme iski perchai dikh rahi thi😮😮😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugz7nKlSKy1Mm89R4DZ4AaABAg",
+   "text": "Chor k bhoot ny skooti chura lo 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzCf4KwSQV8dGddyyV4AaABAg",
+   "text": "Wow ai ka jalwa🎉",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwXpv3TrUt5AOxVbOl4AaABAg",
+   "text": "Bhai lagta he ki mera scooty le ke bhagya😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzv4YpIcCXbK8R-NKB4AaABAg",
+   "text": "Bhoot bhaiya kab se scooty chalane Laga😅😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzvuw6IhCFjYUmkvZN4AaABAg",
+   "text": "Bhoot ko bhi scooty calane ka bhoot chad gya 😂😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwLRtH4AFMV4zOyk5t4AaABAg",
+   "text": "अपनी गर्लफ्रेंड को नाइट लोंग ड्राइव पर लेकर गया है भूत😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyqjBYOcq3OdKscYmN4AaABAg",
+   "text": "Bhai dar lagta hai aise wala video",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgznkBOd797N6zpIzLp4AaABAg",
+   "text": "Bhai bahut dangerous hai bhai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzomdLO4rFqYQMJPQJ4AaABAg",
+   "text": "Ai hai bhai dimag laga liya karo 🥀",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgwOJsPSagRAC5Rxqa54AaABAg",
+   "text": "Bhoot kabse chor ban gaya😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyPn_E-kFNsNg6TqKd4AaABAg",
+   "text": "Rat ko koi bhi road par skuti nahi park karta ghar ke niche karta hei😂😂😂😂😂😂😂😅😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugzcc7Uzt9nO0LtA_px4AaABAg",
+   "text": "lagtaa hei bhoot ko driving license mil gayaa",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzYqZ3pxJA2XLNi8K54AaABAg",
+   "text": "Shiva ne remote se bula liya tha😅🤣",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyE3UOqgTLFFB48-hx4AaABAg",
+   "text": "Sayad us bhoot ko aapka gadi pasand he😊😊😊😊, bhaiya gadi dedo😅😅😅😅😅😅😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy23r9IowgwVDPM-cB4AaABAg",
+   "text": "😂😂😂 main  hin bhoot hu",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz-DJkX9RDx1fC21OB4AaABAg",
+   "text": "Wartoman ankho ka dokha h  bhoot sikhna ka mauka h",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzbhUhZkdK5-aiDY5p4AaABAg",
+   "text": "AI ding ding ding shantabai what are AI I love this horror story😂😂😂😂😂😂 what a chalava I love this chalava kya logon Ko pagal banane ka idea lagaya hai nice nice 👍",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugy0hBVkAwbbOw_R_PB4AaABAg",
+   "text": "Vo alag hi level ka bhoot tha 😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgypCW3TFpSD9JToe0x4AaABAg",
+   "text": "God level ai ka kamal hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwA8_B9YyncA4Y1VWV4AaABAg",
+   "text": "Ai he jab chal raha tha to ai ka sach chala",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  }
+ ]
+}

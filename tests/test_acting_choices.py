@@ -317,7 +317,9 @@ def test_plan_schema_offers_speed_size_and_mood():
     ac = _props(s5.PLAN_SCHEMA_V2, "shots", "characters", "acting")
     assert ac["speed"]["enum"] == list(acting.SPEEDS) + ["auto"] and ac["size"]["enum"] == list(acting.SIZES) + ["auto"]
     an = _props(s5.PLAN_SCHEMA_V2, "shots", "characters", "actions")
-    assert an["mood"]["enum"] == list(acting.MOODS) + ["none"] and an["speed"]["enum"] == list(acting.SPEEDS) + ["auto"]
+    # "none" and "" both mean empty (s5_plan.BLANK): the CLI re-asks the whole plan for one refused value
+    assert an["mood"]["enum"] == list(acting.MOODS) + ["none", ""]
+    assert an["speed"]["enum"] == list(acting.SPEEDS) + ["auto", "none", ""]
 
 
 def test_normalize_keeps_walk_mood_and_reach_speed_and_blanks_the_rest():
@@ -360,10 +362,10 @@ def test_the_face_cover_check_runs_only_while_its_rule_is_published(ctx):  # noq
                                             {"t": 1.4, "do": "facepalm_r", "dur": 0.8}])
     ctx["strengths"] = {"storyboard.secondary-action": "must"}
     with pytest.raises(ValueError, match="covers the face"):
-        s5.check_series(copy.deepcopy(plan), ctx)
+        s5.check_series(copy.deepcopy(plan), ctx, repair=False)      # the check itself (code repairs it otherwise)
     ctx["strengths"] = {}
     try:
-        s5.check_series(copy.deepcopy(plan), ctx)
+        s5.check_series(copy.deepcopy(plan), ctx, repair=False)
     except ValueError as e:                  # it may fail for other reasons (a character without a rig can't facepalm)
         assert "covers the face" not in str(e)
 
@@ -375,14 +377,14 @@ def test_the_reveal_check_runs_only_while_its_rule_is_published(ctx):  # noqa: F
     plan = lambda size: _with_acting(good(), 1, "mohit", [{"t": 3.5, "do": "eyes_wide", "dur": 1.0, "size": size}])  # noqa: E731
     ctx["strengths"] = {"storyboard.acting-timing": "must"}
     with pytest.raises(ValueError, match="REVEAL"):
-        s5.check_series(plan("normal"), ctx)
+        s5.check_series(plan("normal"), ctx, repair=False)           # the check itself (code repairs it otherwise)
     try:
-        s5.check_series(plan("big"), ctx)
+        s5.check_series(plan("big"), ctx, repair=False)
     except ValueError as e:
         assert "REVEAL" not in str(e)
     ctx["strengths"] = {}
     try:
-        s5.check_series(plan("normal"), ctx)
+        s5.check_series(plan("normal"), ctx, repair=False)
     except ValueError as e:
         assert "REVEAL" not in str(e)
 
@@ -925,3 +927,32 @@ def test_the_library_check_passes_on_every_local_rig():
     p = subprocess.run([sys.executable, str(ROOT / "scripts/check_gestures.py")], capture_output=True, text=True,
                        timeout=600, cwd=ROOT)
     assert p.returncode == 0, p.stdout[-3000:] + p.stderr[-1000:]
+
+
+def test_subject_is_the_planners_named_subject_before_the_camera_aim():
+    from reelgen import acting
+    shot = {"subject": "dadi", "camera": {"focus_x": 0.3},
+            "characters": [{"id": "amma", "x": 0.3}, {"id": "dadi", "x": 0.7}]}
+    assert acting.subject(shot, {"speaker": "narrator"}) == "dadi"
+    assert acting.subject({**shot, "subject": None}, {"speaker": "narrator"}) == "amma"   # the aim, as before
+
+
+def test_a_disguised_speaker_is_the_subject_as_the_figure_on_screen():
+    """The line is Nani's, but she is on screen as the woman in white: that figure is the subject, whether code swapped
+    her in (disguise_of) or the planner placed the disguise itself (the shot's stand_ins)."""
+    from reelgen import acting
+    line = {"speaker": "nani", "start": 1.0, "end": 3.0}
+    cast = [{"id": "safed_aurat", "x": 0.8}, {"id": "mama", "x": 0.3}, {"id": "chintu", "x": 0.5}]
+    plain = {"start": 0.0, "end": 4.0, "characters": copy.deepcopy(cast), "camera": {"focus_x": 0.5}}
+    assert acting.subject(plain, line) == "chintu"                         # nothing says who Nani is here
+    placed = dict(plain, stand_ins={"nani": "safed_aurat"})
+    assert acting.subject(placed, line) == "safed_aurat" and acting.main_subject(placed, [line]) == "safed_aurat"
+    swapped = copy.deepcopy(plain)
+    swapped["characters"][0]["disguise_of"] = "nani"
+    assert acting.subject(swapped, line) == "safed_aurat"
+    # apply_disguises marks a disguise the planner placed, only while the hidden one is off screen and unrevealed
+    d = [{"id": "nani", "as": "safed_aurat", "until_t": 10.0}]
+    shots = s5.apply_disguises([copy.deepcopy(plain), dict(copy.deepcopy(plain), start=12.0, end=14.0),
+                                dict(copy.deepcopy(plain), characters=cast + [{"id": "nani", "x": 0.1}])], d)
+    assert shots[0].get("stand_ins") == {"nani": "safed_aurat"}
+    assert "stand_ins" not in shots[1] and "stand_ins" not in shots[2]

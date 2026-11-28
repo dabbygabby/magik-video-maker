@@ -54,27 +54,30 @@ def test_the_planner_sees_each_angles_heights():
     assert "high (ground_line_y 0.64; suggested for this place)" in line
 
 
-def test_draw_heights_falls_back_and_restages(job, ctx, monkeypatch):
+def _inp(job):
+    return s5._inputs(job)
+
+
+def test_a_height_that_failed_to_draw_is_staged_at_eye_level(job, ctx, monkeypatch):
     ctx["height_on"] = True
     data = {"shots": _raw("low", "low", tin="cut"), "emphasis": []}
-    shots = s5.check_series(copy.deepcopy(data), ctx)
-    assert shots[0]["camera_height"] == "low"
-    monkeypatch.setattr(ch, "ensure", lambda *a, **k: {"drawn": [], "failed": {"forest/wide/low": "no"},
-                                                       "failed_sets": [("forest", "wide", "low")]})
-    rep = s5.draw_heights(job, {}, data, shots, ctx, say=lambda m: None)
-    kept = rep.pop("shots")
+    first = s5.stage_answer(job, {}, data, copy.deepcopy(ctx), _inp(job))
+    assert first["shots"][0]["camera_height"] == "low" and "camera_heights" not in first
+    extras = {"heights": {"drawn": [], "failed": {"forest/wide/low": "no"}, "failed_sets": [["forest", "wide", "low"]]}}
+    plan = s5.stage_answer(job, {}, data, ctx, _inp(job), extras=extras, previous=first)
+    kept, rep = plan["shots"], plan["camera_heights"]
     assert [s["camera_height"] for s in kept[:2]] == ["eye", "eye"]
     assert rep["fallback"] == [kept[0]["id"], kept[1]["id"]] and rep["failed_sets"] == [["forest", "wide", "low"]]
 
 
-def test_draw_heights_does_nothing_without_low_or_high(job, ctx, monkeypatch):
-    ctx["height_on"] = True
+def test_extras_draw_nothing_without_low_or_high(job, monkeypatch):
     called = []
-    monkeypatch.setattr(ch, "ensure", lambda *a, **k: called.append(1))
-    shots = s5.check_series(good(), ctx)
-    assert s5.draw_heights(job, {}, good(), shots, ctx) is None and not called
-    ctx["height_on"] = False
-    assert s5.draw_heights(job, {}, {"shots": _raw()}, _raw(), ctx) is None and not called
+    monkeypatch.setattr(ch, "draw_sets", lambda *a, **k: called.append(1))
+    monkeypatch.setattr(ch, "draw_views", lambda *a, **k: called.append(1))
+    monkeypatch.setattr(s5.prop_angles, "draw", lambda *a, **k: ({"looked_at": [], "drawn": [], "failed": {}}, set(), {}))
+    job.write_json("plan.json", {"shots": good()["shots"]})
+    rep = s5.plan_extras(job, {}, say=lambda m: None)
+    assert rep["heights"] is None and not rep["changed"] and not called
 
 
 def test_the_staging_options_follow_the_rules(job, ctx):

@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 from rich.console import Console
 
-from reelgen import preview, render
+from reelgen import composer, preview, render
 from reelgen.composer import assemble, part_problems
 from reelgen.config import ROOT
 from reelgen.job import OUT, Job, StageError, rel
@@ -508,7 +508,10 @@ def _part_of(creative: dict, key: str) -> dict:
         s = next((x for x in creative.get("settings", []) if x["id"] == pid), {})
         return {"css": s.get("css", ""), "html": s.get("html", ""), "notes": ""}
     s = next((x for x in creative.get("shots", []) if x["id"] == pid), {})
-    return {"props": s.get("props", ""), "fg": s.get("fg", ""), "js": s.get("js", ""), "css": "", "notes": ""}
+    # the shot's own rules out of the merged css block: given nothing, the model wrote its CSS again, unscoped
+    own_css, _rest = composer.css_of_shot(creative.get("css", ""), pid)
+    return {"props": s.get("props", ""), "fg": s.get("fg", ""), "fx": s.get("fx", ""), "js": s.get("js", ""),
+            "css": own_css, "notes": ""}
 
 
 def redo_parts(llm, cfg: dict, kit: str, creative: dict, groups: dict[str, list[str]]
@@ -547,8 +550,9 @@ def redo_parts(llm, cfg: dict, kit: str, creative: dict, groups: dict[str, list[
                     # effects markup under new code (a re-animated jump scare's flash and black never appeared)
                     for k in ("props", "fg", "fx", "js"):
                         s[k] = data.get(k, "")
-            if (data.get("css") or "").strip():  # shot css lives in the merged global block
-                creative["css"] = (creative.get("css", "") + "\n" + data["css"]).strip()
+            if (data.get("css") or "").strip():  # shot css lives in the merged global block: its old rules go
+                _old, rest = composer.css_of_shot(creative.get("css", ""), pid)
+                creative["css"] = (rest + "\n" + data["css"]).strip()
         done.append(key)
     return creative, done, failed
 

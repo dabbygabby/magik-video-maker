@@ -191,10 +191,10 @@ def kit_bible(job) -> Path:
     return job.path("bible.json")
 
 
-def ensure(job, cfg: dict, shots: list[dict], say=print) -> dict:
-    """After a storyboard is planned: look at the props a shot could turn (once each), set every placement's view,
-    and draw the views the shots need that are missing. Never fails the storyboard: a view that could not be drawn
-    shows the prop's own drawing. Returns {"looked_at", "drawn", "failed"}."""
+def draw(job, cfg: dict, shots: list[dict], say=print) -> tuple[dict, set[str], dict]:
+    """Look at the props a shot could turn (once each) and draw the views the shots need that are missing, into the
+    story's kit. Changes neither the shots nor the part. Never raises. Returns ({"looked_at", "drawn", "failed"}, the
+    props looked at or needed, the kit's props afterwards)."""
     from reelgen import design
     out = {"looked_at": [], "drawn": [], "failed": {}}
     src = kit_bible(job)
@@ -218,11 +218,20 @@ def ensure(job, cfg: dict, shots: list[dict], say=print) -> dict:
         except Exception as e:  # noqa: BLE001
             out["failed"].update({f"{pid}/{v}": str(e) for pid, vs in need.items() for v in vs})
         lib = (json.loads(src.read_text(encoding="utf-8")).get("props") or {})
-    apply(shots, lib)
-    if src.resolve() != job.path("bible.json").resolve() and (cand or need):
-        _refresh(job, src, set(cand) | set(need))
     for k, v in out["failed"].items():
         say(f"· prop angle {k}: {v}")
+    return out, set(cand) | set(need), lib
+
+
+def ensure(job, cfg: dict, shots: list[dict], say=print) -> dict:
+    """After a storyboard is planned: look at the props a shot could turn (once each), set every placement's view,
+    and draw the views the shots need that are missing. Never fails the storyboard: a view that could not be drawn
+    shows the prop's own drawing. Returns {"looked_at", "drawn", "failed"}."""
+    out, pids, lib = draw(job, cfg, shots, say=say)
+    apply(shots, lib)
+    src = kit_bible(job)
+    if src.resolve() != job.path("bible.json").resolve() and pids:
+        _refresh(job, src, pids)
     return out
 
 

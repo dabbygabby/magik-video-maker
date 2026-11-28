@@ -10,10 +10,12 @@ import json
 import os
 import re
 import subprocess
+import threading
 import time
 import urllib.error
 import urllib.request
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -33,6 +35,7 @@ WHISPER_TAG = "[whispers] "
 
 LEAD_IN = 0.3
 TAIL = 0.8
+_TAIL0 = TAIL     # configure() restarts from this, so one part's card padding never leaks into the next
 LINE_GAP = 0.25
 SCENE_GAP = 0.6
 SUDDEN_EXTRA = 0.35
@@ -80,26 +83,47 @@ def configure(cfg: dict) -> None:
     """Pacing from config: the clone reads ~2.2 words/s at speed 1.0 (Part 1 came out 86 s for a 60 s target)."""
     global LEAD_IN, TAIL, LINE_GAP, SCENE_GAP, SUDDEN_EXTRA
     LEAD_IN = float(cfg.get("voice_lead_in", LEAD_IN))
-    TAIL = float(cfg.get("voice_tail", TAIL))
+    TAIL = float(cfg.get("voice_tail", _TAIL0))
     LINE_GAP = float(cfg.get("voice_line_gap", LINE_GAP))
     SCENE_GAP = float(cfg.get("voice_scene_gap", SCENE_GAP))
     SUDDEN_EXTRA = float(cfg.get("voice_sudden_extra", SUDDEN_EXTRA))
 
 
 _STORED: dict = {}
+_STORED_LOCK = threading.Lock()
+TTS_PARALLEL = 4      # `tts_max_parallel`: speech requests in flight at once (ElevenLabs limits them per plan)
 
 
 def stored_settings(voice_id: str) -> dict:
     """The voice's own saved settings (stability, similarity...), so overriding speed doesn't reset the rest."""
-    if voice_id not in _STORED:
-        req = urllib.request.Request(f"https://api.elevenlabs.io/v1/voices/{voice_id}/settings",
-                                     headers={"xi-api-key": _api_key()})
-        try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                _STORED[voice_id] = json.loads(r.read())
-        except urllib.error.URLError:
-            _STORED[voice_id] = {}
-    return dict(_STORED[voice_id])
+    with _STORED_LOCK:       # takes are requested side by side: one settings request per voice
+        if voice_id not in _STORED:
+            req = urllib.request.Request(f"https://api.elevenlabs.io/v1/voices/{voice_id}/settings",
+                                         headers={"xi-api-key": _api_key()})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    _STORED[voice_id] = json.loads(r.read())
+            except urllib.error.URLError:
+                _STORED[voice_id] = {}
+        return dict(_STORED[voice_id])
+
+
+def parallel_limit(cfg: dict | None) -> int:
+    """How many speech requests may be in flight at once (config `tts_max_parallel`, at least 1)."""
+    try:
+        return max(1, int((cfg or {}).get("tts_max_parallel", TTS_PARALLEL)))
+    except (TypeError, ValueError):
+        return TTS_PARALLEL
+
+
+def run_ordered(fn, items: list, workers: int) -> list:
+    """`fn(item)` for every item, `workers` at a time, results in the order of `items`. One worker (or one item)
+    runs inline, in order. The first error is raised once every started call has ended."""
+    if workers <= 1 or len(items) <= 1:
+        return [fn(it) for it in items]
+    with ThreadPoolExecutor(max_workers=min(workers, len(items))) as pool:
+        futures = [pool.submit(fn, it) for it in items]
+        return [f.result() for f in futures]
 
 
 # ---------------------------------------------------------------- timing layout
@@ -376,6 +400,29 @@ def split_take_words(deva_words: list[dict], line_texts: list[str]) -> list[list
     return out
 
 
+def _speak(w: dict, speed: float, tempo: float) -> tuple:
+    """One speech file: from its saved copy when the key matches, else asked of ElevenLabs and saved. Returns
+    (decoded samples, alignment, was cached)."""
+    mp3, meta = w["mp3"], w["meta"]
+    cached = None
+    if mp3.exists() and meta.exists():
+        try:
+            cached = json.loads(meta.read_text())
+        except ValueError:
+            cached = None
+    if cached and cached.get("key") == w["key"]:
+        alignment, hit = cached.get("alignment"), True
+    else:
+        res = _tts_request(w["vid"], w["model"], w["text"], w["prev"], w["next"], speed)
+        mp3.write_bytes(base64.b64decode(res["audio_base64"]))
+        alignment = res.get("alignment") or res.get("normalized_alignment")
+        meta.write_text(json.dumps({"key": w["key"], "voice_id": w["vid"], "model": w["model"], "text": w["text"],
+                                    "previous_text": w["prev"], "next_text": w["next"], "alignment": alignment},
+                                   ensure_ascii=False))
+        hit = False
+    return decode_mp3(mp3, tempo=tempo), alignment, hit
+
+
 def _synthesize_takes(job: Job, cfg: dict, lines: list[dict], voice_id: str, vdir: Path, speed: float,
                       tempo: float, voices: dict | None = None) -> tuple:
     units = take_units(lines, voices, voice_id)
@@ -393,34 +440,20 @@ def _synthesize_takes(job: Job, cfg: dict, lines: list[dict], voice_id: str, vdi
         texts.append(tx)
         vids.append(voice_for(head, voices, voice_id))
         takes.append(head["voice_take"])
-    hits = billed = 0
-    samples, aligns = [], []
+    work = []
     for k, u in enumerate(units):
         # neighbours as plain text: a direction or new take on one scene doesn't re-voice the scenes around it
         prev = plain[k - 1] if k else ""
         nxt = plain[k + 1] if k + 1 < len(units) else ""
         key = cache_key(vids[k], models_[k], texts[k], prev, nxt, speed, takes[k])
         stem = f"take_{lines[u[0]]['scene']}_{lines[u[0]]['i']}-{lines[u[-1]]['i']}"
-        mp3, meta = vdir / f"{stem}.mp3", vdir / f"{stem}.json"
-        cached = None
-        if mp3.exists() and meta.exists():
-            try:
-                cached = json.loads(meta.read_text())
-            except ValueError:
-                cached = None
-        if cached and cached.get("key") == key:
-            hits += 1
-            alignment = cached.get("alignment")
-        else:
-            res = _tts_request(vids[k], models_[k], texts[k], prev, nxt, speed)
-            mp3.write_bytes(base64.b64decode(res["audio_base64"]))
-            alignment = res.get("alignment") or res.get("normalized_alignment")
-            meta.write_text(json.dumps({"key": key, "voice_id": vids[k], "model": models_[k], "text": texts[k],
-                                        "previous_text": prev, "next_text": nxt, "alignment": alignment},
-                                       ensure_ascii=False))
-            billed += len(texts[k])
-        samples.append(decode_mp3(mp3, tempo=tempo))
-        aligns.append(alignment)
+        work.append({"vid": vids[k], "model": models_[k], "text": texts[k], "prev": prev, "next": nxt, "key": key,
+                     "mp3": vdir / f"{stem}.mp3", "meta": vdir / f"{stem}.json"})
+    done = run_ordered(lambda w: _speak(w, speed, tempo), work, parallel_limit(cfg))   # one request per take, side by side
+    hits = sum(1 for d in done if d[2])
+    billed = sum(len(w["text"]) for w, d in zip(work, done) if not d[2])
+    samples = [d[0] for d in done]
+    aligns = [d[1] for d in done]
     # lay the takes out: a scene gap between scenes, a line gap around a whispered line voiced alone
     heads = [lines[u[0]] for u in units]
     starts, total = layout(heads, [len(s) / SR for s in samples])
@@ -450,6 +483,7 @@ def _synthesize_takes(job: Job, cfg: dict, lines: list[dict], voice_id: str, vdi
 
 # ---------------------------------------------------------------- main entry
 def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
+    global TAIL
     lines = flatten_lines(part)
     voice_id = part.get("voice_id") or cfg.get("narrator_voice_id")
     if not voice_id:
@@ -465,8 +499,22 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
         if voices.get(ln["speaker"]) and k not in own:
             ln["narrated"] = True
         ln["voice"] = voice_for(ln, voices, voice_id)
-    if part.get("outro_text"):          # the black "Follow for Part N" card needs silence after the last line
-        global TAIL
+    if part.get("template"):            # a template part's ask card needs silence to be read (docs/templates.md)
+        SEND_AFTER_MAX_S = 3.5          # 26 Nov 2026: read three times it held a still frame 7 s; Naam Mat Lena ends 1.8 s after its last word
+        from reelgen import readtime
+        ask = part.get("ask") or {}
+        kind = ask.get("kind")
+        if kind == "send_text_after":     # read once, the way the winners end: 2-3.5 s, then the reel stops
+            once = readtime.read_seconds(str(ask.get("text") or ""), {**(cfg or {}), "card_reads": 1})
+            secs = min(SEND_AFTER_MAX_S, max(2.0, once))
+        elif kind == "text_vote":
+            v = ask.get("vote") or {}
+            secs = max(4.0, readtime.read_seconds(" ".join(str(v.get(k) or "") for k in ("question", "yes", "no")), cfg))
+        else:
+            secs = 0.0
+        if secs:
+            TAIL = max(TAIL, secs + OUTRO_PAD)
+    elif part.get("outro_text"):          # the black "Follow for Part N" card needs silence after the last line
         secs = float(cfg.get("outro_seconds") or 0)
         # long enough to read the card three times while its rule is published (decision 0039)
         from reelgen import readtime, scriptgen
@@ -478,38 +526,23 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
             job, cfg, lines, voice_id, vdir, speed, tempo, voices)
         return _finish(job, cfg, lines, samples, starts, total, line_times, words, hits, billed, models)
 
-    hits = billed = 0
     models: set[str] = set()
-    samples_per_line: list[np.ndarray] = []
-    aligns: list[dict | None] = []
+    work = []
     for k, ln in enumerate(lines):
         model, text = model_and_text(ln, cfg)
         models.add(model)
         prev = lines[k - 1]["devanagari"] if k else ""
         nxt = lines[k + 1]["devanagari"] if k + 1 < len(lines) else ""
         vid = voice_for(ln, voices, voice_id)
-        key = cache_key(vid, model, text, prev, nxt, speed, ln["voice_take"])
         stem = f"line_{ln['scene']}_{ln['i']}"
-        mp3, meta = vdir / f"{stem}.mp3", vdir / f"{stem}.json"
-        cached = None
-        if mp3.exists() and meta.exists():
-            try:
-                cached = json.loads(meta.read_text())
-            except ValueError:
-                cached = None
-        if cached and cached.get("key") == key:
-            hits += 1
-            alignment = cached.get("alignment")
-        else:
-            res = _tts_request(vid, model, text, prev, nxt, speed)
-            mp3.write_bytes(base64.b64decode(res["audio_base64"]))
-            alignment = res.get("alignment") or res.get("normalized_alignment")
-            meta.write_text(json.dumps({
-                "key": key, "voice_id": vid, "model": model, "text": text,
-                "previous_text": prev, "next_text": nxt, "alignment": alignment}, ensure_ascii=False))
-            billed += len(text)
-        samples_per_line.append(decode_mp3(mp3, tempo=tempo))
-        aligns.append(alignment)
+        work.append({"vid": vid, "model": model, "text": text, "prev": prev, "next": nxt,
+                     "key": cache_key(vid, model, text, prev, nxt, speed, ln["voice_take"]),
+                     "mp3": vdir / f"{stem}.mp3", "meta": vdir / f"{stem}.json"})
+    done = run_ordered(lambda w: _speak(w, speed, tempo), work, parallel_limit(cfg))
+    hits = sum(1 for d in done if d[2])
+    billed = sum(len(w["text"]) for w, d in zip(work, done) if not d[2])
+    samples_per_line = [d[0] for d in done]
+    aligns = [d[1] for d in done]
 
     durations = [len(s) / SR for s in samples_per_line]
     starts, total = layout(lines, durations)

@@ -21,13 +21,15 @@ CAST_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["ch
 
 
 def room_input(story: str, source: str, source_kind: str, kind: dict, telling: str = "", audience: str | None = None,
-               length_s: int | None = None, exclude_reels: list[str] | tuple = (), cast: str = "", mechanic: str = "none") -> dict:
+               length_s: int | None = None, exclude_reels: list[str] | tuple = (), cast: str = "", mechanic: str = "none",
+               templates: list[str] | tuple = (), template: str | None = None) -> dict:
     """`cast`: the characters and places the story must use (an earlier story's, decision 0025), or '' when the cast
     is made from the chosen take. `mechanic`: the story's interactive device (none | spot_it | pov_choice |
     comments_decide | guess)."""
     return {"story": story, "source": source, "source_kind": source_kind, "telling": telling or "",
             "kind": dict(kind), "audience": audience, "length_s": length_s, "exclude_reels": list(exclude_reels),
-            "cast": cast or "", "mechanic": mechanic if mechanic in common.MECHANICS else "none"}
+            "cast": cast or "", "mechanic": mechanic if mechanic in common.MECHANICS else "none",
+            "templates": list(templates or ()), "template": template or None}
 
 
 def _validate_cast(data: Any) -> None:
@@ -64,7 +66,8 @@ def plan_story(story: str, cfg: dict, inp: dict, step: Step = print) -> dict:
     res = research.run(story, cfg, inp)
     step(f"Found {len(res.get('facts') or [])} facts; picking the winning reel to model on")
     model = model_reel.run(story, cfg, inp, res)
-    step(f"Model reel: {model['reel']}; writing three takes")
+    step(f"Templates: {', '.join(model['templates'])}; writing three takes" if model.get("mode") == "template"
+         else f"Model reel: {model['reel']}; writing three takes")
     tk = takes.run(story, cfg, inp, res, model)
     step(f"Three takes written; recommended: {tk['takes'][tk['recommended']]['title']}")
     return {"research": res, "model": model, "takes": tk}
@@ -80,6 +83,9 @@ def write_script(story: str, cfg: dict, inp: dict, bible: dict | None = None, st
     if not (research and model and tk):
         raise ValueError("plan the story first (research, model reel, takes)")
     take = common.chosen_take(tk)
+    if common.template_mode(inp):
+        from reelgen import templates
+        model = templates.load(take["template"])      # the model passed round is the chosen take's template
     if bible is None:
         step("Naming the cast from the chosen take")
         bible = cast(story, cfg, inp, take)
@@ -112,15 +118,26 @@ def write_script(story: str, cfg: dict, inp: dict, bible: dict | None = None, st
                                          "passed": j["passed"], "hold_up": j["winner"]["hold_up"]} for _, j in rounds]}
     common.write(story, "room.json", summary)
     step(f"Directing round {best} (words locked)")
+    built = direct_locked(story, cfg, inp, words, bible, take, model, summary)
+    step("Script ready")
+    return {"words": words, "judged": judged, "summary": summary, **built}
+
+
+def direct_locked(story: str, cfg: dict, inp: dict, words: dict, bible: dict, take: dict, model: dict,
+                  summary: dict) -> dict:
+    """Direct finished words (not a word changes) for this cast and save script.json, hooks.json and the rest; also
+    used to re-direct a script whose words were written before its cast existed."""
+    from reelgen.room import direct
     built = direct.run(story, cfg, inp, words, bible, take)
     script, hooks = built["script"], built["hooks"]
     part = script["parts"][0]
-    if not hooks["parts"][0].get("cta"):
+    if not common.template_mode(inp) and not hooks["parts"][0].get("cta"):
         part["cta_silent"] = True                      # the ask is the silent end card (plan_cards)
-    script["room"] = {**script.get("room", {}), "model": model["reel"], "take": take.get("title", ""),
-                      "rounds": summary["rounds"], "best": best}
+    tid = take.get("template") if common.template_mode(inp) else None
+    script["room"] = {**script.get("room", {}), "model": tid or (model or {}).get("reel"),
+                      **({"template": tid} if tid else {}), "take": take.get("title", ""),
+                      "rounds": summary.get("rounds") or [], "best": summary.get("best", 0)}
     script["rulebook_version"] = (cfg.get("rulebook") or {}).get("version") or rulebook.version()
     script["language"] = lang.normalise(inp["kind"].get("language"))
     direct.save(story, built)
-    step("Script ready")
-    return {"words": words, "judged": judged, "summary": summary, **built}
+    return built

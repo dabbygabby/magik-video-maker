@@ -292,7 +292,7 @@ def sfx(story, fake_voice, monkeypatch):
     voiced(story, fake_voice)
     stories.set_step(story.id, "voices", "approved")
 
-    def cands(variants, lo, hi, used, limit=12):
+    def cands(variants, lo, hi, used, limit=12, **kw):
         key = tuple(variants)
         if key not in f.ids:
             f.ids[key] = f.next_id

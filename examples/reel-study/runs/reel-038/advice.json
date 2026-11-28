@@ -22,28 +22,32 @@
       ],
       "match_p": {
         "P02": {
-          "agrees": 0.27,
-          "contradicts": 0.34
+          "agrees": 0.39,
+          "contradicts": 0.4
         },
         "P03": {
-          "agrees": 0.04,
-          "contradicts": 0.87
-        },
-        "P10": {
-          "agrees": 0.04,
-          "contradicts": 0.43
+          "agrees": 0.03,
+          "contradicts": 0.89
         },
         "E13": {
-          "agrees": 0.66,
-          "contradicts": 0.02
+          "agrees": 0.71,
+          "contradicts": 0.01
         },
         "E23": {
-          "agrees": 0.18,
-          "contradicts": 0.33
+          "agrees": 0.07,
+          "contradicts": 0.36
         },
         "E41": {
-          "agrees": 0.05,
-          "contradicts": 0.32
+          "agrees": 0.08,
+          "contradicts": 0.3
+        },
+        "E95": {
+          "agrees": 0.54,
+          "contradicts": 0.12
+        },
+        "E108": {
+          "agrees": 0.35,
+          "contradicts": 0.05
         }
       },
       "status": "clashes"
@@ -59,20 +63,21 @@
       "followed_why": "The reel only describes this move. It never rules out options before giving its own answer.",
       "id": "reel-038#2",
       "agrees": [
-        "P03"
+        "P03",
+        "E95"
       ],
       "contradicts": [],
       "match_p": {
         "P03": {
-          "agrees": 0.98,
-          "contradicts": 0.01
+          "agrees": 0.97,
+          "contradicts": 0.02
         },
-        "P10": {
-          "agrees": 0.51,
-          "contradicts": 0.04
+        "P18": {
+          "agrees": 0.27,
+          "contradicts": 0.45
         },
-        "E13": {
-          "agrees": 0.38,
+        "E95": {
+          "agrees": 0.72,
           "contradicts": 0.02
         }
       },
@@ -88,19 +93,59 @@
       "followed_here": "no",
       "followed_why": "The reel never states a common belief and then pushes back on it. It just lists techniques.",
       "id": "reel-038#3",
-      "agrees": [],
+      "agrees": [
+        "P09",
+        "E09",
+        "E23"
+      ],
       "contradicts": [],
       "match_p": {
         "P01": {
-          "agrees": 0.3,
-          "contradicts": 0.31
+          "agrees": 0.47,
+          "contradicts": 0.14
+        },
+        "P08": {
+          "agrees": 0.31,
+          "contradicts": 0.02
+        },
+        "P09": {
+          "agrees": 0.61,
+          "contradicts": 0.02
+        },
+        "P11": {
+          "agrees": 0.48,
+          "contradicts": 0.15
+        },
+        "P16": {
+          "agrees": 0.29,
+          "contradicts": 0.45
+        },
+        "E07": {
+          "agrees": 0.1,
+          "contradicts": 0.54
+        },
+        "E09": {
+          "agrees": 0.69,
+          "contradicts": 0.02
         },
         "E23": {
-          "agrees": 0.54,
-          "contradicts": 0.18
+          "agrees": 0.7,
+          "contradicts": 0.07
+        },
+        "E79": {
+          "agrees": 0.32,
+          "contradicts": 0.05
+        },
+        "E101": {
+          "agrees": 0.31,
+          "contradicts": 0.08
+        },
+        "E107": {
+          "agrees": 0.04,
+          "contradicts": 0.39
         }
       },
-      "status": "new"
+      "status": "backs"
     },
     {
       "advice": "Partway through, re-hook viewers by announcing that an improved or top-level version of [the method] is coming next.",
@@ -116,37 +161,32 @@
       "contradicts": [
         "P03",
         "E14",
-        "E19",
-        "E41"
+        "E19"
       ],
       "match_p": {
         "P03": {
-          "agrees": 0.04,
-          "contradicts": 0.82
+          "agrees": 0.09,
+          "contradicts": 0.71
         },
         "P09": {
-          "agrees": 0.59,
-          "contradicts": 0.15
-        },
-        "P10": {
-          "agrees": 0.01,
-          "contradicts": 0.3
+          "agrees": 0.55,
+          "contradicts": 0.1
         },
         "E07": {
           "agrees": 0.01,
-          "contradicts": 0.42
+          "contradicts": 0.31
         },
         "E14": {
           "agrees": 0.0,
-          "contradicts": 0.97
+          "contradicts": 0.99
         },
         "E19": {
           "agrees": 0.01,
-          "contradicts": 0.79
+          "contradicts": 0.74
         },
         "E41": {
-          "agrees": 0.0,
-          "contradicts": 0.7
+          "agrees": 0.01,
+          "contradicts": 0.5
         }
       },
       "status": "clashes"
@@ -162,7 +202,6 @@
       "followed_why": "The reel never adds a warning that a method fails without some condition. It ends right on this item.",
       "id": "reel-038#5",
       "agrees": [
-        "P03",
         "P09"
       ],
       "contradicts": [
@@ -170,26 +209,30 @@
       ],
       "match_p": {
         "P03": {
-          "agrees": 0.73,
-          "contradicts": 0.07
+          "agrees": 0.59,
+          "contradicts": 0.09
         },
         "P09": {
-          "agrees": 0.62,
-          "contradicts": 0.02
+          "agrees": 0.66,
+          "contradicts": 0.01
+        },
+        "P18": {
+          "agrees": 0.12,
+          "contradicts": 0.34
         },
         "E14": {
-          "agrees": 0.04,
-          "contradicts": 0.66
+          "agrees": 0.05,
+          "contradicts": 0.69
         },
         "E23": {
-          "agrees": 0.45,
-          "contradicts": 0.07
+          "agrees": 0.49,
+          "contradicts": 0.06
         }
       },
       "status": "clashes"
     }
   ],
-  "jev_tokens": 82811,
+  "jev_tokens": 214737,
   "extract": {
     "model": "claude-opus-5-5",
     "seconds": 22.6,
@@ -197,5 +240,5 @@
     "attempts": 2,
     "left_out": []
   },
-  "matched": "2026-11-21T21:51:32+05:30"
+  "matched": "2026-11-26T05:33:26+05:30"
 }

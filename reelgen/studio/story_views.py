@@ -144,9 +144,12 @@ def swap_character(story_id: str, character_id: str, library_id: str) -> StoryBi
     char.update({k: spec[k] for k in SWAP_FIELDS if k in spec})
     char["library_id"] = library_id
     stories.write_json(path, bible)
-    if raw["steps"]["script"]["status"] != "not_started":
-        stories.mark_stale(raw, ["script", "hooks"])
-        stories.save_raw(raw)
+    def stale(fresh: dict[str, Any]) -> bool | None:
+        if fresh["steps"]["script"]["status"] == "not_started":
+            return False
+        stories.mark_stale(fresh, ["script", "hooks"])
+        return None
+    stories.update_raw(story_id, stale)
     return _bible_view(bible, path.parent)
 
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 import base64
 import json
 import re
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -18,6 +19,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, Callable
 
+from reelgen import channels
 from reelgen import job as jobmod
 from reelgen import language as lang
 from reelgen import retime, rule_checks, rulebook, sound, sound_match, sound_profile, voice, voice_pace
@@ -25,7 +27,7 @@ from reelgen.config import load_config
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
 from reelgen.stages import series_part
-from reelgen.studio import library, stories, tasks, voices
+from reelgen.studio import library, sound_family, stories, tasks, voices
 from reelgen.studio.schemas import (
     CharacterVoice,
     HitLine,
@@ -60,7 +62,8 @@ MIX_FILES = ("audio.wav", "sound.json", "mix_plan.json", "credits.txt", "sound_m
 HIT_BEATS = ("turn", "reveal")
 TAIL = 0.6
 SLOT_CANDIDATES = 3
-SEARCH_WORKERS = 6
+SEARCH_WORKERS = 6       # `sound_search_workers`
+DOWNLOAD_WORKERS = 6     # `sound_download_workers`
 
 # the Freesound search for each hit type, and what it is for (the plan prompt's {{types}})
 HIT_TYPES = {"whoosh": "whoosh transition short", "pop": "cartoon pop", "riser": "short riser",
@@ -192,9 +195,12 @@ def _guard(raw: dict[str, Any]) -> None:
 
 def _touch(raw: dict[str, Any]) -> None:
     """A voice choice changed: when the voices step already ran, it and the sound step need a redo."""
-    if raw["steps"]["voices"]["status"] != "not_started":
-        stories.mark_stale(raw, ["voices", "sound"])
-        stories.save_raw(raw)
+    def mark(r: dict[str, Any]) -> Any:
+        if r["steps"]["voices"]["status"] == "not_started":
+            return False
+        stories.mark_stale(r, ["voices", "sound"])
+
+    raw["steps"] = stories.update_raw(raw["id"], mark)["steps"]
 
 
 # --------------------------------------------------------------------------------------------------- voices view
@@ -533,10 +539,7 @@ def run_voices(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str,
         for name in MIX_FILES + ("sound_measure.json",):
             job.path(name).unlink(missing_ok=True)
         measure_audio_file(job, "voice")
-    plan = stories.read_json(stories.story_dir(story_id) / PLAN_FILE)
-    if isinstance(plan, dict):
-        plan["mix_stale"] = True
-        stories.write_json(stories.story_dir(story_id) / PLAN_FILE, plan)
+    _update_plan(story_id, lambda plan: plan.update(mix_stale=True))
 
 
 # --------------------------------------------------------------------------------------------------- sound step
@@ -600,93 +603,194 @@ def _cap(text: str, limit: int = 60) -> str:
 
 
 def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, Any] | None, step: Step) -> None:
+    """The Sound step: `prepare_sound` (needs the script) then `mix_sound` (needs the voice and the picture cuts).
+    The studio's own run does both here; an unattended run starts each as soon as its inputs exist."""
     story_id = raw["id"]
-    folder = stories.story_dir(story_id)
     script = _script(story_id)
     for p in script["parts"]:
         if voiced_lines(_pdir(story_id, p["part"])) is None:
             raise ValueError("Voice the story first")
-    if item and item.get("kind") == "mix":
-        plan = stories.read_json(folder / PLAN_FILE)
+    if not (item and item.get("kind") == "mix"):
+        prepare_sound(raw, cfg, step, note=note)
+    mix_sound(raw, cfg, step)
+
+
+def _update_plan(story_id: str, fn: Callable[[dict[str, Any]], Any]) -> dict[str, Any] | None:
+    """Change sound_plan.json under the story's lock (voices, prepare and mix all write it, possibly at once).
+    `fn(plan)` changes it in place; nothing happens when the plan doesn't exist yet."""
+    with stories.story_lock(story_id):
+        path = stories.story_dir(story_id) / PLAN_FILE
+        plan = stories.read_json(path)
         if not isinstance(plan, dict):
-            raise ValueError("Run Sound first")
-        _mix_all(story_id, cfg, script, plan, step)
-        return
+            return None
+        fn(plan)
+        stories.write_json(path, plan)
+        return plan
 
-    bible = _bible(raw)
-    story_info = bible.get("story") or {}
-    mood = story_info.get("mood", "")
-    ref = _reference(raw, cfg, step)          # the reference reels' measured sound, or None (decision 0036)
-    settings = sound_match.settings(ref, cfg) if ref else {}
-    cfg = {**cfg, **settings}
-    hit_lines = _hit_lines(script) if ref is None else _reference_moments(story_id, script, ref, cfg)
-    step("Planning the hits and music")
-    lines_text = "\n".join(_moment_line(h) for h in hit_lines)
-    types_text = "\n".join(f"- {t}: {HIT_MEANING[t]}" for t in HIT_TYPES)
-    llm = LLM(cfg, folder / "llm")
-    chosen_plan = llm.ask(
-        "studio_sound_plan", {"genre": story_info.get("genre", ""), "mood": mood, "lines": lines_text,
-                              "types": types_text, "reference": sound_match.reference_text(ref) if ref else ""},
-        schema=_plan_schema(), model=cfg["model_default"], effort="low", max_tokens=8000,
-        validate=_plan_validator([h["key"] for h in hit_lines]), retries=2, note=note)
-    type_of = {h["key"]: h["type"] for h in chosen_plan["hits"]}
-    used_types = [t for t in HIT_TYPES if t in type_of.values()]
 
-    step("Finding sounds on Freesound")
-    music_desc = f"instrumental music bed under narration: {mood}"
-    if ref:
-        music_desc += f" (like the reference reels: {_bed_words(ref)})"
-    needs: list[dict[str, Any]] = [{
-        "key": "music", "role": "music", "scene": "all", "line": None, "label": "Music bed",
-        "query": ", ".join(chosen_plan["music"]["queries"]), "variants": chosen_plan["music"]["queries"],
-        "desc": music_desc, "min": 20.0, "max": 600.0, "slot_role": "music",
-        "part": None}]
-    for t in used_types:
-        needs.append({"key": f"hit:{t}", "role": "sfx", "scene": "all", "line": None, "label": t.capitalize(),
-                      "query": HIT_TYPES[t], "variants": sound.query_variants(HIT_TYPES[t]), "desc": HIT_TYPES[t],
-                      "min": sound.mixv(cfg, "mix_sfx_min"), "max": sound.mixv(cfg, "mix_hit_search_max"), "slot_role": "hit", "part": None})
+def _part_lines(story_id: str, n: int) -> list[dict[str, Any]] | None:
+    """The part's line times (the voice's, or the storyboard's estimate); None before either exists."""
+    lines = stories.read_json(_pdir(story_id, n) / "lines.json")
+    return lines if isinstance(lines, list) and lines else None
+
+
+def _scene_needs(story_id: str, script: dict[str, Any], cfg: dict) -> list[dict[str, Any]]:
+    """The ambience and effect slots the script asks for, one per scene or sfx line. They need no hit planning, so
+    their searches can start at once. Without line times yet (nothing voiced or estimated) every scene counts and an
+    ambience may be any length (it loops); the mix keeps only the scenes and lines that exist."""
+    needs: list[dict[str, Any]] = []
     for p in script["parts"]:
         n = p["part"]
-        lines = stories.read_json(_pdir(story_id, n) / "lines.json")
-        by_line = {(ln["scene"], ln["i"]): ln for ln in lines}
-        wins = {w["scene"]: w for w in sound.scene_windows(lines)}
+        lines = _part_lines(story_id, n)
+        by_line = {(ln["scene"], ln["i"]): ln for ln in lines} if lines else None
+        wins = {w["scene"]: w for w in sound.scene_windows(lines)} if lines else None
         for sc in p.get("scenes") or []:
             amb = (sc.get("ambience") or "").strip()
-            if amb and sc["id"] in wins:
-                w = wins[sc["id"]]
+            if amb and (wins is None or sc["id"] in wins):
+                cap = sound.mixv(cfg, "mix_amb_min_cap")
+                w = wins[sc["id"]] if wins else None
                 needs.append({"key": f"p{n}:{sc['id']}:amb", "role": "ambience", "scene": sc["id"], "line": None,
                               "label": "Ambience", "query": amb, "variants": sound.query_variants(amb), "desc": amb,
-                              "min": min(w["end"] - w["start"], sound.mixv(cfg, "mix_amb_min_cap")), "max": sound.mixv(cfg, "mix_amb_max"), "slot_role": "ambience",
-                              "part": n})
+                              "min": min(w["end"] - w["start"], cap) if w else cap, "max": sound.mixv(cfg, "mix_amb_max"),
+                              "slot_role": "ambience", "part": n, "place": sc.get("place")})
             seen_lines: set[int] = set()
             for fx in sc.get("sfx") or []:
                 text = (fx.get("sound") or "").strip()
                 li = fx.get("line")
-                if (not text or (sc["id"], li) not in by_line or li in seen_lines or sound.is_voice_like(text)):
+                known = ((sc["id"], li) in by_line) if by_line is not None else (
+                    isinstance(li, int) and 0 <= li < len(sc.get("lines") or []))
+                if not text or not known or li in seen_lines or sound.is_voice_like(text):
                     continue
                 seen_lines.add(li)
                 needs.append({"key": f"p{n}:{sc['id']}:fx{li}", "role": "sfx", "scene": sc["id"], "line": li,
                               "label": _cap(text), "query": text, "variants": sound.query_variants(text),
-                              "desc": text, "min": sound.mixv(cfg, "mix_sfx_min"), "max": sound.mixv(cfg, "mix_sfx_max"), "slot_role": "sfx", "part": n})
+                              "desc": text, "min": sound.mixv(cfg, "mix_sfx_min"), "max": sound.mixv(cfg, "mix_sfx_max"),
+                              "slot_role": "sfx", "part": n})
+    return needs
+
+
+def _setting(cfg: dict, key: str, default: int) -> int:
+    try:
+        return max(1, int(cfg.get(key, default)))
+    except (TypeError, ValueError):
+        return default
+
+
+def prepare_sound(raw: dict[str, Any], cfg: dict, step: Step, note: str | None = None) -> dict[str, Any]:
+    """The first half of the Sound step: everything that needs only the script. The plan call (hit types and music),
+    every Freesound search (started at once, in parallel, answers kept per machine), the judge's picks and the
+    downloads (into the machine's cache, in parallel). Reads script.json, the bible's mood, the look's reference
+    sound, the channel, the earlier plan (the creator's bed pick), each part's lines.json when it exists, and (with a
+    reference and every part voiced) the picture cuts. Writes only `sound_plan.json`: the slots, their candidates and
+    picks, `mix_stale: true` and `hits_on`. Returns the plan.
+
+    `hits_on` says where the hits were planned: "voice" (on the voiced line times; today's way) or "script" (a
+    reference wants hits on cuts, and the voice and storyboard weren't there yet: the plan call saw the script's
+    turn and reveal lines, and `mix_sound` places the rest)."""
+    story_id = raw["id"]
+    folder = stories.story_dir(story_id)
+    script = _script(story_id)
+    bible = _bible(raw)
+    story_info = bible.get("story") or {}
+    mood = story_info.get("mood", "")
+    ref = _reference(raw, cfg, step)          # the reference reels' measured sound, or None (decision 0036)
+    channel = _channel(raw)
+    style = sound_match.bed_style(stories.reel_kind(raw).get("genre"), mood, ref,
+                                  ((channel or {}).get("sound") or {}).get("bed_words"))
+    settings = sound_match.settings(ref, cfg) if ref else {}
+    cfg = {**cfg, **settings}
+    sound.configure(cfg)
+    voiced = all(voiced_lines(_pdir(story_id, p["part"])) is not None for p in script["parts"])
+    pending = ref is not None and not voiced
+    hit_lines = _hit_lines(script) if ref is None or pending else _reference_moments(story_id, script, ref, cfg)
+
+    empty = sound.EmptyLog()            # queries that found nothing: what holds all their words isn't searched
+    counts: dict[str, int] = {}
 
     def search(need: dict[str, Any]) -> list[dict[str, Any]]:
-        return sound.candidates_for(need["variants"], need["min"], need["max"], set(), limit=12)
+        stats: dict[str, int] = {}
+        out = sound.candidates_for(need["variants"], need["min"], need["max"], set(), limit=12, empty=empty, stats=stats)
+        for k, v in stats.items():
+            counts[k] = counts.get(k, 0) + v
+        return out
 
-    with ThreadPoolExecutor(max_workers=SEARCH_WORKERS) as pool:
-        for need, cands in zip(needs, pool.map(search, needs)):
-            need["cands"] = cands
-    if ref:      # the music candidates closest to the measured bed first (tempo, key, loops); the judge sees why
-        needs[0]["cands"] = sound_match.rank(needs[0]["cands"], ref)
-    picks = sound.judge(cfg, SimpleNamespace(llm_dir=folder / "llm"), needs)
-    if ref and not sound_match.use_music(ref):
+    members = sound_family.family(raw) if cfg.get("sound_family_reuse", True) else []
+    scene_needs = _scene_needs(story_id, script, cfg)
+    reused = _reuse_room_tones(scene_needs, members, float(cfg.get("sound_family_match", 0.5)))
+    pool = ThreadPoolExecutor(max_workers=_setting(cfg, "sound_search_workers", SEARCH_WORKERS))
+    try:
+        # the scene searches don't wait for the plan call; a room tone the family already chose isn't searched
+        found = {n["key"]: pool.submit(search, n) for n in scene_needs if n["key"] not in reused}
+        step("Planning the hits and music")
+        lines_text = "\n".join(_moment_line(h) for h in hit_lines)
+        types_text = "\n".join(f"- {t}: {HIT_MEANING[t]}" for t in HIT_TYPES)
+        llm = LLM(cfg, folder / "llm")
+        chosen_plan = llm.ask(
+            "studio_sound_plan", {"genre": story_info.get("genre", ""), "mood": mood, "lines": lines_text,
+                                  "types": types_text, "reference": sound_match.reference_text(ref) if ref else "",
+                                  "bed_style": sound_match.style_text(style)},
+            schema=_plan_schema(), model=cfg["model_default"], effort="low", max_tokens=8000,
+            validate=_plan_validator([h["key"] for h in hit_lines]), retries=2, note=note)
+        type_of = {h["key"]: h["type"] for h in chosen_plan["hits"]}
+        used_types = [t for t in HIT_TYPES if t in type_of.values() or (pending and t in PENDING_TYPES)]
+
+        step("Finding sounds on Freesound")
+        music_desc = f"instrumental music bed under narration: {mood}"
+        if sound_match.style_words(style):
+            music_desc += f" (style: {sound_match.style_words(style)})"
+        if ref and _bed_words(ref):
+            music_desc += f" (like the reference reels: {_bed_words(ref)})"
+        needs: list[dict[str, Any]] = [{
+            "key": "music", "role": "music", "scene": "all", "line": None, "label": "Music bed",
+            "query": ", ".join(chosen_plan["music"]["queries"]), "variants": chosen_plan["music"]["queries"],
+            "desc": music_desc, "min": 20.0, "max": 600.0, "slot_role": "music",
+            "part": None}]
+        for t in used_types:
+            needs.append({"key": f"hit:{t}", "role": "sfx", "scene": "all", "line": None, "label": t.capitalize(),
+                          "query": HIT_TYPES[t], "variants": sound.query_variants(HIT_TYPES[t]), "desc": HIT_TYPES[t],
+                          "min": sound.mixv(cfg, "mix_sfx_min"), "max": sound.mixv(cfg, "mix_hit_search_max"),
+                          "slot_role": "hit", "part": None})
+        found.update({n["key"]: pool.submit(search, n) for n in needs})
+        needs += scene_needs
+        for need in needs:
+            need["cands"] = reused[need["key"]]["cands"] if need["key"] in reused else found[need["key"]].result()
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
+    if ref or style.get("words") or style.get("tone"):
+        # the music candidates that suit the story's kind of music and mood first, then tempo, key and loops
+        needs[0]["cands"] = sound_match.rank(needs[0]["cands"], ref, style)
+    old_plan = stories.read_json(folder / PLAN_FILE)
+    seeds = _known_beds(raw, old_plan if isinstance(old_plan, dict) else None, channel, members)
+    if seeds:        # the creator's pick, an earlier story's bed, the channel's bed: kept first, then the search
+        ids = {c["id"] for _, c in seeds}
+        needs[0]["cands"] = [c for _, c in seeds] + [c for c in needs[0]["cands"] if c["id"] not in ids]
+    picks = sound.judge(cfg, SimpleNamespace(llm_dir=folder / "llm"), [n for n in needs if n["key"] not in reused])
+    picks.update({k: r["pick"] for k, r in reused.items()})
+    if seeds:
+        picks["music"] = seeds[0][1]
+    elif ref and not sound_match.use_music(ref):
         picks["music"] = None        # nothing plays under the reference reels' voices: no bed unless the creator picks one
+    files = [(c["id"], (c.get("previews") or {}).get("preview-hq-mp3")) for c in picks.values() if c]
+    if cfg.get("sound_prefetch_background"):
+        # only the picks are fetched (alternates when the creator chooses one); nothing waits for them before the mix,
+        # which asks for the same files and waits for one still downloading (`sound.cached_preview` fetches each once)
+        threading.Thread(target=_prefetch, args=(files, cfg), name=f"sound-prefetch-{story_id}").start()
+    else:
+        _prefetch(files, cfg)
 
     slots = {n["key"]: _slot(n["key"], n["slot_role"], n["label"], n["scene"] if n["slot_role"] in ("ambience", "sfx")
                              else None, n["line"] if n["slot_role"] == "sfx" else None, n["query"], n["cands"],
                              picks.get(n["key"])) for n in needs}
+    for k, r in reused.items():
+        slots[k]["reused_from"] = r["from"]
     plan: dict[str, Any] = {"music": slots["music"], "hits": {t: slots[f"hit:{t}"] for t in used_types},
-                            "parts": {}, "mix_stale": False, "rulebook_version": rulebook.version(),
-                            "reel_kind": cfg.get("reel_kind")}
+                            "parts": {}, "mix_stale": True, "hits_on": "script" if pending else "voice",
+                            "rulebook_version": rulebook.version(), "reel_kind": cfg.get("reel_kind"),
+                            "music_source": seeds[0][0] if seeds else "search"}
+    if seeds and seeds[0][0] == "creator":
+        plan["music_pick"] = old_plan["music_pick"]
+    plan["searches"] = {"searched": counts.get("searched", 0), "skipped": counts.get("skipped", 0),
+                        "room_tones_reused": len(reused)}
     if ref:
         plan["reference"] = _plan_reference(ref, settings)
     for p in script["parts"]:
@@ -694,8 +798,83 @@ def run_sound(raw: dict[str, Any], cfg: dict, note: str | None, item: dict[str, 
         plan["parts"][str(n)] = {
             "slots": [slots[need["key"]] for need in needs if need["part"] == n],
             "hits": [_plan_hit(h, type_of[h["key"]]) for h in hit_lines if h["part"] == n and h["key"] in type_of]}
-    stories.write_json(folder / PLAN_FILE, plan)
+    with stories.story_lock(story_id):
+        stories.write_json(folder / PLAN_FILE, plan)
+    return plan
+
+
+PENDING_TYPES = ("whoosh", "impact")        # always searched when the cuts aren't known yet: a cut or the end needs one
+# the hit type a moment gets when the plan call didn't see it (it saw only the script's turn and reveal lines)
+_MOMENT_TYPE = {"reveal": "impact", "end": "impact", "turn": "whoosh", "cut": "whoosh"}
+
+
+def _prefetch(files: list[tuple[int, str | None]], cfg: dict) -> None:
+    """Download sounds (Freesound id, preview url) into the machine's cache, side by side, each once. A failure
+    here is left for the mix, which asks again and reports it."""
+    unique = {fid: url for fid, url in files if url}
+
+    def get(item: tuple[int, str]) -> None:
+        try:
+            sound.cached_preview(item[0], item[1])
+        except Exception as exc:  # noqa: BLE001
+            print(f"[sound] couldn't fetch {item[0]} yet: {exc}")
+
+    if not unique:
+        return
+    with ThreadPoolExecutor(max_workers=min(len(unique), _setting(cfg, "sound_download_workers", DOWNLOAD_WORKERS))) as pool:
+        list(pool.map(get, unique.items()))
+
+
+def mix_sound(raw: dict[str, Any], cfg: dict, step: Step) -> None:
+    """The second half of the Sound step: everything that needs the voice and the picture. With a reference and hits
+    still planned on the script (`hits_on: "script"`) it places them on the voiced lines and the storyboard's cuts, then
+    mixes every part and measures it. Reads sound_plan.json (made by `prepare_sound`), the script, each part's
+    voice (`audio_voice.wav`, `lines.json`, `part.json`), `plan.json` (the cuts) and the machine's sound cache.
+    Writes, per part, `audio.wav`, `sound.json`, `mix_plan.json`, `credits.txt`, `sound_misses.json`,
+    `sound_measure.json`, `sound_design.json` and `sound/`; in sound_plan.json only the hits (when placed) and
+    `mix_stale: false`."""
+    story_id = raw["id"]
+    script = _script(story_id)
+    for p in script["parts"]:
+        if voiced_lines(_pdir(story_id, p["part"])) is None:
+            raise ValueError("Voice the story first")
+    plan = stories.read_json(stories.story_dir(story_id) / PLAN_FILE)
+    if not isinstance(plan, dict):
+        raise ValueError("Run Sound first")
+    sound.configure(cfg)
+    ref = plan.get("reference")
+    if ref:
+        cfg = {**cfg, **(ref.get("settings") or {})}
+    if ref and plan.get("hits_on") == "script":
+        _place_hits(story_id, script, plan, cfg)
     _mix_all(story_id, cfg, script, plan, step)
+
+
+def _place_hits(story_id: str, script: dict[str, Any], plan: dict[str, Any], cfg: dict) -> None:
+    """Hits planned on the script only: place them like the reference does (on the voiced lines and the cuts) and give
+    each a type, the plan call's where it saw the line, else the usual one for that kind of moment (a cut or a turn a
+    whoosh, a reveal or the end an impact), else any type that has a sound."""
+    moments = _reference_moments(story_id, script, {"pooled": plan["reference"]["pooled"]}, cfg)
+    have = [t for t in HIT_TYPES if _chosen((plan.get("hits") or {}).get(t))]
+    planned: dict[str, str] = {}
+    for n, pp in (plan.get("parts") or {}).items():
+        for h in pp.get("hits") or []:
+            if h.get("scene") is not None and h.get("line") is not None:
+                planned[f"p{n}:{h['scene']}:{h['line']}"] = h["type"]
+    for p in script["parts"]:
+        n = p["part"]
+        hits = []
+        for m in (m for m in moments if m["part"] == n):
+            kind = planned.get(m["key"]) or next((t for t in (_MOMENT_TYPE.get(m["beat"]), *have) if t in have), None)
+            if kind:
+                hits.append(_plan_hit(m, kind))
+        plan["parts"].setdefault(str(n), {"slots": [], "hits": []})["hits"] = hits
+    plan["hits_on"] = "voice"
+
+    def save(p: dict[str, Any]) -> None:
+        p["parts"], p["hits_on"] = plan["parts"], "voice"
+
+    _update_plan(story_id, save)
 
 
 # ------------------------------------------------------------------------------- the reference reels (decision 0036)
@@ -709,6 +888,66 @@ def _reference(raw: dict[str, Any], cfg: dict, step: Step) -> dict[str, Any] | N
     except Exception as exc:  # noqa: BLE001
         print(f"[sound] no reference sound for {raw['id']}: {exc}")
         return None
+
+
+def _channel(raw: dict[str, Any]) -> dict[str, Any] | None:
+    try:
+        return channels.get_channel(raw["channel"]) if raw.get("channel") else None
+    except KeyError:
+        return None
+
+
+def _as_search_result(c: dict[str, Any], why: str) -> dict[str, Any]:
+    """A kept bed (the shape the plan stores a candidate in) as a Freesound search result, for the pick and the mix."""
+    return {"id": c["freesound_id"], "name": c.get("name", ""), "username": c.get("username", ""),
+            "license": c.get("license_url") or c.get("license") or "", "duration": float(c.get("duration") or 0),
+            "previews": {"preview-hq-mp3": c.get("preview") or ""}, "tags": [], "description": "",
+            "_fit": 1.0, "_fit_reason": why}
+
+
+def _known_beds(raw: dict[str, Any], old_plan: dict[str, Any] | None,
+                channel: dict[str, Any] | None, members: list[str] | None = None) -> list[tuple[str, dict[str, Any]]]:
+    """Music beds to offer before any search, best first: the creator's pick for this story (kept from the last Sound
+    run), the bed of the nearest story of its family (the story whose cast this one uses, else the one before it, else
+    another story made from the same world: a series keeps its bed), the channel's own bed."""
+    out: list[tuple[str, dict[str, Any]]] = []
+    pick = (old_plan or {}).get("music_pick")
+    if isinstance(pick, dict) and pick.get("freesound_id"):
+        out.append(("creator", _as_search_result(pick, "your pick for this story")))
+    if raw.get("cast_from"):
+        found = sound_family.bed(members or [raw["cast_from"]])
+        if found:
+            why = ("the bed of the story this cast comes from" if found[0] == raw["cast_from"]
+                   else "the bed of an earlier story with this cast")
+            out.append(("series", _as_search_result(found[1], why)))
+    bed = ((channel or {}).get("sound") or {}).get("bed")
+    if isinstance(bed, dict) and bed.get("freesound_id"):
+        out.append(("channel", _as_search_result(bed, "the channel's bed")))
+    seen: set[int] = set()
+    return [(k, c) for k, c in out if not (c["id"] in seen or seen.add(c["id"]))]
+
+
+def _reuse_room_tones(needs: list[dict[str, Any]], members: list[str],
+                      least: float = 0.5) -> dict[str, dict[str, Any]]:
+    """The scenes whose place an earlier story of the family gave a room tone in a scene that reads alike (`least`:
+    the share of this scene's words the earlier description must hold): {need key: {pick, cands, from}}. The pick is
+    that story's room tone and the alternates its other candidates (the creator can still change it)."""
+    if not members:
+        return {}
+    tones = sound_family.room_tones(members)
+    out: dict[str, dict[str, Any]] = {}
+    for n in needs:
+        if n["role"] != "ambience":
+            continue
+        t = sound_family.tone_for(n.get("place"), n["desc"], n["min"], tones, least)
+        if not t:
+            continue
+        why = f"the room tone {t['story']} used here"
+        pick = _as_search_result(sound_family.chosen(t["slot"]), why)
+        others = [_as_search_result(c, why) for c in t["slot"].get("candidates") or [] if c["freesound_id"] != pick["id"]]
+        out[n["key"]] = {"pick": pick, "cands": [pick, *others],
+                         "from": {"story": t["story"], "scene": t["scene"], "place": n.get("place")}}
+    return out
 
 
 def _plan_reference(ref: dict[str, Any], settings: dict[str, Any]) -> dict[str, Any]:
@@ -726,7 +965,7 @@ def _bed_words(ref: dict[str, Any]) -> str:
         words.append(f"about {round(bed['tempo_bpm'])} BPM")
     elif bed.get("kind") == "music" and bed.get("steady_beat") is False:
         words.append("no steady beat")
-    return ", ".join(words) or str(bed.get("kind") or "")
+    return ", ".join(words) or (str(bed["kind"]) if bed.get("kind") else "")
 
 
 def _part_total(pdir: Path, lines: list[dict[str, Any]]) -> float:
@@ -800,7 +1039,7 @@ def _mix_all(story_id: str, cfg: dict, script: dict[str, Any], plan: dict[str, A
         for f in futures:
             f.result()
     plan["mix_stale"] = False
-    stories.write_json(stories.story_dir(story_id) / PLAN_FILE, plan)
+    _update_plan(story_id, lambda p: p.update(mix_stale=False))
 
 
 def _mix_part(story_id: str, n: int, cfg: dict, plan: dict[str, Any], pplan: dict[str, Any]) -> None:
@@ -928,9 +1167,14 @@ def _sounds_for(job: Job, cfg: dict, plan: dict[str, Any], pplan: dict[str, Any]
 
     def fetch(c: dict[str, Any]) -> str:
         dest = sdir / f"{c['freesound_id']}.mp3"
-        if not (dest.exists() and dest.stat().st_size > 0):
-            sound._download(c["preview"], dest)
+        sound.fetch_preview(c["freesound_id"], c["preview"], dest)
         return f"sound/{dest.name}"
+
+    chosen = [_chosen(plan.get("music")), *(_chosen(s) for s in pplan.get("slots") or []),
+              *(_chosen((plan.get("hits") or {}).get(h["type"])) for h in pplan.get("hits") or [])]
+    # the files this mix will use that aren't in the folder yet, fetched side by side
+    _prefetch([(c["freesound_id"], c.get("preview")) for c in chosen
+               if c and not (sdir / f"{c['freesound_id']}.mp3").is_file()], cfg)
 
     sounds: list[dict[str, Any]] = []
     total = max(ln["end"] for ln in lines) + TAIL
@@ -1056,6 +1300,12 @@ def choose_sound(story_id: str, slot_id: str, freesound_id: int | None) -> Story
     if freesound_id is not None and freesound_id not in [c["freesound_id"] for c in slot["candidates"]]:
         raise ValueError("That sound isn't one of this slot's candidates")
     slot["chosen"] = freesound_id
+    if slot["id"] == "music":      # the creator's pick: the next Sound run keeps it first
+        pick = _chosen(slot)
+        if pick:
+            plan["music_pick"], plan["music_source"] = pick, "creator"
+        else:
+            plan.pop("music_pick", None)
     plan["mix_stale"] = True
     stories.write_json(stories.story_dir(story_id) / PLAN_FILE, plan)
     if raw["steps"]["sound"]["status"] == "approved":

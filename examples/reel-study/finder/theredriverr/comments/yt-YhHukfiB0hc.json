@@ -1,0 +1,882 @@
+{
+ "version": 1,
+ "source": {
+  "platform": "youtube",
+  "url": "https://www.youtube.com/shorts/YhHukfiB0hc",
+  "title": "Possessed Sister ☠️ #horror #ytshorts #shivamsingh",
+  "views": 700967
+ },
+ "fetched_at": "2026-11-26T04:52:48+05:30",
+ "sorted_at": "2026-11-26T04:52:59+05:30",
+ "model": "claude-sonnet-5-5",
+ "cost_usd": 0.0338525,
+ "count": 100,
+ "why_counts": {
+  "own_story": 4,
+  "theory_or_question": 6,
+  "where_from": 11,
+  "tag_or_send": 0,
+  "correction": 8,
+  "part_2": 12,
+  "praise": 5,
+  "other": 54
+ },
+ "why_share": {
+  "own_story": 0.04,
+  "theory_or_question": 0.06,
+  "where_from": 0.11,
+  "tag_or_send": 0.0,
+  "correction": 0.08,
+  "part_2": 0.12,
+  "praise": 0.05,
+  "other": 0.54
+ },
+ "summary": "Most people wrote to joke about the video. They found the possessed sister funny instead of scary, and many repeated the \"I don't claim any negative energy\" and \"daru ❌ hasu ✅\" lines. A large group also said they are from Jamshedpur, which looks like the creator's home area. Others pointed out the video looked fake or AI-made, or asked for more horror stories, so the video worked more as a comedy and a community meeting point than as a scare.",
+ "asks": [
+  "More horror videos like the old ones",
+  "Longer videos",
+  "Jinn story video",
+  "Mondala effect video",
+  "Creator's struggle story"
+ ],
+ "top": {
+  "own_story": [
+   "UgzrsR46R1iqFQ0qWSx4AaABAg",
+   "UgxKrXaDgTX46_sB30h4AaABAg",
+   "UgzCt9r_ngVrgZ4-g2B4AaABAg"
+  ],
+  "theory_or_question": [
+   "Ugy6eAD36JCozSbsy514AaABAg",
+   "Ugwx1xertGtUKX_gk2d4AaABAg",
+   "UgynD89-ujkbIVOmJJp4AaABAg"
+  ],
+  "where_from": [
+   "UgzBMinnPxQoExtnmPZ4AaABAg",
+   "UgxOUJ8dLzoZh1XTuG14AaABAg",
+   "UgwjvJ-Rv6IHK6iLuLx4AaABAg"
+  ],
+  "tag_or_send": [],
+  "correction": [
+   "UgzioCgWv6shRDhWF814AaABAg",
+   "UgwB--JQ2ihhsbeohBF4AaABAg",
+   "Ugw6mHB5B73INAPsZVp4AaABAg"
+  ],
+  "part_2": [
+   "UgxcUgsYu0iyNuJNzUp4AaABAg",
+   "Ugw2gh1a0nV2cRgBj5d4AaABAg",
+   "UgxAEqYJ39kBp42tI6R4AaABAg"
+  ],
+  "praise": [
+   "UgyP7JUNzNeSyt5MSph4AaABAg",
+   "UgxOBCM2f0QqpYoA7yZ4AaABAg",
+   "Ugwfs_B4PBsckC8Mf-F4AaABAg"
+  ],
+  "other": [
+   "UgxE4TICbdWua0WOXGh4AaABAg",
+   "UgzMirmm7_YY9gqDC0p4AaABAg",
+   "Ugzix1UFHe9q3Tzc_yd4AaABAg"
+  ]
+ },
+ "comments": [
+  {
+   "id": "UgxE4TICbdWua0WOXGh4AaABAg",
+   "text": "No like fail in exam 😂🤡\nDon't take risk ☠️🗿",
+   "likes": 382,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzrsR46R1iqFQ0qWSx4AaABAg",
+   "text": "Mene to isse bhi bura imagine Kiya tha ye to uske samne kux bhi nhi😅",
+   "likes": 135,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzMirmm7_YY9gqDC0p4AaABAg",
+   "text": "Daru❌ hasu✅😂",
+   "likes": 114,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy6eAD36JCozSbsy514AaABAg",
+   "text": "itni raat ko hasne ke liye kyo jati thi 😅😂",
+   "likes": 60,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugzix1UFHe9q3Tzc_yd4AaABAg",
+   "text": "I dont claim any negative energy from this video Allah hu akbar",
+   "likes": 57,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwdxvd2FTcGr-_-xP54AaABAg",
+   "text": "Hasu ya daru 😂😂😂",
+   "likes": 55,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz4qAcHF1cnNeURTsV4AaABAg",
+   "text": "Abe uski sakal hi ESI h",
+   "likes": 52,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw4yoCjn1MCqBvPqYt4AaABAg",
+   "text": "Brooo she is enjoying the wind 🌬️😂😂😂😂",
+   "likes": 36,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzvNc9t0LbiKQjyju14AaABAg",
+   "text": "Ladki bhi like:bahi acchi video banaiyo logo ko lagna. Chaiye bhoot real hai😂",
+   "likes": 35,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx5heVes-t_zlEpZ614AaABAg",
+   "text": "Bro in 1st channel 😂 Bro in 2nd channel 🗿",
+   "likes": 19,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyP7JUNzNeSyt5MSph4AaABAg",
+   "text": "Khana bnata hua dekh rhi hu itni video achi lgti h inki",
+   "likes": 12,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgzvkstcltyONhFHj994AaABAg",
+   "text": "64 views 100 likes😂",
+   "likes": 12,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwcLGatqwXh0MZnth54AaABAg",
+   "text": "Mujhe vedio dekh ke hassi a raha hai",
+   "likes": 10,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgycXmiYsHs6BGQ9HyV4AaABAg",
+   "text": "Abb rat ko neend nhi aayigi😂",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzBMinnPxQoExtnmPZ4AaABAg",
+   "text": "Bhaiya aap kaha se ho ??",
+   "likes": 8,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "UgwzUjqVxtWZz5AW_aZ4AaABAg",
+   "text": "Sister be like: hasu ya mardu😂😂",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzJHfj1Dytbi1hpmHZ4AaABAg",
+   "text": "Video dekh kr dar lagta hai lekin jb comment padhte hai toh sara dar bhag jata hai aur hasi hi aa jati hai",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugx8p_WD0XkYi4gCE-94AaABAg",
+   "text": "Bhai bhut ne akhir me control na kar paa kar has diya 😂",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxcUgsYu0iyNuJNzUp4AaABAg",
+   "text": "khait parvat jaaoooo please jaoo ek baar explore kro please kya he vaha please jaaoo ek baarrrr 🙏",
+   "likes": 5,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwI8xMlPVOXwsjuUl14AaABAg",
+   "text": "Jai bagrangbali ji ❤❤❤❤",
+   "likes": 4,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzU4OY3Ty5runJ5Rmd4AaABAg",
+   "text": "Cameraman be like bhen to reel bana 😂",
+   "likes": 3,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwZpkRcd26rrRuCTFB4AaABAg",
+   "text": "I don't claim any negativity from this video",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxnLvHVM_5_qdLdFAV4AaABAg",
+   "text": "Bhai Navratri chal rahe hain today is 14 10 26",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyER5f6a_VLcTAxI_x4AaABAg",
+   "text": "Oh bhai meri to hasi hi nahi ruk rahi😂😂😂😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwx1xertGtUKX_gk2d4AaABAg",
+   "text": "Are vai ne choclate kha lia hoga chori karke😂😂😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzlpIf9HhfUCtj49QF4AaABAg",
+   "text": "Bhai holiday movie ka background music lagado aur dekho maja ayega 😂😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxOUJ8dLzoZh1XTuG14AaABAg",
+   "text": "Me bhi jamshedpur me hi hu 😮",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "UgzioCgWv6shRDhWF814AaABAg",
+   "text": "I've seen this before why is video ko next part mein Maine dekha ki Bhai vah sab fek tha actually vah Instagram ki Papa wali pari Thi",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgxOBCM2f0QqpYoA7yZ4AaABAg",
+   "text": "Funny video 😂😂",
+   "likes": 2,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx6pR4W0PeWFqZauUp4AaABAg",
+   "text": "Bhot hasna a Raha hai",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyejOBg1AD03kIU6Ml4AaABAg",
+   "text": "Isko dekh ke toh wo yaad aati hai \" aaja aaja na hahaha \" 😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw553SnJqIAgaQu1yR4AaABAg",
+   "text": "Jai Shree ram ji ❤❤❤❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy8BF3Ar4XckIYaNot4AaABAg",
+   "text": "😂😂😂 sister be like - udta hi firu in hawayo kahie😂😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyREjl8ZMekRRlb2UJ4AaABAg",
+   "text": "amit ❌ the romer amit ✅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwW5sxcKBzETmNGTJ94AaABAg",
+   "text": "Bhai mujhe dar nahi lag raha ulta hasi aa rahi hai 😂😂😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxJXU8iFRBsUDUoe7R4AaABAg",
+   "text": "Dayan dara dia mjhy toba 😂😢",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugwfs_B4PBsckC8Mf-F4AaABAg",
+   "text": "Shivam Bhai I am your new subscriber❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgyEEMzYaTXoRGuk_hJ4AaABAg",
+   "text": "😮😮😮😮😮😮😮",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxPTkaZ5gejiebLVXV4AaABAg",
+   "text": "Funny 😂😂😂😂bhaiya aapki video mai darr kam hasi Jada aati hai",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "UgwB--JQ2ihhsbeohBF4AaABAg",
+   "text": "Bhaiya apne bola light nahi thi to piche light kaise jal rahi hai😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugy6ctVhbZjRofDp0q14AaABAg",
+   "text": "Tabhi Sochu main exam main fail kaise ho gya 😅😅😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxKrXaDgTX46_sB30h4AaABAg",
+   "text": "Meri behen bina bhoot ke bhi aaisi i h",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgzjfoATjH5mStEYZoZ4AaABAg",
+   "text": "Jay sree Hanuman ❤❤❤❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwjvJ-Rv6IHK6iLuLx4AaABAg",
+   "text": "Love you From Jamshedpur 😊",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "UgySEkFwO6YSYTELgGJ4AaABAg",
+   "text": "Jharkhand jamshedpur Bahragora kashafalia se hu me",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "Ugyth-I7OyEg05tCvFx4AaABAg",
+   "text": "Bahi mat Kara karo aaise😂😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugw2gh1a0nV2cRgBj5d4AaABAg",
+   "text": "Bhaiya pahale jaise video banao pls",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgynD89-ujkbIVOmJJp4AaABAg",
+   "text": "Are bahi tenson matt lo ganja marr liya hoga sayad 😂😂",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxAEqYJ39kBp42tI6R4AaABAg",
+   "text": "Jin ke sa ath us jahaj✈️ki bhi story fiulll banaa jo achank se samne aa gya tha bahut salo ke bad he dk story usko janna h hmm sbko ky seen tha kese huva kyu huva full story uspe",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugwz7rObY8I0FAdQDgd4AaABAg",
+   "text": "Ye galat hai hum bhi jamshedpur se hi hai.",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "UgzebHcecQFHJ91Ejj94AaABAg",
+   "text": "Mobadala effect pe video banao",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgyGbDCzlwr6PCTaGSF4AaABAg",
+   "text": "Bhai yah mujhe Bihar kabhi kuchh batao horror",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgyTCZgB_tdbDwOYSR54AaABAg",
+   "text": "I'm belong to Jamshedpur",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "UgyVgrepaNIHxqtwQXF4AaABAg",
+   "text": "I am from Jamshedpur 😅",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "Ugza2nXd7wJa_pfjnBt4AaABAg",
+   "text": "I'm also form Jamshedpur dimna",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "Ugy-apO05UDsjCL_9754AaABAg",
+   "text": "I am also from jamshedpur ❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "UgyL3ZKegA_rp4GK-5J4AaABAg",
+   "text": "Long video dalde bhai plss😢",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugw6mHB5B73INAPsZVp4AaABAg",
+   "text": "AI hai\nAankha dekho",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgzNPe0SUm-tghEEqV54AaABAg",
+   "text": "I'm from Jamshedpur",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "UgzQzHMAjHrGexyFNy14AaABAg",
+   "text": "Bhoot pisach nikat nahin aave  mahavir jab naam sunave \n👇",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyIAjmIs-pScdwsLFx4AaABAg",
+   "text": "Struggle story❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgwEQqg-qufDHGdgy9x4AaABAg",
+   "text": "Fake possession...😂😂 Uske age light hai isiliye akhon mai flash dikh raha hai..aur sab kapre ek hi disha mai ud rahe hai..that means koi piche se pankha chala raha hai...all this was fake drama..!!",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgyWr6y6H2wSB6E33Sh4AaABAg",
+   "text": "Get scared or else get lost",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxw07TbDuNhH3nLBAd4AaABAg",
+   "text": "I will come in notification ❤",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugy9F7AGZ6UBIQVE9ph4AaABAg",
+   "text": "Bhaaiiiiii",
+   "likes": 1,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzVoslchrLFVlsNhDh4AaABAg",
+   "text": "Possessed❌ part time Ichcha Dhari Nagin 🥀😔",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzWIv33cxEf3XRPgYh4AaABAg",
+   "text": "Bhaiya mere ko darne Laga bilkul bhi aur creepy videos lao",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugy9atD2KcovAiOrSF54AaABAg",
+   "text": "Finally bhai ne video dal di",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwJA8Ci2PulsENf75N4AaABAg",
+   "text": "Bhaiyaa apni struggle story daalo",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgyoiGP3yM2LlAJsqRh4AaABAg",
+   "text": "Chandra mukhi",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwH8Vw-LDWPa9_2k2V4AaABAg",
+   "text": "Bhai literally apka Story batana, expression,background music bhut sahi lag he gya ta😱...May b apke baat maan b lete pr Bas last me apne bhoot bolke jo @ladki ka funny video dekhaya naa...apne to sara @gudh gobar kr dia.🤡🤭🤣😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgyqEiMfgzw3lbRc1vF4AaABAg",
+   "text": "BHAI MA JH MA RAHA TU HU",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzTv4AOtmi-3GG0nfh4AaABAg",
+   "text": "Yah video Maine pahle bhi bahut bar dusre bahut sare logon ke YouTube channel mein Dekhi Hui Hai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugz1Oi94k4pr0it1gbx4AaABAg",
+   "text": "Wah kya acting kiya bhai ne baba shivam ki jai😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "praise"
+  },
+  {
+   "id": "Ugx1EGKDzRHcphZrV8R4AaABAg",
+   "text": "Bhai mondala effect video banao Bhai",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "Ugzl3_SIZIIevvfLXuZ4AaABAg",
+   "text": "I clai no negetive energy from this video 😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzWaS3Hm7fPn-F-Wrd4AaABAg",
+   "text": "Daru ❌hasu✅😊😂😮",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxMh9_UcdtTYifa5h54AaABAg",
+   "text": "Bhai when will the jinn wala video coming❤😊",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgxKIMAC_zmM7Kg8ec14AaABAg",
+   "text": "Has lu😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzCt9r_ngVrgZ4-g2B4AaABAg",
+   "text": "Aise to main daily krti hun 😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgydQ8T633sYNbAvGsB4AaABAg",
+   "text": "❤❤❤✅✅✅ लाइट ऑन कर लिया करो भैया",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugyf2lJ9RD26LmQBwit4AaABAg",
+   "text": "Bhaiya laga de ta 😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxNpaCo0yQ_bTtjUAp4AaABAg",
+   "text": "legends watching at 1 am",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugz811A1V3DDwdV7WUZ4AaABAg",
+   "text": "Bhai vo na maje leri hai apne bhai ke",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "Ugyfg-pav3wQRijhPNx4AaABAg",
+   "text": "Kitke dino baad ❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzWrGv94eCI5PVXX9V4AaABAg",
+   "text": "Iske sare videos fake h but mza aata hai😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugx2Z6eHypuBiAdMkS14AaABAg",
+   "text": "Normal photography 😅😅",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "Ugxvz4wAGhgjKKomIw54AaABAg",
+   "text": "Ma mandir main hu 😂😊❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzPlgmJ4vQz2WPEoJ54AaABAg",
+   "text": "me after fighting my sister                                                                                   meanwhile her when night comes 💀💀💀",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "own_story"
+  },
+  {
+   "id": "UgwZS2CLSdPhh-lJjNl4AaABAg",
+   "text": "Thoda Tej bola thoda",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgwBSBw9Xx8dzc4Hz_B4AaABAg",
+   "text": "Abe masti power 💪😅😂😂😂😂 vo has to rhi hai lekin baad me dhekho vo usne mini smile di kyuki record chal Raha tha but youtobe par dalne ke liye sooo scared no 😂😂😂😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgzVrTRWbJsJVOKGr9h4AaABAg",
+   "text": "Abe yrr iski baate itni khatarnak lagti hai aur iski record ki hui video🤡....",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgzN52yFq5rE62BL9R94AaABAg",
+   "text": "Bhai mai bhi jamshpur sa ho😂❤",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "where_from"
+  },
+  {
+   "id": "UgzETHs_cq1Tfc7aIGV4AaABAg",
+   "text": "AI lag raha hai😂😂😂",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "Ugz-CAn7azoUlczWHSZ4AaABAg",
+   "text": "Fact human eye does not glow in the dark",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "correction"
+  },
+  {
+   "id": "UgxTqejk7dUulKao8Td4AaABAg",
+   "text": "Pichhe kya light jal raha hai 😮❔",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "theory_or_question"
+  },
+  {
+   "id": "UgxuLwOp8Icz6dXTlL94AaABAg",
+   "text": "I don't claim any negetive energy from this video jay bajarang bali",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxfNQS_3XKEdAqV08p4AaABAg",
+   "text": "Aaa... Bhai Darna bhi tha kya😑😕🙄",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  },
+  {
+   "id": "UgxOneqGJl834y9Kjn54AaABAg",
+   "text": "Shivam bhai aap ki saat koi bhayanak gatna hue hai kya short videos banao bhai👹",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "part_2"
+  },
+  {
+   "id": "UgyybyHVeZpLONgndF94AaABAg",
+   "text": "I do not claim any negative energy from this vedio Jai shree Ram om shree hanumate namah Jai Siya Ram ji",
+   "likes": 0,
+   "pinned": false,
+   "by_creator": false,
+   "why": "other"
+  }
+ ]
+}
