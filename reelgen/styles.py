@@ -29,10 +29,15 @@ DEFAULT = "dark_storybook"
 
 RENDER = {
     # the original look: low-key, grain, vignette, dust motes, white captions on a dark scrim
-    "dark_storybook": {"grain": True, "vignette": True, "dust": True, "caption": "scrim", "caption_band_dark": True},
+    "dark_storybook": {"grain": True, "vignette": True, "dust": True, "caption": "scrim", "caption_band_dark": True,
+                       "hook_style": "pill"},
     # bang-motion cartoon stage: clean flat bright worlds, no texture or vignette, captions on white cards
-    "cartoon_stage": {"grain": False, "vignette": False, "dust": False, "caption": "card", "caption_band_dark": False},
+    "cartoon_stage": {"grain": False, "vignette": False, "dust": False, "caption": "card", "caption_band_dark": False,
+                      "hook_style": "pill"},
 }
+# hook_style: "pill" (the accent card that settles and leaves) | "meme" (a full-width white band with the premise in black
+# at the top, up for the whole reel, like the meme reels that open on their premise as text)
+HOOK_STYLES = ("pill", "meme")
 
 
 def _builtin() -> list[str]:

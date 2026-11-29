@@ -976,6 +976,164 @@ def template_reread(tid: str = typer.Argument(...)) -> None:
     console.print(f"[green]{t['id']}[/green] {t['name']}")
 
 
+@template_app.command("analyse")
+def template_analyse(
+    tid: str = typer.Argument(...),
+    force: bool = typer.Option(False, "--force", help="Read again even where an analysis exists."),
+    kinds: Optional[str] = typer.Option(None, "--kinds", help="Comma list: hook,script,cta,composition."),
+) -> None:
+    """Four analysts read the template, the skeleton is read again with their findings, the lessons join the pool."""
+    from reelgen import templates
+    load_env()
+    console = Console()
+    ks = [k.strip() for k in kinds.split(",") if k.strip()] if kinds else None
+    try:
+        t = templates.analyse(tid, load_config(), step=lambda m: console.print(f"[dim]analyse[/dim] {m}", highlight=False),
+                              force=force, kinds=ks)
+    except (KeyError, RuntimeError, StageError) as e:
+        console.print(f"[red]error:[/red] {e}")
+        raise typer.Exit(1)
+    console.print(f"[green]{t['id']}[/green] {t['name']}", highlight=False)
+
+
+learnings_app = typer.Typer(help="The learnings pool: lessons from analysed reels, per genre (docs/analysts.md).")
+app.add_typer(learnings_app, name="learnings")
+
+
+@learnings_app.command("show")
+def learnings_show(
+    genre: str = typer.Option("horror", "--genre"),
+    kind: Optional[str] = typer.Option(None, "--kind", help="hook | script | cta | composition"),
+) -> None:
+    """Print a genre's lessons, strongest first."""
+    from reelgen import learnings
+    print(learnings.show(genre, kind))
+
+
+@learnings_app.command("edit")
+def learnings_edit(
+    genre: str = typer.Argument(...),
+    lid: str = typer.Argument(..., help="The lesson id, e.g. hook-3."),
+    text: Optional[str] = typer.Option(None, "--text"),
+    how: Optional[str] = typer.Option(None, "--how"),
+    pin: Optional[bool] = typer.Option(None, "--pin/--unpin"),
+    retire: Optional[bool] = typer.Option(None, "--retire/--restore"),
+    note: Optional[str] = typer.Option(None, "--note"),
+) -> None:
+    """Change a lesson: its words, pin it, retire it or write a note."""
+    from reelgen import learnings
+    status = None if retire is None else ("retired" if retire else "active")
+    try:
+        les = learnings.edit(genre, lid, text=text, how=how, pinned=pin, status=status, note=note)
+    except (KeyError, ValueError) as e:
+        Console().print(f"[red]error:[/red] {e}")
+        raise typer.Exit(1)
+    Console().print(f"[green]{les['id']}[/green] {les.get('text', '')}", highlight=False)
+
+
+@app.command("readback")
+def readback(story: str = typer.Argument(...), force: bool = typer.Option(False, "--force")) -> None:
+    """The analysts read our own rendered reel (work/<story>-p1) the way they read a winner."""
+    from reelgen import analysts
+    load_env()
+    console = Console()
+    try:
+        found = analysts.read_back(story, load_config(), step=lambda m: console.print(f"[dim]readback[/dim] {m}", highlight=False),
+                                   force=force)
+    except (FileNotFoundError, KeyError, RuntimeError, StageError) as e:
+        console.print(f"[red]error:[/red] {e}")
+        raise typer.Exit(1)
+    for k, a in found.items():
+        console.print(f"[green]{k}[/green]: {a.get('summary', '')}", highlight=False)
+    from reelgen.studio import readback
+    try:
+        res = readback.compare(story, load_config())
+    except (FileNotFoundError, KeyError, RuntimeError, StageError) as e:
+        console.print(f"[red]error:[/red] {e}")
+        raise typer.Exit(1)
+    for k, g in res["grades"].items():
+        console.print(f"[cyan]{k}[/cyan] vs template: {g.get('score'):g}/10 {g.get('verdict', '')}", highlight=False)
+
+
+wave_app = typer.Typer(help="Waves: one topic breaking out now -> several stand-alone reels")
+app.add_typer(wave_app, name="wave")
+
+
+def _print_angles(wave: dict) -> None:
+    console = Console()
+    for a in wave.get("angles") or []:
+        console.print(f"{a['n']}. [{a['kind']}] {a['title']} \u2014 {a['template']} \u00b7 {a['opening']} \u00b7 {a.get('role') or '-'}",
+                      highlight=False, markup=False)
+        console.print(f"     {a['premise']}", highlight=False, markup=False)
+        console.print(f"     {a['opening_line']}", highlight=False, markup=False)
+
+
+@wave_app.command("angles")
+def wave_angles(
+    channel: str = typer.Option(..., "--channel"),
+    topic: str = typer.Option(..., "--topic"),
+    proof: list[str] = typer.Option(..., "--proof", help="A proof reel link (repeatable)."),
+) -> None:
+    """Read the proof reels and plan stand-alone story angles for the topic."""
+    from reelgen import waves
+    from reelgen.llm import LLMError
+    load_env()
+    console = Console()
+    try:
+        wave = waves.new_wave(channel, topic, list(proof), log=lambda m: console.print(f"[dim]{m}[/dim]", highlight=False))
+        wave = waves.plan_angles(wave)
+    except (ValueError, RuntimeError, LLMError, KeyError) as e:
+        console.print(f"[red]error:[/red] {e}", highlight=False, markup=False)
+        raise typer.Exit(1)
+    _print_angles(wave)
+    console.print(f"wave: {waves.WAVES / (wave['id'] + '.json')}", highlight=False, markup=False)
+
+
+@wave_app.command("start")
+def wave_start(wid: str = typer.Argument(...)) -> None:
+    """Create the wave's stories and start writing their scripts, all at once."""
+    from reelgen import waves
+    load_env()
+    console = Console()
+    try:
+        task = waves.start(wid)
+        wave = waves.load(wid)
+    except (ValueError, KeyError) as e:
+        console.print(f"[red]error:[/red] {e}", highlight=False, markup=False)
+        raise typer.Exit(1)
+    for a in wave["angles"]:
+        console.print(f"{a['n']}. {a['title']}  {a.get('story_id')}", highlight=False, markup=False)
+    console.print(f"task: {task.id}", highlight=False, markup=False)
+
+
+@wave_app.command("status")
+def wave_status(wid: str = typer.Argument(...)) -> None:
+    """Where each of the wave's stories is."""
+    from reelgen import waves
+    console = Console()
+    try:
+        rows = waves.status_rows(waves.load(wid))
+    except KeyError:
+        console.print(f"[red]error:[/red] no wave {wid}", highlight=False, markup=False)
+        raise typer.Exit(1)
+    for r in rows:
+        cur = f"{r['current'][0]}: {r['current'][1]}" if r["current"] else "-"
+        console.print(f"{r['n']}. {r['title']}  {r['story_id']}  {r['status']}  ({cur})  {r['times']}",
+                      highlight=False, markup=False)
+
+
+@wave_app.command("show")
+def wave_show(wid: str = typer.Argument(...)) -> None:
+    """Print a stored wave's angles."""
+    from reelgen import waves
+    try:
+        wave = waves.load(wid)
+    except KeyError:
+        Console().print(f"[red]error:[/red] no wave {wid}")
+        raise typer.Exit(1)
+    _print_angles(wave)
+
+
 @app.command("sound-profile")
 def sound_profile_cmd(
     look: Optional[str] = typer.Option(None, help="A look learnt from reels: measure its reels' sound (once) and show it"),

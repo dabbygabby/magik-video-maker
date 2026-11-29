@@ -123,7 +123,7 @@ def test_cast_copies_library_character(story, env, monkeypatch):
     (folder / "item.json").write_text(json.dumps({
         "kind": "cast", "id": "lib-ravi", "name": "Library Ravi", "preview": "/files/library/cast/lib-ravi/lib-ravi.svg?v=1"}))
     (folder / "spec.json").write_text(json.dumps({"design_notes": "from lib"}))
-    for n in ("lib-ravi", "x_sitting", "x_three_quarter"):
+    for n in ("lib-ravi", "lib-ravi_sitting", "lib-ravi_three_quarter", "x_back"):   # x_back is a stray
         (folder / f"{n}.svg").write_text(SVG)
     b = load(story)
     b["characters"][0]["library_id"] = "lib-ravi"
@@ -578,3 +578,24 @@ def test_kit_keeps_set_angles_and_props_that_came_drawn(story, monkeypatch):
     k.plan = plan(poses=[], views=[], angles=[{**plan()["angles"][0], "brief": LONG + "night"}, plan()["angles"][1]])
     kit(story, "at night")
     assert set(k.calls) == {"angles:shop"}
+
+
+def test_a_replanned_kit_keeps_the_characters_poses_and_views(tmp_path):
+    """A kit plan that no longer lists a pose or view must not delete the character's drawing of it (a pose drawn by
+    hand after an earlier plan had listed the same name vanished mid-make, 29 Nov)."""
+    import json as _json
+    from reelgen.studio import story_design
+    bp = tmp_path / "bible.json"
+    bp.write_text(_json.dumps({
+        "characters": [{"id": "bed_maa", "svg": "characters/bed_maa.svg",
+                        "poses": {"standing": {"svg": "characters/bed_maa.svg"}, "lying": {"svg": "characters/bed_maa_lying.svg"}},
+                        "views": {"front": {}, "three_quarter": {"svg": "characters/bed_maa_three_quarter.svg"}}}],
+        "settings": [{"id": "room", "angles": {"wide": {}, "door": {}}}], "props": {"diya": {}, "rope": {}}}))
+    old = {"poses": {"bed_maa": ["lying"]}, "views": ["bed_maa"], "angles": {"room": {"wide": {}, "door": {}}},
+           "props": {"diya": {}, "rope": {}}}
+    new = {"poses": {}, "views": [], "angles": {"room": {"wide": {}}}, "props": {"diya": {}}}
+    story_design._remove_dropped(bp, old, new)
+    b = _json.loads(bp.read_text())
+    c = b["characters"][0]
+    assert set(c["poses"]) == {"standing", "lying"} and "three_quarter" in c["views"]
+    assert set(b["settings"][0]["angles"]) == {"wide"} and set(b["props"]) == {"diya"}

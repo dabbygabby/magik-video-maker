@@ -703,7 +703,8 @@ def ensure_pose_drawings(bible_path, cfg: dict, cid: str, briefs: dict[str, str]
             return
         rel = f"characters/{cid}_{pose}.svg"
         (bdir / rel).write_text(svg, encoding="utf-8")
-        entry = {"svg": rel, "viewbox": list(vb), "ground": list(gr), "rig": ps._rig(svg, m)}
+        entry = {"svg": rel, "viewbox": list(vb), "ground": list(gr), "rig": ps._rig(svg, m),
+                 "brief": briefs[pose] or spec["brief"]}   # the storyboard reads what the drawing shows
 
         def fn(b):
             x = next(y for y in b["characters"] if y["id"] == cid)

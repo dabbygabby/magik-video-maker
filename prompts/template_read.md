@@ -10,6 +10,12 @@ Every line it says, with the second it starts (lines marked `sound` are sound ef
 
 The images are contact sheets of the reel: one frame a second, read left to right, top to bottom, 30 frames per sheet (the first sheet is seconds 0-29, the next 30-59, and so on). Use them for what is on screen (pictures, text, labels, counters, captions and how they are coloured, cards at the end) and for the timing of beats.
 
+## What four analysts already found
+
+Four specialists (hook, script, ending and ask, picture) have each read this reel closely. Build the skeleton on their findings and keep its beats, hook and ending consistent with them; where you see something they missed, add it.
+
+{{analyses}}
+
 ## What to give
 
 Write every `shape` in **generic terms**: the move, not the content. Not "the ranger gives Sameer three rules" but "an old hand gives the newcomer three rules in one breath, the last one strangest, then leaves too fast". A writer must be able to follow it with a different place, people and threat.

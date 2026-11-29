@@ -163,15 +163,28 @@ def template_text(t: dict | None) -> str:
     """The `{{template}}` slot of room_direct: the template's pictures and on-screen devices ("" for the classic room)."""
     if not t:
         return ""
+    def ours(text: str) -> bool:      # its series furniture (part labels, follow cards, its own title) never travels
+        return not SERIES_RE.search(text or "") and not (t.get("name") and _title_words(t["name"]) in (text or "").lower())
     beats = "\n".join(f"- {float(b.get('t0', 0)):g}-{float(b.get('t1', 0)):g} s [{b.get('role', '')}] {b.get('on_screen', '')}"
-                      for b in t.get("beats") or [])
-    devices = "; ".join(f"{d.get('device', '')}: {d.get('use', '')}" for d in t.get("on_screen") or [])
+                      for b in t.get("beats") or [] if ours(b.get("on_screen", "")))
+    devices = "; ".join(f"{d.get('device', '')}: {d.get('use', '')}" for d in t.get("on_screen") or []
+                        if ours(f"{d.get('device', '')} {d.get('use', '')}"))
     return ("\n## The reel whose skeleton this follows\n"
             f"Its first picture: {(t.get('hook') or {}).get('first_picture', '')}\n"
             f"What it puts on screen, beat by beat:\n{beats}\n"
             f"Devices: {devices}\n"
             "Use the same kinds of pictures and on-screen devices where they fit this story; our look and characters "
-            "stay ours.\n")
+            "stay ours. This is one complete reel: never its title or series name, no part numbers, no follow or "
+            "subscribe cards or pop-ups.\n")
+
+
+SERIES_RE = re.compile(r"\bpart\s*\d|\bpart\s+(one|two|1/\d|do|ek)\b|\bfollow|\bsubscribe|\bepisode\s*\d|\bseason\s*\d|"
+                       r"\bnext part|\bagla part|\bpart dekh", re.IGNORECASE)
+
+
+def _title_words(name: str) -> str:
+    """The template's own title before any ' – Part' / ',' / ':' tail, lowercased (e.g. "laal choodiyan")."""
+    return re.split(r"\s+[–-]\s+|,|:|\(", name)[0].strip().lower()
 
 
 def _template_part(part: dict, words: dict, t: dict) -> str:
@@ -262,24 +275,31 @@ def _bible_text(bible: dict | None) -> str:
     return "\n".join(out) or "(none)"
 
 
-def run(story: str, cfg: dict, inp: dict, words: dict, bible: dict | None, take: dict) -> dict:
+def run(story: str, cfg: dict, inp: dict, words: dict, bible: dict | None, take: dict, note: str | None = None,
+        previous=None, keep: dict | None = None) -> dict:
     language = lang.normalise((inp.get("kind") or {}).get("language"))
     names = common.speaker_names(words)
     first = names.get(words["lines"][0]["speaker"], words["lines"][0]["speaker"]).upper()
     openings = "\n".join(f"{n}. {first}: {o['line']} ({o['angle']})" for n, o in enumerate(words["openings"], 1))
     cast = {c["id"] for c in (bible or {}).get("characters") or []}
-    template = None
+    template, picture = None, ""
     if common.template_mode(inp):
         from reelgen import templates
-        template = templates.load(take["template"])
+        from reelgen.room.writer import wave_template
+        template = wave_template(templates.load(take["template"]), inp)
+        from reelgen.room import analyst_room
+        picture = analyst_room.picture_note(take["template"], cfg)
     variables = {"lines": common.lines_text(words, beats=True), "openings": openings, "bible": _bible_text(bible),
                  "kind": common.kind_text(inp.get("kind")), "point": take.get("point", ""),
                  "transitions": ", ".join(TRANSITIONS), "template": template_text(template),
-                 "mechanic": common.mechanic_text(cfg, inp, "room_direct.mechanic"), "line_fields": lang.prompt_vars(language)["line_fields"]}
+                 "mechanic": common.mechanic_text(cfg, inp, "room_direct.mechanic"), "line_fields": lang.prompt_vars(language)["line_fields"],
+                 "picture": picture}
     model, effort = common.model_for(cfg, "write")
     answer = common.llm(cfg, story).ask(
         "room_direct", variables, schema=SCHEMA, model=model, effort=effort, max_tokens=24000, retries=2,
-        validate=lambda a: validate(repair(a, words), words, cast, language))
+        validate=lambda a: validate(repair(a, words), words, cast, language), note=note, previous=previous)
     script, hooks, before = build(words, answer, take, inp, language, template)
     save(story, (script, hooks, before))
+    if keep is not None:
+        keep["answer"] = answer                      # the raw answer, for a second direction
     return {"script": script, "hooks": hooks, "before": before}

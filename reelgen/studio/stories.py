@@ -60,8 +60,11 @@ STEP_LABELS = {"source": "Source", "bible": "Story bible", "outline": "Story", "
 NOT_USED = "Not used: the writers' room's judges read the script"   # approved, never stale, no gate
 OPTIONAL_STEPS = ("retention",)   # can be skipped: marked approved without running
 CHECK_ONLY = ("retention",)       # running it without an item only reads, so later steps stay as they are
-# later steps a step's changes can't affect: retention rewrites change wording, never the drawings
-UNAFFECTED = {"retention": {"cast", "kit"}}
+# later steps a step's changes can't affect: retention rewrites change wording, never the drawings; a new storyboard
+# never changes the voices (they are read from the script's words, and the storyboard is planned on their timing), so
+# redoing shots leaves them approved (Do Maa, 29 Nov: every shot redo asked for the voices again). The sound mix does
+# follow the cuts, so it still goes stale.
+UNAFFECTED = {"retention": {"cast", "kit"}, "storyboard": {"voices"}}
 # steps that can redo one piece (RunStepRequest.item): a picture, a scene's voice, the mix
 ITEM_KINDS = {"cast": ("character",), "kit": ("view", "pose", "prop", "angle"), "voices": ("scene",),
               "retention": ("fixes",), "sound": ("mix",), "storyboard": ("shot", "part"),
@@ -632,6 +635,9 @@ def prep_state(raw: dict[str, Any]) -> str | None:
     return status
 
 
+COMPARE_SWITCHES = ("analysts_on",)   # switches a story may flip for itself, to write it the old way next to the new
+
+
 def own_settings(cfg: dict, raw: dict[str, Any]) -> dict:
     """The config with one story's own rule numbers (`settings` in story.json): a way to try a change on one reel
     before it becomes a rule. Only numbers the config already has are taken; the story records them as
@@ -640,8 +646,9 @@ def own_settings(cfg: dict, raw: dict[str, Any]) -> dict:
     if not isinstance(own, dict):
         return cfg
     ok = {k: v for k, v in own.items()
-          if isinstance(v, (int, float)) and not isinstance(v, bool)
-          and isinstance(cfg.get(k), (int, float)) and not isinstance(cfg.get(k), bool)}
+          if (isinstance(v, (int, float)) and not isinstance(v, bool)
+              and isinstance(cfg.get(k), (int, float)) and not isinstance(cfg.get(k), bool))
+          or (k in COMPARE_SWITCHES and isinstance(v, bool))}
     return {**cfg, **ok, "own_settings": ok} if ok else cfg
 
 

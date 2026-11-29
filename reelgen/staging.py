@@ -86,6 +86,8 @@ FRAMING_DEFAULTS: dict = {
     "framing_eye_close": 0.33,       # close-up: where the subject's face centre lands (share of H)
     "framing_eye_medium": 0.30,      # medium: the same
     "framing_listener_in": 0.67,     # a listener's head counts as in the frame with this share of its width inside
+    "framing_lying_in": 0.85,        # a lying listener counts as in with this share of its BODY's width inside: its
+                                     # head is one end of a long shape and alone doesn't read as a person (Do Maa, 29 Nov)
     "framing_listener_out": 0.12,    # ... and as out of it with at most this share inside (anything between is a half face)
     "framing_listener_slide": 0.12,  # a still listener in a medium may slide this far (share of W) towards the subject
 }
@@ -1451,8 +1453,9 @@ def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict, props: dict | Non
     def limits(z: float, targets: dict, subs: list, ways: tuple) -> tuple | None:
         """The window of fixed points (x range, y range) at zoom z, each listener in or out as `ways` says."""
         xs, ys = [(0.0, W)], [(0.0, H)]
-        for t in subs:                      # a medium keeps the whole head inside the sides, a close-up the face
-            bx = t.head if framing == "medium" else t.face
+        for t in subs:                      # a medium keeps the whole head inside the sides, a close-up the face;
+            # a medium of someone lying keeps their whole body: the head is one end of a long shape (Do Maa, 29 Nov)
+            bx = (t.body if t.st.get("pose") == "lying" else t.head) if framing == "medium" else t.face
             xs.append(_axis(SIDE_MARGIN, W - SIDE_MARGIN, bx[0], bx[2], z))
             if isinstance(t, _PropBox):     # a prop may pass under the captions, never off the frame
                 ys.append(_axis(top, PROP_BOTTOM * H, t.face[1], t.face[3], z))
@@ -1461,13 +1464,18 @@ def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict, props: dict | Non
         for c, way in zip(listeners, ways):
             t = targets[c]
             w = (t.head[2] - t.head[0]) * z
-            if way == "in":
+            if way == "in" and t.st.get("pose") == "lying":
+                bw, f_lie = (t.body[2] - t.body[0]) * z, o.get("framing_lying_in", 0.85)
+                xs.append(_axis(-(1 - f_lie) * bw, W + (1 - f_lie) * bw, t.body[0], t.body[2], z))
+                ys.append(_axis(top, bot, t.face[1], t.face[3], z))
+            elif way == "in":
                 xs.append(_axis(-(1 - f_in) * w, W + (1 - f_in) * w, t.head[0], t.head[2], z))
                 ys.append(_axis(top, bot, t.face[1], t.face[3], z))
             elif way == "left":
                 xs.append(_axis(-1e9, f_out * w, t.head[0], t.head[2], z))
-            else:
+            elif way == "right":
                 xs.append(_axis(W - f_out * w, 1e9, t.head[0], t.head[2], z))
+            # "any": the last resort, no limit on this listener
         mx, my = _meet(xs), _meet(ys)
         return (mx, my) if mx and my else None
 
@@ -1518,6 +1526,16 @@ def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict, props: dict | Non
             z = max(1.0, round(z - 0.05, 3))
         if found is not None:
             break
+    if found is None and listeners:
+        # no zoom keeps every listener wholly in or out (someone lying across the frame is neither): frame the subject
+        # alone rather than keep a planned move that may push its own head off the edge (Do Maa, 29 Nov: a crash zoom
+        # on the boy ended with a quarter of his face past the frame because the woman beside him fitted no way)
+        z = min(max(1.0, z_want), zmax)
+        while found is None:
+            found = try_at(z, [("any",) * len(listeners)])
+            if found is not None or z <= 1.0 + 1e-9:
+                break
+            z = max(1.0, round(z - 0.05, 3))
     if found is None:
         _frame_subjects(group, geo, o, only={si})
         s["framing_note"] = (f"{s.get('framing').replace('_', '-')} of {_say(sub)}: framed as before; at any zoom "

@@ -18,6 +18,10 @@ Use these ids as `speaker`. `narrator` is allowed when a voice tells the story.
 
 {{template}}
 
+{{analysis}}
+
+{{learnings}}
+
 Who watches: {{audience}}
 Kind of reel: {{kind}}. Length: {{length}}
 
@@ -25,6 +29,7 @@ Kind of reel: {{kind}}. Length: {{length}}
 
 {{language_rules}} Write every `text` in {{caption_script}}.
 
+- **Where four analysts have read the template, write to their findings.** Every item on a **must keep** list is kept; the **recipe** steps happen in that order at about those seconds; the **risks** are the mistakes not to make; the **rhythm** and **register** are how your sentences sound (as short, as plain, the same mix of narration and quoted speech). Pooled lessons from other winners apply too, unless the template does otherwise. Your draft will be graded by those same analysts against their checklists. **Same move, different words:** the recipes describe the template's moves, never its phrasing; a sentence that sounds like the template's line in another language is still a copy.
 - **Follow the skeleton beat by beat,** at about the same times: the same kind of hook, the same escalation, the same open loops, the same kind of climax and ending, the same ask. Its moves and its kind of twist, retold in this story's own world; never its lines or names: every sentence is yours.
 - **Tell it the way the skeleton is told.** If it is told in the first person, the narrator is the one it happened to ("main", "meri dadi", "mere dost"), in the past tense of someone remembering: those lines are `narrator` (a voice-over; the hero's mouth doesn't move), and only what someone says out loud in the scene goes to their own id. If it is dialogue, there is no narrator: the characters carry everything in short, natural lines. If an outside narrator tells it, keep that.
 - **The hook** (the first line, `beat` "hook") is this story's version of the skeleton's hook, and the last story line (`beat` "punchline") is this story's version of its ending. Speak at about the skeleton's pace (its words a second include the silences where the sound plays).
@@ -35,4 +40,4 @@ Kind of reel: {{kind}}. Length: {{length}}
 - Numbers in digits (11, 2:47) so the captions show them, and only numbers the story needs.
 - `seconds`: how long it runs at the skeleton's pace; `seconds_why`: why the story needs that long.
 
-{{mechanic}}{{rules:room_t_write.rules}}Return only the JSON object.
+{{wave}}{{mechanic}}{{rules:room_t_write.rules}}Return only the JSON object.

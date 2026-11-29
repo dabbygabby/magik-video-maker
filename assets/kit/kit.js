@@ -2243,7 +2243,11 @@
       var el = $("card-" + c.kind), inner = el && el.firstElementChild;
       if (!el || !inner) return;
       var a = num(c.start, 0), b = Math.min(num(c.end, D), D);
-      if (c.kind === "hook") {
+      if (c.kind === "hook" && el.classList && el.classList.contains("meme")) {
+        // the meme premise: a flat white band at the top, on screen from frame 0 to the end (styles.HOOK_STYLES)
+        tl.set(el, { opacity: 1 }, 0);
+        if (label) tl.set(label, { opacity: 0 }, 0);
+      } else if (c.kind === "hook") {
         tl.set(el, { opacity: 1 }, 0);
         tl.fromTo(inner, { scale: 1.08, rotation: -3 }, { scale: 1, rotation: -2, duration: 0.45, ease: "back.out(1.7)" }, 0);
         if (label) tl.set(label, { opacity: 0 }, 0);   // the hook card titles the reel; the label would compete with the graphics up top

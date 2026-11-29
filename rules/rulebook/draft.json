@@ -1,5 +1,5 @@
 {
- "version": 34,
+ "version": 35,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -7844,12 +7844,12 @@
     {
      "section": "room_t_takes.rules",
      "order": 10,
-     "text": "- **The hook makes the viewer ask one question.** A rule, a belief, an impossible fact or a threat does it; so do the two strangest facts of what happened, said plainly with the why held back. Never a summary that also gives the answer."
+     "text": "- **The hook makes the viewer ask one question.** An impossible fact, a threat or one belief does it; so do the two strangest facts of what happened, said plainly with the why held back. Never a summary that also gives the answer."
     },
     {
      "section": "room_t_write.rules",
      "order": 10,
-     "text": "- **The hook makes the viewer ask one question.** A rule, a belief, an impossible fact or a threat from this story's world does it (\"11 towers, 10 guards\"; \"when the dogs cry at night, don't say anyone's name\"); so do the two strangest facts of what happened, said plainly with the why held back (\"On my wedding night my husband called me by another woman's name, and in the morning his mother put that woman's bangles on my wrists\"). Never a summary that also gives the answer."
+     "text": "- **The hook makes the viewer ask one question.** An impossible fact, a threat or one belief from this story's world does it (\"11 towers, 10 guards\"; \"when the dogs cry at night, don't say anyone's name\"); so do the two strangest facts of what happened, said plainly with the why held back (\"On my wedding night my husband called me by another woman's name, and in the morning his mother put that woman's bangles on my wrists\"). Never a summary that also gives the answer."
     },
     {
      "section": "room_t_judge.rules",
@@ -7867,6 +7867,16 @@
      "version": 26,
      "date": "2026-11-26",
      "change": "Edited: The hook rule follows the share data: two strange facts of what happened, the why held back, are as good a hook as a premise"
+    },
+    {
+     "version": 35,
+     "date": "2026-11-28",
+     "change": "A rule is no longer the first example of a hook"
+    },
+    {
+     "version": 35,
+     "date": "2026-11-28",
+     "change": "Edited: Writers: whole spoken sentences, no rule lists, every line understood on first hearing (creator, 28 Nov)"
     }
    ]
   },
@@ -7945,9 +7955,9 @@
   },
   {
    "id": "tpl.one-rule",
-   "title": "Rules are handed over in one breath; the story tests one",
-   "source": "template_reels",
-   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). Tower 11 and Granite Waves give three rules in one go and test one; Naam Mat Lena gives one.",
+   "title": "No rule lists",
+   "source": "creator",
+   "evidence": "Creator, 28 Nov 2026, on the bangle wave's scripts: \"why are the sentences not complete, who speaks like that in real life\", \"what is this rule obsession, pehla rule\". Measured: 26-45% of the narration in three of the five scripts were fragments; three of five were built on rule lists. Blind test (160 horror Shorts): rule openings had no edge.",
    "kinds": {
     "writer": [
      "template"
@@ -7961,12 +7971,12 @@
     {
      "section": "room_t_takes.rules",
      "order": 40,
-     "text": "- **At most three rules, handed over in one breath inside the story** (an old hand, a grandmother), and the story breaks or tests one of them."
+     "text": "- **No rule lists.** A story never hands over a list of rules or numbers them (\"pehla rule\", \"ek, do, teen\"), even when its skeleton does. If a belief matters, it is one belief, said once in a normal sentence by someone in the story, and the story tests it."
     },
     {
      "section": "room_t_write.rules",
      "order": 40,
-     "text": "- **At most three rules, given in one breath by someone in the story,** never read to the camera one by one; the story breaks or tests one of them."
+     "text": "- **No rule lists.** A story never hands over a list of rules or numbers them (\"pehla rule\", \"ek, do, teen\"), even when its skeleton does. If a belief matters, it is one belief, said once in a normal sentence by someone in the story, and the story tests it."
     }
    ],
    "history": [
@@ -7974,6 +7984,16 @@
      "version": 24,
      "date": "2026-11-26",
      "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    },
+    {
+     "version": 35,
+     "date": "2026-11-28",
+     "change": "Was 'at most three rules in one breath'; now no rule lists"
+    },
+    {
+     "version": 35,
+     "date": "2026-11-28",
+     "change": "Edited: Writers: whole spoken sentences, no rule lists, every line understood on first hearing (creator, 28 Nov)"
     }
    ]
   },
@@ -8080,9 +8100,9 @@
   },
   {
    "id": "tpl.leave-room",
-   "title": "Leave room for the sound",
-   "source": "template_reels",
-   "evidence": "The creator's six picked reels, read 2026-11-26 (reports/reel-breakdowns/six-horror-winners.md): Tower 11 (145K likes, 4.8K comments), the lonely dhaba (1.4M, 2.6K), The missing girl (1.5M, 1.7K), Naam Mat Lena (152K, 1.2K), Granite Waves (4.6M, 11K), and Laal Choodiyan (44K, 85: the one that followed our old rules). The six speak at 1.5-2.1 words a second including silences, 6-8 words a sentence, 10-24 % of sentences 1-3 words.",
+   "title": "Whole sentences, told like to a friend",
+   "source": "creator",
+   "evidence": "Creator, 28 Nov 2026, on the bangle wave's scripts: \"why are the sentences not complete, who speaks like that in real life\", \"what is this rule obsession, pehla rule\". Measured: 26-45% of the narration in three of the five scripts were fragments; three of five were built on rule lists. Blind test (160 horror Shorts): rule openings had no edge.",
    "kinds": {
     "writer": [
      "template"
@@ -8096,7 +8116,7 @@
     {
      "section": "room_t_write.rules",
      "order": 80,
-     "text": "- **Leave room for the sound.** Short sentences (6-8 words on average). A short fragment as a beat after a full sentence is welcome (\"Dheemi. Saaf.\" \"Mera naam.\"); a line made only of notes or headlines is not."
+     "text": "- **Tell it the way a person tells it to a friend.** Whole sentences that say who did what, joined the way people talk (toh, phir, kyunki, par, matlab, aur); a viewer understands every sentence the first time they hear it. Never note-style lines or lists of nouns (\"Last order. Dukaan ka koi naam nahi.\" \"Aankhon mein neeli aag.\" \"Stock poora.\"). Short replies are fine in dialogue, the way people answer each other. One sentence never runs across two lines, and nobody says something they couldn't know."
     }
    ],
    "history": [
@@ -8104,6 +8124,16 @@
      "version": 24,
      "date": "2026-11-26",
      "change": "Added: Stories on templates (decision 0048): rules from the creator's six picked reels; face-first, the faces-in-20-s rules and the counter reveal no longer apply to them"
+    },
+    {
+     "version": 35,
+     "date": "2026-11-28",
+     "change": "Was 'short sentences, fragments welcome'; now whole spoken sentences"
+    },
+    {
+     "version": 35,
+     "date": "2026-11-28",
+     "change": "Edited: Writers: whole spoken sentences, no rule lists, every line understood on first hearing (creator, 28 Nov)"
     }
    ]
   },
@@ -8651,6 +8681,41 @@
      "version": 34,
      "date": "2026-11-27",
      "change": "Edited: Touches: the planner picks small per-shot extras (lights, fog, number cards, notes, sound words) that code draws"
+    }
+   ]
+  },
+  {
+   "id": "room.understood",
+   "title": "Every line understood on first hearing",
+   "source": "creator",
+   "evidence": "Creator, 28 Nov 2026, on the bangle wave's scripts: \"why are the sentences not complete, who speaks like that in real life\", \"what is this rule obsession, pehla rule\". Measured: 26-45% of the narration in three of the five scripts were fragments; three of five were built on rule lists. Blind test (160 horror Shorts): rule openings had no edge.",
+   "kinds": {},
+   "status": "active",
+   "strength": "must",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_viewer.rules",
+     "order": 200,
+     "text": "- **Lines you didn't understand.** Put in `confusing` every line you didn't understand the first time you heard it, and in `not_spoken` every line that sounds like a note or a headline instead of something a person says (quote it, with its line number)."
+    },
+    {
+     "section": "room_t_judge.rules",
+     "order": 200,
+     "text": "- Any narration line that is a note, a fragment or a list of nouns instead of a sentence a person says, or that a viewer couldn't follow on first hearing, is a fix."
+    }
+   ],
+   "history": [
+    {
+     "version": 35,
+     "date": "2026-11-28",
+     "change": "Added after the bangle wave's scripts"
+    },
+    {
+     "version": 35,
+     "date": "2026-11-28",
+     "change": "Added: Writers: whole spoken sentences, no rule lists, every line understood on first hearing (creator, 28 Nov)"
     }
    ]
   }

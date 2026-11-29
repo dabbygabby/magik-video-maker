@@ -39,7 +39,7 @@ const STUDY_CRUMBS: Record<string, string> = {
 function topCrumb(pathname: string): { label: string; href: string } {
   if (pathname.startsWith("/stories")) return { label: "Stories", href: "/stories" };
   if (pathname === "/rules") return { label: "Rules", href: "/rules" };
-  if (pathname.startsWith("/channels") || pathname === "/plan") return { label: "Channels", href: "/channels" };
+  if (pathname.startsWith("/channels") || pathname === "/plan" || pathname.startsWith("/waves")) return { label: "Channels", href: "/channels" };
   if (pathname.startsWith("/scoreboard")) return { label: "Scoreboard", href: "/scoreboard" };
   if (pathname in STUDY_CRUMBS) return { label: "Reel study", href: "/reel-study/reels" };
   return { label: "Library", href: "/library/cast" };
@@ -49,7 +49,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { query, pathname } = useRouter();
   const top = topCrumb(pathname);
   const storyCrumb = pathname === "/stories/new" ? "New story" : pathname === "/stories/[id]" ? "Story"
-    : pathname === "/channels/new" ? "New channel" : pathname === "/channels/[id]" ? "Channel" : null;
+    : pathname === "/channels/new" ? "New channel" : pathname === "/channels/[id]" ? "Channel"
+    : pathname === "/waves" ? "Waves" : pathname === "/waves/[id]" ? "Wave" : null;
   const kind = isLibraryKind(query.kind) ? kindConfig(query.kind) : null;
   const crumb = storyCrumb ?? STUDY_CRUMBS[pathname] ?? kind?.label ?? null;
   useTaskNotifications();

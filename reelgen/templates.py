@@ -335,6 +335,48 @@ def _stamp() -> str:
     return datetime.now().isoformat(timespec="seconds")
 
 
+def _analyses_text(tid: str, cfg: dict) -> str:
+    """What the four analysts found, for the skeleton reader ("(not analysed)" when off or never analysed)."""
+    if cfg.get("analysts_on", True):
+        from reelgen import analysts
+        found = analysts.load(tid)
+        if found:
+            return analysts.reader_text(found)
+    return "(not analysed)"
+
+
+def _merge_learnings(tid: str, t: dict, cfg: dict, channels: list[str], step: Step) -> None:
+    from reelgen import analysts, learnings
+    found = analysts.load(tid)
+    if not found:
+        return
+    lookup = analysts.finder_lookup(tid) or {}
+    st = t.get("stats") or {}
+    info = {"views": lookup.get("views") if lookup.get("views") is not None else st.get("views"),
+            "x_usual": lookup.get("views_vs_usual")}
+    step("Pooling the lessons")
+    res = learnings.merge(t.get("genre") or "", tid, found, cfg, channel=channels[0] if channels else None,
+                          info=info, step=step)
+    step(f"Learnings: {res}")
+
+
+def analyse(tid: str, cfg: dict, step: Step = print, force: bool = False, kinds=None) -> dict:
+    """Analyse an existing template: the analysts read it, the skeleton is read again with their findings, and the
+    lessons join the genre's pool."""
+    from reelgen import analysts
+    t = load(tid)
+    try:
+        analysts.analyse_template(tid, cfg, kinds=tuple(kinds) if kinds else analysts.KINDS, step=step, force=force)
+    except Exception as e:  # noqa: BLE001
+        step(f"Analysts failed: {e}")
+    t = read(tid, cfg, step)
+    try:
+        _merge_learnings(tid, t, cfg, t.get("channels") or [], step)
+    except Exception as e:  # noqa: BLE001
+        step(f"Pooling the lessons failed: {e}")
+    return t
+
+
 def read(tid: str, cfg: dict, step: Step = print) -> dict:
     from reelgen.llm import LLM
     d = _dir(tid)
@@ -357,7 +399,7 @@ def read(tid: str, cfg: dict, step: Step = print) -> dict:
     model = cfg.get("template_read_model") or cfg.get("model_compose") or cfg["model_default"]
     step("Reading the reel's skeleton")
     variables = {"meta": _meta_block(meta, duration), "transcript": _transcript_text(transcript),
-                 "enums": _enums_text()}
+                 "enums": _enums_text(), "analyses": _analyses_text(tid, cfg)}
     ans = LLM(cfg, d / "llm").ask("template_read", variables, schema=READ_SCHEMA, model=model, effort="high",
                                   max_tokens=16000, images=imgs,
                                   validate=lambda x: validate_read(x, duration), retries=2)
@@ -441,7 +483,19 @@ def add(url: str, channels: list[str], cfg: dict, step: Step = print) -> dict:
     except KeyError:
         pass
     save(tid, prior)
-    return read(tid, cfg, step)
+    if not cfg.get("analysts_on", True):
+        return read(tid, cfg, step)
+    from reelgen import analysts
+    try:
+        analysts.analyse_template(tid, cfg, step=step)
+    except Exception as e:  # noqa: BLE001
+        step(f"Analysts failed: {e}")
+    t = read(tid, cfg, step)
+    try:
+        _merge_learnings(tid, t, cfg, list(channels), step)
+    except Exception as e:  # noqa: BLE001
+        step(f"Pooling the lessons failed: {e}")
+    return t
 
 
 # ------------------------------------------------------------------------------------------------ text

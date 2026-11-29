@@ -519,3 +519,40 @@ def test_the_worker_runs_the_early_draw(fakes):
     out = make_run.run_cast_task({"id": "t9", "params": {"story": "s"}}, {}, lambda text: None)
     assert out == {"kind": "make", "id": "s", "status": "done", "failed": []} and fakes.calls == {"cast": 1}
     assert _raw()["cast_early"]["task_id"] == "t9"
+
+
+def test_a_storyboard_approved_by_hand_survives_new_drawings(fakes):
+    """New drawings (the kit plan, the cast) only need a restage; a storyboard the creator approved stays theirs while
+    the voices are unchanged (Do Maa, 29 Nov: the run re-planned it and lost the creator's staging)."""
+    for n in ("voices", "storyboard"):
+        fakes.marker(n).parent.mkdir(parents=True, exist_ok=True)
+        fakes.marker(n).write_text("made by hand")
+
+    def approve(r):
+        for n in ("voices", "storyboard"):
+            r["steps"][n].update(status="approved", approved_at="2099-01-01T00:00:00")
+    stories.update_raw("s", approve)
+    rec = _run()
+    assert "kit_plan" in fakes.calls and rec["nodes"]["kit_plan"]["status"] != "kept"     # the drawings changed
+    assert "storyboard" not in fakes.calls and rec["nodes"]["storyboard"]["status"] == "kept"
+
+
+def test_a_step_redone_by_hand_keeps_its_approval_through_start(fakes, monkeypatch):
+    """Do Maa, 29 Nov: the creator re-planned the storyboard (its task finished), approved it, pressed Make it. start()
+    kept the redo's finished task on the step it marked running, so the next load reconciled it back to review before
+    the run's task was linked; the run saw it unapproved and planned it again."""
+    for n in ("voices", "storyboard"):
+        fakes.marker(n).parent.mkdir(parents=True, exist_ok=True)
+        fakes.marker(n).write_text("made by hand")
+    stories.update_raw("s", lambda r: r["steps"]["voices"].update(status="approved", approved_at="2099-01-01T00:00:00"))
+    stories.update_raw("s", lambda r: r["steps"]["storyboard"].update(
+        status="approved", approved_at="2099-01-01T00:00:00", task_id="old-redo"))
+    real_get = tasks.get
+    monkeypatch.setattr(tasks, "get", lambda tid: SimpleNamespace(status="done", error=None) if tid == "old-redo"
+                        else real_get(tid))
+    _, _cfg, graph, selected = make_run._plan("s", {"x": 1}, None, None)
+    make_run.prepare("s", selected, graph)                      # what start() does, before the task exists
+    st = stories.load_raw("s")["steps"]["storyboard"]           # any load in between reconciles
+    assert st["status"] == "running" and st["task_id"] is None and st["before_run"]["status"] == "approved"
+    make_run.link_task("s", "run-1")
+    assert stories.load_raw("s")["steps"]["storyboard"]["task_id"] == "run-1"

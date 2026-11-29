@@ -156,6 +156,6 @@ def test_prompts_render_with_mechanic(tmp_path):
     wvars["mechanic"] = "MECH-TEXT"
     out = llm.render_prompt("room_write", wvars)
     assert "MECH-TEXT" in out and "twist_card" in out and "Share moments" in out
-    dvars = {k: "x" for k in ("lines", "openings", "bible", "kind", "point", "transitions", "line_fields", "template")}
+    dvars = {k: "x" for k in ("lines", "openings", "bible", "kind", "point", "transitions", "line_fields", "template", "picture")}
     dvars["mechanic"] = ""
     assert "{{" not in llm.render_prompt("room_direct", dvars)

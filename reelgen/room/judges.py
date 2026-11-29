@@ -98,8 +98,46 @@ def vs_winner(story: str, cfg: dict, inp: dict, words: dict, model: dict | None)
         schema=WINNER_SCHEMA, model=m, effort=effort, max_tokens=8000, validate=_winner_validator)
 
 
+def _model_id(model) -> str | None:
+    return model.get("id") if isinstance(model, dict) else model
+
+
+def _analyst_grades(story: str, cfg: dict, inp: dict, words: dict, model, analyses: dict) -> dict:
+    from reelgen import analysts, learnings  # noqa: F401
+    from reelgen.room import analyst_room, writer
+    t = model if isinstance(model, dict) and "ask" in model else None
+    if t is None:
+        from reelgen import templates
+        t = templates.load(_model_id(model))
+    d = analyst_room.draft_text(words, t)
+    kinds = ("hook", "script", "cta")
+    return analysts.grade_all(
+        {k: d for k in kinds}, analyses, {k: analyst_room.learnings_for_grader(inp, t, k, cfg) for k in kinds},
+        analyst_room.story_text(story, t.get("id")), writer.template_length_text(cfg, inp.get("length_s"), t), cfg,
+        analyst_room.log_dir(story))
+
+
 def judge_round(story: str, cfg: dict, inp: dict, words: dict, model: dict | None, round_no: int) -> dict:
     reads = int(cfg.get("room_viewer_reads", 2))
+    analyses: dict = {}
+    if common.template_mode(inp):
+        from reelgen.room import analyst_room
+        analyses = analyst_room.analyses_of(_model_id(model), cfg)
+    if analyses:
+        from reelgen import analysts
+        with ThreadPoolExecutor(max_workers=reads + 1) as ex:
+            vf = [ex.submit(viewer, story, cfg, inp, words) for _ in range(reads)]
+            af = ex.submit(_analyst_grades, story, cfg, inp, words, model, analyses)
+            views = [f.result() for f in vf]
+            grades = af.result()
+        m = round(mean(v["score"] for v in views), 2) if views else 0.0
+        swiped = any(v.get("swiped_at") is not None for v in views)
+        out = {"round": round_no, "viewer": views, "analysts": grades, "winner": {}, "mean": m,
+               "analyst_mean": analysts.mean_score(grades), "swiped": swiped,
+               "passed": m >= cfg.get("room_pass_score", 7) and not swiped and analysts.passed(grades, cfg)
+               and not any((g or {}).get("copied") for g in grades.values())}
+        common.write(story, f"judged_r{round_no}.json", out)
+        return out
     with ThreadPoolExecutor(max_workers=reads + 1) as ex:
         vf = [ex.submit(viewer, story, cfg, inp, words) for _ in range(reads)]
         wf = ex.submit(vs_winner, story, cfg, inp, words, model)
@@ -132,7 +170,15 @@ def notes(judged: dict) -> str:
         if v.get("biggest_fix"):
             out.append(f"Viewer {i}'s biggest fix: {v['biggest_fix']}")
     w = judged.get("winner") or {}
-    out.append(f"Next to the winning reel, it holds up: {w.get('hold_up')}. {w.get('verdict', '')}".strip())
+    grades = judged.get("analysts") or {}
+    if grades:
+        from reelgen import analysts
+        out.append("The analysts, who took the winning reel apart, graded it:\n\n" + analysts.notes_text(grades))
+        copied = [c for g in grades.values() for c in (g or {}).get("copied") or []]
+        if copied:
+            out.append("Copied from the winning reel (rewrite as your own):\n" + "\n".join(f"- {c}" for c in copied))
+    if w:
+        out.append(f"Next to the winning reel, it holds up: {w.get('hold_up')}. {w.get('verdict', '')}".strip())
     if w.get("missing"):
         out.append("It is missing:\n" + "\n".join(f"- {m}" for m in w["missing"]))
     if w.get("copied"):
@@ -149,6 +195,10 @@ def notes(judged: dict) -> str:
 
 def best(rounds: list[tuple[dict, dict]]) -> int:
     rank = {"yes": 2, "almost": 1, "no": 0}
-    keys = [(not j.get("swiped"), j.get("mean", 0), rank.get((j.get("winner") or {}).get("hold_up"), 0))
-            for _, j in rounds]
+
+    def key(j: dict) -> tuple:
+        if j.get("analysts"):
+            return (not j.get("swiped"), round((j.get("mean", 0) + (j.get("analyst_mean") or 0)) / 2, 2))
+        return (not j.get("swiped"), j.get("mean", 0), rank.get((j.get("winner") or {}).get("hold_up"), 0))
+    keys = [key(j) for _, j in rounds]
     return max(range(len(keys)), key=lambda i: (keys[i], -i))

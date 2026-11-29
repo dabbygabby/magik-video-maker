@@ -11,7 +11,7 @@ The creator's own telling (may be empty; when it is there, it **is** the story: 
 <telling>
 {{telling}}
 </telling>
-
+{{wave}}
 Who watches: {{audience}}
 Kind of reel: {{kind}}. Language: {{language}}. Length: {{length}}
 
@@ -29,11 +29,13 @@ Each is a reel that worked, read into its shape. The shape is what you copy, and
 
 {{templates}}
 
+{{learnings}}
+
 ## What a take is
 
 A take is the story you would tell a friend in 30 seconds, in plain prose (5-9 sentences): who it happens to, what they want, what goes wrong, how it gets worse, and the last moment. It is this story's material poured into the skeleton.
 
-For take *i*, follow template *i* beat by beat:
+For take *i*, follow template *i* beat by beat. Where four analysts have read a template, its **must keep** list is not optional: a take that loses one of those loses what made the reel work. Its **free to change** list is where this story's own world goes.
 - **The same kind of hook.** If the template opens on a belief and its one rule, open on a belief and its one rule from this story's world; if it opens on an impossible number, find this story's impossible number. Never open by summarising what happened.
 - **An ordinary person with an ordinary want**, if the template has one, that the threat gets in the way of.
 - **The same escalation,** with the same kind of open loops: questions the viewer asks and the take doesn't answer yet.

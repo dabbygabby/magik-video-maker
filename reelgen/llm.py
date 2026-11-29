@@ -143,7 +143,9 @@ NOTE_SECTION = ("\n\n## The creator's notes on the previous version\n\n{note}\n\
 PREVIOUS_SECTION = ("\n\n## The previous version\n\n```json\n{previous}\n```\n\n"
                     "## The creator's notes on it\n\n{note}\n\n"
                     "Make a new version that changes what these notes ask for and keeps everything else from the previous "
-                    "version as it is (names, wording, choices), while still following every rule above.\n")
+                    "version as it is (names, wording, choices), while still following every rule above. When the notes "
+                    "change who or what appears somewhere (another character, a different prop or place), change those "
+                    "ids too: keeping an old id the notes replace is not keeping the version.\n")
 
 
 def main_model(model_usage: Any, requested: str) -> str:

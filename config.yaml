@@ -77,6 +77,17 @@ room_rounds: 2                 # rewrites from the judges' notes at most
 room_pass_score: 8             # a round passes when the viewers average this and nobody swiped (7 read as 'meh')
 room_punchup_options: 6        # alternatives per key moment (opening, point, punchline)
 room_model_candidates: 12      # study reels offered when picking the model reel
+# Analysts (docs/analysts.md, 2026-11-29): four read every copied reel (hook, script, cta, composition), pool their
+# lessons per genre (library/learnings/) and grade our drafts against them
+analysts_on: true              # false = the room as it was before the analysts (for old-vs-new comparisons)
+analyst_model: claude-opus-5-5
+analyst_effort: high           # reading a winning reel
+analyst_grade_effort: medium   # grading a draft
+analyst_pass: 7                # every analyst must give a draft at least this (0-10)
+learnings_per_kind: 6          # pooled lessons per analyst shown to the writer and the graders
+wave_templates: 2              # a wave's proof reels that become analysed templates (biggest breakouts first)
+wave_template_min_x: 3         # ... when they beat their creator's usual views this many times (none: the biggest one)
+readback_after_make: true      # the four analysts read every made wave reel next to its template
 research_max_searches: 8       # API backend only: web searches per research call
 audience: "a 21-year-old engineering student in India who codes with AI tools (Claude, ChatGPT, Cursor), scrolls Instagram Reels late at night and talks in Hinglish."
 compose_fix_rounds: 2         # S6: max model fix rounds after HyperFrames check errors
@@ -152,3 +163,9 @@ shot_touches: model
 sound_prefetch_background: true
 sound_family_reuse: true
 sound_family_match: 0.5
+
+# Library reuse: when a new story's bible is written, each new character and place is matched against the shared
+# library items of the same look, and a drawing is reused when Claude is at least library_reuse_min sure it fits
+# unchanged. Everything else is drawn new, as before. false switches it off.
+library_reuse: true
+library_reuse_min: 0.7

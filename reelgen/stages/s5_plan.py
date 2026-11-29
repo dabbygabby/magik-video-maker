@@ -20,7 +20,7 @@ from reelgen.llm import LLM
 from reelgen import rulebook, scriptgen
 from reelgen import acting as actmod
 from reelgen import rig as rigmod
-from reelgen import (camera_angles, camera_height, camera_playbook, orbit, plan_check, prop_angles, prop_staging, readtime,
+from reelgen import (camera_angles, camera_height, camera_playbook, mirror, orbit, plan_check, prop_angles, prop_staging, readtime,
                      touches,
                      staging, walks)
 
@@ -202,6 +202,21 @@ def pose_names(bible_char: dict | None) -> list[str]:
     """Poses a character has: standing always, then the bible's `poses` keys in canonical order."""
     have = set((bible_char or {}).get("poses") or {}) | set(rigmod.bible_stances(bible_char))
     return ["standing"] + [p for p in POSES if p != "standing" and p in have]
+
+
+def poses_text(bible_char: dict | None) -> str:
+    """The character's poses for the planner, each drawn from a brief of its own followed by what its drawing shows
+    (a pose drawn from behind already faces away: Do Maa, 29 Nov, the planner stood the Maa up to get her back)."""
+    out = []
+    for pose in pose_names(bible_char):
+        brief = (((bible_char or {}).get("poses") or {}).get(pose) or {}).get("brief") or ""
+        from reelgen import poses as posemod      # late: poses imports the stages package
+        default = (posemod.POSES.get(pose) or {}).get("brief") or ""
+        if pose == "standing" or not brief or brief == default:
+            out.append(pose)
+        else:
+            out.append(f"{pose} (drawn as: {' '.join(brief.split())[:220]}; play it as drawn, heading none)")
+    return ", ".join(out)
 
 
 def jointed_line(bible_char: dict | None) -> dict:
@@ -543,7 +558,7 @@ def _prompt_vars(select: dict, words: dict, bible: dict, duration: float, groups
         chars.append({
             "id": c["id"], "name": c["name"], "role": c["role"], "look": c["look"],
             "acting_notes": c["acting_notes"], "gestures": c["gestures"], "scale": c["scale"],
-            "poses": ", ".join(pose_names(c)), "head": _head_line(c),
+            "poses": poses_text(c), "head": _head_line(c),
         } | jointed_line(c))
     settings = [{k: s[k] for k in ("id", "name", "description", "time_of_day", "lighting")}
                 for s in bible["settings"]]
@@ -1918,7 +1933,8 @@ def prepare_series_shots(raw: list[dict], ctx: dict, repair: bool = True, log: l
     shots = continuous_to_cut(shots)
     if repair:
         repair_cuts(shots, ctx, log)
-    shots = apply_disguises(shots, ctx.get("disguises"))
+    shots = apply_disguises(shots, ctx.get("disguises"),
+                            {cid: set(pose_names(c)) for cid, c in (ctx.get("characters") or {}).items()})
     if repair:
         # a continuous shot across a disguise's reveal changes who is drawn there: it becomes a cut
         was = {s.get("id"): s.get("transition_in") for s in shots}
@@ -1946,6 +1962,7 @@ def prepare_series_shots(raw: list[dict], ctx: dict, repair: bool = True, log: l
                 p["scale"] = held[p["id"]]
     # the camera circles round the subject: the drawings follow it (0035); staging may calm a camera, so prune after
     shots = orbit.plan(shots, ctx.get("cameras") or {}, ctx.get("views_of") or {}, ctx.get("orbit_deg", orbit.ORBIT_DEG))
+    shots = mirror.unmirror(shots, ctx.get("never_mirror") or set())     # staged the way it will play
     staged = staging.stage(shots, staging_geo(ctx), **staging_args(ctx))
     if repair:
         staged = repair_staging(shots, staged, ctx, log)
@@ -1997,11 +2014,14 @@ def depth_map(settings: list[dict]) -> dict:
     return out
 
 
-def apply_disguises(shots: list[dict], disguises: list[dict] | None) -> list[dict]:
+def apply_disguises(shots: list[dict], disguises: list[dict] | None,
+                    poses_of: dict[str, set[str]] | None = None) -> list[dict]:
     """A character who passes as someone else (the part's `disguises`: a spirit wearing a loved one's face) is drawn
     as that person in every shot that starts before the line that shows its true self, so the picture never spoils
     the twist (decided 2026-11-25: the chalawa's own face showed from the first frame). A shot where the real person
-    is already on screen keeps the character as it is."""
+    is already on screen keeps the character as it is. So does a shot that puts the character in a pose the person
+    has no drawing of (`poses_of`: each character's poses): its own drawing is the only one that shows the moment
+    (Do Maa, 29 Nov: the Maa lying beside the boy was swapped for the real Maa standing beside the cot)."""
     for d in disguises or []:
         until = d.get("until_t")
         if until is None or not d.get("id") or not d.get("as"):
@@ -2018,6 +2038,8 @@ def apply_disguises(shots: list[dict], disguises: list[dict] | None) -> list[dic
                 continue
             for c in chars:
                 if c["id"] == d["id"]:
+                    if poses_of is not None and (c.get("pose") or "standing") not in poses_of.get(d["as"], {"standing"}):
+                        continue                   # the person has no drawing in this pose: keep its own
                     c["id"] = d["as"]
                     c["disguise_of"] = d["id"]     # its own lines are still its own (the speaking check)
     return shots
@@ -2119,6 +2141,7 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
             f"{c['id']} {c.get('role') or ''} {c.get('look') or ''}".lower().replace("_", " "))},
     )
     ctx["rig_fits"] = rig_fits(job, bible)
+    ctx["never_mirror"] = mirror.never_mirrored(job.dir, bible)   # letters or a logo: never flipped
     ctx["opening_on"] = scriptgen.rule_on(ctx["strengths"], OPENING_RULE)
     # camera height (decision 0041): the planner may raise or lower the camera; staging takes the horizon from it
     ctx["height_on"] =scriptgen.rule_on(ctx["strengths"], camera_height.RULE)
@@ -2418,7 +2441,7 @@ def series_prompt_vars(select: dict, bible: dict, part: dict, lines: list[dict],
     for c in bible["characters"]:
         e = {"id": c["id"], "name": c.get("name"), "role": c.get("role"), "look": c.get("look"),
              "acting_notes": c.get("acting_notes"), "scale": c.get("scale"),
-             "poses": ", ".join(pose_names(c)), "views": ", ".join(view_names(c)), "head": _head_line(c)}
+             "poses": poses_text(c), "views": ", ".join(view_names(c)), "head": _head_line(c)}
         e |= jointed_line(c)
         e |= gesture_where(c, ctx.get("rig_fits"))      # where its gestures can play (first-pass-right §8)
         if view_names(c)[1:]:

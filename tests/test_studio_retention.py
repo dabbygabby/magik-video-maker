@@ -184,3 +184,17 @@ def test_running_the_check_leaves_later_steps_alone(story, monkeypatch):
     assert raw["steps"]["voices"]["status"] == "stale" and raw["steps"]["sound"]["status"] == "stale"
     assert raw["steps"]["storyboard"]["status"] == "stale"
     assert raw["steps"]["cast"]["status"] == raw["steps"]["kit"]["status"] == "approved"
+
+
+def test_redoing_the_storyboard_leaves_the_voices_approved(story, monkeypatch):
+    """The voices are read from the script's words and the storyboard is planned on their timing: a new storyboard
+    never changes them. The sound mix follows the cuts and the animation the shots, so those go stale (Do Maa, 29 Nov:
+    every shot redo asked for the voices again)."""
+    monkeypatch.setattr(stories.tasks, "create", lambda *a, **k: stories.tasks.Task(
+        id="t2", action="story_storyboard", label="x", status="queued", step="", created_at="now"))
+    for name in ("hooks", "retention", "cast", "kit", "storyboard", "voices", "sound", "animate"):
+        stories.set_step(story.id, name, "approved")
+    stories.run_step(story.id, "storyboard", "frame both cots", {"kind": "part", "part": 1})
+    raw = stories.load_raw(story.id)
+    assert raw["steps"]["voices"]["status"] == "approved"
+    assert raw["steps"]["sound"]["status"] == "stale" and raw["steps"]["animate"]["status"] == "stale"
