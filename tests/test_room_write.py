@@ -69,7 +69,9 @@ def test_failures():
 def test_too_long_says_what_to_cut_when_the_creator_set_the_length():
     short = {**CFG, "part_words_max": 20}          # 15 words fit 30 s here; the good script has more
     fails(good(), "The creator set the length, so cut at least", cfg=short)
-    fails(good(), "Change `seconds`", cfg=short, length_s=None)
+    w = good()                                      # Claude's length: fitted to the words in code instead
+    check(w, cfg=short, length_s=None)
+    assert "Set to" in w["seconds_why"]
 
 
 def test_fragments_and_numbers():
