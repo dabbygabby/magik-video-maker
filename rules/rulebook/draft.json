@@ -1,5 +1,5 @@
 {
- "version": 36,
+ "version": 38,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -444,6 +444,21 @@
    "step": "storyboard",
    "title": "Storyboard: a teacher's methods",
    "header": "## Methods from a teacher of short-form video (they rank below every rule above)",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "s0_script.craft": {
+   "prompt": "s0_script",
+   "step": "script",
+   "title": "Script: a teacher's methods",
+   "header": "### Methods from a teacher of short-form video (they rank below every rule above)",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_viewer.craft": {
+   "prompt": "room_viewer",
+   "step": "script",
+   "title": "Viewer reads: a teacher's checks",
    "joiner": "\n",
    "after": "\n\n"
   }
@@ -8994,6 +9009,205 @@
      "version": 36,
      "date": "2026-11-29",
      "change": "Added: A teacher's methods, phase 1: the opening (ADR 0052, docs/kallaway-methods.md). Won the blind test 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": "craft.story-intensifier",
+   "title": "The intensifier: the hook's question gets worse by 15 s",
+   "source": "advice",
+   "evidence": "Kallaway's triple loop, DeaG6ajs8Mf (Oct 2026, 211K, 4.6x): hook loop, intensifier, re-hook; the intensifier is the one people skip, he says. reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 37,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 2: story beats, trimmed after a first blind test lost (ADR 0052, docs/kallaway-methods.md). Won 2 of 3, tied 1."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 70,
+     "text": "- **The intensifier.** Within about 15 seconds, one line makes the hook's question worse: a detail that doubles the threat, the stakes or the strangeness, so a viewer who was curious is now hooked. Tag that line `intensify` (one line at most, never the first or the last). Later, about halfway, a re-hook reopens the story as the first questions fade."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 70,
+     "text": "- **The intensifier.** Within about 15 seconds, one line makes the hook's question worse: a detail that doubles the threat, the stakes or the strangeness, so a viewer who was curious is now hooked. Tag that line `intensify` (one line at most, never the first or the last). Later, about halfway, a re-hook reopens the story as the first questions fade."
+    },
+    {
+     "section": "s0_script.craft",
+     "order": 70,
+     "text": "- **The intensifier.** Within about 15 seconds, one line makes the hook's question worse: a detail that doubles the threat, the stakes or the strangeness, so a viewer who was curious is now hooked. Later, about halfway, a `rehook` reopens the story as the first questions fade."
+    },
+    {
+     "section": "room_direct.craft",
+     "order": 30,
+     "text": "- **The intensifier.** A line tagged `intensify` is a turn: its picture shows something new the moment it is said (the detail it names, a face reacting, a closer cut)."
+    }
+   ]
+  },
+  {
+   "id": "craft.story-question-chain",
+   "title": "Each line answers the last question and raises the next",
+   "source": "advice",
+   "evidence": "Kallaway, DgJoQL2BlwV (Nov 2026, 179K, 4.6x). reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 37,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 2: story beats, trimmed after a first blind test lost (ADR 0052, docs/kallaway-methods.md). Won 2 of 3, tied 1."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 80,
+     "text": "- **A chain of questions.** Every line answers the question the line before left in the viewer's head, or sharpens it, and leaves a new one. A line that does neither is cut or rewritten."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 80,
+     "text": "- **A chain of questions.** Every line answers the question the line before left in the viewer's head, or sharpens it, and leaves a new one. A line that does neither is cut or rewritten."
+    },
+    {
+     "section": "s0_script.craft",
+     "order": 80,
+     "text": "- **A chain of questions.** Every line answers the question the line before left in the viewer's head, or sharpens it, and leaves a new one. A line that does neither is cut or rewritten."
+    },
+    {
+     "section": "room_viewer.craft",
+     "order": 10,
+     "text": "- **Lines that go nowhere.** Tag \"losing\" any line that answered nothing you were wondering and gave you nothing new to wonder, and say so in its note (\"no new question\")."
+    }
+   ]
+  },
+  {
+   "id": "craft.story-but-so",
+   "title": "But and so, never \"and then\"",
+   "source": "advice",
+   "evidence": "South Park's rule as Kallaway teaches it, DYXFMXYuqxH (May 2026, 101K plays, 30 shares per 1,000, his second-most-shared rate). Our own `script.real-turns` says the same for the classic writer; this brings it to the writers' room. reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 37,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 2: story beats, trimmed after a first blind test lost (ADR 0052, docs/kallaway-methods.md). Won 2 of 3, tied 1."
+    },
+    {
+     "version": 38,
+     "date": "2026-11-29",
+     "change": "Edited: Fix: the but/so rule names each language's own linking words ({{turn_words}}), not Hinglish ones in every language."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 90,
+     "text": "- **But and so, never \"and then\".** Each beat joins the last with a *but* (something goes against it) or a *so* (it causes the next), in this language's own linking words ({{turn_words}}). A beat that only follows the last in time (\"and then\") is a beat to rebuild."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 90,
+     "text": "- **But and so, never \"and then\".** Each beat joins the last with a *but* (something goes against it) or a *so* (it causes the next), in this language's own linking words ({{turn_words}}). A beat that only follows the last in time (\"and then\") is a beat to rebuild."
+    },
+    {
+     "section": "s0_script.craft",
+     "order": 90,
+     "text": "- **But and so, never \"and then\".** Each beat joins the last with a *but* (something goes against it) or a *so* (it causes the next), in this language's own linking words ({{turn_words}}). A beat that only follows the last in time (\"and then\") is a beat to rebuild."
+    }
+   ]
+  },
+  {
+   "id": "craft.ending-not-obvious",
+   "title": "An ending they can't guess",
+   "source": "advice",
+   "evidence": "The validation step of Kallaway's dopamine ladder (DY4l4A5u4UG, May 2026, 149K, 5.8x; DaiCxAkOpNb, Jul, 1.3M, 50x): the answer must be non-obvious. While it is in force, a fresh viewer reads the first half and guesses the ending (judges.guess_ending). reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {
+    "format": [
+     "story",
+     "skit"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 37,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 2: story beats, trimmed after a first blind test lost (ADR 0052, docs/kallaway-methods.md). Won 2 of 3, tied 1."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 100,
+     "text": "- **An ending they can't guess.** The payoff is not the ending a viewer would guess from the hook and the first half. It still follows from what came before: looking back, it could only end this way, but nobody saw it coming."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 100,
+     "text": "- **An ending they can't guess.** The payoff is not the ending a viewer would guess from the hook and the first half. It still follows from what came before: looking back, it could only end this way, but nobody saw it coming."
+    },
+    {
+     "section": "s0_script.craft",
+     "order": 100,
+     "text": "- **An ending they can't guess.** The payoff is not the ending a viewer would guess from the hook and the first half. It still follows from what came before: looking back, it could only end this way, but nobody saw it coming."
+    }
+   ]
+  },
+  {
+   "id": "craft.story-novelty",
+   "title": "New against the known",
+   "source": "advice",
+   "evidence": "Kallaway's illusion of novelty, Db-zJhiuXP3 (Aug 2026, 434K, 12.0x). reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026). Narrowed 29 Nov after the first blind test: as a setup line it slowed an explainer's opening.",
+   "kinds": {
+    "format": [
+     "news"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 37,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 2: story beats, trimmed after a first blind test lost (ADR 0052, docs/kallaway-methods.md). Won 2 of 3, tied 1."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 120,
+     "text": "- **New against the known.** When the news is about something people already believe, the hook line itself sets the new finding against that belief (what everyone thinks, then what is actually true), in one line: never a setup line before the story starts."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 120,
+     "text": "- **New against the known.** When the news is about something people already believe, the hook line itself sets the new finding against that belief (what everyone thinks, then what is actually true), in one line: never a setup line before the story starts."
+    },
+    {
+     "section": "s0_script.craft",
+     "order": 120,
+     "text": "- **New against the known.** When the news is about something people already believe, the hook line itself sets the new finding against that belief (what everyone thinks, then what is actually true), in one line: never a setup line before the story starts."
     }
    ]
   }

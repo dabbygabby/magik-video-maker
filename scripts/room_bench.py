@@ -9,6 +9,7 @@ work/_room_bench/<run>/report.md (copied to reports/room-test.md) for the creato
 costs about 15-25 Claude calls; nothing is written into a real story.
 
     .venv/bin/python scripts/room_bench.py --compare craft_on [--only horror-template]
+    .venv/bin/python scripts/room_bench.py --compare rulebook     # the published rules vs the draft (one new phase)
 
 Blind old-vs-new compare: for each of COMPARE_INPUTS it plans and casts once, then writes the script twice with the
 same plan, take and cast, the config switch off and on. The two scripts are labelled A and B at random
@@ -177,10 +178,16 @@ def _arm_text(out: dict | None) -> list[str]:
 
 
 def run_compare_one(inp: dict, root: Path, switch: str) -> dict:
+    """`switch` "rulebook": the newest published rulebook ("off") against the rules draft ("on"), so one new phase is
+    tested on top of what is already published; any other switch: the draft with that switch off and on."""
     base = f"_room_bench/{root.name}/{inp['id']}"
     kind = rulebook.kind_of(inp["format"], "animation", inp["language"], inp.get("genre"),
                             writer="template" if inp.get("templates") else "room")
-    cfg = {**rulebook.for_kind(load_config(), kind, rulebook.draft()), switch: True}
+    by_book = switch == "rulebook"
+    cfg = rulebook.for_kind(load_config(), kind, rulebook.draft())
+    if not by_book:
+        cfg = {**cfg, switch: True}
+    published = rulebook.for_kind(load_config(), kind, rulebook.current()) if by_book else None
     try:
         source, source_kind, exclude = source_of(inp)
     except Exception as e:  # noqa: BLE001 - a missing source must not lose the other inputs
@@ -218,7 +225,8 @@ def run_compare_one(inp: dict, root: Path, switch: str) -> dict:
             data = common.read(arm_id, "input.json") or {}
             data["story"] = arm_id
             common.write(arm_id, "input.json", data)
-            out = run.write_script(arm_id, {**cfg, switch: on}, {**rinp, "story": arm_id}, bible,
+            arm_cfg = (cfg if on else published) if by_book else {**cfg, switch: on}
+            out = run.write_script(arm_id, arm_cfg, {**rinp, "story": arm_id}, bible,
                                    lambda m, a=arm: step(f"[{a}] {m}"))
             res["arms"][arm] = {"ok": True, "out": out}
         except Exception as e:  # noqa: BLE001 - one arm failing must not lose the rest
@@ -261,13 +269,14 @@ def compare_report(results: list[dict], root: Path, switch: str) -> tuple[str, d
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
-    ap.add_argument("--compare", default="", help="a config switch (e.g. craft_on) to compare off vs on, blind")
+    ap.add_argument("--compare", default="", help="a config switch (e.g. craft_on) to compare off vs on, blind; "
+                    "'rulebook' compares the newest published rulebook (off) with the rules draft (on)")
     a = ap.parse_args()
     load_env()
     if a.compare:
         from reelgen.studio.stories import COMPARE_SWITCHES
-        if a.compare not in COMPARE_SWITCHES:
-            sys.exit(f"--compare must be one of {', '.join(COMPARE_SWITCHES)}")
+        if a.compare not in COMPARE_SWITCHES + ("rulebook",):
+            sys.exit(f"--compare must be one of {', '.join(COMPARE_SWITCHES)} or rulebook")
         chosen = [i for i in COMPARE_INPUTS if not a.only or i["id"] in a.only.split(",")]
         if not chosen:
             sys.exit("no compare input matches --only")

@@ -1,0 +1,240 @@
+{
+ "switch": "rulebook",
+ "horror-template": {
+  "labels": {
+   "A": "on",
+   "B": "off"
+  },
+  "scores": {
+   "B": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 6.5,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "",
+      "analysts": {
+       "hook": 5,
+       "script": 5,
+       "cta": 8
+      }
+     },
+     {
+      "round": 1,
+      "mean": 7,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "",
+      "analysts": {
+       "hook": 5,
+       "script": 5,
+       "cta": 7
+      }
+     },
+     {
+      "round": 2,
+      "mean": 7,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "",
+      "analysts": {
+       "hook": 7,
+       "script": 5.5,
+       "cta": 6
+      }
+     }
+    ],
+    "room": {
+     "take": "Bas Ek Glass Paani",
+     "model": "yt-l5H4EPcPVdQ",
+     "template": "yt-l5H4EPcPVdQ",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 6.5,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "",
+       "analysts": {
+        "hook": 5,
+        "script": 5,
+        "cta": 8
+       }
+      },
+      {
+       "round": 1,
+       "mean": 7,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "",
+       "analysts": {
+        "hook": 5,
+        "script": 5,
+        "cta": 7
+       }
+      },
+      {
+       "round": 2,
+       "mean": 7,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "",
+       "analysts": {
+        "hook": 7,
+        "script": 5.5,
+        "cta": 6
+       }
+      }
+     ],
+     "best": 2,
+     "picture_score": 6.5
+    }
+   }
+  }
+ },
+ "speakez-ai": {
+  "labels": {
+   "A": "off",
+   "B": "on"
+  },
+  "scores": {
+   "A": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 7,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "almost"
+     },
+     {
+      "round": 1,
+      "mean": 8,
+      "swiped": false,
+      "passed": true,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "The Student Who Never Leaves a Blank",
+     "model": "reel-044",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 7,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "almost"
+      },
+      {
+       "round": 1,
+       "mean": 8,
+       "swiped": false,
+       "passed": true,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 1
+    }
+   },
+   "B": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 8,
+      "swiped": false,
+      "passed": true,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "The Student Who Never Leaves a Blank",
+     "model": "reel-044",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 8,
+       "swiped": false,
+       "passed": true,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 0
+    }
+   }
+  }
+ },
+ "papa-good-morning": {
+  "labels": {
+   "A": "off",
+   "B": "on"
+  },
+  "scores": {
+   "A": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 7.5,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "almost"
+     },
+     {
+      "round": 1,
+      "mean": 8,
+      "swiped": false,
+      "passed": true,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "Storage Full",
+     "model": "reel-037",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 7.5,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "almost"
+      },
+      {
+       "round": 1,
+       "mean": 8,
+       "swiped": false,
+       "passed": true,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 1
+    }
+   },
+   "B": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 8,
+      "swiped": false,
+      "passed": true,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "Storage Full",
+     "model": "reel-037",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 8,
+       "swiped": false,
+       "passed": true,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 0
+    }
+   }
+  }
+ }
+}

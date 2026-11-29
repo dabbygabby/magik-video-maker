@@ -160,3 +160,87 @@ def test_picture_text_hook_card():
 # 11
 def test_own_settings_craft_on():
     assert stories.own_settings({"craft_on": True}, {"settings": {"craft_on": False}})["craft_on"] is False
+
+
+# ---------------------------------------------------------------------------------------------- phase 2: story beats
+
+def _words(beats):
+    return {"speakers": [{"id": "narrator", "name": "Narrator"}],
+            "lines": [{"speaker": "narrator", "text": f"line {i}", "beat": b} for i, b in enumerate(beats, 1)]}
+
+
+def test_intensify_problems():
+    assert writer.intensify_problems(_words(["hook", "", "intensify", "", "punchline"])["lines"]) == []
+    assert writer.intensify_problems(_words(["hook", "", "", "punchline"])["lines"]) == []
+    two = writer.intensify_problems(_words(["hook", "intensify", "intensify", "punchline"])["lines"])
+    assert any("at most one" in e for e in two)
+    edge = writer.intensify_problems(_words(["hook", "", "", "intensify"])["lines"])
+    assert any("first or the last" in e for e in edge)
+    assert "intensify" in writer.BEATS
+
+
+def test_intensify_directs_as_a_turn():
+    from reelgen.room import direct
+    assert direct.BEAT_MAP["intensify"] == "turn"
+
+
+def test_ending_rule_graded_by_the_ending_analyst():
+    assert craft.analyst_of("craft.ending-not-obvious") == "cta"
+    assert craft.analyst_of("craft.story-intensifier") == "script"
+
+
+class _FakeLLM:
+    def __init__(self, same):
+        self.calls, self.same = [], same
+
+    def ask(self, name, variables, **kw):
+        self.calls.append((name, variables))
+        if name == "room_guess":
+            return {"guess": "the old man was dead all along", "sure": "maybe"}
+        return {"same": self.same, "why": "w"}
+
+
+def test_guess_ending_reads_only_the_first_half(monkeypatch):
+    from reelgen.room import common, judges
+    fake = _FakeLLM(True)
+    monkeypatch.setattr(common, "llm", lambda cfg, story: fake)
+    monkeypatch.setattr(common, "audience", lambda cfg, inp=None: "a viewer.")
+    w = _words(["hook", "", "turn", "", "", "", "rehook", "punchline"])
+    g = judges.guess_ending("s", {"model_default": "m", "room_model_judge": "m"}, {}, w)
+    assert g["same"] is True and g["upto"] == 4
+    guess_vars = fake.calls[0][1]["lines"]
+    assert "line 4" in guess_vars and "line 5" not in guess_vars and "line 8" not in guess_vars
+    assert "line 8" in fake.calls[1][1]["ending"]
+    assert judges.guess_ending("s", {"model_default": "m"}, {}, _words(["hook", "", "punchline"])) is None
+
+
+def test_notes_carry_the_teachers_reads():
+    from reelgen.room import judges
+    view = {"score": 7, "swiped_at": None, "confusing": [], "not_spoken": [], "biggest_fix": "",
+            "lines": [{"tag": "watching", "note": "ok"}, {"tag": "losing", "note": "no new question"}]}
+    judged = {"viewer": [view], "mean": 7, "winner": {}, "chain": True,
+              "guess": {"upto": 3, "guess": "he was dead", "sure": "sure", "same": True, "why": "w"}}
+    text = judges.notes(judged)
+    assert "line 2: no new question" in text and "guessed the ending" in text
+    plain = judges.notes({**judged, "chain": False, "guess": {**judged["guess"], "same": False}})
+    assert "no new question" not in plain and "guessed the ending" not in plain
+
+
+def test_craft_reads_never_decide_passing():
+    from reelgen.room import judges
+    out = {"passed": True}
+    judges._craft_reads(out, {"same": True, "guess": "g", "upto": 2}, True)
+    assert out["passed"] is True and out["guess"]["same"] and out["chain"]
+
+
+def test_guess_test_only_for_stories():
+    book = rulebook.draft()
+    story = rulebook.kind_of("story", "animation", "hinglish", "horror", writer="template")
+    explainer = rulebook.kind_of("explainer", "animation", "english", "tech", writer="room")
+    assert "craft.ending-not-obvious" in scriptgen.strengths_of({"rulebook": book}, story)
+    assert "craft.ending-not-obvious" not in scriptgen.strengths_of({"rulebook": book}, explainer)
+    assert "craft.story-novelty" not in scriptgen.strengths_of({"rulebook": book}, explainer)
+
+
+def test_word_count_problem_reminds_whole_sentences():
+    assert "fragments" in writer._WHOLE_SENTENCES

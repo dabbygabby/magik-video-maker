@@ -18,13 +18,17 @@ The per-reel notes, tags and numbers are in `reports/kallaway/`.
 - each is graded by the analysts and checked in code where it can be measured;
 - each is tested blind against the old way before the next phase builds on it.
 
-**Status (29 Nov 2026):** phases 0 and 1 are built and published (rulebook v36), after winning their blind test 3 of 3 (`reports/compare-craft_on.md`). Phase 2 is next.
+**Status (29 Nov 2026):** phases 0-2 are published.
+- Phase 1 is rulebook v36, after winning its blind test 3 of 3 (`reports/compare-craft_on.md`).
+- Phase 2 is v37: it lost its first test, was trimmed, then won 2 of 3 and tied 1 (`reports/compare-phase2-run*.md`; the keys are in `reports/compare-key-*.json`).
+
+Phase 3 is next.
 
 | Phase | What | Status |
 |---|---|---|
 | 0 | The ground every phase stands on (a rule source, precedence, the graders, a compare switch) | Done |
 | 1 | The opening: triple hook, contrast, desire hook, alignment, the first 2 seconds, the lock-in zone | Done (v36) |
-| 2 | Story beats: start at 70, the intensifier, the question chain, but/therefore, an answer you can't guess, broad to narrow, novelty | Not started |
+| 2 | Story beats: the intensifier, the question chain, but/so, an ending you can't guess, novelty (start at 70 and broad to narrow dropped) | Done (v37) |
 | 3 | The picture: every line shows what it says, a new picture for a new idea, inserts on a body part, the check before and after the render | Not started |
 | 4 | Characters and sound: a want you can see, hits on the loops | Not started |
 | 5 | The loop: our winners become templates, templates wear out, an idea's pull, being first | Not started |
@@ -45,6 +49,7 @@ The per-reel notes, tags and numbers are in `reports/kallaway/`.
 > - **The bench:** `scripts/room_bench.py --compare <switch>` plans and casts each input once, writes it with the switch off and on, and labels the two A and B at random (`compare.md`, the key in `key.json`).
 >   - Its three inputs: a TheRedRiverr horror brief on the four analysed templates, a SpeakEZ English tech brief, and a Hinglish comedy brief (the "They Did It" transcript went in the clean-up).
 > - **Tests:** `tests/test_craft.py`.
+> - **Testing a later phase:** `--compare rulebook` writes the published rulebook ("off") against the rules draft ("on"), so each new phase is tested on top of the ones already published.
 
 **A rule source of its own.**
 - His methods enter the rulebook as rules with a new source, `advice` (`rulebook.SOURCES`), with ids `craft.<area>-<name>` (one dot: the Rules page's id pattern).
@@ -165,6 +170,34 @@ Where the winning reel does otherwise, the writer follows the reel. This changes
 
 ## Phase 2: story beats
 
+> **Done (29 Nov 2026, rulebook v37; v38 fixed the but/so rule, which had named Hinglish linking words in every language, so it now uses the language's own `{{turn_words}}`).**
+> - **The first set of seven rules lost its blind test** against the published Phase 1: one narrow win (the comedy), one loss (the SpeakEZ explainer got longer and opened on a setup line), and one horror script that couldn't pass validation.
+>   - The writer's teacher section had grown to 12 rules (about 800 words), and some pulled against Phase 1's lock-in.
+>   - So `craft.story-start-at-70` and `craft.story-broad-to-narrow` were dropped.
+> - **What's left** (in `room_t_write.craft`, `room_write.craft` and `s0_script.craft`, a new slot):
+>   - `craft.story-intensifier`
+>   - `craft.story-question-chain`
+>   - `craft.story-but-so`
+>   - `craft.ending-not-obvious`: graded by the ending analyst, for story and skit reels only.
+>   - `craft.story-novelty`: news only, and inside the hook line, never as a setup line.
+> - **The second test** (against the published v36):
+>   - **Comedy: won.** No backstory before the mishap, and a funnier hook.
+>   - **Horror: a tie.** The template kept both scripts close.
+>   - **SpeakEZ: won, on a re-run.** The first time, the version without the rules failed the word count. The winner hooks on a picture and moves by questions, and its habit ties back to the hook.
+>   - Judged blind by Claude, keys opened after.
+> - **The guess read:** it never guessed the horror endings, but it guessed both comedy endings, and that comedy still won. A feel-good story may land where you hope, so limiting the read to horror and mystery is an open idea.
+> - **The horror failure:** cutting words pushed the fragment share over 20 % three times in a row. Every word-count problem now also reminds the writer to keep whole sentences (`writer._WHOLE_SENTENCES`), for both arms.
+> - **The `intensify` beat:**
+>   - the room writers may tag one line `intensify` (`writer.BEATS`), never the first or the last line (`writer.intensify_problems`);
+>   - direction maps it to a turn (`direct.BEAT_MAP`), so the storyboard and the sound treat it like one, and `room_beat` keeps it;
+>   - `room_direct.craft` gives it a new picture.
+> - **The guess test** (`judges.guess_ending`), while `craft.ending-not-obvious` is in force:
+>   - a fresh viewer reads up to the middle of the story (`room_guess`) and guesses the ending;
+>   - a second read says whether the real last lines are that guess (`room_guess_match`);
+>   - it's recorded as `guess` in `judged_r<N>.json`, and a guessed ending goes into the writer's notes.
+> - **The question chain in the viewer reads:** while `craft.story-question-chain` is in force, `room_viewer.craft` asks viewers to tag a line that raises nothing "losing", and those lines go into the notes.
+> - Neither read decides `passed` (ADR 0052).
+
 **What he teaches:**
 - **Modern arc** (DY2BBsIuFcC, Dewd5EDO-16):
   - start at about 70 of 100, inside the tension;
@@ -193,7 +226,7 @@ No intensifier, no question chain, and no check that the ending can't be guessed
   - `craft.story-intensifier`: within about 15 s, one line doubles the hook's question (a detail that makes it worse). It gets the beat tag `intensify`.
   - `craft.story-question-chain`: each line answers or sharpens the question left by the last, and raises the next.
   - `craft.story-but-therefore`: beats link by "but" or "so", never "and then". This reinforces `script.real-turns` for every writer.
-  - `craft.story-answer-not-obvious`: the payoff must not be the ending a viewer would guess from the hook.
+  - `craft.ending-not-obvious`: the payoff must not be the ending a viewer would guess from the hook.
   - `craft.story-broad-to-narrow`: the situation first, then the one detail.
   - `craft.story-novelty` (kinds: retold stories and explainers): set the telling against the version people already know.
 - **A new beat tag** `intensify` (`reelgen/room/writer.py` `BEATS`):
@@ -201,7 +234,7 @@ No intensifier, no question chain, and no check that the ending can't be guessed
   - template checks accept it.
 - **Viewer reads** (`room_viewer.md`):
   - a fresh viewer reads the first half and writes the ending they expect, before seeing it;
-  - a match fails `craft.story-answer-not-obvious`;
+  - a match fails `craft.ending-not-obvious`;
   - a line that raises nothing and answers nothing is listed (the question chain).
 - **Grader:** the script analyst gets the `K:` items.
 

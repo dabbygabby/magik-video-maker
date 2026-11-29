@@ -10,7 +10,7 @@ from reelgen.room import common
 from reelgen.scriptgen import _card_tokens, digit_groups, rule_on, strengths_of, words as _words
 from reelgen.story_length import scale
 
-BEATS = ["", "hook", "turn", "rehook", "item", "point", "punchline", "ask"]
+BEATS = ["", "hook", "turn", "rehook", "item", "point", "punchline", "ask", "intensify"]   # intensify: craft.story-intensifier
 ANGLES = ["pain", "number", "question", "surprise", "claim"]
 CAPTION_SCRIPT = {   # what `text` is written in (it is the caption): language.py's `hinglish` field
     "hinglish": "Roman letters, the way people type Hinglish on WhatsApp (\"Bhai, ye kisne likha?\"), never Devanagari, "
@@ -117,6 +117,23 @@ def script_problems(words: dict, language: str | None) -> list[str]:
     return []
 
 
+# said with every word-count problem, so a cut doesn't break the fragment limit and bounce back (29 Nov 2026: three
+# attempts went cut words -> too many fragments -> too many words)
+_WHOLE_SENTENCES = (" Cut or add whole lines or clauses, and keep every narration sentence whole: at most a fifth of "
+                    "the narration may be short fragments.")
+
+
+def intensify_problems(lines: list[dict]) -> list[str]:
+    """A teacher's intensifier (craft.story-intensifier): one line at most, never the first or the last."""
+    at = [i for i, ln in enumerate(lines or []) if ln.get("beat") == "intensify"]
+    out = []
+    if len(at) > 1:
+        out.append(f"at most one line with beat 'intensify' (found {len(at)})")
+    if at and (at[0] == 0 or at[-1] == len(lines) - 1):
+        out.append("the 'intensify' line can't be the first or the last line")
+    return out
+
+
 def card_number_problems(openings: list[dict]) -> list[str]:
     """A teacher's card rule (craft.hook-card): a number on an opening's card is said, as digits, in that opening's
     line, so the card and the voice make one claim."""
@@ -153,6 +170,7 @@ def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | N
     points = sum(1 for ln in lines if ln.get("beat") == "point")
     if points != 1:
         errs.append(f"there must be exactly one line with beat 'point' (found {points})")
+    errs += intensify_problems(lines)
     asks = [ln for ln in lines if ln.get("beat") == "ask"]
     if len(asks) > 1:
         errs.append("at most one 'ask' line")
@@ -196,7 +214,8 @@ def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | N
                 elif total > hi_w:             # the creator set the length: only the lines can change
                     errs.append(f"{need} The creator set the length, so cut at least {total - sc['part_words_max']} "
                                 "words: drop lines that set the scene (time, place, names) or say what the picture "
-                                "already shows, and tighten the rest; keep the quoted lines and the ending.")
+                                "already shows, and tighten the rest; keep the quoted lines and the ending."
+                                + _WHOLE_SENTENCES)
                 else:
                     errs.append(f"{need} The creator set the length, so add at least {sc['script_words_min'] - total} "
                                 "words of story.")
@@ -310,6 +329,7 @@ def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s
     points = sum(1 for ln in lines if ln.get("beat") == "point")
     if points > 1:
         errs.append(f"at most one line with beat 'point' (found {points})")
+    errs += intensify_problems(lines)
 
     ops = words.get("openings") or []
     if [o.get("angle") for o in ops] != T_ANGLES:
@@ -364,7 +384,8 @@ def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s
         if not lo_w <= total <= hi_w:
             errs.append(f"the script has {total} words; for {sec} seconds at the template's pace of {pace:.2f} words a "
                         f"second it needs {lo_w} to {hi_w}. " + (f"Add at least {lo_w - total} words." if total < lo_w
-                                                                  else f"Cut at least {total - hi_w} words."))
+                                                                  else f"Cut at least {total - hi_w} words.")
+                        + _WHOLE_SENTENCES)
         nums = [x for ln in lines for x in re.findall(r"\S*\d\S*", ln.get("text") or "")]
         known = set(digit_groups(known_text or ""))
         bad = [x for x in nums if not all(g in known for g in digit_groups(x))]

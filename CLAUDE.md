@@ -406,7 +406,7 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > (`story_readback`, `readback.json`). First blind test: the creator picked the new room's script.
 
 > Decided 2026-11-29 (Kallaway's methods, ADR 0052, `docs/kallaway-methods.md`, from `reports/kallaway-study.md`, 207
-> reels; phases 0-1 published as rulebook v36 after winning a blind test 3 of 3; each later phase is published only after its own): his methods enter phase by phase (0 ground, 1 opening, 2 story beats, 3 picture, 4 characters and sound, 5 the
+> reels; phases 0-1 published as rulebook v36 after winning a blind test 3 of 3; phase 2, story beats, as v37 after its first set lost and was trimmed to 5 rules, then won 2 of 3 and tied 1 (v38 fixed its but/so rule's words per language); each later phase only after its own): his methods enter phase by phase (0 ground, 1 opening, 2 story beats, 3 picture, 4 characters and sound, 5 the
 > loop) as rulebook rules of a new source `advice` (`craft.*`, should, switchable), ranked under the creator's rules and
 > the copied reel's analysis (they now reach template stories too, under the template), graded as `K:` items that never
 > fail a draft alone, each phase kept only if it wins a blind test (`craft_on` compare switch). Not taken: numbers in

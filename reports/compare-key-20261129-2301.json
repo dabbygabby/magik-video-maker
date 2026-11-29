@@ -1,0 +1,286 @@
+{
+ "switch": "rulebook",
+ "horror-template": {
+  "labels": {
+   "A": "off",
+   "B": "on"
+  },
+  "scores": {
+   "A": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 7,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "",
+      "analysts": {
+       "hook": 5,
+       "script": 5.5,
+       "cta": 8
+      }
+     },
+     {
+      "round": 1,
+      "mean": 7,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "",
+      "analysts": {
+       "hook": 6,
+       "script": 5,
+       "cta": 6
+      }
+     },
+     {
+      "round": 2,
+      "mean": 7.5,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "",
+      "analysts": {
+       "hook": 6,
+       "script": 6,
+       "cta": 5
+      }
+     }
+    ],
+    "room": {
+     "take": "Do Baje Ka Niyam",
+     "model": "yt-LxwOdHFgzks",
+     "template": "yt-LxwOdHFgzks",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 7,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "",
+       "analysts": {
+        "hook": 5,
+        "script": 5.5,
+        "cta": 8
+       }
+      },
+      {
+       "round": 1,
+       "mean": 7,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "",
+       "analysts": {
+        "hook": 6,
+        "script": 5,
+        "cta": 6
+       }
+      },
+      {
+       "round": 2,
+       "mean": 7.5,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "",
+       "analysts": {
+        "hook": 6,
+        "script": 6,
+        "cta": 5
+       }
+      }
+     ],
+     "best": 0,
+     "picture_score": 7.5
+    }
+   },
+   "B": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 7,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "",
+      "analysts": {
+       "hook": 5,
+       "script": 5.5,
+       "cta": 8
+      }
+     },
+     {
+      "round": 1,
+      "mean": 7,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "",
+      "analysts": {
+       "hook": 5,
+       "script": 5,
+       "cta": 7.5
+      }
+     },
+     {
+      "round": 2,
+      "mean": 6.5,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "",
+      "analysts": {
+       "hook": 6,
+       "script": 6,
+       "cta": 8
+      }
+     }
+    ],
+    "room": {
+     "take": "Do Baje Ka Niyam",
+     "model": "yt-LxwOdHFgzks",
+     "template": "yt-LxwOdHFgzks",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 7,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "",
+       "analysts": {
+        "hook": 5,
+        "script": 5.5,
+        "cta": 8
+       }
+      },
+      {
+       "round": 1,
+       "mean": 7,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "",
+       "analysts": {
+        "hook": 5,
+        "script": 5,
+        "cta": 7.5
+       }
+      },
+      {
+       "round": 2,
+       "mean": 6.5,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "",
+       "analysts": {
+        "hook": 6,
+        "script": 6,
+        "cta": 8
+       }
+      }
+     ],
+     "best": 0,
+     "picture_score": 8
+    }
+   }
+  }
+ },
+ "speakez-ai": {
+  "labels": {
+   "A": "on",
+   "B": "off"
+  },
+  "scores": {
+   "A": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 8,
+      "swiped": false,
+      "passed": true,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "The Topper Who Never Leaves a Blank",
+     "model": "reel-044",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 8,
+       "swiped": false,
+       "passed": true,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 0
+    }
+   }
+  }
+ },
+ "papa-good-morning": {
+  "labels": {
+   "A": "off",
+   "B": "on"
+  },
+  "scores": {
+   "A": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 8,
+      "swiped": false,
+      "passed": true,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "Blue Tick Ka Intezaar",
+     "model": "reel-037",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 8,
+       "swiped": false,
+       "passed": true,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 0
+    }
+   },
+   "B": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 7.5,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "almost"
+     },
+     {
+      "round": 1,
+      "mean": 8,
+      "swiped": false,
+      "passed": true,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "Blue Tick Ka Intezaar",
+     "model": "reel-037",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 7.5,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "almost"
+      },
+      {
+       "round": 1,
+       "mean": 8,
+       "swiped": false,
+       "passed": true,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 1
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "switch": "rulebook",
+ "speakez-ai": {
+  "labels": {
+   "A": "off",
+   "B": "on"
+  },
+  "scores": {
+   "A": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 8,
+      "swiped": false,
+      "passed": true,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "The Exam With No Negative Marking",
+     "model": "reel-044",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 8,
+       "swiped": false,
+       "passed": true,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 0
+    }
+   },
+   "B": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 7,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "almost"
+     },
+     {
+      "round": 1,
+      "mean": 8,
+      "swiped": false,
+      "passed": true,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "The Exam With No Negative Marking",
+     "model": "reel-044",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 7,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "almost"
+      },
+      {
+       "round": 1,
+       "mean": 8,
+       "swiped": false,
+       "passed": true,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 1
+    }
+   }
+  }
+ }
+}
