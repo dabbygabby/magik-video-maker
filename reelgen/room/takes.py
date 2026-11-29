@@ -91,14 +91,23 @@ def run(story: str, cfg: dict, inp: dict, research: dict, model: dict, note: str
         "research": common.research_text(research),
         "model": common.model_text(model),
         "cast": inp.get("cast") or NO_CAST,
+        "wave": common.wave_text(inp, True),
     }
     prompt, schema, check = "room_takes", SCHEMA, validate
     if common.template_mode(inp):
         from reelgen import templates
         variables.pop("model")
         ids = list(model["templates"])
-        variables["templates"] = "\n\n".join(
-            f"## Template {i} ({tid})\n" + templates.skeleton_text(templates.load(tid)) for i, tid in enumerate(ids, 1))
+        from reelgen.room import analyst_room
+
+        def block(i: int, tid: str) -> str:
+            a = analyst_room.analysis_text(tid, cfg)
+            return (f"## Template {i} ({tid})\n" + templates.skeleton_text(templates.load(tid))
+                    + (f"\n\n### How it works (four analysts)\n{a}" if a else ""))
+
+        variables["templates"] = "\n\n".join(block(i, tid) for i, tid in enumerate(ids, 1))
+        lr = analyst_room.learnings_text(inp, None, cfg)
+        variables["learnings"] = analyst_room.LEARN_HEAD + lr if lr else ""
         prompt, schema, check = "room_t_takes", T_SCHEMA, validate_templates(model)
     m, effort = common.model_for(cfg, "write")
     ans = common.llm(cfg, story).ask(prompt, variables, schema=schema, model=m, effort=effort,

@@ -22,14 +22,16 @@ CAST_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["ch
 
 def room_input(story: str, source: str, source_kind: str, kind: dict, telling: str = "", audience: str | None = None,
                length_s: int | None = None, exclude_reels: list[str] | tuple = (), cast: str = "", mechanic: str = "none",
-               templates: list[str] | tuple = (), template: str | None = None) -> dict:
+               templates: list[str] | tuple = (), template: str | None = None, wave: dict | None = None,
+               channel: str | None = None) -> dict:
     """`cast`: the characters and places the story must use (an earlier story's, decision 0025), or '' when the cast
     is made from the chosen take. `mechanic`: the story's interactive device (none | spot_it | pov_choice |
     comments_decide | guess)."""
     return {"story": story, "source": source, "source_kind": source_kind, "telling": telling or "",
             "kind": dict(kind), "audience": audience, "length_s": length_s, "exclude_reels": list(exclude_reels),
             "cast": cast or "", "mechanic": mechanic if mechanic in common.MECHANICS else "none",
-            "templates": list(templates or ()), "template": template or None}
+            "templates": list(templates or ()), "template": template or None,
+            "wave": dict(wave) if wave else None, "channel": channel or None}
 
 
 def _validate_cast(data: Any) -> None:
@@ -107,15 +109,14 @@ def write_script(story: str, cfg: dict, inp: dict, bible: dict | None = None, st
         step("The judges are reading it")
         judged = judges.judge_round(story, cfg, inp, words, model, r)
         rounds.append((words, judged))
-        step(f"Round {r}: viewers {judged['mean']}/10{', a swipe' if judged['swiped'] else ''}, next to the winner: "
-             f"{judged['winner']['hold_up']} ({time.time() - t0:.0f} s)")
+        step(f"Round {r}: viewers {judged['mean']}/10{', a swipe' if judged['swiped'] else ''}, "
+             f"{_verdict(judged)} ({time.time() - t0:.0f} s)")
         if judged["passed"]:
             break
     best = judges.best(rounds)
     words, judged = rounds[best]
     common.write(story, "words.json", words)
-    summary = {"best": best, "rounds": [{"round": j["round"], "mean": j["mean"], "swiped": j["swiped"],
-                                         "passed": j["passed"], "hold_up": j["winner"]["hold_up"]} for _, j in rounds]}
+    summary = {"best": best, "rounds": [_round_summary(j) for _, j in rounds]}
     common.write(story, "room.json", summary)
     step(f"Directing round {best} (words locked)")
     built = direct_locked(story, cfg, inp, words, bible, take, model, summary)
@@ -123,12 +124,34 @@ def write_script(story: str, cfg: dict, inp: dict, bible: dict | None = None, st
     return {"words": words, "judged": judged, "summary": summary, **built}
 
 
+def _scores(judged: dict) -> dict:
+    return {k: g["score"] for k, g in (judged.get("analysts") or {}).items() if g}
+
+
+def _verdict(judged: dict) -> str:
+    if judged.get("analysts"):
+        return ", ".join(f"{k} {s:g}" for k, s in _scores(judged).items())
+    return f"next to the winner: {(judged.get('winner') or {}).get('hold_up', '')}"
+
+
+def _round_summary(j: dict) -> dict:
+    row = {"round": j["round"], "mean": j["mean"], "swiped": j["swiped"], "passed": j["passed"],
+           "hold_up": (j.get("winner") or {}).get("hold_up", "")}
+    if j.get("analysts"):
+        row["analysts"] = _scores(j)
+    return row
+
+
 def direct_locked(story: str, cfg: dict, inp: dict, words: dict, bible: dict, take: dict, model: dict,
                   summary: dict) -> dict:
     """Direct finished words (not a word changes) for this cast and save script.json, hooks.json and the rest; also
     used to re-direct a script whose words were written before its cast existed."""
     from reelgen.room import direct
-    built = direct.run(story, cfg, inp, words, bible, take)
+    kept: dict = {}
+    built = direct.run(story, cfg, inp, words, bible, take, keep=kept)
+    picture_score = None
+    if common.template_mode(inp) and take.get("template"):
+        built, picture_score = _grade_picture(story, cfg, inp, words, bible, take, model, built, kept)
     script, hooks = built["script"], built["hooks"]
     part = script["parts"][0]
     if not common.template_mode(inp) and not hooks["parts"][0].get("cta"):
@@ -137,7 +160,49 @@ def direct_locked(story: str, cfg: dict, inp: dict, words: dict, bible: dict, ta
     script["room"] = {**script.get("room", {}), "model": tid or (model or {}).get("reel"),
                       **({"template": tid} if tid else {}), "take": take.get("title", ""),
                       "rounds": summary.get("rounds") or [], "best": summary.get("best", 0)}
+    if picture_score is not None:
+        script["room"]["picture_score"] = picture_score
     script["rulebook_version"] = (cfg.get("rulebook") or {}).get("version") or rulebook.version()
     script["language"] = lang.normalise(inp["kind"].get("language"))
     direct.save(story, built)
     return built
+
+
+def _grade_picture(story: str, cfg: dict, inp: dict, words: dict, bible: dict, take: dict, model: dict, built: dict,
+                   kept: dict):
+    """The picture analyst grades the direction against the template's composition; a direction that falls short is
+    asked once more with its notes and the better one is kept (both grades in picture_graded.json). Returns
+    (built, score) or (built, None) when there is nothing to grade against."""
+    from reelgen import analysts
+    from reelgen.room import analyst_room, direct
+    tid = take["template"]
+    analyses = analyst_room.analyses_of(tid, cfg)
+    if "composition" not in analyses:
+        return built, None
+    t = model if isinstance(model, dict) and "ask" in model else None
+    if t is None:
+        from reelgen import templates
+        t = templates.load(tid)
+    from reelgen.room import writer
+    story_t, length_t = analyst_room.story_text(story, tid), writer.template_length_text(cfg, inp.get("length_s"), t)
+    ldir = analyst_room.log_dir(story)
+
+    def grade(b: dict) -> dict:
+        return analysts.grade("composition", analyst_room.picture_text(b["script"]), analyses,
+                              analyst_room.learnings_for_grader(inp, t, "composition", cfg), story_t, length_t, cfg, ldir)
+
+    g1 = grade(built)
+    record = {"first": g1}
+    best, best_g = built, g1
+    if g1 and not analysts.passed({"composition": g1}, cfg):
+        second = direct.run(story, cfg, inp, words, bible, take, note=analysts.notes_text({"composition": g1}),
+                            previous=kept.get("answer"))
+        g2 = grade(second)
+        record["second"] = g2
+        if (g2 or {}).get("score", 0) > (g1 or {}).get("score", 0):
+            best, best_g = second, g2
+        else:
+            direct.save(story, built)                  # the first direction was better: put it back
+        record["kept"] = "second" if best is second else "first"
+    common.write(story, "picture_graded.json", record)
+    return best, (best_g or {}).get("score")

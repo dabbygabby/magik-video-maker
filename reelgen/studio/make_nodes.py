@@ -7,8 +7,10 @@ to tell whether a node is still valid, and a step made by hand is taken over whe
 """
 from __future__ import annotations
 
+import fcntl
 import inspect
 import threading
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable
@@ -61,6 +63,24 @@ class Ctx:
     def job(self, n: int):
         from reelgen.job import Job
         return Job.load(self.pdir(n).name)
+
+
+@contextmanager
+def render_lock(step: Step = lambda text: None):
+    """One video renders at a time across the whole studio: an exclusive file lock, waited for (and said so)."""
+    from reelgen.studio import library
+    path = library.LIB / ".render.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            step("Waiting for another video to finish rendering")
+            fcntl.flock(f, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
 
 
 def _texts(items: Any, prefix: str = "") -> list[str]:
@@ -689,7 +709,8 @@ def assemble_and_check(ctx: Ctx) -> Any:
     warnings: list[str] = []
     for n in ctx.parts():
         job = ctx.job(n)
-        s6_compose.assemble_and_check(job, ctx.cfg, video=job.dir / f"{job.id}.mp4", sync=True)
+        with render_lock(ctx.step):
+            s6_compose.assemble_and_check(job, ctx.cfg, video=job.dir / f"{job.id}.mp4", sync=True)
         story_animation._clear_after(job)        # the qa and render records of the old page
         comp = stories.read_json(ctx.pdir(n) / "compose.json") or {}
         warnings += _texts(comp.get("part_warnings"), f"part {n}: ")
@@ -701,7 +722,8 @@ def render(ctx: Ctx) -> Any:
     from reelgen.studio import story_animation, story_variants
     warnings: list[str] = []
     for n in ctx.parts():
-        out = story_variants.render_video(ctx.story_id, n, None, ctx.cfg, ctx.step)
+        with render_lock(ctx.step):
+            out = story_variants.render_video(ctx.story_id, n, None, ctx.cfg, ctx.step)
         try:
             story_animation.measure_picture(ctx.job(n), ctx.cfg, video=out)
         except Exception as exc:  # noqa: BLE001 - advice only

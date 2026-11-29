@@ -217,13 +217,29 @@ def moment_subject(shot: dict, line: dict | None) -> str | None:
         return None
     if line and line.get("speaker") in {c["id"] for c in cast}:
         return line["speaker"]
+    speaker = (line or {}).get("speaker")
+    shown = any(c.get("disguise_of") == speaker for c in cast) or (shot.get("stand_ins") or {}).get(speaker)
+    if speaker not in (None, "", "narrator") and not shown and shot.get("subject") not in {c["id"] for c in cast}:
+        # a character's voice from off screen: the moment is about who reacts to it, before whoever sits nearest the
+        # camera's aim (Do Maa, 29 Nov: the cowshed voice made the still figure on the cot the subject, and the boy
+        # who snapped awake was framed as a listener, half off the frame's edge)
+        who = _busiest(shot, cast, line)
+        if who is not None:
+            return who
     who = subject(shot, line)
     if who is not None:
         return who
+    return _busiest(shot, cast, line)
+
+
+def _busiest(shot: dict, cast: list[dict], line: dict | None) -> str | None:
+    """The actor clearly doing the most while the line plays (the whole shot when there is no line), or None."""
     t0 = float(line["start"]) if line else float(shot.get("start", 0))
     t1 = float(line["end"]) if line else float(shot.get("end", t0))
     t0, t1 = max(t0, float(shot.get("start", t0))), min(t1, float(shot.get("end", t1)))
     busy = sorted(((_busy(c, t0 - 0.4, t1), c["id"]) for c in cast), reverse=True)
+    if len(busy) == 1:
+        return busy[0][1] if busy[0][0] >= 1.0 else None
     if busy[0][0] >= 1.0 and busy[0][0] >= 1.5 * busy[1][0]:
         return busy[0][1]
     return None

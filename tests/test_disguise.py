@@ -48,3 +48,16 @@ def test_the_director_names_the_line_and_the_part_keeps_it_as_scene_and_position
         raise AssertionError("expected a problem")
     except ValueError as e:
         assert "disguises" in str(e)
+
+
+def test_a_disguise_in_a_pose_the_person_has_no_drawing_of_keeps_its_own_drawing():
+    """Do Maa, 29 Nov: the spirit lies beside the boy as his mother; the real Maa has only a standing drawing, so the
+    swap put her standing next to the cot. The spirit's own drawing (made to read as Maa) shows the moment."""
+    ds = [{"id": "bed_maa", "as": "maa", "until_t": 35.0}]
+    lying = {"id": "s0", "start": 0, "end": 4, "characters": [{"id": "chinu", "pose": "lying"},
+                                                               {"id": "bed_maa", "pose": "lying"}]}
+    standing = {"id": "s1", "start": 4, "end": 8, "characters": [{"id": "bed_maa"}]}
+    out = s5_plan.apply_disguises([lying, standing], ds, {"maa": {"standing"}, "bed_maa": {"standing", "lying"},
+                                                          "chinu": {"standing", "lying"}})
+    assert [c["id"] for c in out[0]["characters"]] == ["chinu", "bed_maa"]
+    assert out[1]["characters"][0]["id"] == "maa" and out[1]["characters"][0]["disguise_of"] == "bed_maa"

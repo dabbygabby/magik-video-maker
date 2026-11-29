@@ -28,6 +28,7 @@ from reelgen import prop_angles
 from reelgen import acting
 from reelgen import camera_height
 from reelgen import fidgets
+from reelgen import mirror as never_flip   # (a local `mirror` in assemble is a prop's flip)
 from reelgen import rig as rigmod
 from reelgen import styles
 from reelgen.job import Job, StageError
@@ -1041,6 +1042,16 @@ def _num(v) -> str:
     return f"{v:g}" if isinstance(v, (int, float)) and not isinstance(v, bool) else str(v)
 
 
+# A look's meme hook (styles.HOOK_STYLES "meme"): the hook card as a full-width white band with black text, like a meme
+# caption. Only on pages whose look asks for it, so every other page stays byte for byte as it was.
+MEME_HOOK_CSS = """
+  .card.hook.meme { left:0; width:1080px; top:150px; }
+  .card.hook.meme .ct { display:block; width:1080px; max-width:1080px; box-sizing:border-box; font-size:60px; color:#111;
+                        background:#fff; padding:30px 56px 34px; border-radius:0; box-shadow:0 10px 30px rgba(0,0,0,.35);
+                        line-height:1.14; }
+"""
+
+
 def _caption_css(css: str, cfg: dict) -> str:
     """Fill the caption look placeholders from the rulebook's `caption_*` settings (today's values by default)."""
     g = lambda k: ks.get(cfg, k)  # noqa: E731
@@ -1055,8 +1066,9 @@ def _caption_css(css: str, cfg: dict) -> str:
             .replace("__CAPSC__", _num(sc)).replace("__CAPCARDFS__", _num(g("caption_card_font_size"))))
 
 
-def _cards_html(plan: dict) -> str:
-    """The Reels hook / CTA cards (plan["cards"]); kit.js times them."""
+def _cards_html(plan: dict, hook_style: str = "pill") -> str:
+    """The Reels hook / CTA cards (plan["cards"]); kit.js times them. hook_style "meme": the hook card is a full-width
+    white band with the premise in black at the top, up for the whole reel (styles.HOOK_STYLES)."""
     out = []
     for c in plan.get("cards") or []:
         if c["kind"] == "outro":
@@ -1070,7 +1082,8 @@ def _cards_html(plan: dict) -> str:
                        f'<div class="vc">{e(str(c.get("comment") or "COMMENT KARO"))}</div></div></div>')
             continue
         icon = f'<i>{html.escape(str(c.get("icon", "+")))}</i>' if c["kind"] == "cta" else ""
-        out.append(f'<div id="card-{c["kind"]}" class="card {c["kind"]}" data-layout-ignore>'
+        meme = " meme" if c["kind"] == "hook" and hook_style == "meme" else ""
+        out.append(f'<div id="card-{c["kind"]}" class="card {c["kind"]}{meme}" data-layout-ignore>'
                    f'<span class="ct">{icon}{html.escape(str(c["text"]))}</span></div>')
     return "\n    ".join(out)
 
@@ -1618,6 +1631,8 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     if is_v2(plan, bible) and scriptgen.rule_on(scriptgen.strengths_of(cfg), "animation.fidgets"):
         plan = {**plan, "shots": fidgets.add(plan["shots"], plan.get("beats"),
                                              fidgets.cast_info(job.dir, bible), ks.with_dial(cfg))}
+    # a drawing marked data-mirror="never" (letters, a logo) always shows as drawn, whatever way its shots face it
+    plan = {**plan, "shots": never_flip.unmirror(plan["shots"], never_flip.never_mirrored(job.dir, bible))}
     out_dir = Path(out_dir)
     if out_dir.exists():
         shutil.rmtree(out_dir)
@@ -2046,7 +2061,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
                           "from": groups[gi - 1]["host"]["id"]}
 
     tokens = styles.render_tokens(bible)
-    css = ((CSS + (CAPTION_CARD_CSS if tokens["caption"] == "card" else "")).replace("__ROMAN__", Path(fonts["caption_roman"]).name).replace("__DEVA__", Path(fonts["caption_devanagari"]).name)
+    css = ((CSS + (CAPTION_CARD_CSS if tokens["caption"] == "card" else "") + (MEME_HOOK_CSS if tokens.get("hook_style") == "meme" else "")).replace("__ROMAN__", Path(fonts["caption_roman"]).name).replace("__DEVA__", Path(fonts["caption_devanagari"]).name)
            .replace("__HAND__", Path(fonts.get("hand", fonts["caption_roman"])).name)
            .replace("__GROUND__", palette["ground"]).replace("__INK__", palette["ink"])
            .replace("__ACCENT__", palette["accent"]).replace("__ACCENT_RIM_STRONG__", _rgba(palette["accent"], .75)).replace("__ACCENT_RIM__", _rgba(palette["accent"], .45)).replace("__LABELY__", str(cfg.get("label_y", 300))).replace("__CARDY__", str(cfg.get("card_y", 210))).replace("__HUDY__", str(cfg.get("hud_y", 190))))
@@ -2107,7 +2122,7 @@ def assemble(job: Job, cfg: dict, plan: dict, bible: dict, creative: dict, out_d
     {_effects_html(tokens)}
     <div id="dip" data-layout-ignore></div>
     {flash}<div id="label">{html.escape(_label(plan))}</div>
-    {_cards_html(plan)}
+    {_cards_html(plan, tokens.get("hook_style", "pill"))}
     {_hud_html(plan)}
     <div id="captions" class="clip" data-start="0" data-duration="{D}" data-track-index="{cap_track}" data-track-kind="captions">
       {_caption_html(plan)}

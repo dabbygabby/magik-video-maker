@@ -72,6 +72,12 @@ def _now() -> str:
     return datetime.now().isoformat(timespec="seconds")
 
 
+# A step approved by hand is taken over only when the nodes it waits for are unchanged, except here: a storyboard the
+# creator approved stays theirs while the voices (its timing) are unchanged; new drawings only need a restage, which
+# the restage node after it does anyway. Re-planning it threw away a hand-made plan (Do Maa, 29 Nov).
+ADOPT_WAITS = {"storyboard": ("voices",)}
+
+
 def _base(name: str) -> str:
     return name.split(":")[0]
 
@@ -291,7 +297,10 @@ def prepare(story_id: str, nodes: set[str], graph: dict[str, Node], task_id: str
             st = raw["steps"][name]
             if st["status"] != "running":
                 st["before_run"] = {k: st.get(k) for k in ("status", "note", "error", "approved_at", "approved_by")}
-            st.update(status="running", task_id=task_id or st.get("task_id"), error=None,
+            # the step's own last task (a redo the creator ran) must not stay on it: it is finished, so loading the
+            # story would reconcile this `running` step back to review before link_task gave it the run's task, and
+            # the run would then see a hand-approved step as unapproved and make it again (Do Maa, 29 Nov)
+            st.update(status="running", task_id=task_id, error=None,
                       note="Waiting in the unattended run", updated_at=stamp)
     stories.update_raw(story_id, mark)
 
@@ -442,7 +451,11 @@ class Run:
     def _adoptable(self, name: str) -> bool:
         """Made by hand (its step approved by the creator since the last run made it, its files there): taken
         over as done. What the run made itself is judged only by its fingerprints."""
-        if any(self.nodes[d]["status"] != "kept" for d in self.graph[name].waits if d in self.nodes):
+        waits = self.graph[name].waits
+        only = ADOPT_WAITS.get(_base(name))
+        if only is not None:
+            waits = [d for d in waits if _base(d) in only]
+        if any(self.nodes[d]["status"] != "kept" for d in waits if d in self.nodes):
             return False
         ctx = self.ctx(name)
         prev = self.previous.get(name)

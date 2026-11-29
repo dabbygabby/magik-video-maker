@@ -153,5 +153,5 @@ def test_prompt_renders():
     words = _words()
     v = {"lines": common.lines_text(words, beats=True), "openings": "1. NARRATOR: x (a)", "bible": direct._bible_text(BIBLE),
          "kind": common.kind_text(KIND), "point": "pt", "transitions": "cut",
-         "line_fields": "fields", "mechanic": "", "template": ""}
+         "line_fields": "fields", "mechanic": "", "template": "", "picture": ""}
     assert llm.render_prompt("room_direct", v)

@@ -119,7 +119,7 @@ def test_ensure_poses_writes_everything(tmp_path, stub):
     k = b["characters"][0]["poses"]
     assert list(k) == ["standing", "sitting", "kneeling", "lying"]
     assert k["lying"] == {"svg": "characters/kavita_lying.svg", "viewbox": [900, 600], "ground": [450, 560],
-                          "rig": k["lying"]["rig"]}
+                          "rig": k["lying"]["rig"], "brief": poses.POSES["lying"]["brief"]}   # what the drawing shows
     assert set(k["lying"]["rig"]) == {"pivots", "bbox", "head_bbox", "accessories", "drag"} and k["lying"]["rig"]["drag"] == []
     assert k["lying"]["rig"]["head_bbox"] == [200, 20, 50, 50] and k["lying"]["rig"]["pivots"]["arm-l"] == [215.0, 365.0]
     assert k["standing"]["svg"] == "characters/kavita.svg" and k["standing"]["viewbox"] == [600, 900]

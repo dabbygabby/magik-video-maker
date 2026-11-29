@@ -391,6 +391,25 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > `sound_plan.json`. Looks keep their rules, numbers and reference pictures only; reel-study media, template reels,
 > downloaded sounds and scoreboard recordings were deleted (findings, skeletons and numbers stay).
 
+> Decided 2026-11-29 (analysts, docs/analysts.md, report reports/analysts-old-vs-new.md): the loop is find outliers (the
+> reel finder) -> the creator picks -> analyse -> pool -> write on the template -> grade -> make -> post -> read our reel
+> back -> repeat. When a reel becomes a template, four analysts read it on their own (`reelgen/analysts.py`,
+> `prompts/analyst_<hook|script|cta|composition>.md`; each with its own material: the first 3 s at 10 fps, the timed
+> transcript, the last 12 s and the sorted comments, the measured cuts, camera and sound) and give findings, a recipe,
+> must keep / free to change, lessons and a grading checklist; the skeleton reader reads their reports. Lessons pool
+> per genre (`library/learnings/<genre>.json`, `reelgen/learnings.py`): reinforced by more reels (strength by how far
+> each beat its creator's usual), clashes kept with `depends_on`. The template writer and takes get the reports and the
+> pool; the hook, script and ending analysts grade the words (`analyst_grade`, at most 3 fixes, words only) and the
+> picture analyst grades the direction (redone once below `analyst_pass` 7), replacing `room_t_vs_template`.
+> `analysts_on: false` (config, or a story's `settings`) is the old room. Waves turn their breakout proof reels into
+> analysed templates (`wave_templates`, `wave_template_min_x`), plan angles with the pool, and read back every made reel
+> (`story_readback`, `readback.json`). First blind test: the creator picked the new room's script.
+
+> Decided 2026-11-29 (drawings that never flip): a character drawing whose root says `data-mirror="never"` (letters
+> or a logo on it, like SpeakEZ's "E Z" eyes) always shows as drawn: `reelgen/mirror.py` turns every facing "left" its
+> shots give it (on the character or in a turn) into "right", in the plan before staging and again in the composer.
+> The mark travels with the file, so library copies and reused casts keep it. Other characters flip as before.
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

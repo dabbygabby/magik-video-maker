@@ -189,7 +189,8 @@ def _plan_variables(bible: dict, script: dict) -> dict[str, str]:
     look = styles.direction(bible)
     chars = [{"id": c["id"], "name": c.get("name", ""), "role": c.get("role", ""),
               "look": (c.get("look") or "")[:300], "has": _extras_of(c)} for c in bible["characters"]]
-    settings = [{k: v for k, v in s.items() if k != "angles"} for s in bible["settings"]]
+    settings = [{**{k: v for k, v in s.items() if k != "angles"}, **({"has_angles": list(s["angles"])} if s.get("angles") else {})}
+                for s in bible["settings"]]
     dump = lambda x: json.dumps(x, ensure_ascii=False, indent=2)  # noqa: E731
     return {"style": styles.section(look, "House style") + "\n\n" + styles.section(look, "Sets"),
             "characters": dump(chars), "settings": dump(settings), "scenes": _scenes_text(script)}
@@ -217,13 +218,11 @@ def _copy_library(bp: Path, cfg: dict, c: dict) -> None:
     if not item.preview or not main.is_file():
         raise ValueError(f"{item.name} has no drawing in the library")
     files = {cid: (main, f"characters/{cid}.svg", design.CHAR_VB)}
-    for f in sorted(folder.glob("*.svg")):
-        if f == main:
-            continue
-        for kind in (*views.VIEWS, *POSE_NAMES):
-            if f.stem.endswith(f"_{kind}"):
-                vb = design.CHAR_VB if kind in views.VIEWS else poses.POSES[kind]["viewbox"]
-                files[f"{cid}__{kind}"] = (f, f"characters/{cid}_{kind}.svg", vb)
+    for kind in (*views.VIEWS, *POSE_NAMES):      # only `<front stem>_<view or pose>.svg`: a folder may hold strays
+        f = folder / f"{main.stem}_{kind}.svg"
+        if f.is_file() and f != main:
+            vb = design.CHAR_VB if kind in views.VIEWS else poses.POSES[kind]["viewbox"]
+            files[f"{cid}__{kind}"] = (f, f"characters/{cid}_{kind}.svg", vb)
     (bdir / "characters").mkdir(parents=True, exist_ok=True)
     svgs = {}
     for key, (src, rel, _vb) in files.items():
@@ -739,7 +738,10 @@ def _redraw_one(bp: Path, cfg: dict, spec: dict, note: str | None, item: dict[st
 
 
 def _remove_dropped(bp: Path, old: dict, spec: dict) -> None:
-    """Pictures planned last time and not now leave the bible (their files stay on disk)."""
+    """Set angles and props planned last time and not now leave the bible (their files stay on disk). A character's
+    poses and views stay: they are drawings of that character, whoever made them (the plan, a redraw, the creator), and
+    the storyboard may still use them. Removing them deleted a pose drawn by hand after the plan that had once listed
+    the same pose name (Do Maa, 29 Nov: the lying Maa vanished from the bible mid-make)."""
     def fn(b: dict) -> None:
         for sid, angles in (old.get("angles") or {}).items():
             s = next((x for x in b["settings"] if x["id"] == sid), None)
@@ -749,13 +751,6 @@ def _remove_dropped(bp: Path, old: dict, spec: dict) -> None:
         for pid in old.get("props") or {}:
             if pid not in spec["props"]:
                 (b.get("props") or {}).pop(pid, None)
-        for c in b["characters"]:
-            cid = c["id"]
-            for pose in (old.get("poses") or {}).get(cid, []):
-                if pose not in spec["poses"].get(cid, []):
-                    (c.get("poses") or {}).pop(pose, None)
-            if cid in (old.get("views") or []) and cid not in spec["views"]:
-                (c.get("views") or {}).pop("three_quarter", None)
 
     design._update(bp, fn)
 

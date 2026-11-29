@@ -265,3 +265,21 @@ def test_the_rule_script_adds_and_publishes_once(tmp_path):
     rulebook.save_draft(d, folder=other)
     assert add_framing_rule.main(["--folder", str(other)]) == 2      # other unpublished changes: refused
     assert rulebook.version(folder=other) == n
+
+
+
+def test_someone_lying_is_framed_whole_in_a_medium(monkeypatch):
+    """Do Maa, 29 Nov: a woman lying beside the boy counted as 'in' a medium when the end with her head was inside, so
+    the camera zoomed in on the boy and cut her long body off at the edge. Someone lying is in only with most of their
+    body, as listener or as the subject; a close-up still aims at the face."""
+    lying = {"ground": (450, 560), "head": [60, 380, 150, 160], "body": [40, 380, 820, 180], "face": [80, 410, 110, 100]}
+    monkeypatch.setitem(GEO, "lying", lying)
+    boy = ch("boy", 0.3, y=0.6, scale=0.7)
+    woman = ch("woman", 0.62, y=0.6, scale=0.7, pose="lying")
+    out = run([shot("s1", [boy, woman], framing="medium", subject="boy")])
+    assert inside_share(on(out[0], out[0]["characters"][1], "body")) >= st.FRAMING_DEFAULTS["framing_lying_in"] - 0.01
+    out = run([shot("s1", [ch("boy", 0.3, y=0.6, scale=0.7), ch("woman", 0.62, y=0.6, scale=0.7, pose="lying")],
+                    framing="medium", subject="woman")])
+    assert inside_share(on(out[0], out[0]["characters"][1], "body")) >= 0.99
+    standing = run([shot("s1", [ch("a", 0.4), ch("b", 0.75, scale=0.6)], framing="medium", subject="a")])
+    assert standing == run([shot("s1", [ch("a", 0.4), ch("b", 0.75, scale=0.6)], framing="medium", subject="a")])

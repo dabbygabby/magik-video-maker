@@ -956,3 +956,16 @@ def test_a_disguised_speaker_is_the_subject_as_the_figure_on_screen():
                                 dict(copy.deepcopy(plain), characters=cast + [{"id": "nani", "x": 0.1}])], d)
     assert shots[0].get("stand_ins") == {"nani": "safed_aurat"}
     assert "stand_ins" not in shots[1] and "stand_ins" not in shots[2]
+
+
+def test_an_off_screen_voice_makes_the_one_who_reacts_the_subject():
+    """Do Maa, 29 Nov: a voice calls from outside; the still woman lying nearest the camera's aim became the subject and
+    the boy who snapped awake was framed as a listener, half off the edge. An off-screen speaker's moment is about the
+    one who reacts."""
+    boy = _c("boy", 0.25, acting=[{"t": 0.2, "do": "scared", "size": "huge"}, {"t": 1.0, "do": "eyes_wide", "size": "big"}])
+    woman = _c("woman", 0.55)
+    shot = {"start": 0.0, "end": 3.0, "characters": [boy, woman], "camera": {"focus_x": 0.5}}
+    line = {"start": 0.1, "end": 2.8, "speaker": "maa"}                       # not on screen
+    assert acting.moment_subject(shot, line) == "boy"
+    assert acting.main_subject(shot, [line]) == "boy"
+    assert acting.subject(shot, {"speaker": "narrator"}) == "woman"          # narration still goes by the aim

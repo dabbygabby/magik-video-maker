@@ -14,6 +14,7 @@ The alternative first lines (one of them may replace line 0 in another version o
 
 Kind of reel: {{kind}}. The story's point: {{point}}
 {{template}}
+{{picture}}
 ## What to give
 
 1. `scenes`: group the lines, in order, into scenes. A scene is one place and one continuous moment; change scene only when the place or the time changes. Each scene: `id`, `place`, `characters` (cast ids on screen), `transition_in` ({{transitions}}), `ambience` (one sound bed in plain English), `sfx` (up to 3 sound effects, each on one line of the scene: `line` is the line's position inside the scene, from 0), and `lines`: every line of the scene as `{"i": <its number in the words above>, ...}`.

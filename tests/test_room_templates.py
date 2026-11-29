@@ -254,7 +254,9 @@ def test_words_length_and_pace_window():
     _check(_words(seconds=15), t, length_s=15)           # creator's length: no seconds window
 
 
-def test_words_no_fragment_cap():
+def test_words_narration_fragments_are_rejected_dialogue_replies_are_fine():
+    """The narration is told like to a friend (creator, 28 Nov 2026): notes and fragments are sent back; short replies
+    in dialogue are how people talk."""
     t = dict(_fit(_t(dur=15)))
     w = _words()
     for ln in w["lines"]:
@@ -263,7 +265,12 @@ def test_words_no_fragment_cap():
         o["line"] = "Short bit"
     t["pace_wps"] = 10 / 15
     t["duration_s"] = 15
-    _check(w, t, length_s=15)      # fragments are fine; only words and structure count
+    with pytest.raises(ValueError, match="fragments"):
+        _check(w, t, length_s=15)
+    w["speakers"].append({"id": "ravi", "name": "Ravi", "who": "x"})
+    for ln in w["lines"]:
+        ln["speaker"] = "ravi"
+    writer.validate_template_words(w, {"ravi"}, CFG, 15, t, "english", "")
 
 
 def test_effective_ask():
@@ -370,3 +377,12 @@ def test_reel_kind_writer():
     assert stories.reel_kind({**base, "writer": "room", "from_templates": True})["writer"] == "template"
     assert stories.reel_kind({**base, "writer": "room"})["writer"] == "room"
     assert stories.reel_kind({**base, "writer": "classic", "from_templates": True})["writer"] == "classic"
+
+
+def test_words_reject_a_numbered_rule_list():
+    """No rule lists, even when the skeleton has one (creator, 28 Nov 2026)."""
+    t = _fit(_t(dur=15))
+    w = _words()
+    w["lines"][1]["text"] = "Pehla. Raat ko khidki mat dekhna."
+    with pytest.raises(ValueError, match="list of rules"):
+        _check(w, t)

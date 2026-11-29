@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import rulebook, story_length, styles
+from reelgen import library_reuse, rulebook, story_length, styles
 from reelgen.job import StageError
 from reelgen.llm import LLM
 from reelgen.scriptgen import make_script, polish_flow, punch_up
@@ -118,6 +118,9 @@ def _run_bible(raw: dict[str, Any], cfg: dict, note: str | None) -> None:
     target = _bible_path(raw)
     target.parent.mkdir(parents=True, exist_ok=True)
     stories.write_json(target, bible)
+    redo = isinstance(old, dict) and any(c.get("svg") or c.get("library_id") for c in old.get("characters") or [])
+    if not redo:        # a new cast: reuse library drawings that truly fit (never fails the step)
+        library_reuse.reuse(story_id, cfg)
     _name_story(raw)
 
 

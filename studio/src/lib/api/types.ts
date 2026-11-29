@@ -292,6 +292,10 @@ export interface Task {
     | "story_make"
     | "story_cast_early"
     | "story_prepare"
+    | "wave_drive"
+    | "wave_new"
+    | "wave_make"
+    | "story_readback"
   label: string; // e.g. "Drawing Riya"
   status: TaskStatus;
   step: string; // what it is doing now, e.g. "Writing the character sheet", "Drawing", "Checking the drawing"

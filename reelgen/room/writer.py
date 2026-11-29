@@ -239,6 +239,19 @@ def effective_ask(t: dict | None) -> str:
     return kind if kind in ASK_TEXT else "none"
 
 
+RULE_LIST_RE = re.compile(r"(^\s*(pehla|doosra|dusra|teesra|chautha|first|second|third|rule\s*\d)\b\s*[.:,!-])"
+                          r"|\b(pehla|doosra|dusra|teesra|chautha)\s+(rule|niyam|usool)\b|\brule\s+(number|no\.?)\s*\d",
+                          re.IGNORECASE)
+
+
+def wave_template(t: dict, inp: dict | None) -> dict:
+    """A wave's reels each stand alone (later parts get far fewer views), so a template's vote that decides the next
+    part becomes no ask for them; every other story keeps its template's ask."""
+    if (inp or {}).get("wave") and effective_ask(t) in ("spoken_vote", "text_vote"):
+        return {**t, "ask": {**(t.get("ask") or {}), "kind": "none"}}
+    return t
+
+
 def template_length_text(cfg: dict, length_s: int | None, t: dict) -> str:
     if length_s:
         return common.length_text(cfg, length_s)
@@ -342,6 +355,17 @@ def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s
         if bad and ve.numbers_per_min(len(bad), sec) > lim:
             errs.append(f"{len(bad)} numbers ({', '.join(bad[:6])}) are not in the story or the research; at most "
                         f"{lim} a minute may be invented. Use only numbers from the source.")
+    listed = [n for n, ln in enumerate(lines, 1) if RULE_LIST_RE.search(ln.get("text") or "")]
+    if listed:                 # creator, 28 Nov 2026: no rule lists, even when the skeleton has one
+        errs.append(f"lines {listed} read out a numbered list of rules; tell at most one belief, once, in a normal "
+                    "sentence, and let the story test it")
+    nar = [ln.get("text") or "" for ln in lines if ln.get("speaker") == "narrator"]
+    if len(nar) >= 3:          # the narration is told like to a friend; dialogue may answer in short replies
+        share = ve.speech(nar)["fragment_share"]
+        lim = cfg.get("speech_fragment_max", 0.2)
+        if share > lim:
+            errs.append(f"{share:.0%} of the narration is sentence fragments or notes (max {lim:.0%}); write whole "
+                        "spoken sentences that say who did what, the way a person tells it to a friend")
     if errs:
         raise ValueError("\n".join(errs))
 
@@ -392,8 +416,10 @@ def write(story: str, cfg: dict, inp: dict, take: dict, research: dict | None, m
 
 def _write_template(story, cfg, inp, take, research, t, cast, note, previous, round_no, known) -> dict:
     from reelgen import templates
+    from reelgen.room import analyst_room
     if not isinstance(t, dict) or "ask" not in t:
         t = templates.load(take["template"])
+    t = wave_template(t, inp)
     length_s = inp.get("length_s")
     model_name, effort = common.model_for(cfg, "write")
     cast_ids = {c["id"] for c in cast}
@@ -404,6 +430,8 @@ def _write_template(story, cfg, inp, take, research, t, cast, note, previous, ro
         "kind": common.kind_text(inp.get("kind")), "length": template_length_text(cfg, length_s, t),
         **language.prompt_vars(lg), "caption_script": CAPTION_SCRIPT[language.normalise(lg)],
         "ask": ASK_TEXT[effective_ask(t)], "mechanic": common.mechanic_text(cfg, inp, "room_write.mechanic"),
+        "wave": common.wave_text(inp, False),
+        **analyst_room.writer_vars(inp, t, cfg),
     }
     out = common.llm(cfg, story).ask(
         "room_t_write", variables, schema=TEMPLATE_SCHEMA, model=model_name, effort=effort, max_tokens=16000, retries=2,

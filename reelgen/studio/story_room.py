@@ -33,6 +33,17 @@ def _template_ids(raw: dict[str, Any]) -> tuple[list[str], str | None]:
     return [t["id"] for t in templates.for_story(raw.get("channel"), genre)], None
 
 
+def _channel_audience(raw: dict[str, Any]) -> str | None:
+    """The story's channel's audience (a studio story never carried it before), None without a channel."""
+    if not raw.get("channel"):
+        return None
+    from reelgen import channels
+    try:
+        return channels.get_channel(raw["channel"]).get("audience") or None
+    except (KeyError, OSError, ValueError):
+        return None
+
+
 def room_input(raw: dict[str, Any]) -> dict:
     """The room's input for a studio story: its source, the creator's telling, kind, audience and length."""
     ids, forced = _template_ids(raw)
@@ -42,10 +53,11 @@ def room_input(raw: dict[str, Any]) -> dict:
     except (TypeError, ValueError, OSError):
         text = src.get("brief") or ""
     return room_run.room_input(raw["id"], src.get("brief") or text, "brief" if src.get("kind") == "brief" else "transcript",
-                               stories.reel_kind(raw), raw.get("telling") or "", raw.get("audience"),
+                               stories.reel_kind(raw), raw.get("telling") or "", raw.get("audience") or _channel_audience(raw),
                                None if raw.get("length_auto") and not raw.get("length_s") else raw.get("length_s"),
                                cast=story_reuse.cast_text(raw), mechanic=str(raw.get("mechanic") or "none"),
-                               templates=ids, template=forced)
+                               templates=ids, template=forced, wave=raw.get("wave"),
+                               channel=raw.get("channel"))
 
 
 def run_story(raw: dict[str, Any], cfg: dict, note: str | None, item: dict | None, step: Step) -> None:

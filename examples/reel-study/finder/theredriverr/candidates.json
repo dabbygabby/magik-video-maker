@@ -1,19 +1,19 @@
 {
  "channel": "theredriverr",
- "updated_at": "2026-11-26T04:52:44+05:30",
+ "updated_at": "2026-11-29T12:21:52+05:30",
  "instagram": {
   "ran": true,
-  "why": "read 3 seed creators; reels page not read yet in the Research browser: @spookcastoriginals"
+  "why": "read 2 seed creators; reels page not read yet in the Research browser: @spookcastoriginals"
  },
  "last_run": {
-  "found": 177,
-  "new": 30,
-  "checked": 35,
-  "kept": 30,
-  "screened_out": 107,
-  "instagram": "read 3 seed creators; reels page not read yet in the Research browser: @spookcastoriginals",
-  "seconds": 704.7,
-  "at": "2026-11-26T04:34:25+05:30"
+  "found": 166,
+  "new": 22,
+  "checked": 22,
+  "kept": 22,
+  "screened_out": 41,
+  "instagram": "read 2 seed creators; reels page not read yet in the Research browser: @spookcastoriginals",
+  "seconds": 397.0,
+  "at": "2026-11-29T12:21:52+05:30"
  },
  "creators": {
   "yt:UC0XWC2_UZMkXPGn4bj0R2Uw": {
@@ -280,9 +280,2698 @@
    "median": 34000,
    "n": 30,
    "at": "2026-11-26T04:22:41+05:30"
+  },
+  "yt:UC1JUUBhtiEBcOQrkPOJo9mg": {
+   "median": 1950,
+   "n": 26,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UC1naGuSVjLzsfRJTaXlNfcg": {
+   "median": 1150000,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UC4qtq09GyEvWhEz_nMEwbCg": {
+   "median": 1200,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UC7JcBT6M1SvVtVf_2gswr7Q": {
+   "median": 2050,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UC7mEoCeFC2nOYUynbM3gPLw": {
+   "median": 862000,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UC8v5YaLmWSgUNhTrnYt2G4w": {
+   "median": 111000,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UC8vhAveY1Uc0q0yMIH0hSFw": {
+   "median": 46500,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UC9OhSfWVaKzmNFbJSAwfYmA": {
+   "median": 252000,
+   "n": 7,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCEPPjqmIvuIrsVbjeRQKlNQ": {
+   "median": 1300,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCFJtxbZuieM4HWbW1-zd_5A": {
+   "median": 616000,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCGmXF0SCBlK5bBUS5s01h6g": {
+   "median": 2250,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCH3pkLXHGkc64_kOaqym4lg": {
+   "median": 7250,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCIN2P58oE57KNc4qto_9b7Q": {
+   "median": 31000,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCLMSENy4kzxC8Ebr5r4-N5Q": {
+   "median": 41500,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCMEIIf2vC7jpsHvFVgOhzmw": {
+   "median": 2800,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCUXo3jQKUJrrgUOrg0qKnwg": {
+   "median": 2000,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCUhoOCX6y3LF2Gz0WnksWzg": {
+   "median": 75500,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCWKDEng_eOvkMvD8KnMfpYw": {
+   "median": 76500,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCWSbIykMPTDKtpbnCVK-Pyw": {
+   "median": 696,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UC_-h6zsPJjqxa-Rb0k60Mxw": {
+   "median": 216500,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCanwTwDMh4i1kWrNpwGIVOw": {
+   "median": 15500,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCel2FW-aAKimLE-R0izie2A": {
+   "median": 58000,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCkzcFC9gPnovkC151L1ta_w": {
+   "median": 1350,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCopHAx79jrljnvinX1QptCA": {
+   "median": 37000,
+   "n": 29,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCrWc5vUgSM4MvZWI3_2iQ8Q": {
+   "median": 327500,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCsh8fHiEbJjDx0DLCqS9SVg": {
+   "median": 14500,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCv4VWz7wCoCyP9mHDE7Y5gw": {
+   "median": 3400,
+   "n": 21,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCzeWUtFkYT_k-4hUx8aFkSw": {
+   "median": 17500000,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
+  },
+  "yt:UCzqpQhJ7wcr3wGazD96cC5g": {
+   "median": 1350,
+   "n": 30,
+   "at": "2026-11-29T12:15:15+05:30"
   }
  },
  "candidates": [
+  {
+   "platform": "youtube",
+   "video_id": "jfbA9CWTgjE",
+   "title": "Gaon Ki Street Light Raat Ko Apne Aap Kyun Bujhti Hai? 😨 #shorts",
+   "found_by": [
+    "seed: @ytshadowpyre11"
+   ],
+   "url": "https://www.youtube.com/shorts/jfbA9CWTgjE",
+   "usual_views": 18500,
+   "usual_n": 30,
+   "id": "yt-jfbA9CWTgjE",
+   "thumbnail": "https://i.ytimg.com/vi/jfbA9CWTgjE/hq2.jpg",
+   "creator": "ytshadowpyre11",
+   "creator_name": "Shadow Pyre",
+   "creator_url": "https://www.youtube.com/@ytshadowpyre11",
+   "creator_id": "UCWH3HYdm5fvDjB99J3mSunw",
+   "subscribers": 23100,
+   "views": 278983,
+   "likes": 4776,
+   "comments": 34,
+   "duration": 52,
+   "posted": "2026-11-22",
+   "language_code": "hi",
+   "captions_orig": [
+    "en",
+    "hi"
+   ],
+   "caption": "Rajasthan ke ek chhote se gaon mein pehli baar street lights lagi thi, par usi raat se ek ajeeb raaz shuru ho gaya. Sadak ki battiyan apne aap ek-ek karke bujhne lagi aur bargad ke ped ke paas ek neeli roshni mein chamakta saaya dikhne laga. 💡👻\n\nKya ye bijli ka fault tha ya kisi bhatakti aatma ki ka",
+   "age_days": 7,
+   "like_rate": 17.1,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 15.08,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hinglish",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Indian village ghost story: street lights going out, glowing blue spirit near banyan tree. Hinglish title/description, Hindi caption track; matches folklore horror channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:29+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 16.8,
+   "why": [
+    "15.1× the creator's usual views (median of 30 Shorts: 18.5K)",
+    "17.1 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hinglish, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 7 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "s7WxpI_nXf4",
+   "title": "Seat Number Zero | सीट नंबर ज़ीरो | Hindi Horror Story | Horror Kisse | Animated Stories",
+   "found_by": [
+    "seed: @HorrorKisse12"
+   ],
+   "url": "https://www.youtube.com/shorts/s7WxpI_nXf4",
+   "usual_views": 4400,
+   "usual_n": 23,
+   "id": "yt-s7WxpI_nXf4",
+   "thumbnail": "https://i.ytimg.com/vi/s7WxpI_nXf4/hq2.jpg",
+   "creator": "HorrorKisse12",
+   "creator_name": "Horror Kisse",
+   "creator_url": "https://www.youtube.com/@HorrorKisse12",
+   "creator_id": "UCvKWxB9lp6Q4H8DB0jv0zMw",
+   "subscribers": 6240,
+   "views": 40103,
+   "likes": 451,
+   "comments": 6,
+   "duration": 53,
+   "posted": "2026-11-16",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "Your ticket says Coach S0, Seat 0. But that coach is not on the train, and it is waiting for you at the platform. 🚆\n\nWatch Seat Number Zero (सीट नंबर ज़ीरो), a Hindi animated horror story about a haunted train coach and the passengers nobody ever counted.\n\n👇 Watch till the end for the twist, and com",
+   "age_days": 13,
+   "like_rate": 11.2,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 9.11,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Hindi horror story about a haunted train coach with ghost passengers; Hindi caption track suggests narration; fits the channel's ghost-story focus.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:24+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 14.4,
+   "why": [
+    "9.1× the creator's usual views (median of 23 Shorts: 4.4K)",
+    "11.2 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 13 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "6xv922cM3HE",
+   "title": "रोज़ रात 3 बजे कोहरे में पति की आवाज़ आती थी… 😨 | गाँव की डरावनी कहानी #Shorts",
+   "found_by": [
+    "seed: @ytshadowpyre11"
+   ],
+   "url": "https://www.youtube.com/shorts/6xv922cM3HE",
+   "usual_views": 18500,
+   "usual_n": 30,
+   "id": "yt-6xv922cM3HE",
+   "thumbnail": "https://i.ytimg.com/vi/6xv922cM3HE/hq2.jpg",
+   "creator": "ytshadowpyre11",
+   "creator_name": "Shadow Pyre",
+   "creator_url": "https://www.youtube.com/@ytshadowpyre11",
+   "creator_id": "UCWH3HYdm5fvDjB99J3mSunw",
+   "subscribers": 23100,
+   "views": 301221,
+   "likes": 5025,
+   "comments": 11,
+   "duration": 60,
+   "posted": "2026-11-25",
+   "language_code": "hi",
+   "captions_orig": [
+    "en",
+    "hi"
+   ],
+   "caption": "सर्दियों की हर रात, ठीक तीन बजे… कोहरे से सुनीता के दरवाज़े पर एक आवाज़ आती थी। 😨\n\n\"सुनीता… दरवाज़ा खोल।\"\n\nआवाज़ बिल्कुल उसके पति मोहन जैसी थी, जो दो महीने पहले शहर गया और लौटा नहीं। पर काकी ने कहा था, कोहरे में जो नाम लेकर पुकारे, उसे कभी जवाब मत देना। 🚪\n\nहर रात आवाज़ पास आती गई… आँगन से, चौखट से, ",
+   "age_days": 4,
+   "like_rate": 16.7,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 16.28,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated village horror story in Hindi about a husband's voice in the fog at 3 AM, with an old kaki's warning; fits Indian folklore ghost stories.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:20+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 13.6,
+   "why": [
+    "16.3× the creator's usual views (median of 30 Shorts: 18.5K)",
+    "16.7 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 4 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "NIwHhhtX3HM",
+   "title": "Aakhri Sawari | Hindi Horror Story |  HoorrorKisse | Animated Stories #HindiHorrorStory #HorrorStory",
+   "found_by": [
+    "seed: @HorrorKisse12"
+   ],
+   "url": "https://www.youtube.com/shorts/NIwHhhtX3HM",
+   "usual_views": 4400,
+   "usual_n": 23,
+   "id": "yt-NIwHhhtX3HM",
+   "thumbnail": "https://i.ytimg.com/vi/NIwHhhtX3HM/hq2.jpg",
+   "creator": "HorrorKisse12",
+   "creator_name": "Horror Kisse",
+   "creator_url": "https://www.youtube.com/@HorrorKisse12",
+   "creator_id": "UCvKWxB9lp6Q4H8DB0jv0zMw",
+   "subscribers": 6240,
+   "views": 19332,
+   "likes": 393,
+   "comments": 1,
+   "duration": 45,
+   "posted": "2026-11-13",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "आधी रात है और रात की आख़िरी बस चल रही है। सात टिकट कट चुके हैं, फिर भी पीछे की सीट पर एक आठवाँ यात्री बैठा है, और उसका नाम किसी सूची में नहीं है।\nदेखिए आख़िरी सवारी, एक हिंदी एनिमेटेड हॉरर कहानी, एक अकेले बस कंडक्टर और उस यात्री की जिसे वहाँ होना ही नहीं चाहिए था।\nइस वीडियो में क्या है?\nआख़िरी सवारी",
+   "age_days": 16,
+   "like_rate": 20.3,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 4.39,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Hindi horror story about a bus conductor and a ghostly eighth passenger; Hindi caption track suggests narration; Indian setting fits channel's ghost story topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:29+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 13.6,
+   "why": [
+    "4.4× the creator's usual views (median of 23 Shorts: 4.4K)",
+    "20.3 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 16 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "vC_30Rf5K38",
+   "title": "गाँव का वो राज़ जो हर दरवाज़ा छुपाता था 😨 | Part 2 | रात 3 बजे की आवाज़ #Shorts",
+   "found_by": [
+    "seed: @ytshadowpyre11"
+   ],
+   "url": "https://www.youtube.com/shorts/vC_30Rf5K38",
+   "usual_views": 18500,
+   "usual_n": 30,
+   "id": "yt-vC_30Rf5K38",
+   "thumbnail": "https://i.ytimg.com/vi/vC_30Rf5K38/hq2.jpg",
+   "creator": "ytshadowpyre11",
+   "creator_name": "Shadow Pyre",
+   "creator_url": "https://www.youtube.com/@ytshadowpyre11",
+   "creator_id": "UCWH3HYdm5fvDjB99J3mSunw",
+   "subscribers": 23100,
+   "views": 203128,
+   "likes": 3468,
+   "comments": 5,
+   "duration": 60,
+   "posted": "2026-11-26",
+   "language_code": "hi",
+   "captions_orig": [
+    "en",
+    "hi"
+   ],
+   "caption": "सुनीता कोहरे में भागी… और गली का हर दरवाज़ा बंद मिला। हर कुंडी पर लाल धागा, हर चौखट पर एक दीया। 😨\n\nआख़िर पूरा गाँव किस राज़ को छुपा रहा था? काकी ने सुनीता से क्या कहा? और जब बाहर से खुद सुनीता की आवाज़ आई, तो दीवार पर उसकी परछाईं दरवाज़े की ओर क्यों मुड़ गई? 🚪\n\n\"हर घर की कोई न कोई आवाज़ बाहर रह गई ह",
+   "age_days": 3,
+   "like_rate": 17.1,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 10.98,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Indian village horror story, Part 2, with Hindi title and description and caption tracks; frightened woman, fog, lamps and red threads on doors match folklore ghost stories.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:42+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 12.7,
+   "why": [
+    "11.0× the creator's usual views (median of 30 Shorts: 18.5K)",
+    "17.1 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 3 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "lSPH9y8zHq8",
+   "title": "😰True Horror Story |bhoot wala |bhootwala cartoon |bhutiya cartoon |xHorrorcartoon story Hindi",
+   "found_by": [
+    "search: hindi horror story animation"
+   ],
+   "url": "https://www.youtube.com/shorts/lSPH9y8zHq8",
+   "id": "yt-lSPH9y8zHq8",
+   "thumbnail": "https://i.ytimg.com/vi/lSPH9y8zHq8/hq2.jpg",
+   "creator": "DARKNISHI-00",
+   "creator_name": "DARKNISHI",
+   "creator_url": "https://www.youtube.com/@DARKNISHI-00",
+   "creator_id": "UC4qtq09GyEvWhEz_nMEwbCg",
+   "subscribers": 1850,
+   "views": 1047453,
+   "likes": 10192,
+   "comments": 27,
+   "duration": 50,
+   "posted": "2026-11-11",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "horror shorts",
+    "horror Hind cartoon",
+    "horror cartoon",
+    "horror Hind story"
+   ],
+   "caption": "True Horror Story |\n\nbhoot wala |\n\nbhoot wala cartoon |\n\nbhutiya cartoon |\n\nX\n\nHorror cartoon story Hindi😱True Horror Story | bhoot wala | bhoot wala cartoon | bhutiya cartoon | Horror cartoon story Hindi\n\nHorror Story | bhoot wala cartoon | bhoot wala | Hindi kahaniya | Bhootiya stories | Hindi Sto",
+   "age_days": 18,
+   "like_rate": 9.7,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 1200,
+   "usual_n": 30,
+   "views_vs_usual": 872.88,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Hindi horror cartoon with Indian village characters, a shadowy ghost figure, and Hindi caption track; matches channel's ghost story topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:47+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 12.6,
+   "why": [
+    "872.9× the creator's usual views (median of 30 Shorts: 1.2K)",
+    "9.7 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 18 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "YjBD_qu7OOU",
+   "title": "😱👻Gaon Ke Ghar Ki Chhat Par Raat Ko Mat Jaana... | Haunted Village Story",
+   "found_by": [
+    "seed: @ytshadowpyre11"
+   ],
+   "url": "https://www.youtube.com/shorts/YjBD_qu7OOU",
+   "usual_views": 18500,
+   "usual_n": 30,
+   "id": "yt-YjBD_qu7OOU",
+   "thumbnail": "https://i.ytimg.com/vi/YjBD_qu7OOU/hq2.jpg",
+   "creator": "ytshadowpyre11",
+   "creator_name": "Shadow Pyre",
+   "creator_url": "https://www.youtube.com/@ytshadowpyre11",
+   "creator_id": "UCWH3HYdm5fvDjB99J3mSunw",
+   "subscribers": 23100,
+   "views": 227272,
+   "likes": 3385,
+   "comments": 5,
+   "duration": 48,
+   "posted": "2026-11-21",
+   "language_code": "hi",
+   "captions_orig": [
+    "en",
+    "hi"
+   ],
+   "caption": "Gaon ke ek purane ghar ki chhat par raat ko kabhi mat jaana... Yeh baat gaon ka har insaan kehta hai, lekin Arjun aur Meera ne ise sirf ek purani kahani samjha.\n\nEk baarish bhari raat, Arjun aur Meera Meera ke purane khandani ghar pahunchte hain, jo saalon se band pada tha. Ghar ke andar dhool, ek p",
+   "age_days": 8,
+   "like_rate": 14.9,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 12.28,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated haunted village house story with a ghost on the rooftop; Hindi title and description, with en and hi caption tracks, suggest narration. Fits Indian village ghost stories.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:38+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 12.5,
+   "why": [
+    "12.3× the creator's usual views (median of 30 Shorts: 18.5K)",
+    "14.9 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 8 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "vWf0IgRT9FE",
+   "title": "😱 छत से उल्टी लटकी खूनी चुड़ैल! 😨 | True Horror Story | Hindi Horror Cartoon",
+   "found_by": [
+    "search: hindi horror story animation"
+   ],
+   "url": "https://www.youtube.com/shorts/vWf0IgRT9FE",
+   "id": "yt-vWf0IgRT9FE",
+   "thumbnail": "https://i.ytimg.com/vi/vWf0IgRT9FE/hq2.jpg",
+   "creator": "VishuHorrorTales",
+   "creator_name": "Vishu Horror Tales",
+   "creator_url": "https://www.youtube.com/@VishuHorrorTales",
+   "creator_id": "UCWSbIykMPTDKtpbnCVK-Pyw",
+   "subscribers": 2890,
+   "views": 2122989,
+   "likes": 20161,
+   "comments": 15,
+   "duration": 56,
+   "posted": "2026-11-16",
+   "language_code": "hi",
+   "captions_orig": [
+    "en",
+    "hi"
+   ],
+   "caption": "😱 छत से उल्टी लटकी खूनी चुड़ैल! 😨 | True Horror Story | Hindi Horror Cartoon\n\n\n😱True Horror Story | bhoot wala | bhoot wala cartoon | bhutiya cartoon | Horror cartoon story Hindi\n\nHorror Story | bhoot wala cartoon | bhoot wala | Hindi kahaniya | Bhootiya stories | Hindi Stories | Horror Stories | Su",
+   "age_days": 13,
+   "like_rate": 9.5,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 696,
+   "usual_n": 30,
+   "views_vs_usual": 3050.27,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Hindi horror cartoon with a witch hanging upside down in a village hut; Hindi caption track suggests narration; matches Indian ghost-story channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:42+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 12.5,
+   "why": [
+    "3050.3× the creator's usual views (median of 30 Shorts: 696)",
+    "9.5 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 13 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "lt03qiK4t5o",
+   "title": "Haunted Train  Haunted Story Horror Story Bhoot Wali Kahani",
+   "found_by": [
+    "search: hindi horror story animation"
+   ],
+   "url": "https://www.youtube.com/shorts/lt03qiK4t5o",
+   "id": "yt-lt03qiK4t5o",
+   "thumbnail": "https://i.ytimg.com/vi/lt03qiK4t5o/hq2.jpg",
+   "creator": "Taletrekking",
+   "creator_name": "Taletrekking",
+   "creator_url": "https://www.youtube.com/@Taletrekking",
+   "creator_id": "UCsh8fHiEbJjDx0DLCqS9SVg",
+   "subscribers": 17500,
+   "views": 1315090,
+   "likes": 11926,
+   "comments": 11,
+   "duration": 46,
+   "posted": "2026-11-13",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "#HorrorStories #Haunted #taletrekking\nAbout taletrekking: \nOur channel taletrekking which brings you spine-chilling hindi horror stories and ghost stories from India and across the world every week in form of an animated horror video podcast. Subscribe Now!\n\n\nYou can follow our channel for the follo",
+   "age_days": 16,
+   "like_rate": 9.1,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 14500,
+   "usual_n": 30,
+   "views_vs_usual": 90.7,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated haunted train horror story with a frightened policeman at a station; Hindi caption track and title; ghost story fits channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:47+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 12.3,
+   "why": [
+    "90.7× the creator's usual views (median of 30 Shorts: 14.5K)",
+    "9.1 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 16 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "aETAUEr9kPk",
+   "title": "बाइक के सामने आया इंसानी आँखों वाला काला नाग!",
+   "found_by": [
+    "seed: @Nirnaam_horror"
+   ],
+   "url": "https://www.youtube.com/shorts/aETAUEr9kPk",
+   "usual_views": 67500,
+   "usual_n": 30,
+   "id": "yt-aETAUEr9kPk",
+   "thumbnail": "https://i.ytimg.com/vi/aETAUEr9kPk/hq2.jpg",
+   "creator": "Nirnaam_horror",
+   "creator_name": "NIRNAAM",
+   "creator_url": "https://www.youtube.com/@Nirnaam_horror",
+   "creator_id": "UCz67a7nJhTkAPEnglLW06aw",
+   "subscribers": 31400,
+   "views": 2518043,
+   "likes": 22742,
+   "comments": 16,
+   "duration": 56,
+   "posted": "2026-11-05",
+   "language_code": "hi",
+   "captions_orig": [
+    "bn",
+    "en",
+    "hi"
+   ],
+   "caption": "😱 शॉर्टकट के लिए सुनसान रास्ते पर निकला बाइक राइडर आदिल… और बीच सड़क पर कुंडली मारे बैठा था इंसानी आँखों वाला विशाल काला नाग!\n👻 बूढ़ी अम्मा ने साफ़ कहा था कि वो साँप नहीं, जिन्न है। क्या आदिल लौट पाया? पूरी कहानी जानने के लिए वीडियो आखिर तक देखें।\n\nKeywords: nag wala jinn, jinn ki kahani, saanp wala",
+   "age_days": 24,
+   "like_rate": 9.0,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 37.3,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Indian jinn/snake legend story about a biker, an old woman and police; Hindi title and captions suggest narration. Fits folklore horror.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:29+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 12.1,
+   "why": [
+    "37.3× the creator's usual views (median of 30 Shorts: 67.5K)",
+    "9.0 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 24 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "Vdic6KID4OE",
+   "title": "अमावस की रात शर्त जीतने श्मशान के रास्ते निकला बिरजू",
+   "found_by": [
+    "seed: @Nirnaam_horror"
+   ],
+   "url": "https://www.youtube.com/shorts/Vdic6KID4OE",
+   "usual_views": 67500,
+   "usual_n": 30,
+   "id": "yt-Vdic6KID4OE",
+   "thumbnail": "https://i.ytimg.com/vi/Vdic6KID4OE/hq2.jpg",
+   "creator": "Nirnaam_horror",
+   "creator_name": "NIRNAAM",
+   "creator_url": "https://www.youtube.com/@Nirnaam_horror",
+   "creator_id": "UCz67a7nJhTkAPEnglLW06aw",
+   "subscribers": 31400,
+   "views": 1901332,
+   "likes": 16861,
+   "comments": 14,
+   "duration": 59,
+   "posted": "2026-11-06",
+   "language_code": "hi",
+   "captions_orig": [
+    "bn",
+    "en",
+    "hi"
+   ],
+   "caption": "😱 अमावस की रात शर्त जीतने श्मशान के रास्ते निकला बिरजू… और अधजली चिता के पास झुककर बैठा था दहकते अंगारे चबाता वेताल!\n👻 चौकीदार ने साफ़ कहा था कि बिना पीछे मुड़े भागना। क्या बिरजू वेताल से बचकर गाँव की सीमा तक पहुँच पाया? पूरी कहानी जानने के लिए वीडियो आखिर तक देखें।\n\nKeywords: vetal ki kahani, shams",
+   "age_days": 23,
+   "like_rate": 8.9,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 28.17,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Hindi Vetal story about Birju on an amavasya night near the cremation ground; Hindi caption tracks and title suggest narration. Fits Indian folklore horror.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:38+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 12.0,
+   "why": [
+    "28.2× the creator's usual views (median of 30 Shorts: 67.5K)",
+    "8.9 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 23 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "aOFuhECgg98",
+   "title": "अमावस का Taboot!\" ⚰️🌑👻 True horror story | bhoot wala | bhutiya cartoon | Horror cartoon story",
+   "found_by": [
+    "search: hindi horror story animation"
+   ],
+   "url": "https://www.youtube.com/shorts/aOFuhECgg98",
+   "id": "yt-aOFuhECgg98",
+   "thumbnail": "https://i.ytimg.com/vi/aOFuhECgg98/hq2.jpg",
+   "creator": "horroristMJ",
+   "creator_name": "Ashish Solanki",
+   "creator_url": "https://www.youtube.com/@horroristMJ",
+   "creator_id": "UCIN2P58oE57KNc4qto_9b7Q",
+   "subscribers": 2120,
+   "views": 799254,
+   "likes": 6766,
+   "comments": 16,
+   "duration": 51,
+   "posted": "2026-11-19",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "horroristMJ"
+   ],
+   "caption": "😱True Horror Story | bhoot wala | bhoot wala cartoon | bhutiya cartoon | Horror cartoon story Hindi\n\nHorror Story | bhoot wala cartoon | bhoot wala | Hindi kahaniya | Bhootiya stories | Hindi Stories | Horror Stories | Suspense Stories | Hindi Kahaniya | Stories In Hindi | Hindi Animated Story | kah",
+   "age_days": 10,
+   "like_rate": 8.5,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 31000,
+   "usual_n": 30,
+   "views_vs_usual": 25.78,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Illustrated village scene with coffin and ghoulish faces; Hindi caption track and title indicate narrated Hindi horror story, matching the channel's folklore horror.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:52+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.8,
+   "why": [
+    "25.8× the creator's usual views (median of 30 Shorts: 31K)",
+    "8.5 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 10 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "LxwOdHFgzks",
+   "title": "Haunted Pita Ke Roop Me Bhoot Haunted Story Horror Story Bhoot Wali Kahani",
+   "found_by": [
+    "search: hindi horror story animation"
+   ],
+   "url": "https://www.youtube.com/shorts/LxwOdHFgzks",
+   "id": "yt-LxwOdHFgzks",
+   "thumbnail": "https://i.ytimg.com/vi/LxwOdHFgzks/hq2.jpg",
+   "creator": "Taletrekking",
+   "creator_name": "Taletrekking",
+   "creator_url": "https://www.youtube.com/@Taletrekking",
+   "creator_id": "UCsh8fHiEbJjDx0DLCqS9SVg",
+   "subscribers": 17500,
+   "views": 3856647,
+   "likes": 32013,
+   "comments": 19,
+   "duration": 49,
+   "posted": "2026-11-18",
+   "language_code": "hi",
+   "captions_orig": [
+    "en",
+    "hi"
+   ],
+   "caption": "#HorrorStories #Haunted #taletrekking\nAbout taletrekking: \nOur channel taletrekking which brings you spine-chilling hindi horror stories and ghost stories from India and across the world every week in form of an animated horror video podcast. Subscribe Now!\n\n\nYou can follow our channel for the follo",
+   "age_days": 11,
+   "like_rate": 8.3,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 14500,
+   "usual_n": 30,
+   "views_vs_usual": 265.98,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Indian-setting ghost story (\"Haunted Pita Ke Roop Me Bhoot\") with Hindi caption tracks and a scared character; matches horror and Indian ghost story topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:20+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.7,
+   "why": [
+    "266.0× the creator's usual views (median of 30 Shorts: 14.5K)",
+    "8.3 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 11 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "l5H4EPcPVdQ",
+   "title": "Haunted Maa Ke Roop Me Chudail Haunted Story Horror Story Bhoot Wali Kahani",
+   "found_by": [
+    "search: hindi horror story animation"
+   ],
+   "url": "https://www.youtube.com/shorts/l5H4EPcPVdQ",
+   "id": "yt-l5H4EPcPVdQ",
+   "thumbnail": "https://i.ytimg.com/vi/l5H4EPcPVdQ/hq2.jpg",
+   "creator": "Taletrekking",
+   "creator_name": "Taletrekking",
+   "creator_url": "https://www.youtube.com/@Taletrekking",
+   "creator_id": "UCsh8fHiEbJjDx0DLCqS9SVg",
+   "subscribers": 17500,
+   "views": 2513994,
+   "likes": 20129,
+   "comments": 16,
+   "duration": 35,
+   "posted": "2026-11-06",
+   "language_code": "hi",
+   "captions_orig": [
+    "en",
+    "hi"
+   ],
+   "caption": "#HorrorStories #Haunted #taletrekking\nAbout taletrekking: \nOur channel taletrekking which brings you spine-chilling hindi horror stories and ghost stories from India and across the world every week in form of an animated horror video podcast. Subscribe Now!\n\n\nYou can follow our channel for the follo",
+   "age_days": 23,
+   "like_rate": 8.0,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 14500,
+   "usual_n": 30,
+   "views_vs_usual": 173.38,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Hindi horror podcast short with a haunted house, ghostly figure, and chudail story; Hindi caption track and title match Indian ghost-story channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:24+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.5,
+   "why": [
+    "173.4× the creator's usual views (median of 30 Shorts: 14.5K)",
+    "8.0 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 23 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "ubuSQhgGz-E",
+   "title": "Haunted Maa Ke Roop Me Chudail Haunted Story Horror Story Bhoot Wali Kahani",
+   "found_by": [
+    "search: hindi horror story animation"
+   ],
+   "url": "https://www.youtube.com/shorts/ubuSQhgGz-E",
+   "id": "yt-ubuSQhgGz-E",
+   "thumbnail": "https://i.ytimg.com/vi/ubuSQhgGz-E/hq2.jpg",
+   "creator": "Taletrekking",
+   "creator_name": "Taletrekking",
+   "creator_url": "https://www.youtube.com/@Taletrekking",
+   "creator_id": "UCsh8fHiEbJjDx0DLCqS9SVg",
+   "subscribers": 17500,
+   "views": 2407682,
+   "likes": 19395,
+   "comments": 15,
+   "duration": 44,
+   "posted": "2026-11-14",
+   "language_code": "hi",
+   "captions_orig": [
+    "en",
+    "hi"
+   ],
+   "caption": "#HorrorStories #Haunted #taletrekking\nAbout taletrekking: \nOur channel taletrekking which brings you spine-chilling hindi horror stories and ghost stories from India and across the world every week in form of an animated horror video podcast. Subscribe Now!\n\n\nYou can follow our channel for the follo",
+   "age_days": 15,
+   "like_rate": 8.1,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 14500,
+   "usual_n": 30,
+   "views_vs_usual": 166.05,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Indian horror story with a chudail at the window, Hindi title and description, hi caption track; matches ghost story and folklore topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:33+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.5,
+   "why": [
+    "166.0× the creator's usual views (median of 30 Shorts: 14.5K)",
+    "8.1 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 15 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "1tHUW87RRLY",
+   "title": "Haunted Shapit Gudiya Cursed Doll Haunted Story Horror Story Bhoot Wali Kahani",
+   "found_by": [
+    "search: hindi horror story animation"
+   ],
+   "url": "https://www.youtube.com/shorts/1tHUW87RRLY",
+   "id": "yt-1tHUW87RRLY",
+   "thumbnail": "https://i.ytimg.com/vi/1tHUW87RRLY/hq2.jpg",
+   "creator": "Taletrekking",
+   "creator_name": "Taletrekking",
+   "creator_url": "https://www.youtube.com/@Taletrekking",
+   "creator_id": "UCsh8fHiEbJjDx0DLCqS9SVg",
+   "subscribers": 17500,
+   "views": 2162186,
+   "likes": 16598,
+   "comments": 13,
+   "duration": 41,
+   "posted": "2026-11-07",
+   "language_code": "hi",
+   "captions_orig": [
+    "en",
+    "hi"
+   ],
+   "caption": "#HorrorStories #Haunted #taletrekking\nAbout taletrekking: \nOur channel taletrekking which brings you spine-chilling hindi horror stories and ghost stories from India and across the world every week in form of an animated horror video podcast. Subscribe Now!\n\n\nYou can follow our channel for the follo",
+   "age_days": 22,
+   "like_rate": 7.7,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 14500,
+   "usual_n": 30,
+   "views_vs_usual": 149.12,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Hindi horror podcast short about a cursed haunted doll, with Hindi/English caption tracks; matches the channel's Hindi ghost-story theme.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:42+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.3,
+   "why": [
+    "149.1× the creator's usual views (median of 30 Shorts: 14.5K)",
+    "7.7 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 22 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "V07en4diWog",
+   "title": "बाइक के पीछे आ बैठी लालटेन वाली बूढ़ी चुड़ैल!",
+   "found_by": [
+    "seed: @Nirnaam_horror"
+   ],
+   "url": "https://www.youtube.com/shorts/V07en4diWog",
+   "usual_views": 67500,
+   "usual_n": 30,
+   "id": "yt-V07en4diWog",
+   "thumbnail": "https://i.ytimg.com/vi/V07en4diWog/hq2.jpg",
+   "creator": "Nirnaam_horror",
+   "creator_name": "NIRNAAM",
+   "creator_url": "https://www.youtube.com/@Nirnaam_horror",
+   "creator_id": "UCz67a7nJhTkAPEnglLW06aw",
+   "subscribers": 31400,
+   "views": 3754614,
+   "likes": 28616,
+   "comments": 19,
+   "duration": 45,
+   "posted": "2026-11-04",
+   "language_code": "hi",
+   "captions_orig": [
+    "bn",
+    "en",
+    "hi"
+   ],
+   "caption": "😱 पुराने गाँव से लौटते वक्त अमन और विक्की की बाइक अचानक बंद हो गई… और सड़क किनारे लालटेन लिए खड़ी थी एक बूढ़ी औरत!\n👻 \"तुम्हारी कब्र ज़रूर मिल जाएगी!\" क्या दोनों दोस्त बच पाए? पूरी कहानी जानने के लिए वीडियो आखिर तक देखें।\n\nKeywords: bike wali horror story, budhi chudail ki kahani, lalten wali chudail",
+   "age_days": 25,
+   "like_rate": 7.6,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 55.62,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Hindi ghost story: two friends on a bike meet a lantern-carrying old witch; village elders appear. Hindi title, caption tracks. Fits Indian folklore horror.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:24+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.2,
+   "why": [
+    "55.6× the creator's usual views (median of 30 Shorts: 67.5K)",
+    "7.6 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 25 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "9xU2LY7CmAM",
+   "title": "ऑटो रिक्शा वाली चुड़ैल🛺🧟 | bhutiya kahani | bhoot wala cartoon | bhoot ki kahani | #bhutiya #scary",
+   "found_by": [
+    "search: chudail ki kahani"
+   ],
+   "url": "https://www.youtube.com/shorts/9xU2LY7CmAM",
+   "id": "yt-9xU2LY7CmAM",
+   "thumbnail": "https://i.ytimg.com/vi/9xU2LY7CmAM/hq2.jpg",
+   "creator": "Bhoot-Express",
+   "creator_name": "Bhoot-Express",
+   "creator_url": "https://www.youtube.com/@Bhoot-Express",
+   "creator_id": "UCWOkaD8ptLeBE6I9VNMYWsw",
+   "subscribers": 74600,
+   "views": 9144170,
+   "likes": 79643,
+   "comments": 66,
+   "duration": 28,
+   "posted": "2026-06-27",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "ऑटो रिक्शा वाली चुड़ैल🛺🧟 | bhutiya kahani | bhoot wala cartoon | bhoot ki kahani | #bhutiya #scary",
+    "bhutiya kahani",
+    "bhutiya cartoon",
+    "bhoot wala kahani",
+    "bhoot ki kahani",
+    "bhoot wala cartoon",
+    "bhoot cartoon",
+    "bhoot wala",
+    "bhoot wala video",
+    "bhoot wala bhoot wala",
+    "bhutiya shorts video",
+    "shorts video",
+    "bhoot video"
+   ],
+   "caption": "ऑटो रिक्शा वाली चुड़ैल🛺🧟 | bhutiya kahani | bhoot wala cartoon | bhoot ki kahani | #bhutiya #scary\n\n🌫️ Caption: रात के अंधेरे में दीपक को एक रिक्शा मिला... लेकिन वो सड़क पर नहीं, आसमान में चल रहा था! 😨\nजब उसने किराया पूछा, तो ड्राइवर औरत ने ऐसा जवाब दिया जिसने उसकी रूह तक जमा दी...\nक्या आप इस रहस्यम",
+   "age_days": 155,
+   "like_rate": 8.7,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 7050,
+   "usual_n": 30,
+   "views_vs_usual": 1297.05,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "AI-generated 3D cartoon of a ghost woman driving an auto rickshaw at night; Hindi title and caption track suggest Hindi narration; Indian ghost story.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:34+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 10.9,
+   "why": [
+    "1297.0× the creator's usual views (median of 30 Shorts: 7K)",
+    "8.7 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "ZrI1Zjm4oFM",
+   "title": "What Would You Do In This Situation ?😱 #shivamsingh #horror #ytshorts #shorts",
+   "found_by": [
+    "seed: @shivamison1"
+   ],
+   "url": "https://www.youtube.com/shorts/ZrI1Zjm4oFM",
+   "usual_views": 300500,
+   "usual_n": 30,
+   "id": "yt-ZrI1Zjm4oFM",
+   "thumbnail": "https://i.ytimg.com/vi/ZrI1Zjm4oFM/hq2.jpg",
+   "creator": "shivamison1",
+   "creator_name": "ShivamIsOn",
+   "creator_url": "https://www.youtube.com/@shivamison1",
+   "creator_id": "UCEEi1lDCkKi1ukmTAgc9-zA",
+   "subscribers": 6800000,
+   "views": 793834,
+   "likes": 30853,
+   "comments": 570,
+   "duration": 95,
+   "posted": "2026-09-09",
+   "language_code": "hi",
+   "captions_orig": [
+    "bn",
+    "en-US",
+    "hi"
+   ],
+   "caption": "Roast Channel 💀- https://www.youtube.com/@Shivamsinghrajput55\nPrank & Reaction Channel 👀- https://youtube.com/@shivamsinghvlogs1\nFun podcast channel 🎤 - https://youtube.com/@charchagram\nSuper Funny Videos 😂- https://youtube.com/@shivamisfunny",
+   "age_days": 78,
+   "like_rate": 38.9,
+   "comment_rate": 0.7,
+   "share_rate": null,
+   "views_vs_usual": 2.64,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "partly",
+   "check_why": "Filmed man in dark, moody lighting gesturing while speaking; Hindi caption track, horror hashtag and a scary \"what would you do\" scenario. Creator is a comedy/vlog channel, not folklore.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:33:53+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 10.3,
+   "why": [
+    "2.6× the creator's usual views (median of 30 Shorts: 300.5K)",
+    "38.9 likes per 1,000 views (top 20% here)",
+    "0.7 comments per 1,000 views (top 20% here)",
+    "partly fits: Filmed man in dark, moody lighting gesturing while speaking; Hindi caption track, horror hashtag and a scary \"what would you do\" scenario. Creator is a comedy/vlog channel, not folklore.",
+    "Hindi, like the channel",
+    "posted 78 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "iyjGOU_r3kI",
+   "title": "Jinn Wedding Horror Story Part 1 | Hindi Horror Story | Scary Pumpkin",
+   "found_by": [
+    "seed: @ScaryPumpkin"
+   ],
+   "url": "https://www.youtube.com/shorts/iyjGOU_r3kI",
+   "usual_views": 80000,
+   "usual_n": 29,
+   "id": "yt-iyjGOU_r3kI",
+   "thumbnail": "https://i.ytimg.com/vi/iyjGOU_r3kI/hq2.jpg",
+   "creator": "ScaryPumpkin",
+   "creator_name": "Scary Pumpkin",
+   "creator_url": "https://www.youtube.com/@ScaryPumpkin",
+   "creator_id": "UC0XWC2_UZMkXPGn4bj0R2Uw",
+   "subscribers": 3830000,
+   "views": 2049771,
+   "likes": 18609,
+   "comments": 82,
+   "duration": 54,
+   "posted": "2026-02-12",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "Scary Pumpkin",
+    "Pishachini",
+    "hindi scary stories",
+    "chudail",
+    "Horror Pumpkin",
+    "Khooni Monday",
+    "Horror Stories",
+    "Horror Podcast",
+    "Animation"
+   ],
+   "caption": "⚠️ Channel Disclaimer\nAll stories on this channel are fictional and created for entertainment purposes only. This content includes horror themes, disturbing scenes, and is intended for a mature audience. This channel is not made for kids.\n\nPlease Subscribe to Scary Pumpkin : - https://bit.ly/2ZOPIIe",
+   "age_days": 290,
+   "like_rate": 9.1,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 25.62,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Podcast-style host at microphone and filmed actors; Hindi caption track; Jinn wedding horror story fits ghost-story horror channel, though jinn is more Islamic than Indian folklore.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-29T12:21:20+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.3,
+   "why": [
+    "25.6× the creator's usual views (median of 29 Shorts: 80K)",
+    "9.1 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel"
+   ]
+  },
+  {
+   "platform": "instagram",
+   "video_id": "DeE2j9mzh6j",
+   "title": "भूलकर भी रात को मत देखना... वरना...😨",
+   "found_by": [
+    "seed: @bhootkibhasad"
+   ],
+   "url": "https://www.instagram.com/reel/DeE2j9mzh6j/",
+   "thumbnail": "https://instagram.fblr24-2.fna.fbcdn.net/v/t51.82787-15/831424029_17959298256216483_3447210608779412739_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAwMDU2MjMzNDg1NDQyMjE3OTE3OTU5Mjk4MjUzMjE2NDgz.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjQ4MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=ZMUePpF5WrAQ7kNvwFRkFu2&_nc_oc=AdrdTCaj6WVgdraBe9eklt7eM056xucV5RgMRppbUz8Q0Z7GAUvB9NTWu_29D89yqmn7LLEWAXYEXbySizLevvR7&_nc_ad=z-m&_nc_cid=1174&_nc_zt=23&_nc_ht=instagram.fblr24-2.fna&_nc_gid=1gr_q1gtHsS4Jk7KtjKFiw&_nc_ss=7a32e&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQR1eCfA5lobhidNUjAkiHps0tCWCMvx4fq2D6oRcI-MXA&oe=6B0D4CC3",
+   "caption": "भूलकर भी रात को मत देखना... वरना...😨\nanimated horror reels , scary pumpkin , exorcism story , horror reels \n#horrorreels #scarystories #viralreels #bhootkibhasad",
+   "usual_views": 67300,
+   "usual_n": 12,
+   "id": "ig-DeE2j9mzh6j",
+   "creator": "bhootkibhasad",
+   "creator_name": "Bhoot Ki Bhasad",
+   "views": 84813,
+   "likes": 3075,
+   "comments": 26,
+   "shares": 1444,
+   "duration": 74.46600341796875,
+   "posted": "2026-10-04",
+   "remixed": false,
+   "language_code": "hi",
+   "age_days": 53,
+   "like_rate": 36.3,
+   "comment_rate": 0.3,
+   "share_rate": 17.0,
+   "views_vs_usual": 1.26,
+   "frames": [
+    "2.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated horror reel with Hindi text about Rohan's possessed body, exorcism story tags; Hindi title. Narration is inferred, no captions. Fits Indian ghost-story horror.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-26T04:34:25+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.2,
+   "why": [
+    "1.3× the creator's usual views (median of 12 reels: 67.3K)",
+    "36.3 likes per 1,000 views (top 20% here)",
+    "0.3 comments per 1,000 views",
+    "17.0 shares per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 53 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "npO4W9A4OJw",
+   "title": "रात में पानी भरने मत जाना 😱 | चुड़ैल की कहानी | Horror Shorts #shorts  #horrorstories #bhoot",
+   "found_by": [
+    "seed: @DreamStoriesTVAdventure"
+   ],
+   "url": "https://www.youtube.com/shorts/npO4W9A4OJw",
+   "usual_views": 89000,
+   "usual_n": 8,
+   "id": "yt-npO4W9A4OJw",
+   "thumbnail": "https://i.ytimg.com/vi/npO4W9A4OJw/hq2.jpg",
+   "creator": "DreamStoriesTVAdventure",
+   "creator_name": "Dream Stories TV Adventure",
+   "creator_url": "https://www.youtube.com/@DreamStoriesTVAdventure",
+   "creator_id": "UC9nKeBeLeRGuwy1lsYU8wlg",
+   "subscribers": 10900000,
+   "views": 135653,
+   "likes": 1356,
+   "comments": 11,
+   "duration": 40,
+   "posted": "2026-09-12",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "horror shorts",
+    "hindi horror shorts",
+    "chudail shorts",
+    "chudail ki kahani",
+    "bhoot ki kahani",
+    "horror story hindi",
+    "horror stories in hindi",
+    "hindi horror story",
+    "scary shorts",
+    "ghost story hindi",
+    "witch story hindi",
+    "darawani kahani",
+    "bhootiya kahani",
+    "chudail story",
+    "bhoot story"
+   ],
+   "caption": "रात के अंधेरे में पानी भरने निकली एक औरत को रास्ते में कुछ ऐसा दिखाई दिया, जिसकी उसने कभी कल्पना भी नहीं की थी… 😨\n-----------------------------------------------------------------------------------\nFULL VIDEO LINK: https://youtu.be/-2zS_ja9FaA\n--------------------------------------------------------",
+   "age_days": 75,
+   "like_rate": 10.0,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 1.52,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "3D-animated Hindi chudail story: woman fetching water at night meets a witch; Hindi caption track; village folklore horror matches the channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-26T04:33:46+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.1,
+   "why": [
+    "1.5× the creator's usual views (median of 8 Shorts: 89K)",
+    "10.0 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 75 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "L8nYSBkQ92g",
+   "title": "😱 True Horror Story | bhoot wala | bhoot wala cartoon | bhutiya cartoon | Horror cartoon story Hindi",
+   "found_by": [
+    "search: hindi horror story animation"
+   ],
+   "url": "https://www.youtube.com/shorts/L8nYSBkQ92g",
+   "id": "yt-L8nYSBkQ92g",
+   "thumbnail": "https://i.ytimg.com/vi/L8nYSBkQ92g/hq2.jpg",
+   "creator": "SAAYEKIDASTAK",
+   "creator_name": "SAAYE KI DASTAK",
+   "creator_url": "https://www.youtube.com/@SAAYEKIDASTAK",
+   "creator_id": "UC9OhSfWVaKzmNFbJSAwfYmA",
+   "subscribers": 2790,
+   "views": 896445,
+   "comments": 12,
+   "duration": 65,
+   "posted": "2026-11-17",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "True Horror Story",
+    "bhoot wala",
+    "bhutiya cartoon",
+    "Hindi horror",
+    "kahani",
+    "khooni Monday",
+    "scary pumpkin"
+   ],
+   "caption": "😱 True Horror Story | bhoot wala | bhoot wala cartoon | bhutiya cartoon | Horror cartoon story Hindi\n\nHorror Story | bhoot wala cartoon | bhoot wala | Hindi kahaniya | Bhootiya stories | Hindi Stories | Horror Stories | Suspense Stories | Hindi Kahaniya | Stories In Hindi | Hindi Animated Story | ka",
+   "age_days": 12,
+   "like_rate": null,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 252000,
+   "usual_n": 7,
+   "views_vs_usual": 3.56,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated horror: terrified boy and ghostly woman on a train; Hindi title, tags and caption track suggest Hindi narration. Ghost story fits the horror channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:47+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 8.7,
+   "why": [
+    "3.6× the creator's usual views (median of 7 Shorts: 252K)",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 12 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "ab_S83_8zTY",
+   "title": "आधी रात का मेहमान 😨 | Hindi Horror Story #shorts",
+   "found_by": [
+    "search: hindi horror story animation"
+   ],
+   "url": "https://www.youtube.com/shorts/ab_S83_8zTY",
+   "id": "yt-ab_S83_8zTY",
+   "thumbnail": "https://i.ytimg.com/vi/ab_S83_8zTY/hq2.jpg",
+   "creator": "KahaniQStudio",
+   "creator_name": "KahaniQ Studio",
+   "creator_url": "https://www.youtube.com/@KahaniQStudio",
+   "creator_id": "UCv4VWz7wCoCyP9mHDE7Y5gw",
+   "subscribers": 5240,
+   "views": 2311392,
+   "likes": 34788,
+   "comments": 79,
+   "duration": 66,
+   "posted": "2026-10-25",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "aadhi raat ka mehmaan",
+    "आधी रात का मेहमान",
+    "Hindi horror story",
+    "Hindi horror shorts",
+    "horror story Hindi",
+    "bhoot ki kahani",
+    "bhutiya kahani",
+    "scary stories Hindi",
+    "Indian folk horror",
+    "village horror story",
+    "midnight visitor horror",
+    "ghost story Hindi",
+    "animated horror story",
+    "2D horror animation",
+    "supernatural story Hindi"
+   ],
+   "caption": "At midnight, a stranger knocks on a village family's door… and somehow knows the little boy's name. 😨 Would you open the door?\n\nWatch this chilling Hindi horror Short from KahaniQ Studio and discover why some doors should never be opened after midnight.\n\n**आधी रात का मेहमान** is an original Hindi fo",
+   "age_days": 35,
+   "like_rate": 15.1,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 3400,
+   "usual_n": 21,
+   "views_vs_usual": 679.82,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "2D animated Hindi horror short about a midnight stranger at a village family's door; title and tags indicate Hindi narration. Fits the channel's village folk horror topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-29T12:21:38+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 8.4,
+   "why": [
+    "679.8× the creator's usual views (median of 21 Shorts: 3.4K)",
+    "15.1 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too",
+    "posted 35 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "xDXp-jZulKg",
+   "title": "Raat Ki Aakhri Bus | Hindi Horror Story | Bhutiya Bus | Animated Stories",
+   "found_by": [
+    "search: hindi horror story animation",
+    "search: pahadi horror story"
+   ],
+   "url": "https://www.youtube.com/shorts/xDXp-jZulKg",
+   "id": "yt-xDXp-jZulKg",
+   "thumbnail": "https://i.ytimg.com/vi/xDXp-jZulKg/hq2.jpg",
+   "creator": "HorrorKisse12",
+   "creator_name": "Horror Kisse",
+   "creator_url": "https://www.youtube.com/@HorrorKisse12",
+   "creator_id": "UCvKWxB9lp6Q4H8DB0jv0zMw",
+   "subscribers": 5180,
+   "views": 3200504,
+   "likes": 40206,
+   "comments": 50,
+   "duration": 69,
+   "posted": "2026-10-28",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "The last bus of the night never asks for a ticket, and nobody has ever stepped off it. Aarav only wanted a ride home, but when the same old bridge passed by the window for the third time, he knew this was no ordinary journey.\n🎧 Watch till the very end. The final line will stay with you.\n\nRaat Ki Aak",
+   "age_days": 29,
+   "like_rate": 12.6,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 4000,
+   "usual_n": 19,
+   "views_vs_usual": 800.13,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Animated Hindi horror story about a ghost bus with a zombie-like conductor; the title is in Hinglish. The caption track is English, so the spoken language is inferred.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-26T04:34:11+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 8.0,
+   "why": [
+    "800.1× the creator's usual views (median of 19 Shorts: 4K)",
+    "12.6 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "horror: fits the channel",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too",
+    "posted 29 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "a5Yzp1CNNvI",
+   "title": "NILAVANTI EK SHAPIT GRANTH| Hindi Horror Story | Scary Pumpkin",
+   "found_by": [
+    "seed: @ScaryPumpkin"
+   ],
+   "url": "https://www.youtube.com/shorts/a5Yzp1CNNvI",
+   "usual_views": 77000,
+   "usual_n": 29,
+   "id": "yt-a5Yzp1CNNvI",
+   "thumbnail": "https://i.ytimg.com/vi/a5Yzp1CNNvI/hq2.jpg",
+   "creator": "ScaryPumpkin",
+   "creator_name": "Scary Pumpkin",
+   "creator_url": "https://www.youtube.com/@ScaryPumpkin",
+   "creator_id": "UC0XWC2_UZMkXPGn4bj0R2Uw",
+   "subscribers": 383,
+   "views": 109455,
+   "likes": 1666,
+   "comments": 24,
+   "duration": 55,
+   "posted": "2026-04-04",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "Scary Pumpkin",
+    "Pishachini",
+    "hindi scary stories",
+    "chudail",
+    "Horror Pumpkin",
+    "Khooni Monday",
+    "Horror Stories",
+    "Horror Podcast"
+   ],
+   "caption": "⚠️ Channel Disclaimer\nAll stories on this channel are fictional and created for entertainment purposes only. This content includes horror themes, disturbing scenes, and is intended for a mature audience. This channel is not made for kids.\n\nPlease Subscribe to Scary Pumpkin : - https://bit.ly/2ZOPIIe",
+   "age_days": 236,
+   "like_rate": 15.2,
+   "comment_rate": 0.2,
+   "share_rate": null,
+   "views_vs_usual": 1.42,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "Hindi horror podcast clip with AI-style illustrated art and filmed hosts; cursed book story, Hindi captions, fits Indian folklore ghost-story channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:33:54+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 7.9,
+   "why": [
+    "1.4× the creator's usual views (median of 29 Shorts: 77K)",
+    "15.2 likes per 1,000 views",
+    "0.2 comments per 1,000 views",
+    "horror: fits the channel",
+    "Hindi, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "WIq4ZZG8wk8",
+   "title": "I found The Scariest Horror Video On Internet | Khooni Monday Horror Story | Scary Horror Story",
+   "found_by": [
+    "search: horror story in hindi"
+   ],
+   "url": "https://www.youtube.com/shorts/WIq4ZZG8wk8",
+   "id": "yt-WIq4ZZG8wk8",
+   "thumbnail": "https://i.ytimg.com/vi/WIq4ZZG8wk8/hq2.jpg",
+   "creator": "BhootCastYT",
+   "creator_name": "Bhoot Cast - Horror Shows",
+   "creator_url": "https://www.youtube.com/@BhootCastYT",
+   "creator_id": "UCKStWN_i-71Q6oQSN2tXtRQ",
+   "subscribers": 200000,
+   "views": 3287331,
+   "likes": 26126,
+   "comments": 391,
+   "duration": 68,
+   "posted": "2026-10-13",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "I found The Scariest Horror Video On Internet | Khooni Monday Horror Story | Scary Horror Story\n\n#ghost #hauntingtalks #paranormal #haunted #creepy #demon #doll #horrorstories",
+   "age_days": 47,
+   "like_rate": 7.9,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 36500,
+   "usual_n": 30,
+   "views_vs_usual": 90.06,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "yes",
+   "check_why": "A man speaks to camera into a mic in a moody studio; title and hashtags frame it as a horror story. Hinglish is inferred from his appearance and title style, not heard.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-29T12:21:33+05:30",
+   "status": "new",
+   "found_at": "2026-11-29T12:15:15+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 7.5,
+   "why": [
+    "90.1× the creator's usual views (median of 30 Shorts: 36.5K)",
+    "7.9 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "horror: fits the channel",
+    "English: the channel is in Hinglish",
+    "posted 47 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "aX4glCJRaGs",
+   "title": "Begair Ankhon Wala Bhoot #cartoonseries#Ytshorts#shorts#islamic #cartoon#GhulamRasool",
+   "found_by": [
+    "search: hindi horror story animation"
+   ],
+   "url": "https://www.youtube.com/shorts/aX4glCJRaGs",
+   "id": "yt-aX4glCJRaGs",
+   "thumbnail": "https://i.ytimg.com/vi/aX4glCJRaGs/hq2.jpg",
+   "creator": "KidsLandOfficial",
+   "creator_name": "Kids Land",
+   "creator_url": "https://www.youtube.com/@KidsLandOfficial",
+   "creator_id": "UCZMKZS3L9GfhcFkMyBRoVFg",
+   "subscribers": 22600000,
+   "views": 26620735,
+   "likes": 125252,
+   "duration": 43,
+   "posted": "2026-10-23",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "ghulam rasool cartoon in urdu hindi",
+    "ghulam rasool ke cartoon",
+    "ghulam rasool islamic cartoon",
+    "kaneez fatima aur ghulam rasool",
+    "new ghulam rasool",
+    "ghulam rasool",
+    "kaneez fatima ghulam rasool cartoon",
+    "ghulam rasool new episode",
+    "quran stories",
+    "islamic cartoon",
+    "kids cartoon",
+    "ghulam rasool ke madani phool",
+    "New Ghulam Rasool",
+    "ghulam rasool cartoon in Hindi",
+    "kids madani channel"
+   ],
+   "caption": "Islamic Cartoon Series ( Urdu) | Ghulam Rasool Islamic  Cartoon Series  | 3D Animation  | Ghulam Rasool Cartoon Series | Ghulam Rasool New Epsiode  | 3D Animation Islamic Cartoon |  | New Ghulam Rasool Cartoon Episode | Islamic Cartoon Series | Kids Land | Ramadan Episodes\n\n\nGhulam Rasool 3D Animati",
+   "age_days": 34,
+   "like_rate": 4.7,
+   "comment_rate": null,
+   "share_rate": null,
+   "usual_views": 91500,
+   "usual_n": 30,
+   "views_vs_usual": 290.94,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "other",
+   "fits_channel": "partly",
+   "check_why": "3D animated Islamic kids' cartoon (Ghulam Rasool) with Hindi captions; title mentions a ghost, but it's a children's religious series, only loosely spooky.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-26T04:33:38+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 7.0,
+   "why": [
+    "290.9× the creator's usual views (median of 30 Shorts: 91.5K)",
+    "4.7 likes per 1,000 views",
+    "other, not horror",
+    "partly fits: 3D animated Islamic kids' cartoon (Ghulam Rasool) with Hindi captions; title mentions a ghost, but it's a children's religious series, only loosely spooky.",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 34 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "ZXZVf62Z50g",
+   "title": "Chinese Dog 😱| #shorts",
+   "found_by": [
+    "seed: @aasthikmishraji"
+   ],
+   "url": "https://www.youtube.com/shorts/ZXZVf62Z50g",
+   "usual_views": 575500,
+   "usual_n": 30,
+   "id": "yt-ZXZVf62Z50g",
+   "thumbnail": "https://i.ytimg.com/vi/ZXZVf62Z50g/hq2.jpg",
+   "creator": "aasthikmishraji",
+   "creator_name": "Aasthik Mishraji",
+   "creator_url": "https://www.youtube.com/@aasthikmishraji",
+   "creator_id": "UChyzytC5RWnUBCZaJfSoh1g",
+   "subscribers": 5730000,
+   "views": 1031850,
+   "likes": 15536,
+   "comments": 445,
+   "duration": 45,
+   "posted": "2026-11-16",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "Chinese Dog 😱| #shorts\n\n#youtubeshorts #dog #dogshorts #scary #horrorshorts #aasthikmishraji \n\n♥️Thank You So Much For Watching♥️",
+   "age_days": 10,
+   "like_rate": 15.1,
+   "comment_rate": 0.4,
+   "share_rate": null,
+   "views_vs_usual": 1.79,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "partly",
+   "check_why": "Filmed man speaking to a mic in Hindi; tags say scary/horror shorts about a 'Chinese Dog'. Horror, but not clearly Indian folklore or village legend.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:33:55+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 7.0,
+   "why": [
+    "1.8× the creator's usual views (median of 30 Shorts: 575.5K)",
+    "15.1 likes per 1,000 views",
+    "0.4 comments per 1,000 views (top 20% here)",
+    "partly fits: Filmed man speaking to a mic in Hindi; tags say scary/horror shorts about a 'Chinese Dog'. Horror, but not clearly Indian folklore or village legend.",
+    "Hindi, like the channel",
+    "posted 10 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "fMDf5Xalcbw",
+   "title": "A real story of Uttarakhand ￼part-2 #relatable #reality #real #story #shortvideos #viral #explore",
+   "found_by": [
+    "search: pahadi horror story"
+   ],
+   "url": "https://www.youtube.com/shorts/fMDf5Xalcbw",
+   "id": "yt-fMDf5Xalcbw",
+   "thumbnail": "https://i.ytimg.com/vi/fMDf5Xalcbw/hq2.jpg",
+   "creator": "Krishnabisht-26",
+   "creator_name": "@KrishnaBisht",
+   "creator_url": "https://www.youtube.com/@Krishnabisht-26",
+   "creator_id": "UCh3fgkwW0TAMi-X7xh3qzzA",
+   "subscribers": 34300,
+   "views": 5577002,
+   "likes": 93351,
+   "comments": 521,
+   "duration": 36,
+   "posted": "2026-07-05",
+   "language_code": "hi",
+   "captions_orig": [
+    "bn",
+    "en-US",
+    "hi"
+   ],
+   "caption": "",
+   "age_days": 144,
+   "like_rate": 16.7,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 3350,
+   "usual_n": 30,
+   "views_vs_usual": 1664.78,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "drama",
+   "fits_channel": "partly",
+   "check_why": "Real-camera skit in Uttarakhand forest with women in traditional dress; \"real story part-2\" suggests a story, with Hindi captions. Horror is not shown, so only a partial fit.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:33:50+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.8,
+   "why": [
+    "1664.8× the creator's usual views (median of 30 Shorts: 3.4K)",
+    "16.7 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "drama, not horror",
+    "partly fits: Real-camera skit in Uttarakhand forest with women in traditional dress; \"real story part-2\" suggests a story, with Hindi captions. Horror is not shown, so only a partial fit.",
+    "Hindi, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "byJkKqnd-1I",
+   "title": "Diwali Ke Din Ye 3 Galti Mat Karna 😱| #shorts",
+   "found_by": [
+    "seed: @aasthikmishraji"
+   ],
+   "url": "https://www.youtube.com/shorts/byJkKqnd-1I",
+   "usual_views": 575500,
+   "usual_n": 30,
+   "id": "yt-byJkKqnd-1I",
+   "thumbnail": "https://i.ytimg.com/vi/byJkKqnd-1I/hq2.jpg",
+   "creator": "aasthikmishraji",
+   "creator_name": "Aasthik Mishraji",
+   "creator_url": "https://www.youtube.com/@aasthikmishraji",
+   "creator_id": "UChyzytC5RWnUBCZaJfSoh1g",
+   "subscribers": 5730000,
+   "views": 1795895,
+   "likes": 53310,
+   "comments": 1600,
+   "duration": 70,
+   "posted": "2026-11-07",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "Diwali Ke Din Ye 3 Galti Mat Karna 😱| #shorts\n\n#youtubeshorts #diwali #happydiwali #blackmagic #kalajadu #totka #scary #horrorshorts #aasthikmishraji \n\n  ♥️Thank You So Much For Watching♥️",
+   "age_days": 19,
+   "like_rate": 29.7,
+   "comment_rate": 0.9,
+   "share_rate": null,
+   "views_vs_usual": 3.12,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "other",
+   "fits_channel": "partly",
+   "check_why": "Filmed man with mic speaking Hindi about three Diwali mistakes; black magic/totka tags, but it's superstition advice, not a ghost story or folklore tale.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:33:43+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.6,
+   "why": [
+    "3.1× the creator's usual views (median of 30 Shorts: 575.5K)",
+    "29.7 likes per 1,000 views (top 20% here)",
+    "0.9 comments per 1,000 views (top 20% here)",
+    "other, not horror",
+    "partly fits: Filmed man with mic speaking Hindi about three Diwali mistakes; black magic/totka tags, but it's superstition advice, not a ghost story or folklore tale.",
+    "Hindi, like the channel",
+    "posted 19 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "zs9ZSy7mHqc",
+   "title": "Food delivery at graveyard 💀 #ytshorts #horror #shivamsingh",
+   "found_by": [
+    "seed: @shivamison1"
+   ],
+   "url": "https://www.youtube.com/shorts/zs9ZSy7mHqc",
+   "usual_views": 300500,
+   "usual_n": 30,
+   "id": "yt-zs9ZSy7mHqc",
+   "thumbnail": "https://i.ytimg.com/vi/zs9ZSy7mHqc/hq2.jpg",
+   "creator": "shivamison1",
+   "creator_name": "ShivamIsOn",
+   "creator_url": "https://www.youtube.com/@shivamison1",
+   "creator_id": "UCEEi1lDCkKi1ukmTAgc9-zA",
+   "subscribers": 6800000,
+   "views": 1044014,
+   "likes": 40331,
+   "comments": 529,
+   "duration": 91,
+   "posted": "2026-08-30",
+   "language_code": "hi",
+   "captions_orig": [
+    "bn",
+    "en-US",
+    "hi"
+   ],
+   "caption": "Roast Channel 💀- https://www.youtube.com/@Shivamsinghrajput55\nPrank & Reaction Channel 👀- https://youtube.com/@shivamsinghvlogs1\nFun podcast channel 🎤 - https://youtube.com/@charchagram\nSuper Funny Videos 😂- https://youtube.com/@shivamisfunny",
+   "age_days": 88,
+   "like_rate": 38.6,
+   "comment_rate": 0.5,
+   "share_rate": null,
+   "views_vs_usual": 3.47,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "comedy",
+   "fits_channel": "partly",
+   "check_why": "AI-style Zomato ad image, a filmed man reacting in the dark, and a foggy graveyard scene; a creator's horror-comedy skit about food delivery, with Hindi caption tracks.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:33:45+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.5,
+   "why": [
+    "3.5× the creator's usual views (median of 30 Shorts: 300.5K)",
+    "38.6 likes per 1,000 views (top 20% here)",
+    "0.5 comments per 1,000 views (top 20% here)",
+    "comedy, not horror",
+    "partly fits: AI-style Zomato ad image, a filmed man reacting in the dark, and a foggy graveyard scene; a creator's horror-comedy skit about food delivery, with Hindi caption tracks.",
+    "Hindi, like the channel",
+    "posted 88 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "d1NEwRxwiDw",
+   "title": "Corporate Obsession 😱 | Hindi Horror Story | Scary Pumpkin",
+   "found_by": [
+    "seed: @ScaryPumpkin"
+   ],
+   "url": "https://www.youtube.com/shorts/d1NEwRxwiDw",
+   "usual_views": 77000,
+   "usual_n": 29,
+   "id": "yt-d1NEwRxwiDw",
+   "thumbnail": "https://i.ytimg.com/vi/d1NEwRxwiDw/hq2.jpg",
+   "creator": "ScaryPumpkin",
+   "creator_name": "Scary Pumpkin",
+   "creator_url": "https://www.youtube.com/@ScaryPumpkin",
+   "creator_id": "UC0XWC2_UZMkXPGn4bj0R2Uw",
+   "subscribers": 3830000,
+   "views": 403479,
+   "likes": 3704,
+   "comments": 57,
+   "duration": 24,
+   "posted": "2026-06-08",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "⚠️ Channel Disclaimer\nAll stories on this channel are fictional and created for entertainment purposes only. This content includes horror themes, disturbing scenes, and is intended for a mature audience. This channel is not made for kids.\n\nPlease Subscribe to Scary Pumpkin : - https://bit.ly/2ZOPIIe",
+   "age_days": 171,
+   "like_rate": 9.2,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 5.24,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "partly",
+   "check_why": "Filmed woman with lav mic telling a Hindi horror story (Corporate Obsession); horror genre fits, but corporate/modern setting, not Indian folklore or village legends.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:33:47+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.4,
+   "why": [
+    "5.2× the creator's usual views (median of 29 Shorts: 77K)",
+    "9.2 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "partly fits: Filmed woman with lav mic telling a Hindi horror story (Corporate Obsession); horror genre fits, but corporate/modern setting, not Indian folklore or village legends.",
+    "Hindi, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "85aPAq7WbcA",
+   "title": "How is This Possible 😱| #shorts",
+   "found_by": [
+    "seed: @aasthikmishraji"
+   ],
+   "url": "https://www.youtube.com/shorts/85aPAq7WbcA",
+   "usual_views": 575500,
+   "usual_n": 30,
+   "id": "yt-85aPAq7WbcA",
+   "thumbnail": "https://i.ytimg.com/vi/85aPAq7WbcA/hq2.jpg",
+   "creator": "aasthikmishraji",
+   "creator_name": "Aasthik Mishraji",
+   "creator_url": "https://www.youtube.com/@aasthikmishraji",
+   "creator_id": "UChyzytC5RWnUBCZaJfSoh1g",
+   "subscribers": 5730000,
+   "views": 1527747,
+   "likes": 27569,
+   "comments": 869,
+   "duration": 42,
+   "posted": "2026-11-09",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "How is This Possible 😱| #shorts\n\n#youtubeshorts #Dhanteras #scary #horrorshorts #diwali #aasthikmishraji \n\n  ❤️Thank You So Much For Watching❤️",
+   "age_days": 17,
+   "like_rate": 18.0,
+   "comment_rate": 0.6,
+   "share_rate": null,
+   "views_vs_usual": 2.65,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "other",
+   "fits_channel": "partly",
+   "check_why": "A man speaks to camera with a microphone in a studio; Hindi caption track, Dhanteras/Diwali and scary tags. The subject is unclear, possibly a Dhanteras mystery or horror.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:33:50+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 5.4,
+   "why": [
+    "2.7× the creator's usual views (median of 30 Shorts: 575.5K)",
+    "18.0 likes per 1,000 views",
+    "0.6 comments per 1,000 views (top 20% here)",
+    "other, not horror",
+    "partly fits: A man speaks to camera with a microphone in a studio; Hindi caption track, Dhanteras/Diwali and scary tags. The subject is unclear, possibly a Dhanteras mystery or horror.",
+    "Hindi, like the channel",
+    "posted 17 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "HWnwyikzfOQ",
+   "title": "बाबा टिल्लू और रात 8 बजे वाली चुड़ैल👻👻#BabaTillu #DulhanChudail#Raat8Baje #HorrorComedy #FunnyHorror",
+   "found_by": [
+    "search: chudail ki kahani"
+   ],
+   "url": "https://www.youtube.com/shorts/HWnwyikzfOQ",
+   "id": "yt-HWnwyikzfOQ",
+   "thumbnail": "https://i.ytimg.com/vi/HWnwyikzfOQ/hq2.jpg",
+   "creator": "WelcomeAI-x7c",
+   "creator_name": "Welcome AI",
+   "creator_url": "https://www.youtube.com/@WelcomeAI-x7c",
+   "creator_id": "UCpCM2IyhHhXQch6TJ0lGEsA",
+   "subscribers": 68000,
+   "views": 11806844,
+   "likes": 211584,
+   "comments": 251,
+   "duration": 99,
+   "posted": "2026-10-26",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "बाबा टिल्लू और रात 8 बजे वाली दुल्हन चुड़ैल👻👻 #BabaTillu #DulhanChudail #Raat8Baje #HorrorComedy \nएक गाँव था जिसका नाम था रामपुर। उस गाँव में एक अजीब नियम था। जैसे ही रात के 8 बजते, पूरे गाँव के खिड़की-दरवाजे अपने आप बंद होने लगते थे।\n\nशाम के 7:55 बजते ही गाँव में अफरा-तफरी मच जाती।\n\nएक आदमी गली में",
+   "age_days": 31,
+   "like_rate": 17.9,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 25000,
+   "usual_n": 30,
+   "views_vs_usual": 472.27,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "comedy",
+   "fits_channel": "partly",
+   "check_why": "Hindi horror-comedy with a bride ghost and funny Baba Tillu character; village ghost setting fits, but framed as comedy (#HorrorComedy), and visuals look realistic or AI-generated.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:34:16+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 5.0,
+   "why": [
+    "472.3× the creator's usual views (median of 30 Shorts: 25K)",
+    "17.9 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "comedy, not horror",
+    "partly fits: Hindi horror-comedy with a bride ghost and funny Baba Tillu character; village ghost setting fits, but framed as comedy (#HorrorComedy), and visuals look realistic or AI-generated.",
+    "Hindi, like the channel",
+    "posted 31 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "GlrhrKND6VI",
+   "title": "Real Horror Story 😳",
+   "found_by": [
+    "search: real horror story hindi"
+   ],
+   "url": "https://www.youtube.com/shorts/GlrhrKND6VI",
+   "id": "yt-GlrhrKND6VI",
+   "thumbnail": "https://i.ytimg.com/vi/GlrhrKND6VI/hq2.jpg",
+   "creator": "KalaParda",
+   "creator_name": "Kala Parda ",
+   "creator_url": "https://www.youtube.com/@KalaParda",
+   "creator_id": "UCJxkRpNvJATf8yESLFYDjrw",
+   "subscribers": 8470000,
+   "views": 3979321,
+   "likes": 95486,
+   "comments": 310,
+   "duration": 42,
+   "posted": "2026-04-06",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "Jai Shree Ram",
+    "Bhoot wala game",
+    "Bhoot wala video",
+    "Horror movies",
+    "Real Horror Story",
+    "Horror story",
+    "Horror game",
+    "Horror",
+    "Ghost",
+    "Bhootiya Doll",
+    "Bhootiya video",
+    "Bhootiya"
+   ],
+   "caption": "Jai Shree Ram\nReal Horror Story\n\n#kalaparda #funny #horror #shortvideo #horrorstories #horrorshorts\n\n\n\n\n\n\n\n\n\n\nBhoot\nBhootiya video\nBhootiya\nHorror story\nHorror game\nHorror movie\nHorror\nGhost video\nGhost",
+   "age_days": 234,
+   "like_rate": 24.0,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 2900000,
+   "usual_n": 30,
+   "views_vs_usual": 1.37,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "horror",
+   "fits_channel": "partly",
+   "check_why": "A filmed creator in headphones reacts to a \"real horror story\" with a creepy-doll theme; Hindi captions. Horror subject, but it looks like a gaming or reaction clip, not folklore.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-26T04:34:08+05:30",
+   "status": "new",
+   "found_at": "2026-11-26T04:22:41+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 4.3,
+   "why": [
+    "1.4× the creator's usual views (median of 30 Shorts: 2.9M)",
+    "24.0 likes per 1,000 views (top 20% here)",
+    "0.1 comments per 1,000 views",
+    "partly fits: A filmed creator in headphones reacts to a \"real horror story\" with a creepy-doll theme; Hindi captions. Horror subject, but it looks like a gaming or reaction clip, not folklore.",
+    "Hindi, like the channel"
+   ]
+  },
   {
    "platform": "instagram",
    "video_id": "DfSGb2UzB2p",
@@ -905,73 +3594,6 @@
   },
   {
    "platform": "youtube",
-   "video_id": "ZrI1Zjm4oFM",
-   "title": "What Would You Do In This Situation ?😱 #shivamsingh #horror #ytshorts #shorts",
-   "found_by": [
-    "seed: @shivamison1"
-   ],
-   "url": "https://www.youtube.com/shorts/ZrI1Zjm4oFM",
-   "usual_views": 300500,
-   "usual_n": 30,
-   "id": "yt-ZrI1Zjm4oFM",
-   "thumbnail": "https://i.ytimg.com/vi/ZrI1Zjm4oFM/hq2.jpg",
-   "creator": "shivamison1",
-   "creator_name": "ShivamIsOn",
-   "creator_url": "https://www.youtube.com/@shivamison1",
-   "creator_id": "UCEEi1lDCkKi1ukmTAgc9-zA",
-   "subscribers": 6800000,
-   "views": 793834,
-   "likes": 30853,
-   "comments": 570,
-   "duration": 95,
-   "posted": "2026-09-09",
-   "language_code": "hi",
-   "captions_orig": [
-    "bn",
-    "en-US",
-    "hi"
-   ],
-   "caption": "Roast Channel 💀- https://www.youtube.com/@Shivamsinghrajput55\nPrank & Reaction Channel 👀- https://youtube.com/@shivamsinghvlogs1\nFun podcast channel 🎤 - https://youtube.com/@charchagram\nSuper Funny Videos 😂- https://youtube.com/@shivamisfunny",
-   "age_days": 78,
-   "like_rate": 38.9,
-   "comment_rate": 0.7,
-   "share_rate": null,
-   "views_vs_usual": 2.64,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "filmed",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "horror",
-   "fits_channel": "partly",
-   "check_why": "Filmed man in dark, moody lighting gesturing while speaking; Hindi caption track, horror hashtag and a scary \"what would you do\" scenario. Creator is a comedy/vlog channel, not folklore.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing"
-   ],
-   "checked_at": "2026-11-26T04:33:53+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 9.8,
-   "why": [
-    "2.6× the creator's usual views (median of 30 Shorts: 300.5K)",
-    "38.9 likes per 1,000 views (top 20% here)",
-    "0.7 comments per 1,000 views (top 20% here)",
-    "partly fits: Filmed man in dark, moody lighting gesturing while speaking; Hindi caption track, horror hashtag and a scary \"what would you do\" scenario. Creator is a comedy/vlog channel, not folklore.",
-    "Hindi, like the channel",
-    "posted 78 days ago"
-   ]
-  },
-  {
-   "platform": "youtube",
    "video_id": "x83X0aEgcNA",
    "title": "ज़ंजीर वाले ईमाम साहब और गंजी चुड़ैल 😭😱Part 30 #emotional #horror #bhoot #short #ganjichudail #maa",
    "found_by": [
@@ -1041,921 +3663,6 @@
     "horror: fits the channel",
     "Hindi, like the channel",
     "posted 44 days ago"
-   ]
-  },
-  {
-   "platform": "instagram",
-   "video_id": "DeE2j9mzh6j",
-   "title": "भूलकर भी रात को मत देखना... वरना...😨",
-   "found_by": [
-    "seed: @bhootkibhasad"
-   ],
-   "url": "https://www.instagram.com/reel/DeE2j9mzh6j/",
-   "thumbnail": "https://instagram.fblr24-2.fna.fbcdn.net/v/t51.82787-15/831424029_17959298256216483_3447210608779412739_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAwMDU2MjMzNDg1NDQyMjE3OTE3OTU5Mjk4MjUzMjE2NDgz.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjQ4MC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D&_nc_ohc=ZMUePpF5WrAQ7kNvwFRkFu2&_nc_oc=AdrdTCaj6WVgdraBe9eklt7eM056xucV5RgMRppbUz8Q0Z7GAUvB9NTWu_29D89yqmn7LLEWAXYEXbySizLevvR7&_nc_ad=z-m&_nc_cid=1174&_nc_zt=23&_nc_ht=instagram.fblr24-2.fna&_nc_gid=1gr_q1gtHsS4Jk7KtjKFiw&_nc_ss=7a32e&_nc_ct=RQosPBUIFQ4lBAAAAA&oh=00_AQR1eCfA5lobhidNUjAkiHps0tCWCMvx4fq2D6oRcI-MXA&oe=6B0D4CC3",
-   "caption": "भूलकर भी रात को मत देखना... वरना...😨\nanimated horror reels , scary pumpkin , exorcism story , horror reels \n#horrorreels #scarystories #viralreels #bhootkibhasad",
-   "usual_views": 67300,
-   "usual_n": 12,
-   "id": "ig-DeE2j9mzh6j",
-   "creator": "bhootkibhasad",
-   "creator_name": "Bhoot Ki Bhasad",
-   "views": 84813,
-   "likes": 3075,
-   "comments": 26,
-   "shares": 1444,
-   "duration": 74.46600341796875,
-   "posted": "2026-10-04",
-   "remixed": false,
-   "language_code": "hi",
-   "age_days": 53,
-   "like_rate": 36.3,
-   "comment_rate": 0.3,
-   "share_rate": 17.0,
-   "views_vs_usual": 1.26,
-   "frames": [
-    "2.jpg"
-   ],
-   "look": "animated",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "horror",
-   "fits_channel": "yes",
-   "check_why": "Animated horror reel with Hindi text about Rohan's possessed body, exorcism story tags; Hindi title. Narration is inferred, no captions. Fits Indian ghost-story horror.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing",
-    "picture",
-    "motion"
-   ],
-   "checked_at": "2026-11-26T04:34:25+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 7.7,
-   "why": [
-    "1.3× the creator's usual views (median of 12 reels: 67.3K)",
-    "36.3 likes per 1,000 views (top 20% here)",
-    "0.3 comments per 1,000 views",
-    "17.0 shares per 1,000 views",
-    "horror: fits the channel",
-    "Hindi, like the channel",
-    "animated: teaches picture and motion too",
-    "posted 53 days ago"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "xDXp-jZulKg",
-   "title": "Raat Ki Aakhri Bus | Hindi Horror Story | Bhutiya Bus | Animated Stories",
-   "found_by": [
-    "search: hindi horror story animation",
-    "search: pahadi horror story"
-   ],
-   "url": "https://www.youtube.com/shorts/xDXp-jZulKg",
-   "id": "yt-xDXp-jZulKg",
-   "thumbnail": "https://i.ytimg.com/vi/xDXp-jZulKg/hq2.jpg",
-   "creator": "HorrorKisse12",
-   "creator_name": "Horror Kisse",
-   "creator_url": "https://www.youtube.com/@HorrorKisse12",
-   "creator_id": "UCvKWxB9lp6Q4H8DB0jv0zMw",
-   "subscribers": 5180,
-   "views": 3200504,
-   "likes": 40206,
-   "comments": 50,
-   "duration": 69,
-   "posted": "2026-10-28",
-   "language_code": "en",
-   "captions_orig": [
-    "en"
-   ],
-   "caption": "The last bus of the night never asks for a ticket, and nobody has ever stepped off it. Aarav only wanted a ride home, but when the same old bridge passed by the window for the third time, he knew this was no ordinary journey.\n🎧 Watch till the very end. The final line will stay with you.\n\nRaat Ki Aak",
-   "age_days": 29,
-   "like_rate": 12.6,
-   "comment_rate": 0.0,
-   "share_rate": null,
-   "usual_views": 4000,
-   "usual_n": 19,
-   "views_vs_usual": 800.13,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "animated",
-   "narrated": true,
-   "language": "english",
-   "language_from": "metadata",
-   "genre": "horror",
-   "fits_channel": "yes",
-   "check_why": "Animated Hindi horror story about a ghost bus with a zombie-like conductor; the title is in Hinglish. The caption track is English, so the spoken language is inferred.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing",
-    "picture",
-    "motion"
-   ],
-   "checked_at": "2026-11-26T04:34:11+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 7.2,
-   "why": [
-    "800.1× the creator's usual views (median of 19 Shorts: 4K)",
-    "12.6 likes per 1,000 views",
-    "0.0 comments per 1,000 views",
-    "horror: fits the channel",
-    "English: the channel is in Hinglish",
-    "animated: teaches picture and motion too",
-    "posted 29 days ago"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "aX4glCJRaGs",
-   "title": "Begair Ankhon Wala Bhoot #cartoonseries#Ytshorts#shorts#islamic #cartoon#GhulamRasool",
-   "found_by": [
-    "search: hindi horror story animation"
-   ],
-   "url": "https://www.youtube.com/shorts/aX4glCJRaGs",
-   "id": "yt-aX4glCJRaGs",
-   "thumbnail": "https://i.ytimg.com/vi/aX4glCJRaGs/hq2.jpg",
-   "creator": "KidsLandOfficial",
-   "creator_name": "Kids Land",
-   "creator_url": "https://www.youtube.com/@KidsLandOfficial",
-   "creator_id": "UCZMKZS3L9GfhcFkMyBRoVFg",
-   "subscribers": 22600000,
-   "views": 26620735,
-   "likes": 125252,
-   "duration": 43,
-   "posted": "2026-10-23",
-   "language_code": "hi",
-   "captions_orig": [
-    "hi"
-   ],
-   "tags": [
-    "ghulam rasool cartoon in urdu hindi",
-    "ghulam rasool ke cartoon",
-    "ghulam rasool islamic cartoon",
-    "kaneez fatima aur ghulam rasool",
-    "new ghulam rasool",
-    "ghulam rasool",
-    "kaneez fatima ghulam rasool cartoon",
-    "ghulam rasool new episode",
-    "quran stories",
-    "islamic cartoon",
-    "kids cartoon",
-    "ghulam rasool ke madani phool",
-    "New Ghulam Rasool",
-    "ghulam rasool cartoon in Hindi",
-    "kids madani channel"
-   ],
-   "caption": "Islamic Cartoon Series ( Urdu) | Ghulam Rasool Islamic  Cartoon Series  | 3D Animation  | Ghulam Rasool Cartoon Series | Ghulam Rasool New Epsiode  | 3D Animation Islamic Cartoon |  | New Ghulam Rasool Cartoon Episode | Islamic Cartoon Series | Kids Land | Ramadan Episodes\n\n\nGhulam Rasool 3D Animati",
-   "age_days": 34,
-   "like_rate": 4.7,
-   "comment_rate": null,
-   "share_rate": null,
-   "usual_views": 91500,
-   "usual_n": 30,
-   "views_vs_usual": 290.94,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "animated",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "other",
-   "fits_channel": "partly",
-   "check_why": "3D animated Islamic kids' cartoon (Ghulam Rasool) with Hindi captions; title mentions a ghost, but it's a children's religious series, only loosely spooky.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing",
-    "picture",
-    "motion"
-   ],
-   "checked_at": "2026-11-26T04:33:38+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 7.0,
-   "why": [
-    "290.9× the creator's usual views (median of 30 Shorts: 91.5K)",
-    "4.7 likes per 1,000 views",
-    "other, not horror",
-    "partly fits: 3D animated Islamic kids' cartoon (Ghulam Rasool) with Hindi captions; title mentions a ghost, but it's a children's religious series, only loosely spooky.",
-    "Hindi, like the channel",
-    "animated: teaches picture and motion too",
-    "posted 34 days ago"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "npO4W9A4OJw",
-   "title": "रात में पानी भरने मत जाना 😱 | चुड़ैल की कहानी | Horror Shorts #shorts  #horrorstories #bhoot",
-   "found_by": [
-    "seed: @DreamStoriesTVAdventure"
-   ],
-   "url": "https://www.youtube.com/shorts/npO4W9A4OJw",
-   "usual_views": 89000,
-   "usual_n": 8,
-   "id": "yt-npO4W9A4OJw",
-   "thumbnail": "https://i.ytimg.com/vi/npO4W9A4OJw/hq2.jpg",
-   "creator": "DreamStoriesTVAdventure",
-   "creator_name": "Dream Stories TV Adventure",
-   "creator_url": "https://www.youtube.com/@DreamStoriesTVAdventure",
-   "creator_id": "UC9nKeBeLeRGuwy1lsYU8wlg",
-   "subscribers": 10900000,
-   "views": 135653,
-   "likes": 1356,
-   "comments": 11,
-   "duration": 40,
-   "posted": "2026-09-12",
-   "language_code": "hi",
-   "captions_orig": [
-    "hi"
-   ],
-   "tags": [
-    "horror shorts",
-    "hindi horror shorts",
-    "chudail shorts",
-    "chudail ki kahani",
-    "bhoot ki kahani",
-    "horror story hindi",
-    "horror stories in hindi",
-    "hindi horror story",
-    "scary shorts",
-    "ghost story hindi",
-    "witch story hindi",
-    "darawani kahani",
-    "bhootiya kahani",
-    "chudail story",
-    "bhoot story"
-   ],
-   "caption": "रात के अंधेरे में पानी भरने निकली एक औरत को रास्ते में कुछ ऐसा दिखाई दिया, जिसकी उसने कभी कल्पना भी नहीं की थी… 😨\n-----------------------------------------------------------------------------------\nFULL VIDEO LINK: https://youtu.be/-2zS_ja9FaA\n--------------------------------------------------------",
-   "age_days": 75,
-   "like_rate": 10.0,
-   "comment_rate": 0.1,
-   "share_rate": null,
-   "views_vs_usual": 1.52,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "animated",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "horror",
-   "fits_channel": "yes",
-   "check_why": "3D-animated Hindi chudail story: woman fetching water at night meets a witch; Hindi caption track; village folklore horror matches the channel.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing",
-    "picture",
-    "motion"
-   ],
-   "checked_at": "2026-11-26T04:33:46+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 6.4,
-   "why": [
-    "1.5× the creator's usual views (median of 8 Shorts: 89K)",
-    "10.0 likes per 1,000 views",
-    "0.1 comments per 1,000 views",
-    "horror: fits the channel",
-    "Hindi, like the channel",
-    "animated: teaches picture and motion too",
-    "posted 75 days ago"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "byJkKqnd-1I",
-   "title": "Diwali Ke Din Ye 3 Galti Mat Karna 😱| #shorts",
-   "found_by": [
-    "seed: @aasthikmishraji"
-   ],
-   "url": "https://www.youtube.com/shorts/byJkKqnd-1I",
-   "usual_views": 575500,
-   "usual_n": 30,
-   "id": "yt-byJkKqnd-1I",
-   "thumbnail": "https://i.ytimg.com/vi/byJkKqnd-1I/hq2.jpg",
-   "creator": "aasthikmishraji",
-   "creator_name": "Aasthik Mishraji",
-   "creator_url": "https://www.youtube.com/@aasthikmishraji",
-   "creator_id": "UChyzytC5RWnUBCZaJfSoh1g",
-   "subscribers": 5730000,
-   "views": 1795895,
-   "likes": 53310,
-   "comments": 1600,
-   "duration": 70,
-   "posted": "2026-11-07",
-   "language_code": "hi",
-   "captions_orig": [
-    "hi"
-   ],
-   "caption": "Diwali Ke Din Ye 3 Galti Mat Karna 😱| #shorts\n\n#youtubeshorts #diwali #happydiwali #blackmagic #kalajadu #totka #scary #horrorshorts #aasthikmishraji \n\n  ♥️Thank You So Much For Watching♥️",
-   "age_days": 19,
-   "like_rate": 29.7,
-   "comment_rate": 0.9,
-   "share_rate": null,
-   "views_vs_usual": 3.12,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "filmed",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "other",
-   "fits_channel": "partly",
-   "check_why": "Filmed man with mic speaking Hindi about three Diwali mistakes; black magic/totka tags, but it's superstition advice, not a ghost story or folklore tale.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing"
-   ],
-   "checked_at": "2026-11-26T04:33:43+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 6.1,
-   "why": [
-    "3.1× the creator's usual views (median of 30 Shorts: 575.5K)",
-    "29.7 likes per 1,000 views",
-    "0.9 comments per 1,000 views (top 20% here)",
-    "other, not horror",
-    "partly fits: Filmed man with mic speaking Hindi about three Diwali mistakes; black magic/totka tags, but it's superstition advice, not a ghost story or folklore tale.",
-    "Hindi, like the channel",
-    "posted 19 days ago"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "a5Yzp1CNNvI",
-   "title": "NILAVANTI EK SHAPIT GRANTH| Hindi Horror Story | Scary Pumpkin",
-   "found_by": [
-    "seed: @ScaryPumpkin"
-   ],
-   "url": "https://www.youtube.com/shorts/a5Yzp1CNNvI",
-   "usual_views": 77000,
-   "usual_n": 29,
-   "id": "yt-a5Yzp1CNNvI",
-   "thumbnail": "https://i.ytimg.com/vi/a5Yzp1CNNvI/hq2.jpg",
-   "creator": "ScaryPumpkin",
-   "creator_name": "Scary Pumpkin",
-   "creator_url": "https://www.youtube.com/@ScaryPumpkin",
-   "creator_id": "UC0XWC2_UZMkXPGn4bj0R2Uw",
-   "subscribers": 383,
-   "views": 109455,
-   "likes": 1666,
-   "comments": 24,
-   "duration": 55,
-   "posted": "2026-04-04",
-   "language_code": "hi",
-   "captions_orig": [
-    "hi"
-   ],
-   "tags": [
-    "Scary Pumpkin",
-    "Pishachini",
-    "hindi scary stories",
-    "chudail",
-    "Horror Pumpkin",
-    "Khooni Monday",
-    "Horror Stories",
-    "Horror Podcast"
-   ],
-   "caption": "⚠️ Channel Disclaimer\nAll stories on this channel are fictional and created for entertainment purposes only. This content includes horror themes, disturbing scenes, and is intended for a mature audience. This channel is not made for kids.\n\nPlease Subscribe to Scary Pumpkin : - https://bit.ly/2ZOPIIe",
-   "age_days": 236,
-   "like_rate": 15.2,
-   "comment_rate": 0.2,
-   "share_rate": null,
-   "views_vs_usual": 1.42,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "mixed",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "horror",
-   "fits_channel": "yes",
-   "check_why": "Hindi horror podcast clip with AI-style illustrated art and filmed hosts; cursed book story, Hindi captions, fits Indian folklore ghost-story channel.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing"
-   ],
-   "checked_at": "2026-11-26T04:33:54+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 5.7,
-   "why": [
-    "1.4× the creator's usual views (median of 29 Shorts: 77K)",
-    "15.2 likes per 1,000 views",
-    "0.2 comments per 1,000 views",
-    "horror: fits the channel",
-    "Hindi, like the channel"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "zs9ZSy7mHqc",
-   "title": "Food delivery at graveyard 💀 #ytshorts #horror #shivamsingh",
-   "found_by": [
-    "seed: @shivamison1"
-   ],
-   "url": "https://www.youtube.com/shorts/zs9ZSy7mHqc",
-   "usual_views": 300500,
-   "usual_n": 30,
-   "id": "yt-zs9ZSy7mHqc",
-   "thumbnail": "https://i.ytimg.com/vi/zs9ZSy7mHqc/hq2.jpg",
-   "creator": "shivamison1",
-   "creator_name": "ShivamIsOn",
-   "creator_url": "https://www.youtube.com/@shivamison1",
-   "creator_id": "UCEEi1lDCkKi1ukmTAgc9-zA",
-   "subscribers": 6800000,
-   "views": 1044014,
-   "likes": 40331,
-   "comments": 529,
-   "duration": 91,
-   "posted": "2026-08-30",
-   "language_code": "hi",
-   "captions_orig": [
-    "bn",
-    "en-US",
-    "hi"
-   ],
-   "caption": "Roast Channel 💀- https://www.youtube.com/@Shivamsinghrajput55\nPrank & Reaction Channel 👀- https://youtube.com/@shivamsinghvlogs1\nFun podcast channel 🎤 - https://youtube.com/@charchagram\nSuper Funny Videos 😂- https://youtube.com/@shivamisfunny",
-   "age_days": 88,
-   "like_rate": 38.6,
-   "comment_rate": 0.5,
-   "share_rate": null,
-   "views_vs_usual": 3.47,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "mixed",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "comedy",
-   "fits_channel": "partly",
-   "check_why": "AI-style Zomato ad image, a filmed man reacting in the dark, and a foggy graveyard scene; a creator's horror-comedy skit about food delivery, with Hindi caption tracks.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing"
-   ],
-   "checked_at": "2026-11-26T04:33:45+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 5.3,
-   "why": [
-    "3.5× the creator's usual views (median of 30 Shorts: 300.5K)",
-    "38.6 likes per 1,000 views (top 20% here)",
-    "0.5 comments per 1,000 views",
-    "comedy, not horror",
-    "partly fits: AI-style Zomato ad image, a filmed man reacting in the dark, and a foggy graveyard scene; a creator's horror-comedy skit about food delivery, with Hindi caption tracks.",
-    "Hindi, like the channel",
-    "posted 88 days ago"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "ZXZVf62Z50g",
-   "title": "Chinese Dog 😱| #shorts",
-   "found_by": [
-    "seed: @aasthikmishraji"
-   ],
-   "url": "https://www.youtube.com/shorts/ZXZVf62Z50g",
-   "usual_views": 575500,
-   "usual_n": 30,
-   "id": "yt-ZXZVf62Z50g",
-   "thumbnail": "https://i.ytimg.com/vi/ZXZVf62Z50g/hq2.jpg",
-   "creator": "aasthikmishraji",
-   "creator_name": "Aasthik Mishraji",
-   "creator_url": "https://www.youtube.com/@aasthikmishraji",
-   "creator_id": "UChyzytC5RWnUBCZaJfSoh1g",
-   "subscribers": 5730000,
-   "views": 1031850,
-   "likes": 15536,
-   "comments": 445,
-   "duration": 45,
-   "posted": "2026-11-16",
-   "language_code": "hi",
-   "captions_orig": [
-    "hi"
-   ],
-   "caption": "Chinese Dog 😱| #shorts\n\n#youtubeshorts #dog #dogshorts #scary #horrorshorts #aasthikmishraji \n\n♥️Thank You So Much For Watching♥️",
-   "age_days": 10,
-   "like_rate": 15.1,
-   "comment_rate": 0.4,
-   "share_rate": null,
-   "views_vs_usual": 1.79,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "filmed",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "horror",
-   "fits_channel": "partly",
-   "check_why": "Filmed man speaking to a mic in Hindi; tags say scary/horror shorts about a 'Chinese Dog'. Horror, but not clearly Indian folklore or village legend.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing"
-   ],
-   "checked_at": "2026-11-26T04:33:55+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 5.2,
-   "why": [
-    "1.8× the creator's usual views (median of 30 Shorts: 575.5K)",
-    "15.1 likes per 1,000 views",
-    "0.4 comments per 1,000 views",
-    "partly fits: Filmed man speaking to a mic in Hindi; tags say scary/horror shorts about a 'Chinese Dog'. Horror, but not clearly Indian folklore or village legend.",
-    "Hindi, like the channel",
-    "posted 10 days ago"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "fMDf5Xalcbw",
-   "title": "A real story of Uttarakhand ￼part-2 #relatable #reality #real #story #shortvideos #viral #explore",
-   "found_by": [
-    "search: pahadi horror story"
-   ],
-   "url": "https://www.youtube.com/shorts/fMDf5Xalcbw",
-   "id": "yt-fMDf5Xalcbw",
-   "thumbnail": "https://i.ytimg.com/vi/fMDf5Xalcbw/hq2.jpg",
-   "creator": "Krishnabisht-26",
-   "creator_name": "@KrishnaBisht",
-   "creator_url": "https://www.youtube.com/@Krishnabisht-26",
-   "creator_id": "UCh3fgkwW0TAMi-X7xh3qzzA",
-   "subscribers": 34300,
-   "views": 5577002,
-   "likes": 93351,
-   "comments": 521,
-   "duration": 36,
-   "posted": "2026-07-05",
-   "language_code": "hi",
-   "captions_orig": [
-    "bn",
-    "en-US",
-    "hi"
-   ],
-   "caption": "",
-   "age_days": 144,
-   "like_rate": 16.7,
-   "comment_rate": 0.1,
-   "share_rate": null,
-   "usual_views": 3350,
-   "usual_n": 30,
-   "views_vs_usual": 1664.78,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "filmed",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "drama",
-   "fits_channel": "partly",
-   "check_why": "Real-camera skit in Uttarakhand forest with women in traditional dress; \"real story part-2\" suggests a story, with Hindi captions. Horror is not shown, so only a partial fit.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing"
-   ],
-   "checked_at": "2026-11-26T04:33:50+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 4.5,
-   "why": [
-    "1664.8× the creator's usual views (median of 30 Shorts: 3.4K)",
-    "16.7 likes per 1,000 views",
-    "0.1 comments per 1,000 views",
-    "drama, not horror",
-    "partly fits: Real-camera skit in Uttarakhand forest with women in traditional dress; \"real story part-2\" suggests a story, with Hindi captions. Horror is not shown, so only a partial fit.",
-    "Hindi, like the channel"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "HWnwyikzfOQ",
-   "title": "बाबा टिल्लू और रात 8 बजे वाली चुड़ैल👻👻#BabaTillu #DulhanChudail#Raat8Baje #HorrorComedy #FunnyHorror",
-   "found_by": [
-    "search: chudail ki kahani"
-   ],
-   "url": "https://www.youtube.com/shorts/HWnwyikzfOQ",
-   "id": "yt-HWnwyikzfOQ",
-   "thumbnail": "https://i.ytimg.com/vi/HWnwyikzfOQ/hq2.jpg",
-   "creator": "WelcomeAI-x7c",
-   "creator_name": "Welcome AI",
-   "creator_url": "https://www.youtube.com/@WelcomeAI-x7c",
-   "creator_id": "UCpCM2IyhHhXQch6TJ0lGEsA",
-   "subscribers": 68000,
-   "views": 11806844,
-   "likes": 211584,
-   "comments": 251,
-   "duration": 99,
-   "posted": "2026-10-26",
-   "language_code": "hi",
-   "captions_orig": [
-    "hi"
-   ],
-   "caption": "बाबा टिल्लू और रात 8 बजे वाली दुल्हन चुड़ैल👻👻 #BabaTillu #DulhanChudail #Raat8Baje #HorrorComedy \nएक गाँव था जिसका नाम था रामपुर। उस गाँव में एक अजीब नियम था। जैसे ही रात के 8 बजते, पूरे गाँव के खिड़की-दरवाजे अपने आप बंद होने लगते थे।\n\nशाम के 7:55 बजते ही गाँव में अफरा-तफरी मच जाती।\n\nएक आदमी गली में",
-   "age_days": 31,
-   "like_rate": 17.9,
-   "comment_rate": 0.0,
-   "share_rate": null,
-   "usual_views": 25000,
-   "usual_n": 30,
-   "views_vs_usual": 472.27,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "mixed",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "comedy",
-   "fits_channel": "partly",
-   "check_why": "Hindi horror-comedy with a bride ghost and funny Baba Tillu character; village ghost setting fits, but framed as comedy (#HorrorComedy), and visuals look realistic or AI-generated.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing"
-   ],
-   "checked_at": "2026-11-26T04:34:16+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 4.3,
-   "why": [
-    "472.3× the creator's usual views (median of 30 Shorts: 25K)",
-    "17.9 likes per 1,000 views",
-    "0.0 comments per 1,000 views",
-    "comedy, not horror",
-    "partly fits: Hindi horror-comedy with a bride ghost and funny Baba Tillu character; village ghost setting fits, but framed as comedy (#HorrorComedy), and visuals look realistic or AI-generated.",
-    "Hindi, like the channel",
-    "posted 31 days ago"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "85aPAq7WbcA",
-   "title": "How is This Possible 😱| #shorts",
-   "found_by": [
-    "seed: @aasthikmishraji"
-   ],
-   "url": "https://www.youtube.com/shorts/85aPAq7WbcA",
-   "usual_views": 575500,
-   "usual_n": 30,
-   "id": "yt-85aPAq7WbcA",
-   "thumbnail": "https://i.ytimg.com/vi/85aPAq7WbcA/hq2.jpg",
-   "creator": "aasthikmishraji",
-   "creator_name": "Aasthik Mishraji",
-   "creator_url": "https://www.youtube.com/@aasthikmishraji",
-   "creator_id": "UChyzytC5RWnUBCZaJfSoh1g",
-   "subscribers": 5730000,
-   "views": 1527747,
-   "likes": 27569,
-   "comments": 869,
-   "duration": 42,
-   "posted": "2026-11-09",
-   "language_code": "hi",
-   "captions_orig": [
-    "hi"
-   ],
-   "caption": "How is This Possible 😱| #shorts\n\n#youtubeshorts #Dhanteras #scary #horrorshorts #diwali #aasthikmishraji \n\n  ❤️Thank You So Much For Watching❤️",
-   "age_days": 17,
-   "like_rate": 18.0,
-   "comment_rate": 0.6,
-   "share_rate": null,
-   "views_vs_usual": 2.65,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "filmed",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "other",
-   "fits_channel": "partly",
-   "check_why": "A man speaks to camera with a microphone in a studio; Hindi caption track, Dhanteras/Diwali and scary tags. The subject is unclear, possibly a Dhanteras mystery or horror.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing"
-   ],
-   "checked_at": "2026-11-26T04:33:50+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 4.2,
-   "why": [
-    "2.7× the creator's usual views (median of 30 Shorts: 575.5K)",
-    "18.0 likes per 1,000 views",
-    "0.6 comments per 1,000 views (top 20% here)",
-    "other, not horror",
-    "partly fits: A man speaks to camera with a microphone in a studio; Hindi caption track, Dhanteras/Diwali and scary tags. The subject is unclear, possibly a Dhanteras mystery or horror.",
-    "Hindi, like the channel",
-    "posted 17 days ago"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "d1NEwRxwiDw",
-   "title": "Corporate Obsession 😱 | Hindi Horror Story | Scary Pumpkin",
-   "found_by": [
-    "seed: @ScaryPumpkin"
-   ],
-   "url": "https://www.youtube.com/shorts/d1NEwRxwiDw",
-   "usual_views": 77000,
-   "usual_n": 29,
-   "id": "yt-d1NEwRxwiDw",
-   "thumbnail": "https://i.ytimg.com/vi/d1NEwRxwiDw/hq2.jpg",
-   "creator": "ScaryPumpkin",
-   "creator_name": "Scary Pumpkin",
-   "creator_url": "https://www.youtube.com/@ScaryPumpkin",
-   "creator_id": "UC0XWC2_UZMkXPGn4bj0R2Uw",
-   "subscribers": 3830000,
-   "views": 403479,
-   "likes": 3704,
-   "comments": 57,
-   "duration": 24,
-   "posted": "2026-06-08",
-   "language_code": "hi",
-   "captions_orig": [
-    "hi"
-   ],
-   "caption": "⚠️ Channel Disclaimer\nAll stories on this channel are fictional and created for entertainment purposes only. This content includes horror themes, disturbing scenes, and is intended for a mature audience. This channel is not made for kids.\n\nPlease Subscribe to Scary Pumpkin : - https://bit.ly/2ZOPIIe",
-   "age_days": 171,
-   "like_rate": 9.2,
-   "comment_rate": 0.1,
-   "share_rate": null,
-   "views_vs_usual": 5.24,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "filmed",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "horror",
-   "fits_channel": "partly",
-   "check_why": "Filmed woman with lav mic telling a Hindi horror story (Corporate Obsession); horror genre fits, but corporate/modern setting, not Indian folklore or village legends.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing"
-   ],
-   "checked_at": "2026-11-26T04:33:47+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 3.8,
-   "why": [
-    "5.2× the creator's usual views (median of 29 Shorts: 77K)",
-    "9.2 likes per 1,000 views",
-    "0.1 comments per 1,000 views",
-    "partly fits: Filmed woman with lav mic telling a Hindi horror story (Corporate Obsession); horror genre fits, but corporate/modern setting, not Indian folklore or village legends.",
-    "Hindi, like the channel"
-   ]
-  },
-  {
-   "platform": "youtube",
-   "video_id": "GlrhrKND6VI",
-   "title": "Real Horror Story 😳",
-   "found_by": [
-    "search: real horror story hindi"
-   ],
-   "url": "https://www.youtube.com/shorts/GlrhrKND6VI",
-   "id": "yt-GlrhrKND6VI",
-   "thumbnail": "https://i.ytimg.com/vi/GlrhrKND6VI/hq2.jpg",
-   "creator": "KalaParda",
-   "creator_name": "Kala Parda ",
-   "creator_url": "https://www.youtube.com/@KalaParda",
-   "creator_id": "UCJxkRpNvJATf8yESLFYDjrw",
-   "subscribers": 8470000,
-   "views": 3979321,
-   "likes": 95486,
-   "comments": 310,
-   "duration": 42,
-   "posted": "2026-04-06",
-   "language_code": "hi",
-   "captions_orig": [
-    "hi"
-   ],
-   "tags": [
-    "Jai Shree Ram",
-    "Bhoot wala game",
-    "Bhoot wala video",
-    "Horror movies",
-    "Real Horror Story",
-    "Horror story",
-    "Horror game",
-    "Horror",
-    "Ghost",
-    "Bhootiya Doll",
-    "Bhootiya video",
-    "Bhootiya"
-   ],
-   "caption": "Jai Shree Ram\nReal Horror Story\n\n#kalaparda #funny #horror #shortvideo #horrorstories #horrorshorts\n\n\n\n\n\n\n\n\n\n\nBhoot\nBhootiya video\nBhootiya\nHorror story\nHorror game\nHorror movie\nHorror\nGhost video\nGhost",
-   "age_days": 234,
-   "like_rate": 24.0,
-   "comment_rate": 0.1,
-   "share_rate": null,
-   "usual_views": 2900000,
-   "usual_n": 30,
-   "views_vs_usual": 1.37,
-   "frames": [
-    "1.jpg",
-    "2.jpg",
-    "3.jpg"
-   ],
-   "look": "filmed",
-   "narrated": true,
-   "language": "hindi",
-   "language_from": "metadata",
-   "genre": "horror",
-   "fits_channel": "partly",
-   "check_why": "A filmed creator in headphones reacts to a \"real horror story\" with a creepy-doll theme; Hindi captions. Horror subject, but it looks like a gaming or reaction clip, not folklore.",
-   "teaches": [
-    "words",
-    "story",
-    "sharing"
-   ],
-   "checked_at": "2026-11-26T04:34:08+05:30",
-   "status": "new",
-   "found_at": "2026-11-26T04:22:41+05:30",
-   "approved_at": null,
-   "rejected_at": null,
-   "job_id": null,
-   "score": 1.9,
-   "why": [
-    "1.4× the creator's usual views (median of 30 Shorts: 2.9M)",
-    "24.0 likes per 1,000 views",
-    "0.1 comments per 1,000 views",
-    "partly fits: A filmed creator in headphones reacts to a \"real horror story\" with a creepy-doll theme; Hindi captions. Horror subject, but it looks like a gaming or reaction clip, not folklore.",
-    "Hindi, like the channel"
    ]
   }
  ],
@@ -2895,6 +4602,342 @@
    "title": "Horror Stories In Hindi | Khooni Monday Horror Story | Scary Pumpkin Horror Story | Horror Story",
    "url": "https://www.youtube.com/shorts/7dfNO1oxUYw",
    "at": "2026-11-26T04:35:14+05:30"
+  },
+  "yt-3Oi0Pp9KWv8": {
+   "why": [
+    "fewer than 10K views"
+   ],
+   "title": "कुएँ वाली माँ | भाग 1 | Hindi Horror Story | Bhoot Ki Kahani",
+   "url": "https://www.youtube.com/shorts/3Oi0Pp9KWv8",
+   "at": "2026-11-29T12:16:33+05:30"
+  },
+  "yt-E3MCIhnNVd8": {
+   "why": [
+    "too short (18 s)",
+    "older than 12 months (posted 2025-01-16)"
+   ],
+   "title": "POV: When Hanuman Bhakt Severed Ghost’s Head 🤯 | Hanuman | #ghost #bhoot #comedy #hanumanji #short",
+   "url": "https://www.youtube.com/shorts/E3MCIhnNVd8",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-xAwdNN2aWHE": {
+   "why": [
+    "older than 12 months (posted 2025-10-11)"
+   ],
+   "title": "भूतिया अस्पताल: सर्जन की आत्मा | Haunted Hospital Horror Story | 3D Cartoon Story in Hindi",
+   "url": "https://www.youtube.com/shorts/xAwdNN2aWHE",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-94HGSgprDmw": {
+   "why": [
+    "older than 12 months (posted 2024-03-10)"
+   ],
+   "title": "Chudail ki achhai #shorts #shortsfeed #ghost #cartoon #bhoot #kahani",
+   "url": "https://www.youtube.com/shorts/94HGSgprDmw",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-z635XzvaAJE": {
+   "why": [
+    "older than 12 months (posted 2025-03-04)"
+   ],
+   "title": "Uttrakhand Ka Chalawa !! Ft. Dr Trishla Chaturvedi #horror #shorts #uttarakhand",
+   "url": "https://www.youtube.com/shorts/z635XzvaAJE",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-Zwj-f7Qi9oM": {
+   "why": [
+    "older than 12 months (posted 2024-08-09)"
+   ],
+   "title": "Bhootiya board ki Kahani | Part-2 | 🧟👻 #sanjhalika #horrorstories #haunted #horrorstory",
+   "url": "https://www.youtube.com/shorts/Zwj-f7Qi9oM",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-4UIdaeJts3c": {
+   "why": [
+    "older than 12 months (posted 2025-07-09)"
+   ],
+   "title": "Pyaaz roti wali chudail part 14 | bhoot ki kahani | bhoot wala | horror story | scary #shorts",
+   "url": "https://www.youtube.com/shorts/4UIdaeJts3c",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-wydl_BeHn8M": {
+   "why": [
+    "older than 12 months (posted 2025-10-25)"
+   ],
+   "title": "Horror Stories In Hindi | Khooni Monday Horror Story | Scary Pumpkin Horror Stories | Paranomal",
+   "url": "https://www.youtube.com/shorts/wydl_BeHn8M",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-QSX2yDSVbcw": {
+   "why": [
+    "older than 12 months (posted 2024-04-07)"
+   ],
+   "title": "Ganji chudail ka kand 31 #horronstory",
+   "url": "https://www.youtube.com/shorts/QSX2yDSVbcw",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-v5BoN28y13c": {
+   "why": [
+    "older than 12 months (posted 2023-10-11)"
+   ],
+   "title": "Possesses during a podcast 😱💀#shorts #ytshorts #ghost #viral #trendinghindistories",
+   "url": "https://www.youtube.com/shorts/v5BoN28y13c",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-wwNOsTzykQo": {
+   "why": [
+    "older than 12 months (posted 2023-11-12)"
+   ],
+   "title": "Real Ghost Caught on Camera 🤯 | Bloody Satya #shorts",
+   "url": "https://www.youtube.com/shorts/wwNOsTzykQo",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-kFbQ9s_UMpw": {
+   "why": [
+    "too short (16 s)",
+    "older than 12 months (posted 2025-08-16)"
+   ],
+   "title": "horror story of a witch 😰( bhoot ki kahani , bhoot wala cartoon )",
+   "url": "https://www.youtube.com/shorts/kFbQ9s_UMpw",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-t6B3vGx4OcU": {
+   "why": [
+    "older than 12 months (posted 2024-10-11)"
+   ],
+   "title": "Chhalava 🐪",
+   "url": "https://www.youtube.com/shorts/t6B3vGx4OcU",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-MH7yj0sfgm4": {
+   "why": [
+    "older than 12 months (posted 2024-11-06)"
+   ],
+   "title": "Iske Mummy Papa ka sach | Horror Story",
+   "url": "https://www.youtube.com/shorts/MH7yj0sfgm4",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-RhgqTqkBan4": {
+   "why": [
+    "older than 12 months (posted 2025-10-03)"
+   ],
+   "title": "स्कूल भूत😱🫣 real horror story in Hindi animated horror kahani explain new video real ghost",
+   "url": "https://www.youtube.com/shorts/RhgqTqkBan4",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-xnx21h5SCHA": {
+   "why": [
+    "older than 12 months (posted 2025-10-04)"
+   ],
+   "title": "Horror Stories In Hindi | Khooni Monday Horror Story | Scary Pumpkin Horror Stories | Paranomal",
+   "url": "https://www.youtube.com/shorts/xnx21h5SCHA",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-QIeWNTB7tUI": {
+   "why": [
+    "too short (12 s)",
+    "older than 12 months (posted 2025-07-15)"
+   ],
+   "title": "हवेली वाली चुड़ैल । #horror #creepy #ghost #terrifyingtales #horrorstories #hindihorror #bhoot",
+   "url": "https://www.youtube.com/shorts/QIeWNTB7tUI",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-Zkxg8LAp_cA": {
+   "why": [
+    "older than 12 months (posted 2022-04-13)"
+   ],
+   "title": "Yami Gautam haunted experience shere in Kapil Sharma show #shorts 😮",
+   "url": "https://www.youtube.com/shorts/Zkxg8LAp_cA",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-tufQRacNmQ4": {
+   "why": [
+    "older than 12 months (posted 2023-08-07)"
+   ],
+   "title": "Dehradun Horror Story 😮",
+   "url": "https://www.youtube.com/shorts/tufQRacNmQ4",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-wSgaR4yyL6s": {
+   "why": [
+    "too short (17 s)",
+    "older than 12 months (posted 2024-01-09)"
+   ],
+   "title": "Kuldhara Haunted Village | Bhoot ki kahani| Apurva movie shooting place  #trending #shorts #haunted",
+   "url": "https://www.youtube.com/shorts/wSgaR4yyL6s",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-nR8AKZHjvNE": {
+   "why": [
+    "older than 12 months (posted 2024-06-01)"
+   ],
+   "title": "Munjya - Ghost of Peepal Tree | Hindi Horror Story | Khooni Monday | #horrorstories #khoonimonday",
+   "url": "https://www.youtube.com/shorts/nR8AKZHjvNE",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-PwQnqc7gkaM": {
+   "why": [
+    "older than 12 months (posted 2025-07-23)"
+   ],
+   "title": "सूअर के पैर वाली चुड़ैल👹😱Hindi Horror Kahani #shorts #horror #punifact10m",
+   "url": "https://www.youtube.com/shorts/PwQnqc7gkaM",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-VcEnFBVfpDU": {
+   "why": [
+    "older than 12 months (posted 2024-07-21)"
+   ],
+   "title": "#bhoot #paraschhabra #horror #ghost #biggboss #podcast #artisingh #abraakadabrashow #lonawala",
+   "url": "https://www.youtube.com/shorts/VcEnFBVfpDU",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-lS9E_0-oXfc": {
+   "why": [
+    "older than 12 months (posted 2025-08-30)"
+   ],
+   "title": "Missing Mother | True Horror Animated Story in Hindi #horrorstory #shorts",
+   "url": "https://www.youtube.com/shorts/lS9E_0-oXfc",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-8C16ZtQRa0A": {
+   "why": [
+    "older than 12 months (posted 2024-11-25)"
+   ],
+   "title": "चुड़ैल ने मरे बच्चे को किया जिंदा🧟‍♀😧 #chudail #kahani #bhoot #cartoon",
+   "url": "https://www.youtube.com/shorts/8C16ZtQRa0A",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-y1Q_BGBbDA0": {
+   "why": [
+    "too short (8 s)"
+   ],
+   "title": "Chudail vala video 👹🤯 ll #Chudail ki kahani #bhoot wala video #bhoot vala cartoon #forest #shorts",
+   "url": "https://www.youtube.com/shorts/y1Q_BGBbDA0",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-nDPya4EAv_g": {
+   "why": [
+    "older than 12 months (posted 2025-08-25)"
+   ],
+   "title": "Ghost River | True Horror Story in Hindi #horrorstory #shorts",
+   "url": "https://www.youtube.com/shorts/nDPya4EAv_g",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-TGTVxfNYOgo": {
+   "why": [
+    "older than 12 months (posted 2024-08-29)"
+   ],
+   "title": "Kaala Jaadu - Ladki Mein Aaya Bhoot | Horror Stories Part - 72 | Anaysa Shorts",
+   "url": "https://www.youtube.com/shorts/TGTVxfNYOgo",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-rmCphslp9P4": {
+   "why": [
+    "too short (13 s)"
+   ],
+   "title": "Bhutiya Daravana Chudail 👹👻 #shorts #bhoot #bhootwala #bhootwalacartoon",
+   "url": "https://www.youtube.com/shorts/rmCphslp9P4",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-A3bhMwyyz2w": {
+   "why": [
+    "older than 12 months (posted 2024-12-01)"
+   ],
+   "title": "चॉकलेट का  पुतला बनाने वाली चुड़ैल🧟‍♀🤣#kahani #horrorstory #storyart #ChudailkiKahani",
+   "url": "https://www.youtube.com/shorts/A3bhMwyyz2w",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-YGYDS9qXOH4": {
+   "why": [
+    "older than 12 months (posted 2024-11-23)"
+   ],
+   "title": "अप्सराए आती हैं khet parvat 😱😱😱 | real horror | The Real One Shorts | #podcast #shorts",
+   "url": "https://www.youtube.com/shorts/YGYDS9qXOH4",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-xa_ThQXETw4": {
+   "why": [
+    "older than 12 months (posted 2024-12-19)"
+   ],
+   "title": "Fake Horror Story Real hogai😨",
+   "url": "https://www.youtube.com/shorts/xa_ThQXETw4",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-OBqvbYFo_Wo": {
+   "why": [
+    "too short (4 s)",
+    "older than 12 months (posted 2024-09-24)"
+   ],
+   "title": "Bhoot bhoot 👹👹👹 bhoot wala cartoon | bhoot ki kahani asali | chudail bhutiya game | kittu k support",
+   "url": "https://www.youtube.com/shorts/OBqvbYFo_Wo",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-tbnzNwxAyII": {
+   "why": [
+    "too short (18 s)",
+    "older than 12 months (posted 2025-10-09)"
+   ],
+   "title": "Pani Puri Wali Chudail 😱 #chudail #bhoot #shorts",
+   "url": "https://www.youtube.com/shorts/tbnzNwxAyII",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-wi2MyNixxiY": {
+   "why": [
+    "too long (2:09)"
+   ],
+   "title": "Uttarakhand’s Haunted Post Office Real Story!! Ft. Ahmad Faraz #shorts #horror #uttarakhand",
+   "url": "https://www.youtube.com/shorts/wi2MyNixxiY",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-OJXwIGKKivE": {
+   "why": [
+    "older than 12 months (posted 2024-09-02)"
+   ],
+   "title": "Bhoot ki Kahani 😢😂 || Harsh Patel || #shorts  #viralvideo  #trending  #harshpatel",
+   "url": "https://www.youtube.com/shorts/OJXwIGKKivE",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-Wt52dlf6AoQ": {
+   "why": [
+    "too short (17 s)",
+    "older than 12 months (posted 2025-05-26)"
+   ],
+   "title": "Is Khait Parvat Worth The Hype? #trending #shorts #feed #viral #subscribe #explore",
+   "url": "https://www.youtube.com/shorts/Wt52dlf6AoQ",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-qH-_FUbjCC8": {
+   "why": [
+    "older than 12 months (posted 2025-10-16)"
+   ],
+   "title": "Mirror Feet | True Horror Story in Hindi #horrorstory #shorts",
+   "url": "https://www.youtube.com/shorts/qH-_FUbjCC8",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-33RapfSrWp0": {
+   "why": [
+    "too short (14 s)",
+    "older than 12 months (posted 2025-07-27)"
+   ],
+   "title": "भूतिया बस स्टैंड । #hindihorror #terrifyingtales #ghost #bhoot #horrorstories #horror #creepy",
+   "url": "https://www.youtube.com/shorts/33RapfSrWp0",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-RZHsYwEbmi8": {
+   "why": [
+    "older than 12 months (posted 2025-06-18)"
+   ],
+   "title": "Kajol Devgan Ki Full Story  👇 #horror #horrorstoriesinhindi #scary",
+   "url": "https://www.youtube.com/shorts/RZHsYwEbmi8",
+   "at": "2026-11-29T12:21:15+05:30"
+  },
+  "yt-pIaxZKtZmIA": {
+   "why": [
+    "older than 12 months (posted 2025-03-19)"
+   ],
+   "title": "बड़ी आंख वाली चुड़ैल की कहानी😧😧 #inspiration #horrorstories #funnyshorts #ghost #shorts #ytshorts",
+   "url": "https://www.youtube.com/shorts/pIaxZKtZmIA",
+   "at": "2026-11-29T12:21:15+05:30"
   }
  }
 }

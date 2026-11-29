@@ -7,6 +7,7 @@ newest drawing). Harvest removes items it made earlier that no story has any mor
 """
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import re
@@ -577,6 +578,16 @@ def _prune(lib: Path, kind: str, produced: set[str]) -> None:
 
 def harvest(work: Path | None = None, out: Path | None = None, lib: Path | None = None) -> LibrarySummary:
     work, out, lib = work or WORK, out or OUT, lib or LIB
+    lib.mkdir(parents=True, exist_ok=True)
+    with open(lib / ".harvest.lock", "a") as lock:     # several stories end a step at once: one harvest at a time
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            return _harvest(work, out, lib)
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
+def _harvest(work: Path, out: Path, lib: Path) -> LibrarySummary:
     jobs = load_jobs(work, out)
     with_bible = [j for j in jobs if j.bible]
     harvesters = {

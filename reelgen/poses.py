@@ -151,7 +151,8 @@ def ensure_poses(bible_path: Path, cfg: dict, poses=DEFAULT_POSES, characters=No
         n = attempts["n"]
         rel_path = f"characters/{c['id']}_{pose}.svg"
         (bdir / rel_path).write_text(data["svg"], encoding="utf-8")
-        entry = {"svg": rel_path, "viewbox": list(vb), "ground": list(gr), "rig": _rig(data["svg"], last["m"])}
+        entry = {"svg": rel_path, "viewbox": list(vb), "ground": list(gr), "rig": _rig(data["svg"], last["m"]),
+                 "brief": (briefs or {}).get(pose) or spec.get("brief", "")}
         with lock:
             c["poses"][pose] = entry
             added.append((c["id"], pose))

@@ -6,11 +6,12 @@ import traceback
 from datetime import datetime
 from pathlib import Path
 
+from reelgen import waves
 from reelgen.config import load_config, load_env
 from reelgen.job import StageError
 from reelgen.scoreboard import jobs as scoreboard_jobs
 from reelgen.studio import (
-    drawing, look_recreate, look_trace, library, looks, make_run, proposals, story_audio, story_design, story_steps,
+    drawing, look_recreate, look_trace, library, looks, make_run, proposals, readback, story_audio, story_design, story_steps,
     story_variants, tasks)
 
 
@@ -75,7 +76,7 @@ def main(task_id: str) -> None:
                    "character_test": story_design.run_character_test, "story_make": make_run.run_task,
                    "story_cast_early": make_run.run_cast_task, "story_prepare": make_run.run_prep_task,
                    "templates_add": run_templates_add, "template_reread": run_template_reread,
-                   "weekly_plan": run_weekly_plan, "weekly_plan_replace": run_weekly_plan_replace,
+                   "story_readback": readback.run_readback, "wave_drive": waves.run_drive, "wave_new": waves.run_new, "wave_make": waves.run_make, "weekly_plan": run_weekly_plan, "weekly_plan_replace": run_weekly_plan_replace,
                    "scoreboard_read": scoreboard_jobs.run_read_task, "scoreboard_youtube": scoreboard_jobs.run_youtube_task,
                    **{name: story_steps.run_story_step for name in story_steps.ACTIONS}}
         if raw["action"] not in actions:

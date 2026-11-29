@@ -52,6 +52,22 @@ def audience(cfg: dict, inp: dict | None = None) -> str:
     return str((inp or {}).get("audience") or cfg.get("audience") or DEFAULT_AUDIENCE).strip()
 
 
+def wave_text(inp: dict, takes: bool) -> str:
+    """The note for a story that is one angle of a wave: how its opening is set (a test across the wave's reels) and
+    the viewer's role it is built on. '' for every other story."""
+    w = (inp or {}).get("wave")
+    if not w:
+        return ""
+    kind = "a line of dialogue spoken inside the scene" if w.get("opening") == "dialogue" else "the narrator"
+    where = ("all three takes open on" if takes
+             else "the first line (`openings[0]` and the hook) opens on")
+    role = (w.get("role") or "").strip()
+    role_s = (f" It is built on a role many viewers have: {role}. Make that role matter to what happens." if role else "")
+    return (f"\n**This story is one of a wave of stand-alone reels on one topic, and its opening is set as a test:** "
+            f"{where} {kind}. The planned first line is: \"{w.get('opening_line', '')}\" (keep it, or write a better "
+            f"line of the same kind, still in the skeleton's hook shape).{role_s}\n")
+
+
 def template_mode(inp: dict | None) -> bool:
     """A story written on winning reels' skeletons (docs/templates.md): its input names templates or one template."""
     i = inp or {}

@@ -31,6 +31,7 @@ LABELS = {
     "framing_eye_close": ("A close-up puts its subject's face centre on this line (share of the height)", "share"),
     "framing_eye_medium": ("A medium shot puts its subject's face centre on this line (share of the height)", "share"),
     "framing_listener_in": ("A listener counts as in the frame with at least this share of its head inside", "share"),
+    "framing_lying_in": ("Someone lying counts as in the frame with at least this share of their body inside (their head alone doesn't read)", "share"),
     "framing_listener_out": ("... and as out of it with at most this share inside; nothing in between (no half faces)", "share"),
     "framing_listener_slide": ("A still listener in a medium shot may step this far towards the subject to share the frame (share of the width)", "share"),
 }
