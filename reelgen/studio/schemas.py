@@ -1115,9 +1115,25 @@ class ShotCamera(BaseModel):
     model_config = {"populate_by_name": True}
 
 
+class LineCheck(BaseModel):
+    verdict: str  # yes | partly | no: does the picture show what the line says
+    shows: str = ""
+    missing: str = ""
+    fix: str = "none"  # none | plan | drawing
+
+
+class LineCheckSummary(BaseModel):
+    made_at: str = ""
+    yes: int = 0
+    partly: int = 0
+    no: int = 0
+    key_no: int = 0
+
+
 class ShotLine(BaseModel):
     speaker: str
     hinglish: str
+    check: LineCheck | None = None
 
 
 class StoryboardShot(BaseModel):
@@ -1150,6 +1166,7 @@ class StoryboardPart(BaseModel):
     shots: list[StoryboardShot] = Field(default_factory=list)
     rulebook_version: int | None = None   # the published rulebook the part was planned with (None: planned without)
     checks: list[RetentionCheck] = Field(default_factory=list)   # the reel study's face checks, as advice
+    line_check: LineCheckSummary | None = None   # the per-line picture check of the made reel, when there is one
 
 
 class StoryStoryboard(BaseModel):

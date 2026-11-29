@@ -43,7 +43,7 @@ Some script lines carry a tag in the list above:
 
 Measured on real winning short videos. The script and the voice are final: take from these only what concerns the picture (shots, framing, faces, what appears on screen and when).
 
-{{rules:s5_plan_script.study-proven}}{{rules:s5_plan_script.study-patterns}}{{rules:s5_plan_script.study-findings}}{{rules:s5_plan_script.study-numbers}}{{rules:s5_plan_script.study-testing}}## Your answer is a short form of the storyboard
+{{rules:s5_plan_script.study-proven}}{{rules:s5_plan_script.study-patterns}}{{rules:s5_plan_script.study-findings}}{{rules:s5_plan_script.study-numbers}}{{rules:s5_plan_script.study-testing}}{{rules:s5_plan_script.craft}}## Your answer is a short form of the storyboard
 
 The rules above name the fields of the full storyboard. You write the same choices in a short form and code builds the full storyboard from it: the shot times and ids, the scene, every `transition_in` from your `cut`, `view` and `facing` from the heading, the camera's zoom numbers and aim, `speaking`, `y` on the angle's ground line and every empty field. Leave out anything you would leave at its default.
 
@@ -68,7 +68,7 @@ A shot:
   - `fidgets` (optional): `false` only on a character who must stay perfectly still in that shot.
 - `props` (optional): `{"id": ...}` with only what applies: `x`, `y`, `scale` for a prop that stands free; `held_by` and `hand` for a held one (`aim` for a held light aimed at someone); `t` when it appears; `motion`; `heading`.
 - `fidgets` (optional): `false` on a shot that must be a still tableau.
-- `about` (optional): when the shot is about a thing rather than a person, the id of that prop in this shot (code frames it and keeps people off it).{{touches}}
+- `about` (optional): when the shot is about a thing rather than a person, the id of that prop in this shot (code frames it and keeps people off it), or `"<character id>:feet"`, `":hands"` or `":eyes"` for a close insert on that part of a character in the shot (code aims and sizes the camera on it).{{touches}}
 
 `emphasis`: only the caption groups you emphasise, each `{"id": <caption group id>, "word": <one word copied from that group>}`, at most 40 % of the groups.
 

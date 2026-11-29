@@ -18,18 +18,19 @@ The per-reel notes, tags and numbers are in `reports/kallaway/`.
 - each is graded by the analysts and checked in code where it can be measured;
 - each is tested blind against the old way before the next phase builds on it.
 
-**Status (29 Nov 2026):** phases 0-2 are published.
+**Status (30 Nov 2026):** phases 0-3 are published.
 - Phase 1 is rulebook v36, after winning its blind test 3 of 3 (`reports/compare-craft_on.md`).
 - Phase 2 is v37: it lost its first test, was trimmed, then won 2 of 3 and tied 1 (`reports/compare-phase2-run*.md`; the keys are in `reports/compare-key-*.json`).
+- Phase 3 is v39: it won 2 of 3 on copies of made stories (`reports/compare-picture-result.md`).
 
-Phase 3 is next.
+Phase 4 is next.
 
 | Phase | What | Status |
 |---|---|---|
 | 0 | The ground every phase stands on (a rule source, precedence, the graders, a compare switch) | Done |
 | 1 | The opening: triple hook, contrast, desire hook, alignment, the first 2 seconds, the lock-in zone | Done (v36) |
 | 2 | Story beats: the intensifier, the question chain, but/so, an ending you can't guess, novelty (start at 70 and broad to narrow dropped) | Done (v37) |
-| 3 | The picture: every line shows what it says, a new picture for a new idea, inserts on a body part, the check before and after the render | Not started |
+| 3 | The picture: every line shows what it says, a new picture for a new idea, inserts on a body part, the check before and after the render | Done (v39) |
 | 4 | Characters and sound: a want you can see, hits on the loops | Not started |
 | 5 | The loop: our winners become templates, templates wear out, an idea's pull, being first | Not started |
 
@@ -246,6 +247,32 @@ No intensifier, no question chain, and no check that the ending can't be guessed
 **Done when:** the blind test is won, and the guess-the-ending test fails no more than one draft in five.
 
 ## Phase 3: the picture
+
+> **Done (30 Nov 2026, rulebook v39).**
+> - **Rules:** `craft.picture-show-the-line` and `craft.picture-new-idea-new-picture` are in `room_direct.craft` and `s5_plan_script.craft`.
+>   - The short-form storyboard prompt (`s5_plan_slim.md`, which Make it uses) had no craft slot, so Phase 1's first-two-seconds rule never reached it. It has one now.
+> - **Inserts:** a shot's `about` may be `"<character id>:feet"`, `":hands"` or `":eyes"`.
+>   - `staging.part_boxes` measures the arms and eyes with the head, and takes the feet from the bottom of the body box (legs aren't measured yet).
+>   - `_frame_insert` aims and sizes the camera on that part (0.30 of the frame height, eyes 0.22), never moving anyone.
+>   - `repair_part_about` drops an `about` that names someone not in the shot.
+> - **The line check** (`reelgen/line_check.py`, `prompts/line_check.md`, `reelgen line-check <story>`):
+>   - one still per spoken line of the made MP4, at the line's middle, judged by a vision call: yes / partly / no;
+>   - for each miss, what's shown and what's missing, whether the fix is the plan or the drawing, and whether it `matters`;
+>   - off-screen voices count as shown by who hears them;
+>   - the result is `line_check.json`, shown per line on the storyboard step.
+> - **In Make it:** a `line_check` node between the page and the render (`make_nodes.check_lines`, while the rule is in force).
+>   - A key line whose drawing misses something that matters gets its shot reanimated once with the note, then the video is rendered and checked again.
+>   - A wrong place, cast or framing is reported, not replanned.
+> - **The replay on our three failures:** the check saw all three, but rated only some of them as mattering.
+>   - The backward feet ("9 Baje") were rated as mattering.
+>   - The cowshed ("Do Maa") and the quote card (the Microsoft reel) were rated minor, so they show on the storyboard step but trigger nothing.
+>   - It also found misses we hadn't noticed: the dhaba shutter, the hand that never reaches Chinu's wrist, and the right-click menu.
+> - **Tests:** `tests/test_line_check.py`, `tests/test_staging_inserts.py`, `tests/test_storyboard_line_check.py`, `tests/test_make_line_check.py`.
+> - **The blind test** (`scripts/picture_bench.py`): each story was copied twice and re-made from the storyboard on, one copy with the published v38 and one with the draft. A fresh judge saw only the contact sheets, because Claude had seen from the logs which copy was which. Phase 3 won 2 of 3 (`reports/compare-picture-result.md`).
+>   - **9 Baje: won.** The backward feet are shown, and Maa stays outside the shutter.
+>   - **mindblowing: won.** The face stays visible, and the line check's redraw added the "8 Copilot actions" chip.
+>   - **Do Maa: lost.** A murkier ending, and the reveal lands on the wrong face, though its redrawn wrist grab was a little better.
+> - **The line check costs 114-180 s per reel** with its one redraw and re-render: watch that against the ten-minute target. `line_check_fix_rounds: 0` keeps the check and drops the redraw.
 
 **What he teaches:**
 - **Comprehension maxing:** what's on screen matches exactly what is said, and he says MrBeast's team plans that for months.

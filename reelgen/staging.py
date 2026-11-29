@@ -102,6 +102,13 @@ PROP_DEFAULTS: dict = {
     "prop_hand_max_area": 0.8,       # a held prop drawn bigger than this share of its holder's body box stands on the ground
     "prop_beside_overlap": 0.2,      # ... beside the holder, overlapping the holder's body box by this share of its width
 }
+# a close insert on a part of a character (`shot.about` = "<character id>:<feet|hands|eyes>"): the camera, never the
+# people, is aimed so the part's measured box fills this share of the frame height (settings override, like the others)
+INSERT_PARTS = ("feet", "hands", "eyes")
+INSERT_DEFAULTS: dict = {
+    "insert_part_share": 0.30,       # feet and hands as a share of the frame height
+    "insert_eyes_share": 0.22,       # the eyes
+}
 PROP_BOTTOM = 0.85                   # a subject prop's drawing stays above the platform's bottom band (share of H)
 FACE_EST = (0.40, 0.82)              # no measured face: brows top and mouth bottom as shares of the head box, from the top
 FACE_ABOVE, FACE_BELOW = 0.30, 0.35  # the forehead and the chin round the brows-to-mouth box (shares of its height)
@@ -119,6 +126,7 @@ def options(cfg: dict | None = None, compose: bool = True, depth: bool = True, h
     o.update(camera_height.numbers(cfg))
     o.update({k: float((cfg or {}).get(k, v)) for k, v in FRAMING_DEFAULTS.items()})
     o.update({k: float((cfg or {}).get(k, v)) for k, v in PROP_DEFAULTS.items()})
+    o.update({k: float((cfg or {}).get(k, v)) for k, v in INSERT_DEFAULTS.items()})
     o.update(compose=bool(compose), depth=bool(depth), height=bool(height), walk_depth=bool(walk_depth),
              framing=framing_on(cfg) if framing is None else bool(framing),
              prop_subjects=rule_in_force(cfg, PROPS_RULE) if prop_subjects is None else bool(prop_subjects))
@@ -1399,9 +1407,104 @@ def _say(cid: str) -> str:
     return cid.replace("_", " ").title()
 
 
+# ---------------------------------------------------------------- inserts on a part of a character
+def parse_part_about(about) -> tuple[str, str] | None:
+    """("<id>", "<part>") from an `about` of the form "<character id>:<part>" with a known part; None otherwise
+    (a plain id is a prop)."""
+    if not isinstance(about, str) or ":" not in about:
+        return None
+    cid, _, part = about.partition(":")
+    cid, part = cid.strip(), part.strip().lower()
+    return (cid, part) if cid and part in INSERT_PARTS else None
+
+
+def part_about(shot: dict) -> tuple[str, str] | None:
+    """(character id, part) when the shot's `about` names a part of a character that is in the shot; else None."""
+    pa = parse_part_about(shot.get("about"))
+    if pa and any(c.get("id") == pa[0] for c in shot.get("characters", [])):
+        return pa
+    return None
+
+
+def _union_xywh(boxes: list) -> list[float] | None:
+    boxes = [b for b in boxes if b]
+    if not boxes:
+        return None
+    x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
+    x1, y1 = max(b[0] + b[2] for b in boxes), max(b[1] + b[3] for b in boxes)
+    return [x0, y0, x1 - x0, y1 - y0]
+
+
+def part_boxes(parts: dict, body: list | None = None) -> dict[str, list[float]]:
+    """The boxes an insert aims at, [x, y, w, h] in drawing units like the head box, from a measured drawing's parts
+    (measure_svgs' "parts"). hands: the lower 30 % of the two arms' union (forearms and hands). feet: the lower 25 % of
+    the legs' union (`leg-l`, `leg-r`, optional ids) when it has legs, else the bottom 14 % of the body box at its
+    full width. eyes: the `eyes` group. A part the drawing lacks is left out."""
+    parts = parts or {}
+    body = body or parts.get("body")
+    out: dict[str, list[float]] = {}
+    arms = _union_xywh([parts.get("arm-l"), parts.get("arm-r")])
+    if arms:
+        out["hands"] = [arms[0], arms[1] + 0.7 * arms[3], arms[2], 0.3 * arms[3]]
+    legs = _union_xywh([parts.get("leg-l"), parts.get("leg-r")])
+    if legs:
+        out["feet"] = [legs[0], legs[1] + 0.75 * legs[3], legs[2], 0.25 * legs[3]]
+    elif body:
+        out["feet"] = [body[0], body[1] + 0.86 * body[3], body[2], 0.14 * body[3]]
+    if parts.get("eyes"):
+        out["eyes"] = list(parts["eyes"])
+    return out
+
+
+def _frame_insert(group: list[dict], si: int, geo: Geo, o: dict) -> bool:
+    """A close insert on a part of a character (`about` "<id>:<part>"): the camera is aimed so the part's box is
+    centred (horizontally; vertically on the close-up eye line) and fills insert_part_share of the frame height,
+    zoomed at most framing_zoom_max. The people never move. False when the shot isn't one or the part's box is
+    unknown (the shot is then framed as before)."""
+    s = group[si]
+    pa, cam = part_about(s), s.get("camera")
+    if not pa or not cam or not (s.get("framing") in ("close_up", "medium") or s.get("angle") == "insert"):
+        return False
+    cid, part = pa
+    sts = [x for x in simulate(group, cid) if x["shot"] == si]
+    if not sts:
+        return False
+    typ = cam.get("type") or "static"
+    if typ not in FRAMED:
+        typ = "push_in"
+    st = sts[0 if typ == "pull_out" else -1]
+    g = geo(cid, st["pose"], st["view"])
+    pb = (g.get("parts") or {}).get(part)
+    if not pb or pb[2] <= 0 or pb[3] <= 0:
+        return False
+    b = frame_box(pb, g["ground"], st)
+    bw, bh = max(1.0, b[2] - b[0]), max(1.0, b[3] - b[1])
+    share = o.get("insert_eyes_share", INSERT_DEFAULTS["insert_eyes_share"]) if part == "eyes" else \
+        o.get("insert_part_share", INSERT_DEFAULTS["insert_part_share"])
+    zmax = max(1.0, o.get("framing_zoom_max", FRAMING_DEFAULTS["framing_zoom_max"]))
+    z = min(zmax, max(1.0, min(share * H / bh, (W - 2 * SIDE_MARGIN) * 0.92 / bw)))
+    cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    eye = o.get("framing_eye_close", FRAMING_DEFAULTS["framing_eye_close"])
+    if z > 1.0 + 1e-9:
+        ox, oy = (cx * z - W / 2) / (z - 1), (cy * z - eye * H) / (z - 1)
+        ox, oy = min(max(ox, 0.0), W), min(max(oy, 0.0), H)
+    else:
+        ox, oy = W / 2, H / 2
+    done = dict(cam, type=typ, focus_x=round(ox / W, 4), focus_y=round(oy / H, 4), **_move(cam, typ, z, 1.0))
+    cam.clear()
+    cam.update(done)
+    s["subject"] = cid
+    s["framed"] = round(z, 3)
+    s["framing_note"] = f"insert on {cid}'s {part}" + ("" if round(bh * z / H, 3) >= share - 0.005 else
+                                                       f": the zoom stops at {zmax:g}x")
+    return True
+
+
 def _frame_shot(group: list[dict], si: int, geo: Geo, o: dict, props: dict | None = None) -> bool:
     """Frame one shot for its subject's size. False when the shot isn't one this pass frames."""
     s = group[si]
+    if _frame_insert(group, si, geo, o):
+        return True
     framing, cam = s.get("framing"), s.get("camera")
     ids = [c["id"] for c in s.get("characters", [])]
     thing = _prop_target(s, props) if o.get("prop_subjects") else None
@@ -1636,6 +1739,8 @@ def stage(shots: list[dict], geo: Geo, lines: list[dict] | None = None, depth: d
     out = copy.deepcopy(shots)
     o = opts or {}
     for s in out:                           # a shot about a prop (rule storyboard.prop-subjects): named or plain
+        if part_about(s):                   # ... or a part of a character in it (an insert): kept as it is
+            continue
         if not o.get("prop_subjects"):
             s.pop("about", None)
         elif not actmod.thing_subject(s):
@@ -1687,7 +1792,7 @@ def stage(shots: list[dict], geo: Geo, lines: list[dict] | None = None, depth: d
         _relax(group, geo)                 # still no fit: calm the camera, then shrink the cast a little
         if o.get("prop_subjects"):
             _clear_props(group, geo, props, o)     # a shot's subject prop is not hidden behind people
-        if o.get("framing") or o.get("prop_subjects"):
+        if o.get("framing") or o.get("prop_subjects") or any(part_about(x) for x in group):
             _frame_sizes(group, geo, o, props)     # closer framing: sizes from the rules; other shots as before
         else:
             _frame_subjects(group, geo, o)

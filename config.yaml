@@ -84,6 +84,9 @@ craft_on: true                 # false = no teacher's methods (rulebook source a
 analyst_model: claude-opus-5-5
 analyst_effort: high           # reading a winning reel
 analyst_grade_effort: medium   # grading a draft
+line_check_batch: 8            # stills per call when checking that each spoken line's picture shows what it says
+line_check_effort: low         # thinking for the line check
+line_check_fix_rounds: 1        # Make it redraws a key line's shot this many times when its drawing misses what matters (0 = report only)
 analyst_pass: 7                # every analyst must give a draft at least this (0-10)
 learnings_per_kind: 6          # pooled lessons per analyst shown to the writer and the graders
 wave_templates: 2              # a wave's proof reels that become analysed templates (biggest breakouts first)
