@@ -1278,7 +1278,7 @@ class StudyJobDetailsRequest(BaseModel):
 
 # ------------------------------------------------------------------------------------------ Rules (decision 0022)
 
-RuleSource = Literal["creator", "channel_data", "research", "reel_study", "template_reels"]
+RuleSource = Literal["creator", "channel_data", "research", "reel_study", "template_reels", "advice"]
 RuleStep = Literal["script", "hooks", "retention", "cast", "storyboard", "voices", "sound", "animation"]
 
 

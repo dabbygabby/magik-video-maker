@@ -7,11 +7,18 @@ Each input runs the whole room with the rules draft: research (web), the model r
 is written, as if the creator picked it), words, punch-up, judges and rewrites, direction. Writes
 work/_room_bench/<run>/report.md (copied to reports/room-test.md) for the creator to rate keep / meh / bad. Every input
 costs about 15-25 Claude calls; nothing is written into a real story.
+
+    .venv/bin/python scripts/room_bench.py --compare craft_on [--only horror-template]
+
+Blind old-vs-new compare: for each of COMPARE_INPUTS it plans and casts once, then writes the script twice with the
+same plan, take and cast, the config switch off and on. The two scripts are labelled A and B at random
+(work/_room_bench/<run>/compare.md); the key is in key.json. Costs about twice a normal input.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import random
 import shutil
 import sys
 import time
@@ -41,6 +48,23 @@ INPUTS = [
      "study": "reel-037"},
     {"id": "reel-009", "what": "a winning reel's own story, retold (English)", "format": "story", "language": "english",
      "study": "reel-009"},
+]
+
+COMPARE_INPUTS = [
+    {"id": "horror-template", "what": "a new horror brief, written on TheRedRiverr's four analysed templates (Hinglish)",
+     "format": "story", "language": "hinglish", "genre": "horror", "channel": "theredriverr",
+     "templates": ["yt-LxwOdHFgzks", "yt-V07en4diWog", "yt-l5H4EPcPVdQ", "yt-ubuSQhgGz-E"],
+     "brief": "A night-shift ward boy at a small-town government hospital notices that the old man in bed 7 is "
+              "discharged every morning, and every night he is back in the same bed, in the same clothes, asking for "
+              "the same glass of water."},
+    {"id": "speakez-ai", "what": "a SpeakEZ tech brief, no template (English)", "format": "explainer",
+     "language": "english", "genre": "tech", "channel": "speakez",
+     "brief": "Why an AI chatbot sounds completely sure of itself even when it is making the answer up, and the one "
+              "habit that catches it."},
+    {"id": "papa-good-morning", "what": "a new Hinglish story brief, no template (comedy)", "format": "story",
+     "language": "hinglish",
+     "brief": "Ek middle-class papa har subah family WhatsApp group pe 'Good morning' wali phool ki photo bhejte hain; "
+              "ek din galti se woh photo, ek bhavuk voice note ke saath, office ke naye boss ko chali jaati hai."},
 ]
 
 
@@ -127,11 +151,138 @@ def report(results: list[dict], path: Path) -> None:
     path.write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
+def _arm_text(out: dict | None) -> list[str]:
+    """One arm's script in the blind layout (same for A and B)."""
+    if not out or "words" not in out:
+        return ["_(this arm failed; see key.json)_", ""]
+    w = out["words"]
+    md = [*_lines(w), ""]
+    ops = w.get("openings") or []
+    md += ["**Openings:**", ""]
+    md += [f"- {o.get('angle', '')}: \"{o.get('line', '')}\" [{o.get('card', '')}]" for o in ops] or ["- (none)"]
+    md += ["", f"**Hook card used:** {(ops[0].get('card') if ops else None) or '(none)'}", ""]
+    script = out.get("script") or {}
+    part = (script.get("parts") or [{}])[0]
+    for label, key in (("Send line", "send_line"), ("Vote", "vote"), ("Caption", "caption")):
+        val = w.get(key) or part.get(key)
+        if val:
+            md.append(f"**{label}:** {val}")
+    try:
+        first = part["scenes"][0]["lines"][:2]
+    except (KeyError, IndexError, TypeError):
+        first = []
+    md += ["", "**First two lines, picture notes:**", ""]
+    md += [f"- \"{ln.get('hinglish', '')}\": {ln.get('picture', '')}" for ln in first] or ["- (not directed)"]
+    return md + [""]
+
+
+def run_compare_one(inp: dict, root: Path, switch: str) -> dict:
+    base = f"_room_bench/{root.name}/{inp['id']}"
+    kind = rulebook.kind_of(inp["format"], "animation", inp["language"], inp.get("genre"),
+                            writer="template" if inp.get("templates") else "room")
+    cfg = {**rulebook.for_kind(load_config(), kind, rulebook.draft()), switch: True}
+    try:
+        source, source_kind, exclude = source_of(inp)
+    except Exception as e:  # noqa: BLE001 - a missing source must not lose the other inputs
+        return {"input": inp, "ok": False, "arms": {}, "error": f"{type(e).__name__}: {e}"}
+    audience = None
+    if inp.get("channel"):
+        ch = ROOT / "library" / "channels" / f"{inp['channel']}.json"
+        if ch.is_file():
+            audience = json.loads(ch.read_text(encoding="utf-8")).get("audience")
+    plan_id = f"{base}/plan"
+    rinp = run.room_input(plan_id, source, source_kind, kind, audience=audience, exclude_reels=exclude,
+                          channel=inp.get("channel"), templates=inp.get("templates") or ())
+    t0 = time.time()
+
+    def step(m: str) -> None:
+        print(f"{inp['id']}: {m} ({time.time() - t0:.0f}s)", flush=True)
+    res: dict = {"input": inp, "ok": False, "arms": {}}
+    try:
+        plan = run.plan_story(plan_id, cfg, rinp, step)
+        take = common.chosen_take(plan["takes"])
+        bible = run.cast(plan_id, cfg, rinp, take)
+        res.update(ok=True, take=take)
+    except Exception as e:  # noqa: BLE001
+        res["error"] = f"{type(e).__name__}: {e}"
+        step(f"FAILED: {res['error'][:300]}")
+        return res
+    src = common.room_dir(plan_id)
+    for arm, on in (("off", False), ("on", True)):
+        arm_id = f"{base}/{arm}"
+        try:
+            dst = common.room_dir(arm_id)
+            for name in ("input.json", "research.json", "model.json", "takes.json"):
+                if (src / name).is_file():
+                    shutil.copy(src / name, dst / name)
+            data = common.read(arm_id, "input.json") or {}
+            data["story"] = arm_id
+            common.write(arm_id, "input.json", data)
+            out = run.write_script(arm_id, {**cfg, switch: on}, {**rinp, "story": arm_id}, bible,
+                                   lambda m, a=arm: step(f"[{a}] {m}"))
+            res["arms"][arm] = {"ok": True, "out": out}
+        except Exception as e:  # noqa: BLE001 - one arm failing must not lose the rest
+            res["arms"][arm] = {"ok": False, "error": f"{type(e).__name__}: {e}"}
+            step(f"{arm} FAILED: {res['arms'][arm]['error'][:300]}")
+    return res
+
+
+def compare_report(results: list[dict], root: Path, switch: str) -> tuple[str, dict]:
+    md = ["# Blind compare: two scripts per input", "",
+          f"Compared switch `{switch}`. For each input pick A or B without looking at key.json.", ""]
+    key: dict = {}
+    for r in results:
+        inp = r["input"]
+        md += ["---", "", f"## {inp['id']}: {inp['what']}", "",
+               f"**Brief:** {inp['brief']}" if inp.get("brief") else "**Source:** transcript", ""]
+        if not r["ok"]:
+            md += [f"**Failed in planning:** {r['error']}", ""]
+            continue
+        take = r["take"]
+        md += [f"**Chosen take:** {take.get('title', '')}: {take.get('story', '')}", ""]
+        order = ["off", "on"]
+        random.Random(f"{root.name}-{inp['id']}").shuffle(order)
+        labels = dict(zip("AB", order))
+        key[inp["id"]] = {"labels": labels, "scores": {}}
+        for label, arm in labels.items():
+            a = r["arms"].get(arm, {"ok": False})
+            out = a.get("out") if a.get("ok") else None
+            md += [f"### Script {label}", "", *_arm_text(out)]
+            (root / f"{inp['id']}_{label}.json").write_text(
+                json.dumps(a, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+            if out:
+                key[inp["id"]]["scores"][label] = {"rounds": out["summary"]["rounds"],
+                                                   "room": (out.get("script") or {}).get("room", {})}
+    md += ["---", "", "## Your picks", "", "| Input | A or B | Why |", "|---|---|---|"]
+    md += [f"| {r['input']['id']} | | |" for r in results]
+    return "\n".join(md) + "\n", key
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
+    ap.add_argument("--compare", default="", help="a config switch (e.g. craft_on) to compare off vs on, blind")
     a = ap.parse_args()
     load_env()
+    if a.compare:
+        from reelgen.studio.stories import COMPARE_SWITCHES
+        if a.compare not in COMPARE_SWITCHES:
+            sys.exit(f"--compare must be one of {', '.join(COMPARE_SWITCHES)}")
+        chosen = [i for i in COMPARE_INPUTS if not a.only or i["id"] in a.only.split(",")]
+        if not chosen:
+            sys.exit("no compare input matches --only")
+        root = ROOT / "work" / "_room_bench" / datetime.now().strftime("%Y%m%d-%H%M")
+        root.mkdir(parents=True, exist_ok=True)
+        with ThreadPoolExecutor(len(chosen)) as pool:
+            results = list(pool.map(lambda i: run_compare_one(i, root, a.compare), chosen))
+        text, key = compare_report(results, root, a.compare)
+        (root / "compare.md").write_text(text, encoding="utf-8")
+        (root / "key.json").write_text(json.dumps({"switch": a.compare, **key}, ensure_ascii=False, indent=1,
+                                                  default=str), encoding="utf-8")
+        if not a.only:
+            shutil.copy(root / "compare.md", ROOT / "reports" / f"compare-{a.compare}.md")
+        print("compare:", root / "compare.md")
+        return
     chosen = [i for i in INPUTS if not a.only or i["id"] in a.only.split(",")]
     root = ROOT / "work" / "_room_bench" / datetime.now().strftime("%Y%m%d-%H%M")
     root.mkdir(parents=True, exist_ok=True)

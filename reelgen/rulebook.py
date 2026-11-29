@@ -30,7 +30,8 @@ from typing import Any
 from reelgen.config import ROOT
 
 FOLDER = ROOT / "rules" / "rulebook"
-SOURCES = ("creator", "channel_data", "research", "reel_study", "template_reels")
+SOURCES = ("creator", "channel_data", "research", "reel_study", "template_reels", "advice")
+ADVICE = "advice"   # an outside teacher's methods (docs/kallaway-methods.md): ranked last, off with `craft_on: false`
 STEPS = ("script", "hooks", "retention", "cast", "storyboard", "voices", "sound", "animation")
 STATUSES = ("active", "retired")
 # how hard a rule is: "must" = a hard check that sends a script back, "should" = guidance the writer balances against a
@@ -206,9 +207,16 @@ def specificity(r: dict) -> int:
     return sum(1 for d in KIND_DIMS if (r.get("kinds") or {}).get(d))
 
 
-def active(book: dict, kind: dict | None = None) -> list[dict]:
-    """The active rules, only those that apply to `kind` when one is given."""
-    return [r for r in book.get("rules") or [] if r.get("status", "active") == "active" and applies(r, kind)]
+def active(book: dict, kind: dict | None = None, cfg: dict | None = None) -> list[dict]:
+    """The active rules, only those that apply to `kind` when one is given. With `cfg`, a teacher's methods (source
+    `advice`) are left out when the story switched them off (`craft_on: false`)."""
+    return [r for r in book.get("rules") or [] if r.get("status", "active") == "active" and applies(r, kind)
+            and (r.get("source") != ADVICE or advice_on(cfg))]
+
+
+def advice_on(cfg: dict | None) -> bool:
+    """Whether a teacher's methods (source `advice`) are in force for this config (on unless `craft_on: false`)."""
+    return (cfg or {}).get("craft_on", True) is not False
 
 
 def rule(book: dict, rule_id: str) -> dict:
@@ -262,7 +270,7 @@ def section_text(book: dict, section: str, kind: dict | None = None, cfg: dict |
     if section not in sections:
         return ""     # a slot newer than this version (the prompts follow the draft; a test checks the slots)
     placed = sorted(((p.get("order", 0), r["id"], _weighed(t, r.get("strength", "must")))
-                     for r in active(book, kind)
+                     for r in active(book, kind, cfg)
                      for p in r.get("placements") or [] if p["section"] == section
                      for t in [fill_cfg(p["text"], cfg)] if t is not None))
     sec = sections[section]

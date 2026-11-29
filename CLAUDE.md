@@ -405,6 +405,13 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > analysed templates (`wave_templates`, `wave_template_min_x`), plan angles with the pool, and read back every made reel
 > (`story_readback`, `readback.json`). First blind test: the creator picked the new room's script.
 
+> Decided 2026-11-29 (Kallaway's methods, ADR 0052, `docs/kallaway-methods.md`, from `reports/kallaway-study.md`, 207
+> reels; phases 0-1 published as rulebook v36 after winning a blind test 3 of 3; each later phase is published only after its own): his methods enter phase by phase (0 ground, 1 opening, 2 story beats, 3 picture, 4 characters and sound, 5 the
+> loop) as rulebook rules of a new source `advice` (`craft.*`, should, switchable), ranked under the creator's rules and
+> the copied reel's analysis (they now reach template stories too, under the template), graded as `K:` items that never
+> fail a draft alone, each phase kept only if it wins a blind test (`craft_on` compare switch). Not taken: numbers in
+> every hook, 1.5-2 s cuts on horror, comment-keyword asks, posting volume.
+
 > Decided 2026-11-29 (drawings that never flip): a character drawing whose root says `data-mirror="never"` (letters
 > or a logo on it, like SpeakEZ's "E Z" eyes) always shows as drawn: `reelgen/mirror.py` turns every facing "left" its
 > shots give it (on the character or in a turn) into "right", in the plan before staging and again in the composer.

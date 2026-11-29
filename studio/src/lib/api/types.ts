@@ -1983,7 +1983,7 @@ export interface StudyJobDetailsRequest {
 
 // ---- Rules (the single rulebook) ----
 
-export type RuleSource = "creator" | "channel_data" | "research" | "reel_study" | "template_reels";
+export type RuleSource = "creator" | "channel_data" | "research" | "reel_study" | "template_reels" | "advice";
 export type RuleStep = "script" | "hooks" | "retention" | "cast" | "storyboard" | "voices" | "sound" | "animation";
 
 export interface RulePlacement {

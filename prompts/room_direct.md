@@ -22,4 +22,4 @@ Kind of reel: {{kind}}. The story's point: {{point}}
 3. `openings`: the same three fields (the voice text, `delivery`, `picture`) for each alternative first line, by its number.
 4. The part: `send_reason` (funny, useful, outrage, awe or so_you), `takeaway` (the usable thing in at most 25 words, or "" when there is none), `promise` (what the first lines promise the viewer), `pull` (what keeps them watching underneath), and `hud` (`{"label": "", "total": 0}` unless the lines carry list items).
 
-{{mechanic}}{{rules:room_direct.rules}}Return only the JSON object.
+{{mechanic}}{{rules:room_direct.rules}}{{rules:room_direct.craft}}Return only the JSON object.

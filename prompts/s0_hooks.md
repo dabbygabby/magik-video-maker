@@ -22,4 +22,4 @@ Characters (ids): {{characters}}
 
 Measured on real winning short videos. Apply what fits this story.
 
-{{rules:s0_hooks.study-proven}}{{rules:s0_hooks.study-patterns}}{{rules:s0_hooks.study-findings}}{{rules:s0_hooks.study-numbers}}{{rules:s0_hooks.study-testing}}Return only the JSON object.
+{{rules:s0_hooks.study-proven}}{{rules:s0_hooks.study-patterns}}{{rules:s0_hooks.study-findings}}{{rules:s0_hooks.study-numbers}}{{rules:s0_hooks.study-testing}}{{rules:s0_hooks.craft}}Return only the JSON object.

@@ -560,10 +560,13 @@ GRADE_SCHEMA = _obj({
 
 def grade(kind: str, draft: str, analyses: dict[str, dict], learnings_text: str, story_text: str, length_text: str,
           cfg: dict, log_dir: Path) -> dict | None:
+    """One analyst grades a draft against the reel it copies, the pooled lessons and, ranked last, a teacher's methods
+    in force for the story (`K:` checks, reelgen/craft.py), which never count in the score."""
+    from reelgen import craft
     a = analyses.get(kind)
     if not a:
         return None
-    ids = {c["id"] for c in a.get("checklist") or []}
+    ids = {c["id"] for c in a.get("checklist") or []} | craft.ids(kind, cfg)
 
     def check(d: dict) -> None:
         if not 0 <= d.get("score", -1) <= 10:
@@ -573,12 +576,13 @@ def grade(kind: str, draft: str, analyses: dict[str, dict], learnings_text: str,
         for c in d["checks"]:
             cid = str(c.get("id"))
             if cid not in ids and not cid.startswith("L:"):
-                raise ValueError(f"check id {cid!r} is not on the checklist ({', '.join(sorted(ids))}) or an L: lesson")
+                raise ValueError(f"check id {cid!r} is not on the checklist ({', '.join(sorted(ids))}), an L: lesson or "
+                                 "a K: method listed above")
 
     res = _llm(cfg, log_dir).ask("analyst_grade", {
         "kind": kind, "kind_brief": KIND_BRIEF[kind], "analysis": grader_text(a),
-        "learnings": learnings_text or "(no pooled lessons yet)", "story": story_text, "draft": draft,
-        "length": length_text}, schema=GRADE_SCHEMA, model=_model(cfg), effort=cfg.get("analyst_grade_effort", "medium"),
+        "learnings": learnings_text or "(no pooled lessons yet)", "craft": craft.grader_text(kind, cfg),
+        "story": story_text, "draft": draft, "length": length_text}, schema=GRADE_SCHEMA, model=_model(cfg), effort=cfg.get("analyst_grade_effort", "medium"),
         max_tokens=12000, validate=check, retries=2)
     return {**res, "kind": kind}
 

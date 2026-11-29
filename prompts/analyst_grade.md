@@ -8,7 +8,7 @@ You are the **{{kind}} analyst** on a team that makes short vertical reels. Your
 
 {{learnings}}
 
-## The story being told
+{{craft}}## The story being told
 
 {{story}}
 

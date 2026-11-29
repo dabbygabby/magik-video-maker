@@ -635,7 +635,7 @@ def prep_state(raw: dict[str, Any]) -> str | None:
     return status
 
 
-COMPARE_SWITCHES = ("analysts_on",)   # switches a story may flip for itself, to write it the old way next to the new
+COMPARE_SWITCHES = ("analysts_on", "craft_on")   # switches a story may flip for itself, to write it the old way next to the new
 
 
 def own_settings(cfg: dict, raw: dict[str, Any]) -> dict:

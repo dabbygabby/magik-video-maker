@@ -49,6 +49,6 @@ Every take also:
 - `point`: what the take is really about, in one sentence. `value`: what the viewer feels or gets (a chill, a laugh of recognition, a question they can't stop thinking about). `send_to`: the one kind of person a viewer would send it to, and why. `shape`: one sentence naming the template's moves this take uses.
 - `template`: the template's id, exactly as given above for its position. `map`: how this story fills that skeleton, beat by beat, in 3-6 short lines (the hook it opens on, the want, the escalation and its open loops, the personal climax, the ending that turns the hook, the ask).
 
-{{rules:room_t_takes.rules}}Recommend the take you would make first: `recommended` is its position counted from 0 (0 = the first take, 2 = the third). Say why in one or two sentences in `why`, naming the take by its title.
+{{rules:room_t_takes.rules}}{{rules:room_t_takes.craft}}Recommend the take you would make first: `recommended` is its position counted from 0 (0 = the first take, 2 = the third). Say why in one or two sentences in `why`, naming the take by its title.
 
 Return only the JSON object.

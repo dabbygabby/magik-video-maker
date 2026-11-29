@@ -55,4 +55,4 @@ Some script lines carry a tag in the list above:
 
 Measured on real winning short videos. The script and the voice are final: take from these only what concerns the picture (shots, framing, faces, what appears on screen and when).
 
-{{rules:s5_plan_script.study-proven}}{{rules:s5_plan_script.study-patterns}}{{rules:s5_plan_script.study-findings}}{{rules:s5_plan_script.study-numbers}}{{rules:s5_plan_script.study-testing}}Return only the JSON object.
+{{rules:s5_plan_script.study-proven}}{{rules:s5_plan_script.study-patterns}}{{rules:s5_plan_script.study-findings}}{{rules:s5_plan_script.study-numbers}}{{rules:s5_plan_script.study-testing}}{{rules:s5_plan_script.craft}}Return only the JSON object.

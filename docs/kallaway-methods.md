@@ -1,0 +1,311 @@
+# Kallaway's methods in ReelGen: the phased plan
+
+**Source.** `reports/kallaway-study.md`: all 207 reels of @kallawaymarketing (Jan-Nov 2026), read, tagged and counted.
+The per-reel notes, tags and numbers are in `reports/kallaway/`.
+
+**Goal.** Every method of his that fits our reels is built into the step it belongs to:
+- the idea
+- the hook
+- the story beats
+- the characters
+- the picture
+- the sound
+- the ending
+- the loop
+
+**How each is built:**
+- each one is a rule the creator can see and switch off;
+- each is graded by the analysts and checked in code where it can be measured;
+- each is tested blind against the old way before the next phase builds on it.
+
+**Status (29 Nov 2026):** phases 0 and 1 are built and published (rulebook v36), after winning their blind test 3 of 3 (`reports/compare-craft_on.md`). Phase 2 is next.
+
+| Phase | What | Status |
+|---|---|---|
+| 0 | The ground every phase stands on (a rule source, precedence, the graders, a compare switch) | Done |
+| 1 | The opening: triple hook, contrast, desire hook, alignment, the first 2 seconds, the lock-in zone | Done (v36) |
+| 2 | Story beats: start at 70, the intensifier, the question chain, but/therefore, an answer you can't guess, broad to narrow, novelty | Not started |
+| 3 | The picture: every line shows what it says, a new picture for a new idea, inserts on a body part, the check before and after the render | Not started |
+| 4 | Characters and sound: a want you can see, hits on the loops | Not started |
+| 5 | The loop: our winners become templates, templates wear out, an idea's pull, being first | Not started |
+
+---
+
+## Phase 0: the ground
+
+> **Done (29 Nov 2026, rulebook v36).**
+> - **The source:** `rulebook.SOURCES` has `advice`, `rulebook.ADVICE`, and the Rules page labels it "A teacher's method".
+> - **The switch:** `rulebook.advice_on(cfg)` is true unless `craft_on: false`.
+>   - `rulebook.active(book, kind, cfg)` leaves advice rules out when it's off, and so do the prompt slots (`section_text`) and the rule strengths (`scriptgen.strengths_of`): one switch turns off the prompts, the checks and the grading.
+>   - `craft_on` is in `config.yaml` and `COMPARE_SWITCHES`.
+> - **Precedence:** his rules sit in their own `<prompt>.craft` sections, whose header ranks them last ("where the template's skeleton, the analysts' must-keep lists or the rules above say otherwise, follow those"). The slots come after every other rule in `room_t_write`, `room_write`, `room_t_takes`, `room_direct`, `s0_hooks` and `s5_plan_script`.
+> - **The graders:** `reelgen/craft.py` maps a rule's area to its analyst (hook; story or script → script; ending or cta → cta; picture, cast or sound → composition).
+>   - `analysts.grade` adds `{{craft}}`: the rules in force as `K:<id>` checks, graded last and left out of the score. A fix from one may never undo a must-keep.
+>   - The picture analyst now sees the hook card (`analyst_room.picture_text`).
+> - **The bench:** `scripts/room_bench.py --compare <switch>` plans and casts each input once, writes it with the switch off and on, and labels the two A and B at random (`compare.md`, the key in `key.json`).
+>   - Its three inputs: a TheRedRiverr horror brief on the four analysed templates, a SpeakEZ English tech brief, and a Hinglish comedy brief (the "They Did It" transcript went in the clean-up).
+> - **Tests:** `tests/test_craft.py`.
+
+**A rule source of its own.**
+- His methods enter the rulebook as rules with a new source, `advice` (`rulebook.SOURCES`), with ids `craft.<area>-<name>` (one dot: the Rules page's id pattern).
+- Each rule's `evidence` names the reels of his that teach it, and what his own numbers say about it. Where his account doesn't back his advice, the evidence says so.
+- They're `should`, never `must`, and tied to kinds of reel where they only fit some (`kinds`).
+- They're published as a new rulebook version per phase, and each runs only while it is published (`scriptgen.rule_on`).
+- The source is generic: another teacher's methods could join it later.
+
+**Precedence.** This is written into every prompt where his rules meet others:
+1. The creator's own rules and edits.
+2. The copied reel's analysis and our own measured numbers:
+   - the template's skeleton;
+   - the four analysts' `must_keep` and checklists;
+   - the genre pool;
+   - the scoreboard.
+3. His rules (`advice`).
+
+Where the winning reel does otherwise, the writer follows the reel. This changes ADR 0048: template stories have followed only rules from their templates (`tpl.*`); now his rules apply to them too, under the template.
+
+**The graders.**
+- `prompts/analyst_grade.md` gets a `{{craft}}` block: the published `craft.*` rules of that analyst's kind, as extra checklist items with ids `K:<rule id>`.
+- They're scored and reported like the others, but:
+  - a fix from a `K:` item may never undo a `must_keep` of the reel;
+  - a `K:` item alone never fails a draft. Only the reel's checklist and pooled lessons decide `analyst_pass`.
+- The same block reaches the room's own judges where it fits: the viewer reads in phase 2, and the director's check in phase 3.
+
+**A compare switch.**
+- `craft_on` (config default true) joins `analysts_on` in `COMPARE_SWITCHES` (`reelgen/studio/stories.py`).
+- A story can then be written with and without his rules, for the blind tests.
+
+**Testing every phase:**
+- Three varied stories:
+  - a TheRedRiverr horror story on a template;
+  - a SpeakEZ English tech story;
+  - a story by the room without a template.
+- Each is written old (`craft_on: false`) and new, through `scripts/room_bench.py`. The bench gets a `--compare <switch>` mode that writes each input with the switch off and on and shuffles the labels; it also gets inputs for a template story, because today's six inputs are all room stories without templates.
+- The creator picks blind. A phase stays when the new way wins at least 2 of 3 and breaks nothing in the third.
+- Then the phase is committed with an ADR and the rulebook version, and its reels' numbers on the scoreboard decide whether its rules strengthen or go.
+- Tuning to one trial is not allowed.
+
+## What we don't take, and why
+
+| His advice | Why not |
+|---|---|
+| A specific number in every hook | His breakouts have one less often (27 %) than his ordinary reels (38 %). Our "no invented numbers" rule stays. |
+| A new picture every 1.5-2 s | Fits talking heads and explainers. Our horror winners hold the scare (about 1.6 cuts per 10 s). Each template's measured pace wins. |
+| "Comment KEYWORD for the freebie" | It raises comments, not reach: the rank correlation of comments with his breakouts is 0.18. The 19 Nov ban stays. A SpeakEZ lead funnel is a separate decision (at the end). |
+| Post more ("internet echo") | When he posted more, reach per reel rose, but his share rate halved and fewer reels beat his own usual. |
+| His big claims ("impossible to skip", "25x") | Claims, not shown data. Never used as evidence. |
+
+---
+
+## Phase 1: the opening
+
+> **Done (29 Nov 2026, rulebook v36).** Seven rules, all `should`, for every kind of reel:
+> - **In the writers' `.craft` sections** (`room_t_write`, `room_write`, `s0_hooks`):
+>   - `craft.hook-triple`
+>   - `craft.hook-contrast`
+>   - `craft.hook-desire`: the `sharper` or `stranger` opening on a template; one of the five elsewhere.
+>   - `craft.hook-lock-in`
+>   - `craft.hook-card`: the room writers only, since the classic hooks step has `hooks.hook-text`.
+> - **In the takes:** `room_t_takes.craft` asks each take's `map` to name the hook's context, lean and snapback.
+> - **In direction:**
+>   - `craft.picture-first-two-seconds` in `room_direct.craft` and `s5_plan_script.craft`;
+>   - `craft.picture-alignment` in `room_direct.craft`.
+> - **The blind test** (`reports/compare-craft_on.md`; the same plan, take and cast written with and without the rules; judged blind by Claude, the creator agreeing): the version with the rules won all three.
+>   - **Horror on a template:** a tighter hook and ending, and a first shot already moving with faces readable instead of a held wide.
+>   - **SpeakEZ:** a cleaner hook, and a card that makes its line's claim; the version without had the funnier ending.
+>   - **Comedy:** a one-line contrast hook.
+>   - It's one draft per side, and the analysts' hook scores barely moved (5-5.5 / 10 both ways on the horror story), so the posted numbers decide whether the rules stay.
+> - **The card:** both room writers already asked for 3-7 words with the same claim. While `craft.hook-card` is in force, `writer.card_number_problems` also sends back a card whose number its opening's line doesn't say as digits. A template whose reel had no card still gets none: the reel wins.
+
+**What he teaches:**
+- **Triple hook** (DZZ-Lj6uwM5, De_5mQ0R8PE):
+  - *context*: the first line says what this is about, in words, text and picture at once;
+  - *lean*: make them curious in that direction;
+  - *snapback*: turn against what they expect.
+- **Contrast** (DbQgNloOigA): the gap between where it starts and where it ends is the most important part.
+- **Desire hook** (Dac3WJ-Ov3b, Dfc59rPsETD): lead with an outcome the viewer secretly wants, tied to someone like them.
+- **Alignment** (DY4l4A5u4UG): the spoken line, the text on screen and the first picture say one thing. If you improve one, improve the text.
+- **Visual stun:** the first 2 seconds of picture decide more than the words.
+- **Lock-in zone** (DcqiQesO_R9, DfzlY0XMeeN): the 2-3 lines after the hook confirm its promise before anything else, and he calls it the most underrated part.
+
+**What we have:**
+- **One-question hooks.** `tpl.hook-premise`, `script.hook-line`.
+- **The line after the opening moves it forward** (`room.line-after-opening`, must).
+- **A face first,** on the older writers only (`room.face-first`).
+- **A hook card that makes the same claim as the first line,** in the older hooks step only (`hooks.hook-text`). Template stories may have no card ("" allowed unless the template's reel had one). Do Maa went out with none.
+
+**Build:**
+- **Rules** (placed in `room_t_write.rules`, `room_write.rules`, `room_t_takes.rules`, `s0_hooks.write-per-part`):
+  - `craft.hook-triple`: the opening carries context, lean and snapback within about 5 s. For a story:
+    - the situation and who;
+    - the threat or want that makes them lean in;
+    - the turn against what they expect.
+  - `craft.hook-contrast`: the hook states or implies the gap between the start and the end state.
+  - `craft.hook-desire`: when the story has a want the viewer shares, one of the non-skeleton openings (`sharper` or `stranger`) leads with it, tied to a person like the viewer.
+  - `craft.hook-lock-in`: the lines after the hook confirm and raise its promise before any new thread. This is no backstory, and it widens `room.line-after-opening` from one line to the lock-in, about 2-3 lines.
+  - Takes (`room_t_takes`): each take's `map.hook` names its context, lean and snapback.
+- **Card on every template story:**
+  - every opening gets a `card` of 3-7 words making the same claim as its first line, numbers only those spoken (as `hooks.hook-text`);
+  - a template whose reel shows no text in its first 3 s keeps no card, because the reel wins;
+  - `writer.validate_words` checks this;
+  - `direct.build` already shows the card when there is one.
+- **The first picture** (`room_direct.rules`, `s5_plan_script.directing`):
+  - `craft.picture-first-two-seconds`: the first shot shows the first line's subject doing or facing what the line says, moving from frame 0, readable on a phone;
+  - the template's first picture wins where it says otherwise.
+- **Graders:**
+  - the hook analyst gets the five `K:` items;
+  - the composition analyst checks alignment on the director's notes: card, line 1 and shot 1 say one thing.
+
+**Check:**
+- **In code:** the card's length and numbers, and that the first line is `hook`.
+- **Grading:** the `K:` items in the hook grade.
+- **Blind test:** as phase 0.
+
+**Done when:** the new openings win the blind test, and every template story carries an aligned card unless its reel had none.
+
+## Phase 2: story beats
+
+**What he teaches:**
+- **Modern arc** (DY2BBsIuFcC, Dewd5EDO-16):
+  - start at about 70 of 100, inside the tension;
+  - spike to 90 within 5-10 s with a contrast or a shock;
+  - release, and peak again every 20-30 s.
+- **Triple loop** (DeaG6ajs8Mf): a hook loop in the first 5 s, an *intensifier* that doubles the question through 15 s, and a re-hook about halfway.
+- **Question chain** (DgJoQL2BlwV): every line answers the question the last one raised and opens the next.
+- **But / therefore, never "and then"** (South Park).
+- **Dopamine ladder** (DY4l4A5u4UG, DaiCxAkOpNb): stimulation, captivation, anticipation, then validation, and the answer must not be the obvious one.
+- **Comprehension maxing** (DclT2X8OLZU): broad first, then narrow, and nothing the viewer has to work out.
+- **Illusion of novelty** (Db-zJhiuXP3), for a known story: a new reveal set against what people already believe.
+
+**What we have:**
+- **Open on what happened.** `room.open-on-what-happened`.
+- **Open questions every ~10 s.** `tpl.open-loops`, on template stories.
+- **Re-hooks.** `script.rehooks`, with no timer.
+- **Real turns.** `script.real-turns`.
+- **Every line understood on first hearing.** `room.understood`, from the viewer reads.
+- **Something new every beat.** `room.move-new-every-beat`.
+
+No intensifier, no question chain, and no check that the ending can't be guessed.
+
+**Build:**
+- **Rules** (in `room_t_write.rules`, `room_write.rules`, `s0_script.structure`):
+  - `craft.story-start-at-70`: the spike comes within about 10 s, then a release and a new peak before attention drops. On a 60 s reel that is about every 20-30 s, but it's guidance, not a timer (ADR 0023: the length follows the story).
+  - `craft.story-intensifier`: within about 15 s, one line doubles the hook's question (a detail that makes it worse). It gets the beat tag `intensify`.
+  - `craft.story-question-chain`: each line answers or sharpens the question left by the last, and raises the next.
+  - `craft.story-but-therefore`: beats link by "but" or "so", never "and then". This reinforces `script.real-turns` for every writer.
+  - `craft.story-answer-not-obvious`: the payoff must not be the ending a viewer would guess from the hook.
+  - `craft.story-broad-to-narrow`: the situation first, then the one detail.
+  - `craft.story-novelty` (kinds: retold stories and explainers): set the telling against the version people already know.
+- **A new beat tag** `intensify` (`reelgen/room/writer.py` `BEATS`):
+  - the director treats it like a turn: a new element on screen and a sound hit;
+  - template checks accept it.
+- **Viewer reads** (`room_viewer.md`):
+  - a fresh viewer reads the first half and writes the ending they expect, before seeing it;
+  - a match fails `craft.story-answer-not-obvious`;
+  - a line that raises nothing and answers nothing is listed (the question chain).
+- **Grader:** the script analyst gets the `K:` items.
+
+**Check:**
+- **Viewers:** the guess-the-ending test.
+- **In code:** the `intensify` tag, with at most one before 15 s.
+- **Grading and blind test.**
+
+**Done when:** the blind test is won, and the guess-the-ending test fails no more than one draft in five.
+
+## Phase 3: the picture
+
+**What he teaches:**
+- **Comprehension maxing:** what's on screen matches exactly what is said, and he says MrBeast's team plans that for months.
+- **A new picture for a new idea,** which his own reels do every 1.5-2 s.
+- **A picture you can screenshot** for the line people send.
+
+**What we have, and the failures behind this phase:**
+- **Our last three reels showed something other than the line:**
+  - the Microsoft quote cards were never drawn;
+  - the backward feet were cropped out on "ulte";
+  - the cowshed voice played over a wide of the room.
+- **The storyboard aims close-ups and mediums at faces.** There is an `insert` angle but no insert on a body part.
+- **The reveal gets a screenshot shot** (`storyboard.reveal-screenshot-shot`).
+- **Read-back grades the composition after the render,** but never line by line.
+
+**Build:**
+- **Rules** (`room_direct.rules`, `s5_plan_script.beats`):
+  - `craft.picture-show-the-line`: each line's shot shows what the line names (who, what, the detail), above all on the hook, turns, the intensifier and the reveal. When the thing named is an object or a body part, the shot is on it.
+  - `craft.picture-new-idea-new-picture`:
+    - a line that brings a new idea (a new person, place or object, a turn) gets a new picture: a cut, a push, an insert or a card, at the template's measured pace;
+    - one picture never holds across two ideas.
+- **Inserts on a body part** (`reelgen/staging.py`, `reelgen/faces.py`):
+  - an `insert` shot may name a character's part (feet, hands, eyes, a held prop);
+  - staging aims and sizes the camera on that part's measured box (its SVG group, or the rig's limb) instead of the face.
+- **The line check before the render:**
+  - once the animation is written, headless Chrome seeks the composed page (as the geometry check does) and takes one still per line, at the line's middle;
+  - the still and its words go to a vision call, which asks whether the frame shows what the line says: yes, partly or no, and what's missing;
+  - a "no" on a hook, turn, intensifier or reveal line sends that shot back once, to the planner or the shot writer, with the note;
+  - the rest is shown on the storyboard step.
+  - The storyboard step draws no pictures today, so this is the earliest point a picture exists.
+- **The same check after the render:**
+  - it joins read-back (`analysts.read_back`) on the finished video, frame per line;
+  - it's shown on the story page, so we see it before posting.
+- **Grader:** the composition analyst gets the `K:` items on the director's notes.
+
+**Check:**
+- **The line checks** before the render and after it.
+- **Replaying our three failures:** the checks must catch them (the quote cards, the feet, the cowshed).
+- **Blind test,** on the rendered reels this time.
+
+**Done when:** the replay is caught, the blind test is won, and no posted reel has a "no" on a key line.
+
+## Phase 4: characters and sound
+
+He teaches little here. What there is:
+- **Characters:** his "champion" step is stakes, a problem, someone to care about. The desire hook ties the want to a relatable person.
+- **Sound:** nothing specific. His reels hit sound on card changes.
+
+**Build:**
+- **Characters** (`room_cast.md`, the bible):
+  - `craft.cast-want-you-can-see`: the lead has a `want` and a `risk`, written into the bible;
+  - the director opens on the lead wanting it, readable from the first shot (pose, prop, face).
+- **Sound** (`studio_sound_plan.hits`, `reelgen/sound_match.py`):
+  - `craft.sound-loops`: the `intensify` line and each re-hook get a hit, like turns, as often as the reference reel allows;
+  - the drop before the reveal stays.
+
+**Check:**
+- **Bible fields** are present.
+- **The hits** land on those lines, measured as now.
+
+**Done when:** both are in and the blind test is not worse.
+
+## Phase 5: the loop
+
+This phase comes from his account's numbers, not his advice. It needs posts linked to their stories (the studio
+assessment's item 3: mark a reel posted from its story page). That comes first or with it.
+
+**What his numbers show:**
+- **Remakes work.** His first remakes of a winner, 2.5-5 months later, beat his usual every time, and broke out again in 5 of 9. Takes days later didn't.
+- **New things wear off.** The first Claude reels broke out; of the 18 since August, one reached 2.3x.
+- **Wide topics win.** Storytelling, AI tools and hooks broke out; strategy and business rarely did.
+
+**Build:**
+- **Our winners become templates:**
+  - when a post's sends per 1,000 beat its channel's usual by `remake_min_x` (2.5), our own video is read in as a template (`templates.add`, `own: true`), analysed and pooled;
+  - waves and the weekly plan propose its remake after `remake_after_days` (start at 60, learnt from our numbers);
+  - never within `remake_min_gap_days` of the template's last use.
+- **Templates wear out:**
+  - each template keeps its uses: the stories written on it, whether they were posted, and their sends per 1,000 and x usual;
+  - the Templates page shows them take by take;
+  - after two takes in a row below the channel's usual, it rests: `room_t_pick` skips it for `template_rest_days`.
+- **An idea's pull:**
+  - takes, wave angles and weekly ideas each get a `pull`: who in the channel's audience wants this (everyone / most / a niche), with a reason;
+  - it's shown on the take picker;
+  - it's graded later against the posted numbers.
+- **Being first** (genre news, SpeakEZ News): the finder and the plan rank an item by how new it is and whether rivals have already covered it.
+
+**Check:**
+- The scoreboard shows each template's yield over its takes.
+- The pull is compared with the posted numbers after a month.
+
+**Done when:** our first winner is remade through the loop, and every template shows its uses.
+
+## Later, a decision: SpeakEZ lead capture
+His "comment KEYWORD" funnel sends a freebie by DM (ManyChat). For SpeakEZ, a business, that could capture leads; it
+needs a DM tool and a freebie, and it won't add reach. Decide before building anything.

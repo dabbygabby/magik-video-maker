@@ -117,6 +117,19 @@ def script_problems(words: dict, language: str | None) -> list[str]:
     return []
 
 
+def card_number_problems(openings: list[dict]) -> list[str]:
+    """A teacher's card rule (craft.hook-card): a number on an opening's card is said, as digits, in that opening's
+    line, so the card and the voice make one claim."""
+    out = []
+    for o in openings or []:
+        said = set(digit_groups(o.get("line") or ""))
+        unsaid = [n for n in digit_groups(o.get("card") or "") if n not in said]
+        if unsaid:
+            out.append(f"opening '{o.get('angle')}': its card says {unsaid[0]} but its line doesn't; write the number "
+                       "as digits in the line, or drop it from the card")
+    return out
+
+
 def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | None, known_text: str,
                    strengths: dict, language: str | None = None) -> None:
     errs: list[str] = script_problems(words, language)
@@ -155,6 +168,8 @@ def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | N
         n = len(_card_tokens(o.get("card") or ""))
         if not 3 <= n <= 7:
             errs.append(f"opening card '{o.get('card')}' has {n} words; it needs 3 to 7")
+    if rule_on(strengths, "craft.hook-card"):
+        errs += card_number_problems(ops)
     n = len(_card_tokens(words.get("end_card") or ""))
     if not 2 <= n <= 5:
         errs.append(f"end_card has {n} words; it needs 2 to 5")
@@ -308,6 +323,8 @@ def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s
             errs.append(f"opening card '{card}' has {n} words; it needs 3 to 7 (or \"\" for no card)")
         if not card and (t.get("hook") or {}).get("card"):
             errs.append("the template's hook has a card; every opening needs a card of 3 to 7 words")
+    if rule_on(strengths_of(cfg), "craft.hook-card"):
+        errs += card_number_problems(ops)
     send = (words.get("send_line") or "").strip()
     if ask == "send_text_after":
         n = len(send.split())
