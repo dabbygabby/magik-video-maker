@@ -461,6 +461,22 @@
    "title": "Viewer reads: a teacher's checks",
    "joiner": "\n",
    "after": "\n\n"
+  },
+  "room_cast.craft": {
+   "prompt": "room_cast",
+   "step": "cast",
+   "title": "Writers' room cast: a teacher's methods",
+   "header": "## Methods from a teacher of short-form video (they rank below everything above)",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "s4_bible.craft": {
+   "prompt": "s4_bible",
+   "step": "cast",
+   "title": "Bible: a teacher's methods",
+   "header": "## Methods from a teacher of short-form video (they rank below everything above)",
+   "joiner": "\n",
+   "after": "\n\n"
   }
  },
  "groups": {

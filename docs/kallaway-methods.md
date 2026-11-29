@@ -31,7 +31,7 @@ Phase 4 is next.
 | 1 | The opening: triple hook, contrast, desire hook, alignment, the first 2 seconds, the lock-in zone | Done (v36) |
 | 2 | Story beats: the intensifier, the question chain, but/so, an ending you can't guess, novelty (start at 70 and broad to narrow dropped) | Done (v37) |
 | 3 | The picture: every line shows what it says, a new picture for a new idea, inserts on a body part, the check before and after the render | Done (v39) |
-| 4 | Characters and sound: a want you can see, hits on the loops | Not started |
+| 4 | Characters and sound: a want you can see (dropped, lost 0 of 3); sound already covered | Done, nothing published |
 | 5 | The loop: our winners become templates, templates wear out, an idea's pull, being first | Not started |
 
 ---
@@ -316,6 +316,17 @@ No intensifier, no question chain, and no check that the ending can't be guessed
 **Done when:** the replay is caught, the blind test is won, and no posted reel has a "no" on a key line.
 
 ## Phase 4: characters and sound
+
+> **Done (30 Nov 2026): nothing new is published.**
+> - **Characters:** `craft.cast-want-you-can-see` lost its blind test 0 of 3 against the published v39 (`reports/compare-phase4.md`), so it was dropped.
+>   - It made the lead's `role` name what they want and could lose, the acting show it, and direction open on it.
+>   - Each time the version without it was tighter. Asking for the want made the writer spell it out (Papa's fear for his job, Sonu's photo of Bauji) at the cost of lines, in reels whose template already carries the stakes.
+>   - The empty `room_cast.craft` and `s4_bible.craft` slots stay for a later rule.
+> - **A bug the test found:** since v38, the analysts' grading of template stories failed on an unfilled `{{turn_words}}`, because the but/so rule's writer text reached the grading prompt. `craft.grading_text` now fills placeholders from the story's language, and a test renders the grading prompt with every rule, in every language, for each analyst. No real story ran in that window.
+> - **Sound: nothing to add.**
+>   - Lines tagged as turns already get the shared hit (`sound.py`, `turn_hits`), and Phase 2's intensifier is directed as a turn.
+>   - Re-hooks are already hit candidates when the mix follows a reference reel (`sound_match.BEATS`).
+>   - Kallaway teaches nothing about sound, so no rule was written for it.
 
 He teaches little here. What there is:
 - **Characters:** his "champion" step is stakes, a problem, someone to care about. The desire hook ties the want to a relatable person.

@@ -226,7 +226,9 @@ def run_compare_one(inp: dict, root: Path, switch: str) -> dict:
             data["story"] = arm_id
             common.write(arm_id, "input.json", data)
             arm_cfg = (cfg if on else published) if by_book else {**cfg, switch: on}
-            out = run.write_script(arm_id, arm_cfg, {**rinp, "story": arm_id}, bible,
+            # comparing rulebooks, each arm names its own cast (the cast step has rules too); else one shared cast
+            arm_bible = run.cast(arm_id, arm_cfg, {**rinp, "story": arm_id}, take) if by_book else bible
+            out = run.write_script(arm_id, arm_cfg, {**rinp, "story": arm_id}, arm_bible,
                                    lambda m, a=arm: step(f"[{a}] {m}"))
             res["arms"][arm] = {"ok": True, "out": out}
         except Exception as e:  # noqa: BLE001 - one arm failing must not lose the rest

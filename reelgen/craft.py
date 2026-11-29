@@ -58,11 +58,20 @@ def _plain(text: str) -> str:
     return " ".join(t.replace("**", "").split())
 
 
-def grading_text(r: dict) -> str:
-    """What a grader checks for one rule: its writer placement (the first `.craft` one), else its first placement."""
+_VAR = re.compile(r"\{\{([a-z_]+)\}\}")
+
+
+def grading_text(r: dict, language: str | None = None) -> str:
+    """What a grader checks for one rule: its writer placement (the first `.craft` one), else its first placement.
+    A placeholder the writer's prompt fills ({{turn_words}}) is filled here from the story's language, so the grading
+    prompt never carries one it can't fill."""
+    from reelgen import language as lang
     pl = r.get("placements") or []
     pick = next((p for p in pl if str(p.get("section", "")).endswith(".craft")), pl[0] if pl else None)
-    return _plain(pick["text"]) if pick else r.get("title", "")
+    if not pick:
+        return r.get("title", "")
+    words = lang.prompt_vars(language)
+    return _plain(_VAR.sub(lambda m: str(words.get(m.group(1), m.group(1).replace("_", " "))), pick["text"]))
 
 
 def ids(kind: str, cfg: dict | None) -> set[str]:
@@ -74,4 +83,5 @@ def grader_text(kind: str, cfg: dict | None) -> str:
     rs = rules_for(kind, cfg)
     if not rs:
         return ""
-    return GRADE_HEAD + "\n".join(f"- `K:{r['id']}` {grading_text(r)}" for r in rs) + "\n\n"
+    language = ((cfg or {}).get("reel_kind") or {}).get("language")
+    return GRADE_HEAD + "\n".join(f"- `K:{r['id']}` {grading_text(r, language)}" for r in rs) + "\n\n"

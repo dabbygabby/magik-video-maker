@@ -1,0 +1,129 @@
+{
+ "switch": "rulebook",
+ "horror-template": {
+  "labels": {
+   "A": "off",
+   "B": "on"
+  },
+  "scores": {}
+ },
+ "speakez-ai": {
+  "labels": {
+   "A": "on",
+   "B": "off"
+  },
+  "scores": {
+   "B": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 7,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "almost"
+     },
+     {
+      "round": 1,
+      "mean": 7,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "almost"
+     },
+     {
+      "round": 2,
+      "mean": 7,
+      "swiped": false,
+      "passed": false,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "The Topper Who Never Leaves a Blank",
+     "model": "reel-044",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 7,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "almost"
+      },
+      {
+       "round": 1,
+       "mean": 7,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "almost"
+      },
+      {
+       "round": 2,
+       "mean": 7,
+       "swiped": false,
+       "passed": false,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 0
+    }
+   }
+  }
+ },
+ "papa-good-morning": {
+  "labels": {
+   "A": "off",
+   "B": "on"
+  },
+  "scores": {
+   "A": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 8,
+      "swiped": false,
+      "passed": true,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "Boss Ne Bhi Reply Kar Diya",
+     "model": "reel-051",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 8,
+       "swiped": false,
+       "passed": true,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 0
+    }
+   },
+   "B": {
+    "rounds": [
+     {
+      "round": 0,
+      "mean": 8,
+      "swiped": false,
+      "passed": true,
+      "hold_up": "almost"
+     }
+    ],
+    "room": {
+     "take": "Boss Ne Bhi Reply Kar Diya",
+     "model": "reel-051",
+     "rounds": [
+      {
+       "round": 0,
+       "mean": 8,
+       "swiped": false,
+       "passed": true,
+       "hold_up": "almost"
+      }
+     ],
+     "best": 0
+    }
+   }
+  }
+ }
+}

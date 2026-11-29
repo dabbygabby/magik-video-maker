@@ -35,4 +35,4 @@ The part being animated first ({{part_label}}, {{part_start}}–{{part_end}} int
    - `scale`: height relative to an adult of 1.0 (a child about 0.7; a being can be up to 1.4).
 4. **settings** (2–3): the places the story's key moments happen. For each: `id`, `name`, `description`, `time_of_day`, `lighting` (where the light comes from and its colour), `palette` (4–6 hex), and the flat-shape layers it is built from: `background` (far: sky, wall, tree line), `midground` (the main surfaces: a door, trees, a road) and `foreground` (props and shapes that pass in front of the camera). Settings must leave the middle band of the frame readable for characters and captions.
 
-Return only the JSON object.
+{{rules:s4_bible.craft}}Return only the JSON object.

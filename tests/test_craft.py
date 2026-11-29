@@ -244,3 +244,29 @@ def test_guess_test_only_for_stories():
 
 def test_word_count_problem_reminds_whole_sentences():
     assert "fragments" in writer._WHOLE_SENTENCES
+
+
+def test_the_cast_slots_render_empty_without_a_rule():
+    """Phase 4's cast rule was dropped after its blind test (0 of 3); its slots stay and render nothing."""
+    book = rulebook.draft()
+    kind = rulebook.kind_of("story", "animation", "hinglish", "horror", writer="room")
+    for name in ("room_cast", "s4_bible"):
+        text = rulebook.expand((ROOT / "prompts" / f"{name}.md").read_text(), book, kind, {})
+        assert "{{rules:" not in text and "A want you can see" not in text, name
+
+
+@pytest.mark.parametrize("language", ["hinglish", "english", "hindi"])
+@pytest.mark.parametrize("kind", ["hook", "script", "cta", "composition"])
+def test_grading_prompt_renders_with_every_craft_rule(language, kind, tmp_path):
+    """The analyst_grade prompt renders with the real rules' K: block: a writer placeholder ({{turn_words}}) is filled
+    from the story's language, never left for the grading prompt (it broke template stories on v38)."""
+    for book in (rulebook.current(), rulebook.draft()):
+        cfg = {"rulebook": book, "reel_kind": rulebook.kind_of("story", "animation", language, "horror", writer="template")}
+        block = craft.grader_text(kind, cfg)
+        llm = LLM.__new__(LLM)
+        llm.cfg = cfg
+        out = llm.render_prompt("analyst_grade", {"kind": kind, "kind_brief": "x", "analysis": "a", "learnings": "l",
+                                                  "craft": block, "story": "s", "draft": "d", "length": "30 s"})
+        assert "{{" not in out
+        if kind == "script":
+            assert ("lekin" in block) == (language == "hinglish")
