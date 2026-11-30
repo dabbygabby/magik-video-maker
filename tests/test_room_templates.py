@@ -404,3 +404,23 @@ def test_words_reject_a_numbered_rule_list():
     w["lines"][1]["text"] = "Pehla. Raat ko khidki mat dekhna."
     with pytest.raises(ValueError, match="list of rules"):
         _check(w, t)
+
+
+def test_chosen_asks_replace_the_template_s_ask():
+    """The creator's asks (reelgen/asks.py) replace a template's own: its vote or send line is not asked for, the
+    chosen ask lines are checked instead (the end one last, the keyword said)."""
+    kw = {"kind": "keyword", "at": "end", "offer": "o", "keyword": "PROMPTS", "gives": "the prompt pack"}
+    t = _fit(_t(ask="spoken_vote", dur=15))
+    t["pace_wps"] *= 1.15
+    w = _words()
+    w["lines"].append({"speaker": "narrator", "text": "Comment PROMPTS and I will send you the prompt pack.",
+                       "beat": "ask"})
+    writer.validate_template_words(w, set(), CFG, None, t, "english", "", [kw])
+    bad = _words(vote={"question": "Try again?", "yes": "Yes", "no": "No"})
+    bad["lines"].append(dict(w["lines"][-1]))
+    with pytest.raises(ValueError) as e:
+        writer.validate_template_words(bad, set(), CFG, None, t, "english", "", [kw])
+    assert "vote must be null" in str(e.value)
+    with pytest.raises(ValueError) as e:                 # the ask line is missing
+        writer.validate_template_words(_words(), set(), CFG, None, t, "english", "", [kw])
+    assert "exactly 1 line(s) with beat 'ask'" in str(e.value)

@@ -427,6 +427,15 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > skips it). Takes, wave angles and weekly ideas carry a `pull` (everyone / most / niche + why), graded on the scoreboard
 > after 7 days. News: the finder and the weekly plan rank by how new an item is and how many rivals covered it first.
 
+> Decided 2026-11-30 (reel goals, ADR 0054): each reel picks a `goal` (story | educate | sell; a rulebook kind
+> dimension), its `asks` ("writer" as before, or at most two `{kind: send | keyword, at: middle | end}`; a keyword ask
+> uses a channel offer `{id, keyword, gives}`, copied into the story) and its `pace` (`fast`: shots 1.2-2 s and a new
+> picture at least every 2 s through the reel; without one, the goal's default, a template story keeping its
+> template's). Chosen asks replace the ask rules and a template's ask; the writer never adds one it wasn't given
+> (`reelgen/asks.py`, `{{asks}}` in room_write / room_t_write); each gets a card (middle: over its line; end: to the
+> end), and a keyword ask leads the caption and is the pinned comment. A channel only gives defaults (`defaults.goal`,
+> `goals`, `offers`). The scoreboard keeps sends per 1,000; the creator sets up the DM tool.
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

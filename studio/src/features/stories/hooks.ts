@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { toast } from "sonner";
 import { api } from "@/lib/api/client";
-import type { CreateStoryRequest, MakeRequest, SetKindRequest, StorySourceRequest, DesignVoiceRequest, HookVariantEdit, KeepVoiceRequest, LineEdit, OutlineChoice, RatingRequest, RunStepRequest, TakeChoice, StepItem, StepName, Story, StoryLanguage } from "@/lib/api/types";
+import type { CreateStoryRequest, MakeRequest, SetKindRequest, SetReelRequest, StorySourceRequest, DesignVoiceRequest, HookVariantEdit, KeepVoiceRequest, LineEdit, OutlineChoice, RatingRequest, RunStepRequest, TakeChoice, StepItem, StepName, Story, StoryLanguage } from "@/lib/api/types";
 import { queryKeys } from "@/lib/query/keys";
 import { isPassedOver, nextStep, stepConfig, storyHref } from "./steps";
 
@@ -425,6 +425,19 @@ export function useSetStoryLength(storyId: string) {
       qc.setQueryData(queryKeys.stories.detail(storyId), story);
       invalidate();
       toast.success("Length changed");
+    },
+  });
+}
+
+export function useSetStoryReel(storyId: string) {
+  const qc = useQueryClient();
+  const invalidate = useInvalidateStory();
+  return useMutation({
+    mutationFn: (body: SetReelRequest) => api.setStoryReel(storyId, body),
+    onSuccess: (story) => {
+      qc.setQueryData(queryKeys.stories.detail(storyId), story);
+      invalidate();
+      toast.success("Goal, asks and pace saved");
     },
   });
 }

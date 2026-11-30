@@ -36,12 +36,19 @@ export const WRITERS: KindOption[] = [
   { value: "template", label: "On a template" },
 ];
 
+export const GOALS: KindOption[] = [
+  { value: "story", label: "Story", hint: "Entertain: a story people watch to the end" },
+  { value: "educate", label: "Educate", hint: "Teach one useful thing" },
+  { value: "sell", label: "Sell", hint: "Lead to an offer" },
+];
+
 export const KIND_DIMENSIONS: { key: KindDimension; title: string; every: string; options: KindOption[] }[] = [
   { key: "format", title: "Format", every: "every format", options: FORMATS },
   { key: "production", title: "Production", every: "every production", options: PRODUCTIONS },
   { key: "language", title: "Language", every: "every language", options: LANGUAGES },
   { key: "genre", title: "Genre", every: "every genre", options: [] },
   { key: "writer", title: "Writer", every: "every writer", options: WRITERS },
+  { key: "goal", title: "Goal", every: "every goal", options: GOALS },
 ];
 
 /** Reel lengths in seconds; the word budget, scenes and length check follow the choice. */

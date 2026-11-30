@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from reelgen import asks as reel_asks
 from reelgen import language
 from reelgen import voice_examples as ve
 from reelgen.room import common
@@ -195,7 +196,8 @@ def card_number_problems(openings: list[dict]) -> list[str]:
 
 
 def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | None, known_text: str,
-                   strengths: dict, language: str | None = None) -> None:
+                   strengths: dict, language: str | None = None, chosen: list[dict] | None = None) -> None:
+    """`chosen`: the asks the creator chose (reelgen/asks.py); None when the ask rules decide."""
     if not length_s:
         fit_seconds(words, cfg.get("length_auto_min_s", 20), cfg.get("length_auto_max_s", 120),
                     lambda sec: room_words_range(cfg, sec))
@@ -215,17 +217,20 @@ def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | N
     if lines:
         if lines[0].get("beat") != "hook":
             errs.append("the first line's beat must be 'hook'")
-        if lines[-1].get("beat") != "punchline":
+        if chosen is None and lines[-1].get("beat") != "punchline":
             errs.append("the last line's beat must be 'punchline'")
     points = sum(1 for ln in lines if ln.get("beat") == "point")
     if points != 1:
         errs.append(f"there must be exactly one line with beat 'point' (found {points})")
     errs += intensify_problems(lines)
-    asks = [ln for ln in lines if ln.get("beat") == "ask"]
-    if len(asks) > 1:
-        errs.append("at most one 'ask' line")
-    if rule_on(strengths, "room.ask-outside-scenes") and any(a.get("speaker") != "narrator" for a in asks):
-        errs.append("the 'ask' line must be said by the narrator, outside the scenes")
+    if chosen is not None:              # the creator chose the asks (reelgen/asks.py): they replace the ask rules
+        errs += reel_asks.line_problems(lines, chosen)
+    else:
+        asks = [ln for ln in lines if ln.get("beat") == "ask"]
+        if len(asks) > 1:
+            errs.append("at most one 'ask' line")
+        if rule_on(strengths, "room.ask-outside-scenes") and any(a.get("speaker") != "narrator" for a in asks):
+            errs.append("the 'ask' line must be said by the narrator, outside the scenes")
 
     ops = words.get("openings") or []
     if len(ops) != 5 or sorted(o.get("angle") for o in ops) != sorted(ANGLES):
@@ -296,6 +301,8 @@ ASK_TEXT = {
     "spoken_vote": "After the last story line, the narrator asks one yes/no question that the next part will follow: it is the last line, beat \"ask\", at most 25 words (the question, the two answers, comment, and that the answer most people pick becomes the next part). Write `vote`: the question and the two options as the split card shows them (1-6 words each). `send_line` is \"\".",
     "text_vote": "No spoken ask. Write `vote`: a yes/no question and its two options (1-6 words each), shown on a split card after the last line. `send_line` is \"\".",
 }
+ASK_CHOSEN = ("The creator chose this reel's asks; they are set at the end of this prompt (\"The asks\") and replace the "
+              "template's own ask. `send_line` is \"\" and `vote` is null.")
 T_ANGLES = ["skeleton", "sharper", "stranger"]
 TEMPLATE_SCHEMA = {
     "type": "object", "additionalProperties": False,
@@ -330,7 +337,10 @@ RULE_LIST_RE = re.compile(r"(^\s*(pehla|doosra|dusra|teesra|chautha|first|second
 
 def wave_template(t: dict, inp: dict | None) -> dict:
     """A wave's reels each stand alone (later parts get far fewer views), so a template's vote that decides the next
-    part becomes no ask for them; every other story keeps its template's ask."""
+    part becomes no ask for them; every other story keeps its template's ask. When the creator chose the reel's asks
+    (reelgen/asks.py) they replace the template's: its own ask becomes none."""
+    if reel_asks.of_input(inp) is not None:
+        return {**t, "ask": {**(t.get("ask") or {}), "kind": "none"}}
     if (inp or {}).get("wave") and effective_ask(t) in ("spoken_vote", "text_vote"):
         return {**t, "ask": {**(t.get("ask") or {}), "kind": "none"}}
     return t
@@ -345,7 +355,8 @@ def template_length_text(cfg: dict, length_s: int | None, t: dict) -> str:
 
 
 def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | None, t: dict,
-                            language: str | None = None, known_text: str = "") -> None:
+                            language: str | None = None, known_text: str = "", chosen: list[dict] | None = None) -> None:
+    """`chosen`: the asks the creator chose (reelgen/asks.py), which replace the template's ask; None keeps it."""
     if not length_s:
         fit_seconds(words, *template_seconds_range(cfg, t), lambda sec: template_words_range(sec, t))
     errs: list[str] = script_problems(words, language)
@@ -361,12 +372,14 @@ def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s
             errs.append(f"line {n}: the text is empty")
     if len(lines) < 4:
         errs.append(f"the script has {len(lines)} lines; it needs at least 4")
-    ask = effective_ask(t)
+    ask = "none" if chosen is not None else effective_ask(t)
     spoken = ask == "spoken_vote"
     if lines:
         if lines[0].get("beat") != "hook":
             errs.append("the first line's beat must be 'hook'")
-        if spoken:
+        if chosen is not None:
+            pass                         # the chosen asks' own checks below say how the reel ends
+        elif spoken:
             if lines[-1].get("beat") != "ask" or lines[-1].get("speaker") != "narrator":
                 errs.append("the last line must be the narrator's 'ask' (the vote question)")
             if len(lines) < 2 or lines[-2].get("beat") != "punchline":
@@ -374,9 +387,11 @@ def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s
         elif lines[-1].get("beat") != "punchline":
             errs.append("the last line's beat must be 'punchline'")
     asks = [i for i, ln in enumerate(lines) if ln.get("beat") == "ask"]
-    if not spoken and asks:
+    if chosen is not None:
+        errs += reel_asks.line_problems(lines, chosen)
+    elif not spoken and asks:
         errs.append("no line may have beat 'ask' unless the template's ask is spoken")
-    if spoken and any(i != len(lines) - 1 for i in asks):
+    if chosen is None and spoken and any(i != len(lines) - 1 for i in asks):
         errs.append("only the last line may have beat 'ask'")
     points = sum(1 for ln in lines if ln.get("beat") == "point")
     if points > 1:
@@ -481,6 +496,7 @@ def write(story: str, cfg: dict, inp: dict, take: dict, research: dict | None, m
     cast_ids = {c["id"] for c in cast}
     known = _known_text(inp, research)
     strengths = strengths_of(cfg)
+    chosen = reel_asks.of_input(inp)
     if common.template_mode(inp):
         return _write_template(story, cfg, inp, take, research, model, cast, note, previous, round_no, known)
     variables = {
@@ -491,11 +507,12 @@ def write(story: str, cfg: dict, inp: dict, take: dict, research: dict | None, m
         **language.prompt_vars((inp.get("kind") or {}).get("language")),
         "mechanic": common.mechanic_text(cfg, inp, "room_write.mechanic"),
         "caption_script": CAPTION_SCRIPT[language.normalise((inp.get("kind") or {}).get("language"))],
+        "asks": reel_asks.writer_text(chosen),
     }
     out = common.llm(cfg, story).ask(
         "room_write", variables, schema=schema_for(strengths), model=model_name, effort=effort, max_tokens=16000, retries=2,
         validate=lambda w: validate_words(w, cast_ids, cfg, length_s, known, strengths,
-                                          (inp.get("kind") or {}).get("language")),
+                                          (inp.get("kind") or {}).get("language"), chosen),
         note=note, previous=previous)
     if length_s:
         out["seconds"] = length_s
@@ -509,6 +526,7 @@ def _write_template(story, cfg, inp, take, research, t, cast, note, previous, ro
     if not isinstance(t, dict) or "ask" not in t:
         t = templates.load(take["template"])
     t = wave_template(t, inp)
+    chosen = reel_asks.of_input(inp)
     length_s = inp.get("length_s")
     model_name, effort = common.model_for(cfg, "write")
     cast_ids = {c["id"] for c in cast}
@@ -518,13 +536,14 @@ def _write_template(story, cfg, inp, take, research, t, cast, note, previous, ro
         "template": templates.skeleton_text(t), "audience": common.audience(cfg, inp),
         "kind": common.kind_text(inp.get("kind")), "length": template_length_text(cfg, length_s, t),
         **language.prompt_vars(lg), "caption_script": CAPTION_SCRIPT[language.normalise(lg)],
-        "ask": ASK_TEXT[effective_ask(t)], "mechanic": common.mechanic_text(cfg, inp, "room_write.mechanic"),
-        "wave": common.wave_text(inp, False),
+        "ask": ASK_CHOSEN if chosen is not None else ASK_TEXT[effective_ask(t)],
+        "mechanic": common.mechanic_text(cfg, inp, "room_write.mechanic"),
+        "wave": common.wave_text(inp, False), "asks": reel_asks.writer_text(chosen),
         **analyst_room.writer_vars(inp, t, cfg),
     }
     out = common.llm(cfg, story).ask(
         "room_t_write", variables, schema=TEMPLATE_SCHEMA, model=model_name, effort=effort, max_tokens=16000, retries=2,
-        validate=lambda w: validate_template_words(w, cast_ids, cfg, length_s, t, lg, known),
+        validate=lambda w: validate_template_words(w, cast_ids, cfg, length_s, t, lg, known, chosen),
         note=note, previous=previous)
     if length_s:
         out["seconds"] = length_s

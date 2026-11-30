@@ -17,6 +17,7 @@ from rich.table import Table
 from reelgen.captions import group_captions, group_kwargs
 from reelgen.job import Job, StageError
 from reelgen.llm import LLM
+from reelgen import asks as reel_asks
 from reelgen import rulebook, scriptgen
 from reelgen import acting as actmod
 from reelgen import rig as rigmod
@@ -2560,8 +2561,12 @@ def plan_cards(part: dict, lines: list[dict], duration: float, read_cfg: dict | 
     three times (`readtime.read_seconds`), at most from the last line's start."""
     cards = []
     ordered = sorted(lines, key=lambda ln: ln["start"])
+    rs = (lambda t: readtime.read_seconds(t, read_cfg)) if read_cfg is not None else None
     if part.get("template"):
-        return _template_cards(part, ordered, duration)
+        cards = _template_cards(part, ordered, duration)
+        if "asks" in part:               # the creator's asks (reelgen/asks.py) replace the template's ask card
+            cards += reel_asks.cards(part, ordered, duration, _line_beat, rs)
+        return cards
     outro_start = None
     if part.get("outro_text") and ordered:
         last_end = max(float(ln["end"]) for ln in ordered)
@@ -2579,7 +2584,9 @@ def plan_cards(part: dict, lines: list[dict], duration: float, read_cfg: dict | 
             end = min(start + span, duration, outro_start if outro_start is not None else duration)
             if end - start >= 1.0:
                 cards.append({"kind": "twist", "text": tw["text"], "start": round(start, 3), "end": round(end, 3)})
-    if part.get("cta_text") and ordered:
+    if "asks" in part:                   # the creator's asks: a card over each ask line (reelgen/asks.py)
+        cards += reel_asks.cards(part, ordered, duration, _line_beat, rs, until=outro_start)
+    elif part.get("cta_text") and ordered:
         last = ordered[-1]
         start = float(last["start"])
         said_mid = any(ln.get("beat") == "cta" for sc in part.get("scenes") or [] for ln in sc.get("lines") or [])

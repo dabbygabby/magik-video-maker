@@ -18,8 +18,10 @@ import { OptionSelect } from "@/components/library/option-select";
 import { useChannels, useSetStoryChannel } from "@/features/channels/hooks";
 import { useSetStoryKind, useSetStoryLanguage, useSetStoryLength } from "@/features/stories/hooks";
 import { LANGUAGES, languageLabel } from "@/features/stories/languages";
-import { AUTO_LENGTH, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, lengthFromValue, lengthLabel, productionLabel, genreLabel } from "@/lib/kinds";
+import { AUTO_LENGTH, FORMATS, GOALS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, lengthFromValue, lengthLabel, productionLabel, genreLabel } from "@/lib/kinds";
 import { humanize } from "@/lib/format";
+import { ReelSettingsDialog } from "@/components/stories/reel-settings-dialog";
+import { asksText, paceLabel } from "@/features/stories/goals";
 import { mechanicLabel } from "@/features/stories/mechanics";
 import type { Story, StoryLanguage } from "@/lib/api/types";
 
@@ -110,6 +112,11 @@ export function StoryHeader({ story }: { story: Story }) {
           <span className="text-xs text-muted-foreground">{story.id}</span>
           {story.genre && <Badge variant="secondary">{genreLabel(story.genre)}</Badge>}
           {story.mechanic && story.mechanic !== "none" && <Badge variant="secondary">{mechanicLabel(story.mechanic)}</Badge>}
+          <Badge variant="secondary">{GOALS.find((g) => g.value === (story.goal ?? "story"))?.label ?? "Story"}</Badge>
+          <span className="text-sm text-muted-foreground">
+            {asksText(story.asks, channels.data?.find((c) => c.id === story.channel)?.offers ?? [])} · {paceLabel(story.pace_now ?? "measured")}
+          </span>
+          <ReelSettingsDialog story={story} disabled={running} />
           <OptionSelect
             items={channelItems.some((o) => o.value === (story.channel ?? NO_CHANNEL)) ? channelItems : [{ value: story.channel as string, label: story.channel as string }, ...channelItems]}
             value={story.channel ?? NO_CHANNEL}

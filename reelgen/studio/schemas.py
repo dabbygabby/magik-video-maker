@@ -420,6 +420,24 @@ StoryProduction = Literal["animation", "talking_head", "voiceover_broll", "scree
                           "text_only", "mixed"]
 
 
+class AskChoice(BaseModel):
+    """One ask a reel makes (reelgen/asks.py): a send line or a comment-keyword ask, in the middle or at the end."""
+    kind: Literal["send", "keyword"]
+    at: Literal["middle", "end"]
+    offer: str | None = None       # keyword asks: the channel offer's id (None: the channel's first)
+
+
+StoryGoal = Literal["story", "educate", "sell"]
+StoryPace = Literal["fast", "measured"]
+
+
+class ReelChoicesRequest(BaseModel):
+    """Change a story's goal, asks and pace; fields left None stay as they are."""
+    goal: StoryGoal | None = None
+    asks: list[AskChoice] | Literal["writer"] | None = None
+    pace: Literal["fast", "measured", "default"] | None = None    # "default" clears the story's own pace
+
+
 class StorySummary(BaseModel):
     id: str
     title: str
@@ -440,6 +458,10 @@ class StorySummary(BaseModel):
     quick: bool = False              # starts from a ready world: prepared when the script is approved, made fast
     prep_status: Literal["queued", "running", "done", "failed", "skipped"] | None = None   # that preparation
     genre: str | None = None         # the channel's genre (None without a channel)
+    goal: str = "story"              # story | educate | sell (reelgen/asks.py)
+    asks: list[dict] | Literal["writer"] = "writer"   # as stored (a snapshot with keyword / gives), or the writer's own
+    pace: str | None = None          # the story's own pace choice (None: its goal's default)
+    pace_now: str = "measured"       # the pace its steps use
     origin: Literal["studio", "terminal"]
     current: StepName
     current_status: StepStatus
@@ -476,6 +498,9 @@ class CreateStoryRequest(BaseModel):
     from_templates: bool | None = None   # None: on when a room story's channel has templates
     template: str | None = None          # force one template id
     mechanic: StoryMechanic = "none"
+    goal: StoryGoal | None = None                       # None: the channel's default goal, else story
+    asks: list[AskChoice] | Literal["writer"] | None = None   # None: the channel's default for that goal
+    pace: StoryPace | None = None                       # None: the goal's default
     source: TranscriptSource | BriefSource = Field(discriminator="kind")
 
 
@@ -1404,7 +1429,19 @@ class ChannelAccounts(BaseModel):
     youtube: str = ""
 
 
+class Offer(BaseModel):
+    id: str
+    keyword: str
+    gives: str
+
+
+class GoalDefaults(BaseModel):
+    asks: list[AskChoice] | Literal["writer"] = "writer"
+    pace: StoryPace = "measured"
+
+
 class ChannelDefaults(BaseModel):
+    goal: StoryGoal = "story"
     look: str | None = None
     narrator: str | None = None      # a library voice id
     format: StoryFormat = "story"
@@ -1434,6 +1471,8 @@ class ChannelInput(BaseModel):
     topics: list[str] = Field(default_factory=list)
     audience: str = ""
     accounts: ChannelAccounts = Field(default_factory=ChannelAccounts)
+    offers: list[Offer] = Field(default_factory=list)
+    goals: dict[str, GoalDefaults] = Field(default_factory=dict)
     defaults: ChannelDefaults = Field(default_factory=ChannelDefaults)
     endings: ChannelEndings = Field(default_factory=ChannelEndings)
     finder: ChannelFinder = Field(default_factory=ChannelFinder)

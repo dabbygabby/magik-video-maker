@@ -40,4 +40,4 @@ Kind of reel: {{kind}}. Length: {{length}}
 - Numbers in digits (11, 2:47) so the captions show them, and only numbers the story needs.
 - `seconds`: how long it runs at the skeleton's pace; `seconds_why`: why the story needs that long.
 
-{{wave}}{{mechanic}}{{rules:room_t_write.rules}}{{rules:room_t_write.craft}}Return only the JSON object.
+{{wave}}{{mechanic}}{{rules:room_t_write.rules}}{{rules:room_t_write.craft}}{{asks}}Return only the JSON object.

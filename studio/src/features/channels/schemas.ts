@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Channel, ChannelCreate, ChannelEnding } from "@/lib/api/types";
+import type { Channel, ChannelCreate, ChannelEnding, Goal, GoalDefaults } from "@/lib/api/types";
 
 export const ID_PATTERN = /^[a-z0-9][a-z0-9-]{1,39}$/;
 export const slugify = (name: string) =>
@@ -16,6 +16,12 @@ export const WRITERS = [
   { value: "room", label: "Writers' room" },
   { value: "classic", label: "Classic writer" },
 ];
+
+const offer = z.object({
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/, "Lowercase letters, digits and dashes"),
+  keyword: z.string().trim().regex(/^[A-Za-z0-9]{2,20}$/, "One word, 2-20 letters or digits"),
+  gives: z.string().trim().min(2, "2-80 characters").max(80, "2-80 characters"),
+});
 
 const ending = z.enum(["question", "follow", "reveal"]);
 
@@ -40,6 +46,14 @@ export const channelSchema = z.object({
   searchWords: z.array(z.string()),
   seedIg: z.array(z.string()),
   seedYt: z.array(z.string()),
+  goal: z.enum(["story", "educate", "sell"]),
+  offers: z.array(offer).max(10, "10 offers at most").superRefine((list, ctx) => {
+    list.forEach((o, i) => {
+      if (list.findIndex((x) => x.id === o.id) !== i) ctx.addIssue({ code: "custom", path: [i, "id"], message: "Already used" });
+      if (list.findIndex((x) => x.keyword.toUpperCase() === o.keyword.toUpperCase()) !== i) ctx.addIssue({ code: "custom", path: [i, "keyword"], message: "Already used" });
+    });
+  }),
+  goals: z.custom<Partial<Record<Goal, GoalDefaults>>>(), // a goal left out uses the built-in defaults
   weeklyCap: z.number({ error: "Enter a number" }).int("Whole numbers only").min(0, "0 to 50").max(50, "0 to 50"),
 });
 export type ChannelValues = z.infer<typeof channelSchema>;
@@ -65,6 +79,9 @@ export const emptyChannel = (): ChannelValues => ({
   searchWords: [],
   seedIg: [],
   seedYt: [],
+  goal: "story",
+  offers: [],
+  goals: {},
   weeklyCap: 10,
 });
 
@@ -89,6 +106,9 @@ export const fromChannel = (c: Channel): ChannelValues => ({
   searchWords: c.finder.search_words,
   seedIg: c.finder.seed_instagram,
   seedYt: c.finder.seed_youtube,
+  goal: c.defaults.goal ?? "story",
+  offers: (c.offers ?? []).map(({ id, keyword, gives }) => ({ id, keyword, gives })),
+  goals: c.goals ?? {},
   weeklyCap: c.finder.weekly_cap,
 });
 
@@ -107,7 +127,10 @@ export const toChannelInput = (v: ChannelValues): Omit<ChannelCreate, "id"> => (
     parts: v.parts,
     writer: v.writer === "auto" ? null : v.writer,
     length_s: v.length,
+    goal: v.goal,
   },
+  offers: v.offers.map((o) => ({ ...o, keyword: o.keyword.toUpperCase(), gives: o.gives.trim() })),
+  goals: v.goals,
   endings: { instagram: v.endIg, youtube: v.endYt },
   finder: { search_words: v.searchWords, seed_instagram: v.seedIg, seed_youtube: v.seedYt, weekly_cap: v.weeklyCap },
 });
