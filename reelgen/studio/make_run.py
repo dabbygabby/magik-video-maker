@@ -41,14 +41,14 @@ STEP_OF: dict[str, str | None] = {
     "plan_drawings": "kit", "sound_prep": "sound", "storyboard": "storyboard", "prop_sides": "storyboard",
     "set_heights": "storyboard", "set_heights_late": "storyboard", "heights": "storyboard", "restage": "storyboard",
     "shots": "animate",
-    "shots_redo": "animate", "sound_mix": "sound", "assemble": "animate", "render": None,
+    "shots_redo": "animate", "sound_mix": "sound", "assemble": "animate", "line_check": "animate", "render": None,
 }
 # model calls on the chain that sets the total take a free slot first (llm.py reads `llm_priority`). The drawings a
 # plan uses are on it: after the plan they hold up restaging and the page. The first shot calls are not, while some
 # shots wait for those drawings (make_nodes.write_shots then asks in the background). The cast holds up the plan
 # in a run; drawn in the background before the script exists it is background.
 CRITICAL = {"cast", "hooks", "kit_plan", "storyboard", "plan_drawings", "prop_sides", "set_heights", "set_heights_late",
-            "heights", "shots", "shots_redo", "assemble"}
+            "heights", "shots", "shots_redo", "assemble", "line_check"}
 LABELS = {
     "cast": "Cast fronts", "hooks": "Hooks", "voices": "Voices", "kit_plan": "Kit plan", "sets": "Set angles",
     "props": "Props", "sound_prep": "Sound preparation", "storyboard": "Storyboard plan",
@@ -56,7 +56,7 @@ LABELS = {
     "set_heights": "Sets from low and high", "set_heights_late": "New sets from low and high",
     "heights": "Drawn from low and high", "restage": "Restaging",
     "shots": "Shot animation", "shots_redo": "Waiting and stale shots written", "sound_mix": "Sound mix",
-    "assemble": "Page, check and video", "render": "Render and cuts",
+    "assemble": "Page, check and video", "line_check": "Each line's picture checked", "render": "Render and cuts",
 }
 FINISHED = ("done", "kept")
 NOT_MADE = ("failed", "blocked", "missing")
@@ -172,7 +172,8 @@ def build_graph(ctx: make_nodes.Ctx, raw: dict[str, Any]) -> dict[str, Node]:
         "shots_redo": ["shots", "restage"],
         "sound_mix": ["storyboard", "voices", "sound_prep"],
         "assemble": ["shots_redo", "restage", *drawings, "sound_mix", "cast"],
-        "render": ["assemble"],
+        "line_check": ["assemble"],
+        "render": ["line_check"],
     }
     graph = {n: Node(n, list(w), STEP_OF[_base(n)], _base(n) in CRITICAL, n.split(":", 1)[1] if ":" in n else None)
              for n, w in waits.items()}
@@ -206,7 +207,8 @@ def quick_graph(raw: dict[str, Any]) -> dict[str, Node]:
         "shots": ["restage"],
         "sound_mix": ["storyboard", "voices", "sound_prep"],
         "assemble": ["shots", "restage", "sound_mix", "cast"],
-        "render": ["assemble"],
+        "line_check": ["assemble"],
+        "render": ["line_check"],
     }
     graph = {n: Node(n, list(w), STEP_OF[n], n in CRITICAL) for n, w in waits.items()}
     topo_order(graph)

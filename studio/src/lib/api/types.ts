@@ -296,6 +296,7 @@ export interface Task {
     | "wave_new"
     | "wave_make"
     | "story_readback"
+    | "scoreboard_template"
   label: string; // e.g. "Drawing Riya"
   status: TaskStatus;
   step: string; // what it is doing now, e.g. "Writing the character sheet", "Drawing", "Checking the drawing"
@@ -773,6 +774,7 @@ export interface RoomTake {
   template?: string; // the template this take is written on
   template_name?: string;
   map?: string; // how the story fills the skeleton
+  pull?: { level: "everyone" | "most" | "niche"; why: string } | null; // who in the audience wants it
 }
 
 export interface RoomRound {
@@ -1199,6 +1201,21 @@ export interface ShotCamera {
   orbit_to: string | null; // the other drawing of the place an orbit ends on
 }
 
+export interface LineCheck {
+  verdict: "yes" | "partly" | "no"; // does the picture show what the line says
+  shows: string;
+  missing: string;
+  fix: string; // none | plan | drawing
+}
+
+export interface LineCheckSummary {
+  made_at: string;
+  yes: number;
+  partly: number;
+  no: number;
+  key_no: number;
+}
+
 export interface StoryboardShot {
   id: string;
   start: number; // seconds in the part
@@ -1216,7 +1233,7 @@ export interface StoryboardShot {
   props: StoryboardProp[]; // props standing in the set (held ones are listed in `held`)
   held: string[]; // e.g. "Rakesh Verma holds phone"
   beat: string; // what happens in the shot, in the planner's words
-  lines: { speaker: string; hinglish: string }[]; // spoken during the shot
+  lines: { speaker: string; hinglish: string; check?: LineCheck | null }[]; // spoken during the shot
   subject: string | null; // the main subject's id: the quoted speaker, else the line's subject, else the shot's actor (decision 0039)
 }
 
@@ -1229,6 +1246,7 @@ export interface StoryboardPart {
   shots: StoryboardShot[]; // empty until the part is planned
   rulebook_version: number | null; // the published rulebook it was planned with; null when planned without one
   checks: RetentionCheck[]; // the reel study's face checks, from the plan (advice)
+  line_check?: LineCheckSummary | null; // the per-line picture check of the made reel
 }
 
 /** GET /api/stories/{id}/storyboard */
@@ -1983,7 +2001,7 @@ export interface StudyJobDetailsRequest {
 
 // ---- Rules (the single rulebook) ----
 
-export type RuleSource = "creator" | "channel_data" | "research" | "reel_study" | "template_reels";
+export type RuleSource = "creator" | "channel_data" | "research" | "reel_study" | "template_reels" | "advice";
 export type RuleStep = "script" | "hooks" | "retention" | "cast" | "storyboard" | "voices" | "sound" | "animation";
 
 export interface RulePlacement {

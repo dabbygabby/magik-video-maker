@@ -1,0 +1,75 @@
+{
+  "do-maa": {
+    "arms": {
+      "A": "off",
+      "B": "on"
+    },
+    "A": "pb-do-maa-utby",
+    "B": "pb-do-maa-miqi",
+    "line_check": {
+      "A": {
+        "yes": 8,
+        "partly": 5,
+        "no": 0,
+        "key_no": 0,
+        "to_fix": 1
+      },
+      "B": {
+        "yes": 6,
+        "partly": 6,
+        "no": 1,
+        "key_no": 1,
+        "to_fix": 2
+      }
+    }
+  },
+  "9-baje-ka-live-1": {
+    "arms": {
+      "A": "on",
+      "B": "off"
+    },
+    "A": "pb-9-baje-ka-live-1-tplt",
+    "B": "pb-9-baje-ka-live-1-kluh",
+    "line_check": {
+      "A": {
+        "yes": 10,
+        "partly": 6,
+        "no": 0,
+        "key_no": 0,
+        "to_fix": 1
+      },
+      "B": {
+        "yes": 8,
+        "partly": 8,
+        "no": 0,
+        "key_no": 0,
+        "to_fix": 2
+      }
+    }
+  },
+  "mindblowing": {
+    "arms": {
+      "A": "on",
+      "B": "off"
+    },
+    "A": "pb-mindblowing-cssv",
+    "B": "pb-mindblowing-yojy",
+    "line_check": {
+      "A": {
+        "yes": 4,
+        "partly": 4,
+        "no": 0,
+        "key_no": 0,
+        "to_fix": 1
+      },
+      "B": {
+        "yes": 5,
+        "partly": 2,
+        "no": 1,
+        "key_no": 1,
+        "to_fix": 1
+      }
+    }
+  },
+  "errors": {}
+}

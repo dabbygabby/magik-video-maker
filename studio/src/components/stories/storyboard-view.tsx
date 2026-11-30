@@ -5,8 +5,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PlayButton } from "@/components/library/play-button";
 import { useStoryStoryboard } from "@/features/stories/hooks";
+import { cn } from "@/lib/utils";
 import { formatDuration } from "@/lib/format";
-import type { PartRef, ShotRef, StoryboardShot } from "@/lib/api/types";
+import type { LineCheckSummary, PartRef, ShotRef, StoryboardShot } from "@/lib/api/types";
 import { CheckSection } from "./check-list";
 import { ClampedText } from "./clamped-text";
 import { LoadError } from "./load-error";
@@ -63,12 +64,23 @@ function ShotCard({ part, shot, audio, onRedo }: { part: number; shot: Storyboar
         ))}
         <ClampedText text={shot.beat} lines={2} />
         {shot.lines.map((l, i) => (
-          <ClampedText
-            key={i}
-            lines={2}
-            text={`${l.speaker}: ${l.hinglish}`}
-            className="text-xs text-muted-foreground"
-          />
+          <div key={i}>
+            {l.check && l.check.verdict !== "yes" && (
+              <Badge
+                variant={l.check.verdict === "no" ? "destructive" : "secondary"}
+                className={cn("mb-0.5", l.check.verdict === "partly" && "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200")}
+              >
+                Picture: {l.check.verdict}
+              </Badge>
+            )}
+            <ClampedText lines={2} text={`${l.speaker}: ${l.hinglish}`} className="text-xs text-muted-foreground" />
+            {l.check && l.check.verdict !== "yes" && (l.check.missing || l.check.shows) && (
+              <p className="text-xs text-muted-foreground">
+                {l.check.missing}
+                {l.check.shows && ` (the frame shows: ${l.check.shows})`}
+              </p>
+            )}
+          </div>
         ))}
       </div>
       {onRedo && (
@@ -78,6 +90,11 @@ function ShotCard({ part, shot, audio, onRedo }: { part: number; shot: Storyboar
       )}
     </Card>
   );
+}
+
+function pictureCheckText(c: LineCheckSummary): string {
+  const parts = [`${c.yes} ${c.yes === 1 ? "line shows" : "lines show"} what they say`, `${c.partly} partly`, `${c.no} ${c.no === 1 ? "doesn't" : "don't"}`];
+  return `Picture check: ${parts.join(", ")}${c.key_no > 0 ? ` (${c.key_no} key ${c.key_no === 1 ? "line" : "lines"})` : ""}`;
 }
 
 /** The storyboard step's content: every part as a grid of shot frames with their staging notes. */
@@ -140,6 +157,7 @@ export function StoryboardView({ storyId, live, onRedoShot, onReplanPart }: Prop
               ))}
             </div>
           )}
+          {p.line_check && <p className="text-sm text-muted-foreground">{pictureCheckText(p.line_check)}</p>}
           <CheckSection
             title={`Reel study: faces (advice${p.rulebook_version == null ? ", planned without the rulebook" : ""}; picture changes are measured in Animation)`}
             checks={p.checks}

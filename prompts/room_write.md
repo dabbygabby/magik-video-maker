@@ -36,4 +36,4 @@ Kind of reel: {{kind}}. Length: {{length}}
 - **Share moments** (only when the rules below ask for them; the studio shows or posts these, the narrator never says them): `twist_card` (5-9 words on screen for 2-3 s at the twist: a question or send line, never the ending itself), `twist_at` (the number of the line it appears on, not line 1), `end_question` (4-12 words, the open question the Instagram cut ends on), `caption` (line 1: the question or send line; line 2: 3-5 plain search words, comma-separated; at most 2 hashtags, on an optional third line; at most 300 characters) and `pinned_comment` (at most 150 characters: the debate question). All in {{caption_script}}.
 - `seconds`: how long it runs when spoken at a natural pace; `seconds_why`: why the story needs that long.
 
-{{mechanic}}{{rules:room_write.rules}}{{rules:room_write.moves}}Return only the JSON object.
+{{mechanic}}{{rules:room_write.rules}}{{rules:room_write.moves}}{{rules:room_write.craft}}Return only the JSON object.

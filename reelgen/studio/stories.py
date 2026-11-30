@@ -590,7 +590,8 @@ def narrator_voice_id(raw: dict[str, Any], cfg: dict) -> str | None:
 def story_cfg(cfg: dict, raw: dict[str, Any]) -> dict:
     """The config for one story: its kind's rule numbers, scaled to its length. When Claude decides the length
     (`length_auto`), the writer picks each part's `seconds` and the numbers follow the length it chose."""
-    cfg = rulebook.for_kind(cfg, reel_kind(raw))
+    trial = (raw.get("settings") or {}).get("rules_draft") is True     # a story trying the rules draft (blind tests)
+    cfg = rulebook.for_kind(cfg, reel_kind(raw), rulebook.draft() if trial else None)
     cfg = voice_pace.apply(cfg, narrator_voice_id(raw, cfg))
     cfg = look_motion.apply(cfg, raw.get("look"))    # a look learnt from reels sets the cut pace and camera (0029)
     cfg = camera_playbook.apply(cfg, raw.get("look"))   # ... and the size of its camera moves (0035)
@@ -635,7 +636,7 @@ def prep_state(raw: dict[str, Any]) -> str | None:
     return status
 
 
-COMPARE_SWITCHES = ("analysts_on",)   # switches a story may flip for itself, to write it the old way next to the new
+COMPARE_SWITCHES = ("analysts_on", "craft_on", "rules_draft")   # switches a story may flip for itself, to write it the old way next to the new
 
 
 def own_settings(cfg: dict, raw: dict[str, Any]) -> dict:

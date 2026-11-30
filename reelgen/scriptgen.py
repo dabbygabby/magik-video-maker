@@ -143,7 +143,7 @@ def strengths_of(cfg: dict | None, kind: dict | None = None) -> dict[str, str]:
         book = (cfg or {}).get("rulebook") or rulebook.current()
     except FileNotFoundError:
         return {}
-    return {r["id"]: r.get("strength", "must") for r in rulebook.active(book, kind or (cfg or {}).get("reel_kind"))}
+    return {r["id"]: r.get("strength", "must") for r in rulebook.active(book, kind or (cfg or {}).get("reel_kind"), cfg)}
 
 
 def split_problems(errs: list, strengths: dict[str, str] | None, part_of=None) -> tuple[list[str], list[dict]]:

@@ -167,3 +167,11 @@ def ignore(paths: list[str], undo: bool = False) -> None:
     for p in paths:
         path = allowed_path(p)
         store.ledger_set(store.ledger_key(path), status="new" if undo else "ignored", path=str(path))
+
+
+def run_template_task(raw: dict[str, Any], cfg: dict[str, Any], step: Callable[[str], None]) -> dict[str, Any]:
+    """One of our winners read into an own template (reelgen/loop.py)."""
+    from reelgen import loop
+    p = raw["params"]
+    t = loop.make_template(p["channel"], p["post"], cfg, step)
+    return {"kind": "template", "id": t["id"]}

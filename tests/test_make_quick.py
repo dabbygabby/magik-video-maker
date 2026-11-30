@@ -16,7 +16,7 @@ from reelgen import camera_height, scriptgen
 from reelgen.studio import make_nodes, make_run, stories, story_storyboard, tasks
 
 PREP = list(make_run.PREP_NODES)
-QUICK_ALL = [*PREP, "storyboard", "restage", "shots", "sound_mix", "assemble", "render"]
+QUICK_ALL = [*PREP, "storyboard", "restage", "shots", "sound_mix", "assemble", "line_check", "render"]
 AFTER_PLAN = ("plan_drawings", "prop_sides", "set_heights", "set_heights_late", "heights", "shots_redo")
 
 
@@ -44,7 +44,7 @@ def test_a_quick_graph_has_no_drawing_after_the_plan(quick):
     w = {n: node.waits for n, node in graph.items()}
     assert set(w["storyboard"]) == {"kit_plan", "voices", "cast", "sets", "props"}   # planned on what is drawn
     assert w["restage"] == ["storyboard"] and w["shots"] == ["restage"]
-    assert set(w["assemble"]) == {"shots", "restage", "sound_mix", "cast"} and w["render"] == ["assemble"]
+    assert set(w["assemble"]) == {"shots", "restage", "sound_mix", "cast"} and w["line_check"] == ["assemble"] and w["render"] == ["line_check"]
     assert all(graph[n].step == make_run.STEP_OF[n] for n in graph)
 
 

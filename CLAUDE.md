@@ -405,10 +405,27 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > analysed templates (`wave_templates`, `wave_template_min_x`), plan angles with the pool, and read back every made reel
 > (`story_readback`, `readback.json`). First blind test: the creator picked the new room's script.
 
+> Decided 2026-11-29 (Kallaway's methods, ADR 0052, `docs/kallaway-methods.md`, from `reports/kallaway-study.md`, 207
+> reels; phases 0-1 published as rulebook v36 after winning a blind test 3 of 3; phase 2, story beats, as v37 after its first set lost and was trimmed to 5 rules, then won 2 of 3 and tied 1 (v38 fixed its but/so rule's words per language); phase 3, the picture, as v39 after winning 2 of 3 on copies of made stories: body-part inserts (`about: "<id>:feet|hands|eyes"`), and a per-line picture check (`reelgen/line_check.py`) that Make it runs before the render, redrawing a key line's shot once when its drawing misses what matters; phase 4's cast rule lost 0 of 3 and was dropped, sound was already covered; each later phase only after its own): his methods enter phase by phase (0 ground, 1 opening, 2 story beats, 3 picture, 4 characters and sound, 5 the
+> loop) as rulebook rules of a new source `advice` (`craft.*`, should, switchable), ranked under the creator's rules and
+> the copied reel's analysis (they now reach template stories too, under the template), graded as `K:` items that never
+> fail a draft alone, each phase kept only if it wins a blind test (`craft_on` compare switch). Not taken: numbers in
+> every hook, 1.5-2 s cuts on horror, comment-keyword asks, posting volume.
+
 > Decided 2026-11-29 (drawings that never flip): a character drawing whose root says `data-mirror="never"` (letters
 > or a logo on it, like SpeakEZ's "E Z" eyes) always shows as drawn: `reelgen/mirror.py` turns every facing "left" its
 > shots give it (on the character or in a turn) into "right", in the plan before staging and again in the composer.
 > The mark travels with the file, so library copies and reused casts keep it. Other characters flip as before.
+
+> Decided 2026-11-30 (the loop, ADR 0053, phase 5 of docs/kallaway-methods.md): our own numbers pick the templates
+> (`reelgen/loop.py`). The story page marks a reel posted (links + date; archived stories count). A channel's usual is
+> the median Instagram sends per 1,000 of its last 20 posts with 500+ viewers; a post at `remake_min_x` (2.5) with its
+> lower bound above the usual is a winner, flagged on the scoreboard, and its button reads it into an `own: true`
+> template, whose remake the weekly plan and waves must propose from `remake_after_days` (60) after it went up, never
+> within `remake_min_gap_days` (14) of its last use. Template uses are worked out from the files (stories, live or
+> archived, joined to posts); after 2 judged takes below the usual a template rests 30 days (`templates.for_story`
+> skips it). Takes, wave angles and weekly ideas carry a `pull` (everyone / most / niche + why), graded on the scoreboard
+> after 7 days. News: the finder and the weekly plan rank by how new an item is and how many rivals covered it first.
 
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search

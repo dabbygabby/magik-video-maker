@@ -29,6 +29,8 @@ from reelgen.stages.s3_words import build_sentences
 from reelgen.studio import stories, story_audio
 from reelgen.studio.schemas import (
     ShotCamera,
+    LineCheck,
+    LineCheckSummary,
     ShotLine,
     StoryboardActor,
     StoryboardPart,
@@ -269,7 +271,42 @@ def _actor_drawing(bc: dict | None, cid: str, pose: str, view: str) -> tuple[str
     return rel, (float(vb[0]), float(vb[1])), (float(gr[0]), float(gr[1]))
 
 
-def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: list[dict[str, Any]]) -> StoryboardShot:
+def _read_line_check(pdir: Path) -> dict[str, Any] | None:
+    """The part's line_check.json (per-line picture check), or None when missing or malformed."""
+    try:
+        data = stories.read_json(pdir / "line_check.json")
+    except Exception:
+        return None
+    return data if isinstance(data, dict) and isinstance(data.get("lines"), list) else None
+
+
+def _check_for(ln: dict[str, Any], checks: list[dict[str, Any]]) -> LineCheck | None:
+    """The check of one line: matched on scene + line index, else on scene + text."""
+    for c in checks:
+        if not isinstance(c, dict) or c.get("scene") != ln.get("scene"):
+            continue
+        same = ("line" in c and c.get("line") == ln.get("i")) or (
+            "line" not in c and c.get("text") and c.get("text") == ln.get("hinglish"))
+        if same and c.get("verdict") in ("yes", "partly", "no"):
+            return LineCheck(verdict=c["verdict"], shows=str(c.get("shows") or ""),
+                             missing=str(c.get("missing") or ""), fix=str(c.get("fix") or "none"))
+    return None
+
+
+def _line_check_summary(data: dict[str, Any] | None) -> LineCheckSummary | None:
+    if not data:
+        return None
+    sm = data.get("summary") if isinstance(data.get("summary"), dict) else {}
+    try:
+        return LineCheckSummary(made_at=str(data.get("made_at") or ""), yes=int(sm.get("yes", 0)),
+                                partly=int(sm.get("partly", 0)), no=int(sm.get("no", 0)),
+                                key_no=int(sm.get("key_no", 0)))
+    except (TypeError, ValueError):
+        return None
+
+
+def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: list[dict[str, Any]],
+               checks: list[dict[str, Any]] | None = None) -> StoryboardShot:
     chars = {c["id"]: c for c in bible.get("characters") or []}
     settings = {s["id"]: s for s in bible.get("settings") or []}
     lib = bible.get("props") or {}
@@ -342,7 +379,8 @@ def _shot_view(job_id: str, shot: dict[str, Any], bible: dict[str, Any], lines: 
         setting_name=setting.get("name", ""), angle=angle, framing=shot.get("framing", ""),
         transition_in=shot.get("transition_in", ""), camera=camera, set=_file(job_id, svg), actors=actors,
         props=props, held=held, beat=shot.get("beat", ""), subject=subject, camera_height=h,
-        lines=[ShotLine(speaker=ln.get("speaker", "narrator"), hinglish=ln.get("hinglish", ""))
+        lines=[ShotLine(speaker=ln.get("speaker", "narrator"), hinglish=ln.get("hinglish", ""),
+                         check=_check_for(ln, checks or []))
                for ln in lines if float(ln.get("start", 0)) < end and float(ln.get("end", 0)) > start])
 
 
@@ -359,8 +397,9 @@ def storyboard_view(story_id: str) -> StoryStoryboard:
         lines = stories.read_json(pdir / "lines.json")
         lines = lines if isinstance(lines, list) else []
         shots, version, checks = [], None, []
+        lc = _read_line_check(pdir)
         if isinstance(plan, dict) and isinstance(bible, dict):
-            shots = [_shot_view(job_id, s, bible, lines) for s in plan.get("shots") or []]
+            shots = [_shot_view(job_id, s, bible, lines, lc["lines"] if lc else None) for s in plan.get("shots") or []]
             version = plan.get("rulebook_version")
             # measured against the rulebook version it was planned with; a part planned before any gets the newest
             checks = rule_checks.storyboard_checks(plan, plan.get("reel_kind"), version, lines=lines)
@@ -368,5 +407,6 @@ def storyboard_view(story_id: str) -> StoryStoryboard:
             part=n, title=p.get("title", ""),
             duration=float(env["duration"]) if isinstance(env, dict) and env.get("duration") is not None else None,
             audio=None if estimated else (_url(pdir / "audio.wav") or _url(pdir / "audio_voice.wav")),
-            estimated=estimated, shots=shots, rulebook_version=version, checks=checks))
+            estimated=estimated, shots=shots, rulebook_version=version, checks=checks,
+            line_check=_line_check_summary(lc)))
     return StoryStoryboard(parts=out)

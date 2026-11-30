@@ -51,6 +51,11 @@ def direct_answer():
             "send_reason": "so_you", "takeaway": "", "promise": "p", "pull": "u", "hud": {"label": "", "total": 0}}
 
 
+# the teacher's guess-the-ending read (craft.ending-not-obvious, rulebook v37) runs while that rule is published
+GUESS = {"guess": "it was all a dream", "sure": "maybe"}
+MATCH = {"same": False, "why": "w"}
+
+
 class Seq:
     def __init__(self, answers):
         self.answers, self.calls = answers, []
@@ -79,7 +84,7 @@ def test_rewrites_from_the_judges_notes_keeps_the_best_round_and_directs(tmp_pat
         "room_punchup": [punch, punch], "room_pick": [pick, pick],
         "room_viewer": [viewer(5, swiped=3), viewer(6), viewer(8), viewer(8)],
         "room_vs_winner": [winner("no"), winner("almost")],
-        "room_direct": [direct_answer()]})
+        "room_direct": [direct_answer()], "room_guess": [GUESS] * 3, "room_guess_match": [MATCH] * 3})
     monkeypatch.setattr(common, "llm", lambda cfg, s: fake)
     inp = run.room_input(story, "a guy who codes with Claude", "brief", KIND)
     out = run.write_script(story, CFG, inp, None, lambda m: None)
@@ -106,7 +111,7 @@ def test_stops_after_a_passing_first_round(tmp_path, monkeypatch):
     fake = Seq({"room_write": [words()], "room_punchup": [{"moments": [{"line": n, "options": ["a", "b"]}
                                                                         for n in (1, 4, 5)]}],
                 "room_pick": [pick], "room_viewer": [viewer(8), viewer(9)], "room_vs_winner": [winner("yes")],
-                "room_direct": [direct_answer()]})
+                "room_direct": [direct_answer()], "room_guess": [GUESS] * 3, "room_guess_match": [MATCH] * 3})
     monkeypatch.setattr(common, "llm", lambda cfg, s: fake)
     bible = {"characters": [{"id": "kabir", "name": "Kabir"}, {"id": "claude", "name": "Claude"}]}
     out = run.write_script(story, CFG, run.room_input(story, "b", "brief", KIND), bible, lambda m: None)

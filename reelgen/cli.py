@@ -1238,5 +1238,38 @@ def rig(
     console.print(f"{done} of {len(reports)} rigged; see library/cast/<id>/rig_report.json for the reasons.")
 
 
+@app.command("line-check")
+def line_check_cmd(story: str = typer.Argument(..., help="Studio story id; every made part is checked.")) -> None:
+    """Does each spoken line's picture show what the line says? One still per line, a vision model judges it."""
+    from reelgen import line_check
+    from reelgen.job import WORK
+    load_env()
+    console = Console()
+    cfg = load_config()
+    parts = sorted(WORK.glob(f"{story}-p[0-9]*"))
+    parts = [p for p in parts if p.is_dir()]
+    if not parts:
+        console.print(f"[red]There is no part folder for {story!r}[/red]")
+        raise typer.Exit(1)
+    for jd in parts:
+        if not (jd / f"{jd.name}.mp4").is_file():
+            console.print(f"[yellow]{jd.name}: no rendered video, skipped[/yellow]")
+            continue
+        try:
+            res = line_check.check(jd, cfg, step=lambda m: console.print(f"[dim]{m}[/dim]", highlight=False))
+        except (FileNotFoundError, StageError) as e:
+            console.print(f"[red]{jd.name}: {e}[/red]")
+            continue
+        console.print(f"[bold]{jd.name}[/bold]")
+        for r in res["lines"]:
+            row = f"{r['t']:6.2f}s  {r['verdict']:<6}  {r['beat'] or '-':<7}  {r['text'][:60]}"
+            if r["verdict"] != "yes":
+                row += f"  -> {r['missing']}"
+            console.print(row, highlight=False, markup=False)
+        s = res["summary"]
+        console.print(f"yes {s['yes']}, partly {s['partly']}, no {s['no']} (key lines: {s['key_no']})", highlight=False)
+
+
 if __name__ == "__main__":
     app()
+

@@ -6,7 +6,48 @@ export interface TemplateBeat {
   on_screen: string;
 }
 
+export interface TemplateUse {
+  story: string;
+  title: string;
+  archived: boolean;
+  channel: string | null;
+  made_at: string | null;
+  posted: boolean;
+  post: { channel: string; id: string; title: string } | null;
+  posted_at: string | null;
+  per_1k: number | null;
+  x: number | null;
+  state: string | null;
+  viewers?: number | null;
+  pull?: { level: "everyone" | "most" | "niche"; why: string } | null;
+}
+
+export interface TemplateLoop {
+  uses: TemplateUse[];
+  takes: number;
+  posted: number;
+  mean_x: number | null;
+  rest: { resting: boolean; until: string | null; text: string };
+  remake: { own: boolean; due: boolean; from: string | null; text: string };
+  available: boolean;
+}
+
+export interface TemplateFromPost {
+  channel: string;
+  post: string;
+  story: string | null;
+  posted_at: string | null;
+  per_1k: number | null;
+  usual: number | null;
+  x: number | null;
+  state: string;
+  read_at: string;
+}
+
 export interface Template {
+  own?: boolean;
+  from_post?: TemplateFromPost;
+  loop?: TemplateLoop;
   id: string;
   url: string;
   name: string;

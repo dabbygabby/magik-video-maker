@@ -52,6 +52,37 @@ TEMPLATE_WINNER_SCHEMA = {
     "properties": {**WINNER_SCHEMA["properties"], "copied": {"type": "array", "items": {"type": "string"}}}}
 
 
+GUESS_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["guess", "sure"],
+                "properties": {"guess": {"type": "string"},
+                               "sure": {"type": "string", "enum": ["sure", "maybe", "no idea"]}}}
+MATCH_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["same", "why"],
+                "properties": {"same": {"type": "boolean"}, "why": {"type": "string"}}}
+
+
+def _rule_in_force(cfg: dict, rid: str) -> bool:
+    from reelgen.scriptgen import strengths_of
+    return rid in strengths_of(cfg)
+
+
+def guess_ending(story: str, cfg: dict, inp: dict, words: dict) -> dict | None:
+    """A teacher's check (craft.ending-not-obvious): a fresh viewer reads the first half and guesses the ending, then a
+    second read says whether the real ending is that guess. None when the script is too short to split."""
+    lines = words.get("lines") or []
+    end = next((i for i in range(len(lines) - 1, -1, -1) if lines[i].get("beat") == "punchline"), len(lines) - 1)
+    if end < 3:
+        return None
+    upto = max(2, (end + 1) // 2)
+    m, _ = common.model_for(cfg, "judge")
+    llm = common.llm(cfg, story)
+    g = llm.ask("room_guess", {"audience": common.audience(cfg, inp), "setting": common.setting_text(words),
+                               "lines": common.lines_text({**words, "lines": lines[:upto]})},
+                schema=GUESS_SCHEMA, model=m, effort="low", max_tokens=3000)
+    r = llm.ask("room_guess_match", {"guess": g["guess"],
+                                     "ending": common.lines_text({**words, "lines": lines[max(0, end - 1):end + 1]})},
+                schema=MATCH_SCHEMA, model=m, effort="low", max_tokens=2000)
+    return {"upto": upto, "guess": g["guess"], "sure": g["sure"], "same": bool(r["same"]), "why": r["why"]}
+
+
 def _viewer_validator(words: dict):
     n = len(words.get("lines") or [])
 
@@ -119,36 +150,53 @@ def _analyst_grades(story: str, cfg: dict, inp: dict, words: dict, model, analys
 
 def judge_round(story: str, cfg: dict, inp: dict, words: dict, model: dict | None, round_no: int) -> dict:
     reads = int(cfg.get("room_viewer_reads", 2))
+    guessing = _rule_in_force(cfg, "craft.ending-not-obvious")
+    chain = _rule_in_force(cfg, "craft.story-question-chain")
     analyses: dict = {}
     if common.template_mode(inp):
         from reelgen.room import analyst_room
         analyses = analyst_room.analyses_of(_model_id(model), cfg)
     if analyses:
         from reelgen import analysts
-        with ThreadPoolExecutor(max_workers=reads + 1) as ex:
+        with ThreadPoolExecutor(max_workers=reads + 2) as ex:
             vf = [ex.submit(viewer, story, cfg, inp, words) for _ in range(reads)]
             af = ex.submit(_analyst_grades, story, cfg, inp, words, model, analyses)
+            gf = ex.submit(guess_ending, story, cfg, inp, words) if guessing else None
             views = [f.result() for f in vf]
             grades = af.result()
+            guess = gf.result() if gf else None
         m = round(mean(v["score"] for v in views), 2) if views else 0.0
         swiped = any(v.get("swiped_at") is not None for v in views)
         out = {"round": round_no, "viewer": views, "analysts": grades, "winner": {}, "mean": m,
                "analyst_mean": analysts.mean_score(grades), "swiped": swiped,
                "passed": m >= cfg.get("room_pass_score", 7) and not swiped and analysts.passed(grades, cfg)
                and not any((g or {}).get("copied") for g in grades.values())}
+        _craft_reads(out, guess, chain)
         common.write(story, f"judged_r{round_no}.json", out)
         return out
-    with ThreadPoolExecutor(max_workers=reads + 1) as ex:
+    with ThreadPoolExecutor(max_workers=reads + 2) as ex:
         vf = [ex.submit(viewer, story, cfg, inp, words) for _ in range(reads)]
         wf = ex.submit(vs_winner, story, cfg, inp, words, model)
+        gf = ex.submit(guess_ending, story, cfg, inp, words) if guessing else None
         views = [f.result() for f in vf]
         winner = wf.result()
+        guess = gf.result() if gf else None
     m = round(mean(v["score"] for v in views), 2) if views else 0.0
     swiped = any(v.get("swiped_at") is not None for v in views)
     out = {"round": round_no, "viewer": views, "winner": winner, "mean": m, "swiped": swiped,
            "passed": m >= cfg.get("room_pass_score", 7) and not swiped and not winner.get("copied")}
+    _craft_reads(out, guess, chain)
     common.write(story, f"judged_r{round_no}.json", out)
     return out
+
+
+def _craft_reads(out: dict, guess: dict | None, chain: bool) -> None:
+    """A teacher's reads, recorded next to the judges' (they never decide `passed`: ADR 0052): the guess at the
+    ending, and whether the viewers' "losing" lines go into the notes (the question chain)."""
+    if guess:
+        out["guess"] = guess
+    if chain:
+        out["chain"] = True
 
 
 def notes(judged: dict) -> str:
@@ -169,6 +217,16 @@ def notes(judged: dict) -> str:
     for i, v in enumerate(views, 1):
         if v.get("biggest_fix"):
             out.append(f"Viewer {i}'s biggest fix: {v['biggest_fix']}")
+    if judged.get("chain"):
+        losing = [f"- line {n}: {ln.get('note', '')}" for v in views for n, ln in enumerate(v.get("lines") or [], 1)
+                  if ln.get("tag") == "losing"]
+        if losing:
+            out.append("Lines where a viewer started losing interest:\n" + "\n".join(losing))
+    g = judged.get("guess")
+    if g and g.get("same"):
+        out.append(f"A fresh viewer read only lines 1-{g['upto']} and guessed the ending: \"{g['guess']}\". That is "
+                   "how it ends. Make the payoff something they would not predict that still follows from what came "
+                   "before.")
     w = judged.get("winner") or {}
     grades = judged.get("analysts") or {}
     if grades:

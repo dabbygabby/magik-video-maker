@@ -1,5 +1,5 @@
 {
- "version": 35,
+ "version": 39,
  "note": "",
  "sections": {
   "s0_hooks.our-numbers": {
@@ -398,6 +398,85 @@
    "step": "storyboard",
    "title": "Touches: small extras code draws on a shot (config shot_touches: set)",
    "joiner": "\n"
+  },
+  "room_t_write.craft": {
+   "prompt": "room_t_write",
+   "step": "script",
+   "title": "On a template: a teacher's methods",
+   "header": "## Methods from a teacher of short-form video\nUse each where it fits this story. They rank last: where the template's skeleton, the analysts' must-keep lists or the rules above say otherwise, follow those.",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_write.craft": {
+   "prompt": "room_write",
+   "step": "script",
+   "title": "Writers' room: a teacher's methods",
+   "header": "## Methods from a teacher of short-form video\nUse each where it fits this story. They rank last: where the winning reel or the rules above say otherwise, follow those.",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_t_takes.craft": {
+   "prompt": "room_t_takes",
+   "step": "script",
+   "title": "On templates, the takes: a teacher's methods",
+   "header": "## Methods from a teacher of short-form video (they rank below the templates)",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_direct.craft": {
+   "prompt": "room_direct",
+   "step": "script",
+   "title": "Direction: a teacher's methods",
+   "header": "## Methods from a teacher of short-form video\nUse each where it fits this story. They rank last: where the template's pictures or the rules above say otherwise, follow those.",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "s0_hooks.craft": {
+   "prompt": "s0_hooks",
+   "step": "hooks",
+   "title": "Hooks: a teacher's methods",
+   "header": "### Methods from a teacher of short-form video (they rank below every rule above)",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "s5_plan_script.craft": {
+   "prompt": "s5_plan_script",
+   "step": "storyboard",
+   "title": "Storyboard: a teacher's methods",
+   "header": "## Methods from a teacher of short-form video (they rank below every rule above)",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "s0_script.craft": {
+   "prompt": "s0_script",
+   "step": "script",
+   "title": "Script: a teacher's methods",
+   "header": "### Methods from a teacher of short-form video (they rank below every rule above)",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_viewer.craft": {
+   "prompt": "room_viewer",
+   "step": "script",
+   "title": "Viewer reads: a teacher's checks",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "room_cast.craft": {
+   "prompt": "room_cast",
+   "step": "cast",
+   "title": "Writers' room cast: a teacher's methods",
+   "header": "## Methods from a teacher of short-form video (they rank below everything above)",
+   "joiner": "\n",
+   "after": "\n\n"
+  },
+  "s4_bible.craft": {
+   "prompt": "s4_bible",
+   "step": "cast",
+   "title": "Bible: a teacher's methods",
+   "header": "## Methods from a teacher of short-form video (they rank below everything above)",
+   "joiner": "\n",
+   "after": "\n\n"
   }
  },
  "groups": {
@@ -8716,6 +8795,495 @@
      "version": 35,
      "date": "2026-11-28",
      "change": "Added: Writers: whole spoken sentences, no rule lists, every line understood on first hearing (creator, 28 Nov)"
+    }
+   ]
+  },
+  {
+   "id": "craft.hook-triple",
+   "title": "Triple hook: context, lean, snapback",
+   "source": "advice",
+   "evidence": "Kallaway teaches it in DZZ-Lj6uwM5 (Jun 2026, 569K plays, 23.6x his usual) and its remake De_5mQ0R8PE (Oct, 1.36M, 17.6x, his biggest reel). reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026). His advice, not measured by us: rank it below the template.",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 10,
+     "text": "- **Triple hook.** In about the first 5 seconds the opening does three things, in this order. **Context:** the first line says plainly what this is about (who, where, the situation), at the front of the sentence, with no riddle to solve first. **Lean:** one detail that makes the viewer curious in that direction (a threat, a want, a strange fact). **Snapback:** a turn against what they now expect, so they need the rest."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 10,
+     "text": "- **Triple hook.** In about the first 5 seconds the opening does three things, in this order. **Context:** the first line says plainly what this is about (who, where, the situation), at the front of the sentence, with no riddle to solve first. **Lean:** one detail that makes the viewer curious in that direction (a threat, a want, a strange fact). **Snapback:** a turn against what they now expect, so they need the rest."
+    },
+    {
+     "section": "s0_hooks.craft",
+     "order": 10,
+     "text": "- **Triple hook.** In about the first 5 seconds the opening does three things, in this order. **Context:** the first line says plainly what this is about (who, where, the situation), at the front of the sentence, with no riddle to solve first. **Lean:** one detail that makes the viewer curious in that direction (a threat, a want, a strange fact). **Snapback:** a turn against what they now expect, so they need the rest."
+    },
+    {
+     "section": "room_t_takes.craft",
+     "order": 10,
+     "text": "- **The hook's three moves.** In `map`, name the hook's context (what it is about), its lean (what makes the viewer curious) and its snapback (the turn against what they expect)."
+    }
+   ],
+   "history": [
+    {
+     "version": 36,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 1: the opening (ADR 0052, docs/kallaway-methods.md). Won the blind test 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": "craft.hook-contrast",
+   "title": "Contrast between the start and the end",
+   "source": "advice",
+   "evidence": "Kallaway, DbQgNloOigA (Jul 2026, 267K, 5.7x): he calls the gap the most important part of a hook. His own breakouts carry a number in the hook less often (27 %) than his ordinary reels (38 %), so the gap matters, not the number. reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 20,
+     "text": "- **Contrast.** The hook states or implies the gap between where this starts and where it ends (safe → hunted, nobody → the one everyone calls, a normal night → the last one). The clearer the gap, the harder it is to scroll past. Use a number only when the story really has one."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 20,
+     "text": "- **Contrast.** The hook states or implies the gap between where this starts and where it ends (safe → hunted, nobody → the one everyone calls, a normal night → the last one). The clearer the gap, the harder it is to scroll past. Use a number only when the story really has one."
+    },
+    {
+     "section": "s0_hooks.craft",
+     "order": 20,
+     "text": "- **Contrast.** The hook states or implies the gap between where this starts and where it ends (safe → hunted, nobody → the one everyone calls, a normal night → the last one). The clearer the gap, the harder it is to scroll past. Use a number only when the story really has one."
+    }
+   ],
+   "history": [
+    {
+     "version": 36,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 1: the opening (ADR 0052, docs/kallaway-methods.md). Won the blind test 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": "craft.hook-desire",
+   "title": "Desire hook: lead with what the viewer wants",
+   "source": "advice",
+   "evidence": "Kallaway, Dac3WJ-Ov3b (Jul 2026, 273K, 10.5x) and its remake Dfc59rPsETD (Nov, 444K, 6.4x). reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 30,
+     "text": "- **Desire hook.** When the story has a want the viewer shares (to be safe at home, to be believed, to be left alone, to get rich), let the `sharper` or the `stranger` opening lead with that want, tied to a person like the viewer, and that it is about to go wrong, instead of a teaser."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 30,
+     "text": "- **Desire hook.** When the story has a want the viewer shares (to be safe at home, to be believed, to be left alone, to get rich), let one of the openings lead with that want, tied to a person like the viewer, and that it is about to go wrong, instead of a teaser."
+    },
+    {
+     "section": "s0_hooks.craft",
+     "order": 30,
+     "text": "- **Desire hook.** When the story has a want the viewer shares (to be safe at home, to be believed, to be left alone, to get rich), let one of the openings lead with that want, tied to a person like the viewer, and that it is about to go wrong, instead of a teaser."
+    }
+   ],
+   "history": [
+    {
+     "version": 36,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 1: the opening (ADR 0052, docs/kallaway-methods.md). Won the blind test 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": "craft.hook-lock-in",
+   "title": "Lock-in: the lines after the hook confirm it",
+   "source": "advice",
+   "evidence": "Kallaway, DcqiQesO_R9 (Aug 2026, 909K, 21.3x) and its remake DfzlY0XMeeN (Nov, 194K, 3.4x): the most underrated part of a script, he says. Our own SpeakEZ curves agree (retention.r2: the second line that answers the hook lost 22 % by 10 s, others 41-53 %). reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 40,
+     "text": "- **Lock-in.** The two or three lines right after the hook confirm its promise and raise it: proof that the threat is real, the first sign the want is in danger, the claim made concrete. No backstory, no new thread and no setting-up before the story has proved its hook."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 40,
+     "text": "- **Lock-in.** The two or three lines right after the hook confirm its promise and raise it: proof that the threat is real, the first sign the want is in danger, the claim made concrete. No backstory, no new thread and no setting-up before the story has proved its hook."
+    },
+    {
+     "section": "s0_hooks.craft",
+     "order": 40,
+     "text": "- **Lock-in.** The two or three lines right after the hook confirm its promise and raise it: proof that the threat is real, the first sign the want is in danger, the claim made concrete. No backstory, no new thread and no setting-up before the story has proved its hook."
+    }
+   ],
+   "history": [
+    {
+     "version": 36,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 1: the opening (ADR 0052, docs/kallaway-methods.md). Won the blind test 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": "craft.hook-card",
+   "title": "The card says what the first line says",
+   "source": "advice",
+   "evidence": "Kallaway, DY4l4A5u4UG (May 2026, 149K, 5.8x): text first, people read faster than they listen. On 80 % of his reels the frame-0 text says what the first line says, breakouts and ordinary alike: it is his floor, not what makes a breakout. reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 50,
+     "text": "- **The card and the first line make one claim.** An opening's `card` says the same thing as its first line, shorter and bolder: never a second idea or a different moment. Many viewers read before they listen, so for them the card is the hook. A number on the card must be said, as digits, in that opening's line."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 50,
+     "text": "- **The card and the first line make one claim.** An opening's `card` says the same thing as its first line, shorter and bolder: never a second idea or a different moment. Many viewers read before they listen, so for them the card is the hook. A number on the card must be said, as digits, in that opening's line."
+    }
+   ],
+   "history": [
+    {
+     "version": 36,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 1: the opening (ADR 0052, docs/kallaway-methods.md). Won the blind test 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": "craft.picture-first-two-seconds",
+   "title": "The first two seconds show the first line",
+   "source": "advice",
+   "evidence": "Kallaway's 'visual stun gun' and the stimulation step of his dopamine ladder (DY4l4A5u4UG, DaiCxAkOpNb, Jul 2026, 1.3M, 50x): what the first 2 seconds show decides more than the words. reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_direct.craft",
+     "order": 10,
+     "text": "- **The first two seconds.** The first line's `picture` shows its subject doing or facing what the line says, already moving at the first frame and readable on a phone (a face or the thing itself, big): never an empty establishing view, a fade from black or a title over nothing."
+    },
+    {
+     "section": "s5_plan_script.craft",
+     "order": 10,
+     "text": "- **The first two seconds.** The first shot shows the first line's subject doing or facing what the line says, moving from the first frame and close enough to read on a phone: no empty wide shot, no slow fade from black."
+    }
+   ],
+   "history": [
+    {
+     "version": 36,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 1: the opening (ADR 0052, docs/kallaway-methods.md). Won the blind test 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": "craft.picture-alignment",
+   "title": "Card, first line and first picture say one thing",
+   "source": "advice",
+   "evidence": "Kallaway's hook alignment (DY4l4A5u4UG, De_5mQ0R8PE): the spoken, written and visual hooks must agree. reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "placements": [
+    {
+     "section": "room_direct.craft",
+     "order": 20,
+     "text": "- **One hook, three ways.** The hook card, the first line and the first picture say the same thing at the same moment: the picture shows what the card claims, not another moment of the story."
+    }
+   ],
+   "history": [
+    {
+     "version": 36,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 1: the opening (ADR 0052, docs/kallaway-methods.md). Won the blind test 3 of 3."
+    }
+   ]
+  },
+  {
+   "id": "craft.story-intensifier",
+   "title": "The intensifier: the hook's question gets worse by 15 s",
+   "source": "advice",
+   "evidence": "Kallaway's triple loop, DeaG6ajs8Mf (Oct 2026, 211K, 4.6x): hook loop, intensifier, re-hook; the intensifier is the one people skip, he says. reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 37,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 2: story beats, trimmed after a first blind test lost (ADR 0052, docs/kallaway-methods.md). Won 2 of 3, tied 1."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 70,
+     "text": "- **The intensifier.** Within about 15 seconds, one line makes the hook's question worse: a detail that doubles the threat, the stakes or the strangeness, so a viewer who was curious is now hooked. Tag that line `intensify` (one line at most, never the first or the last). Later, about halfway, a re-hook reopens the story as the first questions fade."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 70,
+     "text": "- **The intensifier.** Within about 15 seconds, one line makes the hook's question worse: a detail that doubles the threat, the stakes or the strangeness, so a viewer who was curious is now hooked. Tag that line `intensify` (one line at most, never the first or the last). Later, about halfway, a re-hook reopens the story as the first questions fade."
+    },
+    {
+     "section": "s0_script.craft",
+     "order": 70,
+     "text": "- **The intensifier.** Within about 15 seconds, one line makes the hook's question worse: a detail that doubles the threat, the stakes or the strangeness, so a viewer who was curious is now hooked. Later, about halfway, a `rehook` reopens the story as the first questions fade."
+    },
+    {
+     "section": "room_direct.craft",
+     "order": 30,
+     "text": "- **The intensifier.** A line tagged `intensify` is a turn: its picture shows something new the moment it is said (the detail it names, a face reacting, a closer cut)."
+    }
+   ]
+  },
+  {
+   "id": "craft.story-question-chain",
+   "title": "Each line answers the last question and raises the next",
+   "source": "advice",
+   "evidence": "Kallaway, DgJoQL2BlwV (Nov 2026, 179K, 4.6x). reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 37,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 2: story beats, trimmed after a first blind test lost (ADR 0052, docs/kallaway-methods.md). Won 2 of 3, tied 1."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 80,
+     "text": "- **A chain of questions.** Every line answers the question the line before left in the viewer's head, or sharpens it, and leaves a new one. A line that does neither is cut or rewritten."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 80,
+     "text": "- **A chain of questions.** Every line answers the question the line before left in the viewer's head, or sharpens it, and leaves a new one. A line that does neither is cut or rewritten."
+    },
+    {
+     "section": "s0_script.craft",
+     "order": 80,
+     "text": "- **A chain of questions.** Every line answers the question the line before left in the viewer's head, or sharpens it, and leaves a new one. A line that does neither is cut or rewritten."
+    },
+    {
+     "section": "room_viewer.craft",
+     "order": 10,
+     "text": "- **Lines that go nowhere.** Tag \"losing\" any line that answered nothing you were wondering and gave you nothing new to wonder, and say so in its note (\"no new question\")."
+    }
+   ]
+  },
+  {
+   "id": "craft.story-but-so",
+   "title": "But and so, never \"and then\"",
+   "source": "advice",
+   "evidence": "South Park's rule as Kallaway teaches it, DYXFMXYuqxH (May 2026, 101K plays, 30 shares per 1,000, his second-most-shared rate). Our own `script.real-turns` says the same for the classic writer; this brings it to the writers' room. reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 37,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 2: story beats, trimmed after a first blind test lost (ADR 0052, docs/kallaway-methods.md). Won 2 of 3, tied 1."
+    },
+    {
+     "version": 38,
+     "date": "2026-11-29",
+     "change": "Edited: Fix: the but/so rule names each language's own linking words ({{turn_words}}), not Hinglish ones in every language."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 90,
+     "text": "- **But and so, never \"and then\".** Each beat joins the last with a *but* (something goes against it) or a *so* (it causes the next), in this language's own linking words ({{turn_words}}). A beat that only follows the last in time (\"and then\") is a beat to rebuild."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 90,
+     "text": "- **But and so, never \"and then\".** Each beat joins the last with a *but* (something goes against it) or a *so* (it causes the next), in this language's own linking words ({{turn_words}}). A beat that only follows the last in time (\"and then\") is a beat to rebuild."
+    },
+    {
+     "section": "s0_script.craft",
+     "order": 90,
+     "text": "- **But and so, never \"and then\".** Each beat joins the last with a *but* (something goes against it) or a *so* (it causes the next), in this language's own linking words ({{turn_words}}). A beat that only follows the last in time (\"and then\") is a beat to rebuild."
+    }
+   ]
+  },
+  {
+   "id": "craft.ending-not-obvious",
+   "title": "An ending they can't guess",
+   "source": "advice",
+   "evidence": "The validation step of Kallaway's dopamine ladder (DY4l4A5u4UG, May 2026, 149K, 5.8x; DaiCxAkOpNb, Jul, 1.3M, 50x): the answer must be non-obvious. While it is in force, a fresh viewer reads the first half and guesses the ending (judges.guess_ending). reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {
+    "format": [
+     "story",
+     "skit"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 37,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 2: story beats, trimmed after a first blind test lost (ADR 0052, docs/kallaway-methods.md). Won 2 of 3, tied 1."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 100,
+     "text": "- **An ending they can't guess.** The payoff is not the ending a viewer would guess from the hook and the first half. It still follows from what came before: looking back, it could only end this way, but nobody saw it coming."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 100,
+     "text": "- **An ending they can't guess.** The payoff is not the ending a viewer would guess from the hook and the first half. It still follows from what came before: looking back, it could only end this way, but nobody saw it coming."
+    },
+    {
+     "section": "s0_script.craft",
+     "order": 100,
+     "text": "- **An ending they can't guess.** The payoff is not the ending a viewer would guess from the hook and the first half. It still follows from what came before: looking back, it could only end this way, but nobody saw it coming."
+    }
+   ]
+  },
+  {
+   "id": "craft.story-novelty",
+   "title": "New against the known",
+   "source": "advice",
+   "evidence": "Kallaway's illusion of novelty, Db-zJhiuXP3 (Aug 2026, 434K, 12.0x). reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026). Narrowed 29 Nov after the first blind test: as a setup line it slowed an explainer's opening.",
+   "kinds": {
+    "format": [
+     "news"
+    ]
+   },
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 37,
+     "date": "2026-11-29",
+     "change": "Added: A teacher's methods, phase 2: story beats, trimmed after a first blind test lost (ADR 0052, docs/kallaway-methods.md). Won 2 of 3, tied 1."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_t_write.craft",
+     "order": 120,
+     "text": "- **New against the known.** When the news is about something people already believe, the hook line itself sets the new finding against that belief (what everyone thinks, then what is actually true), in one line: never a setup line before the story starts."
+    },
+    {
+     "section": "room_write.craft",
+     "order": 120,
+     "text": "- **New against the known.** When the news is about something people already believe, the hook line itself sets the new finding against that belief (what everyone thinks, then what is actually true), in one line: never a setup line before the story starts."
+    },
+    {
+     "section": "s0_script.craft",
+     "order": 120,
+     "text": "- **New against the known.** When the news is about something people already believe, the hook line itself sets the new finding against that belief (what everyone thinks, then what is actually true), in one line: never a setup line before the story starts."
+    }
+   ]
+  },
+  {
+   "id": "craft.picture-show-the-line",
+   "title": "Every line shows what it says",
+   "source": "advice",
+   "evidence": "Kallaway's comprehension maxing, DclT2X8OLZU (Aug 2026, 421K, 9.7x): what is on screen matches exactly what is said. Our own three failures (the Microsoft quote cards never drawn, the backward feet cropped out on 'ulte', the cowshed voice over a wide of the room). reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 39,
+     "date": "2026-11-30",
+     "change": "Added: A teacher's methods, phase 3: the picture (ADR 0052, docs/kallaway-methods.md). Won 2 of 3 on copies of made stories (reports/compare-picture-result.md)."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_direct.craft",
+     "order": 40,
+     "text": "- **Show the line.** Each line's `picture` shows what the line names, above all on the hook, turns, the intensifier and the reveal: the person it is about, the thing it names, the detail it points at. When the line names a part of someone (her feet, his hands, the eyes) or a small object, its picture is a close insert on that part or object, not a view of the whole room."
+    },
+    {
+     "section": "s5_plan_script.craft",
+     "order": 20,
+     "text": "- **Show the line.** Each shot shows what its line names, above all on the hook, turns and the reveal: the person speaking or spoken about, the thing or the detail named. When a line names a part of someone (feet, hands, eyes) or a small free prop, give that line an insert: a `close_up` whose `about` names it (`\"<character id>:feet\"`, `\":hands\"`, `\":eyes\"`, or the prop's id), never a wide."
+    }
+   ]
+  },
+  {
+   "id": "craft.picture-new-idea-new-picture",
+   "title": "A new idea, a new picture",
+   "source": "advice",
+   "evidence": "Kallaway's own reels change the picture every 1.5-2 s, on each new idea; on horror our analysed winners hold the scare (about 1.6 cuts per 10 s), so the pace stays the template's. reports/kallaway-study.md (all 207 reels of @kallawaymarketing, Jan-Nov 2026).",
+   "kinds": {},
+   "status": "active",
+   "strength": "should",
+   "settings": [],
+   "check": null,
+   "history": [
+    {
+     "version": 39,
+     "date": "2026-11-30",
+     "change": "Added: A teacher's methods, phase 3: the picture (ADR 0052, docs/kallaway-methods.md). Won 2 of 3 on copies of made stories (reports/compare-picture-result.md)."
+    }
+   ],
+   "placements": [
+    {
+     "section": "room_direct.craft",
+     "order": 50,
+     "text": "- **A new idea, a new picture.** A line that brings in something new (a person, a place, an object, a turn) gets a new picture: a cut, a push in, an insert or a card. One picture never holds across two new ideas. How often it changes follows the template's pace: a scare may hold."
+    },
+    {
+     "section": "s5_plan_script.craft",
+     "order": 30,
+     "text": "- **A new idea, a new picture.** When a line brings in something new (a person, a place, an object, a turn), the picture changes with it: a cut, a push in, an insert, or a card on screen. One shot never holds across two new ideas; how often the picture changes still follows the pace rules above (a scare may hold)."
     }
    ]
   }

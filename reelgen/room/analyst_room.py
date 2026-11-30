@@ -117,6 +117,8 @@ def picture_text(script: dict) -> str:
     and sound; per line the speaker, the text and its delivery and picture."""
     out = []
     for part in script.get("parts") or []:
+        if part.get("hook_text"):
+            out.append(f"Hook card (on screen from frame 0): {part['hook_text']}")
         for k, sc in enumerate(part.get("scenes") or [], 1):
             sfx = "; ".join(f"line {f.get('line', 0) + 1}: {f.get('sound')}" for f in sc.get("sfx") or [])
             out.append(f"Scene {k}: {sc.get('place')} (in by {sc.get('transition_in')}); on screen: "

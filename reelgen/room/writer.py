@@ -10,7 +10,7 @@ from reelgen.room import common
 from reelgen.scriptgen import _card_tokens, digit_groups, rule_on, strengths_of, words as _words
 from reelgen.story_length import scale
 
-BEATS = ["", "hook", "turn", "rehook", "item", "point", "punchline", "ask"]
+BEATS = ["", "hook", "turn", "rehook", "item", "point", "punchline", "ask", "intensify"]   # intensify: craft.story-intensifier
 ANGLES = ["pain", "number", "question", "surprise", "claim"]
 CAPTION_SCRIPT = {   # what `text` is written in (it is the caption): language.py's `hinglish` field
     "hinglish": "Roman letters, the way people type Hinglish on WhatsApp (\"Bhai, ye kisne likha?\"), never Devanagari, "
@@ -117,8 +117,88 @@ def script_problems(words: dict, language: str | None) -> list[str]:
     return []
 
 
+# said with every word-count problem, so a cut doesn't break the fragment limit and bounce back (29 Nov 2026: three
+# attempts went cut words -> too many fragments -> too many words)
+_WHOLE_SENTENCES = (" Cut or add whole lines or clauses, and keep every narration sentence whole: at most a fifth of "
+                    "the narration may be short fragments.")
+
+
+def template_seconds_range(cfg: dict, t: dict) -> tuple[int, int]:
+    """The seconds a template story may choose: 0.6x to 1.4x the template's length, inside the auto range."""
+    dur = float(t.get("duration_s") or 30)
+    return (max(min(cfg.get("length_auto_min_s", 20), 8 if dur < 20 else 20), round(0.6 * dur)),
+            min(cfg.get("length_auto_max_s", 120), round(1.4 * dur)))
+
+
+def template_words_range(sec: int, t: dict) -> tuple[int, int]:
+    """The words `sec` seconds hold at the template's pace (-20 % to +10 %)."""
+    pace = float(t.get("pace_wps") or 2.0)
+    return round(sec * pace * 0.8), round(sec * pace * 1.10)
+
+
+def room_words_range(cfg: dict, sec: int) -> tuple[int, int] | None:
+    """The words `sec` seconds hold for a writers'-room story (None when the config has no word numbers)."""
+    sc = scale(cfg, sec)
+    if "script_words_min" not in sc or "part_words_max" not in sc:
+        return None
+    return round(sc["script_words_min"] * (1 - WORDS_SLACK)), round(sc["part_words_max"] * (1 + WORDS_OVER))
+
+
+def fit_seconds(words: dict, lo: int, hi: int, words_for) -> str | None:
+    """When Claude sets the length (the creator didn't), a script whose words don't fit its `seconds` gets, in code,
+    the length nearest to the one it chose that its words fit (30 Nov 2026: three asks in a row kept both the seconds
+    and the words, and the story failed). `words_for(sec)` is the (low, high) word range of a length. Returns the
+    repair it made, or None."""
+    if not isinstance(words, dict):
+        return None
+    total = sum(len(_words(ln.get("text") or "")) for ln in words.get("lines") or [])
+
+    def fits(sec: int) -> bool:
+        r = words_for(sec)
+        return r is None or r[0] <= total <= r[1]
+    cur = words.get("seconds")
+    if isinstance(cur, int) and lo <= cur <= hi and fits(cur):
+        return None
+    ok = [sec for sec in range(int(lo), int(hi) + 1) if fits(sec)]
+    if not ok:
+        return None
+    ref = cur if isinstance(cur, (int, float)) else (lo + hi) / 2
+    best = min(ok, key=lambda sec: (abs(sec - ref), sec))
+    words["seconds"] = best
+    why = str(words.get("seconds_why") or "").rstrip()
+    words["seconds_why"] = f"{why} (Set to {best} s in code so the length fits its {total} words.)".strip()
+    return f"seconds {cur} -> {best} to fit {total} words"
+
+
+def intensify_problems(lines: list[dict]) -> list[str]:
+    """A teacher's intensifier (craft.story-intensifier): one line at most, never the first or the last."""
+    at = [i for i, ln in enumerate(lines or []) if ln.get("beat") == "intensify"]
+    out = []
+    if len(at) > 1:
+        out.append(f"at most one line with beat 'intensify' (found {len(at)})")
+    if at and (at[0] == 0 or at[-1] == len(lines) - 1):
+        out.append("the 'intensify' line can't be the first or the last line")
+    return out
+
+
+def card_number_problems(openings: list[dict]) -> list[str]:
+    """A teacher's card rule (craft.hook-card): a number on an opening's card is said, as digits, in that opening's
+    line, so the card and the voice make one claim."""
+    out = []
+    for o in openings or []:
+        said = set(digit_groups(o.get("line") or ""))
+        unsaid = [n for n in digit_groups(o.get("card") or "") if n not in said]
+        if unsaid:
+            out.append(f"opening '{o.get('angle')}': its card says {unsaid[0]} but its line doesn't; write the number "
+                       "as digits in the line, or drop it from the card")
+    return out
+
+
 def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | None, known_text: str,
                    strengths: dict, language: str | None = None) -> None:
+    if not length_s:
+        fit_seconds(words, cfg.get("length_auto_min_s", 20), cfg.get("length_auto_max_s", 120),
+                    lambda sec: room_words_range(cfg, sec))
     errs: list[str] = script_problems(words, language)
     lines = words.get("lines") or []
     ok_ids = set(cast_ids) | {"narrator"}
@@ -140,6 +220,7 @@ def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | N
     points = sum(1 for ln in lines if ln.get("beat") == "point")
     if points != 1:
         errs.append(f"there must be exactly one line with beat 'point' (found {points})")
+    errs += intensify_problems(lines)
     asks = [ln for ln in lines if ln.get("beat") == "ask"]
     if len(asks) > 1:
         errs.append("at most one 'ask' line")
@@ -155,6 +236,8 @@ def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | N
         n = len(_card_tokens(o.get("card") or ""))
         if not 3 <= n <= 7:
             errs.append(f"opening card '{o.get('card')}' has {n} words; it needs 3 to 7")
+    if rule_on(strengths, "craft.hook-card"):
+        errs += card_number_problems(ops)
     n = len(_card_tokens(words.get("end_card") or ""))
     if not 2 <= n <= 5:
         errs.append(f"end_card has {n} words; it needs 2 to 5")
@@ -181,7 +264,8 @@ def validate_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | N
                 elif total > hi_w:             # the creator set the length: only the lines can change
                     errs.append(f"{need} The creator set the length, so cut at least {total - sc['part_words_max']} "
                                 "words: drop lines that set the scene (time, place, names) or say what the picture "
-                                "already shows, and tighten the rest; keep the quoted lines and the ending.")
+                                "already shows, and tighten the rest; keep the quoted lines and the ending."
+                                + _WHOLE_SENTENCES)
                 else:
                     errs.append(f"{need} The creator set the length, so add at least {sc['script_words_min'] - total} "
                                 "words of story.")
@@ -262,6 +346,8 @@ def template_length_text(cfg: dict, length_s: int | None, t: dict) -> str:
 
 def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s: int | None, t: dict,
                             language: str | None = None, known_text: str = "") -> None:
+    if not length_s:
+        fit_seconds(words, *template_seconds_range(cfg, t), lambda sec: template_words_range(sec, t))
     errs: list[str] = script_problems(words, language)
     lines = words.get("lines") or []
     ok_ids = set(cast_ids) | {"narrator"}
@@ -295,6 +381,7 @@ def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s
     points = sum(1 for ln in lines if ln.get("beat") == "point")
     if points > 1:
         errs.append(f"at most one line with beat 'point' (found {points})")
+    errs += intensify_problems(lines)
 
     ops = words.get("openings") or []
     if [o.get("angle") for o in ops] != T_ANGLES:
@@ -308,6 +395,8 @@ def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s
             errs.append(f"opening card '{card}' has {n} words; it needs 3 to 7 (or \"\" for no card)")
         if not card and (t.get("hook") or {}).get("card"):
             errs.append("the template's hook has a card; every opening needs a card of 3 to 7 words")
+    if rule_on(strengths_of(cfg), "craft.hook-card"):
+        errs += card_number_problems(ops)
     send = (words.get("send_line") or "").strip()
     if ask == "send_text_after":
         n = len(send.split())
@@ -336,18 +425,18 @@ def validate_template_words(words: dict, cast_ids: set[str], cfg: dict, length_s
     seconds = words.get("seconds")
     sec = length_s or seconds
     if not length_s:
-        lo = max(min(cfg.get("length_auto_min_s", 20), 8 if dur < 20 else 20), round(0.6 * dur))
-        hi = min(cfg.get("length_auto_max_s", 120), round(1.4 * dur))
+        lo, hi = template_seconds_range(cfg, t)
         if not isinstance(seconds, int) or not lo <= seconds <= hi:
             errs.append(f"seconds {seconds} must be between {lo} and {hi} (0.6x to 1.4x the template's {dur:.0f} s)")
     if isinstance(sec, int) and sec > 0:
         pace = float(t.get("pace_wps") or 2.0)
         total = sum(len(_words(ln.get("text") or "")) for ln in lines)
-        lo_w, hi_w = round(sec * pace * 0.8), round(sec * pace * 1.10)
+        lo_w, hi_w = template_words_range(sec, t)
         if not lo_w <= total <= hi_w:
             errs.append(f"the script has {total} words; for {sec} seconds at the template's pace of {pace:.2f} words a "
                         f"second it needs {lo_w} to {hi_w}. " + (f"Add at least {lo_w - total} words." if total < lo_w
-                                                                  else f"Cut at least {total - hi_w} words."))
+                                                                  else f"Cut at least {total - hi_w} words.")
+                        + _WHOLE_SENTENCES)
         nums = [x for ln in lines for x in re.findall(r"\S*\d\S*", ln.get("text") or "")]
         known = set(digit_groups(known_text or ""))
         bad = [x for x in nums if not all(g in known for g in digit_groups(x))]

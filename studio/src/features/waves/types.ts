@@ -1,3 +1,4 @@
+import type { IdeaPull } from "@/components/stories/pull-badge";
 export type WaveStatus = "reading" | "planning" | "angles" | "writing" | "scripts_ready" | "failed";
 export type AngleStatus =
   | "planned" | "created" | "story" | "bible" | "script" | "script_ready" | "approved" | "rejected" | "failed"
@@ -78,6 +79,8 @@ export interface WaveAngle {
   premise: string;
   template: string;
   template_name: string;
+  pull?: IdeaPull;
+  remake?: boolean;
   opening: "dialogue" | "narration";
   opening_line: string;
   role: string;

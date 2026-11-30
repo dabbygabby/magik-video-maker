@@ -574,11 +574,13 @@ def _prompt_vars(select: dict, words: dict, bible: dict, duration: float, groups
     }
 
 
-def _measure_heads(job: Job, cfg: dict, bible: dict, face_boxes: dict | None = None) -> dict:
+def _measure_heads(job: Job, cfg: dict, bible: dict, face_boxes: dict | None = None,
+                   part_boxes: dict | None = None) -> dict:
     """Measured head boxes (headless Chrome, ~1 s) keyed by head_key: the character id for standing, "id:pose"
     for the other poses. Poses whose SVG can't be measured keep the bible's stored head_bbox. Falls back to
     estimates on failure. `face_boxes` (a dict) is filled, from the same measurement, with each drawing's face box
-    (brows to mouth), which the closer framing sizes shots on (reelgen/faces.py, rule storyboard.framing-sizes)."""
+    (brows to mouth), which the closer framing sizes shots on (reelgen/faces.py, rule storyboard.framing-sizes);
+    `part_boxes` likewise gets each drawing's hands / feet / eyes boxes (staging.part_boxes) for part inserts."""
     try:
         from reelgen import preview
         svgs, vbs, keys = {}, {}, {}
@@ -609,6 +611,11 @@ def _measure_heads(job: Job, cfg: dict, bible: dict, face_boxes: dict | None = N
                 f = faces.from_parts(m.get("parts") or {})
                 if f:
                     face_boxes[keys[k]] = f
+        if part_boxes is not None:
+            for k, m in out.items():
+                pb = staging.part_boxes(m.get("parts") or {})
+                if pb:
+                    part_boxes[keys[k]] = pb
         return {keys[k]: m["parts"]["head"] for k, m in out.items() if m.get("parts", {}).get("head")}
     except Exception as e:  # noqa: BLE001 - measurement improves the check but isn't required
         Console().print(f"[yellow]head measurement failed ({e}); using estimates[/yellow]")
@@ -621,13 +628,15 @@ def build_ctx(job: Job, cfg: dict, bible: dict, words: list[dict], envelope: dic
     estimate."""
     groups = caption_groups(words, cfg)
     face_boxes: dict = {}
+    part_boxes: dict = {}
     ctx = {
         "duration": envelope["duration"], "words": words, "caption_ids": {g["id"] for g in groups},
         "caption_texts": {g["id"]: g["text"] for g in groups},
         "characters": {c["id"]: c for c in bible["characters"]},
         "settings": {s["id"] for s in bible["settings"]},
-        "heads": _measure_heads(job, cfg, bible, face_boxes),
+        "heads": _measure_heads(job, cfg, bible, face_boxes, part_boxes),
         "faces": face_boxes,
+        "parts": part_boxes,
         "shot_min": float(cfg.get("shot_min", SHOT_MIN)), "shot_max": float(cfg.get("shot_max", SHOT_MAX)),
     }
     for c in bible["characters"]:
@@ -1116,6 +1125,21 @@ def _absolute_times(shot: dict, tol: float = 0.3) -> None:
         p["enter_t"] = fix(p.get("enter_t"))
 
 
+def repair_part_about(shots: list[dict], log: list | None = None) -> None:
+    """An `about` of the form "<id>:<part>" (a close insert on a part of a character) stays when the character is in
+    the shot and the part is feet, hands or eyes; else it is dropped, with a note."""
+    for s in shots:
+        a = s.get("about")
+        if not isinstance(a, str) or ":" not in a:
+            continue
+        if staging.part_about(s) is None:
+            s.pop("about")
+            cid = a.partition(":")[0].strip()
+            why = ("not one of feet, hands, eyes" if staging.parse_part_about(a) is None
+                   else f"{cid} is not in the shot")
+            _note(log, "about", s, f"about {a!r} dropped: {why}")
+
+
 def normalize_series_shots(shots: list[dict]) -> list[dict]:
     """Null the fields that don't apply: a prop that isn't held has no hand; an action keeps only the fields
     its kind uses."""
@@ -1188,6 +1212,9 @@ def staging_geo(ctx: dict):
             cache[key] = {"ground": pose_geometry(bc, p, v)[1],
                           "head": list((ctx.get("heads") or {}).get(head_key(cid, p, v)) or _head_bbox(bc, p, v)),
                           "body": _body_bbox(bc, p, v)}
+            parts = (ctx.get("parts") or {}).get(head_key(cid, p, v))
+            if parts:                                   # the boxes a part insert aims at (staging.part_boxes)
+                cache[key]["parts"] = parts
         return cache[key]
 
     def height_drawing(cid: str, pose: str, view: str, height: str) -> dict | None:
@@ -1924,6 +1951,7 @@ def prepare_series_shots(raw: list[dict], ctx: dict, repair: bool = True, log: l
         snapped = split_long_shots(snapped, ctx, log)
     snapped = face_first(snapped, float(ctx.get("face_horizon", 20.0)))
     shots = repair_shots(normalize_series_shots(snapped))
+    repair_part_about(shots, log)
     if repair:
         repair_transitions(shots, ctx, log)
         repair_times(shots, ctx, log)

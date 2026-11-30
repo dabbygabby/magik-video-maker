@@ -94,6 +94,9 @@ Answer: `{"score": 0-10, "checks": [{"id", "pass", "note"}], "fixes": [{"where",
 `checks` covers the checklist ids and any lesson ids it judged (`L:<lesson id>`). A draft passes when every analyst
 scores at least `analyst_pass` (config, 7).
 
+A teacher's methods in force for the story (rulebook source `advice`, ADR 0052) are added as `{{craft}}`: `K:<rule id>`
+checks, graded last, left out of the score, and never a fix that undoes a must-keep (`reelgen/craft.py`).
+
 ## The pool (`library/learnings/<genre>.json`, `reelgen/learnings.py`)
 
 ```json

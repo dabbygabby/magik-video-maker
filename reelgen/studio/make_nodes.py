@@ -7,6 +7,8 @@ to tell whether a node is still valid, and a step made by hand is taken over whe
 """
 from __future__ import annotations
 
+import json
+
 import fcntl
 import inspect
 import threading
@@ -183,6 +185,11 @@ def _need_files(ctx: Ctx) -> list[Path]:
     return sorted(set(out))
 
 
+def _line_check_on(ctx: Ctx) -> bool:
+    from reelgen.scriptgen import strengths_of
+    return "craft.picture-show-the-line" in strengths_of(ctx.cfg)
+
+
 OUTPUTS: dict[str, Callable[[Ctx], list[Path]]] = {
     "cast": _front_files,
     "hooks": lambda ctx: [_story_file(ctx, "hooks.json"), _story_file(ctx, "script.json")],
@@ -203,6 +210,7 @@ OUTPUTS: dict[str, Callable[[Ctx], list[Path]]] = {
     "shots_redo": lambda ctx: _part_files(ctx, "compose_shots.json", SHOTS_PLAN),
     "sound_mix": lambda ctx: _part_files(ctx, "audio.wav", "sound.json") + [_story_file(ctx, "sound_plan.json")],
     "assemble": lambda ctx: _part_files(ctx, "composition/index.html", "compose.json"),
+    "line_check": lambda ctx: _part_files(ctx, "line_check.json") if _line_check_on(ctx) else [],
     "render": lambda ctx: ([ctx.pdir(n) / f"{ctx.pdir(n).name}.mp4" for n in ctx.parts()]
                            + _part_files(ctx, "render.json", "composition/index.html")),
 }
@@ -717,6 +725,48 @@ def assemble_and_check(ctx: Ctx) -> Any:
     return {"warnings": warnings}
 
 
+def check_lines(ctx: Ctx) -> Any:
+    """A teacher's "show the line" (craft.picture-show-the-line, docs/kallaway-methods.md phase 3), while that rule is
+    in force: one still per spoken line of the MP4 the page check made, judged against its words (reelgen/line_check.py,
+    line_check.json, shown on the storyboard step). A key line whose drawing misses what it names gets its shot
+    reanimated once with the note (`line_check_fix_rounds`), then the video is rendered and checked again. A wrong
+    place, cast or framing is left for the storyboard step: replanning here would redo the drawings' path."""
+    from reelgen import line_check
+    from reelgen.scriptgen import strengths_of
+    from reelgen.studio import story_animation, story_variants
+    if "craft.picture-show-the-line" not in strengths_of(ctx.cfg):
+        return {"warnings": [], "skipped": "the line check's rule is not in force"}
+    warnings: list[str] = []
+    for n in ctx.parts():
+        job = ctx.job(n)
+        video = job.dir / f"{job.id}.mp4"
+        if not video.is_file():
+            warnings.append(f"part {n}: no video to check")
+            continue
+        ctx.step(f"Part {n}: checking each line's picture")
+        res = line_check.check(job.dir, ctx.cfg, video=video, step=ctx.step)
+        todo = [r for r in line_check.failing(res) if r.get("fix") == "drawing" and r.get("shot")]
+        if todo and int(ctx.cfg.get("line_check_fix_rounds", 1)) > 0:
+            fixed = []
+            for shot, note in line_check.notes_by_shot(todo).items():
+                try:
+                    story_animation._reanimate_shot(ctx.story_id, n, shot, ctx.cfg, note, ctx.step)
+                    fixed.append(shot)
+                except Exception as exc:  # noqa: BLE001 - the shot stays as it was
+                    warnings.append(f"part {n}: shot {shot} couldn't be redrawn for its line: {exc}")
+            if fixed:
+                with render_lock(ctx.step):
+                    video = story_variants.render_video(ctx.story_id, n, None, ctx.cfg, ctx.step)
+                res = line_check.check(job.dir, ctx.cfg, video=video, step=ctx.step)
+                res["fixed_shots"] = fixed
+                (job.dir / "line_check.json").write_text(json.dumps(res, indent=2, ensure_ascii=False),
+                                                         encoding="utf-8")
+        left = line_check.failing(res)
+        warnings += [f"part {n}: line \"{r['text'][:50]}\" doesn't show {r.get('missing') or 'what it says'}"
+                     for r in left]
+    return {"warnings": warnings}
+
+
 def render(ctx: Ctx) -> Any:
     """The MP4 the check made is reused while the page is unchanged; then the platform cuts and the picture measure."""
     from reelgen.studio import story_animation, story_variants
@@ -737,7 +787,8 @@ RUN: dict[str, Callable[[Ctx], Any]] = {
     "plan_drawings": draw_for_plan, "prop_sides": draw_prop_sides, "set_heights": draw_set_heights,
     "set_heights_late": draw_late_set_heights,
     "heights": draw_height_views, "restage": restage, "shots": write_shots,
-    "shots_redo": rewrite_stale_shots, "sound_mix": mix_sound, "assemble": assemble_and_check, "render": render,
+    "shots_redo": rewrite_stale_shots, "sound_mix": mix_sound, "assemble": assemble_and_check,
+    "line_check": check_lines, "render": render,
 }
 
 # the model calls each node makes (prompt names in the call logs), to put each call on its node in the timeline; a
@@ -751,6 +802,7 @@ CALLS: dict[str, tuple[str, ...]] = {
     "set_heights_late": ("s4_set_height",),
     "heights": ("s4_height_svg",),
     "shots": ("s6_shot", "s6_setting"), "shots_redo": ("s6_shot", "s6_setting"), "assemble": ("s6_fix",),
+    "line_check": ("line_check", "s6_fix_part"),
 }
 
 

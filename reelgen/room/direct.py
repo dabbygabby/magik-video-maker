@@ -13,7 +13,8 @@ from reelgen.room import common
 from reelgen.scriptgen import SEND_REASONS, TRANSITIONS
 
 BEAT_MAP = {"": "", "hook": "hook", "turn": "turn", "rehook": "rehook", "item": "item", "point": "",
-            "punchline": "reveal", "ask": "cta"}
+            "punchline": "reveal", "ask": "cta",
+            "intensify": "turn"}   # the storyboard and the sound treat a teacher's intensifier like a turn (room_beat keeps it)
 _DEVANAGARI = re.compile("[ऀ-ॿ]")
 
 _LINE = {"type": "object", "additionalProperties": False, "required": ["i", "devanagari", "delivery", "picture"],

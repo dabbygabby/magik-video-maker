@@ -5,6 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { XBadge } from "@/components/scoreboard/x-badge";
+import { useMakeTemplate } from "@/features/scoreboard/hooks";
 import { Counted, DASH, int, pct, secs, youtubeUrl } from "@/components/scoreboard/format";
 import { ReelDetails } from "@/components/scoreboard/reel-details";
 import type { BoardPost, IgNow } from "@/features/scoreboard/types";
@@ -93,12 +95,40 @@ function YtCells({ post }: { post: BoardPost }) {
   );
 }
 
+function UsualCell({ post, cid }: { post: BoardPost; cid: string }) {
+  const make = useMakeTemplate(cid);
+  const l = post.loop;
+  return (
+    <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
+      <XBadge state={l.state} x={l.x} text={l.text} />
+      {l.state === "winner" && (
+        <div className="mt-1 text-xs">
+          {l.own_template ? (
+            <Link href={`/templates/${encodeURIComponent(l.own_template)}`} className="underline underline-offset-4">Template</Link>
+          ) : (
+            <Button
+              variant="outline"
+              size="xs"
+              disabled={!l.link || make.isPending}
+              title={l.link ? undefined : "This post has no public link to read the reel from"}
+              onClick={() => make.mutate(post.id)}
+            >
+              Make it a template
+            </Button>
+          )}
+        </div>
+      )}
+    </TableCell>
+  );
+}
+
 interface Props {
+  cid: string;
   posts: BoardPost[];
   onEdit: (p: BoardPost) => void;
 }
 
-export function ReelsTable({ posts, onEdit }: Props) {
+export function ReelsTable({ cid, posts, onEdit }: Props) {
   const [open, setOpen] = useState<Set<string>>(new Set());
   const toggle = (id: string) =>
     setOpen((s) => {
@@ -114,6 +144,7 @@ export function ReelsTable({ posts, onEdit }: Props) {
       <TableHeader>
         <TableRow>
           <TableHead>Reel</TableHead>
+          <TableHead className="text-right">x usual</TableHead>
           <TableHead className="text-right">Viewers</TableHead>
           <TableHead className="text-right">Skip</TableHead>
           <TableHead className="text-right">Still watching at the end</TableHead>
@@ -163,6 +194,7 @@ export function ReelsTable({ posts, onEdit }: Props) {
                     </div>
                   </div>
                 </TableCell>
+                <UsualCell post={p} cid={cid} />
                 <IgCells ig={p.ig} />
                 <YtCells post={p} />
                 <TableCell>
@@ -173,7 +205,7 @@ export function ReelsTable({ posts, onEdit }: Props) {
               </TableRow>
               {isOpen && (
                 <TableRow className="bg-muted/30 hover:bg-muted/30">
-                  <TableCell colSpan={15}><ReelDetails post={p} /></TableCell>
+                  <TableCell colSpan={16}><ReelDetails post={p} /></TableCell>
                 </TableRow>
               )}
             </Fragment>

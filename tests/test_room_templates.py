@@ -245,13 +245,31 @@ def test_words_caption_and_point():
 
 def test_words_length_and_pace_window():
     t = _fit(_t(dur=15))
-    with pytest.raises(ValueError, match="seconds 40 must be between"):
-        _check(_words(seconds=40), t)
+    # the creator's length: only the lines can change, so a misfit is sent back
     with pytest.raises(ValueError, match="needs .* to .*Cut at least"):
-        _check(_words(), dict(t, pace_wps=t["pace_wps"] / 2))
+        _check(_words(), dict(t, pace_wps=t["pace_wps"] / 2), length_s=15)
     with pytest.raises(ValueError, match="Add at least"):
-        _check(_words(), dict(t, pace_wps=t["pace_wps"] * 2))
+        _check(_words(), dict(t, pace_wps=t["pace_wps"] * 2), length_s=15)
     _check(_words(seconds=15), t, length_s=15)           # creator's length: no seconds window
+
+
+def test_claudes_length_is_fitted_to_the_words_in_code():
+    """When Claude sets the length, seconds outside the template's window or too short for the words are set in code
+    to the nearest length the words fit (30 Nov 2026: three asks kept the same seconds and words, and failed)."""
+    t = _fit(_t(dur=15))
+    w = _words(seconds=40)                                # outside 0.6-1.4x the template's 15 s
+    _check(w, t)
+    lo, hi = writer.template_seconds_range(CFG, t)
+    assert lo <= w["seconds"] <= hi and "Set to" in w["seconds_why"]
+    w = _words()
+    _check(w, dict(t, pace_wps=t["pace_wps"] / 1.25))    # a slower pace: the words need a little longer
+    assert 15 < w["seconds"] <= writer.template_seconds_range(CFG, t)[1]
+    w = _words()
+    with pytest.raises(ValueError, match="Cut at least"):  # no length in the window holds that many words
+        _check(w, dict(t, pace_wps=t["pace_wps"] / 2))
+    w = _words()
+    with pytest.raises(ValueError, match="Add at least"):  # no length in the window holds so few words
+        _check(w, dict(t, pace_wps=t["pace_wps"] * 4))
 
 
 def test_words_narration_fragments_are_rejected_dialogue_replies_are_fine():

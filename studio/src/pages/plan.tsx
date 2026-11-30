@@ -3,6 +3,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { CalendarDays, ExternalLink, Loader2, Pencil, RefreshCw, Sparkles, X, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { PullBadge, RemakeBadge } from "@/components/stories/pull-badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
@@ -68,11 +69,19 @@ function IdeaCard({ cid, plan, idea, busy }: { cid: string; plan: WeekPlan; idea
           <CardTitle className="min-w-40 flex-1">{idea.title}</CardTitle>
           <Badge variant="secondary">{humanize(idea.format)}</Badge>
           <Badge variant="secondary">{mechanicLabel(idea.mechanic)}</Badge>
+          {idea.remake && <RemakeBadge />}
           {idea.status !== "proposed" && <Badge>{idea.status === "approved" ? "Approved" : "Rejected"}</Badge>}
         </div>
+        {idea.pull && <div><PullBadge pull={idea.pull} /></div>}
       </CardHeader>
       <CardContent className="space-y-2">
         <p className="text-sm">{idea.premise}</p>
+        {idea.first && (
+          <div className="text-sm">
+            <p>Broke {idea.first.broke} · {idea.first.covered_by === 0 ? "no rival video yet" : `${idea.first.covered_by} rival videos`} · {idea.first.rivals}</p>
+            {idea.first.why && <p className="text-xs text-muted-foreground">{idea.first.why}</p>}
+          </div>
+        )}
         <Line label="Opens">{idea.hook_line}</Line>
         <Line label="Twist">{idea.twist}</Line>
         <Line label="Ends on">{idea.end_question}</Line>

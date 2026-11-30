@@ -112,7 +112,7 @@ def _raw() -> dict:
 PER_CHAR = [f"{b}:{c}" for b in ("plan_drawings", "heights") for c in CHARS]
 EXTRAS = ["prop_sides", "set_heights", "set_heights_late", *PER_CHAR]
 ALL = ["cast", "hooks", "voices", "kit_plan", "sets", "props", "sound_prep", "storyboard", *EXTRAS,
-       "restage", "shots", "shots_redo", "sound_mix", "assemble", "render"]
+       "restage", "shots", "shots_redo", "sound_mix", "assemble", "line_check", "render"]
 
 
 def test_order_follows_the_graph_and_independent_nodes_overlap(fakes):
@@ -215,7 +215,7 @@ def test_a_second_run_resumes_where_the_first_stopped(fakes):
     rec = _run()
     assert rec["status"] == "done"
     ran_again = {n for n in fakes.calls if fakes.calls[n] > first.get(n, 0)}
-    assert ran_again == {"sets", "set_heights_late", "restage", "shots_redo", "assemble", "render"}
+    assert ran_again == {"sets", "set_heights_late", "restage", "shots_redo", "assemble", "line_check", "render"}
     assert rec["nodes"]["voices"]["status"] == "kept" and rec["nodes"]["voices"]["reason"].startswith("Unchanged")
     assert _raw()["steps"]["kit"]["status"] == "approved"
     # a third run has nothing to do
@@ -232,7 +232,7 @@ def test_a_changed_input_reruns_what_depends_on_it(fakes):
     rec = _run()
     ran_again = {n for n in fakes.calls if fakes.calls[n] > first[n]}
     assert ran_again == {"voices", "storyboard", *EXTRAS, "restage", "shots",
-                         "shots_redo", "sound_mix", "assemble", "render"}
+                         "shots_redo", "sound_mix", "assemble", "line_check", "render"}
     assert rec["nodes"]["kit_plan"]["status"] == "kept" and rec["nodes"]["cast"]["status"] == "kept"
 
 

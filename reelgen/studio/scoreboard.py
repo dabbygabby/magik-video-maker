@@ -58,6 +58,15 @@ class AssignRequest(BaseModel):
     post: str | None = None
 
 
+class PostedRequest(BaseModel):
+    """A story's reel marked posted (Phase 5 of docs/kallaway-methods.md)."""
+    channel: str | None = None
+    post: str | None = None
+    instagram_url: str | None = None
+    youtube: str | None = None
+    posted_at: str | None = None
+
+
 def _post_body(body: PostInput) -> dict[str, Any]:
     return body.model_dump(exclude_unset=True)
 
@@ -178,6 +187,34 @@ def youtube_import(body: dict) -> dict:
     return youtube.record_import(body)
 
 
+# ---- a story's posts (the story page's "Mark posted")
+
+
+def _story_view(sid: str) -> dict:
+    st = store.story(sid)
+    if st is None:
+        raise HTTPException(404, f"No story {sid}")
+    linked = store.story_posts(sid)
+    cid = st.get("channel") or (linked[0]["channel"] if linked else None)
+    return {"story": {k: st.get(k) for k in ("id", "title", "channel", "archived", "template")},
+            "posts": linked,
+            "candidates": store.link_candidates(sid, cid) if cid else [],
+            "channels": [{"id": c["id"], "name": c["name"]} for c in store.channels()]}
+
+
+@router.get("/story/{sid}")
+def story_posts(sid: str) -> dict:
+    return _story_view(sid)
+
+
+@router.post("/story/{sid}/posted")
+def mark_posted(sid: str, body: PostedRequest) -> dict:
+    if store.story(sid) is None:
+        raise HTTPException(404, f"No story {sid}")
+    store.mark_posted(sid, **body.model_dump())
+    return _story_view(sid)
+
+
 # ---- one channel
 
 @router.get("/{cid}")
@@ -220,6 +257,19 @@ def delete_post(cid: str, pid: str) -> dict:
     store.channel(cid)
     store.delete_post(cid, pid)
     return {"ok": True}
+
+
+@router.post("/{cid}/posts/{pid}/template")
+def post_template(cid: str, pid: str) -> Task:
+    """Read one of our posts that broke out into an own template (reelgen/loop.py): the analysts run, the lessons
+    pool, and the weekly plan and waves propose its remake once it is due."""
+    store.channel(cid)
+    from reelgen import loop
+    from reelgen.studio import tasks
+    post = store.get_post(cid, pid)
+    if not loop.post_link(post):
+        raise HTTPException(400, "This post has no Instagram or YouTube link to read the reel from")
+    return tasks.create("scoreboard_template", f"Template · {post.get('title') or pid}", {"channel": cid, "post": pid})
 
 
 @router.get("/{cid}/instagram/{rid}")

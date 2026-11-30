@@ -18,4 +18,4 @@ The card on screen at the start: {{card}}
 - `score`: 1-10 for "I'd watch it to the end".
 - `biggest_fix`: the single change that would make it better.
 
-{{rules:room_viewer.rules}}Return only the JSON object.
+{{rules:room_viewer.rules}}{{rules:room_viewer.craft}}Return only the JSON object.

@@ -140,7 +140,7 @@ class Task(BaseModel):
                     "story_cast", "story_kit", "story_voices", "story_sound", "story_retention",
                     "story_storyboard", "story_animate", "story_variant", "story_render", "design_voice", "make_look", "recreate_look", "trace_look",
                     "rules_proposals", "rules_trial", "character_test", "weekly_plan", "weekly_plan_replace",
-                    "scoreboard_read", "scoreboard_youtube", "story_make", "story_cast_early", "story_prepare", "wave_drive", "wave_new", "wave_make"]
+                    "scoreboard_read", "scoreboard_youtube", "scoreboard_template", "story_make", "story_cast_early", "story_prepare", "wave_drive", "wave_new", "wave_make"]
     label: str
     status: TaskStatus
     step: str
@@ -690,6 +690,11 @@ class RoomFact(BaseModel):
     use: str = ""
 
 
+class IdeaPull(BaseModel):
+    level: Literal["everyone", "most", "niche"]
+    why: str = ""
+
+
 class RoomTake(BaseModel):
     title: str
     angle: str = ""
@@ -703,6 +708,7 @@ class RoomTake(BaseModel):
     template: str | None = None       # on templates: the template this take follows
     template_name: str | None = None
     map: str | None = None            # how the story fills the template's skeleton
+    pull: "IdeaPull | None" = None     # who in the audience wants this (the loop, docs/kallaway-methods.md phase 5)
 
 
 class RoomTemplateFit(BaseModel):
@@ -1115,9 +1121,25 @@ class ShotCamera(BaseModel):
     model_config = {"populate_by_name": True}
 
 
+class LineCheck(BaseModel):
+    verdict: str  # yes | partly | no: does the picture show what the line says
+    shows: str = ""
+    missing: str = ""
+    fix: str = "none"  # none | plan | drawing
+
+
+class LineCheckSummary(BaseModel):
+    made_at: str = ""
+    yes: int = 0
+    partly: int = 0
+    no: int = 0
+    key_no: int = 0
+
+
 class ShotLine(BaseModel):
     speaker: str
     hinglish: str
+    check: LineCheck | None = None
 
 
 class StoryboardShot(BaseModel):
@@ -1150,6 +1172,7 @@ class StoryboardPart(BaseModel):
     shots: list[StoryboardShot] = Field(default_factory=list)
     rulebook_version: int | None = None   # the published rulebook the part was planned with (None: planned without)
     checks: list[RetentionCheck] = Field(default_factory=list)   # the reel study's face checks, as advice
+    line_check: LineCheckSummary | None = None   # the per-line picture check of the made reel, when there is one
 
 
 class StoryStoryboard(BaseModel):
@@ -1278,7 +1301,7 @@ class StudyJobDetailsRequest(BaseModel):
 
 # ------------------------------------------------------------------------------------------ Rules (decision 0022)
 
-RuleSource = Literal["creator", "channel_data", "research", "reel_study", "template_reels"]
+RuleSource = Literal["creator", "channel_data", "research", "reel_study", "template_reels", "advice"]
 RuleStep = Literal["script", "hooks", "retention", "cast", "storyboard", "voices", "sound", "animation"]
 
 

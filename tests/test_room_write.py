@@ -69,7 +69,9 @@ def test_failures():
 def test_too_long_says_what_to_cut_when_the_creator_set_the_length():
     short = {**CFG, "part_words_max": 20}          # 15 words fit 30 s here; the good script has more
     fails(good(), "The creator set the length, so cut at least", cfg=short)
-    fails(good(), "Change `seconds`", cfg=short, length_s=None)
+    w = good()                                      # Claude's length: fitted to the words in code instead
+    check(w, cfg=short, length_s=None)
+    assert "Set to" in w["seconds_why"]
 
 
 def test_fragments_and_numbers():
@@ -157,6 +159,11 @@ def vread(score, swiped=None, n=5):
             "remember": "r", "score": score, "biggest_fix": "fix hook"}
 
 
+# the teacher's guess-the-ending read (craft.ending-not-obvious, rulebook v37) runs while that rule is published
+GUESS = {"guess": "it was all a dream", "sure": "maybe"}
+MATCH = {"same": False, "why": "w"}
+
+
 def winner(hold="yes"):
     return {"verdict": "ok", "hold_up": hold, "beats": [], "drag": [{"line": 2, "why": "slow"}], "missing": ["a twist"],
             "scores": dict(hook=4, clarity=4, laughs=3, pace=4, point=4, ending=4), "fixes": ["cut line 2"]}
@@ -164,12 +171,12 @@ def winner(hold="yes"):
 
 def test_judge_round_and_notes(tmp_path, monkeypatch):
     monkeypatch.setattr(common, "WORK", tmp_path)
-    fake = Seq({"room_viewer": [vread(8), vread(9)], "room_vs_winner": [winner()]})
+    fake = Seq({"room_viewer": [vread(8), vread(9)], "room_vs_winner": [winner()], "room_guess": [GUESS] * 3, "room_guess_match": [MATCH] * 3})
     monkeypatch.setattr(common, "llm", lambda cfg, story: fake)
     j = judges.judge_round("st", CFG, INP, good(), None, 0)
     assert j["mean"] == 8.5 and not j["swiped"] and j["passed"]
     assert json.loads((tmp_path / "st" / "room" / "judged_r0.json").read_text())["round"] == 0
-    fake = Seq({"room_viewer": [vread(8, swiped=3), vread(9)], "room_vs_winner": [winner("almost")]})
+    fake = Seq({"room_viewer": [vread(8, swiped=3), vread(9)], "room_vs_winner": [winner("almost")], "room_guess": [GUESS] * 3, "room_guess_match": [MATCH] * 3})
     j2 = judges.judge_round("st", CFG, INP, good(), None, 1)
     assert j2["swiped"] and not j2["passed"]
     t = judges.notes(j2)
@@ -199,13 +206,13 @@ def test_real_prompts_render(tmp_path, monkeypatch):
         "room_write": [good()],
         "room_punchup": [{"moments": [{"line": n, "options": ["x1", "x2"]} for n in (1, 4, 5)]}],
         "room_pick": [{"picks": [{"line": n, "choice": -1, "why": "ok"} for n in (1, 4, 5)]}],
-        "room_viewer": [vread(8), vread(9)], "room_vs_winner": [winner()]})
+        "room_viewer": [vread(8), vread(9)], "room_vs_winner": [winner()], "room_guess": [GUESS] * 3, "room_guess_match": [MATCH] * 3})
     monkeypatch.setattr(common, "llm", lambda cfg, story: fake)
     w = writer.write("st", CFG, INP, TAKE, {"facts": [{"fact": "f", "source": "https://x", "use": "u"}]}, None, CAST)
     w, _ = writer.punch_up("st", CFG, INP, w, TAKE)
     judges.judge_round("st", CFG, INP, w, {"reel": "r", "transcript": "t", "beats": []}, 0)
-    assert sorted({c[0] for c in fake.calls}) == ["room_pick", "room_punchup", "room_viewer", "room_vs_winner",
-                                                  "room_write"]
+    assert sorted({c[0] for c in fake.calls}) == ["room_guess", "room_guess_match", "room_pick", "room_punchup",
+                                                  "room_viewer", "room_vs_winner", "room_write"]
 
 
 def test_the_words_are_in_the_story_s_caption_script():

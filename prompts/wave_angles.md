@@ -65,4 +65,5 @@ saying about it. Never take a line from a proof reel or a web page into your sto
   English; names and the odd spoken phrase may stay in the channel's language.
 - `template`, `opening`, `opening_line`, `role` as above.
 - `why`: one sentence on why someone would watch it to the end or send it.
+- `pull`: who in this channel's audience wants this story: `level` "everyone" (anyone who watches the channel, a wide feeling or situation), "most" (most of them) or "niche" (a smaller group with one interest), and `why` in one sentence naming who. Say it honestly: a niche idea can still be the right one, and the posted numbers will show how well you judged it.
 - `differs`: one sentence on what makes it different from the other {{count}} stories.

@@ -157,6 +157,30 @@ export interface YtHistoryRow {
   stayed_pct: Num;
 }
 
+export type LoopState = "few" | "below" | "usual" | "above" | "winner";
+
+export interface PostLoop {
+  viewers: number;
+  sends: Num;
+  per_1k: Num;
+  low: Num;
+  usual: number;
+  usual_posts: number;
+  x: Num;
+  state: LoopState;
+  text: string;
+  own_template: string | null;
+  link: string | null;
+}
+
+export interface ChannelUsual {
+  per_1k: number;
+  median: Num;
+  posts: number;
+  remake_min_x: number;
+  min_viewers: number;
+}
+
 export interface BoardPost {
   id: string;
   title: string;
@@ -181,6 +205,7 @@ export interface BoardPost {
   yt: YtNow | null;
   ig_history: IgHistoryRow[];
   yt_history: YtHistoryRow[];
+  loop: PostLoop;
 }
 
 export type VerdictState = "beats" | "maybe" | "better" | "no" | "few" | "no_bar" | "baseline";
@@ -249,11 +274,18 @@ export interface Board {
   channel: ScoreChannel;
   settings: ScoreSettings;
   bar: Bar;
+  usual: ChannelUsual;
   posts: BoardPost[];
   formats: FormatRow[];
   youtube_videos: YtVideo[];
   reads: { instagram: IgReadRow[]; youtube: YtReadRow[] };
   stories: StoryRef[];
+  pull: {
+    levels: Array<{ level: "everyone" | "most" | "niche"; takes: number; mean_x: number | null; median_x: number | null }>;
+    graded: Array<{ story: string; title: string; post: string; level: "everyone" | "most" | "niche"; why: string; x: number; state: string }>;
+    waiting: number;
+    after_days: number;
+  } | null;
 }
 
 export interface IgReel {
@@ -332,4 +364,41 @@ export interface ScoreSettingsPatch {
   youtube?: { channel_id?: string | null; browser?: "chrome" | "edge" | null };
   test?: { started?: string | null };
   bar?: { multiple?: number; floor_per_1k?: number };
+}
+
+export interface StoryPost {
+  channel: string;
+  id: string;
+  title: string;
+  story: string | null;
+  posted_at: string | null;
+  instagram: { url: string | null; code: string | null; covers: string[]; length_s: number | null };
+  youtube: { id: string | null };
+  notes: string;
+}
+
+export interface StoryPostCandidate {
+  channel: string;
+  id: string;
+  title: string | null;
+  posted_at: string | null;
+  story: string | null;
+  score: number;
+  instagram_url: string | null;
+  youtube_id: string | null;
+}
+
+export interface StoryPostsView {
+  story: { id: string; title: string; channel: string | null; archived: boolean; template: string | null };
+  posts: StoryPost[];
+  candidates: StoryPostCandidate[];
+  channels: Array<{ id: string; name: string }>;
+}
+
+export interface MarkPostedBody {
+  channel?: string | null;
+  post?: string | null;
+  instagram_url?: string | null;
+  youtube?: string | null;
+  posted_at?: string | null;
 }
