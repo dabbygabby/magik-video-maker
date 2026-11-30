@@ -4,6 +4,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 from statistics import mean
 
+from reelgen import asks as reel_asks
 from reelgen.room import common
 
 VIEWER_SCHEMA = {
@@ -144,7 +145,8 @@ def _analyst_grades(story: str, cfg: dict, inp: dict, words: dict, model, analys
     kinds = ("hook", "script", "cta")
     return analysts.grade_all(
         {k: d for k in kinds}, analyses, {k: analyst_room.learnings_for_grader(inp, t, k, cfg) for k in kinds},
-        analyst_room.story_text(story, t.get("id")), writer.template_length_text(cfg, inp.get("length_s"), t), cfg,
+        analyst_room.story_text(story, t.get("id")) + reel_asks.judge_note(reel_asks.of_input(inp)),
+        writer.template_length_text(cfg, inp.get("length_s"), t), cfg,
         analyst_room.log_dir(story))
 
 

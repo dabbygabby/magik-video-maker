@@ -18,10 +18,12 @@ import { useChannels } from "@/features/channels/hooks";
 import { useLibraryItems } from "@/features/library/hooks";
 import { useCreateStory, useStories, useSuggestKind } from "@/features/stories/hooks";
 import { AUTO_TEMPLATE, NEW_CAST, NO_CHANNEL, createStorySchema, type CreateStoryValues } from "@/features/stories/schemas";
-import type { CreateStoryRequest } from "@/lib/api/types";
+import type { CreateStoryRequest, Goal } from "@/lib/api/types";
 import { LANGUAGES } from "@/features/stories/languages";
+import { PACES, PACE_TEMPLATE_HINT, goalDefaults, paceLabel, toAskChoices } from "@/features/stories/goals";
+import { AsksPicker } from "./asks-picker";
 import { MECHANICS } from "@/features/stories/mechanics";
-import { AUTO_LENGTH, DEFAULT_FORMAT, DEFAULT_PRODUCTION, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, genreLabel, lengthFromValue } from "@/lib/kinds";
+import { AUTO_LENGTH, DEFAULT_FORMAT, GOALS, DEFAULT_PRODUCTION, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, formatLabel, genreLabel, lengthFromValue } from "@/lib/kinds";
 import { SourceSelect } from "./source-select";
 
 function toSource(v: CreateStoryValues): CreateStoryRequest["source"] {
@@ -39,6 +41,9 @@ function toRequest(v: CreateStoryValues, templated: boolean): CreateStoryRequest
     length_s: v.length,
     format: v.format,
     production: v.production,
+    goal: v.goal,
+    asks: toAskChoices(v.asks),
+    pace: v.pace === "default" ? null : v.pace,
     ...(v.mechanic !== "none" ? { mechanic: v.mechanic } : {}),
     ...(v.parts === 1 && v.telling.trim() ? { telling: v.telling.trim() } : {}),
     ...(v.castFrom !== NEW_CAST ? { cast_from: v.castFrom } : {}),
@@ -59,7 +64,7 @@ export function CreateStoryForm() {
     formState: { errors },
   } = useForm<CreateStoryValues>({
     resolver: zodResolver(createStorySchema),
-    defaultValues: { channel: NO_CHANNEL, title: "", look: "", castFrom: NEW_CAST, parts: 3, language: "hinglish", length: null, format: DEFAULT_FORMAT, mechanic: "none", production: DEFAULT_PRODUCTION, sourceKind: "transcript", transcript: "", brief: "", telling: "", fromTemplates: true, template: AUTO_TEMPLATE },
+    defaultValues: { channel: NO_CHANNEL, title: "", look: "", castFrom: NEW_CAST, parts: 3, language: "hinglish", length: null, format: DEFAULT_FORMAT, mechanic: "none", production: DEFAULT_PRODUCTION, goal: "story", asks: "writer", pace: "default", sourceKind: "transcript", transcript: "", brief: "", telling: "", fromTemplates: true, template: AUTO_TEMPLATE },
   });
 
   const [language, format, sourceKind, transcript, brief, parts, look, castFrom] = useWatch({
@@ -87,6 +92,15 @@ export function CreateStoryForm() {
     setValue("production", c.defaults.production);
     setValue("parts", c.defaults.parts);
     setValue("length", c.defaults.length_s);
+    const goal = c.defaults.goal ?? "story";
+    setValue("goal", goal);
+    setValue("asks", goalDefaults(c, goal).asks);
+    setValue("pace", "default");
+  };
+  const pickGoal = (goal: Goal) => {
+    setValue("goal", goal);
+    setValue("asks", goalDefaults(channel, goal).asks);
+    setValue("pace", "default");
   };
   const templates = useTemplates(channel ? channel.id : "none-selected-channel");
   const templated = parts === 1 && !!channel && (templates.data?.length ?? 0) > 0;
@@ -95,6 +109,10 @@ export function CreateStoryForm() {
     { value: AUTO_TEMPLATE, label: "Let Claude pick 3 (default)" },
     ...(templates.data ?? []).map((t) => ({ value: t.id, label: t.name || t.id })),
   ];
+  const goal = useWatch({ control, name: "goal" });
+  const offers = channel?.offers ?? [];
+  const goalPace = goalDefaults(channel, goal).pace;
+  const paceItems = [{ value: "default", label: `Goal's default (${paceLabel(goalPace)})` }, ...PACES.map((p) => ({ value: p.value, label: p.label }))];
   const castOptions = [
     { value: NEW_CAST, label: "A new cast, drawn for this story" },
     ...(stories ?? [])
@@ -251,6 +269,26 @@ export function CreateStoryForm() {
               {!suggest.isPending && suggest.data && (
                 <p className="text-sm text-muted-foreground">Claude suggests about {suggest.data.length_s} s; leave “Claude decides” to let the writer choose after reading the whole story.</p>
               )}
+            </FormField>
+            <FormField label="Goal" htmlFor="story-goal" error={errors.goal} description={GOALS.find((g) => g.value === goal)?.hint}>
+              <OptionSelect id="story-goal" className="w-72" items={GOALS} value={goal} onValueChange={(v) => pickGoal(v as Goal)} />
+            </FormField>
+            <FormField label="Asks" htmlFor="story-asks-middle" description="What the reel asks the viewer to do.">
+              <Controller
+                control={control}
+                name="asks"
+                render={({ field }) => <AsksPicker idPrefix="story-asks" value={field.value} offers={offers} onChange={field.onChange} />}
+              />
+            </FormField>
+            <FormField label="Pace" htmlFor="story-pace" error={errors.pace} description={PACE_TEMPLATE_HINT}>
+              <Controller
+                control={control}
+                name="pace"
+                render={({ field }) => (
+                  <OptionSelect id="story-pace" className="w-72" items={paceItems} value={field.value} onValueChange={field.onChange} />
+                )}
+              />
+              <p className="text-xs text-muted-foreground">{PACES.map((p) => `${p.label}: ${p.hint}`).join(" · ")}</p>
             </FormField>
             <FormField label="Mechanic" htmlFor="story-mechanic" error={errors.mechanic} description="An extra the story is built around, if any.">
               <Controller

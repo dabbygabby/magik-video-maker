@@ -153,7 +153,7 @@ def test_prompts_render_with_mechanic(tmp_path):
     llm.cfg = cfg
     wvars = {k: "x" for k in ("take", "speakers", "research", "model", "audience", "kind", "length",
                               "language_rules", "send_to_example", "caption_script",
-                              "turn_words")}   # the writer passes every language placeholder; a rule may use one
+                              "turn_words", "asks")}   # the writer passes every language placeholder; a rule may use one
     wvars["mechanic"] = "MECH-TEXT"
     out = llm.render_prompt("room_write", wvars)
     assert "MECH-TEXT" in out and "twist_card" in out and "Share moments" in out

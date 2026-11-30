@@ -12,11 +12,13 @@ import { FormField } from "@/components/forms/form-field";
 import { TagInput } from "@/components/forms/tag-input";
 import { LookSelect } from "@/components/library/look-select";
 import { OptionSelect } from "@/components/library/option-select";
+import { GoalDefaultsEditor } from "@/components/channels/goal-defaults-editor";
+import { OffersEditor } from "@/components/channels/offers-editor";
 import { useChannelOptions } from "@/features/channels/hooks";
 import { ENDINGS, ID_PATTERN, WRITERS, channelSchema, slugify, type ChannelValues } from "@/features/channels/schemas";
 import { useLibraryItems } from "@/features/library/hooks";
 import { LANGUAGES } from "@/features/stories/languages";
-import { AUTO_LENGTH, FORMATS, LENGTH_OPTIONS, PRODUCTIONS, genreLabel, lengthFromValue } from "@/lib/kinds";
+import { AUTO_LENGTH, FORMATS, GOALS, LENGTH_OPTIONS, PRODUCTIONS, genreLabel, lengthFromValue } from "@/lib/kinds";
 
 const NEW_GENRE = "__new";
 const NO_VOICE = "none";
@@ -56,6 +58,7 @@ export function ChannelForm({ mode, defaultValues, pending, onSubmit, extra }: P
   const [idTouched, setIdTouched] = useState(false);
   const genre = useWatch({ control, name: "genre" });
   const language = useWatch({ control, name: "language" });
+  const offers = useWatch({ control, name: "offers" });
   const genres = options.data?.genres ?? [];
   const [custom, setCustom] = useState(() => !!defaultValues.genre && options.data !== undefined && !genres.includes(defaultValues.genre));
   const genreItems = [...(genre && !custom && !genres.includes(genre) ? [genre] : []), ...genres].map((g) => ({ value: g, label: genreLabel(g) }));
@@ -238,6 +241,39 @@ export function ChannelForm({ mode, defaultValues, pending, onSubmit, extra }: P
                   onValueChange={(v) => field.onChange(lengthFromValue(v))}
                 />
               )}
+            />
+          </FormField>
+        </>,
+      )}
+      {section(
+        "Offers",
+        "Things a viewer can get by commenting a keyword. A reel's asks pick from these.",
+        <FormField label="Offers" htmlFor="channel-offers" error={errors.offers && "message" in errors.offers ? (errors.offers as never) : undefined}>
+          <Controller
+            control={control}
+            name="offers"
+            render={({ field }) => (
+              <OffersEditor value={field.value} onChange={field.onChange} errors={errors.offers as never} />
+            )}
+          />
+        </FormField>,
+      )}
+      {section(
+        "Goals",
+        "What a reel is for. A channel only gives the defaults; each reel picks its own.",
+        <>
+          <FormField label="Default goal" htmlFor="channel-goal" error={errors.goal}>
+            <Controller
+              control={control}
+              name="goal"
+              render={({ field }) => <OptionSelect id="channel-goal" className="w-full" items={GOALS} value={field.value} onValueChange={field.onChange} />}
+            />
+          </FormField>
+          <FormField label="Defaults per goal" htmlFor="channel-goals" description="The asks and pace a new reel starts with for each goal.">
+            <Controller
+              control={control}
+              name="goals"
+              render={({ field }) => <GoalDefaultsEditor value={field.value} offers={offers} onChange={field.onChange} />}
             />
           </FormField>
         </>,

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { Asks } from "@/lib/api/types";
 
 export const NEW_CAST = "new";
 export const NO_CHANNEL = "none";
@@ -15,6 +16,9 @@ export const createStorySchema = z
     format: z.string().min(1),
     mechanic: z.enum(["none", "spot_it", "pov_choice", "comments_decide", "guess"]),
     production: z.string().min(1),
+    goal: z.enum(["story", "educate", "sell"]),
+    asks: z.custom<Asks>(),
+    pace: z.enum(["default", "fast", "measured"]), // "default" = the goal's own
     parts: z.union([z.literal(1), z.literal(3)]),
     sourceKind: z.enum(["transcript", "brief"]),
     transcript: z.string(),

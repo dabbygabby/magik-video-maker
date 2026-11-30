@@ -473,9 +473,33 @@ export interface StorySource {
 
 export type StoryLanguage = "hinglish" | "english" | "hindi";
 
+export type Goal = "story" | "educate" | "sell";
+export type Pace = "fast" | "measured";
+export interface AskChoice {
+  kind: "send" | "keyword";
+  at: "middle" | "end";
+  offer?: string | null; // a channel offer id (keyword asks)
+  keyword?: string; // stored asks only
+  gives?: string; // stored asks only
+}
+export type Asks = AskChoice[] | "writer"; // "writer" = the writer's rules or the copied template decide
+export interface Offer {
+  id: string;
+  keyword: string;
+  gives: string;
+}
+export interface GoalDefaults {
+  asks: Asks;
+  pace: Pace;
+}
+
 export type StoryMechanic = "none" | "spot_it" | "pov_choice" | "comments_decide" | "guess";
 
 export interface StorySummary {
+  goal?: Goal; // what the reel is for
+  asks?: Asks; // what it asks the viewer to do
+  pace?: Pace | null; // the story's own pace choice (null = the goal's default)
+  pace_now?: Pace; // the pace it plans with
   mechanic?: StoryMechanic; // a story mechanic ("none" for older stories)
   writer: "room" | "classic"; // one-part stories are written by the writers' room
   telling: string; // the creator's own telling of the story (may be empty)
@@ -515,10 +539,19 @@ export interface CreateStoryRequest {
   telling?: string; // one-part stories: how the creator would tell it
   channel?: string | null; // the channel this story belongs to
   mechanic?: StoryMechanic; // default none
+  goal?: Goal | null; // null or omitted = the channel's default
+  asks?: AskChoice[] | "writer" | null;
+  pace?: Pace | null;
   from_templates?: boolean; // one-part room stories: write on a winning reel's skeleton (default true when the channel has templates)
   template?: string | null; // force this template; null = Claude picks 3
   cast_from?: string | null; // start from this story's cast and sets (same look; its cast must be drawn); omit = a new cast
   source: { kind: "transcript"; transcript: string } | { kind: "brief"; brief: string };
+}
+
+export interface SetReelRequest {
+  goal?: Goal | null;
+  asks?: AskChoice[] | "writer" | null;
+  pace?: Pace | "default" | null; // "default" clears the story's own pace
 }
 
 export interface SetKindRequest {
@@ -2035,7 +2068,7 @@ export interface RuleCheck {
   row?: { low?: number; high?: number; median?: number; n?: number };
 }
 
-export type KindDimension = "format" | "production" | "language" | "genre" | "writer";
+export type KindDimension = "format" | "production" | "language" | "genre" | "writer" | "goal";
 export type KindFilter = Partial<Record<KindDimension, string>>; // one chosen value per dimension
 export type RuleKinds = Partial<Record<KindDimension, string[]>>;
 
@@ -2150,7 +2183,10 @@ export interface ChannelInput {
     parts: 1 | 3;
     writer: "room" | "classic" | null;
     length_s: number | null;
+    goal?: Goal;
   };
+  offers?: Offer[];
+  goals?: Partial<Record<Goal, GoalDefaults>>;
   endings: { instagram: ChannelEnding; youtube: ChannelEnding };
   finder: { search_words: string[]; seed_instagram: string[]; seed_youtube: string[]; weekly_cap: number };
 }

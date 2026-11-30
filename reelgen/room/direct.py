@@ -7,6 +7,7 @@ import copy
 import json
 import re
 
+from reelgen import asks as reel_asks
 from reelgen import language as lang
 from reelgen import scriptgen
 from reelgen.room import common
@@ -137,7 +138,8 @@ def _before(script: dict, ask_at: int | None) -> tuple[dict, dict | None]:
                 continue
             sfx_map[j] = len(lines)
             lines.append(ln)
-            pos = (len(kept), len(lines) - 1)
+            if ask_at is None or flat < ask_at:      # the ask goes back after the line just before it
+                pos = (len(kept), len(lines) - 1)
             flat += 1
         sc["sfx"] = [dict(f, line=sfx_map[f["line"]]) for f in sc["sfx"] if f["line"] in sfx_map]
         sc["lines"] = lines
@@ -235,6 +237,13 @@ def build(words: dict, answer: dict, take: dict, inp: dict, language: str,
         part["mechanic"] = str((inp or {}).get("mechanic") or "none")
     else:
         _share(part, words, where, inp)
+    chosen = reel_asks.of_input(inp)
+    if chosen is not None:               # the creator's asks (reelgen/asks.py): their cards, and a keyword in the caption
+        part["asks"] = reel_asks.card_texts(chosen, "" if template else words.get("end_card", ""), language)
+        part["cta_text"] = ""
+        if reel_asks.caption_line(chosen):
+            part["caption"] = reel_asks.with_caption(part.get("caption", ""), chosen, 300)
+            part["pinned_comment"] = reel_asks.caption_line(chosen)[:150]
     script = {"title": words["title"], "logline": take.get("point", ""), "language": language,
               "reel_kind": inp.get("kind"), "room": {"take": take.get("title", "")}, "parts": [part]}
 
@@ -256,7 +265,7 @@ def build(words: dict, answer: dict, take: dict, inp: dict, language: str,
     hooks = {"parts": [{"part": 1, "variants": variants, "main": 0, "claude_main": 0, "replace_first": 0,
                         "opening": variants[0]["opening"], "hook_text": variants[0]["hook_text"], "why": "",
                         "cta": cta, "cta_after": cta_after, "cta_kind": part["cta_kind"] if template else "send",
-                        "cta_text": part["cta_text"] if template else words.get("end_card", "")}]}
+                        "cta_text": part["cta_text"] if template or chosen is not None else words.get("end_card", "")}]}
     return script, hooks, before
 
 

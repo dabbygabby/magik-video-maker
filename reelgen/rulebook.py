@@ -40,14 +40,15 @@ STRENGTHS = ("must", "should", "idea")
 STRENGTH_NOTES = {"should": " *(Aim for this, but a clear story that makes sense comes first.)*",
                   "idea": " *(Optional idea: use it only where it fits.)*"}
 WRITERS = ("classic", "room", "template")
-KIND_DIMS = ("format", "production", "language", "genre", "writer")
+GOALS = ("story", "educate", "sell")      # = reelgen.asks.GOALS (asks.py stays free of this module)
+KIND_DIMS = ("format", "production", "language", "genre", "writer", "goal")
 # the reel study's names (examples/reel-study/game/anatomy.py), so a lesson and a story speak the same words
 FORMATS = ("list", "story", "explainer", "demo", "skit", "opinion", "news", "other")
 PRODUCTIONS = ("animation", "talking_head", "voiceover_broll", "screen_recording", "acted_skit", "text_only", "mixed")
 LANGUAGES = ("hinglish", "english", "hindi")
 GENRES = ("horror", "mystery", "tech", "business", "finance", "education", "science", "comedy", "drama", "lifestyle",
           "health", "news", "other")
-VOCAB = {"format": FORMATS, "production": PRODUCTIONS, "language": LANGUAGES, "genre": GENRES, "writer": WRITERS}
+VOCAB = {"format": FORMATS, "production": PRODUCTIONS, "language": LANGUAGES, "genre": GENRES, "writer": WRITERS, "goal": GOALS}
 
 
 def genres() -> tuple[str, ...]:
@@ -198,8 +199,9 @@ def applies(r: dict, kind: dict | None) -> bool:
     if not kind:
         return True
     want = r.get("kinds") or {}
-    # a kind without a writer (old stored kinds) counts as the writers' room
-    return all(not want.get(d) or ((kind.get(d) or ("room" if d == "writer" else None)) in want[d]) for d in KIND_DIMS)
+    # a kind without a writer (old stored kinds) counts as the writers' room, one without a goal as a story
+    miss = {"writer": "room", "goal": "story"}
+    return all(not want.get(d) or ((kind.get(d) or miss.get(d)) in want[d]) for d in KIND_DIMS)
 
 
 def specificity(r: dict) -> int:
@@ -309,13 +311,14 @@ def settings(book: dict | None = None, kind: dict | None = None) -> dict[str, An
 
 
 def kind_of(fmt: str | None, production: str | None, language: str | None, genre: str | None = None,
-            writer: str | None = None) -> dict:
+            writer: str | None = None, goal: str | None = None) -> dict:
     """A reel's kind; unknown or missing parts fall back to story, animation and Hinglish (what ReelGen makes today)."""
     return {"format": fmt if fmt in FORMATS else "story",
             "production": production if production in PRODUCTIONS else "animation",
             "language": language if language in LANGUAGES else "hinglish",
             "genre": genre if genre else None,
-            "writer": writer if writer in WRITERS else "room"}
+            "writer": writer if writer in WRITERS else "room",
+            "goal": goal if goal in GOALS else "story"}
 
 
 def for_kind(cfg: dict, kind: dict, book: dict | None = None) -> dict:

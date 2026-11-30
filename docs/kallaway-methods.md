@@ -101,6 +101,11 @@ Where the winning reel does otherwise, the writer follows the reel. This changes
 | Post more ("internet echo") | When he posted more, reach per reel rose, but his share rate halved and fewer reels beat his own usual. |
 | His big claims ("impossible to skip", "25x") | Claims, not shown data. Never used as evidence. |
 
+> **Changed 30 Nov 2026 (ADR 0054):** fast cuts and "comment KEYWORD" asks are now a reel's own choice. Selling reels
+> want comments and leads more than reach, and his fast cuts come from explainers. Each reel picks a goal (story,
+> educate or sell), its asks (a send ask, a keyword ask or both, each in the middle or at the end) and its pace. A
+> channel only gives defaults and its offers. A template story keeps its template's pace unless the creator picks fast.
+
 ---
 
 ## Phase 1: the opening

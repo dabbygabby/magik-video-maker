@@ -195,3 +195,9 @@ sound_family_match: 0.5
 # unchanged. Everything else is drawn new, as before. false switches it off.
 library_reuse: true
 library_reuse_min: 0.7
+
+# A fast reel (a goal's pace, reelgen/asks.py): every shot 1.2-2 s and a new picture at least every 2 s through the
+# whole reel (the opening's picture rule stretched over it).
+fast_shot_min: 1.2
+fast_shot_max: 2.0
+fast_picture_max: 2.0

@@ -7,6 +7,10 @@ about particular channels: a new topical channel may bring a new genre (`ruleboo
 Optional `sound` (the Sound step's defaults): `bed_words` (text, replaces the genre's music words in the bed search) and
 `bed` (a music bed offered first when the creator and an earlier story of the series gave none): the sound as the
 Sound step keeps it, `{freesound_id, name, username, license_url, duration, preview}` (id and name are required).
+
+Optional `offers` (what a keyword ask gives: `{id, keyword, gives}`, "comment PHYSICS and get the formula sheet"),
+`goals` (per goal, `{asks, pace}` a new reel of that goal starts with) and `defaults.goal` (story | educate | sell)
+belong to ADR 0054 (reelgen/asks.py); they are always present in a saved channel.
 """
 from __future__ import annotations
 
@@ -16,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from reelgen import rulebook
+from reelgen import asks, rulebook
 from reelgen.config import ROOT
 
 DIR = ROOT / "library" / "channels"
@@ -106,6 +110,11 @@ def validate(data: dict[str, Any], cid: str | None = None) -> dict[str, Any]:
     length = df.get("length_s")
     if length is not None and (isinstance(length, bool) or not isinstance(length, int) or not 15 <= length <= 180):
         raise ValueError("The length is 15 to 180 seconds")
+    goal = df.get("goal") or "story"
+    if goal not in asks.GOALS:
+        raise ValueError(f"Unknown goal {goal!r} (use {', '.join(asks.GOALS)})")
+    offers = asks.check_offers(d.get("offers"))
+    goals = asks.check_goals(d.get("goals"), offers)
     numbers = df.get("settings") or {}
     if not isinstance(numbers, dict) or any(not isinstance(k, str) or isinstance(v, bool) or not isinstance(v, (int, float))
                                             for k, v in numbers.items()):
@@ -113,7 +122,7 @@ def validate(data: dict[str, Any], cid: str | None = None) -> dict[str, Any]:
     # `settings`: rule numbers every new story of the channel starts with (the story's own numbers, story.json
     # `settings`; stories.own_settings applies the ones the config knows). The channel's style, e.g. an opening rule.
     defaults = {"look": look, "narrator": narrator, "format": fmt, "production": production, "parts": parts,
-                "writer": writer, "length_s": length, "settings": dict(numbers)}
+                "writer": writer, "length_s": length, "settings": dict(numbers), "goal": goal}
 
     en = d.get("endings") or {}
     endings = {}
@@ -131,7 +140,7 @@ def validate(data: dict[str, Any], cid: str | None = None) -> dict[str, Any]:
               "seed_instagram": _strings(f.get("seed_instagram"), "Seed Instagram accounts", 40),
               "seed_youtube": _strings(f.get("seed_youtube"), "Seed YouTube channels", 40), "weekly_cap": cap}
     return {"id": cid, "name": name, "language": language, "genre": genre, "topics": topics, "audience": audience,
-            "accounts": accounts, "defaults": defaults, "endings": endings, "finder": finder,
+            "accounts": accounts, "offers": offers, "goals": goals, "defaults": defaults, "endings": endings, "finder": finder,
             "sound": _sound(d.get("sound"))}
 
 

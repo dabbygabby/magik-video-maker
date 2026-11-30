@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
+from reelgen import asks as reel_asks
 from reelgen.room import common, run as room_run, takes as room_takes
 from reelgen.studio import stories, story_reuse
 from reelgen.studio.schemas import (RatingRequest, RoomFact, RoomModelReel, RoomRating, RoomRound, RoomTake, RoomTemplateFit,
@@ -57,7 +58,7 @@ def room_input(raw: dict[str, Any]) -> dict:
                                None if raw.get("length_auto") and not raw.get("length_s") else raw.get("length_s"),
                                cast=story_reuse.cast_text(raw), mechanic=str(raw.get("mechanic") or "none"),
                                templates=ids, template=forced, wave=raw.get("wave"),
-                               channel=raw.get("channel"))
+                               channel=raw.get("channel"), asks=reel_asks.of_story(raw))
 
 
 def run_story(raw: dict[str, Any], cfg: dict, note: str | None, item: dict | None, step: Step) -> None:

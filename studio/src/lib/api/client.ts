@@ -1,4 +1,5 @@
 import type {
+  SetReelRequest,
   Channel,
   ChannelCreate,
   ChannelInput,
@@ -171,6 +172,8 @@ export const api = {
     request<Story>(`/api/stories/${encodeURIComponent(id)}/length`, send("PUT", body)),
   setStoryKind: (id: string, body: SetKindRequest) =>
     request<Story>(`/api/stories/${encodeURIComponent(id)}/kind`, send("PUT", body)),
+  setStoryReel: (id: string, body: SetReelRequest) =>
+    request<Story>(`/api/stories/${encodeURIComponent(id)}/reel`, send("PUT", body)),
   setStoryChannel: (id: string, channel: string | null) =>
     request<Story>(`/api/stories/${encodeURIComponent(id)}/channel`, send("PUT", { channel })),
   channels: () => request<Channel[]>("/api/channels"),

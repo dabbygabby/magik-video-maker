@@ -18,6 +18,7 @@ from reelgen.studio.schemas import (
     ChannelCreate,
     ChannelInput,
     ChannelOptions,
+    ReelChoicesRequest,
     SetChannelRequest,
     RatingRequest,
     StoryRoom,
@@ -298,6 +299,11 @@ def stories_language(story_id: str, req: SetLanguageRequest) -> Story:
 @app.put("/api/stories/{story_id}/length")
 def stories_length(story_id: str, req: SetLengthRequest) -> Story:
     return stories.set_length(story_id, req.length_s)
+
+
+@app.put("/api/stories/{story_id}/reel")
+def stories_reel(story_id: str, req: ReelChoicesRequest) -> Story:
+    return stories.set_reel_choices(story_id, req)
 
 
 @app.put("/api/stories/{story_id}/channel")

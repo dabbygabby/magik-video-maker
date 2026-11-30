@@ -194,8 +194,8 @@ def _vars(name: str) -> dict:
 
 # ------------------------------------------------------------------------------------------ rules by kind of reel
 
-STORY = {"format": "story", "production": "animation", "language": "hinglish", "genre": None, "writer": "room"}
-LIST_EN = {"format": "list", "production": "animation", "language": "english", "genre": None, "writer": "room"}
+STORY = {"format": "story", "production": "animation", "language": "hinglish", "genre": None, "writer": "room", "goal": "story"}
+LIST_EN = {"format": "list", "production": "animation", "language": "english", "genre": None, "writer": "room", "goal": "story"}
 
 
 def tagged(book: dict, rid: str, **kinds) -> dict:
@@ -264,4 +264,4 @@ def test_a_story_config_carries_its_kind_and_the_prompt_follows_it(book_dir):
 
 def test_the_command_line_uses_the_config_kind():
     cfg = config.load_config()
-    assert cfg["reel_kind"] == {k: v for k, v in STORY.items() if k not in ("genre", "writer")}   # config.yaml names no genre or writer
+    assert cfg["reel_kind"] == {k: v for k, v in STORY.items() if k not in ("genre", "writer", "goal")}   # config.yaml names no genre or writer

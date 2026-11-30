@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from reelgen import camera_height, channels, camera_playbook, look_motion, rulebook, styles, voice_pace
+from reelgen import asks, camera_height, channels, camera_playbook, look_motion, rulebook, styles, voice_pace
 from reelgen import story_length as sl
 from reelgen.config import ROOT
 from reelgen.studio import tasks
@@ -450,10 +450,49 @@ def create_story(req: CreateStoryRequest) -> Story:
             raw["settings"] = dict(numbers)
     if req.mechanic != "none":
         raw["mechanic"] = req.mechanic
+    goal = req.goal or ((channel or {}).get("defaults") or {}).get("goal") or "story"
+    chosen = asks.channel_defaults(channel, goal)["asks"] if req.asks is None else _asks_value(req.asks)
+    raw["goal"], raw["asks"] = goal, _checked_asks(chosen, channel)
+    if req.pace:
+        raw["pace"] = req.pace
     raw["from_templates"], raw["template"] = on_templates, forced_template
     write_json(story_dir(story_id) / "story.json", raw)
     if channel:
         _preset_channel_narrator(story_id, channel)
+    return get_story(story_id)
+
+
+def _asks_value(value: Any) -> Any:
+    """Asks from a request as plain data: "writer" or a list of dicts."""
+    if isinstance(value, list):
+        return [a.model_dump(exclude_none=True) if hasattr(a, "model_dump") else dict(a) for a in value]
+    return value
+
+
+def _checked_asks(value: Any, channel: dict | None) -> Any:
+    offers = (channel or {}).get("offers") or []
+    return asks.snapshot(asks.check_asks(value, offers), offers)
+
+
+def set_reel_choices(story_id: str, req: Any) -> Story:
+    """Change a story's goal, asks and pace (fields left None stay). Marks no step stale."""
+    raw0 = load_raw(story_id)
+    try:
+        channel = channels.get_channel(raw0["channel"]) if raw0.get("channel") else None
+    except KeyError:
+        channel = None
+    new_asks = _checked_asks(_asks_value(req.asks), channel) if req.asks is not None else None
+
+    def change(raw: dict[str, Any]) -> None:
+        if req.goal:
+            raw["goal"] = req.goal
+        if new_asks is not None:
+            raw["asks"] = new_asks
+        if req.pace == "default":
+            raw.pop("pace", None)
+        elif req.pace:
+            raw["pace"] = req.pace
+    update_raw(story_id, change)
     return get_story(story_id)
 
 
@@ -543,7 +582,8 @@ def reel_kind(raw: dict[str, Any]) -> dict[str, str | None]:
         except KeyError:
             pass
     writer = "template" if raw.get("writer") == "room" and raw.get("from_templates") else raw.get("writer")
-    return rulebook.kind_of(k.get("format"), k.get("production"), raw.get("language"), genre, writer)
+    return rulebook.kind_of(k.get("format"), k.get("production"), raw.get("language"), genre, writer,
+                            asks.goal_of(raw))
 
 
 def chosen_length(raw: dict[str, Any]) -> int | None:
@@ -595,13 +635,17 @@ def story_cfg(cfg: dict, raw: dict[str, Any]) -> dict:
     cfg = voice_pace.apply(cfg, narrator_voice_id(raw, cfg))
     cfg = look_motion.apply(cfg, raw.get("look"))    # a look learnt from reels sets the cut pace and camera (0029)
     cfg = camera_playbook.apply(cfg, raw.get("look"))   # ... and the size of its camera moves (0035)
+    try:
+        channel = channels.get_channel(raw["channel"]) if raw.get("channel") else None
+    except KeyError:
+        channel = None
     if raw.get("length_auto") and not raw.get("length_s"):
         chosen = chosen_length(raw)
         out = sl.scale(cfg, chosen) if chosen else dict(cfg)
         out["length_auto"] = True
-        return own_settings(quick_settings(out, raw), raw)
+        return own_settings(quick_settings(asks.apply_pace(out, raw, channel), raw), raw)
     scaled = sl.scale(cfg, raw.get("length_s") or int(cfg.get("part_seconds") or sl.DEFAULT_S))
-    return own_settings(quick_settings(scaled, raw), raw)
+    return own_settings(quick_settings(asks.apply_pace(scaled, raw, channel), raw), raw)
 
 
 QUICK = {"shot_touches": "set", "run_quick": True}
@@ -833,6 +877,16 @@ def current_step(raw: dict[str, Any]) -> str:
     return next((n for n in order(raw) if raw["steps"][n]["status"] != "approved"), STEPS[-1])
 
 
+def _reel_fields(raw: dict[str, Any]) -> dict[str, Any]:
+    try:
+        channel = channels.get_channel(raw["channel"]) if raw.get("channel") else None
+    except KeyError:
+        channel = None
+    stored = raw.get("asks")
+    return {"goal": asks.goal_of(raw), "asks": stored if isinstance(stored, list) else asks.WRITER,
+            "pace": raw.get("pace") if raw.get("pace") in asks.PACES else None, "pace_now": asks.pace_of(raw, channel)}
+
+
 def _summary_fields(raw: dict[str, Any]) -> dict[str, Any]:
     cur = current_step(raw)
     return {"id": raw["id"], "title": _title(raw), "look": raw["look"], "parts": raw["parts"],
@@ -843,7 +897,7 @@ def _summary_fields(raw: dict[str, Any]) -> dict[str, Any]:
             "cast_from": raw.get("cast_from"), "format": reel_kind(raw)["format"], "production": reel_kind(raw)["production"],
             "channel": raw.get("channel"), "from_templates": bool(raw.get("from_templates")),
             "template": raw.get("template"), "quick": is_quick(raw), "prep_status": prep_state(raw), "mechanic": raw.get("mechanic") or "none", "genre": reel_kind(raw)["genre"], "origin": raw["origin"], "current": cur, "current_status": raw["steps"][cur]["status"],
-            "updated_at": raw["updated_at"], "steps": _step_states(raw)}
+            "updated_at": raw["updated_at"], "steps": _step_states(raw), **_reel_fields(raw)}
 
 
 def _source_text(raw: dict[str, Any]) -> tuple[str, int]:
