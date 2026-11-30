@@ -23,7 +23,7 @@ The per-reel notes, tags and numbers are in `reports/kallaway/`.
 - Phase 2 is v37: it lost its first test, was trimmed, then won 2 of 3 and tied 1 (`reports/compare-phase2-run*.md`; the keys are in `reports/compare-key-*.json`).
 - Phase 3 is v39: it won 2 of 3 on copies of made stories (`reports/compare-picture-result.md`).
 
-Phase 4 is next.
+Phase 4 was dropped (it lost 0 of 3). Phase 5, the loop, is built (ADR 0053): it adds machinery, not writing rules, so it has no blind test; it is proven when our first winner is remade through it.
 
 | Phase | What | Status |
 |---|---|---|
@@ -32,7 +32,7 @@ Phase 4 is next.
 | 2 | Story beats: the intensifier, the question chain, but/so, an ending you can't guess, novelty (start at 70 and broad to narrow dropped) | Done (v37) |
 | 3 | The picture: every line shows what it says, a new picture for a new idea, inserts on a body part, the check before and after the render | Done (v39) |
 | 4 | Characters and sound: a want you can see (dropped, lost 0 of 3); sound already covered | Done, nothing published |
-| 5 | The loop: our winners become templates, templates wear out, an idea's pull, being first | Not started |
+| 5 | The loop: posts linked to stories, our winners become templates, templates wear out, an idea's pull, being first | Built (ADR 0053), waiting on the first remake |
 
 ---
 
@@ -348,34 +348,46 @@ He teaches little here. What there is:
 
 ## Phase 5: the loop
 
-This phase comes from his account's numbers, not his advice. It needs posts linked to their stories (the studio
-assessment's item 3: mark a reel posted from its story page). That comes first or with it.
+This phase comes from his account's numbers, not his advice. ADR 0053; the code is `reelgen/loop.py`.
 
 **What his numbers show:**
 - **Remakes work.** His first remakes of a winner, 2.5-5 months later, beat his usual every time, and broke out again in 5 of 9. Takes days later didn't.
 - **New things wear off.** The first Claude reels broke out; of the 18 since August, one reached 2.3x.
 - **Wide topics win.** Storytelling, AI tools and hooks broke out; strategy and business rarely did.
 
-**Build:**
-- **Our winners become templates:**
-  - when a post's sends per 1,000 beat its channel's usual by `remake_min_x` (2.5), our own video is read in as a template (`templates.add`, `own: true`), analysed and pooled;
-  - waves and the weekly plan propose its remake after `remake_after_days` (start at 60, learnt from our numbers);
-  - never within `remake_min_gap_days` of the template's last use.
-- **Templates wear out:**
-  - each template keeps its uses: the stories written on it, whether they were posted, and their sends per 1,000 and x usual;
-  - the Templates page shows them take by take;
-  - after two takes in a row below the channel's usual, it rests: `room_t_pick` skips it for `template_rest_days`.
-- **An idea's pull:**
-  - takes, wave angles and weekly ideas each get a `pull`: who in the channel's audience wants this (everyone / most / a niche), with a reason;
-  - it's shown on the take picker;
-  - it's graded later against the posted numbers.
-- **Being first** (genre news, SpeakEZ News): the finder and the plan rank an item by how new it is and whether rivals have already covered it.
+**Built (30 Nov 2026), after a design talk with the creator:**
+- **1. Posts linked to stories.**
+  - The story page's **Mark posted** takes the Instagram link and/or the YouTube link and the date, then links or creates the channel's scoreboard post (`store.mark_posted`).
+  - It links, in this order: the post you pick from the closest titles, the one already linked to the story, the one with the same link, else a new post.
+  - Archived stories (removed on 28 Nov, text kept) count too, so old posts can get their story back.
+- **2. Our winners become templates.**
+  - **The usual:** a channel's usual is the median Instagram sends per 1,000 of its last `usual_posts` (20) posts with at least `usual_min_viewers` (500) viewers, never below `usual_floor_per_1k` (1.0).
+  - **A winner:** at least `remake_min_x` (2.5) times the usual, with its lower bound above the usual too, so one or two lucky sends don't count.
+  - **On the scoreboard:** every post shows its x usual. A winner gets **Make it a template**, which reads our reel from its own link (YouTube first) as an `own: true` template; the analysts and the pool run as usual.
+  - **Remakes:** waves and the weekly plan must put one idea on it once it's due, `remake_after_days` (60) after it went up, and never within `remake_min_gap_days` (14) of its last use. Until then it's hidden from every picker.
+- **3. Templates wear out.**
+  - A template's uses are worked out from the files: the stories written on it, posted or not, with their sends per 1,000 and x usual.
+  - The Templates page shows them take by take.
+  - After `template_rest_after` (2) judged takes in a row below the usual, the template rests for `template_rest_days` (30): `room_t_pick`, the weekly plan and waves skip it. You can still force it.
+- **4. An idea's pull.**
+  - Takes, wave angles and weekly ideas each say who wants them: everyone, most viewers, or a niche, with a reason.
+  - It's shown on the take picker, the weekly plan and the waves.
+  - The scoreboard's "Who it's for, against how it did" grades it once a post is `pull_grade_days` (7) old.
+- **5. Being first** (news channels).
+  - **The reel finder** scores a news reel by its age (`news_fresh_days` 3) and by the rival creators who covered the same item before it (`news_covered_max` 3).
+  - **The weekly plan** asks the web search when each story broke and how many rival videos covered it, and ranks the week by that.
+
+All numbers are config keys (`config.yaml`) or finder settings.
+
+**The data on 30 Nov:**
+- SpeakEZ's usual is 1.4 sends per 1,000. "They Did It" part 1 got 8.5 (6.1x) and is the only winner.
+- TheRedRiverr's usual is 2.0; its best post, "Jawab Mat Dena", is 2.0x.
 
 **Check:**
-- The scoreboard shows each template's yield over its takes.
+- The Templates page shows each template's yield over its takes.
 - The pull is compared with the posted numbers after a month.
 
-**Done when:** our first winner is remade through the loop, and every template shows its uses.
+**Done when:** our first winner is remade through the loop, and every template shows its uses. "They Did It" part 1 went up on 18 Nov, so at 60 days its remake is due on 17 Jan 2027.
 
 ## Later, a decision: SpeakEZ lead capture
 His "comment KEYWORD" funnel sends a freebie by DM (ManyChat). For SpeakEZ, a business, that could capture leads; it

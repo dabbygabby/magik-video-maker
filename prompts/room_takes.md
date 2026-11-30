@@ -40,6 +40,7 @@ Every take:
 - **Has one point** (`point`): the one thing it says, in one sentence. Everything in the take serves it.
 - **Gives the viewer something** (`value`): a laugh of recognition, a feeling, a lesson, or a trick they can use.
 - **Has someone to send it to** (`send_to`): the one specific person a viewer would send it to, and why.
+- `pull`: who in this channel's audience wants this story: `level` "everyone" (anyone who watches the channel, a wide feeling or situation), "most" (most of them) or "niche" (a smaller group with one interest), and `why` in one sentence naming who. Say it honestly: a niche idea can still be the right one, and the posted numbers will show how well you judged it.
 
 {{rules:room_takes.rules}}Recommend the take you would make first: `recommended` is its position counted from 0 (0 = the first take, 2 = the third). Say why in one or two sentences in `why`, naming the take by its title.
 

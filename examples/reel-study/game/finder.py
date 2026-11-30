@@ -155,7 +155,10 @@ def channel(cid: str, channels_dir=None) -> dict | None:
 
 
 NUMBERS = {"min_s": 20, "max_s": 120, "max_age_days": 365, "min_views": 10000, "min_vs_usual": 0.7, "per_word": 25,
-           "per_seed": 4, "usual_reels": 30, "max_detail": 120, "per_ig_seed": 12}
+           "per_seed": 4, "usual_reels": 30, "max_detail": 120, "per_ig_seed": 12,
+           # news channels (genre "news"): being first (docs/kallaway-methods.md phase 5). A reel up to news_fresh_days
+           # old is still new; an item news_covered_max or more rival creators covered first is late.
+           "news_fresh_days": 3, "news_covered_max": 3}
 
 
 def _strings(x) -> list[str]:
@@ -731,6 +734,51 @@ def _pct(x: float, values: list[float]) -> float:
     return sum(1 for v in values if v < x) / len(values)
 
 
+NEWS_STOP = set("""this that with from have what when your they them their about into after just will would could
+should than then there here were been being more most over only also some such very what which while where these those
+because does doing done make made says said news update today breaking video shorts reel watch""".split())
+
+
+def _item_words(title) -> set[str]:
+    """The words that name a news item: a title's longer words, without hashtags, mentions and filler."""
+    t = re.sub(r"[#@][\w.]+", " ", str(title or "").lower())
+    return {w for w in re.findall(r"[a-z0-9]+", t) if len(w) >= 4 and w not in NEWS_STOP}
+
+
+def same_item(a: dict, b: dict) -> bool:
+    """Two reels on the same news item: at least two naming words shared, and a third of all of them."""
+    wa, wb = _item_words(a.get("title")), _item_words(b.get("title"))
+    shared = wa & wb
+    return len(shared) >= 2 and len(shared) / max(1, len(wa | wb)) >= 0.34
+
+
+def first_of(c: dict, pool: list[dict], settings: dict, now: datetime | None = None) -> dict:
+    """How new a news reel is and which rival creators covered its item before it (or, when dates are missing, at
+    all): {"age_days", "covered_by", "first", "fresh", "text"}."""
+    who = str(c.get("creator") or c.get("creator_id") or "").lower()
+    mine = _parse_date(c.get("posted"))
+    rivals = set()
+    for p in pool:
+        if p.get("id") == c.get("id") or not same_item(c, p):
+            continue
+        them = str(p.get("creator") or p.get("creator_id") or "").lower()
+        if not them or them == who:
+            continue
+        theirs = _parse_date(p.get("posted"))
+        if mine is None or theirs is None or theirs <= mine:
+            rivals.add(p.get("creator") or p.get("creator_id"))
+    age = c.get("age_days")
+    if not isinstance(age, (int, float)) and mine is not None:
+        age = max(0, ((now or NOW()) - mine).days)
+    fresh = isinstance(age, (int, float)) and age <= settings["news_fresh_days"]
+    covered = sorted(str(r) for r in rivals)
+    days = f"{int(age)} day{'' if int(age) == 1 else 's'}" if isinstance(age, (int, float)) else ""
+    bits = [f"posted {days} ago" + (": still new" if fresh else "") if days else "posting date unknown"]
+    bits.append("no rival covered it first" if not covered else
+                f"{len(covered)} rival{'s' if len(covered) != 1 else ''} covered it first ({', '.join(covered[:3])})")
+    return {"age_days": age, "covered_by": covered, "first": not covered, "fresh": fresh, "text": "; ".join(bits)}
+
+
 def score(c: dict, pool: list[dict], ch: dict) -> tuple[float, list[str]]:
     total, why = 0.0, []
     usual, views = c.get("usual_views"), c.get("views")
@@ -779,6 +827,20 @@ def score(c: dict, pool: list[dict], ch: dict) -> tuple[float, list[str]]:
     if c.get("narrated") is False:
         total -= 2
         why.append("no narration")
+    if str(ch.get("genre") or "").lower() == "news":          # being first: new and not yet covered by rivals
+        st = settings_of(ch)
+        first = first_of(c, pool, st)
+        c["first"] = first
+        age = first["age_days"]
+        if isinstance(age, (int, float)):
+            fresh_days = max(1.0, float(st["news_fresh_days"]))
+            total += 4 * (1 - age / fresh_days) if age <= fresh_days else -min(4.0, 2 * age / fresh_days - 2)
+        why = [w for w in why if not w.startswith("posted ")]       # the line below says how new it is
+        if first["first"]:
+            total += 2
+        elif len(first["covered_by"]) >= st["news_covered_max"]:
+            total -= 3
+        why.append(first["text"])
     return round(total, 1), why
 
 

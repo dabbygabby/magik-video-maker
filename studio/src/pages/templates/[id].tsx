@@ -7,6 +7,7 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,6 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { XBadge } from "@/components/scoreboard/x-badge";
 import { PageHeader } from "@/components/page-header";
 import { useChannels } from "@/features/channels/hooks";
 import { askLabel, compact, plainLabel, ROLE_COLORS, toldByLabel } from "@/features/templates/labels";
@@ -123,11 +125,71 @@ function Actions({ t }: { t: Template }) {
   );
 }
 
+const day = (v: string | null | undefined) => (v ? v.slice(0, 10) : "");
+const PULL: Record<string, string> = { everyone: "Everyone", most: "Most people", niche: "A niche" };
+
+function Uses({ t }: { t: Template }) {
+  const loop = t.loop;
+  const from = t.from_post;
+  if (!loop && !from) return null;
+  const uses = loop?.uses ?? [];
+  const showPull = uses.some((u) => u.pull);
+  return (
+    <Card>
+      <CardHeader><CardTitle className="text-base">Uses</CardTitle></CardHeader>
+      <CardContent className="space-y-3 text-sm">
+        {t.own && from && (
+          <p className="text-muted-foreground">
+            From our post {from.post} on {from.channel}
+            {from.x != null && `, ${from.x.toFixed(1)}x usual`}
+            {from.posted_at && `, posted ${day(from.posted_at)}`}
+          </p>
+        )}
+        {loop?.rest.resting && loop.rest.text && <Alert><AlertDescription>{loop.rest.text}</AlertDescription></Alert>}
+        {loop?.remake.own && loop.remake.text && <Alert><AlertDescription>{loop.remake.text}</AlertDescription></Alert>}
+        {uses.length === 0 ? (
+          <p className="text-muted-foreground">No stories written on it yet.</p>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>#</TableHead><TableHead>Story</TableHead><TableHead>Written</TableHead><TableHead>Posted</TableHead>
+                <TableHead className="text-right">Sends /1k</TableHead><TableHead className="text-right">x usual</TableHead>
+                {showPull && <TableHead>Pull</TableHead>}
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {uses.map((u, i) => (
+                <TableRow key={`${u.story}-${i}`}>
+                  <TableCell>{i + 1}</TableCell>
+                  <TableCell className="whitespace-normal">
+                    {u.archived ? (
+                      <>{u.title} <Badge variant="outline" className="text-muted-foreground">archived</Badge></>
+                    ) : (
+                      <Link href={`/stories/${encodeURIComponent(u.story)}`} className="underline underline-offset-4">{u.title}</Link>
+                    )}
+                  </TableCell>
+                  <TableCell>{day(u.made_at)}</TableCell>
+                  <TableCell>{u.posted ? day(u.posted_at) || "posted" : <span className="text-muted-foreground">not posted</span>}</TableCell>
+                  <TableCell className="text-right tabular-nums">{u.per_1k != null ? u.per_1k.toFixed(1) : "–"}</TableCell>
+                  <TableCell className="text-right"><XBadge state={u.state} x={u.x} /></TableCell>
+                  {showPull && <TableCell title={u.pull?.why}>{u.pull ? (PULL[u.pull.level] ?? u.pull.level) : ""}</TableCell>}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 function Body({ t }: { t: Template }) {
   const pace = t.pace_wps != null;
   return (
     <div className="grid gap-4 xl:grid-cols-2">
       <div className="space-y-4">
+        <Uses t={t} />
         <Editable key={`${t.id}-${t.made_at}`} t={t} />
         <Section title="Premise"><p>{t.premise}</p><Row label="Told by">{toldByLabel(t.told_by)}</Row></Section>
         <Section title="Hook">

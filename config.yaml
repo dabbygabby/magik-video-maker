@@ -91,6 +91,28 @@ analyst_pass: 7                # every analyst must give a draft at least this (
 learnings_per_kind: 6          # pooled lessons per analyst shown to the writer and the graders
 wave_templates: 2              # a wave's proof reels that become analysed templates (biggest breakouts first)
 wave_template_min_x: 3         # ... when they beat their creator's usual views this many times (none: the biggest one)
+
+# The loop (docs/kallaway-methods.md phase 5, reelgen/loop.py): our own numbers decide what is written on. A channel's
+# usual is the median Instagram sends per 1,000 of its last usual_posts posts with at least usual_min_viewers viewers
+# (the post judged included), never below usual_floor_per_1k. A post at remake_min_x times the usual whose lower bound
+# also beats it is a winner: the scoreboard offers to read it into an own template, whose remake the weekly plan and
+# waves propose from remake_after_days after it went up (to be learnt from our numbers), never within
+# remake_min_gap_days of the template's last use. A template whose last template_rest_after judged takes were all below
+# the usual rests for template_rest_days.
+remake_min_x: 2.5
+remake_after_days: 60
+remake_min_gap_days: 14
+usual_posts: 20
+usual_min_viewers: 500
+usual_floor_per_1k: 1.0
+template_rest_after: 2
+template_rest_days: 30
+pull_grade_days: 7               # an idea's pull (everyone / most / niche) is graded once its post is this many days old
+# Being first, for news channels (genre news): the weekly plan asks when each story broke and how many rival short
+# videos covered it, and ranks the week by it. A story up to news_fresh_days old is new; news_covered_max or more rival
+# videos make it late. (The reel finder has the same two numbers per channel in its finder settings.)
+news_fresh_days: 3
+news_covered_max: 3
 readback_after_make: true      # the four analysts read every made wave reel next to its template
 research_max_searches: 8       # API backend only: web searches per research call
 audience: "a 21-year-old engineering student in India who codes with AI tools (Claude, ChatGPT, Cursor), scrolls Instagram Reels late at night and talks in Hinglish."

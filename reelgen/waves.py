@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from reelgen import channels, weekly_plan
+from reelgen.room import takes
 from reelgen.config import ROOT, load_config
 from reelgen.llm import LLM
 
@@ -391,7 +392,7 @@ def schema(count: int = COUNT) -> dict[str, Any]:
     props = {"n": {"type": "integer"}, "kind": {"type": "string", "enum": ["retell", "new"]}, "retell_of": s,
              "title": s, "premise": s, "brief": s, "template": s,
              "opening": {"type": "string", "enum": ["dialogue", "narration"]}, "opening_line": s, "role": s, "why": s,
-             "differs": s}
+             "differs": s, "pull": takes.PULL}
     item = {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
     return {"type": "object", "properties": {"angles": {"type": "array", "items": item}},
             "required": ["angles"], "additionalProperties": False}
@@ -421,8 +422,10 @@ def _same_reel(a: str, b: str) -> bool:
 
 
 def validate_angles(data: dict[str, Any], template_ids: list[str], proofs: list[dict[str, Any]],
-                    made_titles: list[str], count: int = COUNT, top_template: str | None = None) -> None:
-    """Every problem at once (so one retry can fix them all), as a ValueError."""
+                    made_titles: list[str], count: int = COUNT, top_template: str | None = None,
+                    remake_ids: list[str] | None = None) -> None:
+    """Every problem at once (so one retry can fix them all), as a ValueError. `remake_ids`: our own winners whose
+    remake is due (reelgen/loop.py): one of the new angles is written on each."""
     angles = (data or {}).get("angles") or []
     errs: list[str] = []
     if len(angles) != count:
@@ -455,6 +458,11 @@ def validate_angles(data: dict[str, Any], template_ids: list[str], proofs: list[
             for t in sorted(set(used)):
                 if used.count(t) > cap:
                     errs.append(f"template {t} is used {used.count(t)} times; at most {cap}")
+    for a in angles:
+        errs += [f"angle {a.get('n')}: {e}" for e in takes.pull_problems(a.get("pull"))]
+    for t in remake_ids or []:
+        if t in template_ids and t not in used:
+            errs.append(f"template {t} is our own winner due for a remake: write one of the new angles on it")
     if count >= 4:
         for kind in ("dialogue", "narration"):
             if sum(a.get("opening") == kind for a in angles) < 2:
@@ -525,16 +533,21 @@ def plan_angles(wave: dict[str, Any], llm: Any = None, cfg: dict[str, Any] | Non
     retell = f'"{top["title"]}" ({top["url"]}): {top.get("views") or "?"} views'
     if top.get("x_usual"):
         retell += f", {top['x_usual']}x its channel's usual"
+    from reelgen import loop
+    due = loop.due_remakes(tpls, cfg)[: max(0, COUNT - 1)]          # angle 1 is the retell
+    rids = [d["id"] for d in due]
     variables = {"count": str(COUNT), "channel": {k: ch.get(k) for k in ("name", "language", "genre", "topics", "audience")},
                  "topic": wave["topic"], "proofs": _proofs_text(wave["proofs"]), "retell_of": retell,
-                 "templates": _templates_text(tpls), "made_titles": _made_text(made),
+                 "templates": _templates_text(tpls) + loop.remake_text(due), "made_titles": _made_text(made),
                  "language_rules": weekly_plan._language_rules(ch["language"]),
                  "learnings": _learnings_text(ch, cfg)}
     llm = llm or LLM(cfg, llm_dir(wave["id"]))
     data = llm.ask("wave_angles", variables, schema=schema(), model=cfg["room_model_write"], effort="high",
                    max_tokens=16000, web=True, retries=2,
-                   validate=lambda d: validate_angles(d, ids, wave["proofs"], made, top_template=top_tid))
-    wave["angles"] = [{**a, "status": "planned", "story_id": None} for a in sorted(data["angles"], key=lambda a: a["n"])]
+                   validate=lambda d: validate_angles(d, ids, wave["proofs"], made, top_template=top_tid,
+                                                      remake_ids=rids))
+    wave["angles"] = [{**a, "status": "planned", "story_id": None, "remake": a.get("template") in rids}
+                      for a in sorted(data["angles"], key=lambda a: a["n"])]
     wave.update(status="angles", model=cfg["room_model_write"], angles_at=_now())
     save(wave)
     return wave
@@ -589,8 +602,13 @@ def start(wid: str, cfg: dict[str, Any] | None = None) -> Any:
         info = {"id": wid, "n": a["n"], "opening": a["opening"], "opening_line": a["opening_line"],
                 "role": a.get("role") or ""}
 
-        def mark(raw: dict[str, Any], info: dict[str, Any] = info) -> None:
+        def mark(raw: dict[str, Any], info: dict[str, Any] = info, pull: Any = a.get("pull"),
+                 remake: bool = bool(a.get("remake"))) -> None:
             raw["wave"] = info
+            if isinstance(pull, dict):
+                raw["idea_pull"] = pull          # graded against the post when no take's pull replaces it (loop.py)
+            if remake:
+                raw["remake"] = True
         stories.update_raw(story.id, mark)
         a.update(story_id=story.id, status="created", times={"created": _now()})
         save(wave)                                   # a crash now never loses a created story

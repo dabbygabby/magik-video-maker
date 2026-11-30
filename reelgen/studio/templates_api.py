@@ -34,9 +34,21 @@ def _load(tid: str) -> dict[str, Any]:
         raise HTTPException(404, f"There is no template {tid!r}") from None
 
 
+def _with_loop(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Each template with its loop state (reelgen/loop.py): its uses take by take, whether it rests, and for our own
+    winners whether the remake is due. Never fails the page: on an error the state is left out."""
+    from reelgen import loop
+    from reelgen.config import load_config
+    try:
+        st = loop.states(rows, load_config())
+    except Exception:  # noqa: BLE001
+        return rows
+    return [{**t, "loop": st.get(t["id"])} for t in rows]
+
+
 @router.get("")
 def templates_list(channel: str | None = None, genre: str | None = None) -> list[dict[str, Any]]:
-    return _mod().list_templates(channel=channel, genre=genre)
+    return _with_loop(_mod().list_templates(channel=channel, genre=genre))
 
 
 @router.post("")
@@ -50,7 +62,7 @@ def templates_add(req: AddTemplates):
 
 @router.get("/{tid}")
 def templates_get(tid: str) -> dict[str, Any]:
-    return _load(tid)
+    return _with_loop([_load(tid)])[0]
 
 
 @router.patch("/{tid}")

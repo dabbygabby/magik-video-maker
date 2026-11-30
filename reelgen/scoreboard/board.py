@@ -319,6 +319,16 @@ def board(cid: str) -> dict:
     test_rows.sort(key=lambda r: (r["per_1k"]["sends"] is None, -(r["per_1k"]["sends"] or 0), r["key"]))
     rows.extend(test_rows)
 
+    # the loop (reelgen/loop.py, docs/kallaway-methods.md phase 5): each post against the channel's usual, and the
+    # own template already read from a winner
+    from reelgen import loop
+    from reelgen.config import load_config
+    cfg = load_config()
+    scores = loop.channel_scores(cid, cfg, posts)
+    for p in posts:
+        p["loop"] = {**scores["posts"][p["id"]], "own_template": loop.own_template_for(cid, p["id"]),
+                     "link": loop.post_link(p)}
+
     ig_reads = store.ig_reads(cid)
     yt_reads = store.yt_reads(cid)
     existing = {p["id"] for p in store.posts(cid)}
@@ -338,6 +348,9 @@ def board(cid: str) -> dict:
         "bar": {"set_at": bar.get("set_at"), "multiple": bar.get("multiple"), "floor_per_1k": bar.get("floor_per_1k"),
                 "baseline": bar.get("baseline"), "live_baseline": live, "targets": targets},
         "posts": posts,
+        "usual": {**scores["usual"], "remake_min_x": loop.num(cfg, "remake_min_x"),
+                  "min_viewers": loop.num(cfg, "usual_min_viewers")},
+        "pull": _pull(cid, cfg),
         "formats": rows,
         "youtube_videos": [{"id": v.get("id"), "title": v.get("title"), "published_at": v.get("published_at"),
                             "length_s": v.get("length_s"), "views": v.get("views"), "post": by_yt.get(v.get("id"))}
@@ -356,6 +369,15 @@ def board(cid: str) -> dict:
         "stories": [{"id": s["id"], "title": s["title"], "format": s["format"], "mechanic": s["mechanic"]}
                     for s in store.stories(cid)],
     }
+
+
+def _pull(cid: str, cfg: dict) -> dict | None:
+    """Each story's pull against its numbers (reelgen/loop.py); None when the files can't be read."""
+    from reelgen import loop
+    try:
+        return loop.pull_report(cid, cfg)
+    except Exception:  # noqa: BLE001 - the board must still show
+        return None
 
 
 def set_bar(cid: str, test_started: str | None = None) -> dict:

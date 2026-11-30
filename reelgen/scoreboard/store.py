@@ -133,39 +133,67 @@ def channel(cid: str) -> dict[str, Any]:
     raise KeyError(cid)
 
 
+STORY_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$")
+
+
+def _story_base(sid: str) -> tuple[Path, bool] | None:
+    """(the folder that holds the story's folders, archived?): work/ first, else the clean-up's archive
+    (library/archive/stories/, decided 2026-11-28), so posts of removed stories can still be linked."""
+    if not isinstance(sid, str) or not STORY_ID_RE.match(sid):
+        return None
+    for base, archived in ((data_root() / "work", False), (data_root() / "library" / "archive" / "stories", True)):
+        if (base / sid / "story.json").is_file():
+            return base, archived
+    return None
+
+
+def _story_row(sid: str, s: dict, archived: bool) -> dict[str, Any]:
+    return {"id": sid, "title": s.get("title") or sid, "channel": s.get("channel"),
+            "format": s.get("format") or "story", "mechanic": s.get("mechanic") or "none", "archived": archived,
+            "created_at": s.get("created_at")}
+
+
 def stories(cid: str | None = None) -> list[dict[str, Any]]:
-    """Studio stories (work/<id>/story.json): id, title, channel, format, mechanic. `cid` keeps one channel's stories
-    and those without a channel."""
-    out = []
-    work = data_root() / "work"
-    for f in sorted(work.glob("*/story.json")) if work.is_dir() else []:
-        s = read_json(f)
-        if not isinstance(s, dict):
-            continue
-        ch = s.get("channel")
-        if cid and ch not in (cid, None):
-            continue
-        out.append({"id": f.parent.name, "title": s.get("title") or f.parent.name, "channel": ch,
-                    "format": s.get("format") or "story", "mechanic": s.get("mechanic") or "none"})
+    """Studio stories (work/<id>/story.json, then archived ones not in work/): id, title, channel, format, mechanic,
+    archived. `cid` keeps one channel's stories and those without a channel."""
+    out, seen = [], set()
+    for base, archived in ((data_root() / "work", False), (data_root() / "library" / "archive" / "stories", True)):
+        for f in sorted(base.glob("*/story.json")) if base.is_dir() else []:
+            sid = f.parent.name
+            if sid in seen or sid.startswith("_") or not STORY_ID_RE.match(sid):
+                continue
+            s = read_json(f)
+            if not isinstance(s, dict):
+                continue
+            ch = s.get("channel")
+            if cid and ch not in (cid, None):
+                continue
+            seen.add(sid)
+            out.append(_story_row(sid, s, archived))
     return out
 
 
 def story(sid: str | None) -> dict[str, Any] | None:
-    """A studio story with what it was posted with: format, mechanic, and part 1's caption and pinned comment
-    (script.json, else the part's folder: the writers' room writes both, ADR 0045)."""
-    if not sid:
+    """A studio story (live or archived) with what it was posted with: format, mechanic, the template it was written
+    on, and part 1's caption and pinned comment (script.json, else the part's folder: the writers' room writes both,
+    ADR 0045)."""
+    found = _story_base(sid) if sid else None
+    if not found:
         return None
-    work = data_root() / "work"
-    s = read_json(work / sid / "story.json")
+    base, archived = found
+    s = read_json(base / sid / "story.json")
     if not isinstance(s, dict):
         return None
-    script = read_json(work / sid / "script.json", {})
-    parts = script.get("parts") if isinstance(script, dict) else None
+    script = read_json(base / sid / "script.json", {})
+    script = script if isinstance(script, dict) else {}
+    parts = script.get("parts")
     part = parts[0] if isinstance(parts, list) and parts and isinstance(parts[0], dict) else {}
-    pj = read_json(work / f"{sid}-p1" / "part.json", {})
+    pj = read_json(base / f"{sid}-p1" / "part.json", {})
     pj = pj if isinstance(pj, dict) else {}
-    return {"id": sid, "title": s.get("title") or sid, "channel": s.get("channel"),
-            "format": s.get("format") or "story", "mechanic": s.get("mechanic") or "none",
+    room = script.get("room") if isinstance(script.get("room"), dict) else {}
+    return {**_story_row(sid, s, archived),
+            "template": room.get("template") or None,
+            "pull": room.get("pull") if isinstance(room.get("pull"), dict) else s.get("idea_pull"),
             "caption": str(part.get("caption") or pj.get("caption") or ""),
             "pinned_comment": str(part.get("pinned_comment") or pj.get("pinned_comment") or "")}
 
@@ -380,6 +408,106 @@ def match_or_create_post(cid: str, cover: str | None, length_s: float | None, ti
             return pid
         name = (title or cover or thumb or "Instagram reel").strip()[:120]
         return create_post(cid, {"title": name, "instagram": {"covers": texts, "length_s": length_s}})["id"]
+
+
+# ------------------------------------------------------------------------------------------- a story marked posted
+# Phase 5 of docs/kallaway-methods.md needs every post linked to its story: the story page marks a reel posted (its
+# links and the date), which links the channel's post for it or creates one.
+
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?)?$")
+
+
+def story_posts(sid: str) -> list[dict[str, Any]]:
+    """Every post linked to this story, in every channel: {"channel", **post}."""
+    return [{"channel": c["id"], **p} for c in channels() for p in posts(c["id"]) if p.get("story") == sid]
+
+
+def _linked_elsewhere(p: dict[str, Any], sid: str) -> bool:
+    return bool(p.get("story")) and p["story"] != sid and story(p["story"]) is not None
+
+
+def link_candidates(sid: str, cid: str, limit: int = 8) -> list[dict[str, Any]]:
+    """The channel's posts this story could be: not linked to another story that exists, closest title first."""
+    st = story(sid)
+    title = (st or {}).get("title") or sid
+    rows = []
+    for p in posts(cid):
+        if p.get("story") == sid or _linked_elsewhere(p, sid):
+            continue
+        texts = [p.get("title"), *((p.get("instagram") or {}).get("covers") or [])]
+        score = max([similar(title, t) for t in texts if t] + [similar(sid.replace("-", " "), p["id"].replace("-", " "))])
+        rows.append({"channel": cid, "id": p["id"], "title": p.get("title"), "posted_at": p.get("posted_at"),
+                     "story": p.get("story"), "score": round(score, 2),
+                     "instagram_url": (p.get("instagram") or {}).get("url"), "youtube_id": (p.get("youtube") or {}).get("id")})
+    rows.sort(key=lambda r: (-r["score"], r["title"] or ""))
+    return rows[:limit]
+
+
+def _ig_code(url: str | None) -> str | None:
+    m = re.search(r"instagram\.com/(?:[\w.]+/)?(?:reel|reels|p)/([A-Za-z0-9_-]+)", url or "")
+    return m.group(1) if m else None
+
+
+def _yt_id(text: str | None) -> str | None:
+    m = re.search(r"(?:shorts/|v=|youtu\.be/|^)([A-Za-z0-9_-]{11})(?:[?&/#]|$)", (text or "").strip())
+    return m.group(1) if m else None
+
+
+def mark_posted(sid: str, channel: str | None = None, post: str | None = None, instagram_url: str | None = None,
+                youtube: str | None = None, posted_at: str | None = None) -> dict[str, Any]:
+    """Mark a story's reel posted: link `post` (or the channel's post already linked to it, or the post with the same
+    Instagram or YouTube link) or create one, with the links and the date (today when none). Returns the post with
+    its `channel`. ValueError with a plain message; KeyError for an unknown story or post."""
+    st = story(sid)
+    if st is None:
+        raise KeyError(sid)
+    cid = channel or st.get("channel")
+    if not cid:
+        raise ValueError("Pick the channel this reel went out on")
+    channel_dir(cid)
+    ig_url = (instagram_url or "").strip() or None
+    yt_text = (youtube or "").strip() or None
+    if ig_url and not _ig_code(ig_url):
+        raise ValueError("That doesn't look like an Instagram reel link")
+    if yt_text and not _yt_id(yt_text):
+        raise ValueError("A YouTube video id has 11 characters (or paste the Shorts link)")
+    if not ig_url and not yt_text and not post:
+        raise ValueError("Paste the Instagram or YouTube link of the posted reel")
+    when = (posted_at or "").strip() or datetime.now().date().isoformat()
+    if not DATE_RE.match(when):
+        raise ValueError("The posting date is a date like 2026-11-30")
+    code, yid = _ig_code(ig_url), _yt_id(yt_text)
+    with locked("match"):
+        rows = posts(cid)
+        target = None
+        if post:
+            target = next((p for p in rows if p["id"] == post), None)
+            if target is None:
+                raise KeyError(post)
+        if target is None:
+            target = next((p for p in rows if p.get("story") == sid), None)
+        if target is None:
+            target = next((p for p in rows if (code and (p.get("instagram") or {}).get("code") == code)
+                           or (yid and (p.get("youtube") or {}).get("id") == yid)), None)
+        if target is not None and _linked_elsewhere(target, sid):
+            other = story(target["story"]) or {}
+            raise ValueError(f"The post \"{target.get('title')}\" is already linked to the story "
+                             f"\"{other.get('title') or target['story']}\"")
+        for p in rows:   # a link belongs to one post
+            if target is not None and p["id"] == target["id"]:
+                continue
+            if (code and (p.get("instagram") or {}).get("code") == code) or (yid and (p.get("youtube") or {}).get("id") == yid):
+                raise ValueError(f"That link is already on the post \"{p.get('title')}\"")
+        patch: dict[str, Any] = {"story": sid, "posted_at": when}
+        if ig_url:
+            patch["instagram"] = {"url": ig_url}
+        if yid:
+            patch["youtube"] = {"id": yid}
+        if target is None:
+            made = create_post(cid, {"title": st["title"][:120], **patch})
+        else:
+            made = update_post(cid, target["id"], patch)
+    return {"channel": cid, **made}
 
 
 # ---------------------------------------------------------------------------------------------------------- reads

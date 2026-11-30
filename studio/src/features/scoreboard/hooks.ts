@@ -9,12 +9,14 @@ import type {
   Board,
   GlobalSettings,
   IgRead,
+  MarkPostedBody,
   PostInput,
   RecordingsView,
   ScoreChannel,
   ScoreSettings,
   ScoreSettingsPatch,
   SnippetView,
+  StoryPostsView,
 } from "@/features/scoreboard/types";
 
 const BASE = "/api/scoreboard";
@@ -32,6 +34,7 @@ export const scoreKeys = {
   recordings: () => [...scoreKeys.all, "recordings"] as const,
   global: () => [...scoreKeys.all, "global"] as const,
   read: (cid: string, rid: string) => [...scoreKeys.all, "read", cid, rid] as const,
+  storyPosts: (sid: string) => [...scoreKeys.all, "story", sid] as const,
   snippet: (origin: string) => [...scoreKeys.all, "snippet", origin] as const,
 };
 
@@ -261,3 +264,45 @@ export function useSnippet(origin: string | null) {
 
 /** The scoreboard tasks (newest first) for dialogs that show a live step. */
 export { useScoreTasks };
+
+export function useStoryPosts(sid: string) {
+  return useQuery({ queryKey: scoreKeys.storyPosts(sid), queryFn: () => request<StoryPostsView>(`${BASE}/story/${enc(sid)}`) });
+}
+
+export function useMarkPosted(sid: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (body: MarkPostedBody) => request<StoryPostsView>(`${BASE}/story/${enc(sid)}/posted`, send("POST", body)),
+    onSuccess: (view) => {
+      qc.setQueryData(scoreKeys.storyPosts(sid), view);
+      qc.invalidateQueries({ queryKey: scoreKeys.all });
+      toast.success("Marked posted");
+    },
+    onError: fail,
+  });
+}
+
+export function useUnlinkPost(sid: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ channel, pid }: { channel: string; pid: string }) =>
+      request<unknown>(`${BASE}/${enc(channel)}/posts/${enc(pid)}`, send("PUT", { story: null })),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: scoreKeys.storyPosts(sid) });
+      qc.invalidateQueries({ queryKey: scoreKeys.all });
+    },
+    onError: fail,
+  });
+}
+
+export function useMakeTemplate(cid: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (pid: string) => request<Task>(`${BASE}/${enc(cid)}/posts/${enc(pid)}/template`, send("POST")),
+    onSuccess: () => {
+      toast.success("Reading the reel into a template");
+      qc.invalidateQueries({ queryKey: queryKeys.tasks.all });
+    },
+    onError: fail,
+  });
+}
