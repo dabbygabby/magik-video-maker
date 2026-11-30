@@ -12,6 +12,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
+import { MarkPostedButton } from "@/components/stories/mark-posted-dialog";
 import { MakeItButton } from "@/components/stories/make-it-button";
 import { OptionSelect } from "@/components/library/option-select";
 import { useChannels, useSetStoryChannel } from "@/features/channels/hooks";
@@ -95,7 +96,10 @@ export function StoryHeader({ story }: { story: Story }) {
       <div className="space-y-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="text-xl leading-tight font-semibold">{story.title || humanize(story.id)}</h1>
-          <MakeItButton story={story} />
+          <div className="flex items-center gap-2">
+            <MarkPostedButton storyId={story.id} />
+            <MakeItButton story={story} />
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline">{humanize(story.look)}</Badge>

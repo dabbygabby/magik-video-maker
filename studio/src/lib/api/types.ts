@@ -296,6 +296,7 @@ export interface Task {
     | "wave_new"
     | "wave_make"
     | "story_readback"
+    | "scoreboard_template"
   label: string; // e.g. "Drawing Riya"
   status: TaskStatus;
   step: string; // what it is doing now, e.g. "Writing the character sheet", "Drawing", "Checking the drawing"
@@ -773,6 +774,7 @@ export interface RoomTake {
   template?: string; // the template this take is written on
   template_name?: string;
   map?: string; // how the story fills the skeleton
+  pull?: { level: "everyone" | "most" | "niche"; why: string } | null; // who in the audience wants it
 }
 
 export interface RoomRound {

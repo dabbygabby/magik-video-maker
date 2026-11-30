@@ -369,34 +369,54 @@ def gather(cid: str, week: str, runs: Path | None = None, db: Path | None = None
             recent += [i["title"] for i in p.get("ideas", []) if i.get("status") != "rejected"]
     tpls = channel_templates(cid, ch["genre"])
     slots = [] if tpls else format_slots(cid, ch["genre"])
+    from reelgen import loop
     return {"channel": ch, "study": winners, "sources": sources, "viewers": viewers,
-            "recent": [t for t in recent if t][:40], "slots": slots, "templates": tpls}
+            "recent": [t for t in recent if t][:40], "slots": slots, "templates": tpls,
+            "remakes": loop.due_remakes(tpls, load_config()) if tpls else []}
 
 
 def _week_text(g: dict[str, Any]) -> str:
-    return _templates_text(g["templates"]) if g.get("templates") else _slots_text(g["slots"])
+    from reelgen import loop
+    if g.get("templates"):
+        return _templates_text(g["templates"]) + loop.remake_text(g.get("remakes") or [])
+    return _slots_text(g["slots"])
 
 
 # ------------------------------------------------------------------------------------------------------ the call
 
-def _idea_schema() -> dict[str, Any]:
+FIRST_SCHEMA = {"type": "object", "properties": {
+    "broke": {"type": "string"}, "covered_by": {"type": "integer"}, "rivals": {"type": "string"}, "why": {"type": "string"}},
+    "required": ["broke", "covered_by", "rivals", "why"], "additionalProperties": False}
+
+
+def _idea_schema(genre: str | None = None) -> dict[str, Any]:
     s = {"type": "string"}
     props = {"day": {"type": "integer"}, "title": s, "premise": s, "format": {"type": "string", "enum": list(rulebook.FORMATS)},
              "mechanic": {"type": "string", "enum": list(MECHANICS)}, "hook_line": s, "twist": s, "end_question": s,
              "send_to": s, "source_kind": {"type": "string", "enum": list(SOURCE_KINDS)}, "source_ref": s, "brief": s, "why": s,
-             "template": s}
+             "template": s, "pull": _pull_schema()}
+    if genre == "news":                   # being first (docs/kallaway-methods.md phase 5): how new, who covered it
+        props["first"] = FIRST_SCHEMA
     return {"type": "object", "properties": props, "required": list(props), "additionalProperties": False}
 
 
-def schema(count: int = IDEAS) -> dict[str, Any]:
-    return {"type": "object", "properties": {"ideas": {"type": "array", "items": _idea_schema()}},
+def _pull_schema() -> dict[str, Any]:
+    from reelgen.room import takes
+    return takes.PULL
+
+
+def schema(count: int = IDEAS, genre: str | None = None) -> dict[str, Any]:
+    return {"type": "object", "properties": {"ideas": {"type": "array", "items": _idea_schema(genre)}},
             "required": ["ideas"], "additionalProperties": False}
 
 
 def idea_problems(idea: dict[str, Any], language: str, genre: str) -> list[str]:
+    from reelgen.room import takes
     from reelgen.studio import stories
-    errs = []
     label = f"idea {idea.get('day', '?')}"
+    errs = [f"{label}: {e}" for e in takes.pull_problems(idea.get("pull"))]
+    if genre == "news":
+        errs += [f"{label}: {e}" for e in first_problems(idea.get("first"))]
     for k in ("title", "premise", "hook_line", "twist", "end_question", "send_to", "why", "source_ref"):
         if not str(idea.get(k, "")).strip():
             errs.append(f"{label}: {k} is empty")
@@ -419,9 +439,10 @@ def idea_problems(idea: dict[str, Any], language: str, genre: str) -> list[str]:
 
 
 def validate_ideas(data: Any, slots: list[dict[str, Any]], language: str, genre: str, count: int = IDEAS,
-                   template_ids: list[str] | None = None) -> None:
+                   template_ids: list[str] | None = None, remake_ids: list[str] | None = None) -> None:
     """`template_ids`: the channel writes on templates (decision 0048): each idea names one, none more than
-    TEMPLATE_MAX times, and the format test is off."""
+    TEMPLATE_MAX times, and the format test is off. `remake_ids`: our own winners whose remake is due
+    (reelgen/loop.py): a full week puts at least one idea on each."""
     ideas = data.get("ideas") if isinstance(data, dict) else None
     if not isinstance(ideas, list) or len(ideas) != count:
         raise ValueError(f"give exactly {count} ideas, got {len(ideas) if isinstance(ideas, list) else 0}")
@@ -445,6 +466,9 @@ def validate_ideas(data: Any, slots: list[dict[str, Any]], language: str, genre:
             need = min(4, len(template_ids))
             if len(got) < need:
                 errs.append(f"use at least {need} different templates this week, not {len(got)}")
+            for t in remake_ids or []:
+                if t in template_ids and not got.get(t):
+                    errs.append(f"template {t} is our own winner due for a remake: put at least one idea on it")
         if errs:
             raise ValueError("\n".join(errs))
         return
@@ -465,6 +489,59 @@ def validate_ideas(data: Any, slots: list[dict[str, Any]], language: str, genre:
         raise ValueError("\n".join(errs))
 
 
+def first_problems(first: Any) -> list[str]:
+    """A news idea's `first`: the date the story broke and how many rival short videos covered it already."""
+    if not isinstance(first, dict):
+        return ["first is missing: when the story broke and who already covered it"]
+    errs = []
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(first.get("broke") or "")):
+        errs.append("first.broke must be the date the story broke, like 2026-11-28")
+    n = first.get("covered_by")
+    if not isinstance(n, int) or isinstance(n, bool) or n < 0:
+        errs.append("first.covered_by must be a whole number, 0 or more")
+    if not str(first.get("why") or "").strip():
+        errs.append("first.why is empty")
+    return errs
+
+
+def first_score(first: dict[str, Any], week: str, cfg: dict[str, Any] | None = None) -> float:
+    """Higher is more first: new (days between the story breaking and the week, `news_fresh_days` counting as still
+    new) and not yet covered (each rival video costs a point, `news_covered_max` or more is late)."""
+    cfg = cfg or {}
+    fresh = float(cfg.get("news_fresh_days") or 3)
+    late = int(cfg.get("news_covered_max") or 3)
+    try:
+        age = max(0, (date.fromisoformat(week) - date.fromisoformat(str(first.get("broke"))[:10])).days)
+    except ValueError:
+        age = fresh * 3
+    n = int(first.get("covered_by") or 0)
+    return round(4 * (1 - age / fresh) - min(n, late) - (3 if n >= late else 0), 2)
+
+
+def rank_first(ideas: list[dict[str, Any]], week: str, cfg: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    """News ideas in the order to make them: the most first on day 1 (days renumbered); each keeps its score."""
+    for i in ideas:
+        if isinstance(i.get("first"), dict):
+            i["first"] = {**i["first"], "score": first_score(i["first"], week, cfg)}
+    ranked = sorted(ideas, key=lambda i: -((i.get("first") or {}).get("score", -99)))
+    return [{**i, "day": d} for d, i in enumerate(ranked, 1)]
+
+
+def first_text(genre: str, cfg: dict[str, Any] | None = None) -> str:
+    """What a news week adds to the prompt: being first counts."""
+    if genre != "news":
+        return ""
+    cfg = cfg or {}
+    return ("\n\nBeing first: on news, the first reels on a new story are the ones that break out; later takes on "
+            "the same story rarely do. Prefer stories that broke in the last few days and that few other short-video "
+            "creators have covered yet. For every idea, search the web for when the story broke and for Shorts, Reels "
+            "or TikToks already made about it, and fill `first`: `broke` (the date, YYYY-MM-DD), `covered_by` (how many "
+            "rival short videos you found on it, 0 when none), `rivals` (who, briefly, or \"none found\") and `why` (one "
+            f"sentence). A story more than {int(cfg.get('news_fresh_days') or 3)} days old or covered by "
+            f"{int(cfg.get('news_covered_max') or 3)} or more rivals needs a new angle nobody took, said in `why`. The "
+            "ideas are ranked by this after you answer.")
+
+
 def _llm(cid: str) -> LLM:
     return LLM(load_config(), _folder(cid) / "llm")
 
@@ -482,13 +559,17 @@ def _variables(g: dict[str, Any], week: str, count: int, slots_text: str) -> dic
             "recent_titles": "\n".join(f"- {t}" for t in g["recent"]) or "(none)"}
 
 
-def _new_idea(raw: dict[str, Any], n: int) -> dict[str, Any]:
+def _new_idea(raw: dict[str, Any], n: int, remake_ids: list[str] | tuple = ()) -> dict[str, Any]:
     keep = ("day", "title", "premise", "format", "mechanic", "hook_line", "twist", "end_question", "send_to",
             "source_kind", "source_ref", "brief", "why")
     idea = {"n": n, **{k: raw[k] for k in keep}, "template": str(raw.get("template") or "").strip() or None,
             "status": "proposed", "story_id": None}
     if idea["template"]:                       # the skeleton carries the format and the ask (decision 0048)
         idea.update(format="story", mechanic="none")
+    idea["remake"] = bool(idea["template"]) and idea["template"] in remake_ids
+    for k in ("pull", "first"):    # an idea's pull and, for news, how first it is (reelgen/loop.py)
+        if raw.get(k) is not None:
+            idea[k] = raw[k]
     return idea
 
 
@@ -500,14 +581,18 @@ def make_plan(cid: str, week: str | None = None, runs: Path | None = None, db: P
     ch = g["channel"]
     llm = _llm(cid)
     cfg = load_config()
-    variables = _variables(g, week, IDEAS, _week_text(g))
+    variables = _variables(g, week, IDEAS, _week_text(g) + first_text(ch["genre"], cfg))
     tids = [t["id"] for t in g["templates"]] or None
-    data = llm.ask("plan_week", variables, schema=schema(), model=cfg["model_default"], effort="medium", max_tokens=16000,
+    rids = [r["id"] for r in g.get("remakes") or []]
+    data = llm.ask("plan_week", variables, schema=schema(genre=ch["genre"]), model=cfg["model_default"], effort="medium", max_tokens=16000,
                    web=True, retries=2,
-                   validate=lambda d: validate_ideas(d, g["slots"], ch["language"], ch["genre"], template_ids=tids))
+                   validate=lambda d: validate_ideas(d, g["slots"], ch["language"], ch["genre"], template_ids=tids,
+                                                     remake_ids=rids))
     ideas = sorted(data["ideas"], key=lambda i: i["day"])
+    if ch["genre"] == "news":
+        ideas = rank_first(ideas, week, cfg)
     plan = {"channel": cid, "week": week, "made_at": _now(), "model": cfg["model_default"],
-            "ideas": [_new_idea(i, k) for k, i in enumerate(ideas, 1)]}
+            "ideas": [_new_idea(i, k, rids) for k, i in enumerate(ideas, 1)]}
     _save(plan)
     return plan
 
@@ -518,36 +603,41 @@ def replace(cid: str, week: str, n: int, runs: Path | None = None, db: Path | No
     old = _idea(plan, n)
     if old["status"] == "approved":
         raise ValueError("That idea is already a story; reject it first or make a new story")
+    from reelgen import loop
     g = gather(cid, week, runs=runs, db=db)
     ch = g["channel"]
     g["recent"] += [i["title"] for i in plan["ideas"] if i["n"] != n]
     if g["templates"]:                          # the new idea keeps the old one's template when it still exists
         keep = [t for t in g["templates"] if t["id"] == old.get("template")] or g["templates"]
         tids = [t["id"] for t in keep]
-        variables = _variables(g, week, 1, _templates_text(keep))
-        variables["recent_titles"] += f"\n- {old['title']} (the idea being replaced)"
         cfg = load_config()
-        data = _llm(cid).ask("plan_week", variables, schema=schema(), model=cfg["model_default"], effort="medium",
+        variables = _variables(g, week, 1, _templates_text(keep) + loop.remake_text(
+            [r for r in g.get("remakes") or [] if r["id"] in tids]) + first_text(ch["genre"], cfg))
+        variables["recent_titles"] += f"\n- {old['title']} (the idea being replaced)"
+        data = _llm(cid).ask("plan_week", variables, schema=schema(genre=ch["genre"]), model=cfg["model_default"], effort="medium",
                              max_tokens=8000, web=True, retries=2,
                              validate=lambda d: validate_ideas(d, [], ch["language"], ch["genre"], count=1, template_ids=tids))
-        new = {**_new_idea({**data["ideas"][0], "day": old["day"]}, n)}
+        new = {**_new_idea({**data["ideas"][0], "day": old["day"]}, n, [r["id"] for r in g.get("remakes") or []])}
+        if isinstance(new.get("first"), dict):
+            new["first"] = {**new["first"], "score": first_score(new["first"], week, cfg)}
         plan["ideas"] = [new if i["n"] == n else i for i in plan["ideas"]]
         _save(plan)
         return new
     k = slot_of(ch["genre"], old["format"], old["mechanic"])
     slot = next((s for s in g["slots"] if s["key"] == k), None)
     one = [{**slot, "count": 1}] if slot else []
-    variables = _variables(g, week, 1, _slots_text(one) if one else
-                           _slots_text([{"count": 1, "label": "the same format", "options": [(old["format"], old["mechanic"])]}]))
-    variables["recent_titles"] += f"\n- {old['title']} (the idea being replaced)"
     cfg = load_config()
+    variables = _variables(g, week, 1, (_slots_text(one) if one else
+                           _slots_text([{"count": 1, "label": "the same format", "options": [(old["format"], old["mechanic"])]}]))
+                           + first_text(ch["genre"], cfg))
+    variables["recent_titles"] += f"\n- {old['title']} (the idea being replaced)"
 
     def check(d: Any) -> None:
         validate_ideas(d, one, ch["language"], ch["genre"], count=1)
         if one and slot_of(ch["genre"], d["ideas"][0]["format"], d["ideas"][0]["mechanic"]) != k:
             raise ValueError(f"the idea must be the test format {slot['label']}")
 
-    data = _llm(cid).ask("plan_week", variables, schema=schema(), model=cfg["model_default"], effort="medium",
+    data = _llm(cid).ask("plan_week", variables, schema=schema(genre=ch["genre"]), model=cfg["model_default"], effort="medium",
                          max_tokens=8000, web=True, retries=2, validate=check)
     new = {**_new_idea({**data["ideas"][0], "day": old["day"]}, n)}
     plan["ideas"] = [new if i["n"] == n else i for i in plan["ideas"]]
@@ -583,6 +673,13 @@ def approve(cid: str, week: str, n: int, edits: dict[str, Any] | None = None) ->
         writer=d.get("writer") or "room", channel=cid, mechanic=idea["mechanic"],
         from_templates=True if idea.get("template") else None, template=idea.get("template") or None,
         source=BriefSource(kind="brief", brief=idea["brief"])))
+    if isinstance(idea.get("pull"), dict) or idea.get("remake"):
+        def mark(raw: dict[str, Any]) -> None:
+            if isinstance(idea.get("pull"), dict):
+                raw["idea_pull"] = idea["pull"]      # graded against the post when no take's pull replaces it
+            if idea.get("remake"):
+                raw["remake"] = True
+        stories.update_raw(story.id, mark)
     idea.update(status="approved", story_id=story.id)
     _save(plan)
     if idea.get("source_kind") == "viewer" and str(idea.get("source_ref", "")).strip().isdigit():

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Link from "next/link";
+import { PullBadge } from "@/components/stories/pull-badge";
 import { Check, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -166,6 +167,7 @@ function TakesForm({ storyId, room, canEdit }: { storyId: string; room: StoryRoo
                     </Link>
                   </p>
                 )}
+                {t.pull && <PullBadge pull={t.pull} />}
                 <p className="text-xs text-muted-foreground">
                   {t.angle}
                   {t.tone && <> · {t.tone}</>}

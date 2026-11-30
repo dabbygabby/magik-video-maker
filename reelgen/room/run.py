@@ -159,6 +159,7 @@ def direct_locked(story: str, cfg: dict, inp: dict, words: dict, bible: dict, ta
     tid = take.get("template") if common.template_mode(inp) else None
     script["room"] = {**script.get("room", {}), "model": tid or (model or {}).get("reel"),
                       **({"template": tid} if tid else {}), "take": take.get("title", ""),
+                      **({"pull": take["pull"]} if isinstance(take.get("pull"), dict) else {}),
                       "rounds": summary.get("rounds") or [], "best": summary.get("best", 0)}
     if picture_score is not None:
         script["room"]["picture_score"] = picture_score

@@ -109,13 +109,15 @@ def test_read_mocked(monkeypatch):
         {"text": "darr", "start": .9, "end": 1.2, "type": "word"}, {"text": "hai.", "start": 1.3, "end": 1.6, "type": "word"}]}))
     (d / "meta.json").write_text(json.dumps({"creator": "acct", "duration": 25.0, "likes": 5, "comments": 2,
                                              "posted": "2026-11-01"}))
-    T.save("ig-X", {"id": "ig-X", "url": "u", "name": "Mine", "channels": ["zzz"], "notes": "keep"})
+    T.save("ig-X", {"id": "ig-X", "url": "u", "name": "Mine", "channels": ["zzz"], "notes": "keep",
+                    "own": True, "from_post": {"post": "big", "x": 6.1}})
     monkeypatch.setattr(T, "sheets", lambda v, dest: [])
     import reelgen.llm as llm
     monkeypatch.setattr(llm.LLM, "__init__", lambda self, cfg, log_dir: None)
     monkeypatch.setattr(llm.LLM, "ask", lambda self, name, variables, **kw: good())
     t = T.read("ig-X", {"model_default": "m"}, step=lambda m: None)
     assert t["name"] == "Mine" and t["notes"] == "keep" and t["channels"] == ["zzz"]
+    assert t["own"] is True and t["from_post"] == {"post": "big", "x": 6.1}     # an own winner stays one (phase 5)
     assert t["duration_s"] == 25.0 and t["pace_wps"] == 0.16 and t["language"] == "hinglish"
     assert t["genre"] == "other" and t["read_by"] == "m"
     assert T.load("ig-X")["hook"]["type"] == "rule"

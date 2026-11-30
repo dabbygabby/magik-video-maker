@@ -417,6 +417,16 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > shots give it (on the character or in a turn) into "right", in the plan before staging and again in the composer.
 > The mark travels with the file, so library copies and reused casts keep it. Other characters flip as before.
 
+> Decided 2026-11-30 (the loop, ADR 0053, phase 5 of docs/kallaway-methods.md): our own numbers pick the templates
+> (`reelgen/loop.py`). The story page marks a reel posted (links + date; archived stories count). A channel's usual is
+> the median Instagram sends per 1,000 of its last 20 posts with 500+ viewers; a post at `remake_min_x` (2.5) with its
+> lower bound above the usual is a winner, flagged on the scoreboard, and its button reads it into an `own: true`
+> template, whose remake the weekly plan and waves must propose from `remake_after_days` (60) after it went up, never
+> within `remake_min_gap_days` (14) of its last use. Template uses are worked out from the files (stories, live or
+> archived, joined to posts); after 2 judged takes below the usual a template rests 30 days (`templates.for_story`
+> skips it). Takes, wave angles and weekly ideas carry a `pull` (everyone / most / niche + why), graded on the scoreboard
+> after 7 days. News: the finder and the weekly plan rank by how new an item is and how many rivals covered it first.
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

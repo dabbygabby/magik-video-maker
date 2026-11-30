@@ -77,7 +77,7 @@ def main(task_id: str) -> None:
                    "story_cast_early": make_run.run_cast_task, "story_prepare": make_run.run_prep_task,
                    "templates_add": run_templates_add, "template_reread": run_template_reread,
                    "story_readback": readback.run_readback, "wave_drive": waves.run_drive, "wave_new": waves.run_new, "wave_make": waves.run_make, "weekly_plan": run_weekly_plan, "weekly_plan_replace": run_weekly_plan_replace,
-                   "scoreboard_read": scoreboard_jobs.run_read_task, "scoreboard_youtube": scoreboard_jobs.run_youtube_task,
+                   "scoreboard_read": scoreboard_jobs.run_read_task, "scoreboard_youtube": scoreboard_jobs.run_youtube_task, "scoreboard_template": scoreboard_jobs.run_template_task,
                    **{name: story_steps.run_story_step for name in story_steps.ACTIONS}}
         if raw["action"] not in actions:
             raise ValueError(f"unknown action {raw['action']!r}")

@@ -11,6 +11,7 @@ import { LoadError } from "@/components/stories/load-error";
 import { AddRecordingDialog } from "@/components/scoreboard/add-recording-dialog";
 import { BarCard } from "@/components/scoreboard/bar-card";
 import { FormatsTable } from "@/components/scoreboard/formats-table";
+import { PullCard } from "@/components/scoreboard/pull-card";
 import { PostDialog } from "@/components/scoreboard/post-dialog";
 import { ReadsList } from "@/components/scoreboard/reads-list";
 import { ReelsTable } from "@/components/scoreboard/reels-table";
@@ -85,12 +86,13 @@ export default function ScoreboardPage() {
                     <Section title="Formats">
                       {b.formats.length ? <FormatsTable rows={b.formats} /> : <p className="text-sm text-muted-foreground">No formats to compare yet.</p>}
                     </Section>
+                    {b.pull && <PullCard pull={b.pull} />}
                     <Section title="Reels">
                       <div className="flex justify-end">
                         <Button variant="outline" size="sm" onClick={() => setEditing({ post: null })}><Plus /> New post</Button>
                       </div>
                       {b.posts.length ? (
-                        <ReelsTable posts={b.posts} onEdit={(p) => setEditing({ post: p })} />
+                        <ReelsTable cid={b.channel.id} posts={b.posts} onEdit={(p) => setEditing({ post: p })} />
                       ) : (
                         <Empty className="border">
                           <EmptyHeader>

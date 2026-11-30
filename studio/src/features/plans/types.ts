@@ -1,4 +1,13 @@
 import type { StoryMechanic } from "@/lib/api/types";
+import type { IdeaPull } from "@/components/stories/pull-badge";
+
+export interface IdeaFirst {
+  broke: string;
+  covered_by: number;
+  rivals: string;
+  why: string;
+  score?: number;
+}
 
 export type IdeaStatus = "proposed" | "approved" | "rejected";
 export type SourceKind = "study" | "creator_source" | "viewer" | "web";
@@ -18,6 +27,9 @@ export interface PlanIdea {
   source_ref: string;
   brief: string;
   why: string;
+  pull?: IdeaPull;
+  remake?: boolean;
+  first?: IdeaFirst;
   status: IdeaStatus;
   story_id: string | null;
 }

@@ -35,6 +35,7 @@ TOLD_BY_WORDS = {
     "text_only": "no voice, only text on screen",
 }
 PATCHABLE = ("name", "channels", "notes")
+CARRY = ("own", "from_post")        # an own template (one of our winners, docs/kallaway-methods.md phase 5) stays one
 
 
 # ------------------------------------------------------------------------------------------------ store
@@ -102,13 +103,20 @@ def is_read(t: dict) -> bool:
     return bool(t.get("told_by") and t.get("beats") and (t.get("hook") or {}).get("type"))
 
 
-def for_story(channel: str | None, genre: str | None) -> list[dict]:
+def for_story(channel: str | None, genre: str | None, loop_filter: bool = True, cfg: dict | None = None) -> list[dict]:
     """The templates a story can be written on: the channel's, else the genre's; only read ones, never text-only
-    (our reels are voiced)."""
+    (our reels are voiced); without the ones the loop rests (`loop_filter`)."""
     rows = [t for t in list_templates(channel=channel) if is_read(t)] if channel else []
     if not rows and genre:
         rows = [t for t in list_templates(genre=genre) if is_read(t)]
-    return [t for t in rows if t.get("told_by") != "text_only"]
+    rows = [t for t in rows if t.get("told_by") != "text_only"]
+    if not loop_filter:
+        return rows
+    # the loop (reelgen/loop.py): a resting template and an own winner whose remake isn't due are left out; when
+    # every template rests, the resting ones stay (an own winner never comes early)
+    from reelgen import loop
+    free = loop.available(rows, cfg)
+    return free or [t for t in rows if not t.get("own")]
 
 
 # ------------------------------------------------------------------------------------------------ measure
@@ -428,6 +436,7 @@ def read(tid: str, cfg: dict, step: Step = print) -> dict:
         "made_at": _stamp(),
         "read_by": model,
         "notes": old.get("notes", ""),
+        **{k: old[k] for k in CARRY if k in old},
     }
     save(tid, t)
     return t
@@ -436,7 +445,9 @@ def read(tid: str, cfg: dict, step: Step = print) -> dict:
 reread = read
 
 
-def add(url: str, channels: list[str], cfg: dict, step: Step = print) -> dict:
+def add(url: str, channels: list[str], cfg: dict, step: Step = print, own: dict | None = None) -> dict:
+    """Read a reel into a template. `own`: one of our own posts that broke out (where it came from and its numbers,
+    reelgen/loop.py), saved as `own: true` + `from_post`."""
     import sys
     if str(GAME) not in sys.path:
         sys.path.append(str(GAME))
@@ -480,8 +491,11 @@ def add(url: str, channels: list[str], cfg: dict, step: Step = print) -> dict:
         prior["name"] = keep.get("name", "")
         prior["notes"] = keep.get("notes", "")
         prior["channels"] = sorted(set(keep.get("channels") or []) | set(channels))
+        prior.update({k: keep[k] for k in CARRY if k in keep})
     except KeyError:
         pass
+    if own:
+        prior.update(own=True, from_post=dict(own))
     save(tid, prior)
     if not cfg.get("analysts_on", True):
         return read(tid, cfg, step)

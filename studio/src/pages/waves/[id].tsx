@@ -8,6 +8,7 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
+import { PullBadge, RemakeBadge } from "@/components/stories/pull-badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -121,7 +122,9 @@ function AngleCard({ wid, a }: { wid: string; a: WaveAngle }) {
           {a.template_name && <Badge variant="secondary">{a.template_name}</Badge>}
           <Badge variant="secondary">{a.opening === "dialogue" ? "Opens on dialogue" : "Opens on the narrator"}</Badge>
           {a.role && <Badge variant="outline">{a.role}</Badge>}
+          {a.remake && <RemakeBadge />}
         </div>
+        {a.pull && <div><PullBadge pull={a.pull} /></div>}
       </CardHeader>
       <CardContent className="space-y-3">
         <p className="text-sm">{a.premise}</p>

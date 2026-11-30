@@ -58,6 +58,7 @@ Do not use an idea twice, and do not repeat a story already made (listed below),
 - `twist`: what turns, one sentence.
 - `end_question`: the open question the reel ends on, in the channel's language.
 - `send_to`: who a viewer sends it to and why.
+- `pull`: who in this channel's audience wants this story: `level` "everyone" (anyone who watches the channel, a wide feeling or situation), "most" (most of them) or "niche" (a smaller group with one interest), and `why` in one sentence naming who. Say it honestly: a niche idea can still be the right one, and the posted numbers will show how well you judged it.
 - `source_kind` and `source_ref`.
 - `brief`: 120-500 words, everything the writers' room needs: the story beat by beat, the characters, the setting, the twist, the format and mechanic to use (or, on a template, how the story fills its skeleton: the hook, the want, the escalation, the ending that turns the hook, the ask), and the share moment. Write it in English prose with the channel's own words quoted where they matter.
 - `why`: one sentence on why it should get sends or comments.

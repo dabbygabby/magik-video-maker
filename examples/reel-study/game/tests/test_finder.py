@@ -274,6 +274,40 @@ def test_score_directions_and_whys():
     assert any(w.startswith("partly fits") for w in why2) and sc2 == round(sc2, 1)
 
 
+def test_news_reels_rank_by_being_first():
+    """Phase 5 (being first): on a news channel a new reel whose item no rival covered first ranks above an old one
+    that three rivals covered before it."""
+    news = dict(CH, genre="news", language="english")
+    item = "Nvidia chip export ban Senate vote"
+    first = dict(good(), id="yt-new00000001", title=f"{item} explained", creator="us_first", posted="2026-11-29",
+                 age_days=1, genre="news", language="english")
+    late = dict(first, id="yt-late0000001", creator="late", posted="2026-11-20", age_days=10)
+    rivals = [dict(first, id=f"yt-rival000{i:03d}", creator=f"rival{i}", posted=f"2026-11-1{i}", age_days=15)
+              for i in range(3)]
+    other = dict(first, id="yt-other000001", title="Apple glasses launch date leaked", creator="x", posted="2026-11-01")
+    pool = [first, late, *rivals, other]
+    assert finder.same_item(first, late) and not finder.same_item(first, other)
+    sc_first, why_first = finder.score(first, pool, news)
+    sc_late, why_late = finder.score(late, pool, news)
+    assert sc_first > sc_late + 6
+    assert why_first[-1] == "posted 1 day ago: still new; 4 rivals covered it first (late, rival0, rival1)"
+    assert why_late[-1] == "posted 10 days ago; 3 rivals covered it first (rival0, rival1, rival2)"
+    assert not any(w == "posted 1 days ago" for w in why_first)
+    assert late["first"]["covered_by"] == ["rival0", "rival1", "rival2"] and late["first"]["fresh"] is False
+    st = finder.settings_of(news)
+    assert (st["news_fresh_days"], st["news_covered_max"]) == (3, 3)
+    # the rivals posted before `first` too: it is new, but not first
+    assert first["first"]["covered_by"] == ["late", "rival0", "rival1", "rival2"] and first["first"]["fresh"] is True
+    # a reel posted before every rival is first
+    alone = dict(first, id="yt-alone000001", creator="early", posted="2026-11-05", age_days=2)
+    finder.score(alone, [alone, *rivals], news)
+    assert alone["first"]["first"] is True and alone["first"]["text"].endswith("no rival covered it first")
+    # other genres are unchanged
+    horror = {k: v for k, v in first.items() if k != "first"}
+    finder.score(horror, pool, CH)
+    assert "first" not in horror
+
+
 # ---------------------------------------------------------------- run
 
 def fake_world(monkeypatch, infos, search_ids, seed=None, fail_details=()):

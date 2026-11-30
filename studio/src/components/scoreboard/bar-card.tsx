@@ -93,6 +93,10 @@ export function BarCard({ board }: { board: Board | undefined }) {
         {frozen && settings.test.started && (
           <p className="text-sm text-muted-foreground">The test started {relativeDate(settings.test.started)} ({settings.test.started}).</p>
         )}
+        <p className="text-sm">
+          <b>Usual:</b> <b className="tabular-nums">{per1k(board.usual.per_1k)}</b> sends per 1,000 (median of {board.usual.posts} posts with{" "}
+          {int(board.usual.min_viewers)}+ viewers). A post at {board.usual.remake_min_x}x is a winner.
+        </p>
         <Tuning key={`${bar.multiple}|${bar.floor_per_1k}`} board={board} />
         {!frozen && (
           <div className="flex flex-wrap items-end gap-3 border-t pt-3">

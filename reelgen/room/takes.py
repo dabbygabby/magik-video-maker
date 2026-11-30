@@ -7,6 +7,10 @@ from reelgen import language
 from reelgen.room import common
 
 _S = {"type": "string"}
+# who in the channel's audience wants this (docs/kallaway-methods.md phase 5, reelgen/loop.py): graded later against
+# the posted numbers
+PULL = {"type": "object", "properties": {"level": {"type": "string", "enum": ["everyone", "most", "niche"]}, "why": _S},
+        "required": ["level", "why"], "additionalProperties": False}
 NO_CAST = "Not made yet: the characters and places are made from the take the creator picks."
 _FIELDS = ["title", "angle", "tone", "story", "point", "value", "send_to", "uses", "shape"]
 SCHEMA = {
@@ -14,8 +18,8 @@ SCHEMA = {
     "properties": {
         "takes": {"type": "array", "items": {
             "type": "object",
-            "properties": {**{k: _S for k in _FIELDS}, "uses": {"type": "array", "items": _S}},
-            "required": _FIELDS, "additionalProperties": False}},
+            "properties": {**{k: _S for k in _FIELDS}, "uses": {"type": "array", "items": _S}, "pull": PULL},
+            "required": _FIELDS + ["pull"], "additionalProperties": False}},
         "recommended": {"type": "integer"},
         "why": _S,
     },
@@ -27,7 +31,7 @@ SCHEMA = {
 T_SCHEMA = {**SCHEMA, "properties": {**SCHEMA["properties"], "takes": {"type": "array", "items": {
     "type": "object",
     "properties": {**SCHEMA["properties"]["takes"]["items"]["properties"], "template": _S, "map": _S},
-    "required": _FIELDS + ["template", "map"], "additionalProperties": False}}}}
+    "required": _FIELDS + ["pull", "template", "map"], "additionalProperties": False}}}}
 
 
 def validate_templates(model: dict):
@@ -49,6 +53,15 @@ def validate_templates(model: dict):
     return v
 
 
+def pull_problems(pull) -> list[str]:
+    """A pull, when given (takes written before it existed have none): a level and a reason."""
+    if pull is None:
+        return []
+    if not isinstance(pull, dict) or pull.get("level") not in ("everyone", "most", "niche"):
+        return ["pull.level must be everyone, most or niche"]
+    return [] if str(pull.get("why") or "").strip() else ["pull.why is empty"]
+
+
 def validate(data: dict) -> None:
     errs = []
     takes = data.get("takes") or []
@@ -64,6 +77,7 @@ def validate(data: dict) -> None:
                     errs.append(f"take {i}: uses is empty")
             elif not str(t.get(k, "")).strip():
                 errs.append(f"take {i}: {k} is empty")
+        errs += [f"take {i}: {e}" for e in pull_problems(t.get("pull"))]
     r = data.get("recommended")
     if not isinstance(r, int) or isinstance(r, bool) or not 0 <= r <= 2:
         errs.append("recommended must be 0, 1 or 2")
