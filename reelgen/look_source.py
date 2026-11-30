@@ -51,7 +51,8 @@ def _game(name: str):
 
 
 def parse_links(links: list[str]) -> list[tuple[str, str]]:
-    """[(canonical url, shortcode)] of the Instagram reel links; ValueError for anything else or too many."""
+    """[(canonical url, shortcode)] of the Instagram reel and YouTube Short links; ValueError for anything else or
+    too many."""
     out: list[tuple[str, str]] = []
     for raw in links:
         raw = (raw or "").strip()
@@ -59,7 +60,7 @@ def parse_links(links: list[str]) -> list[tuple[str, str]]:
             continue
         found = _game("fetch").find_links(raw)
         if not found:
-            raise ValueError(f"Not an Instagram reel link: {raw[:80]}")
+            raise ValueError(f"Not an Instagram reel or YouTube Short link: {raw[:80]}")
         if found[0][1] not in {c for _, c in out}:
             out.append(found[0])
     if len(out) > MAX_LINKS:
@@ -70,13 +71,18 @@ def parse_links(links: list[str]) -> list[tuple[str, str]]:
 # ------------------------------------------------------------------------------------------------ download
 
 
+def video_name(code: str) -> str:
+    """The file the reel study's fetcher saves a link as: `yt-<id>.mp4` for a YouTube Short, `ig-<code>.mp4` else."""
+    return f"{code}.mp4" if code.startswith("yt-") else f"ig-{code}.mp4"
+
+
 def fetch(links: list[dict], src: Path, step: Step = lambda s: None) -> list[dict]:
     """Download each link into `src` (kept from an earlier run when the file is there). Returns the links with
     `status` (fetched | failed), `error`, `file` (relative to the look folder) and the reel's creator and length."""
     f = _game("fetch")
     out = []
     for i, ln in enumerate(links, 1):
-        file = src / f"ig-{ln['code']}.mp4"
+        file = src / video_name(ln["code"])
         row = {**ln, "status": "fetched", "error": None, "file": f"source/{file.name}", "audio": ln.get("audio")}
         if not file.is_file():
             step(f"Downloading reel {i} of {len(links)}")

@@ -140,7 +140,8 @@ class Task(BaseModel):
                     "story_cast", "story_kit", "story_voices", "story_sound", "story_retention",
                     "story_storyboard", "story_animate", "story_variant", "story_render", "design_voice", "make_look", "recreate_look", "trace_look",
                     "rules_proposals", "rules_trial", "character_test", "weekly_plan", "weekly_plan_replace",
-                    "scoreboard_read", "scoreboard_youtube", "scoreboard_template", "story_make", "story_cast_early", "story_prepare", "wave_drive", "wave_new", "wave_make"]
+                    "scoreboard_read", "scoreboard_youtube", "scoreboard_template", "story_make", "story_cast_early", "story_prepare", "wave_drive", "wave_new", "wave_make",
+                    "templates_add", "template_reread", "story_readback"]
     label: str
     status: TaskStatus
     step: str

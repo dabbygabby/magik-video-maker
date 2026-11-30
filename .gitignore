@@ -38,3 +38,6 @@ experiments/**/*.jpeg
 experiments/**/*.mp4
 experiments/**/*.svg
 experiments/**/*.log
+
+# Earshot (sound effects tool), installed locally
+tools/earshot-venv/

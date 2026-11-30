@@ -196,8 +196,9 @@ sound_family_match: 0.5
 library_reuse: true
 library_reuse_min: 0.7
 
-# A fast reel (a goal's pace, reelgen/asks.py): every shot 1.2-2 s and a new picture at least every 2 s through the
-# whole reel (the opening's picture rule stretched over it).
-fast_shot_min: 1.2
-fast_shot_max: 2.0
-fast_picture_max: 2.0
+# A fast reel (a goal's pace, reelgen/asks.py): every shot 1-2.5 s and a new picture at least every 2.5 s through the
+# whole reel (the opening's picture rule stretched over it). 1.2-2 s could not be met with real speech: a 2.48 s shot
+# can only be cut under 2 s if a word starts within 0.08 s of its middle (River Boat, 2026-11-30).
+fast_shot_min: 1.0
+fast_shot_max: 2.5
+fast_picture_max: 2.5

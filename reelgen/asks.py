@@ -6,7 +6,7 @@
   rules or the template decide) or a list of at most two asks, each `{"kind": "send" | "keyword", "at": "middle" |
   "end"}`, never two at one place. A keyword ask carries the channel offer it uses (`offer`, `keyword`, `gives`):
   "comment PHYSICS and I'll send you the formula sheet". The writer never adds an ask the reel didn't choose.
-- **Pace**: `fast` (a new picture every 1.5-2 s through the whole reel) or `measured` (the look's and the rulebook's
+- **Pace**: `fast` (a new picture at least every 2.5 s through the whole reel, shots 1-2.5 s) or `measured` (the look's and the rulebook's
   numbers). A story's own `pace` wins; without one, its goal's default, except that a story written on a template
   keeps its template's pace.
 
@@ -30,7 +30,7 @@ BUILTIN: dict[str, dict[str, Any]] = {
     "educate": {"asks": WRITER, "pace": "fast"},
     "sell": {"asks": [{"kind": "keyword", "at": "end"}], "pace": "fast"},
 }
-FAST = {"fast_shot_min": 1.2, "fast_shot_max": 2.0, "fast_picture_max": 2.0}   # config keys and their defaults
+FAST = {"fast_shot_min": 1.0, "fast_shot_max": 2.5, "fast_picture_max": 2.5}   # config keys and their defaults
 
 KEYWORD_RE = re.compile(r"^[A-Za-z0-9]{2,20}$")
 OFFER_ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
@@ -176,12 +176,15 @@ def pace_of(raw: dict | None, channel: dict | None = None) -> str:
 
 def fast_numbers(cfg: dict) -> dict[str, float]:
     """The rule numbers a fast reel plans with: every shot `fast_shot_min`-`fast_shot_max` s, and the opening's picture
-    rule (storyboard.opening-pace) stretched over the whole reel, a picture at most `fast_picture_max` s."""
+    rule (storyboard.opening-pace) stretched over the whole reel, a picture at most `fast_picture_max` s; and long
+    lines may be cut mid-line (`mid_line_min_s`, `mid_line_edge_s`), so the storyboard can split them in code."""
     lo = float(cfg.get("fast_shot_min", FAST["fast_shot_min"]))
     hi = float(cfg.get("fast_shot_max", FAST["fast_shot_max"]))
     pic = float(cfg.get("fast_picture_max", FAST["fast_picture_max"]))
+    # lines of 2.4 s or more may be cut mid-line, 0.6 s from their ends: else a 2 s shot can't fit a 4 s line
     return {"series_shot_min": lo, "series_shot_max": hi, "shot_min": lo, "shot_max": hi,
-            "opening_seconds": 999.0, "opening_picture_max": pic}
+            "opening_seconds": 999.0, "opening_picture_max": pic,
+            "mid_line_min_s": round(2 * lo, 3), "mid_line_edge_s": round(lo / 2, 3)}
 
 
 def apply_pace(cfg: dict, raw: dict | None, channel: dict | None = None) -> dict:
