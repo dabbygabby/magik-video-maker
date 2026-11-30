@@ -40,6 +40,7 @@ Guide for coding agents (Claude Code, Codex, Cursor) working in this repo. Human
 | Script adaptation (word counts, schema) | `reelgen/scriptgen.py`, `prompts/s0_script.md`, `script_words_*` in `config.yaml` |
 | Reels hooks, hook card, CTA line/card (`reelgen hooks`) | `reelgen/scriptgen.py` (`punch_up`), `prompts/s0_hooks.md`; cards: `plan_cards` in `s5_plan.py`, `_cards_html` + CSS in `composer.py`, the cards block in `kit.js` |
 | Voice / TTS / timing of lines (scene takes, tempo, voice id) | `reelgen/voice.py`, `reelgen/stages/series_audio.py`, `voice_*`/`narrator_voice_id` in `config.yaml` |
+| Local Chatterbox voices (`chatterbox:<name>`: echo, puck, michael), their take checks | `reelgen/chatterbox.py`, worker `tools/chatterbox/speak.py` + `textprep.py` (own env: `cd tools/chatterbox && uv sync`), recordings `assets/voices/chatterbox/`, `chatterbox_*` in `config.yaml` (ADR 0055) |
 | Natural spoken wording of the script (`reelgen polish`) | `reelgen/scriptgen.py` (`polish_flow`), `prompts/s0_flow.md` |
 | Freesound search, mixing | `reelgen/sound.py`, `prompts/s_sound_pick.md` |
 | Characters, props, set angles, poses (design kit) | `reelgen/design.py`, `reelgen/poses.py`, `reelgen/svgkit.py`, `prompts/s4_*.md` |

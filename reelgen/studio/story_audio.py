@@ -116,10 +116,10 @@ def _save_vstate(story_id: str, state: dict[str, Any]) -> None:
 
 
 def _library_voices() -> list[tuple[str, Any]]:
-    """[(ElevenLabs voice id, item)] for every non-retired library voice that has one."""
+    """[(voice id, item)] for every non-retired library voice that can speak (ElevenLabs or Chatterbox)."""
     out = []
     for item in library.list_items("voices"):
-        vid = voices.elevenlabs_id(item)
+        vid = voices.voice_id_of(item)
         if vid:
             out.append((vid, item))
     return out
@@ -134,7 +134,7 @@ def _library_ref(library_id: str) -> VoiceRef | None:
         item = library.get_item("voices", library_id)
     except KeyError:
         return None
-    vid = voices.elevenlabs_id(item)
+    vid = voices.voice_id_of(item)
     return _ref(vid, item) if vid else None
 
 
@@ -169,7 +169,7 @@ def _narrator_ref(state: dict[str, Any], cfg: dict, language: str = "hinglish") 
     ref = _library_ref(state["narrator"]) if state.get("narrator") else None
     if ref:
         return ref
-    # config narrator_voice_by_language: {english: <ElevenLabs voice id>} picks a default narrator per language
+    # config narrator_voice_by_language: {english: <voice id>} picks a default narrator per language
     default = (cfg.get("narrator_voice_by_language") or {}).get(language) or cfg.get("narrator_voice_id") or ""
     for vid, item in _library_voices():
         if vid == default:
@@ -265,7 +265,7 @@ def set_narrator(story_id: str, library_id: str | None) -> StoryVoices:
     _script(story_id)
     _guard(raw)
     if library_id is not None and _library_ref(library_id) is None:
-        raise ValueError("Pick a voice from the library that has an ElevenLabs voice ID")
+        raise ValueError("Pick a voice from the library that has an ElevenLabs voice ID or a Chatterbox voice")
     state = _vstate(story_id)
     state["narrator"] = library_id
     _save_vstate(story_id, state)
@@ -277,7 +277,7 @@ def set_character_voice(story_id: str, cid: str, library_id: str | None) -> Stor
     raw, _, _ = _character(story_id, cid)
     _guard(raw)
     if library_id is not None and _library_ref(library_id) is None:
-        raise ValueError("Pick a voice from the library that has an ElevenLabs voice ID")
+        raise ValueError("Pick a voice from the library that has an ElevenLabs voice ID or a Chatterbox voice")
     state = _vstate(story_id)
     state["characters"][cid] = library_id
     _save_vstate(story_id, state)

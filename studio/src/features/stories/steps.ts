@@ -90,7 +90,7 @@ export const STEPS: StepConfig[] = [
     name: "voices",
     label: "Voices",
     description: "Who speaks in which voice, and every part narrated scene by scene.",
-    willDo: "Narrates every part with ElevenLabs, scene by scene, in the voices you chose (the narrator reads anyone without a voice), then re-times the storyboard to the real voice.",
+    willDo: "Narrates every part scene by scene in the voices you chose (ElevenLabs, or Chatterbox on this computer for its free voices; the narrator reads anyone without a voice), then re-times the storyboard to the real voice.",
     redo: "Every part is voiced again; scenes whose text, voice and direction didn’t change come back from the cache.",
     setup: "choose who speaks in which voice, then run it",
     icon: Mic,

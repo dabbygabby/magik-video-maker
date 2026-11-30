@@ -1,6 +1,8 @@
-"""Series mode voice: one ElevenLabs TTS call per scene (voice_take: scene) or per line, assembled into audio_voice.wav.
+"""Series mode voice: one TTS take per scene (voice_take: scene) or per line, assembled into audio_voice.wav. Takes
+are read by ElevenLabs, or by Chatterbox (local, free) for `chatterbox:<name>` voices (reelgen/chatterbox.py).
 
-See docs/series-mode.md ("Voice"). Network access is isolated in `_tts_request` so tests can stub it.
+See docs/series-mode.md ("Voice"). Network access is isolated in `_tts_request` so tests can stub it; Chatterbox's
+worker in `chatterbox.run_worker`.
 """
 from __future__ import annotations
 
@@ -20,7 +22,7 @@ from pathlib import Path
 
 import numpy as np
 
-from reelgen import media
+from reelgen import chatterbox, media
 from reelgen.config import load_env
 from reelgen.job import Job, StageError
 from reelgen.stages.s2_audio import _read_wav, compute_envelope
@@ -402,7 +404,12 @@ def split_take_words(deva_words: list[dict], line_texts: list[str]) -> list[list
 
 def _speak(w: dict, speed: float, tempo: float) -> tuple:
     """One speech file: from its saved copy when the key matches, else asked of ElevenLabs and saved. Returns
-    (decoded samples, alignment, was cached)."""
+    (decoded samples, alignment, was cached). Chatterbox takes were all voiced beforehand by `_prefetch`."""
+    if chatterbox.is_voice(w["vid"]):
+        meta = chatterbox.cached(w)
+        if meta is None:
+            raise StageError(f"Chatterbox take {w['mp3'].name} is missing")
+        return decode_mp3(w["mp3"], tempo=tempo), meta.get("alignment"), not w.get("fresh")
     mp3, meta = w["mp3"], w["meta"]
     cached = None
     if mp3.exists() and meta.exists():
@@ -421,6 +428,27 @@ def _speak(w: dict, speed: float, tempo: float) -> tuple:
                                    ensure_ascii=False))
         hit = False
     return decode_mp3(mp3, tempo=tempo), alignment, hit
+
+
+def _work_item(vid: str, model: str, text: str, prev: str, nxt: str, speed: float, take: int, stem: Path,
+               cfg: dict) -> dict:
+    """One take to voice: its text, cache key and files (Chatterbox: reelgen/chatterbox.py)."""
+    if chatterbox.is_voice(vid):
+        return chatterbox.work_item(vid, text, take, cfg, stem)
+    return {"vid": vid, "model": model, "text": text, "prev": prev, "next": nxt,
+            "key": cache_key(vid, model, text, prev, nxt, speed, take),
+            "mp3": stem.parent / f"{stem.name}.mp3", "meta": stem.parent / f"{stem.name}.json"}
+
+
+def _prefetch(job: Job, work: list[dict]) -> None:
+    """Voice the Chatterbox takes in one worker run (the model loads once) before the takes are assembled."""
+    if any(chatterbox.is_voice(w["vid"]) for w in work):
+        chatterbox.prefetch(work, log=job.path("voice") / "chatterbox.log")
+
+
+def _billed(work: list[dict], done: list) -> int:
+    """ElevenLabs characters this run paid for (cached and Chatterbox takes are free)."""
+    return sum(len(w["text"]) for w, d in zip(work, done) if not d[2] and not chatterbox.is_voice(w["vid"]))
 
 
 def _synthesize_takes(job: Job, cfg: dict, lines: list[dict], voice_id: str, vdir: Path, speed: float,
@@ -445,13 +473,13 @@ def _synthesize_takes(job: Job, cfg: dict, lines: list[dict], voice_id: str, vdi
         # neighbours as plain text: a direction or new take on one scene doesn't re-voice the scenes around it
         prev = plain[k - 1] if k else ""
         nxt = plain[k + 1] if k + 1 < len(units) else ""
-        key = cache_key(vids[k], models_[k], texts[k], prev, nxt, speed, takes[k])
         stem = f"take_{lines[u[0]]['scene']}_{lines[u[0]]['i']}-{lines[u[-1]]['i']}"
-        work.append({"vid": vids[k], "model": models_[k], "text": texts[k], "prev": prev, "next": nxt, "key": key,
-                     "mp3": vdir / f"{stem}.mp3", "meta": vdir / f"{stem}.json"})
+        work.append(_work_item(vids[k], models_[k], texts[k], prev, nxt, speed, takes[k], vdir / stem, cfg))
+        models_[k] = work[-1]["model"]
+    _prefetch(job, work)
     done = run_ordered(lambda w: _speak(w, speed, tempo), work, parallel_limit(cfg))   # one request per take, side by side
     hits = sum(1 for d in done if d[2])
-    billed = sum(len(w["text"]) for w, d in zip(work, done) if not d[2])
+    billed = _billed(work, done)
     samples = [d[0] for d in done]
     aligns = [d[1] for d in done]
     # lay the takes out: a scene gap between scenes, a line gap around a whispered line voiced alone
@@ -482,10 +510,22 @@ def _synthesize_takes(job: Job, cfg: dict, lines: list[dict], voice_id: str, vdi
 
 
 # ---------------------------------------------------------------- main entry
+def narrator_for(part: dict, cfg: dict) -> str | None:
+    """The part's narrator: the one the studio chose (`voice_id`), else config `narrator_voice_by_language` for the
+    part's language, else `narrator_voice_id`."""
+    by_language = cfg.get("narrator_voice_by_language") or {}
+    return part.get("voice_id") or by_language.get(part.get("language") or "hinglish") or cfg.get("narrator_voice_id")
+
+
+def voices_used(part: dict, cfg: dict) -> list[str]:
+    """Every voice id voicing the part could use: its narrator and its characters' own voices."""
+    return [v for v in [narrator_for(part, cfg), *(part.get("voices") or {}).values()] if v]
+
+
 def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
     global TAIL
     lines = flatten_lines(part)
-    voice_id = part.get("voice_id") or cfg.get("narrator_voice_id")
+    voice_id = narrator_for(part, cfg)
     if not voice_id:
         raise StageError("config.yaml has no narrator_voice_id")
     vdir = job.path("voice")
@@ -493,7 +533,7 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
     configure(cfg)
     speed = float(cfg.get("voice_speed", 1.0))
     tempo = float(cfg.get("voice_tempo", 1.0))
-    voices = part.get("voices") or {}   # {speaker: ElevenLabs voice id}; anyone else is read by the narrator
+    voices = part.get("voices") or {}   # {speaker: voice id}; anyone else is read by the narrator
     own = own_voice_lines(lines, voices, int(cfg.get("character_voice_lines", -1)))
     for k, ln in enumerate(lines):
         if voices.get(ln["speaker"]) and k not in own:
@@ -530,17 +570,16 @@ def synthesize_part(job: Job, cfg: dict, part: dict) -> dict:
     work = []
     for k, ln in enumerate(lines):
         model, text = model_and_text(ln, cfg)
-        models.add(model)
         prev = lines[k - 1]["devanagari"] if k else ""
         nxt = lines[k + 1]["devanagari"] if k + 1 < len(lines) else ""
         vid = voice_for(ln, voices, voice_id)
-        stem = f"line_{ln['scene']}_{ln['i']}"
-        work.append({"vid": vid, "model": model, "text": text, "prev": prev, "next": nxt,
-                     "key": cache_key(vid, model, text, prev, nxt, speed, ln["voice_take"]),
-                     "mp3": vdir / f"{stem}.mp3", "meta": vdir / f"{stem}.json"})
+        work.append(_work_item(vid, model, text, prev, nxt, speed, ln["voice_take"], vdir / f"line_{ln['scene']}_{ln['i']}",
+                               cfg))
+        models.add(work[-1]["model"])
+    _prefetch(job, work)
     done = run_ordered(lambda w: _speak(w, speed, tempo), work, parallel_limit(cfg))
     hits = sum(1 for d in done if d[2])
-    billed = sum(len(w["text"]) for w, d in zip(work, done) if not d[2])
+    billed = _billed(work, done)
     samples_per_line = [d[0] for d in done]
     aligns = [d[1] for d in done]
 
@@ -579,8 +618,10 @@ def _finish(job: Job, cfg: dict, lines: list[dict], samples: list, starts: list[
                    "hinglish": ln["hinglish"], "start": a, "end": b,
                    **({"voice": ln["voice"]} if ln.get("voice") else {})} for ln, (a, b) in zip(lines, line_times)]
     job.write_json("lines.json", lines_json)
+    engines = ["chatterbox forced alignment" if m == chatterbox.MODEL else "elevenlabs tts alignment" for m in models]
     job.write_json("words.json", {
-        "script": "roman", "source": "elevenlabs tts alignment", "duration": round(total, 3),
+        "script": "roman", "source": " + ".join(sorted(set(engines))) or "elevenlabs tts alignment",
+        "duration": round(total, 3),
         "words": words, "sentences": build_sentences(words)})
 
     fps = int(cfg.get("fps", 30))

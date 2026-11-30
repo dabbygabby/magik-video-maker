@@ -1,0 +1,23 @@
+{
+  "echo": {
+    "label": "Echo",
+    "summary": "Deep, warm American male storyteller, the bassiest of the three (median pitch ~117 Hz).",
+    "reference": "echo.flac",
+    "sample": "echo.sample.mp3",
+    "made_from": "Kokoro 0.9.4 voice am_echo"
+  },
+  "puck": {
+    "label": "Puck",
+    "summary": "Warm American male storyteller with a little more lift and energy (median pitch ~113 Hz).",
+    "reference": "puck.flac",
+    "sample": "puck.sample.mp3",
+    "made_from": "Kokoro 0.9.4 voice am_puck"
+  },
+  "michael": {
+    "label": "Michael",
+    "summary": "Calm, even American male narrator (median pitch ~115 Hz).",
+    "reference": "michael.flac",
+    "sample": "michael.sample.mp3",
+    "made_from": "Kokoro 0.9.4 voice am_michael"
+  }
+}

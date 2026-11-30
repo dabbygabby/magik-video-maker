@@ -15,7 +15,7 @@ If you drive this with a coding agent, point it at [AGENTS.md](AGENTS.md) first.
 - Node 22+ (HyperFrames is fetched and run through Node; no global install needed)
 - `ffmpeg` and `ffprobe` on your PATH
 - Chrome for rendering: HyperFrames downloads its own headless build on first use; `reelgen doctor` shows what it found
-- API keys: Anthropic (all LLM stages), ElevenLabs (voice and word timing), Freesound (series-mode music/SFX)
+- API keys: Anthropic (all LLM stages), ElevenLabs (voice and word timing; not needed for English stories read by the local Chatterbox voices), Freesound (series-mode music/SFX)
 
 ## Setup
 
@@ -70,6 +70,8 @@ Run the tests (offline, about 10 s; the slow `render` tests are deselected by de
 ```bash
 .venv/bin/python -m pytest -q
 ```
+
+Free local voices (English): `chatterbox:echo` (the English default), `chatterbox:puck` and `chatterbox:michael` are read by Chatterbox on this machine, no ElevenLabs key or credits. Set it up once with `cd tools/chatterbox && uv sync --python 3.12` (the first take downloads about 3 GB of models); see `tools/chatterbox/README.md` and ADR 0055. A 60 s part takes roughly 5-15 minutes to voice on an M1 Pro.
 
 Voice: `config.yaml: narrator_voice_id` is "Bunty" (`ibbx9zDYGvLgtYzRbqqG`), a public ElevenLabs Voice Library voice (Hinglish, hi-IN) that any ElevenLabs API key can use by id; add it to My Voices in ElevenLabs so it stays available, and check its terms for commercial use. `voice_take: scene` voices one scene per call for natural flow; `voice_tempo` (1.1) speeds it up slightly after synthesis.
 

@@ -981,10 +981,10 @@ export interface StoryDesign {
 
 // ---------------------------------------------------------------- voices and sound (slice 5)
 
-/** A voice that can read lines: a library voice item (its ElevenLabs voice ID and a sample to play). */
+/** A voice that can read lines: a library voice item (its ElevenLabs voice ID or chatterbox:<name>, and a sample to play). */
 export interface VoiceRef {
   library_id: string;
-  voice_id: string; // ElevenLabs voice ID
+  voice_id: string; // ElevenLabs voice ID, or chatterbox:<name> for a local voice
   name: string;
   sample: string | null; // audio URL
 }

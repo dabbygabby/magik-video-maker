@@ -1,14 +1,16 @@
-"""ElevenLabs voices in the library: add by voice id, regenerate the sample line."""
+"""Library voices: ElevenLabs voices (added by voice id) and Chatterbox voices (local; reelgen/chatterbox.py, listed by
+the harvest from assets/voices/chatterbox/voices.json); regenerate a voice's sample line."""
 from __future__ import annotations
 
 import base64
 import json
+import subprocess
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 
-from reelgen import voice
+from reelgen import chatterbox, voice
 from reelgen.config import load_config
 from reelgen.job import StageError
 from reelgen.studio import library
@@ -20,10 +22,16 @@ VOICE_URL = "https://api.elevenlabs.io/v1/voices/{voice_id}"
 SHARED_URL = "https://api.elevenlabs.io/v1/shared-voices?page_size=20&search={voice_id}"
 ADD_SHARED_URL = "https://api.elevenlabs.io/v1/voices/add/{owner}/{voice_id}"
 ID_LABEL = "ElevenLabs voice ID"
+CHATTERBOX_LABEL = "Chatterbox voice"
 
 
 def elevenlabs_id(item: LibraryItem) -> str | None:
     return next((f.value for f in item.facts if f.label == ID_LABEL), None)
+
+
+def voice_id_of(item: LibraryItem) -> str | None:
+    """The id a story speaks with: the item's ElevenLabs voice id, or its `chatterbox:<name>`."""
+    return elevenlabs_id(item) or next((f.value for f in item.facts if f.label == CHATTERBOX_LABEL), None)
 
 
 def _fetch_voice(voice_id: str) -> dict:
@@ -76,8 +84,19 @@ def _find_voice(voice_id: str) -> tuple[str, dict]:
 
 
 def _sample(voice_id: str, text: str, model: str, dest) -> None:
-    data = voice._tts_request(voice_id, model, text, "", "")
     dest.parent.mkdir(parents=True, exist_ok=True)
+    if chatterbox.is_voice(voice_id):
+        wav = dest.with_name(dest.stem + ".tmp.wav")
+        try:
+            chatterbox.speak_file(voice_id, text, wav, load_config())
+            p = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-v", "error", "-y", "-i", str(wav), "-ac", "1",
+                                "-c:a", "libmp3lame", "-b:a", "96k", str(dest)], capture_output=True, text=True)
+            if p.returncode != 0:
+                raise StageError(f"ffmpeg could not encode the sample: {p.stderr[-300:]}")
+        finally:
+            wav.unlink(missing_ok=True)
+        return
+    data = voice._tts_request(voice_id, model, text, "", "")
     dest.write_bytes(base64.b64decode(data["audio_base64"]))
 
 
@@ -107,9 +126,9 @@ def add_voice(voice_id: str, text: str | None = None) -> LibraryItem:
 def voice_sample(item_id: str, text: str) -> LibraryItem:
     """Render `text` in this voice and make it the item's sample (kept across re-harvests)."""
     item = library.get_item("voices", item_id)
-    voice_id = elevenlabs_id(item)
+    voice_id = voice_id_of(item)
     if not voice_id:
-        raise ValueError("This voice has no ElevenLabs ID")
+        raise ValueError("This voice has no ElevenLabs ID or Chatterbox voice")
     w = Writer(library.LIB, "voices", item.id)
     _sample(voice_id, text, load_config()["tts_model"], w.dir / "sample-studio.mp3")
     return library.set_override("voices", item.id, audio=f"{w.url('sample-studio.mp3')}?v={int(time.time())}")

@@ -42,7 +42,7 @@ function RedoForm({ storyId, step, item, onDone }: { storyId: string; step: Step
           error={errors.note}
           description={
             scene
-              ? "ElevenLabs voices this scene again. Your note becomes its delivery direction; leave it empty for a fresh take. The step then waits for your approval again."
+              ? "The voice reads this scene again. Your note becomes its delivery direction (ElevenLabs voices only: a Chatterbox voice just makes a fresh take); leave it empty for a fresh take. The step then waits for your approval again."
               : shot
                 ? animate
                   ? "Say what should move, appear or change in this shot’s animation."
@@ -96,7 +96,7 @@ export function RedoDialog({ storyId, step, item, open, onOpenChange }: Props) {
       title={item ? `${verb} ${item.label}` : `Redo ${inSentence(label)}`}
       description={
         item?.ref.kind === "scene"
-          ? "ElevenLabs voices this scene again. Your note becomes its delivery direction; leave it empty for a fresh take. The step then waits for your approval again."
+          ? "The voice reads this scene again. Your note becomes its delivery direction (ElevenLabs voices only: a Chatterbox voice just makes a fresh take); leave it empty for a fresh take. The step then waits for your approval again."
           : item?.ref.kind === "shot" && animate
             ? "Claude Opus rewrites this shot’s animation (movement, props, effects) from your note; the storyboard stays as it is. HyperFrames checks it again, and if it still fails the shot keeps its old animation."
             : item?.ref.kind === "part" && animate

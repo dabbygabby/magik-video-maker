@@ -158,4 +158,5 @@ def test_studio_voice_records_the_stories_using_it(env: tuple[Path, Path, Path])
     library.harvest()
     item = library.get_item("voices", "rakesh-voice")
     assert [u.job for u in item.used_in] == ["demo-design"] and item.source == "studio"
-    assert [i.id for i in library.list_items("voices")] == ["rakesh-voice"], "no harvested copy of the same voice"
+    assert [i.id for i in library.list_items("voices") if "chatterbox" not in i.tags] == ["rakesh-voice"], \
+        "no harvested copy of the same voice"

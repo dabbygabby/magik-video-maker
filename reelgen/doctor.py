@@ -209,6 +209,29 @@ def check_elevenlabs(cfg: dict, online: bool) -> list[dict]:
     return [rec("ELEVENLABS_API_KEY", "ok", shown + "; key accepted")]
 
 
+def check_chatterbox(cfg: dict) -> list[dict]:
+    """Chatterbox (local voices, reelgen/chatterbox.py): its own environment, and the recordings of the voices the
+    config uses."""
+    from reelgen import chatterbox
+    from reelgen.job import StageError
+    used = sorted({v for v in [cfg.get("narrator_voice_id"), *(cfg.get("narrator_voice_by_language") or {}).values()]
+                   if chatterbox.is_voice(v)})
+    fix = "cd tools/chatterbox && uv sync --python 3.12"
+    ok, why = chatterbox.available()
+    if not ok:
+        return [rec("Chatterbox", "fail" if used else "warn", why + ("" if used else " (only chatterbox:<name> voices need it)"), fix)]
+    problems = []
+    for v in used:
+        try:
+            chatterbox.reference_path(v)
+        except StageError as e:
+            problems.append(str(e))
+    if problems:
+        return [rec("Chatterbox", "fail", "; ".join(problems), "fix the voice id in config.yaml or add the recording")]
+    voices = ", ".join(chatterbox.PREFIX + n for n in sorted(chatterbox.catalog())) or "none"
+    return [rec("Chatterbox", "ok", f"environment ready; voices: {voices}" + (f"; config uses {', '.join(used)}" if used else ""))]
+
+
 def check_fonts(cfg: dict) -> list[dict]:
     rows = []
     for key, rel in (cfg.get("fonts") or {}).items():
@@ -264,6 +287,7 @@ def run_doctor(online: bool = False, as_json: bool = False) -> int:
             ("ANTHROPIC_API_KEY", check_api_key, (cfg, online)),
             ("Claude session", check_claude_session, (cfg,)),
             ("ELEVENLABS_API_KEY", check_elevenlabs, (cfg, online)),
+            ("Chatterbox", check_chatterbox, (cfg,)),
             ("Fonts", check_fonts, (cfg,)),
             ("HyperFrames notes", check_notes, ()),
         ]:

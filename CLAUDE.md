@@ -436,6 +436,15 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > end), and a keyword ask leads the caption and is the pinned comment. A channel only gives defaults (`defaults.goal`,
 > `goals`, `offers`). The scoreboard keeps sends per 1,000; the creator sets up the DM tool.
 
+> Decided 2026-11-30 (Chatterbox voices, ADR 0055): a voice id `chatterbox:<name>` is read by Chatterbox (MIT, local,
+> free; `reelgen/chatterbox.py`) cloning `assets/voices/chatterbox/<name>.flac`; it goes anywhere an ElevenLabs id goes
+> (config, library fact "Chatterbox voice", a story's narrator or a character). English stories default to
+> `chatterbox:echo` (`narrator_voice_by_language`); `chatterbox:puck` and `chatterbox:michael` are the other two being
+> compared in real reels. Chatterbox runs in its own environment (`tools/chatterbox/.venv`) as a subprocess that
+> checks every take with a forced aligner (redo with the next seed when words were skipped or garbled, cut 0.3 s after
+> the last word) and returns word times, turned into ElevenLabs-style alignment. No audio tags, previous/next text or
+> whispers; a scene redo is a new seed. The audio stage needs `ELEVENLABS_API_KEY` only when an ElevenLabs voice reads.
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

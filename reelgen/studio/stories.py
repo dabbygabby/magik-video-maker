@@ -610,7 +610,8 @@ def story_length(raw: dict[str, Any]) -> int | None:
 
 
 def narrator_voice_id(raw: dict[str, Any], cfg: dict) -> str | None:
-    """The ElevenLabs id of the story's narrator: its choice in voices.json, else the config default."""
+    """The voice id of the story's narrator (ElevenLabs, or `chatterbox:<name>`): its choice in voices.json, else
+    the config default."""
     default = (cfg.get("narrator_voice_by_language") or {}).get(raw.get("language") or "hinglish") \
         or cfg.get("narrator_voice_id") or None
     try:
@@ -619,7 +620,7 @@ def narrator_voice_id(raw: dict[str, Any], cfg: dict) -> str | None:
         if lib_id:
             from reelgen.studio import library, voices as voices_mod  # lazy: those modules import this one
             item = next((it for it in library.list_items("voices") if it.id == lib_id), None)
-            vid = voices_mod.elevenlabs_id(item) if item else None
+            vid = voices_mod.voice_id_of(item) if item else None
             if vid:
                 return vid
     except Exception:

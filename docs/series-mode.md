@@ -30,6 +30,15 @@ work/<story>-p<N>/                  one job per part (normal Job; job.extra = {"
 ```
 
 ## Voice (`reelgen/voice.py`)
+- Decided 2026-11-30 (ADR 0055): a voice id `chatterbox:<name>` (`echo`, `puck`, `michael`; English stories default to
+  `chatterbox:echo` through `narrator_voice_by_language`) is voiced locally by Chatterbox instead of ElevenLabs
+  (`reelgen/chatterbox.py`, worker `tools/chatterbox/speak.py` in its own environment). Takes are wavs beside the mp3s in
+  `work/<job>/voice/` with the same `.json` meta plus `checked`, `check_note`, `tries`, `seed` and per-word `words`
+  (time and aligner confidence); the worker's log is `voice/chatterbox.log`. Every take is timed by a forced aligner
+  (torchaudio MMS_FA) and redone with the next seed when it skipped or garbled words; it is cut 0.3 s after its last word.
+  The word times become ElevenLabs-style per-character alignment, so the take/line/word assembly below is the same.
+  Chatterbox has no previous/next text, audio tags or whisper; a scene's redo is a new seed. Settings: `chatterbox_*`
+  in `config.yaml`. Set up: `cd tools/chatterbox && uv sync --python 3.12` (first run downloads ~3 GB of models).
 - Decided 2026-11-18 ("They did it"): per-line synthesis sounded like reading notes (the intonation reset on every line,
   plus a fixed 0.25 s gap and a 1.3× atempo). Now `voice_take: scene` voices **each scene in one call** (whispered lines
   alone), splits the take back into lines by word count from the alignment, and keeps the voice's own pauses;

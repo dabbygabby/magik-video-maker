@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import styles
+from reelgen import chatterbox, styles
 from reelgen.config import ROOT, load_config
 from reelgen.studio.schemas import (
     KIND_LABELS,
@@ -467,10 +467,41 @@ def _voice_takes(jobs: list[Job]) -> dict[str, list[tuple[Path, dict[str, Any], 
     for job in jobs:
         for js in sorted((job.dir / "voice").glob("take_*.json")):
             data = read_json(js)
-            mp3 = js.with_suffix(".mp3")
-            if isinstance(data, dict) and data.get("voice_id") and mp3.is_file():
-                found.setdefault(data["voice_id"], []).append((mp3, data, job))
+            audio = next((a for a in (js.with_suffix(".mp3"), js.with_suffix(".wav")) if a.is_file()), None)
+            if isinstance(data, dict) and data.get("voice_id") and audio:
+                found.setdefault(data["voice_id"], []).append((audio, data, job))
     return found
+
+
+VOICE_ID_LABELS = ("ElevenLabs voice ID", "Chatterbox voice")
+
+
+def _chatterbox_voices(lib: Path, taken: set[str], takes: dict[str, list], defaults: set[str],
+                       skip: set[str]) -> dict[str, Entry]:
+    """The local Chatterbox voices (assets/voices/chatterbox/voices.json), listed whether or not a story has used
+    them yet, with the stories that did. Their takes are popped from `takes`."""
+    entries: dict[str, Entry] = {}
+    for name, meta in chatterbox.catalog().items():
+        vid = chatterbox.PREFIX + name
+        if vid in skip or not isinstance(meta, dict):
+            continue
+        item_id = _unique_id(taken, slugify(f"chatterbox-{name}"), "local")
+        taken.add(item_id)
+        used = takes.pop(vid, [])
+        sample = chatterbox.VOICES / str(meta.get("sample") or "")
+        audio = Writer(lib, "voices", item_id).copy(sample, "sample.mp3") if meta.get("sample") else None
+        item = {
+            "kind": "voices", "id": item_id, "name": f"{meta.get('label') or humanize(name)} (Chatterbox)",
+            "look": None, "summary": meta.get("summary") or "", "preview": None, "audio": audio, "gallery": [],
+            "tags": ["chatterbox", "free"] + (["default"] if vid in defaults else []), "palette": [],
+            "facts": _facts([
+                ("Chatterbox voice", vid), ("Engine", "Chatterbox, runs on this computer (free)"),
+                ("Made from", meta.get("made_from")), ("Takes", len(used) or None),
+            ]),
+            "origin": "",
+        }
+        entries[item_id] = Entry(item, {t[2].name: t[2] for t in used})
+    return entries
 
 
 def harvest_voices(lib: Path, jobs: list[Job]) -> dict[str, Entry]:
@@ -478,33 +509,37 @@ def harvest_voices(lib: Path, jobs: list[Job]) -> dict[str, Entry]:
         cfg = load_config()
     except FileNotFoundError:
         cfg = {}
-    default = cfg.get("narrator_voice_id")
+    defaults = {v for v in [cfg.get("narrator_voice_id"), *(cfg.get("narrator_voice_by_language") or {}).values()] if v}
     entries: dict[str, Entry] = {}
     taken: set[str] = set()
     studio = studio_ids("voices", lib)
-    by_vid = {}   # ElevenLabs voice id -> studio item id (voices added or designed in the studio)
+    by_vid = {}   # voice id -> studio item id (voices added or designed in the studio)
     for item_id in studio:
         data = read_json(lib / "voices" / item_id / "item.json")
-        vid = next((f.get("value") for f in (data or {}).get("facts") or [] if f.get("label") == "ElevenLabs voice ID"), None)
+        vid = next((f.get("value") for f in (data or {}).get("facts") or [] if f.get("label") in VOICE_ID_LABELS), None)
         if vid:
             by_vid[vid] = item_id
+    takes_by_vid = _voice_takes(jobs)
+    entries.update(_chatterbox_voices(lib, taken, takes_by_vid, defaults, set(by_vid)))
     studio_uses: dict[str, dict[str, Job]] = {}
-    for vid, takes in _voice_takes(jobs).items():
+    for vid, takes in takes_by_vid.items():
         if vid in by_vid:   # a studio voice used by a story: record it there, no harvested copy
             studio_uses[by_vid[vid]] = {t[2].name: t[2] for t in takes}
             continue
-        name, blurb = VOICE_NAMES.get(vid, (f"Voice {vid[:6]}", ""))
+        local = chatterbox.is_voice(vid)    # a Chatterbox voice no longer in voices.json
+        name, blurb = VOICE_NAMES.get(vid, (f"{humanize(chatterbox.name_of(vid))} (Chatterbox)" if local
+                                            else f"Voice {vid[:6]}", ""))
         item_id = _unique_id(taken, slugify(name), vid[:6])
         taken.add(item_id)
         newest = max(takes, key=lambda t: t[0].stat().st_mtime)
         w = Writer(lib, "voices", item_id)
-        audio = w.copy(newest[0], "sample.mp3")
+        audio = w.copy(newest[0], "sample" + newest[0].suffix)
         item = {
             "kind": "voices", "id": item_id, "name": name, "look": None, "summary": blurb,
-            "tags": ["default"] if vid == default else [], "preview": None, "audio": audio, "gallery": [],
+            "tags": ["default"] if vid in defaults else [], "preview": None, "audio": audio, "gallery": [],
             "palette": [],
             "facts": _facts([
-                ("ElevenLabs voice ID", vid), ("Model", newest[1].get("model") or cfg.get("tts_model")),
+                (VOICE_ID_LABELS[local], vid), ("Model", newest[1].get("model") or cfg.get("tts_model")),
                 ("Tempo", cfg.get("voice_tempo")), ("Takes", len(takes)),
             ]),
             "origin": newest[2].story,

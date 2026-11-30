@@ -228,6 +228,18 @@ def _first_line(e: StageFailure) -> str:
     return str(e).split("\n", 1)[0].split(": ", 1)[1] if ": " in str(e).split("\n", 1)[0] else str(e)
 
 
+def _series_part(job: Job) -> dict | None:
+    """The part a series job will voice: its part.json, else (before `select` ran) cut from the story's script."""
+    try:
+        if job.path("part.json").exists():
+            return job.read_json("part.json")
+        from reelgen.stages import series_part
+        script = json.loads(series_part.script_path(job.extra["story"]).read_text())
+        return {**series_part.pick_part(script, int(job.extra["part"])), "language": script.get("language")}
+    except Exception:  # noqa: BLE001 - a missing or broken script is reported by its own check
+        return None
+
+
 def preflight(job: Job, cfg: dict, stages: list[str]) -> list[str]:
     """Problems (each with its fix) that would make a stage in `stages` fail; checked before anything runs."""
     run = set(stages)
@@ -247,9 +259,18 @@ def preflight(job: Job, cfg: dict, stages: list[str]) -> list[str]:
             out.append(str(e))
     if series:
         if "audio" in run:
-            for key in ("ELEVENLABS_API_KEY", "FREESOUND_API_KEY"):
+            from reelgen import chatterbox, voice
+            vids = voice.voices_used(_series_part(job) or {}, cfg)
+            keys = ["FREESOUND_API_KEY"]
+            if not vids or any(not chatterbox.is_voice(v) for v in vids):   # an ElevenLabs voice reads something
+                keys.insert(0, "ELEVENLABS_API_KEY")
+            for key in keys:
                 if not os.environ.get(key, "").strip():
                     out.append(f"{key} is not set; add {key}=... to .env (the audio stage needs it)")
+            if any(chatterbox.is_voice(v) for v in vids):
+                ok, why = chatterbox.available()
+                if not ok:
+                    out.append(f"Chatterbox can't run: {why}")
         if "select" in run:
             from reelgen.job import WORK
             sp = WORK / job.extra["story"] / "script.json"
