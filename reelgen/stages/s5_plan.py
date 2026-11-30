@@ -403,7 +403,7 @@ def validate_plan(data: dict, ctx: dict) -> None:
             errs.append(f"{sid}: lasts {b - a:.2f} s after snapping to word boundaries; every shot must be at "
                         f"least {smin:g} s. Merge it with a neighbour or move its start.")
         slack = 0.5 if b >= w1 - 0.001 else 0.3    # snapping to word starts can stretch a shot a little
-        if b - a > smax + slack:
+        if counted_length(a, b, ctx) > smax + slack:     # the silent tail after the last line isn't counted
             errs.append(f"{sid}: lasts {b - a:.2f} s after snapping to word boundaries; every shot must be at "
                         f"most {smax:g} s. Split it in two (cut on a beat or a sentence start) or move its end.")
         if s["setting"] not in ctx["settings"]:
@@ -1437,6 +1437,26 @@ def repair_line_starts(shots: list[dict], ctx: dict, log: list | None = None) ->
     return shots
 
 
+def spoken_end(ctx: dict) -> float | None:
+    """When the last line ends: the silent tail after it (an end card, the outro) has nothing to cut on, so a shot's
+    length is counted only up to here (plus slack)."""
+    ends = [float(ln["end"]) for ln in ctx.get("lines") or [] if ln.get("end") is not None]
+    return max(ends) if ends else None
+
+
+def counted_length(a: float, b: float, ctx: dict) -> float:
+    """A shot's length as the length check counts it: its whole length, except that the silent tail after the last
+    line (an end card, the outro) is left out when the shot has no place left to cut (a fast reel's last shot: nothing
+    is said there, so there is no word to cut on). A shot that can still be cut is counted whole, so it is split."""
+    last = spoken_end(ctx)
+    if last is None or b <= last:
+        return b - a
+    smin = float(ctx.get("shot_min", SHOT_MIN))
+    if any(a + smin <= t <= b - smin for t in _bound_points(ctx)):
+        return b - a
+    return min(b, last) - a
+
+
 def _too_long(s: dict, ctx: dict) -> bool:
     smax = float(ctx.get("shot_max", SHOT_MAX))
     slack = 0.5 if float(s["end"]) >= float(ctx["duration"]) - 0.001 else 0.3
@@ -1550,8 +1570,7 @@ def split_long_shots(shots: list[dict], ctx: dict, log: list | None = None) -> l
             what = f"; the {typ.replace('_', ' ')} stays in {s.get('id')}, {new_id} {SETTLED_CAMERA[typ]}"
         _note(log, "shot_length", s, f"{b - a:.2f} s split at {cands[0]:g} s into {s.get('id')} and {new_id} "
                                      f"(continuous){what}")
-        out.append(one)
-        queue.insert(0, two)
+        queue[0:0] = [one, two]               # both halves are checked again: an 8 s shot may need two cuts
     return out
 
 
@@ -2147,7 +2166,9 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
         disguises=disguise_times(part, lines),
         beats=beat_times(part, lines),
         strengths=scriptgen.strengths_of(cfg),
-        split_points=mid_line_points(lines, ctx["words"]),
+        # where a long line may be cut mid-line; a fast reel (reelgen/asks.py) lowers both numbers
+        split_points=mid_line_points(lines, ctx["words"], float(cfg.get("mid_line_min_s", 3.0)),
+                                     float(cfg.get("mid_line_edge_s", 1.0))),
         depth=depth_map(bible["settings"]),
         props=_prop_ids(bible),
         held_scale={pid: float(e["held_scale"]) for pid, e in (bible.get("props") or {}).items()
@@ -2165,9 +2186,7 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
         names={c["id"]: [n for n in str(c.get("name") or "").split() if n] for c in bible["characters"]},
         staged=True,
         staging_cfg={k: cfg[k] for k in (*actmod.STAGING_DEFAULTS, *readtime.DEFAULTS) if k in cfg},
-        nonhuman={c["id"] for c in bible["characters"] if re.search(
-            r"\b(robot|bot|ai agent|agent|mascot|app|machine|drone)\b",
-            f"{c['id']} {c.get('role') or ''} {c.get('look') or ''}".lower().replace("_", " "))},
+        nonhuman={c["id"] for c in bible["characters"] if nonhuman(c)},
     )
     ctx["rig_fits"] = rig_fits(job, bible)
     ctx["never_mirror"] = mirror.never_mirrored(job.dir, bible)   # letters or a logo: never flipped
@@ -2220,6 +2239,18 @@ def angle_ground(angle: dict) -> float | None:
 
 
 H_FRAME = 1920.0
+
+
+NONHUMAN_RE = re.compile(r"\b(robot|bot|ai agent|agent|mascot|app|machine|drone)\b")
+PERSON_RE = re.compile(r"\b(teacher|sir|ma'?am|man|woman|boy|girl|student|uncle|aunty|aunt|grandfather|grandmother|dadi|"
+                       r"nani|papa|mummy|mother|father|person|human|reporter|doctor)\b")
+
+
+def nonhuman(c: dict) -> bool:
+    """A machine or mascot character (not a face for the faces-first rule): its id, role or look says robot, bot,
+    agent, mascot, app, machine or drone, and names no person ("a friendly teacher-mascot" is a person)."""
+    text = f"{c.get('id', '')} {c.get('role') or ''} {c.get('look') or ''}".lower().replace("_", " ").replace("-", " ")
+    return bool(NONHUMAN_RE.search(text)) and not PERSON_RE.search(text)
 
 
 def _fmt_list(xs) -> str:

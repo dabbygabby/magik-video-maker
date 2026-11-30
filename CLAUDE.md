@@ -429,8 +429,8 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 
 > Decided 2026-11-30 (reel goals, ADR 0054): each reel picks a `goal` (story | educate | sell; a rulebook kind
 > dimension), its `asks` ("writer" as before, or at most two `{kind: send | keyword, at: middle | end}`; a keyword ask
-> uses a channel offer `{id, keyword, gives}`, copied into the story) and its `pace` (`fast`: shots 1.2-2 s and a new
-> picture at least every 2 s through the reel; without one, the goal's default, a template story keeping its
+> uses a channel offer `{id, keyword, gives}`, copied into the story) and its `pace` (`fast`: shots 1-2.5 s and a new
+> picture at least every 2.5 s through the reel; without one, the goal's default, a template story keeping its
 > template's). Chosen asks replace the ask rules and a template's ask; the writer never adds one it wasn't given
 > (`reelgen/asks.py`, `{{asks}}` in room_write / room_t_write); each gets a card (middle: over its line; end: to the
 > end), and a keyword ask leads the caption and is the pinned comment. A channel only gives defaults (`defaults.goal`,

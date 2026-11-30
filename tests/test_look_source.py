@@ -218,3 +218,13 @@ def test_a_look_without_reels_shows_no_source(env, fakes):  # noqa: F811
     assert next(v for n, v, _ in fakes["asks"] if n == "studio_look")["motion"] == ""
     with pytest.raises(ValueError, match="not made from reels"):
         looks.set_frames(lid, ["x"])
+
+
+def test_a_youtube_short_is_looked_for_under_the_name_the_fetcher_saves(tmp_path):
+    """A YouTube Short is saved as yt-<id>.mp4 (an Instagram reel as ig-<code>.mp4): fetch finds it there and doesn't
+    download it again (it once looked for ig-yt-<id>.mp4 and the look failed while measuring)."""
+    assert look_source.video_name("yt-3MqYE2UuN24") == "yt-3MqYE2UuN24.mp4"
+    assert look_source.video_name("DAbc123") == "ig-DAbc123.mp4"
+    (tmp_path / "yt-3MqYE2UuN24.mp4").write_bytes(b"x")
+    rows = look_source.fetch([{"url": "https://www.youtube.com/shorts/3MqYE2UuN24", "code": "yt-3MqYE2UuN24"}], tmp_path)
+    assert rows[0]["status"] == "fetched" and rows[0]["file"] == "source/yt-3MqYE2UuN24.mp4"

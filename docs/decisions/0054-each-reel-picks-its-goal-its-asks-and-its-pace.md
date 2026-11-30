@@ -46,8 +46,8 @@ Until now a reel's ask came from the rules (a send line, or a silent end card) o
    - a keyword ask also puts "💬 Comment PHYSICS → the formula sheet" first in the Instagram caption and as the pinned comment.
 
 5. **Pace per reel** (`story.json` `pace`, only when the creator picks one):
-   - `fast` plans every shot 1.2-2 s (`fast_shot_min`, `fast_shot_max`).
-   - It also stretches the opening's picture rule over the whole reel, a picture at most 2 s (`fast_picture_max`).
+   - `fast` plans every shot 1-2.5 s (`fast_shot_min`, `fast_shot_max`; first 1.2-2 s, loosened on the first real reel: speech gives too few places to cut for a 2 s limit).
+   - It also stretches the opening's picture rule over the whole reel, a picture at most 2.5 s (`fast_picture_max`).
    - Without a pace of its own, a reel takes its goal's default, except that a story written on a template keeps the template's pace (the creator's choice).
 
 6. **A channel only gives defaults:**

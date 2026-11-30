@@ -1,0 +1,5778 @@
+{
+ "channel": "alpha-physics",
+ "updated_at": "2026-11-30T14:58:49+05:30",
+ "instagram": {
+  "ran": true,
+  "why": "read 4 seed creators"
+ },
+ "last_run": {
+  "found": 321,
+  "new": 22,
+  "checked": 28,
+  "kept": 22,
+  "screened_out": 98,
+  "instagram": "read 4 seed creators",
+  "seconds": 1219.8,
+  "at": "2026-11-30T14:58:49+05:30"
+ },
+ "creators": {
+  "yt:UC-K2dAF6o-4grg_HpUVNJVQ": {
+   "median": 103000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UC00ifCvU8YOOzbL3RdiSTDw": {
+   "median": 1750000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UC13UdWU5xF7IIW_ScUjIk5Q": {
+   "median": 91500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UC1Cg81-en1yDJT_KtdwtEUA": {
+   "median": 36000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UC1xn6WgXIxqS7JrtW0NCBHw": {
+   "median": 124500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UC3wmheybwSk_GMMapnPGl0Q": {
+   "median": 213500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UC4BzfoDeAwqdNckkp0htOuQ": {
+   "median": 62500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UC4xtU1qFnstaVpUcarDqeTQ": {
+   "median": 41500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UC5Ig2A8hx9rMhRYLdHQP0tQ": {
+   "median": 7700,
+   "n": 13,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UC6TEngWEu42_bJ6rYzlosNA": {
+   "median": 5000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCA6Co-WX5l4gR-sX38iJVqw": {
+   "median": 35500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCACU6FM4RgOgX0IHB7dudFA": {
+   "median": 7100000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCC6gbNO098rkQKCU0ZaLITQ": {
+   "median": 3500000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCD7O0ABXcFzKPTAuUTNCE3A": {
+   "median": 6250,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCGt7X90Au6BV8rf49BiM6Dg": {
+   "median": 583500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCIBl-4dBk2w-JD-doYRWI9g": {
+   "median": 14500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCK2WCrRlxqXXKS710sRZHDQ": {
+   "median": 9050000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCLA7NNN3ZXGCQbzBh_6mksA": {
+   "median": 79500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCLverqV6G5MER0YXM4LienQ": {
+   "median": 1800000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCOcpijstyNVVsRZ4HqKUvng": {
+   "median": 39500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCQKErfJWwEk-CUdgaHuK6zQ": {
+   "median": 213000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCQgrvRKhBguy90uNgV_ne8w": {
+   "median": 7700000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCS4uc8cHDqcwwro8lGChaQQ": {
+   "median": 20000000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCSrwhbt5DQZgTRnlPZ7EwXw": {
+   "median": 6050000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCTj4XriyD11OaRgDr7w-cJg": {
+   "median": 993500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCTkOWqOi-BnsfPdSe4R1u7w": {
+   "median": 35500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCVSkYPfMiqg1LLo2R8WCNvw": {
+   "median": 60500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCbVus-Tz4pL8j7zPoQ--amA": {
+   "median": 45000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCewxlL-N7fUipQxN_9Dhd3A": {
+   "median": 858,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCiTT5pj0yvS64o-YBOnJZng": {
+   "median": 10000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UClqhvGmHcvWL9w3R48t9QXQ": {
+   "median": 760000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UClsFdM0HzTdF1JYoraQ0aUw": {
+   "median": 41500000,
+   "n": 24,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCmLBnf-8CjdoBwmhM5dzK3Q": {
+   "median": 3550,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCnWT-CPiZcBnzLGeJuIGTrw": {
+   "median": 1300,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCoXkSUe6C7y5FzZySgzm3Xg": {
+   "median": 70000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCoz8VYeNssnbWhU5EfOkD6A": {
+   "median": 145000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCplVcJXiKR5M4mw9zXZ0kbA": {
+   "median": 138000,
+   "n": 24,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCpqFGHA4R0TyRNg6BZvxgDw": {
+   "median": 9700,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCq7edPY2eo9VzhwA264Ac7A": {
+   "median": 987,
+   "n": 29,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCql-z7xHD77reaOKu8fzK_w": {
+   "median": 1050000,
+   "n": 14,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCrVKBuifSTKUKkaoFV4KSpA": {
+   "median": 115000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCuO1xKv8PwUCdQ1b3eY1TrA": {
+   "median": 255000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCuzOjV6VLdrwxYMDiHp4ggg": {
+   "median": 57000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCvlE5gTbOvjiolFlEm-c_Ow": {
+   "median": 9000000,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCwhh53k-ekdbxG305Ufluug": {
+   "median": 29500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCyOwTBWswLKdHUYBUncgpOg": {
+   "median": 27500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCybQa4lv1oyyLwWp48rZSww": {
+   "median": 6500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UCysVG_DvoO0Wm4Iw-I3KoXA": {
+   "median": 598500,
+   "n": 30,
+   "at": "2026-11-30T14:24:52+05:30"
+  },
+  "yt:UC1QTICRWi6tiJYOwPxvys3Q": {
+   "median": 26500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC1wScNYX3cwvtL18pIV2qbQ": {
+   "median": 57000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC2AYiBc04IRs9ffkYl412og": {
+   "median": 2850,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC2WuPTt0k8yDJpfenggOAVQ": {
+   "median": 8650,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC2kV7aR-UMWzCh46LydZDWA": {
+   "median": 34000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC319HQgR41Vbov-v7rhgeug": {
+   "median": 2200,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC3TqBLjt7_9YM9sOycX7FzQ": {
+   "median": 28000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC44rou3vYF8_UGugfqYIZtw": {
+   "median": 2100000,
+   "n": 7,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC4D4DPCi0m19Ee-_8n8t5aA": {
+   "median": 11500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC5rjVAXhU_BGYN3Tbef48Xg": {
+   "median": 94000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC5uomnpMnkPL-6jcLu-8viQ": {
+   "median": 5600,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC7XzncfD4dkF3m1NDky4-NA": {
+   "median": 13000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC90TDBTMzL11QagM5lYnHKw": {
+   "median": 299000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC9FngQW5mApkaqofcDQEAfg": {
+   "median": 29000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCB2VRihXTrkzL5ifI1BlPVw": {
+   "median": 28500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCB5jYf6goa67NOPQeEgE--w": {
+   "median": 1650,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCBQvIt7V840_-ckK5Nw2aZA": {
+   "median": 5000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCBtPAZz4eT4BJ5nWjBAY8iw": {
+   "median": 8250,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCDt1J6i4eVNLxZgvuhcQbjw": {
+   "median": 3700000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCEGQO6fl4dfu9gmkfh_vnuQ": {
+   "median": 22500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCFJW46vi9NiBePRa92C4oNQ": {
+   "median": 31500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCFVGABVi0ay6-dMfZe3P9hg": {
+   "median": 1800,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCGdPm5Aq081vVD7ih9jZf6Q": {
+   "median": 1800000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCIF5FWPogXDvzpKAInS2eLA": {
+   "median": 11500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCIQD6GdYGmx6N-65Y8iz1MA": {
+   "median": 237000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCITrr8LlQyk-laF82MpNfMg": {
+   "median": 61000,
+   "n": 17,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCJGAO3PGEV5PTNi2DK6qnlw": {
+   "median": 10000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCJGwWoCMZ9lkhm2lSad42BA": {
+   "median": 31000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCJm9mSlGhc5Ts91zgZ4ZEVQ": {
+   "median": 25000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCK1WcggYEaExN-C8AKu3Rxg": {
+   "median": 7900,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCK70H_67YRgeA513ZHA2TIg": {
+   "median": 715500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCKJsLGjak6AGxto9WvXzGBA": {
+   "median": 265000,
+   "n": 16,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCMzPhkHbvMTpuaWhpZ9Tbig": {
+   "median": 123000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCPViXXxJwvJIQkkkbXc53Xg": {
+   "median": 14000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCQCdUOZje-dgkkjEQPu_5-Q": {
+   "median": 99000,
+   "n": 17,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCQG9lIZQaU4Ah1d8XmzIwWQ": {
+   "median": 3100,
+   "n": 29,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCQxbkY1l9orvoMLv04pCOcQ": {
+   "median": 114000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCR06LlbhIrheNLYbszc9E5A": {
+   "median": 508500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCR1p4nmMhZxV6rf5CwCwTBQ": {
+   "median": 51500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCRiqSChgnJ4aZe6bnU1w7aw": {
+   "median": 91000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCTssYtBarRSF5D5Y-GvjLWw": {
+   "median": 920000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCUCUFjIyqbdkhEXmjKMLSpA": {
+   "median": 493000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCUTbNX-SYEQlX_rW2f7Otrw": {
+   "median": 6700,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCVVMMNVUwHbxljqi-xZ-jig": {
+   "median": 700500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCVzRKpz3JhyzDskXB5QzBdg": {
+   "median": 178000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCVzZd1UVgWjDVS-QPulIKCQ": {
+   "median": 4400,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCWJx3SYCONPoRG76fR08d0A": {
+   "median": 39500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCWs3-lovtuiCi-YiXLq_IQQ": {
+   "median": 9300,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCX4zLK5FDS0Xghp4CsIbZbw": {
+   "median": 7250,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCXdNzYZQxIb40-wH0lv65Tg": {
+   "median": 2400000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCZNNx4KYmCkwxCLdsHyWqQA": {
+   "median": 6300,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UC_o7ssvRg2cpnkvqQGPGMSg": {
+   "median": 106000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCb90qlp877Kz8apbRGbJMWw": {
+   "median": 88000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCb_HvM08i2JddroRw3DkmFw": {
+   "median": 51500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCbsKX5WM_SbHQvjGGVbRzog": {
+   "median": 94500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCddnJhXMUxzHoH8AZkZSd8w": {
+   "median": 31000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCfYEGbc9rDpbGBFV2LlVxIw": {
+   "median": 31000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCfiqoaxtF0a_3pZObmnD7ZQ": {
+   "median": 85500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCgPeJSMnI75Px4p5sZeIOcg": {
+   "median": 1400000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UChxidSpJ3ENEwRBRO9rw5jw": {
+   "median": 65000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCiTjCIT_9EXV1Wp1cY0zaUA": {
+   "median": 1150,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCicFN5athQLFrfZGlgtaH4Q": {
+   "median": 47000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCl9HsnUFaRBrkql1Gly6ICQ": {
+   "median": 1000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCoGM-qIxZzCvK0cpIvOZSlw": {
+   "median": 31500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UComWWUAk7qhmufcK9iEhLuw": {
+   "median": 36500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCpXFhZ4Yl4BSbS-WxC_gCNw": {
+   "median": 53500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCpvqihfMx98JUt3Bkl3GSTA": {
+   "median": 14500,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCpwyIpdiSrbaISeieVFShKg": {
+   "median": 83000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCqbwenVPrzGlIG6gZejhZfQ": {
+   "median": 1350,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCtZCJC4RDGkz8BoFtNl9FYQ": {
+   "median": 25000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCtnH_KuQmKc8xtYRDFRVrcg": {
+   "median": 20000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCu6RBaEfct1YfYoRg9NKabg": {
+   "median": 9100,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCvvlbVYNEQ-Zu0xUaJ6AMCQ": {
+   "median": 31000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCvz84_Q0BbvZThy75mbd-Dg": {
+   "median": 4600000,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCwWStI4pJnaO-qDUKw72hwg": {
+   "median": 1850,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  },
+  "yt:UCxQfXdUjQOCktL1e8lFMyCQ": {
+   "median": 833,
+   "n": 30,
+   "at": "2026-11-30T14:38:30+05:30"
+  }
+ },
+ "candidates": [
+  {
+   "platform": "youtube",
+   "video_id": "jBTahEPAr-I",
+   "title": "Why Do Phantom Traffic Jams Happen?",
+   "found_by": [
+    "search: why does this happen physics"
+   ],
+   "url": "https://www.youtube.com/shorts/jBTahEPAr-I",
+   "id": "yt-jBTahEPAr-I",
+   "thumbnail": "https://i.ytimg.com/vi/jBTahEPAr-I/hq2.jpg",
+   "creator": "TheUniverseDisagrees",
+   "creator_name": "The Universe Disagrees",
+   "creator_url": "https://www.youtube.com/@TheUniverseDisagrees",
+   "creator_id": "UCITrr8LlQyk-laF82MpNfMg",
+   "subscribers": 12300,
+   "views": 14482598,
+   "likes": 481809,
+   "comments": 8600,
+   "duration": 61,
+   "posted": "2026-10-20",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "Why does traffic stop for no reason? A phantom traffic jam forms with no crash or roadwork ahead. What causes traffic jams like this? One driver brakes a little, and each driver behind brakes a little harder. This animated physics Short shows the famous traffic jam experiment from Japan, where 22 ca",
+   "age_days": 41,
+   "like_rate": 33.3,
+   "comment_rate": 0.6,
+   "share_rate": null,
+   "usual_views": 61000,
+   "usual_n": 17,
+   "views_vs_usual": 237.42,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "3D animated cars show the Japan traffic jam experiment; English captions narrate; physics explanation of everyday phenomenon fits the channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:58:25+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 13.9,
+   "why": [
+    "237.4× the creator's usual views (median of 17 Shorts: 61K)",
+    "33.3 likes per 1,000 views (top 20% here)",
+    "0.6 comments per 1,000 views",
+    "education: fits the channel",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too",
+    "posted 41 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "wdVlEdjrCJU",
+   "title": "RCBO Kya Hai? Kaise Kaam Karta Hai? RCBO Internal Working Explained in Hindi l Complete 3D Animation",
+   "found_by": [
+    "search: kaise kaam karta hai"
+   ],
+   "url": "https://www.youtube.com/shorts/wdVlEdjrCJU",
+   "id": "yt-wdVlEdjrCJU",
+   "thumbnail": "https://i.ytimg.com/vi/wdVlEdjrCJU/hq2.jpg",
+   "creator": "JuniorEngineerHk",
+   "creator_name": "JUNIOR ENGINEER HK",
+   "creator_url": "https://www.youtube.com/@JuniorEngineerHk",
+   "creator_id": "UC5uomnpMnkPL-6jcLu-8viQ",
+   "subscribers": 156000,
+   "views": 735742,
+   "likes": 13366,
+   "comments": 48,
+   "duration": 51,
+   "posted": "2026-06-23",
+   "language_code": "hi",
+   "captions_orig": [
+    "bn",
+    "en-US",
+    "hi"
+   ],
+   "caption": "RCBO (Residual Current Breaker with Overcurrent Protection) ek aisa protection device hai jo Overload, Short Circuit aur Earth Leakage Current teeno se protection deta hai.\nIs CGI 3D Animation video me aap jaanenge:\n✔️ RCBO Kya Hai\n✔️ RCBO Kaise Kaam Karta Hai\n✔️ Overload Protection\n✔️ Short Circuit",
+   "age_days": 160,
+   "like_rate": 18.2,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 5600,
+   "usual_n": 30,
+   "views_vs_usual": 131.38,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "3D animation of RCBO internals; Hindi title, description and caption tracks suggest Hindi narration explaining how an electrical device works, matching how-things-work education.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:58:07+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 13.2,
+   "why": [
+    "131.4× the creator's usual views (median of 30 Shorts: 5.6K)",
+    "18.2 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "education: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "PpknXhX4smI",
+   "title": "Train Ka Diesel Engine Kaise Kaam Karta Hai?🚆⚙️",
+   "found_by": [
+    "search: kaise kaam karta hai"
+   ],
+   "url": "https://www.youtube.com/shorts/PpknXhX4smI",
+   "id": "yt-PpknXhX4smI",
+   "thumbnail": "https://i.ytimg.com/vi/PpknXhX4smI/hq2.jpg",
+   "creator": "snapstudyy",
+   "creator_name": "Snap Study",
+   "creator_url": "https://www.youtube.com/@snapstudyy",
+   "creator_id": "UCVzZd1UVgWjDVS-QPulIKCQ",
+   "subscribers": 86000,
+   "views": 423538,
+   "comments": 1,
+   "duration": 28,
+   "posted": "2026-03-26",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "snap study",
+    "Train",
+    "Train Ka Diesel Engine Kaise Kaam Karta Hai?",
+    "diesel electric locomotive",
+    "train diesel engine working",
+    "traction motor railway",
+    "locomotive generator system",
+    "railway engineering basics"
+   ],
+   "caption": "Train Ka Diesel Engine Kaise Kaam Karta Hai?🚆⚙️ \n\n1. This video has no negative impact on the original works (It would actually be positive for them)\n2. This video is also for teaching purposes.\n3. It is not transformative in nature.\n4. I only used bits and pieces of videos to get the point across w",
+   "age_days": 249,
+   "like_rate": null,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 4400,
+   "usual_n": 30,
+   "views_vs_usual": 96.26,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "3D animation of diesel locomotive engine, generator and wheels; Hindi caption track suggests narration; explains how a machine works, matching the channel's engineering topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:58:26+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 12.0,
+   "why": [
+    "96.3× the creator's usual views (median of 30 Shorts: 4.4K)",
+    "0.0 comments per 1,000 views",
+    "education: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "9KPw8fbukl4",
+   "title": "Current Transformer (CT) Kya Hota Hai? | CT Kaise Kaam Karta Hai ⚡",
+   "found_by": [
+    "search: kaise kaam karta hai"
+   ],
+   "url": "https://www.youtube.com/shorts/9KPw8fbukl4",
+   "id": "yt-9KPw8fbukl4",
+   "thumbnail": "https://i.ytimg.com/vi/9KPw8fbukl4/hq2.jpg",
+   "creator": "RebuildTech1",
+   "creator_name": "Rebuild Tech",
+   "creator_url": "https://www.youtube.com/@RebuildTech1",
+   "creator_id": "UCVzRKpz3JhyzDskXB5QzBdg",
+   "subscribers": 125000,
+   "views": 601913,
+   "likes": 18403,
+   "comments": 171,
+   "duration": 83,
+   "posted": "2026-10-08",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "rebuild tech",
+    "funny electronics",
+    "electronics",
+    "current transformer",
+    "current transformer kya hota hai",
+    "CT kya hota hai",
+    "CT transformer",
+    "current transformer working",
+    "current transformer kaise kaam karta hai",
+    "CT working principle",
+    "current measurement",
+    "current sensor",
+    "electrical transformer",
+    "electrical engineering",
+    "electrical knowledge"
+   ],
+   "caption": "Current Transformer (CT) Kya Hota Hai? | CT Kaise Kaam Karta Hai ⚡Current Transformer (CT) kya hota hai aur ye current ko measure karne mein kaise help karta hai? ⚡\n\nIs video mein simple language mein samjhenge:\n• Current Transformer kya hota hai?\n• CT kaise kaam karta hai?\n• CT mein magnetic field ",
+   "age_days": 53,
+   "like_rate": 30.6,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "usual_views": 178000,
+   "usual_n": 30,
+   "views_vs_usual": 3.38,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "hinglish",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Explains how a current transformer works using animated diagram and real hands-on footage; Hinglish title/description and Hindi captions; electrical engineering explainer fits the channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:11+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.7,
+   "why": [
+    "3.4× the creator's usual views (median of 30 Shorts: 178K)",
+    "30.6 likes per 1,000 views (top 20% here)",
+    "0.3 comments per 1,000 views",
+    "education: fits the channel",
+    "Hinglish, like the channel",
+    "posted 53 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "ujW6jxe5oyc",
+   "title": "Bike Ka Choke Kaise Kaam Karta Hai? #automobile #splendor #bikelover #facts",
+   "found_by": [
+    "search: kaise kaam karta hai"
+   ],
+   "url": "https://www.youtube.com/shorts/ujW6jxe5oyc",
+   "id": "yt-ujW6jxe5oyc",
+   "thumbnail": "https://i.ytimg.com/vi/ujW6jxe5oyc/hq2.jpg",
+   "creator": "faizal_bike_facts",
+   "creator_name": "Faizal Bike Facts",
+   "creator_url": "https://www.youtube.com/@faizal_bike_facts",
+   "creator_id": "UCPViXXxJwvJIQkkkbXc53Xg",
+   "subscribers": 38700,
+   "views": 308342,
+   "likes": 5201,
+   "comments": 9,
+   "duration": 31,
+   "posted": "2026-07-15",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "bike choke",
+    "carburetor choke",
+    "choke kaise kaam karta hai",
+    "bike choke kaam kaise karta hai",
+    "carburetor working",
+    "carburetor bike",
+    "Hero Splendor carburetor",
+    "Splendor Plus BS4",
+    "cold start bike",
+    "rich air fuel mixture",
+    "carburetor animation",
+    "bike facts hindi",
+    "motorcycle facts",
+    "bike technical",
+    "engine working"
+   ],
+   "caption": "Kya aap jaante hain ki carburetor wali bike me choke ka asli kaam kya hota hai? 🤯\n\nIs video me hum simple 3D animation ke saath samjhayenge:\n\n✅ Choke kaise kaam karta hai?\n✅ Cold start me choke ki zarurat kyun padti hai?\n✅ Rich air-fuel mixture kya hota hai?\n✅ Choke ko kab ON aur kab OFF karna chahi",
+   "age_days": 138,
+   "like_rate": 16.9,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 14000,
+   "usual_n": 30,
+   "views_vs_usual": 22.02,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "3D/AI-style animated explainer on how a bike carburetor choke works; Hindi caption track and description; engineering explainer matches how-things-work topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:58:42+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 11.2,
+   "why": [
+    "22.0× the creator's usual views (median of 30 Shorts: 14K)",
+    "16.9 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "education: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "IP7Ks7PzOvk",
+   "title": "How A Wankel Rotary Engine Works⚙️ #physics #automobile #engineering #pixelart #engineeringexplained",
+   "found_by": [
+    "search: engineering explained shorts"
+   ],
+   "url": "https://www.youtube.com/shorts/IP7Ks7PzOvk",
+   "id": "yt-IP7Ks7PzOvk",
+   "thumbnail": "https://i.ytimg.com/vi/IP7Ks7PzOvk/hq2.jpg",
+   "creator": "8BitEngineering",
+   "creator_name": "8BitEngineering",
+   "creator_url": "https://www.youtube.com/@8BitEngineering",
+   "creator_id": "UCQCdUOZje-dgkkjEQPu_5-Q",
+   "subscribers": 25600,
+   "views": 3101977,
+   "likes": 59106,
+   "comments": 684,
+   "duration": 36,
+   "posted": "2026-11-05",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "*The following figures are for a typical twin-rotor Wankel engine.*\n\nUnlike a conventional piston engine, a rotary engine uses triangular rotors spinning inside specially shaped housings to produce power.\n\nEach rotor creates three separate chambers, which continuously go through four stages:\n\n1. Int",
+   "age_days": 25,
+   "like_rate": 19.1,
+   "comment_rate": 0.2,
+   "share_rate": null,
+   "usual_views": 99000,
+   "usual_n": 17,
+   "views_vs_usual": 31.33,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Pixel-art animation of a Wankel rotary engine with on-screen text labels; no evident speech. Explains how a machine works, matching the channel's engineering topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:58:48+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 10.7,
+   "why": [
+    "31.3× the creator's usual views (median of 17 Shorts: 99K)",
+    "19.1 likes per 1,000 views",
+    "0.2 comments per 1,000 views",
+    "education: fits the channel",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too",
+    "posted 25 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "BbDLGlAYljI",
+   "title": "How Tunnels Are Made Safe Inside Mountains | Tunnel Engineering Explained | #shorts",
+   "found_by": [
+    "search: engineering explained shorts"
+   ],
+   "url": "https://www.youtube.com/shorts/BbDLGlAYljI",
+   "id": "yt-BbDLGlAYljI",
+   "thumbnail": "https://i.ytimg.com/vi/BbDLGlAYljI/hq2.jpg",
+   "creator": "FactXplain2",
+   "creator_name": "FactXplain",
+   "creator_url": "https://www.youtube.com/@FactXplain2",
+   "creator_id": "UCb90qlp877Kz8apbRGbJMWw",
+   "subscribers": 71800,
+   "views": 14558734,
+   "comments": 50,
+   "duration": 49,
+   "posted": "2026-03-18",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "How Tunnels Are Made Safe Inside Mountains | Tunnel Engineering Explained | #shorts"
+   ],
+   "caption": "How Tunnels Are Made Safe Inside Mountains | Tunnel Engineering Explained | #shorts \n\n\nHave you ever wondered how tunnels inside mountains stay strong and safe? 🏔️\nBuilding tunnels is extremely risky due to loose rocks and the constant danger of landslides. To prevent tunnel collapse, engineers use ",
+   "age_days": 257,
+   "like_rate": null,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 88000,
+   "usual_n": 30,
+   "views_vs_usual": 165.44,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Real footage of tunnel construction and shotcrete spraying; Hindi caption track suggests narration; explains tunnel engineering, matching the channel's engineering and how-things-work topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:12+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 10.0,
+   "why": [
+    "165.4× the creator's usual views (median of 30 Shorts: 88K)",
+    "0.0 comments per 1,000 views",
+    "education: fits the channel",
+    "Hindi, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "1Ug_sjO1zrA",
+   "title": "How a USB-C Cable Really Works 🔌 #shorts",
+   "found_by": [
+    "search: how does it work shorts"
+   ],
+   "url": "https://www.youtube.com/shorts/1Ug_sjO1zrA",
+   "id": "yt-1Ug_sjO1zrA",
+   "thumbnail": "https://i.ytimg.com/vi/1Ug_sjO1zrA/hq2.jpg",
+   "creator": "thingsopened",
+   "creator_name": "Things Opened",
+   "creator_url": "https://www.youtube.com/@thingsopened",
+   "creator_id": "UCIF5FWPogXDvzpKAInS2eLA",
+   "subscribers": 30600,
+   "views": 8375436,
+   "likes": 210460,
+   "comments": 502,
+   "duration": 72,
+   "posted": "2026-10-21",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "how it works",
+    "usb-c",
+    "usb c cable",
+    "cable",
+    "charger",
+    "e-marker",
+    "things opened",
+    "how things work",
+    "explainer"
+   ],
+   "caption": "Two wires charge your phone. The rest is what makes a cable fast.\n#shorts #howitworks #usbc #cable #thingsopened",
+   "age_days": 40,
+   "like_rate": 25.1,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 11500,
+   "usual_n": 30,
+   "views_vs_usual": 728.3,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "3D animated explainer of USB-C cable internals with word-by-word captions in English (en track); how-things-work engineering topic matches channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:58:25+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 10.0,
+   "why": [
+    "728.3× the creator's usual views (median of 30 Shorts: 11.5K)",
+    "25.1 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "education: fits the channel",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too",
+    "posted 40 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "Akm3rSrd8BM",
+   "title": "Hydrostatic Pressure Samjha? #anubhavsir #physics #hydrostatics",
+   "found_by": [
+    "search: physics explained shorts",
+    "search: physics in hindi shorts"
+   ],
+   "url": "https://www.youtube.com/shorts/Akm3rSrd8BM",
+   "id": "yt-Akm3rSrd8BM",
+   "thumbnail": "https://i.ytimg.com/vi/Akm3rSrd8BM/hq2.jpg",
+   "creator": "theory_of_physics",
+   "creator_name": "Theory Of Physics - Anubhav Shrivastava",
+   "creator_url": "https://www.youtube.com/@theory_of_physics",
+   "creator_id": "UCSrwhbt5DQZgTRnlPZ7EwXw",
+   "subscribers": 10500000,
+   "views": 42873008,
+   "likes": 911005,
+   "comments": 4200,
+   "duration": 104,
+   "posted": "2026-06-21",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "",
+   "age_days": 162,
+   "like_rate": 21.2,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 6050000,
+   "usual_n": 30,
+   "views_vs_usual": 7.09,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hinglish",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Filmed teacher demonstrates hydrostatic pressure with water bottles and streams of water; Hindi caption track, physics experiment explained simply.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:22+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.3,
+   "why": [
+    "7.1× the creator's usual views (median of 30 Shorts: 6M)",
+    "21.2 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "education: fits the channel",
+    "Hinglish, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "EMnO4PQpEq4",
+   "title": "Air Purifier Kaise Kaam Karta Hai? | Real Truth & Working Explained #AirPurifier",
+   "found_by": [
+    "search: kaise kaam karta hai"
+   ],
+   "url": "https://www.youtube.com/shorts/EMnO4PQpEq4",
+   "id": "yt-EMnO4PQpEq4",
+   "thumbnail": "https://i.ytimg.com/vi/EMnO4PQpEq4/hq2.jpg",
+   "creator": "skupdateee",
+   "creator_name": "sujit kumar | skupdatee ",
+   "creator_url": "https://www.youtube.com/@skupdateee",
+   "creator_id": "UCq7edPY2eo9VzhwA264Ac7A",
+   "subscribers": 2070,
+   "views": 1063544,
+   "likes": 4272,
+   "comments": 32,
+   "duration": 36,
+   "posted": "2026-10-16",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "Air Purifier Kaise Kaam Karta Hai? | Real Truth & Working Explained #AirPurifier #KaiseKaamKartaHai #HowItWorks #HEPAFilter #CleanAir",
+   "age_days": 45,
+   "like_rate": 4.0,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 987,
+   "usual_n": 29,
+   "views_vs_usual": 1077.55,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "A presenter on camera explains how air purifiers work over filmed demo footage of smoke being cleared. Hindi caption track; a how-it-works topic suits the channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:11+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.1,
+   "why": [
+    "1077.6× the creator's usual views (median of 29 Shorts: 987)",
+    "4.0 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "education: fits the channel",
+    "Hindi, like the channel",
+    "posted 45 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "0fV8kYoGDNM",
+   "title": "When 2 + 2 = 3.999999999…",
+   "found_by": [
+    "seed: @minutephysics"
+   ],
+   "url": "https://www.youtube.com/shorts/0fV8kYoGDNM",
+   "usual_views": 209000,
+   "usual_n": 14,
+   "id": "yt-0fV8kYoGDNM",
+   "thumbnail": "https://i.ytimg.com/vi/0fV8kYoGDNM/hq2.jpg",
+   "creator": "MinutePhysics",
+   "creator_name": "minutephysics",
+   "creator_url": "https://www.youtube.com/@MinutePhysics",
+   "creator_id": "UCUHW94eEFW7hkUMVaZz4eDg",
+   "subscribers": 5990000,
+   "views": 994542,
+   "likes": 25141,
+   "comments": 961,
+   "duration": 32,
+   "posted": "2026-02-28",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "physics",
+    "minutephysics",
+    "science"
+   ],
+   "caption": "Full video: https://www.youtube.com/watch?v=IM630Z8lho8\nA common physics misconception is that you can simply add velocities together — but experiments in special relativity show that you can’t.\r\n\r\nMinute Physics provides an energetic and entertaining view of old and new problems in physics -- all i",
+   "age_days": 275,
+   "like_rate": 25.3,
+   "comment_rate": 1.0,
+   "share_rate": null,
+   "views_vs_usual": 4.76,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Hand-drawn Minute Physics animation of a sheep on a train explaining relativistic velocity addition; English caption track; fits relative motion and surprising science facts.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:36:47+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 9.1,
+   "why": [
+    "4.8× the creator's usual views (median of 14 Shorts: 209K)",
+    "25.3 likes per 1,000 views",
+    "1.0 comments per 1,000 views (top 20% here)",
+    "education: fits the channel",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "M-L1ewNTat0",
+   "title": "Vertical Circular Motion Samjha ? #anubhavsir #physics",
+   "found_by": [
+    "search: why does this happen physics",
+    "search: physics in hindi shorts"
+   ],
+   "url": "https://www.youtube.com/shorts/M-L1ewNTat0",
+   "id": "yt-M-L1ewNTat0",
+   "thumbnail": "https://i.ytimg.com/vi/M-L1ewNTat0/hq2.jpg",
+   "creator": "theory_of_physics",
+   "creator_name": "Theory Of Physics - Anubhav Shrivastava",
+   "creator_url": "https://www.youtube.com/@theory_of_physics",
+   "creator_id": "UCSrwhbt5DQZgTRnlPZ7EwXw",
+   "subscribers": 10500000,
+   "views": 55285462,
+   "likes": 1003876,
+   "comments": 1700,
+   "duration": 71,
+   "posted": "2026-06-09",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "",
+   "age_days": 174,
+   "like_rate": 18.2,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 6050000,
+   "usual_n": 30,
+   "views_vs_usual": 9.14,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hinglish",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Filmed classroom clip of a teacher demonstrating vertical circular motion with a ball on a string; Hindi caption track, physics concept explained.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:29+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 7.7,
+   "why": [
+    "9.1× the creator's usual views (median of 30 Shorts: 6M)",
+    "18.2 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "education: fits the channel",
+    "Hinglish, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "XlN1Ms4T6NU",
+   "title": "The Stray Bullet That Changed Direction 😰",
+   "found_by": [
+    "seed: @zackdfilms"
+   ],
+   "url": "https://www.youtube.com/shorts/XlN1Ms4T6NU",
+   "usual_views": 4600000,
+   "usual_n": 30,
+   "id": "yt-XlN1Ms4T6NU",
+   "thumbnail": "https://i.ytimg.com/vi/XlN1Ms4T6NU/hq2.jpg",
+   "creator": "zackdfilms",
+   "creator_name": "Zack D. Films",
+   "creator_url": "https://www.youtube.com/@zackdfilms",
+   "creator_id": "UCvz84_Q0BbvZThy75mbd-Dg",
+   "subscribers": 29900000,
+   "views": 25800035,
+   "likes": 689977,
+   "comments": 21000,
+   "duration": 31,
+   "posted": "2026-11-27",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "",
+   "age_days": 3,
+   "like_rate": 26.7,
+   "comment_rate": 0.8,
+   "share_rate": null,
+   "views_vs_usual": 5.61,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "3D animation of a bullet's trajectory with burned-in English captions; explains projectile motion physics through a stray bullet story, fitting a physics education channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:36:43+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.7,
+   "why": [
+    "5.6× the creator's usual views (median of 30 Shorts: 4.6M)",
+    "26.7 likes per 1,000 views",
+    "0.8 comments per 1,000 views (top 20% here)",
+    "science, not education",
+    "science: fits the channel",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too",
+    "posted 3 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "nVRrtW7EsqY",
+   "title": "NASA Again Did the IMPOSSIBLE! 1 Light Day in Space By Humans! Astronauts HAPPY! #shorts",
+   "found_by": [
+    "seed: @FactTechz"
+   ],
+   "url": "https://www.youtube.com/shorts/nVRrtW7EsqY",
+   "usual_views": 1800000,
+   "usual_n": 30,
+   "id": "yt-nVRrtW7EsqY",
+   "thumbnail": "https://i.ytimg.com/vi/nVRrtW7EsqY/hq2.jpg",
+   "creator": "FactTechz",
+   "creator_name": "FactTechz",
+   "creator_url": "https://www.youtube.com/@FactTechz",
+   "creator_id": "UCGdPm5Aq081vVD7ih9jZf6Q",
+   "subscribers": 21700000,
+   "views": 8428621,
+   "likes": 262602,
+   "comments": 674,
+   "duration": 52,
+   "posted": "2026-11-22",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "facttechz",
+    "nasa",
+    "space",
+    "space videos",
+    "astronauts",
+    "galaxy",
+    "milky way",
+    "earth",
+    "planet",
+    "solar system",
+    "voyager 1",
+    "space flight",
+    "rockets",
+    "space news",
+    "historic space record"
+   ],
+   "caption": "NASA’s Voyager 1 Reaches One Light-Day From Earth in Historic Space Milestone\n\nNASA’s Voyager 1 has become the first human-made object to reach a distance of one light-day from Earth. The spacecraft crossed the milestone on November 18, 2026, nearly five decades after its launch in 1977. It was abou",
+   "age_days": 8,
+   "like_rate": 31.2,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 4.68,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "A presenter reacts in a split-screen layout with space imagery and a meme clip, covering Voyager 1 reaching one light-day. Space news fits the channel's topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:05+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.7,
+   "why": [
+    "4.7× the creator's usual views (median of 30 Shorts: 1.8M)",
+    "31.2 likes per 1,000 views (top 20% here)",
+    "0.1 comments per 1,000 views",
+    "science, not education",
+    "science: fits the channel",
+    "Hindi, like the channel",
+    "posted 8 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "bo7QgxhrGnw",
+   "title": "Processed Food Won’t Kill You",
+   "found_by": [
+    "seed: @kurzgesagt"
+   ],
+   "url": "https://www.youtube.com/shorts/bo7QgxhrGnw",
+   "usual_views": 1400000,
+   "usual_n": 30,
+   "id": "yt-bo7QgxhrGnw",
+   "thumbnail": "https://i.ytimg.com/vi/bo7QgxhrGnw/hq2.jpg",
+   "creator": "kurzgesagt",
+   "creator_name": "Kurzgesagt – In a Nutshell",
+   "creator_url": "https://www.youtube.com/@kurzgesagt",
+   "creator_id": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "subscribers": 25800000,
+   "views": 3333647,
+   "likes": 152779,
+   "comments": 5800,
+   "duration": 67,
+   "posted": "2026-06-22",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "kurzgezagt",
+    "kurzgesatg",
+    "kurzgsagt",
+    "kurzgessagt",
+    "kurzgesagtz",
+    "kurzgazagt",
+    "kurzgesaagt",
+    "curzgesagt",
+    "kurzgesakt",
+    "kurzgesaht",
+    "kurzgesgat",
+    "kurzgessat",
+    "krzgesagt",
+    "kurgesagt",
+    "kurzgesaght"
+   ],
+   "caption": "From bread and yogurt to frozen vegetables, most of us eat processed food every day. The real story is more complicated than “processed = bad”, and some processing can even make food safer and more nutritious.\n\n#kurzgesagt\n#inanutshell #kurzgesagt_inanutshell #learnwithshorts #science \n#nutrition #p",
+   "age_days": 161,
+   "like_rate": 45.8,
+   "comment_rate": 1.7,
+   "share_rate": null,
+   "views_vs_usual": 2.38,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "partly",
+   "check_why": "Animated Kurzgesagt-style explainer on processed food with English captions; educational science, but nutrition rather than physics, so off the channel's topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:37:30+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.1,
+   "why": [
+    "2.4× the creator's usual views (median of 30 Shorts: 1.4M)",
+    "45.8 likes per 1,000 views (top 20% here)",
+    "1.7 comments per 1,000 views (top 20% here)",
+    "partly fits: Animated Kurzgesagt-style explainer on processed food with English captions; educational science, but nutrition rather than physics, so off the channel's topics.",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "31kyER-8dak",
+   "title": "What if you try to sandwich a cube between two portals?",
+   "found_by": [
+    "seed: @minutephysics"
+   ],
+   "url": "https://www.youtube.com/shorts/31kyER-8dak",
+   "usual_views": 209000,
+   "usual_n": 14,
+   "id": "yt-31kyER-8dak",
+   "thumbnail": "https://i.ytimg.com/vi/31kyER-8dak/hq2.jpg",
+   "creator": "MinutePhysics",
+   "creator_name": "minutephysics",
+   "creator_url": "https://www.youtube.com/@MinutePhysics",
+   "creator_id": "UCUHW94eEFW7hkUMVaZz4eDg",
+   "subscribers": 5990000,
+   "views": 882668,
+   "likes": 22785,
+   "comments": 1100,
+   "duration": 60,
+   "posted": "2026-10-10",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "physics",
+    "minutephysics",
+    "science"
+   ],
+   "caption": "Full Video: https://www.youtube.com/watch?v=zDAE9A_1NA4\n\nWhat if you try to sandwich a cube between two portals?\nDoes the cube disappear?\nDo the portals bounce or stop?\nOr something else?\nImagine instead that you extend a piston through the blue portal.\nEventually it comes back and hits itself from ",
+   "age_days": 51,
+   "like_rate": 25.8,
+   "comment_rate": 1.2,
+   "share_rate": null,
+   "views_vs_usual": 4.22,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "Hand-drawn MinutePhysics-style animation exploring portal physics thought experiment; English caption track; physics concept explained simply fits an education physics channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:37:01+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 6.0,
+   "why": [
+    "4.2× the creator's usual views (median of 14 Shorts: 209K)",
+    "25.8 likes per 1,000 views",
+    "1.2 comments per 1,000 views (top 20% here)",
+    "science, not education",
+    "science: fits the channel",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too",
+    "posted 51 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "sEQvDbyFNbo",
+   "title": "Why Driving Backwards Is So Hard",
+   "found_by": [
+    "seed: @minutephysics"
+   ],
+   "url": "https://www.youtube.com/shorts/sEQvDbyFNbo",
+   "usual_views": 209000,
+   "usual_n": 14,
+   "id": "yt-sEQvDbyFNbo",
+   "thumbnail": "https://i.ytimg.com/vi/sEQvDbyFNbo/hq2.jpg",
+   "creator": "MinutePhysics",
+   "creator_name": "minutephysics",
+   "creator_url": "https://www.youtube.com/@MinutePhysics",
+   "creator_id": "UCUHW94eEFW7hkUMVaZz4eDg",
+   "subscribers": 5990000,
+   "views": 481165,
+   "likes": 9292,
+   "comments": 296,
+   "duration": 49,
+   "posted": "2026-05-22",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "physics",
+    "minutephysics",
+    "science"
+   ],
+   "caption": "Full video: https://www.youtube.com/watch?v=iFwfexZstO4\nThe difficulty of driving backwards has almost nothing to do with the direction you’re facing and everything to do with the fact that you steer using the front wheels.\nWhen driving forwards, a car goes in the direction the front wheels are poin",
+   "age_days": 192,
+   "like_rate": 19.3,
+   "comment_rate": 0.6,
+   "share_rate": null,
+   "views_vs_usual": 2.3,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Hand-drawn car diagram on paper with force arrows explaining steering physics; English caption track and minutephysics tags suggest narration. Matches everyday physics and kinematics topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:37:16+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 5.5,
+   "why": [
+    "2.3× the creator's usual views (median of 14 Shorts: 209K)",
+    "19.3 likes per 1,000 views",
+    "0.6 comments per 1,000 views",
+    "education: fits the channel",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "87gy37wmwUE",
+   "title": "Torque explained",
+   "found_by": [
+    "search: why does this happen physics"
+   ],
+   "url": "https://www.youtube.com/shorts/87gy37wmwUE",
+   "id": "yt-87gy37wmwUE",
+   "thumbnail": "https://i.ytimg.com/vi/87gy37wmwUE/hq2.jpg",
+   "creator": "ProfessorPauloFlores",
+   "creator_name": "Paulo Flores",
+   "creator_url": "https://www.youtube.com/@ProfessorPauloFlores",
+   "creator_id": "UCWs3-lovtuiCi-YiXLq_IQQ",
+   "subscribers": 314000,
+   "views": 14698438,
+   "likes": 136315,
+   "comments": 1200,
+   "duration": 49,
+   "posted": "2026-08-06",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de-DE",
+    "en",
+    "es-US",
+    "fr-FR",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl-NL",
+    "pa",
+    "pl",
+    "pt-BR",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "In this video, Professor Walter Lewin demonstrates how torque affects a body's angular momentum. I hope you enjoy!",
+   "age_days": 116,
+   "like_rate": 9.3,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 9300,
+   "usual_n": 30,
+   "views_vs_usual": 1580.48,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Filmed physics lecture by Walter Lewin demonstrating torque and angular momentum with a wheel; English speech, fits physics education channel, though channel language is Hinglish.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:21+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 5.4,
+   "why": [
+    "1580.5× the creator's usual views (median of 30 Shorts: 9.3K)",
+    "9.3 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "education: fits the channel",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "Gn-KqiRv0XI",
+   "title": "The World’s Most Average Person",
+   "found_by": [
+    "seed: @kurzgesagt"
+   ],
+   "url": "https://www.youtube.com/shorts/Gn-KqiRv0XI",
+   "usual_views": 1400000,
+   "usual_n": 30,
+   "id": "yt-Gn-KqiRv0XI",
+   "thumbnail": "https://i.ytimg.com/vi/Gn-KqiRv0XI/hq2.jpg",
+   "creator": "kurzgesagt",
+   "creator_name": "Kurzgesagt – In a Nutshell",
+   "creator_url": "https://www.youtube.com/@kurzgesagt",
+   "creator_id": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "subscribers": 25800000,
+   "views": 3914159,
+   "likes": 142600,
+   "comments": 2900,
+   "duration": 71,
+   "posted": "2026-06-29",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "kurzgezagt",
+    "kurzgesatg",
+    "kurzgsagt",
+    "kurzgessagt",
+    "kurzgesagtz",
+    "kurzgazagt",
+    "kurzgesaagt",
+    "curzgesagt",
+    "kurzgesakt",
+    "kurzgesaht",
+    "kurzgesgat",
+    "kurzgessat",
+    "krzgesagt",
+    "kurgesagt",
+    "kurzgesaght"
+   ],
+   "caption": "If you averaged all 8 billion people together, what would you get? Meet the world’s most average person: where he lives, what he earns, what he eats, and how he’ll change over the next century.\n\n#kurzgesagt\n#inanutshell #kurzgesagt_inanutshell #learnwithshorts #science \n#average #statisticsvideolect",
+   "age_days": 154,
+   "like_rate": 36.4,
+   "comment_rate": 0.7,
+   "share_rate": null,
+   "views_vs_usual": 2.8,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "partly",
+   "check_why": "Animated narrated English explainer on global statistics of the average person; educational, but demographics rather than physics topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:37:16+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 5.3,
+   "why": [
+    "2.8× the creator's usual views (median of 30 Shorts: 1.4M)",
+    "36.4 likes per 1,000 views (top 20% here)",
+    "0.7 comments per 1,000 views",
+    "partly fits: Animated narrated English explainer on global statistics of the average person; educational, but demographics rather than physics topics.",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "pCpCFwMYtSU",
+   "title": "10 Mind-Blowing Science Experiments That Look Like Real Magic! 🤯 #experimentsathome #stem #shorts",
+   "found_by": [
+    "search: mind blowing physics"
+   ],
+   "url": "https://www.youtube.com/shorts/pCpCFwMYtSU",
+   "id": "yt-pCpCFwMYtSU",
+   "thumbnail": "https://i.ytimg.com/vi/pCpCFwMYtSU/hq2.jpg",
+   "creator": "JustHackify",
+   "creator_name": "JustHackify",
+   "creator_url": "https://www.youtube.com/@JustHackify",
+   "creator_id": "UC4D4DPCi0m19Ee-_8n8t5aA",
+   "subscribers": 141000,
+   "views": 1658805,
+   "likes": 21086,
+   "comments": 69,
+   "duration": 78,
+   "posted": "2026-11-25",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "scienceexperiments",
+    "diyscience",
+    "sciencetricks",
+    "stem",
+    "physics",
+    "chemistry",
+    "maglev",
+    "instantice",
+    "lifehacks",
+    "shorts",
+    "youtubeshorts",
+    "mindblowing",
+    "experimentsathome",
+    "sciencefacts",
+    "viral"
+   ],
+   "caption": "10 Mind-Blowing Science Experiments That Look Like Real Magic! 🤯 #experimentsathome #stem #shorts\n\n\n\n\n\n\n\nDon't blink—these 10 everyday science experiments look like pure magic, but they're 100% real physics and chemistry! 🤯\nFrom freezing water instantly with a single grape to making a spinning top l",
+   "age_days": 5,
+   "like_rate": 12.7,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 11500,
+   "usual_n": 30,
+   "views_vs_usual": 144.24,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Real footage of home science experiments with English burned-in captions narrating steps; physics and chemistry tricks match the channel's experiments topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:44+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 4.9,
+   "why": [
+    "144.2× the creator's usual views (median of 30 Shorts: 11.5K)",
+    "12.7 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "education: fits the channel",
+    "English: the channel is in Hinglish",
+    "posted 5 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "kP7l1agsTzQ",
+   "title": "The Google Interview Question Everyone Gets Wrong",
+   "found_by": [
+    "seed: @veritasium"
+   ],
+   "url": "https://www.youtube.com/shorts/kP7l1agsTzQ",
+   "usual_views": 1750000,
+   "usual_n": 30,
+   "id": "yt-kP7l1agsTzQ",
+   "thumbnail": "https://i.ytimg.com/vi/kP7l1agsTzQ/hq2.jpg",
+   "creator": "veritasium",
+   "creator_name": "Veritasium",
+   "creator_url": "https://www.youtube.com/@veritasium",
+   "creator_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+   "subscribers": 21500000,
+   "views": 13408317,
+   "likes": 259396,
+   "comments": 8800,
+   "duration": 60,
+   "posted": "2026-07-13",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "veritasium",
+    "science",
+    "physics",
+    "google interview questions"
+   ],
+   "caption": "The blender problem. Do you think you know the answer? Comment below!",
+   "age_days": 140,
+   "like_rate": 19.3,
+   "comment_rate": 0.7,
+   "share_rate": null,
+   "views_vs_usual": 7.66,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "partly",
+   "check_why": "Filmed talking-head and interview clips with English captions about a Google interview physics puzzle; science education, but English and interview-focused rather than the channel's Hinglish explainers.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:36:47+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 4.2,
+   "why": [
+    "7.7× the creator's usual views (median of 30 Shorts: 1.8M)",
+    "19.3 likes per 1,000 views",
+    "0.7 comments per 1,000 views",
+    "partly fits: Filmed talking-head and interview clips with English captions about a Google interview physics puzzle; science education, but English and interview-focused rather than the channel's Hinglish explainers.",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "kdKz4zuqlH8",
+   "title": "My first science video in 3 years!",
+   "found_by": [
+    "seed: @physicsgirl"
+   ],
+   "url": "https://www.youtube.com/shorts/kdKz4zuqlH8",
+   "usual_views": 511000,
+   "usual_n": 30,
+   "id": "yt-kdKz4zuqlH8",
+   "thumbnail": "https://i.ytimg.com/vi/kdKz4zuqlH8/hq2.jpg",
+   "creator": "physicsgirl",
+   "creator_name": "Physics Girl",
+   "creator_url": "https://www.youtube.com/@physicsgirl",
+   "creator_id": "UC7DdEm33SyaTDtWYGO2CwdA",
+   "subscribers": 3550000,
+   "views": 1396109,
+   "likes": 110383,
+   "comments": 3900,
+   "duration": 68,
+   "posted": "2026-03-29",
+   "language_code": "en-US",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "neutrinos",
+    "physics",
+    "deepspace",
+    "science",
+    "scienceeducation",
+    "detector"
+   ],
+   "caption": "How is it possible that this photo was taken at night?!\n\nSupport Dianna and the Physics Girl team at patreon.com/physicsgirl\n\nhttp://physicsgirl.org/ \nhttp://twitter.com/thephysicsgirl\nhttp://facebook.com/thephysicsgirl\nhttp://instagram.com/thephysicsgirl\n\nMusic provided by APM\nhttps://www.apmmusic.",
+   "age_days": 246,
+   "like_rate": 79.1,
+   "comment_rate": 2.8,
+   "share_rate": null,
+   "views_vs_usual": 2.73,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "Filmed woman speaking English with captions about neutrinos and a detector photo taken at night; physics explainer matching the channel's space and surprising science topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:20+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 3.9,
+   "why": [
+    "2.7× the creator's usual views (median of 30 Shorts: 511K)",
+    "79.1 likes per 1,000 views (top 20% here)",
+    "2.8 comments per 1,000 views (top 20% here)",
+    "science, not education",
+    "science: fits the channel",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "mVgQsVz6BMk",
+   "title": "Lots of trick questions there… how many can you get right? #abhiandniyu",
+   "found_by": [
+    "seed: @abhiandniyu"
+   ],
+   "url": "https://www.youtube.com/shorts/mVgQsVz6BMk",
+   "usual_views": 192500,
+   "usual_n": 30,
+   "id": "yt-mVgQsVz6BMk",
+   "thumbnail": "https://i.ytimg.com/vi/mVgQsVz6BMk/hq2.jpg",
+   "creator": "AbhiandNiyu",
+   "creator_name": "Abhi and Niyu",
+   "creator_url": "https://www.youtube.com/@AbhiandNiyu",
+   "creator_id": "UCsDTy8jvHcwMvSZf_JGi-FA",
+   "subscribers": 6650000,
+   "views": 453430,
+   "likes": 11967,
+   "comments": 66,
+   "duration": 69,
+   "posted": "2026-08-11",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "abhi and niyu",
+    "abhi and niyu latest",
+    "abhi and niyu exposed",
+    "india today",
+    "latest news",
+    "infotainment"
+   ],
+   "caption": "A video by Abhiraj Rajadhyaksha & Niyati Mavinkurve\n\n\n\nFacebook: https://www.facebook.com/abhiandniyu\nInstagram: https://www.instagram.com/abhiandniyu\nTwitter: https://twitter.com/abhiandniyu\n\nAbout Us:\nAbhi and Niyu is the fastest growing Indian educational YouTube channel. Abhi and Niyu are a husb",
+   "age_days": 111,
+   "like_rate": 26.4,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 2.36,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "partly",
+   "check_why": "Filmed street quiz with trivia questions (cricket, Bangladesh) and host reacting; Hindi caption track. Educational general-knowledge, not physics topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:11+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 3.9,
+   "why": [
+    "2.4× the creator's usual views (median of 30 Shorts: 192.5K)",
+    "26.4 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "partly fits: Filmed street quiz with trivia questions (cricket, Bangladesh) and host reacting; Hindi caption track. Educational general-knowledge, not physics topics.",
+    "Hindi, like the channel"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "XdtaUmr3j6g",
+   "title": "Is GPT Astra going to replace electrical engineers?",
+   "found_by": [
+    "search: engineering explained shorts"
+   ],
+   "url": "https://www.youtube.com/shorts/XdtaUmr3j6g",
+   "id": "yt-XdtaUmr3j6g",
+   "thumbnail": "https://i.ytimg.com/vi/XdtaUmr3j6g/hq2.jpg",
+   "creator": "Tech.Explain1",
+   "creator_name": "Tech.Explain",
+   "creator_url": "https://www.youtube.com/@Tech.Explain1",
+   "creator_id": "UCpwyIpdiSrbaISeieVFShKg",
+   "subscribers": 372000,
+   "views": 5152915,
+   "likes": 137178,
+   "comments": 2800,
+   "duration": 96,
+   "posted": "2026-09-23",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de-DE",
+    "en",
+    "es-US",
+    "fr-FR",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl-NL",
+    "pa",
+    "pl",
+    "pt-BR",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "",
+   "age_days": 68,
+   "like_rate": 26.6,
+   "comment_rate": 0.5,
+   "share_rate": null,
+   "usual_views": 83000,
+   "usual_n": 30,
+   "views_vs_usual": 62.08,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Man in a lab with circuit boards, captions in English, discussing AI replacing electrical engineers; tech/engineering topic, not physics, and not Hinglish.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:30+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 3.9,
+   "why": [
+    "62.1× the creator's usual views (median of 30 Shorts: 83K)",
+    "26.6 likes per 1,000 views",
+    "0.5 comments per 1,000 views",
+    "tech, not education",
+    "partly fits: Man in a lab with circuit boards, captions in English, discussing AI replacing electrical engineers; tech/engineering topic, not physics, and not Hinglish.",
+    "English: the channel is in Hinglish",
+    "posted 68 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "NFsLFx0I264",
+   "title": "How submarine works #science #fun #shorts #entertainment",
+   "found_by": [
+    "search: physics in hindi shorts"
+   ],
+   "url": "https://www.youtube.com/shorts/NFsLFx0I264",
+   "id": "yt-NFsLFx0I264",
+   "thumbnail": "https://i.ytimg.com/vi/NFsLFx0I264/hq2.jpg",
+   "creator": "VigyanRecharge",
+   "creator_name": "Vigyan Recharge",
+   "creator_url": "https://www.youtube.com/@VigyanRecharge",
+   "creator_id": "UCLverqV6G5MER0YXM4LienQ",
+   "subscribers": 4740000,
+   "views": 6937502,
+   "likes": 77126,
+   "comments": 87,
+   "duration": 43,
+   "posted": "2026-11-18",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "#vigyanRecharge",
+    "#shorts",
+    "#engineering",
+    "Shorts",
+    "#science",
+    "#vigyan",
+    "#physics",
+    "#fun"
+   ],
+   "caption": "About video :- How submarine works #science #fun #shorts #entertainment\nJUST CLICK TO SUBSCRIBE:- https://bit.ly/3rfMixe\nhttps://higgsfield.ai?fpr=nikhil-9793c2\nMy Mic - https://amzn.to/45Uj3SO\nMy Camera - https://amzn.to/4eWA3vO\nMy collar Mic - https://amzn.to/3zA2O1p\nMy Headphones - https://amzn.t",
+   "age_days": 12,
+   "like_rate": 11.1,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 1800000,
+   "usual_n": 30,
+   "views_vs_usual": 3.85,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "3D animation explaining how a submarine works (buoyancy, water pressure at depth); Hindi caption track suggests narration; fits how-things-work physics and engineering topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:58:40+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 3.5,
+   "why": [
+    "3.9× the creator's usual views (median of 30 Shorts: 1.8M)",
+    "11.1 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "science, not education",
+    "science: fits the channel",
+    "Hindi, like the channel",
+    "animated: teaches picture and motion too",
+    "posted 12 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "TM8JhXsPYTo",
+   "title": "There Is No 4th Dimension",
+   "found_by": [
+    "seed: @minutephysics"
+   ],
+   "url": "https://www.youtube.com/shorts/TM8JhXsPYTo",
+   "usual_views": 209000,
+   "usual_n": 14,
+   "id": "yt-TM8JhXsPYTo",
+   "thumbnail": "https://i.ytimg.com/vi/TM8JhXsPYTo/hq2.jpg",
+   "creator": "MinutePhysics",
+   "creator_name": "minutephysics",
+   "creator_url": "https://www.youtube.com/@MinutePhysics",
+   "creator_id": "UCUHW94eEFW7hkUMVaZz4eDg",
+   "subscribers": 5990000,
+   "views": 367733,
+   "likes": 10062,
+   "comments": 591,
+   "duration": 57,
+   "posted": "2026-06-25",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "physics",
+    "minutephysics",
+    "science"
+   ],
+   "caption": "Full video: https://www.youtube.com/watch?v=M9sbdrPVfOQ\nI'd like to clear up a misconception: there is no fourth dimension.\nAs a matter of fact, there is no third dimension, either.\nNow, by that I don't mean that there aren't three dimensions… there are, but we just can't tell these dimensions apart",
+   "age_days": 158,
+   "like_rate": 27.4,
+   "comment_rate": 1.6,
+   "share_rate": null,
+   "views_vs_usual": 1.76,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "Hand-drawn whiteboard-style MinutePhysics explainer on dimensions, with English caption track; physics concept explained simply, matching channel topics, though the language is English.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:37:34+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 3.2,
+   "why": [
+    "1.8× the creator's usual views (median of 14 Shorts: 209K)",
+    "27.4 likes per 1,000 views",
+    "1.6 comments per 1,000 views (top 20% here)",
+    "science, not education",
+    "science: fits the channel",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "tZ8i1RxGSYM",
+   "title": "Can Earth Run Out of Water?",
+   "found_by": [
+    "seed: @kurzgesagt"
+   ],
+   "url": "https://www.youtube.com/shorts/tZ8i1RxGSYM",
+   "usual_views": 1400000,
+   "usual_n": 30,
+   "id": "yt-tZ8i1RxGSYM",
+   "thumbnail": "https://i.ytimg.com/vi/tZ8i1RxGSYM/hq2.jpg",
+   "creator": "kurzgesagt",
+   "creator_name": "Kurzgesagt – In a Nutshell",
+   "creator_url": "https://www.youtube.com/@kurzgesagt",
+   "creator_id": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "subscribers": 25800000,
+   "views": 4189594,
+   "likes": 201379,
+   "comments": 7400,
+   "duration": 78,
+   "posted": "2026-08-31",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "kurzgezagt",
+    "kurzgesatg",
+    "kurzgsagt",
+    "kurzgessagt",
+    "kurzgesagtz",
+    "kurzgazagt",
+    "kurzgesaagt",
+    "curzgesagt",
+    "kurzgesakt",
+    "kurzgesaht",
+    "kurzgesgat",
+    "kurzgessat",
+    "krzgesagt",
+    "kurgesagt",
+    "kurzgesaght"
+   ],
+   "caption": "We’re using freshwater faster than nature can replace it, draining some sources beyond recovery. But avoiding water bankruptcy may be surprisingly affordable.\n\n#kurzgesagt\n#inanutshell #kurzgesagt_inanutshell #learnwithshorts #science \n#waterscarcity #freshwater\n\nSources & further reading: \nhttps://",
+   "age_days": 91,
+   "like_rate": 48.1,
+   "comment_rate": 1.8,
+   "share_rate": null,
+   "views_vs_usual": 2.99,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "partly",
+   "check_why": "Kurzgesagt-style animation with English captions on freshwater scarcity; science/education, but environmental rather than physics, mechanics or space topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:36:57+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 2.9,
+   "why": [
+    "3.0× the creator's usual views (median of 30 Shorts: 1.4M)",
+    "48.1 likes per 1,000 views (top 20% here)",
+    "1.8 comments per 1,000 views (top 20% here)",
+    "science, not education",
+    "partly fits: Kurzgesagt-style animation with English captions on freshwater scarcity; science/education, but environmental rather than physics, mechanics or space topics.",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "2yiRyAipXe8",
+   "title": "This zipper is really weird...",
+   "found_by": [
+    "seed: @SteveMould"
+   ],
+   "url": "https://www.youtube.com/shorts/2yiRyAipXe8",
+   "usual_views": 351500,
+   "usual_n": 30,
+   "id": "yt-2yiRyAipXe8",
+   "thumbnail": "https://i.ytimg.com/vi/2yiRyAipXe8/hq2.jpg",
+   "creator": "SteveMould",
+   "creator_name": "Steve Mould",
+   "creator_url": "https://www.youtube.com/@SteveMould",
+   "creator_id": "UCEIwxahdLz7bap-VDs9h35A",
+   "subscribers": 3620000,
+   "views": 2382362,
+   "likes": 61950,
+   "comments": 750,
+   "duration": 54,
+   "posted": "2026-06-08",
+   "language_code": "en-US",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "The Y zipper, invented by William Freeman in 1985 at MIT, can be flexible and rigid.",
+   "age_days": 175,
+   "like_rate": 26.0,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "views_vs_usual": 6.78,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "Real footage of a man explaining the MIT Y zipper, with captions in English; an engineering/mechanism explainer matching the channel's how-things-work topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:35+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 2.9,
+   "why": [
+    "6.8× the creator's usual views (median of 30 Shorts: 351.5K)",
+    "26.0 likes per 1,000 views",
+    "0.3 comments per 1,000 views",
+    "science, not education",
+    "science: fits the channel",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "yUH7oda_o-I",
+   "title": "Finally.. India’s Bullet Train 'Color' is Revealed! Huge Bullet Train Update #shorts",
+   "found_by": [
+    "seed: @FactTechz"
+   ],
+   "url": "https://www.youtube.com/shorts/yUH7oda_o-I",
+   "usual_views": 1800000,
+   "usual_n": 30,
+   "id": "yt-yUH7oda_o-I",
+   "thumbnail": "https://i.ytimg.com/vi/yUH7oda_o-I/hq2.jpg",
+   "creator": "FactTechz",
+   "creator_name": "FactTechz",
+   "creator_url": "https://www.youtube.com/@FactTechz",
+   "creator_id": "UCGdPm5Aq081vVD7ih9jZf6Q",
+   "subscribers": 21700000,
+   "views": 4916847,
+   "likes": 120160,
+   "comments": 1500,
+   "duration": 38,
+   "posted": "2026-11-28",
+   "language_code": "hi",
+   "captions_orig": [
+    "hi"
+   ],
+   "tags": [
+    "facttechz",
+    "bullet train",
+    "india bullet train",
+    "mumbai ahmedabad train",
+    "indian railways",
+    "train",
+    "high speed rail",
+    "rail minister",
+    "ashwini vaishnav",
+    "rail project",
+    "new trains",
+    "bullet train news",
+    "ministry of rail",
+    "bullet train corridor"
+   ],
+   "caption": "New Bullet Train Visuals Show India’s Saffron, Black and White High-Speed Train\n\nNew images and video of India’s first domestically made bullet train have brought its appearance into focus. The train being built at BEML’s Bengaluru facility carries a distinctive saffron, black and white exterior, gi",
+   "age_days": 2,
+   "like_rate": 24.4,
+   "comment_rate": 0.3,
+   "share_rate": null,
+   "views_vs_usual": 2.73,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "hindi",
+   "language_from": "metadata",
+   "genre": "news",
+   "fits_channel": "partly",
+   "check_why": "A presenter talks over train and map footage about India's bullet train color reveal. It is news about a machine, which is only loosely tied to physics education.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:40+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 2.9,
+   "why": [
+    "2.7× the creator's usual views (median of 30 Shorts: 1.8M)",
+    "24.4 likes per 1,000 views",
+    "0.3 comments per 1,000 views",
+    "news, not education",
+    "partly fits: A presenter talks over train and map footage about India's bullet train color reveal. It is news about a machine, which is only loosely tied to physics education.",
+    "Hindi, like the channel",
+    "posted 2 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "GSpG9boYbbc",
+   "title": "Friction Samjha ? #anubhavsir #physics #theoryofphysics",
+   "found_by": [
+    "search: why does this happen physics"
+   ],
+   "url": "https://www.youtube.com/shorts/GSpG9boYbbc",
+   "id": "yt-GSpG9boYbbc",
+   "thumbnail": "https://i.ytimg.com/vi/GSpG9boYbbc/hq2.jpg",
+   "creator": "theory_of_physics",
+   "creator_name": "Theory Of Physics - Anubhav Shrivastava",
+   "creator_url": "https://www.youtube.com/@theory_of_physics",
+   "creator_id": "UCSrwhbt5DQZgTRnlPZ7EwXw",
+   "subscribers": 10500000,
+   "views": 16294482,
+   "likes": 479529,
+   "comments": 1200,
+   "duration": 69,
+   "posted": "2026-03-20",
+   "language_code": "en-US",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "Join My Channels for Latest Updates and Courses : \n 🥼 NEET PHYSICS - Anubhav Shrivastava: https://www.youtube.com/@UCGGhk7PhEc2BRLkUxuM4ygg\n\n📲 NEET Telegram: https://t.me/toptheoryofphysics\n\n📸 Anubhav Sir Instagram: https://www.instagram.com/anubhav_vastav/\n\n💬 TOP WhatsApp Community: https://www.wha",
+   "age_days": 255,
+   "like_rate": 29.4,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 6050000,
+   "usual_n": 30,
+   "views_vs_usual": 2.69,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Filmed classroom clip of a physics teacher explaining friction with a rope demo and a mat; Hindi caption track, NEET physics channel links.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:16+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 2.9,
+   "why": [
+    "2.7× the creator's usual views (median of 30 Shorts: 6M)",
+    "29.4 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "education: fits the channel",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "2cK8l5Yg5w8",
+   "title": "The Deadliest Thing in Your Kitchen",
+   "found_by": [
+    "seed: @kurzgesagt"
+   ],
+   "url": "https://www.youtube.com/shorts/2cK8l5Yg5w8",
+   "usual_views": 1400000,
+   "usual_n": 30,
+   "id": "yt-2cK8l5Yg5w8",
+   "thumbnail": "https://i.ytimg.com/vi/2cK8l5Yg5w8/hq2.jpg",
+   "creator": "kurzgesagt",
+   "creator_name": "Kurzgesagt – In a Nutshell",
+   "creator_url": "https://www.youtube.com/@kurzgesagt",
+   "creator_id": "UCsXVk37bltHxD1rDPwtNM8Q",
+   "subscribers": 25800000,
+   "views": 5374470,
+   "likes": 196896,
+   "comments": 4400,
+   "duration": 67,
+   "posted": "2026-07-23",
+   "captions_orig": [],
+   "tags": [
+    "kurzgezagt",
+    "kurzgesatg",
+    "kurzgsagt",
+    "kurzgessagt",
+    "kurzgesagtz",
+    "kurzgazagt",
+    "kurzgesaagt",
+    "curzgesagt",
+    "kurzgesakt",
+    "kurzgesaht",
+    "kurzgesgat",
+    "kurzgessat",
+    "krzgesagt",
+    "kurgesagt",
+    "kurzgesaght"
+   ],
+   "caption": "Sugar, salt, cinnamon, saffron... which common kitchen ingredient is the deadliest?\n\n#kurzgesagt\n#inanutshell #kurzgesagt_inanutshell #learnwithshorts #science \n#poison #nutritionscience #nutritionfacts \n\nSources & further reading: \nhttps://sites.google.com/view/kgs-tiktok-sources\n\nFollow us for mor",
+   "age_days": 130,
+   "like_rate": 36.6,
+   "comment_rate": 0.8,
+   "share_rate": null,
+   "views_vs_usual": 3.84,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_code": "en",
+   "language_from": "frames and title",
+   "genre": "science",
+   "fits_channel": "partly",
+   "check_why": "Animated Kurzgesagt-style short with English captions on kitchen ingredient toxicity (sugar, bananas); science/nutrition, not physics, so only partly fits the education channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:36:43+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 2.7,
+   "why": [
+    "3.8× the creator's usual views (median of 30 Shorts: 1.4M)",
+    "36.6 likes per 1,000 views (top 20% here)",
+    "0.8 comments per 1,000 views (top 20% here)",
+    "science, not education",
+    "partly fits: Animated Kurzgesagt-style short with English captions on kitchen ingredient toxicity (sugar, bananas); science/nutrition, not physics, so only partly fits the education channel.",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "oR94cicO7xM",
+   "title": "The Most Dangerous Escalator In Europe",
+   "found_by": [
+    "seed: @veritasium"
+   ],
+   "url": "https://www.youtube.com/shorts/oR94cicO7xM",
+   "usual_views": 1750000,
+   "usual_n": 30,
+   "id": "yt-oR94cicO7xM",
+   "thumbnail": "https://i.ytimg.com/vi/oR94cicO7xM/hq2.jpg",
+   "creator": "veritasium",
+   "creator_name": "Veritasium",
+   "creator_url": "https://www.youtube.com/@veritasium",
+   "creator_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+   "subscribers": 21500000,
+   "views": 8430118,
+   "likes": 230115,
+   "comments": 1600,
+   "duration": 77,
+   "posted": "2026-09-06",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "veritasium",
+    "science",
+    "physics",
+    "Veritasium",
+    "engineering",
+    "escalators",
+    "escalator",
+    "brushes",
+    "groove",
+    "howitworks",
+    "mall",
+    "shopping",
+    "step chain",
+    "elevator",
+    "motor"
+   ],
+   "caption": "In 2018 football fans were leaving a stadium in Rome. They boarded an escalator down to the metro. Suddenly the machine sprung a fault.\n\nMultiple safety systems were triggered. One after another. And then the final line failed.\n\nThis is why.",
+   "age_days": 85,
+   "like_rate": 27.3,
+   "comment_rate": 0.2,
+   "share_rate": null,
+   "views_vs_usual": 4.82,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "Presenter talks to camera with captions, plus 3D animation of escalator motor; explains an escalator failure through engineering and physics, matching how-things-work topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:01+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 2.5,
+   "why": [
+    "4.8× the creator's usual views (median of 30 Shorts: 1.8M)",
+    "27.3 likes per 1,000 views",
+    "0.2 comments per 1,000 views",
+    "science, not education",
+    "science: fits the channel",
+    "English: the channel is in Hinglish",
+    "posted 85 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "QJHsyACpa1s",
+   "title": "Inertia of Rest Samjha ? #anubhavsir #physics #inertia",
+   "found_by": [
+    "search: physics explained shorts",
+    "search: physics in hindi shorts"
+   ],
+   "url": "https://www.youtube.com/shorts/QJHsyACpa1s",
+   "id": "yt-QJHsyACpa1s",
+   "thumbnail": "https://i.ytimg.com/vi/QJHsyACpa1s/hq2.jpg",
+   "creator": "theory_of_physics",
+   "creator_name": "Theory Of Physics - Anubhav Shrivastava",
+   "creator_url": "https://www.youtube.com/@theory_of_physics",
+   "creator_id": "UCSrwhbt5DQZgTRnlPZ7EwXw",
+   "subscribers": 10500000,
+   "views": 51914075,
+   "likes": 934429,
+   "comments": 2000,
+   "duration": 90,
+   "posted": "2026-05-19",
+   "language_code": "en-US",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "",
+   "age_days": 195,
+   "like_rate": 18.0,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 6050000,
+   "usual_n": 30,
+   "views_vs_usual": 8.58,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Teacher demonstrates inertia of rest with hammer, potato and screwdriver in front of a Newton's First Law chalkboard; Hindi caption track, Hinglish title.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:12+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 2.4,
+   "why": [
+    "8.6× the creator's usual views (median of 30 Shorts: 6M)",
+    "18.0 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "education: fits the channel",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "TIGDXrqT9ZY",
+   "title": "Stop Breaking Walls Like a Beginner!",
+   "found_by": [
+    "search: physics animation"
+   ],
+   "url": "https://www.youtube.com/shorts/TIGDXrqT9ZY",
+   "id": "yt-TIGDXrqT9ZY",
+   "thumbnail": "https://i.ytimg.com/vi/TIGDXrqT9ZY/hq2.jpg",
+   "creator": "Peanar3D",
+   "creator_name": "Peanar",
+   "creator_url": "https://www.youtube.com/@Peanar3D",
+   "creator_id": "UCTssYtBarRSF5D5Y-GvjLWw",
+   "subscribers": 264000,
+   "views": 8468792,
+   "likes": 231377,
+   "comments": 1900,
+   "duration": 48,
+   "posted": "2026-06-30",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "blender",
+    "3d animation",
+    "cg"
+   ],
+   "caption": "Software Used: Blender 5.1.2\n\nExtra Tips:\n\n- The Cell Fracture tool is a built-in add-on. Make sure to enable it first by going to Edit - Preferences - Add-ons and searching for \"Cell Fracture\".\n\n- It is absolutely mandatory to Apply Scale (Ctrl+A) to all objects participating in a Rigid Body simula",
+   "age_days": 153,
+   "like_rate": 27.3,
+   "comment_rate": 0.2,
+   "share_rate": null,
+   "usual_views": 920000,
+   "usual_n": 30,
+   "views_vs_usual": 9.21,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Blender tutorial for simulating a wrecking ball breaking a brick wall; English on-screen captions (\"Then Shift\", \"Fracture\"). Physics simulation but software-focused, not physics education.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:58:21+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 2.4,
+   "why": [
+    "9.2× the creator's usual views (median of 30 Shorts: 920K)",
+    "27.3 likes per 1,000 views",
+    "0.2 comments per 1,000 views",
+    "tech, not education",
+    "partly fits: Blender tutorial for simulating a wrecking ball breaking a brick wall; English on-screen captions (\"Then Shift\", \"Fracture\"). Physics simulation but software-focused, not physics education.",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "QWZ7LtwWtYo",
+   "title": "Total Internal Reflection #anubhavsir #physics #theoryofphysics",
+   "found_by": [
+    "search: why does this happen physics"
+   ],
+   "url": "https://www.youtube.com/shorts/QWZ7LtwWtYo",
+   "id": "yt-QWZ7LtwWtYo",
+   "thumbnail": "https://i.ytimg.com/vi/QWZ7LtwWtYo/hq2.jpg",
+   "creator": "theory_of_physics",
+   "creator_name": "Theory Of Physics - Anubhav Shrivastava",
+   "creator_url": "https://www.youtube.com/@theory_of_physics",
+   "creator_id": "UCSrwhbt5DQZgTRnlPZ7EwXw",
+   "subscribers": 10500000,
+   "views": 5543697,
+   "likes": 192920,
+   "comments": 1300,
+   "duration": 91,
+   "posted": "2026-01-09",
+   "language_code": "en-US",
+   "captions_orig": [
+    "hi"
+   ],
+   "caption": "Join My Channels for Latest Updates and Courses : \n 🥼 NEET PHYSICS - Anubhav Shrivastava: https://www.youtube.com/@UCGGhk7PhEc2BRLkUxuM4ygg\n\n📲 NEET Telegram: https://t.me/toptheoryofphysics\n\n📸 Anubhav Sir Instagram: https://www.instagram.com/anubhav_vastav/\n\n💬 TOP WhatsApp Community: https://www.wha",
+   "age_days": 325,
+   "like_rate": 34.8,
+   "comment_rate": 0.2,
+   "share_rate": null,
+   "usual_views": 6050000,
+   "usual_n": 30,
+   "views_vs_usual": 0.92,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "yes",
+   "check_why": "Filmed teacher explains total internal reflection with a water tank, bulb and laser through optical fibre; Hindi caption track; physics demo fits the channel.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:45+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 1.5,
+   "why": [
+    "0.9× the creator's usual views (median of 30 Shorts: 6M)",
+    "34.8 likes per 1,000 views (top 20% here)",
+    "0.2 comments per 1,000 views",
+    "education: fits the channel",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "RmHcX5oVzvs",
+   "title": "Why Waves Travel Faster At The Top",
+   "found_by": [
+    "seed: @veritasium"
+   ],
+   "url": "https://www.youtube.com/shorts/RmHcX5oVzvs",
+   "usual_views": 1750000,
+   "usual_n": 30,
+   "id": "yt-RmHcX5oVzvs",
+   "thumbnail": "https://i.ytimg.com/vi/RmHcX5oVzvs/hq2.jpg",
+   "creator": "veritasium",
+   "creator_name": "Veritasium",
+   "creator_url": "https://www.youtube.com/@veritasium",
+   "creator_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+   "subscribers": 21500000,
+   "views": 6175899,
+   "likes": 195502,
+   "comments": 1100,
+   "duration": 117,
+   "posted": "2026-07-17",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "veritasium",
+    "science",
+    "physics",
+    "waves"
+   ],
+   "caption": "Why do objects travel with waves?\n\nWe're taught waves only transfer energy, not material, but objects wash ashore all the time.\n\nHow does this work?\n\n#veritasium #science #physics",
+   "age_days": 136,
+   "like_rate": 31.7,
+   "comment_rate": 0.2,
+   "share_rate": null,
+   "views_vs_usual": 3.53,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "Filmed man at wave tank plus animated wave-base diagram; English captions explain how ocean waves move objects, which is physics in everyday life.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:34+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 1.2,
+   "why": [
+    "3.5× the creator's usual views (median of 30 Shorts: 1.8M)",
+    "31.7 likes per 1,000 views (top 20% here)",
+    "0.2 comments per 1,000 views",
+    "science, not education",
+    "science: fits the channel",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "4s9LuOSR3Q4",
+   "title": "What would happen if the Sun dissapeared?",
+   "found_by": [
+    "seed: @physicsgirl"
+   ],
+   "url": "https://www.youtube.com/shorts/4s9LuOSR3Q4",
+   "usual_views": 511000,
+   "usual_n": 30,
+   "id": "yt-4s9LuOSR3Q4",
+   "thumbnail": "https://i.ytimg.com/vi/4s9LuOSR3Q4/hq2.jpg",
+   "creator": "physicsgirl",
+   "creator_name": "Physics Girl",
+   "creator_url": "https://www.youtube.com/@physicsgirl",
+   "creator_id": "UC7DdEm33SyaTDtWYGO2CwdA",
+   "subscribers": 3550000,
+   "views": 1643588,
+   "likes": 37051,
+   "comments": 1100,
+   "duration": 41,
+   "posted": "2026-05-02",
+   "language_code": "en-US",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "physics girl",
+    "cosmos",
+    "physics",
+    "gravitational waves",
+    "deep space",
+    "sun",
+    "gravity",
+    "orbit"
+   ],
+   "caption": "Gravitational waves are one of Dianna's obsessions!\n\nSupport Physics Girl videos → https://www.patreon.com/physicsgirl\n\nMusic provided by APM\nhttps://www.apmmusic.com/\n\nhttp://physicsgirl.org/\nhttp://twitter.com/thephysicsgirl\nhttp://facebook.com/thephysicsgirl\nhttp://instagram.com/thephysicsgirl\n\nC",
+   "age_days": 212,
+   "like_rate": 22.5,
+   "comment_rate": 0.7,
+   "share_rate": null,
+   "views_vs_usual": 3.22,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "mixed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "Presenter on camera explains gravity and gravitational waves if the Sun vanished, with a spacetime grid animation and English captions; fits physics and space explainers.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:02+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 1.0,
+   "why": [
+    "3.2× the creator's usual views (median of 30 Shorts: 511K)",
+    "22.5 likes per 1,000 views",
+    "0.7 comments per 1,000 views",
+    "science, not education",
+    "science: fits the channel",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "Z7Xe79eymIg",
+   "title": "The Best Water Physics Moments 😂🗿 #usa",
+   "found_by": [
+    "search: physics explained shorts"
+   ],
+   "url": "https://www.youtube.com/shorts/Z7Xe79eymIg",
+   "id": "yt-Z7Xe79eymIg",
+   "thumbnail": "https://i.ytimg.com/vi/Z7Xe79eymIg/hq2.jpg",
+   "creator": "croranks",
+   "creator_name": "CroRanks",
+   "creator_url": "https://www.youtube.com/@croranks",
+   "creator_id": "UCWJx3SYCONPoRG76fR08d0A",
+   "subscribers": 15800,
+   "views": 19381843,
+   "likes": 75104,
+   "comments": 27,
+   "duration": 26,
+   "posted": "2026-10-11",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "#usa #shorts #physics",
+   "age_days": 50,
+   "like_rate": 3.9,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 39500,
+   "usual_n": 30,
+   "views_vs_usual": 490.68,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "Real footage of water physics phenomena (bubble ring, tuning fork, whirlpool, laminar flow) ranked with on-screen text; fits everyday physics and experiments. No clear speech, only captions.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:49+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": 0.0,
+   "why": [
+    "490.7× the creator's usual views (median of 30 Shorts: 39.5K)",
+    "3.9 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "science, not education",
+    "science: fits the channel",
+    "English: the channel is in Hinglish",
+    "posted 50 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "wJMrk69WOdw",
+   "title": "The SECRET to Fighting Laundry Stains #TidePartner",
+   "found_by": [
+    "seed: @MarkRober"
+   ],
+   "url": "https://www.youtube.com/shorts/wJMrk69WOdw",
+   "usual_views": 9650000,
+   "usual_n": 30,
+   "id": "yt-wJMrk69WOdw",
+   "thumbnail": "https://i.ytimg.com/vi/wJMrk69WOdw/hq2.jpg",
+   "creator": "MarkRober",
+   "creator_name": "Mark Rober",
+   "creator_url": "https://www.youtube.com/@MarkRober",
+   "creator_id": "UCY1kMZp36IQSyNx_9h4mpCg",
+   "subscribers": 87800000,
+   "views": 133020200,
+   "likes": 573372,
+   "comments": 986,
+   "duration": 87,
+   "posted": "2026-03-17",
+   "language_code": "en-US",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "The SECRET to Fighting Laundry Stains #TidePartner",
+   "age_days": 258,
+   "like_rate": 4.3,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 13.78,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "partly",
+   "check_why": "Filmed presenter in lab coat explains stain removal with oil/water demo; science-style but a Tide sponsored ad, English, not physics-focused.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:05+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -0.3,
+   "why": [
+    "13.8× the creator's usual views (median of 30 Shorts: 9.7M)",
+    "4.3 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "partly fits: Filmed presenter in lab coat explains stain removal with oil/water demo; science-style but a Tide sponsored ad, English, not physics-focused.",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "fhB5a9iUpQY",
+   "title": "Researchers Discovered Crows Can Count 😮",
+   "found_by": [
+    "seed: @zackdfilms"
+   ],
+   "url": "https://www.youtube.com/shorts/fhB5a9iUpQY",
+   "usual_views": 4600000,
+   "usual_n": 30,
+   "id": "yt-fhB5a9iUpQY",
+   "thumbnail": "https://i.ytimg.com/vi/fhB5a9iUpQY/hq2.jpg",
+   "creator": "zackdfilms",
+   "creator_name": "Zack D. Films",
+   "creator_url": "https://www.youtube.com/@zackdfilms",
+   "creator_id": "UCvz84_Q0BbvZThy75mbd-Dg",
+   "subscribers": 29900000,
+   "views": 11050285,
+   "likes": 317094,
+   "comments": 1800,
+   "duration": 35,
+   "posted": "2026-11-24",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "caption": "",
+   "age_days": 6,
+   "like_rate": 28.7,
+   "comment_rate": 0.2,
+   "share_rate": null,
+   "views_vs_usual": 2.4,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "partly",
+   "check_why": "3D animated researchers react to crows counting; English burned-in captions. Science fact that surprises, but animal cognition rather than physics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing",
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:37:29+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -0.3,
+   "why": [
+    "2.4× the creator's usual views (median of 30 Shorts: 4.6M)",
+    "28.7 likes per 1,000 views",
+    "0.2 comments per 1,000 views",
+    "science, not education",
+    "partly fits: 3D animated researchers react to crows counting; English burned-in captions. Science fact that surprises, but animal cognition rather than physics.",
+    "English: the channel is in Hinglish",
+    "animated: teaches picture and motion too",
+    "posted 6 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "NwL9OaMEYr4",
+   "title": "Minecraft Realistic Armour Physics 2",
+   "found_by": [
+    "search: physics animation"
+   ],
+   "url": "https://www.youtube.com/shorts/NwL9OaMEYr4",
+   "id": "yt-NwL9OaMEYr4",
+   "thumbnail": "https://i.ytimg.com/vi/NwL9OaMEYr4/hq2.jpg",
+   "creator": "windiej",
+   "creator_name": "Windie 3D",
+   "creator_url": "https://www.youtube.com/@windiej",
+   "creator_id": "UC90TDBTMzL11QagM5lYnHKw",
+   "subscribers": 179000,
+   "views": 33962100,
+   "likes": 421914,
+   "comments": 1400,
+   "duration": 21,
+   "posted": "2026-05-11",
+   "captions_orig": [],
+   "caption": "#minecraft #3danimation #physics #blender #simulation #gaming #blender3d #minecraftvideos #minecraftshorts #3d #minecraftmemes #minecraft #shortsfeed  #shortvideo #shorts   #feedshorts #youtubeshort  #youtubevideos #satisfying #asmr",
+   "age_days": 203,
+   "like_rate": 12.4,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 299000,
+   "usual_n": 30,
+   "views_vs_usual": 113.59,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": false,
+   "language": null,
+   "language_code": null,
+   "language_from": null,
+   "genre": "other",
+   "fits_channel": "partly",
+   "check_why": "3D Minecraft animation of armour types (chainmail, diamond) vs sword hits; no speech, only text labels. Physics simulation angle, but mostly gaming entertainment.",
+   "teaches": [
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:58:07+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -0.3,
+   "why": [
+    "113.6× the creator's usual views (median of 30 Shorts: 299K)",
+    "12.4 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "other, not education",
+    "partly fits: 3D Minecraft animation of armour types (chainmail, diamond) vs sword hits; no speech, only text labels. Physics simulation angle, but mostly gaming entertainment.",
+    "animated: teaches picture and motion too",
+    "no narration"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "_nvgDKE9JrQ",
+   "title": "Mind-Blowing Physics Hacks & Experiments! 🧲💀",
+   "found_by": [
+    "search: mind blowing physics"
+   ],
+   "url": "https://www.youtube.com/shorts/_nvgDKE9JrQ",
+   "id": "yt-_nvgDKE9JrQ",
+   "thumbnail": "https://i.ytimg.com/vi/_nvgDKE9JrQ/hq2.jpg",
+   "creator": "yourTrolledit",
+   "creator_name": "Zisu Troll",
+   "creator_url": "https://www.youtube.com/@yourTrolledit",
+   "creator_id": "UCMzPhkHbvMTpuaWhpZ9Tbig",
+   "subscribers": 138000,
+   "views": 1908112,
+   "likes": 17428,
+   "comments": 21,
+   "duration": 54,
+   "posted": "2026-08-28",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "Mind-Blowing Physics Hacks & Experiments! 🧲💀\n\nCheck out these satisfying and unbelievable real-life science tricks, physics experiments, and clever life hacks. From water pressure phenomena to optical illusions and balancing tricks, physics never fails to amaze! Which experiment was your absolute fa",
+   "age_days": 94,
+   "like_rate": 9.1,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 123000,
+   "usual_n": 30,
+   "views_vs_usual": 15.51,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "Real footage of physics experiments and tricks (water funnel, ball trick, ball-wheel machine) under a \"Physics\" caption; compilation fits a physics channel. Speech not evident.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:40+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -0.6,
+   "why": [
+    "15.5× the creator's usual views (median of 30 Shorts: 123K)",
+    "9.1 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "science, not education",
+    "science: fits the channel",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "VhlTpqhOpL8",
+   "title": "Energy Type Physics Simulation【part 1】",
+   "found_by": [
+    "search: physics animation"
+   ],
+   "url": "https://www.youtube.com/shorts/VhlTpqhOpL8",
+   "id": "yt-VhlTpqhOpL8",
+   "thumbnail": "https://i.ytimg.com/vi/VhlTpqhOpL8/hq2.jpg",
+   "creator": "Kawaken_3DCG",
+   "creator_name": "Kawaken 3DCG",
+   "creator_url": "https://www.youtube.com/@Kawaken_3DCG",
+   "creator_id": "UCTj4XriyD11OaRgDr7w-cJg",
+   "subscribers": 567000,
+   "views": 13261687,
+   "likes": 167436,
+   "comments": 467,
+   "duration": 30,
+   "posted": "2026-02-28",
+   "captions_orig": [],
+   "tags": [
+    "ポケモン",
+    "ポケポケ",
+    "Pokémon",
+    "Pokemon",
+    "Satisfying",
+    "Blender",
+    "ASMR",
+    "3DCG"
+   ],
+   "caption": "#pokemon #pokémon #physics #satisfyingvideo #satisfyingsounds #satisfying #blenderanimation #blender #blender3d #satisfyingsounds #satisfyingvideo #ポケモン #ポケポケ",
+   "age_days": 275,
+   "like_rate": 12.6,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "usual_views": 993500,
+   "usual_n": 30,
+   "views_vs_usual": 13.35,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "animated",
+   "narrated": false,
+   "language": null,
+   "language_code": null,
+   "language_from": null,
+   "genre": "other",
+   "fits_channel": "partly",
+   "check_why": "Blender 3D satisfying simulation of Pokémon-type marbles rolling down ramps with text labels; no speech. Physics simulation is loosely related, but it's Pokémon entertainment.",
+   "teaches": [
+    "picture",
+    "motion"
+   ],
+   "checked_at": "2026-11-30T14:58:07+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -0.7,
+   "why": [
+    "13.3× the creator's usual views (median of 30 Shorts: 993.5K)",
+    "12.6 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "other, not education",
+    "partly fits: Blender 3D satisfying simulation of Pokémon-type marbles rolling down ramps with text labels; no speech. Physics simulation is loosely related, but it's Pokémon entertainment.",
+    "animated: teaches picture and motion too",
+    "no narration"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "Q1LawA7BmJA",
+   "title": "How things actually work #shorts",
+   "found_by": [
+    "search: how does it work shorts"
+   ],
+   "url": "https://www.youtube.com/shorts/Q1LawA7BmJA",
+   "id": "yt-Q1LawA7BmJA",
+   "thumbnail": "https://i.ytimg.com/vi/Q1LawA7BmJA/hq2.jpg",
+   "creator": "Vitmii",
+   "creator_name": "VITMI",
+   "creator_url": "https://www.youtube.com/@Vitmii",
+   "creator_id": "UCXdNzYZQxIb40-wH0lv65Tg",
+   "subscribers": 8080000,
+   "views": 11698365,
+   "likes": 102665,
+   "comments": 1000,
+   "duration": 26,
+   "posted": "2026-02-23",
+   "language_code": "en-US",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "",
+   "age_days": 280,
+   "like_rate": 8.8,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "usual_views": 2400000,
+   "usual_n": 30,
+   "views_vs_usual": 4.87,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "education",
+   "fits_channel": "partly",
+   "check_why": "Reaction-style clip with a person and meme reactions, burned-in English captions, explaining how medicine works in the body; educational but biology rather than physics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:58:17+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:38:30+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -1.2,
+   "why": [
+    "4.9× the creator's usual views (median of 30 Shorts: 2.4M)",
+    "8.8 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "partly fits: Reaction-style clip with a person and meme reactions, burned-in English captions, explaining how medicine works in the body; educational but biology rather than physics.",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "7Fo2FEELih8",
+   "title": "My Favorite Christmas Party Trick",
+   "found_by": [
+    "seed: @physicsgirl"
+   ],
+   "url": "https://www.youtube.com/shorts/7Fo2FEELih8",
+   "usual_views": 511000,
+   "usual_n": 30,
+   "id": "yt-7Fo2FEELih8",
+   "thumbnail": "https://i.ytimg.com/vi/7Fo2FEELih8/hq2.jpg",
+   "creator": "physicsgirl",
+   "creator_name": "Physics Girl",
+   "creator_url": "https://www.youtube.com/@physicsgirl",
+   "creator_id": "UC7DdEm33SyaTDtWYGO2CwdA",
+   "subscribers": 3550000,
+   "views": 1199936,
+   "likes": 19137,
+   "comments": 164,
+   "duration": 23,
+   "posted": "2026-11-08",
+   "language_code": "en-US",
+   "captions_orig": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "iw",
+    "ja",
+    "ko",
+    "ml",
+    "nl",
+    "pa",
+    "pl",
+    "pt",
+    "ru",
+    "ta",
+    "te",
+    "uk"
+   ],
+   "tags": [
+    "experiment",
+    "partytrick",
+    "christmas",
+    "wrappingpresents"
+   ],
+   "caption": "Turn ordinary tape into a fun Christmas science experiment! Learn how static electricity makes pieces of tape attract and repel each other.\n\nSupport Dianna during her recovery at patreon.com/physicsgirl\n\nhttp://physicsgirl.org/ \nhttp://twitter.com/thephysicsgirl\nhttp://facebook.com/thephysicsgirl\nht",
+   "age_days": 22,
+   "like_rate": 15.9,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 2.35,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "yes",
+   "check_why": "Real footage of a Christmas-themed static electricity tape experiment with burned-in English captions of speech; physics experiment suits an education physics channel, though language is English not Hinglish.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:39+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -2.6,
+   "why": [
+    "2.3× the creator's usual views (median of 30 Shorts: 511K)",
+    "15.9 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "science, not education",
+    "science: fits the channel",
+    "English: the channel is in Hinglish",
+    "posted 22 days ago"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "b3KpFdb1pW8",
+   "title": "We Took $10,000 From @mkbhd's Locked iPhone",
+   "found_by": [
+    "seed: @veritasium"
+   ],
+   "url": "https://www.youtube.com/shorts/b3KpFdb1pW8",
+   "usual_views": 1750000,
+   "usual_n": 30,
+   "id": "yt-b3KpFdb1pW8",
+   "thumbnail": "https://i.ytimg.com/vi/b3KpFdb1pW8/hq2.jpg",
+   "creator": "veritasium",
+   "creator_name": "Veritasium",
+   "creator_url": "https://www.youtube.com/@veritasium",
+   "creator_id": "UCHnyfMqiRRG1u-2MsSQLbXA",
+   "subscribers": 21500000,
+   "views": 7218703,
+   "likes": 166981,
+   "comments": 758,
+   "duration": 49,
+   "posted": "2026-08-26",
+   "language_code": "en",
+   "captions_orig": [
+    "en"
+   ],
+   "tags": [
+    "veritasium",
+    "science",
+    "physics",
+    "Veritasium",
+    "contactless cards",
+    "credit card",
+    "debit card",
+    "card",
+    "mastercard",
+    "visa",
+    "MKBHD",
+    "tap to pay",
+    "apple pay",
+    "apple wallet",
+    "phone"
+   ],
+   "caption": "There's a flaw in some virtual wallets.\n\nWe exploited this flaw to steal $10,000 from @mkbhd.\n\nWatch the full video to find out how we did it...",
+   "age_days": 96,
+   "like_rate": 23.1,
+   "comment_rate": 0.1,
+   "share_rate": null,
+   "views_vs_usual": 4.12,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "tech",
+   "fits_channel": "partly",
+   "check_why": "Filmed Veritasium clip with MKBHD about exploiting a phone wallet tap-to-pay flaw; English captions. Tech/security demo, loosely science-explainer, not core physics topics.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:20+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -4.0,
+   "why": [
+    "4.1× the creator's usual views (median of 30 Shorts: 1.8M)",
+    "23.1 likes per 1,000 views",
+    "0.1 comments per 1,000 views",
+    "tech, not education",
+    "partly fits: Filmed Veritasium clip with MKBHD about exploiting a phone wallet tap-to-pay flaw; English captions. Tech/security demo, loosely science-explainer, not core physics topics.",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "NnvIwG0S8WE",
+   "title": "Tennis Ball Cannon vs Human Strength",
+   "found_by": [
+    "seed: @MarkRober"
+   ],
+   "url": "https://www.youtube.com/shorts/NnvIwG0S8WE",
+   "usual_views": 9650000,
+   "usual_n": 30,
+   "id": "yt-NnvIwG0S8WE",
+   "thumbnail": "https://i.ytimg.com/vi/NnvIwG0S8WE/hq2.jpg",
+   "creator": "MarkRober",
+   "creator_name": "Mark Rober",
+   "creator_url": "https://www.youtube.com/@MarkRober",
+   "creator_id": "UCY1kMZp36IQSyNx_9h4mpCg",
+   "subscribers": 87800000,
+   "views": 70687347,
+   "likes": 1124418,
+   "comments": 1200,
+   "duration": 30,
+   "posted": "2026-05-14",
+   "language_code": "en-US",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "",
+   "age_days": 200,
+   "like_rate": 15.9,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 7.33,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "partly",
+   "check_why": "Real footage of a man with a tennis ball cannon and throwing at a target; English caption track. Machine vs human is physics/engineering-adjacent, but reads as a challenge.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:21+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -5.3,
+   "why": [
+    "7.3× the creator's usual views (median of 30 Shorts: 9.7M)",
+    "15.9 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "science, not education",
+    "partly fits: Real footage of a man with a tennis ball cannon and throwing at a target; English caption track. Machine vs human is physics/engineering-adjacent, but reads as a challenge.",
+    "English: the channel is in Hinglish"
+   ]
+  },
+  {
+   "platform": "youtube",
+   "video_id": "q3nD5qD758o",
+   "title": "I Discovered a Lost Plane",
+   "found_by": [
+    "seed: @MarkRober"
+   ],
+   "url": "https://www.youtube.com/shorts/q3nD5qD758o",
+   "usual_views": 9650000,
+   "usual_n": 30,
+   "id": "yt-q3nD5qD758o",
+   "thumbnail": "https://i.ytimg.com/vi/q3nD5qD758o/hq2.jpg",
+   "creator": "MarkRober",
+   "creator_name": "Mark Rober",
+   "creator_url": "https://www.youtube.com/@MarkRober",
+   "creator_id": "UCY1kMZp36IQSyNx_9h4mpCg",
+   "subscribers": 87800000,
+   "views": 47014806,
+   "likes": 350584,
+   "comments": 741,
+   "duration": 52,
+   "posted": "2026-07-10",
+   "language_code": "en-US",
+   "captions_orig": [
+    "en"
+   ],
+   "caption": "",
+   "age_days": 143,
+   "like_rate": 7.5,
+   "comment_rate": 0.0,
+   "share_rate": null,
+   "views_vs_usual": 4.87,
+   "frames": [
+    "1.jpg",
+    "2.jpg",
+    "3.jpg"
+   ],
+   "look": "filmed",
+   "narrated": true,
+   "language": "english",
+   "language_from": "metadata",
+   "genre": "science",
+   "fits_channel": "partly",
+   "check_why": "Real footage of men with sonar equipment on a boat searching for a lost plane; English caption track. Exploration/engineering-related but not a physics explanation.",
+   "teaches": [
+    "words",
+    "story",
+    "sharing"
+   ],
+   "checked_at": "2026-11-30T14:37:39+05:30",
+   "status": "new",
+   "found_at": "2026-11-30T14:24:52+05:30",
+   "approved_at": null,
+   "rejected_at": null,
+   "job_id": null,
+   "score": -7.2,
+   "why": [
+    "4.9× the creator's usual views (median of 30 Shorts: 9.7M)",
+    "7.5 likes per 1,000 views",
+    "0.0 comments per 1,000 views",
+    "science, not education",
+    "partly fits: Real footage of men with sonar equipment on a boat searching for a lost plane; English caption track. Exploration/engineering-related but not a physics explanation.",
+    "English: the channel is in Hinglish"
+   ]
+  }
+ ],
+ "screened_out": {
+  "yt-cwrAsJlHuFQ": {
+   "why": [
+    "older than 12 months (posted 2025-02-04)"
+   ],
+   "title": "Can you fill an Inverted Flask ? #anubhavsir #theoryofphysics #physics",
+   "url": "https://www.youtube.com/shorts/cwrAsJlHuFQ",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-yz4Za0_bUy4": {
+   "why": [
+    "older than 12 months (posted 2025-04-24)"
+   ],
+   "title": "How Much Is Too Much 😱",
+   "url": "https://www.youtube.com/shorts/yz4Za0_bUy4",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-Id0IksGVpMY": {
+   "why": [
+    "older than 12 months (posted 2023-12-13)"
+   ],
+   "title": "Anti Gravity Wheel?? ..#theoryofphysics #physics #anubhavsir",
+   "url": "https://www.youtube.com/shorts/Id0IksGVpMY",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-5QLh5ias93M": {
+   "why": [
+    "too short (19 s)",
+    "older than 12 months (posted 2024-06-18)"
+   ],
+   "title": "Just a cool physics experiment.",
+   "url": "https://www.youtube.com/shorts/5QLh5ias93M",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt--xasdJzBVpo": {
+   "why": [
+    "older than 12 months (posted 2024-03-19)"
+   ],
+   "title": "Kids are making a volcano - Cool Science Experiment!",
+   "url": "https://www.youtube.com/shorts/-xasdJzBVpo",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-jhwvCKrUq9U": {
+   "why": [
+    "older than 12 months (posted 2022-10-14)"
+   ],
+   "title": "Does the spinning wheel defy gravity? No! It obeys #physics! #funny #fyp #reels #shorts #shortsvideo",
+   "url": "https://www.youtube.com/shorts/jhwvCKrUq9U",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-QJX0dyMLarM": {
+   "why": [
+    "too short (12 s)",
+    "older than 12 months (posted 2024-12-25)"
+   ],
+   "title": "SIGMA PHYSICS TEACHER 🗿 #shorts #viralshort #physics",
+   "url": "https://www.youtube.com/shorts/QJX0dyMLarM",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-1uJoqGIegns": {
+   "why": [
+    "older than 12 months (posted 2025-06-11)"
+   ],
+   "title": "What Is The Real Shape Of Earth",
+   "url": "https://www.youtube.com/shorts/1uJoqGIegns",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-VbjJqCrUN3o": {
+   "why": [
+    "older than 12 months (posted 2025-04-30)"
+   ],
+   "title": "How does ac works in Hindi animation shorts ? how does ac work in home | testified technology",
+   "url": "https://www.youtube.com/shorts/VbjJqCrUN3o",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-xPp8R64YEHQ": {
+   "why": [
+    "older than 12 months (posted 2025-04-26)"
+   ],
+   "title": "How engineers think differently and why it's so helpful 4 #shorts",
+   "url": "https://www.youtube.com/shorts/xPp8R64YEHQ",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-xOPa4MnP0M0": {
+   "why": [
+    "older than 12 months (posted 2025-08-11)"
+   ],
+   "title": "What happens if you jump backwards from a moving truck?🤔🤸‍♂️ #physics #slick3d #relativevelocity #3d",
+   "url": "https://www.youtube.com/shorts/xOPa4MnP0M0",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-ZEGazGMEhtw": {
+   "why": [
+    "older than 12 months (posted 2024-07-02)"
+   ],
+   "title": "The Fastest Heat Conductor",
+   "url": "https://www.youtube.com/shorts/ZEGazGMEhtw",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-7PJi9KSDVbQ": {
+   "why": [
+    "older than 12 months (posted 2025-08-01)"
+   ],
+   "title": "How this microscope uses GelSight to measure with touch",
+   "url": "https://www.youtube.com/shorts/7PJi9KSDVbQ",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-C8baNzpnZ7o": {
+   "why": [
+    "older than 12 months (posted 2025-03-26)"
+   ],
+   "title": "Zooming out by powers of 10",
+   "url": "https://www.youtube.com/shorts/C8baNzpnZ7o",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-EfnXNhH3X0Q": {
+   "why": [
+    "too short (16 s)",
+    "older than 12 months (posted 2025-07-22)"
+   ],
+   "title": "Wait For The End….😈",
+   "url": "https://www.youtube.com/shorts/EfnXNhH3X0Q",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-1cHwAMOp6S0": {
+   "why": [
+    "older than 12 months (posted 2023-06-02)"
+   ],
+   "title": "Amit Finds a Short Light 🔦 and … #Shorts",
+   "url": "https://www.youtube.com/shorts/1cHwAMOp6S0",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-wTdqMlF7QE4": {
+   "why": [
+    "older than 12 months (posted 2023-11-11)"
+   ],
+   "title": "So how does a Tubeless Tyre works ?  .#theoryofphysics #anubhavsir #tubelesstyres #500k",
+   "url": "https://www.youtube.com/shorts/wTdqMlF7QE4",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-y1xSfTUGMO4": {
+   "why": [
+    "older than 12 months (posted 2025-10-28)"
+   ],
+   "title": "Making the fluffiest slime #shorts",
+   "url": "https://www.youtube.com/shorts/y1xSfTUGMO4",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-NcfLvRra1j0": {
+   "why": [
+    "too short (13 s)",
+    "older than 12 months (posted 2023-10-13)"
+   ],
+   "title": "#physics #physicsconcept #physicsfacts #shorts #physicsfun #shorts #viral #trending #viralshorts",
+   "url": "https://www.youtube.com/shorts/NcfLvRra1j0",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-CzuCgnd4T5w": {
+   "why": [
+    "too short (19 s)"
+   ],
+   "title": "Physics When You're 5! 🤣🤣",
+   "url": "https://www.youtube.com/shorts/CzuCgnd4T5w",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-dEFrzyvJQSY": {
+   "why": [
+    "too short (9 s)",
+    "older than 12 months (posted 2025-08-20)"
+   ],
+   "title": "Bro is Exploiting Physics Rules 😲 Mind-Blowing Tricks! #physics #viral #science #shorts",
+   "url": "https://www.youtube.com/shorts/dEFrzyvJQSY",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-7L3M1vBw2HM": {
+   "why": [
+    "too short (14 s)",
+    "older than 12 months (posted 2024-05-03)"
+   ],
+   "title": "Squid Ink Science Experiment for Kids #shorts #science #TuffTray",
+   "url": "https://www.youtube.com/shorts/7L3M1vBw2HM",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-8--3HUkMD3U": {
+   "why": [
+    "older than 12 months (posted 2024-01-19)"
+   ],
+   "title": "Glass repels magnet?? .. #theoryofphysics #anubhavsir #physics",
+   "url": "https://www.youtube.com/shorts/8--3HUkMD3U",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-QH4WlKDaoEw": {
+   "why": [
+    "older than 12 months (posted 2025-06-12)"
+   ],
+   "title": "Koi Adult Khada Kar Sakte Hai ? #scienceandfun #ashusir #physics #experiment #shorts #funny",
+   "url": "https://www.youtube.com/shorts/QH4WlKDaoEw",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-PESHoUUXjAM": {
+   "why": [
+    "older than 12 months (posted 2025-07-25)"
+   ],
+   "title": "In Space Without Spacesuit 😱",
+   "url": "https://www.youtube.com/shorts/PESHoUUXjAM",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-0Udt3XcqTDE": {
+   "why": [
+    "too long (2:14)"
+   ],
+   "title": "मोबाइल चार्जर कैसे काम करता है? | 3D Animation | AC to DC Explained | How Mobile Charger Works ? |",
+   "url": "https://www.youtube.com/shorts/0Udt3XcqTDE",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-ejaHgEgJ5vM": {
+   "why": [
+    "older than 12 months (posted 2025-07-29)"
+   ],
+   "title": "How To Trick Old Vending Machines 😮 ( 3D Animation in Hindi ) #shorts",
+   "url": "https://www.youtube.com/shorts/ejaHgEgJ5vM",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-i7a2xx_RTDo": {
+   "why": [
+    "too short (9 s)",
+    "older than 12 months (posted 2025-10-28)"
+   ],
+   "title": "\"Speed Perception: Motion Parallax or Relative Velocity?\"",
+   "url": "https://www.youtube.com/shorts/i7a2xx_RTDo",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-dfEqoWYLjBk": {
+   "why": [
+    "older than 12 months (posted 2024-06-13)"
+   ],
+   "title": "I Made Dry Water",
+   "url": "https://www.youtube.com/shorts/dfEqoWYLjBk",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-pleHURTV6fU": {
+   "why": [
+    "older than 12 months (posted 2025-07-18)"
+   ],
+   "title": "Watch gravity bring these two balls together in real time",
+   "url": "https://www.youtube.com/shorts/pleHURTV6fU",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-M6LUPYsjods": {
+   "why": [
+    "older than 12 months (posted 2025-04-07)"
+   ],
+   "title": "Measuring the speed of light using Jupiter's moons",
+   "url": "https://www.youtube.com/shorts/M6LUPYsjods",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-cH71PWCWrhI": {
+   "why": [
+    "older than 12 months (posted 2024-04-01)"
+   ],
+   "title": "Wait For End...? #mrindianhacker #shorts #foryou #viral #new #experiment",
+   "url": "https://www.youtube.com/shorts/cH71PWCWrhI",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-HiApA8wufGU": {
+   "why": [
+    "too short (15 s)",
+    "older than 12 months (posted 2021-02-13)"
+   ],
+   "title": "Bhangarh Ke Bhoothiya Kile Me Pani #shorts",
+   "url": "https://www.youtube.com/shorts/HiApA8wufGU",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt--FmaF5KnJ4c": {
+   "why": [
+    "older than 12 months (posted 2024-08-01)"
+   ],
+   "title": "Water defies gravity. But how?! 💧👍 #shorts #DrTatiana #science",
+   "url": "https://www.youtube.com/shorts/-FmaF5KnJ4c",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-WvLDlw2fz5k": {
+   "why": [
+    "older than 12 months (posted 2021-05-20)"
+   ],
+   "title": "how does motion capture work #shorts",
+   "url": "https://www.youtube.com/shorts/WvLDlw2fz5k",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-SByVG9mlGvE": {
+   "why": [
+    "older than 12 months (posted 2024-06-11)"
+   ],
+   "title": "Slicing A Bullet In Half?  #3danimationfact #facts #science",
+   "url": "https://www.youtube.com/shorts/SByVG9mlGvE",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-lA_6MN9XUaw": {
+   "why": [
+    "older than 12 months (posted 2025-09-12)"
+   ],
+   "title": "Wood Blocks Piramid / Physics Simulation",
+   "url": "https://www.youtube.com/shorts/lA_6MN9XUaw",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-dCTq3mDNnwc": {
+   "why": [
+    "older than 12 months (posted 2025-09-24)"
+   ],
+   "title": "Physics Are Amazing.#physics #física #experiment #science",
+   "url": "https://www.youtube.com/shorts/dCTq3mDNnwc",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-3dfXDiDi7UA": {
+   "why": [
+    "older than 12 months (posted 2021-12-07)"
+   ],
+   "title": "easy science experiment||science easy experiment||simple experiment do at home||#short#E_bull_jet#yt",
+   "url": "https://www.youtube.com/shorts/3dfXDiDi7UA",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-JY2gVdZs8wQ": {
+   "why": [
+    "older than 12 months (posted 2025-10-13)"
+   ],
+   "title": "Samjhe Steam Power ? #scienceandfun #ashusir #physics #experiment #hack",
+   "url": "https://www.youtube.com/shorts/JY2gVdZs8wQ",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-XW-Cuo8yZBg": {
+   "why": [
+    "older than 12 months (posted 2023-12-05)"
+   ],
+   "title": "Are you brave enough??.   .#theoryofphysics #anubhavsir #physics #classexperiment #gwalior #mlb",
+   "url": "https://www.youtube.com/shorts/XW-Cuo8yZBg",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-3hZjktg2NrA": {
+   "why": [
+    "older than 12 months (posted 2024-10-02)"
+   ],
+   "title": "How Deep Do Humans Have Dug Inside Earth",
+   "url": "https://www.youtube.com/shorts/3hZjktg2NrA",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-qgHYNDAjpi0": {
+   "why": [
+    "older than 12 months (posted 2025-04-18)"
+   ],
+   "title": "Is Skipping Gears Bad For Your Manual Transmission?",
+   "url": "https://www.youtube.com/shorts/qgHYNDAjpi0",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-y9PbnPDwa3Q": {
+   "why": [
+    "older than 12 months (posted 2024-01-30)"
+   ],
+   "title": "How To Make Light Stop Moving",
+   "url": "https://www.youtube.com/shorts/y9PbnPDwa3Q",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-ayicYezINas": {
+   "why": [
+    "older than 12 months (posted 2025-10-08)"
+   ],
+   "title": "Can I figure out the strangest puzzle I've ever seen?",
+   "url": "https://www.youtube.com/shorts/ayicYezINas",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-TZAC0WFemvE": {
+   "why": [
+    "older than 12 months (posted 2025-02-28)"
+   ],
+   "title": "When being beautifully wrong leads to discovery",
+   "url": "https://www.youtube.com/shorts/TZAC0WFemvE",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-FMSJZhMCJv8": {
+   "why": [
+    "older than 12 months (posted 2024-10-30)"
+   ],
+   "title": "Koi Mujhe Bhi Gift Do...😭! SUBSCRIBE KRO",
+   "url": "https://www.youtube.com/shorts/FMSJZhMCJv8",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-gisGRAcKX5k": {
+   "why": [
+    "older than 12 months (posted 2023-05-20)"
+   ],
+   "title": "Real 1 Crore in Hand- Full Video on Channel.",
+   "url": "https://www.youtube.com/shorts/gisGRAcKX5k",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-gCjA_3umNpg": {
+   "why": [
+    "older than 12 months (posted 2022-10-06)"
+   ],
+   "title": "Concept of Buoyant force I Ashu Sir #scienceexperiment #shorts #physics #funny #comedy",
+   "url": "https://www.youtube.com/shorts/gCjA_3umNpg",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-CGW2-_1VaRk": {
+   "why": [
+    "older than 12 months (posted 2024-06-29)"
+   ],
+   "title": "How wound stitches really work  #shorts #facts - Creativelearning3d",
+   "url": "https://www.youtube.com/shorts/CGW2-_1VaRk",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-8-A9S0ZOP-s": {
+   "why": [
+    "older than 12 months (posted 2024-09-25)"
+   ],
+   "title": "Vishwas pura rakho lekin andhvishwas nhi 🥹 #scienecandfun #ashusir #science #myth #shorts #facts",
+   "url": "https://www.youtube.com/shorts/8-A9S0ZOP-s",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-SZHEcLr_5HI": {
+   "why": [
+    "too long (2:56)",
+    "older than 12 months (posted 2025-07-10)"
+   ],
+   "title": "गयी भैंस कुंए में | #pulleyproblem #pulleysystem",
+   "url": "https://www.youtube.com/shorts/SZHEcLr_5HI",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-9o5jgstHHiI": {
+   "why": [
+    "older than 12 months (posted 2024-02-04)"
+   ],
+   "title": "PHYSICS ARE MIND BLOWING #shorts",
+   "url": "https://www.youtube.com/shorts/9o5jgstHHiI",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-GK6_CirNv5E": {
+   "why": [
+    "older than 12 months (posted 2021-10-11)"
+   ],
+   "title": "science easy experiment || simple experiment do at home || #short#E_bull_jet#yt",
+   "url": "https://www.youtube.com/shorts/GK6_CirNv5E",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-AX3mryvXesU": {
+   "why": [
+    "older than 12 months (posted 2024-08-01)"
+   ],
+   "title": "Guess isme kya hai 😳#scienceandfun #ashusir #hack #lifehack #shorts #experiment #physics",
+   "url": "https://www.youtube.com/shorts/AX3mryvXesU",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-HKmIkvF-Xsg": {
+   "why": [
+    "older than 12 months (posted 2024-01-10)"
+   ],
+   "title": "⚠️ BIG HOLE found Inside EARTH",
+   "url": "https://www.youtube.com/shorts/HKmIkvF-Xsg",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-k97kYcno374": {
+   "why": [
+    "too long (2:56)"
+   ],
+   "title": "छोटा सा Carburetor करता है इतना बड़ा काम! 😱 कैसे काम करता है पूरा सिस्टम? | Hindi #shorts",
+   "url": "https://www.youtube.com/shorts/k97kYcno374",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-88eIwlCp4h4": {
+   "why": [
+    "too long (2:10)",
+    "older than 12 months (posted 2025-02-06)",
+    "below the creator's usual views (0.5×)"
+   ],
+   "title": "How engineers think differently and why it's so helpful 1 #shorts",
+   "url": "https://www.youtube.com/shorts/88eIwlCp4h4",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-axYcn7zu0kI": {
+   "why": [
+    "older than 12 months (posted 2023-11-01)"
+   ],
+   "title": "Physics की जादूई TRICK 😱 | Concept of Relative Motion #science #experiment #shorts #esaral #physics",
+   "url": "https://www.youtube.com/shorts/axYcn7zu0kI",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-nugpYT7XueI": {
+   "why": [
+    "older than 12 months (posted 2024-04-29)"
+   ],
+   "title": "Giant Magnet Can Move a Mouse",
+   "url": "https://www.youtube.com/shorts/nugpYT7XueI",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-XX8mjBXBqz8": {
+   "why": [
+    "older than 12 months (posted 2025-04-30)"
+   ],
+   "title": "Testing your intuition for quantum computing",
+   "url": "https://www.youtube.com/shorts/XX8mjBXBqz8",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-fTJ0fTGIEEQ": {
+   "why": [
+    "older than 12 months (posted 2024-10-26)"
+   ],
+   "title": "Which One Is Your Favorite ? Happy Diwali Guy's 🧨#diwali #happydiwali #mrindianhacker",
+   "url": "https://www.youtube.com/shorts/fTJ0fTGIEEQ",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-RXYXLkVBl90": {
+   "why": [
+    "older than 12 months (posted 2023-05-17)"
+   ],
+   "title": "55000 Ki Paani Poori🤑🤑",
+   "url": "https://www.youtube.com/shorts/RXYXLkVBl90",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-qVbhhXGZJmY": {
+   "why": [
+    "too long (2:08)"
+   ],
+   "title": "Is E20 destroying your car?",
+   "url": "https://www.youtube.com/shorts/qVbhhXGZJmY",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-BSvl7bgPLz4": {
+   "why": [
+    "older than 12 months (posted 2022-12-18)"
+   ],
+   "title": "Center Of Mass Concept |😀 #physicsexperiment 🙂#physics #scienceexperiment #arpitgupta #shorts #fun 👍",
+   "url": "https://www.youtube.com/shorts/BSvl7bgPLz4",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-g7d3QUMdiT0": {
+   "why": [
+    "too short (17 s)",
+    "older than 12 months (posted 2021-12-26)"
+   ],
+   "title": "Really, how does this work? #shorts",
+   "url": "https://www.youtube.com/shorts/g7d3QUMdiT0",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-oI2j8c_yt90": {
+   "why": [
+    "older than 12 months (posted 2022-03-29)",
+    "a repost"
+   ],
+   "title": "Science के Jadui Tricks #shorts",
+   "url": "https://www.youtube.com/shorts/oI2j8c_yt90",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-h0qIiCAgu_M": {
+   "why": [
+    "older than 12 months (posted 2025-02-13)"
+   ],
+   "title": "खजाने की खोज |  #physics #refraction #criticalangle #totalinternalreflection #jee #neet #education",
+   "url": "https://www.youtube.com/shorts/h0qIiCAgu_M",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-fAmFDvGbxJc": {
+   "why": [
+    "older than 12 months (posted 2024-10-25)"
+   ],
+   "title": "Physics is incredible 🔥🔥🔥",
+   "url": "https://www.youtube.com/shorts/fAmFDvGbxJc",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-LuvaQXZscUc": {
+   "why": [
+    "too short (8 s)",
+    "older than 12 months (posted 2025-03-01)"
+   ],
+   "title": "#experimentvideoviral #viralexperiment #scienceexperimentvideos #science #experiment #experimental",
+   "url": "https://www.youtube.com/shorts/LuvaQXZscUc",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-8AK4nHwfYT4": {
+   "why": [
+    "older than 12 months (posted 2025-06-22)"
+   ],
+   "title": "Jumping Off Moving Trucks: The Physics Behind the Trick!",
+   "url": "https://www.youtube.com/shorts/8AK4nHwfYT4",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-w9vSAEYBHrw": {
+   "why": [
+    "older than 12 months (posted 2025-05-03)"
+   ],
+   "title": "Sigma Physics Teacher🗿| Power of Physics😱 #shorts #physics #experiments #sigmarule #alberteinstein",
+   "url": "https://www.youtube.com/shorts/w9vSAEYBHrw",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-lqYg0hLGCAg": {
+   "why": [
+    "older than 12 months (posted 2025-03-17)"
+   ],
+   "title": "The Most Dangerous Neodymium Magnets on Earth #science #facts",
+   "url": "https://www.youtube.com/shorts/lqYg0hLGCAg",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-tJKWeZiIRzA": {
+   "why": [
+    "older than 12 months (posted 2025-06-08)"
+   ],
+   "title": "On Grid Solar System Kaise Kaam Karta Hai | How On Grid Solar System Works",
+   "url": "https://www.youtube.com/shorts/tJKWeZiIRzA",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-G-4BHHYR2Cg": {
+   "why": [
+    "older than 12 months (posted 2025-07-07)"
+   ],
+   "title": "The engineering of roman aqueducts explained #history #romanempire #engineering #aqueduct",
+   "url": "https://www.youtube.com/shorts/G-4BHHYR2Cg",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-Zxvm4A01tFg": {
+   "why": [
+    "older than 12 months (posted 2023-05-17)"
+   ],
+   "title": "Relative velocity #vigyanrecharge",
+   "url": "https://www.youtube.com/shorts/Zxvm4A01tFg",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-CVHo7y9oh9g": {
+   "why": [
+    "older than 12 months (posted 2022-10-14)"
+   ],
+   "title": "Ready for a big cloud?! These kids sure were! #physics #funny #fyp #reels #shorts #shortsvideo",
+   "url": "https://www.youtube.com/shorts/CVHo7y9oh9g",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-Sqpn5VTjYV8": {
+   "why": [
+    "older than 12 months (posted 2025-11-07)"
+   ],
+   "title": "How do painkillers actually find the pain? #shorts",
+   "url": "https://www.youtube.com/shorts/Sqpn5VTjYV8",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-bsEjU6K_rgI": {
+   "why": [
+    "older than 12 months (posted 2024-07-30)"
+   ],
+   "title": "ये जादू नहीं SCIENCE हैं।🧠 #experiment #short",
+   "url": "https://www.youtube.com/shorts/bsEjU6K_rgI",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-wx0AGzhc0kM": {
+   "why": [
+    "too short (11 s)",
+    "older than 12 months (posted 2025-10-19)"
+   ],
+   "title": "🔥 Perfect Fit 🔥 Wooden Physics Simulation in Blender 3D — So Smooth & Satisfying!",
+   "url": "https://www.youtube.com/shorts/wx0AGzhc0kM",
+   "at": "2026-11-30T14:36:37+05:30"
+  },
+  "yt-y1nc6LfzjQQ": {
+   "why": [
+    "lifestyle, not education",
+    "not narrated and not animated: nothing to learn here"
+   ],
+   "title": "DIY Fidget Clicker Keychain with Bottle Caps🍪✨😜#shorts #art #diy #craft #youtubeshorts",
+   "url": "https://www.youtube.com/shorts/y1nc6LfzjQQ",
+   "at": "2026-11-30T14:36:43+05:30"
+  },
+  "yt-Z-qxCB0t6-4": {
+   "why": [
+    "health, not education"
+   ],
+   "title": "I Had No Idea I'd Lose Everything...",
+   "url": "https://www.youtube.com/shorts/Z-qxCB0t6-4",
+   "at": "2026-11-30T14:36:47+05:30"
+  },
+  "yt-9BsQpGhwVAY": {
+   "why": [
+    "other, not education"
+   ],
+   "title": "pride comes before flop",
+   "url": "https://www.youtube.com/shorts/9BsQpGhwVAY",
+   "at": "2026-11-30T14:36:52+05:30"
+  },
+  "yt-viFodrsnoYQ": {
+   "why": [
+    "tech, not education"
+   ],
+   "title": "Indians Again At TOP!! ₹18,000 Crore GTA 6 Game Has HUGE Secret #shorts",
+   "url": "https://www.youtube.com/shorts/viFodrsnoYQ",
+   "at": "2026-11-30T14:36:52+05:30"
+  },
+  "yt-fLYCbjixxIk": {
+   "why": [
+    "tech, not education"
+   ],
+   "title": "Viral Tip Reality Check #shorts",
+   "url": "https://www.youtube.com/shorts/fLYCbjixxIk",
+   "at": "2026-11-30T14:36:52+05:30"
+  },
+  "yt-iJr8c5xzUoc": {
+   "why": [
+    "news, not education"
+   ],
+   "title": "Pakistan's BIG move! #abhiandniyu",
+   "url": "https://www.youtube.com/shorts/iJr8c5xzUoc",
+   "at": "2026-11-30T14:36:56+05:30"
+  },
+  "yt-ZQnJl6rQs50": {
+   "why": [
+    "other, not education"
+   ],
+   "title": "The Potter And The Mug 🤔 (fable)",
+   "url": "https://www.youtube.com/shorts/ZQnJl6rQs50",
+   "at": "2026-11-30T14:36:56+05:30"
+  },
+  "yt-p_N-jF8IkJ8": {
+   "why": [
+    "tech, not education"
+   ],
+   "title": "Wolverine Play Station (PS5) #shorts",
+   "url": "https://www.youtube.com/shorts/p_N-jF8IkJ8",
+   "at": "2026-11-30T14:37:06+05:30"
+  },
+  "yt-k-Ej3sq0IiI": {
+   "why": [
+    "comedy, not education"
+   ],
+   "title": "Speed just discovered relative motion 😭",
+   "url": "https://www.youtube.com/shorts/k-Ej3sq0IiI",
+   "at": "2026-11-30T14:37:11+05:30"
+  },
+  "yt-wavxRZZNgaQ": {
+   "why": [
+    "comedy, not education"
+   ],
+   "title": "How To Sneak Thanksgiving Into A Movie Theater 🤔",
+   "url": "https://www.youtube.com/shorts/wavxRZZNgaQ",
+   "at": "2026-11-30T14:37:15+05:30"
+  },
+  "yt-tpwzVKbpJHQ": {
+   "why": [
+    "news, not education"
+   ],
+   "title": "Train Door is A HUGE PROBLEM! Vande Bharat Auto Door Close Case in India! #shorts",
+   "url": "https://www.youtube.com/shorts/tpwzVKbpJHQ",
+   "at": "2026-11-30T14:37:25+05:30"
+  },
+  "yt-2Kc1KUi3UpE": {
+   "why": [
+    "tech, not education"
+   ],
+   "title": "Good Bye OnePlus & Realme UI #shorts",
+   "url": "https://www.youtube.com/shorts/2Kc1KUi3UpE",
+   "at": "2026-11-30T14:37:25+05:30"
+  },
+  "yt-zJUDibK4iHw": {
+   "why": [
+    "business, not education"
+   ],
+   "title": "Samsung's MASSIVE Business Empire | Abhi and Niyu",
+   "url": "https://www.youtube.com/shorts/zJUDibK4iHw",
+   "at": "2026-11-30T14:37:26+05:30"
+  },
+  "yt-qamB6ygkQR8": {
+   "why": [
+    "tech, not education"
+   ],
+   "title": "Phone Tempered Glass in India #shorts",
+   "url": "https://www.youtube.com/shorts/qamB6ygkQR8",
+   "at": "2026-11-30T14:37:44+05:30"
+  },
+  "yt-NqMmfmsclrE": {
+   "why": [
+    "too short (9 s)",
+    "older than 12 months (posted 2024-03-22)"
+   ],
+   "title": "Centripetal or Centrifugal Force Demo? #physics",
+   "url": "https://www.youtube.com/shorts/NqMmfmsclrE",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-DXNnC0zB0dc": {
+   "why": [
+    "older than 12 months (posted 2025-10-14)"
+   ],
+   "title": "How 3D glasses work #shorts #interestingfacts",
+   "url": "https://www.youtube.com/shorts/DXNnC0zB0dc",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-NWPrOFoO0cg": {
+   "why": [
+    "older than 12 months (posted 2025-03-10)",
+    "a repost"
+   ],
+   "title": "What If You Dig a Straight Tunnel Through the Earth? 😨",
+   "url": "https://www.youtube.com/shorts/NWPrOFoO0cg",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-uxoVAlD9jAs": {
+   "why": [
+    "older than 12 months (posted 2025-02-11)"
+   ],
+   "title": "Mind-Blowing Physics Experiments You Won't Believe!",
+   "url": "https://www.youtube.com/shorts/uxoVAlD9jAs",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-xoAjJLxUxeU": {
+   "why": [
+    "older than 12 months (posted 2023-05-18)"
+   ],
+   "title": "Go into space with a leaf blower! 🚀 #shorts",
+   "url": "https://www.youtube.com/shorts/xoAjJLxUxeU",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-G1pDL9VqXN4": {
+   "why": [
+    "older than 12 months (posted 2024-02-06)"
+   ],
+   "title": "Kya tute hue bulb ko jala sakte hain?#theoryofphysics #physics #anubhavsir #gwalior #liquidnitrogen",
+   "url": "https://www.youtube.com/shorts/G1pDL9VqXN4",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-7Fj31kQCfZo": {
+   "why": [
+    "too short (10 s)",
+    "older than 12 months (posted 2023-01-28)"
+   ],
+   "title": "Friction v/s Waves One Shot 🔥⚠️ #Physics #JEE #Shorts #NamoKaul",
+   "url": "https://www.youtube.com/shorts/7Fj31kQCfZo",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-CUt7T3fQXQQ": {
+   "why": [
+    "older than 12 months (posted 2023-12-31)"
+   ],
+   "title": "So how many pins can you fit in?............#theoryofphysics #physics #anubhavsir",
+   "url": "https://www.youtube.com/shorts/CUt7T3fQXQQ",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-MDtAgWRbj58": {
+   "why": [
+    "older than 12 months (posted 2022-10-21)"
+   ],
+   "title": "How VTEC Works (In 60 Seconds)",
+   "url": "https://www.youtube.com/shorts/MDtAgWRbj58",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-H7RYII1ka3U": {
+   "why": [
+    "too short (7 s)"
+   ],
+   "title": "Ye Kaise Possible Hai? 🤯 Reality vs Illusion | Relative Motion Explained”",
+   "url": "https://www.youtube.com/shorts/H7RYII1ka3U",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt--aXsY3AuAEs": {
+   "why": [
+    "older than 12 months (posted 2024-01-11)"
+   ],
+   "title": "Teaching ke liye Cheating ..#theoryofphysics #physics #anubhavsir #cog #snailball",
+   "url": "https://www.youtube.com/shorts/-aXsY3AuAEs",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-RAfZRmStE4U": {
+   "why": [
+    "older than 12 months (posted 2023-08-23)"
+   ],
+   "title": "How A Magnet Works 🤔",
+   "url": "https://www.youtube.com/shorts/RAfZRmStE4U",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-bL3rUtUPYsc": {
+   "why": [
+    "older than 12 months (posted 2024-12-15)"
+   ],
+   "title": "Highest INSANE Temperatures Ever Achieved By Humans! FactTechz Short AMAZING FACTS Show #shorts",
+   "url": "https://www.youtube.com/shorts/bL3rUtUPYsc",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-EC_wGGqxZCM": {
+   "why": [
+    "older than 12 months (posted 2023-11-16)"
+   ],
+   "title": "The two greatest mysteries in science #michiokaku",
+   "url": "https://www.youtube.com/shorts/EC_wGGqxZCM",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-mOlPElNnhAo": {
+   "why": [
+    "older than 12 months (posted 2025-09-01)"
+   ],
+   "title": "Never Do This | Science Experiment #ashusir #scienceandfun #experiment #chemistry #shorts #ytshorts",
+   "url": "https://www.youtube.com/shorts/mOlPElNnhAo",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-L4pEorJZ1a0": {
+   "why": [
+    "older than 12 months (posted 2024-04-30)"
+   ],
+   "title": "Demonstrating atmospheric pressure 💨🧪 #science #physics #scienceexperiment #sciencefacts",
+   "url": "https://www.youtube.com/shorts/L4pEorJZ1a0",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-hKOQJKhBl6w": {
+   "why": [
+    "older than 12 months (posted 2022-01-28)"
+   ],
+   "title": "physics h ya jaadu ?  COM balance glass on plate 😂😀#shorts",
+   "url": "https://www.youtube.com/shorts/hKOQJKhBl6w",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-p35KBAkbV3U": {
+   "why": [
+    "older than 12 months (posted 2025-10-04)"
+   ],
+   "title": "Last Words Of Famous Scientists",
+   "url": "https://www.youtube.com/shorts/p35KBAkbV3U",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-rQcl_uf-mBs": {
+   "why": [
+    "older than 12 months (posted 2023-09-17)"
+   ],
+   "title": "Relative motion with experiment | by Sky sir | #skysir #fip",
+   "url": "https://www.youtube.com/shorts/rQcl_uf-mBs",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-8OYidFq1OzY": {
+   "why": [
+    "older than 12 months (posted 2025-10-28)"
+   ],
+   "title": "How Does the Copper IUD Actually Work?  #shorts",
+   "url": "https://www.youtube.com/shorts/8OYidFq1OzY",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-n9AHlYGlVVk": {
+   "why": [
+    "older than 12 months (posted 2023-02-28)"
+   ],
+   "title": "Astronauts Can't Do These Things In Space #shorts #factsmine",
+   "url": "https://www.youtube.com/shorts/n9AHlYGlVVk",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-ClMRYVEotw0": {
+   "why": [
+    "older than 12 months (posted 2024-10-30)"
+   ],
+   "title": "Michael Faraday Experiment - Motion To Electricity (EMI) #science #sciencefacts",
+   "url": "https://www.youtube.com/shorts/ClMRYVEotw0",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-Lej92RBwS3Y": {
+   "why": [
+    "older than 12 months (posted 2025-10-05)"
+   ],
+   "title": "How Powerful Is Science? Mind-Blowing Experiments Explained!",
+   "url": "https://www.youtube.com/shorts/Lej92RBwS3Y",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-gJnmvodZ5Hs": {
+   "why": [
+    "too short (14 s)",
+    "older than 12 months (posted 2024-04-22)"
+   ],
+   "title": "respect 😱🔥 I flying plastic glass #experiment #tiktok #science",
+   "url": "https://www.youtube.com/shorts/gJnmvodZ5Hs",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-ZLmikC4kP1c": {
+   "why": [
+    "too short (5 s)"
+   ],
+   "title": "WHY Does This Lightning Look ALIVE ?⚡          #Shorts #Physics #Science #Electricity #Plasma #viral",
+   "url": "https://www.youtube.com/shorts/ZLmikC4kP1c",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-vopzM1zsfxQ": {
+   "why": [
+    "older than 12 months (posted 2024-08-18)"
+   ],
+   "title": "मजेदार SCIENCE Experiments. 😨 #short #experiments",
+   "url": "https://www.youtube.com/shorts/vopzM1zsfxQ",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-A2bHaWa6mZA": {
+   "why": [
+    "too long (2:40)"
+   ],
+   "title": "ABB ACB (Air Circuit Breaker) Kaise Kaam Karta Hai?  ON/OFF, Spring Charge, Rack In-Out & Fault Trip",
+   "url": "https://www.youtube.com/shorts/A2bHaWa6mZA",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-onhoUNI_wOQ": {
+   "why": [
+    "too long (2:05)"
+   ],
+   "title": "Genius Machines You Won't Believe Exist 😲#shorts #engineering #trending #machine #technology #viral",
+   "url": "https://www.youtube.com/shorts/onhoUNI_wOQ",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-zMibmd4LKv4": {
+   "why": [
+    "too long (2:01)",
+    "older than 12 months (posted 2025-02-22)"
+   ],
+   "title": "बारिश में भागम-भाग | #relativevelocity #rainmanproblem #physics #jee #neet #vector",
+   "url": "https://www.youtube.com/shorts/zMibmd4LKv4",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-CoiLUtu4Pj0": {
+   "why": [
+    "older than 12 months (posted 2023-10-28)"
+   ],
+   "title": "What's the fastest way to empty a bottle ??? ...#theoryofphysics #anubhavsir #physics #airpressure",
+   "url": "https://www.youtube.com/shorts/CoiLUtu4Pj0",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-54Cd-C5_858": {
+   "why": [
+    "too short (16 s)"
+   ],
+   "title": "HOW DOES this WORK?! 😱🤯💀 | Triple Charm #shorts",
+   "url": "https://www.youtube.com/shorts/54Cd-C5_858",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-HZUaLRjSG6Y": {
+   "why": [
+    "older than 12 months (posted 2022-07-24)"
+   ],
+   "title": "ये आविष्कार दुनिया बदल देंगे😱 | Inventions that will change the World #shorts #factsmine",
+   "url": "https://www.youtube.com/shorts/HZUaLRjSG6Y",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-IglXz_Dbero": {
+   "why": [
+    "too long (3:00)",
+    "older than 12 months (posted 2025-10-01)"
+   ],
+   "title": "Wheatstone bridge #storywise #physics",
+   "url": "https://www.youtube.com/shorts/IglXz_Dbero",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-IHLBFLqs_f8": {
+   "why": [
+    "too short (14 s)",
+    "older than 12 months (posted 2024-09-05)"
+   ],
+   "title": "Making a Fire Tornado: A Simple Physics Experiment",
+   "url": "https://www.youtube.com/shorts/IHLBFLqs_f8",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-lRlWAZ6eGKM": {
+   "why": [
+    "older than 12 months (posted 2025-05-20)"
+   ],
+   "title": "Last wala was satisfying | Science Experiment #ashusir #scienceandfun #shorts #ytshorts",
+   "url": "https://www.youtube.com/shorts/lRlWAZ6eGKM",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-3tUlQ26Yzns": {
+   "why": [
+    "too short (16 s)",
+    "older than 12 months (posted 2025-01-04)",
+    "a repost"
+   ],
+   "title": "SIGMA PHYSICS TEACHER ☠️ Albert Einstein's।। #shorts #tending #physics #sigmaphysics",
+   "url": "https://www.youtube.com/shorts/3tUlQ26Yzns",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-JPR1E5GV43g": {
+   "why": [
+    "older than 12 months (posted 2025-01-27)",
+    "a repost"
+   ],
+   "title": "Dark Truth Of Space 😰",
+   "url": "https://www.youtube.com/shorts/JPR1E5GV43g",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-NhJJY6L8Gm8": {
+   "why": [
+    "too short (11 s)"
+   ],
+   "title": "Ship 🚢 Propeller Kaise Kaam Karta Hai? How ship move forward 😇#merchantnavy #ship #sea #minivlog",
+   "url": "https://www.youtube.com/shorts/NhJJY6L8Gm8",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-fgWV-EOzLGs": {
+   "why": [
+    "too short (19 s)",
+    "older than 12 months (posted 2023-01-06)"
+   ],
+   "title": "Software Engineer Expectation 👨🏻‍💻vs Reality 😂 #shorts #softwareengineer",
+   "url": "https://www.youtube.com/shorts/fgWV-EOzLGs",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-VmbVr-B_mkg": {
+   "why": [
+    "too short (16 s)",
+    "older than 12 months (posted 2025-06-26)"
+   ],
+   "title": "\"Instantaneous Speed and Velocity Explained | Physics Made Easy\"",
+   "url": "https://www.youtube.com/shorts/VmbVr-B_mkg",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-Z056mVUQesc": {
+   "why": [
+    "older than 12 months (posted 2024-09-28)"
+   ],
+   "title": "Inertia Samjha?? #theoryofphysics #physics #anubhavsir",
+   "url": "https://www.youtube.com/shorts/Z056mVUQesc",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-cd-7qBR4iWk": {
+   "why": [
+    "older than 12 months (posted 2025-01-23)"
+   ],
+   "title": "How Earth Is Losing Weight",
+   "url": "https://www.youtube.com/shorts/cd-7qBR4iWk",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-QP8ZEQ-NrKQ": {
+   "why": [
+    "too short (12 s)"
+   ],
+   "title": "sigma science🔬| Circular motion + gravity = mind-blowing physics 🤯| #science #physics #experimnent",
+   "url": "https://www.youtube.com/shorts/QP8ZEQ-NrKQ",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-Pxx-8yZRCqI": {
+   "why": [
+    "older than 12 months (posted 2022-08-07)"
+   ],
+   "title": "How gullible are you? #science #shorts #2truthsandtrash #round3",
+   "url": "https://www.youtube.com/shorts/Pxx-8yZRCqI",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-kftVeMR0FiY": {
+   "why": [
+    "too short (18 s)",
+    "older than 12 months (posted 2025-01-09)"
+   ],
+   "title": "Convex and concave lens #experiment #physics #science #shorts #ms #mandalstudy #youtubeshorts",
+   "url": "https://www.youtube.com/shorts/kftVeMR0FiY",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-GA_qvvR0FYA": {
+   "why": [
+    "older than 12 months (posted 2023-01-25)"
+   ],
+   "title": "दिल का रंग क्या होता है? Facts about Human HEART ❤️ #shorts",
+   "url": "https://www.youtube.com/shorts/GA_qvvR0FYA",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-hGQaHv8f7ck": {
+   "why": [
+    "older than 12 months (posted 2023-12-25)"
+   ],
+   "title": "इंटरनेट कैसे काम करता है? | How does Internet work? #amazingfacts #sciencingfacts #science #facts",
+   "url": "https://www.youtube.com/shorts/hGQaHv8f7ck",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-5QGtWs5zHwk": {
+   "why": [
+    "older than 12 months (posted 2024-08-02)"
+   ],
+   "title": "What's The Fastest Transmission? Don't Hate The CVT!",
+   "url": "https://www.youtube.com/shorts/5QGtWs5zHwk",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-quutUFAiSqc": {
+   "why": [
+    "older than 12 months (posted 2023-11-25)"
+   ],
+   "title": "When You Trust Physics Blindly 😱 | Concept of Relative Motion #physics #science #esaral #funny",
+   "url": "https://www.youtube.com/shorts/quutUFAiSqc",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-FI1_XqwDnio": {
+   "why": [
+    "too short (19 s)",
+    "older than 12 months (posted 2025-06-23)"
+   ],
+   "title": "Human skeleton slices ! 🧐 #facts #science #new #trending #shorts",
+   "url": "https://www.youtube.com/shorts/FI1_XqwDnio",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-N3W3n3eIHBU": {
+   "why": [
+    "older than 12 months (posted 2025-03-15)"
+   ],
+   "title": "The Schrödinger's Cat  🤯        #physics #science #quantum #cat #facts #3d #animation #shorts #atom",
+   "url": "https://www.youtube.com/shorts/N3W3n3eIHBU",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-BOuwCDGNLhc": {
+   "why": [
+    "too short (10 s)",
+    "older than 12 months (posted 2025-02-22)"
+   ],
+   "title": "The magic | Refraction of light #physics #light",
+   "url": "https://www.youtube.com/shorts/BOuwCDGNLhc",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-w6m1FMOG7Dg": {
+   "why": [
+    "older than 12 months (posted 2024-08-19)"
+   ],
+   "title": "मजेदार Science Experiment😱 #shorts #ytshorts",
+   "url": "https://www.youtube.com/shorts/w6m1FMOG7Dg",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-DUyTJMJVhFo": {
+   "why": [
+    "older than 12 months (posted 2024-12-14)"
+   ],
+   "title": "Class 11th Physics 💀 Ft. Rajwant Sir #shorts #physicswallah",
+   "url": "https://www.youtube.com/shorts/DUyTJMJVhFo",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-aca_SVnABpM": {
+   "why": [
+    "older than 12 months (posted 2023-02-18)"
+   ],
+   "title": "Space के डरावने Facts😱 #shorts",
+   "url": "https://www.youtube.com/shorts/aca_SVnABpM",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-U-tIWJPOz6U": {
+   "why": [
+    "older than 12 months (posted 2024-01-02)"
+   ],
+   "title": "What is Relative Motion...#scienceexperiments #science #chemistry #physics #sciencefacts",
+   "url": "https://www.youtube.com/shorts/U-tIWJPOz6U",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-Hf2OAAQB33U": {
+   "why": [
+    "too short (16 s)"
+   ],
+   "title": "Cute DIY Craft | Paper craft ideas 🎀💞 #diy #craft #papercraft #shorts #craftideas #funny",
+   "url": "https://www.youtube.com/shorts/Hf2OAAQB33U",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-CbiTJDVmtuk": {
+   "why": [
+    "older than 12 months (posted 2023-09-05)"
+   ],
+   "title": "secret physics facts | physics secrets no will tell | #experiment #science #fun #physics #facts",
+   "url": "https://www.youtube.com/shorts/CbiTJDVmtuk",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-1EK3bFCZ4mw": {
+   "why": [
+    "too short (9 s)",
+    "older than 12 months (posted 2025-08-17)"
+   ],
+   "title": "🔥 Perfect Fit 🔥The Most Satisfying Wood Simulation in Blender 3D (4K Ultra Realistic)",
+   "url": "https://www.youtube.com/shorts/1EK3bFCZ4mw",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-f5dhPuYo8LU": {
+   "why": [
+    "older than 12 months (posted 2023-06-12)"
+   ],
+   "title": "Cool science model to teach your kids how the heart works #shorts",
+   "url": "https://www.youtube.com/shorts/f5dhPuYo8LU",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-1BwGuwskUyw": {
+   "why": [
+    "too short (18 s)",
+    "older than 12 months (posted 2024-08-29)",
+    "a repost"
+   ],
+   "title": "How The Water Battery Tornado Experiment Works Explained In Physics!",
+   "url": "https://www.youtube.com/shorts/1BwGuwskUyw",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-zYSx2QYVYt0": {
+   "why": [
+    "older than 12 months (posted 2024-12-12)"
+   ],
+   "title": "Most POWERFUL Quantum SUPERCOMPUTER Ever! WILLOW - FactTechz Short AMAZING FACTS Show #shorts",
+   "url": "https://www.youtube.com/shorts/zYSx2QYVYt0",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-v10kvSFX9LE": {
+   "why": [
+    "too long (2:33)"
+   ],
+   "title": "How the Internet Is Made: From Cables to Your Phone | इंटरनेट कैसे बनता है?",
+   "url": "https://www.youtube.com/shorts/v10kvSFX9LE",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-BJg0vj-ijY8": {
+   "why": [
+    "older than 12 months (posted 2024-02-09)"
+   ],
+   "title": "Physics and Art:  Uniform circular motion and relative motion combined.",
+   "url": "https://www.youtube.com/shorts/BJg0vj-ijY8",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-H9ApKKAehD4": {
+   "why": [
+    "older than 12 months (posted 2025-03-03)"
+   ],
+   "title": "How does a windmill work? | windmill generate electricity #shorts",
+   "url": "https://www.youtube.com/shorts/H9ApKKAehD4",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-erViQL8ejDk": {
+   "why": [
+    "older than 12 months (posted 2024-05-23)",
+    "a repost"
+   ],
+   "title": "What Was Earth Like Before Dinosaurs? || #shorts || #FactBeast",
+   "url": "https://www.youtube.com/shorts/erViQL8ejDk",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-fku7-IAORFg": {
+   "why": [
+    "older than 12 months (posted 2025-08-27)"
+   ],
+   "title": "Voltage and Current in LCR circuit #science #physics #animation",
+   "url": "https://www.youtube.com/shorts/fku7-IAORFg",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-fquBw0SXiXA": {
+   "why": [
+    "too short (8 s)",
+    "older than 12 months (posted 2025-07-13)"
+   ],
+   "title": "Power of Science in Your Hands 🔬 | Mind-Blowing Physics Experiment #shorts",
+   "url": "https://www.youtube.com/shorts/fquBw0SXiXA",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-GcUHhMrnI5Q": {
+   "why": [
+    "older than 12 months (posted 2025-04-30)"
+   ],
+   "title": "Namak se dhamaka 😱 I Science Experiment #ashusir #experiment #scienceandfun #ytshorts #shorts",
+   "url": "https://www.youtube.com/shorts/GcUHhMrnI5Q",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-xo-2RmZNNwU": {
+   "why": [
+    "older than 12 months (posted 2022-12-01)"
+   ],
+   "title": "Weightlessness during freefall #gravity #physics",
+   "url": "https://www.youtube.com/shorts/xo-2RmZNNwU",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-iqHCH7ibZ3k": {
+   "why": [
+    "older than 12 months (posted 2025-02-22)"
+   ],
+   "title": "Can Humans Achieve Immortality? Science Answers! #Shorts #Science #Facts",
+   "url": "https://www.youtube.com/shorts/iqHCH7ibZ3k",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt--FV9JBrWb1o": {
+   "why": [
+    "too long (2:58)"
+   ],
+   "title": "इंसानी दिमाग कैसे काम करता है? | Human Brain Science & Neuroplasticity 🧠⚡",
+   "url": "https://www.youtube.com/shorts/-FV9JBrWb1o",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-hn3NleVIBck": {
+   "why": [
+    "older than 12 months (posted 2024-10-20)"
+   ],
+   "title": "Why the Offspring Looks Like an Engineer in Alien Romulus? #Shorts #Viral",
+   "url": "https://www.youtube.com/shorts/hn3NleVIBck",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-ymSo_-wH2mk": {
+   "why": [
+    "older than 12 months (posted 2023-10-10)"
+   ],
+   "title": "Relative Motion Can Also Save Lives | #Shorts | Infinity Learn NEET",
+   "url": "https://www.youtube.com/shorts/ymSo_-wH2mk",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-2B0fEHpLvvk": {
+   "why": [
+    "older than 12 months (posted 2025-01-03)"
+   ],
+   "title": "Glass Jar Ka Free Fall 🤯#scienceandfun #ashusir #experiment #physics #shorts #ytshorts",
+   "url": "https://www.youtube.com/shorts/2B0fEHpLvvk",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-gymzIXVeRVk": {
+   "why": [
+    "older than 12 months (posted 2024-09-12)"
+   ],
+   "title": "Electrostatic Levitating Ring! How does it work? #shorts #DrDawson #science",
+   "url": "https://www.youtube.com/shorts/gymzIXVeRVk",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-ZLOhiGZZhVs": {
+   "why": [
+    "older than 12 months (posted 2024-09-15)"
+   ],
+   "title": "Detachable Aeroplane technology! #science #facts",
+   "url": "https://www.youtube.com/shorts/ZLOhiGZZhVs",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-0Tg2dFnvOx4": {
+   "why": [
+    "older than 12 months (posted 2025-01-03)"
+   ],
+   "title": "Torque ने बचाई जान | #torque #rotationalmotion #ncert #physics #jee #neet #rotation #class11physics",
+   "url": "https://www.youtube.com/shorts/0Tg2dFnvOx4",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-4kXfACSZAUI": {
+   "why": [
+    "older than 12 months (posted 2023-02-14)"
+   ],
+   "title": "Best Diffusion Experiment Ever (maybe)...Full Video in Comments!",
+   "url": "https://www.youtube.com/shorts/4kXfACSZAUI",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-eaEsxzC5Vas": {
+   "why": [
+    "older than 12 months (posted 2023-07-07)"
+   ],
+   "title": "Centrifugal Force I Invertis University #scienceexperiment #science #physics #funny #shorts",
+   "url": "https://www.youtube.com/shorts/eaEsxzC5Vas",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-ZO1vo3XZY74": {
+   "why": [
+    "too short (13 s)",
+    "older than 12 months (posted 2024-10-30)"
+   ],
+   "title": "Legend of Physics 🔥Prof. H.C. Verma #iitbombay #iit #jee #hcverma #shorts #trending #motivation",
+   "url": "https://www.youtube.com/shorts/ZO1vo3XZY74",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-tduBZQHvF2o": {
+   "why": [
+    "older than 12 months (posted 2024-12-18)"
+   ],
+   "title": "Why Rats Are ALWAYS Used For Science EXPERIMENTS? FactTechz Short AMAZING FACTS Show #shorts",
+   "url": "https://www.youtube.com/shorts/tduBZQHvF2o",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-uO_VOFVQM5E": {
+   "why": [
+    "too short (13 s)",
+    "older than 12 months (posted 2024-12-08)"
+   ],
+   "title": "Shear failure of bolt and plate",
+   "url": "https://www.youtube.com/shorts/uO_VOFVQM5E",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-Ei8iP-wcWpc": {
+   "why": [
+    "older than 12 months (posted 2023-08-02)"
+   ],
+   "title": "Relative velocity | Class 11 Physics #science #physics #class11physics",
+   "url": "https://www.youtube.com/shorts/Ei8iP-wcWpc",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-gBXdXBolBn8": {
+   "why": [
+    "too short (9 s)",
+    "older than 12 months (posted 2025-08-30)"
+   ],
+   "title": "sigma Albert Einstein 🗿 #short​​ #physics #experiment",
+   "url": "https://www.youtube.com/shorts/gBXdXBolBn8",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-An6iLKEsqiI": {
+   "why": [
+    "older than 12 months (posted 2022-09-02)"
+   ],
+   "title": "How does a Nuclear Reactor work? #shorts #nuclearpower #nuclearreactor",
+   "url": "https://www.youtube.com/shorts/An6iLKEsqiI",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-FdLnUZcQx5k": {
+   "why": [
+    "older than 12 months (posted 2024-02-14)"
+   ],
+   "title": "What Is The Superfood For Astronauts",
+   "url": "https://www.youtube.com/shorts/FdLnUZcQx5k",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-c8z85g6Y2g4": {
+   "why": [
+    "too long (2:52)"
+   ],
+   "title": "Young's Modulus | दीवार के पार #storywise #physics",
+   "url": "https://www.youtube.com/shorts/c8z85g6Y2g4",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-ATxoHEeUZsQ": {
+   "why": [
+    "older than 12 months (posted 2023-06-20)"
+   ],
+   "title": "simple science experiment | hot water and normal water 🔥😃 #shorts #video #school",
+   "url": "https://www.youtube.com/shorts/ATxoHEeUZsQ",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-uOndgKCXpg0": {
+   "why": [
+    "older than 12 months (posted 2025-05-31)"
+   ],
+   "title": "Class 11 New Physics Teacher 👩‍🏫💖 #nexttoppers#prashantkirad#shorts#funny#prashantbhaiya",
+   "url": "https://www.youtube.com/shorts/uOndgKCXpg0",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-kd6y5JcRfHo": {
+   "why": [
+    "too long (2:13)"
+   ],
+   "title": "AC Kaise Kaam Karta Hai? | Air Conditioner Full Working Principle in Hindi | #electrical #shorts #AC",
+   "url": "https://www.youtube.com/shorts/kd6y5JcRfHo",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-ys7_llAUoFU": {
+   "why": [
+    "older than 12 months (posted 2022-08-20)"
+   ],
+   "title": "RELATIVE VELOCITY BETWEEN TWO OBJECTS 🔥🔥 #relativevelocity #motioninstraightline #motion",
+   "url": "https://www.youtube.com/shorts/ys7_llAUoFU",
+   "at": "2026-11-30T14:58:02+05:30"
+  },
+  "yt-FvahTVvzNDU": {
+   "why": [
+    "not narrated and not animated: nothing to learn here"
+   ],
+   "title": "Top Physics Tricks & Satisfying Science Experiments 🚀 #shorts #scienceexperiment #shortvideo",
+   "url": "https://www.youtube.com/shorts/FvahTVvzNDU",
+   "at": "2026-11-30T14:58:16+05:30"
+  },
+  "yt-fiVe_pMb4wY": {
+   "why": [
+    "not narrated and not animated: nothing to learn here"
+   ],
+   "title": "Physics Experiments That Look Fake #shorts",
+   "url": "https://www.youtube.com/shorts/fiVe_pMb4wY",
+   "at": "2026-11-30T14:58:30+05:30"
+  },
+  "yt-WytXmNsI570": {
+   "why": [
+    "not narrated and not animated: nothing to learn here"
+   ],
+   "title": "Science experiments #sigmarule #physics #science",
+   "url": "https://www.youtube.com/shorts/WytXmNsI570",
+   "at": "2026-11-30T14:58:31+05:30"
+  },
+  "yt-X7PtuBS1X_0": {
+   "why": [
+    "not narrated and not animated: nothing to learn here"
+   ],
+   "title": "Albert Einstein Sigmarule 🤯#shorts #physics #alberteinstein",
+   "url": "https://www.youtube.com/shorts/X7PtuBS1X_0",
+   "at": "2026-11-30T14:58:35+05:30"
+  },
+  "yt-TVL0DPdu2Yo": {
+   "why": [
+    "other, not education"
+   ],
+   "title": "The Trilobite That Defeated an Engineer #shorts #viral #engineer #prometheus #alien",
+   "url": "https://www.youtube.com/shorts/TVL0DPdu2Yo",
+   "at": "2026-11-30T14:58:35+05:30"
+  },
+  "yt-Co6faDXA_SM": {
+   "why": [
+    "not narrated and not animated: nothing to learn here"
+   ],
+   "title": "Can You Explain This Physics Trick? #explorephysics #shorts #shortvideo #physics #experiment #reels",
+   "url": "https://www.youtube.com/shorts/Co6faDXA_SM",
+   "at": "2026-11-30T14:58:37+05:30"
+  }
+ }
+}

@@ -1,0 +1,599 @@
+{
+ "version": 1,
+ "creators": {
+  "zackdfilms": {
+   "read_at": "2026-11-30T14:36:13+05:30",
+   "via": "Research browser",
+   "reels": [
+    {
+     "code": "DgV9gUtikmz",
+     "views": 1000000,
+     "likes": 41700,
+     "comments": 457
+    },
+    {
+     "code": "DgVvtiuv-IE",
+     "views": 6200000,
+     "likes": 220000,
+     "comments": 4908
+    },
+    {
+     "code": "DgViB1wJgKd",
+     "views": 1300000,
+     "likes": 25300,
+     "comments": 81
+    },
+    {
+     "code": "DgVNe_IuysY",
+     "views": 1200000,
+     "likes": 54100,
+     "comments": 222
+    },
+    {
+     "code": "DgU_wWFFj_b",
+     "views": 1400000,
+     "likes": 45000,
+     "comments": 404
+    },
+    {
+     "code": "DgTYxitBh2m",
+     "views": 728000,
+     "likes": 25700,
+     "comments": 281
+    },
+    {
+     "code": "DgTK9QiCENk",
+     "views": 2000000,
+     "likes": 64300,
+     "comments": 1095
+    },
+    {
+     "code": "DgS9M7MvQa4",
+     "views": 2300000,
+     "likes": 44200,
+     "comments": 125
+    },
+    {
+     "code": "DgSooFSx32w",
+     "views": 1400000,
+     "likes": 29300,
+     "comments": 124
+    },
+    {
+     "code": "DgSa9PVJudA",
+     "views": 1600000,
+     "likes": 32400,
+     "comments": 283
+    },
+    {
+     "code": "DgQz_PzIeZB",
+     "views": 1200000,
+     "likes": 29200,
+     "comments": 274
+    },
+    {
+     "code": "DgQmPi1TO-R",
+     "views": 802000,
+     "likes": 30400,
+     "comments": 135
+    },
+    {
+     "code": "DgQYcwuMm-6",
+     "views": 4600000,
+     "likes": 75700,
+     "comments": 466
+    },
+    {
+     "code": "DgQD3xewLY9",
+     "views": 4000000,
+     "likes": 225000,
+     "comments": 609
+    },
+    {
+     "code": "DgP2GfjljGp",
+     "views": 3100000,
+     "likes": 87000,
+     "comments": 377
+    },
+    {
+     "code": "DgOPL3myTrW",
+     "views": 1700000,
+     "likes": 77500,
+     "comments": 455
+    },
+    {
+     "code": "DgOBdIlwiIh",
+     "views": 2000000,
+     "likes": 38700,
+     "comments": 220
+    },
+    {
+     "code": "DgNzurVpY-c",
+     "views": 3800000,
+     "likes": 90600,
+     "comments": 252
+    },
+    {
+     "code": "DgNfDvQPW6b",
+     "views": 2700000,
+     "likes": 68100,
+     "comments": 341
+    },
+    {
+     "code": "DgNRVTFwpzZ",
+     "views": 7500000,
+     "likes": 173000,
+     "comments": 4424
+    },
+    {
+     "code": "DgLclsFNCCR",
+     "views": 1100000,
+     "likes": 40500,
+     "comments": 245
+    },
+    {
+     "code": "DgLOzT5QYh8",
+     "views": 2400000,
+     "likes": 45500,
+     "comments": 123
+    },
+    {
+     "code": "DgK6S1mRxQp",
+     "views": 919000,
+     "likes": 37700,
+     "comments": 228
+    },
+    {
+     "code": "DgKsjr8NIKD",
+     "views": 2200000,
+     "likes": 69300,
+     "comments": 444
+    }
+   ]
+  },
+  "kurzgesagt": {
+   "read_at": "2026-11-30T14:36:53+05:30",
+   "via": "Research browser",
+   "reels": [
+    {
+     "code": "CzEU6RCMHdY",
+     "views": 763000,
+     "likes": 45900,
+     "comments": 184
+    },
+    {
+     "code": "Cx-zg5TsX6A",
+     "views": 3400000,
+     "likes": 134000,
+     "comments": 637
+    },
+    {
+     "code": "DgVGkv-AXpu",
+     "views": 249000,
+     "likes": 7232,
+     "comments": 50
+    },
+    {
+     "code": "DgDFB0gDcvV",
+     "views": 682000,
+     "likes": 27800,
+     "comments": 164
+    },
+    {
+     "code": "DfxDfGSHceP",
+     "views": 243000,
+     "likes": 6427,
+     "comments": 68
+    },
+    {
+     "code": "DffB6fAH3Kx",
+     "views": 821000,
+     "likes": 40100,
+     "comments": 992
+    },
+    {
+     "code": "DfNAWfWAewi",
+     "views": 243000,
+     "likes": 9845,
+     "comments": 162
+    },
+    {
+     "code": "De6-yIzAVeA",
+     "views": 160000,
+     "likes": 6359,
+     "comments": 47
+    },
+    {
+     "code": "DewkGlaAkfv",
+     "views": 118000,
+     "likes": 2147,
+     "comments": 11
+    },
+    {
+     "code": "Deo2IVkit5u",
+     "views": 190000,
+     "likes": 6804,
+     "comments": 36
+    },
+    {
+     "code": "DeW0Ig9j9gf",
+     "views": 98800,
+     "likes": 2011,
+     "comments": 37
+    },
+    {
+     "code": "DeUP-s9jDuI",
+     "views": 207000,
+     "likes": 7417,
+     "comments": 69
+    },
+    {
+     "code": "DeCOcQrCI4O",
+     "views": 259000,
+     "likes": 7797,
+     "comments": 54
+    },
+    {
+     "code": "Dd36nljkYRW",
+     "views": 209000,
+     "likes": 8183,
+     "comments": 32
+    },
+    {
+     "code": "DdtoIO6iSrq",
+     "views": 105000,
+     "likes": 3900,
+     "comments": 26
+    },
+    {
+     "code": "DdjVBr7CnhE",
+     "views": 289000,
+     "likes": 9782,
+     "comments": 65
+    },
+    {
+     "code": "DdeLTIDAUk-",
+     "views": 286000,
+     "likes": 11900,
+     "comments": 81
+    },
+    {
+     "code": "DdRTW3WjKC-",
+     "views": 312000,
+     "likes": 15200,
+     "comments": 38
+    },
+    {
+     "code": "DdEbbK8EV9P",
+     "views": 156000,
+     "likes": 6949,
+     "comments": 45
+    },
+    {
+     "code": "Dc_RHtzjDu3",
+     "views": 181000,
+     "likes": 2658,
+     "comments": 10
+    },
+    {
+     "code": "Dc0-o6ZkhDd",
+     "views": 421000,
+     "likes": 25800,
+     "comments": 124
+    },
+    {
+     "code": "DcqrYGbCObc",
+     "views": 196000,
+     "likes": 5618,
+     "comments": 32
+    },
+    {
+     "code": "DcgYQlHGeS3",
+     "views": 229000,
+     "likes": 5198,
+     "comments": 64
+    }
+   ]
+  },
+  "facttechz": {
+   "read_at": "2026-11-30T14:37:42+05:30",
+   "via": "Research browser",
+   "reels": [
+    {
+     "code": "DgRGN-izVfl",
+     "views": 1300000,
+     "likes": 50300,
+     "comments": 97
+    },
+    {
+     "code": "DgRGKOMT2br",
+     "views": 430000,
+     "likes": 18500,
+     "comments": 53
+    },
+    {
+     "code": "DgRGN4_Tc8Y",
+     "views": 319000,
+     "likes": 13600,
+     "comments": 74
+    },
+    {
+     "code": "DgRGKe_T9Co",
+     "views": 2200000,
+     "likes": 65300,
+     "comments": 583
+    },
+    {
+     "code": "DgOhXSqT6e3",
+     "views": 174000,
+     "likes": 7481,
+     "comments": 13
+    },
+    {
+     "code": "DgL8oZiTGph",
+     "views": 100000,
+     "likes": 2762,
+     "comments": 12
+    },
+    {
+     "code": "DgL8qD_TkUv",
+     "views": 2500000,
+     "likes": 106000,
+     "comments": 736
+    },
+    {
+     "code": "DgL8lULzF3R",
+     "views": 166000,
+     "likes": 7748,
+     "comments": 74
+    },
+    {
+     "code": "DgL8kZwzxCz",
+     "views": 179000,
+     "likes": 10500,
+     "comments": 57
+    },
+    {
+     "code": "DgL8lsCTI7L",
+     "views": 65400,
+     "likes": 3715,
+     "comments": 43
+    },
+    {
+     "code": "DgGzBxSTj8y",
+     "views": 89900,
+     "likes": 3164,
+     "comments": 13
+    },
+    {
+     "code": "DgGzACrTTGS",
+     "views": 118000,
+     "likes": 4245,
+     "comments": 23
+    },
+    {
+     "code": "DgGy9MDTyc5",
+     "views": 135000,
+     "likes": 8719,
+     "comments": 78
+    },
+    {
+     "code": "DgGzAcGTKgn",
+     "views": 387000,
+     "likes": 19300,
+     "comments": 95
+    },
+    {
+     "code": "DgGzCcCT025",
+     "views": 164000,
+     "likes": 8168,
+     "comments": 62
+    },
+    {
+     "code": "DgBpZVezqF-",
+     "views": 145000,
+     "likes": 7610,
+     "comments": 40
+    },
+    {
+     "code": "DgBpaGrTnow",
+     "views": 215000,
+     "likes": 5285,
+     "comments": 22
+    },
+    {
+     "code": "DgBpcfNzu45",
+     "views": 122000,
+     "likes": 4054,
+     "comments": 20
+    },
+    {
+     "code": "DgBpdY-Tc9W",
+     "views": 85900,
+     "likes": 4773,
+     "comments": 29
+    },
+    {
+     "code": "DgBpZSlzjpW",
+     "views": 105000,
+     "likes": 4302,
+     "comments": 27
+    },
+    {
+     "code": "Df7SkFRzZu9",
+     "views": 110000,
+     "likes": 4490,
+     "comments": 32
+    },
+    {
+     "code": "Df7SnPtT6uE",
+     "views": 144000,
+     "likes": 4922,
+     "comments": 30
+    },
+    {
+     "code": "Df7SnFZz8Eu",
+     "views": 296000,
+     "likes": 18100,
+     "comments": 103
+    },
+    {
+     "code": "Df7SnvDTbG8",
+     "views": 2100000,
+     "likes": 68000,
+     "comments": 1040
+    }
+   ]
+  },
+  "abhiandniyu": {
+   "read_at": "2026-11-30T14:38:22+05:30",
+   "via": "Research browser",
+   "reels": [
+    {
+     "code": "DEeVuLNPQus",
+     "views": 8000000,
+     "likes": 309000,
+     "comments": 1306
+    },
+    {
+     "code": "C8Eq49GpoNl",
+     "views": 6800000,
+     "likes": 337000,
+     "comments": 16200
+    },
+    {
+     "code": "DgNN0SNzg5C",
+     "views": 278000,
+     "likes": 10600,
+     "comments": 176
+    },
+    {
+     "code": "DgKZnuazoQM",
+     "views": 1200000,
+     "likes": 19100,
+     "comments": 159
+    },
+    {
+     "code": "Dfd3qqZz7IB",
+     "views": 1500000,
+     "likes": 79400,
+     "comments": 643
+    },
+    {
+     "code": "DfZoYrEoHHR",
+     "views": 1400000,
+     "likes": 128000,
+     "comments": 4796
+    },
+    {
+     "code": "DfRLoSMR7f5",
+     "views": 200000,
+     "likes": 6528,
+     "comments": 315
+    },
+    {
+     "code": "De9XQJLI6VD",
+     "views": 385000,
+     "likes": 13300,
+     "comments": 884
+    },
+    {
+     "code": "DewiA0sPmxp",
+     "views": 506000,
+     "likes": 16300,
+     "comments": 0
+    },
+    {
+     "code": "Dej7Moio0Uq",
+     "views": 501000,
+     "likes": 13200,
+     "comments": 1657
+    },
+    {
+     "code": "DeRmERcMvxW",
+     "views": 909000,
+     "likes": 34600,
+     "comments": 785
+    },
+    {
+     "code": "DeRMjoUMS_6",
+     "views": 123000000,
+     "likes": 212000,
+     "comments": 2362
+    },
+    {
+     "code": "DeJs_JkMPnH",
+     "views": 398000,
+     "likes": 16400,
+     "comments": 397
+    },
+    {
+     "code": "DeG8QcJss7o",
+     "views": 853000,
+     "likes": 58300,
+     "comments": 797
+    },
+    {
+     "code": "Dd6obbWMpVk",
+     "views": 2400000,
+     "likes": 63800,
+     "comments": 5085
+    },
+    {
+     "code": "DdwLHgqxE0x",
+     "views": 1400000,
+     "likes": 2975,
+     "comments": 359
+    },
+    {
+     "code": "Ddl3wdkxIqe",
+     "views": 246000000,
+     "likes": 318000,
+     "comments": 1666
+    },
+    {
+     "code": "DdbIIxCsXqE",
+     "views": 581000,
+     "likes": 18800,
+     "comments": 391
+    },
+    {
+     "code": "DdQzocVs5S9",
+     "views": 220000,
+     "likes": 4636,
+     "comments": 81
+    },
+    {
+     "code": "DdOXcq3MVda",
+     "views": 389000,
+     "likes": 14100,
+     "comments": 301
+    },
+    {
+     "code": "DdL4VD7zeII",
+     "views": 318000,
+     "likes": 4887,
+     "comments": 35
+    },
+    {
+     "code": "Dc211b0Ma3_",
+     "views": 343000,
+     "likes": 19100,
+     "comments": 235
+    },
+    {
+     "code": "DcxyooARpVA",
+     "views": 652000,
+     "likes": 16100,
+     "comments": 157
+    },
+    {
+     "code": "DcnplAfxDnB",
+     "views": 341000,
+     "likes": 25700,
+     "comments": 2601
+    }
+   ]
+  }
+ }
+}

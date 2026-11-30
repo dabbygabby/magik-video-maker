@@ -140,10 +140,10 @@ NUMS = {"part_seconds": 40, "series_shot_min": 1.5, "series_shot_max": 6.0, "ope
 def test_story_cfg_pace(chans):
     base = {"id": "x", "look": "dark_storybook", "language": "hinglish", "length_s": 40}
     fast = stories.story_cfg(NUMS, {**base, "pace": "fast"})
-    assert fast["series_shot_max"] == 2.0 and fast["opening_seconds"] == 999 and fast["opening_picture_max"] == 2.0
+    assert fast["series_shot_max"] == 2.5 and fast["opening_seconds"] == 999 and fast["opening_picture_max"] == 2.5
     assert stories.story_cfg(NUMS, base)["series_shot_max"] == 6.0
     auto = stories.story_cfg(NUMS, {**base, "length_s": None, "length_auto": True, "goal": "sell"})
-    assert auto["series_shot_max"] == 2.0                                    # sell's default pace is fast
+    assert auto["series_shot_max"] == 2.5                                    # sell's default pace is fast
     tpl = stories.story_cfg(NUMS, {**base, "goal": "sell", "from_templates": True})
     assert tpl["series_shot_max"] == 6.0                                     # a template story keeps its pace
     own = stories.story_cfg(NUMS, {**base, "pace": "fast", "settings": {"series_shot_max": 3.0}})

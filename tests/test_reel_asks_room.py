@@ -166,3 +166,54 @@ def test_a_reel_with_no_ask_has_no_ask_card():
     lines = [{"scene": sc["id"], "i": i, "start": float(n), "end": n + 0.8}
              for n, (sc, i) in enumerate((sc, i) for sc in part["scenes"] for i in range(len(sc["lines"])))]
     assert [c["kind"] for c in plan_cards(part, lines, 6.0)] == ["hook"]
+
+
+def test_a_fast_reel_can_cut_a_long_line_so_a_long_shot_splits_in_code():
+    """Fast pace (shots at most 2 s) on a 4 s line: the default mid-line points (lines of 3 s+, 1 s from the ends)
+    leave one cut at most, the fast ones (2.4 s+, 0.6 s) leave enough for split_long_shots to bring every shot under
+    the limit (the River Boat storyboard failed on a 3.9 s shot, 2026-11-30)."""
+    from reelgen.stages import s5_plan
+    fast = reel_asks.fast_numbers({})
+    lines = [{"scene": "a", "i": 0, "start": 0.0, "end": 2.6}, {"scene": "a", "i": 1, "start": 2.6, "end": 6.5}]
+    words = [{"w": f"w{k}", "start": round(0.3 * k, 3), "end": round(0.3 * k + 0.25, 3)} for k in range(22)]
+    assert s5_plan.mid_line_points(lines, words) == [p for p in s5_plan.mid_line_points(lines, words) if 3.6 <= p <= 5.5]
+    pts = s5_plan.mid_line_points(lines, words, fast["mid_line_min_s"], fast["mid_line_edge_s"])
+    assert any(0.6 <= p <= 2.0 for p in pts) and any(3.2 <= p <= 5.9 for p in pts)
+    ctx = {"shot_min": fast["shot_min"], "shot_max": fast["shot_max"], "duration": 6.5,
+           "line_starts": [0.0, 2.6], "split_points": pts}
+    shot = {"id": "s1", "scene": "a", "start": 2.6, "end": 6.5, "camera": {"type": "drift", "from": 1.0, "to": 1.04},
+            "characters": [], "transition_in": "cut"}
+    out = s5_plan.split_long_shots([shot], ctx)
+    assert len(out) >= 2 and all(s["end"] - s["start"] <= fast["shot_max"] + 0.3 for s in out)
+    assert out[0]["start"] == 2.6 and out[-1]["end"] == 6.5
+
+
+def test_a_long_shot_is_split_until_every_part_fits():
+    """split_long_shots checks both halves again: an 8 s shot under a 2.5 s limit needs more than one cut (the first
+    half used to be left at 3.9 s)."""
+    from reelgen.stages import s5_plan
+    pts = [round(0.25 * k, 3) for k in range(1, 32)]
+    ctx = {"shot_min": 1.0, "shot_max": 2.5, "duration": 8.0, "line_starts": [0.0], "split_points": pts,
+           "lines": [{"start": 0.0, "end": 8.0}]}
+    shot = {"id": "s1", "start": 0.0, "end": 8.0, "camera": {"type": "drift", "from": 1.0, "to": 1.04},
+            "characters": [], "transition_in": "cut"}
+    out = s5_plan.split_long_shots([shot], ctx)
+    assert all(s["end"] - s["start"] <= 2.8 for s in out) and out[0]["start"] == 0.0 and out[-1]["end"] == 8.0
+    assert [s["start"] for s in out] == sorted(s["start"] for s in out)
+
+
+def test_the_silent_tail_after_the_last_line_is_not_counted():
+    from reelgen.stages import s5_plan
+    ctx = {"lines": [{"start": 0.0, "end": 10.0}], "shot_max": 2.5, "shot_min": 1.0, "duration": 13.0,
+           "line_starts": [0.0], "split_points": []}
+    assert s5_plan.counted_length(8.5, 13.0, ctx) == 1.5           # nothing to cut on after the last line
+    assert s5_plan.counted_length(6.0, 9.5, ctx) == 3.5
+    ctx["split_points"] = [11.5]                                    # a place to cut: counted whole, so it is split
+    assert s5_plan.counted_length(8.5, 13.0, ctx) == 4.5
+
+
+def test_a_teacher_mascot_is_a_person_for_the_faces_rule():
+    from reelgen.stages.s5_plan import nonhuman
+    assert not nonhuman({"id": "commentator_sir", "role": "Friendly teacher-mascot and race commentator"})
+    assert nonhuman({"id": "speakez", "role": "the AI bot", "look": "a white rounded square"})
+    assert nonhuman({"id": "mascot_owl", "role": "the channel's mascot"})
