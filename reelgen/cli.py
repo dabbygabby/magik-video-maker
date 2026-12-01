@@ -1270,6 +1270,269 @@ def line_check_cmd(story: str = typer.Argument(..., help="Studio story id; every
         console.print(f"yes {s['yes']}, partly {s['partly']}, no {s['no']} (key lines: {s['key_no']})", highlight=False)
 
 
+judge_app = typer.Typer(help="The blind judge (decision 0056): is a script's writing like the hits of its kind? docs/judge.md")
+app.add_typer(judge_app, name="judge")
+
+
+def _judge(f):
+    """Run one judge command; what the person can fix is printed plainly. Calls use the Claude subscription only."""
+    from reelgen.judge.store import JudgeError
+    load_env()
+    try:
+        return f()
+    except (JudgeError, StageError, KeyError) as e:
+        Console().print(f"error: {e}", style="red", markup=False, highlight=False)
+        raise typer.Exit(1)
+
+
+def _judge_report(m: str, r: dict) -> None:
+    rng = r.get("range") or ("?", "?")
+    print(f"{m}: {r['clips']} clips ({r['hits']} hits, {r['flops']} flops)")
+    print(f"  held back, unrecognised: {r['unrecognised']} (90% range {rng[0]}-{rng[1]}, {r['unrecognised_n']} clips); "
+          f"all held back {r['holdout']}; the other half {r['check']}; 0.5 is a coin")
+    print(f"  by creator: {r['by_creator']}")
+    print(f"  dumb guesses on the same clips: {r['baselines']} (best {r['best_baseline']}; chance that it does as well as "
+          f"the judge: {r.get('no_better_than_baseline')})")
+    if r.get("top"):
+        print(f"  top tier against other hits: {r['top']['auc']} ({r['top']['n']} clips): it is not a view forecast")
+
+
+@judge_app.command("new")
+def judge_new(
+    jid: str = typer.Argument(..., help="The judge's id, e.g. hinglish-horror."),
+    channel: str = typer.Option("", "--channel", help="Take language, genre and creators from this channel."),
+    told: str = typer.Option(..., "--told", help="dialogue | narration | mixed"),
+    language: str = typer.Option("", "--language"), genre: str = typer.Option("", "--genre"),
+    creator: list[str] = typer.Option([], "--creator", help="A YouTube channel that makes this kind of reel (repeatable)."),
+    what: str = typer.Option("", "--what", help="What the clips are, in the judge's question."),
+) -> None:
+    """A judge for one kind of reel."""
+    def go():
+        from reelgen.judge import clips, store
+        more = {"what": what} if what else {}
+        if channel:
+            d = clips.new_from_channel(channel, jid, told, creators=list(creator) or None, **more)
+        else:
+            if store.read(store.shared(jid) / "judge.json"):
+                raise store.JudgeError(f"there is already a judge {jid!r}")
+            d = store.save({"id": jid, "name": jid, "language": language, "genre": genre or "other", "told": told,
+                            "creators": [{"handle": c} for c in creator], **clips.relative(), **more})
+        print(f"{d['id']}: {d['language']} {d['genre']} {d['told']}, {len(d['creators'])} creators: "
+              + ", ".join(c["handle"] for c in d["creators"]))
+    _judge(go)
+
+
+@judge_app.command("build")
+def judge_build(jid: str = typer.Argument(...)) -> None:
+    """Read each creator's hits AND flops (public lists and captions, no login)."""
+    def go():
+        from reelgen.judge import clips
+        print(clips.build(jid))
+        print(f"Now read every clip (reelgen judge clips {jid}) and take out what doesn't belong (reelgen judge remove).")
+    _judge(go)
+
+
+@judge_app.command("clips")
+def judge_clips(jid: str = typer.Argument(...), words: int = typer.Option(40, "--words")) -> None:
+    """Show every clip, for reading by hand."""
+    def go():
+        from reelgen.judge import store
+        for c in store.items(jid):
+            print(f"{'HIT ' if c['label'] else 'flop'} {c['id']} {c['ch']} {c['views']:,} (usual {c.get('usual') or '?'}) "
+                  f"{c['title'][:70]}\n     {' '.join(c['text'].split()[:words])}")
+    _judge(go)
+
+
+@judge_app.command("remove")
+def judge_remove(jid: str = typer.Argument(...), ids: list[str] = typer.Argument(...)) -> None:
+    """Take clips out by hand, before the judge is tested."""
+    def go():
+        from reelgen.judge import clips
+        print(f"{clips.remove(jid, ids)} clips left")
+    _judge(go)
+
+
+@judge_app.command("fetch")
+def judge_fetch(jid: str = typer.Argument(...)) -> None:
+    """Read the clips' words again on this machine."""
+    def go():
+        from reelgen.judge import clips
+        if clips.fetch(jid):
+            raise typer.Exit(1)
+    _judge(go)
+
+
+@judge_app.command("practice")
+def judge_practice(jid: str = typer.Argument(...), question: str = typer.Option("", "--question"),
+                   what: str = typer.Option("", "--what")) -> None:
+    """Try a question on the practice half only, before the test. Every try is counted."""
+    def go():
+        from reelgen.judge import engine
+        t = engine.practice(jid, engine.llm_ask(load_config()), question or None, what or None)
+        print(f"practice half, try {t['tries']}: {t['auc']:.3f} {t['range']} on {t['clips']} clips (0.5 is a coin)")
+    _judge(go)
+
+
+@judge_app.command("ask-as")
+def judge_ask_as(jid: str = typer.Argument(...), question: str = typer.Option("", "--question"),
+                 what: str = typer.Option("", "--what")) -> None:
+    """Change what the judge is asked, before its test."""
+    def go():
+        from reelgen.judge import engine
+        engine.ask_as(jid, question or None, what or None)
+    _judge(go)
+
+
+@judge_app.command("calibrate")
+def judge_calibrate(jid: str = typer.Argument(...)) -> None:
+    """The test, once, on the clips whose views are known."""
+    def go():
+        from reelgen.judge import core, engine, store
+        cal = engine.calibrate(jid, engine.llm_ask(load_config()))
+        spec = store.load(jid)
+        for m, x in cal["models"].items():
+            _judge_report(m, x["report"])
+            ok, why = core.trust(x["report"], float(spec["trust_auc"]))
+            print("  may vote" if ok else "  NO VOTE, advice only: " + "; ".join(why))
+    _judge(go)
+
+
+def _judge_votes(b: dict) -> str:
+    return "; ".join(f"{m} " + ("may vote" if v else "advice only (" + "; ".join(b["why_not"][m]) + ")") for m, v in b["vote"].items())
+
+
+@judge_app.command("bar")
+def judge_bar(jid: str = typer.Argument(...)) -> None:
+    """Fix the bar, before any script is scored. It never moves."""
+    def go():
+        from reelgen.judge import engine
+        b = engine.make_bar(jid)
+        print(f"bar {b['lines']}; real clips over it: {b['passing']}; {_judge_votes(b)}")
+    _judge(go)
+
+
+@judge_app.command("add")
+def judge_add(jid: str = typer.Argument(...), name: str = typer.Argument(...),
+              file: Path = typer.Argument(..., help="One spoken line per line."),
+              control: bool = typer.Option(False, "--control", help="The script the creator loves."),
+              anti: bool = typer.Option(False, "--anti", help="The script the creator hates.")) -> None:
+    """Give the judge a script."""
+    def go():
+        from reelgen.judge import engine, store
+        if not file.is_file():
+            raise store.JudgeError(f"no such file: {file}")
+        engine.add_script(jid, name, file.read_text(encoding="utf-8"))
+        if control or anti:
+            engine.set_control(jid, name, "control" if control else "anti_control")
+    _judge(go)
+
+
+def _judge_result(res: dict) -> None:
+    print(f"{res['run']}: {res['model']}, line {res['line']}" + ("" if res["votes"] else " (advice only)"))
+    for r in res["rows"]:
+        print(f"  {r['mean']:5.1f} +/-{r['se']}  {r['verdict']:6} {r['name']} ({r['kind']}) {r['hits']} ranks {r['ranks']} "
+              f"drops {r['drops']}/{r['n']} send {r['send']}/{r['n']}" + (f" | {', '.join(r['why'])}" if r["why"] else ""))
+    for n in res["notes"]:
+        print("  note:", n)
+    print("  A pass means the words read like real hits to this judge. It is not a view forecast; a few points are noise.")
+
+
+@judge_app.command("score")
+def judge_score(jid: str = typer.Argument(...), names: list[str] = typer.Argument(...),
+                stage: str = typer.Option("screen", "--stage", help="screen | confirm | second"),
+                seed: Optional[int] = typer.Option(None), juries: Optional[int] = typer.Option(None)) -> None:
+    """Fresh juries judge scripts, each hidden among nine real clips."""
+    def go():
+        from reelgen.judge import engine
+        run = engine.score(jid, list(names), engine.llm_ask(load_config()), stage, seed, juries)
+        _judge_result(engine.result(jid, run))
+    _judge(go)
+
+
+@judge_app.command("resume")
+def judge_resume(jid: str = typer.Argument(...), run: str = typer.Argument(...)) -> None:
+    """Ask the juries a stopped run is missing."""
+    def go():
+        from reelgen.judge import engine
+        _judge_result(engine.result(jid, engine.resume(jid, run, engine.llm_ask(load_config()))))
+    _judge(go)
+
+
+@judge_app.command("show")
+def judge_show(jid: str = typer.Argument(""), run: str = typer.Option("", "--run")) -> None:
+    """What a judge can do, and every run so far."""
+    def go():
+        from reelgen.judge import engine, store
+        if not jid:
+            for i in store.ids():
+                d = store.load(i)
+                print(f"{i}: {d['language']} {d['genre']} {d['told']}, {len(store.clips(i))} clips")
+            return
+        if run:
+            p = store.local(jid) / "runs" / f"{store.check_name(run)}.json"
+            data = store.read(p)
+            if not data:
+                raise store.JudgeError(f"there is no run {run!r}")
+            return _judge_result(engine.result(jid, data))
+        for m, x in engine.calibration(jid)["models"].items():
+            _judge_report(m, x["report"])
+        b = engine.bar(jid)
+        print(f"bar {b['lines']} since {b['at']}; {_judge_votes(b)}")
+        for p in store.run_files(jid):
+            r = store.read(p)
+            if not r.get("done"):
+                print(f"{r['run']}: not finished")
+                continue
+            res = engine.result(jid, r)
+            print(f"{r['run']}: " + ", ".join(f"{x['name']} {x['mean']} {x['verdict']}" for x in res["rows"]))
+    _judge(go)
+
+
+@judge_app.command("rate")
+def judge_rate(jid: str = typer.Argument(...), name: str = typer.Argument(...), rating: str = typer.Argument(..., help="keep | meh | bad")) -> None:
+    """The creator's own verdict on a script: it tests the judge, it never trains it."""
+    def go():
+        from reelgen.judge import engine
+        engine.rate(jid, name, rating)
+    _judge(go)
+
+
+@judge_app.command("verdicts")
+def judge_verdicts(jid: str = typer.Argument(...)) -> None:
+    """Does the judge agree with the creator?"""
+    def go():
+        from reelgen.judge import engine
+        v = engine.verdicts(jid)
+        for r in v["rows"]:
+            print(f"  {r['mean']:5.1f} {'pass' if r['mean'] >= v['line'] else 'fail'}  creator: {r['rating']:4} {r['name']} ({r['juries']} juries)")
+        print(f"right on {v['right']} of {v['of']}")
+    _judge(go)
+
+
+@judge_app.command("words")
+def judge_words(judged: Path = typer.Argument(...), voiced: Path = typer.Argument(...)) -> None:
+    """Are the words you are about to voice (or the words heard) the words that were judged?"""
+    def go():
+        from reelgen.judge import core, store
+        for f in (judged, voiced):
+            if not f.is_file():
+                raise store.JudgeError(f"no such file: {f}")
+        why = core.same_words(judged.read_text(encoding="utf-8"), voiced.read_text(encoding="utf-8"))
+        if why:
+            raise store.JudgeError(f"different at {why}: judge the changed words again")
+        print("the same words")
+    _judge(go)
+
+
+@judge_app.command("import-kit")
+def judge_import(folder: Path = typer.Argument(...), jid: str = typer.Argument(...), language: str = typer.Option(...),
+                 genre: str = typer.Option(...), told: str = typer.Option(...)) -> None:
+    """Bring in a judge made with the standalone blind-judge kit."""
+    def go():
+        from reelgen.judge import clips
+        print(clips.import_kit(folder, jid, language, genre, told))
+    _judge(go)
+
+
 if __name__ == "__main__":
     app()
-

@@ -1,0 +1,45 @@
+{
+ "at": "2026-12-01T19:43:34",
+ "fingerprint": "b8643705c9a0233e",
+ "rule": {
+  "rule": "percentile",
+  "q": 0.8,
+  "screen_n": 5,
+  "confirm_n": 10,
+  "second_n": 5,
+  "control_gap": 5
+ },
+ "judge": "claude-opus-5-5",
+ "second": "claude-sonnet-5-5",
+ "lines": {
+  "claude-opus-5-5": 56.7,
+  "claude-sonnet-5-5": 56.3
+ },
+ "vote": {
+  "claude-opus-5-5": false,
+  "claude-sonnet-5-5": false
+ },
+ "why_not": {
+  "claude-opus-5-5": [
+   "on held-back clips it picks the hit 51% of the time (needs 70%; a coin is 50%)",
+   "its range reaches down to 0.37, so it may be no better than a coin",
+   "a dumb guess (length or speaker changes) does as well: 0.52 against 0.51"
+  ],
+  "claude-sonnet-5-5": [
+   "on held-back clips it picks the hit 46% of the time (needs 70%; a coin is 50%)",
+   "its range reaches down to 0.33, so it may be no better than a coin",
+   "a dumb guess (length or speaker changes) does as well: 0.52 against 0.46"
+  ]
+ },
+ "passing": {
+  "claude-opus-5-5": {
+   "hits": 10,
+   "flops": 16
+  },
+  "claude-sonnet-5-5": {
+   "hits": 11,
+   "flops": 11
+  }
+ },
+ "trust_auc": 0.7
+}

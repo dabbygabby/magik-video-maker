@@ -436,6 +436,13 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > end), and a keyword ask leads the caption and is the pinned comment. A channel only gives defaults (`defaults.goal`,
 > `goals`, `offers`). The scoreboard keeps sends per 1,000; the creator sets up the DM tool.
 
+> Decided 2026-12-01 (the blind judge, ADR 0056, docs/judge.md): `reelgen/judge/` hides a script among nine real clips whose
+> views are known and asks which were hits. One judge per kind of reel (language, genre, dialogue or narration), built
+> from the same creators' hits and flops (the finder keeps flops: `creators.json`), tested on held-back clips, with a bar
+> fixed before any score. No test, no vote: `founder-talks` passes (0.785), `english-skits` (0.643) and
+> `hinglish-horror` (0.51) don't and only advise. Clip ids and results are in git (`judges/<id>/`), clips' words only on
+> each machine (`library/judges/<id>/`). `reelgen judge ...`. No step of the flow uses it yet.
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

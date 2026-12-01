@@ -361,10 +361,33 @@ def _shorts_url(who: str) -> str:
     return f"https://www.youtube.com/{'@' + who.lstrip('@')}/shorts"
 
 
+LISTED: dict[str, list[dict]] = {}     # this run's creators' Shorts tabs, flops included (record_listings)
+
+
 def _shorts_listing(who: str, n: int) -> list[dict]:
     p = run_ytdlp(fetch.youtube_args() + ["-J", "--flat-playlist", "-I", f"1:{max(1, int(n))}", _shorts_url(who)],
                   timeout=120)
-    return _entries(_stdout_json(p))
+    entries = _entries(_stdout_json(p))
+    if entries:
+        LISTED[str(who)] = entries
+    return entries
+
+
+CREATORS = "creators.json"
+
+
+def record_listings(cid: str, finder_dir=None) -> int:
+    """Keep what every creator's Shorts tab showed, winners and flops alike (creators.json): the shortlist keeps only
+    winners, and a judge (reelgen/judge) can't learn what a hit is without the same creators' flops."""
+    path = _cdir(cid, finder_dir) / CREATORS
+    old = _read(path)
+    data = old if isinstance(old, dict) and isinstance(old.get("creators"), dict) else {"creators": {}}
+    for who, entries in LISTED.items():
+        reels = [{"id": e["id"], "title": e.get("title") or "", "views": _int(e.get("view_count"))} for e in entries]
+        data["creators"][who] = {"at": _iso(), "reels": [r for r in reels if r["views"] is not None]}
+    if LISTED:
+        _write(path, data)
+    return len(LISTED)
 
 
 def youtube_seed(handle: str, limit: int, usual_n: int) -> tuple[list[dict], dict]:
@@ -916,8 +939,13 @@ def run(cid: str, channels_dir=None, finder_dir=None, log=print) -> dict:
         raise ValueError(f"unknown channel: {cid}")
     st = Status(_cdir(cid, finder_dir) / "run.json", log)
     t0 = time.time()
+    LISTED.clear()
     try:
         summary = _run(cid, ch, st, finder_dir, t0)
+        try:
+            record_listings(cid, finder_dir)
+        except OSError as exc:              # the shortlist is already saved: the flops are only for a judge
+            st.log(f"the creators' lists could not be kept: {exc}")
     except BaseException as exc:
         st.finish(error=str(exc) or exc.__class__.__name__)
         raise

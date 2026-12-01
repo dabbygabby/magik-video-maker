@@ -1,0 +1,971 @@
+{
+ "built_at": "2026-12-01T19:23:07",
+ "creators": [
+  {
+   "creator": "ytshadowpyre11",
+   "listed": 200,
+   "used": 190,
+   "usual": 3150,
+   "hit_from": 15750,
+   "flop_to": 1050,
+   "hits": 33,
+   "flops": 61,
+   "taken": 12
+  },
+  {
+   "creator": "ScaryPumpkin",
+   "listed": 190,
+   "used": 175,
+   "usual": 58000,
+   "hit_from": 290000,
+   "flop_to": 19333,
+   "hits": 19,
+   "flops": 17,
+   "taken": 12
+  },
+  {
+   "creator": "Taletrekking",
+   "listed": 63,
+   "used": 48,
+   "usual": 8650,
+   "hit_from": 43250,
+   "flop_to": 2883,
+   "hits": 13,
+   "flops": 5,
+   "taken": 5
+  },
+  {
+   "creator": "BhootCastYT",
+   "listed": 91,
+   "used": 76,
+   "usual": 33500,
+   "hit_from": 167500,
+   "flop_to": 11166,
+   "hits": 9,
+   "flops": 6,
+   "taken": 6
+  },
+  {
+   "creator": "horroristMJ",
+   "listed": 102,
+   "used": 87,
+   "usual": 1400,
+   "hit_from": 7000,
+   "flop_to": 466,
+   "hits": 22,
+   "flops": 21,
+   "taken": 12
+  },
+  {
+   "creator": "WelcomeAI-x7c",
+   "listed": 159,
+   "used": 144,
+   "usual": 6350,
+   "hit_from": 31750,
+   "flop_to": 2116,
+   "hits": 21,
+   "flops": 26,
+   "taken": 12
+  },
+  {
+   "creator": "Lovelyhorrorshow_21",
+   "listed": 160,
+   "used": 145,
+   "usual": 5000,
+   "hit_from": 25000,
+   "flop_to": 1666,
+   "hits": 20,
+   "flops": 23,
+   "taken": 12
+  },
+  {
+   "creator": "Bhoot-Express",
+   "listed": 200,
+   "used": 190,
+   "usual": 11000,
+   "hit_from": 55000,
+   "flop_to": 3666,
+   "hits": 20,
+   "flops": 18,
+   "taken": 12
+  }
+ ],
+ "left_out": {
+  "no captions": 10,
+  "a repost": 13,
+  "left out to balance a creator": 9
+ },
+ "clips": [
+  {
+   "id": "jfbA9CWTgjE",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 311000,
+   "usual": 3150,
+   "title": "Gaon Ki Street Light Raat Ko Apne Aap Kyun Bujhti Hai? 😨 #shorts"
+  },
+  {
+   "id": "t3QN3CUAse4",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 303000,
+   "usual": 3150,
+   "title": "Gaon Ke Purane Kuan Ka Raaz 😨 | Hindi Horror Story #shorts"
+  },
+  {
+   "id": "YjBD_qu7OOU",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 244000,
+   "usual": 3150,
+   "title": "😱👻Gaon Ke Ghar Ki Chhat Par Raat Ko Mat Jaana... | Haunted Village Story"
+  },
+  {
+   "id": "pRgNDQJC96E",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 129000,
+   "usual": 3150,
+   "title": "She Knocked at Midnight Asking for Water… Her Footprints Were Backwards 😨 #shorts"
+  },
+  {
+   "id": "S7bkYuzgzfs",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 80000,
+   "usual": 3150,
+   "title": "Amavasya Ki Raat Khet Ke Paar Jali Laal Lalten... Chhotu Gayab Tha | Laal Lalten Wali Part 1"
+  },
+  {
+   "id": "n0ZPeQcHFEU",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 75000,
+   "usual": 3150,
+   "title": "😱 Bus Stop Ki Khaali Bench Se Seeti Kisne Mari? Chudail Ne Kavya Ki Awaaz Chura Li 👻."
+  },
+  {
+   "id": "TlprTOiMK_4",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 74000,
+   "usual": 3150,
+   "title": "Is Gaon Ki Ghanti 41 Baar Bajti Hai… Par Gaon Mein 40 Log Hain 😨"
+  },
+  {
+   "id": "jKvZAasYs8Y",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 54000,
+   "usual": 3150,
+   "title": "Raat 12 Baje Paani Ki Tanki Se Ghanti Baji... Wahan Koi Ghanti Nahi Thi 😱 | Chudail Horror"
+  },
+  {
+   "id": "ocNZDTBZXYE",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 48000,
+   "usual": 3150,
+   "title": "Neher Ke Pul Par Jo Aurat Chal Nahi Rahi Thi Phir Bhi Paas Aa Rahi Thi 😨 |"
+  },
+  {
+   "id": "z2Ak05o_FBM",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 47000,
+   "usual": 3150,
+   "title": "गाँव के खड्डे से रोज़ रात एक पत्थर निकलता है… आज उस पर मेरा नाम था 😨 |"
+  },
+  {
+   "id": "urJ2FkynRHY",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 44000,
+   "usual": 3150,
+   "title": "Roz Raat 12 Baje Kaali Saree Wali Aurat Aati Thi… Phir Ghar Ka Ek Insaan Sabko Bhool Gaya 😨 #Shorts"
+  },
+  {
+   "id": "tYHtshBJZMg",
+   "ch": "ytshadowpyre11",
+   "label": 1,
+   "views": 44000,
+   "usual": 3150,
+   "title": "😨 इस पुराने किले में 4 दोस्तों के नाम पहले से लिखे थे… फिर जो हुआ! | Horror Story Hindi"
+  },
+  {
+   "id": "NoYjRYw11bs",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 107,
+   "usual": 3150,
+   "title": "“She Called at 2:13 AM… Then She Said THIS 😨 | Horror Podcast EP.1”"
+  },
+  {
+   "id": "hOQpNyf2bp4",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 117,
+   "usual": 3150,
+   "title": "वो लड़की बाहर आ गई… लेकिन उसकी परछाई नहीं 😨 | Horror Story"
+  },
+  {
+   "id": "tKIGIN1lg5s",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 126,
+   "usual": 3150,
+   "title": "The Black Thread Was Connected to a Dead Woman… 😨 | Horror Story"
+  },
+  {
+   "id": "jRoKQRH9j90",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 138,
+   "usual": 3150,
+   "title": "“SHADOW PYRE 🔥 — Woh Video… Aur Phir Woh Ghayab Ho Gayi | 60 Sec Horror Story”"
+  },
+  {
+   "id": "vDf_soJibIQ",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 147,
+   "usual": 3150,
+   "title": "Raat Mein College Parking Se Gaadiyan Gayab Hoti Thi… SLOT 7 Ka Sach 😨  Horror Story"
+  },
+  {
+   "id": "MIMlhfaVHBE",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 151,
+   "usual": 3150,
+   "title": "“Tantrik Ne Jo Dekha… Uske Baad Woh Kabhi Wapas Nahi Aaya 😨 | Horror Story”"
+  },
+  {
+   "id": "k_fmB4ndeXE",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 157,
+   "usual": 3150,
+   "title": "“THE HAUNTED FARMHOUSE 😱 | They Were 4… But the House Saw 5 | Horror Story”"
+  },
+  {
+   "id": "bsCrn3nXoIw",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 170,
+   "usual": 3150,
+   "title": "THE WARDROBE THAT OPENED A GHOST WORLD 👻🚪 | Haunted Horror Story | 2D Animation"
+  },
+  {
+   "id": "WIqNe7pbcGU",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 173,
+   "usual": 3150,
+   "title": "PART 1 | Surat Ke Haunted College Ka Room 217 👻 | “Tumhe Yahan Aana Hi Nahi Chahiye Tha…”"
+  },
+  {
+   "id": "1TlXQ30Y8uY",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 175,
+   "usual": 3150,
+   "title": "“12:00 AM Par Pahadi Par Shadow Aati Hai… 👤🌑 | Haunted Hills Horror Story”"
+  },
+  {
+   "id": "UX4WOl9-kZY",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 187,
+   "usual": 3150,
+   "title": "THE HAUNTED GARAGE 🚗👻 | Every Night, The Cars Repair Themselves… But WHO Repairs Them? 😱"
+  },
+  {
+   "id": "5V-77NfTIqs",
+   "ch": "ytshadowpyre11",
+   "label": 0,
+   "views": 189,
+   "usual": 3150,
+   "title": "🚗⛰️ THE ROAD THAT HAD NO RETURN 👻 | 12:17 AM — THEY SAW A 5TH PERSON IN THE CAR!"
+  },
+  {
+   "id": "MauBcNBYuFI",
+   "ch": "ScaryPumpkin",
+   "label": 1,
+   "views": 2400000,
+   "usual": 58000,
+   "title": "Amavas ki Raat Part 1 | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "ncA_lTU84ek",
+   "ch": "ScaryPumpkin",
+   "label": 1,
+   "views": 2200000,
+   "usual": 58000,
+   "title": "Doll 😱 | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "iyjGOU_r3kI",
+   "ch": "ScaryPumpkin",
+   "label": 1,
+   "views": 2100000,
+   "usual": 58000,
+   "title": "Jinn Wedding Horror Story Part 1 | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "1j8mNvH1AX0",
+   "ch": "ScaryPumpkin",
+   "label": 1,
+   "views": 1000000,
+   "usual": 58000,
+   "title": "Leta Doll – | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "ZSMKzEkPTdA",
+   "ch": "ScaryPumpkin",
+   "label": 1,
+   "views": 638000,
+   "usual": 58000,
+   "title": "Ragini short Animated Horror Story | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "5OL4OWimW7A",
+   "ch": "ScaryPumpkin",
+   "label": 1,
+   "views": 607000,
+   "usual": 58000,
+   "title": "Chalawa Horror Story | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "fmHkxfOc60s",
+   "ch": "ScaryPumpkin",
+   "label": 1,
+   "views": 548000,
+   "usual": 58000,
+   "title": "Marne ke Baad Maa Papa Khana Khaye Aye 😱 | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "qduur8QCdZw",
+   "ch": "ScaryPumpkin",
+   "label": 0,
+   "views": 9800,
+   "usual": 58000,
+   "title": "Puri Barat ho gayi gayab 😱 | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "BvjJ4sBMxec",
+   "ch": "ScaryPumpkin",
+   "label": 0,
+   "views": 10000,
+   "usual": 58000,
+   "title": "Koi Anjaan Shakti … | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "1JG1NahOj6w",
+   "ch": "ScaryPumpkin",
+   "label": 0,
+   "views": 11000,
+   "usual": 58000,
+   "title": "Gaon Ki Real Horror Story Part 1 | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "Ue3n_hntU0A",
+   "ch": "ScaryPumpkin",
+   "label": 0,
+   "views": 12000,
+   "usual": 58000,
+   "title": "Bacche par hua black magic 😱| Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "lX8QDQCcjcI",
+   "ch": "ScaryPumpkin",
+   "label": 0,
+   "views": 13000,
+   "usual": 58000,
+   "title": "Ghar me hone lagi ajib ajib cheeze 😱 | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "AALpZd0_IfY",
+   "ch": "ScaryPumpkin",
+   "label": 0,
+   "views": 13000,
+   "usual": 58000,
+   "title": "Manda Patankar Horror Story | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "yor-N7XSxB0",
+   "ch": "ScaryPumpkin",
+   "label": 0,
+   "views": 15000,
+   "usual": 58000,
+   "title": "Haunted Hotel 😱 | Hindi Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "l5H4EPcPVdQ",
+   "ch": "Taletrekking",
+   "label": 1,
+   "views": 3000000,
+   "usual": 8650,
+   "title": "Haunted Maa Ke Roop Me Chudail Haunted Story Horror Story Bhoot Wali Kahani"
+  },
+  {
+   "id": "1tHUW87RRLY",
+   "ch": "Taletrekking",
+   "label": 1,
+   "views": 2300000,
+   "usual": 8650,
+   "title": "Haunted Shapit Gudiya Cursed Doll Haunted Story Horror Story Bhoot Wali Kahani"
+  },
+  {
+   "id": "lt03qiK4t5o",
+   "ch": "Taletrekking",
+   "label": 1,
+   "views": 1300000,
+   "usual": 8650,
+   "title": "Haunted Train  Haunted Story Horror Story Bhoot Wali Kahani"
+  },
+  {
+   "id": "zqTSAXYTDU4",
+   "ch": "Taletrekking",
+   "label": 1,
+   "views": 651000,
+   "usual": 8650,
+   "title": "Haunted Mitti Mangne Wali Chudail Haunted Story Horror Story Bhoot Wali Kahani"
+  },
+  {
+   "id": "V5zetNd3ZVc",
+   "ch": "Taletrekking",
+   "label": 0,
+   "views": 1500,
+   "usual": 8650,
+   "title": "Haunted  tantrik aur gaddi  andhera saya Sachi Horror story Sachi bhoot wali kahani"
+  },
+  {
+   "id": "UmpdLbHglyk",
+   "ch": "Taletrekking",
+   "label": 0,
+   "views": 1900,
+   "usual": 8650,
+   "title": "Haunted  house  Horror story  bhoot wali kahani"
+  },
+  {
+   "id": "T_xPgu1RnEA",
+   "ch": "Taletrekking",
+   "label": 0,
+   "views": 1900,
+   "usual": 8650,
+   "title": "Haunted maa dhuavati  Horror story  bhoot wali kahani"
+  },
+  {
+   "id": "Wi1rAb-s4vM",
+   "ch": "Taletrekking",
+   "label": 0,
+   "views": 2100,
+   "usual": 8650,
+   "title": "Haunted house raat ke andhere me chudail Sachi Horror story Sachi bhoot wali kahani"
+  },
+  {
+   "id": "7dfNO1oxUYw",
+   "ch": "BhootCastYT",
+   "label": 1,
+   "views": 10000000,
+   "usual": 33500,
+   "title": "Horror Stories In Hindi | Khooni Monday Horror Story | Scary Pumpkin Horror Story | Horror Story"
+  },
+  {
+   "id": "WtRoyQu6TnM",
+   "ch": "BhootCastYT",
+   "label": 1,
+   "views": 8500000,
+   "usual": 33500,
+   "title": "Maa Ka Bhoot | Horror Stories In Hindi | Khooni Monday Horror Story | Scary Pumpkin Horror Story"
+  },
+  {
+   "id": "eTieVl-YJWE",
+   "ch": "BhootCastYT",
+   "label": 1,
+   "views": 6100000,
+   "usual": 33500,
+   "title": "Horror Story of A Scooty | Khooni Monday Horror Story | Scary Pumpkin Horror Story | Horror Stories"
+  },
+  {
+   "id": "7fTZs38bbcs",
+   "ch": "BhootCastYT",
+   "label": 0,
+   "views": 4500,
+   "usual": 33500,
+   "title": "Haunted Railway Station | Horror Stories In Hindi | Khooni Monday Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "XQnvu8UR9C8",
+   "ch": "BhootCastYT",
+   "label": 0,
+   "views": 7100,
+   "usual": 33500,
+   "title": "Chhat pe Bhoot | Horror Stories In Hindi | Khooni Monday Horror Story | Scary Pumpkin"
+  },
+  {
+   "id": "aOFuhECgg98",
+   "ch": "horroristMJ",
+   "label": 1,
+   "views": 812000,
+   "usual": 1400,
+   "title": "अमावस का Taboot!\" ⚰️🌑👻 True horror story | bhoot wala | bhutiya cartoon | Horror cartoon story"
+  },
+  {
+   "id": "xGhb4-Pt9L4",
+   "ch": "horroristMJ",
+   "label": 1,
+   "views": 440000,
+   "usual": 1400,
+   "title": "Bhutiya Station 😱😱🤯🤯🥵 True horror story | Hindi horror cartoon"
+  },
+  {
+   "id": "A7QVB7ahMFQ",
+   "ch": "horroristMJ",
+   "label": 1,
+   "views": 293000,
+   "usual": 1400,
+   "title": "RadhaMohan ki horror kahani😱🔥True horror story | bhoot wala | bhutiya cartoon | Horror cartoon story"
+  },
+  {
+   "id": "xn9kRlNxllw",
+   "ch": "horroristMJ",
+   "label": 1,
+   "views": 280000,
+   "usual": 1400,
+   "title": "रात को बस में बैठी थी वो दुल्हन 🔥|True horror story | bhutiya cartoon | Horror cartoon story| Bhoot"
+  },
+  {
+   "id": "esa2YYJx-Ww",
+   "ch": "horroristMJ",
+   "label": 1,
+   "views": 168000,
+   "usual": 1400,
+   "title": "Kathputli horror kahani 🔥🔥🔥True horror story | bhoot wala |Bhoot wali kahani | Horror cartoon story"
+  },
+  {
+   "id": "N2SoJy2ailw",
+   "ch": "horroristMJ",
+   "label": 1,
+   "views": 114000,
+   "usual": 1400,
+   "title": "Khidki ki horror kahani 🤯😱🔥🔥True horror story | bhoot wala | bhutiya cartoon | Horror cartoon story"
+  },
+  {
+   "id": "FeJWmIOKn64",
+   "ch": "horroristMJ",
+   "label": 1,
+   "views": 94000,
+   "usual": 1400,
+   "title": "Bhoot ka Ghar Nimbu Mirchi 🤯 True horror story | bhoot wala | bhutiya cartoon | Horror cartoon story"
+  },
+  {
+   "id": "10xEfAgw4eg",
+   "ch": "horroristMJ",
+   "label": 1,
+   "views": 85000,
+   "usual": 1400,
+   "title": "Gao ki murti horror kahani 😱🔥True horror story | bhoot wala | bhutiya cartoon | Horror cartoon story"
+  },
+  {
+   "id": "KQAn-Qy4A2k",
+   "ch": "horroristMJ",
+   "label": 1,
+   "views": 82000,
+   "usual": 1400,
+   "title": "Ssssshp...Dadi So rahi hai |True horror story | bhoot wala |Bhoot wali kahani | Horror cartoon story"
+  },
+  {
+   "id": "YmAUCaVJkkI",
+   "ch": "horroristMJ",
+   "label": 1,
+   "views": 74000,
+   "usual": 1400,
+   "title": "आखिरी बस के वो 6 यात्री 🔥🔥True horror story | bhoot wala | bhutiya cartoon | Horror cartoon story"
+  },
+  {
+   "id": "kTYh-mLKn14",
+   "ch": "horroristMJ",
+   "label": 0,
+   "views": 113,
+   "usual": 1400,
+   "title": "BHOOTIYA GHAR🔥🖤#shorts #shortvideo"
+  },
+  {
+   "id": "mbnUp6JDvbQ",
+   "ch": "horroristMJ",
+   "label": 0,
+   "views": 125,
+   "usual": 1400,
+   "title": "THE HAUNTED NEIGHBOUR #shorts #horrorshorts #youtubeshorts"
+  },
+  {
+   "id": "d2jgXfw7jJo",
+   "ch": "horroristMJ",
+   "label": 0,
+   "views": 128,
+   "usual": 1400,
+   "title": "Raat ko theater mat jaana 🤯🤯🤯🥵🥵🥵🖤#horrorshorts #shorts #haunted"
+  },
+  {
+   "id": "D7ieRDTBmFQ",
+   "ch": "horroristMJ",
+   "label": 0,
+   "views": 131,
+   "usual": 1400,
+   "title": "THE SCARIEST NIGHTS #horrorshorts #horror #youtubeshorts"
+  },
+  {
+   "id": "oqTdkH6FowM",
+   "ch": "horroristMJ",
+   "label": 0,
+   "views": 136,
+   "usual": 1400,
+   "title": "माँ के मरने के बाद जो हुआ वो..🔥🖤#horror #shorts #youtubeshorts"
+  },
+  {
+   "id": "5Plyxl4GlM8",
+   "ch": "horroristMJ",
+   "label": 0,
+   "views": 142,
+   "usual": 1400,
+   "title": "रात 12 बजे दरवाज़ा मत खोलना!🔥🖤#shorts #youtubeshorts"
+  },
+  {
+   "id": "ff1SxgCyGoM",
+   "ch": "horroristMJ",
+   "label": 0,
+   "views": 158,
+   "usual": 1400,
+   "title": "स्कूल में 31वाँ बच्चा कौन था? 😱👻 #Shorts #horrorshorts."
+  },
+  {
+   "id": "hCAmG9C5dXs",
+   "ch": "horroristMJ",
+   "label": 0,
+   "views": 160,
+   "usual": 1400,
+   "title": "😱मैं हूँ या मैं हूँ।? 👻 #horrorstories #horror#bhootkikahani #horrorstory"
+  },
+  {
+   "id": "WjgF573Bcz0",
+   "ch": "horroristMJ",
+   "label": 0,
+   "views": 168,
+   "usual": 1400,
+   "title": "Haunted Bus 🖤🔥🔥🔥🔥🥵🤯👻🚌 #bhoot_wala_cartoon #haunted #shorts."
+  },
+  {
+   "id": "74tlytsJKI8",
+   "ch": "horroristMJ",
+   "label": 0,
+   "views": 206,
+   "usual": 1400,
+   "title": "RAAT Ki RANI CHUDEL😱 ? 👻 | Horror Story #horror#horrorstories#bhootkikahani #horrorshorts."
+  },
+  {
+   "id": "4ImbChbLXXI",
+   "ch": "Lovelyhorrorshow_21",
+   "label": 1,
+   "views": 9100000,
+   "usual": 5000,
+   "title": "Bhutiya Grandmother | Horror Stories In Hindi | Khooni Monday | Scary Pumpkin | Horrorstories"
+  },
+  {
+   "id": "xHeLr570auQ",
+   "ch": "Lovelyhorrorshow_21",
+   "label": 1,
+   "views": 2900000,
+   "usual": 5000,
+   "title": "Raat Me Video Mt Dekhna | Horror Stories In Hindi | Khooni Monday | Scary Pumpkin | HorrorStories"
+  },
+  {
+   "id": "xD6BjtG8-Kk",
+   "ch": "Lovelyhorrorshow_21",
+   "label": 1,
+   "views": 78000,
+   "usual": 5000,
+   "title": "Chlisa Sunte Bdl Gyi Ldki | Horror Stories In Hindi | Khooni Monday | Scary Pumpkin | Horrorstories"
+  },
+  {
+   "id": "m59hyhSvrBQ",
+   "ch": "Lovelyhorrorshow_21",
+   "label": 1,
+   "views": 71000,
+   "usual": 5000,
+   "title": "Mumy Ya Chalava | Horror Stories In Hindi | Khooni Monday | Scary Pumpkin | Horrorstories"
+  },
+  {
+   "id": "RkHyqmO9iIk",
+   "ch": "Lovelyhorrorshow_21",
+   "label": 1,
+   "views": 70000,
+   "usual": 5000,
+   "title": "Diwali Pe Black Magic  | Horror Stories In Hindi | Khooni Monday | Scary Pumpkin | Horrorstories"
+  },
+  {
+   "id": "AGZNNic8wk4",
+   "ch": "Lovelyhorrorshow_21",
+   "label": 0,
+   "views": 288,
+   "usual": 5000,
+   "title": "A girl is playing with demon 👿 #shorts #ytshorts #creepy #horrorstories"
+  },
+  {
+   "id": "4EVdDsZazOI",
+   "ch": "Lovelyhorrorshow_21",
+   "label": 0,
+   "views": 341,
+   "usual": 5000,
+   "title": "Is ladki ne aisa kya dek liya 😱 #shorts #ytshorts #creepy #horrorstories"
+  },
+  {
+   "id": "pm-Oug_eZUc",
+   "ch": "Lovelyhorrorshow_21",
+   "label": 0,
+   "views": 362,
+   "usual": 5000,
+   "title": "Jinn ya Bhoot😨 #shorts #ytshorts #creepy #horrorstories"
+  },
+  {
+   "id": "RalVad-AHXg",
+   "ch": "Lovelyhorrorshow_21",
+   "label": 0,
+   "views": 558,
+   "usual": 5000,
+   "title": "Girl Or Ghost? 😱 #Shorts #ytshorts #creepy #demon #horrorstories"
+  },
+  {
+   "id": "afOBq5RuvT8",
+   "ch": "Lovelyhorrorshow_21",
+   "label": 0,
+   "views": 840,
+   "usual": 5000,
+   "title": "Hanumanji ke bhakt kisi se ni Darte☠️ #shorts #ytshorts #creepy #horrorstories"
+  },
+  {
+   "id": "9xU2LY7CmAM",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 9300000,
+   "usual": 11000,
+   "title": "ऑटो रिक्शा वाली चुड़ैल🛺🧟 | bhutiya kahani | bhoot wala cartoon | bhoot ki kahani | #bhutiya #scary"
+  },
+  {
+   "id": "YYerXAj6Eo4",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 555000,
+   "usual": 11000,
+   "title": "कुएं वाली भूतिया दुल्हन😱 | bhutiya kahani #bhootkikahani #bhutiya #bhoot #scary"
+  },
+  {
+   "id": "rS2moYMtilA",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 450000,
+   "usual": 11000,
+   "title": "The Witch of the Locked Classroom 👻 | haunted school | ghost video | horror story"
+  },
+  {
+   "id": "S2HClQ1CHQ4",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 422000,
+   "usual": 11000,
+   "title": "Haunted Doll 🤫😱 | Ghost story | Story of a ghost | #haunted #horror #scary"
+  },
+  {
+   "id": "ATnB1nRO5DU",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 268000,
+   "usual": 11000,
+   "title": "The Scooter Witch🧟🔥| ghost cartoon | ghost cartoon | #haunted #scary"
+  },
+  {
+   "id": "7XAQ_dgTa0I",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 245000,
+   "usual": 11000,
+   "title": "The Red-Eyed Witch🧟☠️ | horror story | ghost video | #horror"
+  },
+  {
+   "id": "savoZv8qdqQ",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 231000,
+   "usual": 11000,
+   "title": "The Lemon Witch 😱☠️ | Horror Story | Ghost Story | #horror #scary"
+  },
+  {
+   "id": "KkDOELAwBlQ",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 168000,
+   "usual": 11000,
+   "title": "भूतिया हवेली😱🔥 नाचती चुड़ैल | bhutiya kahani | bhoot ki kahani | horror story #bhutiya #bhoot #scary"
+  },
+  {
+   "id": "yS1MCkClLe4",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 161000,
+   "usual": 11000,
+   "title": "Found a Witch on the Village Path 👻🌾| Ghost Story | Ghost Cartoon | #ghoststory #ghost #scary"
+  },
+  {
+   "id": "kLurotOctKs",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 132000,
+   "usual": 11000,
+   "title": "The Witch Behind the Temple😱🫣 | ghost story | haunted | horror shorts video | #horror #short"
+  },
+  {
+   "id": "UDJRw_R6wnI",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 120000,
+   "usual": 11000,
+   "title": "“White hand came from the haunted well” 😱 | ghost story | Scary Horror Story"
+  },
+  {
+   "id": "eKJHTs79Vgk",
+   "ch": "Bhoot-Express",
+   "label": 1,
+   "views": 108000,
+   "usual": 11000,
+   "title": "The Mystery of the Closed School 🏫☠️ | Ghost story | Horror cartoon | #ghost #scary #horror"
+  },
+  {
+   "id": "RVZ36BfsB8c",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 2900,
+   "usual": 11000,
+   "title": "The witch in the taxi asked—Am I pretty? 😨 | Horror story | #horror #shorts"
+  },
+  {
+   "id": "acE2FQgHkmg",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 2900,
+   "usual": 11000,
+   "title": "चुड़ैल का रास्ता🧟🔥 horror story | bhutiya kahani | bhoot ki kahani #bhutiya #bhoot #scary"
+  },
+  {
+   "id": "z_eK_m9eeqQ",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 2900,
+   "usual": 11000,
+   "title": "रसोई वाली चुड़ैल😱😡 bhutiya kahani | darawni kahani | bhoot wala #bhootkikahani #bhutiya #horror"
+  },
+  {
+   "id": "WcQD14PrEtk",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 3100,
+   "usual": 11000,
+   "title": "The White Witch of the Cotton Fields 👻🌾 | Ghost Story | Horror Story | #scary #horror #ghost"
+  },
+  {
+   "id": "gU1GE4z2nJQ",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 3100,
+   "usual": 11000,
+   "title": "काली आत्मा 🧟💔 bhutiya kahani | horror story | bhoot ki kahani #bhutiya #bhoot #scary"
+  },
+  {
+   "id": "GRXKWdUiogc",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 3100,
+   "usual": 11000,
+   "title": "The Witch of the Peepal Tree 😱🔥 ghost story | ghost story | horror story #ghost #horror scary"
+  },
+  {
+   "id": "GcE1si2yxN8",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 3200,
+   "usual": 11000,
+   "title": "Filmed witches in the middle of the night😱🤫 | ghost story | haunted cartoon | #haunted #scary #ghost"
+  },
+  {
+   "id": "2jvrLBLZ96Y",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 3200,
+   "usual": 11000,
+   "title": "The Midnight Scooty-Riding Witch😱🛵 | Ghost Story | Haunted | #ghoststories #haunted #scary"
+  },
+  {
+   "id": "hSvi16Vm_As",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 3200,
+   "usual": 11000,
+   "title": "The Mystery of the Mansion Closed for 15 Years 🏚️👻 | ghost story | haunted | #ghostly #scary #ghost"
+  },
+  {
+   "id": "ttStqTsHGe8",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 3200,
+   "usual": 11000,
+   "title": "ग्रहण की रात वाली चुड़ैल 🌑👻 | bhoot wala cartoon | bhutiya kahani | #bhoot #bhutiya #scary"
+  },
+  {
+   "id": "i-ZCWU0o2ek",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 3300,
+   "usual": 11000,
+   "title": "The groom ran away... the bride became a witch 😱👻| ghost story | haunted | #ghoststory #scary #ghost"
+  },
+  {
+   "id": "v12ZCIGWjj4",
+   "ch": "Bhoot-Express",
+   "label": 0,
+   "views": 3300,
+   "usual": 11000,
+   "title": "Karan's death was set for 1:15😱☠️ | ghost story | haunted | #ghoststory #ghost #scary"
+  }
+ ],
+ "removed_by_hand": [
+  "-QnHX6IX2po",
+  "4bsOOSpEU0A",
+  "5TKqSypuEQ8",
+  "6IrqWGAx2aw",
+  "6wyrdo-Prg0",
+  "FQ1GmohPc4g",
+  "FfXhvmXVsoA",
+  "GK6UnmvvROE",
+  "GYcJLIG4Rtc",
+  "HWnwyikzfOQ",
+  "Hp5tm_XDdQE",
+  "HsIti_C_MrU",
+  "ICxAxSJ8BkA",
+  "IygcDJjRPrg",
+  "MiPxKQsphJE",
+  "QZXAYe45NXc",
+  "VAlqeoMgH_0",
+  "W6ADdevojuU",
+  "cUTK_vtflH4",
+  "k6iV5nY4Eig",
+  "m8AYJrFLs_A",
+  "mFwndeCU4TI",
+  "oEneP1Na41s",
+  "oIkPrUDD0-A",
+  "pU8eEIrvsXY",
+  "rI-rhCnufes",
+  "uu2LpqGoi3E",
+  "wfuM4HAJog4",
+  "ywejDHpNgMs"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "id": "hinglish-horror",
+ "name": "hinglish-horror",
+ "language": "hinglish",
+ "genre": "horror",
+ "told": "narration",
+ "creators": [
+  {
+   "handle": "ytshadowpyre11"
+  },
+  {
+   "handle": "ScaryPumpkin"
+  },
+  {
+   "handle": "Taletrekking"
+  },
+  {
+   "handle": "BhootCastYT"
+  },
+  {
+   "handle": "horroristMJ"
+  },
+  {
+   "handle": "WelcomeAI-x7c"
+  },
+  {
+   "handle": "Lovelyhorrorshow_21"
+  },
+  {
+   "handle": "Bhoot-Express"
+  }
+ ],
+ "spread": "Some reached many times more people than their channel usually does, some far fewer, some may be unposted drafts.",
+ "question": "how likely a clip with these words reached many times its channel's usual views rather than staying far under them",
+ "what": "short vertical horror stories told in Hindi",
+ "judge": "claude-opus-5-5",
+ "second": "claude-sonnet-5-5",
+ "trust_auc": 0.7,
+ "bar": {
+  "rule": "percentile",
+  "q": 0.8,
+  "screen_n": 5,
+  "confirm_n": 10,
+  "second_n": 5,
+  "control_gap": 5
+ },
+ "filters": {
+  "most": 12,
+  "look_at": 200,
+  "skip_titles": [
+   "part 2",
+   "part 3",
+   "part 4",
+   "part 5",
+   "part-2",
+   "part-3",
+   "भाग 2",
+   "भाग 3",
+   "live",
+   "trailer",
+   "teaser"
+  ]
+ },
+ "rounds": [
+  3,
+  2
+ ]
+}

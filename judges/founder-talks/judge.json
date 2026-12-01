@@ -1,0 +1,61 @@
+{
+ "rounds": [
+  3,
+  2
+ ],
+ "id": "founder-talks",
+ "name": "2founderclips (the worked example, 1 Dec 2026)",
+ "language": "english",
+ "genre": "business",
+ "told": "dialogue",
+ "judge": "claude-opus-5-5",
+ "second": "claude-sonnet-5-5",
+ "trust_auc": 0.7,
+ "top_views": 10000000,
+ "bar": {
+  "rule": "top_tier",
+  "q": 0.8,
+  "screen_n": 5,
+  "confirm_n": 10,
+  "second_n": 5,
+  "control_gap": 5
+ },
+ "creators": [
+  {
+   "handle": "TheFounderFeedHQ",
+   "look_at": 160,
+   "hit_views": 1200000,
+   "flop_views": 10500,
+   "most": 16
+  },
+  {
+   "handle": "Mytechceo",
+   "look_at": 160,
+   "hit_views": 1000000,
+   "flop_views": 10500,
+   "most": 10
+  },
+  {
+   "handle": "albertatech",
+   "look_at": 160,
+   "hit_views": 4000000,
+   "flop_views": 420000,
+   "most": 10
+  }
+ ],
+ "filters": {
+  "caption_langs": [
+   "en-orig",
+   "en"
+  ],
+  "min_ascii": 0.95,
+  "min_words": 25,
+  "skip_titles": [
+   "sponsor",
+   "collab",
+   "#ad "
+  ]
+ },
+ "control": "SEVEN",
+ "anti_control": "X_NAMES"
+}

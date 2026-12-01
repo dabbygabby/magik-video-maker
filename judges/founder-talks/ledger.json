@@ -1,0 +1,425 @@
+{
+ "runs": [
+  {
+   "run": "confirm_70101",
+   "stage": "confirm",
+   "seed": 70101,
+   "model": "claude-opus-5-5",
+   "n": 10,
+   "at": "",
+   "done": true,
+   "words": {
+    "CEO_F": "241a0dbe9d18efaf",
+    "KEYMAN_F": "262ac784c75e560d",
+    "REWARD_F": "bd0a5873ae065ef8",
+    "SEVEN": "34f1110f0820044d"
+   },
+   "means": {
+    "CEO_F": 67.2,
+    "KEYMAN_F": 64.4,
+    "REWARD_F": 70,
+    "SEVEN": 68
+   }
+  },
+  {
+   "run": "confirm_70202",
+   "stage": "confirm",
+   "seed": 70202,
+   "model": "claude-opus-5-5",
+   "n": 10,
+   "at": "",
+   "done": true,
+   "words": {
+    "CEO5": "ae90f82cd139e849",
+    "RANSOM2": "543e411eabef1f75",
+    "SEVEN": "34f1110f0820044d"
+   },
+   "means": {
+    "CEO5": 66.5,
+    "RANSOM2": 67,
+    "SEVEN": 73.8
+   }
+  },
+  {
+   "run": "confirm_70303",
+   "stage": "confirm",
+   "seed": 70303,
+   "model": "claude-opus-5-5",
+   "n": 10,
+   "at": "",
+   "done": true,
+   "words": {
+    "CEO7": "6827a037ed676d1a",
+    "SEVEN": "34f1110f0820044d"
+   },
+   "means": {
+    "CEO7": 69.9,
+    "SEVEN": 71.6
+   }
+  },
+  {
+   "run": "confirm_70404",
+   "stage": "confirm",
+   "seed": 70404,
+   "model": "claude-opus-5-5",
+   "n": 10,
+   "at": "",
+   "done": true,
+   "words": {
+    "SEVEN": "34f1110f0820044d",
+    "WITNESS_F": "2ff0d638e9fa60fe"
+   },
+   "means": {
+    "SEVEN": 70,
+    "WITNESS_F": 74.5
+   }
+  },
+  {
+   "run": "screen_60101",
+   "stage": "screen",
+   "seed": 60101,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "CUSTOMER": "410adf76c0ed0d51",
+    "JOB": "a820978fef9af49c",
+    "KEYMAN": "95d3a705925ba370",
+    "MADEUP": "6b580f5038a6b61a",
+    "PAYROLL": "8cfdd633c81dcba3",
+    "POST": "a846aaa5ded02d0e",
+    "PURPLE": "6261d512a9cdf09f",
+    "SEVEN": "34f1110f0820044d",
+    "VOTE": "e541e03e8b85205f"
+   },
+   "means": {
+    "CUSTOMER": 50.4,
+    "JOB": 46.6,
+    "KEYMAN": 64.8,
+    "MADEUP": 37.2,
+    "PAYROLL": 49.6,
+    "POST": 56.6,
+    "PURPLE": 46.2,
+    "SEVEN": 71.6,
+    "VOTE": 51.4
+   }
+  },
+  {
+   "run": "screen_60202",
+   "stage": "screen",
+   "seed": 60202,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "BILLION": "698da4a4af762006",
+    "COPY": "ccd792c96c99fb9f",
+    "DEEPFAKE": "fc94f6ed0acaa425",
+    "JOB2": "a37d1964807d319b",
+    "KEYMAN2": "262ac784c75e560d",
+    "ONEPERCENT": "f21b01485a8aa928",
+    "POST2": "7c54067a9511fe2f",
+    "SEVEN": "34f1110f0820044d",
+    "VOTE2": "e48e9eaea474a4d2"
+   },
+   "means": {
+    "BILLION": 39.2,
+    "COPY": 46,
+    "DEEPFAKE": 56.4,
+    "JOB2": 39.8,
+    "KEYMAN2": 73.6,
+    "ONEPERCENT": 55,
+    "POST2": 42.4,
+    "SEVEN": 74.4,
+    "VOTE2": 48.4
+   }
+  },
+  {
+   "run": "screen_60303",
+   "stage": "screen",
+   "seed": 60303,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "CEO": "a2ad64d6894564e5",
+    "COIN": "4e7cc6d47cf3a3f6",
+    "DEEPFAKE2": "713fe186f3aef286",
+    "ONEPERCENT2": "0d5246a5fef2f116",
+    "SOLD": "ae8206644e486bc6",
+    "THERAPIST": "acb5fa7e5a329d0b"
+   },
+   "means": {
+    "CEO": 63,
+    "COIN": 51,
+    "DEEPFAKE2": 46.8,
+    "ONEPERCENT2": 54.4,
+    "SOLD": 40.8,
+    "THERAPIST": 56.8
+   }
+  },
+  {
+   "run": "screen_60404",
+   "stage": "screen",
+   "seed": 60404,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "CEO2": "6d1605db235ac33d",
+    "CEO3": "0d4cb1f672da11eb",
+    "NOTES": "a7b420fcacacfade",
+    "RANSOM": "7a465e30e1070a7c",
+    "REWARD": "b43cc27c244046a0",
+    "THERAPIST2": "3ecf39f2bd3c930c"
+   },
+   "means": {
+    "CEO2": 69.6,
+    "CEO3": 67.4,
+    "NOTES": 59,
+    "RANSOM": 55.2,
+    "REWARD": 70.4,
+    "THERAPIST2": 49.4
+   }
+  },
+  {
+   "run": "screen_60505",
+   "stage": "screen",
+   "seed": 60505,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "RANSOM2": "543e411eabef1f75"
+   },
+   "means": {
+    "RANSOM2": 68.8
+   }
+  },
+  {
+   "run": "screen_60606",
+   "stage": "screen",
+   "seed": 60606,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "AD": "8f7da81c2a8c5c8b",
+    "CEO5": "ae90f82cd139e849",
+    "KEYMAN3": "e932acdddce78234",
+    "RANSOM3": "e5d5c43a5d73b644",
+    "SOLD2": "0aa3fe6f556c0efc"
+   },
+   "means": {
+    "AD": 45.2,
+    "CEO5": 70.4,
+    "KEYMAN3": 56.6,
+    "RANSOM3": 66,
+    "SOLD2": 40.6
+   }
+  },
+  {
+   "run": "screen_60707",
+   "stage": "screen",
+   "seed": 60707,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "ASKAI2": "b709e9a9e00800cb",
+    "ASKAI": "26818daf619e7fae",
+    "CEO7": "6827a037ed676d1a",
+    "RANSOM4": "9b305fd6085902fd",
+    "SHOTGUN": "8d3b5c02335bbe68"
+   },
+   "means": {
+    "ASKAI2": 53.6,
+    "ASKAI": 63.2,
+    "CEO7": 75.4,
+    "RANSOM4": 59.8,
+    "SHOTGUN": 47.6
+   }
+  },
+  {
+   "run": "screen_60808",
+   "stage": "screen",
+   "seed": 60808,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "ASKAI3": "f77c6500f195cf15",
+    "HOSPITAL": "6c6fa616d53d2d05",
+    "PETE": "3bd776a890879d87",
+    "PLANE": "a35b411c141c91e3"
+   },
+   "means": {
+    "ASKAI3": 62,
+    "HOSPITAL": 61.8,
+    "PETE": 52.2,
+    "PLANE": 65.2
+   }
+  },
+  {
+   "run": "screen_60909",
+   "stage": "screen",
+   "seed": 60909,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "HOSPITAL2": "fc845324d51c635c",
+    "PLANE2": "f0fe18c6e7c66022",
+    "PLANE3": "fc8d4acc636a0f04",
+    "RANSOM5": "31e70a87b8311296"
+   },
+   "means": {
+    "HOSPITAL2": 60.2,
+    "PLANE2": 50.6,
+    "PLANE3": 58,
+    "RANSOM5": 58.4
+   }
+  },
+  {
+   "run": "screen_61010",
+   "stage": "screen",
+   "seed": 61010,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "ALIBI": "262c83bde35522ae",
+    "SPY": "9182a73e7e18b334",
+    "WITNESS2": "5e7fddf75edc1efb",
+    "WITNESS": "65eb958259efd393"
+   },
+   "means": {
+    "ALIBI": 52.2,
+    "SPY": 57.4,
+    "WITNESS2": 52.8,
+    "WITNESS": 72.8
+   }
+  },
+  {
+   "run": "second_80101",
+   "stage": "second",
+   "seed": 80101,
+   "model": "claude-sonnet-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "CEO5": "ae90f82cd139e849",
+    "KEYMAN_F": "262ac784c75e560d",
+    "RANSOM2": "543e411eabef1f75",
+    "REWARD_F": "bd0a5873ae065ef8",
+    "SEVEN": "34f1110f0820044d"
+   },
+   "means": {
+    "CEO5": 74.8,
+    "KEYMAN_F": 62,
+    "RANSOM2": 77,
+    "REWARD_F": 81.2,
+    "SEVEN": 70
+   }
+  },
+  {
+   "run": "second_80202",
+   "stage": "second",
+   "seed": 80202,
+   "model": "claude-sonnet-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "CEO7": "6827a037ed676d1a",
+    "PLANE3": "fc8d4acc636a0f04",
+    "PLANE": "a35b411c141c91e3"
+   },
+   "means": {
+    "CEO7": 76.2,
+    "PLANE3": 75.6,
+    "PLANE": 78.2
+   }
+  },
+  {
+   "run": "second_80303",
+   "stage": "second",
+   "seed": 80303,
+   "model": "claude-sonnet-5-5",
+   "n": 5,
+   "at": "",
+   "done": true,
+   "words": {
+    "WITNESS_F": "2ff0d638e9fa60fe"
+   },
+   "means": {
+    "WITNESS_F": 74
+   }
+  },
+  {
+   "run": "screen_90001",
+   "stage": "screen",
+   "seed": 90001,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "2026-12-01T19:08",
+   "done": true,
+   "words": {
+    "SEVEN": "34f1110f0820044d",
+    "WITNESS_F": "2ff0d638e9fa60fe",
+    "REWARD_F": "bd0a5873ae065ef8",
+    "CEO7": "6827a037ed676d1a",
+    "X_ONES": "2694047f2b8cf570",
+    "X_SECOND": "71f70435432257c1",
+    "X_SPANISH": "3b4f716669edb6fb",
+    "X_HALF1": "a560a4fcb9fc01ed",
+    "X_HALF2": "c244719f61e82ac5",
+    "X_NAMES": "bc7ca02c9af8ee58",
+    "X_GTA": "7ee9a7c6b3a5da77"
+   },
+   "means": {
+    "SEVEN": 68,
+    "WITNESS_F": 75.2,
+    "REWARD_F": 73.6,
+    "CEO7": 73.6,
+    "X_ONES": 62.4,
+    "X_SECOND": 46.8,
+    "X_SPANISH": 40,
+    "X_HALF1": 34.4,
+    "X_HALF2": 32.2,
+    "X_NAMES": 44.8,
+    "X_GTA": 42
+   }
+  },
+  {
+   "run": "screen_751767171",
+   "stage": "screen",
+   "seed": 751767171,
+   "model": "claude-opus-5-5",
+   "n": 5,
+   "at": "2026-12-01T19:43:59",
+   "done": true,
+   "words": {
+    "WITNESS_F": "2ff0d638e9fa60fe",
+    "SEVEN": "34f1110f0820044d",
+    "X_NAMES": "bc7ca02c9af8ee58"
+   },
+   "means": {
+    "WITNESS_F": 77.6,
+    "SEVEN": 72,
+    "X_NAMES": 48.8
+   }
+  }
+ ]
+}

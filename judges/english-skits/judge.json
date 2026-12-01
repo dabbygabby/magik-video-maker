@@ -1,0 +1,61 @@
+{
+ "id": "english-skits",
+ "name": "english-skits",
+ "language": "english",
+ "genre": "comedy",
+ "told": "dialogue",
+ "creators": [
+  {
+   "handle": "trycluely"
+  },
+  {
+   "handle": "MercyJAnimation"
+  },
+  {
+   "handle": "MattAndJustus"
+  },
+  {
+   "handle": "sexyishaan"
+  },
+  {
+   "handle": "XirameLama"
+  },
+  {
+   "handle": "Josiah"
+  },
+  {
+   "handle": "programmersarealsohuman5909"
+  }
+ ],
+ "spread": "Some reached many times more people than their channel usually does, some far fewer, some may be unposted drafts.",
+ "question": "how likely a clip with these words reached many times its channel's usual views rather than staying far under them",
+ "what": "short vertical talking clips",
+ "judge": "claude-opus-5-5",
+ "second": "claude-sonnet-5-5",
+ "trust_auc": 0.7,
+ "bar": {
+  "rule": "percentile",
+  "q": 0.8,
+  "screen_n": 5,
+  "confirm_n": 10,
+  "second_n": 5,
+  "control_gap": 5
+ },
+ "filters": {
+  "most": 10,
+  "look_at": 200,
+  "skip_titles": [
+   "sponsor",
+   "collab",
+   "#ad ",
+   "part 2",
+   "part 3",
+   "bts",
+   "behind the scenes"
+  ]
+ },
+ "rounds": [
+  3,
+  2
+ ]
+}

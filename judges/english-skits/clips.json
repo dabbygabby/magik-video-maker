@@ -1,0 +1,592 @@
+{
+ "built_at": "2026-12-01T19:32:52",
+ "creators": [
+  {
+   "creator": "trycluely",
+   "listed": 166,
+   "used": 151,
+   "usual": 238000,
+   "hit_from": 1190000,
+   "flop_to": 79333,
+   "hits": 48,
+   "flops": 26,
+   "taken": 10
+  },
+  {
+   "creator": "MercyJAnimation",
+   "listed": 200,
+   "used": 190,
+   "usual": 31000,
+   "hit_from": 155000,
+   "flop_to": 10333,
+   "hits": 22,
+   "flops": 9,
+   "taken": 9
+  },
+  {
+   "creator": "MattAndJustus",
+   "listed": 200,
+   "used": 190,
+   "usual": 2850000,
+   "hit_from": 14250000,
+   "flop_to": 950000,
+   "hits": 10,
+   "flops": 30,
+   "taken": 10
+  },
+  {
+   "creator": "sexyishaan",
+   "listed": 200,
+   "used": 190,
+   "usual": 4200,
+   "hit_from": 21000,
+   "flop_to": 1400,
+   "hits": 39,
+   "flops": 56,
+   "taken": 10
+  },
+  {
+   "creator": "XirameLama",
+   "listed": 200,
+   "used": 190,
+   "usual": 32000,
+   "hit_from": 160000,
+   "flop_to": 10666,
+   "hits": 27,
+   "flops": 16,
+   "taken": 10
+  },
+  {
+   "creator": "Josiah",
+   "listed": 200,
+   "used": 190,
+   "usual": 4250000,
+   "hit_from": 21250000,
+   "flop_to": 1416666,
+   "hits": 4,
+   "flops": 11,
+   "taken": 4
+  },
+  {
+   "creator": "programmersarealsohuman5909",
+   "listed": 77,
+   "used": 62,
+   "usual": 485500,
+   "hit_from": 2427500,
+   "flop_to": 161833,
+   "hits": 3,
+   "flops": 11,
+   "taken": 3
+  }
+ ],
+ "left_out": {
+  "no captions": 14,
+  "too many words": 8,
+  "a repost": 8,
+  "left out to balance a creator": 16
+ },
+ "clips": [
+  {
+   "id": "3NKW1ISiCKk",
+   "ch": "trycluely",
+   "label": 1,
+   "views": 23000000,
+   "usual": 238000,
+   "title": "Ep 16: Ling Long"
+  },
+  {
+   "id": "34yIgUSmG4U",
+   "ch": "trycluely",
+   "label": 1,
+   "views": 10000000,
+   "usual": 238000,
+   "title": "POV your coworker is from China 😭 -full episodes of startup coming soon"
+  },
+  {
+   "id": "Wp6SvKeW1Bk",
+   "ch": "trycluely",
+   "label": 1,
+   "views": 9600000,
+   "usual": 238000,
+   "title": "Ep 17: you’re no longer the boss favorite person 🥲🥲 rip Brandon"
+  },
+  {
+   "id": "dVhpZOkRfAM",
+   "ch": "trycluely",
+   "label": 1,
+   "views": 7100000,
+   "usual": 238000,
+   "title": "Ep 18: Ling Long is a bad culture fit"
+  },
+  {
+   "id": "5UnimJxvgTA",
+   "ch": "trycluely",
+   "label": 1,
+   "views": 6700000,
+   "usual": 238000,
+   "title": "Ep 19: stealing snacks"
+  },
+  {
+   "id": "6AOigf49H2U",
+   "ch": "trycluely",
+   "label": 1,
+   "views": 6200000,
+   "usual": 238000,
+   "title": "Ep 21: Tim has a drinking problem and Ling Long helps him quit 😭"
+  },
+  {
+   "id": "c6LCyo-Gg0c",
+   "ch": "trycluely",
+   "label": 0,
+   "views": 48000,
+   "usual": 238000,
+   "title": "there's no point in being a good person if you can't meaningfully DO any good"
+  },
+  {
+   "id": "K2oZTfek_OY",
+   "ch": "trycluely",
+   "label": 0,
+   "views": 48000,
+   "usual": 238000,
+   "title": "take a selfie in the cave and I'll personally send an angel check to your startup"
+  },
+  {
+   "id": "rvHO7gn3f7s",
+   "ch": "trycluely",
+   "label": 0,
+   "views": 49000,
+   "usual": 238000,
+   "title": "there's a difference between abusing your advantages and actually doing something impressive with it"
+  },
+  {
+   "id": "xFbt71zRQh4",
+   "ch": "trycluely",
+   "label": 0,
+   "views": 51000,
+   "usual": 238000,
+   "title": "you don't need advice to get to 10k followers, you just need to START"
+  },
+  {
+   "id": "0Yj3FW7xMTo",
+   "ch": "trycluely",
+   "label": 0,
+   "views": 54000,
+   "usual": 238000,
+   "title": "Your Asian parents are LYING to you"
+  },
+  {
+   "id": "czbI0SVlz40",
+   "ch": "trycluely",
+   "label": 0,
+   "views": 54000,
+   "usual": 238000,
+   "title": "build your ego by stacking wins NOW"
+  },
+  {
+   "id": "w55dNPwrLI8",
+   "ch": "MercyJAnimation",
+   "label": 1,
+   "views": 10000000,
+   "usual": 31000,
+   "title": "POV: Corporate Translator: Gettiπg PIP'd 😂 #stickmancomedy #animation #trendingnow"
+  },
+  {
+   "id": "7o7kr_SdrQI",
+   "ch": "MercyJAnimation",
+   "label": 1,
+   "views": 2500000,
+   "usual": 31000,
+   "title": "POV: MANAGERS BE LIKE. 😂 #stickmancomedy #animation #trendingnow"
+  },
+  {
+   "id": "yUlqsr6f4mo",
+   "ch": "MercyJAnimation",
+   "label": 1,
+   "views": 1400000,
+   "usual": 31000,
+   "title": "POV: Wheπ Your Boss Calls You While Oπ Va¢ation. 😂 #stickmancomedy #animation #trendingnow"
+  },
+  {
+   "id": "t4jHylQsIho",
+   "ch": "MercyJAnimation",
+   "label": 1,
+   "views": 680000,
+   "usual": 31000,
+   "title": "POV: Manager Be Like 😂 #stickmancomedy #animation #trendingnow"
+  },
+  {
+   "id": "uScjqT-29vs",
+   "ch": "MercyJAnimation",
+   "label": 0,
+   "views": 6600,
+   "usual": 31000,
+   "title": "POV: Married Life Be Like 😂 #stickmancomedy  #animation #trendingnow"
+  },
+  {
+   "id": "8UMLtNeL4hw",
+   "ch": "MercyJAnimation",
+   "label": 0,
+   "views": 7900,
+   "usual": 31000,
+   "title": "POV: Wheπ Your Face Is Louder Thaπ You Are 😂 #stickmancomedy #animation #trendingnow"
+  },
+  {
+   "id": "XXhIhTUIWc8",
+   "ch": "MercyJAnimation",
+   "label": 0,
+   "views": 8000,
+   "usual": 31000,
+   "title": "POV: Dating In 2026 Be Like 😂 #stickmancomedy #animation #trendingnow"
+  },
+  {
+   "id": "z6HZHHDlFqY",
+   "ch": "MercyJAnimation",
+   "label": 0,
+   "views": 9500,
+   "usual": 31000,
+   "title": "POV: 20 Years Ago I Was 20, 20 Years Later How Old Will I Be? 😂  #stickmancomedy #aniimation"
+  },
+  {
+   "id": "Ev3vdME0M7U",
+   "ch": "MattAndJustus",
+   "label": 1,
+   "views": 34000000,
+   "usual": 2850000,
+   "title": "When you lie for your friend 😅😬😂 #shorts #funny #comedy #friend #dating #relationship"
+  },
+  {
+   "id": "6qhVh-KGapE",
+   "ch": "MattAndJustus",
+   "label": 1,
+   "views": 27000000,
+   "usual": 2850000,
+   "title": "Different water drinkers be like… 😅😑😂 #shorts #funny #comedy #water #drink #sparkle #coconut"
+  },
+  {
+   "id": "3tykE97YXnM",
+   "ch": "MattAndJustus",
+   "label": 1,
+   "views": 26000000,
+   "usual": 2850000,
+   "title": "Fast food in 2025 be like 💰💸😂 #shorts #funny #fastfood #food #date #dating #relationship #love"
+  },
+  {
+   "id": "bUmhIBmh2zg",
+   "ch": "MattAndJustus",
+   "label": 1,
+   "views": 20000000,
+   "usual": 2850000,
+   "title": "Coming out in 2026 be like 😬😳😂 #shorts #funny #comedy #humor #politics #president"
+  },
+  {
+   "id": "LsaVQBNeVFs",
+   "ch": "MattAndJustus",
+   "label": 1,
+   "views": 19000000,
+   "usual": 2850000,
+   "title": "College back then vs now 😳😑😂 #shorts #funny #comedy #college #economy #2026 #university #money"
+  },
+  {
+   "id": "9IN3yQ40vKU",
+   "ch": "MattAndJustus",
+   "label": 1,
+   "views": 18000000,
+   "usual": 2850000,
+   "title": "When you’re in the honeymoon phase… ❤️😅😂 #shorts #youtubeshorts #love #comedy #funny #dating"
+  },
+  {
+   "id": "Rk2UCSzHQAc",
+   "ch": "MattAndJustus",
+   "label": 1,
+   "views": 15000000,
+   "usual": 2850000,
+   "title": "Day in the life of Trump 🇺🇸😭😂 #shorts #funny #comedy #president #usa #america #humor #politics"
+  },
+  {
+   "id": "evAyE7aMu9o",
+   "ch": "MattAndJustus",
+   "label": 1,
+   "views": 15000000,
+   "usual": 2850000,
+   "title": "When your name is Jeffery Epstein 😅😭😂 #shorts #funny #comedy #politics #political #name #awkward"
+  },
+  {
+   "id": "lhmb0hklAbA",
+   "ch": "MattAndJustus",
+   "label": 0,
+   "views": 539000,
+   "usual": 2850000,
+   "title": "When A.I. steals your job 🤖😭😂 #funny #comedy #robot #ai #tesla #artificialintelligence #humor"
+  },
+  {
+   "id": "NOabcw29xpU",
+   "ch": "MattAndJustus",
+   "label": 0,
+   "views": 549000,
+   "usual": 2850000,
+   "title": "When you don’t listen to your girlfriend 😳😅😂 #shorts #funny #comedy #humor #horror #scary #dating"
+  },
+  {
+   "id": "W1_AOXw125I",
+   "ch": "MattAndJustus",
+   "label": 0,
+   "views": 556000,
+   "usual": 2850000,
+   "title": "The Rat who started the Hantavirus 😅🤪😂 #shorts #podcast #rat #funny #comedy #humor #interview"
+  },
+  {
+   "id": "vJBVOaxZw7Q",
+   "ch": "MattAndJustus",
+   "label": 0,
+   "views": 599000,
+   "usual": 2850000,
+   "title": "Erika Kirk does ASMR 🇺🇸😳😂 #shorts #funny #comedy #asmr #humor #politics #religion"
+  },
+  {
+   "id": "DgEK5f1dd_U",
+   "ch": "MattAndJustus",
+   "label": 0,
+   "views": 606000,
+   "usual": 2850000,
+   "title": "If your bro acted like your girlfriend 😤😳😂 #shorts #funny #bro #dating #friend #homie #girlfriend"
+  },
+  {
+   "id": "3gO9v2lmUQA",
+   "ch": "MattAndJustus",
+   "label": 0,
+   "views": 609000,
+   "usual": 2850000,
+   "title": "When you make yourself at home 😅😳😂 #shorts #funny #comedy #home #house #friend #friendship"
+  },
+  {
+   "id": "Y5Ho-zkKAjg",
+   "ch": "MattAndJustus",
+   "label": 0,
+   "views": 617000,
+   "usual": 2850000,
+   "title": "Matt & Justus are doing stand up tonight and tomorrow in Seattle at Emerald City Comedy Club!"
+  },
+  {
+   "id": "112GR3ILICw",
+   "ch": "MattAndJustus",
+   "label": 0,
+   "views": 659000,
+   "usual": 2850000,
+   "title": "When the acting is too good 😅😭😂 #shorts #funny #comedy #humor #acting #actor"
+  },
+  {
+   "id": "TNIFVc64tVY",
+   "ch": "MattAndJustus",
+   "label": 0,
+   "views": 677000,
+   "usual": 2850000,
+   "title": "When you’re too comfortable with your bro 😅😬😂 #shorts #funny #comedy #bro #friend #bestfriend"
+  },
+  {
+   "id": "v8lxWhJUG20",
+   "ch": "sexyishaan",
+   "label": 1,
+   "views": 739000,
+   "usual": 4200,
+   "title": "How men focus on the wrong part of the argument #skits"
+  },
+  {
+   "id": "irLBffYjflM",
+   "ch": "sexyishaan",
+   "label": 1,
+   "views": 609000,
+   "usual": 4200,
+   "title": "How brown boys abbreviate their names #skit"
+  },
+  {
+   "id": "LCQvsYOv97I",
+   "ch": "sexyishaan",
+   "label": 1,
+   "views": 581000,
+   "usual": 4200,
+   "title": "POV: ur on a date with a startup founder #skit"
+  },
+  {
+   "id": "r3hwZR9xanY",
+   "ch": "sexyishaan",
+   "label": 1,
+   "views": 207000,
+   "usual": 4200,
+   "title": "How guys soft launch a break up #skits"
+  },
+  {
+   "id": "nbQ7YW2QZBQ",
+   "ch": "sexyishaan",
+   "label": 1,
+   "views": 129000,
+   "usual": 4200,
+   "title": "Bay Area high schools are harder than college #shorts"
+  },
+  {
+   "id": "-1FNdT_QcTE",
+   "ch": "sexyishaan",
+   "label": 0,
+   "views": 26,
+   "usual": 4200,
+   "title": "Adultmaxxing episode 1"
+  },
+  {
+   "id": "kPsn8yWGmEo",
+   "ch": "sexyishaan",
+   "label": 0,
+   "views": 52,
+   "usual": 4200,
+   "title": "POV: dating in the Bay Area"
+  },
+  {
+   "id": "aSQ2pbombAc",
+   "ch": "sexyishaan",
+   "label": 0,
+   "views": 59,
+   "usual": 4200,
+   "title": "POV: white washed brown boys"
+  },
+  {
+   "id": "WVLEfQxJjX4",
+   "ch": "sexyishaan",
+   "label": 0,
+   "views": 70,
+   "usual": 4200,
+   "title": "POV: you hang with ur guy friend"
+  },
+  {
+   "id": "TRLW7grJK4k",
+   "ch": "sexyishaan",
+   "label": 0,
+   "views": 78,
+   "usual": 4200,
+   "title": "POV: hanging with ur guy friend"
+  },
+  {
+   "id": "qbQhLjxh4rY",
+   "ch": "XirameLama",
+   "label": 1,
+   "views": 28000000,
+   "usual": 32000,
+   "title": "Xbox VS. PlayStation 😅 #comedy #xbox #pov #playstation #relatable #skit #funny #shorts"
+  },
+  {
+   "id": "PFYMZGbFWXw",
+   "ch": "XirameLama",
+   "label": 1,
+   "views": 14000000,
+   "usual": 32000,
+   "title": "when you forget your anniversary 😰 #comedy #couple #relatable #skit #comedy #funny #shorts #pov"
+  },
+  {
+   "id": "3m8aB0SiKBA",
+   "ch": "XirameLama",
+   "label": 0,
+   "views": 4400,
+   "usual": 32000,
+   "title": "#relatable #funny #shorts #pov #comedy #story"
+  },
+  {
+   "id": "ViVaVJf7nlo",
+   "ch": "XirameLama",
+   "label": 0,
+   "views": 6200,
+   "usual": 32000,
+   "title": "#relatable #funny #shorts #pov #comedy #story"
+  },
+  {
+   "id": "yjPs-Hm-sDo",
+   "ch": "Josiah",
+   "label": 1,
+   "views": 30000000,
+   "usual": 4250000,
+   "title": "These names are all real. 😭🤦‍♂️#skit #funny #comedy #babynames #skits #shorts"
+  },
+  {
+   "id": "mdgzIsVBISk",
+   "ch": "Josiah",
+   "label": 1,
+   "views": 26000000,
+   "usual": 4250000,
+   "title": "Do you think he survived? 😭✈️ #skit #funny #comedy #airplane #skits #shorts"
+  },
+  {
+   "id": "OatrOehpSxQ",
+   "ch": "Josiah",
+   "label": 1,
+   "views": 26000000,
+   "usual": 4250000,
+   "title": "@Lando Kalriz is the best customer🤣💀#shorts #skit #skits #funny #comedy #mcdonalds #fastfood #🍔"
+  },
+  {
+   "id": "yj9vhs7PwSw",
+   "ch": "Josiah",
+   "label": 1,
+   "views": 25000000,
+   "usual": 4250000,
+   "title": "I’d turn to the dark side so fast. 😭 #skit #funny #comedy #starwars #disneyworld #skits"
+  },
+  {
+   "id": "B-mMfbUGHdE",
+   "ch": "Josiah",
+   "label": 0,
+   "views": 772000,
+   "usual": 4250000,
+   "title": "What game are they playing?🍞🎮#skit #funny #comedy #videogames #skits #gamerlife #videogamememes #snl"
+  },
+  {
+   "id": "usja8EApdak",
+   "ch": "Josiah",
+   "label": 0,
+   "views": 1000000,
+   "usual": 4250000,
+   "title": "Uno = Friendship ruined. 💀🤦 #skit #funny #comedy #uno #competitive #skits #funnyskits #shorts"
+  },
+  {
+   "id": "HkXAXvOkIco",
+   "ch": "Josiah",
+   "label": 0,
+   "views": 1100000,
+   "usual": 4250000,
+   "title": "You see how this looks, right? #skit #funny #comedy #algorithm #skits #shorts #relatable"
+  },
+  {
+   "id": "vlM1_BVemn0",
+   "ch": "programmersarealsohuman5909",
+   "label": 1,
+   "views": 2700000,
+   "usual": 485500,
+   "title": "Overpaid AI researcher."
+  },
+  {
+   "id": "1_rSrkXovOk",
+   "ch": "programmersarealsohuman5909",
+   "label": 1,
+   "views": 2500000,
+   "usual": 485500,
+   "title": "Vibe Coding with AI in 2025"
+  },
+  {
+   "id": "OFwIxn_k8UA",
+   "ch": "programmersarealsohuman5909",
+   "label": 0,
+   "views": 70000,
+   "usual": 485500,
+   "title": "90s Kid predicts Apple Vision Pro"
+  },
+  {
+   "id": "tLA6RnkRyhQ",
+   "ch": "programmersarealsohuman5909",
+   "label": 0,
+   "views": 85000,
+   "usual": 485500,
+   "title": "*Next-door Tech CEO*"
+  }
+ ],
+ "removed_by_hand": [
+  "3deiv5Ozmvk",
+  "OqA6K5hh1s8",
+  "WJ_XzS9MD3w",
+  "dyIGnXJjp1E"
+ ]
+}

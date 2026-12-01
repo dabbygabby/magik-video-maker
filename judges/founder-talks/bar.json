@@ -1,0 +1,37 @@
+{
+ "at": "2026-12-01T19:43:32",
+ "fingerprint": "64861fc1a46a5801",
+ "rule": {
+  "rule": "top_tier",
+  "q": 0.8,
+  "screen_n": 5,
+  "confirm_n": 10,
+  "second_n": 5,
+  "control_gap": 5
+ },
+ "judge": "claude-opus-5-5",
+ "second": "claude-sonnet-5-5",
+ "lines": {
+  "claude-opus-5-5": 68,
+  "claude-sonnet-5-5": 62
+ },
+ "vote": {
+  "claude-opus-5-5": true,
+  "claude-sonnet-5-5": true
+ },
+ "why_not": {
+  "claude-opus-5-5": [],
+  "claude-sonnet-5-5": []
+ },
+ "passing": {
+  "claude-opus-5-5": {
+   "hits": 7,
+   "flops": 3
+  },
+  "claude-sonnet-5-5": {
+   "hits": 8,
+   "flops": 2
+  }
+ },
+ "trust_auc": 0.7
+}
