@@ -1,0 +1,42 @@
+{
+ "title": "<3-5 word title>",
+ "topic": "<Topic as on the card, e.g. Projectile>",
+ "chapter": "<site chapter slug, e.g. motion-in-a-plane>",
+ "sheet": "<free sheet slug on alphaphysics.online, e.g. projectile-motion>",
+ "kind": "exam",
+ "wrong_belief": "<what most people wrongly think, in one line>",
+ "caption": "<Topic> ki free sheet, link bio mein.",
+ "pinned_comment": "<Topic> ki free sheet, link bio mein.",
+ "voices": {"didi": null, "bittu": null},
+ "parts": [
+  {
+   "part": 1,
+   "scenes": [
+    {
+     "id": "p1s1",
+     "lines": [
+      {"speaker": "didi", "beat": "problem", "hinglish": "<Bittu is stuck on something everyday; said in Didi's words, picture already moving>", "devanagari": ""},
+      {"speaker": "bittu", "beat": "try", "hinglish": "<Bittu's short line: he acts on the wrong belief>", "devanagari": ""},
+      {"speaker": "didi", "beat": "try", "hinglish": "<it gets worse; what we see go wrong>", "devanagari": ""}
+     ]
+    },
+    {
+     "id": "p1s2",
+     "lines": [
+      {"speaker": "didi", "beat": "send", "hinglish": "Ye us dost ko bhejo jo sochta hai <wrong belief>.", "devanagari": ""},
+      {"speaker": "didi", "beat": "fix", "hinglish": "<what Didi sees: the physics, picture first, English physics words>", "devanagari": ""},
+      {"speaker": "didi", "beat": "fix", "hinglish": "<why it works, one step at a time>", "devanagari": ""},
+      {"speaker": "didi", "beat": "formula", "hinglish": "<the one formula, after the picture made it obvious; this beat at most 10 s>", "devanagari": ""}
+     ]
+    },
+    {
+     "id": "p1s3",
+     "lines": [
+      {"speaker": "bittu", "beat": "payoff", "hinglish": "<Bittu tries again and wins; his short happy line>", "devanagari": ""},
+      {"speaker": "didi", "beat": "sheet", "hinglish": "<Topic> ki free sheet, link bio mein.", "devanagari": ""}
+     ]
+    }
+   ]
+  }
+ ]
+}

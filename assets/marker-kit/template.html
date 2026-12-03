@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<title>{{TITLE}}</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family:'ReelHand'; src:url('assets/fonts/Caveat.ttf'); font-weight:400 700; }
+@font-face { font-family:'ReelCaption'; src:url('assets/fonts/Poppins-ExtraBold.ttf'); font-weight:800; }
+{{KITCSS}}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="1080" data-height="1920">
+  <audio id="voice" class="clip" src="assets/audio.wav" data-start="0" data-duration="{{DUR}}" data-volume="1"></audio>
+  <div id="stage"></div>
+  <div id="cards"></div>
+  <div id="caps"></div>
+</div>
+<script>
+const WORDS = {{WORDS}};
+const LINES = {{LINES}};
+const DUR = {{DUR}};
+const SEED = {{SEED}};
+{{KITJS}}
+
+// ================= scenes.js =================
+{{SCENES}}
+
+finish();
+</script>
+</body></html>
