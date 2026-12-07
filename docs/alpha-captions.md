@@ -100,3 +100,122 @@ HC Verma Ch 5. Free sheet "Tension in strings and pulleys", link in bio.
 #physics #jee #jeemains #neet #hcverma #lawsofmotion #tension #physicsreels #class11physics
 ```
 Pinned: `Atwood machine: 2 kg aur 3 kg → T = 24 N. Kaise? Sheet mein hai 👀`
+
+## The snapping thread (Hinglish) · work/alpha-thread/out/thread.mp4
+
+```
+Ye dhaaga sirf 7 N jhel sakta hai… 1 kg latkao, TOOT GAYA 😱
+Par table pe block rakho, to wahi 1 kg latakne par bhi nahi toota! Sirf 5 N.
+2 kg pe 6.7 N… bach gaya. 3 kg pe 7.5 N… TOOT GAYA!
+Bhaari block = zyada tension, par kabhi 10 N tak nahi.
+
+Free sheet "Tension in strings and pulleys", link in bio.
+
+#physics #jee #jeemains #neet #lawsofmotion #tension #hcverma #physicsreels
+```
+
+## Three robots chasing (Hinglish) · work/alpha-chase/out/chase.mp4
+
+```
+Teen robot, har ek agle ka peecha… kab milenge? 🤖🤖🤖
+3 s? Kabhi nahi? Sirf 2 second, aur bilkul beech mein!
+
+A seedha B ki taraf 1 m/s se. B ka bhi aadha hissa (0.5 m/s) A ki taraf.
+To doori har second 1.5 m kam: 3 m ÷ 1.5 = 2 s. Aur har robot chala sirf 2 m!
+
+Free sheet "Relative velocity", link in bio.
+
+#physics #jee #jeemains #neet #hcverma #relativevelocity #kinematics #physicsreels
+```
+
+## The glass-breaking catapult (Hinglish) · work/alpha-glass/out/glass.mp4
+
+```
+Ye kaanch sirf 1.5 m/s jhel sakta hai… spring wala block todega? 🪟💥
+1 spring: 1.0 m/s, bach gaya.
+2 springs, ek kheenche ek dhakele… cancel? NAHI. 1.73 m/s, TOOT GAYA!
+Khinchi spring wapas kheenchti hai, dabi spring wapas dhakelti hai: dono ek hi taraf. 10 N + 20 N = 30 N.
+(Aur haan… physics lab ki khidki thi 😬)
+
+Free sheet "Spring force and combinations", link in bio.
+
+#physics #jee #jeemains #neet #hcverma #springs #shm #physicsreels #class11physics
+```
+
+## Tunnel through the Earth (Hinglish) · work/alpha-tunnel/out/tunnel.mp4
+
+```
+Ye scale kharab nahi hai 👀
+60 kg ka weight, scale pe 30. Capsule Earth ke andar 25,000 km/h se gir raha hai, gravity har second badal rahi hai… par needle hilti hi nahi. Kyun?
+
+Gravity hamesha centre ki taraf hai. Uske do hisse karo: ek tunnel ke saath, ek deewar ki taraf.
+Tunnel wala hissa badalta rehta hai. Deewar wala? Waisa ka waisa, kyunki centre tunnel se hamesha utna hi door hai.
+Wall ka push = aadha weight. Tunnel mein kahin bhi.
+
+(Maan lo Earth andar se ek jaisi hai, no friction, no air.)
+
+Free sheet, link in bio.
+
+#physics #jee #jeemains #neet #hcverma #gravitation #physicsreels #class11physics
+```
+
+## Stacked-ball drop (English) · work/alpha-balls/out/balls.mp4
+
+YouTube title: `Drop two balls together. The small one goes 9 times higher. Why?`
+On YouTube (posted 7 Dec 2026): https://youtube.com/shorts/RlwW6A1vqaI
+
+```
+Two balls, dropped together from 1 metre. How high does the small one bounce? 🏀
+Most people say 1 m. It goes almost 9.
+
+The big ball hits the floor first and comes back up at speed v.
+The small ball is still coming down at v. So they meet at 2v.
+A bounce keeps that speed, so the small ball leaves the big ball at 2v. But the big ball is moving up at v too. Total: 3v.
+3 times the speed = 9 times the height.
+
+(Big ball much heavier than the small one, bounces taken as elastic.)
+
+Free physics sheets, link in bio.
+
+#physics #jee #jeemains #neet #collisions #momentum #hcverma #physicsreels #class11physics
+```
+
+## The shell that bursts mid-air (English) · work/alpha-shell/out/shell.mp4
+
+YouTube title: `A shell breaks in two mid-air. Where do the pieces land?`
+On YouTube (posted 7 Dec 2026): https://youtube.com/shorts/YkFfxyOIYnM
+
+```
+This shell is aimed at a flag 40 m away. At the top, it breaks into two equal pieces. One falls straight down. Where does the other land? 💥
+Not on the flag. At 60 m, 20 m past it. And both pieces land at the same moment.
+
+The blast pushes one piece back and the other forward, equally hard.
+So the point exactly between them feels nothing. It keeps flying the old path.
+That point is the centre of mass, and it still lands on the flag.
+One piece 20 m short, so the other 20 m past.
+
+Free sheet "Centre of mass", link in bio.
+
+#physics #jee #jeemains #neet #centreofmass #projectilemotion #hcverma #physicsreels #class11physics
+```
+
+## Two cans and a gap (English) · work/alpha-cans/out/cans.mp4
+
+YouTube title: `Hollow can vs full can: which one is faster?`
+On YouTube (posted 7 Dec 2026): https://youtube.com/shorts/ghgVMo-_fts
+
+```
+Two cans. Same size, same weight. One is hollow, one is full. Which one rolls faster? 🥫
+Only the fast one clears the gap. The full one wins.
+
+Both start with the same energy. But a rolling can has to spin too.
+Hollow can: all the weight sits far from the centre, so half its energy goes into spin.
+Full can: the weight sits closer in, so spin takes only a third.
+More energy left for speed. And speed clears the gap.
+
+Weight does not matter. Where the weight sits does.
+
+Free sheet "Rolling without slipping", link in bio.
+
+#physics #jee #jeemains #neet #rotationalmotion #momentofinertia #hcverma #physicsreels #class11physics
+```
