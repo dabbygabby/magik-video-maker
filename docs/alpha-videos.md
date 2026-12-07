@@ -1,7 +1,8 @@
 # Alpha Physics videos and their free sheets
 
 Every video ends on "free sheet, link in bio", so each needs a sheet on alphaphysics.online (`lib/guides.ts` in
-~/Developer/alpha; notes source in `~/Desktop/Dabral sir physics/notes/`). Status as of 5 Dec 2026.
+~/Developer/alpha; notes source in `~/Desktop/Dabral sir physics/notes/`). Status as of 5 Dec 2026. From 5 Dec every reel is intuition-first, story-led and has no "send to a friend" line;
+the springs and pulley reels were remade on that brief (catapult, snapping thread).
 
 ## The Blender videos (4-5 Dec 2026)
 
@@ -15,6 +16,13 @@ Every video ends on "free sheet, link in bio", so each needs a sheet on alphaphy
 | Lift coin drop (HC Verma 3) | work/alpha-lift/out/lift_coin_v2.mp4 | Hinglish | Relative velocity in 1D | **Relative motion in a lift (on the site, 5 Dec)** |
 | Two springs + block (HC Verma 5-E2) | work/alpha-springs/out/springs.mp4 | Hinglish | Spring-mass system | **Spring force and combinations (on the site, 5 Dec)** |
 | String tension over a pulley (HC Verma 5-E13) | work/alpha-pulley/out/pulley.mp4 | Hinglish | Blocks, strings and pulleys | **Tension in strings and pulleys (on the site, 5 Dec)** |
+| The snapping thread (tension, remake) | work/alpha-thread/out/thread.mp4 | Hinglish | Blocks, strings and pulleys | Tension in strings and pulleys (on the site) |
+| Three robots chasing (pursuit) | work/alpha-chase/out/chase.mp4 | Hinglish | Relative velocity 2D | Relative velocity in two dimensions (on the site) |
+| The glass-breaking catapult (springs, remake) | work/alpha-glass/out/glass.mp4 | Hinglish | Spring-mass system | Spring force and combinations (on the site) |
+| Tunnel through the Earth (chord tunnel, wall force mg/2) | work/alpha-tunnel/out/tunnel.mp4 | Hinglish | Acceleration due to gravity and its variation | none on this topic; the end card shows Orbital and escape speed |
+| Stacked-ball drop (small ball on a big ball, 1 m to almost 9 m) | work/alpha-balls/out/balls.mp4 | English (plain narrator, new hook shape, 7 Dec) | Collisions | none on this topic; the end card says "Free physics sheets" |
+| The shell that bursts mid-air (aimed at a flag 40 m away, one piece lands at 20 m, the other at 60 m, the centre of mass on the flag) | work/alpha-shell/out/shell.mp4 | English (plain narrator, 7 Dec shape) | Centre of mass | centre-of-mass |
+| Two cans and a gap (hollow against full, same size and weight; only the full one clears the gap) | work/alpha-cans/out/cans.mp4 | English (plain narrator, 7 Dec shape) | Rolling, moment of inertia | rolling-without-slipping |
 
 Superseded: work/alpha-lift/out/lift_coin.mp4 (feet, equations; replaced by v2 on the creator's feedback),
 work/alpha-cannon/out/newtons_cannon_eevee.mp4 (a silent EEVEE render-time test).
