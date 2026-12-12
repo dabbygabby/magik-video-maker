@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import library_reuse, rulebook, story_length, styles
+from reelgen import library_reuse, look_drawing, rulebook, story_length, styles
 from reelgen.job import StageError
 from reelgen.llm import LLM
 from reelgen.scriptgen import make_script, polish_flow, punch_up
@@ -106,7 +106,7 @@ def _run_bible(raw: dict[str, Any], cfg: dict, note: str | None) -> None:
         story_reuse.reuse_bible(raw, cfg, transcript, note, _previous(raw, "bible") if note else None)
         _name_story(raw)
         return
-    llm = LLM(cfg, stories.story_dir(story_id) / "llm")
+    llm = LLM(look_drawing.apply(cfg, raw.get("look")), stories.story_dir(story_id) / "llm")
     bible = llm.ask("s4_bible", {
         "house_style": styles.section(raw["look"], "House style"), "title": title,
         "transcript": transcript, "part_label": "the whole story", "part_start": "00:00",

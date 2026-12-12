@@ -71,7 +71,7 @@ def stub(monkeypatch):
     monkeypatch.setattr(poses, "LLM", FakeLLM)
     seen = {"validate": [], "geom": []}
 
-    def validate_svg(text, viewbox=(600, 900)):
+    def validate_svg(text, viewbox=(600, 900), limits=None):
         seen["validate"].append(tuple(viewbox))
         return ["comment found"] if "<!--bad-->" in text else []
 

@@ -119,7 +119,7 @@ def env(monkeypatch):
     job.write_json("select.json", {"start": 3.0, "end": 9.0, "title": "T", "part_label": "PART 1",
                                    "segments": [{"start": 3, "end": 4, "text": "hello"}]})
     svgkit = types.ModuleType("reelgen.svgkit")
-    svgkit.validate_svg = lambda t: [] if t.endswith("ok'/>") or "ok" in t else ["missing #head"]
+    svgkit.validate_svg = lambda t, **kw: [] if t.endswith("ok'/>") or "ok" in t else ["missing #head"]
     svgkit.parts_info = lambda t: {"pivots": {"arm-l": [1, 2]}, "accessories": ["moustache"], "bytes": len(t)}
     pre = types.ModuleType("reelgen.preview")
     pre.measure_svgs = lambda cfg, svgs: {k: {"bbox": [0, 0, 10, 10], "parts": {}} for k in svgs}

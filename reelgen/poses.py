@@ -9,6 +9,7 @@ from pathlib import Path
 
 from rich.console import Console
 
+from reelgen import look_drawing
 from reelgen.job import StageError
 from reelgen.llm import LLM
 from reelgen.preview import geometry_problems, measure_svgs, render_pose_sheets
@@ -83,6 +84,7 @@ def ensure_poses(bible_path: Path, cfg: dict, poses=DEFAULT_POSES, characters=No
     bible_path = Path(bible_path).resolve()
     bdir = bible_path.parent
     bible = json.loads(bible_path.read_text(encoding="utf-8"))
+    cfg = look_drawing.apply_bible(cfg, bible)   # a rich look's prompt lines, references and limits (0055)
     for p in poses:
         if p not in POSES or p == "standing":
             raise ValueError(f"unknown pose {p!r}; choose from {', '.join(k for k in POSES if k != 'standing')}")
@@ -127,7 +129,7 @@ def ensure_poses(bible_path: Path, cfg: dict, poses=DEFAULT_POSES, characters=No
 
         def validate(data):
             attempts["n"] += 1
-            probs = validate_svg(data["svg"], viewbox=vb) + drag_problems(data["svg"], vb)
+            probs = validate_svg(data["svg"], viewbox=vb, limits=look_drawing.limits(cfg)) + drag_problems(data["svg"], vb)
             if not probs:
                 m = measure_svgs(cfg, {c["id"]: data["svg"]}, {c["id"]: vb})[c["id"]]
                 probs = geometry_problems(m, viewbox=vb, min_fill=spec["min_fill"])

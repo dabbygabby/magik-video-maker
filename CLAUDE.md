@@ -436,6 +436,16 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > end), and a keyword ask leads the caption and is the pinned comment. A channel only gives defaults (`defaults.goal`,
 > `goals`, `offers`). The scoreboard keeps sends per 1,000; the creator sets up the DM tool.
 
+> Decided 2026-12-12 (rich illustrated looks, ADR 0055): a look whose style.json says `"drawing": "rich"` (first:
+> `ink_horror`, TheRedRiverr's test look, from the 12 Dec design study) is drawn as a semi-realistic illustration: real
+> proportions and faces, inked outlines, cel shading by one named light, detailed places, fog and grain. The prompt files
+> stay as they are: `prompts/variants/rich.yaml` swaps their flat-style lines for such a story (`LLM.render_prompt`,
+> `reelgen/look_drawing.py`, applied in `story_cfg`), drawings from a brief see the look's reference frames, every
+> drawing call gets high effort and 64k tokens, the checks allow filters, clip paths, masks and patterns and bigger files
+> (`svgkit.RICH`; effects hoisted into one root `<defs>`), and `"hose": false` keeps drawn limbs (no rubber-hose rig).
+> Flat looks are unchanged. Demo: `scripts/look_demo.py`. A rich look's close-ups may zoom to 6x. First whole story:
+> Bhangarh "Barahvaan Haath" (12 Dec), 27.7 min from locked words against 14.8 min flat; the posts will judge it.
+
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search
 > words) and a `pinned_comment` (rule `room.share-moments`, rulebook v23); stories have a `mechanic` (none | spot_it |

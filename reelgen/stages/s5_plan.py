@@ -2180,7 +2180,8 @@ def series_ctx(job: Job, cfg: dict, bible: dict, wdata: dict, envelope: dict, pa
         # series mode draws sets from the design kit's angles; a setting without them would be improvised by the
         # model in the old style, so it can't be used until its angles are drawn
         drawn_settings={st["id"] for st in bible["settings"] if st.get("angles")},
-        zoom_max=max(staging.ZOOM_LIMIT.values()),
+        # a rich look's close-ups may zoom further (look_drawing, decision 0055)
+        zoom_max=max(*staging.ZOOM_LIMIT.values(), float(cfg.get("framing_zoom_max") or 0)),
         prop_geo=prop_staging.prop_geometry(bible),
         jointed={c["id"] for c in bible["characters"] if rigmod.hose_file(c)},
         names={c["id"]: [n for n in str(c.get("name") or "").split() if n] for c in bible["characters"]},

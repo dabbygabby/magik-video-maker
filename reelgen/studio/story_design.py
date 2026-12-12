@@ -14,7 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import appeal, camera_angles, camera_height, character_demo, design, poses, prop_angles, styles, views
+from reelgen import appeal, camera_angles, camera_height, character_demo, design, look_drawing, poses, prop_angles, styles, views
 from reelgen import rig as rigmod
 from reelgen import rig_convert, scriptgen
 from reelgen.job import StageError
@@ -309,7 +309,7 @@ def _draw_character(bp: Path, cfg: dict, llm: LLM, bible: dict, c: dict, note: s
     """Draw one character's front with Claude, save it and forget the extras that were drawn from the old front."""
     cid = c["id"]
     info = {k: v for k, v in c.items() if k not in CARRIED}
-    info["rig_requirements"] = design._EXTRA_RIG_TEXT
+    info["rig_requirements"] = design.extra_rig_text(cfg)
     if note:
         info["change_request"] = note
     variables = {"character": info, "style": bible["style"], "mood": (bible.get("story") or {}).get("mood", "")}
@@ -590,6 +590,7 @@ def _draw_fronts(raw: dict[str, Any], cfg: dict, note: str | None, targets: list
     "name: error" for each that failed. on_drawn(id) runs as each one is saved."""
     bp = stories.abs_path(raw["bible"])
     bdir, bible = bp.parent, design._load(bp)
+    cfg = look_drawing.apply_bible(cfg, bible)   # a rich look's prompt lines, references and limits (0055)
     n = len(targets)
     look = _traced_look(raw) if fresh else None
     word = "Copying" if not fresh else ("Building" if look else "Drawing")
@@ -761,6 +762,7 @@ def _plan_kit(raw: dict[str, Any], cfg: dict, note: str | None, bp: Path, bible:
     if not isinstance(script, dict):
         raise ValueError("Write the script first")
     old_plan = stories.read_json(bdir / PLAN_FILE)
+    cfg = look_drawing.apply_bible(cfg, bible)
     llm = LLM(cfg, bdir / "llm")
     heights_on = scriptgen.rule_on(scriptgen.strengths_of(cfg), camera_height.RULE)
     validate = plan_validator(bible)

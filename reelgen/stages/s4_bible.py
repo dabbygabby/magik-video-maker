@@ -8,6 +8,7 @@ from pathlib import Path
 
 from rich.console import Console
 
+from reelgen import look_drawing
 from reelgen.config import ROOT
 from reelgen.job import Job, StageError, rel
 from reelgen.llm import LLM
@@ -189,7 +190,7 @@ def _reuse(job: Job, cfg: dict, say) -> None:
         if not f.exists():
             raise StageError(f"reused bible is missing {f}")
         text = f.read_text()
-        probs = validate_svg(text)
+        probs = validate_svg(text, limits=look_drawing.limits(look_drawing.apply_bible(cfg, bible)))
         if probs:
             raise StageError(f"reused SVG {c['id']} is invalid: " + "; ".join(probs))
         shutil.copyfile(f, cdir / f"{c['id']}.svg")
@@ -232,6 +233,8 @@ def run(job: Job, cfg: dict) -> None:
 
     from reelgen import styles
     style_name = job.extra.get("style") or cfg.get("style_direction") or styles.DEFAULT
+    cfg = look_drawing.apply(cfg, style_name)      # a rich look's prompt lines, references and limits (0055)
+    llm = LLM(cfg, job.llm_dir)
     bible = llm.ask("s4_bible", {
         "house_style": styles.section(style_name, "House style"),
         "title": sel.get("title", ""),
@@ -247,7 +250,7 @@ def run(job: Job, cfg: dict) -> None:
 
     def make_validator(cid: str):
         def validate(data):
-            probs = validate_svg(data["svg"])
+            probs = validate_svg(data["svg"], limits=look_drawing.limits(cfg))
             if not probs:
                 m = measure_svgs(cfg, {cid: data["svg"]})
                 probs = geometry_problems(m[cid])

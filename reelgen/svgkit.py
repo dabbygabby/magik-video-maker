@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 import re
 import xml.etree.ElementTree as ET
+from dataclasses import dataclass
 
 VIEWBOX = (0.0, 0.0, 600.0, 900.0)
 REQUIRED_PARTS = ["body", "head", "brows", "eyes", "eye-l", "eye-r", "mouth-closed", "mouth-half",
@@ -54,15 +55,18 @@ def _pivot(el):
     return (float(m.group(1)), float(m.group(2))) if m else None
 
 
-def validate_svg(text: str, viewbox: tuple = (600, 900), empty_ok: set[str] | frozenset = frozenset()) -> list[str]:
+def validate_svg(text: str, viewbox: tuple = (600, 900), empty_ok: set[str] | frozenset = frozenset(),
+                 limits: "Limits | None" = None) -> list[str]:
     """Return a list of problems ([] = valid). `viewbox` is the expected (width, height). `empty_ok`: required parts
-    that may be empty groups (a turned view hides them: the far eye in a profile, the face from behind)."""
+    that may be empty groups (a turned view hides them: the far eye in a profile, the face from behind). `limits`:
+    the elements and size the story's look allows (FLAT unless the look is drawn rich: look_drawing.limits)."""
+    lim = limits or FLAT
     vbox = (0.0, 0.0, float(viewbox[0]), float(viewbox[1]))
     vbs = f"0 0 {vbox[2]:g} {vbox[3]:g}"
     probs: list[str] = []
     size = len(text.encode("utf-8"))
-    if size > MAX_BYTES:
-        probs.append(f"SVG is {size} bytes; the limit is {MAX_BYTES}. Simplify paths and drop detail.")
+    if size > lim.char_bytes:
+        probs.append(f"SVG is {size} bytes; the limit is {lim.char_bytes}. Simplify paths and drop detail.")
     try:
         root = _parse(text)
     except ET.ParseError as e:
@@ -93,10 +97,10 @@ def validate_svg(text: str, viewbox: tuple = (600, 900), empty_ok: set[str] | fr
     seen_tags: set[str] = set()
     for el in root.iter():
         t = _local(el.tag)
-        if (not isinstance(el.tag, str)) or t not in ALLOWED_TAGS or (
+        if (not isinstance(el.tag, str)) or t not in lim.tags or (
                 el.tag.startswith("{") and not el.tag.startswith(f"{{{SVG_NS}}}")):
             if t not in seen_tags:
-                probs.append(f"element <{t}> is not allowed (allowed: {', '.join(sorted(ALLOWED_TAGS))})")
+                probs.append(f"element <{t}> is not allowed (allowed: {', '.join(sorted(lim.tags))})")
             seen_tags.add(t)
         for k, v in el.attrib.items():
             ln = _local(k)
@@ -307,7 +311,62 @@ SET_BACK_GROUPS = ("sky", "far", "mid", "ground")
 SET_FG_GROUPS = ("fg-left", "fg-right")
 SET_GROUPS = SET_BACK_GROUPS + SET_FG_GROUPS
 PROP_ANCHOR_ATTRS = {"grip": "data-grip", "beam": "data-beam", "flame": "data-flame"}
+
+
+@dataclass(frozen=True)
+class Limits:
+    """What a drawing may contain and how big it may be, by the story's look (decision 0055)."""
+    tags: frozenset
+    char_bytes: int
+    prop_bytes: int
+    set_bytes: int
+
+
+FLAT = Limits(frozenset(ALLOWED_TAGS), MAX_BYTES, MAX_PROP_BYTES, MAX_SET_BYTES)
+# a look drawn as a rich illustration (style.json "drawing": "rich") may also use patterns, clip paths, masks and
+# filters built from these primitives (no feImage: it could load a file), and be bigger
+FILTER_PRIMITIVES = frozenset({"feTurbulence", "feDisplacementMap", "feGaussianBlur", "feColorMatrix", "feComposite",
+                               "feBlend", "feMorphology", "feOffset", "feFlood", "feMerge", "feMergeNode",
+                               "feComponentTransfer", "feFuncR", "feFuncG", "feFuncB", "feFuncA", "feDropShadow"})
+RICH = Limits(frozenset(ALLOWED_TAGS) | {"pattern", "clipPath", "mask", "filter"} | FILTER_PRIMITIVES,
+              char_bytes=96_000, prop_bytes=72_000, set_bytes=128_000)
+
+
 _PAIR = rf"\s*({_NUM})[\s,]+({_NUM})\s*"
+
+_DEFS_BLOCK = re.compile(r"<defs\b[^>]*?(?:/>|>(.*?)</defs>)", re.S)
+_EFFECTS = ("filter", "clipPath", "mask", "pattern", "linearGradient", "radialGradient")
+_EFFECT_EL = re.compile(r"<(" + "|".join(_EFFECTS) + r")\b[^>]*?(?:/>|>.*?</\1>)", re.S)
+
+
+def hoist_defs(text: str) -> tuple[str, list[str]]:
+    """Move every gradient, pattern, clip path, mask and filter into one <defs> right under the root (a rich drawing's
+    effects, decision 0055). The kit shows a set's layers in separate copies with the others hidden, and a def inside a
+    hidden group may not resolve; where a def sits doesn't change how it draws (its coordinates are the referencing
+    shape's). Returns (svg, notes); unchanged when everything already sits in one root <defs>."""
+    m = re.search(r"<svg\b[^>]*>", text)
+    if not m:
+        return text, []
+    head, body = text[:m.end()], text[m.end():]
+    blocks = list(_DEFS_BLOCK.finditer(body))
+    root_only = len(blocks) == 1 and not body[:blocks[0].start()].strip()
+    rest = _DEFS_BLOCK.sub("", body)
+    stray = [x.group(0) for x in _EFFECT_EL.finditer(rest)]
+    if (root_only or not blocks) and not stray:
+        return text, []
+    inner = "".join((b.group(1) or "") for b in blocks) + "".join(stray)
+    rest = _EFFECT_EL.sub("", rest)
+    notes = []
+    if len(blocks) > 1 or (blocks and not root_only):
+        notes.append("moved the drawing's <defs> to the top")
+    if stray:
+        notes.append(f"moved {len(stray)} effect{'s' if len(stray) != 1 else ''} outside <defs> into it")
+    out = f"{head}<defs>{inner}</defs>{rest}"
+    try:
+        _parse(out)
+    except ET.ParseError:   # nested effects the cut can't follow: leave it to the checks
+        return text, []
+    return out, notes
 
 
 def parse_xy(value) -> tuple | None:
@@ -316,9 +375,10 @@ def parse_xy(value) -> tuple | None:
     return (float(m.group(1)), float(m.group(2))) if m else None
 
 
-def _generic_problems(text: str, viewbox: tuple, max_bytes: int):
+def _generic_problems(text: str, viewbox: tuple, max_bytes: int, tags=None):
     """Shared structural checks (size, XML, root, viewBox, ids, allowed elements/attributes, url refs).
     Returns (problems, root_or_None, ids)."""
+    tags = tags or ALLOWED_TAGS
     vbox = (0.0, 0.0, float(viewbox[0]), float(viewbox[1]))
     vbs = f"0 0 {vbox[2]:g} {vbox[3]:g}"
     probs: list[str] = []
@@ -351,10 +411,10 @@ def _generic_problems(text: str, viewbox: tuple, max_bytes: int):
     seen: set[str] = set()
     for el in root.iter():
         t = _local(el.tag)
-        if (not isinstance(el.tag, str)) or t not in ALLOWED_TAGS or (
+        if (not isinstance(el.tag, str)) or t not in tags or (
                 el.tag.startswith("{") and not el.tag.startswith(f"{{{SVG_NS}}}")):
             if t not in seen:
-                probs.append(f"element <{t}> is not allowed (allowed: {', '.join(sorted(ALLOWED_TAGS))})")
+                probs.append(f"element <{t}> is not allowed (allowed: {', '.join(sorted(tags))})")
             seen.add(t)
         for k, v in el.attrib.items():
             ln = _local(k)
@@ -466,11 +526,12 @@ def prop_groups_info(text: str, groups) -> dict:
     return out
 
 
-def validate_prop_svg(text: str, viewbox: tuple, groups, anchors=()) -> list[str]:
+def validate_prop_svg(text: str, viewbox: tuple, groups, anchors=(), limits: Limits | None = None) -> list[str]:
     """Props: structural checks + the named groups (a dict {id: needs_pivot} or a list of ids; groups that
     rotate need a data-pivot inside the viewBox) + root anchors (names from PROP_ANCHOR_ATTRS, each a valid
     "x y" attribute inside the viewBox)."""
-    probs, root, ids = _generic_problems(text, viewbox, MAX_PROP_BYTES)
+    lim = limits or FLAT
+    probs, root, ids = _generic_problems(text, viewbox, lim.prop_bytes, lim.tags)
     if root is None:
         return probs
     vw, vh = float(viewbox[0]), float(viewbox[1])
@@ -508,10 +569,11 @@ def set_ground_y(text: str) -> float | None:
     return None
 
 
-def validate_set_svg(text: str, viewbox: tuple = SET_VIEWBOX) -> list[str]:
+def validate_set_svg(text: str, viewbox: tuple = SET_VIEWBOX, limits: Limits | None = None) -> list[str]:
     """Set angles: structure + exactly the six layer groups (back to front: sky, far, mid, ground, fg-left,
     fg-right) as the only drawn children of the root + data-ground-y on #ground."""
-    probs, root, ids = _generic_problems(text, viewbox, MAX_SET_BYTES)
+    lim = limits or FLAT
+    probs, root, ids = _generic_problems(text, viewbox, lim.set_bytes, lim.tags)
     if root is None:
         return probs
     for g in SET_GROUPS:

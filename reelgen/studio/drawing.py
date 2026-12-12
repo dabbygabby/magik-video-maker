@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Any, Callable
 
-from reelgen import design, styles
+from reelgen import design, look_drawing, styles
 from reelgen.llm import LLM
 from reelgen.studio import library, tasks
 from reelgen.studio.library import _facts, _hexes, new_item_id, read_json, truncate, write_studio_item
@@ -47,7 +47,8 @@ def _cast_in_look(look: str) -> list[dict]:
 def _checker(cfg: dict, char_id: str, step: Step) -> Callable[[str], tuple]:
     def check(svg: str) -> tuple:
         step("Checking the drawing")
-        probs = (design.validate_svg(svg, design.CHAR_VB) + design.validate_rig_extras(svg, design.CHAR_VB)
+        probs = (design.validate_svg(svg, design.CHAR_VB, limits=look_drawing.limits(cfg))
+                 + design.validate_rig_extras(svg, design.CHAR_VB)
                  + design.drag_problems(svg, design.CHAR_VB))
         if probs:
             return probs, None
@@ -59,6 +60,7 @@ def _checker(cfg: dict, char_id: str, step: Step) -> Callable[[str], tuple]:
 
 def _draw_svg(cfg: dict, task: dict, character: dict, look: str, step: Step) -> tuple[str, str]:
     style, mood = look_context(look)
+    cfg = look_drawing.apply(cfg, look)        # a rich look's prompt lines, references and limits (0055)
     llm = LLM(cfg, tasks.task_dir(task["id"]) / "llm")
     step("Drawing")
     variables = {"character": character, "style": style, "mood": mood}
@@ -98,6 +100,7 @@ def _add_joints(cfg: dict, item_id: str, svg: str, step: Step) -> None:
 def draw_character(task: dict, cfg: dict, step: Step) -> dict:
     """Write a character sheet from the brief, draw it as a rigged SVG, save it as a new studio cast item."""
     p = task["params"]
+    cfg = look_drawing.apply(cfg, p["look"])   # a rich look's prompt lines, references and limits (0055)
     style, _ = look_context(p["look"])
     step("Writing the character sheet")
     house = styles.section(p["look"], "House style")
@@ -108,7 +111,7 @@ def draw_character(task: dict, cfg: dict, step: Step) -> dict:
         "cast": json.dumps(_cast_in_look(p["look"]), ensure_ascii=False),
     }, schema=SPEC_SCHEMA, model=cfg["model_default"], effort="low", max_tokens=8000)
     item_id = new_item_id("cast", spec["name"])
-    character = {"id": item_id, **spec, "scale": 1.0, "rig_requirements": design._EXTRA_RIG_TEXT}
+    character = {"id": item_id, **spec, "scale": 1.0, "rig_requirements": design.extra_rig_text(cfg)}
     svg, notes = _draw_svg(cfg, task, character, p["look"], step)
     saved = _save(item_id, spec["name"], {**spec, "design_notes": notes}, svg, p["look"], derived_from=None)
     _add_joints(cfg, item_id, svg, step)
@@ -124,7 +127,8 @@ def redraw_character(task: dict, cfg: dict, step: Step) -> dict:
         raise ValueError("This character has no drawing brief; refresh the library first")
     item_id = new_item_id("cast", p["item_id"])
     base = {k: v for k, v in spec.items() if k not in ("history", "design_notes")}
-    character = {**base, "id": item_id, "scale": 1.0, "rig_requirements": design._EXTRA_RIG_TEXT,
+    cfg = look_drawing.apply(cfg, p["look"])
+    character = {**base, "id": item_id, "scale": 1.0, "rig_requirements": design.extra_rig_text(cfg),
                  "change_request": p["note"]}
     if p["look"] != original.look:
         character["redraw_in_new_look"] = REDRAW_NEW_LOOK
