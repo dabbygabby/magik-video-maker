@@ -430,7 +430,8 @@ def deliver(cid: str, date: str, label: str, s: dict[str, Any]) -> list[str]:
         rules_n = sum(1 for r in taste.get("rules") or [] if not r.get("veto"))
         lines = [
             f"{title}   (reel {rank} of {len(made)} tonight{'; the judge ranks it first' if rank == 1 else ''})",
-            "", f"Post title (YouTube; the picture the title names): {x.get('take') or title}", "", "Caption:", str(part.get("caption") or "").strip() or "(none written)", "",
+            "", f"Post title (YouTube, the picture it names): {x.get('idea_title') or x.get('take') or title}",
+            f"Short title (on the reel): {title}", "", "Caption:", str(part.get("caption") or "").strip() or "(none written)", "",
             f"Length: {dur:.1f} s, look {s.get('look')}" if dur else f"Look: {s.get('look')}",
             f"Written on the template: {x.get('template_name') or 'none'} (hook type {x.get('hook_type')})",
             f"The take: {x.get('take')} (take {x.get('take_n')} of 3; the room recommended {x.get('recommended')})",
@@ -445,8 +446,24 @@ def deliver(cid: str, date: str, label: str, s: dict[str, Any]) -> list[str]:
         (folder / f"{base}.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
         files.append(str(folder / f"{base}.txt"))
         update_story(path, sid, status="delivered", rank=rank, files=files, title=title,
-                     post_title=x.get("take") or title, delivered_at=_now())
+                     post_title=x.get("idea_title") or x.get("take") or title, delivered_at=_now())
     return [str(folder)]
+
+
+def model_cost(cid: str, date: str, sids: list[str]) -> float:
+    """What the night's model calls would cost at API list prices (the logs' `list_cost_usd`); on the Claude
+    subscription backend this is usage of the plan, not a bill."""
+    files = set((T.night_dir(cid) / date / "llm").glob("*.json"))
+    for sid in sids:
+        for folder in (ROOT / "work" / sid, ROOT / "work" / f"{sid}-p1", ROOT / "work" / f"{sid}-design"):
+            files.update(f for f in folder.rglob("*.json") if "llm" in f.parts)
+    total = 0.0
+    for f in files:
+        try:
+            total += float(json.loads(f.read_text(encoding="utf-8")).get("list_cost_usd") or 0)
+        except (OSError, ValueError, TypeError, AttributeError):
+            pass
+    return round(total, 2)
 
 
 def summary(cid: str, date: str, label: str, s: dict[str, Any]) -> Path:
@@ -466,6 +483,9 @@ def summary(cid: str, date: str, label: str, s: dict[str, Any]) -> Path:
     for x in night.get("stories") or []:
         if x.get("status") in ("dropped", "failed"):
             out.append(f"  Not made: \"{x.get('title')}\": {x.get('why') or x.get('error')}")
+    cost = model_cost(cid, date, [x["sid"] for x in night.get("stories") or []])
+    update_night(path, lambda d: d.update(cost_usd_list=cost))
+    out.append(f"Model use: about ${cost:.0f} at API list prices (it runs on the Claude subscription).")
     out += ["", "Ideas considered tonight:"]
     for i in night.get("ideas") or []:
         state = "made" if i.get("chosen") else ("thrown out: " + ", ".join(i.get("vetoed") or []) if i.get("vetoed")
@@ -502,6 +522,10 @@ def run_night(cid: str, label: str | None = None, count: int | None = None, look
     from reelgen import channels
     from reelgen.llm import LLM
     with _night_lock(cid):
+        if not T.load_settings(cid).get("api_fallback"):
+            # nobody is awake to approve paid API spend: when the subscription hits its limit the night stops
+            # instead of moving on to ANTHROPIC_API_KEY (the reels' processes and studio workers inherit this)
+            os.environ["REELGEN_LLM_MODE"] = "token_only"
         caffeinate = subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
         try:
             return _run(cid, label, count, look, ideas_only, channels, LLM)
@@ -570,7 +594,8 @@ def _run(cid, label, count, look, ideas_only, channels, LLM) -> Path:
         info = T.template_info(ideas[k].get("template")) or {}
         sids.append(sid)
         update_night(path, lambda d, sid=sid, k=k, info=info: d["stories"].append({
-            "sid": sid, "title": ideas[k]["title"], "idea": ideas[k]["n"], "why_idea": ideas[k].get("why"),
+            "sid": sid, "title": ideas[k]["title"], "idea_title": ideas[k]["title"], "idea": ideas[k]["n"],
+            "why_idea": ideas[k].get("why"),
             "template": ideas[k].get("template"), "hook_type": info.get("hook_type"), "status": "queued"}))
         log("story", sid, "from idea", ideas[k]["n"], ideas[k]["title"])
     env = {**os.environ, "PYTHONPATH": str(ROOT) + os.pathsep + os.environ.get("PYTHONPATH", "")}

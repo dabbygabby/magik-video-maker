@@ -90,6 +90,35 @@ changes only when the creator says yes.**
 - **Running it by hand.** Pass `--label` to name the Desktop folder (a test run, a second batch). Only one night
   runs per channel at a time (`library/night/<cid>/night.lock`).
 
+## Paid API: never at night
+
+Nobody is awake to approve spending, so a night run uses the Claude subscription only (`REELGEN_LLM_MODE=token_only`
+for the run and everything it starts). If the subscription hits its usage limit, the night stops and says so instead
+of moving on to `ANTHROPIC_API_KEY`. `"api_fallback": true` in the settings turns the fallback back on.
+
 ## Measured
 
-The first run (12 Dec, a test in the daytime) is recorded below once it ends.
+The first full run was on 12 Dec 2026 (a daytime test, ink_horror, Desktop folder "2026-12-12 scheduler test").
+
+- **Time.** 100 min for two reels made side by side:
+  - "Parchhai Bina Sar Ki" (Dow Hill): 64 min, 93.5 s long;
+  - "Ledger Mein Aapka Naam" (Begunkodor): 97 min, 114.6 s long.
+- **The idea step** took about 3 min. Each judge call took 13-38 s.
+- **The room's words** take 15-19 min a round, and the judge sent words back three times in all:
+  - Dow Hill once, for the threat after 10 s;
+  - Begunkodor twice, because the story didn't complete.
+  That is where the extra time went.
+- **Model use.** About $82 at API list prices for the night: about $38 and $42 a reel, and $1.7 for the ideas and
+  every judge call. It all ran on the subscription. For comparison, last night's Bhangarh came to about $30 in the
+  new look and $17 in the flat look. The drawings (s4) are the biggest part.
+- **What the judge caught.**
+  - It threw out one take for a fake-relative twist, which is a veto.
+  - The words fixes are listed above.
+  - On the picture it flagged both reels on rules 10, 11 and 13:
+    - props drawn far too big (a phone as tall as a torso, a ledger as tall as a cabinet);
+    - calm faces in scary moments;
+    - the title's picture coming late.
+- **The one redraw per shot fixed none of the picture problems.** Reanimating a shot rewrites its movement, but a
+  prop's size and a face's acting come from the storyboard and the drawings. Both reels went out flagged, with the
+  frames.
+- **Disk.** 128-164 MB per reel before the 24 h clean-up.

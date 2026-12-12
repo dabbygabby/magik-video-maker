@@ -6,6 +6,7 @@
   "deliver_dir": "~/Desktop/Reels/theredriverr",
   "keep_heavy_hours": 24,
   "keep_desktop_days": 7,
+  "api_fallback": false,
   "taste": {
     "version": 1,
     "updated": "2026-12-12",
