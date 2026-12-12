@@ -443,7 +443,8 @@ Transcript input: accept `.srt`, `.vtt`, or `.json` (YouTube-style segments with
 > `reelgen/look_drawing.py`, applied in `story_cfg`), drawings from a brief see the look's reference frames, every
 > drawing call gets high effort and 64k tokens, the checks allow filters, clip paths, masks and patterns and bigger files
 > (`svgkit.RICH`; effects hoisted into one root `<defs>`), and `"hose": false` keeps drawn limbs (no rubber-hose rig).
-> Flat looks are unchanged. Demo: `scripts/look_demo.py`. Not yet tried on a whole story.
+> Flat looks are unchanged. Demo: `scripts/look_demo.py`. A rich look's close-ups may zoom to 6x. First whole story:
+> Bhangarh "Barahvaan Haath" (12 Dec), 27.7 min from locked words against 14.8 min flat; the posts will judge it.
 
 > Decided 2026-11-26 (share moments and platform cuts, ADR 0045): the room writer also writes a `twist_card` (5-9 words
 > at line `twist_at`, a card for 2-3 s at the twist), an `end_question`, an Instagram `caption` (question + 3-5 search

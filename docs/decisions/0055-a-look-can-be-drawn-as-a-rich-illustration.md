@@ -96,7 +96,11 @@ The demo is `scripts/look_demo.py`, run on 12 Dec.
 
 ## Not done
 
-- The look has not been tried on a whole story. That is the next step: one TheRedRiverr story made in both looks and posted, with the creator judging.
+- One whole story so far, made unattended on 12 Dec: Bhangarh, "Barahvaan Haath", 66 s. It was made in both looks from the same words and voice (`work/bhangarh-ka-shraap`, `-flat`).
+  - From locked words to the file it took 27.7 min in the rich look, including one storyboard failure (the zoom check, now fixed). The fronts were drawn earlier, while the script was written.
+  - The flat look took 14.8 min, and the two ran at the same time.
+  - Rendering took 43 s against 34 s; the files are 43.5 MB against 25.6 MB.
+  - The real-post test (one posted normally, one as an Instagram trial reel) has not been run yet.
 - Pose, height, prop-side and set-height drawings in the rich look are wired the same way, but only fronts, a set angle and a view were drawn in the demo.
 - Checks that measure drawings with `getBBox` (geometry, framing, the fg-confinement check) ignore what a blur or glow adds around a shape.
 - The look-alike check (`appeal.py`) may flag rich silhouettes with glow more often.
