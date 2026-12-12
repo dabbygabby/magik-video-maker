@@ -181,6 +181,10 @@ class LLM:
         if not p.exists():
             raise LLMError(f"prompt file not found: {p}")
         text = p.read_text()
+        cfg0 = getattr(self, "cfg", None) or {}
+        if cfg0.get("drawing_variant"):   # a look drawn as a rich illustration swaps its drawing lines (decision 0055)
+            from reelgen import look_drawing
+            text = look_drawing.patch_prompt(cfg0, name, text)
         if "{{rules:" in text:   # the step's rules for this kind of reel, newest published rulebook (decision 0022)
             from reelgen import rulebook
             cfg = getattr(self, "cfg", None) or {}
@@ -420,6 +424,10 @@ class LLM:
         usual system line) and the rest as the message, so the model reads the same words and the cache can hold
         the shared part. Ignored when the prompt does not start with it."""
         model = model or self.cfg["model_default"]
+        if self.cfg.get("drawing_variant"):   # a rich look's drawings: its reference frames and more room (0055)
+            from reelgen import look_drawing
+            effort, max_tokens = look_drawing.call_overrides(self.cfg, name, effort, max_tokens)
+            images = [*look_drawing.ref_images(self.cfg, name), *(images or [])]
         base_prompt = self.render_prompt(name, variables)
         if shared and base_prompt.startswith(shared) and len(base_prompt) > len(shared):
             system = (system or CC_SYSTEM) + "\n\n" + shared.rstrip()

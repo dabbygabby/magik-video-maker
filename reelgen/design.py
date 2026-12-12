@@ -16,13 +16,13 @@ from typing import Callable
 
 from rich.console import Console
 
-from reelgen import styles
+from reelgen import look_drawing, styles
 from reelgen.job import StageError
 from reelgen.llm import LLM
 from reelgen.preview import (band_luma, geometry_problems, image_diff, measure_groups, measure_svgs,
                              render_html_sheets)
 from reelgen.stages.s4_bible import SVG_SCHEMA
-from reelgen.svgkit import (SET_BACK_GROUPS, SET_FG_GROUPS, SET_GROUPS, SET_VIEWBOX, add_missing_hands,
+from reelgen.svgkit import (SET_BACK_GROUPS, SET_FG_GROUPS, SET_GROUPS, SET_VIEWBOX, add_missing_hands, hoist_defs,
                             fg_confinement_problems, fit_fg,
                             drag_parts, drag_problems, inline_svg, parts_info, prop_anchors, prop_groups_info, rig_anchors, set_ground_y,
                             validate_prop_svg, validate_rig_extras, validate_set_svg, validate_svg)
@@ -248,6 +248,17 @@ def update_json(path: Path, fn: Callable[[dict], None], default: dict | None = N
         return data
 
 
+def _look_cfg(cfg: dict, bible_path) -> dict:
+    """The config with the bible's look's drawing level (decision 0055): a rich look's prompt lines, reference frames,
+    rig switch and SVG limits. A story's config already has them (stories.story_cfg); a flat look is unchanged."""
+    if (cfg or {}).get(look_drawing.KEY):
+        return cfg
+    try:
+        return look_drawing.apply_bible(cfg, _load(Path(bible_path)))
+    except (OSError, ValueError):
+        return cfg
+
+
 def _update(bible_path: Path, fn: Callable[[dict], None]) -> None:
     """Reload bible.json, apply fn, write it back atomically. Safe when several steps or processes draw into the same
     kit at once, as long as fn changes only the entries its caller owns."""
@@ -320,6 +331,9 @@ def _draw(llm, cfg: dict, name: str, variables: dict, check: Callable[[str], tup
         fixes: list[str] = []
         if name in HAND_KINDS:
             svg, fixes = add_missing_hands(svg)
+        if look_drawing.variant(cfg):          # a rich drawing's effects go in one root <defs> (decision 0055)
+            svg, moved = hoist_defs(svg)
+            fixes += moved
         out = check(svg)
         probs, extra = out[0], out[1]
         if len(out) > 2 and out[2]:
@@ -414,6 +428,7 @@ def ensure_rig_upgrade(bible_path, cfg: dict, characters=None, force: bool = Fal
     """Regroup each character's standing SVG (legs, hand anchors) without changing how it looks. The old drawing
     is kept as characters/<id>.v1.svg; the new one replaces it only when valid and pixel-identical (< 2 % mean
     difference). Also records characters[i].views.front."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     say = Console().print
     bible_path = Path(bible_path).resolve()
     bdir = bible_path.parent
@@ -439,7 +454,7 @@ def ensure_rig_upgrade(bible_path, cfg: dict, characters=None, force: bool = Fal
         old_pivots = parts_info(old)["pivots"]
 
         def check(svg):
-            probs = validate_svg(svg, CHAR_VB) + validate_rig_extras(svg, CHAR_VB)
+            probs = validate_svg(svg, CHAR_VB, limits=look_drawing.limits(cfg)) + validate_rig_extras(svg, CHAR_VB)
             if probs:
                 return probs, None
             lost = sorted(old_groups - _group_ids(svg))
@@ -512,6 +527,7 @@ def ensure_views(bible_path, cfg: dict, characters=None, force: bool = False, no
     """Draw each character's other angles (reelgen/views.py: three_quarter, side, back) from its front drawing and keep
     one only when code finds it the same character. Results are keyed "<character>/<view>" (view_key).
     notes: {character id: the creator's change request for that redraw}."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     from reelgen import views as vw
     say = Console().print
     bible_path = Path(bible_path).resolve()
@@ -549,7 +565,7 @@ def ensure_views(bible_path, cfg: dict, characters=None, force: bool = False, no
             info["change_request"] = notes[cid]
 
         def check(svg):
-            probs = validate_svg(svg, CHAR_VB, empty_ok=empty) + validate_rig_extras(svg, CHAR_VB) + drag_problems(svg, CHAR_VB)
+            probs = validate_svg(svg, CHAR_VB, empty_ok=empty, limits=look_drawing.limits(cfg)) + validate_rig_extras(svg, CHAR_VB) + drag_problems(svg, CHAR_VB)
             if probs:
                 return probs, None
             m = measure_svgs(cfg, {cid: svg}, {cid: CHAR_VB})[cid]
@@ -596,6 +612,7 @@ def rig_view(bible_path, cfg: dict, cid: str, view: str, force: bool = False) ->
     goes to characters/<id>_<view>_hose.json and the bible's views[view].hose; a drawing that does not convert stays a
     drawing and its views[view].hose_report says why. Without force, a view already rigged (or reported) is left as it
     is. Returns the report, or None when nothing was done."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     from reelgen import rig as rigmod, rig_convert
     bible_path = Path(bible_path).resolve()
     bible = _load(bible_path)
@@ -654,6 +671,7 @@ def ensure_pose_drawings(bible_path, cfg: dict, cid: str, briefs: dict[str, str]
     pieces drawing into the same kit at the same time lose nothing; then the character's pose sheet is rendered.
     Model and effort: draw_call(cfg, "s4_pose_svg"). Returns {"done": {pose: info}, "failed": {"<id> <pose>": error},
     "skipped": [pose]}."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     from reelgen import poses as ps
     from reelgen.preview import render_pose_sheets
     say = Console().print
@@ -687,7 +705,7 @@ def ensure_pose_drawings(bible_path, cfg: dict, cid: str, briefs: dict[str, str]
         vb, gr = spec["viewbox"], spec["ground"]
 
         def check(svg):
-            probs = validate_svg(svg, viewbox=vb) + drag_problems(svg, vb)
+            probs = validate_svg(svg, viewbox=vb, limits=look_drawing.limits(cfg)) + drag_problems(svg, vb)
             if probs:
                 return probs, None
             m = measure_svgs(cfg, {cid: svg}, {cid: vb})[cid]
@@ -760,7 +778,7 @@ def _drag_redraw(llm, cfg: dict, cid: str, old: str, label: str, front_parts: st
     tol = float(cfg.get("drag_identity_tol", IDENTITY_TOL))
 
     def check(svg):
-        probs = validate_svg(svg, viewbox, empty_ok=empty) + (validate_rig_extras(svg, viewbox) if rigged else [])
+        probs = validate_svg(svg, viewbox, empty_ok=empty, limits=look_drawing.limits(cfg)) + (validate_rig_extras(svg, viewbox) if rigged else [])
         if probs:
             return probs, None
         lost = sorted(old_groups - _group_ids(svg))
@@ -806,6 +824,7 @@ def ensure_drag_parts(bible_path, cfg: dict, cid: str, note: str | None = None,
     front; a rigged side view is re-rigged. A view or pose that fails keeps its old drawing and the bible's
     `drag.failed` says why; the front failing raises StageError. `only` ({"front", "views", "poses"}) chooses what is
     (re)marked (None = all); the rest keeps its drawing and its record."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     from reelgen import poses as ps
     from reelgen import views as vw
     say = Console().print
@@ -996,6 +1015,7 @@ def ensure_prop_views(bible_path, cfg: dict, need: dict[str, list[str]], force: 
     each from the prop's own drawing, and keep one only when it is the same object: same canvas and ground, about as
     tall, the same colours, the same named groups and anchors. -> props/<id>_<view>.svg, props.<id>.views.<view>.
     Results are keyed "<prop>/<view>". notes: {"<prop>/<view>": the creator's change request}."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     from reelgen import views as vw
     say = Console().print
     bible_path = Path(bible_path).resolve()
@@ -1033,7 +1053,7 @@ def ensure_prop_views(bible_path, cfg: dict, need: dict[str, list[str]], force: 
         spec = {"viewbox": vb, "ground": gr, "groups": groups, "min_fill": 0.45}
 
         def check(svg):
-            probs = validate_prop_svg(svg, vb, groups, anchors)
+            probs = validate_prop_svg(svg, vb, groups, anchors, limits=look_drawing.limits(cfg))
             if probs:
                 return probs, None
             m = measure_groups(cfg, {pid: (svg, vb, list(groups))})[pid]
@@ -1113,6 +1133,7 @@ def prop_reference(bible: dict, bdir: Path) -> str:
 def ensure_props(bible_path, cfg: dict, props: dict | None = None, force: bool = False) -> dict:
     """props: {id: {"brief", "viewbox": (w, h), "ground": (x, y), "groups": {gid: needs_pivot}, "anchors": {name: description},
     "min_fill"}} (defaults to STORY_PROPS) -> props/<id>.svg and bible["props"][id]."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     say = Console().print
     props = STORY_PROPS if props is None else props
     bible_path = Path(bible_path).resolve()
@@ -1146,7 +1167,7 @@ def ensure_props(bible_path, cfg: dict, props: dict | None = None, force: bool =
         anchors = dict(spec.get("anchors") or {})
 
         def check(svg):
-            probs = validate_prop_svg(svg, vb, gdict, list(anchors))
+            probs = validate_prop_svg(svg, vb, gdict, list(anchors), limits=look_drawing.limits(cfg))
             if probs:
                 return probs, None
             m = measure_groups(cfg, {pid: (svg, vb, list(gdict))})[pid]
@@ -1196,10 +1217,20 @@ _EXTRA_RIG_TEXT = (
     'lower legs and feet. Add `data-hand="X Y"` (the centre of the palm, in viewBox units) to both `#arm-l` and '
     "`#arm-r`. Keep a simple face: big simple eyes, a few lines only. Match the flat style, outline weight and "
     "proportions of the existing cast; keep the palette harmonised with them.")
+# the same for a look drawn as a rich illustration (decision 0055): the face keeps the look's detail
+_EXTRA_RIG_TEXT_RICH = _EXTRA_RIG_TEXT.replace(
+    "Keep a simple face: big simple eyes, a few lines only. Match the flat style, outline weight and ",
+    "Give the face the look's full detail (eyelids, a shaped nose, lips, age lines). Match the finish, outline weight and ")
+
+
+def extra_rig_text(cfg: dict | None) -> str:
+    """The rig requirements a new character's drawing is given, by the story's look."""
+    return _EXTRA_RIG_TEXT_RICH if look_drawing.variant(cfg) else _EXTRA_RIG_TEXT
 
 
 def ensure_extras(bible_path, cfg: dict, extras: dict | None = None, force: bool = False) -> dict:
     """Background villagers as normal characters (role "extra", scale 1.0), drawn with the leg/hand rig from the start."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     say = Console().print
     extras = STORY_EXTRAS if extras is None else extras
     bible_path = Path(bible_path).resolve()
@@ -1222,14 +1253,14 @@ def ensure_extras(bible_path, cfg: dict, extras: dict | None = None, force: bool
         spec = extras[eid]
 
         def check(svg):
-            probs = validate_svg(svg, CHAR_VB) + validate_rig_extras(svg, CHAR_VB)
+            probs = validate_svg(svg, CHAR_VB, limits=look_drawing.limits(cfg)) + validate_rig_extras(svg, CHAR_VB)
             if probs:
                 return probs, None
             m = measure_svgs(cfg, {eid: svg}, {eid: CHAR_VB})[eid]
             return geometry_problems(m, viewbox=CHAR_VB, min_fill=("h", 0.7)) + anchor_problems(m, svg), m
 
         character = {"id": eid, **spec, "scale": 1.0, "cast_palettes_for_harmony": cast,
-                     "rig_requirements": _EXTRA_RIG_TEXT}
+                     "rig_requirements": extra_rig_text(cfg)}
         try:
             svg, n, m, notes = _draw(llm, cfg, "s4_character_svg",
                                      {"character": character, "style": bible["style"], "mood": bible["story"]["mood"]}, check)
@@ -1266,6 +1297,7 @@ def ensure_extras(bible_path, cfg: dict, extras: dict | None = None, force: bool
 def ensure_set_angles(bible_path, cfg: dict, setting_id: str, angles: dict | None = None, force: bool = False) -> dict:
     """angles: {name: {"brief", "ground_y"}} (defaults to STORY_ANGLES) -> sets/<setting>_<angle>.svg and
     settings[i].angles[name] = {svg, viewbox [1296, 2304], ground_y, layers}."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     say = Console().print
     angles = STORY_ANGLES if angles is None else angles
     bible_path = Path(bible_path).resolve()
@@ -1294,7 +1326,7 @@ def ensure_set_angles(bible_path, cfg: dict, setting_id: str, angles: dict | Non
         gy = float(spec["ground_y"])
 
         def check(svg):
-            probs = validate_set_svg(svg, vb)
+            probs = validate_set_svg(svg, vb, limits=look_drawing.limits(cfg))
             if probs:
                 return probs, None
             got = set_ground_y(svg)
@@ -1378,6 +1410,7 @@ def ensure_set_heights(bible_path, cfg: dict, need: dict, force: bool = False, n
     Each is the same place as the angle's eye-level drawing, with the ground line and horizon the height asks for
     (camera_height.set_spec), kept at settings[i].angles[name].heights[height]. Results are keyed
     "<setting>/<angle>/<height>"; notes: {that key: the creator's change request}."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     import hashlib
     from reelgen import camera_angles, camera_height as ch, views as vw
     say = Console().print
@@ -1417,7 +1450,7 @@ def ensure_set_heights(bible_path, cfg: dict, need: dict, force: bool = False, n
         tol = n["camera_set_line_tol"]
 
         def check(svg):
-            probs = validate_set_svg(svg, vb)
+            probs = validate_set_svg(svg, vb, limits=look_drawing.limits(cfg))
             if probs:
                 return probs, None
             got = set_ground_y(svg)
@@ -1481,6 +1514,7 @@ def rig_height(bible_path, cfg: dict, cid: str, view: str, height: str) -> dict 
     """Give a drawing from a low or high camera joints when its source view is rigged and it converts cleanly (like
     rig_view; no Claude call). The rig goes to characters/<id>_<view>_<height>_hose.json and heights[height][view].hose;
     heights[height][view].hose_report says why a drawing stayed a drawing. Never raises."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     from reelgen import rig as rigmod, rig_convert
     bible_path = Path(bible_path).resolve()
     bible = _load(bible_path)
@@ -1526,6 +1560,7 @@ def ensure_height_views(bible_path, cfg: dict, need: dict, force: bool = False, 
     drawn from the character's eye-level drawing of that view and kept only when code finds it the same character
     seen from there (camera_height.view_problems); it is kept at characters[i].heights[height][view] and rigged when
     its source view is. Results are keyed "<character>/<view>@<height>"; notes: {that key: the creator's change request}."""
+    cfg = _look_cfg(cfg, bible_path)   # a rich look's prompts, references and limits (0055)
     from reelgen import camera_height as ch, rig as rigmod, views as vw
     say = Console().print
     bible_path = Path(bible_path).resolve()
@@ -1571,7 +1606,7 @@ def ensure_height_views(bible_path, cfg: dict, need: dict, force: bool = False, 
         info = {k: v for k, v in c.items() if k not in _DRAG_SKIP}
 
         def check(svg):
-            probs = validate_svg(svg, CHAR_VB, empty_ok=empty) + validate_rig_extras(svg, CHAR_VB) + drag_problems(svg, CHAR_VB)
+            probs = validate_svg(svg, CHAR_VB, empty_ok=empty, limits=look_drawing.limits(cfg)) + validate_rig_extras(svg, CHAR_VB) + drag_problems(svg, CHAR_VB)
             if probs:
                 return probs, None
             m = measure_svgs(cfg, {cid: svg}, {cid: CHAR_VB})[cid]

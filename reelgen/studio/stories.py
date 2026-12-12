@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from reelgen import asks, camera_height, channels, camera_playbook, look_motion, rulebook, styles, voice_pace
+from reelgen import asks, camera_height, channels, camera_playbook, look_drawing, look_motion, rulebook, styles, voice_pace
 from reelgen import story_length as sl
 from reelgen.config import ROOT
 from reelgen.studio import tasks
@@ -635,6 +635,7 @@ def story_cfg(cfg: dict, raw: dict[str, Any]) -> dict:
     cfg = voice_pace.apply(cfg, narrator_voice_id(raw, cfg))
     cfg = look_motion.apply(cfg, raw.get("look"))    # a look learnt from reels sets the cut pace and camera (0029)
     cfg = camera_playbook.apply(cfg, raw.get("look"))   # ... and the size of its camera moves (0035)
+    cfg = look_drawing.apply(cfg, raw.get("look"))      # ... and how richly it is drawn (0055)
     try:
         channel = channels.get_channel(raw["channel"]) if raw.get("channel") else None
     except KeyError:

@@ -904,8 +904,16 @@ def convert(svg_text: str, cfg: dict | None = None, *, cid: str | None = None, v
 
     Floppy parts hung on the body (data-drag, decision 0040) are drawn apart from the torso (rig parts.drag). Taking
     one out of the torso can change what is in front of what; if the rig then no longer reproduces the drawing, it is
-    converted again with those parts kept still in the torso (no data-drag), and a note says so."""
+    converted again with those parts kept still in the torso (no data-drag), and a note says so.
+
+    A look that keeps its characters' drawn limbs (style.json `"hose": false`, the rich illustrated looks: decision
+    0055) gets no rig: the drawing keeps working as a drawing (shoulder-pivot arms, a sliding walk)."""
     cfg = cfg or {}
+    from reelgen import look_drawing
+    if not look_drawing.hose_allowed(cfg):
+        return {"ok": False, "rig": None, "rest_diff": 1.0, "shape_diff": None, "legs": False, "draft": None,
+                "poses": {}, "problems": ["this look keeps its characters' drawn limbs (no rubber-hose rig)"],
+                "notes": []}
     res = _convert(svg_text, cfg, cid, view, True)
     ids = _body_drag_ids(svg_text)
     if ids and not res["ok"]:

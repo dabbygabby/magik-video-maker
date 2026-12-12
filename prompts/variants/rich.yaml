@@ -1,0 +1,122 @@
+# The drawing prompts of a look whose style says `"drawing": "rich"` (decision 0055, reelgen/look_drawing.py).
+#
+# Each prompt keeps its own file; for a rich look, code replaces the lines below in it before the prompt is filled, so
+# every other rule (groups, pivots, canvases, angles, the rulebook's slots) stays shared with the flat looks. A `find`
+# must occur exactly once in its prompt file (tests/test_look_drawing.py checks it): when a prompt's line changes,
+# change its `find` here too. A `find` that no longer matches is skipped at run time (the drawing still gets the rich
+# rules appended), so a running job never breaks on it. Never add a {{variable}} here that its prompt doesn't fill.
+
+blocks:
+  char_rules: &char_rules |-
+    - **This look is a semi-realistic illustration**, at the level of finish of the reference frames attached (study them for finish only, never copy their pictures): real human proportions (the head about 1/7 of the body height), a real face (cheekbones, eye sockets, eyelids, a shaped nose, lips, ears; wrinkles, stubble or laugh lines where age calls for them), hands with fingers, clothes with real folds, hems, borders and wear. No round-ball heads, no dot eyes.
+    - Inked outlines on every form, dark brown to near-black, of varying width: 3–5 px on the outer silhouette, 1–2 px inside for folds, wrinkles and features. Cel shading on every surface (a base tone, a shadow tone and a highlight, shaped to the form), lit by the story's one named light; skin keeps its warm brown in warm light and goes grey-blue in moonlight. One soft shadow shape under the feet is fine.
+    - Allowed elements: `g`, `path`, `circle`, `ellipse`, `rect`, `line`, `polyline`, `polygon`, and inside `<defs>`: `linearGradient`/`radialGradient`/`stop`, `pattern`, `clipPath`, `mask`, and `filter` built only from `feTurbulence`, `feDisplacementMap`, `feGaussianBlur`, `feColorMatrix`, `feComposite`, `feBlend`, `feMorphology`, `feOffset`, `feFlood`, `feMerge`/`feMergeNode`. Reference them with `url(#id)`.
+    - Filters only for a faint grain, a soft glow or a softened shadow, at most 3 of them; every form, line and feature stays a path. Never put `filter`, `clip-path` or `mask` on a named group (`body`, `head`, `brows`, `eyes`, `eye-l`, `eye-r`, the mouths, the arms, the legs, accessories): put it on shapes inside them, so the animation can move the groups.
+    - Put every gradient, pattern, clip path, mask and filter in the one `<defs>` at the top of the drawing, never inside a group. No shape may cover the whole canvas (no background, no full-canvas grain or fog): the character stands on a transparent background, and grain goes on the shapes themselves.
+    - Not allowed: `<text>`, `<image>`, `<use>`, `<script>`, `<style>`, `<foreignObject>`, `class` attributes, CSS, external references, comments.
+    - Size: up to 80 KB (your answer has a hard length limit: stay well inside it and close every tag). Spend the detail on the face, the hands and the light, not on noise.
+
+  char_rules_short: &char_rules_short |-
+    Drawing rules (this look is a semi-realistic illustration, like the drawing you are given): keep its finish exactly: its inked outlines of varying width, its cel shading (base, shadow, highlight) lit from the same side, its real proportions, face and folds. Allowed: g, path, circle, ellipse, rect, line, polyline, polygon, and in defs gradients, pattern, clipPath, mask and filter (feTurbulence, feDisplacementMap, feGaussianBlur, feColorMatrix, feComposite, feBlend, feMorphology, feOffset, feFlood, feMerge); reuse the drawing's own defs (same ids) where you can. Never put filter, clip-path or mask on a named group, only on shapes inside it. Every def goes in the one `<defs>` at the top, never inside a group; no shape covers the whole canvas (transparent background). Not allowed: text, image, use, script, style, foreignObject, class, CSS, comments. Up to 80 KB.
+
+  set_size: &set_size |-
+    - Shapes only: no text. Up to 110 KB (your answer has a hard length limit: stay well inside it and close every tag). Paint real detail where the eye goes (stone and brick courses, plaster cracks and damp stains, wood grain, iron studs, roof tiles, cloth, clay pots) with inked edges and cel shading lit by the place's one named light; far layers stay simpler, hazier and bluer.
+
+  set_allowed: &set_allowed |-
+    Living groups carry `data-motion`, optional `data-pivot="x y"`, `data-amp` and `data-period` attributes (the animation kit moves them). Allowed elements: g, path, circle, ellipse, rect, line, polyline, polygon, and in defs linearGradient/radialGradient/stop, pattern, clipPath, mask and filter built only from feTurbulence, feDisplacementMap, feGaussianBlur, feColorMatrix, feComposite, feBlend, feMorphology, feOffset, feFlood, feMerge/feMergeNode (reference them with url(#id)). Use filters for grain on walls and ground, fog and glow (at most 6); keep every form a path. Never put a filter, clip-path or mask on the required groups themselves (sky, far, mid, ground, fg-left, fg-right) or on a living group: put it on shapes inside them. Every def goes in the one `<defs>` at the top of the drawing, never inside a group (the kit shows the groups in separate copies). Fog and grain stay inside sky, far, mid and ground; fg-left and fg-right hold only their own foreground shapes, never a full-width overlay. Not allowed: text, image, use, script, style, foreignObject, class, CSS, comments. This look is a semi-realistic illustration at the level of finish of the reference frames attached (study them for finish only, never copy their pictures).
+
+  prop_allowed: &prop_allowed |-
+    Allowed elements: g, path, circle, ellipse, rect, line, polyline, polygon, and in defs gradients, pattern, clipPath, mask and filter (feTurbulence, feDisplacementMap, feGaussianBlur, feColorMatrix, feComposite, feBlend, feMorphology, feOffset, feFlood, feMerge) for grain, glow and soft shadow (at most 3; never on a named group, only on shapes inside it; every def in the one `<defs>` at the top; no shape covering the whole canvas). Not allowed: text, image, use, script, style, foreignObject, class, CSS, comments. Up to 60 KB.
+
+  regroup_rules: &regroup_rules |-
+    Rules: same viewBox, same allowed elements as the original (its gradients, patterns, clip paths, masks and filters in defs stay exactly as they are, with the same ids; no text, image, use, script, style, class, CSS, comments); ids only on named groups and defs. Never put a filter, clip-path or mask on a named group.
+
+prompts:
+  s4_character_svg:
+    - find: "Draw one character for a 2D flat-vector animated reel as a single SVG."
+      replace: "Draw one character for a richly illustrated 2D animated reel (semi-realistic Indian comic illustration) as a single SVG."
+    - find: "- Simple geometric construction with a big head (a quarter to a third of the body height). Charming, readable at phone size, not realistic."
+      replace: "- Real human proportions (the head about 1/7 of the body height), a real face and real clothes: readable at phone size, never a round-headed cartoon."
+    - find: "Hands are simple rounded shapes."
+      replace: "Hands have fingers, drawn simply enough to read at phone size."
+    - find: |-
+        - Flat fills from the character's palette plus darker and lighter tints of it; soft rounded shapes; minimal or no outlines (2–4 px warm dark brown when used, never pure black). One soft shadow shape under the feet is fine.
+        - Allowed elements: `g`, `path`, `circle`, `ellipse`, `rect`, `line`, `polyline`, `polygon`, and `linearGradient`/`radialGradient` inside `<defs>` (sparingly; referenced with `url(#id)`).
+        - Not allowed: `<text>`, `<image>`, `<use>`, `<script>`, `<style>`, `<foreignObject>`, `<filter>`, `<mask>`, `<clipPath>`, `class` attributes, CSS, external references, comments.
+      replace: *char_rules
+    - find: "- Use `id` only on the named groups above, optional accessory groups and gradients.\n- Keep the file under 30 KB."
+      replace: "- Use `id` only on the named groups above, optional accessory groups and the defs."
+
+  s4_view_svg:
+    - find: "Redraw an approved cartoon character"
+      replace: "Redraw an approved illustrated character"
+    - find: "Drawing rules: flat fills from the palette plus tints, soft shapes, minimal warm dark-brown outlines (never pure black). Allowed: g, path, circle, ellipse, rect, line, polyline, polygon, gradients in defs. Not allowed: text, image, use, script, style, foreignObject, filter, mask, clipPath, class, CSS, comments. Under 30 KB."
+      replace: *char_rules_short
+
+  s4_height_svg:
+    - find: "Redraw an approved cartoon character's"
+      replace: "Redraw an approved illustrated character's"
+    - find: "Drawing rules: flat fills from the palette plus tints, soft shapes, minimal warm dark-brown outlines (never pure black). Allowed: g, path, circle, ellipse, rect, line, polyline, polygon, gradients in defs. Not allowed: text, image, use, script, style, foreignObject, filter, mask, clipPath, class, CSS, comments. Under 30 KB."
+      replace: *char_rules_short
+
+  s4_pose_svg:
+    - find: "Redraw an existing cartoon character in a new pose"
+      replace: "Redraw an existing illustrated character in a new pose"
+    - find: "Hands are simple rounded shapes."
+      replace: "Hands have fingers, as in the standing drawing."
+    - find: "Flat fills from the character's palette plus darker and lighter tints; soft rounded shapes; minimal outlines (2–4 px warm dark brown, never pure black). Allowed elements: `g`, `path`, `circle`, `ellipse`, `rect`, `line`, `polyline`, `polygon`, and gradients inside `<defs>`. Not allowed: `<text>`, `<image>`, `<use>`, `<script>`, `<style>`, `<foreignObject>`, `<filter>`, `<mask>`, `<clipPath>`, `class` attributes, CSS, external references, comments. Ids only on the named groups, accessory groups and gradients. Under 30 KB."
+      replace: *char_rules_short
+
+  s4_rig_upgrade:
+    - find: "Rules: same viewBox, same allowed elements as the original (no text, image, use, script, style, filter, mask, clipPath, class, CSS, comments); ids only on named groups and gradients."
+      replace: *regroup_rules
+
+  s4_drag_parts:
+    - find: "Rules: same viewBox, same allowed elements as the original (no text, image, use, script, style, filter, mask, clipPath, class, CSS, comments); ids only on named groups and gradients."
+      replace: *regroup_rules
+
+  s4_prop_svg:
+    - find: "Draw one prop for a 2D flat-vector storytelling reel, in exactly the same style as the story's characters (flat fills, soft shapes, warm low-key palette, minimal warm dark-brown outlines, never pure black)."
+      replace: "Draw one prop for a richly illustrated 2D storytelling reel, in exactly the same style as the story's characters (semi-realistic: inked outlines of varying width, cel shading lit by the story's one named light, real materials, detail and wear), at the level of finish of the reference frames attached (for finish only, never copy them)."
+    - find: "Allowed elements: g, path, circle, ellipse, rect, line, polyline, polygon, gradients in defs. Not allowed: text, image, use, script, style, foreignObject, filter, mask, clipPath, class, CSS, comments. Under 25 KB."
+      replace: *prop_allowed
+
+  s4_prop_view_svg:
+    - find: "Draw a prop from a 2D flat-vector storytelling reel from another side."
+      replace: "Draw a prop from a richly illustrated 2D storytelling reel from another side, keeping its finish (inked outlines, cel shading from the same side, detail and wear)."
+    - find: "Allowed elements: g, path, circle, ellipse, rect, line, polyline, polygon, gradients in defs. Not allowed: text, image, use, script, style, foreignObject, filter, mask, clipPath, class, CSS, comments. Under 25 KB."
+      replace: *prop_allowed
+
+  s4_set_angle:
+    - find: "for a 2D flat-vector storytelling reel (vertical 9:16)"
+      replace: "for a richly illustrated 2D storytelling reel (vertical 9:16, semi-realistic Indian comic illustration)"
+    - find: "- Shapes only: no text. Under 30 KB; suggest detail with a few well-placed shapes."
+      replace: *set_size
+    - find: "Living groups carry `data-motion`, optional `data-pivot=\"x y\"`, `data-amp` and `data-period` attributes (the animation kit moves them). Allowed elements: g, path, circle, ellipse, rect, line, polyline, polygon, linearGradient/radialGradient in defs. Not allowed: text, image, use, script, style, foreignObject, filter, mask, clipPath, class, CSS, comments."
+      replace: *set_allowed
+
+  s4_set_height:
+    - find: "for a 2D flat-vector storytelling reel (vertical 9:16)"
+      replace: "for a richly illustrated 2D storytelling reel (vertical 9:16, semi-realistic Indian comic illustration)"
+    - find: "- Shapes only: no text. Under 30 KB; suggest detail with a few well-placed shapes."
+      replace: *set_size
+    - find: "Living groups carry `data-motion`, optional `data-pivot=\"x y\"`, `data-amp` and `data-period` attributes (the animation kit moves them). Allowed elements: g, path, circle, ellipse, rect, line, polyline, polygon, linearGradient/radialGradient in defs. Not allowed: text, image, use, script, style, foreignObject, filter, mask, clipPath, class, CSS, comments."
+      replace: *set_allowed
+
+  s4_bible:
+    - find: "shows it as a 2D flat-vector cartoon: simple characters, a few settings, gentle motion and big captions."
+      replace: "shows it as a richly illustrated 2D reel (semi-realistic Indian comic illustration): real-looking characters, a few detailed settings, restrained motion and big captions."
+
+  studio_character_spec:
+    - find: "2D flat-vector animated storytelling channel"
+      replace: "richly illustrated 2D animated storytelling channel (semi-realistic Indian comic illustration)"
+    - find: "Simple geometric construction, big simple eyes, expressive eyebrows: charming, not realistic."
+      replace: "Real human proportions and a real face (bone structure, eyes with lids, a shaped nose, age lines where they fit), expressive eyebrows: believable, not a round-headed cartoon."
+
+  studio_design_plan:
+    - find: "2D flat-vector animated storytelling channel"
+      replace: "richly illustrated 2D animated storytelling channel (semi-realistic Indian comic illustration)"
+
+  s6_shot:
+    - find: "You are an animator on a 2D flat-vector storytelling reel"
+      replace: "You are an animator on a richly illustrated 2D storytelling reel (semi-realistic drawings: anything you draw yourself keeps their finish, inked outlines and shading lit by the scene's one light, and stays small and few)"
