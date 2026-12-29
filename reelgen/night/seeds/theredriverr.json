@@ -1,0 +1,48 @@
+{
+  "channel": "theredriverr",
+  "look": "ink_horror",
+  "count": 2,
+  "ideas": 5,
+  "deliver_dir": "~/Desktop/Reels/theredriverr",
+  "keep_heavy_hours": 24,
+  "keep_desktop_days": 7,
+  "api_fallback": false,
+  "taste": {
+    "version": 1,
+    "updated": "2026-12-12",
+    "source": "The creator's own verdicts on past reels, agreed 12 Dec 2026 (TheRedRiverr growth chat).",
+    "variety": {"template_posts": 5, "hook_type_posts": 2, "min_template_views": 2000000},
+    "rules": [
+      {"n": 1, "id": "legend", "veto": false, "at": ["idea", "take"],
+       "text": "Retell a named Indian legend or place that viewers half-know (Bhangarh, Kuldhara, a named village's chudail, a famous haunted road). An invented story with no named legend or place fails. (11 Dec: legend Shorts ran about 34x their channel's usual views, invented ones about 6x.)"},
+      {"n": 2, "id": "strong_template", "veto": false, "at": ["idea", "take"], "check": "code",
+       "text": "Built on a template whose original reel has 2M+ views (Registan's did; a 427K template flopped)."},
+      {"n": 3, "id": "fresh_world", "veto": false, "at": ["idea", "take"],
+       "text": "A fresh world or job each time (a guard, a driver, a shepherd, a wedding band), not a family at home."},
+      {"n": 4, "id": "no_rule_hook", "veto": true, "at": ["idea", "take", "words"], "template_hook_types": ["rule"],
+       "text": "No elder's-rule hook: the opening must not be a rule, warning, curfew or board that someone gives ('mat kholna', 'jawab mat dena', 'naam mat lena', 'sunset ke baad mat jana', 'peeche mat dekhna'), and the story must not hinge on obeying or breaking such a rule. The hero reads the danger from clues. A warning said later in passing is not the hook: it passes, but name it in why."},
+      {"n": 5, "id": "no_fake_relative_money", "veto": true, "at": ["idea", "take"],
+       "text": "No fake-relative twist (a ghost or impostor posing as a family member as the payoff) and no money or bill punchline (1 Dec, Chhat Wali Bua)."},
+      {"n": 6, "id": "completes", "veto": true, "at": ["words"],
+       "text": "The story completes: the threat is explained or paid off, and the ending follows from clues planted earlier in the words. An ending that just stops, or a twist with nothing planted for it, fails."},
+      {"n": 7, "id": "threat_by_10s", "veto": false, "at": ["words"],
+       "text": "The threat (the scary thing itself, not a setup about it) is on screen by about 10 s."},
+      {"n": 8, "id": "title_scariest_picture", "veto": false, "at": ["idea", "take"],
+       "text": "The title names the scariest picture, like 'torch neeche ki, toh sabke pair ulte the'. A title that is only a name or a place ('Bhangarh Ka Shraap') fails."},
+      {"n": 9, "id": "variety", "veto": true, "at": ["idea", "take"], "check": "code",
+       "text": "No template used by any of the last 5 posts, no hook type used by either of the last 2 posts, and the two reels of one night differ in both."},
+      {"n": 10, "id": "title_picture_early", "veto": false, "at": ["frames"],
+       "text": "The picture the title names shows up early (by about 12 s), clearly, not only a face looking at it."},
+      {"n": 11, "id": "scared_faces", "veto": false, "at": ["frames"],
+       "text": "Faces look scared in scary moments (wide eyes, raised brows), and a scripted jump scare really lands (the face fills the frame, a flash, then black)."},
+      {"n": 12, "id": "narrator_reads_quotes", "veto": false, "at": ["words"], "check": "code",
+       "text": "The narrator reads every quote; a character's own voice comes in only on the punch."},
+      {"n": 13, "id": "props_in_proportion", "veto": false, "at": ["frames"],
+       "text": "Props stay in proportion to the people holding or standing near them (a torch is hand-sized, a lantern no bigger than a head)."}
+    ],
+    "bonus": [
+      {"id": "human_turn", "at": ["take", "words"],
+       "text": "The last turn lands on a person (selfish, savage or ironic); the supernatural only makes it possible. A bonus, never required."}
+    ]
+  }
+}
