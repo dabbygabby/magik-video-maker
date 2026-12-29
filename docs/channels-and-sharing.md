@@ -14,7 +14,7 @@ These decisions were settled in a Q&A before anything was built. The evidence be
 - **More topical channels will follow.** What one channel learns must be able to carry over to the others: lessons are tagged by kind, and a lesson applies wherever its kind matches. Nothing here is built for one channel only.
 - **TheRedRiverr:** horror in Hinglish (story language `hinglish`: Hindi as people actually speak it, mixed with
   English, and captions in Roman letters). When the creator says "Hindi" he means this everyday mix, not pure
-  Hindi or Devanagari. Its Instagram is in our hands; its YouTube is the creator's girlfriend's and is not touched.
+  Hindi or Devanagari. Its Instagram is in our hands; its YouTube is run separately and is not touched.
 - **SpeakEZ:** switches to **English only**.
   - The audience is both Indian and global; each story picks its own setting.
   - The Instagram is @dabbybuilds, and the YouTube channel is Eh I Files.
@@ -37,7 +37,7 @@ These decisions were settled in a Q&A before anything was built. The evidence be
 
 ## Instagram profiles
 The creator applies them; Claude writes the text.
-- **@theredriverr:** the bio covers both the folklore and an invitation to send your own story. The creator's girlfriend answers the DMs and comments it brings in.
+- **@theredriverr:** the bio covers both the folklore and an invitation to send your own story.
 - **@dabbybuilds:** the bio covers both everyday AI shortcuts and real stories of AI wins. It must leave room to lead to the SpeakEZ product later.
 
 ## Sharing and commenting
