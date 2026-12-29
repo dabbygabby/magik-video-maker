@@ -7,6 +7,7 @@ name = "reelgen"
 version = "0.1.0"
 description = "YouTube voiceover to animated vertical reel"
 requires-python = ">=3.11"
+license = "MIT"
 dependencies = [
   "typer>=0.12",
   "rich>=13",

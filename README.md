@@ -55,7 +55,7 @@ REELGEN_LLM_MODE=token_then_api   # token_only | token_then_api | api_only
 
 `REELGEN_LLM_MODE` (wins over `config.yaml: llm_backend`): `token_only` runs every Claude call in a session on the token in `.env` and never touches the API key (no API client is even created); `token_then_api` tries the token first and falls back to the API key; `api_only` uses only the API key. `reelgen doctor` shows the active mode.
 
-**When the subscription runs out mid-run (token_only):** the run does not fail. It prints `⏸ Claude subscription limit reached…`, writes `work/CLAUDE_TOKEN_WAITING.txt`, and pauses; put a new token in `.env` (`CLAUDE_CODE_OAUTH_TOKEN=...`, e.g. from another account's `claude setup-token`) and it continues by itself within 15 s, on the same call (`claude_token_wait` in `config.yaml` = how long it waits, default 6 h). If a run is killed instead, every stage is cached: `reelgen make ... --job <id> --from-stage <stage>` resumes, and compose reuses every shot it already finished.
+**When the subscription runs out mid-run (token_only):** the run does not fail. It prints `⏸ Claude subscription limit reached…`, writes `work/CLAUDE_TOKEN_WAITING.txt`, and pauses; put a new token in `.env` (`CLAUDE_CODE_OAUTH_TOKEN=...`, from `claude setup-token`) and it continues by itself within 15 s, on the same call (`claude_token_wait` in `config.yaml` = how long it waits, default 6 h). If a run is killed instead, every stage is cached: `reelgen make ... --job <id> --from-stage <stage>` resumes, and compose reuses every shot it already finished.
 
 Optionally verify the keys over the network:
 
@@ -203,3 +203,7 @@ Helper scripts (all run as `.venv/bin/python scripts/<name>.py`):
 - [docs/series-mode.md](docs/series-mode.md): series-mode contract and the new-story steps.
 - [docs/compose-kit.md](docs/compose-kit.md): the composition contract between the deterministic kit and the model-written creative layer.
 - [docs/hyperframes-notes.md](docs/hyperframes-notes.md): renderer notes.
+
+## License
+
+[MIT](LICENSE). Bundled third-party parts keep their own licenses: GSAP (`assets/vendor/`, [GSAP standard license](https://gsap.com/standard-license)), the fonts in `assets/fonts/` and the vendored agent skills in `.claude/skills/`.
