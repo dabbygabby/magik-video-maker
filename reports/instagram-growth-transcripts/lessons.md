@@ -1,6 +1,6 @@
 # Instagram growth videos: what each one says, what we take (TheRedRiverr), 26 Nov 2026
 
-Transcripts are in this folder (`1-…md` to `6-…md`, ElevenLabs Scribe). Our own numbers are in
+The full transcripts are not kept in this repo; the video ids below lead to the originals. Our own numbers are in
 `performance/theredriverr/2026-11-26/read.json`.
 
 **How to read this file:** these are growth coaches with things to sell (tools, programmes, sponsors). Their numbers
